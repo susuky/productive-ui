@@ -1,0 +1,1578 @@
+﻿2026-12-09T22:42:38.8478522Z Current runner version: '2.338.2'
+2026-12-09T22:42:38.8498349Z ##[group]Runner Image Provisioner
+2026-12-09T22:42:38.8499160Z Hosted Compute Agent
+2026-12-09T22:42:38.8499602Z Version: 20261111.635
+2026-12-09T22:42:38.8500072Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T22:42:38.8500627Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T22:42:38.8501117Z Worker ID: {ea019287-4729-4432-8a7b-1a3909247572}
+2026-12-09T22:42:38.8501635Z Region: us-west-2
+2026-12-09T22:42:38.8502062Z Cloud: AWS
+2026-12-09T22:42:38.8502755Z ##[endgroup]
+2026-12-09T22:42:38.8503790Z ##[group]Operating System
+2026-12-09T22:42:38.8504242Z Ubuntu
+2026-12-09T22:42:38.8504628Z 26.04.1
+2026-12-09T22:42:38.8505030Z LTS
+2026-12-09T22:42:38.8505405Z ##[endgroup]
+2026-12-09T22:42:38.8506057Z ##[group]Runner Image
+2026-12-09T22:42:38.8506502Z Image: ubuntu-26.04
+2026-12-09T22:42:38.8506931Z Version: 20261129.15.1
+2026-12-09T22:42:38.8507887Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T22:42:38.8508997Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T22:42:38.8509750Z ##[endgroup]
+2026-12-09T22:42:38.8510588Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T22:42:38.8512163Z Contents: read
+2026-12-09T22:42:38.8512811Z Metadata: read
+2026-12-09T22:42:38.8513272Z ##[endgroup]
+2026-12-09T22:42:38.8514838Z Secret source: Actions
+2026-12-09T22:42:38.8515494Z Cache mode: write
+2026-12-09T22:42:38.8515980Z Prepare workflow directory
+2026-12-09T22:42:38.8746361Z Prepare all required actions
+2026-12-09T22:42:38.8799025Z Getting action download info
+2026-12-09T22:42:39.3585843Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-09T22:42:41.6056615Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-09T22:42:41.7456900Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-09T22:42:41.9762360Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-09T22:42:42.3250555Z Complete job name: check
+2026-12-09T22:42:42.3871251Z ##[group]Run actions/checkout@v4
+2026-12-09T22:42:42.3871812Z with:
+2026-12-09T22:42:42.3872102Z   repository: susuky/productive-ui
+2026-12-09T22:42:42.3874385Z   token: ***
+2026-12-09T22:42:42.3874663Z   ssh-strict: true
+2026-12-09T22:42:42.3875013Z   ssh-user: git
+2026-12-09T22:42:42.3875306Z   persist-credentials: true
+2026-12-09T22:42:42.3875593Z   clean: true
+2026-12-09T22:42:42.3875866Z   sparse-checkout-cone-mode: true
+2026-12-09T22:42:42.3876175Z   fetch-depth: 1
+2026-12-09T22:42:42.3876456Z   fetch-tags: false
+2026-12-09T22:42:42.3876725Z   show-progress: true
+2026-12-09T22:42:42.3876987Z   lfs: false
+2026-12-09T22:42:42.3877218Z   submodules: false
+2026-12-09T22:42:42.3877507Z   set-safe-directory: true
+2026-12-09T22:42:42.3877839Z   allow-unsafe-pr-checkout: false
+2026-12-09T22:42:42.3878291Z ##[endgroup]
+2026-12-09T22:42:46.2744099Z Syncing repository: susuky/productive-ui
+2026-12-09T22:42:46.2745394Z ##[group]Getting Git version info
+2026-12-09T22:42:46.2746105Z Working directory is '/home/runner/work/productive-ui/productive-ui'
+2026-12-09T22:42:46.2747003Z [command]/usr/bin/git version
+2026-12-09T22:42:46.2756558Z git version 2.56.1
+2026-12-09T22:42:46.2770253Z ##[endgroup]
+2026-12-09T22:42:46.2779943Z Temporarily overriding HOME='/home/runner/work/_temp/0d4f2b54-d592-4f04-8b2c-ecdc6b92588c' before making global git config changes
+2026-12-09T22:42:46.2781084Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T22:42:46.2784215Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/productive-ui/productive-ui
+2026-12-09T22:42:46.3180659Z Deleting the contents of '/home/runner/work/productive-ui/productive-ui'
+2026-12-09T22:42:46.3184340Z ##[group]Initializing the repository
+2026-12-09T22:42:46.3187976Z [command]/usr/bin/git init /home/runner/work/productive-ui/productive-ui
+2026-12-09T22:42:46.3760867Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T22:42:46.3761475Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T22:42:46.3761922Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T22:42:46.3762582Z hint: call:
+2026-12-09T22:42:46.3762800Z hint:
+2026-12-09T22:42:46.3763150Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T22:42:46.3763697Z hint:
+2026-12-09T22:42:46.3763999Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T22:42:46.3764455Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T22:42:46.3764807Z hint:
+2026-12-09T22:42:46.3765036Z hint: 	git branch -m <name>
+2026-12-09T22:42:46.3765284Z hint:
+2026-12-09T22:42:46.3765616Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T22:42:46.3782671Z Initialized empty Git repository in /home/runner/work/productive-ui/productive-ui/.git/
+2026-12-09T22:42:46.3791136Z [command]/usr/bin/git remote add origin https://github.com/susuky/productive-ui
+2026-12-09T22:42:46.3852926Z ##[endgroup]
+2026-12-09T22:42:46.3853420Z ##[group]Disabling automatic garbage collection
+2026-12-09T22:42:46.3855500Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T22:42:46.3878283Z ##[endgroup]
+2026-12-09T22:42:46.3878710Z ##[group]Setting up auth
+2026-12-09T22:42:46.3883509Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T22:42:46.3906160Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T22:42:46.8429829Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T22:42:46.8455244Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T22:42:46.8643913Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T22:42:46.8667781Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T22:42:46.8850349Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T22:42:46.8877880Z ##[endgroup]
+2026-12-09T22:42:46.8878314Z ##[group]Fetching the repository
+2026-12-09T22:42:46.8884418Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5cbf649705bc76720d777a9a2a67720e5ed3a4c7:refs/remotes/origin/main
+2026-12-09T22:48:20.1285494Z From https://github.com/susuky/productive-ui
+2026-12-09T22:48:20.1287464Z  * [new ref]             5cbf649705bc76720d777a9a2a67720e5ed3a4c7 -> origin/main
+2026-12-09T22:48:20.1291388Z ##[endgroup]
+2026-12-09T22:48:20.1291930Z ##[group]Determining the checkout info
+2026-12-09T22:48:20.1292692Z ##[endgroup]
+2026-12-09T22:48:20.1293316Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T22:48:20.1330005Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T22:48:20.1356296Z ##[group]Checking out the ref
+2026-12-09T22:48:20.1359927Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-09T22:48:21.7224308Z Updating files:   3% (4718/155857)
+2026-12-09T22:48:22.0422700Z Updating files:   4% (6235/155857)
+2026-12-09T22:48:22.2289264Z Updating files:   5% (7793/155857)
+2026-12-09T22:48:22.2330346Z Updating files:   5% (9247/155857)
+2026-12-09T22:48:22.3502696Z Updating files:   6% (9352/155857)
+2026-12-09T22:48:22.8444999Z Updating files:   7% (10910/155857)
+2026-12-09T22:48:23.2292674Z Updating files:   8% (12469/155857)
+2026-12-09T22:48:23.5738126Z Updating files:   8% (12798/155857)
+2026-12-09T22:48:24.0486909Z Updating files:   9% (14028/155857)
+2026-12-09T22:48:24.2293032Z Updating files:  10% (15586/155857)
+2026-12-09T22:48:24.5529866Z Updating files:  10% (16505/155857)
+2026-12-09T22:48:25.2348780Z Updating files:  11% (17145/155857)
+2026-12-09T22:48:26.0397480Z Updating files:  11% (17751/155857)
+2026-12-09T22:48:26.2291487Z Updating files:  12% (18703/155857)
+2026-12-09T22:48:26.3394789Z Updating files:  12% (19685/155857)
+2026-12-09T22:48:26.7181786Z Updating files:  13% (20262/155857)
+2026-12-09T22:48:26.9524449Z Updating files:  14% (21820/155857)
+2026-12-09T22:48:27.2160030Z Updating files:  15% (23379/155857)
+2026-12-09T22:48:27.2287253Z Updating files:  16% (24938/155857)
+2026-12-09T22:48:27.4257491Z Updating files:  16% (25000/155857)
+2026-12-09T22:48:27.7398960Z Updating files:  17% (26496/155857)
+2026-12-09T22:48:27.9824448Z Updating files:  18% (28055/155857)
+2026-12-09T22:48:28.2289810Z Updating files:  19% (29613/155857)
+2026-12-09T22:48:28.2397567Z Updating files:  19% (31131/155857)
+2026-12-09T22:48:28.6142360Z Updating files:  20% (31172/155857)
+2026-12-09T22:48:29.2290005Z Updating files:  21% (32730/155857)
+2026-12-09T22:48:29.2782324Z Updating files:  21% (34075/155857)
+2026-12-09T22:48:29.7302460Z Updating files:  22% (34289/155857)
+2026-12-09T22:48:30.0910355Z Updating files:  23% (35848/155857)
+2026-12-09T22:48:30.2288230Z Updating files:  24% (37406/155857)
+2026-12-09T22:48:30.3582653Z Updating files:  24% (38334/155857)
+2026-12-09T22:48:31.2968301Z Updating files:  25% (38965/155857)
+2026-12-09T22:48:31.7510015Z Updating files:  25% (39809/155857)
+2026-12-09T22:48:32.2349119Z Updating files:  26% (40523/155857)
+2026-12-09T22:48:32.4928912Z Updating files:  26% (41567/155857)
+2026-12-09T22:48:33.2288607Z Updating files:  27% (42082/155857)
+2026-12-09T22:48:33.9978088Z Updating files:  27% (42939/155857)
+2026-12-09T22:48:34.2295773Z Updating files:  28% (43640/155857)
+2026-12-09T22:48:34.7223115Z Updating files:  28% (44042/155857)
+2026-12-09T22:48:35.2287630Z Updating files:  29% (45199/155857)
+2026-12-09T22:48:35.7885300Z Updating files:  29% (46251/155857)
+2026-12-09T22:48:36.2287235Z Updating files:  30% (46758/155857)
+2026-12-09T22:48:37.2102459Z Updating files:  31% (48316/155857)
+2026-12-09T22:48:37.2356494Z Updating files:  32% (49875/155857)
+2026-12-09T22:48:37.8119090Z Updating files:  32% (49963/155857)
+2026-12-09T22:48:38.0803422Z Updating files:  33% (51433/155857)
+2026-12-09T22:48:38.2310448Z Updating files:  34% (52992/155857)
+2026-12-09T22:48:39.2356972Z Updating files:  34% (53036/155857)
+2026-12-09T22:48:40.0396666Z Updating files:  34% (53713/155857)
+2026-12-09T22:48:40.3142836Z Updating files:  35% (54550/155857)
+2026-12-09T22:48:40.9912401Z Updating files:  35% (54668/155857)
+2026-12-09T22:48:41.2326409Z Updating files:  36% (56109/155857)
+2026-12-09T22:48:41.3998071Z Updating files:  36% (56857/155857)
+2026-12-09T22:48:41.7648880Z Updating files:  37% (57668/155857)
+2026-12-09T22:48:42.0896181Z Updating files:  38% (59226/155857)
+2026-12-09T22:48:42.2288533Z Updating files:  39% (60785/155857)
+2026-12-09T22:48:42.5539221Z Updating files:  39% (61290/155857)
+2026-12-09T22:48:43.1705639Z Updating files:  40% (62343/155857)
+2026-12-09T22:48:43.2316110Z Updating files:  41% (63902/155857)
+2026-12-09T22:48:43.6199436Z Updating files:  41% (64117/155857)
+2026-12-09T22:48:44.0068254Z Updating files:  42% (65460/155857)
+2026-12-09T22:48:44.2287200Z Updating files:  43% (67019/155857)
+2026-12-09T22:48:44.7930673Z Updating files:  43% (68146/155857)
+2026-12-09T22:48:45.2301557Z Updating files:  44% (68578/155857)
+2026-12-09T22:48:46.2489375Z Updating files:  44% (69039/155857)
+2026-12-09T22:48:46.6969393Z Updating files:  44% (69958/155857)
+2026-12-09T22:48:47.3350425Z Updating files:  45% (70136/155857)
+2026-12-09T22:48:48.1869225Z Updating files:  45% (70962/155857)
+2026-12-09T22:48:48.2502040Z Updating files:  46% (71695/155857)
+2026-12-09T22:48:49.2393854Z Updating files:  46% (71915/155857)
+2026-12-09T22:48:50.2052494Z Updating files:  46% (72123/155857)
+2026-12-09T22:48:50.2346500Z Updating files:  47% (73253/155857)
+2026-12-09T22:48:50.8564940Z Updating files:  47% (73297/155857)
+2026-12-09T22:48:51.2346805Z Updating files:  48% (74812/155857)
+2026-12-09T22:48:51.5705755Z Updating files:  48% (75797/155857)
+2026-12-09T22:48:52.0095637Z Updating files:  49% (76370/155857)
+2026-12-09T22:48:52.2287597Z Updating files:  50% (77929/155857)
+2026-12-09T22:48:52.6540569Z Updating files:  50% (78132/155857)
+2026-12-09T22:48:53.2306553Z Updating files:  51% (79488/155857)
+2026-12-09T22:48:53.2821854Z Updating files:  51% (80870/155857)
+2026-12-09T22:48:53.6956458Z Updating files:  52% (81046/155857)
+2026-12-09T22:48:54.2294223Z Updating files:  53% (82605/155857)
+2026-12-09T22:48:54.2390463Z Updating files:  53% (84057/155857)
+2026-12-09T22:48:54.9041331Z Updating files:  54% (84163/155857)
+2026-12-09T22:48:55.2288982Z Updating files:  55% (85722/155857)
+2026-12-09T22:48:55.6277006Z Updating files:  55% (86366/155857)
+2026-12-09T22:48:56.2287197Z Updating files:  56% (87280/155857)
+2026-12-09T22:48:56.3271743Z Updating files:  56% (88267/155857)
+2026-12-09T22:48:57.2358112Z Updating files:  57% (88839/155857)
+2026-12-09T22:48:57.4042777Z Updating files:  57% (90143/155857)
+2026-12-09T22:48:58.1359607Z Updating files:  58% (90398/155857)
+2026-12-09T22:48:58.2347238Z Updating files:  59% (91956/155857)
+2026-12-09T22:48:58.7458773Z Updating files:  59% (92220/155857)
+2026-12-09T22:48:59.2347130Z Updating files:  60% (93515/155857)
+2026-12-09T22:49:00.0115458Z Updating files:  60% (93997/155857)
+2026-12-09T22:49:00.2294346Z Updating files:  61% (95073/155857)
+2026-12-09T22:49:00.5666490Z Updating files:  61% (95655/155857)
+2026-12-09T22:49:01.2303517Z Updating files:  62% (96632/155857)
+2026-12-09T22:49:01.2917719Z Updating files:  62% (98084/155857)
+2026-12-09T22:49:01.6113197Z Updating files:  63% (98190/155857)
+2026-12-09T22:49:02.0460057Z Updating files:  64% (99749/155857)
+2026-12-09T22:49:02.2313042Z Updating files:  65% (101308/155857)
+2026-12-09T22:49:02.5994382Z Updating files:  65% (102010/155857)
+2026-12-09T22:49:03.2971347Z Updating files:  66% (102866/155857)
+2026-12-09T22:49:04.2342437Z Updating files:  66% (103868/155857)
+2026-12-09T22:49:04.5576881Z Updating files:  66% (104130/155857)
+2026-12-09T22:49:05.2902646Z Updating files:  67% (104425/155857)
+2026-12-09T22:49:06.2491783Z Updating files:  67% (104776/155857)
+2026-12-09T22:49:07.2786931Z Updating files:  67% (104793/155857)
+2026-12-09T22:49:08.2431622Z Updating files:  67% (104807/155857)
+2026-12-09T22:49:09.2800831Z Updating files:  67% (104905/155857)
+2026-12-09T22:49:10.3208136Z Updating files:  67% (105108/155857)
+2026-12-09T22:49:11.2928481Z Updating files:  67% (105133/155857)
+2026-12-09T22:49:12.4388947Z Updating files:  67% (105327/155857)
+2026-12-09T22:49:13.2681952Z Updating files:  67% (105331/155857)
+2026-12-09T22:49:14.2311949Z Updating files:  67% (105430/155857)
+2026-12-09T22:49:15.3804805Z Updating files:  67% (105436/155857)
+2026-12-09T22:49:16.3778407Z Updating files:  67% (105693/155857)
+2026-12-09T22:49:17.4342476Z Updating files:  67% (105704/155857)
+2026-12-09T22:49:18.4057929Z Updating files:  67% (105777/155857)
+2026-12-09T22:49:19.3911553Z Updating files:  67% (105791/155857)
+2026-12-09T22:49:20.3409310Z Updating files:  67% (105806/155857)
+2026-12-09T22:49:21.3488113Z Updating files:  67% (105830/155857)
+2026-12-09T22:49:22.3366811Z Updating files:  67% (105927/155857)
+2026-12-09T22:49:23.3072728Z Updating files:  67% (105937/155857)
+2026-12-09T22:49:23.3186545Z Updating files:  67% (105943/155857)
+2026-12-09T22:49:23.7393946Z Updating files:  68% (105983/155857)
+2026-12-09T22:49:24.1492191Z Updating files:  69% (107542/155857)
+2026-12-09T22:49:24.2296759Z Updating files:  70% (109100/155857)
+2026-12-09T22:49:24.5426193Z Updating files:  70% (109417/155857)
+2026-12-09T22:49:24.7461006Z Updating files:  71% (110659/155857)
+2026-12-09T22:49:25.0207418Z Updating files:  72% (112218/155857)
+2026-12-09T22:49:25.2286772Z Updating files:  73% (113776/155857)
+2026-12-09T22:49:25.4122136Z Updating files:  73% (114666/155857)
+2026-12-09T22:49:25.7729790Z Updating files:  74% (115335/155857)
+2026-12-09T22:49:26.2356796Z Updating files:  75% (116893/155857)
+2026-12-09T22:49:26.5316308Z Updating files:  75% (118078/155857)
+2026-12-09T22:49:27.0448196Z Updating files:  76% (118452/155857)
+2026-12-09T22:49:27.2287064Z Updating files:  77% (120010/155857)
+2026-12-09T22:49:27.3372470Z Updating files:  77% (120892/155857)
+2026-12-09T22:49:27.6408044Z Updating files:  78% (121569/155857)
+2026-12-09T22:49:27.8906364Z Updating files:  79% (123128/155857)
+2026-12-09T22:49:28.1252175Z Updating files:  80% (124686/155857)
+2026-12-09T22:49:28.2297262Z Updating files:  81% (126245/155857)
+2026-12-09T22:49:28.5947019Z Updating files:  81% (126807/155857)
+2026-12-09T22:49:29.2409015Z Updating files:  82% (127803/155857)
+2026-12-09T22:49:30.0206550Z Updating files:  82% (128145/155857)
+2026-12-09T22:49:30.2290879Z Updating files:  83% (129362/155857)
+2026-12-09T22:49:30.4461586Z Updating files:  83% (130292/155857)
+2026-12-09T22:49:30.7101185Z Updating files:  84% (130920/155857)
+2026-12-09T22:49:31.1057772Z Updating files:  85% (132479/155857)
+2026-12-09T22:49:31.2285847Z Updating files:  86% (134038/155857)
+2026-12-09T22:49:31.7119836Z Updating files:  86% (134491/155857)
+2026-12-09T22:49:32.2299998Z Updating files:  87% (135596/155857)
+2026-12-09T22:49:32.8170819Z Updating files:  87% (136543/155857)
+2026-12-09T22:49:33.2288717Z Updating files:  88% (137155/155857)
+2026-12-09T22:49:33.3157336Z Updating files:  88% (138468/155857)
+2026-12-09T22:49:33.8027246Z Updating files:  89% (138713/155857)
+2026-12-09T22:49:34.2298798Z Updating files:  90% (140272/155857)
+2026-12-09T22:49:34.5585771Z Updating files:  90% (141274/155857)
+2026-12-09T22:49:35.0629955Z Updating files:  91% (141830/155857)
+2026-12-09T22:49:35.2338206Z Updating files:  92% (143389/155857)
+2026-12-09T22:49:35.6486636Z Updating files:  92% (144201/155857)
+2026-12-09T22:49:36.1068041Z Updating files:  93% (144948/155857)
+2026-12-09T22:49:36.2303597Z Updating files:  94% (146506/155857)
+2026-12-09T22:49:36.5987612Z Updating files:  94% (146884/155857)
+2026-12-09T22:49:37.2429046Z Updating files:  95% (148065/155857)
+2026-12-09T22:49:37.2631488Z Updating files:  95% (149616/155857)
+2026-12-09T22:49:38.2417773Z Updating files:  96% (149623/155857)
+2026-12-09T22:49:39.2318034Z Updating files:  96% (149809/155857)
+2026-12-09T22:49:40.2400786Z Updating files:  96% (149953/155857)
+2026-12-09T22:49:40.6754957Z Updating files:  96% (150324/155857)
+2026-12-09T22:49:41.2298441Z Updating files:  97% (151182/155857)
+2026-12-09T22:49:41.2723199Z Updating files:  97% (152529/155857)
+2026-12-09T22:49:42.2559568Z Updating files:  98% (152740/155857)
+2026-12-09T22:49:43.2459281Z Updating files:  98% (153983/155857)
+2026-12-09T22:49:44.3166783Z Updating files:  98% (154006/155857)
+2026-12-09T22:49:45.2351406Z Updating files:  98% (154038/155857)
+2026-12-09T22:49:46.2306969Z Updating files:  98% (154048/155857)
+2026-12-09T22:49:46.3684829Z Updating files:  98% (154266/155857)
+2026-12-09T22:49:46.8528382Z Updating files:  99% (154299/155857)
+2026-12-09T22:49:46.8529156Z Updating files: 100% (155857/155857)
+2026-12-09T22:49:46.8529792Z Updating files: 100% (155857/155857), done.
+2026-12-09T22:49:47.0166803Z Switched to a new branch 'main'
+2026-12-09T22:49:47.0167449Z branch 'main' set up to track 'origin/main'.
+2026-12-09T22:49:47.0855980Z ##[endgroup]
+2026-12-09T22:49:47.0856759Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T22:49:47.0857184Z 5cbf649705bc76720d777a9a2a67720e5ed3a4c7
+2026-12-09T22:49:47.1164849Z ##[group]Run actions/setup-python@v5
+2026-12-09T22:49:47.1165158Z with:
+2026-12-09T22:49:47.1165380Z   python-version: 3.12
+2026-12-09T22:49:47.1165624Z   check-latest: false
+2026-12-09T22:49:47.1167584Z   token: ***
+2026-12-09T22:49:47.1167802Z   update-environment: true
+2026-12-09T22:49:47.1168074Z   allow-prereleases: false
+2026-12-09T22:49:47.1168327Z   freethreaded: false
+2026-12-09T22:49:47.1168539Z ##[endgroup]
+2026-12-09T22:49:47.2245600Z ##[group]Installed versions
+2026-12-09T22:49:47.6944734Z (node:2447) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T22:49:47.6945592Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T22:49:47.6946144Z Successfully set up CPython (3.12.16)
+2026-12-09T22:49:47.6946862Z ##[endgroup]
+2026-12-09T22:49:47.7101379Z ##[group]Run actions/setup-node@v4
+2026-12-09T22:49:47.7101663Z with:
+2026-12-09T22:49:47.7101879Z   node-version: 22
+2026-12-09T22:49:47.7102108Z   always-auth: false
+2026-12-09T22:49:47.7102580Z   check-latest: false
+2026-12-09T22:49:47.7104446Z   token: ***
+2026-12-09T22:49:47.7104662Z env:
+2026-12-09T22:49:47.7104924Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:47.7105381Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T22:49:47.7105767Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:47.7106104Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:47.7106468Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:47.7106837Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T22:49:47.7107150Z ##[endgroup]
+2026-12-09T22:49:48.0429165Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-09T22:49:48.0433352Z (node:2455) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T22:49:48.0434628Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T22:49:48.0435837Z ##[group]Environment details
+2026-12-09T22:49:53.1444203Z node: v22.23.5
+2026-12-09T22:49:53.1444550Z npm: 10.9.9
+2026-12-09T22:49:53.1444772Z yarn: 1.22.22
+2026-12-09T22:49:53.1445478Z ##[endgroup]
+2026-12-09T22:49:53.1583551Z ##[group]Run python3 scripts/check.py
+2026-12-09T22:49:53.1583913Z [36;1mpython3 scripts/check.py[0m
+2026-12-09T22:49:53.2497807Z shell: /usr/bin/bash -e {0}
+2026-12-09T22:49:53.2498117Z env:
+2026-12-09T22:49:53.2498460Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:53.2498883Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T22:49:53.2499298Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:53.2499644Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:53.2499983Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:53.2500360Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T22:49:53.2500684Z ##[endgroup]
+2026-12-09T22:49:58.4210608Z Skill structure and maintained local links passed.
+2026-12-09T22:49:58.4211337Z Retained 705 broken links in frozen submissions and captured responses:
+2026-12-09T22:49:58.4212478Z docs/reviews/v08/ordinary-final-cold-11/competitor-jakubkrehel-README.md: broken link skills/better-interface/SKILL.md
+2026-12-09T22:49:58.4213381Z docs/reviews/v08/ordinary-final-cold-11/competitor-jakubkrehel-README.md: broken link skills/better-ui/SKILL.md
+2026-12-09T22:49:58.4214166Z docs/reviews/v08/ordinary-final-cold-11/competitor-jakubkrehel-README.md: broken link skills/better-motion/SKILL.md
+2026-12-09T22:49:58.4214918Z docs/reviews/v08/ordinary-final-cold-11/competitor-jakubkrehel-README.md: broken link skills/better-typography/SKILL.md
+2026-12-09T22:49:58.4215686Z docs/reviews/v08/ordinary-final-cold-11/competitor-jakubkrehel-README.md: broken link skills/better-colors/SKILL.md
+2026-12-09T22:49:58.4216462Z docs/reviews/v08/ordinary-final-cold-11/competitor-jakubkrehel-README.md: broken link skills/better-accessibility/SKILL.md
+2026-12-09T22:49:58.4217191Z docs/reviews/v08/ordinary-final-cold-11/competitor-jakubkrehel-README.md: broken link skills/better-layout/SKILL.md
+2026-12-09T22:49:58.4217933Z docs/reviews/v08/ordinary-final-cold-11/competitor-jakubkrehel-README.md: broken link skills/better-writing/SKILL.md
+2026-12-09T22:49:58.4218945Z docs/reviews/v08/ordinary-final-cold-11/competitor-jakubkrehel-README.md: broken link skills/interface-review/SKILL.md
+2026-12-09T22:49:58.4219713Z docs/reviews/v08/ordinary-final-cold-11/competitor-jakubkrehel-README.md: broken link skills/explain-interface/SKILL.md
+2026-12-09T22:49:58.4220428Z docs/reviews/v08/ordinary-final-cold-11/competitor-jakubkrehel-README.md: broken link skills/break/SKILL.md
+2026-12-09T22:49:58.4221112Z docs/reviews/v08/ordinary-final-cold-11/competitor-jakubkrehel-README.md: broken link skills/build-design/SKILL.md
+2026-12-09T22:49:58.4221847Z docs/reviews/v08/ordinary-final-cold-11/competitor-jakubkrehel-README.md: broken link skills/state-machine/SKILL.md
+2026-12-09T22:49:58.4222718Z docs/reviews/v08/ordinary-final-cold-11/competitor-jakubkrehel-README.md: broken link skills/variant/SKILL.md
+2026-12-09T22:49:58.4223408Z docs/reviews/v08/ordinary-final-cold-11/competitor-jakubkrehel-README.md: broken link skills/afk/SKILL.md
+2026-12-09T22:49:58.4224142Z docs/reviews/v08/ordinary-final-cold-11/competitor-jakubkrehel-README.md: broken link skills/upskill/SKILL.md
+2026-12-09T22:49:58.4224780Z docs/reviews/v08/ordinary-final-cold-11/source-current-refinement.md: broken link art-direction.md
+2026-12-09T22:49:58.4225414Z docs/reviews/v08/ordinary-final-cold-11/source-current-refinement.md: broken link typography.md
+2026-12-09T22:49:58.4226072Z docs/reviews/v08/ordinary-final-cold-11/source-current-refinement.md: broken link quality-frontier.md
+2026-12-09T22:49:58.4226673Z docs/reviews/v08/ordinary-final-cold-11/source-current-refinement.md: broken link review.md
+2026-12-09T22:49:58.4227289Z docs/reviews/v08/ordinary-final-cold-11/source-current-refinement.md: broken link design-systems.md
+2026-12-09T22:49:58.4227960Z docs/reviews/v08/ordinary-final-cold-11/source-current-quality-frontier.md: broken link art-direction.md
+2026-12-09T22:49:58.4228776Z docs/reviews/v08/ordinary-final-cold-11/source-current-quality-frontier.md: broken link evaluation.md
+2026-12-09T22:49:58.4229431Z docs/reviews/v08/ordinary-final-cold-11/competitor-Leonxlnx-README.md: broken link examples/v2/CREDITS.md
+2026-12-09T22:49:58.4230078Z docs/reviews/v08/ordinary-final-cold-11/competitor-Leonxlnx-README.md: broken link CHANGELOG.md
+2026-12-09T22:49:58.4230661Z docs/reviews/v08/ordinary-final-cold-11/competitor-Leonxlnx-README.md: broken link LICENSE
+2026-12-09T22:49:58.4231327Z docs/reviews/v08/ordinary-final-cold-11/source-current-evaluation.md: broken link ../scripts/audit-interface.mjs
+2026-12-09T22:49:58.4232028Z docs/reviews/v08/ordinary-final-cold-11/source-current-evaluation.md: broken link ../scripts/measure-workspace.mjs
+2026-12-09T22:49:58.4233490Z docs/reviews/v08/ordinary-final-cold-11/source-current-frontend-engineering.md: broken link interaction.md#keyboard-and-text-input
+2026-12-09T22:49:58.4234659Z docs/reviews/v08/ordinary-final-cold-11/source-current-accessibility.md: broken link ../scripts/audit-interface.mjs
+2026-12-09T22:49:58.4235369Z docs/reviews/v08/ordinary-final-cold-11/competitor-Nutlope-README.md: broken link skills/hallmark/references/themes/
+2026-12-09T22:49:58.4236227Z docs/reviews/v08/ordinary-final-cold-11/competitor-Nutlope-README.md: broken link skills/hallmark/references/direction.md
+2026-12-09T22:49:58.4236954Z docs/reviews/v08/ordinary-final-cold-11/competitor-pbakaus-README.md: broken link docs/VSCODE-EXTENSION.md
+2026-12-09T22:49:58.4237581Z docs/reviews/v08/ordinary-final-cold-11/competitor-pbakaus-README.md: broken link docs/DEVELOP.md
+2026-12-09T22:49:58.4238225Z docs/reviews/v08/ordinary-final-cold-11/competitor-pbakaus-README.md: broken link LICENSE
+2026-12-09T22:49:58.4238848Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/quality-frontier.md
+2026-12-09T22:49:58.4239492Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/art-direction.md
+2026-12-09T22:49:58.4240138Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/typography.md
+2026-12-09T22:49:58.4240765Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/refinement.md
+2026-12-09T22:49:58.4241575Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/frontend-engineering.md
+2026-12-09T22:49:58.4242390Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/typography.md
+2026-12-09T22:49:58.4243331Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/color.md
+2026-12-09T22:49:58.4244147Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/design-systems.md
+2026-12-09T22:49:58.4245078Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/frontend-engineering.md
+2026-12-09T22:49:58.4246017Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/art-direction.md#repair-the-specific-visual-failure
+2026-12-09T22:49:58.4246741Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/refinement.md
+2026-12-09T22:49:58.4247423Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/quality-frontier.md
+2026-12-09T22:49:58.4248110Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link scripts/audit-interface.mjs
+2026-12-09T22:49:58.4248910Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link scripts/measure-workspace.mjs
+2026-12-09T22:49:58.4249714Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/charts.md
+2026-12-09T22:49:58.4250466Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/evaluation.md
+2026-12-09T22:49:58.4251379Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/quality-frontier.md
+2026-12-09T22:49:58.4252680Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/art-direction.md
+2026-12-09T22:49:58.4253492Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/refinement.md
+2026-12-09T22:49:58.4254204Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/frontend-engineering.md
+2026-12-09T22:49:58.4254873Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/typography.md
+2026-12-09T22:49:58.4255510Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/color.md
+2026-12-09T22:49:58.4256225Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/layout.md
+2026-12-09T22:49:58.4256845Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/interaction.md
+2026-12-09T22:49:58.4257462Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/motion.md
+2026-12-09T22:49:58.4258123Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/design-systems.md
+2026-12-09T22:49:58.4258744Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/platforms.md
+2026-12-09T22:49:58.4259384Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/charts.md
+2026-12-09T22:49:58.4259984Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/diagrams.md
+2026-12-09T22:49:58.4260620Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/accessibility.md
+2026-12-09T22:49:58.4261270Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/review.md
+2026-12-09T22:49:58.4261870Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/measure.md
+2026-12-09T22:49:58.4262690Z docs/reviews/v08/ordinary-final-cold-11/source-current-SKILL.md: broken link references/evaluation.md
+2026-12-09T22:49:58.4263313Z docs/reviews/v08/ordinary-final-cold-11/source-current-design-systems.md: broken link typography.md
+2026-12-09T22:49:58.4264048Z docs/reviews/v08/ordinary-final-cold-11/source-current-design-systems.md: broken link color.md
+2026-12-09T22:49:58.4264778Z docs/reviews/v08/ordinary-final-cold-11/competitor-google-labs-code-README.md: broken link plugins/stitch-design/skills/code-to-design/
+2026-12-09T22:49:58.4265620Z docs/reviews/v08/ordinary-final-cold-11/competitor-google-labs-code-README.md: broken link plugins/stitch-design/skills/generate-design/
+2026-12-09T22:49:58.4266527Z docs/reviews/v08/ordinary-final-cold-11/competitor-google-labs-code-README.md: broken link plugins/stitch-design/skills/manage-design-system/
+2026-12-09T22:49:58.4267399Z docs/reviews/v08/ordinary-final-cold-11/competitor-google-labs-code-README.md: broken link plugins/stitch-design/skills/extract-design-md/
+2026-12-09T22:49:58.4268251Z docs/reviews/v08/ordinary-final-cold-11/competitor-google-labs-code-README.md: broken link plugins/stitch-design/skills/extract-static-html/
+2026-12-09T22:49:58.4269081Z docs/reviews/v08/ordinary-final-cold-11/competitor-google-labs-code-README.md: broken link plugins/stitch-design/skills/upload-to-stitch/
+2026-12-09T22:49:58.4269894Z docs/reviews/v08/ordinary-final-cold-11/competitor-google-labs-code-README.md: broken link plugins/stitch-build/skills/react-components/
+2026-12-09T22:49:58.4270745Z docs/reviews/v08/ordinary-final-cold-11/competitor-google-labs-code-README.md: broken link plugins/stitch-build/skills/react-native/
+2026-12-09T22:49:58.4271544Z docs/reviews/v08/ordinary-final-cold-11/competitor-google-labs-code-README.md: broken link plugins/stitch-build/skills/remotion/
+2026-12-09T22:49:58.4272470Z docs/reviews/v08/ordinary-final-cold-11/competitor-google-labs-code-README.md: broken link plugins/stitch-build/skills/shadcn-ui/
+2026-12-09T22:49:58.4273411Z docs/reviews/v08/ordinary-final-cold-11/competitor-google-labs-code-README.md: broken link plugins/stitch-build/skills/react-vite-dashboard/
+2026-12-09T22:49:58.4274268Z docs/reviews/v08/ordinary-final-cold-11/competitor-google-labs-code-README.md: broken link plugins/stitch-utilities/skills/design-md/
+2026-12-09T22:49:58.4275099Z docs/reviews/v08/ordinary-final-cold-11/competitor-google-labs-code-README.md: broken link plugins/stitch-utilities/skills/enhance-prompt/
+2026-12-09T22:49:58.4275913Z docs/reviews/v08/ordinary-final-cold-11/competitor-google-labs-code-README.md: broken link plugins/stitch-utilities/skills/site-md/
+2026-12-09T22:49:58.4276734Z docs/reviews/v08/ordinary-final-cold-11/competitor-google-labs-code-README.md: broken link plugins/stitch-utilities/skills/stitch-loop/
+2026-12-09T22:49:58.4277585Z docs/reviews/v08/ordinary-final-cold-11/competitor-google-labs-code-README.md: broken link plugins/stitch-utilities/skills/taste-design/
+2026-12-09T22:49:58.4278318Z docs/reviews/v08/ordinary-final-cold-11/source-current-platforms.md: broken link frontend-engineering.md
+2026-12-09T22:49:58.4279006Z docs/reviews/v08/ordinary-final-cold-11/competitor-dickwu-README.md: broken link .agents/plugins/marketplace.json
+2026-12-09T22:49:58.4279626Z docs/reviews/v08/ordinary-final-cold-11/competitor-dickwu-README.md: broken link LICENSE
+2026-12-09T22:49:58.4280314Z docs/reviews/v08/ordinary-final-cold-11/competitor-nextlevelbuilder-README.md: broken link docs/ime-composition.md
+2026-12-09T22:49:58.4281092Z docs/reviews/v08/ordinary-final-cold-11/competitor-nextlevelbuilder-README.md: broken link src/ui-ux-pro-max/data/styles.csv
+2026-12-09T22:49:58.4281856Z docs/reviews/v08/ordinary-final-cold-11/competitor-nextlevelbuilder-README.md: broken link src/ui-ux-pro-max/data/styles.csv
+2026-12-09T22:49:58.4282724Z docs/reviews/v08/ordinary-final-cold-11/competitor-nextlevelbuilder-README.md: broken link CLAUDE.md
+2026-12-09T22:49:58.4283350Z docs/reviews/v08/ordinary-final-cold-11/competitor-nextlevelbuilder-README.md: broken link LICENSE
+2026-12-09T22:49:58.4284032Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link CHANGELOG.md
+2026-12-09T22:49:58.4284683Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link PRIVACY.md
+2026-12-09T22:49:58.4285555Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/assets/example-architecture-containment.html
+2026-12-09T22:49:58.4286476Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/type-architecture.md
+2026-12-09T22:49:58.4287332Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/type-architecture-delta.md
+2026-12-09T22:49:58.4288255Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/assets/example-architecture-delta.html
+2026-12-09T22:49:58.4289148Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/assets/example-exploded-phone.html
+2026-12-09T22:49:58.4290066Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/assets/example-exploded-unboxing.html
+2026-12-09T22:49:58.4290917Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/assets/example-exploded.html
+2026-12-09T22:49:58.4291768Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/assets/example-exploded-ai-stack.html
+2026-12-09T22:49:58.4292826Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/assets/example-exploded-keyboard.html
+2026-12-09T22:49:58.4293826Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/assets/example-exploded-phone-animated.html
+2026-12-09T22:49:58.4294777Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/type-exploded.md
+2026-12-09T22:49:58.4295646Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/assets/example-axonometric-plan.html
+2026-12-09T22:49:58.4296614Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/assets/example-axonometric-plan-campus.html
+2026-12-09T22:49:58.4297552Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/assets/example-axonometric-plan-coffee-shop.html
+2026-12-09T22:49:58.4298487Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/assets/example-axonometric-plan-warehouse.html
+2026-12-09T22:49:58.4299455Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/assets/example-axonometric-plan-campus-animated.html
+2026-12-09T22:49:58.4300408Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/type-axonometric-plan.md
+2026-12-09T22:49:58.4301264Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/assets/example-sbgn.html
+2026-12-09T22:49:58.4302088Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/type-sbgn.md
+2026-12-09T22:49:58.4303011Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/assets/index.html
+2026-12-09T22:49:58.4303882Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/style-guide.md#font-source
+2026-12-09T22:49:58.4304720Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/style-guide.md
+2026-12-09T22:49:58.4305547Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/onboarding.md
+2026-12-09T22:49:58.4306360Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/profiles.md
+2026-12-09T22:49:58.4307266Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/assets/example-sequence-oauth.html
+2026-12-09T22:49:58.4308107Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link docs/cookbook.md
+2026-12-09T22:49:58.4308911Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/semantic-patterns.md
+2026-12-09T22:49:58.4309762Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/animation.md
+2026-12-09T22:49:58.4310682Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/assets/example-policy-trace-animated.html
+2026-12-09T22:49:58.4311513Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link docs/screenshots/thumbs/import-drawio.webp
+2026-12-09T22:49:58.4312502Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/import-drawio.md
+2026-12-09T22:49:58.4313377Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/import-mermaid.md
+2026-12-09T22:49:58.4314275Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/import-excalidraw.md
+2026-12-09T22:49:58.4315138Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/import-plantuml.md
+2026-12-09T22:49:58.4316027Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/output-spec.md
+2026-12-09T22:49:58.4316872Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/export.md
+2026-12-09T22:49:58.4317738Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/semantic-patterns.md
+2026-12-09T22:49:58.4318638Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/export-registry.md
+2026-12-09T22:49:58.4319432Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/SKILL.md#5-design-system
+2026-12-09T22:49:58.4320243Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/primitive-annotation.md
+2026-12-09T22:49:58.4321168Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/primitive-sketchy.md
+2026-12-09T22:49:58.4322000Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/references/primitive-icons.md
+2026-12-09T22:49:58.4322993Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link skills/diagram-design/assets/icons.html
+2026-12-09T22:49:58.4323690Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link CONTRIBUTING.md
+2026-12-09T22:49:58.4324380Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link CODE_OF_CONDUCT.md
+2026-12-09T22:49:58.4325058Z docs/reviews/v08/ordinary-final-cold-11/competitor-cathrynlavery-README.md: broken link CHANGELOG.md
+2026-12-09T22:49:58.4325804Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/dickwu--apple-design-skill.md: broken link .agents/plugins/marketplace.json
+2026-12-09T22:49:58.4326592Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/dickwu--apple-design-skill.md: broken link LICENSE
+2026-12-09T22:49:58.4327416Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/nextlevelbuilder--ui-ux-pro-max-skill.md: broken link docs/ime-composition.md
+2026-12-09T22:49:58.4328381Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/nextlevelbuilder--ui-ux-pro-max-skill.md: broken link src/ui-ux-pro-max/data/styles.csv
+2026-12-09T22:49:58.4329309Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/nextlevelbuilder--ui-ux-pro-max-skill.md: broken link src/ui-ux-pro-max/data/styles.csv
+2026-12-09T22:49:58.4330152Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/nextlevelbuilder--ui-ux-pro-max-skill.md: broken link CLAUDE.md
+2026-12-09T22:49:58.4330982Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/nextlevelbuilder--ui-ux-pro-max-skill.md: broken link LICENSE
+2026-12-09T22:49:58.4331756Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/pbakaus--impeccable.md: broken link docs/VSCODE-EXTENSION.md
+2026-12-09T22:49:58.4332628Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/pbakaus--impeccable.md: broken link docs/DEVELOP.md
+2026-12-09T22:49:58.4333395Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/pbakaus--impeccable.md: broken link LICENSE
+2026-12-09T22:49:58.4334183Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/Nutlope--hallmark.md: broken link skills/hallmark/references/themes/
+2026-12-09T22:49:58.4335035Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/Nutlope--hallmark.md: broken link skills/hallmark/references/direction.md
+2026-12-09T22:49:58.4335859Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/jakubkrehel--skills.md: broken link skills/better-interface/SKILL.md
+2026-12-09T22:49:58.4336679Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/jakubkrehel--skills.md: broken link skills/better-ui/SKILL.md
+2026-12-09T22:49:58.4337594Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/jakubkrehel--skills.md: broken link skills/better-motion/SKILL.md
+2026-12-09T22:49:58.4338375Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/jakubkrehel--skills.md: broken link skills/better-typography/SKILL.md
+2026-12-09T22:49:58.4339182Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/jakubkrehel--skills.md: broken link skills/better-colors/SKILL.md
+2026-12-09T22:49:58.4339978Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/jakubkrehel--skills.md: broken link skills/better-accessibility/SKILL.md
+2026-12-09T22:49:58.4340803Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/jakubkrehel--skills.md: broken link skills/better-layout/SKILL.md
+2026-12-09T22:49:58.4341579Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/jakubkrehel--skills.md: broken link skills/better-writing/SKILL.md
+2026-12-09T22:49:58.4342468Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/jakubkrehel--skills.md: broken link skills/interface-review/SKILL.md
+2026-12-09T22:49:58.4343304Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/jakubkrehel--skills.md: broken link skills/explain-interface/SKILL.md
+2026-12-09T22:49:58.4344121Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/jakubkrehel--skills.md: broken link skills/break/SKILL.md
+2026-12-09T22:49:58.4344889Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/jakubkrehel--skills.md: broken link skills/build-design/SKILL.md
+2026-12-09T22:49:58.4345674Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/jakubkrehel--skills.md: broken link skills/state-machine/SKILL.md
+2026-12-09T22:49:58.4346408Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/jakubkrehel--skills.md: broken link skills/variant/SKILL.md
+2026-12-09T22:49:58.4347193Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/jakubkrehel--skills.md: broken link skills/afk/SKILL.md
+2026-12-09T22:49:58.4347945Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/jakubkrehel--skills.md: broken link skills/upskill/SKILL.md
+2026-12-09T22:49:58.4348708Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/Leonxlnx--taste-skill.md: broken link examples/v2/CREDITS.md
+2026-12-09T22:49:58.4349479Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/Leonxlnx--taste-skill.md: broken link CHANGELOG.md
+2026-12-09T22:49:58.4350174Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/Leonxlnx--taste-skill.md: broken link LICENSE
+2026-12-09T22:49:58.4351004Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/google-labs-code--stitch-skills.md: broken link plugins/stitch-design/skills/code-to-design/
+2026-12-09T22:49:58.4351924Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/google-labs-code--stitch-skills.md: broken link plugins/stitch-design/skills/generate-design/
+2026-12-09T22:49:58.4353035Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/google-labs-code--stitch-skills.md: broken link plugins/stitch-design/skills/manage-design-system/
+2026-12-09T22:49:58.4354015Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/google-labs-code--stitch-skills.md: broken link plugins/stitch-design/skills/extract-design-md/
+2026-12-09T22:49:58.4354971Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/google-labs-code--stitch-skills.md: broken link plugins/stitch-design/skills/extract-static-html/
+2026-12-09T22:49:58.4355954Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/google-labs-code--stitch-skills.md: broken link plugins/stitch-design/skills/upload-to-stitch/
+2026-12-09T22:49:58.4356899Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/google-labs-code--stitch-skills.md: broken link plugins/stitch-build/skills/react-components/
+2026-12-09T22:49:58.4357858Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/google-labs-code--stitch-skills.md: broken link plugins/stitch-build/skills/react-native/
+2026-12-09T22:49:58.4358817Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/google-labs-code--stitch-skills.md: broken link plugins/stitch-build/skills/remotion/
+2026-12-09T22:49:58.4359894Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/google-labs-code--stitch-skills.md: broken link plugins/stitch-build/skills/shadcn-ui/
+2026-12-09T22:49:58.4360856Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/google-labs-code--stitch-skills.md: broken link plugins/stitch-build/skills/react-vite-dashboard/
+2026-12-09T22:49:58.4361816Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/google-labs-code--stitch-skills.md: broken link plugins/stitch-utilities/skills/design-md/
+2026-12-09T22:49:58.4362899Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/google-labs-code--stitch-skills.md: broken link plugins/stitch-utilities/skills/enhance-prompt/
+2026-12-09T22:49:58.4363848Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/google-labs-code--stitch-skills.md: broken link plugins/stitch-utilities/skills/site-md/
+2026-12-09T22:49:58.4364856Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/google-labs-code--stitch-skills.md: broken link plugins/stitch-utilities/skills/stitch-loop/
+2026-12-09T22:49:58.4365805Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/google-labs-code--stitch-skills.md: broken link plugins/stitch-utilities/skills/taste-design/
+2026-12-09T22:49:58.4366655Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link CHANGELOG.md
+2026-12-09T22:49:58.4367459Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link PRIVACY.md
+2026-12-09T22:49:58.4368434Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/assets/example-architecture-containment.html
+2026-12-09T22:49:58.4369488Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/type-architecture.md
+2026-12-09T22:49:58.4370535Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/type-architecture-delta.md
+2026-12-09T22:49:58.4371562Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/assets/example-architecture-delta.html
+2026-12-09T22:49:58.4372723Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/assets/example-exploded-phone.html
+2026-12-09T22:49:58.4373845Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/assets/example-exploded-unboxing.html
+2026-12-09T22:49:58.4374876Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/assets/example-exploded.html
+2026-12-09T22:49:58.4375888Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/assets/example-exploded-ai-stack.html
+2026-12-09T22:49:58.4376930Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/assets/example-exploded-keyboard.html
+2026-12-09T22:49:58.4377945Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/assets/example-exploded-phone-animated.html
+2026-12-09T22:49:58.4378943Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/type-exploded.md
+2026-12-09T22:49:58.4380000Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/assets/example-axonometric-plan.html
+2026-12-09T22:49:58.4381018Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/assets/example-axonometric-plan-campus.html
+2026-12-09T22:49:58.4382091Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/assets/example-axonometric-plan-coffee-shop.html
+2026-12-09T22:49:58.4383407Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/assets/example-axonometric-plan-warehouse.html
+2026-12-09T22:49:58.4384518Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/assets/example-axonometric-plan-campus-animated.html
+2026-12-09T22:49:58.4385573Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/type-axonometric-plan.md
+2026-12-09T22:49:58.4386500Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/assets/example-sbgn.html
+2026-12-09T22:49:58.4387466Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/type-sbgn.md
+2026-12-09T22:49:58.4388377Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/assets/index.html
+2026-12-09T22:49:58.4389316Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/style-guide.md#font-source
+2026-12-09T22:49:58.4390290Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/style-guide.md
+2026-12-09T22:49:58.4391246Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/onboarding.md
+2026-12-09T22:49:58.4392361Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/profiles.md
+2026-12-09T22:49:58.4393355Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/assets/example-sequence-oauth.html
+2026-12-09T22:49:58.4394197Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link docs/cookbook.md
+2026-12-09T22:49:58.4395131Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/semantic-patterns.md
+2026-12-09T22:49:58.4396080Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/animation.md
+2026-12-09T22:49:58.4397081Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/assets/example-policy-trace-animated.html
+2026-12-09T22:49:58.4398063Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link docs/screenshots/thumbs/import-drawio.webp
+2026-12-09T22:49:58.4399018Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/import-drawio.md
+2026-12-09T22:49:58.4399971Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/import-mermaid.md
+2026-12-09T22:49:58.4400982Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/import-excalidraw.md
+2026-12-09T22:49:58.4402023Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/import-plantuml.md
+2026-12-09T22:49:58.4403097Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/output-spec.md
+2026-12-09T22:49:58.4404063Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/export.md
+2026-12-09T22:49:58.4404985Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/semantic-patterns.md
+2026-12-09T22:49:58.4405939Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/export-registry.md
+2026-12-09T22:49:58.4406914Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/SKILL.md#5-design-system
+2026-12-09T22:49:58.4407879Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/primitive-annotation.md
+2026-12-09T22:49:58.4408869Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/primitive-sketchy.md
+2026-12-09T22:49:58.4409821Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/references/primitive-icons.md
+2026-12-09T22:49:58.4410769Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link skills/diagram-design/assets/icons.html
+2026-12-09T22:49:58.4411680Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link CONTRIBUTING.md
+2026-12-09T22:49:58.4412611Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link CODE_OF_CONDUCT.md
+2026-12-09T22:49:58.4413552Z docs/reviews/v08/ordinary-final-cold-13/references/alternatives/cathrynlavery--diagram-design.md: broken link CHANGELOG.md
+2026-12-09T22:49:58.4414414Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/pbakaus--impeccable--docs--CLI-CONTRACT.md: broken link [^'"]+
+2026-12-09T22:49:58.4415304Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/pbakaus--impeccable--docs--CLI-CONTRACT.md: broken link [^'"]+
+2026-12-09T22:49:58.4416187Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/pbakaus--impeccable--docs--CLI-CONTRACT.md: broken link BUNDLE-SIGNING.md
+2026-12-09T22:49:58.4417097Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/pbakaus--impeccable--docs--CLI-CONTRACT.md: broken link [^'"]+\.(?:css|scss|sass|less
+2026-12-09T22:49:58.4418059Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/pbakaus--impeccable--docs--CLI-CONTRACT.md: broken link PLAN-REVIEW.md
+2026-12-09T22:49:58.4418992Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/pbakaus--impeccable--docs--CLI-CONTRACT.md: broken link ../ui/component-review/README.md
+2026-12-09T22:49:58.4419853Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link CHANGELOG.md
+2026-12-09T22:49:58.4420663Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link docs/ime-composition.md
+2026-12-09T22:49:58.4421537Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link src/ui-ux-pro-max/data/styles.csv
+2026-12-09T22:49:58.4422701Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/assets/example-architecture-containment.html
+2026-12-09T22:49:58.4423781Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/references/type-architecture.md
+2026-12-09T22:49:58.4424765Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/references/type-architecture-delta.md
+2026-12-09T22:49:58.4425807Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/assets/example-architecture-delta.html
+2026-12-09T22:49:58.4426783Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/assets/example-exploded-phone.html
+2026-12-09T22:49:58.4427788Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/assets/example-exploded-unboxing.html
+2026-12-09T22:49:58.4428775Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/assets/example-exploded.html
+2026-12-09T22:49:58.4429779Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/assets/example-exploded-ai-stack.html
+2026-12-09T22:49:58.4430771Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/assets/example-exploded-keyboard.html
+2026-12-09T22:49:58.4431754Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/assets/example-exploded-phone-animated.html
+2026-12-09T22:49:58.4432974Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/references/type-exploded.md
+2026-12-09T22:49:58.4433974Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/assets/example-axonometric-plan.html
+2026-12-09T22:49:58.4435053Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/assets/example-axonometric-plan-campus.html
+2026-12-09T22:49:58.4436210Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/assets/example-axonometric-plan-coffee-shop.html
+2026-12-09T22:49:58.4437315Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/assets/example-axonometric-plan-warehouse.html
+2026-12-09T22:49:58.4438437Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/assets/example-axonometric-plan-campus-animated.html
+2026-12-09T22:49:58.4439485Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/references/type-axonometric-plan.md
+2026-12-09T22:49:58.4440464Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/assets/example-sbgn.html
+2026-12-09T22:49:58.4441426Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/references/type-sbgn.md
+2026-12-09T22:49:58.4442484Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/assets/index.html
+2026-12-09T22:49:58.4443509Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/references/style-guide.md#font-source
+2026-12-09T22:49:58.4444477Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/references/style-guide.md
+2026-12-09T22:49:58.4445475Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/references/onboarding.md
+2026-12-09T22:49:58.4446393Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/references/profiles.md
+2026-12-09T22:49:58.4447302Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/selected-official-contracts.md: broken link skills/diagram-design/references/presets/
+2026-12-09T22:49:58.4448219Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/jakubkrehel--skills--README.md: broken link skills/better-interface/SKILL.md
+2026-12-09T22:49:58.4449038Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/jakubkrehel--skills--README.md: broken link skills/better-ui/SKILL.md
+2026-12-09T22:49:58.4449887Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/jakubkrehel--skills--README.md: broken link skills/better-motion/SKILL.md
+2026-12-09T22:49:58.4450741Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/jakubkrehel--skills--README.md: broken link skills/better-typography/SKILL.md
+2026-12-09T22:49:58.4451650Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/jakubkrehel--skills--README.md: broken link skills/better-colors/SKILL.md
+2026-12-09T22:49:58.4452640Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/jakubkrehel--skills--README.md: broken link skills/better-accessibility/SKILL.md
+2026-12-09T22:49:58.4453619Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/jakubkrehel--skills--README.md: broken link skills/better-layout/SKILL.md
+2026-12-09T22:49:58.4454525Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/jakubkrehel--skills--README.md: broken link skills/better-writing/SKILL.md
+2026-12-09T22:49:58.4455478Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/jakubkrehel--skills--README.md: broken link skills/interface-review/SKILL.md
+2026-12-09T22:49:58.4456395Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/jakubkrehel--skills--README.md: broken link skills/explain-interface/SKILL.md
+2026-12-09T22:49:58.4457300Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/jakubkrehel--skills--README.md: broken link skills/break/SKILL.md
+2026-12-09T22:49:58.4458111Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/jakubkrehel--skills--README.md: broken link skills/build-design/SKILL.md
+2026-12-09T22:49:58.4459004Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/jakubkrehel--skills--README.md: broken link skills/state-machine/SKILL.md
+2026-12-09T22:49:58.4459860Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/jakubkrehel--skills--README.md: broken link skills/variant/SKILL.md
+2026-12-09T22:49:58.4460710Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/jakubkrehel--skills--README.md: broken link skills/viewport-audit/SKILL.md
+2026-12-09T22:49:58.4461541Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/jakubkrehel--skills--README.md: broken link skills/afk/SKILL.md
+2026-12-09T22:49:58.4462525Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/jakubkrehel--skills--README.md: broken link skills/upskill/SKILL.md
+2026-12-09T22:49:58.4463436Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/dickwu--apple-design-skill--README.md: broken link .agents/plugins/marketplace.json
+2026-12-09T22:49:58.4464316Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/dickwu--apple-design-skill--README.md: broken link LICENSE
+2026-12-09T22:49:58.4465115Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/pbakaus--impeccable--README.md: broken link docs/VSCODE-EXTENSION.md
+2026-12-09T22:49:58.4465925Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/pbakaus--impeccable--README.md: broken link docs/DEVELOP.md
+2026-12-09T22:49:58.4466716Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/pbakaus--impeccable--README.md: broken link LICENSE
+2026-12-09T22:49:58.4467577Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/jakubkrehel--skills--skills--better-interface--SKILL.md: broken link review-format.md
+2026-12-09T22:49:58.4468464Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Leonxlnx--taste-skill--README.md: broken link examples/v2/CREDITS.md
+2026-12-09T22:49:58.4469291Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Leonxlnx--taste-skill--README.md: broken link CHANGELOG.md
+2026-12-09T22:49:58.4470025Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Leonxlnx--taste-skill--README.md: broken link LICENSE
+2026-12-09T22:49:58.4470909Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--README.md: broken link plugins/stitch-design/skills/code-to-design/
+2026-12-09T22:49:58.4471932Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--README.md: broken link plugins/stitch-design/skills/generate-design/
+2026-12-09T22:49:58.4473088Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--README.md: broken link plugins/stitch-design/skills/manage-design-system/
+2026-12-09T22:49:58.4474186Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--README.md: broken link plugins/stitch-design/skills/extract-design-md/
+2026-12-09T22:49:58.4475216Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--README.md: broken link plugins/stitch-design/skills/extract-static-html/
+2026-12-09T22:49:58.4476300Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--README.md: broken link plugins/stitch-design/skills/upload-to-stitch/
+2026-12-09T22:49:58.4477321Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--README.md: broken link plugins/stitch-build/skills/react-components/
+2026-12-09T22:49:58.4478314Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--README.md: broken link plugins/stitch-build/skills/react-native/
+2026-12-09T22:49:58.4479391Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--README.md: broken link plugins/stitch-build/skills/remotion/
+2026-12-09T22:49:58.4480408Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--README.md: broken link plugins/stitch-build/skills/shadcn-ui/
+2026-12-09T22:49:58.4481460Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--README.md: broken link plugins/stitch-build/skills/react-vite-dashboard/
+2026-12-09T22:49:58.4482570Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--README.md: broken link plugins/stitch-utilities/skills/design-md/
+2026-12-09T22:49:58.4483599Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--README.md: broken link plugins/stitch-utilities/skills/enhance-prompt/
+2026-12-09T22:49:58.4484725Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--README.md: broken link plugins/stitch-utilities/skills/site-md/
+2026-12-09T22:49:58.4485712Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--README.md: broken link plugins/stitch-utilities/skills/stitch-loop/
+2026-12-09T22:49:58.4486714Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--README.md: broken link plugins/stitch-utilities/skills/taste-design/
+2026-12-09T22:49:58.4487885Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--plugins--stitch-design--skills--code-to-design--SKILL.md: broken link ../extract-static-html/SKILL.md
+2026-12-09T22:49:58.4489190Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--plugins--stitch-design--skills--code-to-design--SKILL.md: broken link ../extract-design-md/SKILL.md
+2026-12-09T22:49:58.4490455Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--plugins--stitch-design--skills--code-to-design--SKILL.md: broken link ../manage-design-system/SKILL.md
+2026-12-09T22:49:58.4491708Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/google-labs-code--stitch-skills--plugins--stitch-design--skills--code-to-design--SKILL.md: broken link ../upload-to-stitch/SKILL.md
+2026-12-09T22:49:58.4492956Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Nutlope--hallmark--skills--hallmark--SKILL.md: broken link references/gates.md
+2026-12-09T22:49:58.4493916Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Nutlope--hallmark--skills--hallmark--SKILL.md: broken link references/redesign.md
+2026-12-09T22:49:58.4494866Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Nutlope--hallmark--skills--hallmark--SKILL.md: broken link references/brand-truth.md
+2026-12-09T22:49:58.4495938Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Nutlope--hallmark--skills--hallmark--SKILL.md: broken link references/anatomy.md
+2026-12-09T22:49:58.4496877Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Nutlope--hallmark--skills--hallmark--SKILL.md: broken link references/macrostructures.md
+2026-12-09T22:49:58.4497861Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Nutlope--hallmark--skills--hallmark--SKILL.md: broken link references/direction.md
+2026-12-09T22:49:58.4498751Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Nutlope--hallmark--skills--hallmark--SKILL.md: broken link references/layout.md
+2026-12-09T22:49:58.4499709Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Nutlope--hallmark--skills--hallmark--SKILL.md: broken link references/anatomy.md
+2026-12-09T22:49:58.4500601Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Nutlope--hallmark--skills--hallmark--SKILL.md: broken link references/imagery.md
+2026-12-09T22:49:58.4501563Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Nutlope--hallmark--skills--hallmark--SKILL.md: broken link references/craft.md
+2026-12-09T22:49:58.4502649Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Nutlope--hallmark--skills--hallmark--SKILL.md: broken link references/gates.md
+2026-12-09T22:49:58.4503600Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Nutlope--hallmark--skills--hallmark--SKILL.md: broken link references/patterns.md
+2026-12-09T22:49:58.4504549Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Nutlope--hallmark--skills--hallmark--SKILL.md: broken link references/export-formats.md
+2026-12-09T22:49:58.4505516Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Nutlope--hallmark--skills--hallmark--SKILL.md: broken link references/gates.md
+2026-12-09T22:49:58.4506385Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Nutlope--hallmark--skills--hallmark--SKILL.md: broken link references/flow.md
+2026-12-09T22:49:58.4507341Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/nextlevelbuilder--ui-ux-pro-max-skill--README.md: broken link docs/ime-composition.md
+2026-12-09T22:49:58.4508312Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/nextlevelbuilder--ui-ux-pro-max-skill--README.md: broken link src/ui-ux-pro-max/data/styles.csv
+2026-12-09T22:49:58.4509300Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/nextlevelbuilder--ui-ux-pro-max-skill--README.md: broken link src/ui-ux-pro-max/data/styles.csv
+2026-12-09T22:49:58.4510219Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/nextlevelbuilder--ui-ux-pro-max-skill--README.md: broken link CLAUDE.md
+2026-12-09T22:49:58.4511148Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/nextlevelbuilder--ui-ux-pro-max-skill--README.md: broken link LICENSE
+2026-12-09T22:49:58.4512076Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/profiles.md
+2026-12-09T22:49:58.4513247Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/style-guide.md
+2026-12-09T22:49:58.4514441Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/onboarding.md
+2026-12-09T22:49:58.4515475Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/profiles.md
+2026-12-09T22:49:58.4516540Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/onboarding.md#unattended-runs
+2026-12-09T22:49:58.4517637Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/semantic-patterns.md
+2026-12-09T22:49:58.4518703Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/animation.md
+2026-12-09T22:49:58.4519788Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-architecture.md
+2026-12-09T22:49:58.4520881Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-architecture-delta.md
+2026-12-09T22:49:58.4521961Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-it-state.md
+2026-12-09T22:49:58.4523184Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-flowchart.md
+2026-12-09T22:49:58.4524290Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-sequence.md
+2026-12-09T22:49:58.4525374Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-state.md
+2026-12-09T22:49:58.4526488Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-er.md
+2026-12-09T22:49:58.4527536Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-steps.md
+2026-12-09T22:49:58.4528569Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-timeline.md
+2026-12-09T22:49:58.4529655Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-git-graph.md
+2026-12-09T22:49:58.4530789Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-swimlane.md
+2026-12-09T22:49:58.4531864Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-quadrant.md
+2026-12-09T22:49:58.4533070Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-radar.md
+2026-12-09T22:49:58.4534325Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-polar.md
+2026-12-09T22:49:58.4535409Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-loop.md
+2026-12-09T22:49:58.4536483Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-nested.md
+2026-12-09T22:49:58.4537587Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-tree.md
+2026-12-09T22:49:58.4538689Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-org-chart.md
+2026-12-09T22:49:58.4539758Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-layers.md
+2026-12-09T22:49:58.4540820Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-exploded.md
+2026-12-09T22:49:58.4541933Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-axonometric-plan.md
+2026-12-09T22:49:58.4543157Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-venn.md
+2026-12-09T22:49:58.4544262Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-pyramid.md
+2026-12-09T22:49:58.4545358Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-bar.md
+2026-12-09T22:49:58.4546467Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-waterfall.md
+2026-12-09T22:49:58.4547650Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-treemap.md
+2026-12-09T22:49:58.4548706Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-heatmap.md
+2026-12-09T22:49:58.4549808Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-line.md
+2026-12-09T22:49:58.4550929Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-gantt.md
+2026-12-09T22:49:58.4552004Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-scatter.md
+2026-12-09T22:49:58.4553243Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-high-level.md
+2026-12-09T22:49:58.4554311Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-process.md
+2026-12-09T22:49:58.4555461Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-medallion.md
+2026-12-09T22:49:58.4556509Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-data-flow.md
+2026-12-09T22:49:58.4557642Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-dp-integration.md
+2026-12-09T22:49:58.4558778Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-dp-security-matrix.md
+2026-12-09T22:49:58.4559862Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-sankey.md
+2026-12-09T22:49:58.4560976Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-fishbone.md
+2026-12-09T22:49:58.4562021Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-wardley.md
+2026-12-09T22:49:58.4563248Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-kanban.md
+2026-12-09T22:49:58.4564319Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-journey.md
+2026-12-09T22:49:58.4565416Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-service-blueprint.md
+2026-12-09T22:49:58.4566580Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-deployment.md
+2026-12-09T22:49:58.4567655Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-dependency.md
+2026-12-09T22:49:58.4568771Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-uml-class.md
+2026-12-09T22:49:58.4569896Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-story-map.md
+2026-12-09T22:49:58.4571027Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-db-schema.md
+2026-12-09T22:49:58.4572093Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-sbgn.md
+2026-12-09T22:49:58.4573419Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-requirement-traceability.md
+2026-12-09T22:49:58.4574617Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-event-modeling.md
+2026-12-09T22:49:58.4575764Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-unit-grid.md
+2026-12-09T22:49:58.4576901Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-schedule-network.md
+2026-12-09T22:49:58.4578045Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-packet-structure.md
+2026-12-09T22:49:58.4579241Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-procedure-chart.md
+2026-12-09T22:49:58.4580379Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/animation.md
+2026-12-09T22:49:58.4581431Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/style-guide.md
+2026-12-09T22:49:58.4582605Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/onboarding.md
+2026-12-09T22:49:58.4583675Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/profiles.md
+2026-12-09T22:49:58.4584771Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/style-guide.md#node-type--treatment
+2026-12-09T22:49:58.4585899Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/style-guide.md#typography
+2026-12-09T22:49:58.4587018Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/output-spec.md
+2026-12-09T22:49:58.4588117Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/style-guide.md#font-source
+2026-12-09T22:49:58.4589278Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/style-guide.md#korean-labels
+2026-12-09T22:49:58.4590452Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/style-guide.md#traditional-chinese-labels
+2026-12-09T22:49:58.4591686Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/style-guide.md#cyrillic-labels
+2026-12-09T22:49:58.4592979Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/primitive-annotation.md
+2026-12-09T22:49:58.4594097Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/primitive-sketchy.md
+2026-12-09T22:49:58.4595218Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/primitive-icons.md
+2026-12-09T22:49:58.4596272Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link assets/icons.html
+2026-12-09T22:49:58.4597347Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/primitive-terminal.md
+2026-12-09T22:49:58.4598395Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/animation.md
+2026-12-09T22:49:58.4599530Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/primitives-core.md
+2026-12-09T22:49:58.4600699Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/primitives-core.md#mandatory-connector-rules
+2026-12-09T22:49:58.4601860Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/output-spec.md
+2026-12-09T22:49:58.4603131Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/layout-budget.md
+2026-12-09T22:49:58.4604220Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/animation.md
+2026-12-09T22:49:58.4605382Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/layout-budget.md#complexity-budget-per-diagram
+2026-12-09T22:49:58.4606591Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/layout-budget.md#summary-card-pattern
+2026-12-09T22:49:58.4607765Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/output-spec.md
+2026-12-09T22:49:58.4608829Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/output-spec.md
+2026-12-09T22:49:58.4609948Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/primitive-annotation.md
+2026-12-09T22:49:58.4611141Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-quadrant.md#consultant-special-22-scenario-matrix
+2026-12-09T22:49:58.4612456Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/primitive-sketchy.md
+2026-12-09T22:49:58.4613656Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/primitive-terminal.md
+2026-12-09T22:49:58.4614767Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/animation.md
+2026-12-09T22:49:58.4615943Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/import-drawio.md
+2026-12-09T22:49:58.4617009Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/import-mermaid.md
+2026-12-09T22:49:58.4618080Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/import-excalidraw.md
+2026-12-09T22:49:58.4619163Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/import-plantuml.md
+2026-12-09T22:49:58.4620254Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/type-quadrant.md
+2026-12-09T22:49:58.4621304Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/output-spec.md
+2026-12-09T22:49:58.4622529Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/primitives-core.md#accessible-svg-contract
+2026-12-09T22:49:58.4623698Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/export.md
+2026-12-09T22:49:58.4624709Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--skills--diagram-design--SKILL.md: broken link references/export.md
+2026-12-09T22:49:58.4625709Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link CHANGELOG.md
+2026-12-09T22:49:58.4626553Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link PRIVACY.md
+2026-12-09T22:49:58.4627593Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/assets/example-architecture-containment.html
+2026-12-09T22:49:58.4628640Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/type-architecture.md
+2026-12-09T22:49:58.4629683Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/type-architecture-delta.md
+2026-12-09T22:49:58.4630811Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/assets/example-architecture-delta.html
+2026-12-09T22:49:58.4632026Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/assets/example-exploded-phone.html
+2026-12-09T22:49:58.4633325Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/assets/example-exploded-unboxing.html
+2026-12-09T22:49:58.4634384Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/assets/example-exploded.html
+2026-12-09T22:49:58.4635496Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/assets/example-exploded-ai-stack.html
+2026-12-09T22:49:58.4636581Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/assets/example-exploded-keyboard.html
+2026-12-09T22:49:58.4637700Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/assets/example-exploded-phone-animated.html
+2026-12-09T22:49:58.4638844Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/type-exploded.md
+2026-12-09T22:49:58.4639949Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/assets/example-axonometric-plan.html
+2026-12-09T22:49:58.4641044Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/assets/example-axonometric-plan-campus.html
+2026-12-09T22:49:58.4642189Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/assets/example-axonometric-plan-coffee-shop.html
+2026-12-09T22:49:58.4643526Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/assets/example-axonometric-plan-warehouse.html
+2026-12-09T22:49:58.4644665Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/assets/example-axonometric-plan-campus-animated.html
+2026-12-09T22:49:58.4645785Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/type-axonometric-plan.md
+2026-12-09T22:49:58.4646768Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/assets/example-sbgn.html
+2026-12-09T22:49:58.4647834Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/type-sbgn.md
+2026-12-09T22:49:58.4648820Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/assets/index.html
+2026-12-09T22:49:58.4649824Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/style-guide.md#font-source
+2026-12-09T22:49:58.4650890Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/style-guide.md
+2026-12-09T22:49:58.4651922Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/onboarding.md
+2026-12-09T22:49:58.4653091Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/profiles.md
+2026-12-09T22:49:58.4654171Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/presets/
+2026-12-09T22:49:58.4655265Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/assets/example-sequence-oauth.html
+2026-12-09T22:49:58.4656281Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link docs/cookbook.md
+2026-12-09T22:49:58.4657233Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/semantic-patterns.md
+2026-12-09T22:49:58.4658274Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/animation.md
+2026-12-09T22:49:58.4659392Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/assets/example-policy-trace-animated.html
+2026-12-09T22:49:58.4660645Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link docs/screenshots/thumbs/import-drawio.webp
+2026-12-09T22:49:58.4661665Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/import-drawio.md
+2026-12-09T22:49:58.4662853Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/import-mermaid.md
+2026-12-09T22:49:58.4663883Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/import-excalidraw.md
+2026-12-09T22:49:58.4664922Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/import-plantuml.md
+2026-12-09T22:49:58.4665924Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/output-spec.md
+2026-12-09T22:49:58.4666911Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/export.md
+2026-12-09T22:49:58.4667924Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/semantic-patterns.md
+2026-12-09T22:49:58.4668976Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/export-registry.md
+2026-12-09T22:49:58.4670176Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/SKILL.md#5-design-system
+2026-12-09T22:49:58.4671188Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/primitive-annotation.md
+2026-12-09T22:49:58.4672359Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/primitive-sketchy.md
+2026-12-09T22:49:58.4673392Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/references/primitive-icons.md
+2026-12-09T22:49:58.4674385Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link skills/diagram-design/assets/icons.html
+2026-12-09T22:49:58.4675284Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link CONTRIBUTING.md
+2026-12-09T22:49:58.4676168Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link CODE_OF_CONDUCT.md
+2026-12-09T22:49:58.4677004Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/cathrynlavery--diagram-design--README.md: broken link CHANGELOG.md
+2026-12-09T22:49:58.4677842Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Nutlope--hallmark--README.md: broken link skills/hallmark/references/themes/
+2026-12-09T22:49:58.4678698Z docs/reviews/v08/novice-product-cold-345/phase2/official-sources/Nutlope--hallmark--README.md: broken link skills/hallmark/references/direction.md
+2026-12-09T22:49:58.4679454Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/quality-frontier.md
+2026-12-09T22:49:58.4680116Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/art-direction.md
+2026-12-09T22:49:58.4680706Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/typography.md
+2026-12-09T22:49:58.4681300Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/refinement.md
+2026-12-09T22:49:58.4682011Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/frontend-engineering.md
+2026-12-09T22:49:58.4682717Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/typography.md
+2026-12-09T22:49:58.4683432Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/color.md
+2026-12-09T22:49:58.4684014Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/design-systems.md
+2026-12-09T22:49:58.4684678Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/frontend-engineering.md
+2026-12-09T22:49:58.4685403Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/art-direction.md#repair-the-specific-visual-failure
+2026-12-09T22:49:58.4686059Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/refinement.md
+2026-12-09T22:49:58.4686701Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/quality-frontier.md
+2026-12-09T22:49:58.4687299Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link scripts/audit-interface.mjs
+2026-12-09T22:49:58.4687942Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link scripts/measure-workspace.mjs
+2026-12-09T22:49:58.4688527Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/charts.md
+2026-12-09T22:49:58.4689088Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/evaluation.md
+2026-12-09T22:49:58.4689731Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/quality-frontier.md
+2026-12-09T22:49:58.4690361Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/art-direction.md
+2026-12-09T22:49:58.4691014Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/refinement.md
+2026-12-09T22:49:58.4691617Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/frontend-engineering.md
+2026-12-09T22:49:58.4692329Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/typography.md
+2026-12-09T22:49:58.4692979Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/color.md
+2026-12-09T22:49:58.4693634Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/layout.md
+2026-12-09T22:49:58.4694253Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/interaction.md
+2026-12-09T22:49:58.4694827Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/motion.md
+2026-12-09T22:49:58.4695425Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/design-systems.md
+2026-12-09T22:49:58.4696081Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/platforms.md
+2026-12-09T22:49:58.4696652Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/charts.md
+2026-12-09T22:49:58.4697234Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/diagrams.md
+2026-12-09T22:49:58.4697815Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/accessibility.md
+2026-12-09T22:49:58.4698391Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/review.md
+2026-12-09T22:49:58.4699002Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/measure.md
+2026-12-09T22:49:58.4699574Z docs/reviews/v08/daily-final-cold-11/input-skill/SKILL.md: broken link references/evaluation.md
+2026-12-09T22:49:58.4700204Z docs/reviews/v08/blind-queue/convergence-r5/B/assets/motion/_hover-test.html: broken link ../system.css
+2026-12-09T22:49:58.4700844Z docs/reviews/v08/blind-queue/convergence-r5/B/assets/motion/_hover-test.html: broken link ../ui/cards.css
+2026-12-09T22:49:58.4701498Z docs/reviews/v08/blind-queue/convergence-r5/B/assets/motion/demo.html: broken link ../system.css
+2026-12-09T22:49:58.4702168Z docs/reviews/v08/blind-queue/convergence-r5/B/assets/motion/demo.html: broken link ../ui/cards.css
+2026-12-09T22:49:58.4702916Z docs/reviews/v08/blind-queue/convergence-r5/B/assets/motion/demo.html: broken link ../system.js
+2026-12-09T22:49:58.4703532Z docs/reviews/v08/blind-queue/task-facts-r3/D/assets/motion/_hover-test.html: broken link ../system.css
+2026-12-09T22:49:58.4704161Z docs/reviews/v08/blind-queue/task-facts-r3/D/assets/motion/_hover-test.html: broken link ../ui/cards.css
+2026-12-09T22:49:58.4704780Z docs/reviews/v08/blind-queue/task-facts-r3/D/assets/motion/demo.html: broken link ../system.css
+2026-12-09T22:49:58.4705373Z docs/reviews/v08/blind-queue/task-facts-r3/D/assets/motion/demo.html: broken link ../ui/cards.css
+2026-12-09T22:49:58.4705956Z docs/reviews/v08/blind-queue/task-facts-r3/D/assets/motion/demo.html: broken link ../system.js
+2026-12-09T22:49:58.4706569Z docs/reviews/v08/blind-queue/evolution-r4/G/assets/motion/_hover-test.html: broken link ../system.css
+2026-12-09T22:49:58.4707229Z docs/reviews/v08/blind-queue/evolution-r4/G/assets/motion/_hover-test.html: broken link ../ui/cards.css
+2026-12-09T22:49:58.4707815Z docs/reviews/v08/blind-queue/evolution-r4/G/assets/motion/demo.html: broken link ../system.css
+2026-12-09T22:49:58.4708402Z docs/reviews/v08/blind-queue/evolution-r4/G/assets/motion/demo.html: broken link ../ui/cards.css
+2026-12-09T22:49:58.4708978Z docs/reviews/v08/blind-queue/evolution-r4/G/assets/motion/demo.html: broken link ../system.js
+2026-12-09T22:49:58.4709606Z docs/reviews/v08/blind-queue/final-r3/D/assets/motion/_hover-test.html: broken link ../system.css
+2026-12-09T22:49:58.4710189Z docs/reviews/v08/blind-queue/final-r3/D/assets/motion/_hover-test.html: broken link ../ui/cards.css
+2026-12-09T22:49:58.4710805Z docs/reviews/v08/blind-queue/final-r3/D/assets/motion/demo.html: broken link ../system.css
+2026-12-09T22:49:58.4711370Z docs/reviews/v08/blind-queue/final-r3/D/assets/motion/demo.html: broken link ../ui/cards.css
+2026-12-09T22:49:58.4711914Z docs/reviews/v08/blind-queue/final-r3/D/assets/motion/demo.html: broken link ../system.js
+2026-12-09T22:49:58.4712696Z docs/reviews/v08/polish-cold-10/provenance/squoosh-index.html: broken link /c/favicon-c9cf50ef.ico
+2026-12-09T22:49:58.4713356Z docs/reviews/v08/polish-cold-10/provenance/squoosh-index.html: broken link /c/icon-large-maskable-c2078ced.png
+2026-12-09T22:49:58.4713969Z docs/reviews/v08/polish-cold-10/provenance/squoosh-index.html: broken link /manifest.json
+2026-12-09T22:49:58.4714616Z docs/reviews/v08/polish-cold-10/provenance/squoosh-index.html: broken link /c/icon-demo-large-photo-18da387a.jpg
+2026-12-09T22:49:58.4715315Z docs/reviews/v08/polish-cold-10/provenance/squoosh-index.html: broken link /c/icon-demo-artwork-9eba1655.jpg
+2026-12-09T22:49:58.4716036Z docs/reviews/v08/polish-cold-10/provenance/squoosh-index.html: broken link /c/icon-demo-device-screen-5d52d8b9.jpg
+2026-12-09T22:49:58.4716702Z docs/reviews/v08/polish-cold-10/provenance/squoosh-index.html: broken link /c/icon-demo-logo-326ed9b6.png
+2026-12-09T22:49:58.4717320Z docs/reviews/v08/polish-cold-10/provenance/squoosh-index.html: broken link /c/small-db1eae6f.svg
+2026-12-09T22:49:58.4717927Z docs/reviews/v08/polish-cold-10/provenance/squoosh-index.html: broken link /c/simple-258b6ed5.svg
+2026-12-09T22:49:58.4718532Z docs/reviews/v08/polish-cold-10/provenance/squoosh-index.html: broken link /c/secure-a66bbdfe.svg
+2026-12-09T22:49:58.4719193Z docs/reviews/v08/polish-cold-10/provenance/squoosh-index.html: broken link /c/github-logo-bc05494c.svg
+2026-12-09T22:49:58.4719771Z docs/reviews/v08/polish-cold-10/provenance/mend-index.html: broken link assets/style.css
+2026-12-09T22:49:58.4720310Z docs/reviews/v08/polish-cold-10/provenance/mend-index.html: broken link assets/app.js
+2026-12-09T22:49:58.4720935Z docs/reviews/v08/release-checks/home-24/source-after/docs/demo/index.html: broken link ../assets/mark.svg
+2026-12-09T22:49:58.4721521Z docs/reviews/v08/release-checks/home-24/source-after/docs/demo/index.html: broken link demo.css
+2026-12-09T22:49:58.4722347Z docs/reviews/v08/release-checks/home-24/source-after/docs/demo/index.html: broken link finish.css?v=24
+2026-12-09T22:49:58.4722998Z docs/reviews/v08/release-checks/home-24/source-before/docs/demo/index.html: broken link ../assets/mark.svg
+2026-12-09T22:49:58.4723600Z docs/reviews/v08/release-checks/home-24/source-before/docs/demo/index.html: broken link demo.css
+2026-12-09T22:49:58.4724242Z docs/reviews/v08/release-checks/home-24/source-before/docs/demo/index.html: broken link finish.css?v=23
+2026-12-09T22:49:58.4724853Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link assets/mark.svg
+2026-12-09T22:49:58.4725522Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link assets/fonts/manrope-latin.woff2
+2026-12-09T22:49:58.4726139Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link site.css
+2026-12-09T22:49:58.4726733Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link evidence.js
+2026-12-09T22:49:58.4727316Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link assets/mark.svg
+2026-12-09T22:49:58.4727882Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link arena/
+2026-12-09T22:49:58.4728463Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link studies/margin/
+2026-12-09T22:49:58.4729074Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link assets/margin-v08-feature.jpg
+2026-12-09T22:49:58.4729761Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link studies/current-input/
+2026-12-09T22:49:58.4730350Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link install/
+2026-12-09T22:49:58.4730973Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link studies/festival/
+2026-12-09T22:49:58.4731655Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link studies/festival/assets/letters.svg
+2026-12-09T22:49:58.4732500Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link apps/release-queue/
+2026-12-09T22:49:58.4733193Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link cases/?case=atlas&mode=after
+2026-12-09T22:49:58.4733914Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link studies/squoosh/
+2026-12-09T22:49:58.4734501Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link studies/squoosh/
+2026-12-09T22:49:58.4735307Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link studies/squoosh/v08/iteration-10/14-final-settings-390x400.jpg
+2026-12-09T22:49:58.4736066Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link cases/?case=kanso&mode=after
+2026-12-09T22:49:58.4736782Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link assets/daily-18-16/kanso-desk-after.png
+2026-12-09T22:49:58.4737468Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link cases/?case=atlas&mode=after
+2026-12-09T22:49:58.4738196Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link assets/daily-18-16/atlas-journal-after.png
+2026-12-09T22:49:58.4738842Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link apps/mend/
+2026-12-09T22:49:58.4739584Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link reviews/v08/release-checks/refinement-5/current-entries/mend-1440.png
+2026-12-09T22:49:58.4740318Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link cases/?case=markword
+2026-12-09T22:49:58.4740950Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link cases/?case=coursehub
+2026-12-09T22:49:58.4741655Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link cases/?case=system-design&view=desktop
+2026-12-09T22:49:58.4742500Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link cases/?case=dsa&view=desktop
+2026-12-09T22:49:58.4743108Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link cases/
+2026-12-09T22:49:58.4743682Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link about/
+2026-12-09T22:49:58.4744255Z docs/reviews/v08/release-checks/home-21/source-after/docs/index.html: broken link evidence/
+2026-12-09T22:49:58.4744856Z docs/reviews/v08/release-checks/home-21/source-after/docs/demo/index.html: broken link ../assets/mark.svg
+2026-12-09T22:49:58.4745468Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link assets/mark.svg
+2026-12-09T22:49:58.4746109Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link assets/fonts/manrope-latin.woff2
+2026-12-09T22:49:58.4746768Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link site.css
+2026-12-09T22:49:58.4747343Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link evidence.js
+2026-12-09T22:49:58.4747924Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link assets/mark.svg
+2026-12-09T22:49:58.4748493Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link arena/
+2026-12-09T22:49:58.4749054Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link studies/margin/
+2026-12-09T22:49:58.4749751Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link assets/margin-v08-feature.jpg
+2026-12-09T22:49:58.4750399Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link studies/current-input/
+2026-12-09T22:49:58.4751032Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link install/
+2026-12-09T22:49:58.4751622Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link studies/festival/
+2026-12-09T22:49:58.4752401Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link studies/festival/assets/letters.svg
+2026-12-09T22:49:58.4753105Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link apps/release-queue/
+2026-12-09T22:49:58.4753740Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link cases/?case=atlas&mode=after
+2026-12-09T22:49:58.4754363Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link studies/squoosh/
+2026-12-09T22:49:58.4754965Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link studies/squoosh/
+2026-12-09T22:49:58.4755720Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link studies/squoosh/v08/iteration-10/14-final-settings-390x400.jpg
+2026-12-09T22:49:58.4756489Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link cases/?case=kanso&mode=after
+2026-12-09T22:49:58.4757179Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link assets/daily-18-16/kanso-desk-after.png
+2026-12-09T22:49:58.4757858Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link cases/?case=atlas&mode=after
+2026-12-09T22:49:58.4758608Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link assets/daily-18-16/atlas-journal-after.png
+2026-12-09T22:49:58.4759257Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link apps/mend/
+2026-12-09T22:49:58.4760018Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link reviews/v08/release-checks/refinement-5/current-entries/mend-1440.png
+2026-12-09T22:49:58.4760748Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link cases/?case=markword
+2026-12-09T22:49:58.4761408Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link cases/?case=coursehub
+2026-12-09T22:49:58.4762140Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link cases/?case=system-design&view=desktop
+2026-12-09T22:49:58.4762899Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link cases/?case=dsa&view=desktop
+2026-12-09T22:49:58.4763520Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link cases/
+2026-12-09T22:49:58.4764094Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link about/
+2026-12-09T22:49:58.4764656Z docs/reviews/v08/release-checks/home-21/source-before/docs/index.html: broken link evidence/
+2026-12-09T22:49:58.4765280Z docs/reviews/v08/release-checks/home-21/source-before/docs/demo/index.html: broken link ../assets/mark.svg
+2026-12-09T22:49:58.4765876Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link assets/mark.svg
+2026-12-09T22:49:58.4766539Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link assets/fonts/manrope-latin.woff2
+2026-12-09T22:49:58.4767167Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link site.css
+2026-12-09T22:49:58.4767755Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link home.css?v=20
+2026-12-09T22:49:58.4768340Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link site.js?v=20
+2026-12-09T22:49:58.4768913Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link assets/mark.svg
+2026-12-09T22:49:58.4769520Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link arena/
+2026-12-09T22:49:58.4770086Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link studies/margin/
+2026-12-09T22:49:58.4770789Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link assets/margin-v08-feature.jpg
+2026-12-09T22:49:58.4771438Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link studies/current-input/
+2026-12-09T22:49:58.4772011Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link install/
+2026-12-09T22:49:58.4772803Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link studies/festival/
+2026-12-09T22:49:58.4773516Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link studies/festival/assets/letters.svg
+2026-12-09T22:49:58.4774237Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link apps/release-queue/
+2026-12-09T22:49:58.4774890Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link cases/?case=atlas&mode=after
+2026-12-09T22:49:58.4775564Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link studies/squoosh/
+2026-12-09T22:49:58.4776178Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link studies/squoosh/
+2026-12-09T22:49:58.4776922Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link studies/squoosh/v08/iteration-10/14-final-settings-390x400.jpg
+2026-12-09T22:49:58.4777702Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link cases/?case=kanso&mode=after
+2026-12-09T22:49:58.4778441Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link assets/daily-18-16/kanso-desk-after.png
+2026-12-09T22:49:58.4779140Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link cases/?case=atlas&mode=after
+2026-12-09T22:49:58.4779846Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link assets/daily-18-16/atlas-journal-after.png
+2026-12-09T22:49:58.4780476Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link apps/mend/
+2026-12-09T22:49:58.4781269Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link reviews/v08/release-checks/refinement-5/current-entries/mend-1440.png
+2026-12-09T22:49:58.4782060Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link cases/?case=markword
+2026-12-09T22:49:58.4782807Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link cases/?case=coursehub
+2026-12-09T22:49:58.4783490Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link cases/?case=system-design&view=desktop
+2026-12-09T22:49:58.4784177Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link cases/?case=dsa&view=desktop
+2026-12-09T22:49:58.4784819Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link cases/
+2026-12-09T22:49:58.4785367Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link about/
+2026-12-09T22:49:58.4785996Z docs/reviews/v08/release-checks/home-23/source-after/docs/index.html: broken link evidence/
+2026-12-09T22:49:58.4786625Z docs/reviews/v08/release-checks/home-23/source-after/docs/demo/index.html: broken link ../assets/mark.svg
+2026-12-09T22:49:58.4787278Z docs/reviews/v08/release-checks/home-23/source-after/docs/demo/index.html: broken link demo.css
+2026-12-09T22:49:58.4787920Z docs/reviews/v08/release-checks/home-23/source-after/docs/demo/index.html: broken link finish.css?v=23
+2026-12-09T22:49:58.4788548Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link assets/mark.svg
+2026-12-09T22:49:58.4789200Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link assets/fonts/manrope-latin.woff2
+2026-12-09T22:49:58.4789835Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link site.css
+2026-12-09T22:49:58.4790472Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link home.css?v=20
+2026-12-09T22:49:58.4791135Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link site.js?v=20
+2026-12-09T22:49:58.4791742Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link assets/mark.svg
+2026-12-09T22:49:58.4792431Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link arena/
+2026-12-09T22:49:58.4793081Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link studies/margin/
+2026-12-09T22:49:58.4793716Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link assets/margin-v08-feature.jpg
+2026-12-09T22:49:58.4794413Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link studies/current-input/
+2026-12-09T22:49:58.4794997Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link install/
+2026-12-09T22:49:58.4795621Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link studies/festival/
+2026-12-09T22:49:58.4796290Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link studies/festival/assets/letters.svg
+2026-12-09T22:49:58.4796935Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link apps/release-queue/
+2026-12-09T22:49:58.4797599Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link cases/?case=atlas&mode=after
+2026-12-09T22:49:58.4798216Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link studies/squoosh/
+2026-12-09T22:49:58.4798846Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link studies/squoosh/
+2026-12-09T22:49:58.4799590Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link studies/squoosh/v08/iteration-10/14-final-settings-390x400.jpg
+2026-12-09T22:49:58.4800315Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link cases/?case=kanso&mode=after
+2026-12-09T22:49:58.4801029Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link assets/daily-18-16/kanso-desk-after.png
+2026-12-09T22:49:58.4801735Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link cases/?case=atlas&mode=after
+2026-12-09T22:49:58.4802608Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link assets/daily-18-16/atlas-journal-after.png
+2026-12-09T22:49:58.4803261Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link apps/mend/
+2026-12-09T22:49:58.4803984Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link reviews/v08/release-checks/refinement-5/current-entries/mend-1440.png
+2026-12-09T22:49:58.4804767Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link cases/?case=markword
+2026-12-09T22:49:58.4805372Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link cases/?case=coursehub
+2026-12-09T22:49:58.4806066Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link cases/?case=system-design&view=desktop
+2026-12-09T22:49:58.4806747Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link cases/?case=dsa&view=desktop
+2026-12-09T22:49:58.4807368Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link cases/
+2026-12-09T22:49:58.4807923Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link about/
+2026-12-09T22:49:58.4808482Z docs/reviews/v08/release-checks/home-23/source-before/docs/index.html: broken link evidence/
+2026-12-09T22:49:58.4809119Z docs/reviews/v08/release-checks/home-23/source-before/docs/demo/index.html: broken link ../assets/mark.svg
+2026-12-09T22:49:58.4809713Z docs/reviews/v08/release-checks/home-23/source-before/docs/demo/index.html: broken link demo.css
+2026-12-09T22:49:58.4810334Z docs/reviews/v08/release-checks/home-23/source-before/docs/demo/index.html: broken link finish.css?v=22
+2026-12-09T22:49:58.4811019Z docs/reviews/v08/release-checks/home-25/source-before/docs/demo/index.html: broken link ../assets/mark.svg
+2026-12-09T22:49:58.4811633Z docs/reviews/v08/release-checks/home-25/source-before/docs/demo/index.html: broken link demo.css
+2026-12-09T22:49:58.4812346Z docs/reviews/v08/release-checks/home-25/source-before/docs/demo/index.html: broken link finish.css?v=24
+2026-12-09T22:49:58.4813053Z docs/reviews/v08/release-checks/home-22/source-after/docs/demo/index.html: broken link ../assets/mark.svg
+2026-12-09T22:49:58.4813734Z docs/reviews/v08/release-checks/home-22/source-after/docs/demo/index.html: broken link demo.css
+2026-12-09T22:49:58.4814363Z docs/reviews/v08/release-checks/home-22/source-after/docs/demo/index.html: broken link finish.css?v=22
+2026-12-09T22:49:58.4815021Z docs/reviews/v08/release-checks/home-22/source-before/docs/demo/index.html: broken link ../assets/mark.svg
+2026-12-09T22:49:58.4815660Z docs/reviews/v08/release-checks/home-22/source-before/docs/demo/index.html: broken link demo.css
+2026-12-09T22:49:58.4816311Z docs/reviews/v08/release-checks/home-22/source-before/docs/demo/index.html: broken link finish.css?v=21
+2026-12-09T22:49:58.4816973Z docs/arena/candidates/queue-v08-taste-skill-3/assets/motion/_hover-test.html: broken link ../system.css
+2026-12-09T22:49:58.4817639Z docs/arena/candidates/queue-v08-taste-skill-3/assets/motion/_hover-test.html: broken link ../ui/cards.css
+2026-12-09T22:49:58.4818313Z docs/arena/candidates/queue-v08-taste-skill-3/assets/motion/demo.html: broken link ../system.css
+2026-12-09T22:49:58.4818947Z docs/arena/candidates/queue-v08-taste-skill-3/assets/motion/demo.html: broken link ../ui/cards.css
+2026-12-09T22:49:58.4819528Z docs/arena/candidates/queue-v08-taste-skill-3/assets/motion/demo.html: broken link ../system.js
+2026-12-09T22:49:58.4851759Z ##[group]Run node --check docs/site.js && node --check docs/demo/demo.js && node --check docs/evidence.js && node --check docs/arena/arena.js && node --check docs/cases/case.js && node --check docs/cases/products.js && node --check docs/cases/product-data.js && node --check scripts/verify-products.mjs && node --check scripts/arena-evaluate.mjs && node --check scripts/verify-quality.mjs && node --check scripts/verify-measurements.mjs && node --check scripts/verify-studies.mjs && node --check scripts/verify-arena.mjs && node --check skills/productive-ui/scripts/measure-workspace.mjs && node --check skills/productive-ui/scripts/audit-interface.mjs
+2026-12-09T22:49:58.4855707Z [36;1mnode --check docs/site.js && node --check docs/demo/demo.js && node --check docs/evidence.js && node --check docs/arena/arena.js && node --check docs/cases/case.js && node --check docs/cases/products.js && node --check docs/cases/product-data.js && node --check scripts/verify-products.mjs && node --check scripts/arena-evaluate.mjs && node --check scripts/verify-quality.mjs && node --check scripts/verify-measurements.mjs && node --check scripts/verify-studies.mjs && node --check scripts/verify-arena.mjs && node --check skills/productive-ui/scripts/measure-workspace.mjs && node --check skills/productive-ui/scripts/audit-interface.mjs[0m
+2026-12-09T22:49:58.4875892Z shell: /usr/bin/bash -e {0}
+2026-12-09T22:49:58.4876225Z env:
+2026-12-09T22:49:58.4876517Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.4876932Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T22:49:58.4877350Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.4877690Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.4878060Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.4878404Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T22:49:58.4878721Z ##[endgroup]
+2026-12-09T22:49:58.7665087Z ##[group]Run node --check docs/studies/squoosh/verify.mjs
+2026-12-09T22:49:58.7665655Z [36;1mnode --check docs/studies/squoosh/verify.mjs[0m
+2026-12-09T22:49:58.7687298Z shell: /usr/bin/bash -e {0}
+2026-12-09T22:49:58.7687603Z env:
+2026-12-09T22:49:58.7687882Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.7688320Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T22:49:58.7688743Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.7689089Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.7689444Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.7689796Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T22:49:58.7690128Z ##[endgroup]
+2026-12-09T22:49:58.7932123Z ##[group]Run node --check docs/studies/squoosh/study.js
+2026-12-09T22:49:58.7932766Z [36;1mnode --check docs/studies/squoosh/study.js[0m
+2026-12-09T22:49:58.7948342Z shell: /usr/bin/bash -e {0}
+2026-12-09T22:49:58.7948594Z env:
+2026-12-09T22:49:58.7948858Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.7949232Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T22:49:58.7949618Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.7949989Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.7950337Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.7950674Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T22:49:58.7950972Z ##[endgroup]
+2026-12-09T22:49:58.8312094Z ##[group]Run node --check scripts/verify-margin-design.mjs
+2026-12-09T22:49:58.8312710Z [36;1mnode --check scripts/verify-margin-design.mjs[0m
+2026-12-09T22:49:58.8333634Z shell: /usr/bin/bash -e {0}
+2026-12-09T22:49:58.8333919Z env:
+2026-12-09T22:49:58.8334181Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.8334611Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T22:49:58.8335044Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.8335407Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.8335770Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.8336159Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T22:49:58.8336728Z ##[endgroup]
+2026-12-09T22:49:58.8569473Z ##[group]Run node --check docs/arena/notes/queue-v07-verify.mjs
+2026-12-09T22:49:58.8569812Z [36;1mnode --check docs/arena/notes/queue-v07-verify.mjs[0m
+2026-12-09T22:49:58.8584706Z shell: /usr/bin/bash -e {0}
+2026-12-09T22:49:58.8584889Z env:
+2026-12-09T22:49:58.8585094Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.8585402Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T22:49:58.8585701Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.8585977Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.8586254Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.8586524Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T22:49:58.8586750Z ##[endgroup]
+2026-12-09T22:49:58.8809925Z ##[group]Run node --check scripts/verify-festival.mjs && node --check docs/studies/festival/app.js && node --check scripts/capture-showcase.mjs
+2026-12-09T22:49:58.8810624Z [36;1mnode --check scripts/verify-festival.mjs && node --check docs/studies/festival/app.js && node --check scripts/capture-showcase.mjs[0m
+2026-12-09T22:49:58.8825219Z shell: /usr/bin/bash -e {0}
+2026-12-09T22:49:58.8825408Z env:
+2026-12-09T22:49:58.8825621Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.8825944Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T22:49:58.8826258Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.8826533Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.8826811Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.8827093Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T22:49:58.8827329Z ##[endgroup]
+2026-12-09T22:49:58.9416532Z ##[group]Run npm install --ignore-scripts --package-lock=false
+2026-12-09T22:49:58.9416904Z [36;1mnpm install --ignore-scripts --package-lock=false[0m
+2026-12-09T22:49:58.9434793Z shell: /usr/bin/bash -e {0}
+2026-12-09T22:49:58.9434994Z env:
+2026-12-09T22:49:58.9435203Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.9435535Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T22:49:58.9435843Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.9436126Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.9436409Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:49:58.9436691Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T22:49:58.9436996Z ##[endgroup]
+2026-12-09T22:50:01.9428997Z 
+2026-12-09T22:50:01.9429659Z added 4 packages, and audited 5 packages in 3s
+2026-12-09T22:50:01.9434332Z 
+2026-12-09T22:50:01.9434913Z found 0 vulnerabilities
+2026-12-09T22:50:01.9669567Z ##[group]Run npx playwright install --with-deps chromium
+2026-12-09T22:50:01.9669891Z [36;1mnpx playwright install --with-deps chromium[0m
+2026-12-09T22:50:01.9687965Z shell: /usr/bin/bash -e {0}
+2026-12-09T22:50:01.9688167Z env:
+2026-12-09T22:50:01.9688377Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:50:01.9688690Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T22:50:01.9689009Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:50:01.9689287Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:50:01.9689561Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:50:01.9689841Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T22:50:01.9690075Z ##[endgroup]
+2026-12-09T22:50:02.5414093Z Installing dependencies...
+2026-12-09T22:50:02.5504114Z Switching to root user to install dependencies...
+2026-12-09T22:50:02.7334017Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-09T22:50:02.7587517Z Hit:2 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-09T22:50:02.7727729Z Get:3 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-09T22:50:02.7987830Z Get:4 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-09T22:50:02.8561209Z Get:5 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-09T22:50:02.8908144Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-09T22:50:02.9392572Z Get:7 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [988 kB]
+2026-12-09T22:50:02.9637336Z Get:23 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main armhf Packages [1186 B]
+2026-12-09T22:50:02.9932746Z Get:24 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [190 kB]
+2026-12-09T22:50:03.0622453Z Get:25 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [205 kB]
+2026-12-09T22:50:03.0627727Z Get:8 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [219 kB]
+2026-12-09T22:50:03.0916092Z Get:9 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [473 kB]
+2026-12-09T22:50:03.1554358Z Get:10 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [159 kB]
+2026-12-09T22:50:03.1782654Z Get:11 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [708 kB]
+2026-12-09T22:50:03.2618474Z Get:12 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [145 kB]
+2026-12-09T22:50:03.2819582Z Get:13 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [18.5 kB]
+2026-12-09T22:50:03.2907155Z Get:14 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [2512 B]
+2026-12-09T22:50:03.2991181Z Get:15 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [828 kB]
+2026-12-09T22:50:03.3889049Z Get:16 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [181 kB]
+2026-12-09T22:50:03.4186591Z Get:17 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [285 kB]
+2026-12-09T22:50:03.4534661Z Get:18 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [102 kB]
+2026-12-09T22:50:03.4669049Z Get:19 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [680 kB]
+2026-12-09T22:50:03.5437925Z Get:20 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [141 kB]
+2026-12-09T22:50:03.5619444Z Get:21 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+2026-12-09T22:50:03.5702595Z Get:22 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+2026-12-09T22:50:10.9008058Z Fetched 5776 kB in 1s (6634 kB/s)
+2026-12-09T22:50:11.4816323Z Reading package lists...
+2026-12-09T22:50:11.5049353Z Reading package lists...
+2026-12-09T22:50:11.6252034Z Building dependency tree...
+2026-12-09T22:50:11.6258472Z Reading state information...
+2026-12-09T22:50:11.6551213Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-09T22:50:11.6551755Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-09T22:50:11.6552411Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-09T22:50:11.6552876Z libatk1.0-0t64 set to manually installed.
+2026-12-09T22:50:11.6553350Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-09T22:50:11.6553781Z libatspi2.0-0t64 set to manually installed.
+2026-12-09T22:50:11.6554175Z libcairo2 is already the newest version (1.18.4-3).
+2026-12-09T22:50:11.6554557Z libcairo2 set to manually installed.
+2026-12-09T22:50:11.6555038Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+2026-12-09T22:50:11.6556013Z libglib2.0-0t64 set to manually installed.
+2026-12-09T22:50:11.6556442Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+2026-12-09T22:50:11.6556795Z libnspr4 set to manually installed.
+2026-12-09T22:50:11.6557201Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+2026-12-09T22:50:11.6557596Z libnss3 set to manually installed.
+2026-12-09T22:50:11.6558009Z libpango-1.0-0 is already the newest version (1.57.0-1).
+2026-12-09T22:50:11.6558420Z libpango-1.0-0 set to manually installed.
+2026-12-09T22:50:11.6558846Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+2026-12-09T22:50:11.6559241Z libx11-6 set to manually installed.
+2026-12-09T22:50:11.6559618Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+2026-12-09T22:50:11.6560012Z libxcb1 set to manually installed.
+2026-12-09T22:50:11.6560379Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+2026-12-09T22:50:11.6560760Z libxcomposite1 set to manually installed.
+2026-12-09T22:50:11.6561156Z libxdamage1 is already the newest version (1:1.1.7-1).
+2026-12-09T22:50:11.6561540Z libxdamage1 set to manually installed.
+2026-12-09T22:50:11.6561943Z libxext6 is already the newest version (2:1.3.4-1build3).
+2026-12-09T22:50:11.6562788Z libxext6 set to manually installed.
+2026-12-09T22:50:11.6563198Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+2026-12-09T22:50:11.6563620Z libxfixes3 set to manually installed.
+2026-12-09T22:50:11.6563996Z libxkbcommon0 is already the newest version (1.13.1-1).
+2026-12-09T22:50:11.6564385Z libxkbcommon0 set to manually installed.
+2026-12-09T22:50:11.6564784Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+2026-12-09T22:50:11.6565165Z libxrandr2 set to manually installed.
+2026-12-09T22:50:11.6565562Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2026-12-09T22:50:11.6566077Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+2026-12-09T22:50:11.6566627Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+2026-12-09T22:50:11.6567054Z libfontconfig1 set to manually installed.
+2026-12-09T22:50:11.6567524Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+2026-12-09T22:50:11.6567953Z libfreetype6 set to manually installed.
+2026-12-09T22:50:11.6568392Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+2026-12-09T22:50:11.6568824Z fonts-liberation set to manually installed.
+2026-12-09T22:50:11.6962156Z Solving dependencies...
+2026-12-09T22:50:11.7770491Z The following additional packages will be installed:
+2026-12-09T22:50:11.7770959Z   dbus dbus-bin dbus-broker dbus-daemon dbus-session-bus-common
+2026-12-09T22:50:11.7771347Z   dbus-system-bus-common libasound2-data libdrm-amdgpu1 libdrm-common
+2026-12-09T22:50:11.7778976Z   libdrm-intel1 libgl1-mesa-dri libglx-mesa0 mesa-libgallium xfonts-encodings
+2026-12-09T22:50:11.7779414Z   xfonts-utils
+2026-12-09T22:50:11.7785387Z Recommended packages:
+2026-12-09T22:50:11.7785627Z   fonts-ipafont-mincho fonts-tlwg-loma
+2026-12-09T22:50:11.9016043Z The following NEW packages will be installed:
+2026-12-09T22:50:11.9016489Z   dbus-broker fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf
+2026-12-09T22:50:11.9024735Z   fonts-unifont fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings
+2026-12-09T22:50:11.9025158Z   xfonts-scalable xfonts-utils
+2026-12-09T22:50:11.9028965Z The following packages will be upgraded:
+2026-12-09T22:50:11.9029452Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+2026-12-09T22:50:11.9029850Z   libasound2-data libasound2t64 libcups2t64 libdbus-1-3 libdrm-amdgpu1
+2026-12-09T22:50:11.9031578Z   libdrm-common libdrm-intel1 libdrm2 libgbm1 libgl1-mesa-dri libglx-mesa0
+2026-12-09T22:50:11.9033177Z   mesa-libgallium
+2026-12-09T22:50:11.9201940Z 17 upgraded, 10 newly installed, 0 to remove and 122 not upgraded.
+2026-12-09T22:50:11.9202464Z Need to get 36.0 MB of archives.
+2026-12-09T22:50:11.9202822Z After this operation, 84.9 MB of additional disk space will be used.
+2026-12-09T22:50:11.9203454Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-09T22:50:11.9383937Z Get:2 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+2026-12-09T22:50:12.2577576Z Get:3 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-session-bus-common all 1.16.2-2ubuntu4.1 [49.7 kB]
+2026-12-09T22:50:12.2679459Z Get:4 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-daemon amd64 1.16.2-2ubuntu4.1 [120 kB]
+2026-12-09T22:50:12.2847914Z Get:5 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-bin amd64 1.16.2-2ubuntu4.1 [40.1 kB]
+2026-12-09T22:50:12.2942864Z Get:6 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-system-bus-common all 1.16.2-2ubuntu4.1 [51.1 kB]
+2026-12-09T22:50:12.3043350Z Get:7 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus amd64 1.16.2-2ubuntu4.1 [24.2 kB]
+2026-12-09T22:50:12.3127992Z Get:8 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdbus-1-3 amd64 1.16.2-2ubuntu4.1 [181 kB]
+2026-12-09T22:50:12.3357986Z Get:9 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-common all 2.4.134-3~ubuntu0.26.04.1 [8438 B]
+2026-12-09T22:50:12.3425328Z Get:10 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm2 amd64 2.4.134-3~ubuntu0.26.04.1 [41.1 kB]
+2026-12-09T22:50:12.3504538Z Get:11 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 dbus-broker amd64 37-5 [155 kB]
+2026-12-09T22:50:12.3676125Z Get:12 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+2026-12-09T22:50:12.7697769Z Get:13 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+2026-12-09T22:50:12.7820963Z Get:14 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+2026-12-09T22:50:12.9670619Z Get:15 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+2026-12-09T22:50:13.3799037Z Get:16 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2t64 amd64 1.2.15.3-1ubuntu1.3 [418 kB]
+2026-12-09T22:50:13.4062563Z Get:17 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2-data all 1.2.15.3-1ubuntu1.3 [19.9 kB]
+2026-12-09T22:50:13.4114994Z Get:18 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 libcups2t64 amd64 2.4.16-1ubuntu1.5 [272 kB]
+2026-12-09T22:50:13.4270218Z Get:19 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-amdgpu1 amd64 2.4.134-3~ubuntu0.26.04.1 [23.6 kB]
+2026-12-09T22:50:13.4324196Z Get:20 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-intel1 amd64 2.4.134-3~ubuntu0.26.04.1 [67.5 kB]
+2026-12-09T22:50:13.4424583Z Get:21 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgl1-mesa-dri amd64 26.2.4-1ubuntu1~26.04.1 [31.5 kB]
+2026-12-09T22:50:13.4493793Z Get:22 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libglx-mesa0 amd64 26.2.4-1ubuntu1~26.04.1 [127 kB]
+2026-12-09T22:50:13.4596287Z Get:23 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgbm1 amd64 26.2.4-1ubuntu1~26.04.1 [50.4 kB]
+2026-12-09T22:50:13.4643154Z Get:24 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mesa-libgallium amd64 26.2.4-1ubuntu1~26.04.1 [12.4 MB]
+2026-12-09T22:50:13.7863878Z Get:25 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+2026-12-09T22:50:13.8028721Z Get:26 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+2026-12-09T22:50:13.8117639Z Get:27 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+2026-12-09T22:50:13.8238004Z Get:28 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+2026-12-09T22:50:14.7614149Z Fetched 36.0 MB in 2s (18.6 MB/s)
+2026-12-09T22:50:14.8762540Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-09T22:50:15.0043668Z (Reading database ... 
+2026-12-09T22:50:15.0044365Z (Reading database ... 5%
+2026-12-09T22:50:15.0044640Z (Reading database ... 10%
+2026-12-09T22:50:15.0045270Z (Reading database ... 15%
+2026-12-09T22:50:15.0045528Z (Reading database ... 20%
+2026-12-09T22:50:15.0045718Z (Reading database ... 25%
+2026-12-09T22:50:15.0045898Z (Reading database ... 30%
+2026-12-09T22:50:15.0046078Z (Reading database ... 35%
+2026-12-09T22:50:15.0046260Z (Reading database ... 40%
+2026-12-09T22:50:15.0046468Z (Reading database ... 45%
+2026-12-09T22:50:15.0046657Z (Reading database ... 50%
+2026-12-09T22:50:15.4096970Z (Reading database ... 55%
+2026-12-09T22:50:15.4603008Z (Reading database ... 60%
+2026-12-09T22:50:15.6048334Z (Reading database ... 65%
+2026-12-09T22:50:15.6522385Z (Reading database ... 70%
+2026-12-09T22:50:15.7526746Z (Reading database ... 75%
+2026-12-09T22:50:16.3928065Z (Reading database ... 80%
+2026-12-09T22:50:18.3527061Z (Reading database ... 85%
+2026-12-09T22:50:19.4954500Z (Reading database ... 90%
+2026-12-09T22:50:20.8040127Z (Reading database ... 95%
+2026-12-09T22:50:20.8040437Z (Reading database ... 100%
+2026-12-09T22:50:20.8040773Z (Reading database ... 214064 files and directories currently installed.)
+2026-12-09T22:50:20.8079573Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+2026-12-09T22:50:20.8157503Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-09T22:50:20.9839092Z Preparing to unpack .../01-dbus-session-bus-common_1.16.2-2ubuntu4.1_all.deb ...
+2026-12-09T22:50:20.9847337Z Unpacking dbus-session-bus-common (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-09T22:50:21.0886542Z Preparing to unpack .../02-dbus-daemon_1.16.2-2ubuntu4.1_amd64v3.deb ...
+2026-12-09T22:50:21.0893753Z Unpacking dbus-daemon (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-09T22:50:21.1599018Z Preparing to unpack .../03-dbus-bin_1.16.2-2ubuntu4.1_amd64v3.deb ...
+2026-12-09T22:50:21.1606244Z Unpacking dbus-bin (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-09T22:50:21.2225434Z Preparing to unpack .../04-dbus-system-bus-common_1.16.2-2ubuntu4.1_all.deb ...
+2026-12-09T22:50:21.2233458Z Unpacking dbus-system-bus-common (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-09T22:50:21.2508809Z Preparing to unpack .../05-dbus_1.16.2-2ubuntu4.1_amd64v3.deb ...
+2026-12-09T22:50:21.2561021Z Unpacking dbus (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-09T22:50:21.2846431Z Preparing to unpack .../06-libdbus-1-3_1.16.2-2ubuntu4.1_amd64v3.deb ...
+2026-12-09T22:50:21.3191758Z Unpacking libdbus-1-3:amd64 (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-09T22:50:21.3442983Z Preparing to unpack .../07-libdrm-common_2.4.134-3~ubuntu0.26.04.1_all.deb ...
+2026-12-09T22:50:21.3451304Z Unpacking libdrm-common (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-09T22:50:21.3708626Z Preparing to unpack .../08-libdrm2_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-09T22:50:21.3722765Z Unpacking libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-09T22:50:21.3866390Z Selecting previously unselected package dbus-broker.
+2026-12-09T22:50:21.3963518Z Preparing to unpack .../09-dbus-broker_37-5_amd64v3.deb ...
+2026-12-09T22:50:21.3966872Z Unpacking dbus-broker (37-5) ...
+2026-12-09T22:50:21.4524615Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-09T22:50:21.4622330Z Preparing to unpack .../10-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+2026-12-09T22:50:21.4624861Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-09T22:50:21.5656478Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-09T22:50:21.5757389Z Preparing to unpack .../11-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+2026-12-09T22:50:21.5760605Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-09T22:50:21.5904208Z Selecting previously unselected package fonts-unifont.
+2026-12-09T22:50:21.6004161Z Preparing to unpack .../12-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+2026-12-09T22:50:21.6007484Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+2026-12-09T22:50:21.6964702Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-09T22:50:21.7066070Z Preparing to unpack .../13-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+2026-12-09T22:50:21.7170980Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-09T22:50:21.8014316Z Preparing to unpack .../14-libasound2t64_1.2.15.3-1ubuntu1.3_amd64v3.deb ...
+2026-12-09T22:50:21.8030667Z Unpacking libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-09T22:50:22.0513090Z Preparing to unpack .../15-libasound2-data_1.2.15.3-1ubuntu1.3_all.deb ...
+2026-12-09T22:50:22.0520314Z Unpacking libasound2-data (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-09T22:50:22.1724830Z Preparing to unpack .../16-libcups2t64_2.4.16-1ubuntu1.5_amd64v3.deb ...
+2026-12-09T22:50:22.1737452Z Unpacking libcups2t64:amd64 (2.4.16-1ubuntu1.5) over (2.4.16-1ubuntu1.3) ...
+2026-12-09T22:50:22.2005394Z Preparing to unpack .../17-libdrm-amdgpu1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-09T22:50:22.2330712Z Unpacking libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-09T22:50:22.2935364Z Preparing to unpack .../18-libdrm-intel1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-09T22:50:22.2953306Z Unpacking libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-09T22:50:22.3589607Z Preparing to unpack .../19-libgl1-mesa-dri_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-09T22:50:22.3718010Z Unpacking libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-09T22:50:22.4707627Z Preparing to unpack .../20-libglx-mesa0_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-09T22:50:22.4720830Z Unpacking libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-09T22:50:22.4993905Z Preparing to unpack .../21-libgbm1_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-09T22:50:22.5007171Z Unpacking libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-09T22:50:22.5258506Z Preparing to unpack .../22-mesa-libgallium_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-09T22:50:22.5271552Z Unpacking mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-09T22:50:22.7309740Z Selecting previously unselected package xfonts-encodings.
+2026-12-09T22:50:22.7410833Z Preparing to unpack .../23-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+2026-12-09T22:50:22.7414326Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-09T22:50:22.7588757Z Selecting previously unselected package xfonts-utils.
+2026-12-09T22:50:22.7687582Z Preparing to unpack .../24-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+2026-12-09T22:50:22.7691595Z Unpacking xfonts-utils (1:7.7+7build1) ...
+2026-12-09T22:50:22.8371401Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-09T22:50:22.8471173Z Preparing to unpack .../25-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+2026-12-09T22:50:22.8473970Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-09T22:50:22.8660795Z Selecting previously unselected package xfonts-scalable.
+2026-12-09T22:50:22.8760240Z Preparing to unpack .../26-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+2026-12-09T22:50:22.8763521Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-09T22:50:22.9037708Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-09T22:50:22.9129745Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-09T22:50:22.9137452Z Setting up libasound2-data (1.2.15.3-1ubuntu1.3) ...
+2026-12-09T22:50:22.9146216Z Setting up libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) ...
+2026-12-09T22:50:22.9153692Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-09T22:50:22.9162122Z Setting up libdbus-1-3:amd64 (1.16.2-2ubuntu4.1) ...
+2026-12-09T22:50:22.9171265Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-09T22:50:22.9179597Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-09T22:50:22.9625789Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-09T22:50:22.9634632Z Setting up dbus-session-bus-common (1.16.2-2ubuntu4.1) ...
+2026-12-09T22:50:22.9643551Z Setting up dbus-system-bus-common (1.16.2-2ubuntu4.1) ...
+2026-12-09T22:50:22.9695564Z Setting up libdrm-common (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-09T22:50:22.9703250Z Setting up libcups2t64:amd64 (2.4.16-1ubuntu1.5) ...
+2026-12-09T22:50:22.9787204Z Setting up dbus-bin (1.16.2-2ubuntu4.1) ...
+2026-12-09T22:50:22.9794932Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+2026-12-09T22:50:22.9802816Z Setting up dbus-daemon (1.16.2-2ubuntu4.1) ...
+2026-12-09T22:50:22.9881826Z Setting up xfonts-utils (1:7.7+7build1) ...
+2026-12-09T22:50:22.9917153Z Setting up dbus (1.16.2-2ubuntu4.1) ...
+2026-12-09T22:50:23.0007916Z A reboot is required to replace the running dbus-daemon.
+2026-12-09T22:50:23.0008247Z Please reboot the system when convenient.
+2026-12-09T22:50:23.2160418Z Setting up libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-09T22:50:23.2168951Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-09T22:50:23.4056303Z Setting up dbus-broker (37-5) ...
+2026-12-09T22:50:23.4109455Z Replacing the running dbus-daemon with dbus-broker requires a reboot:
+2026-12-09T22:50:23.4109945Z please reboot the system when convenient.
+2026-12-09T22:50:23.4937605Z Created symlink '/etc/systemd/user/dbus.service' → '/usr/lib/systemd/user/dbus-broker.service'.
+2026-12-09T22:50:23.4938067Z 
+2026-12-09T22:50:23.5643296Z Created symlink '/etc/systemd/system/dbus.service' → '/usr/lib/systemd/system/dbus-broker.service'.
+2026-12-09T22:50:23.5643774Z 
+2026-12-09T22:50:23.5664861Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-09T22:50:23.5941122Z Setting up libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-09T22:50:23.5948800Z Setting up libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-09T22:50:23.5956308Z Setting up mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-09T22:50:23.5963945Z Setting up libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-09T22:50:23.5971854Z Setting up libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-09T22:50:23.6029613Z Setting up libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-09T22:50:23.6042942Z Processing triggers for systemd (259.9-0ubuntu0.1) ...
+2026-12-09T22:50:23.6233237Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-09T22:50:23.6251597Z Not building database; man-db/auto-update is not 'true'.
+2026-12-09T22:50:23.6260173Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+2026-12-09T22:50:23.7680011Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-12-09T22:50:30.5129890Z 
+2026-12-09T22:50:30.5130394Z Running kernel seems to be up-to-date.
+2026-12-09T22:50:30.5130623Z 
+2026-12-09T22:50:30.5130729Z Restarting services...
+2026-12-09T22:50:30.5315902Z 
+2026-12-09T22:50:30.5316347Z Service restarts being deferred:
+2026-12-09T22:50:30.5320320Z  /etc/needrestart/restart.d/dbus.service
+2026-12-09T22:50:30.5320671Z  systemctl restart hosted-compute-agent.service
+2026-12-09T22:50:30.5320948Z  systemctl restart networkd-dispatcher.service
+2026-12-09T22:50:30.5321147Z 
+2026-12-09T22:50:30.5321285Z No containers need to be restarted.
+2026-12-09T22:50:30.5321421Z 
+2026-12-09T22:50:30.5321550Z No user sessions are running outdated binaries.
+2026-12-09T22:50:30.5321707Z 
+2026-12-09T22:50:30.5321940Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-09T22:50:31.3252034Z Downloading Chrome for Testing 159.0.8154.6 (playwright chromium v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-linux64.zip
+2026-12-09T22:50:31.6725421Z |                                                                                |   0% of 199.3 MiB
+2026-12-09T22:50:31.8468216Z |■■■■■■■■                                                                        |  10% of 199.3 MiB
+2026-12-09T22:50:31.8942088Z |■■■■■■■■■■■■■■■■                                                                |  20% of 199.3 MiB
+2026-12-09T22:50:31.9558361Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 199.3 MiB
+2026-12-09T22:50:32.0182177Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 199.3 MiB
+2026-12-09T22:50:32.0811108Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 199.3 MiB
+2026-12-09T22:50:32.1450107Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 199.3 MiB
+2026-12-09T22:50:32.2081336Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 199.3 MiB
+2026-12-09T22:50:32.2704572Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 199.3 MiB
+2026-12-09T22:50:32.3321109Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 199.3 MiB
+2026-12-09T22:50:32.3895372Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 199.3 MiB
+2026-12-09T22:50:34.6350088Z Chrome for Testing 159.0.8154.6 (playwright chromium v1255) downloaded to /home/runner/.cache/ms-playwright/chromium-1255
+2026-12-09T22:50:34.6351779Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+2026-12-09T22:50:34.9428346Z |                                                                                |   0% of 2.2 MiB
+2026-12-09T22:50:34.9599050Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+2026-12-09T22:50:34.9644784Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+2026-12-09T22:50:34.9681331Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+2026-12-09T22:50:34.9719384Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+2026-12-09T22:50:34.9726655Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+2026-12-09T22:50:34.9741047Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+2026-12-09T22:50:34.9752183Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+2026-12-09T22:50:34.9766969Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+2026-12-09T22:50:34.9784746Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+2026-12-09T22:50:34.9789554Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+2026-12-09T22:50:35.0222027Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+2026-12-09T22:50:35.0224216Z Downloading Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-headless-shell-linux64.zip
+2026-12-09T22:50:35.3638107Z |                                                                                |   0% of 125.7 MiB
+2026-12-09T22:50:35.5123173Z |■■■■■■■■                                                                        |  10% of 125.7 MiB
+2026-12-09T22:50:35.5404081Z |■■■■■■■■■■■■■■■■                                                                |  20% of 125.7 MiB
+2026-12-09T22:50:35.5767517Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 125.7 MiB
+2026-12-09T22:50:35.6094795Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 125.7 MiB
+2026-12-09T22:50:35.6468395Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 125.7 MiB
+2026-12-09T22:50:35.6796207Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 125.7 MiB
+2026-12-09T22:50:35.7151458Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 125.7 MiB
+2026-12-09T22:50:35.7523134Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 125.7 MiB
+2026-12-09T22:50:35.7852920Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 125.7 MiB
+2026-12-09T22:50:35.8165243Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 125.7 MiB
+2026-12-09T22:50:37.4283305Z Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1255
+2026-12-09T22:50:37.4455341Z ##[group]Run BROWSER_CHANNEL=chromium npm test
+2026-12-09T22:50:37.4455640Z [36;1mBROWSER_CHANNEL=chromium npm test[0m
+2026-12-09T22:50:37.4474241Z shell: /usr/bin/bash -e {0}
+2026-12-09T22:50:37.4474455Z env:
+2026-12-09T22:50:37.4474666Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:50:37.4474988Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T22:50:37.4475311Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:50:37.4475599Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:50:37.4475888Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:50:37.4476168Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T22:50:37.4476406Z ##[endgroup]
+2026-12-09T22:50:37.5198394Z 
+2026-12-09T22:50:37.5198954Z > productive-ui@0.8.0 test
+2026-12-09T22:50:37.5200843Z > node scripts/verify-demo.mjs && node scripts/verify-quality.mjs && node scripts/verify-arena.mjs && node scripts/verify-products.mjs && node scripts/verify-studies.mjs && node scripts/verify-margin-design.mjs && npm run test:queue && node scripts/verify-festival.mjs
+2026-12-09T22:50:37.5201983Z 
+2026-12-09T22:50:41.5916415Z PASS loading: workspace announces opening and replaces it with usable controls
+2026-12-09T22:50:42.7843574Z PASS empty first launch: native original fields, reply file, backup and fresh restore
+2026-12-09T22:50:48.1136556Z PASS documents: empty entry, subsequent creation and native reload
+2026-12-09T22:50:51.1463058Z PASS desktop comparison screenshots and clipped workspace measurements
+2026-12-09T22:50:52.6313372Z PASS mobile screenshots at 390 × 844
+2026-12-09T22:50:54.1454478Z PASS public landing page loads with a working embedded demo
+2026-12-09T22:50:55.0135525Z PASS inbox: search → reply → reload → archive → undo → reload
+2026-12-09T22:50:55.4845494Z PASS inbox: empty search and restoring the full result list
+2026-12-09T22:50:56.6034452Z PASS editor: default formatted editing saves complete text through native input and reload
+2026-12-09T22:50:57.7144540Z PASS editor: save → reload → undo → new note → save → reload
+2026-12-09T22:50:58.8846459Z PASS editor: saving B and an inbox draft preserves A across reload
+2026-12-09T22:50:59.6057187Z PASS storage failure: editor remains unsaved and reply draft survives
+2026-12-09T22:51:00.2186456Z PASS storage failure: archive and undo show accurate in-tab feedback
+2026-12-09T22:51:01.1503800Z PASS editor: preview, outline, edit and keyboard save preserve the document
+2026-12-09T22:51:04.2144825Z PASS review regressions: narrow titles, reachable feedback and a visible mobile trend
+2026-12-09T22:51:05.6349205Z PASS analytics: actual saved work drives 7/14/30 days, summaries, zero days and native CSV
+2026-12-09T22:51:06.7306682Z PASS mobile: inbox and editor list → detail → back; analytics controls
+2026-12-09T22:51:07.3501044Z PASS inbox: search selects matching thread and clearing restores the list
+2026-12-09T22:51:08.1955338Z PASS archive: archived conversations are read-only; restore retains waiting status
+2026-12-09T22:51:08.7487190Z PASS inbox: reply in Needs reply filter preserves filter and selects a valid record
+2026-12-09T22:51:09.5627651Z PASS editor: keyboard undo/redo restores complete text and narrow outline stays available
+2026-12-09T22:51:11.0609821Z PASS landing: mobile copy install, scene switching, example cleanup and layout
+2026-12-09T22:51:11.1554888Z PASS portable meter: partially clipped and hidden rows are excluded
+2026-12-09T22:51:14.7882590Z PASS responsive: 320, 390-short, 768, 1024 and 1440 px workspaces
+2026-12-09T22:51:14.7893222Z PASS no application console errors
+2026-12-09T22:51:14.8338118Z {
+2026-12-09T22:51:14.8342668Z   "passed": 25,
+2026-12-09T22:51:14.8342873Z   "failed": 0,
+2026-12-09T22:51:14.8343177Z   "measurements": "docs/measurements.json",
+2026-12-09T22:51:14.8343486Z   "failures": []
+2026-12-09T22:51:14.8343831Z }
+2026-12-09T22:51:15.4513202Z PASS native top-layer dialog escapes a scrolled document clip while retaining internal clips
+2026-12-09T22:51:15.5998626Z PASS modeless dialog still respects its ordinary clipping ancestor
+2026-12-09T22:51:15.7516952Z PASS open native popover escapes its ordinary ancestor clip
+2026-12-09T22:51:16.1759394Z PASS workspace separates clipped geometry from sampled overlay obstruction
+2026-12-09T22:51:16.3453443Z PASS sticky chrome blocks a record whose box is fully inside the scrollport
+2026-12-09T22:51:16.7299901Z PASS opacity, inert state and closed details retain their distinct meanings
+2026-12-09T22:51:16.8615182Z PASS image alternatives and hidden referenced labels name controls
+2026-12-09T22:51:16.9964390Z PASS hidden decoration and unlabelled field values do not become control names
+2026-12-09T22:51:17.1434341Z PASS ARIA tabs and other interactive roles receive target-size checks
+2026-12-09T22:51:17.3034934Z PASS opened menu controls are reported when clipped left with no document overflow
+2026-12-09T22:51:17.4584678Z PASS native controls report hidden ancestor clipping and retain scrollable-panel semantics
+2026-12-09T22:51:17.6067726Z PASS pointer-transparent paint is explicitly outside hit-test coverage
+2026-12-09T22:51:17.7151324Z PASS auditor finds known failures and accepts readable text
+2026-12-09T22:51:17.8953724Z PASS collapsed disclosures exclude hidden content from audits and visible records
+2026-12-09T22:51:21.0667282Z PASS contrast and data readability across all demo scenes
+2026-12-09T22:51:21.8900615Z PASS workspace and install share the phone header and remain in the first frame at true 2x text
+2026-12-09T22:51:22.4171384Z PASS mobile formatting controls keep 44px hit areas without overflow
+2026-12-09T22:51:22.4595855Z {"passed":17,"failed":0}
+2026-12-09T22:51:23.7297090Z PASS Published report works offline and renders every real run
+2026-12-09T22:51:25.3750550Z PASS Arena and case remain usable across desktop and short phones
+2026-12-09T22:51:25.8498733Z PASS Blind review matches experimental conditions, includes failed gates, and records state and vote
+2026-12-09T22:51:25.8504901Z PASS Report and case have no uncaught application errors
+2026-12-09T22:51:25.8869100Z {"passed":4,"failed":0}
+2026-12-09T22:51:27.7575141Z AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+2026-12-09T22:51:27.7575582Z + actual - expected
+2026-12-09T22:51:27.7575717Z 
+2026-12-09T22:51:27.7576025Z + 'Record a workout, revise complete notes and continue the full workspace offline.'
+2026-12-09T22:51:27.7576567Z - 'Record a workout, revise a note and carry the complete workspace offline.'
+2026-12-09T22:51:27.7576895Z 
+2026-12-09T22:51:27.7577249Z     at selected (file:///home/runner/work/productive-ui/productive-ui/scripts/verify-products.mjs:50:10)
+2026-12-09T22:51:27.7577936Z     at async file:///home/runner/work/productive-ui/productive-ui/scripts/verify-products.mjs:83:22
+2026-12-09T22:51:27.8234444Z ##[error]Process completed with exit code 1.
+2026-12-09T22:51:27.8291950Z ##[group]Run actions/upload-artifact@v4
+2026-12-09T22:51:27.8292161Z with:
+2026-12-09T22:51:27.8292734Z   name: browser-results
+2026-12-09T22:51:27.8292922Z   include-hidden-files: true
+2026-12-09T22:51:27.8294142Z   path: .artifacts/independent-audit/
+docs/measurements.json
+docs/quality-checks.json
+docs/arena/report-checks.json
+docs/cases/product-checks.json
+docs/studies/checks.json
+.artifacts/v07-festival/verification.json
+.artifacts/v07-festival/final-*.jpg
+docs/studies/margin/v07/verification.json
+docs/arena/notes/queue-v07-verification.json
+docs/arena/images/queue-v07-*.png
+docs/assets/*-after.png
+docs/assets/*-mobile.png
+
+2026-12-09T22:51:27.8295290Z   if-no-files-found: warn
+2026-12-09T22:51:27.8295476Z   compression-level: 6
+2026-12-09T22:51:27.8295647Z   overwrite: false
+2026-12-09T22:51:27.8295800Z env:
+2026-12-09T22:51:27.8295996Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:51:27.8296352Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T22:51:27.8296679Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:51:27.8296969Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:51:27.8297256Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T22:51:27.8297543Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T22:51:27.8297783Z ##[endgroup]
+2026-12-09T22:51:27.9550348Z (node:6606) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T22:51:27.9550938Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T22:51:28.1966837Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-09T22:51:28.1969383Z The least common ancestor is /home/runner/work/productive-ui/productive-ui. This will be the root directory of the artifact
+2026-12-09T22:51:28.1969930Z With the provided path, there will be 44 files uploaded
+2026-12-09T22:51:28.1973392Z Artifact name is valid!
+2026-12-09T22:51:28.1974068Z Root directory input is valid!
+2026-12-09T22:51:28.6728226Z Beginning upload of artifact content to blob storage
+2026-12-09T22:51:28.8983499Z (node:6606) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T22:51:29.8991878Z Uploaded bytes 2632832
+2026-12-09T22:51:29.9937415Z Finished uploading artifact content to blob storage!
+2026-12-09T22:51:29.9937994Z SHA256 digest of uploaded artifact zip is 4f9defc856f1b88525543ae585266cc6c6d606704ec9b43eb1d3695cd4277c50
+2026-12-09T22:51:29.9938544Z Finalizing artifact upload
+2026-12-09T22:51:30.3999566Z Artifact browser-results.zip successfully finalized. Artifact ID 16342608402
+2026-12-09T22:51:30.4000151Z Artifact browser-results has been successfully uploaded! Final size is 2632832 bytes. Artifact ID is 16342608402
+2026-12-09T22:51:30.4004990Z Artifact download URL: https://github.com/susuky/productive-ui/actions/runs/48423080173/artifacts/16342608402
+2026-12-09T22:51:30.4180125Z Post job cleanup.
+2026-12-09T22:51:30.4856098Z [command]/usr/bin/git version
+2026-12-09T22:51:30.4887843Z git version 2.56.1
+2026-12-09T22:51:30.4913191Z Temporarily overriding HOME='/home/runner/work/_temp/d0aaa6e4-61f4-448b-ace6-2ac82a543342' before making global git config changes
+2026-12-09T22:51:30.4914494Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T22:51:30.4917011Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/productive-ui/productive-ui
+2026-12-09T22:51:30.4947282Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T22:51:30.4970631Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T22:51:30.5487494Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T22:51:30.5510304Z http.https://github.com/.extraheader
+2026-12-09T22:51:30.5518598Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T22:51:30.5554656Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T22:51:30.5939897Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T22:51:30.5964537Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T22:51:30.6470555Z Cleaning up orphan processes
+2026-12-09T22:51:30.6758230Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

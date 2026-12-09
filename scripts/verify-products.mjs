@@ -41,12 +41,18 @@ async function assertMode(page, mode) {
   assert.equal(await active.getAttribute('data-mode'), mode);
   for (const phase of ['before', 'after']) assert.equal(await page.locator('figure[data-phase="' + phase + '"]').isVisible(), mode === 'compare' || mode === phase);
 }
+function expectedPublication(product, view) {
+  for (const publication of [product.currentPublication, ...(product.publicationHistory || [])]) {
+    if (publication?.viewIds.includes(view.id)) return { ...product, ...publication };
+  }
+  return product;
+}
 async function selected(page, product, view) {
   await ready(page);
   assert.equal(await page.locator('#product-select').inputValue(), product.id);
   assert.equal(await page.locator('#view-select').inputValue(), view.id);
   assert.equal(await page.locator('#product-title').textContent(), product.title);
-  const publication = product.currentPublication?.viewIds.includes(view.id) ? product.currentPublication : product;
+  const publication = expectedPublication(product, view);
   assert.equal(await page.locator('#product-task').textContent(), publication.task);
   assert.equal(await page.locator('#review-verdict').textContent(), publication.review);
   assert.ok((await page.locator('#report-link').getAttribute('href')).endsWith('/' + publication.report));
@@ -64,6 +70,13 @@ async function selected(page, product, view) {
 }
 
 try {
+  for (const [id, release, report] of [
+    ['atlas', 'actual-refinement-396', '../reviews/v08/actual-refinement-396/README.md'],
+    ['kanso', 'skill-cold-400', '../reviews/v08/skill-cold-400/PORTABLE.md']
+  ]) {
+    const publication = cases.find(product => product.id === id).publicationHistory.find(item => item.release === release);
+    assert.equal(publication.report, report, id + ' historical source report');
+  }
   await mkdir(output, { recursive: true });
   browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome', headless: true });
   results.browser = browser.version();
@@ -92,8 +105,7 @@ try {
     }
     await page.locator('.product-method summary').click();
     const lastView = product.views.at(-1);
-    const publication = product.currentPublication?.viewIds.includes(lastView.id)
-      ? { ...product, ...product.currentPublication } : product;
+    const publication = expectedPublication(product, lastView);
     const links = await page.locator('#evidence-links a').evaluateAll((nodes) => nodes.map((a) => ({ label: a.textContent, href: a.href })));
     assert.deepEqual(links, publication.evidence.map(({ label, href }) => ({ label, href: new URL(href, url()).href })));
     for (const item of links) {
