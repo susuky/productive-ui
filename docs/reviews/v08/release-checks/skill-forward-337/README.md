@@ -19,3 +19,7 @@ Preparation and actual verification results are stored under evidence/v08/releas
 ## Operated publication checks
 
 The existing browser case suite passed7products and527views, including all before/compare/after modes, reload and keyboard navigation. All21product/viewport combinations fit1440,390and320px; page errors were0. Evidence resolved as200actual local HTTP200 reads and17exact repository-file reads. The new gallery card was found through real search at all three widths, followed to the correct case, and showed16projects before filtering and1after.
+
+## Source snapshot location correction
+
+The first GitHub Check identified broken relative links in eight exact source snapshots stored beneath the served docs tree. These HTML and Markdown originals now live under evidence/v08/release-checks/skill-forward-337/source-before and source-after as source attachments. Their original contents are preserved. The live gallery, reports and runnable film-lab sources remain in their proper locations. The original CI failure is retained; the existing link checker is unchanged.
