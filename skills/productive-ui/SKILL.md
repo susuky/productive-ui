@@ -51,7 +51,7 @@ Visible actions must reach their named outcome. Keep frequent actions beside the
 
 Preserve plans and unfinished values until explicit completion. Report saved, sent or restored when all required stages have completed, including original attachments and pending drafts. Show the actual stage and its counts while a long operation runs. A click accepted while a preceding save is running must complete in the correct order or show its actionable state. Keep the current object and authored values associated with that operation. Put cause and recovery beside the affected action.
 
-Keep selection, filters, drafts, caret and reading position at the scope the task needs. Opening or focusing existing work leaves its stored values and history unchanged. Unchanged Save and edit-then-revert leave the record, history and available Undo unchanged. Undo should reverse the intended action while retaining later unrelated corrections. On close, Save or a reading/editing switch, return keyboard work to the meaningful initiating control or rendered successor. A replaced control must not leave focus behind. Accepting Chinese, Japanese or Korean composition must not submit a form.
+Keep selection, filters, drafts, caret and reading position at the scope the task needs. Opening or focusing existing work leaves its stored values and history unchanged. Unchanged Save and edit-then-revert leave the record, history and available Undo unchanged. Undo and Redo should reverse and replay the intended action while retaining later unrelated corrections and pending drafts. On close, Save or a reading/editing switch, return keyboard work to the meaningful initiating control or rendered successor. A replaced control must not leave focus behind. Accepting Chinese, Japanese or Korean composition must not submit a form.
 
 Show customer commitments and other deciding facts beside the action that relies on them: the complete pickup arrangement, repair restriction or outstanding balance belongs where the person marks work complete. Preserve full detail and original media. Carry the current object, date and search into neighboring panes.
 
@@ -64,7 +64,7 @@ Use [interaction](references/interaction.md) for editing and persistence decisio
 Operate the actual interface before judging it. Follow the recurring action through what happens immediately before and after it. Useful sequences include:
 
 - Open → change nothing → Save; edit → restore the original value → close.
-- Change a state → correct a note → Undo that state change.
+- Save a correction → Undo → work on another record → return → Redo.
 - Save → immediately download, switch record or start the next action.
 - Leave unfinished work → work elsewhere → return → continue.
 - Close an editor → continue with the keyboard from the originating control.

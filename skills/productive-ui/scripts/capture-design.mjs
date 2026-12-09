@@ -17,6 +17,15 @@ function replayPresentation() {
         node.removeAttribute('open'); node.showModal();
       });
       if (item.popover && !node.matches(':popover-open')) attempt(item.id, 'showPopover', () => node.showPopover());
+      // Classic and overlay scrollbars leave different widths for native text.
+      // Retain the sampled line wrapping before restoring its caret and scroll.
+      if (node instanceof HTMLTextAreaElement && node.hasAttribute('data-pui-text-width')) {
+        const style = getComputedStyle(node);
+        const padding = parseFloat(style.paddingRight);
+        const available = node.clientWidth - parseFloat(style.paddingLeft) - padding;
+        const extra = available - Number(node.getAttribute('data-pui-text-width'));
+        if (extra > 0) node.style.paddingRight = (padding + extra) + 'px';
+      }
       if ('indeterminate' in item) node.indeterminate = item.indeterminate;
     }
     if (state.focus !== null) attempt(state.focus, 'focus', () => element(state.focus)?.focus({preventScroll:true}));
@@ -112,16 +121,23 @@ async function verifyPresentation(page, filename, expected) {
           anchor:point(selection.anchorNode,selection.anchorOffset),focus:point(selection.focusNode,selection.focusOffset)} : null,
         nodes, replay:window.__puiCaptureReplay, offline:!navigator.onLine};
     }, expected);
-    const differences = [];
+    const differences = [], geometryRoundingDifferences = [];
+    const geometryPrecisionCssPixels = 0.001;
     const compare = (a,b,key) => {
       if (a && typeof a === 'object') {
         for (const name of Object.keys(a)) compare(a[name],b?.[name],key ? key+'.'+name : name);
-      } else if (a !== b) differences.push({field:key,source:a,output:b ?? null});
+      } else if (a !== b) {
+        const difference = {field:key,source:a,output:b ?? null};
+        if (/^nodes\.\d+\.rect\.(x|y|width|height)$/.test(key) &&
+            Number.isFinite(a) && Number.isFinite(b) && Math.abs(a-b) <= geometryPrecisionCssPixels)
+          geometryRoundingDifferences.push({...difference,delta:b-a});
+        else differences.push(difference);
+      }
     };
     compare(expected, observed, '');
     return {status:!differences.length && observed.offline && observed.replay.status === 'replayed' ? 'verified' : 'different',
-      offline:observed.offline, differences, replay:observed.replay,
-      compared:['viewport','complete form values','element bounds','scroll positions','focus','selection','native top layer','backdrop styles']};
+      offline:observed.offline, differences, geometryRoundingDifferences, geometryPrecisionCssPixels, replay:observed.replay,
+      compared:['viewport','complete form values','element bounds within 0.001 CSS px','scroll positions','focus','selection','native top layer','backdrop styles']};
   } catch (error) {
     return {status:'unverified',reason:error.message};
   } finally {
@@ -187,6 +203,8 @@ export async function captureDesign(page, {out, title = 'Screen', notes = ''} = 
         to.setAttribute('value', from.value); to.toggleAttribute('checked', from.checked);
       }
       if (from instanceof HTMLTextAreaElement) {
+        to.setAttribute('data-pui-text-width', String(from.clientWidth -
+          parseFloat(computed.paddingLeft) - parseFloat(computed.paddingRight)));
         item.value = from.value;
         // The HTML parser consumes one leading LF immediately after <textarea>.
         to.textContent = (from.value.startsWith('\n') ? '\n' : '') + from.value;

@@ -1,0 +1,72 @@
+[
+  {
+    "name": "browser-cold",
+    "result": {
+      "id": "final-close-browser-cold",
+      "closed": true
+    },
+    "exit": 0
+  },
+  {
+    "name": "browser-fresh-one",
+    "result": {
+      "id": "final-close-browser-fresh-one",
+      "closed": true
+    },
+    "exit": 0
+  },
+  {
+    "name": "browser-fresh-two",
+    "result": {
+      "id": "final-close-browser-fresh-two",
+      "closed": true
+    },
+    "exit": 0
+  },
+  {
+    "name": "server-fresh-one",
+    "before": [
+      {
+        "pid": 1709098,
+        "ppid": 1428798,
+        "args": "python3 /home/nvidia/ping/productive-ui/.artifacts/actual-refinement-358/after/review-tools/launch-atlas.py --backend-root /home/nvidia/ping/productive-ui/.artifacts/actual-refinement-358/after/atlas-source --dist /home/nvidia/ping/productive-ui/.artifacts/actual-refinement-358/after/atlas-dist --state /home/nvidia/ping/productive-ui/.artifacts/actual-refinement-358/runtimes/fresh-one --port 26943"
+      },
+      {
+        "pid": 1709110,
+        "ppid": 1709098,
+        "args": "/home/nvidia/.nvm/versions/node/v24.15.0/bin/node --experimental-transform-types scripts/local-server.ts"
+      }
+    ],
+    "exit": 0,
+    "remaining": []
+  },
+  {
+    "name": "server-fresh-two",
+    "before": [
+      {
+        "pid": 1734271,
+        "ppid": 1428798,
+        "args": "python3 /home/nvidia/ping/productive-ui/.artifacts/actual-refinement-358/after/review-tools/launch-atlas.py --backend-root /home/nvidia/ping/productive-ui/.artifacts/actual-refinement-358/after/atlas-source --dist /home/nvidia/ping/productive-ui/.artifacts/actual-refinement-358/after/atlas-dist --state /home/nvidia/ping/productive-ui/.artifacts/actual-refinement-358/runtimes/fresh-two --port 26944"
+      },
+      {
+        "pid": 1734282,
+        "ppid": 1734271,
+        "args": "/home/nvidia/.nvm/versions/node/v24.15.0/bin/node --experimental-transform-types scripts/local-server.ts"
+      }
+    ],
+    "exit": 0,
+    "remaining": []
+  },
+  {
+    "name": "display-cold",
+    "before": [
+      {
+        "pid": 1697140,
+        "ppid": 1428798,
+        "args": "Xvfb :358 -screen 0 1600x1200x24 -nolisten tcp"
+      }
+    ],
+    "exit": 0,
+    "remaining": []
+  }
+]

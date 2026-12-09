@@ -1,0 +1,490 @@
+--- soundings-before/app.css
++++ soundings-after/app.css
+@@ -1,5 +1,146 @@
+ @import url("brand/design-system.css");
+-*{box-sizing:border-box}html{background:var(--color-background);color:var(--color-text)}body{margin:0;font-family:var(--type-body);line-height:1.5}button,a,textarea{font:inherit}button{border:1px solid var(--color-border);border-radius:4px;padding:.65rem 1rem;background:transparent;color:inherit;cursor:pointer;min-height:44px}button:hover{background:var(--color-selection)}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--color-accent);outline-offset:3px}button.primary{background:var(--color-text);border-color:var(--color-text);color:var(--color-background)}button.primary:hover{background:var(--color-accent)}[hidden]{display:none!important}header{max-width:1360px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:1.3rem 3rem;border-bottom:1px solid var(--color-border);gap:1rem}.brand{color:inherit;text-decoration:none;font:1.5rem var(--type-display);font-weight:bold}main{max-width:1360px;padding:2.25rem 3rem;margin:auto}.day{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:2rem}h1{font:3.3rem/1.05 var(--type-display);letter-spacing:-.035em;margin:0 0 .65rem}p{margin:0}.day p,.count,.byline{color:var(--color-muted)}.count{font-size:.875rem}.workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:3rem;align-items:start}.instrument{padding-top:1.5rem;border-top:2px solid var(--color-text)}h2{margin:0;font:1.7rem/1.15 var(--type-display);letter-spacing:-.02em}.instrument h2{display:flex;justify-content:space-between;align-items:baseline}.instrument h2 span{font:.875rem var(--type-body);color:var(--color-muted)}.plot{margin:1.8rem 0 0}#plot{display:block;width:100%;height:auto;overflow:visible}#plot text{font:15px var(--type-body);fill:var(--color-muted)}#plot .grid{stroke:var(--color-border);stroke-width:1}#plot .staff{stroke:var(--color-accent);stroke-width:3}#plot .point{fill:var(--color-text)}#plot .selected{fill:var(--color-background);stroke:var(--color-attention);stroke-width:4}#readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--color-border)}#readings button{padding:1rem .6rem;border:0;border-radius:0;min-width:0;border-bottom:3px solid transparent;text-align:left}#readings button[aria-pressed=true]{border-bottom-color:var(--color-text);background:var(--color-selection)}#readings time{font-size:.875rem}#readings strong{display:block;font:2.25rem var(--type-display);white-space:nowrap}#readings small{font-size:.8rem;font-family:var(--type-body)}#sheet{border:1px solid var(--color-border);background:var(--color-surface);padding:1.5rem 2rem 2rem;box-shadow:0 4px 0 -1px var(--color-background),0 5px 0 var(--color-border);min-width:0}.sheet-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;font-size:.875rem;border-bottom:1px solid var(--color-border);padding-bottom:1rem;margin-bottom:1.5rem}#saved-status{color:var(--color-positive)}.reading-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem}.reading-heading h2{font-size:2rem}.reading-heading p{font:2.3rem var(--type-display)}.reading-heading small{font:1rem var(--type-body)}.byline{margin-top:.35rem;font-size:.875rem}.note{white-space:pre-wrap;overflow-wrap:anywhere;margin:1.2rem 0 1.4rem;font-size:1rem;line-height:1.7}.actions{display:flex;flex-wrap:wrap;gap:.65rem}form{margin-top:1.5rem}label{display:block;font-weight:600;margin-bottom:.5rem}textarea{display:block;width:100%;min-height:370px;resize:vertical;border:1px solid var(--color-muted);border-radius:3px;background:var(--color-raised);color:inherit;padding:.85rem;line-height:1.7;margin:0 0 1rem}#error{margin-top:.75rem;color:var(--color-negative)}footer{max-width:1360px;padding:0 3rem 2rem;margin:0 auto;color:var(--color-muted);font-size:.8rem}.ledger .workspace{display:block}.ledger .instrument{margin-bottom:2.5rem}.ledger .plot{display:none}.ledger #readings strong{font-size:4rem}.ledger #sheet{max-width:70rem}.ledger .note{column-count:2;column-gap:3rem}
+-@media(max-width:800px){header{padding:1rem 1.25rem}main{padding:1.65rem 1.25rem}.workspace{grid-template-columns:minmax(0,1fr);gap:1.75rem}.day{align-items:flex-start}.count{display:none}h1{font-size:2.8rem}.day p{font-size:.9rem}.day{margin-bottom:1.5rem}.instrument{padding-top:1rem}.plot{margin-top:.5rem}#sheet{padding:1.25rem}.reading-heading h2{font-size:1.8rem}footer{padding:0 1.25rem 1.5rem}.ledger .note{column-count:1}.ledger #readings strong{font-size:2.25rem}}
+-@media(max-width:360px){header{padding:.9rem 1rem}.brand{font-size:1.25rem}header button{padding:.6rem .7rem}main{padding:1.5rem 1rem}h1{font-size:2.5rem}#readings strong{font-size:1.9rem}#sheet{padding:1rem}h2{font-size:1.5rem}}
+-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}+
++:root {
++  --canvas: #f0f1e8; --sheet: #fcfcf4; --ink: #193d34; --quiet: #5a6e61;
++  --rule: #c2cbb8; --dark: #163c33; --light-ink: #edf0d9; --accent: #e0b76c;
++  --ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
++  --prose: Georgia, "Noto Serif CJK TC", serif;
++  --number: ui-monospace, "SFMono-Regular", Consolas, monospace;
++}
++* { box-sizing: border-box; }
++html { background: var(--canvas); color: var(--ink); }
++body { margin: 0; font: 1rem/1.5 var(--ui); }
++button, textarea { font: inherit; }
++button { min-height: 44px; border: 1px solid var(--rule); border-radius: 3px; padding: .55rem .85rem; color: inherit; background: transparent; cursor: pointer; }
++button:hover:not(:disabled) { background: #dce2d2; }
++button:disabled { opacity: .38; cursor: default; }
++button.primary { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
++button.primary:hover:not(:disabled) { background: #30634e; }
++button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 3px solid #a57125; outline-offset: 4px; }
++[hidden] { display: none !important; }
++header { max-width: 1376px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 3rem; border-bottom: 1px solid var(--rule); }
++.brand { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; font: 700 1.65rem/1 var(--prose); letter-spacing: -.04em; }
++.brand svg { flex: none; width: 24px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.65; }
++.brand circle { fill: #ba8c3f; stroke: none; }
++header button { border: 0; padding-inline: .35rem; font-size: .875rem; }
++header #export { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: .65rem; }
++header #export svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
++main { max-width: 1376px; margin: auto; padding: 2.2rem 3rem 2.6rem; }
++.day { margin-bottom: 2rem; display: flex; gap: 1.4rem; justify-content: space-between; align-items: flex-end; }
++h1 { margin: 0; font: 400 clamp(2.6rem,4.1vw,4.25rem)/.98 var(--prose); letter-spacing: -.055em; }
++.day p { margin: 0 0 .15rem; color: var(--quiet); font-size: .875rem; text-align: right; }
++.count { display: block; margin-top: .2rem; }
++.workspace { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.22fr); gap: 2.5rem; align-items: start; }
++.instrument { color: var(--light-ink); background: var(--dark); padding: 1.4rem 1.4rem 0; border-radius: 2px; }
++.instrument h2 { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; margin: 0 0 .6rem; font: 500 1rem var(--ui); }
++.instrument h2 span { font-size: .875rem; color: #c8d3b9; font-weight: 400; }
++.plot { height: 20rem; margin: .5rem -.3rem 1rem; }
++#plot { display: block; width: 100%; height: 100%; overflow: visible; }
++#plot .axis { font: .875rem var(--number); fill: #c8d3b9; }
++#plot .grid { stroke: #4b6b58; stroke-width: 1; }
++#plot .staff { stroke: #d0d7ba; stroke-width: 2; }
++#plot .point { fill: var(--light-ink); }
++#plot .selected { stroke: var(--accent); stroke-width: 3; fill: var(--dark); }
++#readings { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0 -1.4rem; border-top: 1px solid #58715a; }
++#readings button { min-width: 0; position: relative; padding: 1rem .65rem 1.1rem; border: 0; border-inline-end: 1px solid #58715a; border-radius: 0; text-align: center; color: var(--light-ink); }
++#readings button:last-child { border-inline-end: 0; }
++#readings button:hover { background: #2c5240; }
++#readings button[aria-pressed="true"] { background: #cfd8b6; color: #153a31; box-shadow: inset 0 4px 0 var(--accent); }
++#readings button:focus-visible { outline-color: var(--accent); outline-offset: -4px; }
++#readings time { display: block; font: .875rem var(--number); margin-bottom: .35rem; }
++#readings strong { display: block; font: 400 clamp(1.85rem,2.9vw,2.7rem)/1.1 var(--number); letter-spacing: -.055em; white-space: nowrap; }
++#readings small { font: .875rem var(--ui); letter-spacing: 0; }
++#sheet { min-width: 0; border-top: 3px solid var(--ink); padding: 0 0 1.25rem; }
++.sheet-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; padding: .85rem 0; border-bottom: 1px solid var(--rule); }
++.note-meta { display: flex; align-items: center; gap: .85rem; }
++#note-time { font: 1rem var(--number); }
++#saved-status { font-size: .75rem; color: var(--quiet); }
++.actions { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
++.actions button { font-size: .875rem; }
++.icon-button { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 44px; padding: 8px; }
++.icon-button svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
++.reading-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; margin-top: 1.5rem; }
++.reading-heading h2 { margin: 0; font: 400 2.25rem/1.1 var(--prose); letter-spacing: -.035em; }
++.reading-heading p { margin: 0; font: 1.85rem/1 var(--number); letter-spacing: -.035em; }
++.reading-heading small { font: 1rem var(--ui); }
++.byline { color: var(--quiet); margin: .5rem 0 0; font-size: .875rem; }
++.note { white-space: pre-wrap; overflow-wrap: anywhere; font: 1.0625rem/1.75 var(--prose); margin: .8rem 0 0; }
++form { margin-top: 1.2rem; }
++.editor-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: .6rem; }
++label { font-size: .875rem; font-weight: 600; }
++textarea { display: block; width: 100%; min-height: 22rem; max-height: 65vh; resize: vertical; padding: 1rem; background: var(--sheet); color: var(--ink); border: 1px solid var(--quiet); border-radius: 2px; font: 1.0625rem/1.75 var(--prose); }
++#error, #save-error { color: #963e27; font-size: .875rem; }
++#error:empty, #save-error:empty { display: none; }
++footer { max-width: 1376px; margin: auto; padding: 0 3rem 1.25rem; font-size: .75rem; color: var(--quiet); }
++
++.route-b { background: var(--canvas); min-height: 100vh; --canvas: #faf9f5; --sheet: #fffefa; --ink: #243743; --quiet: #5b6568; --rule: #c9ced0; --accent: #d17641; --dark: #243743; }
++.route-b .brand { font-family: var(--ui); font-size: 1.4rem; letter-spacing: -.055em; }
++.route-b h1 { font-family: var(--ui); font-weight: 650; letter-spacing: -.065em; }
++.route-b .workspace { grid-template-columns: 15rem minmax(0,1fr); gap: 3.5rem; }
++.route-b .instrument { display: flex; flex-direction: column; color: var(--ink); background: transparent; padding: 0; border-top: 3px solid var(--ink); }
++.route-b .instrument h2 { font-size: .875rem; padding: 1rem 0; margin: 0; }
++.route-b .instrument h2 span { color: var(--quiet); }
++.route-b #readings { order: 1; display: block; margin: 0; border-color: var(--rule); }
++.route-b #readings button { display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: left; color: var(--ink); border: 0; border-bottom: 1px solid var(--rule); padding: 1.3rem .8rem; }
++.route-b #readings button[aria-pressed="true"] { background: #e5e9e9; box-shadow: inset 4px 0 0 var(--accent); }
++.route-b #readings button:hover { background: #e5e9e9; }
++.route-b #readings strong { font-size: 2rem; }
++.route-b #readings time { margin: 0; }
++.route-b .plot { order: 2; height: 13rem; margin: 1.5rem -.3rem 0; }
++.route-b #plot .axis { fill: var(--quiet); }
++.route-b #plot .grid { stroke: #d4dadb; }
++.route-b #plot .staff { stroke: #6d8089; }
++.route-b #plot .point { fill: var(--ink); }
++.route-b #plot .selected { fill: var(--canvas); }
++.route-b #sheet { padding: 0 2rem 2rem; background: var(--sheet); border: 1px solid var(--rule); border-top: 3px solid var(--ink); }
++.route-b .note { max-width: 65ch; font-size: 1.125rem; }
++.route-b .reading-heading h2 { font-size: 2.75rem; }
++
++@media (max-width: 850px) {
++  header { padding: .9rem 20px; gap: 8px; }
++  main { padding: 1.6rem 20px 2rem; }
++  .day { display: block; margin-bottom: 1.5rem; }
++  h1 { font-size: 2.75rem; }
++  .day p { margin: .75rem 0 0; text-align: left; }
++  .count { display: none; }
++  .workspace, .route-b .workspace { grid-template-columns: minmax(0,1fr); gap: 1.75rem; }
++  .instrument { padding: 1rem 1rem 0; }
++  .plot { height: 14rem; margin: .3rem -.25rem .65rem; }
++  #readings { margin-inline: -1rem; }
++  #readings button { padding: .8rem .5rem .9rem; }
++  #readings strong { font-size: 2rem; }
++  .sheet-head { padding: .65rem 0; }
++  .reading-heading { margin-top: 1.2rem; }
++  .reading-heading h2 { font-size: 2rem; }
++  textarea { min-height: 20rem; }
++  footer { padding: 0 20px 1.25rem; }
++  .route-b #readings { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
++  .route-b #readings button { display: block; padding: .8rem .5rem; text-align: center; }
++  .route-b #readings time { margin-bottom: .3rem; }
++  .route-b .plot { height: 12rem; margin-top: .8rem; }
++  .route-b #sheet { padding: 0 1rem 1.5rem; }
++  .route-b .reading-heading h2 { font-size: 2rem; }
++}
++@media (max-width: 360px) {
++  header { padding-inline: 16px; }
++  main { padding: 1.5rem 16px; }
++  .brand { font-size: 1.25rem; }
++  h1 { font-size: 2.45rem; }
++  #readings strong, .route-b #readings strong { font-size: 1.7rem; }
++  .sheet-head { gap: .4rem; }
++  #read-actions { gap: .25rem; }
++  #edit { padding-inline: .5rem; }
++  .note-meta { gap: .375rem; }
++}
++@media (prefers-reduced-motion: reduce) {
++  *, *::before, *::after { scroll-behavior: auto !important; }
++}
++
++@media (max-width: 500px) {
++  header #export { width: 44px; padding: 8px; }
++  header #export .export-label { display: none; }
++}
++.instrument #readings.stacked-readings { grid-template-columns: minmax(0,1fr); }
++.instrument #readings.stacked-readings button { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-inline: 1rem; border-inline-end: 0; border-bottom: 1px solid #58715a; }
++.instrument #readings.stacked-readings button:last-child { border-bottom: 0; }
++.instrument #readings.stacked-readings time { margin: 0; }
+--- soundings-before/app.mjs
++++ soundings-after/app.mjs
+@@ -1,25 +1,215 @@
+ import {animateTo} from './brand/production.mjs';
+-const input=await (await fetch('./input.json')).json();
+-const storeKey='soundings-harbour-353';
+-let state=JSON.parse(localStorage.getItem(storeKey)||'null')||{data:structuredClone(input),selected:input.records[0].id,drafts:{},history:{}};
+-const $=s=>document.querySelector(s),current=()=>state.data.records.find(r=>r.id===state.selected),persist=()=>localStorage.setItem(storeKey,JSON.stringify(state));
+-document.body.classList.toggle('ledger',new URLSearchParams(location.search).get('composition')==='ledger');
+-const plot=$('#plot'),ns='http://www.w3.org/2000/svg';
+-function node(name,attrs,text){const n=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text)n.textContent=text;plot.append(n);return n}
+-const xy=r=>({x:64+(r.minutes-300)/900*520,y:304-r.water/4*260});
+-for(let n=0;n<=4;n++){const y=304-n/4*260;node('line',{x1:45,x2:610,y1:y,y2:y,class:'grid'});node('text',{x:20,y:y+5},String(n))}
+-for(const r of state.data.records){const p=xy(r);node('line',{x1:p.x,x2:p.x,y1:304,y2:p.y,class:'staff'});node('circle',{cx:p.x,cy:p.y,r:6,class:'point'});node('text',{x:p.x,y:340,'text-anchor':'middle'},r.time)}
+-const marker=node('circle',{cx:0,cy:0,r:12,class:'selected','aria-hidden':'true'});
+-let initial=true,editing=false;
+-for(const r of state.data.records){const b=document.createElement('button');b.dataset.id=r.id;b.innerHTML='<time>'+r.time+'</time><strong>'+r.water.toFixed(1)+' <small>m</small></strong>';b.setAttribute('aria-label',r.time+', '+r.name+', '+r.water+' metres');b.onclick=()=>select(r.id);$('#readings').append(b)}
+-function render(){const r=current();for(const b of $('#readings').children)b.setAttribute('aria-pressed',String(b.dataset.id===r.id));$('#note-time').textContent=r.time+' / 9 December';$('#note-title').textContent=r.name;$('#water').innerHTML=r.water.toFixed(1)+' <small>m</small>';$('#observer').textContent='Recorded by '+r.observer;$('#note-body').textContent=r.note;$('#undo').hidden=!(state.history[r.id]?.length);$('#saved-status').textContent=state.drafts[r.id]!==undefined?'Draft':'Saved';const p=xy(r),target={transform:'translate('+p.x+'px,'+p.y+'px)'};if(initial){marker.style.transform=target.transform;initial=false}else window.lastMotion=animateTo(marker,target,{milliseconds:240});$('#read-view').hidden=editing;$('#edit-view').hidden=!editing;if(editing)$('#note-editor').value=state.drafts[r.id]??r.note}
+-function select(id,push=true){if(!state.data.records.some(r=>r.id===id))return;state.selected=id;editing=state.drafts[id]!==undefined;persist();if(push&&location.hash!=='#'+id)history.pushState({id},'','#'+id);render()}
+-$('#edit').onclick=()=>{editing=true;render();$('#note-editor').focus()};
+-$('#note-editor').addEventListener('input',()=>{const r=current(),value=$('#note-editor').value;if(value===r.note)delete state.drafts[r.id];else state.drafts[r.id]=value;persist();$('#saved-status').textContent=state.drafts[r.id]!==undefined?'Draft':'Saved'});
+-$('#cancel').onclick=()=>{delete state.drafts[state.selected];persist();editing=false;render();$('#edit').focus()};
+-$('#edit-view').onsubmit=e=>{e.preventDefault();const r=current(),value=$('#note-editor').value,old=structuredClone(state);if(value!==r.note){(state.history[r.id]??=[]).push(r.note);r.note=value}delete state.drafts[r.id];try{persist();editing=false;$('#error').textContent='';render();$('#edit').focus()}catch(e){state=old;$('#error').textContent='The note could not be saved. Keep this window open and try again.'}};
+-$('#undo').onclick=()=>{const r=current();r.note=state.history[r.id].pop();persist();render();$('#edit').focus()};
+-$('#export').onclick=()=>{const data={...state.data,drafts:state.drafts,history:state.history},url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='inner-harbour-2026-12-09.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+-addEventListener('popstate',()=>select(location.hash.slice(1)||state.selected,false));
+-const requested=location.hash.slice(1);if(requested&&state.data.records.some(r=>r.id===requested))state.selected=requested;
+-editing=state.drafts[state.selected]!==undefined;render();window.soundingsSnapshot=()=>structuredClone(state);+
++const input = await (await fetch('./input.json')).json();
++const storeKey = 'soundings-harbour-353';
++const {drafts = {}, history: savedHistory = {}, redo = {}, ...data} = input;
++let state = JSON.parse(localStorage.getItem(storeKey) || 'null') || {
++  data: structuredClone(data), selected: data.records[0].id,
++  drafts: structuredClone(drafts), history: structuredClone(savedHistory), redo: structuredClone(redo)
++};
++state.redo ??= {};
++const $ = selector => document.querySelector(selector);
++const current = () => state.data.records.find(record => record.id === state.selected);
++const persist = () => localStorage.setItem(storeKey, JSON.stringify(state));
++const editor = $('#note-editor');
++let editing = state.drafts[state.selected] !== undefined;
++let marker, plotSize;
++document.body.classList.toggle('route-b', new URLSearchParams(location.search).get('composition') === 'ledger');
++
++function svgNode(name, attrs, text) {
++  const node = document.createElementNS('http://www.w3.org/2000/svg', name);
++  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
++  if (text !== undefined) node.textContent = text;
++  $('#plot').append(node);
++  return node;
++}
++let plotNodes;
++function point(record) {
++  const {width, top, bottom, left, right} = plotSize;
++  const first = state.data.records[0].minutes, last = state.data.records.at(-1).minutes;
++  return {x: left + (record.minutes - first) / (last - first) * (width - left - right),
++    y: bottom - record.water / 4 * (bottom - top)};
++}
++function drawPlot() {
++  const plot = $('#plot');
++  if (!plotNodes) {
++    svgNode('title', {id:'plot-title'}, 'Measured water levels');
++    svgNode('desc', {id:'plot-desc'}, state.data.records.map(r => r.time + ', ' + r.water + ' metres').join('. '));
++    plotNodes = {
++      grid: Array.from({length:5}, (_, n) => ({
++        line:svgNode('line', {class:'grid'}),
++        text:svgNode('text', {'text-anchor':'middle',class:'axis'}, n)
++      })),
++      records: state.data.records.map(record => ({
++        line:svgNode('line', {class:'staff'}),
++        circle:svgNode('circle', {r:5,class:'point'}),
++        text:svgNode('text', {'text-anchor':'middle',class:'axis'}, record.time)
++      }))
++    };
++    marker = svgNode('circle', {r:10,class:'selected','aria-hidden':'true'});
++  }
++  const font = parseFloat(getComputedStyle(plotNodes.grid[0].text).fontSize);
++  plot.parentElement.style.minHeight = font * 10 + 'px';
++  const rect = plot.getBoundingClientRect();
++  const width = rect.width, height = rect.height;
++  plot.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
++  const times = plotNodes.records.map(node => node.text.getBBox().width);
++  const yWidth = Math.max(...plotNodes.grid.map(node => node.text.getBBox().width));
++  const left = Math.max(yWidth + 18, times[0] / 2 + 4);
++  const right = times.at(-1) / 2 + 4;
++  plotSize = {width,height,left,right,top:font,bottom:height-font*1.65-8};
++  const positions = state.data.records.map(point);
++  const stagger = positions.some((p, i) => i > 0 &&
++    p.x - positions[i-1].x < (times[i] + times[i-1]) / 2 + 8);
++  const rows = stagger ? 2 : 1;
++  plotSize.bottom = height - font * 1.65 * rows - 8;
++  const set = (node, attrs) => {
++    for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
++  };
++  plotNodes.grid.forEach((node,n) => {
++    const y=point({minutes:state.data.records[0].minutes,water:n}).y;
++    set(node.line,{x1:yWidth+12,x2:width-4,y1:y,y2:y});
++    set(node.text,{x:yWidth/2+2,y:y+font*.35});
++  });
++  plotNodes.records.forEach((node,i) => {
++    const p=point(state.data.records[i]);
++    set(node.line,{x1:p.x,x2:p.x,y1:plotSize.bottom,y2:p.y});
++    set(node.circle,{cx:p.x,cy:p.y});
++    const row=stagger ? i%2 : 0;
++    set(node.text,{x:p.x,y:height-8-(rows-1-row)*font*1.65});
++  });
++  positionMarker(false);
++}
++function arrangeReadings() {
++  const nav=$('#readings'), column=nav.getBoundingClientRect().width/3;
++  const textWidth=node=>{
++    const range=document.createRange(); range.selectNodeContents(node);
++    return range.getBoundingClientRect().width;
++  };
++  const stacked=[...nav.children].some(button =>
++    Math.max(textWidth(button.querySelector('strong')),textWidth(button.querySelector('time'))) + 20 > column);
++  nav.classList.toggle('stacked-readings',stacked);
++}
++function positionMarker(animate) {
++  if (!marker) return;
++  const p = point(current()), target = {transform: 'translate(' + p.x + 'px,' + p.y + 'px)'};
++  if (animate) window.lastMotion = animateTo(marker, target, {milliseconds: 240});
++  else marker.style.transform = target.transform;
++}
++for (const record of state.data.records) {
++  const button = document.createElement('button');
++  button.dataset.id = record.id;
++  button.innerHTML = '<time>' + record.time + '</time><strong>' + record.water.toFixed(1) + '<small> m</small></strong>';
++  button.onclick = () => select(record.id);
++  $('#readings').append(button);
++}
++function syncNativeHistory() {
++  if (!editing) return;
++  $('#typing-undo').disabled = !document.queryCommandEnabled('undo');
++  $('#typing-redo').disabled = !document.queryCommandEnabled('redo');
++}
++function render({animate = true} = {}) {
++  const record = current();
++  for (const button of $('#readings').children) button.setAttribute('aria-pressed', String(button.dataset.id === record.id));
++  $('#note-time').textContent = record.time;
++  $('#note-title').textContent = record.name;
++  $('#water-value').textContent = record.water.toFixed(1);
++  $('#observer').textContent = record.observer;
++  $('#note-body').textContent = record.note;
++  $('#undo').disabled = !state.history[record.id]?.length;
++  $('#redo').disabled = !state.redo[record.id]?.length;
++  $('#saved-status').textContent = state.drafts[record.id] !== undefined ? 'Draft' : 'Saved';
++  $('#read-actions').hidden = editing;
++  $('#read-view').hidden = editing;
++  $('#edit-view').hidden = !editing;
++  if (editing) editor.value = state.drafts[record.id] ?? record.note;
++  positionMarker(animate);
++  queueMicrotask(syncNativeHistory);
++}
++function select(id, push = true) {
++  if (!state.data.records.some(record => record.id === id)) return;
++  state.selected = id;
++  editing = state.drafts[id] !== undefined;
++  persist();
++  if (push && location.hash !== '#' + id) history.pushState({id}, '', '#' + id);
++  render();
++}
++$('#edit').onclick = () => { editing = true; render({animate:false}); editor.focus(); };
++editor.addEventListener('input', () => {
++  const record = current();
++  if (editor.value === record.note) delete state.drafts[record.id];
++  else state.drafts[record.id] = editor.value;
++  persist();
++  const status = state.drafts[record.id] !== undefined ? 'Draft' : 'Saved';
++  if ($('#saved-status').textContent !== status) $('#saved-status').textContent = status;
++  queueMicrotask(syncNativeHistory);
++});
++document.addEventListener('selectionchange', syncNativeHistory);
++for (const command of ['undo', 'redo']) {
++  const button = $('#typing-' + command);
++  button.addEventListener('pointerdown', event => event.preventDefault());
++  button.onclick = () => {
++    editor.focus({preventScroll:true});
++    document.execCommand(command);
++    syncNativeHistory();
++  };
++}
++$('#cancel').onclick = () => {
++  delete state.drafts[state.selected]; persist(); editing = false; render({animate:false}); $('#edit').focus();
++};
++$('#edit-view').onsubmit = event => {
++  event.preventDefault();
++  const record = current(), value = editor.value, old = structuredClone(state);
++  if (value !== record.note) {
++    (state.history[record.id] ??= []).push(record.note);
++    record.note = value;
++    state.redo[record.id] = [];
++  }
++  delete state.drafts[record.id];
++  try {
++    persist(); editing = false; $('#error').textContent = ''; render({animate:false}); $('#edit').focus();
++  } catch {
++    state = old;
++    $('#error').textContent = 'The note could not be saved. Keep this window open and try again.';
++  }
++};
++function replayCorrection(direction) {
++  const record = current(), from = direction === 'undo' ? state.history : state.redo;
++  const to = direction === 'undo' ? state.redo : state.history;
++  if (editing || !from[record.id]?.length) return;
++  const old = structuredClone(state), origin = document.activeElement;
++  (to[record.id] ??= []).push(record.note);
++  record.note = from[record.id].pop();
++  try {
++    persist(); render({animate:false});
++    const successor = origin?.disabled ? $('#' + (direction === 'undo' ? 'redo' : 'undo')) : origin;
++    (successor?.isConnected ? successor : $('#edit')).focus();
++  } catch {
++    state = old;
++    $('#save-error').textContent = 'The correction could not be saved. Try again.';
++  }
++}
++$('#undo').onclick = () => replayCorrection('undo');
++$('#redo').onclick = () => replayCorrection('redo');
++document.addEventListener('keydown', event => {
++  if (event.isComposing || editing || !(event.ctrlKey || event.metaKey) || event.altKey ||
++      event.target.closest('input,textarea,[contenteditable="true"]')) return;
++  const key = event.key.toLowerCase();
++  const direction = key === 'z' ? (event.shiftKey ? 'redo' : 'undo') : key === 'y' ? 'redo' : null;
++  if (direction) { event.preventDefault(); replayCorrection(direction); }
++});
++$('#export').onclick = () => {
++  const exported = {...state.data, drafts:state.drafts, history:state.history, redo:state.redo};
++  const url = URL.createObjectURL(new Blob([JSON.stringify(exported,null,2)], {type:'application/json'}));
++  const link = document.createElement('a'); link.href = url; link.download = 'inner-harbour-2026-12-09.json'; link.click();
++  setTimeout(() => URL.revokeObjectURL(url), 1000);
++};
++addEventListener('popstate', () => select(location.hash.slice(1) || state.selected, false));
++const requested = location.hash.slice(1);
++if (requested && state.data.records.some(record => record.id === requested)) state.selected = requested;
++editing = state.drafts[state.selected] !== undefined;
++render({animate:false});
++const layoutObserver=new ResizeObserver(() => { arrangeReadings(); drawPlot(); });
++layoutObserver.observe($('#plot'));
++layoutObserver.observe($('#readings'));
++window.soundingsSnapshot = () => structuredClone(state);
+--- soundings-before/index.html
++++ soundings-after/index.html
+@@ -1 +1,56 @@
+-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soundings — Inner harbour</title><link rel="stylesheet" href="app.css"><body><header><a href="./" class="brand">≋ Soundings</a><button id="export">Export day</button></header><main><div class="day"><div><h1>Inner harbour</h1><p><time datetime="2026-12-09">Wednesday, 9 December 2026</time></p></div><span class="count">3 observations</span></div><div class="workspace"><section class="instrument" aria-labelledby="readings-title"><h2 id="readings-title">Water readings <span>metres</span></h2><div class="plot"><svg id="plot" viewBox="0 0 640 360" role="img" aria-labelledby="plot-title plot-desc"><title id="plot-title">Measured water levels</title><desc id="plot-desc">06:10, 0.8 metres. 12:35, 3.4 metres. 18:55, 1.1 metres. Select an observation below to read its full note.</desc></svg></div><nav id="readings" aria-label="Observations"></nav></section><article id="sheet" aria-labelledby="note-title"><div class="sheet-head"><span id="note-time"></span><span id="saved-status" role="status"></span></div><div class="reading-heading"><h2 id="note-title"></h2><p id="water"></p></div><p class="byline" id="observer"></p><div id="read-view"><div id="note-body" class="note"></div><div class="actions"><button id="edit" class="primary">Edit note</button><button id="undo" hidden>Undo correction</button></div></div><form id="edit-view" hidden><label for="note-editor">Field note</label><textarea id="note-editor" spellcheck="false"></textarea><div class="actions"><button type="submit" class="primary">Save note</button><button id="cancel" type="button">Cancel</button></div><p id="error" role="alert"></p></form></article></div></main><footer>Inner harbour field log</footer><script type="module" src="app.mjs"></script></body></html>+<!doctype html>
++<html lang="en">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width,initial-scale=1">
++  <meta name="text-scale" content="scale">
++  <title>Soundings — Inner harbour</title>
++  <link rel="stylesheet" href="app.css">
++</head>
++<body>
++<header>
++  <a href="./" class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3v26M9 7h13M9 13h8M9 19h13M9 25h8"/><circle cx="23" cy="25" r="3"/></svg><span>Soundings</span></a>
++  <button id="export" aria-label="Export day" title="Export day"><span class="export-label">Export day</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg></button>
++</header>
++<main>
++  <div class="day">
++    <h1>Inner harbour</h1>
++    <p><time datetime="2026-12-09">Wednesday, 9 December 2026</time><span class="count">3 observations</span></p>
++  </div>
++  <div class="workspace">
++    <section class="instrument" aria-labelledby="readings-title">
++      <h2 id="readings-title">Water readings <span>metres</span></h2>
++      <div class="plot"><svg id="plot" role="img" aria-labelledby="plot-title plot-desc"></svg></div>
++      <nav id="readings" aria-label="Observations"></nav>
++    </section>
++    <article id="sheet" aria-labelledby="note-title">
++      <div class="sheet-head">
++        <div class="note-meta"><time id="note-time"></time><span id="saved-status" role="status"></span></div>
++        <div class="actions" id="read-actions">
++          <button id="edit" class="primary">Edit note</button>
++          <button id="undo" class="icon-button" aria-label="Undo correction" title="Undo correction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 4 11l5 5M4 11h9a6 6 0 0 1 6 6"/></svg></button>
++          <button id="redo" class="icon-button" aria-label="Redo correction" title="Redo correction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6 5 5-5 5m5-5h-9a6 6 0 0 0-6 6"/></svg></button>
++        </div>
++      </div>
++      <div class="reading-heading"><h2 id="note-title"></h2><p id="water"><span id="water-value"></span><small> m</small></p></div>
++      <p class="byline" id="observer"></p>
++      <div id="read-view"><div id="note-body" class="note"></div><p id="save-error" role="alert"></p></div>
++      <form id="edit-view" hidden>
++        <div class="editor-head"><label for="note-editor">Field note</label>
++          <div class="actions">
++            <button id="typing-undo" type="button" class="icon-button" aria-label="Undo typing" title="Undo typing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 4 11l5 5M4 11h9a6 6 0 0 1 6 6"/></svg></button>
++            <button id="typing-redo" type="button" class="icon-button" aria-label="Redo typing" title="Redo typing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6 5 5-5 5m5-5h-9a6 6 0 0 0-6 6"/></svg></button>
++            <button type="submit" class="primary">Save note</button>
++            <button id="cancel" type="button">Cancel</button>
++          </div>
++        </div>
++        <textarea id="note-editor" spellcheck="false"></textarea>
++        <p id="error" role="alert"></p>
++      </form>
++    </article>
++  </div>
++</main>
++<footer>Inner harbour field log</footer>
++<script type="module" src="app.mjs"></script>
++</body>
++</html>
+--- soundings-before/input.json
++++ soundings-after/input.json
+@@ -12,7 +12,7 @@
+       "water": 0.8,
+       "name": "Low water",
+       "observer": "Mara Chen",
+-      "note": "\nThe lower ladder is fully exposed. Read the staff from the north edge of the landing; the south face is wet and difficult to distinguish.\n\n保留原始讀值 0.8 m。晨光尚未照到尺面，下一班請從同一位置複讀；不要把照片中的濕痕當作新讀值。\n\nLeave the small brass marker attached to the rail. It identifies the fixed reading point for the afternoon return.\n"
++      "note": "\nThe lower ladder is fully exposed. Read the staff from the north edge of the landing; the south face is wet and difficult to distinguish.\n\n保留原始讀值 0.8 m。晨光尚未照到尺面，下一班請從同一位置複讀；不要把照片中的濕痕當作新讀值。\n\nLeave the small brass marker attached to the rail. It identifies the fixed reading point for the afternoon return.\n\nHandover correction: use the north landing; the brass marker remains in place.\n交班補記：下午仍從北側平台複讀。\n"
+     },
+     {
+       "id": "obs-1235",
+@@ -21,7 +21,7 @@
+       "water": 3.4,
+       "name": "High water",
+       "observer": "Ellis Reed",
+-      "note": "\nThe water reaches the third horizontal joint below the landing. Recorded 3.4 m at the same staff and reading point as the morning observation.\n\nA delivery vessel passed before the reading. Waited until its wake cleared, then repeated the observation. The original photograph and this complete note belong to observation obs-1235.\n\n下次交班：先看尺面，再寫讀值；保留這段原文與換行。\n"
++      "note": "\nThe water reaches the third horizontal joint below the landing. Recorded 3.4 m at the same staff and reading point as the morning observation.\n\nA delivery vessel passed before the reading. Waited until its wake cleared, then repeated the observation. The original photograph and this complete note belong to observation obs-1235.\n\n下次交班：先看尺面，再寫讀值；保留這段原文與換行。\n\nPending follow-up: ask Ellis to confirm the cleared wake before next tide.\n待續：交班時確認船浪已平復。\n"
+     },
+     {
+       "id": "obs-1855",
+@@ -32,5 +32,16 @@
+       "observer": "Noor Ahmed",
+       "note": "\nThe lower landing is visible again. A steady wind is moving the surface from the outer harbour; the reading is 1.1 m at 18:55.\n\nKeep the evening observation separate from the morning low-water reading. The two values refer to different times, and both remain in the exported field log.\n\nClosing note: replace the staff cover, leave the brass marker in place, and return the observation book to shelf C2.\n"
+     }
+-  ]
++  ],
++  "drafts": {
++    "obs-1855": "\nThe lower landing is visible again. A steady wind is moving the surface from the outer harbour; the reading is 1.1 m at 18:55.\n\nKeep the evening observation separate from the morning low-water reading. The two values refer to different times, and both remain in the exported field log.\n\nClosing note: replace the staff cover, leave the brass marker in place, and return the observation book to shelf C2.\n\nNext shift: inspect the staff cover and leave the brass marker on the north rail.\n下一班：檢查尺套，保留北側欄杆的黃銅標記。\n"
++  },
++  "history": {
++    "obs-0610": [
++      "\nThe lower ladder is fully exposed. Read the staff from the north edge of the landing; the south face is wet and difficult to distinguish.\n\n保留原始讀值 0.8 m。晨光尚未照到尺面，下一班請從同一位置複讀；不要把照片中的濕痕當作新讀值。\n\nLeave the small brass marker attached to the rail. It identifies the fixed reading point for the afternoon return.\n"
++    ],
++    "obs-1235": [
++      "\nThe water reaches the third horizontal joint below the landing. Recorded 3.4 m at the same staff and reading point as the morning observation.\n\nA delivery vessel passed before the reading. Waited until its wake cleared, then repeated the observation. The original photograph and this complete note belong to observation obs-1235.\n\n下次交班：先看尺面，再寫讀值；保留這段原文與換行。\n"
++    ]
++  }
+ }

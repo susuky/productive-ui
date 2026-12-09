@@ -9,10 +9,14 @@ The executable Python CLI combines focused self-authored review actions with an 
 ~~~sh
 python3 scripts/apple-guidance.py search sidebar compact --platform iPad --framework SwiftUI --read
 python3 scripts/apple-guidance.py keyboard maximum "Dynamic Type" editor --platform iPhone --framework UIKit --read
+python3 scripts/apple-guidance.py multiline text editing --platform Mac --framework AppKit --limit 2 --article
+python3 scripts/apple-guidance.py undo saved changes --platform Mac --framework AppKit --limit 2 --article
 python3 scripts/apple-guidance.py document windows close restore key --platform Mac --framework AppKit --read
 ~~~
 
 Run these commands from this skill directory, or use the script's full path from any directory. Platform aliases include iPhone/iOS, iPad/iPadOS and Mac/macOS. Framework names are case-insensitive. The lookup also accepts Flutter, React-Native, Tauri, Electron, WidgetKit and ActivityKit. Catalog entries require reading the actual platform subsection; their index timestamps describe topic discovery.
+
+Natural multiline-editing requests return the applicable native text control and Text views guidance. The AppKit route includes NSTextView, allowsUndo and the document's UndoManager; UIKit and SwiftUI return their own native implementation sources. Search uses complete terms and common inflections.
 
 Each result contains its applicability condition, concrete review actions and original Apple URL. The optional **--read** retrieves the current official Markdown page and reports the read time, HTTP outcome, title, framework and source-provided API availability. **--format json** exposes the same fields for a review record.
 
@@ -122,6 +126,6 @@ Translate the responsibility and the runtime behavior before choosing a similarl
 
 ## Index ownership and maintenance
 
-The focused index is **data/apple-guidance.json**: 18 reviewed entries covering HIG, SwiftUI, UIKit and AppKit. **data/apple-topics.json** contains 166 official topic links; **data/apple-frameworks.json** carries implementation boundaries and primary routes. Each has an original URL, readable URL, inspection time, platform/framework tags, applicability conditions and self-authored review actions. All current entries were read from official Apple sources on 2026-12-05.
+The focused index is **data/apple-guidance.json**: 23 reviewed entries covering HIG, SwiftUI, UIKit and AppKit. **data/apple-topics.json** contains 166 official topic links; **data/apple-frameworks.json** carries implementation boundaries and primary routes. Each has an original URL, readable URL, inspection time, platform/framework tags, applicability conditions and self-authored review actions. The original 18 focused entries retain their 2026-12-05 inspection times. The five text-editing and Undo/Redo entries carry their actual 2026-12-09 official-source reads. Catalog discovery and live article reads retain their own dates.
 
 Update the relevant entry after reading its current primary page. Store concise original guidance and source metadata. Current source reads happen on demand. The optional project-local source directory supports complete offline article reading; the installed Skill carries the focused index and framework routes.

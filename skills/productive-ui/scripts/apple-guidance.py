@@ -31,8 +31,17 @@ def framework(value):
     return result
 
 
+INFLECTIONS = {
+    "editing": "edit", "editable": "edit", "edited": "edit", "editors": "editor",
+    "saving": "save", "saved": "save", "changes": "change",
+    "windows": "window", "documents": "document", "fields": "field",
+    "views": "view", "keyboards": "keyboard", "menus": "menu", "buttons": "button",
+}
+
+
 def words(value):
-    return set(re.findall(r"[a-z0-9]+|[\u3400-\u9fff]+", value.casefold())) - STOP
+    tokens = re.findall(r"[a-z0-9]+|[\u3400-\u9fff]+", value.casefold())
+    return {INFLECTIONS.get(token, token) for token in tokens} - STOP
 
 
 def applies(entry, selected_platform, selected_framework):
@@ -51,10 +60,10 @@ def lookup(entries, query, selected_platform, selected_framework, topic, entry_i
             continue
         if entry_id and entry["id"] != entry_id:
             continue
-        keywords = " ".join(entry["keywords"]).casefold()
-        title = entry["title"].casefold()
-        detail = (entry["applies_when"] + " " + " ".join(entry["review_actions"])).casefold()
-        found = sorted(t for t in terms if t in keywords or t in title or t in detail)
+        keywords = words(" ".join(entry["keywords"]))
+        title = words(entry["title"])
+        detail = words(entry["applies_when"] + " " + " ".join(entry["review_actions"]))
+        found = sorted(terms & (keywords | title | detail))
         if terms and not found and not entry_id:
             continue
         rank = sum(5 * (t in keywords) + 3 * (t in title) + (t in detail) for t in found)

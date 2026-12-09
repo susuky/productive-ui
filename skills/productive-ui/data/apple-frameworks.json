@@ -76,5 +76,45 @@
       "https://developer.apple.com/documentation/activitykit",
       "https://developer.apple.com/design/human-interface-guidelines/live-activities"
     ]
+  },
+  "appkit": {
+    "boundary": "AppKit owns native text views, Edit-menu commands, windows and document lifecycle. Use NSTextView for multiline text and the document or responder UndoManager for reversible changes.",
+    "review_actions": [
+      "Inspect NSTextView's allowsUndo and the actual responder/document UndoManager.",
+      "Operate native text Undo/Redo, then Undo/Redo a committed document correction through the standard Edit menu and shortcuts.",
+      "With two document windows, verify commands target the focused document; save, close and reopen the complete work."
+    ],
+    "sources": [
+      "https://developer.apple.com/documentation/appkit/nstextview",
+      "https://developer.apple.com/documentation/appkit/nstextview/allowsundo",
+      "https://developer.apple.com/documentation/appkit/nsdocument/undomanager",
+      "https://developer.apple.com/documentation/foundation/undomanager"
+    ]
+  },
+  "uikit": {
+    "boundary": "UIKit text controls own native editing, selection and keyboard behavior. Use UITextView for multiline content and existing view-controller/responder state for the surrounding task.",
+    "review_actions": [
+      "Read UITextView and its delegate/text-container APIs against the installed SDK.",
+      "Use the existing keyboard layout guide and Dynamic Type settings; operate the last line and Save with the keyboard present.",
+      "Keep native Undo/Redo and selection while committing the complete value to its intended record, then return."
+    ],
+    "sources": [
+      "https://developer.apple.com/documentation/uikit/uitextview",
+      "https://developer.apple.com/documentation/uikit/uikeyboardlayoutguide",
+      "https://developer.apple.com/documentation/uikit/scaling-fonts-automatically"
+    ]
+  },
+  "swiftui": {
+    "boundary": "SwiftUI owns view state, selection and navigation. Use TextEditor for multiline editing and the environment UndoManager for reversible actions supported by the native host.",
+    "review_actions": [
+      "Read TextEditor's binding and selection APIs against the deployment target.",
+      "Keep text, focus and selection associated with the record's stable identity while navigation adapts.",
+      "Operate native editing and committed-action Undo/Redo, then save, navigate away and return to the complete value."
+    ],
+    "sources": [
+      "https://developer.apple.com/documentation/swiftui/texteditor",
+      "https://developer.apple.com/documentation/swiftui/environmentvalues/undomanager",
+      "https://developer.apple.com/documentation/swiftui/navigationsplitview"
+    ]
   }
 }

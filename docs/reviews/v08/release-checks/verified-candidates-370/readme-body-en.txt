@@ -1,0 +1,62 @@
+# From direction to daily use
+
+Productive UI connects the decisions a design engineer makes across the whole product:
+
+| Moment | What the agent does |
+| --- | --- |
+| The first impression | Builds distinct compositions, chooses typography, color, imagery and spatial hierarchy, then compares actual rendered screens. |
+| The ordinary task | Implements the complete flow, keeps primary work visible, and tests editing, undo, history, handoff and original files with real content. |
+| The next improvement | Uses the product, identifies the most consequential friction, repairs it and repeats the same task on desktop and phone. |
+
+The installed [60-file package](docs/reviews/v08/skill-refinement-359/README.md) loads the relevant guidance and tools for the current task: visual direction, brand material, interaction, accessibility, motion, charts, editable diagrams, Apple platforms and frontend implementation.
+
+## From a brief to something you can use
+
+| Product | Try it | Follow the design |
+| --- | --- | --- |
+| [Frame Studio / 留白](https://susuky.github.io/productive-ui/studies/frame-studio/) | Bring artwork, choose materials and prepare a complete framing quote. | [Ordinary brief](docs/reviews/v08/novice-builder-201/README.md) · [Refinement](docs/reviews/v08/interface-refinement-319/README.md) |
+| [MANRI / 慢日](https://susuky.github.io/productive-ui/studies/plain-brief-photography/) | Send original references and continue a photography inquiry. | [Two visual directions](docs/reviews/v08/brand-first-40/README.md) |
+| [Cue Desk](https://susuky.github.io/productive-ui/apps/cue-desk/) | Run a show, correct its running order and hand over the complete work. | [Actual before/after](docs/reviews/v08/cue-shoe-refinement-346/README.md) |
+| [Shoe Bench / 履修所](https://susuky.github.io/productive-ui/apps/shoe-bench/) | Receive original photos, record payments and complete pickup. | [Actual before/after](docs/reviews/v08/cue-shoe-refinement-346/README.md) |
+
+[Explore all sixteen working projects](https://susuky.github.io/productive-ui/work/) · [Browse the before/after catalogue](https://susuky.github.io/productive-ui/cases/)
+
+## Improve the product through use
+
+**Training Atlas:** reading three saved plans now leaves every original draft unchanged. Its compact phone toolbar remains 51px high at normal text size and reflows at 200%. Two new complete planning tasks survive a whole-process offline restart and two empty native restores. [Actual paired screens and complete source](docs/reviews/v08/actual-refinement-368/README.md).
+
+**Kanso:** a continuous reading surface brings the first desktop paragraph from y=274 to y=182 while keeping the original 17px body text. Original history stays fully readable, and native undo/redo survives reload. Complete work includes 24 notes, 83 versions and 18 attachments. [Measurements](docs/reviews/v08/actual-refinement-365/BENCHMARK.md) · [Run the complete candidate](docs/reviews/v08/actual-refinement-365/REVIEWER-START.md).
+
+**Silver Room:** the film-processing workspace handles incoming updates, pending edits, payments and complete customer delivery. Its final work contains 15 orders, four drafts, 104 history entries and 33 original files. [Before/after and runnable material](docs/reviews/v08/novice-refinement-351/README.md).
+
+[Download complete candidates, original inputs and replay material](docs/reviews/v08/release-checks/verified-candidates-370/README.md).
+
+## Independent reviews
+
+Reviewers receive ordinary tasks and complete workspaces, seal their own criteria and first impressions, operate the product, then assess the Skill through a new build and comparison with nine official alternatives. Original failures and scores stay attached to the exact source reviewed.
+
+| Exact reviewed product | Score | Daily use | World-class judgment |
+| --- | ---: | --- | --- |
+| [Atlas 358 · review 364](docs/reviews/v08/atlas-cold-364/phase1-final.md) | 88/100 | Yes | No |
+| [Kanso 356 · review 361](docs/reviews/v08/kanso-cold-361/phase1-report-sealed.md) | 89/100 | Yes | No |
+| [Silver Room 340 · review 345](docs/reviews/v08/novice-product-cold-345/review.md) | 94/100 | Yes | No |
+
+The subsequent Atlas 368 and Kanso 365 repairs have complete implementation evidence and await their own independent judgments. Skill 359 is under independent assessment. The earlier Skill 352 reviews scored [90/100](docs/reviews/v08/kanso-cold-353/phase2/PHASE2-REPORT-SEALED.md) and [91/100](docs/reviews/v08/atlas-cold-354/phase2-skill-adoption-review.md): both adopted it as the main UI Skill and accepted autonomous design engineering; both retained specialist packages. Their novice-world-class decisions were No and Yes respectively.
+
+[Complete review register](docs/reviews/v08/README.md) · [Comparison method](https://susuky.github.io/productive-ui/compare/) · [Earlier release notes and judgments](https://github.com/susuky/productive-ui/blob/ec3913c63bd83caae203ee4e93f6a56a5f0263c1/README.md).
+
+## Work with existing sources
+
+Start from a running app, a screenshot, existing brand material or a native diagram. The Skill includes [live interface selection](docs/studies/live-selection/README.md), [editable diagram workflows](docs/studies/source-import/README.md), [rendered accessibility measurement](skills/productive-ui/references/measure.md) and [Apple platform routes](skills/productive-ui/references/apple-guidance.md).
+
+## Discoverability
+
+The public site has readable initial HTML, canonical and social metadata, structured data, a sitemap and traceable evidence. [Public observations](docs/discoverability/README.md).
+
+This work produced the separate [AI Discoverability repository](https://github.com/susuky/ai-discoverability) for traditional SEO, GEO and LLMO. Its [actual publication case](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/promotion-362) preserves route identity when complete app candidates go live. Google rank one for the unquoted query productive-ui remains an unmet target in the retained observation.
+
+## Contribute
+
+Bring a concrete task, the current product and the improvement you observed. Keep before/after conditions comparable and preserve the original outcomes.
+
+[MIT](LICENSE) · Created by [susuky](https://github.com/susuky)

@@ -1,0 +1,37 @@
+{
+  "server-A": {
+    "pid": 1726989,
+    "argv": [
+      "/home/nvidia/.nvm/versions/node/v24.15.0/bin/node",
+      "tools/launch-kanso.mjs",
+      "source"
+    ]
+  },
+  "xvfb-A": {
+    "pid": 1726990,
+    "argv": [
+      "Xvfb",
+      ":361",
+      "-screen",
+      "0",
+      "1600x1200x24",
+      "-nolisten",
+      "tcp"
+    ]
+  },
+  "chrome-A": {
+    "pid": 1726991,
+    "argv": [
+      "/usr/bin/google-chrome",
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=26982",
+      "--user-data-dir=/home/nvidia/ping/productive-ui/.artifacts/kanso-cold-361/profile-A",
+      "--window-size=1440,1000",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "about:blank"
+    ]
+  }
+}

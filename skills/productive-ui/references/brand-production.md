@@ -34,7 +34,7 @@ Use a theme's type, palette balance and surface relationships as material. Compo
 
 ## Compose the first useful frame from the working object
 
-Start with the complete source material: exact records, dates, units, authored notes, photographs or offers, plus the action that changes or delivers them. Choose one relationship that belongs to that material. A harbour log can make the day's observations a plotted line on a ruled sheet; a collection can let actual objects establish scale and rhythm; a reading product can make the typography and annotation its main image. Keep that relationship recognizable in empty, loaded and active work.
+Start with the complete source material: exact records, dates, units, authored notes, photographs or offers, plus the action that changes or delivers them. Choose one relationship that belongs to that material. A harbour log can give its independent observations precise marks on a shared ruled scale; a collection can let actual objects establish scale and rhythm; a reading product can make the typography and annotation its main image. Keep that relationship recognizable in empty, loaded and active work.
 
 Write the first screen's content before decorating it. Give the principal object most of the useful area, put its deciding values beside it, and attach its correction to the selected object. A brand name, one strong type relationship and an intentional surface can establish identity without a descriptive banner. Use the existing header for secondary actions.
 
@@ -47,6 +47,8 @@ python3 scripts/design-catalog.py materialize --style field-notes \
 ~~~
 
 The original input contains three observations with times, measured water levels, observers and full bilingual notes. The first composition gives the day's chart the large pale sheet and places the selected reading beside it. The second gives a vertical observation ledger priority, with the chart below. Both retain every value and paragraph at the same desktop and 320 px viewports. Choose by the product's purpose: the chart makes the day's shape and moving selection immediately visible; the ledger gives repeated record scanning more space.
+
+For a further refinement, compare a dark measuring instrument beside an open field note with a narrow observation ledger beside a wider reading sheet. In the first, the dark field, pale marks, brass selection and aligned numeric tabs make the three measurements recognizable together; in the second, the complete note leads. Use the actual brass-marker/reading-staff motif to draw one small identity mark and repeat its line weight in selection and editing tools. Render the full bilingual note and its saved correction in both. The instrument route earns its contrast when comparing observations is the recurring task; the ledger earns its larger reading area when sustained annotation dominates. Keep the 320px axis labels at their rendered reading size and carry the chosen prose type into the native editor.
 
 Carry the acquired material's relationships into production: cool paper, a lighter working sheet, dark ink, two rule weights and one magenta selection accent. The example chooses available system sans for navigation/headings, Georgia for the observation prose and a monospace face for measured values. It keeps the original font recommendations in the source record and records this local-font choice. Inspect computed fonts and the actual first frame: inherited body styles can flatten the intended type contrast even when the tokens are correct.
 

@@ -28,6 +28,8 @@ Match visual emphasis to the user's question. A giant single number earns its si
 
 Keep the active range and relevant actions in the existing toolbar. Expose provenance or calculation detail at the existing detail entry when it helps a decision; respect the product's preference for a clean default surface. Use plain units and dates as primary UI, with no implementation notes. On a phone, show the important relationship before secondary summaries. Give the chart a useful short-screen height, readable labels and a touch path.
 
+Keep SVG text at its actual reading size as the plot narrows. A 15-unit label in a 640-unit viewBox displayed at 335 CSS px is only 7.85 CSS px. For a responsive working plot, derive the viewBox and mark positions from the rendered width and height; then a 14px label remains 14 CSS px. Let relative text sizing enlarge labels with the page. Allocate the axis margins and plot height to those real labels, and retain the same measured values and selection when resizing.
+
 ## Own one consistent data scope
 
 Define the selected metric, range, timezone, aggregation, record identity and selected date in one state owner. Derive the plotted marks, main value, detail destination, accessible values and export from that scope. A click must update the whole selected observation, including the date used by related detail links.

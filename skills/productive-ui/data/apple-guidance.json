@@ -1,5 +1,5 @@
 {
-  "reviewed_at": "2026-12-05T20:22:49.520394+00:00",
+  "reviewed_at": "2026-12-09T04:58:41.497821+00:00",
   "scope": "Focused self-authored lookup/review index for iPhone, iPad and Mac; actions are prompts for observed review, not automatic conformance findings.",
   "entries": [
     {
@@ -390,7 +390,12 @@
         "editor",
         "鍵盤",
         "浮動",
-        "遮擋"
+        "遮擋",
+        "covers",
+        "covered",
+        "obscured",
+        "text",
+        "field"
       ],
       "applies_when": "Use for UIKit constraints that respond to keyboard presentation, dismissal or movement. Check the API availability in the current source and target SDK.",
       "review_actions": [
@@ -671,6 +676,217 @@
       "source_availability": [
         "macOS: -"
       ]
+    },
+    {
+      "id": "text-views",
+      "title": "Text views",
+      "platforms": [
+        "ios",
+        "ipados",
+        "macos"
+      ],
+      "framework": "design",
+      "topics": [
+        "input",
+        "text-views",
+        "components"
+      ],
+      "keywords": [
+        "multiline",
+        "text",
+        "editing",
+        "edit",
+        "editor",
+        "long",
+        "note",
+        "paragraph",
+        "write",
+        "多行",
+        "文字",
+        "編輯",
+        "多行文字編輯"
+      ],
+      "applies_when": "Use for reading or editing complete multiline text, with selection and scrolling appropriate to the content.",
+      "review_actions": [
+        "Choose a text view for the complete note; preserve useful text selection, original paragraphs and line breaks.",
+        "Read and edit at supported text sizes with the keyboard open; keep the current line and completion action reachable.",
+        "Operate native text Undo/Redo and the product's saved-correction Undo/Redo through their actual commands."
+      ],
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/text-views",
+      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/text-views.md",
+      "verified_at": "2026-12-09T04:58:36.811297+00:00",
+      "source_availability": []
+    },
+    {
+      "id": "nstextview",
+      "title": "AppKit multiline text editing",
+      "platforms": [
+        "macos"
+      ],
+      "framework": "appkit",
+      "topics": [
+        "input",
+        "text-views"
+      ],
+      "keywords": [
+        "multiline",
+        "text",
+        "editing",
+        "edit",
+        "editor",
+        "long",
+        "note",
+        "paragraph",
+        "write",
+        "多行",
+        "文字",
+        "編輯",
+        "多行文字編輯",
+        "nstextview",
+        "selection"
+      ],
+      "applies_when": "Use NSTextView for complete multiline appkit text editing and selection.",
+      "review_actions": [
+        "Read NSTextView and allowsUndo for the actual text control and supported SDK.",
+        "Type a complete paragraph, replace a selection, and operate standard Edit-menu Undo and Redo in the focused text view.",
+        "For document edits, use the document's UndoManager; save, change another record, return, Undo and Redo the intended correction."
+      ],
+      "source_url": "https://developer.apple.com/documentation/appkit/nstextview",
+      "reading_url": "https://developer.apple.com/documentation/appkit/nstextview.md",
+      "verified_at": "2026-12-09T04:58:37.727552+00:00",
+      "source_availability": [
+        "macOS: -"
+      ]
+    },
+    {
+      "id": "uitextview",
+      "title": "UIKit multiline text editing",
+      "platforms": [
+        "ios",
+        "ipados"
+      ],
+      "framework": "uikit",
+      "topics": [
+        "input",
+        "text-views"
+      ],
+      "keywords": [
+        "multiline",
+        "text",
+        "editing",
+        "edit",
+        "editor",
+        "long",
+        "note",
+        "paragraph",
+        "write",
+        "多行",
+        "文字",
+        "編輯",
+        "多行文字編輯",
+        "uitextview",
+        "selection"
+      ],
+      "applies_when": "Use UITextView for complete multiline uikit text editing and selection.",
+      "review_actions": [
+        "Bind the complete text and retain native selection, keyboard and editing commands.",
+        "Read UITextView's delegate and text-container behavior before changing storage or layout.",
+        "Operate the full correction at supported text sizes with the keyboard visible, including Undo/Redo and return to the saved note."
+      ],
+      "source_url": "https://developer.apple.com/documentation/uikit/uitextview",
+      "reading_url": "https://developer.apple.com/documentation/uikit/uitextview.md",
+      "verified_at": "2026-12-09T04:58:38.421680+00:00",
+      "source_availability": [
+        "iOS: 2.0.0 -",
+        "iPadOS: 2.0.0 -",
+        "macCatalyst: 13.1.0 -",
+        "tvOS: -",
+        "visionOS: 1.0.0 -"
+      ]
+    },
+    {
+      "id": "swiftui-texteditor",
+      "title": "SwiftUI multiline text editing",
+      "platforms": [
+        "ios",
+        "ipados",
+        "macos"
+      ],
+      "framework": "swiftui",
+      "topics": [
+        "input",
+        "text-views"
+      ],
+      "keywords": [
+        "multiline",
+        "text",
+        "editing",
+        "edit",
+        "editor",
+        "long",
+        "note",
+        "paragraph",
+        "write",
+        "多行",
+        "文字",
+        "編輯",
+        "多行文字編輯",
+        "texteditor",
+        "selection"
+      ],
+      "applies_when": "Use TextEditor for complete multiline swiftui text editing and selection.",
+      "review_actions": [
+        "Read TextEditor's current text and selection initializers against the deployment target.",
+        "Keep the edited string, selection and focus associated with the same record through save and return.",
+        "Use the environment UndoManager for supported app actions and preserve the text control's native Undo/Redo."
+      ],
+      "source_url": "https://developer.apple.com/documentation/swiftui/texteditor",
+      "reading_url": "https://developer.apple.com/documentation/swiftui/texteditor.md",
+      "verified_at": "2026-12-09T04:58:39.176783+00:00",
+      "source_availability": [
+        "iOS: 14.0.0 -",
+        "iPadOS: 14.0.0 -",
+        "macCatalyst: 14.0.0 -",
+        "macOS: 11.0.0 -",
+        "visionOS: 1.0.0 -"
+      ]
+    },
+    {
+      "id": "undo-and-redo",
+      "title": "Undo and redo",
+      "platforms": [
+        "ios",
+        "ipados",
+        "macos"
+      ],
+      "framework": "design",
+      "topics": [
+        "input",
+        "system",
+        "undo-and-redo"
+      ],
+      "keywords": [
+        "undo",
+        "redo",
+        "reverse",
+        "revert",
+        "correction",
+        "saved",
+        "changes",
+        "復原",
+        "重做",
+        "撤銷"
+      ],
+      "applies_when": "Use for reversible typing, document edits and committed product actions.",
+      "review_actions": [
+        "Identify the affected object and action in the existing Undo/Redo menu or tool group.",
+        "Undo and Redo a saved correction; visit another record and return, retaining unrelated work and drafts.",
+        "Keep standard shortcuts and gestures, and show each operation's result at the affected content."
+      ],
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/undo-and-redo",
+      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/undo-and-redo.md",
+      "verified_at": "2026-12-09T04:58:37.278912+00:00",
+      "source_availability": []
     }
   ]
 }

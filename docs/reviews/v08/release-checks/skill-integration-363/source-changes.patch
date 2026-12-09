@@ -1,0 +1,500 @@
+--- shipping352/SKILL.md
++++ candidate359/SKILL.md
+@@ -51,7 +51,7 @@
+ 
+ Preserve plans and unfinished values until explicit completion. Report saved, sent or restored when all required stages have completed, including original attachments and pending drafts. Show the actual stage and its counts while a long operation runs. A click accepted while a preceding save is running must complete in the correct order or show its actionable state. Keep the current object and authored values associated with that operation. Put cause and recovery beside the affected action.
+ 
+-Keep selection, filters, drafts, caret and reading position at the scope the task needs. Opening or focusing existing work leaves its stored values and history unchanged. Unchanged Save and edit-then-revert leave the record, history and available Undo unchanged. Undo should reverse the intended action while retaining later unrelated corrections. On close, Save or a reading/editing switch, return keyboard work to the meaningful initiating control or rendered successor. A replaced control must not leave focus behind. Accepting Chinese, Japanese or Korean composition must not submit a form.
++Keep selection, filters, drafts, caret and reading position at the scope the task needs. Opening or focusing existing work leaves its stored values and history unchanged. Unchanged Save and edit-then-revert leave the record, history and available Undo unchanged. Undo and Redo should reverse and replay the intended action while retaining later unrelated corrections and pending drafts. On close, Save or a reading/editing switch, return keyboard work to the meaningful initiating control or rendered successor. A replaced control must not leave focus behind. Accepting Chinese, Japanese or Korean composition must not submit a form.
+ 
+ Show customer commitments and other deciding facts beside the action that relies on them: the complete pickup arrangement, repair restriction or outstanding balance belongs where the person marks work complete. Preserve full detail and original media. Carry the current object, date and search into neighboring panes.
+ 
+@@ -64,7 +64,7 @@
+ Operate the actual interface before judging it. Follow the recurring action through what happens immediately before and after it. Useful sequences include:
+ 
+ - Open → change nothing → Save; edit → restore the original value → close.
+-- Change a state → correct a note → Undo that state change.
++- Save a correction → Undo → work on another record → return → Redo.
+ - Save → immediately download, switch record or start the next action.
+ - Leave unfinished work → work elsewhere → return → continue.
+ - Close an editor → continue with the keyboard from the originating control.
+--- shipping352/data/apple-frameworks.json
++++ candidate359/data/apple-frameworks.json
+@@ -76,5 +76,45 @@
+       "https://developer.apple.com/documentation/activitykit",
+       "https://developer.apple.com/design/human-interface-guidelines/live-activities"
+     ]
++  },
++  "appkit": {
++    "boundary": "AppKit owns native text views, Edit-menu commands, windows and document lifecycle. Use NSTextView for multiline text and the document or responder UndoManager for reversible changes.",
++    "review_actions": [
++      "Inspect NSTextView's allowsUndo and the actual responder/document UndoManager.",
++      "Operate native text Undo/Redo, then Undo/Redo a committed document correction through the standard Edit menu and shortcuts.",
++      "With two document windows, verify commands target the focused document; save, close and reopen the complete work."
++    ],
++    "sources": [
++      "https://developer.apple.com/documentation/appkit/nstextview",
++      "https://developer.apple.com/documentation/appkit/nstextview/allowsundo",
++      "https://developer.apple.com/documentation/appkit/nsdocument/undomanager",
++      "https://developer.apple.com/documentation/foundation/undomanager"
++    ]
++  },
++  "uikit": {
++    "boundary": "UIKit text controls own native editing, selection and keyboard behavior. Use UITextView for multiline content and existing view-controller/responder state for the surrounding task.",
++    "review_actions": [
++      "Read UITextView and its delegate/text-container APIs against the installed SDK.",
++      "Use the existing keyboard layout guide and Dynamic Type settings; operate the last line and Save with the keyboard present.",
++      "Keep native Undo/Redo and selection while committing the complete value to its intended record, then return."
++    ],
++    "sources": [
++      "https://developer.apple.com/documentation/uikit/uitextview",
++      "https://developer.apple.com/documentation/uikit/uikeyboardlayoutguide",
++      "https://developer.apple.com/documentation/uikit/scaling-fonts-automatically"
++    ]
++  },
++  "swiftui": {
++    "boundary": "SwiftUI owns view state, selection and navigation. Use TextEditor for multiline editing and the environment UndoManager for reversible actions supported by the native host.",
++    "review_actions": [
++      "Read TextEditor's binding and selection APIs against the deployment target.",
++      "Keep text, focus and selection associated with the record's stable identity while navigation adapts.",
++      "Operate native editing and committed-action Undo/Redo, then save, navigate away and return to the complete value."
++    ],
++    "sources": [
++      "https://developer.apple.com/documentation/swiftui/texteditor",
++      "https://developer.apple.com/documentation/swiftui/environmentvalues/undomanager",
++      "https://developer.apple.com/documentation/swiftui/navigationsplitview"
++    ]
+   }
+ }
+--- shipping352/data/apple-guidance.json
++++ candidate359/data/apple-guidance.json
+@@ -1,5 +1,5 @@
+ {
+-  "reviewed_at": "2026-12-05T20:22:49.520394+00:00",
++  "reviewed_at": "2026-12-09T04:58:41.497821+00:00",
+   "scope": "Focused self-authored lookup/review index for iPhone, iPad and Mac; actions are prompts for observed review, not automatic conformance findings.",
+   "entries": [
+     {
+@@ -390,7 +390,12 @@
+         "editor",
+         "鍵盤",
+         "浮動",
+-        "遮擋"
++        "遮擋",
++        "covers",
++        "covered",
++        "obscured",
++        "text",
++        "field"
+       ],
+       "applies_when": "Use for UIKit constraints that respond to keyboard presentation, dismissal or movement. Check the API availability in the current source and target SDK.",
+       "review_actions": [
+@@ -671,6 +676,217 @@
+       "source_availability": [
+         "macOS: -"
+       ]
++    },
++    {
++      "id": "text-views",
++      "title": "Text views",
++      "platforms": [
++        "ios",
++        "ipados",
++        "macos"
++      ],
++      "framework": "design",
++      "topics": [
++        "input",
++        "text-views",
++        "components"
++      ],
++      "keywords": [
++        "multiline",
++        "text",
++        "editing",
++        "edit",
++        "editor",
++        "long",
++        "note",
++        "paragraph",
++        "write",
++        "多行",
++        "文字",
++        "編輯",
++        "多行文字編輯"
++      ],
++      "applies_when": "Use for reading or editing complete multiline text, with selection and scrolling appropriate to the content.",
++      "review_actions": [
++        "Choose a text view for the complete note; preserve useful text selection, original paragraphs and line breaks.",
++        "Read and edit at supported text sizes with the keyboard open; keep the current line and completion action reachable.",
++        "Operate native text Undo/Redo and the product's saved-correction Undo/Redo through their actual commands."
++      ],
++      "source_url": "https://developer.apple.com/design/human-interface-guidelines/text-views",
++      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/text-views.md",
++      "verified_at": "2026-12-09T04:58:36.811297+00:00",
++      "source_availability": []
++    },
++    {
++      "id": "nstextview",
++      "title": "AppKit multiline text editing",
++      "platforms": [
++        "macos"
++      ],
++      "framework": "appkit",
++      "topics": [
++        "input",
++        "text-views"
++      ],
++      "keywords": [
++        "multiline",
++        "text",
++        "editing",
++        "edit",
++        "editor",
++        "long",
++        "note",
++        "paragraph",
++        "write",
++        "多行",
++        "文字",
++        "編輯",
++        "多行文字編輯",
++        "nstextview",
++        "selection"
++      ],
++      "applies_when": "Use NSTextView for complete multiline appkit text editing and selection.",
++      "review_actions": [
++        "Read NSTextView and allowsUndo for the actual text control and supported SDK.",
++        "Type a complete paragraph, replace a selection, and operate standard Edit-menu Undo and Redo in the focused text view.",
++        "For document edits, use the document's UndoManager; save, change another record, return, Undo and Redo the intended correction."
++      ],
++      "source_url": "https://developer.apple.com/documentation/appkit/nstextview",
++      "reading_url": "https://developer.apple.com/documentation/appkit/nstextview.md",
++      "verified_at": "2026-12-09T04:58:37.727552+00:00",
++      "source_availability": [
++        "macOS: -"
++      ]
++    },
++    {
++      "id": "uitextview",
++      "title": "UIKit multiline text editing",
++      "platforms": [
++        "ios",
++        "ipados"
++      ],
++      "framework": "uikit",
++      "topics": [
++        "input",
++        "text-views"
++      ],
++      "keywords": [
++        "multiline",
++        "text",
++        "editing",
++        "edit",
++        "editor",
++        "long",
++        "note",
++        "paragraph",
++        "write",
++        "多行",
++        "文字",
++        "編輯",
++        "多行文字編輯",
++        "uitextview",
++        "selection"
++      ],
++      "applies_when": "Use UITextView for complete multiline uikit text editing and selection.",
++      "review_actions": [
++        "Bind the complete text and retain native selection, keyboard and editing commands.",
++        "Read UITextView's delegate and text-container behavior before changing storage or layout.",
++        "Operate the full correction at supported text sizes with the keyboard visible, including Undo/Redo and return to the saved note."
++      ],
++      "source_url": "https://developer.apple.com/documentation/uikit/uitextview",
++      "reading_url": "https://developer.apple.com/documentation/uikit/uitextview.md",
++      "verified_at": "2026-12-09T04:58:38.421680+00:00",
++      "source_availability": [
++        "iOS: 2.0.0 -",
++        "iPadOS: 2.0.0 -",
++        "macCatalyst: 13.1.0 -",
++        "tvOS: -",
++        "visionOS: 1.0.0 -"
++      ]
++    },
++    {
++      "id": "swiftui-texteditor",
++      "title": "SwiftUI multiline text editing",
++      "platforms": [
++        "ios",
++        "ipados",
++        "macos"
++      ],
++      "framework": "swiftui",
++      "topics": [
++        "input",
++        "text-views"
++      ],
++      "keywords": [
++        "multiline",
++        "text",
++        "editing",
++        "edit",
++        "editor",
++        "long",
++        "note",
++        "paragraph",
++        "write",
++        "多行",
++        "文字",
++        "編輯",
++        "多行文字編輯",
++        "texteditor",
++        "selection"
++      ],
++      "applies_when": "Use TextEditor for complete multiline swiftui text editing and selection.",
++      "review_actions": [
++        "Read TextEditor's current text and selection initializers against the deployment target.",
++        "Keep the edited string, selection and focus associated with the same record through save and return.",
++        "Use the environment UndoManager for supported app actions and preserve the text control's native Undo/Redo."
++      ],
++      "source_url": "https://developer.apple.com/documentation/swiftui/texteditor",
++      "reading_url": "https://developer.apple.com/documentation/swiftui/texteditor.md",
++      "verified_at": "2026-12-09T04:58:39.176783+00:00",
++      "source_availability": [
++        "iOS: 14.0.0 -",
++        "iPadOS: 14.0.0 -",
++        "macCatalyst: 14.0.0 -",
++        "macOS: 11.0.0 -",
++        "visionOS: 1.0.0 -"
++      ]
++    },
++    {
++      "id": "undo-and-redo",
++      "title": "Undo and redo",
++      "platforms": [
++        "ios",
++        "ipados",
++        "macos"
++      ],
++      "framework": "design",
++      "topics": [
++        "input",
++        "system",
++        "undo-and-redo"
++      ],
++      "keywords": [
++        "undo",
++        "redo",
++        "reverse",
++        "revert",
++        "correction",
++        "saved",
++        "changes",
++        "復原",
++        "重做",
++        "撤銷"
++      ],
++      "applies_when": "Use for reversible typing, document edits and committed product actions.",
++      "review_actions": [
++        "Identify the affected object and action in the existing Undo/Redo menu or tool group.",
++        "Undo and Redo a saved correction; visit another record and return, retaining unrelated work and drafts.",
++        "Keep standard shortcuts and gestures, and show each operation's result at the affected content."
++      ],
++      "source_url": "https://developer.apple.com/design/human-interface-guidelines/undo-and-redo",
++      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/undo-and-redo.md",
++      "verified_at": "2026-12-09T04:58:37.278912+00:00",
++      "source_availability": []
+     }
+   ]
+ }
+--- shipping352/references/apple-guidance.md
++++ candidate359/references/apple-guidance.md
+@@ -9,10 +9,14 @@
+ ~~~sh
+ python3 scripts/apple-guidance.py search sidebar compact --platform iPad --framework SwiftUI --read
+ python3 scripts/apple-guidance.py keyboard maximum "Dynamic Type" editor --platform iPhone --framework UIKit --read
++python3 scripts/apple-guidance.py multiline text editing --platform Mac --framework AppKit --limit 2 --article
++python3 scripts/apple-guidance.py undo saved changes --platform Mac --framework AppKit --limit 2 --article
+ python3 scripts/apple-guidance.py document windows close restore key --platform Mac --framework AppKit --read
+ ~~~
+ 
+ Run these commands from this skill directory, or use the script's full path from any directory. Platform aliases include iPhone/iOS, iPad/iPadOS and Mac/macOS. Framework names are case-insensitive. The lookup also accepts Flutter, React-Native, Tauri, Electron, WidgetKit and ActivityKit. Catalog entries require reading the actual platform subsection; their index timestamps describe topic discovery.
++
++Natural multiline-editing requests return the applicable native text control and Text views guidance. The AppKit route includes NSTextView, allowsUndo and the document's UndoManager; UIKit and SwiftUI return their own native implementation sources. Search uses complete terms and common inflections.
+ 
+ Each result contains its applicability condition, concrete review actions and original Apple URL. The optional **--read** retrieves the current official Markdown page and reports the read time, HTTP outcome, title, framework and source-provided API availability. **--format json** exposes the same fields for a review record.
+ 
+@@ -122,6 +126,6 @@
+ 
+ ## Index ownership and maintenance
+ 
+-The focused index is **data/apple-guidance.json**: 18 reviewed entries covering HIG, SwiftUI, UIKit and AppKit. **data/apple-topics.json** contains 166 official topic links; **data/apple-frameworks.json** carries implementation boundaries and primary routes. Each has an original URL, readable URL, inspection time, platform/framework tags, applicability conditions and self-authored review actions. All current entries were read from official Apple sources on 2026-12-05.
++The focused index is **data/apple-guidance.json**: 23 reviewed entries covering HIG, SwiftUI, UIKit and AppKit. **data/apple-topics.json** contains 166 official topic links; **data/apple-frameworks.json** carries implementation boundaries and primary routes. Each has an original URL, readable URL, inspection time, platform/framework tags, applicability conditions and self-authored review actions. The original 18 focused entries retain their 2026-12-05 inspection times. The five text-editing and Undo/Redo entries carry their actual 2026-12-09 official-source reads. Catalog discovery and live article reads retain their own dates.
+ 
+ Update the relevant entry after reading its current primary page. Store concise original guidance and source metadata. Current source reads happen on demand. The optional project-local source directory supports complete offline article reading; the installed Skill carries the focused index and framework routes.
+--- shipping352/references/brand-production.md
++++ candidate359/references/brand-production.md
+@@ -34,7 +34,7 @@
+ 
+ ## Compose the first useful frame from the working object
+ 
+-Start with the complete source material: exact records, dates, units, authored notes, photographs or offers, plus the action that changes or delivers them. Choose one relationship that belongs to that material. A harbour log can make the day's observations a plotted line on a ruled sheet; a collection can let actual objects establish scale and rhythm; a reading product can make the typography and annotation its main image. Keep that relationship recognizable in empty, loaded and active work.
++Start with the complete source material: exact records, dates, units, authored notes, photographs or offers, plus the action that changes or delivers them. Choose one relationship that belongs to that material. A harbour log can give its independent observations precise marks on a shared ruled scale; a collection can let actual objects establish scale and rhythm; a reading product can make the typography and annotation its main image. Keep that relationship recognizable in empty, loaded and active work.
+ 
+ Write the first screen's content before decorating it. Give the principal object most of the useful area, put its deciding values beside it, and attach its correction to the selected object. A brand name, one strong type relationship and an intentional surface can establish identity without a descriptive banner. Use the existing header for secondary actions.
+ 
+@@ -47,6 +47,8 @@
+ ~~~
+ 
+ The original input contains three observations with times, measured water levels, observers and full bilingual notes. The first composition gives the day's chart the large pale sheet and places the selected reading beside it. The second gives a vertical observation ledger priority, with the chart below. Both retain every value and paragraph at the same desktop and 320 px viewports. Choose by the product's purpose: the chart makes the day's shape and moving selection immediately visible; the ledger gives repeated record scanning more space.
++
++For a further refinement, compare a dark measuring instrument beside an open field note with a narrow observation ledger beside a wider reading sheet. In the first, the dark field, pale marks, brass selection and aligned numeric tabs make the three measurements recognizable together; in the second, the complete note leads. Use the actual brass-marker/reading-staff motif to draw one small identity mark and repeat its line weight in selection and editing tools. Render the full bilingual note and its saved correction in both. The instrument route earns its contrast when comparing observations is the recurring task; the ledger earns its larger reading area when sustained annotation dominates. Keep the 320px axis labels at their rendered reading size and carry the chosen prose type into the native editor.
+ 
+ Carry the acquired material's relationships into production: cool paper, a lighter working sheet, dark ink, two rule weights and one magenta selection accent. The example chooses available system sans for navigation/headings, Georgia for the observation prose and a monospace face for measured values. It keeps the original font recommendations in the source record and records this local-font choice. Inspect computed fonts and the actual first frame: inherited body styles can flatten the intended type contrast even when the tokens are correct.
+ 
+--- shipping352/references/charts.md
++++ candidate359/references/charts.md
+@@ -28,6 +28,8 @@
+ 
+ Keep the active range and relevant actions in the existing toolbar. Expose provenance or calculation detail at the existing detail entry when it helps a decision; respect the product's preference for a clean default surface. Use plain units and dates as primary UI, with no implementation notes. On a phone, show the important relationship before secondary summaries. Give the chart a useful short-screen height, readable labels and a touch path.
+ 
++Keep SVG text at its actual reading size as the plot narrows. A 15-unit label in a 640-unit viewBox displayed at 335 CSS px is only 7.85 CSS px. For a responsive working plot, derive the viewBox and mark positions from the rendered width and height; then a 14px label remains 14 CSS px. Let relative text sizing enlarge labels with the page. Allocate the axis margins and plot height to those real labels, and retain the same measured values and selection when resizing.
++
+ ## Own one consistent data scope
+ 
+ Define the selected metric, range, timezone, aggregation, record identity and selected date in one state owner. Derive the plotted marks, main value, detail destination, accessible values and export from that scope. A click must update the whole selected observation, including the date used by related detail links.
+--- shipping352/references/interaction.md
++++ candidate359/references/interaction.md
+@@ -19,6 +19,16 @@
+ Put the frequent choice before optional suggestions derived from it. Keep that choice and its completion control reachable on a small phone. Exercise an unfinished selection and an invalid value: availability and recommendations should describe the valid current state, without inviting a large secondary change while the primary decision is incomplete.
+ 
+ Measure completion through returning to useful work. A successful save should leave the user able to continue without an extra acknowledgement unless the result requires a new decision. Put Undo beside the resulting work or in the existing recovery control. Count every activation through that return, including closing a success panel.
++
++## Undo and Redo committed work
++
++Use the focused editor's native Undo/Redo for text still being authored. A saved correction, completed status or moved record belongs to the application's action history. Give each committed action its inverse and its replay, scoped to the affected record and fields. Keep the full before/after values independent of later mutable record state, so changing another field or record leaves that historical operation intact.
++
++After Undo, expose Redo in the same existing menu or tool group and make its target clear. Preserve both through inspection, record changes and the product's normal return/reload lifecycle when saved history survives there. An unchanged Save keeps the available redo action; a new committed edit after Undo starts the new branch. Keep later unrelated corrections and pending drafts in place.
++
++Use standard platform commands. Route application shortcuts around focused editable fields, and keep a touch route beside the existing correction actions when the platform has no visible system route. Operate one complete saved correction through Undo → another record's correction → return → Redo, including reload, and compare every full record and draft. Show each result at its affected content, with focus on a useful surviving control.
++
++Apple's [Undo and redo guidance](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo) describes command naming, standard shortcuts, visible results and toolbar placement.
+ 
+ ## Keyboard and text input
+ 
+--- shipping352/references/screen-outputs.md
++++ candidate359/references/screen-outputs.md
+@@ -6,7 +6,7 @@
+ 
+ For a connected Stitch project, read the available tool schemas and follow [Stitch workflow](stitch-workflow.md). The current official [React Native workflow](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-build/skills/react-native/SKILL.md) and [Remotion workflow](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-build/skills/remotion/SKILL.md) describe reading project screens, design files and downloaded assets. Use returned IDs and file paths. A v2 connection exposes canvas/project/file operations; a v1 connection exposes its actual screen/download operations. Inspect the live connection instead of assuming the same tool names across versions.
+ 
+-For an existing local app, operate its real form or saved state and use `captureDesign` from `scripts/capture-design.mjs`. Keep its HTML, PNG, DESIGN.md and capture report. `capture.json` includes the independent offline presentation comparison; `complete` requires the full captured values and operated geometry/state to match. Open the exported HTML in a fresh profile with offline mode enabled before the first file navigation. At the recorded viewport, DPR and scale, inspect text/images and compare complete form values, element/window scroll, focus, caret or selected range, native modal/popover state and backdrop. Read [capture behavior](stitch-workflow.md#capture-the-actual-state) for the fixed presentation replay and exact differences.
++For an existing local app, operate its real form or saved state and use `captureDesign` from `scripts/capture-design.mjs`. Keep its HTML, PNG, DESIGN.md and capture report. `capture.json` includes the independent offline presentation comparison; `complete` requires exact captured values and operated state; bounds use the declared 0.001 CSS px precision, with raw subpixel differences retained in the report. Open the exported HTML in a fresh profile with offline mode enabled before the first file navigation. At the recorded viewport, DPR and scale, inspect text/images and compare complete form values, element/window scroll, focus, caret or selected range, native modal/popover state and backdrop. Read [capture behavior](stitch-workflow.md#capture-the-actual-state) for the fixed presentation replay and exact differences.
+ 
+ Write a small input manifest with:
+ 
+--- shipping352/references/stitch-workflow.md
++++ candidate359/references/stitch-workflow.md
+@@ -21,9 +21,9 @@
+ - `screen.html`: a static version of the operated state.
+ - `screen.png`: the actual current browser view.
+ - `DESIGN.md`: observed roles and the implementation notes supplied by the agent.
+-- `capture.json`: source route, viewport, actual asset reads, exact offline presentation comparison and incomplete items.
++- `capture.json`: source route, viewport, actual asset reads, offline presentation comparison, raw geometry differences and incomplete items.
+ 
+-Inspect `status`, `verification`, `failed` and `warnings`. Before reporting complete, the helper opens the file in an independent browser context with offline mode set before its first navigation. It compares every captured full form value, element bound, scroll position, focus/selection, native top-layer state and backdrop style. A mismatch or unexecuted verification returns `partial` with the exact difference. Small CSS pixel-serialization errors are corrected to the sampled geometry and then compared exactly.
++Inspect `status`, `verification`, `failed` and `warnings`. Before reporting complete, the helper opens the file in an independent browser context with offline mode set before its first navigation. It compares every captured full form value, element bound, scroll position, focus/selection, native top-layer state and backdrop style. An actionable mismatch or unexecuted verification returns `partial` with the exact difference. Bounds retain their raw numeric values: SVG serialization differences at or below 0.001 CSS px are listed separately as `geometryRoundingDifferences`. Larger bounds changes remain failures. Full form values, scroll positions, focus/selection, native top-layer state and backdrop styles must match exactly.
+ 
+ The exported executable code is a fixed presentation routine using inert captured data. Original application scripts and event handlers are removed. The source application continues to own editing and saving. Open the result in a fresh profile already offline, at the recorded viewport, DPR and scale; inspect its screenshot beside the source and compare the complete operated values. Preserve leading/trailing newlines and non-empty selections in the input.
+ 
+--- shipping352/scripts/apple-guidance.py
++++ candidate359/scripts/apple-guidance.py
+@@ -31,8 +31,17 @@
+     return result
+ 
+ 
++INFLECTIONS = {
++    "editing": "edit", "editable": "edit", "edited": "edit", "editors": "editor",
++    "saving": "save", "saved": "save", "changes": "change",
++    "windows": "window", "documents": "document", "fields": "field",
++    "views": "view", "keyboards": "keyboard", "menus": "menu", "buttons": "button",
++}
++
++
+ def words(value):
+-    return set(re.findall(r"[a-z0-9]+|[\u3400-\u9fff]+", value.casefold())) - STOP
++    tokens = re.findall(r"[a-z0-9]+|[\u3400-\u9fff]+", value.casefold())
++    return {INFLECTIONS.get(token, token) for token in tokens} - STOP
+ 
+ 
+ def applies(entry, selected_platform, selected_framework):
+@@ -51,10 +60,10 @@
+             continue
+         if entry_id and entry["id"] != entry_id:
+             continue
+-        keywords = " ".join(entry["keywords"]).casefold()
+-        title = entry["title"].casefold()
+-        detail = (entry["applies_when"] + " " + " ".join(entry["review_actions"])).casefold()
+-        found = sorted(t for t in terms if t in keywords or t in title or t in detail)
++        keywords = words(" ".join(entry["keywords"]))
++        title = words(entry["title"])
++        detail = words(entry["applies_when"] + " " + " ".join(entry["review_actions"]))
++        found = sorted(terms & (keywords | title | detail))
+         if terms and not found and not entry_id:
+             continue
+         rank = sum(5 * (t in keywords) + 3 * (t in title) + (t in detail) for t in found)
+--- shipping352/scripts/capture-design.mjs
++++ candidate359/scripts/capture-design.mjs
+@@ -17,6 +17,15 @@
+         node.removeAttribute('open'); node.showModal();
+       });
+       if (item.popover && !node.matches(':popover-open')) attempt(item.id, 'showPopover', () => node.showPopover());
++      // Classic and overlay scrollbars leave different widths for native text.
++      // Retain the sampled line wrapping before restoring its caret and scroll.
++      if (node instanceof HTMLTextAreaElement && node.hasAttribute('data-pui-text-width')) {
++        const style = getComputedStyle(node);
++        const padding = parseFloat(style.paddingRight);
++        const available = node.clientWidth - parseFloat(style.paddingLeft) - padding;
++        const extra = available - Number(node.getAttribute('data-pui-text-width'));
++        if (extra > 0) node.style.paddingRight = (padding + extra) + 'px';
++      }
+       if ('indeterminate' in item) node.indeterminate = item.indeterminate;
+     }
+     if (state.focus !== null) attempt(state.focus, 'focus', () => element(state.focus)?.focus({preventScroll:true}));
+@@ -112,16 +121,23 @@
+           anchor:point(selection.anchorNode,selection.anchorOffset),focus:point(selection.focusNode,selection.focusOffset)} : null,
+         nodes, replay:window.__puiCaptureReplay, offline:!navigator.onLine};
+     }, expected);
+-    const differences = [];
++    const differences = [], geometryRoundingDifferences = [];
++    const geometryPrecisionCssPixels = 0.001;
+     const compare = (a,b,key) => {
+       if (a && typeof a === 'object') {
+         for (const name of Object.keys(a)) compare(a[name],b?.[name],key ? key+'.'+name : name);
+-      } else if (a !== b) differences.push({field:key,source:a,output:b ?? null});
++      } else if (a !== b) {
++        const difference = {field:key,source:a,output:b ?? null};
++        if (/^nodes\.\d+\.rect\.(x|y|width|height)$/.test(key) &&
++            Number.isFinite(a) && Number.isFinite(b) && Math.abs(a-b) <= geometryPrecisionCssPixels)
++          geometryRoundingDifferences.push({...difference,delta:b-a});
++        else differences.push(difference);
++      }
+     };
+     compare(expected, observed, '');
+     return {status:!differences.length && observed.offline && observed.replay.status === 'replayed' ? 'verified' : 'different',
+-      offline:observed.offline, differences, replay:observed.replay,
+-      compared:['viewport','complete form values','element bounds','scroll positions','focus','selection','native top layer','backdrop styles']};
++      offline:observed.offline, differences, geometryRoundingDifferences, geometryPrecisionCssPixels, replay:observed.replay,
++      compared:['viewport','complete form values','element bounds within 0.001 CSS px','scroll positions','focus','selection','native top layer','backdrop styles']};
+   } catch (error) {
+     return {status:'unverified',reason:error.message};
+   } finally {
+@@ -187,6 +203,8 @@
+         to.setAttribute('value', from.value); to.toggleAttribute('checked', from.checked);
+       }
+       if (from instanceof HTMLTextAreaElement) {
++        to.setAttribute('data-pui-text-width', String(from.clientWidth -
++          parseFloat(computed.paddingLeft) - parseFloat(computed.paddingRight)));
+         item.value = from.value;
+         // The HTML parser consumes one leading LF immediately after <textarea>.
+         to.textContent = (from.value.startsWith('\n') ? '\n' : '') + from.value;
