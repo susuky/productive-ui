@@ -1,0 +1,30 @@
+{
+  "controllerFailures": [
+    {
+      "id": "start-isolated-runtimes",
+      "time": "2026-12-09T17:54:05.774Z",
+      "ok": false,
+      "error": "TimeoutError: locator.click: Timeout 9000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '登入', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"submit\" class=\"btn primary wide\">登入</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n",
+      "stack": "locator.click: Timeout 9000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '登入', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"submit\" class=\"btn primary wide\">登入</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\n    at C.login (eval at C.runFile (eval at <anonymous> (file:///home/nvidia/ping/productive-ui/docs/reviews/v08/actual-refinement-408/controller.mjs:21:321)), <anonymous>:27:56)\n    at async eval (eval at C.runFile (eval at <anonymous> (file:///home/nvidia/ping/productive-ui/docs/reviews/v08/actual-refinement-408/controller.mjs:21:321)), <anonymous>:37:2)\n    at async eval (<anonymous>:3:201)\n    at async file:///home/nvidia/ping/productive-ui/docs/reviews/v08/actual-refinement-408/controller.mjs:21:315"
+    },
+    {
+      "id": "cold-plan-viewer-native-final",
+      "time": "2026-12-09T18:11:21.465Z",
+      "ok": false,
+      "error": "TimeoutError: locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('details.program-session').filter({ hasText: 'Wednesday — bench setup and evening handoff' }).getByRole('button', { name: 'Edit', exact: true })\u001b[22m\n",
+      "stack": "locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('details.program-session').filter({ hasText: 'Wednesday — bench setup and evening handoff' }).getByRole('button', { name: 'Edit', exact: true })\u001b[22m\n\n    at eval (<anonymous>:3:218)\n    at async file:///home/nvidia/ping/productive-ui/docs/reviews/v08/actual-refinement-408/controller.mjs:21:315"
+    }
+  ],
+  "baselineFailures": [
+    "baseline-plan-native-undo-redo.json",
+    "baseline-viewer-matched.json"
+  ],
+  "toolFailures": [
+    "initial-launch-failure.json",
+    "tool-input-failures.json"
+  ],
+  "notes": [
+    "Initial login click stability timeout; native Enter submitted the same form successfully.",
+    "Cold plan locator used Edit; inspected actual UI name Edit plan and continued."
+  ]
+}
