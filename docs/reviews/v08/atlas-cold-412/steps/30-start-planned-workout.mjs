@@ -1,0 +1,1 @@
+g.page.removeAllListeners('dialog');await g.page.getByRole('button',{name:'Start workout',exact:true}).click();await g.page.waitForTimeout(400);await g.page.setViewportSize({width:390,height:844});await g.capture('30-phone-new-workout');g.newWorkoutUrl=g.page.url();return await g.page.locator('main').ariaSnapshot();

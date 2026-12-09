@@ -1,0 +1,1 @@
+return {menus:await g.page.getByRole('menu').allTextContents(),visibleButtons:await g.page.getByRole('button').evaluateAll(es=>es.filter(e=>e.getBoundingClientRect().height>0).map(e=>({text:e.innerText,label:e.getAttribute('aria-label')}))),groups:await g.page.locator('details[open]').allTextContents()};

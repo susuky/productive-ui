@@ -1,0 +1,618 @@
+g-desk.css";
+import "./localization-layout.css";
+createRoot(document.getElementById("root")!).render(<App />);
+if ("serviceWorker" in navigator && import.meta.env.PROD)
+  navigator.serviceWorker.register("/sw.js").catch(console.error);
+
+import "./work-surface.css";
+
+import "./writing-room.css";
+
+import "./writer-controls.css";
+import "./daily-reading.css";
+
+CSSSIZES [('writer-controls.css', 7978), ('workspace-continuity.css', 9835), ('apple-theme.css', 34725), ('work-surface.css', 6548), ('styles.css', 80763), ('writing-desk.css', 25631), ('writing-room.css', 6690), ('daily-reading.css', 8967), ('folio.css', 8226), ('localization-layout.css', 45621), ('workspace-modern.css', 53909), ('workspace-polish.css', 15970)]
+QUICKFILES src/components/AppearanceCatalog.tsx
+src/components/KnowledgeDesk.tsx
+src/components/CourseMaterials.tsx
+src/components/CourseCatalog.tsx
+src/components/GraphView.tsx
+src/components/DatabaseSourceSettings.tsx
+src/components/CommandPalette.tsx
+src/components/BlockEditor.tsx
+src/components/DatabaseAutomations.tsx
+src/components/DatabaseMap.tsx
+src/components/ExpenseLedger.tsx
+src/components/DatabaseFeed.tsx
+src/components/WorkspaceMentions.tsx
+src/components/EditorRichContent.tsx
+src/components/GraphReviewDialog.tsx
+src/lib/i18n-catalog.json
+
+>>> runjs("await page.getByRole('textbox',{name:'筆記內容',exact:true}).blur(); await snap('03-baseline-desktop-reading'); await page.getByRole('textbox',{name:'筆記內容',exact:true}).click(); await snap('04-baseline-desktop-editing'); for(const w of [390,320]){await page.setViewportSize({width:w,height:844}); await page.getByRole('textbox',{name:'筆記內容',exact:true}).blur(); await snap('05-baseline-'+w+'-reading'); await page.getByRole('textbox',{name:'筆記內容',exact:true}).click(); await snap('06-baseline-'+w+'-editing');} return {url:page.url(),classes:await page.getByRole('textbox',{name:'筆記內容',exact:true}).evaluate(e=>{let a=[];for(let p=e;p;p=p.parentElement)a.push([p.tagName,p.className]);return a;})};",'matched-baseline')
+{"id":"matched-baseline","ok":true,"result":{"url":"http://127.0.0.1:28100/?note=248070a7-c870-4b91-ae22-f84eb4868485","classes":[["DIV","tiptap ProseMirror bn-editor bn-default-styles placeholder-selector-3b7b884e-c4f4-40b3-841e-3ed8c56b7076 ProseMirror-focused"],["DIV","bn-root bn-container light bn-mantine"],["DIV","block-context-surface"],["DIV","retained-document-editor"],["DIV","document-editor-host"],["DIV","editor-region"],["DIV","note-workspace kind-document"],["SECTION","note-primary"],["DIV","workspace-editor-slot"],["DIV","workspace-editor-track"],["DIV","workspace-editors horizontal compact"],["MAIN","content-workspace"],["DIV","workspace list-hidden mobile-detail with-mobile-dock "],["DIV",""],["BODY",""],["HTML",""]]}}
+>>> source=D/'candidate/source'; source.parent.mkdir(exist_ok=True)
+>>> shutil.copytree(base,source,ignore=shutil.ignore_patterns('node_modules','.git','dist','.vite-cache'),symlinks=False)
+PosixPath('/home/nvidia/ping/productive-ui/docs/reviews/v08/actual-refinement-415/candidate/source')
+>>> os.symlink(str((base/'node_modules').resolve()),source/'node_modules')
+>>> print('COPY',(source/'src/App.tsx').stat().st_size, 'files',sum(1 for _ in source.rglob('*') if _.is_file())); print((source/'src/components/NoteSurface.tsx').read_text()[-18000:]); print('RELEVANT',subprocess.run(['rg','-n','quick-capture|QuickCapture|capture-modal|quickCapture|CommandPalette','src/App.tsx','src/styles.css'],cwd=source,capture_output=True,text=True).stdout[-9000:])
+COPY 278632 files 569
+ded databases mount.
+  const [pageOpening, setPageOpening] = useState(() => note.kind === "document" && !(note.expenseLedger || note.content?.expenseLedger));
+  useLayoutEffect(() => {
+    if (!pageOpening || !surface.current) return;
+    const node = surface.current;
+    let frame = 0, consecutive = 0;
+    const check = () => {
+      const editor = node.querySelector(".bn-editor");
+      const viewport = node.getBoundingClientRect();
+      const databaseBlocks = Array.from(node.querySelectorAll<HTMLElement>('[data-content-type="databaseView"]'));
+      const pending = databaseBlocks.some(block => {
+        const box = block.getBoundingClientRect();
+        return box.top < viewport.bottom + 60 && box.bottom >= viewport.top && !block.querySelector(".database-editor .db-bar, [role=alert], .database-create-inline");
+      });
+      const hasContent = !!editor?.querySelector(".bn-block-outer");
+      const awaitingNodeViews = hasContent && !!editor?.querySelector('[data-content-type="databaseView"]:empty');
+      if (hasContent && !pending && !awaitingNodeViews && ++consecutive >= 2) setPageOpening(false);
+      else {
+        if (!editor || pending) consecutive = 0;
+        frame = requestAnimationFrame(check);
+      }
+    };
+    frame = requestAnimationFrame(check);
+    // If a dependency fails or the network disappears, reveal its real error /
+    // offline state rather than keep the entire page covered indefinitely.
+    const timer = setTimeout(() => setPageOpening(false), 2500);
+    return () => { cancelAnimationFrame(frame); clearTimeout(timer); };
+  }, [pageOpening, note.id]);
+  useLayoutEffect(() => {
+    const node = surface.current;
+    if (!node || note.kind !== "document") return;
+    if (note.expenseLedger || note.content?.expenseLedger) { node.scrollTop = 0; return; }
+    const key = "kanso-scroll-" + note.id;
+    const block = jump?.id === note.id ? jump.block : undefined;
+    let saved = Number(localStorage.getItem(key)) || 0;
+    const anchorKey = key + "-block";
+    type PageAnchor = { id: string; offset: number; textOffset?: number };
+    let anchor: PageAnchor | null = JSON.parse(localStorage.getItem(anchorKey) || "null");
+    let position = saved;
+    let anchorFrame = 0, holdingAnchor = false;
+    let persistFrame = 0;
+    let restoring = true, capturedBeforeLeave = false;
+    let stopJump: (() => void) | undefined;
+    const mutations = new MutationObserver(restore);
+    const sizes = new ResizeObserver(restore);
+    const editor = node.querySelector(".editor-region");
+    const heading = node.querySelector(".document-heading");
+    const title = heading?.querySelector(".document-title");
+    // Metadata focus can scroll a few pixels into the title. Reopen at the
+    // complete heading; positions further into the document stay untouched.
+    if (saved > 0 && title && saved < title.getBoundingClientRect().bottom - node.getBoundingClientRect().top + node.scrollTop) {
+      saved = 0;
+      position = 0;
+      anchor = null;
+    }
+    function stop() {
+      capturedBeforeLeave = false;
+      restoring = false;
+      mutations.disconnect();
+      sizes.disconnect();
+      cancelAnimationFrame(anchorFrame);
+      node?.removeEventListener("contentvisibilityautostatechange", scheduleAnchor, true);
+    }
+    function scheduleAnchor() {
+      if (!restoring || !holdingAnchor || anchorFrame) return;
+      anchorFrame = requestAnimationFrame(() => { anchorFrame = 0; restore(); });
+    }
+    function restore() {
+      if (!node || !restoring) return;
+      if (block) {
+        const target = node.querySelector<HTMLElement>(
+          '[data-id="' + CSS.escape(block) + '"]',
+        );
+        if (!target) return;
+        stopJump = scrollDocumentBlockIntoView(target);
+        const address = new URLSearchParams(location.search);
+        if (address.get("note") === note.id && address.get("block") === block) {
+          history.replaceState({ ...history.state, resolvedDocumentJump: { id: note.id, block } }, "", location.href);
+        }
+      } else {
+        if (saved > 0) {
+          if (!node.querySelector(".bn-editor")) return;
+          const disclosure = history.state?.recordDisclosure;
+          if (disclosure?.noteId === note.id && disclosure.fields.length && !node.querySelector(".record-properties")) return;
+          const origin = node.getBoundingClientRect().top - node.scrollTop;
+          const pending = Array.from(node.querySelectorAll<HTMLElement>(
+            ".database-embed-loading, .database-embed-editor .loading-surface",
+          )).find((embed) => embed.getBoundingClientRect().top - origin <= saved);
+          // Bring earlier lazy embeds into range before measuring the destination.
+          if (pending) {
+            const top = pending.getBoundingClientRect().top - origin;
+            node.scrollTop = Math.min(saved, Math.max(0, top - node.clientHeight / 2));
+            return;
+          }
+        }
+        const target = anchor && editor
+          ? editor.querySelector<HTMLElement>('.bn-block-outer[data-id="' + CSS.escape(anchor.id) + '"]') : null;
+        if (target && anchor) {
+          if (!holdingAnchor) {
+            holdingAnchor = true;
+            mutations.disconnect();
+            node.addEventListener("contentvisibilityautostatechange", scheduleAnchor, true);
+          }
+          let top = target.getBoundingClientRect().top, lineHeight = 0;
+          if (anchor.textOffset !== undefined) {
+            const text = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+            let remaining = anchor.textOffset, part: Node | null;
+            while ((part = text.nextNode())) {
+              const length = part.textContent?.length || 0;
+              if (remaining <= length) {
+                const point = document.createRange();
+                point.setStart(part, remaining); point.collapse(true);
+                const box = point.getBoundingClientRect();
+                if (box.height) { top = box.top; lineHeight = box.height; }
+                break;
+              }
+              remaining -= length;
+            }
+          }
+          // Keep the same text position visible when the available height is
+          // shorter than the viewport in which it was captured.
+          const readingTop = documentReadingTop(node);
+          const availableHeight = node.getBoundingClientRect().bottom - readingTop;
+          const inset = lineHeight ? Math.min(anchor.offset, availableHeight - lineHeight - 16) : anchor.offset;
+          const offset = top - readingTop - inset;
+          if (Math.abs(offset) > 0.75) node.scrollTop += offset;
+          position = node.scrollTop;
+          return;
+        } else {
+          node.scrollTop = saved;
+          if (saved > node.scrollHeight - node.clientHeight + 1) return;
+        }
+      }
+      position = node.scrollTop;
+      stop();
+    }
+    function remember() {
+      if (!node) return;
+      if (restoring) { scheduleAnchor(); return; }
+      position = node.scrollTop;
+      // Persist while reading: closing the entire browser need not dispatch pagehide.
+      if (!persistFrame) persistFrame = requestAnimationFrame(() => { persistFrame = 0; persist(); });
+    }
+    function persist() {
+      const blocks = editor?.querySelector(".bn-editor > .bn-block-group")?.children;
+      if (!capturedBeforeLeave && !restoring && node?.isConnected && blocks?.length) {
+        position = node.scrollTop;
+        anchor = null;
+        const viewport = node.getBoundingClientRect(), readingTop = documentReadingTop(node), line = readingTop + 20;
+        const selection = window.getSelection();
+        const selected = selection?.anchorNode?.parentElement?.closest<HTMLElement>(".bn-block-outer");
+        if (position && selected?.dataset.id && editor?.contains(selected) && !selected.querySelector(".database-embed")) {
+          const point = document.createRange();
+          point.setStart(selection!.anchorNode!, selection!.anchorOffset); point.collapse(true);
+          const box = point.getBoundingClientRect();
+          if (box.height && box.top >= readingTop && box.bottom <= viewport.bottom) {
+            const prefix = point.cloneRange();
+            prefix.selectNodeContents(selected);
+            prefix.setEnd(selection!.anchorNode!, selection!.anchorOffset);
+            // A text position survives wrapping when the source is opened on
+            // another viewport; retaining the previous block's pixel offset does not.
+            anchor = { id: selected.dataset.id, textOffset: prefix.toString().length, offset: box.top - readingTop };
+          }
+        }
+        if (!anchor) {
+          // Reading without an active caret follows the visible block.
+          let low = 0, high = blocks.length;
+          while (low < high) {
+            const middle = (low + high) >>> 1;
+            if (blocks[middle].getBoundingClientRect().bottom < line) low = middle + 1;
+            else high = middle;
+          }
+          const block = blocks[low] as HTMLElement | undefined;
+          if (position && block?.dataset.id && !block.querySelector(".database-embed")) {
+            const blockTop = block.getBoundingClientRect().top;
+            if (blockTop <= line) anchor = { id: block.dataset.id, offset: blockTop - readingTop };
+          }
+        }
+      }
+      setLocalPreference(key, String(position));
+      if (anchor) setLocalPreference(anchorKey, JSON.stringify(anchor));
+      else localStorage.removeItem(anchorKey);
+    }
+    function visibilityChanged() {
+      if (document.visibilityState === "hidden") persist();
+    }
+    function capture() {
+      // The app can reflow its columns before this surface unmounts. Save the
+      // current block while its reading layout is still on screen.
+      persist();
+      stop();
+      capturedBeforeLeave = true;
+    }
+    if (captureBeforeLeave) captureBeforeLeave.current = capture;
+    if (editor) sizes.observe(editor);
+    sizes.observe(node);
+    const formatting = node.querySelector(".block-formatting");
+    if (formatting) sizes.observe(formatting);
+    if (heading) sizes.observe(heading);
+    if (block || saved > 0) mutations.observe(node, { childList: true, subtree: true });
+    restore();
+    node.addEventListener("scroll", remember, { passive: true });
+    node.addEventListener("wheel", stop, { passive: true });
+    node.addEventListener("pointerdown", stop);
+    node.addEventListener("keydown", stop);
+    node.addEventListener("kanso:find-in-note", stop);
+    window.addEventListener("pagehide", persist);
+    document.addEventListener("visibilitychange", visibilityChanged);
+    window.addEventListener(documentHeadingEvent, stop);
+    return () => {
+      persist();
+      stop();
+      stopJump?.();
+      cancelAnimationFrame(persistFrame);
+      node.removeEventListener("scroll", remember);
+      node.removeEventListener("wheel", stop);
+      node.removeEventListener("pointerdown", stop);
+      node.removeEventListener("keydown", stop);
+      node.removeEventListener("kanso:find-in-note", stop);
+      window.removeEventListener("pagehide", persist);
+      document.removeEventListener("visibilitychange", visibilityChanged);
+      window.removeEventListener(documentHeadingEvent, stop);
+      if (captureBeforeLeave?.current === capture) captureBeforeLeave.current = null;
+    };
+  }, [note.id, note.kind, jump, captureBeforeLeave]);
+  return (
+    <NoteAppearanceProvider note={note} disabled={appearanceDisabled} onChange={onAppearanceChange ? patch => { markNewDatabaseRecordEdited(note.id); return onAppearanceChange(patch); } : undefined}>
+    <div
+      ref={surface}
+      onInputCapture={event => {
+        if ((event.target as HTMLElement).closest(".document-title,.editor-region"))
+          markNewDatabaseRecordEdited(note.id);
+      }}
+      onDropCapture={() => markNewDatabaseRecordEdited(note.id)}
+      className={"note-workspace kind-" + note.kind + ((note.expenseLedger || note.content?.expenseLedger) ? " is-expense-ledger" : "") + (notePageFullWidth(note) ? " source-wide" : "")}
+      data-font-style={note.fontStyle??note.content?.fontStyle}
+      data-page-full-width={note.pageFullWidth??note.content?.pageFullWidth}
+      data-small-text={(note.smallText??note.content?.smallText)?"true":undefined}
+      data-page-opening={pageOpening ? "true" : undefined}
+      aria-busy={pageOpening || undefined}
+      role={label ? "region" : "tabpanel"}
+      aria-label={label}
+      aria-labelledby={label ? undefined : "note-tab-" + note.id}
+    >
+      <NoteCover/>
+      {children}
+      {taskControlsVisible && !appearanceDisabled && !note.trashed && !(note.expenseLedger || note.content?.expenseLedger) && ["document","markdown"].includes(note.kind) && <NoteTasks note={note} host={surface} beforeCapture={beforeTaskCapture}/>}
+    </div>
+    </NoteAppearanceProvider>
+  );
+}
+
+export function useDatabaseScroll(noteId: string, viewId: string, ready: boolean) {
+  const host = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const section = host.current;
+    if (!ready || !section || section.closest(".database-embed")) return;
+    const scroller = section.querySelector<HTMLElement>(
+      ".database-table-wrap, .db-mobile-records, .db-gallery-wrap, .db-list-wrap, .kanban-board, .db-schedule",
+    );
+    if (!scroller) return;
+    const key = "kanso:db-scroll:" + noteId + ":" + viewId;
+    let [left, top] = JSON.parse(sessionStorage.getItem(key) || "[0,0]") as [number, number];
+    scroller.scrollTo(left, top);
+    function remember() {
+      left = scroller!.scrollLeft;
+      top = scroller!.scrollTop;
+    }
+    function persist() {
+      if (left || top) sessionStorage.setItem(key, JSON.stringify([left, top]));
+      else sessionStorage.removeItem(key);
+    }
+    scroller.addEventListener("scroll", remember, { passive: true });
+    window.addEventListener("pagehide", persist);
+    return () => {
+      persist();
+      scroller.removeEventListener("scroll", remember);
+      window.removeEventListener("pagehide", persist);
+    };
+  }, [noteId, viewId, ready]);
+  return host;
+}
+
+export function DocumentTitle({
+  value,
+  onChange,
+  onBlur,
+  readOnly = false,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  onBlur: () => void;
+  readOnly?: boolean;
+}) {
+  useLocale();
+  const field = useRef<HTMLTextAreaElement>(null);
+  const titleId = useId();
+  const [expanded, setExpanded] = useState(false);
+  const [clipped, setClipped] = useState(false);
+  useLayoutEffect(() => {
+    const el = field.current;
+    if (!el) return;
+    const measure = () => {
+      if (!expanded) {
+        const lineHeight = Number.parseFloat(getComputedStyle(el).lineHeight) || 0;
+        setClipped(el.scrollHeight - el.clientHeight > Math.max(1, lineHeight * 0.1));
+      }
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [value, expanded]);
+  const pendingFocus = useRef<MutationObserver | null>(null);
+  useLayoutEffect(() => () => pendingFocus.current?.disconnect(), []);
+  function focusBody() {
+    const region = field.current?.closest(".note-workspace")?.querySelector(".editor-region");
+    if (!region) return;
+    const focus = () => {
+      // The formatting toolbar mounts before the writing surface.
+      const writing = region.querySelector(":scope > .document-editor-host, .block-context-surface, .markdown-editor:not(.mode-preview)");
+      const target = writing
+        ? writing.querySelector<HTMLElement>(".bn-editor[contenteditable=true], .cm-content[contenteditable=true]")
+        : region.querySelector<HTMLElement>("[contenteditable=true], textarea, input:not([type=hidden]), button:not(:disabled)");
+      target?.focus();
+      return Boolean(target);
+    };
+    pendingFocus.current?.disconnect();
+    if (!focus()) {
+      pendingFocus.current = new MutationObserver(focus);
+      pendingFocus.current.observe(region, { childList: true, subtree: true });
+    }
+  }
+  useLayoutEffect(() => {
+    const el = field.current;
+    if (!el || CSS.supports("field-sizing", "content")) return;
+    function fit() {
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = el.scrollHeight + "px";
+    }
+    fit();
+    const container = el.parentElement;
+    if (!container) return;
+    let width = container.clientWidth;
+    const observer = new ResizeObserver(() => {
+      if (container.clientWidth !== width) {
+        width = container.clientWidth;
+        fit();
+      }
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [value]);
+  return (
+    <div role="heading" aria-level={1} aria-label={value || uiText("未命名")} className={"document-title-field" + (clipped ? " is-clipped" : "") + (expanded ? " is-expanded" : "")} data-long-title={Array.from(value).length > 32 || undefined}>
+    <textarea
+      id={titleId}
+      ref={field}
+      rows={1}
+      readOnly={readOnly}
+      className="document-title"
+      aria-label={uiText("筆記標題")}
+      title={value}
+      value={value}
+      onChange={(e) => onChange(e.target.value.replace(/[\r\n]+/g, " "))}
+      onBlur={(event) => { event.currentTarget.scrollTop = 0; pendingFocus.current?.disconnect(); onBlur(); }}
+      onFocus={() => { if (clipped) setExpanded(true); }}
+      placeholder={uiText("未命名")}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && expanded) { e.preventDefault(); setExpanded(false); }
+        if (e.key === "Enter" && !isComposingKey(e.nativeEvent)) {
+          e.preventDefault();
+          focusBody();
+        }
+      }}
+    />
+    <button type="button" className="document-title-expand icon-button" hidden={!clipped && !expanded}
+      aria-controls={titleId} aria-expanded={expanded} aria-label={expanded ? uiText("收合標題") : uiText("展開完整標題")}
+      title={expanded ? uiText("收合標題") : uiText("展開完整標題")}
+      onClick={() => setExpanded(value => !value)}>
+      {expanded ? <ChevronUp size={18}/> : <ChevronDown size={18}/>}
+    </button>
+    </div>
+  );
+}
+
+RELEVANT src/App.tsx:115:  CommandPalette,
+src/App.tsx:117:} from "./components/CommandPalette";
+src/App.tsx:426:const captureOpenKey = "kanso-quick-capture-open";
+src/App.tsx:806:      if (active) setStoredCapture(drafts.some(draft => draft.prefix === "kanso:quick-capture" && (draft.data.text.trim() || draft.files.length)));
+src/App.tsx:2169:      const store = new CaptureDraftStore(seedText ? "kanso:quick-capture:" + params : "kanso:quick-capture");
+src/App.tsx:4981:        className={"capture-modal" + (captureDragOver ? " drag-over" : "")}
+src/App.tsx:5073:          <CommandPalette
+src/styles.css:992:.capture-modal textarea {
+src/styles.css:1004:.capture-modal textarea::placeholder {
+src/styles.css:1007:.capture-modal textarea:focus-visible {
+src/styles.css:1010:.capture-modal footer {
+src/styles.css:1731:  .capture-modal textarea {
+src/styles.css:1734:  .capture-modal footer {
+src/styles.css:3079:.capture-modal { inline-size: min(560px, calc(100vw - 24px)); max-inline-size: calc(100vw - 24px); }
+src/styles.css:3080:.capture-modal footer { flex-wrap: nowrap; align-items: center; gap: 8px; }
+src/styles.css:3081:.capture-modal footer .notebook-select { min-width: 0; flex: 1; min-height: 44px; }
+src/styles.css:3082:.capture-modal footer .notebook-select > span { white-space: normal; overflow-wrap: anywhere; }
+src/styles.css:3083:.capture-modal footer > button { flex-shrink: 0; }
+src/styles.css:3084:.capture-modal footer > .notebook-select { flex-shrink: 1; }
+src/styles.css:3085:.capture-modal .modal-header { gap: 4px; }
+src/styles.css:3086:.capture-modal .modal-header h2 { flex: 1; min-width: 0; }
+src/styles.css:3087:.capture-modal .modal-header > button { flex: 0 0 44px; width: 44px; height: 44px; }
+src/styles.css:3089:  .capture-modal .modal-header { padding: 10px 12px 6px 16px; }
+src/styles.css:3090:  .capture-modal footer { padding: 10px 16px; }
+src/styles.css:3091:  .capture-modal footer .notebook-select { padding-inline: 6px; }
+src/styles.css:3092:  .capture-modal footer .notebook-select > svg:first-child { display: none; }
+
+>>> print('DAILY',(source/'src/daily-reading.css').read_text()); print('WRITER',(root/'docs/reviews/v08/actual-refinement-409/candidate/src/writer-controls.css').read_text()); app=(source/'src/App.tsx').read_text().splitlines(); print('CAPTURE','\n'.join(app[4955:5073])); print('FORMAT',subprocess.run(['rg','-n','formatting|expanded|popover|formatMenu','src/components/BlockEditor.tsx'],cwd=source,capture_output=True,text=True).stdout[-9000:]); print('DATES',subprocess.run(['rg','-n','date|locale|format','src/components/CommandPalette.tsx','src/lib/i18n.ts'],cwd=source,capture_output=True,text=True).stdout[:10000])
+DAILY /* Daily reading: one calm manuscript above an aligned, comparable file index. */
+:root:not([data-theme="dark"]) { --reading-paper:#fffdf6; --reading-table:#edf0e8; --reading-ink:#173f33; }
+:root[data-theme="dark"] { --reading-paper:#20332a; --reading-table:#17271f; --reading-ink:#e7e9d5; }
+@media(min-width:761px) { .workspace { --nav-track:max(224px,var(--nav-width)); } }
+.sidebar .brand { min-block-size:60px; font-size:27px; }
+.sidebar .primary-nav { margin-block:8px 12px; }
+.content-workspace,.knowledge-desk,.note-primary { background:var(--reading-paper); }
+.content-toolbar { background:var(--reading-paper); }
+.note-workspace.kind-document { margin:0; border:0; background:var(--reading-paper); box-shadow:none; }
+.note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) { inline-size:100%; max-inline-size:820px; margin-inline:auto; padding-inline:42px; }
+.note-workspace.kind-document > .document-heading { padding-block:22px 9px; }
+.kind-document .document-title { font-size:2rem; font-weight:600; line-height:1.35; letter-spacing:normal; color:var(--reading-ink); }
+.kind-document .block-formatting { padding-block:4px; margin-block-end:9px; background:var(--reading-paper); border-color:var(--writing-edge); }
+.kind-document .bn-container .bn-editor { font-size:var(--reading-size); }
+.kind-document .bn-editor :is(p,li) { line-height:1.7; }
+.kind-document .bn-editor .bn-block-content[data-content-type="paragraph"] { padding-block:3px; }
+.workspace .bn-editor .bn-block-content[data-content-type="paragraph"]:has(> .bn-inline-content > br.ProseMirror-trailingBreak:only-child) { padding-block:0; }
+.workspace .bn-editor .bn-block-content[data-content-type="paragraph"] > .bn-inline-content:has(> br.ProseMirror-trailingBreak:only-child) { line-height:.8; min-block-size:.8em; }
+.kind-document .bn-editor [data-content-type="heading"] { padding-block:1.05em .25em; }
+.kind-document .bn-editor [data-content-type="heading"] :is(h1,h2,h3,h4,h5,h6) { font-family:var(--writing-title); font-weight:650; line-height:1.4; letter-spacing:normal; color:var(--reading-ink); }
+.kind-document .bn-editor [data-content-type="heading"] h1 { font-size:1.65em; }
+.kind-document .bn-editor [data-content-type="heading"] h2 { font-size:1.45em; }
+.kind-document .bn-editor [data-content-type="heading"] h3 { font-size:1.24em; }
+.knowledge-desk .desk-inner { max-inline-size:1160px; padding:20px 42px 44px; }
+.knowledge-desk .desk-index-heading { padding-block-end:10px; border-block-end:1px solid var(--border); }
+.knowledge-desk .desk-records { display:block; }
+.knowledge-desk .desk-record { border-block-end:1px solid var(--border); align-items:stretch; }
+.knowledge-desk .desk-record-open { display:grid; grid-template-columns:24px minmax(0,1fr) 9rem; align-items:start; gap:14px; padding-block:16px; }
+.knowledge-desk .desk-note-icon { margin-block-start:3px; color:var(--accent); }
+.knowledge-desk .desk-record-copy strong { font-size:1.2rem; font-weight:600; line-height:1.45; letter-spacing:normal; color:var(--reading-ink); }
+.knowledge-desk .desk-record-copy > span { font-size:.9375rem; line-height:1.55; margin-block-start:5px; -webkit-line-clamp:1; }
+.knowledge-desk :is(.desk-preview-book,.desk-preview-date) { display:none; }
+.knowledge-desk .desk-record-context { display:flex; flex-direction:column; gap:5px; min-inline-size:0; font-size:.8125rem; line-height:1.5; align-items:flex-end; }
+.knowledge-desk .desk-record-context time { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.knowledge-desk .desk-record-more { opacity:1; align-self:flex-start; margin-block-start:11px; }
+.knowledge-desk .desk-record-graph { align-self:center; }
+.knowledge-desk .desk-empty[data-first-use] { margin-block-start:26px; min-block-size:350px; padding:44px 54px; box-shadow:none; border:0; border-block-start:2px solid var(--accent); background:var(--reading-paper); }
+.desk-first-note { gap:24px; }
+.desk-first-note textarea { font-size:2.4rem; line-height:1.4; }
+@media(max-width:1100px) and (min-width:761px) {
+ .note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) { padding-inline:32px; }
+ .knowledge-desk .desk-inner { padding-inline:26px; }
+ .knowledge-desk .desk-record-open { grid-template-columns:24px minmax(0,1fr) 7rem; gap:10px; }
+}
+@media(max-width:760px) {
+ .sidebar .brand { min-block-size:60px; }
+ .note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) { max-inline-size:none; padding-inline:22px; }
+ .note-workspace.kind-document > .document-heading { padding-block:18px 8px; }
+ .kind-document .document-title,.kind-document .document-title-field[data-long-title] .document-title { font-size:1.65rem; line-height:1.4; }
+ .kind-document .block-formatting { margin-block-end:7px; }
+ .kind-document .bn-editor :is(p,li) { line-height:1.72; }
+ .knowledge-desk .desk-inner { padding:12px 18px 30px; }
+ .knowledge-desk .desk-record-open { grid-template-columns:20px minmax(0,1fr); gap:5px 10px; padding-block:14px; }
+ .knowledge-desk .desk-record-copy strong { font-size:1.125rem; }
+ .knowledge-desk .desk-record-copy > span { -webkit-line-clamp:2; font-size:.9375rem; }
+ .knowledge-desk .desk-record-context { grid-column:2; flex-direction:row; flex-wrap:wrap; align-items:baseline; gap:3px 12px; }
+ .knowledge-desk .desk-record-context > span { text-align:start; }
+ .knowledge-desk .desk-record-graph { display:none; }
+ .knowledge-desk .desk-empty[data-first-use] { margin-block-start:16px; min-block-size:300px; padding:30px 20px; }
+ .desk-first-note textarea { font-size:2rem; }
+}
+@media(max-width:360px) {
+ .note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) { padding-inline:18px; }
+ .knowledge-desk .desk-inner { padding-inline:14px; }
+}
+
+/* Keep BlockNote heading wrappers at the body scale: descendant em must not compound. */
+.kind-document .bn-container .bn-editor .bn-block-content[data-content-type="heading"] { font-size:var(--reading-size); }
+.kind-document .bn-editor [data-content-type="heading"] h1 { font-size:calc(var(--reading-size) * 1.65); }
+.kind-document .bn-editor [data-content-type="heading"] h2 { font-size:calc(var(--reading-size) * 1.45); }
+.kind-document .bn-editor [data-content-type="heading"] h3 { font-size:calc(var(--reading-size) * 1.24); }
+.kind-document .bn-editor [data-content-type="heading"] h4 { font-size:calc(var(--reading-size) * 1.12); }
+
+@media(min-width:761px) { .knowledge-desk .desk-record-copy > span { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:1; overflow:hidden; } }
+
+/* Text enlargement retains usable gutters and navigation targets. */
+@media(min-width:761px) { .workspace { --nav-track:max(224px,16em,var(--nav-width)); } .note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) { padding-inline:max(42px,3rem); } }
+.workspace-tree .tree-virtual-row > .tree-drag-handle { inline-size:24px; min-inline-size:24px; }
+.workspace-tree .tree-virtual-row > .tree-toggle { margin-inline-start:21px; }
+.knowledge-desk .desk-record-copy strong { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+.knowledge-desk .desk-record-copy > span { overflow:hidden; }
+@media(max-width:760px) { .note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) { padding-inline:1.5rem; } }
+
+/* Saved document structure remains visible in one continuous history surface. */
+.history-panel .version-preview > h3 { font-size:1.125rem; line-height:1.5; margin-block-end:12px; }
+.history-panel .version-preview > .version-document { flex:1 1 0%; min-block-size:0; max-block-size:none; margin-block:12px; overflow:auto; overscroll-behavior:contain; font-size:1rem; line-height:1.7; overflow-wrap:anywhere; }
+.version-document p { margin:0 0 .6em; white-space:pre-wrap; }
+.version-document p:empty { min-block-size:.6em; margin:0; }
+.version-document :is(h1,h2,h3,h4,h5,h6) { font-family:var(--writing-title); font-weight:650; color:var(--reading-ink); line-height:1.4; margin:1.1em 0 .45em; }
+.version-document h1 { font-size:1.3em; }
+.version-document h2 { font-size:1.18em; }
+.version-document :is(h3,h4,h5,h6) { font-size:1.08em; }
+
+/* Keep create and the retained-draft entry on one row when text grows. */
+.sidebar .new-note-control > .primary-button { padding-inline:4px; gap:0; }
+.sidebar .new-note-control > .primary-button > svg { display:none; }
+.sidebar .new-note-control > .nav-capture,
+.sidebar .new-note-control > .nav-capture[data-has-draft] { position:relative; flex:0 0 44px; inline-size:44px; min-inline-size:44px; padding-inline:0; }
+.sidebar .new-note-control > .nav-capture[data-has-draft] > span { display:none; }
+.sidebar .new-note-control > .nav-capture[data-has-draft]::after { content:""; position:absolute; inline-size:6px; block-size:6px; border-radius:50%; background:currentColor; inset-block-start:6px; inset-inline-end:5px; }
+
+WRITER /* Writing tools and continuous history share their existing surfaces. */
+.block-formatting > .writing-insert-trigger { display:inline-flex; flex:0 0 auto; inline-size:auto; min-inline-size:62px; align-items:center; justify-content:center; gap:5px; padding-inline:8px; font-size:.875rem; }
+.writing-insert-trigger > svg { flex:none; }
+.kanso-media-dialog.kanso-editor-dialog { padding:22px; border-radius:12px; }
+.kanso-media-dialog .media-upload-copy { display:flex; flex-direction:column; min-inline-size:0; gap:7px; text-align:start; }
+.kanso-media-dialog .media-upload-copy strong { font-size:1rem; font-weight:600; overflow-wrap:anywhere; }
+.kanso-media-dialog .media-upload-copy > span { color:var(--accent); font-size:.875rem; font-weight:500; }
+.kanso-media-dialog .media-upload.has-selection { justify-content:flex-start; padding:18px; border-color:var(--accent); background:var(--selected); }
+.kanso-media-dialog .media-upload > svg { flex:none; }
+.kanso-media-dialog footer { display:flex; align-items:center; justify-content:flex-end; gap:10px; }
+.kanso-media-dialog footer .primary { background:var(--accent); color:var(--accent-ink,#fff); border:1px solid var(--accent); border-radius:6px; padding:9px 22px; min-block-size:44px; }
+.history-panel { display:flex; flex-direction:column; overflow:hidden; }
+.history-panel > header { display:flex; align-items:center; flex:none; gap:6px; }
+.history-panel > header h2 { flex:1; min-inline-size:0; }
+.history-panel > header .version-snapshot-btn { min-inline-size:40px; inline-size:40px; padding:4px; }
+.history-panel > header .version-snapshot-btn > span { display:none; }
+.history-panel > .version-actions { flex:none; gap:3px; margin-block-end:14px; align-items:center; }
+.version-choice { position:relative; flex:1 1 auto; min-inline-size:0; border:1px solid var(--border); border-radius:6px; }
+.version-choice:focus-within { outline:2px solid var(--accent); outline-offset:2px; }
+.history-panel .version-choice .version-picker { position:absolute; inset:0; inline-size:100%; block-size:100%; min-block-size:44px; opacity:0; appearance:auto!important; cursor:pointer; margin:0; padding:0; }
+.version-choice-label { display:flex; flex-wrap:wrap; align-items:center; gap:1px .5em; min-block-size:44px; padding:6px 22px 6px 8px; font-size:.875rem; line-height:1.4; font-variant-numeric:tabular-nums; pointer-events:none; }
+.version-choice-label time { white-space:nowrap; }
+.version-choice-label .version-choice-note { flex-basis:100%; overflow-wrap:anywhere; color:var(--muted); }
+.version-choice::after { content:""; position:absolute; right:9px; top:50%; inline-size:6px; block-size:6px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:translateY(-70%) rotate(45deg); pointer-events:none; }
+.history-panel .version-preview { display:flex; flex-direction:column; flex:1; min-block-size:0; overflow:hidden; }
+.history-panel .version-preview > :not(pre):not(.version-document):not(.version-diff):not(.version-grid-wrap):not(.version-elements):not(.version-reading) { flex:none; }
+.history-panel .version-preview > :is(pre,.version-document,.version-diff,.version-grid-wrap,.version-elements) { flex:1 1 0%; min-block-size:0; max-block-size:none; margin-block:12px; overflow:auto; overscroll-behavior:contain; }
+.history-panel .version-preview pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:1rem; line-height:1.75; }
+.history-panel .version-preview > .primary-button { align-self:flex-start; flex:none; min-block-size:40px; }
+@media(max-width:760px) { .kanso-media-dialog.kanso-editor-dialog { padding:18px; } .block-formatting > .writing-insert-trigger { min-block-size:40px; } }
+
+.history-panel .version-diff { font-size:1rem; line-height:1.65; }
+
+
+/* Format tools follow the width of their document pane. */
+.kind-document .editor-region { container-type:inline-size; container-name:document-editor; }
+@container document-editor (max-width:42rem) {
+ .kind-document .markdown-formatting.block-formatting:has(.formatting-more) { flex-wrap:nowrap; overflow:visible; }
+ .kind-document .block-formatting .formatting-more-trigger { display:grid; margin-inline-start:auto; }
+ .kind-document .block-formatting .formatting-more .formatting-extra { display:none; }
+ .kind-document .block-formatting .formatting-more[data-open="true"] .formatting-extra {
+  position:absolute; inset:100% 0 auto; z-index:55; display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; padding:8px;
+  overflow-y:auto; overscroll-behavior:contain; background:var(--surface);
+  border:1px solid var(--border); border-radius:9px; box-shadow:var(--shadow-sm);
+ }
+ .kind-document .block-formatting .formatting-more[data-open="true"] .formatting-extra[data-placement="above"] { inset:auto 0 100%; }
+ .kind-document .block-formatting .formatting-extra .markdown-tool-separator { display:none; }
+ .kind-document .block-formatting .formatting-extra button {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  inline-size:100%; block-size:auto; min-block-size:52px; gap:4px; padding:6px 3px;
+ }
+ .kind-document .block-formatting .formatting-extra button::after { content:none; }
+ .kind-document .block-formatting .formatting-extra .formatting-label { display:block; font-size:.875rem; line-height:1.3; text-align:center; }
+}
+@container document-editor (max-width:352px) {
+ .kind-document .markdown-formatting.block-formatting:has(.formatting-more) { gap:2px; flex-wrap:nowrap; }
+ .kind-document .block-formatting > button,
+ .kind-document .block-formatting .formatting-more-trigger { inline-size:44px; min-inline-size:44px; block-size:44px; flex:0 0 44px; }
+ .kind-document .block-formatting > .writing-insert-trigger { inline-size:44px; min-inline-size:44px; flex:0 0 44px; padding-inline:0; }
+ .kind-document .block-formatting > .writing-insert-trigger > span { display:none; }
+ .kind-document .markdown-formatting.block-formatting .paragraph-style-control { flex:0 0 44px; inline-size:44px; }
+ .kind-document .markdown-formatting.block-formatting .paragr

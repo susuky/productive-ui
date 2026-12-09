@@ -1,4 +1,4 @@
-import { cases } from './product-data.js';
+import { cases } from './product-data.js?v=425';
 
 const byId = (id) => document.getElementById(id);
 const productSelect = byId('product-select');
@@ -26,9 +26,9 @@ function textList(id, values) {
 
 function render({ updateURL = false, announce = false } = {}) {
   const { product: storedProduct, view, mode } = state;
-  const product = storedProduct.currentPublication?.viewIds.includes(view.id)
-    ? { ...storedProduct, ...storedProduct.currentPublication }
-    : storedProduct;
+  const publication = [storedProduct.currentPublication, ...(storedProduct.publicationHistory || [])]
+    .find((entry) => entry?.viewIds.includes(view.id));
+  const product = publication ? { ...storedProduct, ...publication } : storedProduct;
   productSelect.value = product.id;
   viewSelect.replaceChildren(...product.views.map((item) => new Option(item.label, item.id)));
   viewSelect.value = view.id;

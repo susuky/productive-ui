@@ -1,0 +1,1 @@
+const p=g.recipient.page;await p.getByLabel('選擇完整備份',{exact:true}).setInputFiles(g.finalExport);await g.capture('65-recipient-restore-preview',p);return {aria:await p.getByRole('main').ariaSnapshot()};

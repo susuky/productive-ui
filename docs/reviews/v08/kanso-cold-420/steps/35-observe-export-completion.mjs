@@ -1,0 +1,1 @@
+await page.waitForTimeout(1200);const file=path.join(evidence,'downloads/source-native-workspace.zip');return {bytes:fs.statSync(file).size,bodyTail:(await page.locator('body').innerText()).slice(-450),logs:fs.readFileSync(path.join(evidence,'actions.ndjson'),'utf8').trim().split('\n').slice(-4)};

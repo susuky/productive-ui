@@ -1,0 +1,1 @@
+return {dialog:await g.page.getByRole('dialog').ariaSnapshot(),links:await g.page.getByRole('dialog').locator('a').evaluateAll(es=>es.map(e=>({text:e.innerText,download:e.getAttribute('download'),href:e.getAttribute('href'),label:e.getAttribute('aria-label')})))};

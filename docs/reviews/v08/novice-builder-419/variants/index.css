@@ -1,0 +1,17 @@
+:root:not([data-theme="dark"]) { --reading-paper:#ffffff; --reading-table:#f3f5ef; --reading-ink:#18362b; --border:#d5ded3; --selected:#e4edde; }
+:root:not([data-theme="dark"]) .sidebar { --sidebar:#eef2e9; --text:#294535; --muted:#5e7463; --accent:#244a33; --selected:#dce6d5; --border:#cad7c5; --hover:#e2eadc; background:var(--sidebar); border-inline-end:1px solid var(--border); }
+:root:not([data-theme="dark"]) .sidebar .primary-nav > button.active,:root:not([data-theme="dark"]) .sidebar .notebook-row.active {background:#dce6d5;}
+:root:not([data-theme="dark"]) .sidebar .section-label {color:#5e7463;}
+:root:not([data-theme="dark"]) .sidebar .new-note-control > .primary-button,:root:not([data-theme="dark"]) .sidebar .new-kind-toggle {background:#244a33;border-color:#244a33;color:#fff;}
+.sidebar .brand {font-family:var(--ui-font);font-size:25px;font-weight:750;min-block-size:58px;letter-spacing:-.05em;}
+.note-primary,.note-workspace.kind-document {background:var(--reading-paper);}
+.note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) {max-inline-size:830px;padding-inline:42px;}
+.note-workspace.kind-document > .document-heading {padding-block:27px 13px;}
+.kind-document .document-title {font-family:var(--ui-font);font-size:2.05rem;line-height:1.38;letter-spacing:-.025em;font-weight:750;color:var(--reading-ink);}
+.kind-document .block-formatting {background:var(--reading-paper);margin-block-end:12px;}
+.kind-document .bn-editor :is(p,li) {line-height:1.75;}
+:root:not([data-theme="dark"]) .outline-panel {background:#f3f5ef;}
+.outline-panel > header {border-block-end:2px solid var(--accent);padding-block-end:12px;}
+.outline-panel .outline-search {background:var(--reading-paper);}
+@media(max-width:760px) { .note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) {max-inline-size:none;padding-inline:1.3rem;} .note-workspace.kind-document > .document-heading {padding-block:17px 9px;} .kind-document .document-title,.kind-document .document-title-field[data-long-title] .document-title {font-family:var(--ui-font);font-size:1.55rem;line-height:1.4;font-weight:750;} }
+@media(max-width:360px) { .note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) {padding-inline:1.05rem;} }

@@ -1,0 +1,9 @@
+# Training equipment photograph
+
+Original generated photographic asset for the Training Atlas empty workspace and sign-in. Created with the built-in image-generation tool. The existing exercise catalog images remain the representations of actual recorded exercises.
+
+Final project asset: `candidate-shared/apps/web/public/atlas-training-equipment.png`.
+
+## Generation prompt
+
+Use case: product-mockup. Asset type: original photographic asset for the empty workspace and sign-in of Training Atlas, a carefully designed workout logging application. Create an exceptionally refined, believable equipment photograph, landscape 1536x1024. Subject: one real Olympic barbell resting on a light warm stone studio floor, diagonal from upper left to lower right. Its near end occupies the right two thirds: a substantial matte charcoal black rubber bumper plate with a precise brushed-metal center hub, a subtle muted olive locking collar, and a short polished steel sleeve pointing toward the lower-right camera. The bar and plates must be mechanically coherent, coaxial, grounded and real, with correct circular geometry and natural proportions. The shaft recedes elegantly toward the upper left; leave generous clean pale space on the left for live UI text, no text inside the photograph. Medium: high-end editorial product photography, not illustration or a glossy 3D icon. Restrained palette of soft warm gray, off-white, deep charcoal, steel and one quiet olive accent. Soft directional window light, exquisite natural rubber grain and steel knurling, slight authentic surface wear, clear shape and tactile material, gentle contact shadows. Composed and inviting, no gym clutter, no people, no neon, no gradients, no floating objects, no letters, numbers, branding, logos, watermarks or interface elements.

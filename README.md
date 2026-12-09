@@ -18,7 +18,7 @@ Use Node.js **22.20 or later** with the [Skills CLI](https://github.com/vercel-l
 npx skills add "susuky/productive-ui#skill" --skill productive-ui
 ~~~
 
-The install branch contains the shipping Skill and its license. Working examples, original reviews and [release verification](docs/reviews/v08/release-checks/completed-reviews-386/README.md) live here.
+The install branch contains the shipping Skill and its license. Working examples, original reviews and [release verification](docs/reviews/v08/release-checks/completed-reviews-425/README.md) live here.
 
 Then give your agent an ordinary request:
 
@@ -38,7 +38,7 @@ Productive UI connects the decisions a design engineer makes across the whole pr
 | The ordinary task | Implements the complete flow, keeps primary work visible, and tests editing, undo, history, handoff and original files with real content. |
 | The next improvement | Uses the product, identifies the most consequential friction, repairs it and repeats the same task on desktop and phone. |
 
-The installed [60-file package](docs/reviews/v08/skill-refinement-405/PUBLIC-PACKAGE.md) loads the relevant guidance and tools for the current task: visual direction, brand material, interaction, accessibility, motion, charts, editable diagrams, Apple platforms and frontend implementation.
+The installed [60-file package](docs/reviews/v08/skill-refinement-416/PUBLIC-PACKAGE.md) loads the relevant guidance and tools for the current task: visual direction, brand material, interaction, accessibility, motion, charts, editable diagrams, Apple platforms and frontend implementation.
 
 ## From a brief to something you can use
 
@@ -53,34 +53,32 @@ The installed [60-file package](docs/reviews/v08/skill-refinement-405/PUBLIC-PAC
 
 ## Improve the product through use
 
-**Training Atlas:** the daily log moves from663.5px to312.75px on a390px phone; the320px active-workout card shrinks from573.56px to196.31px while retaining its full content. The complete365-record input,6original attachments and12drafts continue through whole-process cold offline and two empty recipients. [Matched before/after and complete work](docs/reviews/v08/actual-refinement-396/README.md).
+**Training Atlas 414:** the current workout becomes one ordered training sheet, with actual weights and recent sessions close at hand. At 320px with 200% text, the Plan editor's usable height grows from **49px to 642px**. The complete 379-record input continues into 383 records, retaining all seven media entries and the twelve remaining drafts. [Matched before/after](docs/reviews/v08/actual-refinement-414/REPORT.md) · [Build and run](docs/reviews/v08/actual-refinement-414/PORTABLE.md).
 
-**Kanso:** read and edit a complete reference beside your main note without losing its position. With direct text200%, the new-note action falls from180px to54px. All original35notes,136versions,25attachments, aliases, links and draft survive complete daily work; the400output contains38notes and144versions. [Matched conditions](docs/reviews/v08/skill-cold-400/PUBLICATION-HANDOFF.md) · [Build and run the complete source](docs/reviews/v08/skill-cold-400/PORTABLE.md).
+**Kanso 419 — one ordinary request:** an independent builder received frozen Skill 416 and a running product, chose between two rendered compositions, and built the Index reading/editing experience. The final complete workspace has **37 notes, 142 versions and 25 attachments**, including the original unfinished draft, and was continued in a genuinely empty recipient. [Exact task, source and complete work](docs/reviews/v08/novice-builder-419/REVIEWER-START.md).
 
-**Cue Desk:** the first cue rises from608.39px to248.61px at320px. Full-length notes retain their editing position; cancellation, undo and later unrelated work remain consistent. Complete original work survives installed update, offline-first cold navigation and two empty recipients; the final native workspace has8shows,30cues,3drafts and113history entries. [Two compositions and complete before/after](docs/reviews/v08/actual-refinement-402/README.md) · [Operate the candidate](docs/reviews/v08/actual-refinement-402/candidate/index.html).
+**Kanso 415:** native alias selection, compact phone writing and a clear page margin were operated with full original work. Its independent reviewer continued **41 notes, 156 versions and 25 attachments** and retained every original note/version payload. [Actual changes](docs/reviews/v08/actual-refinement-415/RESULTS.md) · [Independent 420 judgment](docs/reviews/v08/kanso-cold-420/PRODUCT-VERDICT.md).
 
-**Silver Room:** scan-only rolls follow the correct workflow, reversals remain visible in history, and customer delivery stays with the complete work order. The final workspace contains 22 orders, 147 history entries, seven drafts and 42 original files. [Before/after, preserved failures and complete replay](docs/reviews/v08/film-refinement-383/REPORT.md).
+**Cue Desk 411:** a continuous running order keeps the current cue and its neighbors visible; a short-phone editor retains its working space. The independent reviewer continued **10 shows, 32 cues, 133 history records and three drafts**. [Complete candidate](docs/reviews/v08/actual-refinement-411/REVIEWER-START.md) · [Actual work and verdict](docs/reviews/v08/cue-cold-418/PRODUCT-VERDICT.md).
 
-[Complete candidates, original inputs and replay material](docs/reviews/v08/release-checks/completed-reviews-386/README.md).
+[Earlier complete products and original outcomes](docs/reviews/v08/README.md).
+
 
 ## Independent reviews
 
-Reviewers receive ordinary tasks and complete workspaces, seal their own criteria and first impressions, operate the product, then assess the Skill through a new build and comparison with nine official alternatives. Original failures and scores stay attached to the exact source reviewed.
+Reviewers seal their own criteria and first impressions, operate complete work, and retain their original failures and scores. Product judgments precede Skill/source assessment.
 
-| Exact reviewed product | Score | Daily use | World-class judgment |
+| Exact reviewed product | Original score | Daily use | World-class judgment |
 | --- | ---: | --- | --- |
-| [Cue 380 · review 388](docs/reviews/v08/cue-cold-388/phase1-review.md) | 85.4/100 | Yes | No |
-| [Atlas396 · review401](docs/reviews/v08/atlas-cold-401/product-verdict-sealed.md) | 90.62/100 | Yes | No |
-| [Atlas369 · review381](docs/reviews/v08/atlas-cold-381/FINAL-REVIEW.md) | 8.19/10 | Yes | No |
-| [Kanso400 · review403](docs/reviews/v08/kanso-cold-403/PRODUCT-VERDICT.md) | 89.3/100 | Yes | No |
-| [Kanso 379 · review 382](docs/reviews/v08/kanso-cold-382/score-sealed.md) | 93/100 | Yes, verified Chromium 159 | No |
-| [Silver Room 351 · review 375](docs/reviews/v08/film-cold-375/REPORT.md) | 86/100 | Not as the sole studio system | No |
+| [Atlas 414 · review 422](docs/reviews/v08/atlas-cold-422/PRODUCT-VERDICT.md) | 85/100 | Yes | No |
+| [Atlas 408 · review 412](docs/reviews/v08/atlas-cold-412/03-product-verdict-sealed.md) | 88.5/100 | Yes | No |
+| [Kanso 415 · review 420](docs/reviews/v08/kanso-cold-420/PRODUCT-VERDICT.md) | 8.715/10 | Yes | No |
+| [Cue 411 · review 418](docs/reviews/v08/cue-cold-418/PRODUCT-VERDICT.md) | 8.73/10 | Yes | No |
 
-Each score belongs to the exact source and the reviewer's original scale. The400operator's [91/100 outcome](docs/reviews/v08/skill-cold-400/product-outcome-sealed.md) and the later fresh403review's89.3/100 remain separate. Cue402 has complete implementation evidence and awaits its own independent judgment.
+The [fixed 60-file Skill 416](docs/reviews/v08/skill-refinement-416/PUBLIC-PACKAGE.md) brings visual composition earlier and reduces the three main workflow texts by **33.1%**. Its [independent source assessment](docs/reviews/v08/cue-cold-418/SKILL-ADOPTION-VERDICT.md) is **8.70/10: install Yes, primary Yes, sole replacement of all nine No**. The ordinary-brief 419 output has its own exact source and evaluation record.
 
-The current [fixed60-file Skill405](docs/reviews/v08/skill-refinement-405/PUBLIC-PACKAGE.md) starts existing-product work with one actual task, loads further guidance when a real decision needs it, and distinguishes native browser zoom from three text-enlargement modes. Its native-modal correction passes13measurement cases and preserves the entire119,104-byte Cue workspace. The earlier Skill399 adoption judgments remain [89/100](docs/reviews/v08/skill-cold-400/skill-adoption-sealed.md) and [82.15/100](docs/reviews/v08/atlas-cold-401/phase2-verdict-sealed.md); both chose it as a main UI Skill and retained specialists. The fixed405ordinary-brief experiment is recorded separately.
+[Complete review register](docs/reviews/v08/README.md) · [Comparison method](https://susuky.github.io/productive-ui/compare/) · [Earlier release notes and judgments](https://github.com/susuky/productive-ui/blob/6f944d746259e372a84dd3e524f0833070272821/README.md).
 
-[Complete review register](docs/reviews/v08/README.md) · [Comparison method](https://susuky.github.io/productive-ui/compare/) · [Earlier release notes and judgments](https://github.com/susuky/productive-ui/blob/ec3913c63bd83caae203ee4e93f6a56a5f0263c1/README.md).
 
 ## Work with existing sources
 

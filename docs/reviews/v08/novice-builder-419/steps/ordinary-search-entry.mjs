@@ -1,0 +1,1 @@
+await S.page.getByRole('button',{name:'搜尋工作區',exact:true}).click();return {text:await S.page.locator('body').innerText(),inputs:await S.page.locator('input').evaluateAll(a=>a.map(x=>({placeholder:x.placeholder,name:x.getAttribute('aria-label'),outer:x.outerHTML}))),capture:await S.capture(S.page,'before-phone-search')};

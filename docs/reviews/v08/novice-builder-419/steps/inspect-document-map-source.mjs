@@ -1,0 +1,1 @@
+const p=S.path.join(S.source,'src/App.tsx');const a=S.fs.readFileSync(p,'utf8').split('\n');return {outline:a.slice(4705,4825).join('\n'),matches:await S.run(['rg','-n','heading|outline|onBlockNavigate|scrollToBlock',p]),styles:S.fs.readFileSync(S.path.join(S.source,'src/writing-room.css'),'utf8').slice(0,6500)};

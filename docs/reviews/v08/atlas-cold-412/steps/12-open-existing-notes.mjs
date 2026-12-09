@@ -1,0 +1,1 @@
+await g.page.getByRole('button',{name:'Workout notes',exact:true}).click(); const c=await g.brief('12-existing-notes'); return {label:c.label,text:c.text,controls:c.controls.filter(x=>x.tag!=='SELECT')};

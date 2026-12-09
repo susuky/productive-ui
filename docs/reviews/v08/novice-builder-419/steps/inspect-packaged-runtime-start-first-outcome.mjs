@@ -1,0 +1,1 @@
+return {serverCode:S.children.get('recipient-server').exitCode,serverLog:S.fs.readFileSync(S.evidence+'/recipient-server.log','utf8'),sourceStopped:S.children.get('candidate-server').exitCode,firstAttempt:await S.capture(S.page,'recipient-start-first-outcome'),ports:await S.run(['ss','-ltnp','sport = :28304'])};

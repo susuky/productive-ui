@@ -1,0 +1,1 @@
+await g.page.getByRole('dialog').getByRole('button',{name:'Use workout',exact:true}).click();await g.page.waitForTimeout(500);g.newWorkoutUrl=g.page.url();await g.capture('31-phone-workout-ready');return await g.page.locator('main').ariaSnapshot();

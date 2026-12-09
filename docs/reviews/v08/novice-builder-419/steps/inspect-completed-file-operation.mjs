@@ -1,0 +1,1 @@
+await S.run(['import','-display',':419','-window','root',S.evidence+'/native-file-save-followup.png']);return {url:S.page.url(),downloadFiles:S.fs.readdirSync(S.evidence).filter(n=>n.includes('download')),bodyEnd:(await S.page.locator('body').innerText()).slice(-1800),windows:await S.run(['xdotool','search','--onlyvisible','--name','.'],{env:{...process.env,DISPLAY:':419'}})};

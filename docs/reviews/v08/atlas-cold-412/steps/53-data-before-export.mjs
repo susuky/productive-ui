@@ -1,0 +1,1 @@
+await g.page.getByRole('dialog').getByRole('button',{name:'Close',exact:true}).click();await g.page.getByRole('link',{name:'Data and settings',exact:true}).click();await g.capture('53-data-before-export');return {aria:await g.page.getByRole('main').ariaSnapshot()};
