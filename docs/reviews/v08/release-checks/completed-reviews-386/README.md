@@ -40,6 +40,8 @@ Cue388 completed its own original-work branch through full offline restart and t
 
 ## Release checks and retained storage
 
+[Published verification and cleanup](PUBLICATION-RESULT.md): 23 complete public responses, all 60 installed files, 28 public assets, successful CI and the one-URL IndexNow HTTP 200 receipt.
+
 The [390 browser record](../../top-layer-measurement-390/README.md) contains 13 passes and normal browser exit. The [387 disk record](../disk-recovery-387/README.md) measures the repository at 186.937→97.565GiB, reclaiming 89.372GiB and reducing root filesystem usage from82% to76%. Current candidates, complete native work, original evidence and Git history remain; closed profiles, obsolete verification checkouts and repeated site output were removed. Additional completed Kanso 379 runtimes reclaimed181,329,920 bytes.
 
 The source publication, public HTTP readbacks, actual install-branch files and CI receipts are recorded under evidence/v08/release-checks/completed-reviews-386/. Their individual observed statuses are retained in the publication receipt. No new Google rank or AI-citation result is assigned by these local implementation checks.
