@@ -8488,5 +8488,96 @@ export const cases = [
         "href": "dsa.md"
       }
     ]
+  },
+  {
+    "id": "silver-room",
+    "title": "銀鹽 Silver Room",
+    "report": "products/silver-room/v08/iteration-329/README.md",
+    "task": "Keep each roll, original scan, promise and payment together.",
+    "beforeCommit": "Complete supplied 317 app and original native work, retained in novice-evolution-329/before-source and input.",
+    "afterCommit": "Frozen forward execution 329, final-source v10, using the complete Skill330 package.",
+    "defaultViews": {
+      "desktop": "desktop",
+      "phone": "phone"
+    },
+    "views": [
+      {
+        "id": "phone",
+        "label": "Phone · 390 × 844",
+        "width": 390,
+        "height": 844,
+        "description": "The same original three jobs, selected order, complete requirements and original files.",
+        "before": "products/silver-room/v08/iteration-329/before-390.png",
+        "after": "products/silver-room/v08/iteration-329/after-final-matched-390.png"
+      },
+      {
+        "id": "desktop",
+        "label": "Desktop · 1440 × 1000",
+        "width": 1440,
+        "height": 1000,
+        "description": "The same original three jobs, selected order, complete requirements and original files.",
+        "before": "products/silver-room/v08/iteration-329/before-desktop.png",
+        "after": "products/silver-room/v08/iteration-329/after-final-matched-1440.png"
+      },
+      {
+        "id": "narrow",
+        "label": "Small phone · 320 × 844",
+        "width": 320,
+        "height": 844,
+        "description": "The same original three jobs, selected order, complete requirements and original files.",
+        "before": "products/silver-room/v08/iteration-329/before-320.png",
+        "after": "products/silver-room/v08/iteration-329/after-final-matched-320.png"
+      }
+    ],
+    "capture": "Actual browser screenshots at matched 1440×1000,390×844 and320×844. The selected original job and its full requirements, files and payment state match.",
+    "changes": [
+      "A persistent order ledger keeps the selected work beside complete per-roll requirements and originals.",
+      "Phone requirement text begins at333.53px instead of406.94px at390px, and352.31px instead of519.91px at320px.",
+      "Laptop and phone continue shared work through the included service; local pending edits and competing field values remain available."
+    ],
+    "checks": [
+      "A complete two-roll job was delivered with NT$840 recorded; its customer document returned all four original files byte-for-byte.",
+      "Two independent clients continued the work, preserving pending edits and resolving an actual competing change.",
+      "Whole-browser/server cold offline return and two genuinely empty restores retained complete native work:984values/9files, then1,051values/10files.",
+      "The exact final startup retained1,051native values and all10original files; first failures and source variants remain in the report."
+    ],
+    "kept": "All original three jobs, complete prose, original unfinished intake, original files, saved work and correction history.",
+    "iteration": "The agent rendered and operated ledger and contact-sheet compositions. After its first usable version, root identified a redundant mobile Back row; the final header gained50.77px. The frozen Skill stayed unchanged.",
+    "method": "Before, first usable and final captures remain together. Original input equality, actual downloads, two independent clients and native restore comparisons are public. Run the complete Python service from the repository to share work between devices.",
+    "review": "Independent review336 sealed84/100:daily useYes, first-view wowNo, world-classNo. Its first failures and predeclared criteria are retained; Skill adoption is assessed separately.",
+    "evidence": [
+      {
+        "label": "Complete app and startup",
+        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-evolution-329/README.md"
+      },
+      {
+        "label": "Independent sealed product judgment",
+        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-product-cold-336/phase1-sealed-score.json"
+      },
+      {
+        "label": "Original criteria",
+        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-product-cold-336/pre-exposure-rubric.json"
+      },
+      {
+        "label": "Full implementation report and first failures",
+        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-evolution-329/report.md"
+      },
+      {
+        "label": "Native evidence index",
+        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-evolution-329/evidence-index.md"
+      },
+      {
+        "label": "Matched original native values",
+        "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/novice-evolution-329/matched-final-native-comparison.json"
+      },
+      {
+        "label": "Final exact startup comparison",
+        "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/novice-evolution-329/exact-startup-qualified-native-comparison.json"
+      },
+      {
+        "label": "Frozen Skill and forward execution",
+        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/skill-evolution-330/README.md"
+      }
+    ]
   }
 ];

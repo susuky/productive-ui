@@ -1,0 +1,22 @@
+# Product judgment
+
+The ledger composition is chosen. Quiet customer navigation retains the selected order and search while the active film rolls, original-file rows and handoff docket share the working view. The alternate contact-sheet composition makes both rolls equally prominent but consumes 177 px above the selected order for horizontal navigation and reduces the width of the complete per-roll prose. Both use identical complete records and the same correction dialog.
+
+The first contact-sheet rendering hid individual roll prices. That actual first candidate is retained; the qualified rendering restores each price before comparison. No content is substituted or shortened in the matched comparison.
+
+Operated reference: https://oil-ui-gallery.vercel.app/works/vesper/live/index.html . The Needs attention action reduced the invoice collection from 10 to 3 while preserving the current billing workspace. Craft standard: strong selected record, aligned money/status and a stable path to correction. New advantage for this task: original scan files, per-roll requirements and the full pickup arrangement stay associated with the same order, including independent phone/laptop continuation.
+
+First new-intake attempt: the collector read the last roll before Add roll finished, so it edited the preceding roll. During that window the original implementation also exposed a real input exception because the model already contained a roll whose fields were not rendered. The retained failure-native file and first screenshot show the actual state. The repair commits the structural update before replacing the form and keeps that form inert during the brief pending transaction. The repeated operation waits for the visible new roll, types into it, removes it and resumes the original full draft.
+
+Native comparison initially differed only in the top-level file collection order after IndexedDB reload; all original byte arrays and roll-file relationships were equal. The app now persists native file sequence with the ordinary workspace transaction.
+
+## Subsequent independent observation
+The parent agent inspected the frozen first usable desktop/320 and contact-sheet390 images and observed that the phone Back-to-orders action occupied an entire row below the header. This finding came after the autonomous composition decision. A focused variant places the existing Back action inside the top header in place of the phone brand label while retaining synchronization state, Data and Intake. The original first screenshots and source remain unchanged. Matched normal/enlarged/keyboard observations decide acceptance.
+
+Final accessibility readout found visible “修改要求” missing as a contiguous phrase in its accessible name, and the mobile brand removal left the selected customer without a level-one heading. Changed the accessible name to “修改要求 · 第 N 卷” and made the customer a semantic h1 using identical styles. The first axe results remain in final-visual-observations.json; a targeted follow-up checks these two findings.
+
+The targeted heading follow-up exposed a skipped level when treating the customer as h1. Kept the established app h1 and customer h2 hierarchy; on mobile detail the brand is visually hidden while its heading stays in the accessibility tree. Its position is absolute and occupies no header row. The intermediate follow-up remains intact.
+
+Runtime comparison lead supplied by root after two actual installed Chrome 152 disconnects at native export: use already-installed Chrome for Testing reported by Playwright, preserving the product export path and complete saved native profile. Main-profile was copied while fully closed to download-contrast-profile, excluding stale process-lock/socket symlinks. The first copy attempt encountered these stale process links; data files were copied and the qualified copy completed. Original profile and first failure records remain; intake is not repeated.
+
+The exact delivered startup command surfaced one new native-state loss on a fresh browser: initial shared-service hydration selected drafts/view explicitly and omitted draftBases. All six saved orders, two drafts, ten original files and bytes survived; the complete native equality check correctly failed at /state/draftBases. Retained the first downloaded result, observation and startup-first-source/. The fresh-empty-client branch now copies the complete server native state before saved parts merge. This affects initial service hydration only; the two completed offline native-import restores used a separate unchanged path.
