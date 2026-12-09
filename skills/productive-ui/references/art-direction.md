@@ -16,7 +16,7 @@ One source can answer several decisions. A precise domain diagram may settle the
 
 Name the visible mechanism in a sentence: “the selected document owns the lightest, widest surface; its condensed title and ruled margin remain in the active editor.” Then test that mechanism with this product's complete content. “Premium,” a palette name and a familiar font stack leave the composition undecided.
 
-For an existing product, preserve the strengths that survive this inspection: a distinctive type relationship, selected state, image treatment or reading sequence. Recompose the weak region around its real next action.
+For broad improvement, follow the daily entry and collection through the complete working object: read, edit, save and return. Choose the weakest recurring state for the composition work. Preserve successful type, selection, imagery and reading order while giving that state a clear subject and next action.
 
 ## Give the object a convincing representation
 
@@ -34,7 +34,7 @@ Choose a representation from the task:
 | Schedule people or resources | Sessions positioned on a shared time axis | A selected assignment with an ordered agenda and directly editable duration |
 | Discover a collection | One immersive object with a compact index | An editorial spread with unequal object scales and a deliberate reading order |
 
-Use the same complete content and active correction in both. Change the spatial relationship, the dominant subject or its type character. View the early read and edit pair on desktop and the narrow phone before expanding the product. If both frames resemble a default dashboard or plain form, replace the main representation or asset before polishing spacing.
+Use the same complete content and active task in both alternatives at the chosen weak point. Change the spatial relationship, dominant subject or type character. Follow the chosen composition into reading, correction and return on desktop and the narrow phone. If the daily entry or collection still feels generic, recompose it before broad validation.
 
 Judge the first action with the image. A winning composition can absorb a useful relationship from the other route: aligned comparison marks in the existing observation band, or a persistent source beside the chosen document. Render the combination at its actual size; the addition should help the existing work.
 
@@ -86,7 +86,7 @@ For typography, use the actual available files and weights. Wait for font loadin
 |---|---|
 | Every region has equal importance | Enlarge the deciding object; reduce competing framing and emphasis |
 | The product is competent but anonymous | Replace the generic representation or asset with one tied to its real work |
-| Entry is distinctive, editing is plain | Apply the same scale, type and alignment to the actual fields |
+| One state is polished; the daily entry, collection or return feels weak | Give that recurring state deliberate scale, type and alignment around its next action |
 | Dense content feels weak | Strengthen type roles and stable alignments; reclaim surrounding chrome |
 | Phone identity crowds out the task | Compact the existing identity and move occasional actions into its menu |
 | Whitespace feels accidental | Establish shared edges and grouping around a meaningful object |

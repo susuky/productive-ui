@@ -12,7 +12,7 @@ For an existing product, inspect what actually ships. Sample the main workspace,
 
 For a new app or cross-screen redesign, use [Brand production](brand-production.md#materialize-a-coherent-product-system) to turn the chosen direction and a short product intent into the same DTCG tokens, production materials and state meanings. This applies to working applications as well as image-led sites. Infer the intent from the ordinary brief; keep the user focused on the useful result.
 
-Name the primary object, next action, content density, language and three state meanings before materializing. Let these choices jointly determine the collection/detail layout, text roles, state palette, control geometry and motion. Use actual sample records in the material preview, including one long title and a neighboring state. Preserve complete deciding facts in `title`, `meta`, `value` and `state`; optional `labels` names those same fields with product vocabulary. For example, a pickup record can use `取書人 · 書名`, `取書日期 · 聯絡資訊`, `金額` and `取書狀態`. Select the second record, edit its preview values, and verify the list and detail follow it. Inspect the generated desktop and phone views before carrying the system into the product.
+Name the primary object, next action, density, language and three state meanings. Use these to choose the collection/detail layout, type, palette, controls and motion. Supply actual records with complete deciding facts, a long title and a neighboring state; use the materializer's `labels` for product vocabulary. Select and edit the second record in the preview, inspect its list/detail relationship on desktop and phone, then carry the chosen roles into the product.
 
 Apply the output to the main journey and one adjacent surface. Keep product data, accessible primitives, routing and persistence in their existing owners. Save a real change, reopen it, then use the same materials on another record. Update the intent and shared roles when the product evidence calls for a change; page-specific overrides need a concrete reason.
 
@@ -95,6 +95,19 @@ Map the changed component to its current code owner and event/data flow before e
 
 Compare the same component region at desktop and phone widths with the actual frame. Record platform font mappings and measured geometry, and inspect saved screenshots. Include long authored content and enlarged text, then exercise a real download and fresh-context readback. Keep the editable design, token files and source patch so the next agent can change the design and repeat the exchange.
 
-## Related approaches
+## Query a maintained design catalog
 
-[Stitch Skills](https://github.com/google-labs-code/stitch-skills), [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), and [Impeccable](https://github.com/pbakaus/impeccable) offer additional design-system and refinement workflows.
+Use UI UX Pro Max when a specific pattern, stack decision or broader token starting point would help. Read its current [search contract](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/scripts/search.py). Resolve the official `src/ui-ux-pro-max/scripts` and `data` together in the project's tool cache, preserving sibling modules and relative paths with the MIT notice. This Python tool dependency is separate from Skill installation.
+
+Choose the operation that answers the current decision; the examples are alternatives:
+
+```sh
+python3 /absolute/tool-cache/ui-ux-pro-max/scripts/search.py "error summary validation" --domain ux --json
+python3 /absolute/tool-cache/ui-ux-pro-max/scripts/search.py "keyboard focus" --stack react --json
+python3 /absolute/tool-cache/ui-ux-pro-max/scripts/search.py "research reading workspace" \
+  --design-system --tokens css --preview --output-dir /absolute/project/design-sources
+```
+
+Read the matched source rows and their relevance, then select the useful recommendation. The design-system operation emits CSS tokens and a preview; render the chosen values with the product's actual records before mapping them into its existing roles. For a retained upstream system, add `--persist` with an explicit project output directory. Keep existing design decisions when its master already exists.
+
+Run domain, stack and design-system queries separately. `--domain` rejects `--stack` and `--design-system`; generation ignores `--stack`. Return to the implementation once the decision is resolved; report the operation and output actually used.

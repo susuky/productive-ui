@@ -19,18 +19,18 @@ Choose the scope from the request:
 | Request | First work | Completion |
 |---|---|---|
 | A specific defect or local polish | Operate the affected action; inherit the successful identity | Repair it and replay its nearest affected neighbor |
-| Better looks and use, a broad redesign, or an exceptional product | Inspect the populated first frame and a recurring correction; compare two compositions | A visibly stronger working and editing surface **and** an observed improvement to the ordinary task |
+| Better looks and use, a broad redesign, or an exceptional product | Follow the daily route; compare two compositions for its weakest recurring state | A visibly stronger ordinary journey **and** an observed improvement to its task |
 | A new product or flow | Compose one complete object and the result its recipient needs | A convincing end-to-end journey, then the remaining requested states |
 
 For an existing product, start with [refinement](references/refinement.md). Read one further reference when a concrete decision needs it, then return to the implementation. Keep the immediate plan to three actions: compose or repair, operate, compare. Cover the requested routes and states; keep working notes out of the product.
 
 ## Make one working slice convincing
 
-Choose the complete object people came to read, change, choose or compare. Keep its deciding facts and frequent correction together. Open the actual field while choosing the visual direction.
+Choose the complete working object and its frequent correction. For broad visual work, follow the actual entry and collection into it, then read → edit → saved → return. Give the weakest recurring state the first design attention.
 
 Use a strong populated **craft reference** for type, composition and material; use a **behavior reference** for an unresolved selection, correction, return or handoff. Inspect the relevant state and name the visible relationship to transfer. [Reference examples](references/reference-examples.md) supplies candidates.
 
-For a new identity or broad visual request, render **two materially different compositions with identical complete content and the same active task**. Change the dominant object, reading order, type character or navigation/content relationship. View desktop and a narrow phone in both reading and correction states before expanding screens or running broad checks.
+For a new identity or broad visual request, render **two materially different compositions of the same complete content and task** at the chosen point in the journey. Change the dominant object, reading order, type character or navigation/content relationship. View desktop and a narrow phone in reading and correction states before expanding screens or running broad checks.
 
 Choose from the painted result. A recognizable subject, deliberate type and clear next action should survive at normal size and as a thumbnail. If both routes look ordinary, change the main representation or asset. For a consequential direction, show the two frames to a fresh reviewer with only the user's task: ask which they would choose and what in the image decides it. Keep the first response; resolve its strongest concrete objection in the next paint.
 
@@ -87,13 +87,13 @@ Return to implementation after resolving the decision.
 | Composition, assets, identity and useful examples | [Art direction](references/art-direction.md), [reference examples](references/reference-examples.md) |
 | Existing product: first observed improvement | Start with [Refinement](references/refinement.md); use [quality frontier](references/quality-frontier.md) when the next valuable gain is unclear, or [review](references/review.md) for a requested audit |
 | Type/CJK, color, responsive space and RTL | [Typography](references/typography.md), [color](references/color.md), [layout](references/layout.md), [RTL decisions](references/layout.md#compose-and-operate-right-to-left-work) |
-| Shared components and persistent design context | [Design systems](references/design-systems.md) |
+| Shared components, design context and optional catalog search | [Design systems](references/design-systems.md) |
 | Feedback, interruption, reduced motion | [Motion](references/motion.md) |
-| Licensed media, brand materials, stack guidance | [Brand production](references/brand-production.md) |
+| Licensed media, maintained brand materials, stack guidance | [Brand production](references/brand-production.md) |
 | Stitch conversion or React Native/rendered walkthroughs | [Stitch](references/stitch-workflow.md), [screen outputs](references/screen-outputs.md) |
 | Platform behavior and current Apple guidance | [Platforms](references/platforms.md), [Apple lookup](references/apple-guidance.md) |
 | Charts, units, missing observations, linked detail | Read [Charts](references/charts.md) before choosing the encoding |
 | Editable architecture, publication and native diagrams | [Diagrams](references/diagrams.md), [publication diagrams](references/publication-diagrams.md), [diagram import](references/diagram-import.md) |
 | Durations, dependencies, delay and critical paths | [Schedule networks](references/schedule-networks.md) |
 | Point at an element, compare variants, accept source edits | [Live design](references/live-design.md) |
-| Focus, names, contrast, input and enlargement | [Accessibility](references/accessibility.md) |
+| Focus, contrast, enlargement or maintained source diagnostics | [Accessibility](references/accessibility.md), [source auditing](references/source-auditing.md) |
