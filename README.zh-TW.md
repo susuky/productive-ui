@@ -6,7 +6,7 @@
 
 適用於 Codex、Claude Code、Cursor 與其他支援 Skills 的 agent。
 
-[操作十五個實際作品](https://susuky.github.io/productive-ui/work/) · [English](README.md) · [安裝](https://susuky.github.io/productive-ui/install/) · [前後對比](https://susuky.github.io/productive-ui/cases/)
+[操作十六個實際作品](https://susuky.github.io/productive-ui/work/) · [English](README.md) · [安裝](https://susuky.github.io/productive-ui/install/) · [前後對比](https://susuky.github.io/productive-ui/cases/)
 
 [![使用 Productive UI 製作與持續改進的實際介面](docs/work/preview.jpg)](https://susuky.github.io/productive-ui/work/)
 
@@ -40,8 +40,11 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 | [借物所](https://susuky.github.io/productive-ui/studies/borrowed-workshop/candidate-v2/) | 借還社區工具、直接更正借用人與預約，接續草稿並完整還原。 | [普通需求與封存評估](docs/reviews/v08/sole-skill-cold-240/PRODUCT-SCORE.md) · [原生前後對比](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-276/comparison.html) |
 | [Cue Desk](https://susuky.github.io/productive-ui/apps/cue-desk/) | 安排完整場次、演出時間、工作與交班，保留修正、草稿和歷史。 | [原生前後對照](docs/reviews/v08/cue-shoe-refinement-310/gallery-cue/index.html) |
 | [履修所](https://susuky.github.io/productive-ui/apps/shoe-bench/) | 帶原始照片接件、記錄追加收款、完成修鞋與取件，保留完整單據。 | [原生前後對照](docs/reviews/v08/cue-shoe-refinement-310/gallery-shoe/index.html) |
+| [銀鹽 Silver Room](https://susuky.github.io/productive-ui/cases/?case=silver-room&mode=after) | 在手機與筆電接續完整沖掃訂單，保存原始掃描、收款並交付客戶檔案。 | [啟動共享工作區](docs/reviews/v08/novice-evolution-329/README.md) · [同內容前後對比](https://susuky.github.io/productive-ui/cases/?case=silver-room&mode=compare) |
 
 ## 最新實際結果
+
+[Skill330](docs/reviews/v08/skill-evolution-330/README.md) 明確要求先決定跨裝置的共享入口，並保留雙方未完成工作。全新agent的[底片店執行329](docs/reviews/v08/novice-evolution-329/report.md)完成雙獨立客戶端、完整客戶交付及兩次空白還原，保留1,051個原生值與10份原始檔。[獨立產品審查336](docs/reviews/v08/novice-product-cold-336/phase1-sealed-score.json)封存84/100，日常採用Yes、第一眼wow與世界級皆No。root貢獻與原始失敗均保留歸屬。
 
 [六產品319](docs/reviews/v08/interface-refinement-319/README.md) 保留104張原始畫面、47份完成下載的原生檔案，以及完整前後來源。320px首用與200%文字重排、Stillwork完整多段文字、既有使用者收到新版程式均已實際修正；六項產品關閉整個Chrome及伺服器後離線冷啟，原生匯出與關閉前的完整業務資料零差異。
 

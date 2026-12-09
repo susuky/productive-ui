@@ -18,6 +18,8 @@ Write one brief in the project's existing notes:
 
 **Person and goal → working object → next decision → completed result → device → work that must survive.**
 
+Choose the shared home and access path for work that moves between the named devices or people. Establish this before choosing storage, then continue one complete record in a second independent client and return to the first. Preserve each client's pending work and the original files.
+
 Keep the immediate plan to three concrete actions: the region or flow to build, the ordinary task to operate, and the comparison that will decide the next change. Refresh it after a finding. Keep these notes out of the product UI.
 
 Choose ordinary design and implementation details. Ask for a missing fact when it changes the product, such as an essential capability, operating recipient, brand restriction or irreversible action. For a review, report prioritized reproducible findings. For build or improve, implement the authorized work. A requested full pass includes every requested route and active state. A specifically scoped local fix inherits the visual system and gets its affected-flow replay.

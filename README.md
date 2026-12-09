@@ -6,7 +6,7 @@ Describe what people need. Productive UI chooses a visual direction, builds the 
 
 For Codex, Claude Code, Cursor and other agents that support Skills.
 
-[Explore fifteen working projects](https://susuky.github.io/productive-ui/work/) · [繁體中文](README.zh-TW.md) · [Install](https://susuky.github.io/productive-ui/install/) · [Before / after](https://susuky.github.io/productive-ui/cases/)
+[Explore sixteen working projects](https://susuky.github.io/productive-ui/work/) · [繁體中文](README.zh-TW.md) · [Install](https://susuky.github.io/productive-ui/install/) · [Before / after](https://susuky.github.io/productive-ui/cases/)
 
 [![Working interfaces built and refined with Productive UI](docs/work/preview.jpg)](https://susuky.github.io/productive-ui/work/)
 
@@ -40,8 +40,11 @@ Then give your agent an ordinary request:
 | [借物所](https://susuky.github.io/productive-ui/studies/borrowed-workshop/candidate-v2/) | Lend community tools, correct existing loans and reservations, continue drafts and restore complete records. | [Ordinary brief and sealed assessment](docs/reviews/v08/sole-skill-cold-240/PRODUCT-SCORE.md) · [Native before/after](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-276/comparison.html) |
 | [Cue Desk](https://susuky.github.io/productive-ui/apps/cue-desk/) | Maintain complete shows, running orders, corrections, drafts and handoff documents. | [Native before/after](docs/reviews/v08/cue-shoe-refinement-310/gallery-cue/index.html) |
 | [Shoe Bench / 履修所](https://susuky.github.io/productive-ui/apps/shoe-bench/) | Receive original photographs, record incremental payments, complete repairs and pickup, and keep the full ticket. | [Native before/after](docs/reviews/v08/cue-shoe-refinement-310/gallery-shoe/index.html) |
+| [銀鹽 Silver Room](https://susuky.github.io/productive-ui/cases/?case=silver-room&mode=after) | Continue complete film orders between phone and laptop, preserve original scans, take payments and deliver customer files. | [Run the shared workspace](docs/reviews/v08/novice-evolution-329/README.md) · [Matched before/after](https://susuky.github.io/productive-ui/cases/?case=silver-room&mode=compare) |
 
 ## Latest operated results
+
+[Skill330](docs/reviews/v08/skill-evolution-330/README.md) makes shared access and pending-work preservation explicit. Its fresh-agent [film-lab execution329](docs/reviews/v08/novice-evolution-329/report.md) operates two independent clients, complete customer delivery and two empty restores with1,051native values/10original files retained. [Independent product review336](docs/reviews/v08/novice-product-cold-336/phase1-sealed-score.json) seals84/100, daily useYes, first-view wowNo and world-classNo. Root contributions and first failures remain attributed.
 
 [Six-product refinement 319](docs/reviews/v08/interface-refinement-319/README.md) retains 104 original screenshots, 47 completed native downloads and complete before/after source. It repairs 320 px first use, 200% text reflow, complete multiline input and actual installed-source delivery. All six applications reopen offline after the whole Chrome and all owned servers close; native exports equal the full pre-close business data.
 
