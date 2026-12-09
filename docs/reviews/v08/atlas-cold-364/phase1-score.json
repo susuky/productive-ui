@@ -1,0 +1,113 @@
+{
+  "reviewer": "atlas-cold-364",
+  "phase": 1,
+  "score": 88,
+  "criteriaSealedAt": "2026-12-09T06:00:43.422009+00:00",
+  "answers": {
+    "firstImpression": "空白產品清楚、安靜、有質感；完整資料首頁讓我想繼續。我的原始第一眼是 quietly impressive，未到驚豔。",
+    "dailyUse": "願意每日用來記錄訓練。兩場十組訓練、精確小數、長文、草稿和媒體的連續操作有足夠說服力。",
+    "worldClass": "尚未達到。文字200%下的頁首重疊、Chrome152重啟後下載SIGSEGV及英文模式的中文Health頁，會讓一般使用者承擔修正與恢復工作。"
+  },
+  "criteria": [
+    {
+      "name": "Immediate clarity and visual quality",
+      "maximum": 15,
+      "awarded": 14,
+      "deductions": [
+        {
+          "points": 1,
+          "issue": "空白首頁的大色塊與兩個入口有效，但通用運動照片和大幅空白使第一眼停在精緻歡迎頁；完整資料頁表現更好。",
+          "evidence": [
+            "docs/reviews/v08/atlas-cold-364/first-impression-blank.md",
+            "evidence/v08/atlas-cold-364/screens/003-first-blank-product.png",
+            "evidence/v08/atlas-cold-364/screens/004-first-complete-data.png"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Daily task fluency",
+      "maximum": 25,
+      "awarded": 23,
+      "deductions": [
+        {
+          "points": 1,
+          "issue": "完成訓練即返回列表。要在完成後寫現場總結，需要重新找到並打開該場訓練再開Notes，完成動作缺少順接記錄的收尾。",
+          "evidence": [
+            "evidence/v08/atlas-cold-364/screens/021-after-finish-observed.png",
+            "evidence/v08/atlas-cold-364/actions.jsonl: upper-note-draft-undo-media / upper-note-draft-media-after-reopen"
+          ]
+        },
+        {
+          "points": 1,
+          "issue": "首次進入Analysis時顯示六個月，但這份完整資料集中於十二月，圖形壓在最右側。使用者需要改期間才取得有用的比較密度。",
+          "evidence": [
+            "evidence/v08/atlas-cold-364/screens/046-analysis.png",
+            "evidence/v08/atlas-cold-364/secondary-pages-ui.json"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Content fidelity and continuity",
+      "maximum": 25,
+      "awarded": 24,
+      "deductions": [
+        {
+          "points": 1,
+          "issue": "只開啟三個既有plan編輯器、讀取長文並關閉，未改內容，原生export便多出三份draft，將閱讀轉成未完成工作。原始內容未遺失。",
+          "evidence": [
+            "evidence/v08/atlas-cold-364/actions.jsonl: plan-long-notes-ui-readback",
+            "evidence/v08/atlas-cold-364/downloads/main-restored.atlas",
+            "evidence/v08/atlas-cold-364/downloads/main-before-transfer.atlas",
+            "evidence/v08/atlas-cold-364/main-after-readback-compare.json"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Responsive and accessible interaction",
+      "maximum": 20,
+      "awarded": 16,
+      "deductions": [
+        {
+          "points": 4,
+          "issue": "320與390寬度、兩種完整文字200%方式下，訓練頁日期向左裁切、Sets saved與日期互相重疊；390畫面又與Notes交疊。表單和長文可操作，但關鍵狀態列失去可讀性。",
+          "evidence": [
+            "evidence/v08/atlas-cold-364/screens/text200-320-root-detail.png",
+            "evidence/v08/atlas-cold-364/screens/text200-320-body-detail.png",
+            "evidence/v08/atlas-cold-364/screens/text200-390-root-detail.png",
+            "evidence/v08/atlas-cold-364/text200/summary.json"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Feedback, recovery and product finish",
+      "maximum": 15,
+      "awarded": 11,
+      "deductions": [
+        {
+          "points": 3,
+          "issue": "系統Google Chrome152在profile完整重啟後，三次離線原生下載及一次上線全量下載均關閉整個browser；debug確認SIGSEGV。使用同profile的現成Chrome for Testing159後，全鏈成功。扣分依據是這次交付環境中真實流程反覆中斷；SIGSEGV根因需瀏覽器層排查。",
+          "evidence": [
+            "evidence/v08/atlas-cold-364/cold-chrome-crash-observation.json",
+            "evidence/v08/atlas-cold-364/cold-first-attempt-events.json",
+            "evidence/v08/atlas-cold-364/online-after-cold-crash-events.json",
+            "evidence/v08/atlas-cold-364/browser-versions.json",
+            "evidence/v08/atlas-cold-364/first-failures.json"
+          ]
+        },
+        {
+          "points": 1,
+          "issue": "還原的英文偏好正常作用於主要訓練頁，Health仍混有大量中文欄位與操作標籤，跨頁語言不一致。",
+          "evidence": [
+            "evidence/v08/atlas-cold-364/screens/048-health-settled.png",
+            "evidence/v08/atlas-cold-364/health-settled-ui.txt"
+          ]
+        }
+      ]
+    }
+  ],
+  "sealedAt": "2026-12-09T07:11:49.692Z"
+}

@@ -1,0 +1,16 @@
+--- before/TrainingIdentity.css
++++ after/TrainingIdentity.css
+@@ -117,7 +117,10 @@
+ 
+ @media(max-width:400px){
+  html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-quick-actions>.workout-plan-reference {display:none}
+- html body .app-shell .main-content .training-page .workout-editor.atlas-ledger:has(>.workout-command-bar)>.workout-command-bar {flex-wrap:nowrap}
+- html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-command-bar>.session-date-summary {flex:1 1 auto;min-inline-size:0}
+- html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-command-bar>.session-context {flex:0 1 auto;min-inline-size:0}
+ }
++@media(max-width:760px){
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger:has(>.workout-command-bar)>.workout-command-bar {flex-wrap:wrap}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger:has(>.workout-command-bar)>.workout-command-bar>.session-date-summary {flex:1 1 0;min-inline-size:min-content}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-command-bar>.session-date-summary>.training-date {flex:none;inline-size:max-content}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-command-bar>.session-context {flex:0 1 auto;min-inline-size:min-content}
++}

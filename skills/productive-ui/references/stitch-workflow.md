@@ -21,9 +21,9 @@ The helper exports the rendered DOM with computed styling, complete current form
 - `screen.html`: a static version of the operated state.
 - `screen.png`: the actual current browser view.
 - `DESIGN.md`: observed roles and the implementation notes supplied by the agent.
-- `capture.json`: source route, viewport, actual asset reads, exact offline presentation comparison and incomplete items.
+- `capture.json`: source route, viewport, actual asset reads, offline presentation comparison, raw geometry differences and incomplete items.
 
-Inspect `status`, `verification`, `failed` and `warnings`. Before reporting complete, the helper opens the file in an independent browser context with offline mode set before its first navigation. It compares every captured full form value, element bound, scroll position, focus/selection, native top-layer state and backdrop style. A mismatch or unexecuted verification returns `partial` with the exact difference. Small CSS pixel-serialization errors are corrected to the sampled geometry and then compared exactly.
+Inspect `status`, `verification`, `failed` and `warnings`. Before reporting complete, the helper opens the file in an independent browser context with offline mode set before its first navigation. It compares every captured full form value, element bound, scroll position, focus/selection, native top-layer state and backdrop style. An actionable mismatch or unexecuted verification returns `partial` with the exact difference. Bounds retain their raw numeric values: SVG serialization differences at or below 0.001 CSS px are listed separately as `geometryRoundingDifferences`. Larger bounds changes remain failures. Full form values, scroll positions, focus/selection, native top-layer state and backdrop styles must match exactly.
 
 The exported executable code is a fixed presentation routine using inert captured data. Original application scripts and event handlers are removed. The source application continues to own editing and saving. Open the result in a fresh profile already offline, at the recorded viewport, DPR and scale; inspect its screenshot beside the source and compare the complete operated values. Preserve leading/trailing newlines and non-empty selections in the input.
 

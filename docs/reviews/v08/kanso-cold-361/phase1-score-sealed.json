@@ -1,0 +1,102 @@
+{
+  "product_score": 89,
+  "maximum": 100,
+  "phase": "Phase 1 product review",
+  "candidate": "actual-refinement-356 frozen source/dist/tools/config; unchanged",
+  "criteria_file": "docs/reviews/v08/kanso-cold-361/phase1-rubric-sealed.json",
+  "first_look": {
+    "empty_wow": 8,
+    "populated_wow": 7.5,
+    "scale": 10,
+    "unchanged": true
+  },
+  "categories": [
+    {
+      "name": "First-impression craft and identity",
+      "score": 16,
+      "maximum": 20,
+      "judgment": "深綠導覽、米白紙面與襯線標題形成成熟且可辨認的寫作氣氛；空白入口尤其完整。主頁比版本、附件、移動對話框更有個性，整套細節的完成度尚未達到令人驚艷的層級。這 4 分來自視覺判斷。",
+      "evidence": [
+        "screens/001-entry-desktop.png",
+        "screens/005-import-result.png",
+        "screens/027-restore-B-empty-390.jpg",
+        "screens/034-work2-move-options.jpg"
+      ]
+    },
+    {
+      "name": "Natural daily writing and organization",
+      "score": 19,
+      "maximum": 20,
+      "judgment": "新增、長文、標題層級、原檔附件、搜尋、移動、Undo/Redo、儲存、重新開啟均順暢完成。扣 1 分：版本的差異比較以目前內容為基準，新建快照後立即點比較會得到 +0/-0；要比較剛才的修改，需再選舊版本，初學者需要自己建立這個比較方向。",
+      "evidence": [
+        "work1-undo-redo.json",
+        "work2-version-undo-redo.json",
+        "screens/032-work2-correction-diff.jpg",
+        "screens/036-work2-old-current-diff.jpg",
+        "screens/035-work2-organized.jpg"
+      ]
+    },
+    {
+      "name": "Reading and working space",
+      "score": 15,
+      "maximum": 20,
+      "judgment": "桌面、390、320 及真正 Chrome 200% 均可閱讀。扣 2 分於標題/工具與上邊界占用首屏；扣 1 分於 root 200% 時正文仍為 17px；扣 0.5 分於固定根字級字體放大時仍維持過大的標題，正文只剩首屏 47.1%；扣 1.5 分於四欄長版本閱讀、狹窄歷史欄與扁平的版本文字層級。",
+      "evidence": [
+        "vertical-space-corrected.json",
+        "screens/active-text200-root.jpg",
+        "screens/active-text200-fixed.jpg",
+        "screens/active-native200-cdp.jpg",
+        "screens/039-recipient-C-reading.jpg",
+        "initial-full-ui-complete/screens/v01-10-01.jpg"
+      ]
+    },
+    {
+      "name": "Continuity and preservation",
+      "score": 25,
+      "maximum": 25,
+      "judgment": "原始 22 notes/69 versions/16 attachments、6 notebooks、3 links、41 aliases、原草稿完整保留。真正冷開前全部 owned browser/server/Xvfb 停止；導航前 offline；同一 context 新分頁公開網址回 ERR_INTERNET_DISCONNECTED；離線實際新增/儲存/reload、全文與原檔讀回後才同步。兩次新 runtime/profile 均先 native export 證明 0 再 UI import，逐值與原始 bytes 比較完成。",
+      "evidence": [
+        "cold-all-stopped.json",
+        "cold-third-all-stopped.json",
+        "cold-external-navigation.json",
+        "screens/025-cold-external-navigation.jpg",
+        "cold-ready-to-sync.json",
+        "native-zero-B.json",
+        "native-zero-C.json",
+        "preservation-ledger.json"
+      ]
+    },
+    {
+      "name": "Recipient handoff and novice confidence",
+      "score": 14,
+      "maximum": 15,
+      "judgment": "原生 ZIP 能交接所有原文、版本、原檔及未完成草稿；收件人讀回並接續寫入後再匯出成功。扣 1 分：匯入回饋列筆記、附件、草稿，但未列版本數；帶有大量歷史的交接需要另外開啟版本確認。",
+      "evidence": [
+        "screens/029-restore-B-import-result.jpg",
+        "screens/038-restore-C-import-result.jpg",
+        "restore-C-full-ui/summary.json",
+        "recipient-continuation-readback.json",
+        "native-C-recipient-final.zip"
+      ]
+    }
+  ],
+  "answers": {
+    "daily_use": "願意。我會用它寫長文、整理活動與交接原始資料；日常單篇閱讀會收合筆記清單，需要追溯才打開版本欄。",
+    "novice_world_class": "否。此成品交付了成熟、可日常使用的 UI/UX；依事前封存的世界級門檻（總分至少 92、視覺至少 18/20），本次為 89 與 16/20。",
+    "first_look_wow": "空白入口 8/10；載入完整真實內容 7.5/10。",
+    "product_total": "89/100"
+  },
+  "no_design_skill_or_prior_review_read": true,
+  "final_output": {
+    "native_zip": "evidence/v08/kanso-cold-361/native-C-recipient-final.zip",
+    "notes": 24,
+    "versions": 81,
+    "attachments": 18,
+    "notebooks": 6,
+    "links": 3,
+    "aliases": 45,
+    "captureDrafts": 1
+  },
+  "single_primary_deductions": true,
+  "sealed_at": "2026-12-09T06:43:55.414796+00:00"
+}

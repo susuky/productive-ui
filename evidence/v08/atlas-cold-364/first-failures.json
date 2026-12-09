@@ -1,0 +1,130 @@
+[
+  {
+    "id": "blank-account",
+    "started": "2026-12-09T06:03:01.671Z",
+    "finished": "2026-12-09T06:03:12.143Z",
+    "ok": false,
+    "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '資料與設定' }) to be visible\u001b[22m\n\n    at eval (<anonymous>:3:607)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:38:15",
+    "code": "await page.locator('input[type=password]').waitFor({state:'visible'}); await page.screenshot({path:path.join(ev,'screens','002-login-settled.png'),fullPage:true}); const auth=JSON.parse(await fs.readFile(path.join(base,'.artifacts/atlas-cold-364/runtime-main/access-private.json'),'utf8')); await page.locator('input[type=text]').fill('reviewer364-main'); await page.locator('input[type=password]').fill(auth.accessCode); await page.getByRole('button',{name:'登入',exact:true}).click(); await page.getByRole('button',{name:'資料與設定'}).waitFor({state:'visible'}); await page.screenshot({path:path.join(ev,'screens','003-first-blank-product.png'),fullPage:true}); const text=await page.locator('body').innerText(); await fs.writeFile(path.join(ev,'first-blank-product.txt'),text,{flag:'wx'}); return {text,buttons:await page.getByRole('button').allTextContents()};"
+  },
+  {
+    "id": "restore-complete-input",
+    "started": "2026-12-09T06:04:36.366Z",
+    "finished": "2026-12-09T06:05:06.452Z",
+    "ok": false,
+    "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText(/已還原/).first() to be visible\u001b[22m\n\n    at eval (<anonymous>:3:180)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:38:15",
+    "code": "await page.getByRole('button',{name:'確認還原或接續',exact:true}).click(); await page.getByText(/已還原/).first().waitFor({state:'visible',timeout:30000}); return {text:await page.locator('body').innerText()};"
+  },
+  {
+    "id": "restore-status-first-data",
+    "started": "2026-12-09T06:05:06.454Z",
+    "finished": "2026-12-09T06:05:16.477Z",
+    "ok": false,
+    "error": "locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: '今日', exact: true })\u001b[22m\n\n    at eval (<anonymous>:3:249)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:38:15",
+    "code": "const status=await page.locator('body').innerText(); await fs.writeFile(path.join(ev,'restore-main-status.txt'),status); await page.getByRole('link',{name:'今日',exact:true}).click(); await page.screenshot({path:path.join(ev,'screens','004-first-complete-data.png'),fullPage:true}); const text=await page.locator('body').innerText(); await fs.writeFile(path.join(ev,'first-complete-data.txt'),text,{flag:'wx'}); return {status,text};"
+  },
+  {
+    "id": "open-first-session",
+    "started": "2026-12-09T06:07:21.360Z",
+    "finished": "2026-12-09T06:07:31.789Z",
+    "ok": false,
+    "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Edit note', exact: true }) to be visible\u001b[22m\n\n    at eval (<anonymous>:3:242)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:38:15",
+    "code": "await page.getByRole('button').filter({hasText:'Harbour afternoon — measured technique · 358'}).click(); await page.getByRole('button',{name:'Edit note',exact:true}).waitFor({state:'visible'}); await page.screenshot({path:path.join(ev,'screens','005-session-detail.png'),fullPage:true}); return {text:await page.locator('body').innerText(),buttons:await page.getByRole('button').evaluateAll(a=>a.map(x=>({text:x.innerText,aria:x.getAttribute('aria-label'),title:x.title}))),textareas:await page.locator('textarea').evaluateAll(a=>a.map(x=>({value:x.value,aria:x.getAttribute('aria-label')})))};"
+  },
+  {
+    "id": "media-morning-display-download",
+    "started": "2026-12-09T06:10:23.035Z",
+    "finished": "2026-12-09T06:10:24.343Z",
+    "ok": false,
+    "error": "locator.evaluateAll: TypeError: a.getAttribute is not a function\n    at eval (eval at evaluate (:370:30), <anonymous>:1:30)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at eval (<anonymous>:3:1067)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:38:15",
+    "code": "const d=page.waitForEvent('download'); await page.getByRole('button',{name:'Download original bench-setup-avery.png',exact:true}).click(); const down=await d; const file=path.join(ev,'downloads','media-ef6655f6-bench.png'); await down.saveAs(file); const equal=(await fs.readFile(file)).equals(await fs.readFile(path.join(ev,'decoded/original/bench-setup-avery.png'))); await page.getByRole('button',{name:'Preview attachment bench-setup-avery.png',exact:true}).click(); await page.locator('img[alt=\"bench-setup-avery.png\"]').waitFor({state:'visible'}); await page.screenshot({path:path.join(ev,'screens','006-media-morning-full.png')}); const imgs=await page.locator('img').evaluateAll(a=>a.filter(x=>x.alt).map(x=>({alt:x.alt,loaded:x.complete,w:x.naturalWidth,h:x.naturalHeight}))); await fs.appendFile(path.join(ev,'media-native-readback.jsonl'),JSON.stringify({id:'ef6655f6-27dc-442a-9a22-0f1358f3035a',file,equal,imgs})+'\\n'); return {equal,imgs,buttons:await page.getByRole('button').evaluateAll(a=>({text:a.innerText,aria:a.getAttribute('aria-label')}))};"
+  },
+  {
+    "id": "bench-annotation-seal-media",
+    "started": "2026-12-09T06:11:55.347Z",
+    "finished": "2026-12-09T06:12:06.571Z",
+    "ok": false,
+    "error": "locator.innerText: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog')\u001b[22m\n\n    at eval (<anonymous>:3:896)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:38:15",
+    "code": "const rows=JSON.parse(await fs.readFile(path.join(ev,'decoded/original/records.json'),'utf8')); const original=rows.find(r=>r.type==='record'&&r.value.id==='37225a43-fd05-4e6d-a1c4-fbfefe301832').value.data.note; const ta=page.locator('textarea[name=note]'); const actual=await ta.inputValue(); await page.screenshot({path:path.join(ev,'screens','008-bench-annotation-top.png')}); await ta.focus(); await ta.press('Control+End'); await page.screenshot({path:path.join(ev,'screens','008-bench-annotation-end.png')}); await fs.writeFile(path.join(ev,'ui-readback','media-bench-annotation.json'),JSON.stringify({actual,expected:original,exactEqual:actual===original},null,2),{flag:'wx'}); await page.getByRole('button',{name:'Close',exact:true}).click(); return {equal:actual===original,text:await page.getByRole('dialog').innerText(),buttons:await page.getByRole('dialog').getByRole('button').evaluateAll(a=>a.map(x=>({text:x.innerText,aria:x.getAttribute('aria-label')})))};"
+  },
+  {
+    "id": "upper-note-draft-undo-media",
+    "started": "2026-12-09T06:22:29.098Z",
+    "finished": "2026-12-09T06:22:39.122Z",
+    "ok": false,
+    "error": "locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Workout notes', exact: true })\u001b[22m\n\n    at eval (<anonymous>:3:254)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:38:15",
+    "code": "const w=JSON.parse(await fs.readFile(path.join(base,'.artifacts/atlas-cold-364/new-work/work.json'),'utf8'))[0]; await page.getByRole('button',{name:'Workout notes',exact:true}).click(); let ta=page.locator('textarea[name=note]'); await ta.fill(w.note); await page.getByRole('button',{name:'Save notes',exact:true}).click(); if(await page.getByRole('dialog').count()) await page.getByRole('button',{name:'Close',exact:true}).first().click(); await page.getByRole('button',{name:'Workout notes',exact:true}).click(); ta=page.locator('textarea[name=note]'); const saved=await ta.inputValue(); await ta.focus(); await ta.press('Control+End'); await page.keyboard.insertText(w.draft.slice(w.note.length)); const added=await ta.inputValue(); await ta.press('Control+z'); const undo=await ta.inputValue(); await ta.press('Control+Shift+z'); const redo=await ta.inputValue(); await fs.writeFile(path.join(ev,'new-upper-native-undo.json'),JSON.stringify({saved,expectedSaved:w.note,added,undo,redo,expectedDraft:w.draft,savedPass:saved===w.note,undoPass:undo===saved,redoPass:redo===w.draft},null,2),{flag:'wx'}); await page.screenshot({path:path.join(ev,'screens','019-upper-draft.png')}); await page.getByRole('button',{name:'Close',exact:true}).click(); await page.reload(); await page.getByRole('button',{name:'Workout notes',exact:true}).click(); const afterReload=await page.locator('textarea[name=note]').inputValue(); await page.getByRole('button',{name:'Close',exact:true}).click(); await page.getByRole('button',{name:'More actions',exact:true}).click(); await page.getByRole('button',{name:'Workout images and videos',exact:true}).click(); const fp=page.waitForEvent('filechooser'); await page.getByRole('button',{name:'Add workout images or videos',exact:true}).click(); const fc=await fp; await fc.setFiles(w.media); await page.getByRole('button',{name:'Preview attachment upper-bench-364.png',exact:true}).waitFor({state:'visible',timeout:30000}); await page.getByRole('button',{name:'Preview attachment upper-bench-364.png',exact:true}).click(); const im=page.locator('img[alt=\"upper-bench-364.png\"]'); await im.waitFor({state:'visible'}); await page.screenshot({path:path.join(ev,'screens','020-upper-new-media.png')}); const dp=page.waitForEvent('download'); await page.getByRole('button',{name:'Download original upper-bench-364.png',exact:true}).first().click(); const d=await dp;const file=path.join(ev,'downloads','new-upper-original.png');await d.saveAs(file);const mediaEqual=(await fs.readFile(file)).equals(await fs.readFile(w.media));const image=await im.evaluate(x=>({loaded:x.complete,w:x.naturalWidth,h:x.naturalHeight})); await fs.writeFile(path.join(ev,'upper-new-work-readback.json'),JSON.stringify({savedPass:saved===w.note,draftReloadPass:afterReload===w.draft,mediaEqual,image,url:page.url()},null,2),{flag:'wx'});await page.getByRole('button',{name:'Close',exact:true}).first().click();return {savedPass:saved===w.note,undoPass:undo===saved,redoPass:redo===w.draft,draftReloadPass:afterReload===w.draft,mediaEqual,image};"
+  },
+  {
+    "id": "upper-note-draft-media-after-reopen",
+    "started": "2026-12-09T06:23:20.626Z",
+    "finished": "2026-12-09T06:23:31.631Z",
+    "ok": false,
+    "error": "locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Close', exact: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"btn icon\" aria-label=\"Close\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n\n    at eval (eval at <anonymous> (eval at <anonymous> (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:37:12)), <anonymous>:3:507)\n    at async eval (<anonymous>:3:642)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:38:15",
+    "code": "await page.getByRole('button').filter({hasText:'Window bench — precise upper · 364'}).click(); await page.getByRole('button',{name:'Workout notes',exact:true}).waitFor({state:'visible'}); const prior=(await fs.readFile(path.join(ev,'actions.jsonl'),'utf8')).trim().split('\\n').map(x=>JSON.parse(x)).find(x=>x.id==='upper-note-draft-undo-media'); if(!prior||prior.ok!==false)throw new Error('Expected preserved first-click failure'); const fn=new Function('review','return (async()=>{const {context,page,events,fs,path,base,own,ev}=review;'+prior.code+'})()');return await fn(review);"
+  },
+  {
+    "id": "cold-prereq-summary",
+    "started": "2026-12-09T06:32:01.611Z",
+    "finished": "2026-12-09T06:32:01.611Z",
+    "ok": false,
+    "error": "TypeError: fs.readFileSync is not a function\n    at eval (eval at <anonymous> (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:37:12), <anonymous>:3:103)\n    at eval (eval at <anonymous> (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:37:12), <anonymous>:3:487)\n    at file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:38:21\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+    "code": "const checks=JSON.parse(fs.readFileSync(path.join(ev,'two-workouts-native-values-position.json'),'utf8'));const before=JSON.parse(fs.readFileSync(path.join(ev,'cold-before-shutdown.json'),'utf8'));return {checks,sw:before.sw,controllerPid:before.controllerPid,serverPid:before.serverPid,pids:before.ownedProcesses.map(x=>x.pid),traceExists:fs.existsSync(path.join(ev,'transfer1-new-work-online-trace.zip'))};"
+  },
+  {
+    "id": "cold-complete-backup",
+    "started": "2026-12-09T06:34:05.910Z",
+    "finished": "2026-12-09T06:34:06.872Z",
+    "ok": false,
+    "error": "download.saveAs: Target page, context or browser has been closed\n    at eval (<anonymous>:3:384)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:38:15",
+    "code": "await context.setOffline(true);const online=await page.evaluate(()=>navigator.onLine);await page.getByRole('link',{name:'Data and settings',exact:true}).click();const d=page.waitForEvent('download');await page.getByRole('button',{name:'Download current backup',exact:true}).click();const dl=await d;await dl.saveAs(path.join(ev,'downloads/cold-before-edit.atlas'));await page.screenshot({path:path.join(ev,'screens/028-cold-data-backup.png'),fullPage:true});const cp=await import('node:child_process');const check=cp.spawnSync('python3',[path.join(own,'product/review-tools/full_compare.py'),path.join(ev,'downloads/after-two-workouts.atlas'),path.join(ev,'downloads/cold-before-edit.atlas'),'cold-before-edit','--evidence-dir',ev],{cwd:'.',encoding:'utf8'});await fs.writeFile(path.join(ev,'cold-before-edit-comparison.log'),check.stdout+check.stderr,{flag:'wx'});return {online,exit:check.status,output:check.stdout+check.stderr,text:await page.locator('body').innerText()};"
+  },
+  {
+    "id": "cold-failure-record",
+    "started": "2026-12-09T06:35:08.709Z",
+    "finished": "2026-12-09T06:35:08.806Z",
+    "ok": false,
+    "error": "Error: ENOENT: no such file or directory, open '/home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/product/review-tools/controller.mjs'\n    at async open (node:internal/fs/promises:640:25)\n    at async Object.readFile (node:internal/fs/promises:1287:14)\n    at async eval (eval at <anonymous> (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:37:12), <anonymous>:3:409)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:38:15",
+    "code": "await fs.writeFile(path.join(ev,'cold-first-attempt-events.json'),JSON.stringify(events,null,2),{flag:'wx'});const cp=await import('node:child_process');return {contextClosed:true,controllerPid:process.pid,processEvidence:cp.spawnSync('ps',['-p','2013719','-o','pid,ppid,state,args'],{cwd:'.',encoding:'utf8'}).stdout,controllerCode:await fs.readFile(path.join(own,'product/review-tools/controller.mjs'),'utf8')};"
+  },
+  {
+    "id": "cold-six-media",
+    "started": "2026-12-09T06:38:25.187Z",
+    "finished": "2026-12-09T06:38:27.318Z",
+    "ok": false,
+    "error": "download.saveAs: Target page, context or browser has been closed\n    at eval (<anonymous>:3:1288)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:38:15",
+    "code": "const items=[['Cold205 — low-bar squat progression','squat-setup-205.png','2c6288c9'],['Upper B — the stable bench setup','bench-setup-avery.png','e54f9b85'],['Mixed C — travel gym, different plates','hotel-carry-route-avery.png','8ce0fd20'],['Harbour morning — precise return · 358','bench-setup-avery.png','ef6655f6'],['Window bench — precise upper · 364','upper-bench-364.png','19c0e439'],['Rack three — calm lower · 364','lower-rack-364.png','9a42f108']];const results=[];for(const [session,name,id] of items){await page.getByRole('button').filter({hasText:session}).click();await page.getByRole('button',{name:'Workout attachments · 1',exact:true}).click();await page.getByRole('button',{name:'Preview attachment '+name,exact:true}).click();const im=page.locator('img[alt=\"'+name+'\"]');await im.waitFor({state:'visible'});await page.screenshot({path:path.join(ev,'screens','cold-media-'+id+'.png')});const image=await im.evaluate(x=>({loaded:x.complete,w:x.naturalWidth,h:x.naturalHeight}));const dp=page.waitForEvent('download');await page.getByRole('button',{name:'Download original '+name,exact:true}).first().click();const d=await dp;const file=path.join(ev,'downloads','cold-media-'+id+'.png');await d.saveAs(file);const bytes=await fs.readFile(file);const equal=bytes.equals(await fs.readFile(path.join(ev,'decoded/after-two-workouts',name)));const r={id,name,file,bytes:bytes.length,equal,image};await fs.appendFile(path.join(ev,'cold-media-readback.jsonl'),JSON.stringify(r)+'\\n');results.push(r);await page.getByRole('button',{name:'Close',exact:true}).first().click();await page.getByRole('button',{name:'Back to list',exact:true}).click();}return results;"
+  },
+  {
+    "id": "cold-export-debug",
+    "started": "2026-12-09T06:40:40.267Z",
+    "finished": "2026-12-09T06:40:41.239Z",
+    "ok": false,
+    "error": "download.saveAs: Target page, context or browser has been closed\n    at eval (<anonymous>:3:575)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:38:15",
+    "code": "await page.getByRole('link',{name:'Data and settings',exact:true}).click();await page.screenshot({path:path.join(ev,'screens/031-cold-before-native-export.png'),fullPage:true});await fs.writeFile(path.join(ev,'cold-debug-before-download.json'),JSON.stringify({url:page.url(),time:new Date().toISOString(),events:events.slice(-25)},null,2),{flag:'wx'});const dp=page.waitForEvent('download');await page.getByRole('button',{name:'Download current backup',exact:true}).click();const d=await dp;await d.saveAs(path.join(ev,'downloads/cold-after-edit.atlas'));return {filename:d.suggestedFilename(),bytes:(await fs.stat(path.join(ev,'downloads/cold-after-edit.atlas'))).size};"
+  },
+  {
+    "id": "after-cold-sync-export",
+    "started": "2026-12-09T06:42:52.754Z",
+    "finished": "2026-12-09T06:42:55.598Z",
+    "ok": false,
+    "error": "download.saveAs: Target page, context or browser has been closed\n    at eval (<anonymous>:3:501)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:38:15",
+    "code": "await context.tracing.start({screenshots:true,snapshots:true,sources:false});await page.goto('http://127.0.0.1:27021/');await page.getByRole('button',{name:'Synced',exact:true}).waitFor({timeout:30000});await page.getByRole('link',{name:'Data and settings',exact:true}).click();const dp=page.waitForEvent('download');await page.getByRole('button',{name:'Download current backup',exact:true}).click();const d=await dp;await d.saveAs(path.join(ev,'downloads/after-cold-online.atlas'));const cp=await import('node:child_process');const c=cp.spawnSync('python3',[path.join(own,'review-tools/full_compare.py'),path.join(ev,'downloads/transfer1-restored.atlas'),path.join(ev,'downloads/after-cold-online.atlas'),'after-cold-original-retention','--evidence-dir',ev,'--allow-new'],{cwd:'.',encoding:'utf8'});await fs.writeFile(path.join(ev,'after-cold-original-retention.log'),c.stdout+c.stderr,{flag:'wx'});await page.screenshot({path:path.join(ev,'screens/032-after-cold-synced.png'),fullPage:true});return {comparisonExit:c.status,comparison:c.stdout+c.stderr,text:await page.locator('body').innerText(),textTools:await fs.readFile(path.join(own,'review-tools/text-enlargement.mjs'),'utf8')};"
+  },
+  {
+    "id": "empty-search-secondary-pages",
+    "started": "2026-12-09T06:50:05.525Z",
+    "finished": "2026-12-09T06:50:15.969Z",
+    "ok": false,
+    "error": "locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Filters', exact: true })\u001b[22m\n\n    at eval (<anonymous>:3:425)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:38:15",
+    "code": "const search=page.getByRole('searchbox',{name:'Search exercises, aliases or equipment'});await search.fill('zzzx364-no-result');await page.screenshot({path:path.join(ev,'screens/042-exercise-empty-search.png')});const empty=await page.locator('main').innerText();await search.fill('bench');await page.getByRole('button',{name:'Filters',exact:true}).click();await page.screenshot({path:path.join(ev,'screens/043-exercise-search-filters.png')});const filters=await page.locator('main').innerText();await search.fill('');const pages=[];for(const [name,file] of [['Health','044-health-empty.png'],['Food and nutrition','045-food-empty.png']]){await page.getByRole('link',{name,exact:true}).click();await page.screenshot({path:path.join(ev,'screens',file),fullPage:true});pages.push({name,text:await page.locator('main').innerText()});}const menu=page.locator('details.sidebar-secondary');if(!await menu.evaluate(x=>x.open))await menu.locator('summary').click();await page.getByRole('link',{name:'Analysis',exact:true}).click();await page.screenshot({path:path.join(ev,'screens/046-analysis.png'),fullPage:true});pages.push({name:'Analysis',text:await page.locator('main').innerText()});await page.getByRole('link',{name:'Journal',exact:true}).click();await page.screenshot({path:path.join(ev,'screens/047-journal.png'),fullPage:true});pages.push({name:'Journal',text:await page.locator('main').innerText()});await fs.writeFile(path.join(ev,'secondary-pages-ui.json'),JSON.stringify({empty,filters,pages},null,2),{flag:'wx'});return {empty,filters:filters.slice(0,2000),pages:pages.map(x=>({name:x.name,text:x.text.slice(0,4000)}))};"
+  },
+  {
+    "id": "transfer2-full-ui-notes",
+    "started": "2026-12-09T07:00:14.462Z",
+    "finished": "2026-12-09T07:00:14.463Z",
+    "ok": false,
+    "error": "Error: ENOENT: no such file or directory, open '/home/nvidia/ping/productive-ui/evidence/v08/atlas-cold-364/decoded/transfer2-restored/records.json'\n    at async open (node:internal/fs/promises:640:25)\n    at async Object.readFile (node:internal/fs/promises:1287:14)\n    at async eval (eval at <anonymous> (file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:37:12), <anonymous>:3:98)\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/atlas-cold-364/product/review-tools/controller.mjs:38:15",
+    "code": "const rows=JSON.parse(await fs.readFile(path.join(ev,'decoded/transfer2-restored/records.json'),'utf8'));const sessions=rows.filter(r=>r.type==='record'&&r.value.kind==='sessions').map(r=>r.value);const drafts=rows[0].value.sessionNoteDrafts;await fs.mkdir(path.join(ev,'transfer2-ui-readback'),{recursive:true});await page.getByRole('link',{name:'Workouts',exact:true}).click();const results=[];for(const s of sessions){await page.getByRole('button',{name:'Add workout log',exact:true}).waitFor();await page.getByRole('button').filter({hasText:s.data.name}).click();await page.getByRole('button',{name:'Workout notes',exact:true}).click();const ta=page.locator('textarea[name=note]');const actual=await ta.inputValue();const draft=drafts.find(d=>d.key.endsWith(':'+s.id));const expected=draft?draft.value.note:s.data.note;await page.screenshot({path:path.join(ev,'screens','transfer2-note-'+s.id+'-top.png')});await ta.press('Control+End');await page.screenshot({path:path.join(ev,'screens','transfer2-note-'+s.id+'-end.png')});const r={id:s.id,name:s.data.name,actual,expected,exactEqual:actual===expected,savedTextIncluded:actual.includes(s.data.note)};await fs.writeFile(path.join(ev,'transfer2-ui-readback',s.id+'.json'),JSON.stringify(r,null,2),{flag:'wx'});results.push({id:s.id,chars:actual.length,exactEqual:r.exactEqual,savedTextIncluded:r.savedTextIncluded});await page.getByRole('button',{name:'Close',exact:true}).click();await page.getByRole('button',{name:'Back to list',exact:true}).click();}return results;"
+  }
+]

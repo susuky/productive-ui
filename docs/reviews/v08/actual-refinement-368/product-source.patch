@@ -1,0 +1,69 @@
+--- before/Plans.tsx
++++ after/Plans.tsx
+@@ -104,17 +104,43 @@
+         if (input) { focusEntry.current = null; input.focus({ preventScroll: true }); input.scrollIntoView({ block: 'nearest' }); }
+     }, [picking, entries]);
+     const fields = React.useRef<Record<string, string>>({}), queue = React.useRef<Promise<unknown>>(Promise.resolve()), finished = React.useRef(false);
++    const openingDraft = React.useRef<PlanDraft | null>(null), wroteDraft = React.useRef(false);
++    const openingFields = React.useRef<Record<string, string>>({});
++    const opening = React.useRef<{ fields: Record<string, string>; entries: unknown; copy: boolean } | null>(null);
+     const fieldKey = (name: string) => name.replace(/\d+(?=:|[A-Z]|$)/, index => entries[Number(index)]?.key || index);
+-    const raw = (name: string, fallback: any) => fields.current[fieldKey(name)] ?? fallback;
++    const raw = (name: string, fallback: any) => {
++        const key = fieldKey(name), value = fields.current[key] ?? fallback;
++        if (!opening.current) openingFields.current[key] = String(value ?? '');
++        return value;
++    };
++    const entryValues = () => entries.map(entry => ({
++        key: entry.key, exerciseId: entry.exerciseId, previous: entry.previous,
++        individual: entry.individual === true,
++        advanced: entry.advanced || advancedSetValues(entry.previous || {}),
++        loadPrescription: entry.loadPrescription !== undefined ? entry.loadPrescription : entry.previous?.loadPrescription ?? null,
++    }));
++    const unchanged = () => !!opening.current
++        && opening.current.copy === source.current.copy
++        && stableJson(opening.current.entries) === stableJson(entryValues())
++        && Object.entries(opening.current.fields).every(([key, value]) => (fields.current[key] ?? value) === value)
++        && !(!row && !openingDraft.current && (version?.data.targets || []).length > 0);
+     const draftFailure = () => { if (current()) setDraftStatus(t('草稿儲存失敗')); if (current()) setError(c('草稿未能儲存，請保留此視窗並重試。', 'Draft could not be saved. Keep this window open and retry.', '下書きを保存できませんでした。この画面を閉じずに再試行してください。')); };
+     const persist = (clear = false) => {
+         if (!current() || !ready || finished.current && !clear) return queue.current;
++        const same = unchanged();
++        if (!clear && same && !wroteDraft.current) return queue.current;
+         const sequence = ++draftSequence.current;
+         if (!clear) setDraftStatus(t('草稿儲存中…'));
+         const owner = scope.current;
+-        const draft: PlanDraft | null = clear ? null : { ...source.current, ownerId: owner.userId, generation: owner.generation, sourceId: owner.sourceId, planId: planId.current, versionId: versionId.current, scheduleId: scheduleId.current, entries, fields: { ...fields.current }, units: [...inputUnits.current] };
++        const draft: PlanDraft | null = clear ? null : same ? openingDraft.current : { ...source.current, ownerId: owner.userId, generation: owner.generation, sourceId: owner.sourceId, planId: planId.current, versionId: versionId.current, scheduleId: scheduleId.current, entries, fields: { ...fields.current }, units: [...inputUnits.current] };
++        wroteDraft.current = true;
+         queue.current = queue.current.catch(() => {}).then(() => current() ? owner.repo.meta(draftKey, draft, owner.generation) : undefined);
+-        void queue.current.then(() => { if (current() && sequence === draftSequence.current && !clear) setDraftStatus(t('草稿已儲存')); }, draftFailure);
++        void queue.current.then(() => {
++            if (current() && sequence === draftSequence.current && !clear) {
++                if (same) wroteDraft.current = false;
++                setDraftStatus(draft ? t('草稿已儲存') : '');
++            }
++        }, draftFailure);
+         return queue.current;
+     };
+     React.useEffect(() => {
+@@ -122,6 +148,7 @@
+         scope.current.repo.meta<PlanDraft | null>(draftKey).then(saved => {
+             if (!active || !current()) return;
+             if (saved && saved.ownerId === scope.current.userId && saved.generation === scope.current.generation && saved.sourceId === scope.current.sourceId && Array.isArray(saved.entries) && saved.fields && Array.isArray(saved.units)) {
++                openingDraft.current = structuredClone(saved);
+                 source.current = { copy: saved.copy === true, baseRevision: saved.baseRevision ?? -1, baseVersion: saved.baseVersion ?? -1 };
+                 fields.current = saved.fields; inputUnits.current = new Map(saved.units);
+                 planId.current = saved.planId; versionId.current = saved.versionId; if (saved.scheduleId) scheduleId.current = saved.scheduleId;
+@@ -131,6 +158,11 @@
+         }).catch(draftFailure);
+         return () => { active = false; };
+     }, [ctx.repo, ctx.user.id, ctx.privacyGeneration]);
++    React.useLayoutEffect(() => {
++        if (ready && !opening.current) opening.current = {
++            fields: { ...openingFields.current }, entries: structuredClone(entryValues()), copy: source.current.copy,
++        };
++    }, [ready, entries]);
+     const previousEntries = React.useRef(entries);
+     React.useEffect(() => {
+         if (entries !== previousEntries.current) { previousEntries.current = entries; if (ready) void persist(); }

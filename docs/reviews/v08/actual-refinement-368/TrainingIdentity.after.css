@@ -1,0 +1,126 @@
+@font-face{font-family:Atlas Display;src:url('/fonts/SairaCondensed-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:Atlas Sans;src:url('/fonts/AlbertSans.ttf') format('truetype');font-weight:100 900;font-display:swap}
+html body .app-shell{font-family:'Atlas Sans','PingFang TC','Noto Sans TC',system-ui,sans-serif;--atlas-display:'Atlas Display','Noto Sans TC',sans-serif;--radius:8px}
+html body .app-shell .sidebar{background:var(--sidebar)}
+html body .app-shell .sidebar .brand{letter-spacing:-.025em}
+html body .app-shell .sidebar nav a.active{border-radius:3px;box-shadow:inset 3px 0 var(--accent);font-weight:650}
+html body .app-shell .main-content .today-overview.atlas-today:not(.is-first-day) .today-heading h1{font-family:var(--atlas-display);font-size:2.25rem;line-height:1;font-weight:600;letter-spacing:-.025em}
+html body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper]{
+ background:#d8eb91;color:#172b27;border:0;border-radius:4px;box-shadow:none;
+ --workout-ink:#172b27;--workout-muted:#425d47;--muted:#425d47;--line:#a9be75;--appearance-muted:#425d47;--appearance-line:#a9be75;
+ padding:1.5rem 1.75rem;gap:.55rem 1.5rem;
+}
+html body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper] h2.active-session-title{font-family:var(--atlas-display);font-size:2.65rem;line-height:1.08;font-weight:600;letter-spacing:-.015em;color:#172b27;max-inline-size:32ch;text-wrap:pretty;overflow-wrap:break-word}
+html body .today-workout[data-session-layout=paper] .active-session-heading{color:#425d47;font-size:.8125rem}
+html body .today-workout[data-session-layout=paper] .active-session-status>span{background:#274b37}
+html body .today-workout[data-session-layout=paper] .active-session-count strong{font-family:var(--atlas-display);font-size:1.65rem;color:#172b27}
+html body .today-workout[data-session-layout=paper] .active-session-actions>.btn.primary{background:#172b27;color:#fff;border-radius:3px;min-block-size:48px;padding:.65rem 1rem;font-weight:650}
+html body .today-workout[data-session-layout=paper] .active-session-actions>.btn.primary:hover{background:#29473d}
+html body .today-workout[data-session-layout=paper] .active-session-disclosure,html body .today-workout[data-session-layout=paper] .active-session-disclosure svg{color:#425d47}
+html body .today-workout[data-session-layout=paper] .active-session-preview{border-color:#a9be75;padding-top:1.1rem;margin-top:.6rem}
+html body .today-workout[data-session-layout=paper] .active-session-preview>li{grid-template-columns:64px minmax(0,1fr) auto;gap:12px}
+html body .today-workout[data-session-layout=paper] .active-session-preview>li:nth-child(even){border-color:#a9be75}
+html body .today-workout[data-session-layout=paper] .active-session-image,html body .today-workout[data-session-layout=paper] .active-session-image :is(.exercise-thumbnail,img){inline-size:64px;block-size:64px;width:64px;height:64px;border-radius:3px}
+html body .today-workout[data-session-layout=paper] .active-session-exercise>strong{font-size:1.05rem;font-weight:650;color:#172b27;overflow-wrap:break-word}
+html body .today-workout[data-session-layout=paper] .active-session-exercise>small{font-size:.8125rem;color:#425d47}
+html body .today-workout[data-session-layout=paper] .active-session-load{font-family:var(--atlas-display);font-size:1.8rem;line-height:1.15;font-weight:600;color:#172b27}
+html body .today-workout[data-session-layout=paper] .active-session-load small{font-family:'Atlas Sans','Noto Sans TC',sans-serif;font-size:.8rem;color:#425d47}
+html body .today-workout[data-session-layout=paper] :focus-visible{outline-color:#172b27}
+html body .app-shell .main-content .today-overview.atlas-today [data-exercise-progress] .progress-value{font-family:var(--atlas-display);font-size:2.6rem;line-height:1;letter-spacing:-.015em}
+html body .app-shell .main-content .today-overview.atlas-today .section-heading h2,html body .app-shell .main-content .today-overview.atlas-today .today-timeline h2{font-weight:650;font-size:1.1rem}
+html body .app-shell .main-content .today-overview.atlas-today .overview-layout-block>.overview-activity{border-top:2px solid var(--ink)}
+html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .session-title h1{font-family:var(--atlas-display);font-size:2.7rem;font-weight:600;line-height:1.13;letter-spacing:-.012em;word-break:normal;overflow-wrap:break-word}
+html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-title h2,html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .exercise-analysis-link{font-family:var(--atlas-display);font-size:1.7rem;line-height:1.1;letter-spacing:0}
+html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member)) .routine-block{border-radius:4px;border-color:var(--line);border-top:2px solid var(--ink)}
+html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table :is(input,select):not(:disabled){border-radius:3px}
+html body .app-shell .main-content .workout-editor .workout-command-bar{column-gap:.8rem;row-gap:.4rem}
+html body .app-shell .main-content .workout-editor .session-date-summary{margin-inline-end:.55em}
+html body .app-shell .main-content .workout-editor .session-context{min-inline-size:0;flex-wrap:wrap;gap:.4rem .75rem}
+html body .workout-form-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:8px}
+html body .workout-form-actions>button[type=submit]{flex:1 1 auto;min-inline-size:0;white-space:normal}
+html body .workout-form-actions>.session-note-toggle{flex:0 0 44px;inline-size:44px;min-inline-size:44px;min-block-size:44px;padding:8px}
+html body .workout-form-actions>.session-note-toggle .session-note-toggle-label{position:absolute;inline-size:1px;block-size:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html body .workout-form-actions .session-note-status{flex:1 1 auto;min-inline-size:0}
+html body .backup-history>summary{gap:.6rem;justify-content:flex-start}
+html body .backup-history>summary>span{color:var(--muted)}
+html body .backup-history>summary::after{margin-inline-start:auto}
+html body .app-shell .main-content .today-overview.is-first-day{max-inline-size:none;gap:0;padding-block:0}
+html body .app-shell .main-content .today-overview.is-first-day .today-heading{margin-bottom:1.5rem}
+html body .app-shell .main-content .today-overview.is-first-day .first-day-track{display:block;margin:0}
+html body .app-shell .main-content .today-overview.is-first-day .first-day-workout{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2rem;background:#d8eb91;color:#172b27;padding:clamp(1.5rem,5vw,4rem);min-block-size:310px;border-radius:4px;border-top:2px solid #172b27}
+html body .app-shell .main-content .today-overview.is-first-day .first-day h2{font-family:var(--atlas-display);font-size:clamp(3rem,6vw,5.5rem);font-weight:600;letter-spacing:-.02em;line-height:1.02;max-inline-size:13ch;text-wrap:balance}
+html body .app-shell .first-day-actions{display:flex;align-items:center;gap:1rem 1.5rem;flex-wrap:wrap;max-inline-size:100%}
+html body .app-shell .main-content .today-overview.is-first-day .first-day .btn.primary{background:#172b27;color:#fff;border-color:#172b27;border-radius:3px;min-inline-size:0;inline-size:auto;gap:1.25rem;padding:.85rem 1.2rem;margin:0}
+html body .app-shell .first-day-actions>a{display:inline-flex;gap:.5rem;align-items:center;min-block-size:44px;font-size:.9375rem;font-weight:600;color:#172b27}
+@media(max-width:760px){
+ html body .app-shell .main-content .today-overview.atlas-today:not(.is-first-day) .today-heading h1{font-size:2rem}
+ html body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper]{padding:1rem;gap:.6rem}
+ html body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper] h2.active-session-title{font-size:1.95rem;line-height:1.1}
+ html body .today-workout[data-session-layout=paper] .active-session-preview{padding-top:.65rem;margin-top:0}
+ html body .today-workout[data-session-layout=paper] .active-session-preview>li{grid-template-columns:48px minmax(0,1fr);gap:5px 10px;padding:.5rem 0}
+ html body .today-workout[data-session-layout=paper] .active-session-image,html body .today-workout[data-session-layout=paper] .active-session-image :is(.exercise-thumbnail,img){inline-size:48px;block-size:48px;width:48px;height:48px}
+ html body .today-workout[data-session-layout=paper] .active-session-exercise>strong{font-size:.95rem}
+ html body .today-workout[data-session-layout=paper] .active-session-load{grid-column:2;grid-row:2;align-items:flex-start;font-size:1.45rem}
+ html body .today-workout[data-session-layout=paper] .active-session-load>span{white-space:normal}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .session-title h1{font-size:clamp(1.25rem,6.75vw,1.65rem)}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-command-bar .training-date>.training-date-compact{font-size:.8125rem}
+ html body .app-shell .main-content .today-overview.is-first-day .first-day-workout{min-block-size:300px;padding:1.5rem;gap:2rem}
+ html body .app-shell .main-content .today-overview.is-first-day .first-day h2{font-size:3.5rem}
+ html body .app-shell .main-content .today-overview.is-first-day .first-day .btn.primary{font-size:1rem}
+}
+@container active-session (max-width:18em){
+ html body .today-workout[data-session-layout=paper] .active-session-preview>li{grid-template-columns:48px minmax(0,1fr)}
+ html body .today-workout[data-session-layout=paper] .active-session-load{grid-column:2;grid-row:2;align-items:flex-start}
+}
+
+@media(max-width:760px){html body .today-workout[data-session-layout=paper] .active-session-image{grid-row:1 / span 2;align-self:center}html body .today-workout[data-session-layout=paper] .active-session-preview>li{row-gap:2px}}
+
+@media(max-width:760px){html body .app-shell .main-content .workout-editor .session-date-summary{margin-inline-end:0}html body .app-shell .main-content .workout-editor .session-local-confirmation{border-inline-start:1px solid var(--line);padding-inline-start:.45em}}
+
+html body .app-shell .main-content .workout-editor .set-record-label{font-size:.8rem}
+
+html body .app-shell .main-content .today-overview.is-first-day{display:block;max-inline-size:none}
+html body .app-shell .main-content .today-overview.is-first-day .today-heading{display:flex;flex-direction:row;align-items:center;justify-content:space-between;min-inline-size:0;gap:1rem;margin-block:0 1.5rem}
+html body .app-shell .main-content .today-overview.is-first-day .today-heading-identity{display:flex;flex-direction:row;align-items:baseline;gap:1rem}
+html body .app-shell .main-content .today-overview.is-first-day .today-heading h1{font-family:var(--atlas-display);font-size:2.25rem;line-height:1.1;letter-spacing:-.025em}
+html body .app-shell .main-content .today-overview.is-first-day .training-date{display:block}
+html body .app-shell .main-content .today-overview.is-first-day .training-date>strong,
+html body .app-shell .main-content .today-overview.is-first-day .training-date>.training-date-long{display:none}
+html body .app-shell .main-content .today-overview.is-first-day .training-date>.training-date-compact{display:block;font-size:.8125rem;line-height:1.5;white-space:normal}
+html body .app-shell .main-content .today-overview.is-first-day .first-day-workout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);grid-template-areas:"heading visual" "actions visual";grid-template-rows:1fr 1fr;gap:1.5rem 2.5rem;align-items:center;min-block-size:0;padding:2rem 2.5rem}
+html body .app-shell .main-content .today-overview.is-first-day .first-day-workout>h2{grid-area:heading;align-self:end;max-inline-size:none;margin:0;font-size:clamp(3rem,6vw,5.5rem)}
+html body .app-shell .main-content .today-overview.is-first-day .first-day-actions{grid-area:actions;align-self:start}
+html body .app-shell .first-day-visual{grid-area:visual;align-self:center;margin:0;min-inline-size:0;overflow:hidden;border-radius:3px;aspect-ratio:1}
+html body .app-shell .first-day-visual img{display:block;inline-size:100%;block-size:100%;object-fit:cover}
+@media(max-width:760px){
+ html body .app-shell .main-content .today-overview.is-first-day .today-heading{align-items:center;gap:8px}
+ html body .app-shell .main-content .today-overview.is-first-day .today-heading-identity{flex-direction:column;align-items:flex-start;gap:4px}
+ html body .app-shell .main-content .today-overview.is-first-day .today-heading h1{font-size:2rem}
+ html body .app-shell .main-content .today-overview.is-first-day .first-day-workout{grid-template-columns:minmax(0,1fr) 40%;grid-template-areas:"heading heading" "actions visual";grid-template-rows:auto auto;gap:1.5rem 1rem;padding:1.5rem}
+ html body .app-shell .main-content .today-overview.is-first-day .first-day-workout>h2{font-size:clamp(2.5rem,10vw,3.5rem);align-self:start}
+ html body .app-shell .main-content .today-overview.is-first-day .first-day-actions{flex-direction:column;align-items:flex-start;gap:.5rem;align-self:center}
+ html body .app-shell .main-content .today-overview.is-first-day .first-day .btn.primary{gap:.5rem;padding:.75rem .8rem}
+}
+@media(max-width:350px){
+ html body .app-shell .main-content .today-overview.is-first-day .first-day-workout{padding:1rem;gap:1rem .75rem;grid-template-columns:minmax(0,1fr) 36%}
+ html body .app-shell .main-content .today-overview.is-first-day .first-day-workout>h2{font-size:2rem}
+ html body .app-shell .first-day-actions>a{font-size:.8125rem;gap:3px}
+}
+
+@media(max-width:760px){
+html body .app-shell .main-content .today-overview.is-first-day .first-day-workout{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center}
+html body .app-shell .main-content .today-overview.is-first-day .first-day-workout>h2{flex:1 1 100%;inline-size:100%;min-inline-size:0;text-wrap:balance}
+html body .app-shell .main-content .today-overview.is-first-day .first-day-actions{flex:1 1 9em;min-inline-size:min(100%,9em);max-inline-size:100%;align-self:center}
+html body .app-shell .first-day-visual{flex:1 1 7.5em;max-inline-size:10rem;align-self:center}
+html body .app-shell .main-content .today-overview.is-first-day .first-day .btn.primary{max-inline-size:100%;white-space:normal;word-break:normal;overflow-wrap:normal}
+}
+
+@media(max-width:400px){
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-quick-actions>.workout-plan-reference {display:none}
+}
+@media(max-width:760px){
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger:has(>.workout-command-bar)>.workout-command-bar {flex-wrap:wrap}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger:has(>.workout-command-bar)>.workout-command-bar>.session-date-summary {flex:1 1 0;min-inline-size:min-content}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-command-bar>.session-date-summary>.training-date {flex:none;inline-size:max-content}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-command-bar>.session-context {flex:0 1 auto;min-inline-size:min-content}
+}

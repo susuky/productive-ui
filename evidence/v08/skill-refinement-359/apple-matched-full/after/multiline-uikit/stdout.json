@@ -1,0 +1,193 @@
+{
+  "query": "multiline text editing",
+  "platform": "ios",
+  "framework": "uikit",
+  "topic": null,
+  "implementation_route": {
+    "boundary": "UIKit text controls own native editing, selection and keyboard behavior. Use UITextView for multiline content and existing view-controller/responder state for the surrounding task.",
+    "review_actions": [
+      "Read UITextView and its delegate/text-container APIs against the installed SDK.",
+      "Use the existing keyboard layout guide and Dynamic Type settings; operate the last line and Save with the keyboard present.",
+      "Keep native Undo/Redo and selection while committing the complete value to its intended record, then return."
+    ],
+    "sources": [
+      "https://developer.apple.com/documentation/uikit/uitextview",
+      "https://developer.apple.com/documentation/uikit/uikeyboardlayoutguide",
+      "https://developer.apple.com/documentation/uikit/scaling-fonts-automatically"
+    ]
+  },
+  "catalog_indexed_at": "2026-12-06T01:05:49.362360+00:00",
+  "index_reviewed_at": "2026-12-09T04:58:41.497821+00:00",
+  "result_count": 2,
+  "results": [
+    {
+      "id": "uitextview",
+      "title": "UIKit multiline text editing",
+      "platforms": [
+        "ios",
+        "ipados"
+      ],
+      "framework": "uikit",
+      "topics": [
+        "input",
+        "text-views"
+      ],
+      "keywords": [
+        "multiline",
+        "text",
+        "editing",
+        "edit",
+        "editor",
+        "long",
+        "note",
+        "paragraph",
+        "write",
+        "多行",
+        "文字",
+        "編輯",
+        "多行文字編輯",
+        "uitextview",
+        "selection"
+      ],
+      "applies_when": "Use UITextView for complete multiline uikit text editing and selection.",
+      "review_actions": [
+        "Bind the complete text and retain native selection, keyboard and editing commands.",
+        "Read UITextView's delegate and text-container behavior before changing storage or layout.",
+        "Operate the full correction at supported text sizes with the keyboard visible, including Undo/Redo and return to the saved note."
+      ],
+      "source_url": "https://developer.apple.com/documentation/uikit/uitextview",
+      "reading_url": "https://developer.apple.com/documentation/uikit/uitextview.md",
+      "verified_at": "2026-12-09T04:58:38.421680+00:00",
+      "source_availability": [
+        "iOS: 2.0.0 -",
+        "iPadOS: 2.0.0 -",
+        "macCatalyst: 13.1.0 -",
+        "tvOS: -",
+        "visionOS: 1.0.0 -"
+      ],
+      "matched_terms": [
+        "edit",
+        "multiline",
+        "text"
+      ],
+      "source_read": {
+        "read_at": "2026-12-09T05:04:54.857779+00:00",
+        "url": "https://developer.apple.com/documentation/uikit/uitextview.md",
+        "http_status": 200,
+        "bytes_read": 17431,
+        "article_characters": 16944,
+        "title": "UITextView",
+        "framework": "UIKit",
+        "availability": [
+          "iOS: 2.0.0 -",
+          "iPadOS: 2.0.0 -",
+          "macCatalyst: 13.1.0 -",
+          "tvOS: -",
+          "visionOS: 1.0.0 -"
+        ],
+        "document_type": "symbol",
+        "outline": [
+          "UITextView",
+          "Overview",
+          "Manage the keyboard",
+          "Keyboard notifications",
+          "State preservation",
+          "Topics",
+          "Initializing the text view",
+          "Specifying the text content",
+          "Responding to text view changes",
+          "Configuring appearance attributes",
+          "Configuring layout attributes",
+          "Formatting special data in text",
+          "Managing the editing behavior",
+          "Working with the selection",
+          "Replacing the system input views",
+          "Supporting Find and Replace",
+          "Getting the Writing Tools configuration",
+          "Accessing TextKit Objects",
+          "Customizing viewport layout",
+          "Managing attachment view reuse",
+          "Supporting state restoration",
+          "Structures",
+          "Instance Properties",
+          "Instance Methods",
+          "Relationships",
+          "Conforms To",
+          "Inherits From"
+        ],
+        "article": "\n\n# UITextView\n\nA scrollable, multiline text region.\n\n```\n@MainActor class UITextView\n```\n\n## Overview\n\nA text view displays multiple lines of text and supports editing, custom styles, and rich formatting. Use it when you need to display or edit a body of text, such as the contents of a document.\n\nFor rich text, set the [`attributedText`](/documentation/UIKit/UITextView/attributedText) property to provide per-range style information. You can also use [`font`](/documentation/UIKit/UITextView/font), [`textColor`](/documentation/UIKit/UITextView/textColor), and [`textAlignment`](/documentation/UIKit/UITextView/textAlignment) to apply a single style across all text in the view.\n\n### Manage the keyboard\n\nWhen someone taps in an editable text view, it becomes the first responder and the system displays the keyboard. Because the keyboard can obscure parts of your interface, reposition any views that would otherwise be hidden. Some system views, like table views, scroll the first responder into view automatically. If the first responder is at the bottom of the scrolling region, you may still need to resize or reposition the scroll view to keep it visible.\n\nYour app is responsible for dismissing the keyboard. Dismiss it in response to a user action, such as tapping a Done button. To dismiss the keyboard, call [`resignFirstResponder()`](/documentation/UIKit/UIResponder/resignFirstResponder()) on the text view that’s currently the first responder. This ends the editing session and hides the keyboard, with your delegate’s consent.\n\nTo customize the keyboard, use the properties from the [`UITextInputTraits`](/documentation/UIKit/UITextInputTraits) protocol, which text views implement. You can set the keyboard type (ASCII, Numbers, URL, Email, and others) and configure text entry behavior like autocapitalization and autocorrection.\n\n### Keyboard notifications\n\nWhen the system shows or hides the keyboard, it posts notifications that include the keyboard’s size and position. Register for these notifications to reposition or resize views as needed:\n\n- [`keyboardWillShowNotification`](/documentation/UIKit/UIResponder/keyboardWillShowNotification)\n- [`keyboardDidShowNotification`](/documentation/UIKit/UIResponder/keyboardDidShowNotification)\n- [`keyboardWillHideNotification`](/documentation/UIKit/UIResponder/keyboardWillHideNotification)\n- [`keyboardDidHideNotification`](/documentation/UIKit/UIResponder/keyboardDidHideNotification)\n\nFor more information about these notifications, see [`UIWindow`](/documentation/UIKit/UIWindow).\n\n### State preservation\n\nIf you assign a value to this view’s [`restorationIdentifier`](/documentation/UIKit/UIView/restorationIdentifier) property, the view preserves the following information:\n\n- The selected range of text.\n- The editing state of the text view, as reported by the [`isEditable`](/documentation/UIKit/UITextView/isEditable) property.\n\nOn the next launch, the view restores these properties. If the saved selection range doesn’t apply to the current text, no text is selected.\n\nFor design guidance, see [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/components/content/text-views/).\n\n## Topics\n\n### Initializing the text view\n\n[`init(frame: CGRect, textContainer: NSTextContainer?)`](/documentation/UIKit/UITextView/init(frame:textContainer:))\n\nCreates a new text view with the specified text container.\n\n[`convenience init(usingTextLayoutManager: Bool)`](/documentation/UIKit/UITextView/init(usingTextLayoutManager:))\n\nCreates a new text view, with or without a text layout manager depending on the Boolean value you specify.\n\n[`init?(coder: NSCoder)`](/documentation/UIKit/UITextView/init(coder:))\n\nCreates a text view from data in an unarchiver.\n\n### Specifying the text content\n\n[`var text: String!`](/documentation/UIKit/UITextView/text)\n\nThe text that the text view displays.\n\n[`var attributedText: NSAttributedString!`](/documentation/UIKit/UITextView/attributedText)\n\nThe styled text that the text view displays.\n\n### Responding to text view changes\n\n[`var delegate: (any UITextViewDelegate)?`](/documentation/UIKit/UITextView/delegate)\n\nThe text view’s delegate.\n\n[`protocol UITextViewDelegate`](/documentation/UIKit/UITextViewDelegate)\n\nThe methods for receiving editing-related messages for text view objects.\n\n### Configuring appearance attributes\n\n[`var font: UIFont?`](/documentation/UIKit/UITextView/font)\n\nThe font of the text.\n\n[`var textColor: UIColor?`](/documentation/UIKit/UITextView/textColor)\n\nThe color of the text.\n\n[`var textAlignment: NSTextAlignment`](/documentation/UIKit/UITextView/textAlignment)\n\nThe technique for aligning the text.\n\n[`var typingAttributes: [NSAttributedString.Key : Any]`](/documentation/UIKit/UITextView/typingAttributes)\n\nThe attributes to apply to new text that the user enters.\n\n[`var linkTextAttributes: [NSAttributedString.Key : Any]!`](/documentation/UIKit/UITextView/linkTextAttributes)\n\nThe attributes to apply to links.\n\n[`var borderStyle: UITextView.BorderStyle`](/documentation/UIKit/UITextView/borderStyle-swift.property)\n\nThe border style for the text field.\n\n[`var textHighlightAttributes: [NSAttributedString.Key : Any]!`](/documentation/UIKit/UITextView/textHighlightAttributes)\n\n[`func drawTextHighlightBackground(for: NSTextRange, origin: CGPoint)`](/documentation/UIKit/UITextView/drawTextHighlightBackground(for:origin:))\n\n[`enum BorderStyle`](/documentation/UIKit/UITextView/BorderStyle-swift.enum)\n\nThe type of border around the text view.\n\n### Configuring layout attributes\n\n[`var textContainerInset: UIEdgeInsets`](/documentation/UIKit/UITextView/textContainerInset)\n\nThe inset of the text container’s layout area within the text view’s content area.\n\n[`var usesStandardTextScaling: Bool`](/documentation/UIKit/UITextView/usesStandardTextScaling)\n\nA Boolean value that determines the rendering scale of the text.\n\n[`var sizingRule: UILetterformAwareSizingRule`](/documentation/UIKit/UILetterformAwareAdjusting/sizingRule)\n\nThe typographic bounds-sizing behavior that handles text with fonts that contain oversize characters.\n\n### Formatting special data in text\n\n[`var dataDetectorTypes: UIDataDetectorTypes`](/documentation/UIKit/UITextView/dataDetectorTypes)\n\nThe types of data that convert to tappable URLs in the text view.\n\n[`struct UIDataDetectorTypes`](/documentation/UIKit/UIDataDetectorTypes)\n\nConstants that define the types of information to detect in text-based content.\n\n### Managing the editing behavior\n\n[`var isEditable: Bool`](/documentation/UIKit/UITextView/isEditable)\n\nA Boolean value that indicates whether the text view is editable.\n\n[`var allowsEditingTextAttributes: Bool`](/documentation/UIKit/UITextView/allowsEditingTextAttributes)\n\nA Boolean value that indicates whether the text view allows the user to edit style information.\n\n[`class let textDidBeginEditingNotification: NSNotification.Name`](/documentation/UIKit/UITextView/textDidBeginEditingNotification)\n\nA notification that alerts observers when an editing session begins in a text view.\n\n[`class let textDidChangeNotification: NSNotification.Name`](/documentation/UIKit/UITextView/textDidChangeNotification)\n\nA notification that alerts observers when the text in a text view changes.\n\n[`class let textDidEndEditingNotification: NSNotification.Name`](/documentation/UIKit/UITextView/textDidEndEditingNotification)\n\nA notification that alerts observers when the editing session ends for a text view.\n\n### Working with the selection\n\n[`func scrollRangeToVisible(NSRange)`](/documentation/UIKit/UITextView/scrollRangeToVisible(_:))\n\nScrolls the text view until the text in the specified range is visible.\n\n[`var clearsOnInsertion: Bool`](/documentation/UIKit/UITextView/clearsOnInsertion)\n\nA Boolean value that indicates whether inserting text replaces the previous contents.\n\n[`var isSelectable: Bool`](/documentation/UIKit/UITextView/isSelectable)\n\nA Boolean value that indicates whether the text view is selectable.\n\n[`var selectedRange: NSRange`](/documentation/UIKit/UITextView/selectedRange)\n\nThe current selection range of the text view.\n\n### Replacing the system input views\n\n[`var inputView: UIView?`](/documentation/UIKit/UITextView/inputView)\n\nThe custom input view to display when the text view becomes the first responder.\n\n[`var inputAccessoryView: UIView?`](/documentation/UIKit/UITextView/inputAccessoryView)\n\nThe custom accessory view to display when the text view becomes the first responder.\n\n### Supporting Find and Replace\n\n[`var isFindInteractionEnabled: Bool`](/documentation/UIKit/UITextView/isFindInteractionEnabled)\n\nA Boolean value that enables a text view’s built-in find interaction.\n\n[`var findInteraction: UIFindInteraction?`](/documentation/UIKit/UITextView/findInteraction)\n\nThe text view’s built-in find interaction.\n\n### Getting the Writing Tools configuration\n\n[`var writingToolsBehavior: UIWritingToolsBehavior`](/documentation/UIKit/UITextView/writingToolsBehavior)\n\nThe level of Writing Tools support to use in the text view.\n\n[`var allowedWritingToolsResultOptions: UIWritingToolsResultOptions`](/documentation/UIKit/UITextView/allowedWritingToolsResultOptions)\n\nThe type of content Writing Tools generates for your text view.\n\n[`var isWritingToolsActive: Bool`](/documentation/UIKit/UITextView/isWritingToolsActive)\n\nA Boolean value that indicates whether the writing tools are currently interacting with the text view’s content.\n\n[`var writingToolsCoordinator: UIWritingToolsCoordinator`](/documentation/UIKit/UITextView/writingToolsCoordinator)\n\nThe object that coordinates interactions between Writing Tools and the text view.\n\n[`var subclassForWritingToolsCoordinator: AnyClass`](/documentation/UIKit/UITextView/subclassForWritingToolsCoordinator)\n\n### Accessing TextKit Objects\n\n[`var textLayoutManager: NSTextLayoutManager?`](/documentation/UIKit/UITextView/textLayoutManager)\n\nThe text layout manager that lays out text for the text view’s text container.\n\n[`var layoutManager: NSLayoutManager`](/documentation/UIKit/UITextView/layoutManager)\n\nThe layout manager that lays out text for the text view’s text container.\n\n[`var textContainer: NSTextContainer`](/documentation/UIKit/UITextView/textContainer)\n\nThe text container object that defines the area where text displays in the text view.\n\n[`var textStorage: NSTextStorage`](/documentation/UIKit/UITextView/textStorage)\n\nThe text storage object holding the text that displays in the text view.\n\n### Customizing viewport layout\n\n[`func viewportBounds(for: NSTextViewportLayoutController) -> CGRect`](/documentation/UIKit/UITextView/viewportBounds(for:))\n\n`NSTextViewportLayoutControllerDelegate` method that the framework calls to request the current viewport, which is the view visible bounds plus the overdraw area. Requires a call to super.\n\n[`func textViewportLayoutControllerWillLayout(NSTextViewportLayoutController)`](/documentation/UIKit/UITextView/textViewportLayoutControllerWillLayout(_:))\n\n`NSTextViewportLayoutControllerDelegate` method that the framework calls when the text viewport layout controller starts its layout process. Requires a call to super.\n\n[`func textViewportLayoutControllerDidLayout(NSTextViewportLayoutController)`](/documentation/UIKit/UITextView/textViewportLayoutControllerDidLayout(_:))\n\n`NSTextViewportLayoutControllerDelegate` method that the framework calls when the text viewport layout controller finishes its layout process. Requires a call to super.\n\n[`func textViewportLayoutControllerReceivedSetNeedsLayout(NSTextViewportLayoutController)`](/documentation/UIKit/UITextView/textViewportLayoutControllerReceivedSetNeedsLayout(_:))\n\n`NSTextViewportLayoutControllerDelegate` method that the framework calls when the text viewport layout controller receives a `setNeedsLayout` call. Requires a call to super.\n\n### Managing attachment view reuse\n\n[`func register(UITextAttachmentViewProviderReusePolicy, forTextAttachmentViewProviderType: AnyClass)`](/documentation/UIKit/UITextView/register(_:forTextAttachmentViewProviderType:))\n\nRegister the UITextAttachmentViewProviderReusePolicy for all instances of a particular subclass of NSTextAttachmentViewProvider.\n\n[`struct UITextAttachmentViewProviderReusePolicy`](/documentation/UIKit/UITextAttachmentViewProviderReusePolicy)\n\nAn option set that controls whether a text view reuses attachment view providers when scrolling or editing.\n\n### Supporting state restoration\n\n[`var interactionState: Any`](/documentation/UIKit/UITextView/interactionState)\n\n### Structures\n\n[`struct TextDidBeginEditingMessage`](/documentation/UIKit/UITextView/TextDidBeginEditingMessage)\n\n[`struct TextDidChangeMessage`](/documentation/UIKit/UITextView/TextDidChangeMessage)\n\n[`struct TextDidEndEditingMessage`](/documentation/UIKit/UITextView/TextDidEndEditingMessage)\n\n### Instance Properties\n\n[`var selectedRanges: [NSRange]`](/documentation/UIKit/UITextView/selectedRanges-70g3h)\n\n[`var textFormattingConfiguration: UITextFormattingViewController.Configuration?`](/documentation/UIKit/UITextView/textFormattingConfiguration)\n\nFor text views that have flag `allowsEditingTextAttributes` set,\nthis configuration will be used for `UITextFormattingViewController`\nwhen its presentation is requested.\n\n### Instance Methods\n\n[`func textViewportLayoutController(NSTextViewportLayoutController, configureRenderingSurfaceFor: NSTextLayoutFragment)`](/documentation/UIKit/UITextView/textViewportLayoutController(_:configureRenderingSurfaceFor:))\n\n`NSTextViewportLayoutControllerDelegate` method that the framework calls when the layout controller lays out a text layout fragment in the UI. Requires a call to super.\n\n## Relationships\n\n### Conforms To\n\n[`UIPasteConfigurationSupporting`](/documentation/UIKit/UIPasteConfigurationSupporting)\n\n[`UIAccessibilityIdentification`](/documentation/UIKit/UIAccessibilityIdentification)\n\n[`CALayerDelegate`](/documentation/QuartzCore/CALayerDelegate)\n\n[`UIUserActivityRestoring`](/documentation/UIKit/UIUserActivityRestoring)\n\n[`UITextPasteConfigurationSupporting`](/documentation/UIKit/UITextPasteConfigurationSupporting)\n\n[`UITextInputTraits`](/documentation/UIKit/UITextInputTraits)\n\n[`NSTextViewportLayoutControllerDelegate`](/documentation/UIKit/NSTextViewportLayoutControllerDelegate)\n\n[`UIKeyInput`](/documentation/UIKit/UIKeyInput)\n\n[`UIFocusItem`](/documentation/UIKit/UIFocusItem)\n\n[`UITextSearching-3wkjv`](/documentation/UIKit/UITextSearching-3wkjv)\n\n[`CMBodyIdentifiable`](/documentation/CoreMotion/CMBodyIdentifiable)\n\n[`UICoordinateSpace`](/documentation/UIKit/UICoordinateSpace)\n\n[`UITextDraggable`](/documentation/UIKit/UITextDraggable)\n\n[`UIFocusItemScrollableContainer`](/documentation/UIKit/UIFocusItemScrollableContainer)\n\n[`CVarArg`](/documentation/Swift/CVarArg)\n\n[`UIAppearanceContainer`](/documentation/UIKit/UIAppearanceContainer)\n\n[`NSTouchBarProvider`](/documentation/AppKit/NSTouchBarProvider)\n\n[`UIFocusEnvironment`](/documentation/UIKit/UIFocusEnvironment)\n\n[`UIDynamicItem`](/documentation/UIKit/UIDynamicItem)\n\n[`CustomStringConvertible`](/documentation/Swift/CustomStringConvertible)\n\n[`UITextInput`](/documentation/UIKit/UITextInput)\n\n[`UIActivityItemsConfigurationProviding`](/documentation/UIKit/UIActivityItemsConfigurationProviding)\n\n[`Equatable`](/documentation/Swift/Equatable)\n\n[`UITraitChangeObservable-67e94`](/documentation/UIKit/UITraitChangeObservable-67e94)\n\n[`UIResponderStandardEditActions`](/documentation/UIKit/UIResponderStandardEditActions)\n\n[`UIAppearance`](/documentation/UIKit/UIAppearance)\n\n[`Copyable`](/documentation/Swift/Copyable)\n\n[`Sendable`](/documentation/Swift/Sendable)\n\n[`UILargeContentViewerItem`](/documentation/UIKit/UILargeContentViewerItem)\n\n[`UITextDroppable`](/documentation/UIKit/UITextDroppable)\n\n[`NSCoding`](/documentation/Foundation/NSCoding)\n\n[`UIFocusItemContainer`](/documentation/UIKit/UIFocusItemContainer)\n\n[`CLBodyIdentifiable`](/documentation/CoreLocation/CLBodyIdentifiable)\n\n[`UILetterformAwareAdjusting`](/documentation/UIKit/UILetterformAwareAdjusting)\n\n[`NSObjectProtocol`](/documentation/ObjectiveC/NSObjectProtocol)\n\n[`SendableMetatype`](/documentation/Swift/SendableMetatype)\n\n[`UITraitEnvironment`](/documentation/UIKit/UITraitEnvironment)\n\n[`Escapable`](/documentation/Swift/Escapable)\n\n[`Hashable`](/documentation/Swift/Hashable)\n\n[`UIFindInteractionDelegate`](/documentation/UIKit/UIFindInteractionDelegate)\n\n[`UIPopoverPresentationControllerSourceItem`](/documentation/UIKit/UIPopoverPresentationControllerSourceItem)\n\n[`UIContentSizeCategoryAdjusting`](/documentation/UIKit/UIContentSizeCategoryAdjusting)\n\n[`CustomDebugStringConvertible`](/documentation/Swift/CustomDebugStringConvertible)\n\n### Inherits From\n\n[`UIScrollView`](/documentation/UIKit/UIScrollView)\n\n---\n\nCopyright &copy; 2026 Apple Inc. All rights reserved. | [Terms of Use](https://www.apple.com/legal/internet-services/terms/site.html) | [Privacy Policy](https://www.apple.com/privacy/privacy-policy)",
+        "access": "live",
+        "cache_path": "/home/nvidia/ping/productive-ui/evidence/v08/skill-refinement-359/apple-matched-full/after/multiline-uikit/apple-official-cache/uitextview.json"
+      }
+    },
+    {
+      "id": "text-views",
+      "title": "Text views",
+      "platforms": [
+        "ios",
+        "ipados",
+        "macos"
+      ],
+      "framework": "design",
+      "topics": [
+        "input",
+        "text-views",
+        "components"
+      ],
+      "keywords": [
+        "multiline",
+        "text",
+        "editing",
+        "edit",
+        "editor",
+        "long",
+        "note",
+        "paragraph",
+        "write",
+        "多行",
+        "文字",
+        "編輯",
+        "多行文字編輯"
+      ],
+      "applies_when": "Use for reading or editing complete multiline text, with selection and scrolling appropriate to the content.",
+      "review_actions": [
+        "Choose a text view for the complete note; preserve useful text selection, original paragraphs and line breaks.",
+        "Read and edit at supported text sizes with the keyboard open; keep the current line and completion action reachable.",
+        "Operate native text Undo/Redo and the product's saved-correction Undo/Redo through their actual commands."
+      ],
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/text-views",
+      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/text-views.md",
+      "verified_at": "2026-12-09T04:58:36.811297+00:00",
+      "source_availability": [],
+      "matched_terms": [
+        "edit",
+        "multiline",
+        "text"
+      ],
+      "source_read": {
+        "read_at": "2026-12-09T05:04:54.874744+00:00",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/text-views.md",
+        "http_status": 200,
+        "bytes_read": 3618,
+        "article_characters": 3368,
+        "title": "Text views",
+        "framework": "Human Interface Guidelines",
+        "availability": [],
+        "document_type": "article",
+        "outline": [
+          "Text views",
+          "Discussion",
+          "Best practices",
+          "Platform considerations",
+          "iOS, iPadOS",
+          "tvOS",
+          "Resources",
+          "Change log"
+        ],
+        "article": "\n\n# Text views\n\nA text view displays multiline, styled text content, which can optionally be editable.\n\n## Discussion\n\n![A stylized representation of a field containing text. The image is tinted red to subtly reflect the red in the original six-color Apple logo.](images/com.apple.HIG/components-text-view-intro~dark@2x.png)\n\nText views can be any height and allow scrolling when the content extends outside of the view. By default, content within a text view is aligned to the leading edge and uses the system label color. In iOS, iPadOS, and visionOS, if a text view is editable, a keyboard appears when people select the view.\n\n## Best practices\n\n**Use a text view when you need to display text that’s long, editable, or in a special format.** Text views differ from [text fields](/design/Human-Interface-Guidelines/text-fields) and [labels](/design/Human-Interface-Guidelines/labels) in that they provide the most options for displaying specialized text and receiving text input. If you need to display a small amount of text, it’s simpler to use a label or — if the text is editable — a text field.\n\n**Keep text legible.** Although you can use multiple fonts, colors, and alignments in creative ways, it’s essential to maintain the readability of your content. It’s a good idea to adopt Dynamic Type so your text still looks good if people change text size on their device. Be sure to test your content with accessibility options turned on, such as bold text. For guidance, see [Accessibility](/design/Human-Interface-Guidelines/accessibility) and [Typography](/design/Human-Interface-Guidelines/typography).\n\n**Make useful text selectable.** If a text view contains useful information such as an error message, a serial number, or an IP address, consider letting people select and copy it for pasting elsewhere.\n\n## Platform considerations\n\n*No additional considerations for macOS, visionOS, or watchOS.*\n\n### iOS, iPadOS\n\n**Show the appropriate keyboard type.** Several different keyboard types are available, each designed to facilitate a different type of input. To streamline data entry, the keyboard you display when editing a text view needs to be appropriate for the type of content. For guidance, see [Virtual keyboards](/design/Human-Interface-Guidelines/virtual-keyboards).\n\n### tvOS\n\nYou can display text in tvOS using a text view. Because text input in tvOS is minimal by design, tvOS uses [text fields](/design/Human-Interface-Guidelines/text-fields) for editable text instead.\n\n## Resources\n\n#### Related\n\n[Labels](/design/Human-Interface-Guidelines/labels)\n\n[Text fields](/design/Human-Interface-Guidelines/text-fields)\n\n[Combo boxes](/design/Human-Interface-Guidelines/combo-boxes)\n\n#### Developer documentation\n\n<doc://com.apple.documentation/documentation/SwiftUI/Text> — SwiftUI\n\n<doc://com.apple.documentation/documentation/UIKit/UITextView> — UIKit\n\n<doc://com.apple.documentation/documentation/AppKit/NSTextView> — AppKit\n\n## Change log\n\n|Date        |Changes                                           |\n|------------|--------------------------------------------------|\n|June 5, 2023|Updated guidance to reflect changes in watchOS 10.|\n\n---\n\nCopyright &copy; 2026 Apple Inc. All rights reserved. | [Terms of Use](https://www.apple.com/legal/internet-services/terms/site.html) | [Privacy Policy](https://www.apple.com/privacy/privacy-policy)",
+        "access": "live",
+        "cache_path": "/home/nvidia/ping/productive-ui/evidence/v08/skill-refinement-359/apple-matched-full/after/multiline-uikit/apple-official-cache/text-views.json"
+      }
+    }
+  ]
+}
