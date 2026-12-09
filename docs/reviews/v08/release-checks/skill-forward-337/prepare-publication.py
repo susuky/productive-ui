@@ -19,7 +19,7 @@ changed=[
 ]
 for rel in changed:
  p=root/rel
- target=release/'before'/rel
+ target=evidence/'source-before'/rel
  target.parent.mkdir(parents=True,exist_ok=True)
  if not target.exists(): shutil.copy2(p,target)
 
@@ -175,10 +175,10 @@ skill_note.write_text(text.replace(old,new))
 diff=[]
 for rel in changed:
  p=root/rel
- target=release/'after'/rel
+ target=evidence/'source-after'/rel
  target.parent.mkdir(parents=True,exist_ok=True)
  shutil.copy2(p,target)
- before=(release/'before'/rel).read_text().splitlines(True)
+ before=(evidence/'source-before'/rel).read_text().splitlines(True)
  after=p.read_text().splitlines(True)
  diff.extend(difflib.unified_diff(before,after,fromfile='before/'+rel,tofile='after/'+rel))
 (release/'publication.patch').write_text(''.join(diff))
