@@ -1,0 +1,43 @@
+{
+  "name": "Harbour Repair Desk",
+  "task": "Find the next repair, check the promised pickup and amount due, correct its rack location, and continue with the next job.",
+  "object": "Repairs",
+  "first_action": "Open repair",
+  "reason": "Keep customer identity, promised pickup and amount due visible together while the selected job is corrected.",
+  "language": "en",
+  "layout": "split",
+  "density": "compact",
+  "style": "carbon-workshop",
+  "material": "hatch",
+  "states": {
+    "positive": "Ready to collect",
+    "attention": "In progress",
+    "negative": "Awaiting approval"
+  },
+  "examples": [
+    {
+      "title": "Maya Chen · brass desk lamp with an intermittent switch",
+      "meta": "10 Dec, 17:30 · Rack B4 · Keep the original braided cable; call before changing the switch housing.",
+      "value": "£48.50",
+      "state": "attention"
+    },
+    {
+      "title": "Ellis Reed · walnut wall clock inherited from grandmother",
+      "meta": "11 Dec, 12:00 · Shelf C2 · Return the old pendulum in its paper envelope. The repair must preserve the inscription on the back.",
+      "value": "£72.00",
+      "state": "positive"
+    },
+    {
+      "title": "Noor Ahmed · portable radio, model RZ-210",
+      "meta": "12 Dec, 16:00 · Rack A1 · Await approval for the replacement speaker; retain the original tuning knob.",
+      "value": "£36.00",
+      "state": "negative"
+    }
+  ],
+  "labels": {
+    "title": "Customer · item",
+    "meta": "Pickup · rack · note",
+    "value": "Amount due",
+    "state": "Repair state"
+  }
+}

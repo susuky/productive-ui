@@ -24,9 +24,9 @@ function renderList(){$('#show-count').textContent=state.shows.length+' 場';$('
 $('#shows').querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{view({selected:b.dataset.show});render();$('#work').focus()});$('#clear-search')?.addEventListener('click',()=>{view({query:''});renderList();$('#search').focus()});$('#empty-new')?.addEventListener('click',e=>openEditor('show',null,null,e.currentTarget));
 if(state.drafts.newshow){const b=document.createElement('button');b.className='show-item';b.textContent='繼續未完成場次';b.onclick=e=>openEditor('show',null,null,e.currentTarget);$('#shows').prepend(b)}}
 function taskRow(s,t){
- const draft=!!state.drafts[s.id+':'+t.id],label=(draft?'繼續修改：':'編輯：')+t.title;
+ const draft=!!state.drafts[s.id+':'+t.id],label=(draft?'續編：':'編輯：')+t.title;
  const pencil='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14z"/></svg>';
- return '<article class="cue '+(t.done?'done ':'')+(t.critical?'is-critical':'')+'"><time>'+esc(t.time)+'</time><label class="check"><span class="sr">'+(t.done?'撤回完成 ':'完成 ')+esc(t.title)+'</span><input type="checkbox" data-toggle="'+t.id+'" '+(t.done?'checked':'')+'></label><details class="cue-detail"><summary><div class="cue-title"><h3>'+esc(t.title)+'</h3></div><div class="owner"><span class="team">'+esc(t.team)+'</span><strong>'+esc(t.owner||'待指派')+'</strong>'+(t.critical?'<span class="critical">上台前</span>':'')+'</div></summary><p class="notes">'+esc(t.notes)+'</p></details><button class="edit-task icon-action" data-edit-task="'+t.id+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+pencil+(draft?'<span class="draft-dot" aria-hidden="true"></span>':'')+'</button></article>';
+ return '<article class="cue '+(t.done?'done ':'')+(t.critical?'is-critical':'')+'"><time>'+esc(t.time)+'</time><label class="check"><span class="sr">'+(t.done?'撤回完成 ':'完成 ')+esc(t.title)+'</span><input type="checkbox" data-toggle="'+t.id+'" '+(t.done?'checked':'')+'></label><details class="cue-detail"><summary><div class="cue-title"><h3>'+esc(t.title)+'</h3></div><div class="owner"><span class="team">'+esc(t.team)+'</span><strong>'+esc(t.owner||'待指派')+'</strong>'+(t.critical?'<span class="critical">上台前</span>':'')+'</div></summary><p class="notes">'+esc(t.notes)+'</p></details><button class="edit-task icon-action '+(draft?'has-draft':'')+'" data-edit-task="'+t.id+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+(draft?'<span>續編</span>':pencil)+'</button></article>';
 }
 function taskList(s,tasks){
  if(!document.body.classList.contains('board'))return tasks.map(t=>taskRow(s,t)).join('');
@@ -47,11 +47,13 @@ function renderWork(){
  const undo='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-4"/></svg>';
  const selectedFilter=value=>filter===value?' selected':'';
  const undoTask=state.undo?.showId===s.id?s.tasks.find(t=>t.id===state.undo.taskId):null;
+ const redoTask=state.redo?.showId===s.id?s.tasks.find(t=>t.id===state.redo.taskId):null;
+ const redoLabel=redoTask?'重做：'+(state.redo.to?'完成 ':'恢復待辦 ')+redoTask.title:'';
  const completed=s.tasks.length-pending.length;
  const undoLabel=undoTask?(state.undo.from?'恢復完成：':'撤回完成：')+undoTask.title:'';
  $('#work').innerHTML=
- '<header class="show-top"><div class="show-heading"><div class="show-kicker"><button class="mobile-back" id="back">← 場次</button><time class="eyebrow" datetime="'+esc(s.date)+'">'+esc(date(s.date))+'</time><span class="show-progress" aria-label="'+completed+' 項完成，共 '+s.tasks.length+' 項"><b>'+completed+'</b> / '+s.tasks.length+'</span><button id="edit-show" class="icon-action" aria-label="'+(state.drafts[s.id]?'繼續修改場次':'編輯場次')+'" title="'+(state.drafts[s.id]?'繼續修改場次':'編輯場次')+'">'+pencil+(state.drafts[s.id]?'<span class="draft-dot" aria-hidden="true"></span>':'')+'</button></div><h2>'+esc(s.title)+'</h2><div class="context-row"><div class="meta"><span>開門 <b>'+esc(s.doors||'待定')+'</b></span><span>演出 <b>'+esc(s.start||'待定')+'</b></span><span>場務 <b>'+esc(s.lead||'待指派')+'</b></span></div><details class="show-note"><summary>交代</summary><div class="show-note-body"><p>'+esc(s.notes)+'</p></div></details></div></div><div class="progress-rule" aria-hidden="true"><span style="width:'+(s.tasks.length?completed/s.tasks.length*100:0)+'%"></span></div></header>'+
- '<section class="work-toolbar" aria-label="演出工作"><select id="task-filter" aria-label="流程篩選"><option value="pending"'+selectedFilter('pending')+'>未完成 '+pending.length+'</option><option value="critical"'+selectedFilter('critical')+'>上台前 '+critical.length+'</option><option value="all"'+selectedFilter('all')+'>全部 '+s.tasks.length+'</option></select><div class="actions">'+(state.undo&&state.undo.showId===s.id?'<button class="undo undo-action" id="undo" aria-label="'+esc(undoLabel)+'" title="'+esc(undoLabel)+'">'+undo+'<span>撤回</span></button>':'')+'<button id="new-task" class="primary icon-action" aria-label="新增工作" title="新增工作">'+plus+'</button></div></section>'+
+ '<header class="show-top"><div class="show-heading"><div class="show-kicker"><button class="mobile-back" id="back">← 場次</button><time class="eyebrow" datetime="'+esc(s.date)+'">'+esc(date(s.date))+'</time><span class="show-progress" aria-label="'+completed+' 項完成，共 '+s.tasks.length+' 項"><b>'+completed+'</b> / '+s.tasks.length+'</span><button id="edit-show" class="icon-action" aria-label="'+(state.drafts[s.id]?'續編場次':'編輯場次')+'" title="'+(state.drafts[s.id]?'續編場次':'編輯場次')+'">'+(state.drafts[s.id]?'<span>續編</span>':pencil)+'</button></div><h2>'+esc(s.title)+'</h2><div class="context-row"><div class="meta"><span>開門 <b>'+esc(s.doors||'待定')+'</b></span><span>演出 <b>'+esc(s.start||'待定')+'</b></span><span>場務 <b>'+esc(s.lead||'待指派')+'</b></span></div><details class="show-note"><summary>交代</summary><div class="show-note-body"><p>'+esc(s.notes)+'</p></div></details></div></div><div class="progress-rule" aria-hidden="true"><span style="width:'+(s.tasks.length?completed/s.tasks.length*100:0)+'%"></span></div></header>'+
+ '<section class="work-toolbar" aria-label="演出工作"><select id="task-filter" aria-label="流程篩選"><option value="pending"'+selectedFilter('pending')+'>未完成 '+pending.length+'</option><option value="critical"'+selectedFilter('critical')+'>上台前 '+critical.length+'</option><option value="all"'+selectedFilter('all')+'>全部 '+s.tasks.length+'</option></select><div class="actions">'+(state.undo&&state.undo.showId===s.id?'<button class="undo undo-action" id="undo" aria-label="'+esc(undoLabel)+'" title="'+esc(undoLabel)+'">'+undo+'<span>撤回</span></button>':'')+(redoTask?'<button class="undo-action redo-action" id="redo" aria-label="'+esc(redoLabel)+'" title="'+esc(redoLabel)+'">'+undo+'<span>重做</span></button>':'')+'<button id="new-task" class="primary icon-action" aria-label="新增工作" title="新增工作">'+plus+'</button></div></section>'+
  '<div class="cue-list">'+(visibleTasks.length?taskList(s,visibleTasks):'<p class="cleared">'+(filter==='critical'?'上台前的工作都已完成。':'這一場沒有未完成的工作。')+'</p>')+'</div><details class="history"><summary>工作記錄 · '+s.history.length+'</summary><ol>'+s.history.slice().reverse().map(h=>'<li>'+esc(new Date(h.at).toLocaleString('zh-TW'))+' · '+esc(h.text)+'</li>').join('')+'</ol></details>';
  $('#task-filter').onchange=e=>{view({filter:e.currentTarget.value});renderWork();focusSelector('#task-filter')};
  $('#back').onclick=()=>{view({selected:null});render();focusSelector('[data-show="'+s.id+'"]')};
@@ -62,15 +64,26 @@ function renderWork(){
   const next=structuredClone(state),show=next.shows.find(x=>x.id===s.id),task=show.tasks.find(x=>x.id===b.dataset.toggle),completed=b.checked;
   const remaining=visibleTasks.filter(t=>!t.done&&t.id!==task.id),current=visibleTasks.findIndex(t=>t.id===task.id);
   const following=visibleTasks.slice(current+1).find(t=>!t.done&&t.id!==task.id)||remaining.at(-1);
-  next.undo={showId:s.id,taskId:task.id,from:task.done};task.done=completed;show.history.push({at:new Date().toISOString(),text:(task.done?'完成：':'恢復待辦：')+task.title});
+  next.undo={showId:s.id,taskId:task.id,from:task.done,to:completed};delete next.redo;task.done=completed;show.history.push({at:new Date().toISOString(),text:(task.done?'完成：':'恢復待辦：')+task.title});
   if(persist(next)){render();focusSelector(completed?(following?'[data-toggle="'+following.id+'"]':'#undo'):'[data-toggle="'+task.id+'"]')}else b.checked=!b.checked;
  });
- $('#undo')?.addEventListener('click',()=>{
-  const next=structuredClone(state),u=next.undo,show=next.shows.find(x=>x.id===u.showId),t=show.tasks.find(x=>x.id===u.taskId);t.done=u.from;
-  show.history.push({at:new Date().toISOString(),text:'撤回完成：'+t.title});next.undo=null;
-  if(persist(next)){render();focusSelector(document.querySelector('[data-toggle="'+t.id+'"]')?'[data-toggle="'+t.id+'"]':'#task-filter')}
- });
+ $('#undo')?.addEventListener('click',()=>recoverCompletion(false));
+ $('#redo')?.addEventListener('click',()=>recoverCompletion(true));
+
 }
+
+function recoverCompletion(redo){
+ const next=structuredClone(state),u=redo?next.redo:next.undo;if(!u)return;
+ const show=next.shows.find(x=>x.id===u.showId),t=show?.tasks.find(x=>x.id===u.taskId);if(!t)return;
+ if(redo){t.done=u.to;next.undo={...u};delete next.redo;}
+ else{next.redo={...u,to:t.done};t.done=u.from;next.undo=null;}
+ show.history.push({at:new Date().toISOString(),text:(redo?'重做：':'撤回：')+(t.done?'完成 ':'恢復待辦 ')+t.title});
+ if(persist(next)){render();focusSelector(redo?'#undo':'#redo')}
+}
+document.addEventListener('keydown',e=>{
+ if(!(e.ctrlKey||e.metaKey)||e.altKey||e.key.toLowerCase()!=='z'||e.isComposing||e.target.closest('input,textarea,select,[contenteditable=true],dialog[open]'))return;
+ const redo=e.shiftKey;if(redo?state.redo:state.undo){e.preventDefault();recoverCompletion(redo);}
+});
 
 function field(name,label,value,type='text',full=false){return '<label class="'+(full?'full ':'')+(name==='title'?'title-field':'')+'">'+label+'<input name="'+name+'" type="'+type+'" value="'+esc(value)+'" '+(name==='title'?'required':'')+'></label>'}
 function openEditor(kind,showId,id,trigger){opener=trigger?.id?'#'+trigger.id:trigger?.dataset.editTask?'[data-edit-task="'+trigger.dataset.editTask+'"]':trigger?.dataset.show?'[data-show="'+trigger.dataset.show+'"]':'#new-show';const s=state.shows.find(x=>x.id===showId),base=kind==='show'?s:s?.tasks.find(x=>x.id===id);const key=kind==='show'?(showId||'newshow'):showId+':'+(id||'newtask');const saved=kind==='show'?{title:base?.title||'',date:base?.date||'',doors:base?.doors||'',start:base?.start||'',lead:base?.lead||'',notes:base?.notes||''}:{title:base?.title||'',time:base?.time||'',owner:base?.owner||'',team:base?.team||'舞台',critical:base?.critical||false,notes:base?.notes||''};editing={kind,showId,id,key,saved};const d=state.drafts[key]?.data||saved;$('#editor-title').textContent=kind==='show'?(base?'編輯場次':'新增場次'):(base?'編輯工作':'新增工作');const objectLabel=$('#editor-object');objectLabel.textContent=kind==='task'?s.title:(base?.title||'');$('#fields').innerHTML=field('title',kind==='show'?'場次名稱':'工作',d.title,'text',true)+(kind==='show'?field('date','演出日期',d.date,'date')+field('lead','場務負責人',d.lead)+field('doors','開門時間',d.doors,'time')+field('start','演出時間',d.start,'time'):field('time','完成時間',d.time,'time')+field('owner','負責人',d.owner)+'<label>工作組<select name="team"><option>舞台</option><option>影音</option><option>前台</option></select></label><label class="check-field"><input type="checkbox" name="critical">上台前必須完成</label>')+'<label class="full">完整交代<textarea name="notes"></textarea></label>';
@@ -89,7 +102,7 @@ function download(name,data,type='application/json'){const a=document.createElem
 $('#export').onclick=()=>{download('cue-desk-work.json',JSON.stringify(state,null,2));msg($('#import-status'),'已下載 '+state.shows.length+' 場演出與 '+Object.keys(state.drafts).length+' 份草稿。')};
 $('#import').onchange=async()=>{try{const file=$('#import').files[0];if(!file)return;const data=JSON.parse(await file.text());if(data.format!=='cuedesk-1'||!Array.isArray(data.shows)||!data.drafts)throw Error('format');imported=data;msg($('#import-status'),'這份資料有 '+data.shows.length+' 場演出、'+Object.keys(data.drafts).length+' 份草稿。匯入後接續這份工作。');$('#confirm-import').hidden=false}catch{msg($('#import-status'),'請選擇 Cue Desk 匯出的場務資料。',true)}};
 $('#confirm-import').onclick=()=>{if(imported&&persist(imported)){$('#confirm-import').hidden=true;$('#data-dialog').close();render();$('#work').focus()}};
-render();navigator.serviceWorker?.register('./sw.js?release=r310');
+render();navigator.serviceWorker?.register('./sw.js?release=r346-final');
 
 $('#handoff').onclick=()=>{
  const lines=['# 場務交班單','產生時間：'+new Date().toLocaleString('zh-TW'),''];

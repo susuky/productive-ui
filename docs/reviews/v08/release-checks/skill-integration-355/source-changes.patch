@@ -1,0 +1,942 @@
+--- before/scripts/capture-design.mjs
++++ after/scripts/capture-design.mjs
+@@ -1,6 +1,133 @@
+ /** Capture an operated Playwright page for a static design canvas. The live app stays unchanged. */
+ import fs from 'node:fs/promises';
+ import path from 'node:path';
++import {pathToFileURL} from 'node:url';
++
++/* This is the entire executable payload in an export. It replays presentation only. */
++function replayPresentation() {
++  const state = JSON.parse(document.getElementById('pui-capture-state').textContent);
++  const result = window.__puiCaptureReplay = {status:'pending', errors:[]};
++  const element = id => document.querySelector('[data-pui-capture="' + id + '"]');
++  const attempt = (id, action, fn) => { try { fn(); } catch (error) { result.errors.push({id, action, message:error.message}); } };
++  const apply = () => {
++    for (const item of state.nodes) {
++      const node = element(item.id);
++      if (!node) continue;
++      if (item.modal && !node.matches(':modal')) attempt(item.id, 'showModal', () => {
++        node.removeAttribute('open'); node.showModal();
++      });
++      if (item.popover && !node.matches(':popover-open')) attempt(item.id, 'showPopover', () => node.showPopover());
++      if ('indeterminate' in item) node.indeterminate = item.indeterminate;
++    }
++    if (state.focus !== null) attempt(state.focus, 'focus', () => element(state.focus)?.focus({preventScroll:true}));
++    for (const item of state.nodes) {
++      if (item.selection) attempt(item.id, 'selection', () => element(item.id)?.setSelectionRange(...item.selection));
++    }
++    if (state.selection) attempt(null, 'document-selection', () => {
++      const resolve = point => {
++        let node = element(point.id);
++        for (const index of point.path) node = node.childNodes[index];
++        return node;
++      };
++      const selection = getSelection();
++      selection.setBaseAndExtent(resolve(state.selection.anchor), state.selection.anchor.offset,
++                                 resolve(state.selection.focus), state.selection.focus.offset);
++    });
++    // Focusing and setting a caret can scroll native controls. Restore scroll last.
++    for (const item of state.nodes) {
++      const node = element(item.id);
++      if (node) { node.scrollLeft = item.scroll.x; node.scrollTop = item.scroll.y; }
++    }
++    scrollTo(state.window.x, state.window.y);
++    // Freeze small flex/layout rounding differences at the sampled viewport.
++    for (const item of state.nodes) {
++      const node = element(item.id);
++      if (!node || !item.rect.width || !item.rect.height) continue;
++      let rect = node.getBoundingClientRect();
++      const style = getComputedStyle(node);
++      if (style.transform !== 'none' || style.scale !== 'none' || style.rotate !== 'none') continue;
++      if (style.boxSizing === 'border-box' && Math.abs(rect.width-item.rect.width) < 1 &&
++          rect.width !== item.rect.width) {
++        node.setAttribute('style', node.getAttribute('style') + ';width:'+item.rect.width+
++          'px;inline-size:'+item.rect.width+'px;min-width:'+item.rect.width+'px;max-width:'+item.rect.width+'px;min-inline-size:'+item.rect.width+'px;max-inline-size:'+item.rect.width+'px;flex-shrink:0;');
++        rect = node.getBoundingClientRect();
++      }
++      const dx = item.rect.x-rect.x, dy = item.rect.y-rect.y;
++      if (style.translate === 'none' && Math.abs(dx)<1 && Math.abs(dy)<1 && (dx || dy))
++        node.setAttribute('style',node.getAttribute('style')+';translate:'+dx+'px '+dy+'px;');
++    }
++  };
++  Promise.all([document.fonts.ready, ...Array.from(document.images, img => img.decode().catch(() => {}))])
++    .then(() => new Promise(resolve => requestAnimationFrame(resolve)))
++    .then(() => {
++      apply();
++      requestAnimationFrame(() => { apply(); result.status = result.errors.length ? 'partial' : 'replayed'; });
++    }).catch(error => { result.errors.push({action:'layout',message:error.message}); result.status='partial'; });
++}
++
++async function verifyPresentation(page, filename, expected) {
++  const browser = page.context().browser();
++  if (!browser) return {status:'unverified', reason:'This browser connection cannot create an independent offline context.'};
++  let context;
++  try {
++    const viewport = page.viewportSize() || {width:expected.window.width,height:expected.window.height};
++    context = await browser.newContext({viewport, deviceScaleFactor:expected.window.dpr,
++      hasTouch:expected.window.touch, offline:true, serviceWorkers:'block'});
++    const recipient = await context.newPage();
++    await recipient.goto(pathToFileURL(filename).href);
++    await recipient.waitForFunction(() => ['replayed','partial'].includes(window.__puiCaptureReplay?.status));
++    const observed = await recipient.evaluate(expected => {
++      const nodes = expected.nodes.map(item => {
++        const node = document.querySelector('[data-pui-capture="' + item.id + '"]');
++        if (!node) return {id:item.id, missing:true};
++        const r = node.getBoundingClientRect();
++        const result = {id:item.id, rect:{x:r.x,y:r.y,width:r.width,height:r.height},
++          scroll:{x:node.scrollLeft,y:node.scrollTop}};
++        if ('value' in item) result.value = node.value;
++        if ('checked' in item) result.checked = node.checked;
++        if ('indeterminate' in item) result.indeterminate = node.indeterminate;
++        if ('selected' in item) result.selected = [...node.options].map(option => option.selected);
++        if ('open' in item) result.open = node.open;
++        if ('modal' in item) result.modal = node.matches(':modal');
++        if ('popover' in item) result.popover = node.matches(':popover-open');
++        if (item.selection) result.selection = [node.selectionStart,node.selectionEnd,node.selectionDirection];
++        if (item.backdrop) {
++          const style = getComputedStyle(node,'::backdrop');
++          result.backdrop = Object.fromEntries(Object.keys(item.backdrop).map(key => [key,style.getPropertyValue(key)]));
++        }
++        return result;
++      });
++      const point = (node, offset) => {
++        const path = [];
++        while (node && node.nodeType !== Node.ELEMENT_NODE) {
++          path.unshift([...node.parentNode.childNodes].indexOf(node)); node = node.parentNode;
++        }
++        return {id:Number(node.getAttribute('data-pui-capture')),path,offset};
++      };
++      const selection = getSelection();
++      return {window:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio,scale:visualViewport?.scale || 1,
++                      x:scrollX,y:scrollY,touch:navigator.maxTouchPoints > 0},
++        focus:document.activeElement?.hasAttribute('data-pui-capture') ? Number(document.activeElement.getAttribute('data-pui-capture')) : null,
++        selection:expected.selection && selection?.anchorNode ? {
++          anchor:point(selection.anchorNode,selection.anchorOffset),focus:point(selection.focusNode,selection.focusOffset)} : null,
++        nodes, replay:window.__puiCaptureReplay, offline:!navigator.onLine};
++    }, expected);
++    const differences = [];
++    const compare = (a,b,key) => {
++      if (a && typeof a === 'object') {
++        for (const name of Object.keys(a)) compare(a[name],b?.[name],key ? key+'.'+name : name);
++      } else if (a !== b) differences.push({field:key,source:a,output:b ?? null});
++    };
++    compare(expected, observed, '');
++    return {status:!differences.length && observed.offline && observed.replay.status === 'replayed' ? 'verified' : 'different',
++      offline:observed.offline, differences, replay:observed.replay,
++      compared:['viewport','complete form values','element bounds','scroll positions','focus','selection','native top layer','backdrop styles']};
++  } catch (error) {
++    return {status:'unverified',reason:error.message};
++  } finally {
++    if (context) await context.close();
++  }
++}
+ 
+ export async function captureDesign(page, {out, title = 'Screen', notes = ''} = {}) {
+   if (!out) throw new Error('Supply an output directory.');
+@@ -10,7 +137,8 @@
+     const clone = document.documentElement.cloneNode(true);
+     const sources = [document.documentElement, ...document.documentElement.querySelectorAll('*')];
+     const targets = [clone, ...clone.querySelectorAll('*')];
+-    const resources = new Set(), warnings = [], pseudoRules = [];
++    const resources = new Set(), warnings = [], pseudoRules = [], nodes = [];
++    const omitted = 'script,link,style,base,meta[http-equiv],source[srcset],[data-pui-design-overlay],iframe';
+     const collect = text => {
+       for (const match of text.matchAll(/url\(["']?([^"')]+)["']?\)/g))
+         if (!match[1].startsWith('data:') && !match[1].startsWith('#')) resources.add(new URL(match[1], document.baseURI).href);
+@@ -19,43 +147,98 @@
+     };
+     for (let i = 0; i < sources.length; i++) {
+       const from = sources[i], to = targets[i], computed = getComputedStyle(from);
+-      {
+-        let css = '';
+-        for (const property of computed) css += property + ':' + collect(computed.getPropertyValue(property)) + ';';
+-        to.setAttribute('style', css);
+-      }
++      if (from.closest(omitted)) continue;
++      to.setAttribute('data-pui-capture', String(i));
++      let css = '';
++      for (const property of computed) css += property + ':' + collect(computed.getPropertyValue(property)) + ';';
++      // Freeze the sampled presentation; an export does not resume product animation.
++      css += 'animation:none!important;transition:none!important;';
+       for (const attr of [...to.attributes]) if (/^on/i.test(attr.name)) to.removeAttribute(attr.name);
++      const rect = from.getBoundingClientRect();
++      // CSSOM shortens used pixel sizes. Keep DOMRect precision for untransformed boxes.
++      let untransformed = true;
++      for (let ancestor = from; ancestor; ancestor = ancestor.parentElement) {
++        const style = getComputedStyle(ancestor);
++        if (style.transform !== 'none' || style.scale !== 'none' || style.rotate !== 'none'
++            || Number(style.zoom) !== 1) { untransformed = false; break; }
++      }
++      if (untransformed) {
++        for (const [physical, logical, size, sides] of [
++          ['width','inline-size',rect.width,['left','right']],
++          ['height','block-size',rect.height,['top','bottom']]
++        ]) {
++          if (!computed.getPropertyValue(physical).endsWith('px')) continue;
++          const edges = computed.boxSizing === 'border-box' ? 0 : sides.reduce((total,side) =>
++            total + parseFloat(computed.getPropertyValue('padding-'+side)) +
++                    parseFloat(computed.getPropertyValue('border-'+side+'-width')),0);
++          const value = Math.max(0,size-edges)+'px';
++          css += physical + ':' + value + ';';
++          if (computed.writingMode === 'horizontal-tb') css += logical + ':' + value + ';';
++        }
++      }
++      to.setAttribute('style',css);
++      const item = {id:i,rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},
++        scroll:{x:from.scrollLeft,y:from.scrollTop}};
+       if (from instanceof HTMLImageElement && from.currentSrc) {
+         resources.add(from.currentSrc); to.setAttribute('src', from.currentSrc); to.removeAttribute('srcset'); to.removeAttribute('loading');
+       }
+       if (from instanceof HTMLInputElement && from.type !== 'password' && from.type !== 'file') {
++        item.value = from.value; item.checked = from.checked; item.indeterminate = from.indeterminate;
+         to.setAttribute('value', from.value); to.toggleAttribute('checked', from.checked);
+       }
+       if (from instanceof HTMLTextAreaElement) {
++        item.value = from.value;
+         // The HTML parser consumes one leading LF immediately after <textarea>.
+         to.textContent = (from.value.startsWith('\n') ? '\n' : '') + from.value;
+       }
++      if ((from instanceof HTMLInputElement || from instanceof HTMLTextAreaElement) && from.selectionStart !== null
++          && from.type !== 'password') item.selection = [from.selectionStart,from.selectionEnd,from.selectionDirection];
++      if (from instanceof HTMLSelectElement) { item.value = from.value; item.selected = [...from.options].map(option => option.selected); }
+       if ((from.localName === 'pre' || from.localName === 'listing') &&
+           from.firstChild?.nodeType === Node.TEXT_NODE && from.firstChild.textContent.startsWith('\n')) {
+         to.prepend(document.createTextNode('\n'));
+       }
+       if (from instanceof HTMLOptionElement) to.toggleAttribute('selected', from.selected);
++      if (from instanceof HTMLDialogElement) {
++        item.open = from.open; item.modal = from.matches(':modal');
++        if (item.modal) to.removeAttribute('open');
++      }
++      if (from.hasAttribute('popover')) item.popover = from.matches(':popover-open');
+       if (from instanceof HTMLCanvasElement) {
+         try {
+           const image = document.createElement('img'); image.src = from.toDataURL(); image.setAttribute('style', to.getAttribute('style') || '');
++          image.setAttribute('data-pui-capture',String(i));
+           image.width = from.width; image.height = from.height; to.replaceWith(image);
+         } catch (error) { warnings.push({kind: 'canvas', message: error.message}); }
+       }
+       if (from.shadowRoot) warnings.push({kind: 'shadow-root', tag: from.tagName, message: 'Open shadow content needs a component-specific export.'});
+-      for (const pseudo of ['::before', '::after']) {
++      for (const pseudo of ['::before', '::after', ...(from instanceof HTMLDialogElement || from.hasAttribute('popover') ? ['::backdrop'] : [])]) {
+         const style = getComputedStyle(from, pseudo);
+-        if (style.content === 'none' || style.content === 'normal') continue;
+-        to.setAttribute('data-pui-capture', String(i));
++        if (pseudo !== '::backdrop' && (style.content === 'none' || style.content === 'normal')) continue;
+         let css = '';
+         for (const property of style) css += property + ':' + collect(style.getPropertyValue(property)) + ';';
+-        pseudoRules.push('[data-pui-capture="' + i + '"]' + pseudo + '{' + css + '}');
+-      }
+-    }
++        pseudoRules.push('[data-pui-capture="' + i + '"]' + pseudo + '{' + css + 'animation:none!important;transition:none!important;}');
++        if (pseudo === '::backdrop') item.backdrop = Object.fromEntries(
++          ['background-color','background-image','opacity','filter','backdrop-filter'].map(key => [key,style.getPropertyValue(key)]));
++      }
++      nodes.push(item);
++    }
++    const topLayers = nodes.filter(item => item.modal || item.popover);
++    if (topLayers.length > 1) warnings.push({kind:'top-layer-order',message:'Multiple open top-layer surfaces need their original stacking order checked against screen.png.'});
++    const selection = getSelection();
++    const point = (node, offset) => {
++      const path = [];
++      while (node && node.nodeType !== Node.ELEMENT_NODE) {
++        path.unshift([...node.parentNode.childNodes].indexOf(node)); node = node.parentNode;
++      }
++      return {id:sources.indexOf(node),path,offset};
++    };
++    const active = document.activeElement;
++    const documentSelection = selection?.anchorNode && !(active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement)
++      ? {anchor:point(selection.anchorNode,selection.anchorOffset),focus:point(selection.focusNode,selection.focusOffset)} : null;
++    const observed = {window:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio,scale:visualViewport?.scale || 1,
++      x:scrollX,y:scrollY,touch:navigator.maxTouchPoints > 0},
++      focus:active ? sources.indexOf(active) : null,selection:documentSelection,nodes};
+     const fontRules = [];
+     const inspect = rules => {
+       for (const rule of rules) {
+@@ -66,8 +249,8 @@
+     for (const sheet of document.styleSheets) {
+       try { inspect(sheet.cssRules); } catch { warnings.push({kind: 'stylesheet', url: sheet.href, message: 'Cross-origin CSSOM; font embedding needs its stylesheet source.'}); }
+     }
+-    for (const node of clone.querySelectorAll('script,link,style,base,meta[http-equiv],source[srcset],[data-pui-design-overlay]')) node.remove();
+-    for (const frame of clone.querySelectorAll('iframe')) { warnings.push({kind:'iframe',url:frame.src}); frame.remove(); }
++    for (const frame of clone.querySelectorAll('iframe')) warnings.push({kind:'iframe',url:frame.src});
++    for (const node of clone.querySelectorAll(omitted)) node.remove();
+     const style = document.createElement('style'); style.textContent = fontRules.join('\n') + '\n' + pseudoRules.join('\n'); clone.querySelector('head').append(style);
+     const roles = {};
+     for (const tag of ['body','h1','h2','p','button','input']) {
+@@ -76,7 +259,8 @@
+       const c = getComputedStyle(element);
+       roles[tag] = {font:c.fontFamily, size:c.fontSize, weight:c.fontWeight, lineHeight:c.lineHeight, color:c.color, background:c.backgroundColor, radius:c.borderRadius};
+     }
+-    return {html:'<!doctype html>\n'+clone.outerHTML, resources:[...resources], warnings, roles, viewport:{width:innerWidth,height:innerHeight}};
++    return {html:'<!doctype html>\n'+clone.outerHTML, resources:[...resources], warnings, roles,
++      viewport:{width:innerWidth,height:innerHeight},observed};
+   });
+   const embedded = [], failed = [];
+   for (const url of state.resources) {
+@@ -91,14 +275,21 @@
+       embedded.push({url, mime, bytes:bytes.length});
+     } catch (error) { failed.push({url, error:error.message}); }
+   }
+-  const viewport = state.viewport;
+-  const report = {title, url:page.url(), viewport, capturedAt:new Date().toISOString(), embedded, failed,
+-    warnings:state.warnings, roles:state.roles, status:failed.length || state.warnings.length ? 'partial' : 'complete',
+-    purpose:'Static operated screen at the recorded viewport; source application owns behavior.'};
+-  await fs.writeFile(path.join(out,'screen.html'), state.html);
++  const data = JSON.stringify(state.observed).replaceAll('<','\\u003c').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029');
++  state.html = state.html.replace('</body>', '<script type="application/json" id="pui-capture-state">' + data +
++    '</script><script data-pui-presentation-replay>(' + replayPresentation.toString() + ')();</script></body>');
++  const filename = path.resolve(out,'screen.html');
++  await fs.writeFile(filename, state.html);
++  await page.screenshot({path:path.join(out,'screen.png'),fullPage:true});
++  // Full-page screenshots can move a scrolled mobile source. Return its viewport.
++  await page.evaluate(position => scrollTo(position.x,position.y),state.observed.window);
++  const verification = await verifyPresentation(page,filename,state.observed);
++  const report = {title,url:page.url(),viewport:state.viewport,capturedAt:new Date().toISOString(),embedded,failed,
++    warnings:state.warnings,roles:state.roles,verification,
++    status:failed.length || state.warnings.length || verification.status !== 'verified' ? 'partial' : 'complete',
++    purpose:'Static operated screen at the recorded viewport. Fixed presentation replay restores top layer, focus, selection and scroll; source application owns product behavior.'};
+   await fs.writeFile(path.join(out,'capture.json'), JSON.stringify(report,null,2)+'\n');
+-  await page.screenshot({path:path.join(out,'screen.png'),fullPage:true});
+   const rows=Object.entries(state.roles).map(([role,v])=>'| '+role+' | '+v.font+' | '+v.size+' / '+v.lineHeight+' | '+v.weight+' | '+v.color+' |').join('\n');
+-  await fs.writeFile(path.join(out,'DESIGN.md'), '# '+title+'\n\n'+notes+'\n\n## Observed type roles\n\n| Role | Family | Size / line height | Weight | Color |\n|---|---|---|---|---|\n'+rows+'\n\n## Implementation handoff\n\nSource route: '+page.url()+'\n\nViewport: '+JSON.stringify(viewport)+'\n\nReview the source tokens, component states, responsive transitions and brand constraints before generating variants. Preserve the working application behavior during implementation.\n');
++  await fs.writeFile(path.join(out,'DESIGN.md'), '# '+title+'\n\n'+notes+'\n\n## Observed type roles\n\n| Role | Family | Size / line height | Weight | Color |\n|---|---|---|---|---|\n'+rows+'\n\n## Implementation handoff\n\nSource route: '+page.url()+'\n\nViewport: '+JSON.stringify(state.viewport)+'\n\nOffline presentation verification: '+verification.status+'. Read capture.json for exact differences and resource warnings. Compare screen.html and screen.png at this viewport.\n\nReview the source tokens, component states, responsive transitions and brand constraints before generating variants. Preserve the working application behavior during implementation.\n');
+   return report;
+ }
+--- before/scripts/design-catalog.py
++++ after/scripts/design-catalog.py
+@@ -20,6 +20,37 @@
+     return set(re.findall(r"[^\W_]+", str(value).casefold()))
+ 
+ 
++def stack_names(entry):
++    return [entry["id"], entry["title"], *entry.get("aliases", [])]
++
++
++def stack_constraints(query, explicit, catalog):
++    """Bind names as phrases; longer names own overlapping words (React Native / React)."""
++    stacks = [entry for entry in catalog if entry["kind"] == "stack"]
++    tokenize = lambda value: re.findall(r"[^\W_]+", value.casefold())
++    if explicit:
++        requested = tokenize(explicit)
++        found = [entry["id"] for entry in stacks
++                 if any(tokenize(name) == requested for name in stack_names(entry))]
++        if len(found) != 1:
++            raise ValueError("Choose one supported stack ID or exact alias: " + explicit)
++        return {"ids": found, "source": "--stack", "matched_names": [explicit]}
++    tokens = tokenize(query)
++    matches = []
++    for entry in stacks:
++        for name in stack_names(entry):
++            phrase = tokenize(name)
++            for start in range(len(tokens) - len(phrase) + 1):
++                if phrase and tokens[start:start + len(phrase)] == phrase:
++                    matches.append((start, start + len(phrase), entry["id"], name))
++    matches = [match for match in matches if not any(
++        other[0] <= match[0] and other[1] >= match[1] and
++        other[1] - other[0] > match[1] - match[0] for other in matches)]
++    ids = sorted({match[2] for match in matches})
++    return {"ids": ids, "source": "query" if ids else None,
++            "matched_names": sorted({match[3] for match in matches})}
++
++
+ def search(args):
+     query = " ".join(args.query)
+     catalog = entries()
+@@ -28,27 +59,29 @@
+     searchable = re.sub("(" + "|".join(map(re.escape, aliases)) + ")",
+                         r" \1 ", query) if aliases else query
+     terms = words(searchable)
+-    named_stacks = [(len(name), entry["id"])
+-                    for entry in catalog if entry["kind"] == "stack"
+-                    for name in (words(entry["id"]), words(entry["title"]))
+-                    if name and name <= terms]
+-    specificity = max((size for size, _ in named_stacks), default=0)
+-    version_targets = {name for size, name in named_stacks if size == specificity}
+-    version_target = next(iter(version_targets)) if len(version_targets) == 1 else None
++    explicit_stack = getattr(args, "stack", None)
++    if explicit_stack and args.kind not in (None, "stack"):
++        raise ValueError("--stack applies to stack results; use --kind stack or omit --kind.")
++    constraint = stack_constraints(query, explicit_stack, catalog) if args.kind in (None, "stack") else {"ids": [], "source": None, "matched_names": []}
++    bound_stacks = set(constraint["ids"])
++    version_target = next(iter(bound_stacks)) if len(bound_stacks) == 1 else None
+     results = []
+     for entry in catalog:
++        if bound_stacks and (entry["kind"] != "stack" or entry["id"] not in bound_stacks):
++            continue
+         if args.kind and entry["kind"] != args.kind:
+             continue
+         if args.density and entry.get("density") != args.density:
+             continue
+         title = words(entry["id"] + " " + entry["title"])
+-        keywords = words(" ".join([*entry.get("keywords", []), entry.get("density", "")]))
++        keywords = words(" ".join([*entry.get("keywords", []), entry.get("density", ""),
++                                   *(entry.get("aliases", []) if bound_stacks else [])]))
+         description = words(" ".join(str(entry.get(key, "")) for key in
+                             ["composition", "use_when", "material", "display_font",
+                              "body_font", "creator", "review_actions", "version_scope"]))
+         intended_use = words(entry.get("use_when", ""))
+         found = terms & (title | keywords | description)
+-        if terms and not found:
++        if terms and not found and not bound_stacks:
+             continue
+         # Intended use distinguishes task relevance from an ambiguous style name.
+         score = sum(8 * (term in title) + 4 * (term in keywords) +
+@@ -69,11 +102,13 @@
+     results.sort(key=lambda row: (-row[0], -row[1], row[2]))
+     # Prefer the best coverage of the request; a weaker one-word title match
+     # does not become an alternative to a direction matching its real task.
+-    if terms and results:
++    if terms and results and not bound_stacks:
+         results = [row for row in results if row[0] == results[0][0]]
+     selected = [row[3] for row in results[:args.limit]]
+     matched = set().union(*(set(row["matched_terms"]) for row in selected)) if selected else set()
+     result = {"query": query, "unmatched_terms": sorted(terms - matched), "results": selected}
++    if bound_stacks:
++        result["stack_constraint"] = constraint
+     if args.version:
+         result["requested_version"] = {"value": args.version, "stack": version_target}
+         if version_target is None:
+@@ -427,7 +462,8 @@
+     query.add_argument("query", nargs="*")
+     query.add_argument("--kind", choices=["style","stack","asset"])
+     query.add_argument("--density", choices=["compact","comfortable","airy"])
+-    query.add_argument("--version", help="Installed version of the stack explicitly named in the query.")
++    query.add_argument("--stack", help="Bind results to one supported stack ID or exact platform alias.")
++    query.add_argument("--version", help="Installed version of the stack explicitly named in the query or --stack.")
+     query.add_argument("--limit", type=int, default=3)
+     build = commands.add_parser("materialize")
+     build.add_argument("--style", required=True)
+--- before/data/design-catalog.json
++++ after/data/design-catalog.json
+@@ -420,7 +420,11 @@
+         "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML"
+       ],
+       "reviewed_at": "2026-12-06T01:11:27.809267+00:00",
+-      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties."
++      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties.",
++      "aliases": [
++        "HTML CSS",
++        "HTML/CSS"
++      ]
+     },
+     {
+       "id": "react",
+@@ -440,7 +444,11 @@
+         "https://react.dev/learn/preserving-and-resetting-state"
+       ],
+       "reviewed_at": "2026-12-06T01:11:27.809279+00:00",
+-      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties."
++      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties.",
++      "aliases": [
++        "React.js",
++        "ReactJS"
++      ]
+     },
+     {
+       "id": "nextjs",
+@@ -460,7 +468,10 @@
+         "https://nextjs.org/docs/app/getting-started/server-and-client-components"
+       ],
+       "reviewed_at": "2026-12-06T01:11:27.809282+00:00",
+-      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties."
++      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties.",
++      "aliases": [
++        "Next JS"
++      ]
+     },
+     {
+       "id": "vue",
+@@ -480,7 +491,11 @@
+         "https://vuejs.org/guide/essentials/forms.html"
+       ],
+       "reviewed_at": "2026-12-06T01:11:27.809284+00:00",
+-      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties."
++      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties.",
++      "aliases": [
++        "Vue.js",
++        "VueJS"
++      ]
+     },
+     {
+       "id": "svelte",
+@@ -500,7 +515,10 @@
+         "https://svelte.dev/docs/svelte/overview"
+       ],
+       "reviewed_at": "2026-12-06T01:11:27.809287+00:00",
+-      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties."
++      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties.",
++      "aliases": [
++        "SvelteJS"
++      ]
+     },
+     {
+       "id": "swiftui",
+@@ -522,7 +540,10 @@
+         "https://developer.apple.com/documentation/swiftui"
+       ],
+       "reviewed_at": "2026-12-06T01:11:27.809290+00:00",
+-      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties."
++      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties.",
++      "aliases": [
++        "Swift UI"
++      ]
+     },
+     {
+       "id": "uikit",
+@@ -543,7 +564,10 @@
+         "https://developer.apple.com/documentation/uikit"
+       ],
+       "reviewed_at": "2026-12-06T01:11:27.809292+00:00",
+-      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties."
++      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties.",
++      "aliases": [
++        "UI Kit"
++      ]
+     },
+     {
+       "id": "flutter",
+@@ -585,7 +609,10 @@
+         "https://reactnative.dev/docs/accessibility"
+       ],
+       "reviewed_at": "2026-12-06T01:11:27.809298+00:00",
+-      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties."
++      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties.",
++      "aliases": [
++        "ReactNative"
++      ]
+     },
+     {
+       "id": "tauri",
+@@ -650,7 +677,11 @@
+         "https://openjfx.io/javadoc/25/javafx.controls/javafx/scene/control/TableView.html"
+       ],
+       "reviewed_at": "2026-12-06T01:11:27.809305+00:00",
+-      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties."
++      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties.",
++      "aliases": [
++        "OpenJFX",
++        "Java FX"
++      ]
+     },
+     {
+       "id": "wpf",
+@@ -672,7 +703,10 @@
+         "https://learn.microsoft.com/en-us/dotnet/desktop/wpf/advanced/wpf-globalization-and-localization-overview"
+       ],
+       "reviewed_at": "2026-12-06T01:11:27.809307+00:00",
+-      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties."
++      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties.",
++      "aliases": [
++        "Windows Presentation Foundation"
++      ]
+     },
+     {
+       "id": "winui",
+@@ -684,16 +718,30 @@
+         "xaml",
+         "windows",
+         "desktop",
+-        "accessibility"
+-      ],
+-      "review_actions": [
+-        "Use native controls and access keys, inspect resource themes/high contrast and test window resizing with real localized content."
+-      ],
+-      "sources": [
+-        "https://learn.microsoft.com/en-us/windows/apps/design/accessibility/accessibility"
+-      ],
+-      "reviewed_at": "2026-12-06T01:11:27.809309+00:00",
+-      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties."
++        "accessibility",
++        "focus",
++        "keyboard",
++        "navigation"
++      ],
++      "review_actions": [
++        "Use native controls, visible focus and AccessKey for frequent commands; exercise Tab/Shift+Tab through the complete task.",
++        "Use ContentDialog for a bounded modal task, set its XamlRoot from the current view, and test initial/return focus and dismissal.",
++        "Handle NavigationView.BackRequested through the actual Frame back stack; enable back only when a destination exists. Test keyboard back and compact navigation.",
++        "Inspect Windows App SDK, resource themes and high contrast; resize with complete localized content."
++      ],
++      "sources": [
++        "https://learn.microsoft.com/en-us/windows/apps/design/accessibility/accessibility",
++        "https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions",
++        "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/dialogs-and-flyouts/dialogs",
++        "https://learn.microsoft.com/en-us/windows/apps/develop/ui/navigation/navigation-history-and-backwards-navigation"
++      ],
++      "reviewed_at": "2026-12-09T03:11:49+00:00",
++      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties.",
++      "aliases": [
++        "WinUI 3",
++        "Win UI",
++        "Windows App SDK"
++      ]
+     },
+     {
+       "id": "avalonia",
+@@ -715,7 +763,10 @@
+         "https://docs.avaloniaui.net/docs/app-development/localizing"
+       ],
+       "reviewed_at": "2026-12-06T01:11:27.809312+00:00",
+-      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties."
++      "rtl": "Inspect native direction support and real mixed-direction strings; use logical layout properties.",
++      "aliases": [
++        "Avalonia UI"
++      ]
+     },
+     {
+       "id": "cypress-landscape",
+--- before/assets/production.mjs
++++ after/assets/production.mjs
+@@ -1,4 +1,4 @@
+-/* Original Productive UI motion helpers. Product state is committed by the caller. */
++/* Original Productive UI presentation helpers. The caller commits product state and focus. */
+ const preference = matchMedia('(prefers-reduced-motion: reduce)');
+ const active = new Set();
+ const byElement = new WeakMap();
+@@ -11,27 +11,56 @@
+   return value.endsWith('ms') ? parseFloat(value) : value.endsWith('s') ? parseFloat(value) * 1000 : fallback;
+ }
+ 
++function cancel(element) {
++  const animation = byElement.get(element);
++  if (animation) { animation.cancel(); byElement.delete(element); }
++}
++
+ function play(element, frames, milliseconds) {
+-  byElement.get(element)?.cancel();
+   if (preference.matches) return null;
+-  const animation = element.animate(frames, { duration: milliseconds, easing: 'cubic-bezier(.2,.8,.2,1)' });
++  const animation = element.animate(frames, {duration:milliseconds,easing:'cubic-bezier(.2,.8,.2,1)'});
+   byElement.set(element, animation);
+   active.add(animation);
+-  animation.finished.catch(() => {}).finally(() => active.delete(animation));
++  animation.finished.catch(() => {}).finally(() => {
++    active.delete(animation);
++    if (byElement.get(element) === animation) byElement.delete(element);
++  });
+   return animation;
+ }
+ 
+ export function animateArrival(element) {
+-  return play(element, [
+-    { opacity: 0, transform: 'translateY(6px)' },
+-    { opacity: 1, transform: 'translateY(0)' }
+-  ], duration(element, '--motion-arrival', 220));
++  const running = byElement.has(element);
++  const painted = getComputedStyle(element);
++  const current = {opacity:painted.opacity,transform:painted.transform};
++  cancel(element);
++  const base = getComputedStyle(element);
++  const end = {opacity:base.opacity,transform:base.transform};
++  const start = running ? current : {
++    opacity:0,transform:'translateY(6px)' + (end.transform === 'none' ? '' : ' '+end.transform)
++  };
++  return play(element,[start,end],duration(element,'--motion-arrival',220));
+ }
+ 
+ export function animateReposition(element, before) {
++  // The caller measures the painted before position, then changes DOM order.
++  // Cancel the previous offset before measuring the latest layout destination.
++  cancel(element);
+   const after = element.getBoundingClientRect();
+-  return play(element, [
+-    { transform: `translate(${before.left - after.left}px,${before.top - after.top}px)` },
+-    { transform: 'translate(0,0)' }
+-  ], duration(element, '--motion-feedback', 140));
++  const base = getComputedStyle(element).transform;
++  return play(element,[
++    {transform:'translate('+(before.left-after.left)+'px,'+(before.top-after.top)+'px)'+(base==='none'?'':' '+base)},
++    {transform:base}
++  ],duration(element,'--motion-feedback',140));
+ }
++
++export function animateTo(element, target, {milliseconds=duration(element,'--motion-feedback',140)}={}) {
++  // Commit final presentation first. Interruptions start at the current painted value.
++  const properties = Object.keys(target);
++  const painted = getComputedStyle(element);
++  const start = Object.fromEntries(properties.map(property=>[property,painted.getPropertyValue(property)]));
++  cancel(element);
++  for (const [property,value] of Object.entries(target)) element.style.setProperty(property,String(value));
++  const base = getComputedStyle(element);
++  const end = Object.fromEntries(properties.map(property=>[property,base.getPropertyValue(property)]));
++  return play(element,[start,end],milliseconds);
++}
+--- before/references/motion.md
++++ after/references/motion.md
+@@ -1,77 +1,104 @@
+-# Motion: make changes feel direct and understandable
++# Motion: preserve the object's continuity
+ 
+-## Give each movement a job
++## Choose the movement from the task
+ 
+-Name the change the user needs to follow: an object appears, a panel reveals context, an item moves, an action completes, or the viewpoint changes. Choose motion from that cause. Frequent typing, selection, and filtering need immediate feedback; occasional discovery can support a more expressive sequence.
++Name the change the person needs to follow: an object appears, a panel reveals context, a selected marker moves, an item changes order, or an operation completes. Frequent typing, selection and filtering need immediate feedback. Reserve an expressive sequence for an occasional moment that earns attention.
+ 
+-Reuse the product's established motion language. For new work, start with a small vocabulary:
++| Event | Starting recipe | What remains immediate |
++|---|---|---|
++| Press or toggle | Optional 80–120 ms color or icon change | State, accessible name and input |
++| Anchored menu | 120–180 ms opacity with 4–8 px travel from the anchor | Focus and available commands |
++| Contextual detail | 180–240 ms from the owning edge | Selected object and usable detail |
++| Reordered object | Direct tracking, then 160–220 ms settling | New DOM order, data and focus |
++| Selection marker | Short movement from its current painted position | Selected values and controls |
++| New content | Local arrival; neighboring rows keep their place | Complete content and actions |
+ 
+-| Event | Starting recipe | Intended perception |
+-|---|---|---|
+-| Press or toggle | Immediate state; optional 80–120 ms color or small icon transition | The input registered |
+-| Menu or contextual popover | 120–180 ms opacity and 4–8 px travel from its anchor | This control opened this surface |
+-| Detail panel | 180–240 ms, entering from the edge that owns it | Context expanded without losing place |
+-| Reordered item | Direct pointer tracking; 160–220 ms settling after release | The same object reached its destination |
+-| New content in a list | Brief local arrival treatment; stable surrounding rows | Something was added here |
+-| Editorial introduction | One short coordinated reveal with content available immediately | A deliberate first impression |
++Tune these ranges in the actual layout. A large text surface usually needs less travel than its size suggests. Reuse an established product motion language. For a dense workspace, one moving object communicates more clearly than a page-wide fade.
+ 
+-These values are tuning ranges. Judge the rendered result with realistic content and input. A large surface usually needs less travel than its visual size suggests.
++## Commit the result before animating it
+ 
+-## Choose easing from physical behavior
++Update selection, data, accessible state, focus and persistence at their normal interaction moment. Save feedback follows the successful write. A useful next action remains available during movement. Keep content in its final layout and animate only the temporary presentation difference.
+ 
+-For arrival or settling, try an ease-out curve such as `cubic-bezier(.2,.8,.2,1)`: respond quickly, then settle. Use a shorter exit when disappearance is the useful result. For continuous progress with known quantity, use a linear relationship to that quantity.
++The materialized kit includes the original helpers in `assets/production.mjs`. Import them from the generated kit. They honor the current reduced-motion preference, cancel active effects when the preference changes, and return the Web Animation for inspection. The application owns its data, focus and removal.
+ 
+-For spring-driven direct manipulation, tune the existing library's physical model by observation: release a dragged object, reverse direction, and watch it settle. Keep overshoot small around text-heavy controls. Expressive overshoot belongs where the product's character and gesture make it understandable.
++For arrival, insert or update usable content, then call `animateArrival(element)`. A fresh arrival starts with a small fade and six-pixel offset. If it is triggered again mid-flight, it starts from the currently painted opacity and transform. Its underlying styles already describe the visible final content.
+ 
+-Animate the property that expresses the change. Prefer opacity and transform for straightforward movement. Use layout animation when neighboring content must visibly reorganize, and inspect its frame cost with the actual list size. Avoid `transition: all`; it makes unrelated size and color changes inherit the same timing.
++For reordering, measure the element's current painted rectangle, commit the new DOM order, then call `animateReposition(element, before)`. The helper cancels an earlier offset before measuring the new destination. This matters when someone reverses direction before the previous movement settles:
+ 
+-## Commit behavior immediately; animate presentation
++~~~js
++import {animateReposition} from "./brand/production.mjs";
+ 
+-Update selection, focus, expanded state, and application data at the correct interaction moment. Let animation decorate that state. A closed surface must stop accepting interaction; an open surface must be available before its entrance finishes.
++function moveRecord(record, nextSibling) {
++  const before = record.getBoundingClientRect();
++  record.parentElement.insertBefore(record, nextSibling);
++  animateReposition(record, before);
++  // Keep the product's selected ID and keyboard move command in this action.
++}
++~~~
+ 
+-For a newly inserted, already usable item, a local arrival helper is enough:
++Use a wrapper when a component already animates its own transform. Keep DOM order aligned with reading order and preserve focus on the moved record.
+ 
+-```js
+-const arrivals = new WeakMap();
+-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
++## Retarget a marker without a jump
+ 
+-function animateArrival(element) {
+-  arrivals.get(element)?.cancel();
+-  if (reducedMotion.matches) return;
++For a selected chart point, tab indicator or moving highlight, the next target may arrive before the last animation finishes. Read the current painted position, cancel the old effect, commit the new endpoint, and animate from the sampled position. The kit's `animateTo` performs that sequence:
+ 
+-  const animation = element.animate(
+-    [
+-      { opacity: 0, transform: "translateY(6px)" },
+-      { opacity: 1, transform: "translateY(0)" }
+-    ],
+-    { duration: 160, easing: "cubic-bezier(.2,.8,.2,1)" }
+-  );
+-  arrivals.set(element, animation);
++~~~js
++import {animateTo} from "./brand/production.mjs";
++
++function selectObservation(record) {
++  selectedId = record.id;
++  renderCompleteDetail(record);
++  updatePressedStates(selectedId);
++  persistSelection(selectedId);
++
++  const point = chartPoint(record);
++  animateTo(marker, {
++    transform: "translate(" + point.x + "px," + point.y + "px)"
++  }, {milliseconds: 240});
+ }
+-```
++~~~
+ 
+-Call this after inserting the item and committing its normal styles. Use an element whose base transform is unchanged; animate a wrapper if the content already has a transform. The completed animation returns to the underlying styles. Removal, saving, and focus must not depend on its completion callback. See [MDN: Element.animate](https://developer.mozilla.org/en-US/docs/Web/API/Element/animate).
++Targets use CSS property names and values, such as `transform`, `opacity` or `background-color`. Put the endpoint into the underlying styles before animation starts. Reduced motion then shows that endpoint immediately; cancelling an effect also leaves a meaningful result.
+ 
+-For reordering, measure current positions, apply the new DOM order, measure final positions, then animate the positional difference back to zero. Keep DOM order aligned with the new reading order. Retain focus on the moved object and provide the product's keyboard move command.
++Choose CSS transitions for simple frequently retargeted hover, color or disclosure changes when the browser already maintains the desired continuity. Use Web Animations when the application needs measured movement, coordinated effects or a returned animation to inspect. Avoid `transition: all`; unrelated changes otherwise inherit the same timing.
+ 
+-## Coordinate surfaces rather than animating everything
++For arrival and settling, start with a fast response and gentle finish, for example `cubic-bezier(.2,.8,.2,1)`. For a quantity-driven progress display, map position directly to quantity. With an existing spring library, release, reverse and retarget in the real UI; tune distance and overshoot around the actual content. Keep text and adjacent controls stable.
+ 
+-In a menu, let the surface arrive as one object. Staggering each option delays scanning. In a dense table, animate the affected row or the change marker. A page-wide fade makes every value appear to change.
++## Inspect the middle of the transition
+ 
+-For a discovery page, establish one sequence: headline, image, then supporting content, with overlapping starts and no blocked controls. Keep essential content visible when scripting or an observation trigger does not run. Avoid replaying the introduction whenever the user returns from a detail view.
++Judge normal speed first. Then slow only the relevant animation while preserving the same input and state. The returned Web Animation supports a precise inspection:
+ 
+-For mature work, preserve the existing motion and remove the particular delay, jump, or misleading movement. Replacing an entire motion system rarely helps a single awkward panel.
++~~~js
++const animation = animateTo(marker, destination, {milliseconds: 240});
++if (animation) {
++  animation.pause();
++  animation.currentTime = animation.effect.getTiming().duration * 0.4;
++  // Inspect the visible intermediate frame and trigger the real next control.
++  animation.updatePlaybackRate(0.1);
++  animation.play();
++}
++~~~
+ 
+-## Loading, completion, and reduced motion
++For an existing browser page, select the affected element and inspect `element.getAnimations()`. Use its playback rate for slow motion instead of changing production duration tokens. Reset to normal speed when judging responsiveness.
+ 
+-Show pending state when work begins. Preserve useful prior content during refresh; keep the region's geometry stable. Use a skeleton when it accurately previews the arriving structure. Show saved or sent only after the application confirms the operation. Place failure and retry next to the affected work.
++At the intermediate frame, trigger the opposite action or select a third target. Compare the painted position immediately before that input with the new animation's first frame. A reset to opacity zero causes a flash; measuring the destination while an old transform is still applied causes a jump. Correct that ordering in the helper. Keep the first failed frame and the same-input replay.
+ 
+-Honor `prefers-reduced-motion` in both CSS and JavaScript. Replace large translations, zoom, parallax, and repeated decoration with an immediate change or brief non-spatial feedback. Keep essential progress visible. If a preference changes while a long-running effect is active, cancel or simplify that effect. Scope CSS overrides to the animated components and ensure behavior works without transition-end events. [MDN: reduced motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion).
++Also inspect focus and input during movement: type while results change, reopen a closing surface, choose another record, and save during a presentation effect. A transition's completion callback should not be the owner of saving, selection or focus.
+ 
+-## Worked correction and acceptance
++## Coordinate related surfaces
+ 
+-A polished inbox slides every message row upward after archive and holds selection until a 400 ms exit finishes. Make archive and selection advance immediately, retain scroll, and animate only the nearby positional change for about 180 ms. Keep undo available as soon as archive succeeds.
++An anchored menu arrives as one surface. Individual menu-item staggering delays scanning. A table correction moves the changed row or its marker. A reading detail can update without animating every paragraph.
+ 
+-Rapidly open and close the same surface, reverse a transition, type during filtering, and navigate during loading. Try reduced motion and keyboard operation. Reject dropped input, delayed focus, rows that move away from an intended click, or invisible elements intercepting interaction. Use a browser trace when a visible hitch remains.
++When an editorial introduction fits the brief, let its most meaningful object establish the sequence. Essential content is present from the first frame, controls work immediately, and a return visit resumes work without replaying the introduction. The [brand production](brand-production.md#compose-the-first-useful-frame-from-the-working-object) route carries the same visual decision into empty, loaded and active states.
+ 
+-Design influence: [Jakub Krehel's Skills](https://github.com/jakubkrehel/skills), particularly its focused motion recipes.
++Show pending state when work begins. Preserve useful prior content and stable geometry during refresh. Use a skeleton when it describes the arriving structure. Put failure and retry beside the affected work, and show completion only when the underlying operation succeeds.
++
++## Reduced motion and an operated example
++
++Honor `prefers-reduced-motion` in CSS and JavaScript. Remove large translation, zoom, parallax and repeated decoration while preserving progress, selected state and useful feedback. Change the preference during an active effect as well as before first navigation. The result, keyboard route and complete data should be the same.
++
++The [Tide room study](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/skill-evolution-352/README.md) uses the existing materialize/theme routes and these helpers in a small original product. The chart marker can move morning → evening → noon before settling; the selected complete note changes immediately. Editing, saving, reloading and JSON export retain the whole multilingual record. A second ledger composition uses the same input. Its controlled helper replay records the initial arrival flash and reorder jump, the corrected intermediate frames, and a live reduced-motion switch.
++
++Keep a motion acceptance note concrete: input sequence, painted start and endpoint, complete selected content, focus, reduced-motion result and the inspected normal/slow frames. Use a browser trace for a remaining visible hitch.
++
++Sources: [Element.animate](https://developer.mozilla.org/en-US/docs/Web/API/Element/animate), [Animation.updatePlaybackRate](https://developer.mozilla.org/en-US/docs/Web/API/Animation/updatePlaybackRate), [prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion). Design influence: [Jakub Krehel's motion, transitions and slow-motion guides](https://github.com/jakubkrehel/skills); full source and MIT notice are recorded with the worked study.
+--- before/references/brand-production.md
++++ after/references/brand-production.md
+@@ -32,13 +32,38 @@
+ 
+ Use a theme's type, palette balance and surface relationships as material. Compose the actual product around its own strongest subject, working object or offer. Render two different arrangements of the same complete content; a palette swap leaves the arrangement unresolved. Carry the chosen material into active controls, full content and the resulting customer output. Keep the acquired source and license alongside adopted tokens and assets. Fetch and license any required font through its original provider, or choose the project's appropriate available face and record that design choice.
+ 
+-## Give brand work a complete finish
+-
+-Start with the actual material inventory: supplied identity, product screens, photographs, exact offers and the useful action. Choose one memorable relationship that belongs to that material, then build the first useful frame and the active transaction. Read the relevant [art direction](art-direction.md), [typography](typography.md) and [interaction](interaction.md) references for the unresolved decision.
+-
+-Review three real moments together: arrival, active work and the recipient's result. Check the chosen type and material at desktop and phone widths, with complete copy, actual crops and settled fonts. Inspect the long label, selected state, focus, validation, progress and final output. A beautiful arrival earns a corresponding handoff: a photo product should show the actual photographs with usable selection and original downloads; a written offer should carry complete deciding values and an operable response.
+-
+-Have a fresh reviewer inspect those same three moments from the ordinary brief. Ask which visual decision they remember and whether they can complete the intended action. Keep the first assessment, make the consequential craft correction and replay the result. Use the existing [review](review.md) and [refinement](refinement.md) routes to finish the work in the same product.
++## Compose the first useful frame from the working object
++
++Start with the complete source material: exact records, dates, units, authored notes, photographs or offers, plus the action that changes or delivers them. Choose one relationship that belongs to that material. A harbour log can make the day's observations a plotted line on a ruled sheet; a collection can let actual objects establish scale and rhythm; a reading product can make the typography and annotation its main image. Keep that relationship recognizable in empty, loaded and active work.
++
++Write the first screen's content before decorating it. Give the principal object most of the useful area, put its deciding values beside it, and attach its correction to the selected object. A brand name, one strong type relationship and an intentional surface can establish identity without a descriptive banner. Use the existing header for secondary actions.
++
++The [Tide room study](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/skill-evolution-352/README.md) is a complete small example. It acquires Hallmark's actual Almanac reference, preview, tokens and MIT license through this route:
++
++~~~sh
++python3 scripts/design-catalog.py theme --id almanac --out project/design-sources/almanac
++python3 scripts/design-catalog.py materialize --style field-notes \
++  --intent project/design.intent.json --out project/public/brand
++~~~
++
++The original input contains three observations with times, measured water levels, observers and full bilingual notes. The first composition gives the day's chart the large pale sheet and places the selected reading beside it. The second gives a vertical observation ledger priority, with the chart below. Both retain every value and paragraph at the same desktop and 320 px viewports. Choose by the product's purpose: the chart makes the day's shape and moving selection immediately visible; the ledger gives repeated record scanning more space.
++
++Carry the acquired material's relationships into production: cool paper, a lighter working sheet, dark ink, two rule weights and one magenta selection accent. The example chooses available system sans for navigation/headings, Georgia for the observation prose and a monospace face for measured values. It keeps the original font recommendations in the source record and records this local-font choice. Inspect computed fonts and the actual first frame: inherited body styles can flatten the intended type contrast even when the tokens are correct.
++
++Develop the three moments together:
++
++| Moment | Concrete production decision |
++|---|---|
++| Empty | Keep the date, working sheet and direct entry action; use an honest known-empty state with the eventual object's geometry. |
++| Loaded | Render the real chart/records and complete selected note. The accent identifies the selection in both the object and its control. |
++| Active correction | Reuse the sheet, type, rule and accent in a bounded editor. Keep the whole note, native selection, caret and Save action usable. |
++| Recipient result | Export the complete current records, IDs, times, units and authored text from the same state that was saved. Open and compare that output. |
++
++Make the composition work before adding motion. In the study, the selected note updates immediately; only the marker moves from its current painted position. An interrupted move can retarget to a third observation. The [motion](motion.md) reference shows the implementation and a slow-motion inspection. Save, reload and export remain available when motion is reduced.
++
++Use the materialized system's actual roles (`--type-display`, `--type-body`, semantic colors and scoped controls) in the new composition. Inspect inheritance when combining a theme's token names with the generated CSS. Render the first frame again after applying the real fonts; inspect the active native control, long note and phone composition with the same care. The theme preview is a material source; the product's actual data and action determine its arrangement.
++
++Have a fresh reviewer operate the same empty → loaded → correction → saved result journey from the ordinary brief. Ask which decision they remember and what prevents them from choosing the product. Preserve that first assessment, correct the consequential issue and replay the same complete input. Use [art direction](art-direction.md), [typography](typography.md) and [refinement](refinement.md) for the remaining specific decision.
+ 
+ ## Materialize a coherent product system
+ 
+@@ -96,7 +121,7 @@
+ - DTCG tokens and CSS for palette, semantic states, typography, density, layout and motion.
+ - `design-system.intent.json` and `DESIGN.md`, recording the task, composition reason and state meanings.
+ - `production.css`: scoped, responsive materials for a hero, workspace, collection, record, summary, form, native controls and dialog.
+-- `production.mjs`: small arrival/reposition helpers that leave product state and focus with the application.
++- `production.mjs`: small arrival, reposition and retarget helpers that leave product state and focus with the application.
+ - `material-preview.html`: selectable actual sample records, a contextual preview editor, and component states available from the header.
+ - `material.svg`, `brand.css` and `ATTRIBUTION.json`; an optional locally downloaded image when `--asset` is selected.
+ 
+@@ -119,7 +144,7 @@
+ 
+ Use semantic HTML: a record that performs selection can be a button; navigation remains a link; editable fields retain labels; errors sit beside the affected control. The CSS styles the chosen state. The product owns data, pending/saved transitions, validation, Undo and persistence.
+ 
+-Import `animateArrival` only after committing a usable new item or feedback message. `animateReposition` accepts the previous bounds after the product has changed its order. Animate a wrapper if an element already owns a transform. Reduced motion cancels these presentation effects; actions and saving continue normally.
++Import `animateArrival` after committing usable new content or feedback. `animateReposition` takes the painted bounds measured before changing DOM order; it removes the earlier offset before measuring the new destination. `animateTo` commits a new presentation endpoint and continues from the current painted value when retargeted. Use a wrapper for a component that already animates its own transform. The [motion recipes](motion.md) include interruption, slow inspection and a live reduced-motion change.
+ 
+ Apply the same system to a second real record and an adjacent surface. Reuse the meaning of states and values, then operate selected, pending, failed, saved and returning work. Change the shared role only when both consumers improve. For a new identity, render two substantially different compositions with identical content; retain the stronger one and carry its type/material/state language through the journey.
+ 
+--- before/references/platforms.md
++++ after/references/platforms.md
+@@ -94,4 +94,17 @@
+ 
+ ## Query the implementation stack
+ 
+-When a platform-specific implementation detail changes the design, use `scripts/design-catalog.py search STACK TASK --kind stack`. The small catalog includes JavaFX, WPF, WinUI and Avalonia alongside web, native Apple and cross-platform stacks. Each result states the installed-version constraint and primary documentation route. Pass `--version` for a versioned JavaFX or React Native source. Read that route, inspect the project's actual SDK/runtime and operate its native controls; keep the existing platform workflow above.
++Read the project's actual SDK/runtime, then bind that platform while looking up its task:
++
++~~~sh
++python3 scripts/design-catalog.py search "focus keyboard navigation" --kind stack --stack winui
++python3 scripts/design-catalog.py search winui "focus keyboard navigation" --kind stack
++python3 scripts/design-catalog.py search "Windows App SDK keyboard focus" --kind stack
++python3 scripts/design-catalog.py search "OpenJFX table focus" --kind stack --version 21
++~~~
++
++An explicit `--stack` ID or recognized name constrains the result before task ranking. A framework named in the query also binds it. `WinUI 3` and `Windows App SDK` resolve to WinUI; `Windows Presentation Foundation` resolves to WPF; `Avalonia UI` and `OpenJFX` retain their own platform routes. A longer framework name such as React Native takes precedence over its embedded React word. Use `--stack react` when “native dialog” describes a browser control in a React project. An unknown explicit stack produces an error; unmatched task words remain visible in the result.
++
++When a query deliberately names two frameworks, inspect both returned routes. Generic words such as “Windows” leave framework choice open. `--version` selects versioned JavaFX and React Native documentation when one platform is bound. Keep the current installed-version check with every source read.
++
++For WinUI keyboard work, read the returned Microsoft keyboard, dialog and back-navigation references. Operate Tab/Shift+Tab order and the relevant AccessKey commands. Use `ContentDialog` with the correct `XamlRoot`, inspect initial/default-button focus and dismissal, and wire the actual `NavigationView.BackRequested`/Frame back-stack behavior. Exercise the controls in the project's native runtime. The catalog returns those concrete Windows routes instead of allowing general keyboard words to outrank the explicit platform.
+--- before/references/stitch-workflow.md
++++ after/references/stitch-workflow.md
+@@ -16,14 +16,18 @@
+ });
+ ```
+ 
+-The helper exports the rendered DOM with computed styling, current form values, canvas images, visible pseudo-elements and readable type-role metadata. Referenced image and CSS assets become local data URLs. It writes:
++The helper exports the rendered DOM with computed styling, complete current form values, canvas images, visible pseudo-elements and readable type-role metadata. Its fixed presentation replay restores native dialog/popover state, backdrop, focus, caret/selection and element/window scroll at the captured viewport. Referenced image and CSS assets become local data URLs. It writes:
+ 
+ - `screen.html`: a static version of the operated state.
+ - `screen.png`: the actual current browser view.
+ - `DESIGN.md`: observed roles and the implementation notes supplied by the agent.
+-- `capture.json`: source route, viewport, actual asset reads and incomplete items.
++- `capture.json`: source route, viewport, actual asset reads, exact offline presentation comparison and incomplete items.
+ 
+-Inspect `status`, `failed` and `warnings`. An inaccessible resource, iframe or open shadow component needs a component-specific export. Capture again after fixing the actual missing asset. Open the HTML with network requests disabled and compare its image, text, control values and bounds at the same viewport. The static file represents the captured screen; the product source retains its behavior.
++Inspect `status`, `verification`, `failed` and `warnings`. Before reporting complete, the helper opens the file in an independent browser context with offline mode set before its first navigation. It compares every captured full form value, element bound, scroll position, focus/selection, native top-layer state and backdrop style. A mismatch or unexecuted verification returns `partial` with the exact difference. Small CSS pixel-serialization errors are corrected to the sampled geometry and then compared exactly.
++
++The exported executable code is a fixed presentation routine using inert captured data. Original application scripts and event handlers are removed. The source application continues to own editing and saving. Open the result in a fresh profile already offline, at the recorded viewport, DPR and scale; inspect its screenshot beside the source and compare the complete operated values. Preserve leading/trailing newlines and non-empty selections in the input.
++
++An inaccessible resource, iframe or open shadow component needs a component-specific export. Multiple open top-layer surfaces report their unresolved stacking-order check. Resolve the reported item, recapture and inspect the actual recipient result. Desktop and phone captures have their own sampled geometry.
+ 
+ Read the project's source tokens and components. Complete DESIGN.md with the product's visual thesis, semantic colors, typography, density, geometry, meaningful motion, component states and responsive behavior. Link shared token files or export the actual DTCG system through the existing `export-design-system.py`. Keep product behavior and data contracts in the handoff.
+ 
+--- before/references/screen-outputs.md
++++ after/references/screen-outputs.md
+@@ -6,7 +6,7 @@
+ 
+ For a connected Stitch project, read the available tool schemas and follow [Stitch workflow](stitch-workflow.md). The current official [React Native workflow](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-build/skills/react-native/SKILL.md) and [Remotion workflow](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-build/skills/remotion/SKILL.md) describe reading project screens, design files and downloaded assets. Use returned IDs and file paths. A v2 connection exposes canvas/project/file operations; a v1 connection exposes its actual screen/download operations. Inspect the live connection instead of assuming the same tool names across versions.
+ 
+-For an existing local app, operate its real form or saved state and use `captureDesign` from `scripts/capture-design.mjs`. Keep its HTML, PNG, DESIGN.md and resource report. Open the exported HTML offline and compare complete form values, text and images at the recorded viewport.
++For an existing local app, operate its real form or saved state and use `captureDesign` from `scripts/capture-design.mjs`. Keep its HTML, PNG, DESIGN.md and capture report. `capture.json` includes the independent offline presentation comparison; `complete` requires the full captured values and operated geometry/state to match. Open the exported HTML in a fresh profile with offline mode enabled before the first file navigation. At the recorded viewport, DPR and scale, inspect text/images and compare complete form values, element/window scroll, focus, caret or selected range, native modal/popover state and backdrop. Read [capture behavior](stitch-workflow.md#capture-the-actual-state) for the fixed presentation replay and exact differences.
+ 
+ Write a small input manifest with:
+ 

@@ -1,0 +1,30 @@
+{
+  "cue": {
+    "url": "http://127.0.0.1:26780/",
+    "dom": {
+      "online": true,
+      "controller": "http://127.0.0.1:26780/sw.js?release=r346-final",
+      "title": "Cue Desk · 場務工作台"
+    },
+    "pid": 3925335
+  },
+  "servers": {},
+  "lines": [
+    "19:for(const kind of ['cue','shoe']){",
+    "20: const p=await startChrome(kind,'main',true),context=state.contexts[kind],port=kind==='cue'?26780:26781;",
+    "21: await p.setViewportSize({width:390,height:844});",
+    "22: const cdp=await context.newCDPSession(p);await cdp.send('Network.enable');await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});",
+    "23: const preNavigation={url:p.url(),serverListening:await portOpen(port),offlineConfigured:true,httpCacheDisabled:true};h.assert.equal(preNavigation.url,'about:blank');h.assert.equal(preNavigation.serverListening,false);",
+    "24: const response=await p.goto('http://127.0.0.1:'+port+'/',{waitUntil:'networkidle'});",
+    "25: const first={...preNavigation,status:response.status(),fromServiceWorker:response.fromServiceWorker(),online:await p.evaluate(()=>navigator.onLine),controller:await p.evaluate(()=>navigator.serviceWorker.controller?.scriptURL)};",
+    "26: h.assert.equal(first.status,200);h.assert.equal(first.fromServiceWorker,true);h.assert.equal(first.online,false);",
+    "27: const html=await response.body();h.assert.ok(html.equals(fs.readFileSync(path.join(doc,kind,'source/index.html'))));",
+    "28: const loadedAssets=await p.evaluate(async()=>Promise.all([...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(async n=>{const url=n.src||n.href,r=await fetch(url);return {url,text:await r.text()}})));",
+    "29: for(const asset of loadedAssets){const filename=new URL(asset.url).pathname.split('/').pop(),actual=Buffer.from(asset.text,'utf8');h.assert.ok(actual.equals(fs.readFileSync(path.join(doc,kind,'source',filename))));fs.writeFileSync(path.join(ev,kind+'-cold-loaded-'+filename),actual);}",
+    "30: await capture(kind,kind+'-cold-first-navigation-offline');",
+    "31: const restored=await h.native(kind,kind+'-cold-first-native');h.assert.deepEqual(restored,before[kind]);h.assert.ok(fs.readFileSync(path.join(ev,kind+'-pre-cold-native.json')).equals(fs.readFileSync(path.join(ev,kind+'-cold-first-native.json'))));",
+    "32: await cdp.send('Network.setBypassServiceWorker',{bypass:true});",
+    "33: const networkProbe=await p.evaluate(async()=>{try{const r=await fetch('./offline-network-probe',{cache:'no-store'});return {networkSucceeded:true,status:r.status}}catch(e){return {networkSucceeded:false,error:String(e)}}});",
+    "34: await cdp.send('Network.setBypassServiceWorker',{bypass:false});await cdp.detach();h.assert.equal(networkProbe.networkSucceeded,false);"
+  ]
+}

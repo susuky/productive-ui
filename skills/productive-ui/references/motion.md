@@ -1,77 +1,104 @@
-# Motion: make changes feel direct and understandable
+# Motion: preserve the object's continuity
 
-## Give each movement a job
+## Choose the movement from the task
 
-Name the change the user needs to follow: an object appears, a panel reveals context, an item moves, an action completes, or the viewpoint changes. Choose motion from that cause. Frequent typing, selection, and filtering need immediate feedback; occasional discovery can support a more expressive sequence.
+Name the change the person needs to follow: an object appears, a panel reveals context, a selected marker moves, an item changes order, or an operation completes. Frequent typing, selection and filtering need immediate feedback. Reserve an expressive sequence for an occasional moment that earns attention.
 
-Reuse the product's established motion language. For new work, start with a small vocabulary:
-
-| Event | Starting recipe | Intended perception |
+| Event | Starting recipe | What remains immediate |
 |---|---|---|
-| Press or toggle | Immediate state; optional 80–120 ms color or small icon transition | The input registered |
-| Menu or contextual popover | 120–180 ms opacity and 4–8 px travel from its anchor | This control opened this surface |
-| Detail panel | 180–240 ms, entering from the edge that owns it | Context expanded without losing place |
-| Reordered item | Direct pointer tracking; 160–220 ms settling after release | The same object reached its destination |
-| New content in a list | Brief local arrival treatment; stable surrounding rows | Something was added here |
-| Editorial introduction | One short coordinated reveal with content available immediately | A deliberate first impression |
+| Press or toggle | Optional 80–120 ms color or icon change | State, accessible name and input |
+| Anchored menu | 120–180 ms opacity with 4–8 px travel from the anchor | Focus and available commands |
+| Contextual detail | 180–240 ms from the owning edge | Selected object and usable detail |
+| Reordered object | Direct tracking, then 160–220 ms settling | New DOM order, data and focus |
+| Selection marker | Short movement from its current painted position | Selected values and controls |
+| New content | Local arrival; neighboring rows keep their place | Complete content and actions |
 
-These values are tuning ranges. Judge the rendered result with realistic content and input. A large surface usually needs less travel than its visual size suggests.
+Tune these ranges in the actual layout. A large text surface usually needs less travel than its size suggests. Reuse an established product motion language. For a dense workspace, one moving object communicates more clearly than a page-wide fade.
 
-## Choose easing from physical behavior
+## Commit the result before animating it
 
-For arrival or settling, try an ease-out curve such as `cubic-bezier(.2,.8,.2,1)`: respond quickly, then settle. Use a shorter exit when disappearance is the useful result. For continuous progress with known quantity, use a linear relationship to that quantity.
+Update selection, data, accessible state, focus and persistence at their normal interaction moment. Save feedback follows the successful write. A useful next action remains available during movement. Keep content in its final layout and animate only the temporary presentation difference.
 
-For spring-driven direct manipulation, tune the existing library's physical model by observation: release a dragged object, reverse direction, and watch it settle. Keep overshoot small around text-heavy controls. Expressive overshoot belongs where the product's character and gesture make it understandable.
+The materialized kit includes the original helpers in `assets/production.mjs`. Import them from the generated kit. They honor the current reduced-motion preference, cancel active effects when the preference changes, and return the Web Animation for inspection. The application owns its data, focus and removal.
 
-Animate the property that expresses the change. Prefer opacity and transform for straightforward movement. Use layout animation when neighboring content must visibly reorganize, and inspect its frame cost with the actual list size. Avoid `transition: all`; it makes unrelated size and color changes inherit the same timing.
+For arrival, insert or update usable content, then call `animateArrival(element)`. A fresh arrival starts with a small fade and six-pixel offset. If it is triggered again mid-flight, it starts from the currently painted opacity and transform. Its underlying styles already describe the visible final content.
 
-## Commit behavior immediately; animate presentation
+For reordering, measure the element's current painted rectangle, commit the new DOM order, then call `animateReposition(element, before)`. The helper cancels an earlier offset before measuring the new destination. This matters when someone reverses direction before the previous movement settles:
 
-Update selection, focus, expanded state, and application data at the correct interaction moment. Let animation decorate that state. A closed surface must stop accepting interaction; an open surface must be available before its entrance finishes.
+~~~js
+import {animateReposition} from "./brand/production.mjs";
 
-For a newly inserted, already usable item, a local arrival helper is enough:
-
-```js
-const arrivals = new WeakMap();
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-
-function animateArrival(element) {
-  arrivals.get(element)?.cancel();
-  if (reducedMotion.matches) return;
-
-  const animation = element.animate(
-    [
-      { opacity: 0, transform: "translateY(6px)" },
-      { opacity: 1, transform: "translateY(0)" }
-    ],
-    { duration: 160, easing: "cubic-bezier(.2,.8,.2,1)" }
-  );
-  arrivals.set(element, animation);
+function moveRecord(record, nextSibling) {
+  const before = record.getBoundingClientRect();
+  record.parentElement.insertBefore(record, nextSibling);
+  animateReposition(record, before);
+  // Keep the product's selected ID and keyboard move command in this action.
 }
-```
+~~~
 
-Call this after inserting the item and committing its normal styles. Use an element whose base transform is unchanged; animate a wrapper if the content already has a transform. The completed animation returns to the underlying styles. Removal, saving, and focus must not depend on its completion callback. See [MDN: Element.animate](https://developer.mozilla.org/en-US/docs/Web/API/Element/animate).
+Use a wrapper when a component already animates its own transform. Keep DOM order aligned with reading order and preserve focus on the moved record.
 
-For reordering, measure current positions, apply the new DOM order, measure final positions, then animate the positional difference back to zero. Keep DOM order aligned with the new reading order. Retain focus on the moved object and provide the product's keyboard move command.
+## Retarget a marker without a jump
 
-## Coordinate surfaces rather than animating everything
+For a selected chart point, tab indicator or moving highlight, the next target may arrive before the last animation finishes. Read the current painted position, cancel the old effect, commit the new endpoint, and animate from the sampled position. The kit's `animateTo` performs that sequence:
 
-In a menu, let the surface arrive as one object. Staggering each option delays scanning. In a dense table, animate the affected row or the change marker. A page-wide fade makes every value appear to change.
+~~~js
+import {animateTo} from "./brand/production.mjs";
 
-For a discovery page, establish one sequence: headline, image, then supporting content, with overlapping starts and no blocked controls. Keep essential content visible when scripting or an observation trigger does not run. Avoid replaying the introduction whenever the user returns from a detail view.
+function selectObservation(record) {
+  selectedId = record.id;
+  renderCompleteDetail(record);
+  updatePressedStates(selectedId);
+  persistSelection(selectedId);
 
-For mature work, preserve the existing motion and remove the particular delay, jump, or misleading movement. Replacing an entire motion system rarely helps a single awkward panel.
+  const point = chartPoint(record);
+  animateTo(marker, {
+    transform: "translate(" + point.x + "px," + point.y + "px)"
+  }, {milliseconds: 240});
+}
+~~~
 
-## Loading, completion, and reduced motion
+Targets use CSS property names and values, such as `transform`, `opacity` or `background-color`. Put the endpoint into the underlying styles before animation starts. Reduced motion then shows that endpoint immediately; cancelling an effect also leaves a meaningful result.
 
-Show pending state when work begins. Preserve useful prior content during refresh; keep the region's geometry stable. Use a skeleton when it accurately previews the arriving structure. Show saved or sent only after the application confirms the operation. Place failure and retry next to the affected work.
+Choose CSS transitions for simple frequently retargeted hover, color or disclosure changes when the browser already maintains the desired continuity. Use Web Animations when the application needs measured movement, coordinated effects or a returned animation to inspect. Avoid `transition: all`; unrelated changes otherwise inherit the same timing.
 
-Honor `prefers-reduced-motion` in both CSS and JavaScript. Replace large translations, zoom, parallax, and repeated decoration with an immediate change or brief non-spatial feedback. Keep essential progress visible. If a preference changes while a long-running effect is active, cancel or simplify that effect. Scope CSS overrides to the animated components and ensure behavior works without transition-end events. [MDN: reduced motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion).
+For arrival and settling, start with a fast response and gentle finish, for example `cubic-bezier(.2,.8,.2,1)`. For a quantity-driven progress display, map position directly to quantity. With an existing spring library, release, reverse and retarget in the real UI; tune distance and overshoot around the actual content. Keep text and adjacent controls stable.
 
-## Worked correction and acceptance
+## Inspect the middle of the transition
 
-A polished inbox slides every message row upward after archive and holds selection until a 400 ms exit finishes. Make archive and selection advance immediately, retain scroll, and animate only the nearby positional change for about 180 ms. Keep undo available as soon as archive succeeds.
+Judge normal speed first. Then slow only the relevant animation while preserving the same input and state. The returned Web Animation supports a precise inspection:
 
-Rapidly open and close the same surface, reverse a transition, type during filtering, and navigate during loading. Try reduced motion and keyboard operation. Reject dropped input, delayed focus, rows that move away from an intended click, or invisible elements intercepting interaction. Use a browser trace when a visible hitch remains.
+~~~js
+const animation = animateTo(marker, destination, {milliseconds: 240});
+if (animation) {
+  animation.pause();
+  animation.currentTime = animation.effect.getTiming().duration * 0.4;
+  // Inspect the visible intermediate frame and trigger the real next control.
+  animation.updatePlaybackRate(0.1);
+  animation.play();
+}
+~~~
 
-Design influence: [Jakub Krehel's Skills](https://github.com/jakubkrehel/skills), particularly its focused motion recipes.
+For an existing browser page, select the affected element and inspect `element.getAnimations()`. Use its playback rate for slow motion instead of changing production duration tokens. Reset to normal speed when judging responsiveness.
+
+At the intermediate frame, trigger the opposite action or select a third target. Compare the painted position immediately before that input with the new animation's first frame. A reset to opacity zero causes a flash; measuring the destination while an old transform is still applied causes a jump. Correct that ordering in the helper. Keep the first failed frame and the same-input replay.
+
+Also inspect focus and input during movement: type while results change, reopen a closing surface, choose another record, and save during a presentation effect. A transition's completion callback should not be the owner of saving, selection or focus.
+
+## Coordinate related surfaces
+
+An anchored menu arrives as one surface. Individual menu-item staggering delays scanning. A table correction moves the changed row or its marker. A reading detail can update without animating every paragraph.
+
+When an editorial introduction fits the brief, let its most meaningful object establish the sequence. Essential content is present from the first frame, controls work immediately, and a return visit resumes work without replaying the introduction. The [brand production](brand-production.md#compose-the-first-useful-frame-from-the-working-object) route carries the same visual decision into empty, loaded and active states.
+
+Show pending state when work begins. Preserve useful prior content and stable geometry during refresh. Use a skeleton when it describes the arriving structure. Put failure and retry beside the affected work, and show completion only when the underlying operation succeeds.
+
+## Reduced motion and an operated example
+
+Honor `prefers-reduced-motion` in CSS and JavaScript. Remove large translation, zoom, parallax and repeated decoration while preserving progress, selected state and useful feedback. Change the preference during an active effect as well as before first navigation. The result, keyboard route and complete data should be the same.
+
+The [Tide room study](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/skill-evolution-352/README.md) uses the existing materialize/theme routes and these helpers in a small original product. The chart marker can move morning → evening → noon before settling; the selected complete note changes immediately. Editing, saving, reloading and JSON export retain the whole multilingual record. A second ledger composition uses the same input. Its controlled helper replay records the initial arrival flash and reorder jump, the corrected intermediate frames, and a live reduced-motion switch.
+
+Keep a motion acceptance note concrete: input sequence, painted start and endpoint, complete selected content, focus, reduced-motion result and the inspected normal/slow frames. Use a browser trace for a remaining visible hitch.
+
+Sources: [Element.animate](https://developer.mozilla.org/en-US/docs/Web/API/Element/animate), [Animation.updatePlaybackRate](https://developer.mozilla.org/en-US/docs/Web/API/Animation/updatePlaybackRate), [prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion). Design influence: [Jakub Krehel's motion, transitions and slow-motion guides](https://github.com/jakubkrehel/skills); full source and MIT notice are recorded with the worked study.

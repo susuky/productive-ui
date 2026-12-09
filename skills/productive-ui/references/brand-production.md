@@ -32,13 +32,38 @@ The search returns each direction's complete metadata, preview URL, reference UR
 
 Use a theme's type, palette balance and surface relationships as material. Compose the actual product around its own strongest subject, working object or offer. Render two different arrangements of the same complete content; a palette swap leaves the arrangement unresolved. Carry the chosen material into active controls, full content and the resulting customer output. Keep the acquired source and license alongside adopted tokens and assets. Fetch and license any required font through its original provider, or choose the project's appropriate available face and record that design choice.
 
-## Give brand work a complete finish
+## Compose the first useful frame from the working object
 
-Start with the actual material inventory: supplied identity, product screens, photographs, exact offers and the useful action. Choose one memorable relationship that belongs to that material, then build the first useful frame and the active transaction. Read the relevant [art direction](art-direction.md), [typography](typography.md) and [interaction](interaction.md) references for the unresolved decision.
+Start with the complete source material: exact records, dates, units, authored notes, photographs or offers, plus the action that changes or delivers them. Choose one relationship that belongs to that material. A harbour log can make the day's observations a plotted line on a ruled sheet; a collection can let actual objects establish scale and rhythm; a reading product can make the typography and annotation its main image. Keep that relationship recognizable in empty, loaded and active work.
 
-Review three real moments together: arrival, active work and the recipient's result. Check the chosen type and material at desktop and phone widths, with complete copy, actual crops and settled fonts. Inspect the long label, selected state, focus, validation, progress and final output. A beautiful arrival earns a corresponding handoff: a photo product should show the actual photographs with usable selection and original downloads; a written offer should carry complete deciding values and an operable response.
+Write the first screen's content before decorating it. Give the principal object most of the useful area, put its deciding values beside it, and attach its correction to the selected object. A brand name, one strong type relationship and an intentional surface can establish identity without a descriptive banner. Use the existing header for secondary actions.
 
-Have a fresh reviewer inspect those same three moments from the ordinary brief. Ask which visual decision they remember and whether they can complete the intended action. Keep the first assessment, make the consequential craft correction and replay the result. Use the existing [review](review.md) and [refinement](refinement.md) routes to finish the work in the same product.
+The [Tide room study](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/skill-evolution-352/README.md) is a complete small example. It acquires Hallmark's actual Almanac reference, preview, tokens and MIT license through this route:
+
+~~~sh
+python3 scripts/design-catalog.py theme --id almanac --out project/design-sources/almanac
+python3 scripts/design-catalog.py materialize --style field-notes \
+  --intent project/design.intent.json --out project/public/brand
+~~~
+
+The original input contains three observations with times, measured water levels, observers and full bilingual notes. The first composition gives the day's chart the large pale sheet and places the selected reading beside it. The second gives a vertical observation ledger priority, with the chart below. Both retain every value and paragraph at the same desktop and 320 px viewports. Choose by the product's purpose: the chart makes the day's shape and moving selection immediately visible; the ledger gives repeated record scanning more space.
+
+Carry the acquired material's relationships into production: cool paper, a lighter working sheet, dark ink, two rule weights and one magenta selection accent. The example chooses available system sans for navigation/headings, Georgia for the observation prose and a monospace face for measured values. It keeps the original font recommendations in the source record and records this local-font choice. Inspect computed fonts and the actual first frame: inherited body styles can flatten the intended type contrast even when the tokens are correct.
+
+Develop the three moments together:
+
+| Moment | Concrete production decision |
+|---|---|
+| Empty | Keep the date, working sheet and direct entry action; use an honest known-empty state with the eventual object's geometry. |
+| Loaded | Render the real chart/records and complete selected note. The accent identifies the selection in both the object and its control. |
+| Active correction | Reuse the sheet, type, rule and accent in a bounded editor. Keep the whole note, native selection, caret and Save action usable. |
+| Recipient result | Export the complete current records, IDs, times, units and authored text from the same state that was saved. Open and compare that output. |
+
+Make the composition work before adding motion. In the study, the selected note updates immediately; only the marker moves from its current painted position. An interrupted move can retarget to a third observation. The [motion](motion.md) reference shows the implementation and a slow-motion inspection. Save, reload and export remain available when motion is reduced.
+
+Use the materialized system's actual roles (`--type-display`, `--type-body`, semantic colors and scoped controls) in the new composition. Inspect inheritance when combining a theme's token names with the generated CSS. Render the first frame again after applying the real fonts; inspect the active native control, long note and phone composition with the same care. The theme preview is a material source; the product's actual data and action determine its arrangement.
+
+Have a fresh reviewer operate the same empty → loaded → correction → saved result journey from the ordinary brief. Ask which decision they remember and what prevents them from choosing the product. Preserve that first assessment, correct the consequential issue and replay the same complete input. Use [art direction](art-direction.md), [typography](typography.md) and [refinement](refinement.md) for the remaining specific decision.
 
 ## Materialize a coherent product system
 
@@ -96,7 +121,7 @@ The output combines the same decisions into:
 - DTCG tokens and CSS for palette, semantic states, typography, density, layout and motion.
 - `design-system.intent.json` and `DESIGN.md`, recording the task, composition reason and state meanings.
 - `production.css`: scoped, responsive materials for a hero, workspace, collection, record, summary, form, native controls and dialog.
-- `production.mjs`: small arrival/reposition helpers that leave product state and focus with the application.
+- `production.mjs`: small arrival, reposition and retarget helpers that leave product state and focus with the application.
 - `material-preview.html`: selectable actual sample records, a contextual preview editor, and component states available from the header.
 - `material.svg`, `brand.css` and `ATTRIBUTION.json`; an optional locally downloaded image when `--asset` is selected.
 
@@ -119,7 +144,7 @@ Open the preview at desktop and phone sizes before expanding it. Use the generat
 
 Use semantic HTML: a record that performs selection can be a button; navigation remains a link; editable fields retain labels; errors sit beside the affected control. The CSS styles the chosen state. The product owns data, pending/saved transitions, validation, Undo and persistence.
 
-Import `animateArrival` only after committing a usable new item or feedback message. `animateReposition` accepts the previous bounds after the product has changed its order. Animate a wrapper if an element already owns a transform. Reduced motion cancels these presentation effects; actions and saving continue normally.
+Import `animateArrival` after committing usable new content or feedback. `animateReposition` takes the painted bounds measured before changing DOM order; it removes the earlier offset before measuring the new destination. `animateTo` commits a new presentation endpoint and continues from the current painted value when retargeted. Use a wrapper for a component that already animates its own transform. The [motion recipes](motion.md) include interruption, slow inspection and a live reduced-motion change.
 
 Apply the same system to a second real record and an adjacent surface. Reuse the meaning of states and values, then operate selected, pending, failed, saved and returning work. Change the shared role only when both consumers improve. For a new identity, render two substantially different compositions with identical content; retain the stronger one and carry its type/material/state language through the journey.
 

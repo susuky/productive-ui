@@ -44,6 +44,30 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 ## 最新實際結果
 
+[Skill 352](docs/reviews/v08/skill-evolution-352/README.md) 是完整 **60 檔的設計工程套件**，已實際操作保留編輯狀態的可攜擷取、可中斷動態、完整可編輯品牌材料，以及各平台的實作入口。
+
+| 精確產品版本與獨立審查 | 分數 | 日常使用 | 第一眼 wow | 非設計者世界級 |
+|---|---:|---|---|---|
+| [Training Atlas 349 · review 354](docs/reviews/v08/atlas-cold-354/phase1-product-review.md) | **96/100** | Yes | Yes | Yes |
+| [Kanso 344 · review 353](docs/reviews/v08/kanso-cold-353/PHASE1-REPORT-SEALED.md) | **93/100** | Yes | No | No |
+| [銀鹽工作室 340 · review 345](docs/reviews/v08/novice-product-cold-345/review.md) | **94/100** | Yes | No | No |
+
+兩位 reviewer 各自以完整 352 套件操作普通產品任務。[Review 353](docs/reviews/v08/kanso-cold-353/phase2/PHASE2-REPORT-SEALED.md) 為 **90/100**，[review 354](docs/reviews/v08/atlas-cold-354/phase2-skill-adoption-review.md) 為 **91/100**。兩位都選擇作為主要 UI Skill，並認可自主設計工程能力；卸載全部替代方案皆為 No，非設計者世界級則分別為 No 與 Yes。原始判準、初見、來源比較與實際失敗全部保留。
+
+### 操作完整的新版本
+
+- [Training Atlas 349](docs/reviews/v08/actual-refinement-349/README.md)：運動風格字體、可操作的訓練工作區與完整原始紀錄。後續獨立 354 審查經過真實新工作、冷啟離線、兩次空白還原，保留 183 records、3 個原始媒體與 3 份草稿。
+- [Kanso 344](docs/reviews/v08/actual-refinement-344/IMPLEMENTATION.md)：原生匯出保留可見的待同步工作、穩定歷史與完整附件；353 的最終完整工作包含 20 篇筆記、59 個版本與 14 份附件。
+- [Kanso 356](docs/reviews/v08/actual-refinement-356/FINAL-REPORT.md)：完整 Folio 寫作工作區、明確的檔案插入入口與連續版本／差異閱讀，最終保留 22 篇筆記、69 個版本、16 份附件及原草稿；新的獨立 reviewer 正在操作這個精確候選。
+- [銀鹽工作室 351](docs/reviews/v08/novice-refinement-351/README.md)：更完整的沖掃工作區、依序處理外來更新、可續接的同步確認與建立時獨立保存的新歷史快照。實作最後包含 15 張工作單、4 份草稿、104 筆歷史、33 份原檔，最終來源完成兩次空白還原與整個 browser/server 關閉後的離線冷啟，完整值均相等。
+- [Cue Desk 與履修所 346](docs/reviews/v08/cue-shoe-refinement-346/README.md)：完整維護產品、兩個實際視覺方向、原始工作與客戶交付；公開靜態產品採用實測的程式、樣式與畫面內容，並保留既有搜尋與結構化資料標記。
+
+[完整可攜材料](docs/reviews/v08/release-checks/verified-candidates-362/README.md) 包含可執行來源、原始輸入與完整輸出。新候選保留各自證據，上表分數對應實際接受獨立審查的精確版本。
+
+<details>
+<summary>較早的原生改進與完整原始證據</summary>
+
+
 [Skill 342](docs/reviews/v08/skill-evolution-342/README.md) 加入 **Apple 指引完整離線查閱、品牌素材搜尋、可編輯出版圖表，以及聚焦的批評與精修流程**。5 篇 Apple 完整文章已實際在線上與離線讀取，內容相同，離線沒有發出網路請求。實際圖表保留完整原生模型，修改後產出 SVG／PNG／PDF，最終檢查為零問題。安裝包共 60 檔，包含工具與相關指引；各專案依需要取得來源材料。
 
 | 實際產品 | 最新操作結果 | 完整來源與證據 |
@@ -54,8 +78,7 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 新的獨立 reviewer 正在操作 Atlas 338 與底片店 340。Kanso 344 是第一個使用凍結版 342 Skill 的產品修復，實作與後續獨立審查正在進行；先前封存分數保留在各自實際受評版本。
 
-<details>
-<summary>較早的原生改進與完整原始證據</summary>
+
 
 [Skill330](docs/reviews/v08/skill-evolution-330/README.md) 明確要求先決定跨裝置的共享入口，並保留雙方未完成工作。全新agent的[底片店執行329](docs/reviews/v08/novice-evolution-329/report.md)完成雙獨立客戶端、完整客戶交付及兩次空白還原，保留1,051個原生值與10份原始檔。[獨立產品審查336](docs/reviews/v08/novice-product-cold-336/phase1-sealed-score.json)封存84/100，日常採用Yes、第一眼wow與世界級皆No。root貢獻與原始失敗均保留歸屬。
 

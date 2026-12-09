@@ -1,0 +1,41 @@
+{
+  "name": "Harbour Repair Desk",
+  "task": "Find the next repair, check the promised pickup and amount due, correct its rack location, and continue with the next job.",
+  "object": "Repairs",
+  "first_action": "Open repair",
+  "reason": "Keep customer identity, promised pickup and amount due visible together while the selected job is corrected.",
+  "layout": "stack",
+  "density": "compact",
+  "language": "en",
+  "states": {
+    "positive": "Ready to collect",
+    "attention": "In progress",
+    "negative": "Awaiting approval"
+  },
+  "labels": {
+    "title": "Customer \u00b7 item",
+    "meta": "Pickup \u00b7 rack \u00b7 note",
+    "value": "Amount due",
+    "state": "Repair state"
+  },
+  "examples": [
+    {
+      "title": "Maya Chen \u00b7 brass desk lamp with an intermittent switch",
+      "meta": "10 Dec, 17:30 \u00b7 Rack B4 \u00b7 Keep the original braided cable; call before changing the switch housing.",
+      "value": "\u00a348.50",
+      "state": "attention"
+    },
+    {
+      "title": "Ellis Reed \u00b7 walnut wall clock inherited from grandmother",
+      "meta": "11 Dec, 12:00 \u00b7 Shelf C2 \u00b7 Return the old pendulum in its paper envelope. The repair must preserve the inscription on the back.",
+      "value": "\u00a372.00",
+      "state": "positive"
+    },
+    {
+      "title": "Noor Ahmed \u00b7 portable radio, model RZ-210",
+      "meta": "12 Dec, 16:00 \u00b7 Rack A1 \u00b7 Await approval for the replacement speaker; retain the original tuning knob.",
+      "value": "\u00a336.00",
+      "state": "negative"
+    }
+  ]
+}

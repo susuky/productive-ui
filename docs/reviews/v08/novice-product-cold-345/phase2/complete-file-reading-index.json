@@ -1,0 +1,1082 @@
+{
+  "fileCount": 60,
+  "allFilesReadCompletely": true,
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1063,
+      "lines": 21,
+      "exportsOrFunctions": [],
+      "flags": []
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 15238,
+      "lines": 118,
+      "sections": [
+        "Productive UI",
+        "Start with the current task",
+        "Compose the working experience first",
+        "Finish the person's work",
+        "Use ordinary sequences, then improve",
+        "Verify the delivered experience",
+        "Look up the decision in front of you"
+      ],
+      "commands": []
+    },
+    {
+      "path": "agents/openai.yaml",
+      "bytes": 285,
+      "lines": 4,
+      "exportsOrFunctions": [],
+      "flags": []
+    },
+    {
+      "path": "assets/production.css",
+      "bytes": 14888,
+      "lines": 222,
+      "exportsOrFunctions": [],
+      "flags": [
+        "--color-accent",
+        "--color-action-text",
+        "--color-attention",
+        "--color-attention-surface",
+        "--color-background",
+        "--color-border",
+        "--color-muted",
+        "--color-negative",
+        "--color-negative-surface",
+        "--color-positive",
+        "--color-positive-surface",
+        "--color-raised",
+        "--color-selection",
+        "--color-selection-text",
+        "--color-surface",
+        "--color-text",
+        "--control-radius",
+        "--layout-content",
+        "--layout-detail",
+        "--layout-measure",
+        "--motion-feedback",
+        "--space-control",
+        "--space-record",
+        "--space-section",
+        "--type-body",
+        "--type-display",
+        "--type-line-body",
+        "--type-size-body",
+        "--type-size-display",
+        "--type-size-label",
+        "--type-size-title",
+        "--type-weight-body",
+        "--type-weight-label",
+        "--type-weight-title"
+      ]
+    },
+    {
+      "path": "assets/production.mjs",
+      "bytes": 1494,
+      "lines": 37,
+      "exportsOrFunctions": [
+        "duration",
+        "play",
+        "animateArrival",
+        "animateReposition"
+      ],
+      "flags": [
+        "--motion-arrival",
+        "--motion-feedback"
+      ]
+    },
+    {
+      "path": "data/HALLMARK-MIT-LICENSE.txt",
+      "bytes": 1078,
+      "lines": 21,
+      "exportsOrFunctions": [],
+      "flags": []
+    },
+    {
+      "path": "data/apple-frameworks.json",
+      "bytes": 4213,
+      "lines": 80,
+      "structure": {
+        "flutter": 3,
+        "react-native": 3,
+        "tauri": 3,
+        "electron": 3,
+        "widgetkit": 3,
+        "activitykit": 3
+      }
+    },
+    {
+      "path": "data/apple-guidance.json",
+      "bytes": 23284,
+      "lines": 676,
+      "structure": {
+        "reviewed_at": "2026-12-05T20:22:49.520394+00:00",
+        "scope": "Focused self-authored lookup/review index for iPhone, iPad and Mac; actions are prompts for observed review, not automatic conformance findings.",
+        "entries": 18
+      }
+    },
+    {
+      "path": "data/apple-topics.json",
+      "bytes": 50935,
+      "lines": 1168,
+      "structure": {
+        "reviewed_at": "2026-12-06T01:05:49.362360+00:00",
+        "source": "Apple HIG category pages; topic titles and URLs only. Read a topic before citing its rule.",
+        "entries": 166
+      }
+    },
+    {
+      "path": "data/design-catalog.json",
+      "bytes": 26457,
+      "lines": 781,
+      "structure": {
+        "reviewed_at": "2026-12-06T01:11:27.809580+00:00",
+        "ownership": "Style directions and procedural materials are original Productive UI work under this package's MIT license. Third-party assets retain their named license.",
+        "entries": 30
+      }
+    },
+    {
+      "path": "references/accessibility.md",
+      "bytes": 9436,
+      "lines": 108,
+      "sections": [
+        "Accessibility: complete the same task",
+        "Inspect the interaction first",
+        "Use concrete visual checks",
+        "Browser audit recipe",
+        "Independent checks during editing",
+        "Forms and live updates",
+        "Charts, content, and input",
+        "Finish with exercised evidence"
+      ],
+      "commands": [
+        "npm install --save-dev @axe-core/playwright",
+        "node path/to/productive-ui/scripts/audit-page.mjs http://localhost:5173 --axe --ready main --format sarif --out .artifacts/interface.sarif",
+        "node path/to/productive-ui/scripts/watch-interface.mjs http://localhost:5173 --watch src --axe --ready main --out .artifacts/interface.json"
+      ]
+    },
+    {
+      "path": "references/apple-guidance.md",
+      "bytes": 12969,
+      "lines": 127,
+      "sections": [
+        "Apple guidance lookup and source-cited review",
+        "Find the applicable rule",
+        "Broader topics and framework boundaries",
+        "Read and apply the current source",
+        "Operate the review actions",
+        "Keep the current review sources available locally",
+        "Review through four useful perspectives",
+        "Translate the principle into the project's framework",
+        "Index ownership and maintenance"
+      ],
+      "commands": [
+        "python3 scripts/apple-guidance.py search sidebar compact --platform iPad --framework SwiftUI --read",
+        "python3 scripts/apple-guidance.py keyboard maximum \"Dynamic Type\" editor --platform iPhone --framework UIKit --read",
+        "python3 scripts/apple-guidance.py document windows close restore key --platform Mac --framework AppKit --read",
+        "python3 scripts/apple-guidance.py --topic windows --platform Mac --framework AppKit",
+        "python3 scripts/apple-guidance.py --id keyboard-layout-guide --read --format json",
+        "python3 scripts/apple-guidance.py 鍵盤 最大字級 --platform iPhone --framework UIKit",
+        "python3 scripts/apple-guidance.py widgets --framework Flutter --limit 1 --read --format json",
+        "python3 scripts/apple-guidance.py \"live activities\" --framework ActivityKit --limit 1 --article",
+        "python3 scripts/apple-guidance.py materials --platform Mac --limit 1 --article",
+        "python3 scripts/apple-guidance.py menus --framework Tauri --limit 2 --read",
+        "python3 scripts/apple-guidance.py buttons --framework React-Native --limit 1 --read",
+        "python3 scripts/apple-guidance.py --id accessibility --article --cache-dir project/.tools/apple-sources",
+        "python3 scripts/apple-guidance.py --id layout --article --cache-dir project/.tools/apple-sources",
+        "python3 scripts/apple-guidance.py --id typography --article --cache-dir project/.tools/apple-sources",
+        "python3 scripts/apple-guidance.py --id color --article --cache-dir project/.tools/apple-sources",
+        "python3 scripts/apple-guidance.py --id designing-for-ios --article --cache-dir project/.tools/apple-sources",
+        "python3 scripts/apple-guidance.py --id typography --platform iPhone --framework Flutter   --offline --article --cache-dir project/.tools/apple-sources"
+      ]
+    },
+    {
+      "path": "references/art-direction.md",
+      "bytes": 16184,
+      "lines": 150,
+      "sections": [
+        "Art direction: make the value visible at first glance",
+        "Choose a visual thesis",
+        "Make alternatives differ in structure",
+        "Build character through connected decisions",
+        "Worked transformation: a reading collection",
+        "Carry the grammar into working records",
+        "Start with the recurring correction",
+        "Worked transformation: a registration desk",
+        "Make the dominant asset worth its space",
+        "Repair the specific visual failure",
+        "Accept the first frame and the working states"
+      ],
+      "commands": []
+    },
+    {
+      "path": "references/brand-production.md",
+      "bytes": 17580,
+      "lines": 175,
+      "sections": [
+        "Produce a branded site with real materials",
+        "Find a direction, then render it",
+        "Explore a wider maintained material collection",
+        "Give brand work a complete finish",
+        "Materialize a coherent product system",
+        "Apply and reuse the materials",
+        "Choose and prepare media",
+        "Finish and prove the result"
+      ],
+      "commands": [
+        "python3 scripts/design-catalog.py search ceramics warm shop --kind style",
+        "python3 scripts/design-catalog.py search editorial nature --kind style --density airy",
+        "python3 scripts/design-catalog.py search javafx table keyboard --kind stack --version 21",
+        "python3 scripts/design-catalog.py search react-native accessibility --kind stack --version 0.88",
+        "python3 scripts/design-catalog.py search ocean art --kind asset",
+        "python3 scripts/design-catalog.py themes ceramics gallery --limit 3 --out project/design-sources/themes.json",
+        "python3 scripts/design-catalog.py themes research tables --limit 3",
+        "python3 scripts/design-catalog.py theme --id atelier --out project/design-sources/atelier",
+        "python3 scripts/design-catalog.py materialize --style field-notes \\",
+        "python3 scripts/design-catalog.py photos coffee beans --limit 6 --width 1600 \\",
+        "python3 scripts/design-catalog.py acquire --record project/assets/coffee-sources.json \\",
+        "python3 scripts/design-catalog.py photos pottery hands warm --collection hallmark \\",
+        "python3 scripts/design-catalog.py acquire --record project/assets/hero-source.json \\"
+      ]
+    },
+    {
+      "path": "references/charts.md",
+      "bytes": 5991,
+      "lines": 51,
+      "sections": [
+        "Charts: make a useful comparison visible",
+        "Choose the representation from the decision",
+        "Compose a reading instrument",
+        "Own one consistent data scope",
+        "Make inspection work with pointer, touch and keyboard",
+        "Verify the decision, data and result"
+      ],
+      "commands": []
+    },
+    {
+      "path": "references/color.md",
+      "bytes": 6664,
+      "lines": 94,
+      "sections": [
+        "Color: establish atmosphere and make states legible",
+        "Choose the color relationship before the palette",
+        "Give tokens semantic jobs",
+        "Adjust the dimension that causes the problem",
+        "Measure meaning-bearing contrast",
+        "Refine a mature palette"
+      ],
+      "commands": []
+    },
+    {
+      "path": "references/design-systems.md",
+      "bytes": 10758,
+      "lines": 100,
+      "sections": [
+        "Design systems: carry decisions into code",
+        "Establish the product's direction",
+        "Produce one reusable system for the first complete flow",
+        "Persist only the context that changes decisions",
+        "Turn visual decisions into useful roles",
+        "Keep composition and behavior coherent",
+        "Worked recipe: extend an established queue",
+        "Finish the representative slice",
+        "Exchange a design system across pages and tools",
+        "Carry editable Figma decisions into existing code",
+        "Related approaches"
+      ],
+      "commands": [
+        "python scripts/export-design-system.py design-system/master.tokens.json --out design-system/generated/master",
+        "python scripts/export-design-system.py design-system/master.tokens.json --page design-system/pages/archive.tokens.json --selector ':root[data-design-page=\"archive\"]' --out design-system/generated/archive"
+      ]
+    },
+    {
+      "path": "references/diagram-import.md",
+      "bytes": 16405,
+      "lines": 159,
+      "sections": [
+        "Read and review an existing diagram",
+        "Choose the source and consumer",
+        "Start with the portable reader",
+        "Install native consumers when needed",
+        "Render, review and retain the result",
+        "Use the records without losing meaning",
+        "Preserve the model's actual semantics",
+        "Deliver for the actual audience",
+        "Reframe and compare",
+        "Primary sources"
+      ],
+      "commands": [
+        "python3 <skill>/scripts/read-diagram.py workshop.drawio --list",
+        "python3 <skill>/scripts/read-diagram.py workshop.drawio --page id:intake --output intake.json",
+        "python3 <skill>/scripts/read-diagram.py workshop.drawio --page 0 --page 1 --output selected.json",
+        "python3 <skill>/scripts/read-diagram.py workshop.drawio.svg --page all --output all-pages.json",
+        "python3 <skill>/scripts/read-diagram.py workshop.drawio.png --page name:\"Workshop intake\"",
+        "python3 <skill>/scripts/read-diagram.py sketch.excalidraw --output sketch.json",
+        "npm install --prefix /path/to/diagram-tools --no-save --package-lock=false \\",
+        "node /path/to/diagram-tools/node_modules/playwright/cli.js install chromium",
+        "python3 <skill>/scripts/read-diagram.py workshop.drawio --page id:intake \\",
+        "python3 <skill>/scripts/read-diagram.py sketch.excalidraw --review \\",
+        "python3 <skill>/scripts/read-diagram.py flow.mmd --review \\",
+        "python3 <skill>/scripts/read-diagram.py model.puml --page all --review \\",
+        "node <skill>/scripts/export-diagram.mjs review/sequence.json   --out delivery/sequence --title \"From reservation to the print run\"   --caption \"An accepted proof confirms the run; a delay preserves the reservation.\"   --audience \"For the coordinators managing one print reservation.\"   --width 1000 --module-root /project/with/playwright",
+        "python3 scripts/read-diagram.test.py -v",
+        "python3 scripts/read-diagram.test.py --native \\"
+      ]
+    },
+    {
+      "path": "references/diagrams.md",
+      "bytes": 11176,
+      "lines": 93,
+      "sections": [
+        "Diagrams: make the important relationship visible",
+        "Choose the form from the question",
+        "Keep an editable model and choose a renderer",
+        "Compose a route, then the supporting detail",
+        "Worked example: a publication workflow",
+        "Make an editorial diagram feel authored",
+        "Worked source-to-export inspection",
+        "Refine a mature diagram",
+        "Make interaction and export feel complete"
+      ],
+      "commands": []
+    },
+    {
+      "path": "references/editorial-diagram.md",
+      "bytes": 4506,
+      "lines": 65,
+      "sections": [
+        "Inspect authored HTML and SVG diagrams",
+        "Open the actual authoring source",
+        "Map an existing file without editing it",
+        "Read the measured result and finish the diagram"
+      ],
+      "commands": [
+        "python3 <skill>/scripts/read-diagram.py publication.svg --format svg --review \\",
+        "python3 <skill>/scripts/read-diagram.py publication.html --review \\"
+      ]
+    },
+    {
+      "path": "references/evaluation.md",
+      "bytes": 5902,
+      "lines": 66,
+      "sections": [
+        "Evaluation: compare outcomes under the same conditions",
+        "Define the case before running it",
+        "Use acceptance gates before preferences",
+        "Compare skills fairly",
+        "Blind visual judging",
+        "Evidence for a world-class quality target",
+        "Keep evidence useful",
+        "Accept outside contributions"
+      ],
+      "commands": []
+    },
+    {
+      "path": "references/frontend-engineering.md",
+      "bytes": 24053,
+      "lines": 129,
+      "sections": [
+        "Frontend engineering: make the design hold during use",
+        "Enter through the existing runtime",
+        "Give each value one owner",
+        "Make async work follow current intent",
+        "Tie saving to the storage boundary",
+        "Remove examples without removing personal work",
+        "Build controls with their behavior",
+        "Make precision and responsive behavior real",
+        "Preserve the flow across available space",
+        "Optimize the delay the trace reveals",
+        "Finish one coherent flow",
+        "Exercise the content's real geometry",
+        "Export the actual content kind",
+        "Verify the installed offline entry"
+      ],
+      "commands": []
+    },
+    {
+      "path": "references/interaction.md",
+      "bytes": 18847,
+      "lines": 160,
+      "sections": [
+        "Interaction: finish the task and keep the work",
+        "Start with the action loop",
+        "Editing in decision order",
+        "Keyboard and text input",
+        "Interface messages across locales",
+        "Keep summaries tied to saved facts",
+        "Pointer, touch, and dragging",
+        "Selection and contextual actions",
+        "Saving and failure",
+        "Motion and perceived speed",
+        "Platform capabilities",
+        "State checks"
+      ],
+      "commands": []
+    },
+    {
+      "path": "references/layout.md",
+      "bytes": 10606,
+      "lines": 133,
+      "sections": [
+        "Layout: give work the screen",
+        "Find the space that matters",
+        "Spend height deliberately",
+        "Build hierarchy with fewer containers",
+        "Choose the composition from the task",
+        "Refine a mature interface",
+        "Size panes from the content",
+        "Adapt to short screens and phones",
+        "Finish checks",
+        "Preserve recognition as the layout narrows"
+      ],
+      "commands": []
+    },
+    {
+      "path": "references/live-design.md",
+      "bytes": 12700,
+      "lines": 216,
+      "sections": [
+        "Compare design variants on a running interface",
+        "Run the picker",
+        "Program API",
+        "Accept a source-backed proposal",
+        "Compare Svelte component structures",
+        "Install edit feedback",
+        "Accept, edit source, and reload",
+        "Sources"
+      ],
+      "commands": [
+        "python3 <skill>/scripts/edit-hook.py install --project /absolute/project   --url http://127.0.0.1:5173 --runtime-root /project/with/playwright   --ready \"#app\" --viewport 390x640 --axe",
+        "python3 <skill>/scripts/edit-hook.py remove --project /absolute/project"
+      ]
+    },
+    {
+      "path": "references/measure.md",
+      "bytes": 9466,
+      "lines": 102,
+      "sections": [
+        "Measure the work, not the decoration",
+        "Measure two text-enlargement states",
+        "Browser recipe",
+        "Measure required controls inside the active surface",
+        "Repeat rendered checks in CI",
+        "Workflow recipe",
+        "Finish gate"
+      ],
+      "commands": [
+        "node path/to/productive-ui/scripts/audit-page.mjs http://127.0.0.1:5173 --viewport 390x480 --text-scale 2 --out artifacts/ui.json",
+        "node path/to/productive-ui/scripts/audit-page.mjs http://127.0.0.1:5173 --format sarif --out artifacts/ui.sarif"
+      ]
+    },
+    {
+      "path": "references/motion.md",
+      "bytes": 6323,
+      "lines": 77,
+      "sections": [
+        "Motion: make changes feel direct and understandable",
+        "Give each movement a job",
+        "Choose easing from physical behavior",
+        "Commit behavior immediately; animate presentation",
+        "Coordinate surfaces rather than animating everything",
+        "Loading, completion, and reduced motion",
+        "Worked correction and acceptance"
+      ],
+      "commands": []
+    },
+    {
+      "path": "references/platforms.md",
+      "bytes": 11586,
+      "lines": 97,
+      "sections": [
+        "Platforms: route the task to the actual device",
+        "Identify the implementation target",
+        "Web: preserve browser behavior",
+        "Retrieve current web-platform guidance",
+        "Desktop: keep commands attached to the task",
+        "Apple: use native hierarchy and sizing",
+        "Worked native flow: library → detail → edit",
+        "Keep native writing visible",
+        "Android: respond to the current window",
+        "Worked adaptive flow: list → selected record",
+        "Wear OS: finish one short action",
+        "Worked route and device evidence",
+        "Query the implementation stack"
+      ],
+      "commands": []
+    },
+    {
+      "path": "references/publication-diagrams.md",
+      "bytes": 8146,
+      "lines": 68,
+      "sections": [
+        "Branded publication diagrams",
+        "Choose the form and carry the brand",
+        "Prepare the complete publication workflow locally",
+        "Use the upstream check, render, and export tools",
+        "Inspect the rendered result and native exports"
+      ],
+      "commands": [
+        "python3 scripts/diagram-workspace.py catalog handoffs",
+        "python3 scripts/diagram-workspace.py prepare --type swimlane --type sequence   --out project/.tools/diagram-design",
+        "python3 /absolute/tool-cache/diagram-design/scripts/mcp_server.py",
+        "python3 /absolute/tool-cache/diagram-design/scripts/export_svg.py diagram.html diagram.svg --system-fonts"
+      ]
+    },
+    {
+      "path": "references/quality-frontier.md",
+      "bytes": 11097,
+      "lines": 81,
+      "sections": [
+        "Quality frontier: expert decisions from one sentence",
+        "Scale the effort to the decision",
+        "Establish the target in the work",
+        "Choose a strong design, not a safe average",
+        "Raise the ceiling on mature products",
+        "Earn attention before asking for it",
+        "Make the engineering match the design",
+        "Calibrate the judgment before assigning a score",
+        "Review from the user's point of view",
+        "Deliver with the novice's burden in mind",
+        "Inspect opened controls at the narrow boundary"
+      ],
+      "commands": []
+    },
+    {
+      "path": "references/reference-examples.md",
+      "bytes": 8627,
+      "lines": 51,
+      "sections": [
+        "Reference examples: choose a useful design decision",
+        "Pick by the object the person works with",
+        "Turn the reference into a concrete direction",
+        "Keep the identity through demanding content",
+        "Connect reference, implementation and observation"
+      ],
+      "commands": []
+    },
+    {
+      "path": "references/refinement.md",
+      "bytes": 9519,
+      "lines": 76,
+      "sections": [
+        "Refinement: improve a product that already works well",
+        "Establish what deserves to survive",
+        "Replay the work around the obvious screen",
+        "Form one testable improvement",
+        "Explore alternatives at the decision level",
+        "Worked recipe: a mature research notebook",
+        "Accept the gain and check its neighbors",
+        "Continue into a genuinely new improvement"
+      ],
+      "commands": []
+    },
+    {
+      "path": "references/review.md",
+      "bytes": 9897,
+      "lines": 140,
+      "sections": [
+        "Review: operate the interface",
+        "Take the requested design role directly",
+        "Make a useful design critique",
+        "Define coverage from the request",
+        "Explore as a new user",
+        "Exercise the task through change",
+        "Inspect the actual rendering",
+        "Compare fairly",
+        "Prioritize and fix",
+        "Use an independent pass",
+        "Report the outcome"
+      ],
+      "commands": []
+    },
+    {
+      "path": "references/schedule-networks.md",
+      "bytes": 5070,
+      "lines": 53,
+      "sections": [
+        "Schedule networks: show the work that controls completion",
+        "Read the source",
+        "Calculate and update the editable source",
+        "Export, edit and reopen"
+      ],
+      "commands": [
+        "python3 <skill>/scripts/schedule-drawio.py project.drawio \\"
+      ]
+    },
+    {
+      "path": "references/screen-outputs.md",
+      "bytes": 5950,
+      "lines": 58,
+      "sections": [
+        "Turn an operated screen into a native component and a walkthrough",
+        "Collect a concrete screen",
+        "Build the native screen",
+        "Render the walkthrough",
+        "Return the complete handoff"
+      ],
+      "commands": [
+        "npx remotion render video.tsx PickupWalkthrough walkthrough.mp4 --concurrency=2"
+      ]
+    },
+    {
+      "path": "references/source-auditing.md",
+      "bytes": 4823,
+      "lines": 58,
+      "sections": [
+        "Maintained source auditing and edit feedback",
+        "Run the maintained engine",
+        "Attach an authorized project hook"
+      ],
+      "commands": [
+        "npm install --prefix .tools/impeccable --no-package-lock --ignore-scripts --no-audit --no-fund impeccable@4.13.2",
+        "node \"$audit_cli\" --version",
+        "node \"$audit_cli\" detect --list-rules --json",
+        "node \"$audit_cli\" detect --json path/to/component.html",
+        "node \"$audit_cli\" detect --sarif path/to/component.html > source-audit.sarif",
+        "node \"$audit_cli\" ignores add-value overused-font Arial --reason \"Agent decision: the existing DESIGN.md specifies Arial for offline workshop controls.\""
+      ]
+    },
+    {
+      "path": "references/stitch-workflow.md",
+      "bytes": 5742,
+      "lines": 62,
+      "sections": [
+        "Move a working screen through Stitch and back into source",
+        "Capture the actual state",
+        "Use the connected project",
+        "Generate, compare and implement",
+        "Deliver native screens and product movies"
+      ],
+      "commands": []
+    },
+    {
+      "path": "references/typography.md",
+      "bytes": 7102,
+      "lines": 78,
+      "sections": [
+        "Typography: give content a recognizable voice",
+        "Start with a real specimen",
+        "Build the scale around the task",
+        "Make the typography feel finished",
+        "Set numbers and mixed scripts carefully",
+        "Worked transformation and acceptance"
+      ],
+      "commands": []
+    },
+    {
+      "path": "scripts/ReadPlantuml.java",
+      "bytes": 9446,
+      "lines": 137,
+      "exportsOrFunctions": [
+        "ReadPlantuml"
+      ],
+      "flags": []
+    },
+    {
+      "path": "scripts/apple-guidance.py",
+      "bytes": 11121,
+      "lines": 208,
+      "functions": [
+        "platform",
+        "framework",
+        "words",
+        "applies",
+        "lookup",
+        "read_source",
+        "main"
+      ],
+      "flags": [
+        "\"query\", nargs=\"*\", help=\"Problem terms, English or Traditional Chinese.\")",
+        "\"--platform\", type=platform)",
+        "\"--framework\", type=framework)",
+        "\"--topic\", help=\"Focused review topic or an Apple HIG category, e.g. accessibility, widgets, components.\")",
+        "\"--id\", dest=\"entry_id\", help=\"Retrieve one stable index entry.\")",
+        "\"--limit\", type=int, default=5)",
+        "\"--read\", action=\"store_true\", help=\"Read each current official Markdown page.\")",
+        "\"--article\", action=\"store_true\", help=\"Include current Markdown text; combines with --read for the selected results.\")",
+        "\"--cache-dir\", type=Path,",
+        "\"--offline\", action=\"store_true\",",
+        "\"--timeout\", type=float, default=20)",
+        "\"--format\", choices=[\"text\", \"json\"], default=\"text\")"
+      ]
+    },
+    {
+      "path": "scripts/audit-interface.mjs",
+      "bytes": 11026,
+      "lines": 186,
+      "exportsOrFunctions": [
+        "auditInterface"
+      ],
+      "flags": []
+    },
+    {
+      "path": "scripts/audit-page.mjs",
+      "bytes": 7203,
+      "lines": 124,
+      "exportsOrFunctions": [
+        "sarif"
+      ],
+      "flags": [
+        "--after-click",
+        "--axe",
+        "--format",
+        "--help",
+        "--out",
+        "--ready",
+        "--root",
+        "--text-scale",
+        "--viewport"
+      ]
+    },
+    {
+      "path": "scripts/capture-design.mjs",
+      "bytes": 7022,
+      "lines": 104,
+      "exportsOrFunctions": [
+        "captureDesign"
+      ],
+      "flags": []
+    },
+    {
+      "path": "scripts/design-catalog.py",
+      "bytes": 26360,
+      "lines": 459,
+      "functions": [
+        "entries",
+        "words",
+        "search",
+        "MetadataText",
+        "plain_metadata",
+        "hallmark_selection",
+        "fetch_material_source",
+        "theme_catalog",
+        "themes",
+        "theme",
+        "photos",
+        "rgb",
+        "kit_tokens",
+        "material",
+        "download_asset",
+        "acquire",
+        "materialize",
+        "main",
+        "__init__",
+        "handle_data",
+        "value"
+      ],
+      "flags": [
+        "\"query\", nargs=\"*\")",
+        "\"--kind\", choices=[\"style\",\"stack\",\"asset\"])",
+        "\"--density\", choices=[\"compact\",\"comfortable\",\"airy\"])",
+        "\"--version\", help=\"Installed version of the stack explicitly named in the query.\")",
+        "\"--limit\", type=int, default=3)",
+        "\"--style\", required=True)",
+        "\"--asset\")",
+        "\"--intent\", help=\"Agent-authored product task, layout, density, language and state meanings as JSON.\")",
+        "\"--out\", required=True)",
+        "\"--record\", required=True)",
+        "\"--out\", required=True)",
+        "\"--id\", help=\"Selected ID from a saved photos result; omit for one authored asset record.\")",
+        "\"query\", nargs=\"+\")",
+        "\"--collection\", choices=[\"commons\", \"hallmark\"], default=\"commons\",",
+        "\"--limit\", type=int, default=6)",
+        "\"--width\", type=int, default=1600, help=\"Requested provider thumbnail width.\")",
+        "\"--out\", help=\"Save results for acquire --record ... --id ...\")",
+        "\"query\", nargs=\"*\")",
+        "\"--limit\", type=int, default=3)",
+        "\"--out\", help=\"Save the complete source and selected metadata.\")",
+        "\"--id\", required=True)",
+        "\"--out\", required=True)"
+      ]
+    },
+    {
+      "path": "scripts/diagram-workspace.py",
+      "bytes": 5000,
+      "lines": 91,
+      "functions": [
+        "fetch",
+        "catalogue",
+        "main",
+        "save"
+      ],
+      "flags": [
+        "\"query\", nargs=\"*\")",
+        "\"--type\", action=\"append\", required=True, dest=\"types\")",
+        "\"--out\", required=True, type=Path)"
+      ]
+    },
+    {
+      "path": "scripts/edit-hook.py",
+      "bytes": 4733,
+      "lines": 100,
+      "functions": [
+        "write_json",
+        "install",
+        "remove",
+        "run",
+        "main"
+      ],
+      "flags": [
+        "\"--project\", required=True)",
+        "\"--url\", required=True)",
+        "\"--runtime-root\", help=\"Project providing Playwright and optional axe.\")",
+        "\"--viewport\", default=\"390x640\")",
+        "\"--ready\")",
+        "\"--axe\", action=\"store_true\")",
+        "\"--project\", required=True)",
+        "\"--config\", required=True)"
+      ]
+    },
+    {
+      "path": "scripts/export-design-system.py",
+      "bytes": 5071,
+      "lines": 120,
+      "functions": [
+        "merge",
+        "tokens",
+        "css_name",
+        "alias",
+        "resolved",
+        "font_family_to_css",
+        "value_to_css",
+        "export",
+        "main"
+      ],
+      "flags": [
+        "\"master\", type=Path)",
+        "\"--page\", type=Path)",
+        "\"--out\", type=Path, required=True)",
+        "\"--selector\", default=\":root\")"
+      ]
+    },
+    {
+      "path": "scripts/export-diagram.mjs",
+      "bytes": 9036,
+      "lines": 59,
+      "exportsOrFunctions": [],
+      "flags": [
+        "--audience",
+        "--caption",
+        "--css",
+        "--help",
+        "--ink",
+        "--lang",
+        "--line",
+        "--module-root",
+        "--muted",
+        "--out",
+        "--page",
+        "--paper",
+        "--title",
+        "--width"
+      ]
+    },
+    {
+      "path": "scripts/live-source.mjs",
+      "bytes": 3145,
+      "lines": 61,
+      "exportsOrFunctions": [
+        "applySourceVariant",
+        "attachSourceDesign"
+      ],
+      "flags": []
+    },
+    {
+      "path": "scripts/material-system.py",
+      "bytes": 21180,
+      "lines": 368,
+      "functions": [
+        "channels",
+        "blend",
+        "luminance",
+        "contrast",
+        "readable_ink",
+        "color",
+        "dimension",
+        "family",
+        "preview_copy",
+        "build_system",
+        "design_note",
+        "preview",
+        "write_resources"
+      ],
+      "flags": []
+    },
+    {
+      "path": "scripts/measure-workspace.mjs",
+      "bytes": 4436,
+      "lines": 77,
+      "exportsOrFunctions": [
+        "measureWorkspace"
+      ],
+      "flags": []
+    },
+    {
+      "path": "scripts/read-diagram-native.mjs",
+      "bytes": 22308,
+      "lines": 331,
+      "exportsOrFunctions": [
+        "dependency",
+        "packageInfo"
+      ],
+      "flags": [
+        "--module-root"
+      ]
+    },
+    {
+      "path": "scripts/read-diagram.py",
+      "bytes": 41664,
+      "lines": 791,
+      "functions": [
+        "DiagramError",
+        "local_name",
+        "children",
+        "xml_payload",
+        "png_payload",
+        "load_container",
+        "page_catalog",
+        "choose_pages",
+        "page_model",
+        "LabelText",
+        "plain_label",
+        "style_values",
+        "numeric",
+        "geometry",
+        "extract_page",
+        "read_diagram",
+        "source_text",
+        "empty_page",
+        "projected_result",
+        "selected_result",
+        "read_excalidraw",
+        "run_native",
+        "consume_native",
+        "read_plantuml",
+        "overlaps",
+        "contains",
+        "route_intersects",
+        "review_page",
+        "read_diagram",
+        "main",
+        "__init__",
+        "handle_data",
+        "handle_starttag",
+        "handle_endtag",
+        "text",
+        "finding",
+        "event_record"
+      ],
+      "flags": [
+        "\"source\", type=Path)",
+        "\"--list\", action=\"store_true\", help=\"List page indexes, names and original ids.\")",
+        "\"--page\", action=\"append\", help=\"Zero-based INDEX, name:NAME, id:ID, or all; repeat to select several.\")",
+        "\"--format\", choices=(\"auto\", \"drawio\", \"excalidraw\", \"mermaid\", \"plantuml\", \"html\", \"svg\"), default=\"auto\")",
+        "\"--review\", action=\"store_true\", help=\"Review references and native rendered geometry; report unmeasured checks.\")",
+        "\"--render-dir\", type=Path, help=\"Retain actual native SVG exports in this directory.\")",
+        "\"--rendered-svg\", type=Path, help=\"Native draw.io SVG for exactly one selected source page.\")",
+        "\"--module-root\", type=Path, help=\"Directory with node_modules containing official renderers, esbuild and Playwright.\")",
+        "\"--plantuml-jar\", type=Path, help=\"Official PlantUML JAR; Java source-file mode is required.\")",
+        "\"--screenshot\", type=Path, help=\"Retain the actual Chromium consumer screenshot.\")",
+        "\"--editorial-map\", type=Path, help=\"Authored HTML/SVG ids, selectors and explicit relationships as JSON.\")",
+        "\"--output\", \"-o\", type=Path, help=\"Write JSON here; otherwise print JSON.\")"
+      ]
+    },
+    {
+      "path": "scripts/read-editorial-diagram.mjs",
+      "bytes": 6548,
+      "lines": 113,
+      "exportsOrFunctions": [
+        "measureEditorial"
+      ],
+      "flags": [
+        "--editorial-map"
+      ]
+    },
+    {
+      "path": "scripts/schedule-drawio.py",
+      "bytes": 13208,
+      "lines": 278,
+      "functions": [
+        "number",
+        "decimal_text",
+        "load_reader",
+        "entries",
+        "property_value",
+        "put_style",
+        "collect",
+        "calculate",
+        "update_native",
+        "recalculate",
+        "main"
+      ],
+      "flags": [
+        "\"source\", type=Path)",
+        "\"--output\", \"-o\", type=Path, required=True, help=\"A separate editable .drawio output.\")",
+        "\"--report\", type=Path, help=\"Write exact decimal values and all critical paths as JSON.\")",
+        "\"--page\", help=\"One zero-based index, id:ID, or name:NAME.\")",
+        "\"--start\", help=\"Set the project start in the same unit as activity durations.\")",
+        "\"--reader\", type=Path, default=Path(__file__).with_name(\"read-diagram.py\"),"
+      ]
+    },
+    {
+      "path": "scripts/select-design.mjs",
+      "bytes": 14284,
+      "lines": 273,
+      "exportsOrFunctions": [
+        "selectDesign"
+      ],
+      "flags": []
+    },
+    {
+      "path": "scripts/svelte-source.mjs",
+      "bytes": 5833,
+      "lines": 128,
+      "exportsOrFunctions": [
+        "walk",
+        "openingEnd",
+        "replaceRanges",
+        "prepareSvelteVariants"
+      ],
+      "flags": []
+    },
+    {
+      "path": "scripts/text-enlargement.mjs",
+      "bytes": 7766,
+      "lines": 132,
+      "exportsOrFunctions": [
+        "enlargeText",
+        "observeEnlargedText",
+        "restoreText"
+      ],
+      "flags": []
+    },
+    {
+      "path": "scripts/text-enlargement.test.mjs",
+      "bytes": 5910,
+      "lines": 77,
+      "exportsOrFunctions": [],
+      "flags": []
+    },
+    {
+      "path": "scripts/watch-interface.mjs",
+      "bytes": 2601,
+      "lines": 63,
+      "exportsOrFunctions": [
+        "finish",
+        "launch",
+        "changed",
+        "stop"
+      ],
+      "flags": [
+        "--axe",
+        "--help",
+        "--out",
+        "--ready",
+        "--watch"
+      ]
+    }
+  ]
+}

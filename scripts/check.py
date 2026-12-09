@@ -43,7 +43,8 @@ def check_link(source, target):
                                 "docs/reviews/v08/ordinary-final-cold-11/source-current-",
                                 "docs/reviews/v08/ordinary-final-cold-11/competitor-",
                                 "docs/reviews/v08/daily-final-cold-11/input-skill/",
-                                "docs/reviews/v08/ordinary-final-cold-13/references/alternatives/")) or frozen_home_source:
+                                "docs/reviews/v08/ordinary-final-cold-13/references/alternatives/",
+                                "docs/reviews/v08/novice-product-cold-345/phase2/official-sources/")) or frozen_home_source:
             archived_errors.append(message)
         else:
             errors.append(message)

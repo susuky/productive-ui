@@ -1,0 +1,43 @@
+{
+  "name": "Tide room",
+  "task": "Read complete harbour observations, select another time, correct its note and export the current field log.",
+  "object": "Field observations",
+  "first_action": "Open an observation",
+  "reason": "A single water-level plot and its complete field note share the same selected observation.",
+  "language": "en",
+  "layout": "feature",
+  "density": "comfortable",
+  "style": "field-notes",
+  "material": "paper",
+  "states": {
+    "positive": "Recorded",
+    "attention": "Review note",
+    "negative": "Needs correction"
+  },
+  "examples": [
+    {
+      "title": "06:10 · Low water",
+      "meta": "\nThe lower ladder is fully exposed. Read the staff from the north edge of the landing; the south face is wet and difficult to distinguish.\n\n保留原始讀值 0.8 m。晨光尚未照到尺面，下一班請從同一位置複讀；不要把照片中的濕痕當作新讀值。\n\nLeave the small brass marker attached to the rail. It identifies the fixed reading point for the afternoon return.\n",
+      "value": "0.8 m",
+      "state": "positive"
+    },
+    {
+      "title": "12:35 · High water",
+      "meta": "\nThe water reaches the third horizontal joint below the landing. Recorded 3.4 m at the same staff and reading point as the morning observation.\n\nA delivery vessel passed before the reading. Waited until its wake cleared, then repeated the observation. The original photograph and this complete note belong to observation obs-1235.\n\n下次交班：先看尺面，再寫讀值；保留這段原文與換行。\n",
+      "value": "3.4 m",
+      "state": "positive"
+    },
+    {
+      "title": "18:55 · Falling water",
+      "meta": "\nThe lower landing is visible again. A steady wind is moving the surface from the outer harbour; the reading is 1.1 m at 18:55.\n\nKeep the evening observation separate from the morning low-water reading. The two values refer to different times, and both remain in the exported field log.\n\nClosing note: replace the staff cover, leave the brass marker in place, and return the observation book to shelf C2.\n",
+      "value": "1.1 m",
+      "state": "positive"
+    }
+  ],
+  "labels": {
+    "title": "Time · observation",
+    "meta": "Complete field note",
+    "value": "Water level",
+    "state": "Review state"
+  }
+}

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harbour Repair Desk — Preview</title><link rel="stylesheet" href="brand.css"></head>
+<body class="pui-root pui-preview" data-density="compact">
+<div class="pui-shell">
+<header class="pui-header"><h1 class="pui-brand">Harbour Repair Desk</h1>
+<div class="pui-header-actions"><span class="pui-meta">Preview</span><button id="show-components" class="pui-button pui-button-quiet" type="button">Components</button></div></header>
+<main id="main">
+<div id="workspace" class="pui-workspace" data-layout="stack">
+<section id="record-list" aria-labelledby="records-heading"><div class="pui-section-head"><h2 id="records-heading" class="pui-title">Repairs</h2><span class="pui-meta">3</span></div>
+<div class="pui-collection"><button class="pui-record" type="button" data-record="0" aria-controls="record-detail" aria-pressed="true"><span class="pui-record-main"><strong>Maya Chen · brass desk lamp with an intermittent switch</strong><span class="pui-meta">10 Dec, 17:30 · Rack B4 · Keep the original braided cable; call before changing the switch housing.</span></span><span class="pui-record-side"><span class="pui-record-value pui-number">£48.50</span><span class="pui-badge" data-state="attention">In progress</span></span></button><button class="pui-record" type="button" data-record="1" aria-controls="record-detail" aria-pressed="false"><span class="pui-record-main"><strong>Ellis Reed · walnut wall clock inherited from grandmother</strong><span class="pui-meta">11 Dec, 12:00 · Shelf C2 · Return the old pendulum in its paper envelope. The repair must preserve the inscription on the back.</span></span><span class="pui-record-side"><span class="pui-record-value pui-number">£72.00</span><span class="pui-badge" data-state="positive">Ready to collect</span></span></button><button class="pui-record" type="button" data-record="2" aria-controls="record-detail" aria-pressed="false"><span class="pui-record-main"><strong>Noor Ahmed · portable radio, model RZ-210</strong><span class="pui-meta">12 Dec, 16:00 · Rack A1 · Await approval for the replacement speaker; retain the original tuning knob.</span></span><span class="pui-record-side"><span class="pui-record-value pui-number">£36.00</span><span class="pui-badge" data-state="negative">Awaiting approval</span></span></button></div></section>
+<section id="record-detail" class="pui-surface pui-detail pui-preview-detail" aria-labelledby="record-title" >
+<div class="pui-preview-detail-head"><button class="pui-button pui-button-quiet pui-preview-back" type="button" id="back-to-records">Records</button><span class="pui-badge" id="record-state" data-state="attention">In progress</span><button class="pui-button pui-button-quiet" type="button" id="edit-record">Edit preview</button></div>
+<h2 id="record-title" class="pui-title" tabindex="-1">Maya Chen · brass desk lamp with an intermittent switch</h2>
+<p class="pui-preview-meta" id="record-meta">10 Dec, 17:30 · Rack B4 · Keep the original braided cable; call before changing the switch housing.</p>
+<p class="pui-number pui-preview-value" id="record-value">£48.50</p>
+<p class="pui-message" role="status" id="feedback"></p>
+</section></div>
+</main></div>
+<dialog id="edit-dialog" class="pui-dialog" aria-labelledby="edit-heading">
+<form id="edit" class="pui-form">
+<div class="pui-dialog-head"><h2 class="pui-title" id="edit-heading">Edit preview</h2><button class="pui-button pui-button-quiet" type="button" id="close-edit">Close</button></div>
+<label class="pui-field"><span>Customer · item</span><textarea class="pui-control" id="edit-title" name="title" rows="2" required></textarea></label>
+<label class="pui-field"><span>Pickup · rack · note</span><textarea class="pui-control" id="edit-meta" name="meta" rows="2"></textarea></label>
+<div class="pui-fields"><label class="pui-field"><span>Amount due</span><input class="pui-control" id="edit-value" name="value"></label>
+<label class="pui-field"><span>Repair state</span><select class="pui-control" id="edit-state" name="state"><option value="positive">Ready to collect</option><option value="attention">In progress</option><option value="negative">Awaiting approval</option></select></label></div>
+<div class="pui-actions"><button class="pui-button" type="submit">Apply to preview</button><button class="pui-button pui-button-quiet" type="button" id="cancel-edit">Cancel</button></div>
+</form></dialog>
+<dialog id="components-dialog" class="pui-dialog" aria-labelledby="components-heading">
+<div class="pui-dialog-head"><h2 id="components-heading" class="pui-title">Component states</h2><button class="pui-button pui-button-quiet" type="button" id="close-components">Close</button></div>
+<div class="pui-detail"><div class="pui-actions"><span class="pui-badge" data-state="positive">Ready to collect</span><span class="pui-badge" data-state="attention">In progress</span><span class="pui-badge" data-state="negative">Awaiting approval</span></div>
+<label class="pui-field"><span>Customer · item</span><input class="pui-control" id="sample-field" aria-describedby="sample-error"></label>
+<p id="sample-error" class="pui-message" data-state="negative" hidden>Enter a value</p>
+<div class="pui-actions"><button class="pui-button" type="button" id="check-sample">Check field</button><button class="pui-button pui-button-quiet" type="button" disabled>Unavailable</button></div></div>
+</dialog>
+<script type="application/json" id="preview-data">{"records": [{"title": "Maya Chen · brass desk lamp with an intermittent switch", "meta": "10 Dec, 17:30 · Rack B4 · Keep the original braided cable; call before changing the switch housing.", "value": "£48.50", "state": "attention"}, {"title": "Ellis Reed · walnut wall clock inherited from grandmother", "meta": "11 Dec, 12:00 · Shelf C2 · Return the old pendulum in its paper envelope. The repair must preserve the inscription on the back.", "value": "£72.00", "state": "positive"}, {"title": "Noor Ahmed · portable radio, model RZ-210", "meta": "12 Dec, 16:00 · Rack A1 · Await approval for the replacement speaker; retain the original tuning knob.", "value": "£36.00", "state": "negative"}], "states": {"positive": "Ready to collect", "attention": "In progress", "negative": "Awaiting approval"}, "copy": {"preview": "Preview", "components": "Components", "edit": "Edit preview", "apply": "Apply to preview", "cancel": "Cancel", "close": "Close", "back": "Records", "updated": "Updated in this preview", "empty": "No records yet", "title": "Name", "meta": "Details", "value": "Value", "state": "State", "component_title": "Component states", "validate": "Check field", "required": "Enter a value", "disabled": "Unavailable"}}</script>
+<script type="module">
+/* Original Productive UI motion helpers. Product state is committed by the caller. */
+const preference = matchMedia('(prefers-reduced-motion: reduce)');
+const active = new Set();
+const byElement = new WeakMap();
+preference.addEventListener('change', () => {
+  if (preference.matches) for (const animation of active) animation.cancel();
+});
+
+function duration(element, token, fallback) {
+  const value = getComputedStyle(element).getPropertyValue(token).trim();
+  return value.endsWith('ms') ? parseFloat(value) : value.endsWith('s') ? parseFloat(value) * 1000 : fallback;
+}
+
+function play(element, frames, milliseconds) {
+  byElement.get(element)?.cancel();
+  if (preference.matches) return null;
+  const animation = element.animate(frames, { duration: milliseconds, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  byElement.set(element, animation);
+  active.add(animation);
+  animation.finished.catch(() => {}).finally(() => active.delete(animation));
+  return animation;
+}
+
+export function animateArrival(element) {
+  return play(element, [
+    { opacity: 0, transform: 'translateY(6px)' },
+    { opacity: 1, transform: 'translateY(0)' }
+  ], duration(element, '--motion-arrival', 220));
+}
+
+export function animateReposition(element, before) {
+  const after = element.getBoundingClientRect();
+  return play(element, [
+    { transform: `translate(${before.left - after.left}px,${before.top - after.top}px)` },
+    { transform: 'translate(0,0)' }
+  ], duration(element, '--motion-feedback', 140));
+}
+
+const { records, states, copy } = JSON.parse(document.getElementById('preview-data').textContent);
+const byId = id => document.getElementById(id);
+const rowButtons = [...document.querySelectorAll('[data-record]')];
+const editDialog = byId('edit-dialog');
+const componentDialog = byId('components-dialog');
+let selected = 0;
+let composing = false;
+function renderSelection() {
+  const record = records[selected];
+  rowButtons.forEach((button, index) => {
+    button.setAttribute('aria-pressed', String(index === selected));
+    button.querySelector('strong').textContent = records[index].title;
+    button.querySelector('.pui-meta').textContent = records[index].meta ?? '';
+    button.querySelector('.pui-record-value').textContent = records[index].value ?? '';
+    const badge = button.querySelector('.pui-badge');
+    badge.dataset.state = records[index].state ?? 'attention';
+    badge.textContent = states[badge.dataset.state] ?? badge.dataset.state;
+  });
+  if (!record) return;
+  byId('record-title').textContent = record.title;
+  byId('record-meta').textContent = record.meta ?? '';
+  byId('record-meta').hidden = record.meta === undefined || record.meta === '';
+  byId('record-value').textContent = record.value ?? '';
+  byId('record-value').hidden = record.value === undefined || record.value === '';
+  byId('record-state').dataset.state = record.state ?? 'attention';
+  byId('record-state').textContent = states[byId('record-state').dataset.state] ?? byId('record-state').dataset.state;
+}
+rowButtons.forEach((button, index) => button.addEventListener('click', () => {
+  selected = index;
+  byId('feedback').textContent = '';
+  renderSelection();
+  if (matchMedia('(max-width:45rem)').matches) {
+    byId('record-title').focus({preventScroll:true});
+    byId('record-detail').scrollIntoView({block:'start'});
+  }
+}));
+byId('back-to-records').addEventListener('click', () => {
+  rowButtons[selected].focus({preventScroll:true});
+  byId('record-list').scrollIntoView({block:'start'});
+});
+byId('edit-record').addEventListener('click', () => {
+  const record = records[selected];
+  for (const key of ['title','meta','value']) byId('edit-' + key).value = record[key] ?? '';
+  const state = record.state ?? 'attention';
+  const select = byId('edit-state');
+  if (![...select.options].some(option => option.value === state)) select.add(new Option(state,state));
+  select.value = state;
+  editDialog.showModal();
+  byId('edit-title').focus();
+});
+for (const id of ['close-edit','cancel-edit']) byId(id).addEventListener('click', () => editDialog.close());
+byId('edit').addEventListener('compositionstart', () => { composing = true; });
+byId('edit').addEventListener('compositionend', () => { composing = false; });
+byId('edit').addEventListener('keydown', event => {
+  if (event.key === 'Enter' && (event.isComposing || composing)) event.preventDefault();
+});
+byId('edit').addEventListener('submit', event => {
+  event.preventDefault();
+  if (composing) return;
+  const record = records[selected];
+  for (const key of ['title','meta','value','state']) record[key] = byId('edit-' + key).value;
+  renderSelection();
+  editDialog.close();
+  byId('feedback').textContent = copy.updated;
+  byId('feedback').dataset.state = 'positive';
+  animateArrival(byId('feedback'));
+});
+byId('show-components').addEventListener('click', () => componentDialog.showModal());
+byId('close-components').addEventListener('click', () => componentDialog.close());
+function validateSample() {
+  const invalid = !byId('sample-field').value.trim();
+  byId('sample-field').setAttribute('aria-invalid', String(invalid));
+  byId('sample-error').hidden = !invalid;
+}
+byId('check-sample').addEventListener('click', validateSample);
+byId('sample-field').addEventListener('input', () => {
+  if (byId('sample-field').hasAttribute('aria-invalid')) validateSample();
+});
+renderSelection();
+</script></body></html>

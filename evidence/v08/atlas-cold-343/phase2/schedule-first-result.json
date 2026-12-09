@@ -1,0 +1,142 @@
+{
+  "format": "productive-ui.schedule.v1",
+  "source": "/home/nvidia/ping/productive-ui/.artifacts/atlas-cold-343/phase2/publication/repair-schedule-input.drawio",
+  "output": "/home/nvidia/ping/productive-ui/.artifacts/atlas-cold-343/phase2/publication/repair-schedule-output.drawio",
+  "page": {
+    "index": 0,
+    "id": "repair-schedule",
+    "name": "Repair schedule"
+  },
+  "relation": "FS",
+  "lag": "0",
+  "unit": "days",
+  "start": "0",
+  "finish": "7",
+  "duration": "7",
+  "critical_paths": [
+    [
+      "a",
+      "b",
+      "d"
+    ],
+    [
+      "a",
+      "c",
+      "d"
+    ]
+  ],
+  "topological_order": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "activities": [
+    {
+      "id": "a",
+      "title": "Inspect all original parts",
+      "unit": "days",
+      "geometry": {
+        "x": 40,
+        "y": 40,
+        "width": 240,
+        "height": 160
+      },
+      "duration": "2.5",
+      "ES": "0",
+      "EF": "2.5",
+      "LS": "0",
+      "LF": "2.5",
+      "TF": "0",
+      "critical": true
+    },
+    {
+      "id": "b",
+      "title": "Repair brass switch",
+      "unit": "days",
+      "geometry": {
+        "x": 360,
+        "y": 40,
+        "width": 240,
+        "height": 160
+      },
+      "duration": "3.5",
+      "ES": "2.5",
+      "EF": "6",
+      "LS": "2.5",
+      "LF": "6",
+      "TF": "0",
+      "critical": true
+    },
+    {
+      "id": "c",
+      "title": "Restore walnut case",
+      "unit": "days",
+      "geometry": {
+        "x": 360,
+        "y": 240,
+        "width": 240,
+        "height": 160
+      },
+      "duration": "3.5",
+      "ES": "2.5",
+      "EF": "6",
+      "LS": "2.5",
+      "LF": "6",
+      "TF": "0",
+      "critical": true
+    },
+    {
+      "id": "d",
+      "title": "Test and return original parts",
+      "unit": "days",
+      "geometry": {
+        "x": 680,
+        "y": 140,
+        "width": 240,
+        "height": 160
+      },
+      "duration": "1",
+      "ES": "6",
+      "EF": "7",
+      "LS": "6",
+      "LF": "7",
+      "TF": "0",
+      "critical": true
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "e0",
+      "source": "a",
+      "target": "b",
+      "relation": "FS",
+      "lag": "0",
+      "critical": true
+    },
+    {
+      "id": "e1",
+      "source": "a",
+      "target": "c",
+      "relation": "FS",
+      "lag": "0",
+      "critical": true
+    },
+    {
+      "id": "e2",
+      "source": "b",
+      "target": "d",
+      "relation": "FS",
+      "lag": "0",
+      "critical": true
+    },
+    {
+      "id": "e3",
+      "source": "c",
+      "target": "d",
+      "relation": "FS",
+      "lag": "0",
+      "critical": true
+    }
+  ]
+}

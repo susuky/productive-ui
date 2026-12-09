@@ -20,6 +20,37 @@ def words(value):
     return set(re.findall(r"[^\W_]+", str(value).casefold()))
 
 
+def stack_names(entry):
+    return [entry["id"], entry["title"], *entry.get("aliases", [])]
+
+
+def stack_constraints(query, explicit, catalog):
+    """Bind names as phrases; longer names own overlapping words (React Native / React)."""
+    stacks = [entry for entry in catalog if entry["kind"] == "stack"]
+    tokenize = lambda value: re.findall(r"[^\W_]+", value.casefold())
+    if explicit:
+        requested = tokenize(explicit)
+        found = [entry["id"] for entry in stacks
+                 if any(tokenize(name) == requested for name in stack_names(entry))]
+        if len(found) != 1:
+            raise ValueError("Choose one supported stack ID or exact alias: " + explicit)
+        return {"ids": found, "source": "--stack", "matched_names": [explicit]}
+    tokens = tokenize(query)
+    matches = []
+    for entry in stacks:
+        for name in stack_names(entry):
+            phrase = tokenize(name)
+            for start in range(len(tokens) - len(phrase) + 1):
+                if phrase and tokens[start:start + len(phrase)] == phrase:
+                    matches.append((start, start + len(phrase), entry["id"], name))
+    matches = [match for match in matches if not any(
+        other[0] <= match[0] and other[1] >= match[1] and
+        other[1] - other[0] > match[1] - match[0] for other in matches)]
+    ids = sorted({match[2] for match in matches})
+    return {"ids": ids, "source": "query" if ids else None,
+            "matched_names": sorted({match[3] for match in matches})}
+
+
 def search(args):
     query = " ".join(args.query)
     catalog = entries()
@@ -28,27 +59,29 @@ def search(args):
     searchable = re.sub("(" + "|".join(map(re.escape, aliases)) + ")",
                         r" \1 ", query) if aliases else query
     terms = words(searchable)
-    named_stacks = [(len(name), entry["id"])
-                    for entry in catalog if entry["kind"] == "stack"
-                    for name in (words(entry["id"]), words(entry["title"]))
-                    if name and name <= terms]
-    specificity = max((size for size, _ in named_stacks), default=0)
-    version_targets = {name for size, name in named_stacks if size == specificity}
-    version_target = next(iter(version_targets)) if len(version_targets) == 1 else None
+    explicit_stack = getattr(args, "stack", None)
+    if explicit_stack and args.kind not in (None, "stack"):
+        raise ValueError("--stack applies to stack results; use --kind stack or omit --kind.")
+    constraint = stack_constraints(query, explicit_stack, catalog) if args.kind in (None, "stack") else {"ids": [], "source": None, "matched_names": []}
+    bound_stacks = set(constraint["ids"])
+    version_target = next(iter(bound_stacks)) if len(bound_stacks) == 1 else None
     results = []
     for entry in catalog:
+        if bound_stacks and (entry["kind"] != "stack" or entry["id"] not in bound_stacks):
+            continue
         if args.kind and entry["kind"] != args.kind:
             continue
         if args.density and entry.get("density") != args.density:
             continue
         title = words(entry["id"] + " " + entry["title"])
-        keywords = words(" ".join([*entry.get("keywords", []), entry.get("density", "")]))
+        keywords = words(" ".join([*entry.get("keywords", []), entry.get("density", ""),
+                                   *(entry.get("aliases", []) if bound_stacks else [])]))
         description = words(" ".join(str(entry.get(key, "")) for key in
                             ["composition", "use_when", "material", "display_font",
                              "body_font", "creator", "review_actions", "version_scope"]))
         intended_use = words(entry.get("use_when", ""))
         found = terms & (title | keywords | description)
-        if terms and not found:
+        if terms and not found and not bound_stacks:
             continue
         # Intended use distinguishes task relevance from an ambiguous style name.
         score = sum(8 * (term in title) + 4 * (term in keywords) +
@@ -69,11 +102,13 @@ def search(args):
     results.sort(key=lambda row: (-row[0], -row[1], row[2]))
     # Prefer the best coverage of the request; a weaker one-word title match
     # does not become an alternative to a direction matching its real task.
-    if terms and results:
+    if terms and results and not bound_stacks:
         results = [row for row in results if row[0] == results[0][0]]
     selected = [row[3] for row in results[:args.limit]]
     matched = set().union(*(set(row["matched_terms"]) for row in selected)) if selected else set()
     result = {"query": query, "unmatched_terms": sorted(terms - matched), "results": selected}
+    if bound_stacks:
+        result["stack_constraint"] = constraint
     if args.version:
         result["requested_version"] = {"value": args.version, "stack": version_target}
         if version_target is None:
@@ -427,7 +462,8 @@ def main():
     query.add_argument("query", nargs="*")
     query.add_argument("--kind", choices=["style","stack","asset"])
     query.add_argument("--density", choices=["compact","comfortable","airy"])
-    query.add_argument("--version", help="Installed version of the stack explicitly named in the query.")
+    query.add_argument("--stack", help="Bind results to one supported stack ID or exact platform alias.")
+    query.add_argument("--version", help="Installed version of the stack explicitly named in the query or --stack.")
     query.add_argument("--limit", type=int, default=3)
     build = commands.add_parser("materialize")
     build.add_argument("--style", required=True)

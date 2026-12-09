@@ -1,0 +1,79 @@
+{
+  "question": "Who owns each step before a repaired object returns to its owner?",
+  "nodes": [
+    {
+      "id": "request",
+      "owner": "Customer",
+      "label": "Bring repair",
+      "x": 40,
+      "y": 100
+    },
+    {
+      "id": "inspect",
+      "owner": "Desk",
+      "label": "Inspect and quote",
+      "x": 344,
+      "y": 100
+    },
+    {
+      "id": "approve",
+      "owner": "Customer",
+      "label": "Approve repair",
+      "x": 40,
+      "y": 244
+    },
+    {
+      "id": "repair",
+      "owner": "Bench",
+      "label": "Repair and test",
+      "x": 648,
+      "y": 244
+    },
+    {
+      "id": "ready",
+      "owner": "Desk",
+      "label": "Confirm pickup time",
+      "x": 344,
+      "y": 388
+    },
+    {
+      "id": "collect",
+      "owner": "Customer",
+      "label": "Collect original item",
+      "x": 40,
+      "y": 388
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "request",
+      "target": "inspect",
+      "path": "M280 140H332"
+    },
+    {
+      "id": "e2",
+      "source": "inspect",
+      "target": "approve",
+      "path": "M464 180V204Q464 212 456 212H168Q160 212 160 220V232"
+    },
+    {
+      "id": "e3",
+      "source": "approve",
+      "target": "repair",
+      "path": "M280 284H636"
+    },
+    {
+      "id": "e4",
+      "source": "repair",
+      "target": "ready",
+      "path": "M768 324V348Q768 356 760 356H472Q464 356 464 364V376"
+    },
+    {
+      "id": "e5",
+      "source": "ready",
+      "target": "collect",
+      "path": "M344 428H292"
+    }
+  ]
+}
