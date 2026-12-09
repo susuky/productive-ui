@@ -20,6 +20,16 @@ Put the frequent choice before optional suggestions derived from it. Keep that c
 
 Measure completion through returning to useful work. A successful save should leave the user able to continue without an extra acknowledgement unless the result requires a new decision. Put Undo beside the resulting work or in the existing recovery control. Count every activation through that return, including closing a success panel.
 
+## Undo and Redo committed work
+
+Use the focused editor's native Undo/Redo for text still being authored. A saved correction, completed status or moved record belongs to the application's action history. Give each committed action its inverse and its replay, scoped to the affected record and fields. Keep the full before/after values independent of later mutable record state, so changing another field or record leaves that historical operation intact.
+
+After Undo, expose Redo in the same existing menu or tool group and make its target clear. Preserve both through inspection, record changes and the product's normal return/reload lifecycle when saved history survives there. An unchanged Save keeps the available redo action; a new committed edit after Undo starts the new branch. Keep later unrelated corrections and pending drafts in place.
+
+Use standard platform commands. Route application shortcuts around focused editable fields, and keep a touch route beside the existing correction actions when the platform has no visible system route. Operate one complete saved correction through Undo → another record's correction → return → Redo, including reload, and compare every full record and draft. Show each result at its affected content, with focus on a useful surviving control.
+
+Apple's [Undo and redo guidance](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo) describes command naming, standard shortcuts, visible results and toolbar placement.
+
 ## Keyboard and text input
 
 Use native elements for buttons, links, inputs, and selection controls.
