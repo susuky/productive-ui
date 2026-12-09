@@ -1,0 +1,1 @@
+await page.goto('http://127.0.0.1:27180',{waitUntil:'domcontentloaded'});await page.locator('.workspace').waitFor();await page.evaluate(()=>document.fonts.ready);return await snap('001-before-empty1440');

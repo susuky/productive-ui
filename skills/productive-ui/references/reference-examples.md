@@ -1,51 +1,46 @@
-# Reference examples: choose a useful design decision
+# Reference examples: select the relationship you need
 
-Use this index when choosing a visual direction or improving a surface whose composition is weak. Start with one example that matches the person's task. Open the live interface, perform the relevant action, and inspect both the normal desktop and phone view. Read its original brief to understand the intended object, audience and constraint.
+Use this index when a source is missing for a concrete design decision. Choose by the person's task and the quality of the visible working state. Open a direct example, read its brief, perform the relevant action and inspect its desktop and phone result.
 
-Produce an original composition with the current product's content, assets and behavior. Credit a reference in development notes. Keep its source link with the decision so another designer can see what informed the work.
+## Give each source a job
 
-The external examples below come from the [Oil UI gallery](https://ui.oiloil.org/en/) and its [task collections](https://ui.oiloil.org/en/inspiration/). This chapter contains design observations and original implementation guidance. The [open-source repository](https://github.com/oil-oil/oil-ui) publishes its [license](https://github.com/oil-oil/oil-ui/blob/main/LICENSE); use each asset's own license when incorporating source material.
+A **behavior reference** demonstrates how the selected object, correction, source or pending work stays connected through an action. A **craft reference** supplies an unusually good populated composition, subject treatment or type relationship. One example may do both.
 
-## Pick by the object the person works with
+Before adopting a craft reference, look at its working frame at actual size and as a thumbnail. Identify the dominant object and the decision that gives it character. Open its editor, selected detail or useful result. Choose another source if the only convincing frame is its introduction, or if the working state offers only the same familiar forms and cards.
 
-| Task | Example and original brief | What to inspect | Transfer into the current product |
-| --- | --- | --- | --- |
-| Bookings, case records and repeated corrections | [Working studio](https://susuky.github.io/productive-ui/reviews/v08/skill-refinement-268/) · [live app](https://susuky.github.io/productive-ui/reviews/v08/skill-refinement-268/final-source/) · [complete native input](https://raw.githubusercontent.com/susuky/productive-ui/main/evidence/v08/skill-refinement-268/input-native-work.json) | Import the native input through the existing data menu. Open a record, change its displayed pickup time, keep and resume the unfinished correction, then leave and reopen the app. Inspect completed work beside its planned time. | Start the design from the recurring decision. Put its correction beside the current value; retain the full form for intake. Carry the selected object, visual grammar, focus and working place through the operation. |
-| Brand or product introduction | [Aperture](https://ui.oiloil.org/en/works/aperture/) | A large material composition gives the headline a clear place. The same visual language continues into working tabs and a reversible review action. | Choose one memorable relationship between the main object and type: scale, crop, edge, light or negative space. Carry its geometry into a useful secondary state. Use the product's actual figures, imagery and claims. |
-| Operational dashboard | [Vesper](https://ui.oiloil.org/en/works/vesper/) | Selecting attention narrows a real invoice table to three rows. Numeric columns align while status, filters and the selected invoice remain part of one workspace. | Make the domain object own the central area. Reserve the strongest accent for the item or exception requiring action. Keep a clear route back to the same filtered set. A meaningful empty result should offer the existing filter reset. |
-| Writing, research or meeting work | [Minutes](https://ui.oiloil.org/en/works/minutes/) | A meeting stays selected while a claim leads into its transcript. The note and its supporting source occupy neighboring regions. | Keep the selected object, query and source available while reading or editing. On a phone, restore the same result and scroll position on return. Give the writing surface enough height for a complete thought. |
-| Documentation or technical onboarding | [Dispatch API docs](https://ui.oiloil.org/en/works/apidocs/) | The article and working code occupy adjacent columns. Switching to Python changes the code; document search retains the query. The code panel supplies the strongest surface contrast. | Put explanation and the object being explained close enough to compare. Let one surface carry the contrast. Keep code, diagrams and examples consistent with the selected language or step. On phones, preserve the connection through sequence and a reachable switch. |
-| Catalog, product detail or collection | [Off Hours](https://ui.oiloil.org/en/works/teashop/) | A product filter leads to a specific item and a visible bag count. Product imagery, names and prices share a consistent scale. | Use the actual item as the visual anchor. Keep filter, selection, quantity and price connected. Reuse the item's identity in the completed state. A collection or inventory tool can use this same continuity without adding a storefront. |
-| Forms and first use | [Heye](https://ui.oiloil.org/en/works/onboard/) | Each screen has one primary decision. Email validation appears at the active field; a compact path ties the surrounding stages together. | Group fields by the decision they support. Keep prior selections visible where they help the next decision. Put errors beside the input and retain authored work when moving back. Let the main action describe the actual next state. |
-| Daily mobile data | [Pulse](https://ui.oiloil.org/en/works/pulse/) | Today, run details and the week use one signal color and clear numeric emphasis. Switching views changes the actual running object and time scope. | Give the screen one dominant answer or action. Use a ring, bar or chart when its visible quantity helps someone interpret that answer. For recording work, lead with the next editable set or log; place overview values according to their role in that task. |
-| Motion and small state changes | [Oil Motion Effect](https://ui.oiloil.org/en/motion-effect/) | The guide's continuous scenes show controls, selected surfaces and details sharing spatial origins through a transition. | Let a panel emerge from its trigger and a selected indicator move between actual choices. Give direct input an immediate response. Check the resting state, interrupted action, keyboard path and reduced-motion result in the real product. |
+A domain authority can settle the correct chart or terminology. Pair it with a stronger working-state reference when visual character remains unresolved. Obtain font and media assets from their licensed sources; keep source and license with the implementation.
 
-These are reference tasks, not a ranking of tools or models. Match the decision to the product and inspect the behavior you intend to use.
+Record the exact source, operated state and transferred relationship in the existing development note. Compose the current product's own complete content.
 
-## Turn the reference into a concrete direction
+## Direct candidates
 
-Write three short decisions in existing working notes:
+The gallery examples below come from [Oil UI](https://ui.oiloil.org/en/) and its [task collections](https://ui.oiloil.org/en/inspiration/). The [repository](https://github.com/oil-oil/oil-ui) publishes its [license](https://github.com/oil-oil/oil-ui/blob/main/LICENSE). Check an individual asset's license before incorporating it.
 
-1. **The object:** what the person came to read, change, choose or compare.
-2. **The composition:** where that object sits, what owns the strongest contrast, and how the first useful action relates to it.
-3. **The continuity:** what stays selected, visible or recoverable after the action.
+| Task or decision | Example | State to operate and relationship to inspect |
+|---|---|---|
+| Routine record corrections and continuation | [Working studio](https://susuky.github.io/productive-ui/reviews/v08/skill-refinement-268/) · [live app](https://susuky.github.io/productive-ui/reviews/v08/skill-refinement-268/final-source/) · [complete native input](https://raw.githubusercontent.com/susuky/productive-ui/main/evidence/v08/skill-refinement-268/input-native-work.json) | Import the native input. Change the displayed pickup time, retain an unfinished correction and return later. Inspect completed work beside its planned value. The ordinary correction uses the existing record and save owner. |
+| A strong main object and coherent active states | [Aperture](https://ui.oiloil.org/en/works/aperture/) | Inspect the material composition, then use the working tabs and reversible review action. Look for the subject/type relationship that survives those states. |
+| Numeric alignment and a working queue | [Vesper](https://ui.oiloil.org/en/works/vesper/) | Select the attention filter and open an invoice. Compare the aligned amounts, selected item and remaining queue. This is useful behavior and hierarchy evidence; judge its visual ambition against the product being built. |
+| Reading beside its supporting source | [Minutes](https://ui.oiloil.org/en/works/minutes/) | Follow a claim into its transcript and expand surrounding conversation. Observe how source and note remain neighbors. Return from the source on a phone and inspect the retained passage. |
+| Distinct surfaces for explanation and creation | [Dispatch API docs](https://ui.oiloil.org/en/works/apidocs/) | Switch the working code to Python and use document search. Inspect the contrast, type measure and relationship between explanation and executable example. |
+| Product or collection imagery | [Off Hours](https://ui.oiloil.org/en/works/teashop/) | Filter to a specific item, inspect its detail and change the bag count. Compare image scale, item identity and the actual quantity/price action. |
+| A sequence of meaningful decisions | [Heye](https://ui.oiloil.org/en/works/onboard/) | Enter an invalid email, correct it and advance. Inspect where prior choices, active-field feedback and the next action sit. |
+| A dominant numeric answer in a small viewport | [Pulse](https://ui.oiloil.org/en/works/pulse/) | Move between today, a run and the week. Inspect which actual value owns the strongest scale, how the chart relates to it and what remains useful in the active detail. |
+| Spatial continuity | [Oil Motion Effect](https://ui.oiloil.org/en/motion-effect/) | Inspect a selected indicator or panel transition with a clear origin. Transfer the relationship to an actual action and compare its resting and reduced-motion states. |
+| A distinctive, usable type family | [IBM Plex](https://www.ibm.com/plex/) · [official files and license](https://github.com/IBM/plex) | Compare Sans, Condensed and Mono specimens with the actual title, numeric value and mixed-script note. Choose supported weights, load the files and inspect the painted result in the active field. |
 
-For example, a daily training tool can lead with the active session, show a completed session as a compact expandable object, and place today's existing records directly after it. A writing tool can retain search results beside the selected note. A photography site can connect an image to the relevant service and carry that image into the complete inquiry.
+Use the table to open the relevant source, then return to implementation. Gallery membership supplies candidates; the rendered state determines whether a source meets the current craft standard.
 
-Build materially different arrangements when the main composition remains uncertain. Compare them with the same complete content. A strip above an editor may appear tidy while removing a large part of the writing area; a side list may preserve both context and reading height. Record the actual tradeoff before choosing.
+## Transfer a mechanism into the real object
 
-## Keep the identity through demanding content
+Keep the decision specific:
 
-Inspect the normal view before and after editing. The dominant object, type rhythm, color hierarchy and spacing should remain convincing when the data is real.
+> Source and state → useful relationship → affected working object → matched rendering and completed action.
 
-Then use a complete long title, mixed-script name, substantial note and genuine state transition. Reorder a collection date or a primary action when the person needs it earlier. Keep the full identity available in its existing object. Use intrinsic grids and text-relative minimums where content must wrap into one column. A native control retains its appearance and usable hit area.
+A source-linked note may benefit from Minutes' neighboring passage; its visual direction might instead come from a precise document composition and a condensed title face. An inventory can borrow a catalog's comparable image framing while keeping its own assignment and return actions. A field record can use authoritative measurement semantics and an independent type or instrument reference.
 
-When the surface becomes crowded, reduce competing emphasis and move an occasional action into an existing control. Give required work the available space. A card, label or full row should earn its place through the decision it helps the person make.
+For a broad redesign, carry the chosen mechanism into the actual read and correction states of both early compositions. Keep full names, long notes and pending text identical. Compare the active field, useful action and subject at the narrow width before multiplying screens.
 
-## Connect reference, implementation and observation
+When a stronger visual route loses a useful relationship, fit that relationship into its existing region and render again. A compact comparison can remain in the observation band; an occasional download can move into the existing menu. Keep the main work's height and action clarity.
 
-A useful reference note is small:
-
-> Reference: the exact live example and the action operated. Decision: the relationship being transferred. Implementation: the affected product surface. Result: a matched view and the completed task that show whether it helped.
-
-Retain the original failed attempt when a new arrangement breaks a meaningful state. Keep one useful build per active direction, share unchanged assets and dependencies, and remove finished disposable test instances. Further implementation guidance is in [Frontend engineering](frontend-engineering.md); use [Art direction](art-direction.md), [Layout](layout.md) and [Motion](motion.md) for the design decisions.
+Retain a first failed attempt when the representation breaks a meaningful state. Keep exploration builds outside the delivered product and share unchanged assets and dependencies. Use [Art direction](art-direction.md) for the composition, [Typography](typography.md) for font choices, and [Frontend engineering](frontend-engineering.md) for implementation behavior.

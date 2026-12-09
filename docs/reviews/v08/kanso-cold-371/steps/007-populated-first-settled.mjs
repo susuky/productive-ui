@@ -1,0 +1,1 @@
+await page.getByRole('textbox',{name:'筆記內容',exact:true}).waitFor();await shot('007-populated-first-settled');return {visible:await page.getByRole('textbox',{name:'筆記內容',exact:true}).isVisible(),title:await page.getByRole('textbox',{name:'筆記標題',exact:true}).inputValue()};

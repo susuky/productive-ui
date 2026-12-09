@@ -1,0 +1,186 @@
+{
+  "versions": {
+    "/usr/bin/google-chrome": "Google Chrome 152.0.7977.82",
+    "/home/nvidia/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome": "Google Chrome for Testing 159.0.8154.6"
+  },
+  "observed": {
+    "pageClosed": true,
+    "browserConnected": false,
+    "pages": [],
+    "events": [
+      {
+        "type": "requestfailed",
+        "url": "https://www.ibm.com/plex/",
+        "error": "net::ERR_PROXY_CONNECTION_FAILED",
+        "time": "2026-12-09T10:09:38.399Z"
+      },
+      {
+        "type": "contextclose",
+        "time": "2026-12-09T10:09:43.078Z"
+      }
+    ]
+  },
+  "runtimeBeforeColdExact": true,
+  "browserProcessExitCode": "not emitted by original controller",
+  "controllerExitCode": 0,
+  "processes": [
+    {
+      "name": "xvfb",
+      "pid": 2612266,
+      "exitCode": 0,
+      "args": [
+        "Xvfb",
+        ":374",
+        "-screen",
+        "0",
+        "1600x1200x24",
+        "-nolisten",
+        "tcp"
+      ]
+    },
+    {
+      "name": "before-server",
+      "pid": 2612269,
+      "exitCode": -15,
+      "args": [
+        "python3",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/before/app/server.py",
+        "--port",
+        "27140",
+        "--state",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/before/runtime/day.json"
+      ]
+    },
+    {
+      "name": "after-server",
+      "pid": 2738334,
+      "exitCode": -15,
+      "args": [
+        "python3",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/after/app/server.py",
+        "--port",
+        "27141",
+        "--state",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/after/runtime/day.json"
+      ]
+    },
+    {
+      "name": "browser",
+      "pid": 2612273,
+      "exitCode": 0,
+      "args": [
+        "node",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/review-tools/controller.mjs",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/profile-main"
+      ]
+    },
+    {
+      "name": "before-empty",
+      "pid": 2725593,
+      "exitCode": -15,
+      "args": [
+        "python3",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/before/app/server.py",
+        "--port",
+        "27142",
+        "--state",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/before-empty/day.json",
+        "--empty"
+      ]
+    },
+    {
+      "name": "recipient-one",
+      "pid": 2857646,
+      "exitCode": -15,
+      "args": [
+        "python3",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/after/app/server.py",
+        "--port",
+        "27143",
+        "--state",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/recipient-one/day.json",
+        "--empty"
+      ]
+    },
+    {
+      "name": "benchmark-after",
+      "pid": 2759202,
+      "exitCode": -15,
+      "args": [
+        "python3",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/after/app/server.py",
+        "--port",
+        "27145",
+        "--state",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/benchmark/day.json"
+      ]
+    },
+    {
+      "name": "recipient-two",
+      "pid": 2857648,
+      "exitCode": -15,
+      "args": [
+        "python3",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/after/app/server.py",
+        "--port",
+        "27144",
+        "--state",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/recipient-two/day.json",
+        "--empty"
+      ]
+    },
+    {
+      "name": "ordinary-delay",
+      "pid": 2887184,
+      "exitCode": -15,
+      "args": [
+        "python3",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/after/app/server.py",
+        "--port",
+        "27146",
+        "--state",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/ordinary-delay/runtime/day.json"
+      ]
+    },
+    {
+      "name": "xvfb-cold",
+      "pid": 3022776,
+      "exitCode": 0,
+      "args": [
+        "Xvfb",
+        ":374",
+        "-screen",
+        "0",
+        "1600x1200x24",
+        "-nolisten",
+        "tcp"
+      ]
+    },
+    {
+      "name": "after-server-cold",
+      "pid": 3022781,
+      "exitCode": -15,
+      "args": [
+        "python3",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/after/app/server.py",
+        "--port",
+        "27141",
+        "--state",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/after/runtime/day.json"
+      ]
+    },
+    {
+      "name": "browser-cold",
+      "pid": 3022783,
+      "exitCode": 0,
+      "args": [
+        "node",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/review-tools/controller-local-offline.mjs",
+        "/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/profile-main",
+        "--local-offline"
+      ]
+    }
+  ],
+  "stderrAndControllerLog": "{\"ready\":true,\"pid\":3022783,\"profile\":\"/home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/profile-main\",\"offline\":false,\"localOffline\":true,\"networkMode\":\"external HTTP(S) blocked through unreachable proxy; loopback remains available\"}\n{\"id\":\"whole-cold-local-offline-continuation\",\"started\":\"2026-12-09T10:09:38.247Z\",\"finished\":\"2026-12-09T10:09:43.080Z\",\"ok\":false,\"error\":\"download.saveAs: Target page, context or browser has been closed\\n    at review.exportDay (<anonymous>:5:282)\\n    at async eval (<anonymous>:15:15)\\n    at async file:///home/nvidia/ping/productive-ui/.artifacts/skill-refinement-374/review-tools/controller-local-offline.mjs:39:15\"}\n{\"id\":\"observe-cold-download-state\",\"started\":\"2026-12-09T10:22:07.361Z\",\"finished\":\"2026-12-09T10:22:07.364Z\",\"ok\":true,\"result\":{\"pageClosed\":true,\"browserConnected\":false,\"pages\":[],\"events\":[{\"type\":\"requestfailed\",\"url\":\"https://www.ibm.com/plex/\",\"error\":\"net::ERR_PROXY_CONNECTION_FAILED\",\"time\":\"2026-12-09T10:09:38.399Z\"},{\"type\":\"contextclose\",\"time\":\"2026-12-09T10:09:43.078Z\"}]}}\n{\"id\":\"cold152-observed-closed-stop\",\"closed\":true}\n",
+  "time": 1796812140.143094
+}

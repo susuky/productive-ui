@@ -1,0 +1,1 @@
+const p=R.main.page;await p.getByRole('button',{name:'確認還原或接續',exact:true}).click();await p.getByRole('button',{name:'確認還原或接續',exact:true}).waitFor({state:'hidden',timeout:60000});await p.getByRole('link',{name:'今日',exact:true}).click();await p.getByRole('main').getByRole('heading',{name:'今日',exact:true}).waitFor();return await R.snap('12-full-first-1440');

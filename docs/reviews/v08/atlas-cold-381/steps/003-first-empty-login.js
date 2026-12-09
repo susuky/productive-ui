@@ -1,0 +1,1 @@
+const p=R.main.page;await p.getByRole('textbox',{name:'帳號',exact:true}).fill('atlas381-main');await p.getByRole('textbox',{name:'密碼',exact:true}).fill(R.servers.get('main').auth.accessCode);await p.getByRole('button',{name:'登入',exact:true}).click();await p.getByRole('textbox',{name:'密碼',exact:true}).waitFor({state:'hidden'});return await R.snap('02-empty-first-1440');

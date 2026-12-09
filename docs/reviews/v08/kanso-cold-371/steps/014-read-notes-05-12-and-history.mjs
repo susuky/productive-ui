@@ -1,0 +1,1 @@
+const batch=[];for(const n of state.input.notes.slice(4,12))batch.push(await state.readNote(n));return {batch,totalNotes:state.noteReads.length,totalVersions:state.versionReads.length};

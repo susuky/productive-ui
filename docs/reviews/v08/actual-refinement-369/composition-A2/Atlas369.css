@@ -1,0 +1,54 @@
+/* Atlas 369: a training plate and the active training sheet share one material. */
+html body .app-shell .main-content .today-overview.atlas-today {--atlas-field:#16362b;--atlas-acid:#d6ec8c}
+.app-shell .main-content .atlas-today.is-first-day .first-day {display:block;margin:1.25rem 0 2rem}
+html body .app-shell .main-content .today-overview.atlas-today .first-day-atlas .first-day-workout {
+ position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+ min-block-size:34rem;grid-template-areas:none;grid-template-rows:auto;padding:clamp(2rem,4cqi,4rem);gap:0;overflow:hidden;border-radius:3px;
+ background:var(--atlas-field);color:#f4f6e9;border:0;
+}
+html body .app-shell .main-content .today-overview.atlas-today .first-day-content {position:relative;z-index:2;align-self:center;min-width:0}
+html body .app-shell .main-content .today-overview.atlas-today .first-day h2 {font-size:clamp(4rem,8.4cqi,7rem);line-height:.98;letter-spacing:-.035em;font-weight:600;max-inline-size:8.5ch;overflow-wrap:normal;text-wrap:balance}
+html body .app-shell .main-content .today-overview.atlas-today .first-day-actions {display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:2.5rem}
+html body .app-shell .main-content .today-overview.atlas-today .first-day-actions .btn.primary {width:auto;min-width:0;min-height:3.5rem;padding:.8rem 1.25rem;border:0;background:var(--atlas-acid);color:#173329;justify-content:space-between;gap:2rem;margin:0;border-radius:2px}
+html body .app-shell .main-content .today-overview.atlas-today .first-day-actions>a {display:inline-flex;align-items:center;gap:.5rem;color:#e4eadf;min-height:2.75rem;font-size:.9375rem}
+html body .app-shell .main-content .today-overview.atlas-today .first-day-mark {position:relative;align-self:center;width:130%;margin-inline-start:-5%;pointer-events:none}
+html body .app-shell .main-content .today-overview.atlas-today .first-day-mark svg {display:block;width:100%;height:auto;overflow:visible}
+.atlas-today .disc-shadow {fill:#0b261c;opacity:.55}
+.atlas-today .disc-rim {fill:#cfe681;stroke:#ecf6c5;stroke-width:2}
+.atlas-today .disc-groove {stroke:#91b34f;stroke-width:2}
+.atlas-today .disc-letter {fill:#204333}
+.atlas-today .disc-grip {stroke:#16362b;stroke-width:18;stroke-linecap:round;opacity:.85}
+.app-shell .main-content .atlas-today:not(.is-first-day) .today-workout {background:var(--atlas-field);color:#f4f6e9;border-radius:3px;border:0;box-shadow:inset 5px 0 0 var(--atlas-acid)}
+html body .app-shell .main-content .today-overview.atlas-today .today-workout :is(h2,a,strong) {color:inherit}
+html body .app-shell .main-content .today-overview.atlas-today .today-workout :is(.today-workout-state,small,.today-exercise-count) {color:#d2dccd}
+html body .app-shell .main-content .today-overview.atlas-today .today-workout-preview {border-color:#66816b}
+html body .app-shell .main-content .today-overview.atlas-today .today-workout-preview li+li {border-color:#66816b}
+html body .app-shell .main-content .today-overview.atlas-today .today-workout-actions .btn.primary {background:var(--atlas-acid);border-color:var(--atlas-acid);color:#173329;border-radius:2px}
+html body .app-shell .main-content .today-overview.atlas-today .today-workout-actions>.btn.text {color:#e3ecd9}
+html body .app-shell .main-content .today-overview.atlas-today .today-workout-preview-toggle {color:#e3ecd9}
+html body .app-shell .main-content .today-overview.atlas-today .today-preview-load {color:var(--atlas-acid)}
+@media(max-width:760px) {
+ .app-shell .main-content .atlas-today.is-first-day .first-day {margin-top:.75rem}
+ html body .app-shell .main-content .today-overview.atlas-today .first-day-atlas .first-day-workout {grid-template-columns:1fr;min-block-size:37rem;padding:1.75rem 1.5rem 0;align-content:start}
+ html body .app-shell .main-content .today-overview.atlas-today .first-day h2 {font-size:clamp(3.75rem,17vw,5rem);max-inline-size:8ch;line-height:1}
+ html body .app-shell .main-content .today-overview.atlas-today .first-day-actions {margin-top:1.5rem;gap:.5rem 1rem}
+ html body .app-shell .main-content .today-overview.atlas-today .first-day-actions .btn.primary {width:100%;font-size:1rem;min-height:3.25rem}
+ html body .app-shell .main-content .today-overview.atlas-today .first-day-actions>a {min-height:2.75rem}
+ html body .app-shell .main-content .today-overview.atlas-today .first-day-mark {width:100%;max-width:29rem;justify-self:end;margin:-.25rem -4rem -8rem 0;transform:rotate(12deg)}
+}
+@media(prefers-reduced-motion:no-preference) {.app-shell .main-content .first-day-actions a svg {transition:transform .18s ease}.app-shell .main-content .first-day-actions a:hover svg {transform:translateX(3px)}}
+
+html body .app-shell .main-content .today-overview.atlas-today .first-day-actions{grid-area:auto;max-inline-size:none;flex-direction:row;align-self:auto;min-inline-size:0}
+html body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper]{background:#16362b;color:#f4f6e9;--workout-ink:#f4f6e9;--workout-muted:#c7d4c6;--line:#55705b;box-shadow:inset 5px 0 #d6ec8c}
+html body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper] h2.active-session-title{color:#f4f6e9}
+html body .app-shell .main-content .today-overview.atlas-today .active-session-actions>.btn.primary{background:#d6ec8c;color:#16362b}
+html body .app-shell .main-content .today-overview.atlas-today .active-session-load{color:#d6ec8c}
+html body .app-shell .main-content .today-overview.atlas-today .active-session-status>span{background:#d6ec8c}
+html body .app-shell .main-content .today-overview.atlas-today .active-session-heading{color:#c7d4c6}
+html body .app-shell .main-content .today-overview.atlas-today .active-session-exercise>small{color:#c7d4c6}
+html body .app-shell .main-content .today-overview.atlas-today .active-session-load small{color:#c7d4c6}
+html body .app-shell .main-content .today-overview.atlas-today .active-session-disclosure{color:#c7d4c6}
+html body .app-shell .main-content .today-overview.atlas-today .active-session-count strong{color:#f4f6e9}
+html body .app-shell .main-content .today-overview.atlas-today .active-session-exercise>strong{color:#f4f6e9}
+html body .app-shell .main-content .today-overview.atlas-today .active-session-preview{border-color:#55705b}
+html body .app-shell .main-content .today-overview.atlas-today .active-session-preview>li:nth-child(even){border-color:#55705b}

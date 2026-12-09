@@ -1,6 +1,25 @@
 # v0.8 review and iteration record
 
-## Current sealed observations 286–291 and integrated284
+## Latest completed delivery — 386
+
+The [delivery index](release-checks/completed-reviews-386/README.md) connects the complete current materials, original failures and source-specific judgments. The current 60-file [Skill 390](top-layer-measurement-390/REVIEWER-START.md) includes [workflow 374](skill-refinement-374/BUILD-REPORT.md) and [13 passing native top-layer measurement checks](top-layer-measurement-390/README.md).
+
+| Exact reviewed product | Independent score | Adoption and world-class judgment |
+| --- | ---: | --- |
+| [Cue 380 / review 388](cue-cold-388/phase1-review.md) | 85.4/100 | Daily Yes; world-class No |
+| [Atlas 369 / review 381](atlas-cold-381/FINAL-REVIEW.md) | 8.19/10 | Daily Yes; world-class No |
+| [Kanso 379 / review 382](kanso-cold-382/score-sealed.md) | 93/100 | Daily Yes in verified Chromium 159; world-class No |
+| [Silver Room 351 / review 375](film-cold-375/REPORT.md) | 86/100 | Not adopted as the sole studio system; world-class No |
+
+Complete work: [Atlas 384](actual-refinement-384/RESULTS.md), [Kanso 379](actual-refinement-379/README.md), [Silver Room 383](film-refinement-383/REPORT.md) and [Cue 380](skill-cold-380/REVIEWER-START.md). Kanso379 has the independent382 judgment above; Cue380 has the independent388 judgment above; Atlas384 and Silver Room383 retain their own complete work for fresh exact-source review. [Public source and native downloads](release-checks/completed-reviews-386/PUBLIC-MATERIAL.md).
+
+[Skill 359 adoption reviews 361/364](release-checks/completed-reviews-378/README.md) remain 88/100 and 86/100, with main-Skill adoption Yes, sole-Skill adoption No and novice world-class No. [Disk recovery 387](release-checks/disk-recovery-387/README.md) records 89.372GiB reclaimed and root filesystem usage reduced from82% to76%.
+
+## Historical register
+
+The entries below describe their named historical source and release, including the state that was current at that time. Every original score and failure remains linked.
+
+## Earlier sealed observations 286–291 and integrated284
 
 - [Six-product290](ordinary-cold-290/VERDICT-SEALED.md): exact284 Stillwork8.7, Borrowed8.6, Morrow9.0, MANRI8.6, Frame8.9 and Bookshop8.6/10. All daily Yes, world-class No. Full inputs, originals, pending work, cold/offline return, fresh native restore and genuine new work remain in the evidence.
 - [Atlas/Kanso287](actual-cold-287/VERDICT.md): exact278 receives76/83 out of100, daily Conditional, world-class No. Its final native-export Chrome failures remain sealed. [Unchanged-source293 replay](export-diagnosis-293/RESULTS.md) completes four native downloads over two complete restarts with a different browser launch/download setup.

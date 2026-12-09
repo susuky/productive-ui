@@ -1,0 +1,1 @@
+await g.page.getByRole('button',{name:'工作室資料',exact:true}).click();console.log(await g.page.locator('body').ariaSnapshot());

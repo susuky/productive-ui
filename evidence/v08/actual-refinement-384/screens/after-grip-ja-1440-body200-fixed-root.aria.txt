@@ -1,0 +1,149 @@
+- link "メインコンテンツへ移動":
+  - /url: "#main-content"
+- complementary:
+  - link "Training Atlas":
+    - /url: "#/overview"
+    - strong: Training Atlas
+  - navigation "メインナビゲーション":
+    - region "日々の記録":
+      - link "今日":
+        - /url: "#/overview"
+      - link "トレーニング":
+        - /url: "#/train?view=history"
+      - link "健康":
+        - /url: "#/body/today"
+      - link "食事・栄養":
+        - /url: "#/nutrition"
+    - group:
+      - link "プラン":
+        - /url: "#/plans"
+      - text: 振り返り
+  - link "データ・設定":
+    - /url: "#/settings/data"
+  - button "同期済み"
+  - button "Atlas384After":
+    - strong: Atlas384After
+- main:
+  - heading "健康" [level=1]
+  - button "デバイスと同期"
+  - group
+  - button "前日"
+  - text: 日付
+  - textbox "日付": 2026-12-09
+  - button "翌日" [disabled]
+  - region "毎日のスコア":
+    - link "睡眠 データなし":
+      - /url: "#/body/sleep?date=2026-12-09"
+      - strong: —
+      - text: 睡眠
+    - link "回復 データなし":
+      - /url: "#/body/recovery?date=2026-12-09&days=7"
+      - strong: —
+      - text: 回復
+    - link "Strain データなし":
+      - /url: "#/body/strain?date=2026-12-09"
+      - strong: —
+      - text: Strain
+  - link "健康モニター 生理指標 HRV・心拍数・血中酸素":
+    - /url: "#/body/monitor?date=2026-12-09"
+    - text: 健康モニター
+    - strong: 生理指標
+    - text: HRV・心拍数・血中酸素
+  - link "ストレスモニター — 記録がありません":
+    - /url: "#/body/stress?date=2026-12-09"
+    - text: ストレスモニター
+    - strong: —
+    - text: 記録がありません
+  - link "HRV — ms":
+    - /url: "#/body/vitals?metric=hrv&days=1&from=2026-12-09&to=2026-12-09"
+    - text: HRV
+    - strong: — ms
+  - link "安静時心拍数 — bpm":
+    - /url: "#/body/vitals?metric=rhr&days=1&from=2026-12-09&to=2026-12-09"
+    - text: 安静時心拍数
+    - strong: — bpm
+  - heading "睡眠段階" [level=2]
+  - button "睡眠プラン": プラン
+  - link "履歴":
+    - /url: "#/body/sleep?date=2026-12-09"
+  - text: この日の睡眠データはありません
+  - button "健康データを同期"
+  - heading "歩数" [level=2]
+  - link "活動":
+    - /url: "#/body/activity?date=2026-12-09"
+  - text: — 歩 目標 8,000 歩 この期間の記録はありません
+  - group: 歩数の記録
+  - heading "エネルギー" [level=2]
+  - link "食事":
+    - /url: "#/nutrition?date=2026-12-09"
+  - text: 消費
+  - strong: —
+  - text: 摂取
+  - strong: —
+  - text: 現在の収支
+  - strong: —
+  - paragraph: 消費エネルギーのデータがありません
+  - group: 消費の内訳
+  - heading "Strain" [level=2]:
+    - link "Strain":
+      - /url: "#/body/strain?date=2026-12-09"
+  - text: 欠測 11/26–12/09 / 21 この期間の記録はありません
+  - paragraph: 心拍ゾーンの記録がありません
+  - heading "ストレスの分布" [level=2]
+  - link "表示":
+    - /url: "#/body/stress?date=2026-12-09"
+  - text: ストレス
+  - strong: 欠測
+  - slider "ストレスのタイムライン"
+  - heading "終日のストレス" [level=2]
+  - button "— 低" [disabled]:
+    - strong: —
+    - text: 低
+  - button "— 中" [disabled]:
+    - strong: —
+    - text: 中
+  - button "— 高" [disabled]:
+    - strong: —
+    - text: 高
+  - status: ストレス記録なし
+  - region "毎日の握力":
+    - link "握力":
+      - /url: "#/body/grip?date=2026-12-09"
+      - strong: 握力
+    - text: 左手
+    - strong: —
+    - text: kg 右手
+    - strong: —
+    - text: kg
+    - button "握力を記録": 記録
+  - navigation "健康の項目":
+    - link "睡眠":
+      - /url: "#/body/sleep?date=2026-12-09"
+    - link "生理指標":
+      - /url: "#/body/vitals?date=2026-12-09"
+    - link "活動":
+      - /url: "#/body/activity?date=2026-12-09"
+    - link "身体測定":
+      - /url: "#/body/measurements?date=2026-12-09"
+    - link "生活の影響":
+      - /url: "#/body/journal-impact?date=2026-12-09"
+    - link "長期的な健康":
+      - /url: "#/body/healthspan?date=2026-12-09"
+- dialog "握力を記録":
+  - heading "握力を記録" [level=2]
+  - button "閉じる"
+  - text: 日付
+  - textbox "日付": 2026-12-09
+  - text: 単位
+  - combobox "単位":
+    - option "kg" [selected]
+    - option "lb"
+  - strong: 左手
+  - strong: 右手
+  - text: "1"
+  - spinbutton "左手 1"
+  - spinbutton "右手 1"
+  - button "試行を追加"
+  - group: 時刻・測定条件・メモ
+  - button "キャンセル"
+  - button "保存"

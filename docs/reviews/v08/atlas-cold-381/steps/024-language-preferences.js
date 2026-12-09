@@ -1,0 +1,1 @@
+const p=R.main.page;await p.getByRole('menuitem',{name:'Data and settings',exact:true}).click();await p.getByRole('button',{name:'Preferences and permissions',exact:true}).click();const snap=await R.snap('35-preferences-language');return snap.aria;

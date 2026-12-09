@@ -1,0 +1,1 @@
+const p=R.recipient1.page;const d=p.getByRole('dialog',{name:'Add session',exact:true});await d.getByRole('checkbox',{name:'Barbell Squat',exact:true}).check();await d.getByRole('checkbox',{name:'Romanian Deadlift',exact:true}).check();await d.getByRole('button',{name:'Add 2 exercises',exact:true}).click();return (await R.snap('58-between-restores-plan-loads',R.recipient1)).aria;

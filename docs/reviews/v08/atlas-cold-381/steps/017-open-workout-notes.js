@@ -1,0 +1,1 @@
+const p=R.main.page;await p.getByRole('button',{name:'Workout notes',exact:true}).click();return {snapshot:await R.snap('19-notes-first'),controls:await p.locator('textarea,input').evaluateAll(xs=>xs.map(x=>({tag:x.tagName,type:x.type,label:x.getAttribute('aria-label'),placeholder:x.getAttribute('placeholder'),value:x.value}))) };

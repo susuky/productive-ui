@@ -1,0 +1,1 @@
+const runtime=await startRuntime('main');const b=await startBrowser('main2','main');await state.page.goto('http://127.0.0.1:27120');await state.page.getByRole('button',{name:'設定',exact:true}).click();return {runtime,b,aria:await state.page.locator('body').ariaSnapshot()};

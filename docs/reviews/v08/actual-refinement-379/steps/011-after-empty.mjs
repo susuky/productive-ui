@@ -1,0 +1,1 @@
+await page.setViewportSize({width:1440,height:900});await page.goto('http://127.0.0.1:27182');await page.locator('.workspace').waitFor();await page.evaluate(()=>document.fonts.ready);return await snap('011-after-empty');
