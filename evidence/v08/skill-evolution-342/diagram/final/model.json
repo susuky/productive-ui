@@ -1,0 +1,77 @@
+{
+  "title": "From intake to original delivery",
+  "nodes": [
+    {
+      "id": "requirements",
+      "label": [
+        "Supply requirements"
+      ],
+      "detail": "Customer",
+      "x": 180,
+      "y": 130
+    },
+    {
+      "id": "intake",
+      "label": [
+        "Receive originals"
+      ],
+      "detail": "Lab",
+      "x": 180,
+      "y": 330
+    },
+    {
+      "id": "scan",
+      "label": [
+        "Scan and check",
+        "every frame"
+      ],
+      "detail": "Keep full frames",
+      "x": 455,
+      "y": 330
+    },
+    {
+      "id": "review",
+      "label": [
+        "Review the scans"
+      ],
+      "detail": "Customer",
+      "x": 455,
+      "y": 130
+    },
+    {
+      "id": "delivery",
+      "label": [
+        "Deliver originals"
+      ],
+      "detail": "JPEG, TIFF and note",
+      "x": 730,
+      "y": 330
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-intake",
+      "source": "requirements",
+      "target": "intake",
+      "path": "M285 220V330"
+    },
+    {
+      "id": "e-scan",
+      "source": "intake",
+      "target": "scan",
+      "path": "M390 375H455"
+    },
+    {
+      "id": "e-review",
+      "source": "scan",
+      "target": "review",
+      "path": "M560 330V220"
+    },
+    {
+      "id": "e-deliver",
+      "source": "review",
+      "target": "delivery",
+      "path": "M665 175H835V330"
+    }
+  ]
+}

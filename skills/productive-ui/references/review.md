@@ -2,6 +2,33 @@
 
 [Coverage](#define-coverage-from-the-request) · [Explore](#explore-as-a-new-user) · [Task](#exercise-the-task-through-change) · [Rendering](#inspect-the-actual-rendering) · [Comparison](#compare-fairly) · [Fixes](#prioritize-and-fix) · [Independent pass](#use-an-independent-pass) · [Handoff](#report-the-outcome)
 
+## Take the requested design role directly
+
+Read the existing product and its design context before choosing an intervention. Keep one project design note with the actual audience, working object, visual language, successful behavior and accepted tradeoffs; reuse [design systems](design-systems.md) for that context. The person can name the outcome in ordinary language.
+
+| Request | Work to perform | Delivered result |
+|---|---|---|
+| Critique this interface | Operate the main task; judge composition, hierarchy, type, material, interaction and output. Choose the consequential issue and explain it with the actual state. | Prioritized findings, a specific visual/interaction direction and the observable reason for each. |
+| Polish or refine it | Keep the successful identity; finish the selected control, typography, spacing, motion and returning state. | The implemented correction and matched active/default views. |
+| Simplify or make it clearer | Remove repeated framing; bring deciding facts together and shorten the recurring task. Preserve complete content and capabilities. | A clearer composition and an operated end-to-end task. |
+| Normalize or extract the system | Read existing tokens/components; resolve the actual inconsistencies and carry shared roles into a second consumer. | Reusable tokens/components and the corrected consumers. |
+| Adapt it to another screen or platform | Recompose at the content's breakpoint and implement the target platform's input/navigation behavior. | A complete task operated in the target layout/runtime. |
+| Make it more distinctive | Find the product's strongest actual object or material; render two different compositions and choose the one with clear purpose and character. | A convincing first frame, active state and completed output in one visual language. |
+
+Use the existing [live comparison](live-design.md) when a person wants to point at the rendered interface, compare alternatives and accept a source edit. Use [source auditing](source-auditing.md) for maintained diagnostics and host feedback. These are available from this Skill's normal workflow.
+
+## Make a useful design critique
+
+Give the interface a clear overall judgment, then support it with the state the person encounters. Review these relationships together:
+
+- **Purpose and hierarchy:** the working object, deciding values and next action should read in their actual order of use.
+- **Visual character:** type, image, surface and space should express this product's subject. Identify the specific relationship that makes it recognizable.
+- **Continuity:** selection, focus, pending edits, history and the next action should carry the person's work through a correction.
+- **Craft across states:** inspect actual painted text, crops, alignment, control feedback and transitions in both default and active work.
+- **Recipient experience:** open the delivered artifact as its recipient. Put the result they came to inspect or use in the first useful frame, with its full supporting detail reachable in context.
+
+For a weak relationship, state its consequence, the concrete change and the comparison that would settle it. When building or improving, implement the chosen change before handing back. Keep the current visual system where it earns its place; change the composition when small adjustments leave the main issue intact.
+
 ## Define coverage from the request
 
 For a local change, inspect the changed flow and the adjacent behavior it affects.

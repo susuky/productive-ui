@@ -18,6 +18,28 @@ The agent chooses the direction. The catalog supplies composition, typography, m
 
 Choose a material because it expresses the product's actual subject: paper for a reading or print experience, an exact working specimen for an engineering tool, real food or a useful menu for a restaurant. Produce two compositions with the same content, not two recolorings. The catalog is a starting grammar; modify it when the actual brand and content earn a better one.
 
+## Explore a wider maintained material collection
+
+For public brand work, search Hallmark's maintained material directions through the same installed tool. The query uses the actual subjects, type character, surfaces and photographic treatment in its current catalogue:
+
+~~~sh
+python3 scripts/design-catalog.py themes ceramics gallery --limit 3 --out project/design-sources/themes.json
+python3 scripts/design-catalog.py themes research tables --limit 3
+python3 scripts/design-catalog.py theme --id atelier --out project/design-sources/atelier
+~~~
+
+The search returns each direction's complete metadata, preview URL, reference URL and matched terms. Inspect the actual preview and material description; choose the direction that suits the available content. The acquisition command saves the complete reference, original preview, exact token CSS, source metadata and MIT license together. They remain available locally for continued work. No second Skill installation or external theme-selection executable is needed.
+
+Use a theme's type, palette balance and surface relationships as material. Compose the actual product around its own strongest subject, working object or offer. Render two different arrangements of the same complete content; a palette swap leaves the arrangement unresolved. Carry the chosen material into active controls, full content and the resulting customer output. Keep the acquired source and license alongside adopted tokens and assets. Fetch and license any required font through its original provider, or choose the project's appropriate available face and record that design choice.
+
+## Give brand work a complete finish
+
+Start with the actual material inventory: supplied identity, product screens, photographs, exact offers and the useful action. Choose one memorable relationship that belongs to that material, then build the first useful frame and the active transaction. Read the relevant [art direction](art-direction.md), [typography](typography.md) and [interaction](interaction.md) references for the unresolved decision.
+
+Review three real moments together: arrival, active work and the recipient's result. Check the chosen type and material at desktop and phone widths, with complete copy, actual crops and settled fonts. Inspect the long label, selected state, focus, validation, progress and final output. A beautiful arrival earns a corresponding handoff: a photo product should show the actual photographs with usable selection and original downloads; a written offer should carry complete deciding values and an operable response.
+
+Have a fresh reviewer inspect those same three moments from the ordinary brief. Ask which visual decision they remember and whether they can complete the intended action. Keep the first assessment, make the consequential craft correction and replay the result. Use the existing [review](review.md) and [refinement](refinement.md) routes to finish the work in the same product.
+
 ## Materialize a coherent product system
 
 Write one short intent from the actual brief. The agent chooses these values; ordinary users do not select a mode or fill out this file. Use the existing product's vocabulary and meaningful sample content:
