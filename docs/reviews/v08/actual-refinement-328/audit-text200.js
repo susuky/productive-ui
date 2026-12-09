@@ -1,0 +1,13 @@
+const s=sessions['candidate-run'];const {auditInterface}=await import('file://'+path.join(owned,'skill321/scripts/audit-interface.mjs'));const {measureWorkspace}=await import('file://'+path.join(owned,'skill321/scripts/measure-workspace.mjs'));const {observeEnlargedText}=await import('file://'+path.join(owned,'skill321/scripts/text-enlargement.mjs'));const {createRequire}=await import('node:module');const req=createRequire(path.join(root,'package.json'));const am=req('@axe-core/playwright');const Axe=am.default||am.AxeBuilder;const out=[];
+for(const [w,h] of [[1440,900],[390,844],[320,568]]) {
+ await setSize(s,w,h);await s.page.goto(s.newUrl);await s.page.locator('.bn-editor').waitFor();await s.page.locator('.bn-editor').click();await s.page.keyboard.press('Control+Home');await s.page.locator('.document-heading').click({position:{x:5,y:5}});
+ const label='final-audit-'+w;const audit=await s.page.evaluate(auditInterface,{root:'.content-workspace'});const axe=await new Axe({page:s.page}).include('.content-workspace').analyze();await capture(s,label);fs.writeFileSync(path.join(evidence,label+'.audit.json'),JSON.stringify({audit,axe},null,2));out.push({label,findings:audit.findings?.length,axe:axe.violations.map(x=>({id:x.id,nodes:x.nodes.length}))});
+}
+for(const includeRoot of [true,false]) {
+ await setSize(s,320,568);await s.page.goto(s.newUrl);await s.page.locator('.bn-editor').waitFor();await s.page.locator('.bn-editor').click();await s.page.keyboard.press('Control+Home');await s.page.locator('.document-heading').click({position:{x:5,y:5}});
+ const initial=await s.page.evaluate(enlargeText,{factor:2,includeRoot});const label='final-text200-'+(includeRoot?'with-root':'fixed-root');await capture(s,label+'-reading');
+ await s.page.getByRole('button',{name:'文字格式',exact:true}).click();const after=await s.page.evaluate(observeEnlargedText,'format-menu-open');const audit=await s.page.evaluate(auditInterface,{root:'.content-workspace'});const controls=[];
+ for(const selector of ['.mobile-format-entry','.history-trigger','.block-formatting select','.block-formatting > button[aria-label="復原"]','.block-formatting > button[aria-label="重做"]','.formatting-more-trigger']) controls.push({selector,bounds:await s.page.evaluate(measureWorkspace,{workspace:selector})});
+ await capture(s,label+'-format');fs.writeFileSync(path.join(evidence,label+'.audit.json'),JSON.stringify({initial,after,audit,controls},null,2));out.push({label,findings:audit.findings,controls:controls.map(c=>({selector:c.selector,bounds:c.bounds.workspace}))});await s.page.keyboard.press('Escape');await s.page.evaluate(restoreText);
+}
+return out;

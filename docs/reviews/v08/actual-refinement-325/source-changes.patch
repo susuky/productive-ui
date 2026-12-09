@@ -1,0 +1,341 @@
+--- a/apps/web/src/App.tsx
++++ b/apps/web/src/App.tsx
+@@ -1085,13 +1085,13 @@
+             { label: coachText('分析與回顧', 'Analysis & review', '分析と振り返り'), items: analysisNav },
+         ];
+         const moreGroups = [
+-            { ...groups[0], items: recordingNav.filter(([url]) => !mobilePaths.has(url)) }, { ...groups[1], items: analysisNav.filter(([url]) => !mobilePaths.has(url)) },
++            { ...groups[0], items: recordingNav.filter(([url]) => url !== '/overview' && url !== '/train') }, { ...groups[1], items: analysisNav.filter(([url]) => !mobilePaths.has(url)) },
+             { label: t('設定'), items: settingsNav },
+         ];
+         const navigationLink = ([url, icon, label]: string[]) => <a href={'#' + url} key={url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined}><Icon name={icon}/>{t(label)}</a>;
+-        const moreActive = moreGroups.some(group => group.items.some(([url]) => activeRoute(path, url)));
++        const moreActive = moreGroups.some(group => group.items.some(([url]) => !mobilePaths.has(url) && activeRoute(path, url)));
+         const secondaryNav = [...recordingNav.slice(4), ...analysisNav];
+         const selectedSecondary = secondaryNav.find(([url]) => activeRoute(path, url));
+-        return <ActivityProvider key={ctx.user.id+':'+(ctx.privacyGeneration||0)} ctx={ctx}><div className="app-shell"><UxTraceCapture repo={ctx.repo} route={path}/><a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>{t("跳至主要內容")}</a><aside className="sidebar"><a className="brand" href="#/overview"><div className="brand-mark"><img src="/icon.svg" alt="" aria-hidden="true"/></div><strong>Training Atlas</strong></a><nav aria-label={t('主要導航')}><section className="nav-group daily-nav" aria-label={groups[0].label}>{recordingNav.slice(0, 4).map(navigationLink)}</section>{selectedSecondary && <section className="nav-group selected-secondary">{navigationLink(selectedSecondary)}</section>}<details className="sidebar-secondary"><summary>{coachText('規劃與回顧', 'Plan & review', '計画と振り返り')}</summary><section className="nav-group">{secondaryNav.filter(item => item !== selectedSecondary).map(navigationLink)}</section></details></nav><div className="sidebar-bottom"><div className="sidebar-settings-row"><a href="#/settings/data" className={activeRoute(path,'/settings/data') ? 'active' : ''} aria-current={activeRoute(path,'/settings/data') ? 'page' : undefined}><Icon name="settings"/>{t("資料與設定")}</a><div id="desktop-sync-slot" className="sidebar-sync-slot"/></div><AccountMenu key={this.state.user.id} name={this.state.user.name} logout={this.logout} route={path}/></div></aside><div className="main-shell"><header className={'topbar' + (this.state.reauthRequired ? ' requires-reauth' : '')}><MobileHeader route={path} onBack={() => { this.navigation?.back(); }}/><div className="topbar-actions">{this.state.reauthRequired && <Button onClick={this.reauthenticate}>{t("重新登入")}</Button>}<ShellSyncStatus><button className={'sync-indicator ' + (this.state.status === '已同步' ? 'synced' : '')} onClick={() => this.state.reauthRequired ? this.reauthenticate() : this.state.status === '有衝突' ? this.goto('/settings/sync') : this.sync()} aria-label={t(this.state.status === '有衝突' ? '有衝突，開啟同步詳情' : this.state.status)} title={t(this.state.status === '有衝突' ? '查看待處理紀錄' : this.state.reauthRequired ? '重新登入並同步本機紀錄' : this.state.status === '已同步' ? '紀錄與附件皆已同步' : '立即同步')}><span className="status-dot"/><span className="sync-label" aria-hidden="true" data-label={t(syncLabel[this.state.status]||this.state.status) + (this.state.pending > 0 ? ` (${this.state.pending})` : '')}/></button></ShellSyncStatus><span id="shell-coach-anchor" className="page-coach-anchor"/></div></header><ActivityDock ctx={ctx}/><main id="main-content" tabIndex={-1} className="main-content" key={this.state.user.id + ':' + path.split('/')[1]}><PageErrorBoundary route={path}><React.Suspense fallback={<div className="loading-state" role="status">{t("載入中…")}</div>}>{page}</React.Suspense></PageErrorBoundary></main></div><nav className="mobile-nav" aria-label={t("主要導航")}>{mobileNav.map(([url, icon, label]) => <a key={url} aria-label={t(label)} href={'#' + url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined}><Icon name={icon} size={20}/><span>{url === '/train' ? coachText('訓練', 'Log', '記録') : t(label)}</span></a>)}<button className={'mobile-more' + (moreActive ? ' active' : '')} aria-label={t('更多功能')} aria-haspopup="dialog" data-ux-action="open_more" onClick={()=>ctx.modal(t('更多功能'),<nav className="more-navigation" aria-label={t('更多功能')}>{moreGroups.map(group => <section className="nav-group" key={group.label} aria-label={group.label}><h2>{group.label}</h2>{group.items.map(([url,icon,label])=><a key={url} href={'#'+url} className={activeRoute(path, url) ? 'active' : ''} aria-current={activeRoute(path, url) ? 'page' : undefined} onClick={ctx.close}><Icon name={icon}/>{t(label)}</a>)}</section>)}</nav>)}><Icon name="more"/><span>{t('更多')}</span></button></nav>{pageReady && !path.startsWith('/coach') && <PageCoach key={ctx.user.id + ':' + (ctx.privacyGeneration || 0)} ctx={ctx} route={path} page={coachPage} request={coachRequest} blocked={!!this.state.modal}/>}{this.state.modal && <Modal title={this.state.modal.title} onClose={() => this.setState({ modal: null })}>{this.state.modal.content}</Modal>}{this.state.toast && <div className="toast" role="status"><span>{t(this.state.toast)}</span><button onClick={() => this.setState({ toast: '' })} aria-label={t("關閉提示")}><Icon name="close" size={16}/></button></div>}</div></ActivityProvider>;
++        return <ActivityProvider key={ctx.user.id+':'+(ctx.privacyGeneration||0)} ctx={ctx}><div className="app-shell"><UxTraceCapture repo={ctx.repo} route={path}/><a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>{t("跳至主要內容")}</a><aside className="sidebar"><a className="brand" href="#/overview"><div className="brand-mark"><img src="/icon.svg" alt="" aria-hidden="true"/></div><strong>Training Atlas</strong></a><nav aria-label={t('主要導航')}><section className="nav-group daily-nav" aria-label={groups[0].label}>{recordingNav.slice(0, 4).map(navigationLink)}</section>{selectedSecondary && <section className="nav-group selected-secondary">{navigationLink(selectedSecondary)}</section>}<details className="sidebar-secondary"><summary>{coachText('規劃與回顧', 'Plan & review', '計画と振り返り')}</summary><section className="nav-group">{secondaryNav.filter(item => item !== selectedSecondary).map(navigationLink)}</section></details></nav><div className="sidebar-bottom"><div className="sidebar-settings-row"><a href="#/settings/data" className={activeRoute(path,'/settings/data') ? 'active' : ''} aria-current={activeRoute(path,'/settings/data') ? 'page' : undefined}><Icon name="settings"/>{t("資料與設定")}</a><div id="desktop-sync-slot" className="sidebar-sync-slot"/></div><AccountMenu key={this.state.user.id} name={this.state.user.name} logout={this.logout} route={path}/></div></aside><div className="main-shell"><header className={'topbar' + (this.state.reauthRequired ? ' requires-reauth' : '')}><MobileHeader route={path} onBack={() => { this.navigation?.back(); }}/><div className="topbar-actions">{this.state.reauthRequired && <Button onClick={this.reauthenticate}>{t("重新登入")}</Button>}<ShellSyncStatus><button className={'sync-indicator ' + (this.state.status === '已同步' ? 'synced' : '')} onClick={() => this.state.reauthRequired ? this.reauthenticate() : this.state.status === '有衝突' ? this.goto('/settings/sync') : this.sync()} aria-label={t(this.state.status === '有衝突' ? '有衝突，開啟同步詳情' : this.state.status)} title={t(this.state.status === '有衝突' ? '查看待處理紀錄' : this.state.reauthRequired ? '重新登入並同步本機紀錄' : this.state.status === '已同步' ? '紀錄與附件皆已同步' : '立即同步')}><span className="status-dot"/><span className="sync-label" aria-hidden="true" data-label={t(syncLabel[this.state.status]||this.state.status) + (this.state.pending > 0 ? ` (${this.state.pending})` : '')}/></button></ShellSyncStatus><span id="shell-coach-anchor" className="page-coach-anchor"/></div></header><ActivityDock ctx={ctx}/><main id="main-content" tabIndex={-1} className="main-content" key={this.state.user.id + ':' + path.split('/')[1]}><PageErrorBoundary route={path}><React.Suspense fallback={<div className="loading-state" role="status">{t("載入中…")}</div>}>{page}</React.Suspense></PageErrorBoundary></main></div><nav className="mobile-nav" aria-label={t("主要導航")}>{mobileNav.map(([url, icon, label]) => <a key={url} aria-label={t(label)} href={'#' + url} className={(url !== '/overview' && url !== '/train' ? 'mobile-overflow-destination ' : '') + (activeRoute(path, url) ? 'active' : '')} aria-current={activeRoute(path, url) ? 'page' : undefined}><Icon name={icon} size={20}/><span>{url === '/train' ? coachText('訓練', 'Log', '記録') : t(label)}</span></a>)}<button className={'mobile-more' + (moreActive ? ' active' : '')} aria-label={t('更多功能')} aria-haspopup="dialog" data-ux-action="open_more" onClick={()=>ctx.modal(t('更多功能'),<nav className="more-navigation" aria-label={t('更多功能')}>{moreGroups.map(group => <section className="nav-group" key={group.label} aria-label={group.label}><h2>{group.label}</h2>{group.items.map(([url,icon,label])=><a key={url} href={'#'+url} className={(mobilePaths.has(url) ? 'mobile-overflow-destination ' : '') + (activeRoute(path, url) ? 'active' : '')} aria-current={activeRoute(path, url) ? 'page' : undefined} onClick={ctx.close}><Icon name={icon}/>{t(label)}</a>)}</section>)}</nav>)}><Icon name="more"/><span>{t('更多')}</span></button></nav>{pageReady && !path.startsWith('/coach') && <PageCoach key={ctx.user.id + ':' + (ctx.privacyGeneration || 0)} ctx={ctx} route={path} page={coachPage} request={coachRequest} blocked={!!this.state.modal}/>}{this.state.modal && <Modal title={this.state.modal.title} onClose={() => this.setState({ modal: null })}>{this.state.modal.content}</Modal>}{this.state.toast && <div className="toast" role="status"><span>{t(this.state.toast)}</span><button onClick={() => this.setState({ toast: '' })} aria-label={t("關閉提示")}><Icon name="close" size={16}/></button></div>}</div></ActivityProvider>;
+     }
+ }
+--- a/apps/web/src/components/TrainingBench.css
++++ b/apps/web/src/components/TrainingBench.css
+@@ -0,0 +1,176 @@
++/* Direction A: precision training bench. Uses the person's existing palette. */
++html body .app-shell {--radius:12px}
++html body .app-shell .sidebar {background:var(--bg);border-color:var(--line)}
++html body .app-shell .sidebar nav a,html body .app-shell .sidebar-secondary>summary {border-radius:7px;font-weight:500}
++html body .app-shell .sidebar nav a.active {background:var(--surface);box-shadow:inset 3px 0 var(--accent);color:var(--ink)}
++html body .app-shell .sidebar nav a.active svg {color:var(--accent)}
++html body .app-shell .main-content .today-overview.atlas-today:not(.is-first-day) .today-heading h1 {font-size:1.25rem;font-weight:600}
++html body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper] {
++ background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;
++ --workout-ink:var(--ink);--workout-muted:var(--appearance-muted);--muted:var(--appearance-muted);--line:var(--appearance-line);
++ padding:1.4rem 1.5rem;gap:.55rem 1.5rem;box-shadow:inset 3px 0 var(--accent);
++}
++html body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper] h2.active-session-title {font-family:inherit;font-size:2rem;line-height:1.2;font-weight:650;letter-spacing:-.035em;color:var(--ink);max-inline-size:30ch;text-wrap:pretty}
++html body .today-workout[data-session-layout=paper] .active-session-heading {color:var(--muted);font-size:.8125rem;gap:.5rem 1rem}
++html body .today-workout[data-session-layout=paper] .active-session-status>span {background:var(--accent);width:6px;height:6px}
++html body .today-workout[data-session-layout=paper] .active-session-count strong {font-size:1.125rem;color:var(--ink)}
++html body .today-workout[data-session-layout=paper] .active-session-actions {gap:.5rem .8rem}
++html body .today-workout[data-session-layout=paper] .active-session-actions>.btn.primary {background:var(--accent);color:var(--on-accent);border-color:transparent;border-radius:8px;min-block-size:48px;padding:.6rem 1rem;font-size:.9375rem;font-weight:650}
++html body .today-workout[data-session-layout=paper] .active-session-actions>.btn.primary:hover {background:var(--accent-hover)}
++html body .today-workout[data-session-layout=paper] .active-session-disclosure {color:var(--muted);font-size:.75rem}
++html body .today-workout[data-session-layout=paper] .active-session-disclosure svg {color:var(--accent)}
++html body .today-workout[data-session-layout=paper] .active-session-preview {margin:.65rem 0 0;padding:1rem 0 0;border-color:var(--line);gap:.75rem 1.5rem}
++html body .today-workout[data-session-layout=paper] .active-session-preview>li {grid-template-columns:44px minmax(0,1fr) auto;gap:10px}
++html body .today-workout[data-session-layout=paper] .active-session-preview>li:nth-child(even) {border-color:var(--line)}
++html body .today-workout[data-session-layout=paper] .active-session-image,html body .today-workout[data-session-layout=paper] .active-session-image :is(.exercise-thumbnail,img) {width:44px;height:44px;border-radius:6px}
++html body .today-workout[data-session-layout=paper] .active-session-exercise>strong {font-size:.9375rem;font-weight:600}
++html body .today-workout[data-session-layout=paper] .active-session-exercise>small {font-size:.75rem;color:var(--muted)}
++html body .today-workout[data-session-layout=paper] .active-session-load {color:var(--ink);font-size:1.125rem}
++html body .today-workout[data-session-layout=paper] .active-session-load small {color:var(--muted);font-size:.75rem}
++html body .today-workout[data-session-layout=paper]>.today-workout-footer,html body .today-workout[data-session-layout=paper]>.today-plan-list {color:var(--muted)}
++html body .today-workout[data-session-layout=paper] :focus-visible {outline-color:var(--accent)}
++html body .app-shell .main-content .today-overview.atlas-today .overview-layout-block>.overview-activity {background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:1rem 0 0}
++html body .app-shell .main-content .today-overview.atlas-today .overview-exercise-progress>button {padding:.95rem 0}
++html body .app-shell .main-content .today-overview.atlas-today [data-exercise-progress] .progress-value {font-size:2rem;font-weight:600;letter-spacing:-.04em}
++html body .app-shell .main-content .today-overview.atlas-today .overview-activity .chart-readout {background:var(--surface);border-radius:8px}
++html body .app-shell .main-content .today-overview.atlas-today .section-heading h2,html body .app-shell .main-content .today-overview.atlas-today .today-timeline h2 {font-size:1rem;font-weight:600}
++html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .session-title h1 {font-size:2rem;line-height:1.2;letter-spacing:-.035em}
++html body .app-shell .main-content .training-page .workout-editor.atlas-ledger>.workout-command-bar {border-bottom:1px solid var(--line);padding-block:.25rem .75rem}
++html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member))>.training-exercise-block {border:0}
++html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member)) .routine-block {padding:1.25rem;margin:1rem 0 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);column-gap:1.75rem}
++html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table :is(input,select):not(:disabled) {background:var(--bg);border:1px solid var(--line);border-radius:7px;font-weight:600}
++html body .app-shell .main-content .training-page .workout-editor.atlas-ledger tbody[data-next-set=true] .routine-set-control {border-color:var(--accent)}
++html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-title h2,html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .exercise-analysis-link {font-size:1.3rem;line-height:1.25}
++html body .app-shell .main-content .exercise-comparison {border-radius:12px;background:var(--surface);border-color:var(--line);box-shadow:none}
++html body .app-shell .main-content .strength-exercise-chip {border-radius:6px;background:var(--bg)}
++html body .app-shell .main-content .strength-navigation button {font-weight:500}
++html body .app-shell .main-content .strength-navigation button.selected {color:var(--ink);border-color:var(--accent)}
++html body .app-shell .main-content .chart-inspection {background:var(--bg);border-radius:8px}
++@media(max-width:1099px) {
++ html body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper] {padding:1rem;gap:.5rem}
++ html body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper] h2.active-session-title {font-size:1.5rem;line-height:1.25}
++ html body .today-workout[data-session-layout=paper] .active-session-preview {padding:.75rem 0 0;margin:.25rem 0 0;gap:0}
++ html body .today-workout[data-session-layout=paper] .active-session-preview>li {padding:.45rem 0}
++ html body .today-workout[data-session-layout=paper] .active-session-preview>li:nth-child(even) {padding-inline-start:0;border-color:var(--line)}
++ html body .today-workout[data-session-layout=paper] .active-session-actions>.btn.primary {min-block-size:44px;font-size:.875rem;padding:.5rem .75rem}
++ html body .today-workout[data-session-layout=paper] .active-session-load {font-size:1rem}
++}
++@media(max-width:760px) {
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .session-title h1 {font-size:1.25rem}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member)) .routine-block {padding:1rem .65rem;margin-inline:-.25rem;border-radius:8px}
++ html body .app-shell .main-content .today-overview.atlas-today [data-exercise-progress] .progress-value {font-size:1.75rem}
++ html body .app-shell .mobile-nav {box-shadow:none;background:var(--sidebar);border-color:var(--line)}
++}
++@container active-session (max-width:18em) {
++ html body .today-workout[data-session-layout=paper] .active-session-preview>li {grid-template-columns:36px minmax(0,1fr);gap:4px 10px}
++ html body .today-workout[data-session-layout=paper] .active-session-image,html body .today-workout[data-session-layout=paper] .active-session-image :is(.exercise-thumbnail,img) {width:36px;height:36px}
++ html body .today-workout[data-session-layout=paper] .active-session-load {grid-column:2;grid-row:2;align-items:flex-start}
++ html body .today-workout[data-session-layout=paper] .active-session-load>span {white-space:normal}
++}
++
++/* The same current-work surface spans the workout and its evidence. */
++@container training (min-width:64em) {
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger>.workout-exercises:not(:has(.superset-member)) {grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member)) .routine-block {display:block;padding:1rem}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block>header {display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:.75rem .25rem;margin-block-end:1rem}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-heading {display:flex;flex-direction:row;gap:.75rem;min-inline-size:0;grid-column:1;grid-row:1}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-heading>:first-child,html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-heading>:first-child>img {width:48px;height:48px;min-width:48px;border-radius:7px}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-title {grid-column:auto;grid-row:auto}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-title h2,html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .exercise-analysis-link {font-size:1.125rem}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] .previous-cell {width:6.25rem}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table .previous-value {white-space:normal;font-size:.75rem}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table .metric-cell input,html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table .set-effort-controls select {font-size:1.125rem;padding-inline:.25rem}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-plan-reference {font-size:.8125rem}
++}
++html body .app-shell .main-content .strength-scope-toolbar {gap:.5rem 1rem;margin-block-end:1rem}
++html body .app-shell .main-content .strength-scope-toolbar>.strength-period-controls {flex:0 1 auto}
++html body .app-shell .main-content .strength-scope-toolbar>time {flex:1 1 8em;min-inline-size:0;max-inline-size:20em;margin-inline-start:auto;text-align:end;line-height:1.4}
++html body .app-shell .main-content .exercise-comparison>.strength-toolbar {justify-content:flex-start;margin-block-end:.75rem}
++html body .app-shell .main-content .strength-selected-exercises {align-items:stretch;gap:.5rem;margin:.5rem 0 1rem}
++html body .app-shell .main-content .strength-selected-exercises>.strength-exercise-picker {margin-inline-start:0}
++html body .app-shell .main-content .strength-selected-exercises>.strength-exercise-picker>summary {height:100%;border:1px dashed var(--line);border-radius:6px;padding-inline:.75rem}
++html body .app-shell .main-content .strength-exercise-chip {padding-inline:.5rem .125rem;gap:.25rem}
++html body .app-shell .main-content .strength-exercise-chip .strength-chip-remove {flex-basis:36px;min-inline-size:36px;min-block-size:44px}
++@media(max-width:760px) {
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger>.workout-session-header>.compact-session-top {padding-block-end:2px}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger:has(>.workout-command-bar)>.workout-command-bar {padding-block:0 6px;gap:4px}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-command-bar>.session-date-summary {flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px .65rem;min-block-size:44px}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member)) .routine-block {margin-block-start:.65rem}
++ html body .app-shell .main-content:has(.strength-navigation)>.page-heading {margin-block-end:.75rem}
++ html body .app-shell .main-content:has(.strength-navigation)>.page-heading h1 {font-size:1.75rem}
++ html body .app-shell .main-content .strength-navigation {margin-block-end:.75rem;padding:.1875rem;border-radius:8px}
++ html body .app-shell .main-content .strength-navigation button {min-block-size:44px;padding:.5rem .75rem}
++ html body .app-shell .main-content .strength-scope-toolbar {margin-block-end:.75rem;gap:.5rem}
++ html body .app-shell .main-content .strength-scope-toolbar>time {flex-basis:8em;font-size:.75rem}
++ html body .app-shell .main-content .strength-scope-toolbar .strength-period-controls select {font-size:.875rem;min-inline-size:0}
++ html body .app-shell .main-content .exercise-comparison {padding:.75rem;border-radius:10px}
++ html body .app-shell .main-content .exercise-comparison>.strength-toolbar {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:.5rem;margin-block-end:.5rem}
++ html body .app-shell .main-content .exercise-comparison>.strength-toolbar>select,html body .app-shell .main-content .strength-calculation-controls select {min-inline-size:0;width:100%;max-inline-size:100%;padding-inline-start:.6rem}
++ html body .app-shell .main-content .strength-calculation-controls {min-inline-size:0}
++ html body .app-shell .main-content .strength-selected-exercises {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:.8125rem}
++ html body .app-shell .main-content .strength-exercise-chip {min-inline-size:0;gap:.125rem;padding-inline:.375rem .0625rem}
++ html body .app-shell .main-content .strength-exercise-chip button {padding-inline:.125rem;font-size:inherit;overflow-wrap:normal;line-height:1.3}
++ html body .app-shell .main-content .strength-selected-exercises>.strength-exercise-picker>summary {padding:.25rem .5rem;font-size:inherit}
++ html body .app-shell .main-content .strength-selected-exercises>.strength-exercise-picker {min-inline-size:0;position:static}
++ html body .app-shell .main-content .exercise-comparison {position:relative}
++ html body .app-shell .main-content .strength-picker-content {inset-inline:.75rem;top:auto;width:auto;max-inline-size:calc(100% - 1.5rem);margin-block-start:.25rem}
++}
++@container workspace (max-width:17em) {
++ html body .app-shell .main-content .exercise-comparison>.strength-toolbar,html body .app-shell .main-content .strength-selected-exercises {grid-template-columns:minmax(0,1fr)}
++ html body .app-shell .main-content .strength-scope-toolbar>time {text-align:start;max-inline-size:none;flex-basis:100%}
++}
++
++@media(max-width:360px) {
++ html body .today-workout[data-session-layout=paper] .active-session-actions {flex-wrap:nowrap;gap:8px}
++ html body .today-workout[data-session-layout=paper] .active-session-actions>.btn.primary {flex:1 1 auto;min-inline-size:0}
++ html body .today-workout[data-session-layout=paper] .active-session-disclosure {flex:0 0 44px;min-inline-size:44px;min-block-size:44px;border:1px solid var(--line);border-radius:8px}
++ html body .today-workout[data-session-layout=paper] .active-session-disclosure>span {position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
++}
++@media(max-width:220px) {
++ html body .today-workout[data-session-layout=paper] .active-session-actions {flex-wrap:wrap}
++ html body .today-workout[data-session-layout=paper] .active-session-actions>.btn.primary {flex-basis:100%}
++}
++
++/* Narrow work areas keep the exercise name below its image and actions. */
++@container training (max-width:16em) {
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block>header {display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:.5rem;margin-block-end:.75rem}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .set-block-heading {display:contents}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .set-block-heading>.exercise-thumbnail {grid-column:1;grid-row:1}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .set-block-title {display:block;grid-column:1/-1;grid-row:2;min-inline-size:0}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .set-block-title>h2 {margin:0}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .exercise-analysis-link {max-inline-size:100%;overflow-wrap:normal;word-break:normal;text-align:start}
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block>header>.workout-exercise-actions {grid-column:2;grid-row:1}
++}
++/* At actual 200% page zoom the bottom Today link already provides home. */
++@media(max-width:280px) {
++ html body .app-shell .topbar {display:flex;justify-content:space-between;gap:4px;padding-inline:4px}
++ html body .app-shell .topbar .mobile-heading,html body .app-shell .topbar .topbar-actions {display:contents}
++ html body .app-shell .topbar .mobile-heading:has(.mobile-back)>.mobile-brand {display:none}
++ html body .app-shell .topbar .sync-indicator {flex:0 0 44px;min-inline-size:44px;min-block-size:44px;padding-inline:0;justify-content:center}
++}
++
++/* One existing navigation row at the smallest usable page widths. */
++html body .more-navigation .mobile-overflow-destination {display:none}
++html body .app-shell .main-content .workout-editor .session-save-state:has(.session-local-confirmation) {display:inline-flex}
++html body .app-shell .main-content .workout-editor .session-local-confirmation {display:inline-flex;align-items:center;gap:.25rem;position:static;inline-size:auto;block-size:auto;margin:0;padding:0;overflow:visible;clip:auto;clip-path:none;white-space:nowrap;color:var(--muted)}
++html body .app-shell .main-content .workout-editor .session-local-confirmation>svg {color:var(--accent);flex:none}
++html body .app-shell .main-content .workout-editor .session-save-inline,html body .app-shell .main-content .workout-editor .session-finish {white-space:normal;line-height:1.25}
++@media(max-width:760px) {
++ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger:has(>.workout-command-bar)>.workout-command-bar>.session-date-summary {flex:1 1 3.5rem;min-inline-size:0}
++ html body .app-shell .main-content .workout-editor .workout-quick-actions {gap:4px}
++}
++@media(max-width:280px) {
++ html body .app-shell>.mobile-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding-block:3px max(3px,env(safe-area-inset-bottom));padding-inline:4px}
++ html body .app-shell>.mobile-nav>.mobile-overflow-destination {display:none}
++ html body .more-navigation .mobile-overflow-destination {display:flex}
++ html body .app-shell>.mobile-nav:has(>.mobile-overflow-destination.active)>.mobile-more {color:var(--accent);background:var(--accent-bg)}
++ html body .app-shell>.mobile-nav :is(a,.mobile-more) {min-inline-size:44px;min-block-size:44px;padding:2px 0;gap:2px}
++ html body .app-shell:has(.mobile-nav) .main-content {padding-block-end:calc(5rem + env(safe-area-inset-bottom))}
++}
++
++html body .app-shell .main-content .workout-editor .session-save-inline {padding-inline:.5rem}
++
++/* Keep the existing save feedback scoped to set values beside the notes action. */
++@media (max-width: 480px) {
++  .training-page .session-local-confirmation > svg { display: none; }
++}
+--- a/apps/web/src/components/WorkoutForm.tsx
++++ b/apps/web/src/components/WorkoutForm.tsx
+@@ -280,6 +280,6 @@
+             <dl>{conflict.fields.filter(key => key !== 'nameMode' || !conflict.fields.includes('name')).map(key => <div key={key}><dt>{conflictLabel(key)}</dt><dd>{c('同步：', 'Synced: ', '同期済み：')}{conflictValue(key, conflict.row.data)}</dd><dd>{c('我的修改：', 'My edit: ', '自分の変更：')}{conflictValue(key, conflict.changes)}</dd></div>)}</dl>
+             <div className="button-row"><Button disabled={busy} onClick={() => resolveConflict(true)}>{c('採用同步值', 'Use synced values', '同期した値を使う')}</Button><Button disabled={busy} onClick={() => resolveConflict(false)}>{c('保留我的修改', 'Keep my edits', '自分の変更を残す')}</Button></div>
+         </div>}
+-        <div className="workout-form-actions">{row && noteStatus !== 'saved' && <span className="session-note-status" role="status">{busy ? c('儲存中…', 'Saving…', '保存中…') : noteStatus === 'pending' ? c('正在保留草稿…', 'Keeping draft…', '下書きを保存中…') : c('草稿已保留・尚未儲存', 'Draft retained · not submitted', '下書き保存済み・未確定')}</span>}<Button type="submit" kind="primary" disabled={busy || !ready}>{t(busy ? row ? '儲存中…' : '建立中…' : row ? '儲存' : '建立')}</Button>{row ? <Button className="session-note-toggle" disabled={fieldsLocked} aria-label={noteFocused ? t('訓練設定') : t('當日筆記')} title={noteFocused ? t('訓練設定') : t('當日筆記')} onClick={() => setNoteFocused(value => !value)}><Icon name={noteFocused ? 'settings' : 'edit'} size={20}/>{t(noteFocused ? '設定' : '筆記')}</Button> : <Button disabled={busy} onClick={ctx.close}>{t('取消')}</Button>}</div>
++        <div className="workout-form-actions">{row && noteStatus !== 'saved' && <span className="session-note-status" role="status">{busy ? c('儲存中…', 'Saving…', '保存中…') : noteStatus === 'pending' ? c('正在保留草稿…', 'Keeping draft…', '下書きを保存中…') : c('草稿已保留・尚未儲存', 'Draft retained · not submitted', '下書き保存済み・未確定')}</span>}<Button type="submit" kind="primary" disabled={busy || !ready}>{busy ? t(row ? '儲存中…' : '建立中…') : row ? noteFocused ? c('儲存筆記', 'Save notes', 'メモを保存') : c('儲存修改', 'Save changes', '変更を保存') : t('建立')}</Button>{row ? <Button className="session-note-toggle" disabled={fieldsLocked} aria-label={noteFocused ? t('訓練設定') : t('當日筆記')} title={noteFocused ? t('訓練設定') : t('當日筆記')} onClick={() => setNoteFocused(value => !value)}><Icon name={noteFocused ? 'settings' : 'edit'} size={20}/>{t(noteFocused ? '設定' : '筆記')}</Button> : <Button disabled={busy} onClick={ctx.close}>{t('取消')}</Button>}</div>
+     </form>;
+ }
+--- a/apps/web/src/lib/offline-backup.ts
++++ b/apps/web/src/lib/offline-backup.ts
+@@ -130,6 +130,40 @@
+     return drafts;
+ }
+ 
++/** Keep pending notes beside the saved session, including an intentionally empty draft. */
++async function sessionNoteDrafts(ctx: BackupContext, rows: RecordRow[]) {
++    const generation = await ctx.repo.meta<number>('privacyGeneration') || 0;
++    const drafts: { key: string; value: any }[] = [];
++    for (const session of rows.filter(row => row.kind === 'sessions' && !row.deletedAt && row.userId === ctx.user.id)) {
++        const key = 'session-note:v1:' + ctx.user.id + ':' + session.id;
++        await pendingTrainingWrite(ctx.repo, key);
++        const value = await ctx.repo.meta<any>(key);
++        if (value?.userId === ctx.user.id && value.generation === generation && typeof value.note === 'string')
++            drafts.push({ key, value });
++    }
++    return drafts;
++}
++
++function sessionNoteDraftEntries(header: any, rows: RecordRow[], sourceOwner: string) {
++    const sessions = new Set(rows.filter(row => row.kind === 'sessions' && !row.deletedAt && row.userId === sourceOwner)
++        .map(row => 'session-note:v1:' + sourceOwner + ':' + row.id));
++    return (header?.sessionNoteDrafts || []).filter((entry: any) => sessions.has(entry.key)
++        && entry.value?.userId === sourceOwner && typeof entry.value.note === 'string');
++}
++
++async function restoreSessionNoteDrafts(ctx: BackupContext, header: any, rows: RecordRow[], sourceOwner: string, current: () => boolean, progress: (completed: number) => Promise<void> = async () => {}) {
++    const generation = await ctx.repo.meta<number>('privacyGeneration') || 0;
++    const prefix = 'session-note:v1:' + sourceOwner + ':';
++    const entries = sessionNoteDraftEntries(header, rows, sourceOwner);
++    for (let index = 0; index < entries.length; index++) {
++        active(current);
++        const entry = entries[index], sessionId = entry.key.slice(prefix.length);
++        await ctx.repo.meta('session-note:v1:' + ctx.user.id + ':' + sessionId,
++            { ...entry.value, userId: ctx.user.id, generation }, generation);
++        await progress(index + 1);
++    }
++}
++
+ function trainingDraftEntries(header: any, rows: RecordRow[]) {
+     const blocks = new Set(rows.filter(row => row.kind === 'blocks' && !row.deletedAt).map(row => 'training-input:' + row.id));
+     return (header?.trainingDrafts || []).filter((entry: any) => blocks.has(entry.key) && Array.isArray(entry.value?.drafts) && entry.value.edits);
+@@ -184,9 +218,10 @@
+     const ordered = [...rows.values()].sort((a, b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) || a.id.localeCompare(b.id));
+     const drafts = await planDrafts(ctx);
+     const inputs = await trainingDrafts(ctx, localRows);
++    const notes = await sessionNoteDrafts(ctx, localRows);
+     const encoder = new TextEncoder();
+     async function* frames() {
+-        yield encoder.encode(JSON.stringify({ type: 'header', value: { ...header, ownerId: ctx.user.id, planDrafts: drafts, trainingDrafts: inputs } }) + '\n');
++        yield encoder.encode(JSON.stringify({ type: 'header', value: { ...header, ownerId: ctx.user.id, planDrafts: drafts, trainingDrafts: inputs, sessionNoteDrafts: notes } }) + '\n');
+         for (const row of ordered) { active(current, signal); yield encoder.encode(JSON.stringify({ type: 'record', value: row }) + '\n'); }
+         for (const frame of otherFrames) { active(current, signal); yield encoder.encode(frame + '\n'); }
+     }
+@@ -296,7 +331,8 @@
+ export async function restoreBackupDrafts(ctx: BackupContext, file: Blob, current: () => boolean, signal: AbortSignal, progress: RestoreProgress = async () => {}) {
+     const bundle = await readLocalBundle(file, current, signal);
+     const planCount = planDraftEntries(bundle.header, bundle.manifest.ownerId).length;
+-    const draftCount = planCount + trainingDraftEntries(bundle.header, bundle.rows).length;
++    const trainingCount = trainingDraftEntries(bundle.header, bundle.rows).length;
++    const draftCount = planCount + trainingCount + sessionNoteDraftEntries(bundle.header, bundle.rows, bundle.manifest.ownerId).length;
+     const step: BackupRestoreStep = { phase: 'media', restoredRecords: bundle.rows.length, completedMedia: 0, mediaCount: bundle.manifest.entries.filter(entry => entry.type === 'media').length, completedDrafts: 0, draftCount };
+     const report = async (patch: Partial<BackupRestoreStep>) => { Object.assign(step, patch); await progress({ ...step }); };
+     await report({});
+@@ -304,6 +340,7 @@
+     await report({ phase: 'drafts' });
+     await restorePlanDrafts(ctx, bundle.header, bundle.manifest.ownerId, current, completedDrafts => report({ completedDrafts }));
+     await restoreTrainingDrafts(ctx, bundle.header, bundle.rows, current, completed => report({ completedDrafts: planCount + completed }));
++    await restoreSessionNoteDrafts(ctx, bundle.header, bundle.rows, bundle.manifest.ownerId, current, completed => report({ completedDrafts: planCount + trainingCount + completed }));
+     active(current, signal);
+     await report({ phase: 'finishing' });
+     return { ...step, completedMediaIds: bundle.manifest.entries.filter(entry => entry.type === 'media').map(entry => entry.id) };
+@@ -321,7 +358,8 @@
+         if (!row.deletedAt) validateData(row.kind, row.data);
+     }
+     const planCount = planDraftEntries(header, manifest.ownerId).length;
+-    const step: BackupRestoreStep = { phase: 'media', restoredRecords: 0, completedMedia: 0, mediaCount: manifest.entries.filter(entry => entry.type === 'media').length, completedDrafts: 0, draftCount: planCount + trainingDraftEntries(header, rows).length };
++    const trainingCount = trainingDraftEntries(header, rows).length;
++    const step: BackupRestoreStep = { phase: 'media', restoredRecords: 0, completedMedia: 0, mediaCount: manifest.entries.filter(entry => entry.type === 'media').length, completedDrafts: 0, draftCount: planCount + trainingCount + sessionNoteDraftEntries(header, rows, manifest.ownerId).length };
+     const report = async (patch: Partial<BackupRestoreStep>) => { Object.assign(step, patch); await progress({ ...step }); };
+     await report({});
+     const { generation, media } = await restoreBackupMedia(ctx, manifest, chunks, current, signal, completedMedia => report({ completedMedia }));
+@@ -331,6 +369,7 @@
+     await report({ phase: 'drafts', restoredRecords: rows.length });
+     await restorePlanDrafts(ctx, header, manifest.ownerId, current, completedDrafts => report({ completedDrafts }));
+     await restoreTrainingDrafts(ctx, header, rows, current, completed => report({ completedDrafts: planCount + completed }));
++    await restoreSessionNoteDrafts(ctx, header, rows, manifest.ownerId, current, completed => report({ completedDrafts: planCount + trainingCount + completed }));
+     await report({ phase: 'finishing' });
+     await ctx.repo.meta(cacheKey, { file, cursor: '0', privacyGeneration: generation }, generation);
+     await ctx.repo.meta('offline-native-restore', { file, privacyGeneration: generation }, generation);
+--- a/apps/web/src/main.tsx
++++ b/apps/web/src/main.tsx
+@@ -7,6 +7,7 @@
+ import { initializeAppearance } from './lib/appearance.ts';
+ import './components/AppearanceSettings.css';
+ import './components/AtlasVisual.css';
++import './components/TrainingBench.css';
+ initializeAppearance();
+ ReactDOM.render(<App />, document.getElementById('root'));
+ if ('serviceWorker' in navigator) {
+--- a/apps/web/src/pages/ExerciseInsights.tsx
++++ b/apps/web/src/pages/ExerciseInsights.tsx
+@@ -69,15 +69,15 @@
+     return <>
+         <Heading title={copy('分析', 'Analysis')}/>
+         <StrengthNavigation ctx={ctx} active={view}/>
+-        <div className="strength-toolbar"><StrengthPeriodControls range={range} change={change}/>{view !== 'powerlifting' && <time className="muted small">{range.from} — {range.to}</time>}</div>
++        <div className="strength-toolbar strength-scope-toolbar"><StrengthPeriodControls range={range} change={change}/>{view !== 'powerlifting' && <time className="muted small">{range.from} — {range.to}</time>}</div>
+         {view === 'training' ? <><TrainingLoadReport ctx={ctx} from={range.from} to={range.to}/><TrainingReview ctx={ctx} from={range.from} to={range.to} weekStartsOn={getPreferences().weekStartsOn}/></> : view === 'powerlifting' ? <PowerliftingInsights ctx={ctx} range={range} metric={params.get('powerMetric') === 'gl' ? 'gl' : 'total'} selectedDate={params.get('powerDay') || ''} change={change}/> : <>
+             <section className="panel exercise-comparison">
+                 <div className="strength-toolbar">
+                     <select aria-label={copy('分析指標', 'Analysis metric')} value={metric} onChange={event => change({ metric: event.target.value })}>{(availableMetrics.length ? availableMetrics : metricKeys.slice(0, 5)).map(key => <option key={key} value={key}>{strengthMetricLabel(key)}</option>)}</select>
+                     {metric === 'estimated_1rm' && <StrengthCalculationControls ctx={ctx} metric={false}/>}
+-                    <details className="strength-exercise-picker"><summary><Icon name="plus" size={16}/>{copy('加入動作', 'Add exercise')}</summary><div className="strength-picker-content"><input type="search" aria-label={copy('搜尋動作', 'Search exercises')} placeholder={copy('搜尋動作', 'Search exercises')} value={search} onChange={event => setSearch(event.target.value)}/><div className="strength-picker-results">{matches.map(exercise => <button key={exercise.exerciseId} disabled={selected.length >= 6} onClick={event => { event.currentTarget.closest('details')!.open = false; selectExercises([...selected, exercise.exerciseId]); setSearch(''); }}>{exerciseName(exercise.name)}</button>)}{!matches.length && <p>{copy('沒有符合的動作', 'No matching exercises')}</p>}</div></div></details>
++
+                 </div>
+-                <div className="strength-selected-exercises">{historyExercises.map((exercise, index) => <div className="strength-exercise-chip" key={exercise.exerciseId}><span className="strength-chip-color" aria-hidden="true" style={{ background: STRENGTH_COLORS[index % 6] }}/><button onClick={() => goExercise(exercise.exerciseId)}>{exerciseName(exercise.name)}</button><button className="strength-chip-remove" aria-label={copy('移除 ' + exerciseName(exercise.name), 'Remove ' + exerciseName(exercise.name))} onClick={() => selectExercises(selected.filter(id => id !== exercise.exerciseId))}><Icon name="close" size={14}/></button></div>)}</div>
++                <div className="strength-selected-exercises">{historyExercises.map((exercise, index) => <div className="strength-exercise-chip" key={exercise.exerciseId}><span className="strength-chip-color" aria-hidden="true" style={{ background: `var(--appearance-chart-${index % 6}, ${STRENGTH_COLORS[index % 6]})` }}/><button onClick={() => goExercise(exercise.exerciseId)}>{exerciseName(exercise.name)}</button><button className="strength-chip-remove" aria-label={copy('移除 ' + exerciseName(exercise.name), 'Remove ' + exerciseName(exercise.name))} onClick={() => selectExercises(selected.filter(id => id !== exercise.exerciseId))}><Icon name="close" size={14}/></button></div>)}<details className="strength-exercise-picker"><summary><Icon name="plus" size={16}/>{copy('加入動作', 'Add exercise')}</summary><div className="strength-picker-content"><input type="search" aria-label={copy('搜尋動作', 'Search exercises')} placeholder={copy('搜尋動作', 'Search exercises')} value={search} onChange={event => setSearch(event.target.value)}/><div className="strength-picker-results">{matches.map(exercise => <button key={exercise.exerciseId} disabled={selected.length >= 6} onClick={event => { event.currentTarget.closest('details')!.open = false; selectExercises([...selected, exercise.exerciseId]); setSearch(''); }}>{exerciseName(exercise.name)}</button>)}{!matches.length && <p>{copy('沒有符合的動作', 'No matching exercises')}</p>}</div></div></details></div>
+                 {selected.length ? <StrengthChart lines={lines} unit={strengthMetricUnit(metric)} label={strengthMetricLabel(metric)} from={range.from} to={range.to} onPoint={point => point.exerciseId && goExercise(point.exerciseId, point.date)}/> : <div className="strength-chart-empty">{copy('選擇要比較的動作', 'Choose exercises to compare')}</div>}
+             </section>
+             {!!exercises.length && <section className="panel strength-table-scroll"><table className="strength-summary-table"><thead><tr><th>{copy('動作', 'Exercise')}</th><th>{['total_reps', 'volume', 'total_time', 'total_distance'].includes(metric) ? copy('期間合計', 'Period total') : copy('最高', 'Best')}</th><th>{copy('最近一次', 'Latest')}</th><th>{copy('訓練次數', 'Sessions')}</th><th>{copy('組數', 'Sets')}</th></tr></thead><tbody>{exercises.map(exercise => {
+--- a/apps/web/src/pages/Training.tsx
++++ b/apps/web/src/pages/Training.tsx
+@@ -1124,7 +1124,7 @@
+                 <header className="workout-session-header"><div className="session-top compact-session-top"><Button kind="text small session-back" aria-label={this.returnPath()?.startsWith('/insights') ? strengthCopy('返回分析', 'Back to analysis') : this.returnPath()?.startsWith('/journal') ? t('返回日誌') : this.returnPath() ? strengthCopy('返回', 'Back') : t('返回列表')} disabled={disabled} onClick={this.backToJournal}><span className="flipped"><Icon name="arrow" size={18}/></span></Button><div className="grow"><SessionTitle key={session.id} title={sessionDisplayName(session.data) || t('訓練紀錄')}/></div></div>
+ 
+                 </header><div className="workout-command-bar"><div className="session-date-summary"><TrainingDate date={session.data.date}/>{session.data.status==='active'&&editorSetCount>0&&<span className="session-set-progress" aria-label={c(recordedSets+'／'+editorSetCount+' 組已記錄',recordedSets+' of '+editorSetCount+' sets recorded',editorSetCount+' セット中 '+recordedSets+' セット記録済み')}>{c(recordedSets+'／'+editorSetCount+' 組已記錄',recordedSets+'/'+editorSetCount+' recorded',recordedSets+'/'+editorSetCount+' セット記録済み')}</span>}</div>
+-                <p className="session-context"><span className="session-date-status"><span className="session-status-label">{session.data.status === 'active' ? t('進行中') : session.data.status === 'skipped' ? t('未進行') : t('已記錄')}</span></span>{entriesReady && <span ref={this.savedState} className="session-save-state" role="status" tabIndex={-1} title={!hasPending ? c('已存本機', 'Saved locally', '端末に保存済み') : undefined}>{hasPending ? <Button className="session-save-inline" kind="primary small" disabled={disabled || activityBusy} aria-label={c('儲存修改', 'Save changes', '変更を保存')} data-ux-action="save_workout" onClick={()=>this.saveSession(session)}>{this.state.saving?t('儲存中'):t('儲存')}</Button> : <span className="session-local-confirmation"><Icon name="check" size={16}/><span className="sr-only">{c('已存本機', 'Saved locally', '端末に保存済み')}</span></span>}</span>}{(linkedActivity || readyToFinish) ? <Button kind="primary small session-finish" disabled={disabled || activityBusy} aria-label={c('結束訓練', 'Finish workout', 'トレーニングを終了')} data-ux-action="complete_workout" onClick={() => this.saveSession(session, linkedActivity ? 'complete' : 'finish')}>{c('完成', 'Finish', '終了')}</Button> : null}</p>
++                <p className="session-context"><span className="session-date-status"><span className="session-status-label">{session.data.status === 'active' ? t('進行中') : session.data.status === 'skipped' ? t('未進行') : t('已記錄')}</span></span>{entriesReady && <span ref={this.savedState} className="session-save-state" role="status" tabIndex={-1} title={!hasPending ? c('組數已存本機', 'Set values saved locally', 'セットを端末に保存済み') : undefined}>{hasPending ? <Button className="session-save-inline" kind="primary small" disabled={disabled || activityBusy} aria-label={c('儲存修改', 'Save changes', '変更を保存')} data-ux-action="save_workout" onClick={()=>this.saveSession(session)}>{this.state.saving?t('儲存中'):c('儲存修改', 'Save changes', '変更を保存')}</Button> : <span className="session-local-confirmation"><Icon name="check" size={16}/><span>{c('組數已儲存', 'Sets saved', 'セット保存済み')}</span></span>}</span>}{(linkedActivity || readyToFinish) ? <Button kind="primary small session-finish" disabled={disabled || activityBusy} aria-label={c('結束訓練', 'Finish workout', 'トレーニングを終了')} data-ux-action="complete_workout" onClick={() => this.saveSession(session, linkedActivity ? 'complete' : 'finish')}>{c('結束訓練', 'Finish workout', 'トレーニング終了')}</Button> : null}</p>
+                 <Button kind="text small workout-settings-action" disabled={disabled} aria-label={c('當日筆記', 'Workout notes', '当日のメモ')} title={c('當日筆記', 'Workout notes', '当日のメモ')} onClick={() => ctx.modal(c('當日筆記', 'Workout notes', '当日のメモ'), <SessionForm ctx={ctx} row={session} focusNote/>)}><Icon name="edit" size={18}/><span>{c('筆記', 'Notes', 'メモ')}</span></Button>
+ 
+                 <TrainingMediaButton ctx={ctx} target={session} disabled={disabled} compact/>

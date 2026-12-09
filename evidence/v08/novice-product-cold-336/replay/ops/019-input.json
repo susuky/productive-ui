@@ -1,0 +1,3 @@
+{
+  "code": "const contexts=[...new Set(Object.values(C).map(c=>c.context))];const pids=cp.execFileSync('ps',['-eo','pid,ppid,args'],{encoding:'utf8'}).split('\\n').filter(x=>x.includes('novice-product-cold-336')||x.includes('Xvfb :336'));fs.writeFileSync(path.join(evidence,'pre-cold-processes.json'),JSON.stringify({at:new Date().toISOString(),pids},null,2));for(const context of contexts)await context.close();for(const key of Object.keys(C))delete C[key];return {closedContexts:contexts.length,pids};"
+}

@@ -1,0 +1,1 @@
+const p=r.pages.candidate;await p.setViewportSize({width:1440,height:900});await p.getByRole('link',{name:'Workouts',exact:true}).first().click();const s=await r.snapshot(p,'native-original-workouts-list');return{text:s.text,buttons:s.controls.filter(x=>x.tag==='BUTTON'&&JSON.parse(x.rect).width>0).map(x=>({label:x.label,text:x.text}))};

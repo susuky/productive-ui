@@ -1,0 +1,1 @@
+const p=r.pages.candidate;await p.getByRole('button',{name:'Open program',exact:true}).click();const s=await r.snapshot(p,'original-program-calendar-full');return{text:s.text,buttons:s.controls.filter(x=>x.tag==='BUTTON'&&JSON.parse(x.rect).width>0).map(x=>({label:x.label,text:x.text}))};
