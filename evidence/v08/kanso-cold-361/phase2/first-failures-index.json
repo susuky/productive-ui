@@ -1,0 +1,128 @@
+{
+  "recordedAt": "2026-12-09T08:30:16.609847+00:00",
+  "policy": "Original first results remain unchanged. Later paths identify continuation, not replacement of evidence.",
+  "items": [
+    {
+      "id": "initial-accessible-names",
+      "finding": "Three observation controls had visible/accessibility-name mismatches.",
+      "first": [
+        "phase2/audit-first-default.json",
+        "phase2/audit-first-edit.json"
+      ],
+      "later": [
+        "phase2/audit-final-default.json",
+        "phase2/audit-final-edit.json"
+      ]
+    },
+    {
+      "id": "native-typing-undo",
+      "finding": "Native Undo initially stepped through individual characters. Intermediate fixes and stale loaded-module attempts are retained.",
+      "first": [
+        "phase2/native-editor-undo-first.json",
+        "phase2/native-editor-undo-after-status.json",
+        "phase2/native-editor-undo-after-sizing.json",
+        "phase2/native-editor-undo-reloaded-fix.json"
+      ],
+      "later": [
+        "phase2/native-editor-undo-final.json"
+      ]
+    },
+    {
+      "id": "ordinary-undo-read-timing",
+      "finding": "The first ordinary Undo equality check was taken before the save acknowledgment and was false.",
+      "first": [
+        "phase2/ordinary-work.json"
+      ],
+      "later": [
+        "phase2/save-switch-first.json"
+      ]
+    },
+    {
+      "id": "save-switch-acknowledgment",
+      "finding": "A delayed Save acknowledgment closed the other record active editor.",
+      "first": [
+        "phase2/save-switch-first.json"
+      ],
+      "later": [
+        "phase2/save-scope-final.json"
+      ]
+    },
+    {
+      "id": "save-newer-typing",
+      "finding": "A delayed Save acknowledgment replaced newer same-record typing with the submitted snapshot. The complete newer value was retained in the first record and restored through the UI.",
+      "first": [
+        "phase2/save-newer-first.json"
+      ],
+      "later": [
+        "phase2/save-scope-final.json"
+      ]
+    },
+    {
+      "id": "stopped-server-download",
+      "finding": "The real unavailable server retained input but the first Download error exposed Failed to fetch.",
+      "first": [
+        "phase2/server-write-failure-observed.json",
+        "phase2-real-save-failure.stdout"
+      ],
+      "later": [
+        "phase2/server-recovery.json"
+      ]
+    },
+    {
+      "id": "phone-enlargement-initial-space",
+      "finding": "The initial narrow enlarged-text geometry left no useful initial editor height.",
+      "first": [
+        "phase2/workspace-geometry-first.json"
+      ],
+      "later": [
+        "phase2/workspace-geometry-complete.json"
+      ]
+    },
+    {
+      "id": "phone-history-close",
+      "finding": "The first 320 px / fixed-root 200% history view clipped Close and used a long version list.",
+      "first": [
+        "phase2/screens/024-phone200-history.jpg"
+      ],
+      "later": [
+        "phase2/phone200-history-complete.json"
+      ]
+    },
+    {
+      "id": "phone-history-native-option",
+      "finding": "The first repair passed both audits but clipped the native selected-option text. Both clipped captures are retained.",
+      "first": [
+        "phase2/phone200-history-final.json",
+        "phase2/screens/028-phone200-history-repaired.jpg",
+        "phase2/screens/029-phone200-earliest-full-note.jpg"
+      ],
+      "later": [
+        "phase2/phone200-history-complete.json",
+        "phase2/screens/030-phone200-history-complete.jpg",
+        "phase2/screens/031-phone200-earliest-complete.jpg"
+      ]
+    },
+    {
+      "id": "reference-operation",
+      "finding": "The initial Update button locator timed out; a later Update label click did not apply the chart. The final Metric to Plot action changed the chart.",
+      "first": [
+        "phase2-reference-operate.stderr",
+        "phase2-reference-update-observed.stdout"
+      ],
+      "later": [
+        "phase2/reference-noaa-operated.json",
+        "phase2-reference-applied-plot.stdout"
+      ]
+    },
+    {
+      "id": "worker-command-errors",
+      "finding": "The original worker KeyError proc at operation 108 and missing PILImage at 116 are preserved as operation failures.",
+      "first": [
+        "phase2/raw-worker-first-failures.json"
+      ],
+      "later": [
+        "phase2/screens/001-ledger-read-thumbnail.jpg"
+      ]
+    }
+  ]
+}

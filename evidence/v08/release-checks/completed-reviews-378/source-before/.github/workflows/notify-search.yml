@@ -1,0 +1,38 @@
+name: Notify search engines
+on:
+  workflow_dispatch:
+    inputs:
+      changed_urls:
+        description: Added, changed or removed Productive UI URLs, one per line
+        required: true
+        type: string
+        default: https://susuky.github.io/productive-ui/
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Notify IndexNow of these changed URLs
+        env:
+          CHANGED_URLS: ${{ inputs.changed_urls }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          config = json.loads(Path("docs/discoverability/indexnow.json").read_text())
+          Path("changed-urls.txt").write_text(os.environ["CHANGED_URLS"])
+          subprocess.run([
+              "python3", "scripts/submit-indexnow.py",
+              "--key-location", config["keyLocation"],
+              "--urls-file", "changed-urls.txt",
+              "--output", "indexnow-response.json"
+          ], check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: indexnow-response
+          path: indexnow-response.json
+          if-no-files-found: warn
