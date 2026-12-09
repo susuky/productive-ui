@@ -1,0 +1,163 @@
+diff --git a/skills/productive-ui/SKILL.md b/skills/productive-ui/SKILL.md
+--- a/skills/productive-ui/SKILL.md
++++ b/skills/productive-ui/SKILL.md
+@@ -94,7 +94,7 @@
+ |---|---|
+ | Composition, assets, identity and useful examples | [Art direction](references/art-direction.md), [reference examples](references/reference-examples.md) |
+ | Next gain in an excellent product; critique or simplify | [Refinement](references/refinement.md), [quality frontier](references/quality-frontier.md), [review](references/review.md) |
+-| Type/CJK, color, responsive space | [Typography](references/typography.md), [color](references/color.md), [layout](references/layout.md) |
++| Type/CJK, color, responsive space and RTL | [Typography](references/typography.md), [color](references/color.md), [layout](references/layout.md), [RTL decisions](references/layout.md#compose-and-operate-right-to-left-work) |
+ | Shared components and persistent design context | [Design systems](references/design-systems.md) |
+ | Feedback, interruption, reduced motion | [Motion](references/motion.md) |
+ | Licensed media, brand materials, stack guidance | [Brand production](references/brand-production.md) |
+diff --git a/skills/productive-ui/references/stitch-workflow.md b/skills/productive-ui/references/stitch-workflow.md
+--- a/skills/productive-ui/references/stitch-workflow.md
++++ b/skills/productive-ui/references/stitch-workflow.md
+@@ -53,8 +53,17 @@
+ 
+ ## Generate, compare and implement
+ 
+-Use the connected screen-generation or screen-editing tools, as exposed by the current service. Supply the actual project, design system, screen IDs, relevant screenshot and the user's task. Request materially different hierarchies with the same deciding content. Describe what must survive: records, authored text, states, actions and compact layout.
++Match the available schemas to the [official generation workflow](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-design/skills/generate-design/SKILL.md).
+ 
++- **V2:** Send generation, edits, variants and design-system changes through `conversation_send_message` with `project_id` and `text`. Put the device and requested change in `text`; attach existing `DESIGN.md` through `context_paths`, or its design-system node through `canvas_node_ids`. Include the actual target screen nodes for edits/variants. Keep shared theme values in the project design system.
++- **V1:** Use the exposed `generate_screen_from_text`, `edit_screens` or `generate_variants` schema with its project, screen and design-system identifiers.
++- **Timeout or unresolved response:** Retain the submitted request and returned conversation identity. Observe that work through `conversation_list` and `conversation_list_messages`, or `canvas_list`; resolve its existing outcome before another mutation. Do not resend the timed-out generation.
++- **Result:** Retain `responseText` (v2) or `outputComponents` (v1). Retrieve v2 screen `sourceUri` paths from `canvas_list` through `file_get`; use the service's `download_file` for v1 assets.
++
++Request materially different hierarchies with the same deciding content. Describe the records, authored text, states, actions and compact layout that must survive.
++
++For a multi-page brief, carry the project/design-system references, existing sitemap, current page and next useful page in the project's existing notes. Reuse the known page/node for a revision. After accepting a page, wire its actual navigation and update that short continuation note. The [official build loop](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-utilities/skills/stitch-loop/SKILL.md) supplies the service-specific iteration route.
++
+ Open the actual returned screens. Compare first impression and the main task at the intended size. Choose the stronger composition, inspect its generated HTML or framework output, then implement the decision in the existing source architecture. Map its palette and geometry to shared tokens; retain the app's routing, storage, accessibility and interaction contracts. Use [Live design](live-design.md) for source-backed acceptance when the user is selecting together with the agent.
+ 
+ Reload the app from source and operate the completed journey, including a short phone and relevant failure/recovery states. Record the accepted screen/project identifiers, changed files and actual service operations alongside before/after views.
+diff --git a/skills/productive-ui/references/layout.md b/skills/productive-ui/references/layout.md
+--- a/skills/productive-ui/references/layout.md
++++ b/skills/productive-ui/references/layout.md
+@@ -1,6 +1,6 @@
+ # Layout: give work the screen
+ 
+-[Workspace](#find-the-space-that-matters) · [Height](#spend-height-deliberately) · [Hierarchy](#build-hierarchy-with-fewer-containers) · [Composition](#choose-the-composition-from-the-task) · [Sizing](#size-panes-from-the-content) · [Mobile](#adapt-to-short-screens-and-phones) · [Checks](#finish-checks)
++[Workspace](#find-the-space-that-matters) · [Height](#spend-height-deliberately) · [Hierarchy](#build-hierarchy-with-fewer-containers) · [Composition](#choose-the-composition-from-the-task) · [Sizing](#size-panes-from-the-content) · [Mobile](#adapt-to-short-screens-and-phones) · [RTL](#compose-and-operate-right-to-left-work) · [Checks](#finish-checks)
+ 
+ ## Find the space that matters
+ 
+@@ -113,6 +113,24 @@
+ Use actual hit areas, not just icon dimensions.
+ Source: [W3C target size guidance](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html).
+ 
++## Compose and operate right-to-left work
++
++For Arabic, Hebrew, Persian, Urdu or an explicit RTL request, identify the reading direction and the next decision before choosing a composition. Inspect a complete mixed-direction record: prose, Latin identifiers, quantities, times, punctuation and a useful correction. Choose a representation whose navigation and sequence keep their meaning in that direction.
++
++For catalogue discovery, the [maintained UI UX Pro Max search contract](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md) accepts `--rtl` for `style` and `product` searches; `--rtl=full` selects fully compatible entries. Inspect `rtl_level`: check the affected components for `partial`; when a `caveats` result depends on LTR reading, choose an adaptable alternative for a strict RTL brief.
++
++| Decision | Implementation and operated check |
++|---|---|
++| Document, layout and focus | Set the actual `lang` and `dir="rtl"` in markup. Use logical start/end alignment, margins, padding and inset properties. Keep DOM order in task order; inspect the resulting visual and Tab sequence together. |
++| Mixed-direction content | Give a known opposite-direction phrase its own `dir`; wrap unknown inserted inline content in `bdi` or an existing element with `dir="auto"`. Use `dir="auto"` for free text where its own content decides direction. Keep numbers, IDs and authored strings in their original logical order. Inspect parentheses, signs, units and adjacent counts. |
++| Navigation and icons | Mirror back/forward and text-direction symbols according to their meaning and platform conventions. Keep physical-direction arrows, logos, photographs, clocks and universal marks faithful to their subject. Prefer the component/icon library's supported directional variant. |
++| Carousels, progress and motion | Keep the item's identity and logical sequence stable. Make Next/Previous, swipes, keyboard behavior, endpoint labels and movement agree with logical start/end. A detail arrives from its owning edge. Exercise both endpoints and a reversed action mid-transition, including reduced motion. |
++| Charts and timelines | Choose axis direction from the quantity, chronology and domain convention. Align ticks, legend, selection, tooltip and keyboard/touch inspection with that decision. Preserve each value, date and identity; read the first, last and selected observations after a locale switch. |
++
++Use [W3C structural direction](https://www.w3.org/International/questions/qa-html-dir), [inline bidirectional markup](https://www.w3.org/International/articles/inline-bidi-markup/) and the target platform's [RTL guidance](https://developer.apple.com/design/human-interface-guidelines/right-to-left) for the specific mapping.
++
++Operate the same full record in both supported directions: open, correct mixed text, copy it to an ordinary text field, Undo/Redo, Save and reload. Compare the complete values and punctuation; inspect the actual rendered selection, glyphs, narrow layout and enlarged text. Record the per-component direction choices beside the existing implementation note.
++
+ ## Finish checks
+ 
+ - The first screen shows meaningful work and its entry point.
+diff --git a/skills/productive-ui/references/frontend-engineering.md b/skills/productive-ui/references/frontend-engineering.md
+--- a/skills/productive-ui/references/frontend-engineering.md
++++ b/skills/productive-ui/references/frontend-engineering.md
+@@ -1,5 +1,7 @@
+ # Frontend engineering: make the design hold during use
+ 
++[Runtime](#enter-through-the-existing-runtime) · [State owner](#give-each-value-one-owner) · [Async result](#make-async-work-follow-current-intent) · [Save boundary](#tie-saving-to-the-storage-boundary) · [Drafts](#continue-durable-drafts) · [Native handoff](#transfer-the-complete-workspace) · [Cold return](#continue-after-a-cold-offline-return) · [Acknowledgment](#acknowledge-the-submitted-values) · [Controls](#build-controls-with-their-behavior) · [Export](#export-the-actual-content-kind) · [Installed update](#verify-the-installed-offline-entry)
++
+ ## Enter through the existing runtime
+ 
+ Inspect the package manifest, lockfile, start/build commands, route tree, shared controls, style entry points, and data client. Trace one representative action from URL to component to request to stored result. Use the project's framework, router, forms, cache, and test runner. Read the installed version's official documentation when its API changes the implementation.
+@@ -43,14 +45,22 @@
+ 
+ Trace the actual write used by the product: server response, IndexedDB transaction completion, or successful synchronous storage call. For a local-first Save or portable Download, follow an observed browser-termination failure through the complete next launch. Keep the existing workspace write and recoverable intent alive until its durable transaction completes; acknowledge that completion before the download or saved state. Move through editing, saving, saved, and failed states at that boundary. Disable duplicate submission while that mutation is pending. Keep input and place a retry action near a failed save. Explicit Save must read the current field value, including the latest keystrokes. Replay the last keystroke, explicit Save and immediate reload without an extra autosave delay; compare the complete native content and pending state. If navigation interrupts an asynchronous write, retain the existing recoverable edit intent until commitment; reopen the complete draft with its actual pending state through that same recovery path.
+ 
++### Continue durable drafts
++
+ For sustained writing, keep recoverable working copies in the existing durable store, with a separate saved baseline when an explicit Save has meaning. Reload an unsaved new record and an unsaved existing record; save another record and a neighboring draft; verify every value and pending label remains attached to its own item. Restored Undo should return to a meaningful prior checkpoint.
+ 
++### Transfer the complete workspace
++
+ A whole-workspace transfer includes the work in every participating view: records and relationships, replies, pending values, saved baselines and meaningful ordering. Send the complete interactive import or save through an ordinary request; unload-oriented keepalive requests have a small body budget that a growing native history can exceed. Include unfinished capture text, its destination, attached files, unsubmitted new-record forms and current preferences; finish the existing queued draft write before collecting the transfer. For an offline product, restore into an independent empty context that is already offline before its first navigation. Export the actual current workspace, import that file into an empty context, then resume the complete draft with its attachment, Undo to its saved baseline where available, and reload. Retain a narrower existing export with its scope named; a notes-only import should preserve unrelated conversation work. When claiming complete transfer or recovery, finish meaningful new work in the restored environment, export it, and restore that actual file into a second genuinely empty environment. Compare the complete final records, unfinished work and original media, then operate the new work there.
+ 
++### Continue after a cold offline return
++
+ For an offline workspace, close the whole browser and temporary services, then reopen with connectivity already disabled before the first navigation. Edit meaningful content, save, reload and use the actual native export. Import that file into a fresh workspace and compare complete records, history, relations, ordering and media. Preserve native archive sections that the current screen does not expose, including source-import records. Compare online and offline collection membership, including nested descendants. When retaining an online archive for offline use, reuse ordinary local edits at export time; measure whether routine saves cause unnecessary full downloads or extra remote backup jobs. Refresh from observed source changes through the existing protocol.
+ 
+ For synchronized offline work, make a meaningful local edit and export while its status is still pending synchronization. Restore that actual file into an empty workspace and inspect the complete edit. Repeat after synchronization and compare the business values. Collect the durable local working state and pending changes through the existing data owner; a remote snapshot alone may be older than the visible work. Keep export status tied to the complete collected result.
+ 
++### Acknowledge the submitted values
++
+ When autosave permits more edits during a request, keep a submitted snapshot: an acknowledgment applies to that snapshot, and newer text remains unsaved. Use the existing sequencing mechanism for overlapping writes. Let a mutation finish in an owner that survives an intentionally closing panel.
+ 
+ When a whole-record Save includes row-level drafts, apply the acknowledgment to both state owners. Match the submitted business values; a refreshed server revision or other bookkeeping change should leave those acknowledged values saved. Consume the submitted draft while retaining edits made after submission. Reopen the record from its summary and its inline editor, then reload: values, completion counts and pending labels should agree. Exercise both the whole-record and row-level save paths.
+diff --git a/skills/productive-ui/references/interaction.md b/skills/productive-ui/references/interaction.md
+--- a/skills/productive-ui/references/interaction.md
++++ b/skills/productive-ui/references/interaction.md
+@@ -1,5 +1,7 @@
+ # Interaction: finish the task and keep the work
+ 
++[Edit and return](#editing-in-decision-order) · [Unchanged Save / Undo / Redo](#undo-and-redo-committed-work) · [Text and focus](#keyboard-and-text-input) · [Locale / RTL](#interface-messages-across-locales) · [Selection](#selection-and-contextual-actions) · [Save / failure](#saving-and-failure) · [Draft continuation](#continue-the-original-draft) · [Another client](#continue-on-another-client) · [State checks](#state-checks)
++
+ ## Start with the action loop
+ 
+ For each important action, inspect the complete sequence:
+@@ -61,6 +63,8 @@
+ 
+ ## Interface messages across locales
+ 
++For RTL or mixed-direction work, use the [layout direction decisions](layout.md#compose-and-operate-right-to-left-work) for markup, icons, ordered controls, motion and chart meaning, then exercise the localized journey below.
++
+ Trace the touched journey's visible strings to their actual sources: locale catalogs, component literals, CMS entries, and API responses. Record the names used for its objects and actions; use them consistently in navigation, controls, accessible names, errors, and completion states. Edit the owning source and preserve the user's authored content.
+ 
+ Use the product's existing message system. Write each message as a complete sentence with named values, so a translation can change word order. Put plural and selection branches in that message; select them with the target locale's rules through the framework's formatter or [Intl.PluralRules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules). Format numbers, dates, units, and lists with the existing locale-aware formatters. Keep backend error codes separate from the localized explanation and available recovery action.
+@@ -118,6 +122,8 @@
+ Use an explicit "Saved locally" or equivalent when that is the actual persistence model.
+ When an item action or settings dialog already writes its changes, show another Save only for actual remaining edits. Keep completion separate from persistence, and reopen the record after each action to verify its state.
+ 
++### Continue the original draft
++
+ When edits remain pending after leaving a detail view, show that state at the original item. Continue one available draft through its existing edit action; use the existing history or comparison surface when several versions require a choice. After saving a continuation, finish that exact source copy and retain its complete text in history. Keep any newer text authored by the original client pending. Derive list previews, summaries and downloads from the same explicit saved-or-pending state. Before exporting, resolve the affected pending values or clearly present which values will be exported. Inspect the existing export contract: field names, order and all-record versus filtered scope. Keep that established operation available. Put a newly requested filtered or richer export in the same existing action area with its scope named; inspect the actual downloaded rows and columns. Replay: edit without Save, close, reload, find the draft, then export and inspect the actual file.
+ 
+ An attachment in an unfinished capture needs its ordinary read and original-download actions alongside its name. Keep those actions available after leaving, returning and native transfer, before final submission.
+@@ -131,6 +137,8 @@
+ Avoid duplicate sends when a user activates the same action again during a request.
+ Reuse the app's existing request-state handling.
+ 
++### Continue on another client
++
+ When navigation can lose unsaved work, use the product's normal draft or confirmation behavior.
+ Restore drafts, filters, and selection at the scope users expect.
+ Choose continuity from the requested routine. For the same work on a phone and a laptop, or a handoff between operators, use the project's shared workspace and identity or implement the smallest complete shared path the routine needs. Create a record with its original attachment in one independent client; continue the next action in another and return to the first. Preserve a pending draft while another client updates the saved record, and surface an actual competing edit beside the affected field. Use the existing status and control area for saving, offline work and reconnection.
+diff --git a/skills/productive-ui/references/reference-examples.md b/skills/productive-ui/references/reference-examples.md
+--- a/skills/productive-ui/references/reference-examples.md
++++ b/skills/productive-ui/references/reference-examples.md
+@@ -12,6 +12,17 @@
+ 
+ Record the exact source, operated state and transferred relationship in the existing development note. Compose the current product's own complete content.
+ 
++## Mature working products
++
++Use an available working instance or its official documented state to settle the named decision. Record whether the relationship was operated or observed in documentation. Select the primary object for this visit: an active or historical object earns prominence when it supports the person's current next action.
++
++| Working object and decision | Official reference | State and relationship to inspect |
++|---|---|---|
++| Cue sequence: what runs next? | [QLab workspace](https://qlab.app/docs/v5/fundamentals/workspace/) | Inspect standby identity, GO, cue notes and the ordered list. Select another cue and compare editing with running the sequence. Keep the action visibly attached to the specific next item. |
++| Issue queue: which item needs attention? | [Linear display options](https://linear.app/docs/display-options) | Compare list/board views with the same items and visible properties. Inspect how grouping, ordering and density change the next decision while retaining item identity. |
++| Note with sources: where did this passage come from? | [Obsidian backlinks](https://help.obsidian.md/Plugins/Backlinks) | Open a linked mention, expand its paragraph context and return to the note. Inspect source proximity and whether the relevant passage stays recognizable. |
++| Edited document: what changed and what should stay? | [VS Code diff editor](https://code.visualstudio.com/docs/sourcecontrol/staging-commits#review-changes-with-the-diff-editor) | Compare the same original/modified content side by side and inline, then navigate a changed passage. Inspect useful context, change-local actions and the narrow-layout transition. |
++
+ ## Direct candidates
+ 
+ The gallery examples below come from [Oil UI](https://ui.oiloil.org/en/) and its [task collections](https://ui.oiloil.org/en/inspiration/). The [repository](https://github.com/oil-oil/oil-ui) publishes its [license](https://github.com/oil-oil/oil-ui/blob/main/LICENSE). Check an individual asset's license before incorporating it.

@@ -1,5 +1,7 @@
 # Interaction: finish the task and keep the work
 
+[Edit and return](#editing-in-decision-order) · [Unchanged Save / Undo / Redo](#undo-and-redo-committed-work) · [Text and focus](#keyboard-and-text-input) · [Locale / RTL](#interface-messages-across-locales) · [Selection](#selection-and-contextual-actions) · [Save / failure](#saving-and-failure) · [Draft continuation](#continue-the-original-draft) · [Another client](#continue-on-another-client) · [State checks](#state-checks)
+
 ## Start with the action loop
 
 For each important action, inspect the complete sequence:
@@ -61,6 +63,8 @@ Ensure the core workflow can also be completed without knowing a shortcut.
 
 ## Interface messages across locales
 
+For RTL or mixed-direction work, use the [layout direction decisions](layout.md#compose-and-operate-right-to-left-work) for markup, icons, ordered controls, motion and chart meaning, then exercise the localized journey below.
+
 Trace the touched journey's visible strings to their actual sources: locale catalogs, component literals, CMS entries, and API responses. Record the names used for its objects and actions; use them consistently in navigation, controls, accessible names, errors, and completion states. Edit the owning source and preserve the user's authored content.
 
 Use the product's existing message system. Write each message as a complete sentence with named values, so a translation can change word order. Put plural and selection branches in that message; select them with the target locale's rules through the framework's formatter or [Intl.PluralRules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules). Format numbers, dates, units, and lists with the existing locale-aware formatters. Keep backend error codes separate from the localized explanation and available recovery action.
@@ -118,6 +122,8 @@ For a long import or restore, show actual phases and units: records, original fi
 Use an explicit "Saved locally" or equivalent when that is the actual persistence model.
 When an item action or settings dialog already writes its changes, show another Save only for actual remaining edits. Keep completion separate from persistence, and reopen the record after each action to verify its state.
 
+### Continue the original draft
+
 When edits remain pending after leaving a detail view, show that state at the original item. Continue one available draft through its existing edit action; use the existing history or comparison surface when several versions require a choice. After saving a continuation, finish that exact source copy and retain its complete text in history. Keep any newer text authored by the original client pending. Derive list previews, summaries and downloads from the same explicit saved-or-pending state. Before exporting, resolve the affected pending values or clearly present which values will be exported. Inspect the existing export contract: field names, order and all-record versus filtered scope. Keep that established operation available. Put a newly requested filtered or richer export in the same existing action area with its scope named; inspect the actual downloaded rows and columns. Replay: edit without Save, close, reload, find the draft, then export and inspect the actual file.
 
 An attachment in an unfinished capture needs its ordinary read and original-download actions alongside its name. Keep those actions available after leaving, returning and native transfer, before final submission.
@@ -130,6 +136,8 @@ Retain input after a failed submission.
 Offer retry close to the failure. Keep the failed field, its status and Retry in one visual group, including when that field autosaves.
 Avoid duplicate sends when a user activates the same action again during a request.
 Reuse the app's existing request-state handling.
+
+### Continue on another client
 
 When navigation can lose unsaved work, use the product's normal draft or confirmation behavior.
 Restore drafts, filters, and selection at the scope users expect.

@@ -1,5 +1,7 @@
 # Frontend engineering: make the design hold during use
 
+[Runtime](#enter-through-the-existing-runtime) · [State owner](#give-each-value-one-owner) · [Async result](#make-async-work-follow-current-intent) · [Save boundary](#tie-saving-to-the-storage-boundary) · [Drafts](#continue-durable-drafts) · [Native handoff](#transfer-the-complete-workspace) · [Cold return](#continue-after-a-cold-offline-return) · [Acknowledgment](#acknowledge-the-submitted-values) · [Controls](#build-controls-with-their-behavior) · [Export](#export-the-actual-content-kind) · [Installed update](#verify-the-installed-offline-entry)
+
 ## Enter through the existing runtime
 
 Inspect the package manifest, lockfile, start/build commands, route tree, shared controls, style entry points, and data client. Trace one representative action from URL to component to request to stored result. Use the project's framework, router, forms, cache, and test runner. Read the installed version's official documentation when its API changes the implementation.
@@ -43,13 +45,21 @@ For an offline-capable flow, exercise the first write after a fresh online entry
 
 Trace the actual write used by the product: server response, IndexedDB transaction completion, or successful synchronous storage call. For a local-first Save or portable Download, follow an observed browser-termination failure through the complete next launch. Keep the existing workspace write and recoverable intent alive until its durable transaction completes; acknowledge that completion before the download or saved state. Move through editing, saving, saved, and failed states at that boundary. Disable duplicate submission while that mutation is pending. Keep input and place a retry action near a failed save. Explicit Save must read the current field value, including the latest keystrokes. Replay the last keystroke, explicit Save and immediate reload without an extra autosave delay; compare the complete native content and pending state. If navigation interrupts an asynchronous write, retain the existing recoverable edit intent until commitment; reopen the complete draft with its actual pending state through that same recovery path.
 
+### Continue durable drafts
+
 For sustained writing, keep recoverable working copies in the existing durable store, with a separate saved baseline when an explicit Save has meaning. Reload an unsaved new record and an unsaved existing record; save another record and a neighboring draft; verify every value and pending label remains attached to its own item. Restored Undo should return to a meaningful prior checkpoint.
 
+### Transfer the complete workspace
+
 A whole-workspace transfer includes the work in every participating view: records and relationships, replies, pending values, saved baselines and meaningful ordering. Send the complete interactive import or save through an ordinary request; unload-oriented keepalive requests have a small body budget that a growing native history can exceed. Include unfinished capture text, its destination, attached files, unsubmitted new-record forms and current preferences; finish the existing queued draft write before collecting the transfer. For an offline product, restore into an independent empty context that is already offline before its first navigation. Export the actual current workspace, import that file into an empty context, then resume the complete draft with its attachment, Undo to its saved baseline where available, and reload. Retain a narrower existing export with its scope named; a notes-only import should preserve unrelated conversation work. When claiming complete transfer or recovery, finish meaningful new work in the restored environment, export it, and restore that actual file into a second genuinely empty environment. Compare the complete final records, unfinished work and original media, then operate the new work there.
+
+### Continue after a cold offline return
 
 For an offline workspace, close the whole browser and temporary services, then reopen with connectivity already disabled before the first navigation. Edit meaningful content, save, reload and use the actual native export. Import that file into a fresh workspace and compare complete records, history, relations, ordering and media. Preserve native archive sections that the current screen does not expose, including source-import records. Compare online and offline collection membership, including nested descendants. When retaining an online archive for offline use, reuse ordinary local edits at export time; measure whether routine saves cause unnecessary full downloads or extra remote backup jobs. Refresh from observed source changes through the existing protocol.
 
 For synchronized offline work, make a meaningful local edit and export while its status is still pending synchronization. Restore that actual file into an empty workspace and inspect the complete edit. Repeat after synchronization and compare the business values. Collect the durable local working state and pending changes through the existing data owner; a remote snapshot alone may be older than the visible work. Keep export status tied to the complete collected result.
+
+### Acknowledge the submitted values
 
 When autosave permits more edits during a request, keep a submitted snapshot: an acknowledgment applies to that snapshot, and newer text remains unsaved. Use the existing sequencing mechanism for overlapping writes. Let a mutation finish in an owner that survives an intentionally closing panel.
 
