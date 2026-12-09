@@ -152,6 +152,6 @@ The highest-value package changes are the two specialised workflow additions, ea
 - [Reading scope and official primary sources](../../../../evidence/v08/skill-adoption-397/reading-scope.json)
 - [Original primary-read failures](../../../../evidence/v08/skill-adoption-397/primary-read-failures.ndjson)
 - [Sealed Atlas product verdict](../atlas-cold-393/PHASE1-SEALED-VERDICT.md)
-- [Atlas final complete native workspace](../../../../.artifacts/atlas-cold-393/native/final-recipient-b.atlas)
+- [Atlas final complete native workspace](../../../../evidence/v08/atlas-cold-393/final-recipient-b.atlas)
 
 This phase wrote review material only in skill-adoption-397. It launched no process and changed no product or Skill source.
