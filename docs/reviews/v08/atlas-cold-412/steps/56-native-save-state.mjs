@@ -1,0 +1,1 @@
+await g.run('import',['-display',':412','-window','root',g.ev+'/screens/56-native-save-state.png']);return {files:await g.fs.readdir(g.ev+'/native'),statuses:await g.page.getByRole('status').allTextContents(),windows:await g.run('xdotool',['search','--onlyvisible','--name','.*'])};

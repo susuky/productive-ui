@@ -1,0 +1,1 @@
+g.page.once('dialog',async d=>{await g.log('native-restore-confirm',{type:d.type(),message:d.message()});await d.accept();}); await g.page.getByRole('button',{name:'確認還原或接續',exact:true}).click(); return await g.brief('07-restore-started');

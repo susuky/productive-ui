@@ -1,0 +1,1 @@
+await g.page.getByRole('link',{name:'Analysis',exact:true}).click(); await g.page.waitForTimeout(300); const before=await g.page.getByRole('main').ariaSnapshot(); await g.page.getByRole('button',{name:'Record source: Bench Press',exact:true}).click(); return {before,after:await g.page.getByRole('main').ariaSnapshot(),screen:await g.capture('42-analysis-record-source')};

@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import cp from 'node:child_process';
+import readline from 'node:readline';
+import {chromium} from '/home/nvidia/ping/productive-ui/node_modules/playwright/index.mjs';
+const root='/home/nvidia/ping/productive-ui';
+const R=path.join(root,'docs/reviews/v08/release-checks/completed-reviews-425');
+const E=path.join(root,'evidence/v08/release-checks/completed-reviews-425');
+const A=path.join(root,'.artifacts/completed-reviews-425');
+for(const p of [R,E,A])fs.mkdirSync(p,{recursive:true});
+const save=(name,value)=>fs.writeFileSync(path.join(E,name),typeof value==='string'?value:JSON.stringify(value,null,2)+'\n');
+const event=(kind,data)=>fs.appendFileSync(path.join(E,'actions.ndjson'),JSON.stringify({at:new Date().toISOString(),kind,...data})+'\n');
+const sh=(exe,args=[],options={})=>cp.execFileSync(exe,args,{cwd:root,encoding:'utf8',maxBuffer:16*1024*1024,...options});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const children=[];
+const run=(name,exe,args=[],options={})=>new Promise(resolve=>{const out=fs.openSync(path.join(E,name+'.log'),'w');const started=Date.now();const child=cp.spawn(exe,args,{cwd:root,stdio:['ignore',out,out],...options});fs.closeSync(out);children.push(child);child.once('exit',(code,signal)=>{const result={name,code,signal,ms:Date.now()-started};event('command-exit',result);resolve(result);});});
+Object.assign(globalThis,{fs,path,cp,chromium,root,R,E,A,save,event,sh,sleep,children,run});
+const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
+const rl=readline.createInterface({input:process.stdin,crlfDelay:Infinity});
+console.log(JSON.stringify({ready:true,pid:process.pid,node:process.version,root}));
+for await(const line of rl){if(!line.trim())continue;let req;try{req=JSON.parse(line);event('command-start',{id:req.id,code:req.code});const result=await new AsyncFunction(req.code)();event('command-end',{id:req.id,ok:true});console.log(JSON.stringify({id:req.id,ok:true,result}));if(req.close){rl.close();process.stdin.pause();break;}}catch(error){event('command-end',{id:req?.id,ok:false,error:String(error),stack:error.stack});console.log(JSON.stringify({id:req?.id,ok:false,error:String(error),stack:error.stack}));}}

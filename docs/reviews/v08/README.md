@@ -1,6 +1,19 @@
 # v0.8 review and iteration record
 
-## Latest completed delivery — 386
+## Current completed work — 425
+
+- [Atlas414 / independent422](atlas-cold-422/PRODUCT-VERDICT.md): 85/100, daily Yes, first-glance exceptional No, world-class No; complete-work preservation 5/5.
+
+- [Training Atlas414](actual-refinement-414/REPORT.md): complete matched input, independently rebuilt portable runtime, native continuation and full original-value comparisons. [Reconstruction](actual-refinement-414/PORTABLE.md).
+- [Kanso419 ordinary-brief result](novice-builder-419/REVIEWER-START.md): exact frozenSkill416, two rendered compositions and complete native work in a genuinely empty recipient.
+- [Kanso415 / independent420](kanso-cold-420/PRODUCT-VERDICT.md):8.715/10, dailyYes, world-classNo;41notes/156versions/25attachments retained through continued work.
+- [Cue411 / independent418](cue-cold-418/PRODUCT-VERDICT.md):8.73/10, dailyYes, world-classNo;10shows/32cues/133history/3drafts.
+- [Atlas408 / independent412](atlas-cold-412/03-product-verdict-sealed.md):88.5/100, dailyYes, world-classNo.
+- [FixedSkill416](skill-refinement-416/PUBLIC-PACKAGE.md):60files/702207bytes; three workflow texts33.1% shorter. [Source assessment418](cue-cold-418/SKILL-ADOPTION-VERDICT.md):8.70/10, install/mainYes, soleNineNo.
+
+All original scores and failures remain attached to their actual sources. The complete publication receipt is in [425](release-checks/completed-reviews-425/).
+
+## Earlier completed delivery — 386
 
 The [delivery index](release-checks/completed-reviews-386/README.md) connects the complete current materials, original failures and source-specific judgments. The current 60-file [Skill 390](top-layer-measurement-390/REVIEWER-START.md) includes [workflow 374](skill-refinement-374/BUILD-REPORT.md) and [13 passing native top-layer measurement checks](top-layer-measurement-390/README.md).
 

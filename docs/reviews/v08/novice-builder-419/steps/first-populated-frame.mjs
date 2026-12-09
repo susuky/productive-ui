@@ -1,0 +1,1 @@
+await S.page.waitForTimeout(1000);await S.page.evaluate(()=>document.fonts.ready);return {capture:await S.capture(S.page,'before-desktop-read'),text:await S.page.locator('body').innerText(),controls:await S.page.getByRole('button').evaluateAll(a=>a.map(x=>({text:x.textContent,name:x.getAttribute('aria-label'),title:x.title})))};

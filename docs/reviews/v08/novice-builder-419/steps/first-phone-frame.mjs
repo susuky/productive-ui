@@ -1,0 +1,1 @@
+await S.page.setViewportSize({width:390,height:844});await S.page.waitForTimeout(300);return {capture:await S.capture(S.page,'before-phone-read'),text:await S.page.locator('body').innerText(),buttons:await S.page.getByRole('button').evaluateAll(a=>a.filter(x=>x.getBoundingClientRect().width).map(x=>({text:x.textContent,name:x.getAttribute('aria-label'),title:x.title})))};

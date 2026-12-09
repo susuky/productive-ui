@@ -1,0 +1,15 @@
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import path from 'node:path';
+import fs from 'node:fs';
+const root=process.env.KANSO_REVIEW_ROOT||path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const route=process.argv[2]||'route-a', port=Number(process.argv[3]||27054);
+const source=path.join(root,route,'candidate/source'), data=process.env.DATA_DIR||path.join(root,'review-runtime',route+'-'+port);
+fs.mkdirSync(data,{recursive:true});
+process.env.DATA_DIR=data;
+process.env.KANSO_DIST_DIR=path.join(root,route,'candidate/dist');
+process.env.PORT=String(port);process.env.PREVIEW_PORT=String(port+1);
+process.env.HOST='127.0.0.1';process.env.APP_ORIGIN='http://127.0.0.1:'+port;process.env.CODEX_ENABLED='false';
+const {startKanso}=await import(pathToFileURL(path.join(source,'server/index.mjs')).href);
+const runtime=await startKanso({dataDir:data,port,previewPort:port+1,host:'127.0.0.1',seed:false});
+console.log(JSON.stringify({url:'http://127.0.0.1:'+port,data,route}));
+for(const signal of ['SIGTERM','SIGINT'])process.once(signal,async()=>{await runtime.close();console.log('REVIEW_RUNTIME_CLOSED');process.exit(0)});

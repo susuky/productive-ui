@@ -1,0 +1,1 @@
+const a=JSON.parse(fs.readFileSync(path.join(evidence,'05-read-targeted-layout-context.json'),'utf8')).result;const b=JSON.parse(fs.readFileSync(path.join(evidence,'06-search-summary-render-context.json'),'utf8')).result;return {restoreTranslation:a.restoreTranslation,vite:a.vite,deskHead:b.deskHead,deskRender:b.deskRender};

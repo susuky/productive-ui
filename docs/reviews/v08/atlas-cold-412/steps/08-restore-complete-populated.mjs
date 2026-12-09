@@ -1,0 +1,1 @@
+await g.page.getByText('365/365',{exact:true}).waitFor({state:'visible',timeout:45000}); const restore=await g.brief('08-restore-complete'); await g.page.getByRole('link',{name:'今日',exact:true}).first().click(); await g.page.waitForTimeout(1000); const home=await g.brief('08-populated-first'); return {restore,home};

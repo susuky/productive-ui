@@ -1,0 +1,601 @@
+aph-style-control > svg { display:block; inset-inline-start:8px; }
+ .kind-document .markdown-formatting.block-formatting .paragraph-style-control > select {
+  inline-size:44px; min-inline-size:44px; max-inline-size:44px; min-block-size:44px;
+  font-size:0; padding-inline:0;
+ }
+}
+@container document-editor (max-width:272px) {
+ .kind-document .markdown-formatting.block-formatting:has(.formatting-more) { gap:0; padding-inline:0; }
+}
+
+/* The complete title and version contents share one reading scroll area. */
+.history-panel .version-preview > .version-reading {
+ flex:1 1 0%; min-block-size:0; overflow:auto; overscroll-behavior:contain;
+ padding-inline-end:3px; scrollbar-width:thin;
+}
+.history-panel .version-reading > h3 {
+ font-family:var(--writing-title); font-weight:600; font-size:1.125rem; line-height:1.5; margin:0 0 12px;
+ color:var(--reading-ink); overflow-wrap:anywhere;
+}
+.history-panel .version-reading > :is(pre,.version-document,.version-diff,.version-grid-wrap,.version-elements) {
+ max-block-size:none; block-size:auto; overflow:visible; margin-block:12px;
+}
+.history-panel .version-reading > .version-document { font-size:1rem; line-height:1.7; overflow-wrap:anywhere; }
+.history-panel .version-reading > .version-grid-wrap { overflow-x:auto; }
+.history-panel .version-preview > .primary-button { margin-block-start:10px; }
+
+.kind-document .block-formatting .paragraph-style-control > select, .kind-document .block-formatting > .writing-insert-trigger { white-space:nowrap; }
+
+
+CAPTURE         <form className="settings-form" onSubmit={(event) => {
+          event.preventDefault();
+          if (!renameNote?.title.trim()) return;
+          void patchNote(renameNote.id, { title: renameNote.title.trim() }).then(result => {
+            if (result || !navigator.onLine) { setRenameNote(null); void loadList(); }
+          });
+        }}>
+          <label>{uiText("名稱")}<input aria-label={uiText("筆記名稱")} data-initial-focus required value={renameNote?.title || ""}
+            onFocus={(event) => event.currentTarget.select()}
+            onChange={(event) => setRenameNote(previous => previous ? { ...previous, title: event.target.value } : null)}/></label>
+          <div className="modal-form-actions"><button className="primary-button" type="submit">{uiText("儲存")}</button></div>
+        </form>
+      </Modal>
+      <Modal
+        open={mobileNav}
+        onClose={() => setMobileNav(false)}
+        title={uiText("導覽")}
+        className="mobile-navigation"
+      >
+        <div className="sidebar mobile-sidebar">{nav}</div>
+      </Modal>
+      <Modal
+        open={capture}
+        onClose={closeCapture}
+        title={uiText("快速記錄")}
+        className={"capture-modal" + (captureDragOver ? " drag-over" : "")}
+        headerActions={<button className="capture-attach icon-button" aria-label={uiText("附加檔案")} title={uiText("附加檔案")}
+          onClick={() => captureFileRef.current?.click()} disabled={captureBusy}><Upload size={18} /></button>}
+      >
+        <div
+          className="capture-dropzone"
+          onDragOver={(e) => {
+            if (e.dataTransfer.types.includes("Files")) {
+              e.preventDefault();
+              setCaptureDragOver(true);
+            }
+          }}
+          onDragLeave={() => setCaptureDragOver(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setCaptureDragOver(false);
+            if (e.dataTransfer.files.length) addCaptureFiles(e.dataTransfer.files);
+          }}
+        >
+          <textarea
+            autoFocus
+            aria-label={uiText("快速記錄內容")}
+            disabled={captureBusy}
+            data-initial-focus
+            placeholder={uiText("寫下想法、貼上網址或拖入檔案…")}
+            value={captureText}
+            onChange={(e) => void editCapture({ text: e.target.value })}
+            onKeyDown={(e) => {
+              if (
+                e.key === "Enter" &&
+                (e.ctrlKey || e.metaKey) &&
+                !isComposingKey(e.nativeEvent)
+              ) {
+                e.preventDefault();
+                void captureNote();
+              }
+            }}
+            onPaste={(e) => {
+              if (e.clipboardData.files.length) {
+                if (!e.clipboardData.getData("text/plain")) e.preventDefault();
+                addCaptureFiles(e.clipboardData.files);
+              }
+            }}
+          />
+          {captureWebPage && online && (
+            <button type="button" className="capture-bookmark" disabled={captureBusy} onClick={() => void captureNote(true)}>
+              <Link2 size={14}/>{uiText("只存網址")}</button>
+          )}
+          {captureError && <p className="capture-notice" role="alert">{captureError}</p>}
+        </div>
+        <input
+          ref={captureFileRef}
+          type="file"
+          multiple
+          hidden
+          aria-label={uiText("快速記錄附件")}
+          onChange={(event) => {
+            if (event.target.files) addCaptureFiles(event.target.files);
+            event.target.value = "";
+          }}
+        />
+        {captureFiles.length > 0 && <ul className="capture-files">
+          {captureFiles.map((file, index) => <CaptureAttachment key={index} file={file} busy={captureBusy}
+            onRemove={() => void editCapture({ files: captureFiles.filter((_, i) => i !== index) })}/>)}
+        </ul>}
+        <footer>
+          <NotebookSelect notebooks={notebooks} value={captureNotebook} label={uiText("快速記錄筆記本")} disabled={captureBusy} showPath={false}
+            archived={boot?.settings.archivedNotebookIds}
+            onChange={async id => {
+              await editCapture({ notebookId: id });
+              setDefaultNotebook(id);
+              setLocalPreference("kanso-default-notebook", id);
+            }} />
+          <button
+            className="primary-button"
+            disabled={captureBusy || (!captureText.trim() && !captureFiles.length)}
+            onClick={() => void captureNote()}
+            title={uiText("儲存（Ctrl / ⌘ + Enter）")}
+            aria-keyshortcuts="Control+Enter Meta+Enter"
+          >
+            {captureBusy ? uiText("儲存中…") : captureWebPage ? (online ? uiText("擷取網頁") : uiText("儲存網址")) : uiText("儲存")}
+            <CornerDownLeft size={15} />
+          </button>
+        </footer>
+      </Modal>
+      <Modal
+        open={command}
+        onClose={() => setCommand(false)}
+        title={uiText("搜尋與指令")}
+        className="command-modal"
+      >
+        {command && (
+          <CommandPalette
+FORMAT 111:  const popover = useAnchoredPopover(trigger, panel, 260);
+116:      popoverTarget={id} onMouseDown={event => event.preventDefault()}><Hash size={17} aria-hidden="true"/></button>
+117:    <div ref={panel} id={id} popover="auto" className="kanso-selection-count" role="status" onToggle={popover.onToggle}>{count}</div>
+129:  const labels = dictionary.formatting_toolbar.file_download.tooltip as Record<string, string>;
+690:                  aria-expanded={pickerOpen}
+984:      const toolbar = surface.querySelector<HTMLElement>(".block-formatting")?.getBoundingClientRect();
+1229:  const formattingToolbar = useRef<HTMLDivElement>(null);
+1233:    const toolbar = formattingToolbar.current;
+1237:      const active = next instanceof Element && region.contains(next) && Boolean(next.closest(".bn-editor, .block-formatting"));
+1238:      region.toggleAttribute("data-formatting-focus", active);
+1245:      region.removeAttribute("data-formatting-focus");
+1534:      <div ref={formattingToolbar} className="markdown-formatting block-formatting" role="toolbar" aria-label={uiText("文字格式")}>
+1544:        <button type="button" className="writing-insert-trigger" title={uiText("插入")} aria-label={uiText("插入")} aria-haspopup="menu" aria-expanded={Boolean(insertionMenu.target)}
+1557:          <button onContextMenu={event => { event.preventDefault(); openBlockMenu(null,{x:event.clientX,y:event.clientY,trigger:event.currentTarget}); }} type="button" title={uiText("區塊操作")} aria-label={uiText("區塊操作")} aria-haspopup="menu" aria-expanded={Boolean(blockMenu.target)} onMouseDown={e => e.preventDefault()} onClick={event => { const box = event.currentTarget.getBoundingClientRect(); openBlockMenu(null, { x: box.left, y: box.bottom, trigger: event.currentTarget }); }}><MoreHorizontal size={17}/></button>
+1642:        formattingToolbar={false}
+1655:          formattingToolbar={() => (
+
+DATES src/lib/i18n.ts:7:export const localeNames: Record<Exclude<Locale, "qps-ploc">, string> = {
+src/lib/i18n.ts:11:export const localeStorageKey = "kanso-locale";
+src/lib/i18n.ts:14:  const query = new URLSearchParams(window.location.search).get("locale");
+src/lib/i18n.ts:16:    try { localStorage.setItem(localeStorageKey, query!); } catch {}
+src/lib/i18n.ts:19:  try { const stored = localStorage.getItem(localeStorageKey); if (supported.has(stored as Locale)) return stored as Locale; } catch {}
+src/lib/i18n.ts:22:let locale = initialLocale();
+src/lib/i18n.ts:51:  return translate(source, locale, values);
+src/lib/i18n.ts:53:export function getLocale(): Locale { return locale; }
+src/lib/i18n.ts:54:export function getFormatLocale(): string { return locale === "qps-ploc" ? "en" : locale; }
+src/lib/i18n.ts:58:  document.documentElement.dataset.locale = locale;
+src/lib/i18n.ts:62:  const changed = next !== locale;
+src/lib/i18n.ts:63:  locale = next;
+src/lib/i18n.ts:66:    try { localStorage.setItem(localeStorageKey, next); } catch {}
+src/lib/i18n.ts:68:    address.searchParams.delete("locale");
+src/lib/i18n.ts:84:  if (event.key !== localeStorageKey || !supported.has(event.newValue as Locale)) return;
+src/lib/i18n.ts:85:  locale = event.newValue as Locale;
+src/lib/i18n.ts:103:  const names = locale === "zh-TW" ? ["日", "一", "二", "三", "四", "五", "六"] : Array.from({ length: 7 }, (_, day) => new Intl.DateTimeFormat(getFormatLocale(), { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 7 + day))));
+src/lib/i18n.ts:106:    return locale === "qps-ploc" ? pseudoLocalize(name) : name;
+src/components/CommandPalette.tsx:313:          const updated = note?.updated_at ? new Date(note.updated_at) : null;
+src/components/CommandPalette.tsx:314:          const dateLabel = updated && !Number.isNaN(updated.valueOf())
+src/components/CommandPalette.tsx:315:            ? updated.toLocaleString(undefined, { month:"short", day:"numeric", hour:"2-digit", minute:"2-digit" }) : "";
+src/components/CommandPalette.tsx:316:          const identity = [...files, dateLabel].filter(Boolean).join(" · ");
+src/components/CommandPalette.tsx:356:                  {(notebook || dateLabel) && <small className="result-notebook">{notebook && <span>{notebook.name}</span>}{dateLabel && <time dateTime={note?.updated_at}>{dateLabel}</time>}</small>}
+
+>>> print('STYLE', (source/'src/writing-room.css').read_text()); print('FMTIMPORT', (source/'src/components/BlockEditor.tsx').read_text()[0:9000]); print('FMTCODE','\n'.join((source/'src/components/BlockEditor.tsx').read_text().splitlines()[1515:1578])); print('FMTFILE',subprocess.run(['rg','-n','function Formatting|export.*Formatting|data-placement','src/components'],cwd=source,capture_output=True,text=True).stdout[:12000]); print('CMDIMPORT',(source/'src/components/CommandPalette.tsx').read_text()[:1600])
+STYLE /* One writing room: readable navigation, a working index, and an open page. */
+:root:not([data-theme="dark"]) {
+  --accent:#245744; --text:#25332c; --muted:#647168;
+  --surface:#fffefa; --list-surface:#f0f2eb; --border:#d6ddd3;
+  --writing-paper:#fffefa; --writing-edge:#dce1d8; --selected:#e4eddf;
+}
+:root:not([data-theme="dark"]) .content-workspace { --writing-paper:#fffefa; }
+:root:not([data-theme="dark"]) .notes-pane { --list-surface:#f0f2eb; background:var(--list-surface); }
+:root:not([data-theme="dark"]) .context-panel { background:#fffefa; }
+.sidebar { --sidebar:#183f32; --text:#f4f3e9; --muted:#d0dccf; --accent:#e5e8cc; --selected:#315e4b; --border:#517362; --hover:#2b5443; }
+.sidebar .brand { block-size:auto; min-block-size:64px; padding-block:10px; flex-wrap:wrap; align-content:center; font-size:26px; line-height:1.2; letter-spacing:-.04em; }
+.sidebar .brand-home { min-inline-size:0; white-space:nowrap; }
+.sidebar .brand-collapse { margin-inline-start:auto; }
+.sidebar .workspace-search { min-block-size:40px; block-size:auto; padding:8px 10px; align-items:center; line-height:1.45; }
+.sidebar .workspace-search > span { flex:1; min-inline-size:0; white-space:normal; overflow-wrap:anywhere; text-align:start; }
+.sidebar .workspace-search > kbd { display:none; }
+.sidebar .workspace-search > svg { flex:none; }
+.sidebar .new-note-control > .primary-button,.sidebar .new-kind-toggle { background:#e4e7c9; border-color:#e4e7c9; color:#234735; }
+.sidebar .primary-nav > button.active,.sidebar .notebook-row.active { background:#315e4b; }
+.sidebar .primary-nav { margin-block:8px 16px; }
+.sidebar .section-label { color:#dbe6d7; font-size:.875rem; letter-spacing:0; }
+.notes-pane .note-row-meta { font-size:.8125rem; color:var(--muted); }
+.notes-pane .list-header { border-block-end:1px solid var(--border); min-block-size:56px; padding-block:8px; }
+.notes-pane .note-row.active { background:var(--selected); border-inline-start-width:3px; }
+.notes-pane .note-row-title { color:var(--text); line-height:1.5; }
+.notes-pane .note-row.active .note-row-title { color:var(--accent); }
+.note-workspace.kind-document > .document-heading { padding-block:34px 16px; }
+.kind-document .document-title { font-size:2.4rem; line-height:1.35; letter-spacing:-.025em; font-weight:500; }
+.kind-document .document-heading::after { display:none; }
+.note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) { max-inline-size:900px; padding-inline:36px; }
+.kind-document .block-formatting { padding-block:7px; border-block-end:1px solid var(--writing-edge); margin-block-end:16px; }
+.kind-document .bn-editor :is(p,li) { line-height:1.85; }
+.kind-document .bn-editor[data-write-after="true"] > .bn-block-group > .bn-trailing-block::before { content:""; display:block; inline-size:1px; block-size:1.1em; margin-block-start:5px; background:var(--text); }
+.knowledge-desk .desk-empty[data-first-use] { margin-block-start:56px; padding:48px 56px 40px; border:0; border-block-start:2px solid var(--accent); background:#fffefa; box-shadow:0 0 0 1px var(--writing-edge); }
+.desk-first-note { gap:32px; }
+.desk-first-note textarea { font-size:2.4rem; font-weight:500; padding-block-end:26px; }
+.history-panel > header { margin-block-end:8px; }
+.history-panel .version-actions { display:flex; align-items:center; gap:3px; margin:0 0 16px; padding:0 0 10px; border-block-end:1px solid var(--border); }
+.history-panel .version-picker { flex:1; inline-size:0; min-inline-size:0; min-block-size:40px; border:0; background:transparent; color:var(--text); font-size:.875rem; padding-inline:3px 18px; }
+.history-panel .version-actions .icon-button { flex:0 0 34px; min-inline-size:34px; inline-size:34px; min-block-size:40px; padding:4px; }
+.history-panel .version-snapshot-btn { display:inline-flex; align-items:center; justify-content:center; flex:none; gap:3px; min-block-size:40px; inline-size:auto; border:1px solid var(--border); background:transparent; padding:5px 7px; font-size:.8125rem; }
+.history-panel .version-preview { border:0; padding:0; margin:0; }
+.history-panel .version-preview > h3 { font-family:var(--writing-title); font-size:1.35rem; font-weight:600; line-height:1.5; margin:0 0 20px; overflow-wrap:anywhere; }
+.history-panel .version-preview .version-view-tabs { position:sticky; inset-block-start:0; background:var(--surface); z-index:2; }
+.command-modal.command-modal { border-radius:10px; border-color:#bbcbb9; box-shadow:0 24px 80px #132a2533; }
+.command-modal .command-row[aria-selected="true"] { background:var(--selected); }
+.command-modal .command-row .result-copy > strong { font-weight:600; }
+@media(max-width:760px) {
+  .note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) { padding-inline:22px; }
+  .note-workspace.kind-document > .document-heading { padding-block:24px 12px; }
+  .kind-document .document-title { font-size:1.8rem; line-height:1.38; }
+  .kind-document .document-title-field[data-long-title] .document-title { font-size:1.65rem; line-height:1.38; }
+  .kind-document .block-formatting { margin-block-end:12px; }
+  .history-panel .version-actions .icon-button { min-inline-size:44px; inline-size:44px; flex-basis:44px; min-block-size:44px; }
+  .history-panel .version-picker,.history-panel .version-snapshot-btn { min-block-size:44px; }
+  .history-panel .version-snapshot-btn > span { display:none; }
+  .history-panel .version-snapshot-btn { min-inline-size:44px; }
+  .history-panel .version-preview > h3 { font-size:1.4rem; margin-block-end:16px; }
+  .knowledge-desk .desk-empty[data-first-use] { margin-block-start:20px; padding:32px 24px; }
+  .desk-first-note textarea { font-size:2rem; }
+}
+@media(max-width:360px) {
+  .note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) { padding-inline:18px; }
+}
+
+/* Version reading keeps the native picker on one line and gives text the room. */
+.history-panel .version-picker { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.history-panel .version-preview pre { font-family:inherit; font-size:1rem; line-height:1.75; background:transparent; padding:0; overflow-wrap:anywhere; }
+@media(max-width:760px) {
+ .history-panel { display:flex; flex-direction:column; }
+ .history-panel > header,.history-panel > .version-actions { flex:none; }
+ .history-panel .version-preview { display:flex; flex-direction:column; flex:1; min-block-size:0; }
+ .history-panel .version-preview > :not(pre) { flex:none; }
+ .history-panel .version-preview pre { flex:1; min-block-size:8rem; max-block-size:none; margin-block:12px; overflow:auto; }
+ .history-panel .version-preview > .primary-button { align-self:flex-start; }
+}
+
+FMTIMPORT import { retainDocumentUndo } from "../lib/documentUndo";
+import { Paperclip, Film, Music } from "lucide-react";
+import LocalizedSuggestionMenu, { groupSuggestions } from "./LocalizedSuggestionMenu";
+import { getFormatLocale } from "../lib/i18n";
+import { useAnchoredPopover } from "../lib/useAnchoredPopover";
+import { t as uiText, useLocale } from "../lib/i18n";
+import GraphLinkForm from "./GraphLinkForm";
+import { relationLabels } from "../lib/knowledgeRelations";
+import { StructuredDialog } from "./StructuredDialog";
+import { listExcerpt } from "../lib/workspaceNotes";
+import { legacyBlockId } from "../../shared/block-identity.mjs";
+import { embeddedNoteCache, freshEmbeddedNote, rememberEmbeddedNote, preparedDatabaseEditor, loadDatabaseEditor } from "../lib/workspaceOpening";
+import FormattingMore from "./FormattingMore";
+import { downloadFileAttachment, fileAttachmentSpec, imageAttachmentSpec } from "./FileAttachment";
+import { checklistItemSpec } from "./ChecklistItem";
+import DatabaseCreate from "./DatabaseCreate";
+import { useEditorActions, dateFromQuery } from "./EditorActions";
+import { EditorContentContext as Context, BlockReferenceTrail, type MathCursor, type EditorContextValue as EditorContext } from "./EditorContentContext";
+import { richInlineSpecs, richBlockSpecs, richCodeBlockSpec, EditableReference } from "./EditorRichContent";
+import { codeSyntaxHighlighting } from "../lib/codeLanguages";
+import { notionInputRules, pasteMath, installEditorParity, selectEditorBlocks, selectedEditorBlocks, convertEditorBlocks, duplicateEditorBlocks, editorColors } from "../lib/editorParity";
+import { uuidv4 } from "lib0/random";
+import {
+  useEffect,
+  useLayoutEffect,
+  useId,
+  lazy,
+  useMemo,
+  useRef,
+  useState,
+  createContext,
+  useContext,
+} from "react";
+import {
+  BlockNoteEditor,
+  BlockNoteSchema,
+  blockHasType,
+  createExtension,
+  defaultBlockSpecs,
+  defaultInlineContentSpecs,
+  filterSuggestionItems,
+  insertOrUpdateBlockForSlashMenu,
+} from "@blocknote/core";
+import { isComposingKey } from "../lib/keyboard";
+import { AllSelection, Plugin, TextSelection } from "@tiptap/pm/state";
+import { absolutePositionToRelativePosition, initProseMirrorDoc, relativePositionToAbsolutePosition, ySyncPlugin, ySyncPluginKey } from "y-prosemirror";
+import type { RelativePosition, XmlFragment } from "yjs";
+import { getDefaultSlashMenuItems, SideMenuExtension } from "@blocknote/core/extensions";
+import { editorStyleSpecs } from "../../server/block-styles.mjs";
+import { createEditorDictionary } from "../lib/i18n-editors";
+import { blocksToYXmlFragment, withCollaboration, yXmlFragmentToBlocks } from "@blocknote/core/yjs";
+import {
+  createReactBlockSpec,
+  EmojiPickerController,
+  useCreateBlockNote,
+  SuggestionMenuController,
+  getDefaultReactSlashMenuItems,
+  FormattingToolbar,
+  FormattingToolbarController,
+  SideMenuController, SideMenu, AddBlockButton, DragHandleMenu, RemoveBlockItem, BlockColorsItem, TableRowHeaderItem, TableColumnHeaderItem, useBlockNoteEditor, useExtensionState, useComponentsContext, useExtension, useDictionary, usePortalElement,
+  getFormattingToolbarItems,
+  useSelectedBlocks,
+} from "@blocknote/react";
+import { BlockNoteView } from "@blocknote/mantine";
+import HtmlPreview from "./HtmlPreview";
+import DocumentConflicts from "./DocumentConflicts";
+import FeatureBoundary from "./FeatureBoundary";
+import { ColumnsMarker, ColumnMarker, moveLayoutBlock } from "./ColumnLayout";
+import { columnStructureExtension, parallelBlock } from "../lib/columnLayout";
+import { documentTaskLinks } from "../lib/documentTaskLinks";
+import ReferencePicker, { BlockTargetPicker } from "./ReferencePicker";
+import ReferenceBlocks from "./ReferenceBlocks";
+import NoteIcon from "./NoteIcon";
+import { ContextMenu, useContextMenu, type ContextMenuItem } from "./ContextMenu";
+import { copyText } from "../lib/copyText";
+import { copyEditorContent, pasteEditorHTML, pasteEditorFiles, pasteEditorPlainText, copyEditorPlainText, pasteEditorRichTextIntoEmptyDocument } from "../lib/editorClipboard";
+import { useTextPaste } from "./TextPasteDialog";
+import "./editor-context-menus.css";
+import { blockText as textOf, documentBlocks, documentHeadingEvent } from "../lib/documentOutline";
+import "./Knowledge.css";
+import "./MarkdownEditor.css";
+import {
+  ExternalLink,
+  Download,
+  Link2,
+  Braces,
+  Sigma,
+  Network,
+  Lightbulb,
+  Table2,
+  ArrowUpRight,
+  Hash, Presentation,
+  ChevronDown,
+  List, Pilcrow, Heading1, Heading2, Heading3, Heading4,
+  FileText as FileTextIcon, Sparkles, GripVertical, Columns2, Bold, Italic, ListTodo, Quote, Image, Undo2, Redo2, Plus, X, MoreHorizontal, Copy, Clipboard, Scissors, Trash2, ArrowUp, ArrowDown,
+} from "lucide-react";
+import { api, type Note } from "../lib/api";
+import { currentMember, mentionMember, type WorkspaceMember } from "../lib/workspaceMembers";
+import { internalNoteLink } from "../lib/internalNoteLinks";
+import { resolveBlockTarget, copyBlocksWithNewIds } from "../lib/blockIdentity";
+import { setLocalPreference } from "../lib/localPreference";
+import { colorForName, getCollab, retainCollab, useCollabSession } from "../lib/collab";
+import { uploadNoteAttachment } from "../lib/noteAttachment";
+import "@blocknote/core/fonts/inter.css";
+import "@blocknote/mantine/style.css";
+import "katex/dist/katex.min.css";
+
+// Keep statistics available without making selection tools depend on text length.
+function SelectionStatistics({ text }: { text: string }) {
+  const id = useId(), trigger = useRef<HTMLButtonElement>(null), panel = useRef<HTMLDivElement>(null);
+  const popover = useAnchoredPopover(trigger, panel, 260);
+  const words = Array.from(new Intl.Segmenter(getFormatLocale(), { granularity: "word" }).segment(text)).filter(part => part.isWordLike).length;
+  const count = words + " " + uiText("字詞 ·") + " " + Array.from(text).length + " " + uiText("字元");
+  return <div className="kanso-selection-stats">
+    <button type="button" ref={trigger} className="kanso-selection-stats-button" aria-label={count} title={count}
+      popoverTarget={id} onMouseDown={event => event.preventDefault()}><Hash size={17} aria-hidden="true"/></button>
+    <div ref={panel} id={id} popover="auto" className="kanso-selection-count" role="status" onToggle={popover.onToggle}>{count}</div>
+  </div>;
+}
+
+function DownloadSelectedFile({ onError }: { onError: (message: string) => void }) {
+  useLocale();
+  const editor = useBlockNoteEditor(), selected = useSelectedBlocks(editor);
+  const Components = useComponentsContext()!, dictionary = useDictionary();
+  const [busy, setBusy] = useState(false);
+  const block = selected.length === 1 ? selected[0] : undefined;
+  if (!block || !blockHasType(block, editor, block.type, { url: "string" }) || !block.props.url) return null;
+  const file = block.props as { url: string; name?: string };
+  const labels = dictionary.formatting_toolbar.file_download.tooltip as Record<string, string>;
+  const label = labels[block.type] || labels.file;
+  async function download() {
+    setBusy(true);
+    try {
+      editor.focus();
+      await downloadFileAttachment(file.url, file.name, editor.resolveFileUrl ? source => editor.resolveFileUrl!(source) : undefined);
+    } catch (reason) { onError(reason instanceof Error ? reason.message : String(reason)); }
+    finally { setBusy(false); }
+  }
+  return <Components.FormattingToolbar.Button className="bn-button" label={label} mainTooltip={label}
+    icon={<Download size={16}/>} isDisabled={busy} onClick={() => { void download(); }}/>;
+}
+
+// ProseMirror keeps its hidden node-selection guard on the owner document.
+function releaseDocumentSelection(view: any) {
+  const input = view.input as { hideSelectionGuard?: EventListener | null };
+  if (input.hideSelectionGuard) {
+    view.dom.ownerDocument.removeEventListener("selectionchange", input.hideSelectionGuard);
+    input.hideSelectionGuard = null;
+  }
+}
+const releaseSelectionGuard = createExtension({
+  key: "releaseSelectionGuard",
+  prosemirrorPlugins: [new Plugin({
+    view(view) { return { destroy() { releaseDocumentSelection(view); } }; },
+  })],
+});
+
+// Seed the Yjs mapping and choose an actual text/node position before mounting
+// sync. Its default first render copies the placeholder paragraph's raw cursor
+// offset into the loaded document, which can land outside image-first text.
+function documentYSync(fragment: XmlFragment) {
+  const mapping = new Map();
+  const sync: Plugin = ySyncPlugin(fragment, { mapping });
+  const mount = sync.spec.view!;
+  sync.spec.view = view => {
+    const initial = initProseMirrorDoc(fragment, view.state.schema);
+    mapping.clear();
+    initial.mapping.forEach((node, type) => mapping.set(type, node));
+    const { anchor, head } = view.state.selection;
+    const tr = view.state.tr.replaceWith(0, view.state.doc.content.size, initial.doc.content);
+    const position = (offset: number) => tr.doc.resolve(Math.min(offset, tr.doc.content.size));
+    tr.setSelection(TextSelection.between(position(anch
+FMTCODE       page: blocks => parityCallbacks.current.page(blocks),
+      menu: () => parityCallbacks.current.menu(),
+      link: () => parityCallbacks.current.link(),
+      comment: () => parityCallbacks.current.comment(),
+      fullscreen: block => parityCallbacks.current.fullscreen(block),
+    });
+    const openPage = (event: Event) => onOpenNote((event as CustomEvent<string>).detail);
+    const host = editor.domElement;
+    host.addEventListener("kanso:open-page", openPage);
+    return () => { release(); host.removeEventListener("kanso:open-page", openPage); };
+  }, [editor, onOpenNote]);
+  const contextValue = useMemo<EditorContext>(
+    () => ({ note, notes, theme, previewOrigin, open: onOpenNote, mathCursor, askAgent: onAskAgent, date: openDate, media: actions.editMedia, fullscreen: actions.fullscreen }),
+    [note, notes, theme, previewOrigin, onOpenNote, onAskAgent],
+  );
+  return (
+    <Context.Provider value={contextValue}>
+      <DocumentConflicts doc={session.doc} />
+      <div ref={formattingToolbar} className="markdown-formatting block-formatting" role="toolbar" aria-label={uiText("文字格式")}>
+        <span className="paragraph-style-control">
+          <ParagraphIcon size={18} aria-hidden="true"/>
+          <select aria-label={uiText("段落樣式")} title={uiText("段落樣式")} onPointerDown={event => event.currentTarget.focus({ preventScroll: true })} value={heading} disabled={!inline} onChange={event => changeBlock(event.target.value === "0" ? "paragraph" : "heading", Number(event.target.value))}>
+            <option value="0">{uiText("內文")}</option><option value="1">{uiText("大標題")}</option><option value="2">{uiText("標題")}</option><option value="3">{uiText("小標題")}</option><option value="4">{uiText("標題 4")}</option>
+          </select>
+        </span>
+        <button type="button" title={uiText("粗體")} aria-label={uiText("粗體")} aria-pressed={Boolean(currentStyles.bold)} disabled={!inline} onMouseDown={e => e.preventDefault()} onClick={() => { editor.focus(); editor.toggleStyles({ bold: true }); }}><Bold size={17}/></button>
+        <button type="button" title={uiText("復原")} aria-label={uiText("復原")} onMouseDown={e => e.preventDefault()} onClick={() => { editor.undo(); editor.focus(); }}><Undo2 size={17}/></button>
+<button type="button" title={uiText("重做")} aria-label={uiText("重做")} onMouseDown={e => e.preventDefault()} onClick={() => { editor.redo(); editor.focus(); }}><Redo2 size={17}/></button>
+        <button type="button" className="writing-insert-trigger" title={uiText("插入")} aria-label={uiText("插入")} aria-haspopup="menu" aria-expanded={Boolean(insertionMenu.target)}
+          onMouseDown={event => event.preventDefault()} onClick={event => { const bounds = event.currentTarget.getBoundingClientRect(); insertionMenu.open(null,{x:bounds.left,y:bounds.bottom,trigger:event.currentTarget}); }}><Paperclip size={17}/><span>{uiText("插入")}</span></button>
+        <FormattingMore>
+<button type="button" title={uiText("斜體")} aria-label={uiText("斜體")} aria-pressed={Boolean(currentStyles.italic)} disabled={!inline} onMouseDown={e => e.preventDefault()} onClick={() => { editor.focus(); editor.toggleStyles({ italic: true }); }}><Italic size={17}/></button>
+<button type="button" title={uiText("項目清單")} aria-label={uiText("項目清單")} aria-pressed={currentBlock.type === "bulletListItem"} disabled={!inline} onMouseDown={e => e.preventDefault()} onClick={() => changeBlock(currentBlock.type === "bulletListItem" ? "paragraph" : "bulletListItem")}><List size={17}/></button>
+          <button type="button" title={uiText("待辦清單")} aria-label={uiText("待辦清單")} aria-pressed={currentBlock.type === "checkListItem"} disabled={!inline} onMouseDown={e => e.preventDefault()} onClick={() => changeBlock(currentBlock.type === "checkListItem" ? "paragraph" : "checkListItem")}><ListTodo size={17}/></button>
+          <button type="button" title={uiText("引言")} aria-label={uiText("引言")} aria-pressed={currentBlock.type === "quote"} disabled={!inline} onMouseDown={e => e.preventDefault()} onClick={() => changeBlock(currentBlock.type === "quote" ? "paragraph" : "quote")}><Quote size={17}/></button>
+          <span className="markdown-tool-separator"/>
+          <button type="button" title={uiText("連結")} aria-label={uiText("連結")} disabled={!inline} onMouseDown={e => e.preventDefault()} onClick={openLink}><Link2 size={17}/></button>
+          <button type="button" title={uiText("建立知識關係")} aria-label={uiText("建立知識關係")} data-format-label="關係" onMouseDown={e => e.preventDefault()} onClick={() => {setRelationError("");setRelationOpen(true);}}><Network size={17}/></button>
+          <button type="button" title={uiText("在右側新增並排")} aria-label={uiText("在右側新增並排")} data-format-label="並排" onMouseDown={e => e.preventDefault()} onClick={() => parallelBlock(editor, editor.getTextCursorPosition().block.id, "right")}><Columns2 size={17}/></button>
+          
+          <span className="markdown-tool-separator"/>
+          <button onContextMenu={event => { event.preventDefault(); openBlockMenu(null,{x:event.clientX,y:event.clientY,trigger:event.currentTarget}); }} type="button" title={uiText("區塊操作")} aria-label={uiText("區塊操作")} aria-haspopup="menu" aria-expanded={Boolean(blockMenu.target)} onMouseDown={e => e.preventDefault()} onClick={event => { const box = event.currentTarget.getBoundingClientRect(); openBlockMenu(null, { x: box.left, y: box.bottom, trigger: event.currentTarget }); }}><MoreHorizontal size={17}/></button>
+        </FormattingMore>
+      </div>
+      {linkOpen && <dialog ref={linkDialog} className="markdown-link-dialog" aria-label={uiText("插入連結")} onCancel={() => setLinkOpen(false)} onClose={() => setLinkOpen(false)}>
+        <form onSubmit={insertLink}>
+          <header><h2>{uiText("插入連結")}</h2><button type="button" className="icon-button" aria-label={uiText("關閉")} onClick={() => setLinkOpen(false)}><X size={18}/></button></header>
+          <label>{uiText("網址")}<input autoFocus type="text" inputMode="url" value={linkUrl} onChange={event => setLinkUrl(event.target.value)} required/></label>
+          <label>{uiText("顯示文字")}<input value={linkText} onChange={event => setLinkText(event.target.value)}/></label>
+          {linkError && <p role="alert">{linkError}</p>}
+          <footer><button type="button" onClick={() => setLinkOpen(false)}>{uiText("取消")}</button><button type="submit" className="primary">{uiText("插入")}</button></footer>
+        </form>
+      </dialog>}
+      {relationOpen && <StructuredDialog className="kanso-editor-dialog kanso-relation-dialog" label={uiText("建立知識關係")} onClose={() => setRelationOpen(false)}>
+        <GraphLinkForm notes={notes} notebooks={[]} sourceId={note.id} relation="related" labels={relationLabels}
+          error={relationError} compactSource onClose={() => { setRelationOpen(false); requestAnimationFrame(() => editor.focus()); }}
+          onConnect={async (source, target, type, label, anchors) => {
+            try {
+              await api("/links", {method:"POST", body:JSON.stringify({source,target,type,label,...anchors})});
+              window.dispatchEvent(new Event("kanso:graph")); return true;
+            } catch (reason) { setRelationError((reason as Error).message); return false; }
+          }}/>
+      </StructuredDialog>}
+FMTFILE src/components/FormattingMore.tsx:5:export default function FormattingMore({ children }: { children: ReactNode }) {
+src/components/MarkdownEditor.css:94:  .formatting-more[data-open="true"] .formatting-extra[data-placement="above"] { inset: auto 0 100%; }
+
+CMDIMPORT import { t as uiText, useLocale } from "../lib/i18n";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  CornerDownLeft,
+  Folder,
+  Paperclip,
+  Search,
+  SlidersHorizontal,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+import NoteIcon from "./NoteIcon";
+import Highlight from "./SearchHighlight";
+import { isComposingKey } from "../lib/keyboard";
+import "./search-workflows.css";
+import { api, type Note, type Notebook } from "../lib/api";
+import { kindIcons, listExcerpt, shortcutLabel, type NoteTab } from "../lib/workspaceNotes";
+
+type SearchNote = Note & { match_alias?: string };
+
+export interface PaletteAction {
+  id: string;
+  title: string;
+  icon: LucideIcon;
+  keywords: string;
+  shortcut?: string;
+  run: () => void;
+}
+type Item =
+  | { group: string; action: PaletteAction }
+  | { group: string; notebook: Notebook }
+  | { group: string; note: NoteTab & { attachment_names?: string[] }; excerpt?: string; block?: string };
+
+function itemKey(item: Item) {
+  if ("action" in item) return "action-" + item.action.id;
+  if ("notebook" in item) return "notebook-" + item.notebook.id;
+  return "note-" + item.note.id;
+}
+
+export function CommandPalette({
+  notes,
+  recent,
+  notebooks,
+  archived = [],
+  actions,
+  newTab,
+  onOpen,
+  onOpenNotebook,
+  onAdvancedSearch,
+  onClose,
+}: {
+  notes: Note[];
+  recent: NoteTab[];
+  notebooks: Notebook[];
+  archived?: string[];
+  actions: PaletteAction[];
+  newTab: boolean;
+  onOpen: (id: string, block: string | undefined, beside: boolean) => void;
+  onOpenNotebook?: (book: Notebook) => void;
+  
+>>> runjs("await page.setViewportSize({width:390,height:600}); await page.getByRole('button',{name:'草稿',exact:true}).click(); const save=await page.getByRole('button',{name:'儲存',exact:true}).boundingBox(); await snap('07-baseline-short-draft'); await page.getByRole('button',{name:'關閉',exact:true}).click(); await page.getByRole('textbox',{name:'筆記內容',exact:true}).press('Control+Home'); await page.getByRole('textbox',{name:'筆記內容',exact:true}).press('Shift+End'); await page.getByRole('button',{name:'更多格式',exact:true}).click(); await snap('08-baseline-short-format'); return {save};",'baseline-short-actions')
+{"id":"baseline-short-actions","ok":false,"error":"TimeoutError: locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '草稿', exact: true })\u001b[22m\n"}
+>>> print((source/'src/components/FormattingMore.tsx').read_text()); print('NOTELIST',subprocess.run(['rg','-n','listHidden|setListHidden|navCollapsed|setNavCollapsed','src/App.tsx'],cwd=source,capture_output=True,text=True).stdout[:5000]); print('FONTS',subprocess.run(['rg','-n','font-face|writing-title|font-family','src/work-surface.css','src/styles.css'],cwd=source,capture_output=True,text=True).stdout[:5000])
+import { t as uiText, useLocale } from "../lib/i18n";
+import { Children, cloneElement, isValidElement, useEffect, useId, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { Type } from "lucide-react";
+
+export default function FormattingMore({ children }: { children: ReactNode }) {
+  useLocale();
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (!open) return;
+    const fit = () => {
+      const toolbar = root.current?.parentElement;
+      if (!toolbar || !panel.current) return;
+      const viewport = window.visualViewport;
+      const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+      const bounds = toolbar.getBoundingClientRect();
+      const below = bottom - bounds.bottom - 8;
+      const above = bounds.top - (viewport?.offsetTop || 0) - 8;
+      const opensAbove = below < panel.current.scrollHeight && above > below;
+      panel.current.dataset.placement = opensAbove ? "above" : "below";
+      panel.current.style.maxHeight = Math.max(44, opensAbove ? above : below) + "px";
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    window.addEventListener("scroll", fit, true);
+    window.visualViewport?.addEventListener("resize", fit);
+    window.visualViewport?.addEventListener("scroll", fit);
+    return () => {
+      window.removeEventListener("resize", fit);
+      window.r

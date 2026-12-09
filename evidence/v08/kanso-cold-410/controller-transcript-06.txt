@@ -1,0 +1,273 @@
+ull-workspace","ok":true,"result":{"result":{"downloaded":false},"dialogs":[],"statuses":["已同步已同步"]}}
+>>> print('RUNTIME_STATUS',runtime.poll())
+RUNTIME_STATUS None
+>>> print('RUNTIME_LOG', (ev/'runtime.log').read_text())
+RUNTIME_LOG {"url":"http://127.0.0.1:27720","data":"/home/nvidia/ping/productive-ui/evidence/v08/kanso-cold-410/runtime/data","route":"."}
+
+>>> files = [str(p.relative_to(ev)) for p in (ev/'runtime').rglob('*') if p.is_file()]
+>>> print('RUNTIME_FILES', len(files), json.dumps(files[:100],ensure_ascii=False))
+RUNTIME_FILES 28 ["runtime/data/kanso.sqlite-shm", "runtime/data/kanso.sqlite-wal", "runtime/data/kanso.sqlite", "runtime/data/attachments/d7166175-c042-4dcc-8d32-2c171b8d2242.csv", "runtime/data/attachments/d2ba4456-4d95-4af9-bc07-e5969001ddff.csv", "runtime/data/attachments/70d18025-26b1-4882-a04b-b80533995201.txt", "runtime/data/attachments/8a061543-6af9-48b2-b4ef-b341d6995aa3.csv", "runtime/data/attachments/d9e1c8af-ba5d-4cb9-9f4f-734c3ab9592f.csv", "runtime/data/attachments/703de7d2-20cf-4426-92dc-981888f23ee3.txt", "runtime/data/attachments/9adf92b4-2774-4baa-902a-4f58dc6a4957.png", "runtime/data/attachments/cd5ae3b3-63e1-4c2d-9d4c-b9fe9a05932b.png", "runtime/data/attachments/f574cc9b-cc3f-4361-954f-c2400ecc6942.txt", "runtime/data/attachments/f125b45d-d782-409c-86a4-2db7a6fc9cc4.csv", "runtime/data/attachments/fe6fb880-71da-4d4d-908a-85e0b71e0286.csv", "runtime/data/attachments/67fe4271-ed41-4963-8832-1dbce72f0c71.txt", "runtime/data/attachments/d93f54e7-eb23-4afe-b5fe-733d1913e028.csv", "runtime/data/attachments/0e49f4f6-8f10-4846-814c-b1c60e650314.csv", "runtime/data/attachments/db5a8040-fab6-49ac-adaf-321b6e95754b.png", "runtime/data/attachments/967bed20-1ca6-4b9f-8037-a2a4bbde1009.csv", "runtime/data/attachments/0026cbfe-e0a2-46ca-8a05-8d041ae7e21e.csv", "runtime/data/attachments/43146659-9ede-42b4-aaae-c6db91e3ec71.csv", "runtime/data/attachments/c051dc68-6d05-4343-9616-2487483725be.csv", "runtime/data/attachments/4296a100-43d6-43d7-a695-f466532c7c5a.png", "runtime/data/attachments/b4d566ab-4e67-488f-9038-2fc5dbaffd97.png", "runtime/data/attachments/352a698f-93de-4d81-bef3-cba1b75b27c6.csv", "runtime/data/attachments/05550bb6-f48c-4811-acff-861898186ba7.csv", "runtime/data/attachments/5c61b8ab-db31-4502-aaca-c640aa8242fe.png", "runtime/data/attachments/aea23542-208a-42a4-aec4-f20c640f1447.txt"]
+>>> import zipfile
+>>> zf = zipfile.ZipFile(ev/'inputs/final-complete-workspace.zip')
+>>> print('NATIVE_ARCHIVE', len(zf.namelist()), zf.namelist()[:12])
+NATIVE_ARCHIVE 250 ['versions/2be2108d-84c7-435e-abf7-1d83ee8cd875.bin', 'versions/bb381bde-1f6e-4a51-93ac-769bcbb81ad5.bin', 'versions/b4b02c53-fd07-40fb-a6e3-b5ceac083792.bin', 'versions/57eeb664-f116-4ceb-8357-2577a6ee2291.bin', 'versions/a2e413f6-38ae-4c0f-9597-a221c64ca19a.bin', 'versions/e41997d9-7b09-40b4-9146-6d896e61006e.bin', 'versions/b11fb37f-fa7b-485b-af81-1423f9300ce2.bin', 'versions/90cad813-00ea-4858-a509-fbf4ef076f63.bin', 'versions/f4146fb9-131c-4049-ad00-f4464951c702.bin', 'versions/1b18c0eb-e094-4619-bb81-49ea05ee5882.bin', 'versions/41decc7a-b96a-4b14-b5cc-89f39a7493c8.bin', 'versions/d2d19df1-0b97-44fc-83bb-8ccd92b68286.bin']
+>>> json_entries = [n for n in zf.namelist() if n.endswith('.json')]
+>>> print('JSON_ENTRIES', json_entries)
+JSON_ENTRIES ['workspace.json']
+>>> print('NATIVE_TOOLS', {n:shutil.which(n) for n in ['Xvfb','xdotool','import','xwd','xwininfo']})
+NATIVE_TOOLS {'Xvfb': '/usr/bin/Xvfb', 'xdotool': '/usr/bin/xdotool', 'import': '/usr/bin/import', 'xwd': '/usr/bin/xwd', 'xwininfo': '/usr/bin/xwininfo'}
+>>> xlog = (ev/'x410.log').open('w')
+>>> xdisplay = subprocess.Popen(['Xvfb',':410','-screen','0','1600x1000x24','-nolisten','tcp'],stdout=xlog,stderr=subprocess.STDOUT)
+>>> print('X410_PID',xdisplay.pid)
+X410_PID 2201717
+>>> runjs("globalThis.savedBrowserState=await context.storageState({path:evidence+'/browser-state-before-native.json',indexedDB:true}); globalThis.savedSession=await page.evaluate(()=>({...sessionStorage})); globalThis.reviewUrl=page.url(); globalThis.headlessBrowser=browser; globalThis.headlessContext=context; globalThis.headlessPage=page; globalThis.browser=await chromium.launch({headless:false,args:['--no-sandbox','--window-size=1460,980'],env:{...process.env,DISPLAY:':410'}}); globalThis.context=await browser.newContext({viewport:{width:1440,height:900},acceptDownloads:true,storageState:savedBrowserState}); await context.addInitScript(state=>{for(const [key,value] of Object.entries(state))sessionStorage.setItem(key,value);},savedSession); globalThis.page=await context.newPage(); page.setDefaultTimeout(7000); page.on('pageerror',error=>events.push({kind:'headed-pageerror',message:error.message})); await page.goto(reviewUrl,{waitUntil:'networkidle'}); await snap('46-headed-continuation'); return {url:page.url(),title:await page.getByRole('textbox',{name:'筆記標題',exact:true}).inputValue(),text:await page.getByRole('textbox',{name:'筆記內容',exact:true}).innerText(),draft:await page.getByRole('button',{name:'快速記錄 · 草稿',exact:true}).isVisible()};", 'continue-in-native-window')
+{"id":"continue-in-native-window","ok":true,"result":{"url":"http://127.0.0.1:27720/?note=3b728d96-de5c-43dd-8281-5985cee688d5","title":"十二月十日｜工作安排（冷評410）","text":"先核對西側入口與推車動線，再整理回訪安排。\n\n待辦\n\n確認推車最窄轉角，下午回覆佩如。\n\n手機補記：已核對入口動線。","draft":true}}
+>>> runjs("await page.getByRole('button',{name:'設定',exact:true}).click(); await page.getByRole('button',{name:'匯出工作空間',exact:true}).click(); return {clicked:true};", 'native-export-open')
+{"id":"native-export-open","ok":true,"result":{"clicked":true}}
+>>> print(subprocess.run(['xwininfo','-display',':410','-root','-tree'],capture_output=True,text=True).stdout)
+
+xwininfo: Window id: 0x3a7 (the root window) (has no name)
+
+  Root window id: 0x3a7 (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     8 children:
+     0x400073 "chrome": ("chrome" "Chrome")  2x2+0+0  +0+0
+        1 child:
+        0x400074 (has no name): ()  1x1+-1+-1  +-1+-1
+     0x400006 "Warning: this site can see edits you make": ("chrome" "Chrome")  1124x822+0+0  +0+0
+        1 child:
+        0x400007 (has no name): ()  1x1+-1+-1  +-1+-1
+     0x40006c "chrome": ()  10x10+-100+-100  +-100+-100
+     0x400003 (has no name): ()  1x1+-1+-1  +-1+-1
+     0x200011 "十二月十日｜工作安排（冷評410） · Kanso - Google Chrome for Testing": ("chromium-browser (/tmp/playwright_chromiumdev_profile-qSeCI4)" "Chromium-browser")  1448x985+10+10  +10+10
+     0x200006 (has no name): ()  1x1+0+0  +0+0
+     0x400001 "chrome": ("chrome" "Chrome")  10x10+10+10  +10+10
+     0x200000 "Chromium clipboard": ()  10x10+-100+-100  +-100+-100
+
+
+>>> print('NATIVE_SCREEN', subprocess.run(['import','-display',':410','-window','root',str(ev/'47-native-save-dialog.jpg')],capture_output=True,text=True).returncode)
+NATIVE_SCREEN 0
+>>> native_env = os.environ.copy()
+>>> native_env['DISPLAY'] = ':410'
+>>> print('FOCUS', subprocess.run(['xdotool','windowfocus','--sync','0x400006'],env=native_env,capture_output=True,text=True).returncode)
+FOCUS 0
+>>> print('NAME', subprocess.run(['xdotool','mousemove','--window','0x400006','450','25','click','1','key','ctrl+a','type','--clearmodifiers',str(ev/'review-final-workspace.zip')],env=native_env,capture_output=True,text=True).returncode)
+NAME 0
+>>> print('SAVE', subprocess.run(['xdotool','key','Return'],env=native_env,capture_output=True,text=True).returncode)
+SAVE 0
+>>> time.sleep(1)
+>>> print('EXPORT_FILE', (ev/'review-final-workspace.zip').exists(), (ev/'review-final-workspace.zip').stat().st_size if (ev/'review-final-workspace.zip').exists() else None)
+EXPORT_FILE True 0
+>>> print('NATIVE_SCREEN', subprocess.run(['import','-display',':410','-window','root',str(ev/'48-native-save-result.jpg')],capture_output=True,text=True).returncode)
+NATIVE_SCREEN 0
+>>> print('EXPORT_BYTES_NOW', (ev/'review-final-workspace.zip').stat().st_size)
+EXPORT_BYTES_NOW 904680
+>>> runjs("await snap('49-export-completed-state'); return {statuses:await page.getByRole('status').allTextContents(),visibleText:(await page.locator('body').innerText()).slice(-600)};", 'native-export-observe')
+{"id":"native-export-observe","ok":true,"result":{"statuses":["已同步已同步"],"visibleText":"設定\n所有筆記\n十二月十日｜工作安排（冷評410）\n收件匣\n03:05\n十二月修繕｜週五回訪整理與下一場安排\n收件匣\n02:34\n十二月修繕｜回訪提問與承接名單\n收件匣\n02:31\n週末工作坊｜雨天報到、工具交接與回訪安排\n收件匣\n昨天\n交接二｜雨後觀察與下一班決策（395）\n收件匣\n昨天\n交接一｜週四觀察執行順序（395）\n收件匣\n昨天\n黃昏共用空間｜觀察計畫與決策紀錄（395）\n收件匣\n昨天\n十二月器材交接｜下週三回覆與替代工具安排 392\n收件匣\n昨天\n十二月修繕工作坊｜器材借還、分流記錄與下週接續安排 392\n十二月工作坊\n昨天\n等待區執行卡｜九點至十二點 382\n收件匣\n昨天\n十二月工作坊｜等待區觀察與交接 382\n收件匣\n昨天\n工具庫｜冬季借用與盤點\n收件匣\n昨天\n山徑志工｜雨後巡查交接\n收件匣\n昨天\n十二月十九日閱讀小聚｜主持人的時間與接續卡\n收件匣\n昨天\n十二月修繕｜報到至開工的接力單\n收件匣\n昨天\n閱讀小聚｜桌邊節奏與散場後的接續\n收件匣\n昨天\n十二月修繕工作坊｜入口試走與現場接力\n收件匣\n昨天\n閱讀小聚｜散場後的聯絡安排\n收件匣\n昨天\n39 篇筆記\n從範本建立\n十二月十日｜工作安排（冷評410）\n版本\n內文\n大標題\n標題\n小標題\n標題 4\n插入\n\n先核對西側入口與推車動線，再整理回訪安排。\n\n待辦\n\n確認推車最窄轉角，下午回覆佩如。\n\n手機補記：已核對入口動線。"}}
+>>> workspace_input = json.loads(zf.read('workspace.json'))
+>>> print('WORKSPACE_KEYS', list(workspace_input))
+WORKSPACE_KEYS ['format', 'sourceOrigins', 'version', 'exported_at', 'workspaces', 'notebooks', 'notes', 'links', 'aliases', 'notionImports', 'versions', 'settings', 'agent', 'courses', 'personalTasks', 'graphDismissals', 'attachments', 'htmlAssets', 'captureDrafts']
+>>> print('WORKSPACE_TYPES', {k:(type(v).__name__, len(v) if isinstance(v,(list,dict)) else v) for k,v in workspace_input.items()})
+WORKSPACE_TYPES {'format': ('str', 'kanso-workspace'), 'sourceOrigins': ('list', 1), 'version': ('int', 3), 'exported_at': ('str', '2026-12-09T18:36:28.898Z'), 'workspaces': ('list', 1), 'notebooks': ('list', 6), 'notes': ('list', 38), 'links': ('list', 7), 'aliases': ('list', 73), 'notionImports': ('list', 0), 'versions': ('list', 147), 'settings': ('dict', 2), 'agent': ('dict', 6), 'courses': ('dict', 12), 'personalTasks': ('dict', 2), 'graphDismissals': ('list', 0), 'attachments': ('list', 25), 'htmlAssets': ('list', 0), 'captureDrafts': ('list', 1)}
+>>> runjs("await page.keyboard.press('Control+k'); await page.getByRole('combobox',{name:'搜尋與指令',exact:true}).fill('入口觀察｜十二月七日'); await page.getByRole('option',{name:/^入口觀察｜十二月七日，/}).click(); await page.getByRole('link',{name:'下載附件 workshop-layout.png',exact:true}).click(); return {clicked:true};", 'native-image-save-open')
+{"id":"native-image-save-open","ok":true,"result":{"clicked":true}}
+>>> print(subprocess.run(['xwininfo','-display',':410','-root','-tree'],capture_output=True,text=True).stdout)
+
+xwininfo: Window id: 0x3a7 (the root window) (has no name)
+
+  Root window id: 0x3a7 (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     8 children:
+     0x4002a4 "chrome": ("chrome" "Chrome")  2x2+0+0  +0+0
+        1 child:
+        0x4002a5 (has no name): ()  1x1+-1+-1  +-1+-1
+     0x40029f "Warning: this site can see edits you make": ("chrome" "Chrome")  1124x822+0+0  +0+0
+        1 child:
+        0x4002a0 (has no name): ()  1x1+-1+-1  +-1+-1
+     0x40006c "chrome": ()  10x10+-100+-100  +-100+-100
+     0x400003 (has no name): ()  1x1+-1+-1  +-1+-1
+     0x200011 "入口觀察｜十二月七日 · Kanso - Google Chrome for Testing": ("chromium-browser (/tmp/playwright_chromiumdev_profile-qSeCI4)" "Chromium-browser")  1448x985+10+10  +10+10
+     0x200006 (has no name): ()  1x1+0+0  +0+0
+     0x400001 "chrome": ("chrome" "Chrome")  10x10+10+10  +10+10
+     0x200000 "Chromium clipboard": ()  10x10+-100+-100  +-100+-100
+
+
+>>> print('NATIVE_SCREEN', subprocess.run(['import','-display',':410','-window','root',str(ev/'50-native-image-save.jpg')],capture_output=True,text=True).returncode)
+NATIVE_SCREEN 0
+>>> print('FOCUS', subprocess.run(['xdotool','windowfocus','--sync','0x40029f'],env=native_env,capture_output=True,text=True).returncode)
+FOCUS 0
+>>> print('SAVE_IMAGE', subprocess.run(['xdotool','key','Return'],env=native_env,capture_output=True,text=True).returncode)
+SAVE_IMAGE 0
+>>> time.sleep(1)
+>>> print('IMAGE_FILE', (ev/'workshop-layout.png').exists(), (ev/'workshop-layout.png').stat().st_size if (ev/'workshop-layout.png').exists() else None)
+IMAGE_FILE True 25034
+>>> runjs("await page.getByRole('link',{name:'下載附件 original-workshop-notes.txt',exact:true}).click(); return {clicked:true};", 'native-text-save-open')
+{"id":"native-text-save-open","ok":true,"result":{"clicked":true}}
+>>> print(subprocess.run(['xwininfo','-display',':410','-root','-tree'],capture_output=True,text=True).stdout)
+
+xwininfo: Window id: 0x3a7 (the root window) (has no name)
+
+  Root window id: 0x3a7 (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     8 children:
+     0x400344 "chrome": ("chrome" "Chrome")  146x72+0+0  +0+0
+        1 child:
+        0x400345 (has no name): ()  1x1+-1+-1  +-1+-1
+     0x40033f "Warning: this site can see edits you make": ("chrome" "Chrome")  1124x822+0+0  +0+0
+        1 child:
+        0x400340 (has no name): ()  1x1+-1+-1  +-1+-1
+     0x40006c "chrome": ()  10x10+-100+-100  +-100+-100
+     0x400003 (has no name): ()  1x1+-1+-1  +-1+-1
+     0x200011 "入口觀察｜十二月七日 · Kanso - Google Chrome for Testing": ("chromium-browser (/tmp/playwright_chromiumdev_profile-qSeCI4)" "Chromium-browser")  1448x985+10+10  +10+10
+     0x200006 (has no name): ()  1x1+0+0  +0+0
+     0x400001 "chrome": ("chrome" "Chrome")  10x10+10+10  +10+10
+     0x200000 "Chromium clipboard": ()  10x10+-100+-100  +-100+-100
+
+
+>>> print('NATIVE_SCREEN', subprocess.run(['import','-display',':410','-window','root',str(ev/'51-native-text-save.jpg')],capture_output=True,text=True).returncode)
+NATIVE_SCREEN 0
+>>> print('FOCUS', subprocess.run(['xdotool','windowfocus','--sync','0x40033f'],env=native_env,capture_output=True,text=True).returncode)
+FOCUS 0
+>>> print('SAVE_TEXT', subprocess.run(['xdotool','key','Return'],env=native_env,capture_output=True,text=True).returncode)
+SAVE_TEXT 0
+>>> time.sleep(1)
+>>> print('TEXT_FILE', (ev/'original-workshop-notes.txt').exists(), (ev/'original-workshop-notes.txt').stat().st_size if (ev/'original-workshop-notes.txt').exists() else None)
+TEXT_FILE True 2767
+>>> zout = zipfile.ZipFile(ev/'review-final-workspace.zip')
+>>> workspace_output = json.loads(zout.read('workspace.json'))
+>>> print('OUTPUT_COUNTS', {k:len(workspace_output[k]) for k in ['notes','versions','attachments','captureDrafts','notebooks','links']})
+OUTPUT_COUNTS {'notes': 39, 'versions': 151, 'attachments': 25, 'captureDrafts': 1, 'notebooks': 6, 'links': 7}
+>>> print('RECORD_FIELDS', {k:list(workspace_input[k][0]) for k in ['notes','versions','attachments','captureDrafts']})
+RECORD_FIELDS {'notes': ['id', 'workspace_id', 'notebook_id', 'title', 'kind', 'content', 'tags', 'favorite', 'trashed', 'icon', 'source_url', 'position', 'excerpt', 'created_at', 'updated_at', 'parent_page_id', 'trashed_by_parent', 'list_created_at', 'list_updated_at', 'parentPageId'], 'versions': ['id', 'note_id', 'title', 'content', 'created_at', 'label'], 'attachments': ['id', 'note_id', 'name', 'mime', 'size', 'path', 'created_at', 'extracted_text', 'extracted_at', 'extracted_locations'], 'captureDrafts': ['key', 'prefix', 'at', 'data', 'files']}
+>>> print('INPUT_ATTACHMENT', workspace_input['attachments'][0])
+INPUT_ATTACHMENT {'id': 'af89bdf8-3403-4f2b-9dc3-87855d200e89', 'note_id': '1833b959-9edf-4354-8726-0075c5179b47', 'name': 'workshop-layout.png', 'mime': 'image/png', 'size': 25034, 'path': '06b4251d-2287-4bb3-b91c-7ec6bd6b06fc.png', 'created_at': '2026-12-07T07:58:20.638Z', 'extracted_text': None, 'extracted_at': None, 'extracted_locations': None}
+>>> print('INPUT_NOTE', {k:v for k,v in workspace_input['notes'][0].items() if k not in ['content','doc','body','text','markdown']})
+INPUT_NOTE {'id': '248070a7-c870-4b91-ae22-f84eb4868485', 'workspace_id': 'personal', 'notebook_id': '2cf4e08d-699a-4ce2-bdcc-0478f1af3005', 'title': '河岸修繕工作坊｜十二月計畫', 'kind': 'document', 'tags': [], 'favorite': False, 'trashed': False, 'icon': '', 'source_url': '', 'position': 1796664862138, 'excerpt': '下一場補充：報到桌先向內轉二十度。 河岸修繕工作坊｜十二月場次 目標：讓第一次參與的居民帶著修好的物品回家，也能說出下一次自己可以嘗試的步驟。這次先處理檯燈、木椅與拉鍊，不在現場接受需要特殊零件的大型家電。 場地觀察 上午九點，東側入口逆光。報到桌應朝向室內，避免參加者站在入口找不到姓名。靠窗的兩張長桌照明穩定，可以安排細部縫補；電器桌移到插座旁，電線沿牆固', 'created_at': '2026-12-07T17:34:22.138Z', 'updated_at': '2026-12-09T18:24:41.541Z', 'parent_page_id': None, 'trashed_by_parent': None, 'list_created_at': '2026-12-07T17:34:22.138Z', 'list_updated_at': '2026-12-09T18:24:41.541Z', 'parentPageId': None}
+>>> out_notes = {n['id']:n for n in workspace_output['notes']}
+>>> out_versions = {n['id']:n for n in workspace_output['versions']}
+>>> out_attachments = {n['id']:n for n in workspace_output['attachments']}
+>>> print('NOTE_RECORDS', {'retained':sum(n['id'] in out_notes for n in workspace_input['notes']), 'missing':[n['title'] for n in workspace_input['notes'] if n['id'] not in out_notes], 'changed_fields':[{ 'title':n['title'], 'fields':[k for k in n if n.get(k)!=out_notes.get(n['id'],{}).get(k)]} for n in workspace_input['notes'] if any(n.get(k)!=out_notes.get(n['id'],{}).get(k) for k in n)]})
+NOTE_RECORDS {'retained': 38, 'missing': [], 'changed_fields': []}
+>>> print('VERSION_RECORDS', {'retained':sum(n['id'] in out_versions for n in workspace_input['versions']), 'changed_fields':[{ 'id':n['id'], 'fields':[k for k in n if n.get(k)!=out_versions.get(n['id'],{}).get(k)]} for n in workspace_input['versions'] if any(n.get(k)!=out_versions.get(n['id'],{}).get(k) for k in n)]}) [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K)
+VERSION_RECORDS {'retained': 147, 'changed_fields': []}
+>>> print('ATTACHMENT_RECORDS', {'retained_ids':sum(n['id'] in out_attachments for n in workspace_input['attachments']), 'input_count':len(workspace_input['attachments']),'output_count':len(workspace_output['attachments']), 'input_names':[n['name'] for n in workspace_input['attachments']],'output_names':[n['name'] for n in workspace_output['attachments']]})
+ATTACHMENT_RECORDS {'retained_ids': 25, 'input_count': 25, 'output_count': 25, 'input_names': ['workshop-layout.png', 'material-budget.csv', 'capture-doorway.txt', 'workshop-layout.png', 'capture-doorway.txt', 'workshop-layout.png', 'material-budget.csv', 'workshop-layout.png', 'original-workshop-notes.txt', 'original-offline-tool-list.txt', '1833b959-workshop-layout.png', 'workshop-layout.png', 'reading-group-budget.csv', 'reading-group-replies.csv', 'rain-materials.csv', 'reading-followup-plan.csv', 'entry-trial-run.csv', 'reading-gathering-followup.csv', 'repair-opening-handoff.csv', 'reading-host-cues.csv', 'trail-follow-up.csv', 'winter-tool-count.csv', 'waiting-area-brief-382.txt', 'tool-handoff-392.csv', 'observation-schedule.csv'], 'output_names': ['workshop-layout.png', 'material-budget.csv', 'capture-doorway.txt', 'workshop-layout.png', 'capture-doorway.txt', 'workshop-layout.png', 'material-budget.csv', 'workshop-layout.png', 'original-workshop-notes.txt', 'original-offline-tool-list.txt', '1833b959-workshop-layout.png', 'workshop-layout.png', 'reading-group-budget.csv', 'reading-group-replies.csv', 'rain-materials.csv', 'reading-followup-plan.csv', 'entry-trial-run.csv', 'reading-gathering-followup.csv', 'repair-opening-handoff.csv', 'reading-host-cues.csv', 'trail-follow-up.csv', 'winter-tool-count.csv', 'waiting-area-brief-382.txt', 'tool-handoff-392.csv', 'observation-schedule.csv']}
+>>> print('CONTENT_TYPES', type(workspace_input['notes'][0]['content']).__name__,str(workspace_input['notes'][0]['content'])[:160],type(workspace_input['versions'][0]['content']).__name__,str(workspace_input['versions'][0]['content'])[:100])
+CONTENT_TYPES dict {'blocks': [{'id': '558e7180-f530-4daf-ae55-396f4c8b7c3e', 'type': 'paragraph', 'props': {'backgroundColor': 'default', 'textColor': 'default', 'textAlignment': str {"blocks":[{"id":"4c3627f8-3b35-4a0b-8563-8c65b89984cc","type":"paragraph","content":[]}]}
+>>> print('DRAFT_DATA', workspace_input['captureDrafts'][0]['data']==workspace_output['captureDrafts'][0]['data'], workspace_input['captureDrafts'][0]['files']==workspace_output['captureDrafts'][0]['files'])
+DRAFT_DATA True True
+>>> print('ATTACHMENT_ENTRIES', [n for n in zf.namelist() if n.startswith('attachments/')][:4])
+ATTACHMENT_ENTRIES ['attachments/06b4251d-2287-4bb3-b91c-7ec6bd6b06fc.png', 'attachments/b48b34a9-0661-4217-8365-49738abe5ad0.csv', 'attachments/3f2f7d2b-888d-4740-81b9-a712efce2041.txt', 'attachments/dee8b6a1-d0d5-4f14-bf84-648edcd8cbeb.png']
+>>> attachment_results = [{'name':a['name'],'same_data':zf.read('attachments/'+a['path'])==zout.read('attachments/'+out_attachments[a['id']]['path'])} for a in workspace_input['attachments']]
+>>> version_files = [n for n in zf.namelist() if n.startswith('versions/') and not n.endswith('/')]
+>>> version_results = [n for n in version_files if n in zout.namelist() and zf.read(n)==zout.read(n)]
+>>> print('ATTACHMENT_DATA', len(attachment_results), sum(a['same_data'] for a in attachment_results), [a for a in attachment_results if not a['same_data']])
+ATTACHMENT_DATA 25 25 []
+>>> print('HISTORY_DATA', len(version_files),len(version_results))
+HISTORY_DATA 147 147
+>>> continuation_zip = zipfile.ZipFile(ev/'inputs/complete-continuation-input.zip')
+>>> continuation_data = json.loads(continuation_zip.read('workspace.json'))
+>>> original_zip = zipfile.ZipFile(ev/'inputs/original-complete-input.zip')
+>>> original_data = json.loads(original_zip.read('workspace.json'))
+>>> print('PREDELIVERY_COUNTS', {name:{k:len(data[k]) for k in ['notes','versions','attachments','captureDrafts']} for name,data in [('continuation',continuation_data),('original',original_data),('delivered',workspace_input)]})
+PREDELIVERY_COUNTS {'continuation': {'notes': 36, 'versions': 139, 'attachments': 25, 'captureDrafts': 1}, 'original': {'notes': 35, 'versions': 136, 'attachments': 25, 'captureDrafts': 1}, 'delivered': {'notes': 38, 'versions': 147, 'attachments': 25, 'captureDrafts': 1}}
+>>> delivered_notes = {n['id']:n for n in workspace_input['notes']}
+>>> print('PREDELIVERY_NOTE_CHANGES', [{'title':n['title'],'missing':n['id'] not in delivered_notes,'changed':[k for k in ['title','content','tags','favorite','trashed','notebook_id'] if n.get(k)!=delivered_notes.get(n['id'],{}).get(k)]} for n in continuation_data['notes'] if any(n.get(k)!=delivered_notes.get(n['id'],{}).get(k) for k in ['title','content','tags','favorite','trashed','notebook_id'])])
+PREDELIVERY_NOTE_CHANGES [{'title': '河岸修繕工作坊｜十二月計畫', 'missing': False, 'changed': ['content']}]
+>>> print('PREDELIVERY_HISTORY_IDS',sum(v['id'] in {x['id'] for x in workspace_input['versions']} for v in continuation_data['versions']),len(continuation_data['versions']))
+PREDELIVERY_HISTORY_IDS 139 139
+>>> print('PREDELIVERY_DRAFT_SAME', continuation_data['captureDrafts'][0]['data']==workspace_input['captureDrafts'][0]['data'],continuation_data['captureDrafts'][0]['files']==workspace_input['captureDrafts'][0]['files'])
+PREDELIVERY_DRAFT_SAME True True
+>>> import difflib
+>>> def block_text(node):
+...     if isinstance(node,str): return node
+...     if isinstance(node,list): return ''.join(block_text(n) for n in node)
+...     if isinstance(node,dict): return node.get('text','') if isinstance(node.get('text'),str) else ''.join(block_text(node[k]) for k in ['content','children','blocks'] if k in node)
+...     return ''
+... 
+>>> before_primary = next(n for n in continuation_data['notes'] if n['title']=='河岸修繕工作坊｜十二月計畫')
+>>> after_primary = delivered_notes[before_primary['id']]
+>>> before_lines=[block_text(n) for n in before_primary['content']['blocks']]
+>>> after_lines=[block_text(n) for n in after_primary['content']['blocks']]
+>>> print('PREDELIVERY_PRIMARY_TEXT_DIFF', '\n'.join(difflib.unified_diff(before_lines,after_lines,fromfile='continuation',tofile='delivered',lineterm='')))
+PREDELIVERY_PRIMARY_TEXT_DIFF --- continuation
++++ delivered
+@@ -26,7 +26,7 @@
+ 我想採用的原則是先說清楚這場聚會的目的，再決定誰來、哪些活動值得保留。修繕速度不是唯一目標；參加者願意在下次先嘗試一個小步驟，才是教學真正留下的成果。
+ 
+ 反直覺的假設
+-讓每位參加者花兩分鐘說明物件的故事，可能減慢第一個工位的開始，卻減少後續反覆問診。下次比較完成時間、重複提問次數，以及參加者能否自行說出保養步驟，不只比較修好幾件。
++讓每位參加者花兩分鐘說明物件的故事，可能減慢第一個工位的開始，卻減少後續反覆問診。下次比較完成時間、重複提問次數，以及參加者能否自行說出保養與安全檢查步驟，不只比較修好幾件。
+ 
+ 現場回饋
+ 一位參加者說，她以為來這裡要把東西交給專家，沒想到自己會拿起螺絲起子。下次開場就讓大家知道：我們會一起動手，志工會在旁邊陪著做。
+@@ -41,3 +41,6 @@
+ 
+ 人數修訂：本次先開放十位居民，物件故事每人兩分鐘；仍依原預算備妥十二份耗材，兩份作為臨時替換。試行後以等待時間、完成修繕件數及一週回訪七份紀錄作為下一場的調整依據。
+ 十二月九日等待區觀察補充（382）：開場後每十分鐘記錄等待人數與最久等候分鐘，先由 Leo 在入口說明物件故事，再交給工位志工。若等待超過二十分鐘，Mei 先帶一輪工具保養示範；十二點收尾時，比較示範前後的重複提問次數，再決定下一場是否保留這個安排。
++十二月九日筆記整理：回訪時先問居民實際做了哪個保養步驟，再記下仍不確定的地方。將「現場示範」與「回家後實作」分開記錄，讓下次交接保留能繼續追問的線索。
++回訪提問順序：先讓參與者描述帶回家後碰到的情境，再請他示範一個保養動作；若仍需要協助，約定下次帶來的物件與工具，並把聯絡責任交給當天值班夥伴。
++下一次開場先示範工具如何歸位，收尾時請每位參與者說出自己願意試做的一步。回訪表每週更新：記錄實際動作、遇到的阻礙及下次協助日期與承接人。
+>>> print('PREDELIVERY_ADDED_NOTES',[n['title'] for n in workspace_input['notes'] if n['id'] not in {x['id'] for x in continuation_data['notes']}])
+PREDELIVERY_ADDED_NOTES ['十二月修繕｜回訪提問與承接名單', '十二月修繕｜週五回訪整理與下一場安排']
+>>> print('CONTINUATION_ATTACHMENTS_PRESENT',sum(a['id'] in {x['id'] for x in workspace_input['attachments']} for a in continuation_data['attachments']))
+CONTINUATION_ATTACHMENTS_PRESENT 25
+>>> matching_history = [v for v in workspace_input['versions'] if v['note_id']==before_primary['id'] and json.loads(v['content'])==before_primary['content']]
+>>> print('CONTINUATION_PRIMARY_IN_HISTORY', [{k:v[k] for k in ['id','created_at','label']} for v in matching_history])
+CONTINUATION_PRIMARY_IN_HISTORY [{'id': 'e6e0cd2b-be12-4ef2-b6dc-fd1149a59419', 'created_at': '2026-12-09T17:33:13.686Z', 'label': '自動儲存'}]
+>>> continuation_attachments_ok = sum(continuation_zip.read('attachments/'+a['path'])==zf.read('attachments/'+next(x['path'] for x in workspace_input['attachments'] if x['id']==a['id'])) for a in continuation_data['attachments'])
+>>> print('CONTINUATION_ATTACHMENT_DATA', continuation_attachments_ok,len(continuation_data['attachments']))
+CONTINUATION_ATTACHMENT_DATA 25 25
+>>> original_note_ids={n['id'] for n in original_data['notes']}
+>>> print('EARLIEST_ORIGINAL_RETAINED', {'notes':len(original_note_ids & set(delivered_notes)), 'versions':sum(v['id'] in {x['id'] for x in workspace_input['versions']} for v in original_data['versions']), 'attachments':sum(a['id'] in {x['id'] for x in workspace_input['attachments']} for a in original_data['attachments'])})
+EARLIEST_ORIGINAL_RETAINED {'notes': 35, 'versions': 136, 'attachments': 25}
+>>> runjs("await page.keyboard.press('Control+k'); await page.getByRole('combobox',{name:'搜尋與指令',exact:true}).fill('冷評410'); await page.getByRole('combobox',{name:'搜尋與指令',exact:true}).press('Enter'); await page.getByRole('textbox',{name:'筆記內容',exact:true}).waitFor(); await snap('52-final-daily-state'); return {title:await page.getByRole('textbox',{name:'筆記標題',exact:true}).inputValue(),body:await page.getByRole('textbox',{name:'筆記內容',exact:true}).innerText()};", 'final-return-to-work')
+{"id":"final-return-to-work","ok":true,"result":{"title":"十二月十日｜工作安排（冷評410）","body":"先核對西側入口與推車動線，再整理回訪安排。\n\n待辦\n\n確認推車最窄轉角，下午回覆佩如。\n\n手機補記：已核對入口動線。"}}
+>>> import datetime
+>>> sealed_at = datetime.datetime.now(datetime.timezone.utc).isoformat()
+>>> data_observations={'observed_at':sealed_at,'counts':{name:{k:len(data[k]) for k in ['notes','versions','attachments','captureDrafts']} for name,data in [('earliest_original',original_data),('continuation_input',continuation_data),('delivered',workspace_input),('review_export',workspace_output)]},'delivered_notes_retained_without_field_changes':38,'delivered_versions_retained_without_field_changes':147,'version_payloads_retained':len(version_results),'attachment_payload_results':attachment_results,'draft_data_unchanged':workspace_input['captureDrafts'][0]['data']==workspace_output['captureDrafts'][0]['data'],'draft_files_unchanged':workspace_input['captureDrafts'][0]['files']==workspace_output['captureDrafts'][0]['files'],'continuation_primary_retained_in_history':[{'id':v['id'],'created_at':v['created_at'],'label':v['label']} for v in matching_history],'continuation_primary_text_diff':list(difflib.unified_diff(before_lines,after_lines,fromfile='continuation',tofile='delivered',lineterm='')),'added_delivery_notes':[n['title'] for n in workspace_input['notes'] if n['id'] not in {x['id'] for x in continuation_data['notes']}],'native_export_bytes':(ev/'review-final-workspace.zip').stat().st_size}
+>>> (ev/'DATA-OBSERVATIONS.json').write_text(json.dumps(data_observations,ensure_ascii=False,indent=2)+'\n')
+4054
+>>> print('PRODUCT_ASSESSED_AT',sealed_at)
+PRODUCT_ASSESSED_AT 2026-12-09T19:29:13.636281+00:00
+>>> print('EVIDENCE_FILES',len([p for p in ev.iterdir() if p.is_file()]))
+EVIDENCE_FILES 108
+>>> print('OPERATIONS',sum(1 for _ in (ev/'operations.jsonl').open()))
+OPERATIONS 42
+>>> print('OWN_RUNTIME',runtime.pid,'OWN_BRIDGE',bridge.pid,'OWN_X',xdisplay.pid)
+OWN_RUNTIME 2092858 OWN_BRIDGE 2092859 OWN_X 2201717
+>>> import psutil
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'psutil'
+>>> own_descendants = psutil.Process(runtime.pid).children(recursive=True)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'psutil' is not defined. Did you mean: 'shutil'?
+>>> print('OWN_RUNTIME_DESCENDANTS',[(p.pid,p.name()) for p in own_descendants]) [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'own_descendants' is not defined
+>>> runjs("await browser.close(); await headlessBrowser.close(); return {closed:true};", 'close-own-browsers')
+{"id":"close-own-browsers","ok":true,"result":{"closed":true}}
+>>> print(subprocess.run(['ps','-o','pid=,ppid=,args=','--ppid',str(runtime.pid)],capture_output=True,text=True).stdout)
+
+>>> bridge.stdin.close()
+>>> print('BRIDGE_EXIT',bridge.wait(timeout=10))
+BRIDGE_EXIT 0
+>>> runtime.terminate()
+>>> print('RUNTIME_EXIT',runtime.wait(timeout=10))
+RUNTIME_EXIT 0
+>>> xdisplay.terminate()
+>>> print('X410_EXIT',xdisplay.wait(timeout=10))
+X410_EXIT 0
+>>> runtime_log.close()
+>>> xlog.close()
+>>> print('DISPOSABLE_RUNTIME_EXISTS',(ev/'runtime').exists())
+DISPOSABLE_RUNTIME_EXISTS True
+>>> shutil.rmtree(ev/'runtime')
+>>> (ev/'CLEANUP.md').write_text('# Reviewer runtime cleanup\n\nBoth reviewer-owned Chromium instances closed normally. Controller bridge exited 0. Runtime PID 2092858 and X410 PID 2201717 terminated. No runtime child process was listed before termination. Disposable reviewer runtime/data was removed after successful full native export. All three input workspaces, final export, downloaded attachments, screenshots, UI snapshots, operation records and logs remain.\n\nCleanup initially tried psutil; the module was absent. Used ps --ppid for the known owned runtime PID instead. This had no product effect.\n')
+571
+>>> print('CLEANUP_COMPLETE')
+CLEANUP_COMPLETE
+>>> exit()

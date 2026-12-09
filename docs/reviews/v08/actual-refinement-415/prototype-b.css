@@ -1,0 +1,34 @@
+/* Prototype B: the title is the page margin; the full document is the main column. */
+.kind-document .document-title { font-family:var(--writing-title); font-weight:600; letter-spacing:-.035em; line-height:1.3; }
+.kind-document .bn-editor :is(p,li) { line-height:1.78; }
+@media(min-width:1180px) {
+ .workspace.list-hidden:not(.has-context-panel) .note-workspace.kind-document:not(.source-wide):not(.is-expense-ledger) {
+   display:grid; grid-template-columns:minmax(180px,240px) minmax(0,680px);
+   gap:0 52px; align-content:start; justify-content:center; padding:40px 42px 80px;
+ }
+ .workspace.list-hidden:not(.has-context-panel) .note-workspace.kind-document:not(.source-wide):not(.is-expense-ledger) > .document-heading {
+   grid-column:1; grid-row:1; align-self:start; position:sticky; inset-block-start:30px;
+   inline-size:100%; max-inline-size:none; padding:8px 0 0; margin:0;
+ }
+ .workspace.list-hidden:not(.has-context-panel) .note-workspace.kind-document:not(.source-wide):not(.is-expense-ledger) > .editor-region {
+   grid-column:2; grid-row:1; inline-size:100%; max-inline-size:none; padding:0; margin:0;
+ }
+ .workspace.list-hidden:not(.has-context-panel) .note-workspace.kind-document:not(.source-wide):not(.is-expense-ledger) > .document-heading .document-title {
+   font-size:2.65rem; line-height:1.38; max-block-size:none; overflow:visible; letter-spacing:-.04em;
+ }
+ .workspace.list-hidden:not(.has-context-panel) .note-workspace.kind-document:not(.source-wide) > .note-tasks { grid-column:2; }
+}
+@media(min-width:761px) and (max-width:1179px) {
+ .kind-document .document-title { font-size:2.2rem; }
+ .note-workspace.kind-document > .document-heading { padding-block:28px 12px; }
+}
+@media(max-width:760px) {
+ .note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) { padding-inline:22px; }
+ .note-workspace.kind-document > .document-heading { padding-block:20px 12px; }
+ .kind-document .document-title,.kind-document .document-title-field[data-long-title] .document-title { font-size:1.9rem; line-height:1.35; letter-spacing:-.035em; }
+ .kind-document .block-formatting { margin-block-end:12px; }
+}
+@media(max-width:360px) {
+ .note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) { padding-inline:18px; }
+ .kind-document .document-title,.kind-document .document-title-field[data-long-title] .document-title { font-size:1.75rem; }
+}

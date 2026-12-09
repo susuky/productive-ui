@@ -1,0 +1,1 @@
+await g.recipient.page.getByRole('link',{name:'匯入既有紀錄',exact:true}).click();await g.capture('63-recipient-data-empty',g.recipient.page);return {aria:await g.recipient.page.getByRole('main').ariaSnapshot()};

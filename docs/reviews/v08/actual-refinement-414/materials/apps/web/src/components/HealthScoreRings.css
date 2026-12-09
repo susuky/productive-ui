@@ -1,0 +1,13 @@
+.health-score-rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.6vw,32px);max-inline-size:760px;margin:0 auto;padding:16px 0 24px}
+.health-score-ring{--ring-color:#83b4d4;display:flex;flex-direction:column;align-items:center;gap:10px;min-inline-size:0;position:relative;text-align:center;border-radius:50%;outline-offset:4px}
+.health-score-ring[data-ring-color=high]{--ring-color:#6ef239}.health-score-ring[data-ring-color=middle]{--ring-color:#ffcf4b}.health-score-ring[data-ring-color=low]{--ring-color:#ff6475}.health-score-ring[data-ring-color=strain]{--ring-color:#00baf2}
+.health-ring-dial{display:grid;place-items:center;width:100%;max-width:180px;aspect-ratio:1;position:relative}
+.health-ring-dial>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-width:7;stroke-linecap:round}
+.health-ring-track{stroke:color-mix(in srgb,var(--ink) 11%,transparent)}.health-ring-progress{stroke:var(--ring-color);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--ring-color) 18%,transparent));transition:stroke-dasharray .45s ease}
+.health-ring-dial>strong{font-size:clamp(27px,5.5vw,60px);font-weight:760;letter-spacing:-.055em;line-height:1;color:var(--ink)}.health-ring-dial>strong small{font-size:.58em;color:inherit;font-weight:650;letter-spacing:-.02em}
+.health-ring-label{font-size:clamp(12px,1.6vw,17px);font-weight:700;letter-spacing:.08em;line-height:1.2;text-transform:uppercase}.health-ring-note{font-size:11px;margin-top:-4px;color:var(--muted)}
+@media(min-width:1000px){.health-score-rings{padding-block:8px 24px;max-inline-size:640px}.health-ring-dial{max-width:156px}.health-ring-dial>strong{font-size:48px}}
+@media(max-width:380px){.health-score-rings{gap:8px;padding:10px 0 20px}.health-ring-dial>strong{font-size:27px}.health-ring-label{font-size:12px}}
+:root[data-theme=light] .health-score-ring[data-ring-color=high]{--ring-color:#3c8b13}:root[data-theme=light] .health-score-ring[data-ring-color=middle]{--ring-color:#b47800}:root[data-theme=light] .health-score-ring[data-ring-color=low]{--ring-color:#d02a45}:root[data-theme=light] .health-score-ring[data-ring-color=strain]{--ring-color:#0086b3}
+
+.health-score-ring[data-ring-color=neutral]{--ring-color:#aebfc8}

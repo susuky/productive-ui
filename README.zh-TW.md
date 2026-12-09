@@ -18,7 +18,7 @@
 npx skills add "susuky/productive-ui#skill" --skill productive-ui
 ~~~
 
-安裝分支包含正式 Skill 與授權；實際作品、原始審查與[發布驗證](docs/reviews/v08/release-checks/completed-reviews-386/README.md)保存在此 repo。
+安裝分支包含正式 Skill 與授權；實際作品、原始審查與[發布驗證](docs/reviews/v08/release-checks/completed-reviews-425/README.md)保存在此 repo。
 
 接著用自己的話交代需求：
 
@@ -38,7 +38,7 @@ Productive UI 把設計工程師在整個產品裡要做的決定接起來：
 | 日常任務 | 實作完整流程，把主要工作放在眼前，用真實內容操作編輯、復原、歷史、交付與原始附件。 |
 | 下一次改進 | 親自使用產品，找出影響最大的摩擦，修正後在桌面與手機重做同一個任務。 |
 
-目前固定的 [Skill 405 公開完整套件](docs/reviews/v08/skill-refinement-405/PUBLIC-PACKAGE.md) 為 **60 檔、713,212 B**。既有產品先完整做一次實際工作，再依需要選讀 reference；視覺方向、品牌素材、互動、無障礙、圖表、可編輯圖解與 Apple 平台各有對應入口。405 新增直接文字／控制項放大選項，並校正原生 modal 的 active scope；13 個瀏覽器實例通過，完整 Cue 工作區的 native 值保持相同。[改動與重播](docs/reviews/v08/skill-refinement-405/README.md) · [原固定入口](docs/reviews/v08/skill-refinement-405/REVIEWER-START.md)。405 尚無獨立分數。
+固定 [Skill 416 公開完整套件](docs/reviews/v08/skill-refinement-416/PUBLIC-PACKAGE.md) 為 **60 檔、702,207 B**。Agent 承擔一般設計決策，在大幅改版時先比較實際構圖，再依真實任務與改動選用對應工具。視覺方向、品牌素材、互動、無障礙、圖表、可編輯圖解與 Apple 平台都有對應入口。
 
 ## 從普通需求到實際可用的產品
 
@@ -53,35 +53,32 @@ Productive UI 把設計工程師在整個產品裡要做的決定接起來：
 
 ## 目前可重播的產品
 
-**Training Atlas 396：**以同一份 **365 筆原紀錄、6 個附件、12 份草稿** 比較。390px 的 Today 入口由 y=663.5 降至 312.75px；320px 當前訓練卡由 573.56 降至 196.3125px。完整筆記編修、真正離線冷啟與兩個空白接收端續作均有原始輸出。[同資料前後對比與完整工作](docs/reviews/v08/actual-refinement-396/README.md) · [來源與啟動入口](docs/reviews/v08/actual-refinement-396/REVIEWER-START.md)。獨立 reviewer 401 判為 **90.62/100、日常 Yes、世界級 No**。
+**Training Atlas 414：**當前訓練、實際重量與近期紀錄形成同一個工作畫面。320px、200% 文字下，課表的可用編輯高度由 **49px 增至 642px**。同一份 379 筆原始紀錄接續成 383 筆，保留七筆附件資訊與其餘十二份草稿。[完整前後對比](docs/reviews/v08/actual-refinement-414/REPORT.md) · [完整來源與啟動方式](docs/reviews/v08/actual-refinement-414/PORTABLE.md)。
 
-**Kanso 400：**在主文旁閱讀完整關係來源；放大文字時，新增筆記與草稿入口保留同一列。[執行完整候選](docs/reviews/v08/skill-cold-400/PORTABLE.md) · [完整來源](docs/reviews/v08/skill-cold-400/candidate-source.zip) · [發布沿革](docs/reviews/v08/skill-cold-400/PUBLICATION-HANDOFF.md) · [作者完整 native](docs/reviews/v08/skill-cold-400/NATIVE-OUTPUTS.md)。Fresh reviewer 403 獨立封存為 **89.3/100、日常 Yes、世界級 No**；完整寫作、真正離線冷啟與兩個空白接收端續作後，最終 **931,235 B、38 篇筆記、152 個版本**，保留原 136 個版本及 25 份附件。[403 原判決與全量輸出](docs/reviews/v08/kanso-cold-403/PRODUCT-VERDICT.md)。**400 的原作者評分 91/100 來自同一位 395 reviewer 延續實作**，保留在[作者結果](docs/reviews/v08/skill-cold-400/product-outcome-sealed.md)。
+**Kanso 419，一句普通需求：**獨立 builder 只接收固定 Skill 416 與既有產品，實際製作兩個不同構圖，選出 Index 閱讀與編輯版式。最後的完整工作區包含 **37 篇筆記、142 個版本、25 份附件及原本未完成的草稿**，並已交給真正空白的接收端繼續使用。[實際任務、完整來源與工作](docs/reviews/v08/novice-builder-419/REVIEWER-START.md)。
 
-**Cue 402：**以完整 **93,717 B、8 場演出／27 項 cue／2 份草稿／87 筆歷史** 比較，320px 第一項 cue 由 y=608.3906 提前到 248.6094px；完整註記使用手機閱讀寬度。原始 ID、歷史與草稿保留，實際修訂逐欄記錄；真正 cold offline 與兩個空白接收端續作後，最終為 **129,786 B、8／30／3／113**。[前後結果與完整 native](docs/reviews/v08/actual-refinement-402/README.md) · [兩個構圖](docs/reviews/v08/actual-refinement-402/COMPOSITIONS.md) · [完整 candidate](docs/reviews/v08/actual-refinement-402/candidate/) · [中立重播入口](docs/reviews/v08/actual-refinement-402/REVIEWER-START.md)。398 的原始失敗與判斷保留，402 尚無獨立分數。
+**Kanso 415：**原生別名選取、手機寫作工具列與清楚的文件邊界都有完整操作。獨立 reviewer 接續到 **41 篇筆記、156 個版本、25 份附件**，所有原始筆記與版本內容保留。[改動與量測](docs/reviews/v08/actual-refinement-415/RESULTS.md) · [420 原始判決](docs/reviews/v08/kanso-cold-420/PRODUCT-VERDICT.md)。
 
-**銀鹽 Silver Room 383：**僅掃描底片的流程、明確復原／重做歷史與完整客戶交付可重播；最後包含 22 張訂單、147 筆歷史、7 份草稿與 42 份原始檔案。[完整結果](docs/reviews/v08/film-refinement-383/REPORT.md)。
+**Cue Desk 411：**連續的流程表保留目前 cue 與前後脈絡；短手機編輯器保留主要工作空間。獨立 reviewer 完成接續後，包含 **10 場演出、32 項 cue、133 筆歷史與三份草稿**。[完整候選](docs/reviews/v08/actual-refinement-411/REVIEWER-START.md) · [418 實際操作與判決](docs/reviews/v08/cue-cold-418/PRODUCT-VERDICT.md)。
 
-先前實作：[Atlas 384](docs/reviews/v08/actual-refinement-384/BENCHMARK.md) · [Kanso 379 量測](docs/reviews/v08/actual-refinement-379/BENCHMARK.md)與[候選入口](docs/reviews/v08/actual-refinement-379/REVIEWER-START.md) · [交付與重播紀錄 386](docs/reviews/v08/release-checks/completed-reviews-386/README.md)。
+[較早完整產品與原始結果](docs/reviews/v08/README.md)。
+
 
 ## 獨立審查
 
-以下為已封存的獨立產品判決，各自保留實際受測來源、原評分尺度與失敗記錄。
+Reviewer 先封存自己的標準與第一眼印象，操作完整工作，再評估 Skill 與來源。原始分數與失敗紀錄都保留在實際受測版本上。
 
-| 實際受測產品 | 分數 | 日常使用 | 世界級判斷 |
+| 實際受測產品 | 原始分數 | 日常使用 | 世界級判斷 |
 | --- | ---: | --- | --- |
-| [Kanso 400 · fresh review 403](docs/reviews/v08/kanso-cold-403/PRODUCT-VERDICT.md) | 89.3/100 | Yes | No |
-| [Atlas 396 · review 401](docs/reviews/v08/atlas-cold-401/product-verdict-sealed.md) | 90.62/100 | Yes | No |
-| [Kanso 392 · review 395](docs/reviews/v08/kanso-cold-395/product-review-sealed.md) | 88.75/100 | Yes | No |
-| [Cue 380 · review 388](docs/reviews/v08/cue-cold-388/phase1-review.md) | 85.4/100 | Yes | No |
-| [Atlas 369 · review 381](docs/reviews/v08/atlas-cold-381/FINAL-REVIEW.md) | 8.19/10 | Yes | No |
-| [Kanso 379 · review 382](docs/reviews/v08/kanso-cold-382/score-sealed.md) | 93/100 | Yes, verified Chromium 159 | No |
-| [銀鹽 351 · review 375](docs/reviews/v08/film-cold-375/REPORT.md) | 86/100 | 尚不採用為唯一工作系統 | No |
+| [Atlas 414 · review 422](docs/reviews/v08/atlas-cold-422/PRODUCT-VERDICT.md) | 85/100 | Yes | No |
+| [Atlas 408 · review 412](docs/reviews/v08/atlas-cold-412/03-product-verdict-sealed.md) | 88.5/100 | Yes | No |
+| [Kanso 415 · review 420](docs/reviews/v08/kanso-cold-420/PRODUCT-VERDICT.md) | 8.715/10 | Yes | No |
+| [Cue 411 · review 418](docs/reviews/v08/cue-cold-418/PRODUCT-VERDICT.md) | 8.73/10 | Yes | No |
 
-固定 Skill 399 的 [review 401](docs/reviews/v08/atlas-cold-401/phase2-verdict-sealed.md) 為 **82.15/100，主力 Yes、唯一 No**；其「強烈預設推薦」門檻未達，新手世界級與自主發現改善的實作尚未在該輪驗證。同一 395 reviewer 的 [400 採用判斷](docs/reviews/v08/skill-cold-400/skill-adoption-sealed.md) 為 **89/100，主力 Yes、唯一 No**；其作者產出 91/100，新手世界級判為 No。新固定 405 保留這些原判決，另行接受獨立評估。
+固定 [Skill 416 完整套件](docs/reviews/v08/skill-refinement-416/PUBLIC-PACKAGE.md) 提前進行視覺構圖取捨，三份主要流程文字減少 **33.1%**。[418 獨立來源審查](docs/reviews/v08/cue-cold-418/SKILL-ADOPTION-VERDICT.md) 為 **8.70/10：安裝 Yes、主力 Yes、全面取代九套 No**。416 的普通需求產出 419 保留自己的完整來源與評估記錄。
 
-較早 Skill 359 的 [88/100](docs/reviews/v08/kanso-cold-361/phase2/adoption-report-sealed.md) 與 [86/100](docs/reviews/v08/atlas-cold-364/phase2-final.md) 原判斷保留：主力 Yes、唯一 No，新手世界級 No；各自產出為 90/100 與 91/100。[完整原始結果 378](docs/reviews/v08/release-checks/completed-reviews-378/README.md)。先前的[設計流程 374](docs/reviews/v08/skill-refinement-374/BUILD-REPORT.md)與[量測修正 390](docs/reviews/v08/top-layer-measurement-390/README.md)也保留原始版本。
+[完整審查索引](docs/reviews/v08/README.md) · [比較方式](https://susuky.github.io/productive-ui/compare/) · [較早發布與原始分數](https://github.com/susuky/productive-ui/blob/6f944d746259e372a84dd3e524f0833070272821/README.zh-TW.md)。
 
-[完整審查索引](docs/reviews/v08/README.md) · [比較方式](https://susuky.github.io/productive-ui/compare/) · [歷次發布與原始評分](https://github.com/susuky/productive-ui/blob/ec3913c63bd83caae203ee4e93f6a56a5f0263c1/README.zh-TW.md)。
 
 ## 使用既有來源
 
