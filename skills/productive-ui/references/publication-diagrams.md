@@ -12,9 +12,26 @@ Use [profiles](https://raw.githubusercontent.com/cathrynlavery/diagram-design/ma
 
 Prefer semantic SVG text, groups with stable IDs, and explicit node/edge data. Include a title, description, reading order, and a useful text equivalent. Keep complete domain meaning in the model even when the visible label needs a shorter line or a deliberate break.
 
+## Prepare the complete publication workflow locally
+
+Use the installed preparation command for regular publication work. It lists the current type catalogue and retrieves selected references, brand/profile guidance, import rules, the maintained tools and their licenses in one project directory:
+
+~~~sh
+python3 scripts/diagram-workspace.py catalog handoffs
+python3 scripts/diagram-workspace.py prepare --type swimlane --type sequence   --out project/.tools/diagram-design
+~~~
+
+Read the selected type and the project's actual brand profile. The prepared directory includes a local catalogue, `SOURCES.json`, shared primitives, semantic patterns, profile/style/output guidance, four format-specific import guides, and the upstream check/render/export and import scripts. Continue from those local files. Run `prepare` again when intentionally refreshing the dependency; the returned source list records the actual retrieval time.
+
+Keep named brand profiles in the project's existing design directory, separate from the tool cache. Reuse the same profile for the next diagram; changing a client or publication selects that client's saved profile. Preserve the supplied fonts, palette and typography hierarchy. Carry the complete source model and profile into the delivery so a later update can change a relationship or value and regenerate the same output.
+
+For imported diagrams, read [diagram import](diagram-import.md) and the prepared source-format guide before translating. Retain original IDs, labels, edges, groups, ordering and complete semantic values; keep the original file alongside the editable result. Inspect a visible source/result comparison and the recipient's requested export. A structural correction belongs in the editable model so its native source and exported formats agree.
+
+Deliver the model, profile, self-contained working HTML/SVG, requested PNG/PDF and an existing short project note that names the actual regeneration command. Open the exported files at their intended size, then make one meaningful source correction and regenerate the affected formats. This checks the normal next use of the package.
+
 ## Use the upstream check, render, and export tools
 
-The maintained [MCP server](https://raw.githubusercontent.com/cathrynlavery/diagram-design/main/skills/diagram-design/scripts/mcp_server.py) also runs directly from its Python source. Retrieve its six sibling files into an external project tool cache and retain the upstream MIT license: `mcp_server.py`, `self_check.py`, `verify_geometry.py`, `export_svg.py`, `export_png.py`, and `export_pdf.py`. Record the fetched source URL/date and upstream package version. This dependency route needs no additional installed Skill or global host registration.
+The maintained [MCP server](https://raw.githubusercontent.com/cathrynlavery/diagram-design/main/skills/diagram-design/scripts/mcp_server.py) also runs directly from its Python source. The preparation command retrieves these production files into the project tool cache with the upstream MIT license: `mcp_server.py`, `self_check.py`, `verify_geometry.py`, `export_svg.py`, `export_png.py`, and `export_pdf.py`. Record the fetched source URL/date and upstream package version. This dependency route needs no additional installed Skill or global host registration.
 
 Use a Python environment with Playwright and its Chromium runtime. Reuse an available browser installation when compatible; follow Playwright's normal installation instructions when the project needs one. The executed dependency pair was Python Playwright 1.65.2 and the matching existing Chromium. Launch the server with that interpreter:
 
@@ -30,7 +47,7 @@ Connect over standard input/output, initialize the MCP session, send `notificati
 {"method":"tools/call","params":{"name":"export","arguments":{"path":"/absolute/project/diagram.html","format":"png"}}}
 ```
 
-Each request also needs the MCP transport's JSON-RPC version and unique request ID. The observed export formats are `svg`, `png`, and `pdf`; exports are written beside the HTML. Preserve the first response, correct the editable source, and rerun the affected check and render. Close the server when the work is complete.
+Each request also needs the MCP transport's JSON-RPC version and unique request ID. The observed export formats are `svg`, `png`, and `pdf`; exports are written beside the HTML. Preserve the first response, correct the editable source, and rerun the affected check and render. Read the finding text and problem count: a successful MCP transport response can still report diagram problems. Close the server when the work is complete.
 
 ## Inspect the rendered result and native exports
 

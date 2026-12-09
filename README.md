@@ -44,6 +44,19 @@ Then give your agent an ordinary request:
 
 ## Latest operated results
 
+[Skill 342](docs/reviews/v08/skill-evolution-342/README.md) adds **complete offline Apple guidance, searchable brand materials, editable publication diagrams, and focused critique/refinement**. Five complete Apple articles were read online and offline with identical content and no offline network calls. A real diagram retained its native model through editing and SVG/PNG/PDF export; its final checker reported zero problems. The 60-file install includes the tools and focused guidance; project-specific source material is acquired when needed.
+
+| Actual product | Latest operated outcome | Complete source and evidence |
+|---|---|---|
+| Training Atlas 338 | A 320 px enlarged-text navigation shrank from 225 to 69 px; opening and saving unchanged work preserves its history. All original records and media survived genuine new work, cold offline use and two empty restores. | [Report](docs/reviews/v08/actual-refinement-338/REPORT.md) |
+| Silver Room 340 | Same-view Undo/Redo, pending work across independent clients, clear payment and delivery, and a customer artifact whose first photo moved from 556 to 286 px on a 390 px phone. Ten orders, four drafts and 20 originals remain in the complete native output. | [Report](docs/reviews/v08/novice-refinement-340/report.md) |
+| Kanso 339 | The independent review scored **84/100** and found that an export made while local work awaited synchronization omitted a visible paragraph. The original profile retained it; the later synchronized export included it. | [Sealed review](docs/reviews/v08/kanso-cold-339/REVIEW.md) · [Complete replay inputs](docs/reviews/v08/kanso-cold-339/PUBLIC-MATERIALS.md) |
+
+Fresh reviewers are operating Atlas 338 and Silver Room 340. Kanso 344 is the first product repair using the frozen 342 Skill; its implementation and subsequent independent review are in progress. The earlier sealed scores remain attached to their exact evaluated versions.
+
+<details>
+<summary>Earlier native improvements and original evidence</summary>
+
 [Skill330](docs/reviews/v08/skill-evolution-330/README.md) makes shared access and pending-work preservation explicit. Its fresh-agent [film-lab execution329](docs/reviews/v08/novice-evolution-329/report.md) operates two independent clients, complete customer delivery and two empty restores with1,051native values/10original files retained. [Independent product review336](docs/reviews/v08/novice-product-cold-336/phase1-sealed-score.json) seals84/100, daily useYes, first-view wowNo and world-classNo. Root contributions and first failures remain attributed.
 
 [Six-product refinement 319](docs/reviews/v08/interface-refinement-319/README.md) retains 104 original screenshots, 47 completed native downloads and complete before/after source. It repairs 320 px first use, 200% text reflow, complete multiline input and actual installed-source delivery. All six applications reopen offline after the whole Chrome and all owned servers close; native exports equal the full pre-close business data.
@@ -55,9 +68,6 @@ Then give your agent an ordinary request:
 [Independent review 315](docs/reviews/v08/ordinary-cold-315/REPORT.md) seals the exact 309 source at Stillwork 85, Borrowed 90, Morrow 94, MANRI 90, Frame 96 and Bookshop 97. Frame and Bookshop meet that reviewer’s predeclared world-class rule. [Atlas/Kanso 313](docs/reviews/v08/actual-cold-313/REVIEW-COMPLETE.md) seals sources 312/308 at 7.91/8.32, daily adoption No/Yes and world-class No/No. Subsequent repairs retain those original failures and scores.
 
 [Package 321](docs/reviews/v08/skill-evolution-321/README.md) carries actual text input, available width, finished animation frames and installed-cache verification into two existing engineering references; all 59 installable files remain present. The separate [AI Discoverability repository](https://github.com/susuky/ai-discoverability) provides actual HTTP checks for conventional search and AI discovery. Its [same 200-page case](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/publication-304) retains original findings, the indexing-intent classification correction and 24 passing tests.
-
-<details>
-<summary>Earlier native improvements and original evidence</summary>
 
 [Six working products276/277](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-277/) add **29 native pairs**: direct formatted editing and complete current-loan notes in [Stillwork/Borrowed276](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-276/comparison.html), plus a complete enlarged-text job identity, one-Tab follow-up save, full original filenames and direct reservation editing in [four products277](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-277/). Complete native work, originals, cold/offline return, fresh import and the next genuine save remain in the evidence.
 

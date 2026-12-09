@@ -44,6 +44,19 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 ## 最新實際結果
 
+[Skill 342](docs/reviews/v08/skill-evolution-342/README.md) 加入 **Apple 指引完整離線查閱、品牌素材搜尋、可編輯出版圖表，以及聚焦的批評與精修流程**。5 篇 Apple 完整文章已實際在線上與離線讀取，內容相同，離線沒有發出網路請求。實際圖表保留完整原生模型，修改後產出 SVG／PNG／PDF，最終檢查為零問題。安裝包共 60 檔，包含工具與相關指引；各專案依需要取得來源材料。
+
+| 實際產品 | 最新操作結果 | 完整來源與證據 |
+|---|---|---|
+| Training Atlas 338 | 320 px 放大文字下，導覽從 225 降至 69 px；開啟及儲存未變更內容保持原歷史。所有原始紀錄與媒體經過真正新工作、全關閉冷離線與兩次空白還原後保留。 | [報告](docs/reviews/v08/actual-refinement-338/REPORT.md) |
+| 底片店 340 | 同畫面的 Undo／Redo、獨立裝置未完成工作、收款交付，以及客戶作品頁。390 px 手機的第一張作品從 556 提前至 286 px；完整原生輸出保留 10 筆訂單、4 筆草稿、20 份原檔。 | [報告](docs/reviews/v08/novice-refinement-340/report.md) |
+| Kanso 339 | 獨立審查 **84／100**：本機內容待同步時匯出，漏掉畫面已有的一段文字。原 profile 保留原文，完成同步後的對照匯出包含該段。 | [封存審查](docs/reviews/v08/kanso-cold-339/REVIEW.md)・[完整重現輸入](docs/reviews/v08/kanso-cold-339/PUBLIC-MATERIALS.md) |
+
+新的獨立 reviewer 正在操作 Atlas 338 與底片店 340。Kanso 344 是第一個使用凍結版 342 Skill 的產品修復，實作與後續獨立審查正在進行；先前封存分數保留在各自實際受評版本。
+
+<details>
+<summary>較早的原生改進與完整原始證據</summary>
+
 [Skill330](docs/reviews/v08/skill-evolution-330/README.md) 明確要求先決定跨裝置的共享入口，並保留雙方未完成工作。全新agent的[底片店執行329](docs/reviews/v08/novice-evolution-329/report.md)完成雙獨立客戶端、完整客戶交付及兩次空白還原，保留1,051個原生值與10份原始檔。[獨立產品審查336](docs/reviews/v08/novice-product-cold-336/phase1-sealed-score.json)封存84/100，日常採用Yes、第一眼wow與世界級皆No。root貢獻與原始失敗均保留歸屬。
 
 [六產品319](docs/reviews/v08/interface-refinement-319/README.md) 保留104張原始畫面、47份完成下載的原生檔案，以及完整前後來源。320px首用與200%文字重排、Stillwork完整多段文字、既有使用者收到新版程式均已實際修正；六項產品關閉整個Chrome及伺服器後離線冷啟，原生匯出與關閉前的完整業務資料零差異。
@@ -55,9 +68,6 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 [獨立審查315](docs/reviews/v08/ordinary-cold-315/REPORT.md) 對精確來源309封存 Stillwork85、Borrowed90、Morrow94、MANRI90、Frame96、Bookshop97。Frame與Bookshop通過該評審事前設定的世界級門檻。[Atlas／Kanso313](docs/reviews/v08/actual-cold-313/REVIEW-COMPLETE.md) 對來源312／308封存7.91／8.32分，日常採用No／Yes、世界級皆No。後續修正沿用原始失敗證據，不改寫這些評分。
 
 [安裝包321](docs/reviews/v08/skill-evolution-321/README.md) 將實際文字輸入、可用寬度、動畫完成畫面與新版快取驗證寫回既有工程參考，完整59個安裝檔案保持一致。另有獨立repo [AI Discoverability](https://github.com/susuky/ai-discoverability)，提供傳統SEO與AI可發現性的實際HTTP檢查；[同一批200頁案例](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/publication-304) 保留原始發現、索引意圖分類修正與24項通過的測試。
-
-<details>
-<summary>較早的原生改進與完整原始證據</summary>
 
 [六個工作產品276／277](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-277/) 新增 **29組原生對照**：[Stillwork與借物所276](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-276/comparison.html) 支援直接編輯排版文件、直接讀到當次完整借用備註；[其餘四產品277](https://susuky.github.io/productive-ui/reviews/v08/ordinary-refinement-277/) 保留放大後的完整案件身份、一次Tab即可儲存追蹤、完整原檔名，以及直接修改預留資料。完整工作、原圖、冷啟動／離線、原生移轉與真正下一筆保存均保留證據。
 

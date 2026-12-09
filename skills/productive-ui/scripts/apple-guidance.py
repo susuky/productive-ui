@@ -103,11 +103,17 @@ def main():
     parser.add_argument("--limit", type=int, default=5)
     parser.add_argument("--read", action="store_true", help="Read each current official Markdown page.")
     parser.add_argument("--article", action="store_true", help="Include current Markdown text; combines with --read for the selected results.")
+    parser.add_argument("--cache-dir", type=Path,
+                        help="Save complete official reads in this project directory for later local review.")
+    parser.add_argument("--offline", action="store_true",
+                        help="Read the selected saved articles without making network requests; requires --cache-dir.")
     parser.add_argument("--timeout", type=float, default=20)
     parser.add_argument("--format", choices=["text", "json"], default="text")
     args = parser.parse_args()
     if args.limit < 1:
         parser.error("--limit must be positive")
+    if args.offline and not args.cache_dir:
+        parser.error("--offline requires --cache-dir")
     data = json.loads(INDEX.read_text(encoding="utf-8"))
     query = " ".join(args.query)
     catalog = json.loads(INDEX.with_name("apple-topics.json").read_text())
@@ -136,12 +142,30 @@ def main():
     if args.framework and routes_file.exists():
         implementation = json.loads(routes_file.read_text()).get(args.framework)
     failed = False
-    if args.read or args.article:
+    if args.read or args.article or args.offline:
         for entry in results:
             try:
-                entry["source_read"] = read_source(entry, args.timeout, args.article)
-            except (OSError, ValueError, urllib.error.URLError) as error:
-                entry["source_read"] = {"error": str(error), "url": entry["reading_url"]}
+                cache_file = args.cache_dir / (entry["id"] + ".json") if args.cache_dir else None
+                if args.offline:
+                    saved = json.loads(cache_file.read_text(encoding="utf-8"))
+                    read = {**saved["source_read"], "access": "saved",
+                            "cache_path": str(cache_file)}
+                else:
+                    read = read_source(entry, args.timeout, args.article or bool(cache_file))
+                    read["access"] = "live"
+                    if cache_file:
+                        cache_file.parent.mkdir(parents=True, exist_ok=True)
+                        cache_file.write_text(json.dumps({
+                            "id": entry["id"], "source_url": entry["source_url"],
+                            "reading_url": entry["reading_url"], "source_read": read
+                        }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                        read["cache_path"] = str(cache_file)
+                if not args.article:
+                    read.pop("article", None)
+                entry["source_read"] = read
+            except (OSError, ValueError, KeyError, urllib.error.URLError) as error:
+                entry["source_read"] = {"error": str(error), "url": entry["reading_url"],
+                                        "access": "saved" if args.offline else "live"}
                 failed = True
     output = {"query": query, "platform": args.platform, "framework": args.framework,
               "topic": args.topic, "implementation_route": implementation, "catalog_indexed_at": catalog["reviewed_at"], "index_reviewed_at": data["reviewed_at"],
@@ -171,7 +195,8 @@ def main():
                 if "error" in read:
                     print("Source read failed: " + read["error"])
                 else:
-                    print(f'Live source: HTTP {read["http_status"]}; {read["bytes_read"]} bytes; {read["read_at"]}')
+                    label = "Saved source, originally read" if read["access"] == "saved" else "Live source"
+                    print(f'{label}: HTTP {read["http_status"]}; {read["bytes_read"]} bytes; {read["read_at"]}')
                     if args.article:
                         print(read.get("article", ""))
                     if read["availability"]:

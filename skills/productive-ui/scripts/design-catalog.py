@@ -128,6 +128,91 @@ def hallmark_selection(query, limit):
     return collection, selected
 
 
+
+HALLMARK_RAW = "https://raw.githubusercontent.com/Nutlope/hallmark/main/"
+HALLMARK_THEMES = HALLMARK_RAW + "skills/hallmark/"
+
+def fetch_material_source(url):
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "ProductiveUI/0.8 (+https://github.com/susuky/productive-ui)"
+    })
+    with urllib.request.urlopen(request, timeout=45) as response:
+        return response.read()
+
+def theme_catalog():
+    url = HALLMARK_THEMES + "references/themes/index.json"
+    data = json.loads(fetch_material_source(url))
+    return data["themes"], {
+        "name": "Hallmark material directions", "source_url": url,
+        "repository": "https://github.com/Nutlope/hallmark",
+        "retrieved_at": datetime.now(timezone.utc).isoformat(),
+        "available_records": len(data["themes"]), "license": "MIT",
+        "license_notice": (ROOT / "data/HALLMARK-MIT-LICENSE.txt").read_text()
+    }
+
+def themes(args):
+    """Find maintained material directions by their actual subject and visual properties."""
+    catalog, collection = theme_catalog()
+    query = " ".join(args.query)
+    terms = words(query)
+    ranked = []
+    for entry in catalog:
+        description = " ".join(str(entry.get(key, "")) for key in
+                               ("name", "genre", "material", "posture", "photo", "pictured"))
+        found = terms & words(description + " " + " ".join(entry.get("keywords", [])))
+        if terms and not found:
+            continue
+        ranked.append((len(found), entry["slug"], {
+            **entry, "id": entry["slug"], "matched_terms": sorted(found),
+            "unmatched_terms": sorted(terms - found),
+            "reference_url": HALLMARK_THEMES + entry["file"],
+            "preview_url": HALLMARK_THEMES + entry["picture"]
+        }))
+    ranked.sort(key=lambda row: (-row[0], row[1]))
+    result = {"query": query, "collection": collection,
+              "results": [row[2] for row in ranked[:args.limit]],
+              "next_action": "Inspect the selected material reference and preview; render two compositions with the project's complete content, then acquire the chosen direction with theme."}
+    rendered = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+    if args.out:
+        output = Path(args.out)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(rendered)
+    print(rendered, end="")
+
+def theme(args):
+    """Acquire one complete direction, preview, exact token CSS and license for project use."""
+    catalog, collection = theme_catalog()
+    selected = next((entry for entry in catalog if entry["slug"] == args.id), None)
+    if selected is None:
+        raise ValueError("Theme ID is absent from the current catalogue: " + args.id)
+    source_url = HALLMARK_THEMES + selected["file"]
+    preview_url = HALLMARK_THEMES + selected["picture"]
+    reference = fetch_material_source(source_url).decode("utf-8")
+    tokens = re.search(r"## Tokens\s+```css\s*([\s\S]+?)```", reference)
+    if not tokens:
+        raise ValueError("The selected direction has no Tokens CSS block: " + args.id)
+    preview = fetch_material_source(preview_url)
+    license_url = HALLMARK_RAW + "LICENSE"
+    license_text = fetch_material_source(license_url).decode("utf-8")
+    output = Path(args.out)
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "theme.md").write_text(reference)
+    (output / "preview.jpg").write_bytes(preview)
+    (output / "tokens.css").write_text(tokens.group(1).strip() + "\n")
+    (output / "LICENSE.txt").write_text(license_text)
+    record = {
+        "id": selected["slug"], "name": selected["name"],
+        "source_url": source_url, "preview_url": preview_url,
+        "license_url": license_url, "license": "MIT",
+        "retrieved_at": collection["retrieved_at"], "catalogue": collection["source_url"],
+        "metadata": selected, "files": ["theme.md", "preview.jpg", "tokens.css", "LICENSE.txt"],
+        "use": "Inspect the material and preview. Apply chosen token/type/surface relationships in the project's own composition; keep original source and license beside the adopted materials."
+    }
+    (output / "SOURCE.json").write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n")
+    print(json.dumps({"status": "acquired", "out": str(output), **record},
+                     ensure_ascii=False, indent=2))
+
+
 def photos(args):
     """Find specific photographic subjects with the provider's original attribution."""
     query = " ".join(args.query)
@@ -360,8 +445,15 @@ def main():
     photo_parser.add_argument("--limit", type=int, default=6)
     photo_parser.add_argument("--width", type=int, default=1600, help="Requested provider thumbnail width.")
     photo_parser.add_argument("--out", help="Save results for acquire --record ... --id ...")
+    themes_parser = commands.add_parser("themes", help="Search Hallmark's maintained material catalogue by subject and visual properties.")
+    themes_parser.add_argument("query", nargs="*")
+    themes_parser.add_argument("--limit", type=int, default=3)
+    themes_parser.add_argument("--out", help="Save the complete source and selected metadata.")
+    theme_parser = commands.add_parser("theme", help="Acquire one complete Hallmark material direction and its preview, tokens and license.")
+    theme_parser.add_argument("--id", required=True)
+    theme_parser.add_argument("--out", required=True)
     args = parser.parse_args()
-    {"search":search, "materialize":materialize, "acquire":acquire, "photos":photos}[args.command](args)
+    {"search":search, "materialize":materialize, "acquire":acquire, "photos":photos, "themes":themes, "theme":theme}[args.command](args)
 
 if __name__ == "__main__":
     main()
