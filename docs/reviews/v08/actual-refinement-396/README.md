@@ -71,3 +71,7 @@ Original failures remain in [actions.ndjson](../../../../evidence/v08/actual-ref
 All owned browsers, launchers and X396 exited with code 0. Ports 27440–27449 were unreachable. Closed profiles and runtime copies were removed; this scope's allocated size fell from 203,137,024 to 50,073,600 bytes. Root filesystem usage remained 75%. [Cleanup receipt](../../../../evidence/v08/actual-refinement-396/runtime-cleanup.json)
 
 This is the implementation and work record. The fresh reviewer receives the neutral entry and seals a separate product judgment.
+
+## Public replay
+
+[Complete public baseline, source overlays, original catalogue and startup](PORTABLE.md).

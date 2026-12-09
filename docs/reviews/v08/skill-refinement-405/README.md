@@ -49,3 +49,7 @@ node docs/reviews/v08/skill-refinement-405/replay.mjs /path/to/owned/replay-outp
 ~~~
 
 The two changed JavaScript modules pass syntax checks. The original fixed399 package and every sealed review remain unchanged.
+
+## Published delivery
+
+[Observed CI, shipping branch, current public cases and complete replay](PUBLICATION.md).
