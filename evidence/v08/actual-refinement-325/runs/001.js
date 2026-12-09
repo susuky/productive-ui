@@ -1,0 +1,1 @@
+const backend=await r.startBackend('before',26460,'before-dist');const browser=await r.startBrowser('before',26468,'chrome-before');await r.pages.before.goto('http://127.0.0.1:26460/',{waitUntil:'networkidle'});const s=await r.snapshot(r.pages.before,'before-initial-login');return {backend,browser,text:s.text,controls:s.controls};

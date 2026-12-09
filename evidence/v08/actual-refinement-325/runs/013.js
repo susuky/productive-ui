@@ -1,0 +1,1 @@
+const p=r.pages.candidate;const s=await r.snapshot(p,'original-media-first-navigation-failure');return{url:s.url,text:s.text,originalNotes:(r.originalSessions||[]).map(x=>({title:x.title,chars:x.note.length,exact:x.exact})),buttons:s.controls.filter(x=>x.tag==='BUTTON'&&JSON.parse(x.rect).width>0).slice(-16).map(x=>({label:x.label,text:x.text}))};
