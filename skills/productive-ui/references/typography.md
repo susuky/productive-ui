@@ -4,7 +4,7 @@
 
 Before choosing a family or scale, render the longest common title, a paragraph, a navigation item, a button, a numeric column, and the scripts the product uses. Compare fonts at equal apparent size. Inspect lowercase height, punctuation, ambiguous characters such as I/l/1, and numeral width.
 
-Keep the existing family when it already suits the product. For new work, choose from the available, appropriately licensed fonts; make the decision instead of asking the user to name a typeface.
+Keep the existing family when its rendered working state suits the product. For new work, choose appropriately licensed font files and supported weights with a specimen of the actual content. Make the decision instead of asking the user to name a typeface. Keep the license and source beside bundled assets. An official family such as IBM Plex provides distinct Sans, Condensed and Mono roles; choose the roles the task needs.
 
 | Desired reading behavior | Type treatment to try | Inspect |
 |---|---|---|
@@ -55,7 +55,7 @@ Set paragraph measure from actual reading. Start around 60–75 Latin characters
 
 Place a heading closer to the content it introduces than to the previous section. Align captions, labels, and values to shared edges. Optically center an icon beside text after checking the icon's visible shape; its bounding box may contain unequal empty space.
 
-For a variable font with an optical-size axis, retain `font-optical-sizing: auto` so glyph design can adapt to size. Use supported weights rather than relying on synthetic bold. Inspect the actual loaded font and the fallback before finalizing wraps. See [MDN: optical sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-optical-sizing).
+For a variable font with an optical-size axis, retain `font-optical-sizing: auto` so glyph design can adapt to size. Declare the actual supported weights. Wait for font loading to settle, then inspect the browser’s rendered-font report for the title, prose, numeric values and active input. Include mixed-script fallback glyphs. For a native textarea, inspect its rendered text or user-agent shadow content when the outer element reports no glyphs. Record the actual painted family and file request before finalizing wraps. A local alias should retain its real family name. Keep bundled fonts available during the product’s intended offline return. See [MDN: optical sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-optical-sizing).
 
 Use natural line breaks for important titles. Compare the same heading with a realistic long name and enlarged text. Give its content the required measure before allocating space to a supporting illustration; adapt the display scale and illustration together while retaining readable body type. A deliberate display break belongs to a specific composition; re-evaluate it on small screens and in translation. Keep short record IDs and their prefixes together; let genuinely long identifiers wrap or scroll inside a dedicated detail region. Truncate repeated summaries only when the full value is reachable by keyboard and touch; preserve distinguishing names or suffixes.
 

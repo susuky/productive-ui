@@ -95,7 +95,9 @@ export function auditInterface({root = 'body', minTextPx = 12, targetPx = 24} = 
   function clippedControl(el, r) {
     if (r.bottom <= 0 || r.top >= innerHeight || r.right <= 0 || r.left >= innerWidth) return null;
     let scrollX = false, scrollY = false;
-    for (let p = el.parentElement; p; p = p.parentElement) {
+    const layer = el.closest(':modal, :popover-open, :fullscreen');
+    // A top-layer box escapes ancestors above its own rendering boundary.
+    for (let p = el.parentElement; p && p !== layer?.parentElement; p = p.parentElement) {
       if (!(p instanceof HTMLElement)) continue;
       const style = getComputedStyle(p);
       if (style.display === 'inline' || style.display === 'contents') continue;

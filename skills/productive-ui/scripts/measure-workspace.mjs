@@ -8,7 +8,9 @@ export function measureWorkspace({workspace, records, text}) {
     const r = el.getBoundingClientRect(), s = getComputedStyle(el);
     if (!r.width || !r.height || s.visibility !== 'visible') return null;
     let l = 0, t = 0, right = innerWidth, bottom = innerHeight;
-    for (let p = el; p; p = p.parentElement) {
+    const layer = el.closest(':modal, :popover-open, :fullscreen');
+    // Keep clipping inside the layer; document ancestors do not clip it.
+    for (let p = el; p && p !== layer?.parentElement; p = p.parentElement) {
       const c = getComputedStyle(p);
       if (c.display === 'none' || Number(c.opacity) === 0 || c.contentVisibility === 'hidden') return null;
       if (p === el) continue;

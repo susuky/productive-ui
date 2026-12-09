@@ -1,0 +1,1 @@
+return {files:await page.locator('input[type=file]').evaluateAll(ns=>ns.map(n=>({accept:n.accept,multiple:n.multiple,html:n.outerHTML}))),dialogs:await page.getByRole('dialog').count()};

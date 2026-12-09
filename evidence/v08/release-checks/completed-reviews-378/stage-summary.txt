@@ -1,0 +1,510 @@
+ .github/workflows/notify-search.yml                |      5 +
+ .github/workflows/publish-skill.yml                |      4 +
+ README.md                                          |      4 +-
+ README.zh-TW.md                                    |      4 +-
+ docs/evidence/index.html                           |      2 +-
+ docs/llms.txt                                      |      7 +-
+ docs/reviews/v08/atlas-cold-364/phase2-brief.md    |     13 +
+ .../v08/atlas-cold-364/phase2-criteria-sealed.json |     66 +
+ .../v08/atlas-cold-364/phase2-final-score.json     |     72 +
+ .../v08/atlas-cold-364/phase2-final-seal.json      |     55 +
+ docs/reviews/v08/atlas-cold-364/phase2-final.md    |    170 +
+ .../v08/atlas-cold-364/phase2-product-seal.json    |     70 +
+ .../v08/kanso-cold-361/phase2/NEUTRAL-START.md     |     38 +
+ .../v08/kanso-cold-361/phase2/PHASE2-REPLAY.md     |    106 +
+ .../phase2/adoption-report-sealed.md               |    142 +
+ .../phase2/adoption-score-sealed.json              |     83 +
+ .../v08/kanso-cold-361/phase2/authored-work.json   |      1 +
+ .../v08/kanso-cold-361/phase2/brief-and-plan.md    |     12 +
+ .../v08/kanso-cold-361/phase2/criteria-sealed.json |     42 +
+ .../phase2/firstlook-and-choice-sealed.json        |      7 +
+ .../phase2/native-undo-observation.md              |      2 +
+ .../kanso-cold-361/phase2/official-sources-read.md |    147 +
+ .../kanso-cold-361/phase2/product-report-sealed.md |    109 +
+ .../phase2/product-score-sealed.json               |     48 +
+ .../v08/kanso-cold-361/phase2/read-soundings.mjs   |     32 +
+ .../v08/kanso-cold-361/phase2/refinement-1.md      |      1 +
+ .../release-checks/completed-reviews-378/README.md |     39 +
+ .../completed-reviews-378/prepare-completed.py     |     46 +
+ .../completed-reviews-378/stage-completed.py       |     32 +
+ .../v08/release-checks/install-376/README.md       |     27 +
+ .../verified-candidates-370/PUBLICATION.md         |     14 +
+ .../verified-candidates-370/publish-release.py     |     22 +
+ .../verified-candidates-370/verify-publication.py  |     63 +
+ evidence/v08/atlas-cold-364/phase2-entry-read.json |      5 +
+ .../phase2/active-final/1440-body.json             |   2572 +
+ .../phase2/active-final/1440-root-uncovered.json   |   2545 +
+ .../phase2/active-final/1440-root.json             |   2600 +
+ .../phase2/active-final/320-body.json              |   2572 +
+ .../phase2/active-final/320-root-uncovered.json    |   2545 +
+ .../phase2/active-final/320-root.json              |   2600 +
+ .../phase2/active-final/390-body.json              |   2572 +
+ .../phase2/active-final/390-root-uncovered.json    |   2545 +
+ .../phase2/active-final/390-root.json              |   2600 +
+ .../phase2/active-refinement-settled.json          |     29 +
+ .../atlas-cold-364/phase2/active-refinement.json   |   2384 +
+ .../phase2/app-before-active-refinement.js         |     83 +
+ .../phase2/app-before-text200-repair.js            |     83 +
+ .../atlas-cold-364/phase2/axe-editor-final.json    |   4059 +
+ .../atlas-cold-364/phase2/axe-editor-first.json    |   4107 +
+ .../atlas-cold-364/phase2/axe-history-final.json   |   2754 +
+ .../atlas-cold-364/phase2/axe-history-first.json   |   2754 +
+ .../v08/atlas-cold-364/phase2/axe-list-final.json  |   4584 +
+ .../v08/atlas-cold-364/phase2/axe-list-first.json  |   4498 +
+ .../v08/atlas-cold-364/phase2/browser-events.json  |      1 +
+ .../phase2/context-header-refinement.json          |   2440 +
+ .../phase2/downloads/after-unchanged-save.json     |     49 +
+ .../phase2/downloads/edit-revert-first.json        |     49 +
+ .../downloads/final-day-before-transfer.json       |    156 +
+ .../phase2/downloads/immediate-pending-after.json  |     56 +
+ .../phase2/downloads/immediate-pending-first.json  |     49 +
+ .../phase2/downloads/initial-full-day.json         |     49 +
+ .../phase2/downloads/recipient-final-day.json      |    178 +
+ .../phase2/downloads/recipient-restored-day.json   |    156 +
+ .../atlas-cold-364/phase2/edit-revert-first.json   |    107 +
+ .../phase2/failure-recovery-after.json             |      5 +
+ .../phase2/failure-recovery-first.json             |     11 +
+ .../phase2/final-complete-ui-readback.json         |     59 +
+ .../v08/atlas-cold-364/phase2/first-failures.json  |     53 +
+ .../phase2/footer-uncovered-final.json             |    344 +
+ .../phase2/immediate-pending-after.json            |      5 +
+ .../phase2/immediate-pending-first.json            |     56 +
+ .../phase2/keyboard-short-reduced.json             |     18 +
+ .../phase2/matrix-final/320-normal-editor.json     |    173 +
+ .../phase2/matrix-final/320-normal-list.json       |     47 +
+ .../phase2/matrix-final/320-root-list.json         |   2395 +
+ .../phase2/matrix-first/320-normal-list.json       |     35 +
+ .../phase2/matrix-rerun/1440-body-editor.json      |   2374 +
+ .../phase2/matrix-rerun/1440-body-list.json        |   2374 +
+ .../phase2/matrix-rerun/1440-normal-editor.json    |     35 +
+ .../phase2/matrix-rerun/1440-normal-list.json      |     35 +
+ .../phase2/matrix-rerun/1440-root-editor.json      |   2402 +
+ .../phase2/matrix-rerun/1440-root-list.json        |   2402 +
+ .../phase2/matrix-rerun/320-body-editor.json       |   2374 +
+ .../phase2/matrix-rerun/320-body-list.json         |   2374 +
+ .../phase2/matrix-rerun/320-normal-editor.json     |     26 +
+ .../phase2/matrix-rerun/320-normal-list.json       |     35 +
+ .../phase2/matrix-rerun/320-root-editor.json       |   2402 +
+ .../phase2/matrix-rerun/320-root-list.json         |   2402 +
+ .../phase2/matrix-rerun/390-body-editor.json       |   2374 +
+ .../phase2/matrix-rerun/390-body-list.json         |   2374 +
+ .../phase2/matrix-rerun/390-normal-editor.json     |     26 +
+ .../phase2/matrix-rerun/390-normal-list.json       |     35 +
+ .../phase2/matrix-rerun/390-root-editor.json       |   2402 +
+ .../phase2/matrix-rerun/390-root-list.json         |   2402 +
+ .../phase2/matrix-rerun/summary.json               |    236 +
+ .../phase2/matrix-verified/1440-body-editor.json   |   2535 +
+ .../phase2/matrix-verified/1440-body-list.json     |   2366 +
+ .../phase2/matrix-verified/1440-normal-editor.json |    215 +
+ .../phase2/matrix-verified/1440-normal-list.json   |     46 +
+ .../phase2/matrix-verified/1440-root-editor.json   |   2563 +
+ .../phase2/matrix-verified/1440-root-list.json     |   2394 +
+ .../phase2/matrix-verified/320-body-editor.json    |   2516 +
+ .../phase2/matrix-verified/320-body-list.json      |   2366 +
+ .../phase2/matrix-verified/320-normal-editor.json  |    196 +
+ .../phase2/matrix-verified/320-normal-list.json    |     46 +
+ .../phase2/matrix-verified/320-root-editor.json    |   2544 +
+ .../phase2/matrix-verified/320-root-list.json      |   2394 +
+ .../phase2/matrix-verified/390-body-editor.json    |   2516 +
+ .../phase2/matrix-verified/390-body-list.json      |   2366 +
+ .../phase2/matrix-verified/390-normal-editor.json  |    196 +
+ .../phase2/matrix-verified/390-normal-list.json    |     46 +
+ .../phase2/matrix-verified/390-root-editor.json    |   2544 +
+ .../phase2/matrix-verified/390-root-list.json      |   2394 +
+ .../phase2/matrix-verified/summary.json            |    428 +
+ .../atlas-cold-364/phase2/native-chrome200.json    |     22 +
+ .../phase2/official-source-notes.json              |    102 +
+ .../phase2/original-full-ui-readback.json          |     40 +
+ .../phase2/product-actions-sealed.jsonl            |     46 +
+ .../phase2/reading-return-position.json            |      5 +
+ .../phase2/recipient-completed-retention.json      |     29 +
+ .../v08/atlas-cold-364/phase2/recipient-empty.json |      9 +
+ .../v08/atlas-cold-364/phase2/recipient-server.log |     40 +
+ .../atlas-cold-364/phase2/recipient-transfer.json  |      6 +
+ .../v08/atlas-cold-364/phase2/runtime-closed.json  |     18 +
+ evidence/v08/atlas-cold-364/phase2/runtime.json    |      7 +
+ .../phase2/screens/001-sheet-desktop.png           |    Bin 0 -> 119137 bytes
+ .../phase2/screens/002-sheet-correction.png        |    Bin 0 -> 113941 bytes
+ .../phase2/screens/003-ledger-desktop.png          |    Bin 0 -> 115857 bytes
+ .../phase2/screens/004-ledger-correction.png       |    Bin 0 -> 115900 bytes
+ .../phase2/screens/005-correction-saved.png        |    Bin 0 -> 170062 bytes
+ .../phase2/screens/006-peer-390-saved.png          |    Bin 0 -> 116419 bytes
+ .../phase2/screens/008-redo-first-failure.png      |    Bin 0 -> 170062 bytes
+ .../phase2/screens/009-conflict-preserved.png      |    Bin 0 -> 205446 bytes
+ .../phase2/screens/010-failed-save.png             |    Bin 0 -> 121886 bytes
+ .../phase2/screens/011-failure-actionable.png      |    Bin 0 -> 125611 bytes
+ .../phase2/screens/012-active-refined-320-root.png |    Bin 0 -> 69246 bytes
+ .../screens/013-active-refined-first-frame.png     |    Bin 0 -> 39188 bytes
+ .../phase2/screens/014-active-refined-settled.png  |    Bin 0 -> 39188 bytes
+ .../phase2/screens/015-active-context-header.png   |    Bin 0 -> 39832 bytes
+ .../phase2/screens/016-native-chrome200-editor.png |    Bin 0 -> 113752 bytes
+ .../screens/017-native-chrome200-browser.png       |    Bin 0 -> 146031 bytes
+ .../phase2/screens/018-recipient-empty.png         |    Bin 0 -> 22171 bytes
+ .../phase2/screens/019-invalid-day.png             |    Bin 0 -> 27152 bytes
+ .../phase2/screens/020-recipient-restored.png      |    Bin 0 -> 31563 bytes
+ .../phase2/screens/021-recipient-completed.png     |    Bin 0 -> 192697 bytes
+ .../phase2/screens/022-short-phone-editor.png      |    Bin 0 -> 33723 bytes
+ .../phase2/screens/023-short-phone-uncovered.png   |    Bin 0 -> 38132 bytes
+ .../phase2/screens/024-final-phone-reading.png     |    Bin 0 -> 146224 bytes
+ .../phase2/screens/025-final-desktop.png           |    Bin 0 -> 192108 bytes
+ .../phase2/screens/active-final-1440-body.png      |    Bin 0 -> 144623 bytes
+ .../phase2/screens/active-final-1440-root.png      |    Bin 0 -> 143217 bytes
+ .../phase2/screens/active-final-320-body.png       |    Bin 0 -> 50640 bytes
+ .../phase2/screens/active-final-320-root.png       |    Bin 0 -> 38980 bytes
+ .../phase2/screens/active-final-390-body.png       |    Bin 0 -> 66832 bytes
+ .../phase2/screens/active-final-390-root.png       |    Bin 0 -> 51136 bytes
+ .../phase2/screens/final-320-normal-editor.png     |    Bin 0 -> 43499 bytes
+ .../phase2/screens/final-320-normal-list.png       |    Bin 0 -> 29454 bytes
+ .../phase2/screens/final-320-root-editor.png       |    Bin 0 -> 78564 bytes
+ .../phase2/screens/final-320-root-list.png         |    Bin 0 -> 65336 bytes
+ .../screens/final-read-obs-0610-history-end.png    |    Bin 0 -> 94282 bytes
+ .../screens/final-read-obs-1235-history-end.png    |    Bin 0 -> 99411 bytes
+ .../screens/final-read-obs-1855-history-end.png    |    Bin 0 -> 68833 bytes
+ .../phase2/screens/first-320-normal-list.png       |    Bin 0 -> 31025 bytes
+ .../phase2/screens/matrix-1440-body-editor.png     |    Bin 0 -> 147025 bytes
+ .../phase2/screens/matrix-1440-body-list.png       |    Bin 0 -> 440491 bytes
+ .../phase2/screens/matrix-1440-normal-editor.png   |    Bin 0 -> 121069 bytes
+ .../phase2/screens/matrix-1440-normal-list.png     |    Bin 0 -> 193218 bytes
+ .../phase2/screens/matrix-1440-root-editor.png     |    Bin 0 -> 195379 bytes
+ .../phase2/screens/matrix-1440-root-list.png       |    Bin 0 -> 457390 bytes
+ .../phase2/screens/matrix-320-body-editor.png      |    Bin 0 -> 68042 bytes
+ .../phase2/screens/matrix-320-body-list.png        |    Bin 0 -> 68730 bytes
+ .../phase2/screens/matrix-320-normal-editor.png    |    Bin 0 -> 45075 bytes
+ .../phase2/screens/matrix-320-normal-list.png      |    Bin 0 -> 31025 bytes
+ .../phase2/screens/matrix-320-root-editor.png      |    Bin 0 -> 82695 bytes
+ .../phase2/screens/matrix-320-root-list.png        |    Bin 0 -> 77962 bytes
+ .../phase2/screens/matrix-390-body-editor.png      |    Bin 0 -> 72023 bytes
+ .../phase2/screens/matrix-390-body-list.png        |    Bin 0 -> 66978 bytes
+ .../phase2/screens/matrix-390-normal-editor.png    |    Bin 0 -> 57375 bytes
+ .../phase2/screens/matrix-390-normal-list.png      |    Bin 0 -> 31629 bytes
+ .../phase2/screens/matrix-390-root-editor.png      |    Bin 0 -> 95570 bytes
+ .../phase2/screens/matrix-390-root-list.png        |    Bin 0 -> 73451 bytes
+ .../phase2/screens/read-obs-0610-editor-end.png    |    Bin 0 -> 115900 bytes
+ .../phase2/screens/read-obs-0610-history.png       |    Bin 0 -> 145435 bytes
+ .../phase2/screens/read-obs-1235-editor-end.png    |    Bin 0 -> 108349 bytes
+ .../phase2/screens/read-obs-1235-history.png       |    Bin 0 -> 150166 bytes
+ .../phase2/screens/read-obs-1855-editor-end.png    |    Bin 0 -> 106911 bytes
+ .../phase2/screens/read-obs-1855-history.png       |    Bin 0 -> 114572 bytes
+ .../phase2/screens/verified-1440-body-editor.png   |    Bin 0 -> 141732 bytes
+ .../phase2/screens/verified-1440-body-list.png     |    Bin 0 -> 434457 bytes
+ .../phase2/screens/verified-1440-normal-editor.png |    Bin 0 -> 119047 bytes
+ .../phase2/screens/verified-1440-normal-list.png   |    Bin 0 -> 190804 bytes
+ .../phase2/screens/verified-1440-root-editor.png   |    Bin 0 -> 187326 bytes
+ .../phase2/screens/verified-1440-root-list.png     |    Bin 0 -> 449082 bytes
+ .../phase2/screens/verified-320-body-editor.png    |    Bin 0 -> 63256 bytes
+ .../phase2/screens/verified-320-body-list.png      |    Bin 0 -> 62875 bytes
+ .../phase2/screens/verified-320-normal-editor.png  |    Bin 0 -> 43499 bytes
+ .../phase2/screens/verified-320-normal-list.png    |    Bin 0 -> 29454 bytes
+ .../phase2/screens/verified-320-root-editor.png    |    Bin 0 -> 78564 bytes
+ .../phase2/screens/verified-320-root-list.png      |    Bin 0 -> 65336 bytes
+ .../phase2/screens/verified-390-body-editor.png    |    Bin 0 -> 67419 bytes
+ .../phase2/screens/verified-390-body-list.png      |    Bin 0 -> 63621 bytes
+ .../phase2/screens/verified-390-normal-editor.png  |    Bin 0 -> 55914 bytes
+ .../phase2/screens/verified-390-normal-list.png    |    Bin 0 -> 29998 bytes
+ .../phase2/screens/verified-390-root-editor.png    |    Bin 0 -> 90822 bytes
+ .../phase2/screens/verified-390-root-list.png      |    Bin 0 -> 65722 bytes
+ evidence/v08/atlas-cold-364/phase2/server.log      |    258 +
+ .../phase2/soundings-complete-trace.zip            |    Bin 0 -> 22837656 bytes
+ .../phase2/style-before-active-refinement.css      |      4 +
+ .../phase2/style-before-text200-repair.css         |      2 +
+ .../atlas-cold-364/phase2/two-client-after.json    |      7 +
+ .../phase2/two-client-first-failure.json           |    112 +
+ .../v08/atlas-cold-364/phase2/unchanged-save.json  |    101 +
+ .../phase2/visual-findings-first.json              |     29 +
+ evidence/v08/atlas-cold-364/phase2/xvfb.log        |     38 +
+ .../phase2/audit-final-320-edit.json               |   5711 +
+ .../kanso-cold-361/phase2/audit-final-default.json |   6050 +
+ .../kanso-cold-361/phase2/audit-final-edit.json    |   6114 +
+ .../phase2/audit-final-root200-edit.json           |  12549 +++
+ .../kanso-cold-361/phase2/audit-first-default.json |   5404 +
+ .../kanso-cold-361/phase2/audit-first-edit.json    |   5544 +
+ .../phase2/audit-refined-320-edit.json             |   6177 +
+ .../phase2/audit-refined-default.json              |   6050 +
+ .../kanso-cold-361/phase2/audit-refined-edit.json  |   6492 ++
+ .../phase2/audit-refined-root200-edit.json         |  12927 +++
+ .../phase2/browser-A-completely-stopped.json       |      6 +
+ .../v08/kanso-cold-361/phase2/competing-edit.json  |     12 +
+ .../phase2/downloads/after-ordinary-work.json      |     51 +
+ .../phase2/downloads/after-save-scope-repairs.json |     58 +
+ .../downloads/after-unchanged-save-final.json      |     47 +
+ .../downloads/after-unchanged-save-final2.json     |     47 +
+ .../downloads/after-unchanged-save-replay.json     |     47 +
+ .../downloads/after-unchanged-save-sizing.json     |     47 +
+ .../phase2/downloads/after-unchanged-save.json     |     47 +
+ .../downloads/client-A-after-browser-restart.json  |     62 +
+ .../downloads/client-A-before-browser-restart.json |     62 +
+ .../phase2/downloads/client-A-complete.json        |     61 +
+ .../phase2/downloads/client-B-complete.json        |     61 +
+ .../phase2/downloads/handover-A.json               |     62 +
+ .../phase2/downloads/handover-C-with-new-work.json |     63 +
+ .../phase2/downloads/initial-full-log.json         |     47 +
+ .../phase2/downloads/recipient-C-restored.json     |     62 +
+ .../phase2/downloads/recipient-C-zero.json         |     10 +
+ .../downloads/recipient-D-restored-final.json      |     63 +
+ .../phase2/downloads/recipient-D-zero.json         |     10 +
+ .../phase2/downloads/save-immediate-download.json  |     48 +
+ .../phase2/downloads/save-newer-first.json         |     55 +
+ .../kanso-cold-361/phase2/final-text-fixed200.json |   6380 ++
+ .../phase2/final-text-phone-fixed200.json          |   6380 ++
+ .../kanso-cold-361/phase2/final-text-root200.json  |   6436 ++
+ .../phase2/first-failures-index.json               |    128 +
+ .../phase2/first-mobile-metrics.json               |     32 +
+ .../kanso-cold-361/phase2/independent-clients.json |     12 +
+ .../phase2/initial-full-ui-readback.json           |     55 +
+ .../log-snapshot/owned-process-timeline.jsonl      |     33 +
+ .../log-snapshot/phase2-only-worker-input.jsonl    |    145 +
+ .../log-snapshot/phase2-only-worker-output.jsonl   |    144 +
+ .../phase2/log-snapshot/snapshot-boundary.json     |      7 +
+ .../phase2/log-snapshot/worker-input.jsonl         |    258 +
+ .../phase2/log-snapshot/worker-output.jsonl        |    257 +
+ .../kanso-cold-361/phase2/log-snapshot/worker.py   |     27 +
+ .../kanso-cold-361/phase2/native-chrome200.json    |     38 +
+ .../phase2/native-editor-plain-control.json        |      6 +
+ .../phase2/native-editor-undo-after-sizing.json    |      9 +
+ .../phase2/native-editor-undo-after-status.json    |      9 +
+ .../phase2/native-editor-undo-final.json           |      9 +
+ .../phase2/native-editor-undo-first.json           |      9 +
+ .../phase2/native-editor-undo-reloaded-fix.json    |      9 +
+ .../official-sources/Leonxlnx--taste-skill.json    |     13 +
+ .../phase2/official-sources/Nutlope--hallmark.json |     13 +
+ .../cathrynlavery--diagram-design.json             |     13 +
+ .../dickwu--apple-design-skill.json                |     13 +
+ .../phase2/official-sources/fetch-complete.json    |    119 +
+ .../phase2/official-sources/file-inventory.json    |    552 +
+ .../official-sources/github-web-overviews.json     |     23 +
+ .../google-labs-code--stitch-skills.json           |     13 +
+ .../googlechrome--modern-web-guidance.json         |     13 +
+ .../official-sources/jakubkrehel--skills.json      |     13 +
+ .../nextlevelbuilder--ui-ux-pro-max-skill.json     |     13 +
+ .../official-sources/pbakaus--impeccable.json      |     13 +
+ .../phase2/official-sources/reading-coverage.json  |    798 +
+ .../phase2/official-sources/reading-log.jsonl      |     45 +
+ .../v08/kanso-cold-361/phase2/ordinary-work.json   |     13 +
+ .../phase2/original-full-day-with-pending.json     |     47 +
+ .../phase2/owned-profiles-cache-cleanup.json       |     13 +
+ .../phase2/phone200-history-complete.json          |   6331 ++
+ .../phase2/phone200-history-final.json             |   6331 ++
+ .../phase2/raw-worker-first-failures.json          |     14 +
+ .../v08/kanso-cold-361/phase2/reading-log.jsonl    |     17 +
+ .../phase2/recipient-C-direct-comparison.json      |     15 +
+ .../phase2/recipient-C-fresh-start.json            |     16 +
+ .../phase2/recipient-C-full-ui/obs-0610-full.jpg   |    Bin 0 -> 150141 bytes
+ .../recipient-C-full-ui/obs-0610-version-0-0.jpg   |    Bin 0 -> 78674 bytes
+ .../recipient-C-full-ui/obs-0610-version-1-0.jpg   |    Bin 0 -> 86645 bytes
+ .../recipient-C-full-ui/obs-0610-version-2-0.jpg   |    Bin 0 -> 98584 bytes
+ .../recipient-C-full-ui/obs-0610-version-3-0.jpg   |    Bin 0 -> 101928 bytes
+ .../recipient-C-full-ui/obs-0610-version-4-0.jpg   |    Bin 0 -> 106132 bytes
+ .../recipient-C-full-ui/obs-0610-version-5-0.jpg   |    Bin 0 -> 106109 bytes
+ .../recipient-C-full-ui/obs-0610-version-6-0.jpg   |    Bin 0 -> 107226 bytes
+ .../recipient-C-full-ui/obs-0610-version-7-0.jpg   |    Bin 0 -> 115918 bytes
+ .../recipient-C-full-ui/obs-0610-version-7-1.jpg   |    Bin 0 -> 114750 bytes
+ .../recipient-C-full-ui/obs-0610-version-8-0.jpg   |    Bin 0 -> 115705 bytes
+ .../recipient-C-full-ui/obs-0610-version-8-1.jpg   |    Bin 0 -> 118805 bytes
+ .../recipient-C-full-ui/obs-0610-version-9-0.jpg   |    Bin 0 -> 115466 bytes
+ .../recipient-C-full-ui/obs-0610-version-9-1.jpg   |    Bin 0 -> 116703 bytes
+ .../phase2/recipient-C-full-ui/obs-1235-full.jpg   |    Bin 0 -> 109447 bytes
+ .../recipient-C-full-ui/obs-1235-version-0-0.jpg   |    Bin 0 -> 80780 bytes
+ .../recipient-C-full-ui/obs-1235-version-1-0.jpg   |    Bin 0 -> 88346 bytes
+ .../recipient-C-full-ui/obs-1235-version-2-0.jpg   |    Bin 0 -> 93850 bytes
+ .../recipient-C-full-ui/obs-1235-version-3-0.jpg   |    Bin 0 -> 88169 bytes
+ .../recipient-C-full-ui/obs-1235-version-4-0.jpg   |    Bin 0 -> 93787 bytes
+ .../recipient-C-full-ui/obs-1235-version-5-0.jpg   |    Bin 0 -> 87954 bytes
+ .../recipient-C-full-ui/obs-1235-version-6-0.jpg   |    Bin 0 -> 93614 bytes
+ .../recipient-C-full-ui/obs-1235-version-7-0.jpg   |    Bin 0 -> 100990 bytes
+ .../recipient-C-full-ui/obs-1235-version-8-0.jpg   |    Bin 0 -> 107739 bytes
+ .../recipient-C-full-ui/obs-1235-version-9-0.jpg   |    Bin 0 -> 111645 bytes
+ .../phase2/recipient-C-full-ui/obs-1855-full.jpg   |    Bin 0 -> 104217 bytes
+ .../recipient-C-full-ui/obs-1855-version-0-0.jpg   |    Bin 0 -> 76309 bytes
+ .../phase2/recipient-C-full-ui/readback.json       |    212 +
+ .../v08/kanso-cold-361/phase2/recipient-C-ui.json  |      9 +
+ .../phase2/recipient-D-direct-comparison.json      |     23 +
+ .../phase2/recipient-D-fresh-start.json            |      7 +
+ .../phase2/recipient-D-full-ui/obs-0610-full.jpg   |    Bin 0 -> 150085 bytes
+ .../recipient-D-full-ui/obs-0610-version-0-0.jpg   |    Bin 0 -> 78646 bytes
+ .../recipient-D-full-ui/obs-0610-version-1-0.jpg   |    Bin 0 -> 86605 bytes
+ .../recipient-D-full-ui/obs-0610-version-2-0.jpg   |    Bin 0 -> 98528 bytes
+ .../recipient-D-full-ui/obs-0610-version-3-0.jpg   |    Bin 0 -> 101905 bytes
+ .../recipient-D-full-ui/obs-0610-version-4-0.jpg   |    Bin 0 -> 106088 bytes
+ .../recipient-D-full-ui/obs-0610-version-5-0.jpg   |    Bin 0 -> 106144 bytes
+ .../recipient-D-full-ui/obs-0610-version-6-0.jpg   |    Bin 0 -> 107226 bytes
+ .../recipient-D-full-ui/obs-0610-version-7-0.jpg   |    Bin 0 -> 115918 bytes
+ .../recipient-D-full-ui/obs-0610-version-7-1.jpg   |    Bin 0 -> 114750 bytes
+ .../recipient-D-full-ui/obs-0610-version-8-0.jpg   |    Bin 0 -> 115705 bytes
+ .../recipient-D-full-ui/obs-0610-version-8-1.jpg   |    Bin 0 -> 118805 bytes
+ .../recipient-D-full-ui/obs-0610-version-9-0.jpg   |    Bin 0 -> 115466 bytes
+ .../recipient-D-full-ui/obs-0610-version-9-1.jpg   |    Bin 0 -> 116703 bytes
+ .../phase2/recipient-D-full-ui/obs-1235-full.jpg   |    Bin 0 -> 109447 bytes
+ .../recipient-D-full-ui/obs-1235-version-0-0.jpg   |    Bin 0 -> 80780 bytes
+ .../recipient-D-full-ui/obs-1235-version-1-0.jpg   |    Bin 0 -> 88346 bytes
+ .../recipient-D-full-ui/obs-1235-version-2-0.jpg   |    Bin 0 -> 93850 bytes
+ .../recipient-D-full-ui/obs-1235-version-3-0.jpg   |    Bin 0 -> 88169 bytes
+ .../recipient-D-full-ui/obs-1235-version-4-0.jpg   |    Bin 0 -> 93787 bytes
+ .../recipient-D-full-ui/obs-1235-version-5-0.jpg   |    Bin 0 -> 87954 bytes
+ .../recipient-D-full-ui/obs-1235-version-6-0.jpg   |    Bin 0 -> 93614 bytes
+ .../recipient-D-full-ui/obs-1235-version-7-0.jpg   |    Bin 0 -> 100990 bytes
+ .../recipient-D-full-ui/obs-1235-version-8-0.jpg   |    Bin 0 -> 107739 bytes
+ .../recipient-D-full-ui/obs-1235-version-9-0.jpg   |    Bin 0 -> 111645 bytes
+ .../phase2/recipient-D-full-ui/obs-1855-full.jpg   |    Bin 0 -> 104217 bytes
+ .../recipient-D-full-ui/obs-1855-version-0-0.jpg   |    Bin 0 -> 76309 bytes
+ .../phase2/recipient-D-full-ui/readback.json       |    212 +
+ .../v08/kanso-cold-361/phase2/recipient-D-ui.json  |     13 +
+ .../phase2/reference-noaa-operated.json            |      6 +
+ .../phase2/refined-text-fixed200.json              |   6380 ++
+ .../phase2/refined-text-phone-fixed200.json        |   6380 ++
+ .../phase2/refined-text-root200.json               |   6436 ++
+ .../v08/kanso-cold-361/phase2/replay-contents.json |   2095 +
+ .../v08/kanso-cold-361/phase2/replay-package.json  |     21 +
+ .../kanso-cold-361/phase2/reviewer-entry-copy.md   |     15 +
+ .../kanso-cold-361/phase2/save-newer-first.json    |      7 +
+ .../kanso-cold-361/phase2/save-scope-final.json    |     14 +
+ .../kanso-cold-361/phase2/save-switch-first.json   |     11 +
+ .../phase2/screens/001-ledger-read-thumbnail.jpg   |    Bin 0 -> 14611 bytes
+ .../phase2/screens/001-ledger-read.jpg             |    Bin 0 -> 94642 bytes
+ .../phase2/screens/002-ledger-edit-thumbnail.jpg   |    Bin 0 -> 16955 bytes
+ .../phase2/screens/002-ledger-edit.jpg             |    Bin 0 -> 107128 bytes
+ .../screens/003-horizontal-read-thumbnail.jpg      |    Bin 0 -> 16308 bytes
+ .../phase2/screens/003-horizontal-read.jpg         |    Bin 0 -> 102315 bytes
+ .../screens/004-horizontal-edit-thumbnail.jpg      |    Bin 0 -> 16888 bytes
+ .../phase2/screens/004-horizontal-edit.jpg         |    Bin 0 -> 104470 bytes
+ .../phase2/screens/005-refined-ledger.jpg          |    Bin 0 -> 94618 bytes
+ .../phase2/screens/006-native-undo-replay.jpg      |    Bin 0 -> 94618 bytes
+ .../phase2/screens/007-native-undo-sizing.jpg      |    Bin 0 -> 94618 bytes
+ .../phase2/screens/008-refined-loaded.jpg          |    Bin 0 -> 90597 bytes
+ .../phase2/screens/009-native-undo-final.jpg       |    Bin 0 -> 90597 bytes
+ .../phase2/screens/010-real-correction.jpg         |    Bin 0 -> 110115 bytes
+ .../phase2/screens/011-pending-evening.jpg         |    Bin 0 -> 111486 bytes
+ .../phase2/screens/012-save-switch-first.jpg       |    Bin 0 -> 118485 bytes
+ .../phase2/screens/013-save-newer-first.jpg        |    Bin 0 -> 122990 bytes
+ .../phase2/screens/014-save-scope-repaired.jpg     |    Bin 0 -> 122925 bytes
+ .../phase2/screens/015-independent-client-B.jpg    |    Bin 0 -> 101139 bytes
+ .../phase2/screens/016-competing-edit-kept.jpg     |    Bin 0 -> 137241 bytes
+ .../phase2/screens/017-actual-save-failure.jpg     |    Bin 0 -> 136609 bytes
+ .../phase2/screens/018-recipient-C-empty.jpg       |    Bin 0 -> 23900 bytes
+ .../phase2/screens/019-recipient-C-import.jpg      |    Bin 0 -> 37102 bytes
+ .../phase2/screens/020-recipient-C-new-work.jpg    |    Bin 0 -> 177066 bytes
+ .../phase2/screens/021-recipient-D-empty.jpg       |    Bin 0 -> 23900 bytes
+ .../phase2/screens/022-touch-sticky-editor.jpg     |    Bin 0 -> 66482 bytes
+ .../phase2/screens/023-touch-history.jpg           |    Bin 0 -> 49889 bytes
+ .../phase2/screens/024-phone200-history.jpg        |    Bin 0 -> 29952 bytes
+ .../phase2/screens/025-native-chrome-200-ui.jpg    |    Bin 0 -> 138411 bytes
+ .../phase2/screens/026-native200-read.jpg          |    Bin 0 -> 101438 bytes
+ .../phase2/screens/027-native200-edit.jpg          |    Bin 0 -> 103384 bytes
+ .../screens/028-phone200-history-repaired.jpg      |    Bin 0 -> 35902 bytes
+ .../screens/029-phone200-earliest-full-note.jpg    |    Bin 0 -> 36113 bytes
+ .../screens/030-phone200-history-complete.jpg      |    Bin 0 -> 38343 bytes
+ .../screens/031-phone200-earliest-complete.jpg     |    Bin 0 -> 38356 bytes
+ .../phase2/screens/032-full-browser-return.jpg     |    Bin 0 -> 113479 bytes
+ .../phase2/screens/final-geometry-1440-edit.jpg    |    Bin 0 -> 125491 bytes
+ .../phase2/screens/final-geometry-1440-read.jpg    |    Bin 0 -> 114513 bytes
+ .../phase2/screens/final-geometry-320-edit.jpg     |    Bin 0 -> 46277 bytes
+ .../phase2/screens/final-geometry-320-read.jpg     |    Bin 0 -> 42134 bytes
+ .../phase2/screens/final-geometry-390-edit.jpg     |    Bin 0 -> 61283 bytes
+ .../phase2/screens/final-geometry-390-read.jpg     |    Bin 0 -> 57494 bytes
+ .../screens/final-geometry-fixed200-edit.jpg       |    Bin 0 -> 143038 bytes
+ .../screens/final-geometry-fixed200-read.jpg       |    Bin 0 -> 135514 bytes
+ .../screens/final-geometry-phone-fixed200-edit.jpg |    Bin 0 -> 35456 bytes
+ .../screens/final-geometry-phone-fixed200-read.jpg |    Bin 0 -> 32651 bytes
+ .../phase2/screens/final-geometry-root200-edit.jpg |    Bin 0 -> 115648 bytes
+ .../phase2/screens/final-geometry-root200-read.jpg |    Bin 0 -> 113443 bytes
+ .../phase2/screens/first-320-edit.jpg              |    Bin 0 -> 44499 bytes
+ .../phase2/screens/first-320-read.jpg              |    Bin 0 -> 40251 bytes
+ .../phase2/screens/first-390-edit.jpg              |    Bin 0 -> 55506 bytes
+ .../phase2/screens/first-390-read.jpg              |    Bin 0 -> 56086 bytes
+ .../phase2/screens/geometry-1440-edit.jpg          |    Bin 0 -> 124379 bytes
+ .../phase2/screens/geometry-1440-read.jpg          |    Bin 0 -> 112452 bytes
+ .../phase2/screens/geometry-320-edit.jpg           |    Bin 0 -> 39040 bytes
+ .../phase2/screens/geometry-320-read.jpg           |    Bin 0 -> 40077 bytes
+ .../phase2/screens/geometry-390-edit.jpg           |    Bin 0 -> 59372 bytes
+ .../phase2/screens/geometry-390-read.jpg           |    Bin 0 -> 61707 bytes
+ .../phase2/screens/geometry-fixed200-edit.jpg      |    Bin 0 -> 150431 bytes
+ .../phase2/screens/geometry-fixed200-read.jpg      |    Bin 0 -> 141346 bytes
+ .../screens/geometry-phone-fixed200-edit.jpg       |    Bin 0 -> 33630 bytes
+ .../screens/geometry-phone-fixed200-read.jpg       |    Bin 0 -> 34374 bytes
+ .../phase2/screens/geometry-root200-edit.jpg       |    Bin 0 -> 95923 bytes
+ .../phase2/screens/geometry-root200-read.jpg       |    Bin 0 -> 93879 bytes
+ .../phase2/screens/initial-obs-0610-version-0.jpg  |    Bin 0 -> 61966 bytes
+ .../phase2/screens/initial-obs-0610-version-1.jpg  |    Bin 0 -> 68811 bytes
+ .../phase2/screens/initial-obs-0610.jpg            |    Bin 0 -> 82877 bytes
+ .../phase2/screens/initial-obs-1235-version-0.jpg  |    Bin 0 -> 65080 bytes
+ .../phase2/screens/initial-obs-1235-version-1.jpg  |    Bin 0 -> 70562 bytes
+ .../phase2/screens/initial-obs-1235.jpg            |    Bin 0 -> 83685 bytes
+ .../phase2/screens/initial-obs-1855-version-0.jpg  |    Bin 0 -> 64323 bytes
+ .../phase2/screens/initial-obs-1855.jpg            |    Bin 0 -> 86077 bytes
+ .../phase2/screens/reference-noaa-desktop.jpg      |    Bin 0 -> 163459 bytes
+ .../screens/reference-noaa-metric-applied.jpg      |    Bin 0 -> 119268 bytes
+ .../phase2/screens/reference-noaa-metric.jpg       |    Bin 0 -> 121092 bytes
+ .../screens/reference-noaa-phone-options.jpg       |    Bin 0 -> 30081 bytes
+ .../phase2/screens/reference-noaa-phone.jpg        |    Bin 0 -> 68209 bytes
+ .../phase2/screens/refined-geometry-1440-edit.jpg  |    Bin 0 -> 121677 bytes
+ .../phase2/screens/refined-geometry-1440-read.jpg  |    Bin 0 -> 110516 bytes
+ .../phase2/screens/refined-geometry-320-edit.jpg   |    Bin 0 -> 46616 bytes
+ .../phase2/screens/refined-geometry-320-read.jpg   |    Bin 0 -> 42995 bytes
+ .../phase2/screens/refined-geometry-390-edit.jpg   |    Bin 0 -> 61435 bytes
+ .../phase2/screens/refined-geometry-390-read.jpg   |    Bin 0 -> 58932 bytes
+ .../screens/refined-geometry-fixed200-edit.jpg     |    Bin 0 -> 143698 bytes
+ .../screens/refined-geometry-fixed200-read.jpg     |    Bin 0 -> 135786 bytes
+ .../refined-geometry-phone-fixed200-edit.jpg       |    Bin 0 -> 33142 bytes
+ .../refined-geometry-phone-fixed200-read.jpg       |    Bin 0 -> 33150 bytes
+ .../screens/refined-geometry-root200-edit.jpg      |    Bin 0 -> 115527 bytes
+ .../screens/refined-geometry-root200-read.jpg      |    Bin 0 -> 113264 bytes
+ .../phase2/server-failure-input.json               |      4 +
+ .../v08/kanso-cold-361/phase2/server-recovery.json |      7 +
+ .../phase2/server-stopped-for-write-failure.json   |      6 +
+ .../phase2/server-write-failure-observed.json      |     18 +
+ .../kanso-cold-361/phase2/services-stopped.json    |    148 +
+ .../v08/kanso-cold-361/phase2/text-fixed200.json   |   5876 +
+ .../kanso-cold-361/phase2/text-phone-fixed200.json |   5876 +
+ .../v08/kanso-cold-361/phase2/text-root200.json    |   5932 +
+ .../phase2/touch-keyboard-enlarged.json            |  10454 ++
+ .../phase2/unique-skill-direct-bytes.json          |    302 +
+ .../whole-browser-return-direct-comparison.json    |      4 +
+ .../phase2/whole-browser-return.json               |      9 +
+ .../phase2/workspace-geometry-complete.json        |    878 +
+ .../phase2/workspace-geometry-final.json           |    778 +
+ .../phase2/workspace-geometry-first.json           |    778 +
+ .../completed-reviews-378/preparation.json         |     26 +
+ .../completed-reviews-378/preparation.log          |     19 +
+ .../completed-reviews-378/release-assets.json      |     16 +
+ .../.github/workflows/notify-search.yml            |     38 +
+ .../.github/workflows/publish-skill.yml            |     32 +
+ .../completed-reviews-378/source-before/README.md  |     92 +
+ .../source-before/README.zh-TW.md                  |     92 +
+ .../source-before/docs/evidence/index.html         |     48 +
+ .../source-before/docs/llms.txt                    |    114 +
+ .../completed-reviews-378/stage-scope.json         |    541 +
+ .../install-376/claude-code-install.log            |     56 +
+ .../v08/release-checks/install-376/cli-help.log    |    128 +
+ .../release-checks/install-376/codex-install.log   |     56 +
+ .../install-376/complete-install-results.json      |    981 +
+ .../release-checks/install-376/cursor-install.log  |     56 +
+ .../verified-candidates-370/build-summary.json     |      9 +
+ .../verified-candidates-370/ci-first.json          |      1 +
+ .../verified-candidates-370/ci-observation.json    |      1 +
+ .../verified-candidates-370/ci-runs.json           |     34 +
+ .../verified-candidates-370/clean-export.log       |      0
+ .../verified-candidates-370/clean-source-check.log |    707 +
+ .../verified-candidates-370/commit.log             |   5394 +
+ .../committed-revision.json                        |      5 +
+ .../verified-candidates-370/indexnow-artifact.log  |      0
+ .../indexnow-changed-urls.txt                      |      1 +
+ .../verified-candidates-370/indexnow-dispatch.log  |      0
+ .../verified-candidates-370/indexnow-job.json      |     76 +
+ .../indexnow-response/indexnow-response.json       |     12 +
+ .../verified-candidates-370/pages-build.log        | 106605 ++++++++++++++++++
+ .../public-http-changed.json                       |    134 +
+ .../public-install-comparison.json                 |    311 +
+ .../public-verification.log                        |      4 +
+ .../published-install-skill.tar.gz                 |    Bin 0 -> 211539 bytes
+ .../verified-candidates-370/published-result.json  |     70 +
+ .../verified-candidates-370/push-process.json      |      4 +
+ .../verified-candidates-370/push.log               |      5 +
+ .../verified-candidates-370/release-create.log     |      1 +
+ .../release-http-availability.json                 |    101 +
+ .../verified-candidates-370/release-process.log    |      7 +
+ .../verified-candidates-370/release-publish.log    |      1 +
+ .../verified-candidates-370/release-steps.json     |     14 +
+ .../verified-candidates-370/release-upload.log     |      0
+ .../verified-candidates-370/stage-process.log      |      2 +
+ .../verified-candidates-370/stage-summary.txt      |   5408 +
+ .../verified-candidates-370/stage.log              |      0
+ 509 files changed, 400083 insertions(+), 7 deletions(-)

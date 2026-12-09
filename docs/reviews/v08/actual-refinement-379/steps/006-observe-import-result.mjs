@@ -1,0 +1,1 @@
+return await snap('006-observe-import-result');

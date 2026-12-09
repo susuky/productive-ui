@@ -1,0 +1,181 @@
+{
+  "review": "atlas-download-analysis-372",
+  "date": "2026-12-09",
+  "task_id": "aea8890956314786b26f15a176a9ebcb",
+  "project": "/home/nvidia/ping/productive-ui",
+  "source": ".artifacts/actual-refinement-369/after/atlas-source",
+  "scope": "Read-only application source and recorded diagnostic review; new files limited to this review's docs and evidence.",
+  "observed_runs": [
+    {
+      "browser": "152.0.7977.82",
+      "action": "tiny-blob-download",
+      "bytes": 17,
+      "result": "saved",
+      "started": "2026-12-09T08:04:25.454Z",
+      "finished": "2026-12-09T08:04:26.422Z",
+      "evidence": "evidence/v08/actual-refinement-369/chrome152-cold/actions.jsonl"
+    },
+    {
+      "browser": "152.0.7977.82",
+      "action": "native-backup-warm",
+      "bytes": 327370,
+      "result": "saved",
+      "started": "2026-12-09T08:05:01.743Z",
+      "finished": "2026-12-09T08:05:04.460Z",
+      "evidence": "evidence/v08/actual-refinement-369/chrome152-cold/actions.jsonl"
+    },
+    {
+      "browser": "152.0.7977.82",
+      "action": "actual-native-after-restart",
+      "result": "browser exited",
+      "signal": "SIGSEGV",
+      "exit_at": "2026-12-09T08:08:22.460Z",
+      "action_evidence": "evidence/v08/actual-refinement-369/chrome152-native-cold/actions.jsonl",
+      "stderr": "evidence/v08/actual-refinement-369/chrome152-native-cold.stderr.log",
+      "exit_line": 33,
+      "inotify_limit_message": true
+    },
+    {
+      "browser": "152.0.7977.82",
+      "action": "same-bytes-memory-control",
+      "input_bytes": 327370,
+      "result": "browser exited",
+      "signal": "SIGTRAP",
+      "exit_at": "2026-12-09T08:15:34.394Z",
+      "action_evidence": "evidence/v08/actual-refinement-369/chrome152-memory/actions.jsonl",
+      "stderr": "evidence/v08/actual-refinement-369/chrome152-memory.stderr.log",
+      "exit_line": 33,
+      "inotify_limit_message": false
+    },
+    {
+      "browser": "CfT 159",
+      "result": "Repeated ordinary native backup completion reported by owner",
+      "source": "Agent atlas_refinement_369 message",
+      "exact_build": "Not present in inspected action records"
+    }
+  ],
+  "source_findings": [
+    {
+      "path": "apps/web/src/lib/offline-backup.ts",
+      "lines": "12–16, 70–94",
+      "finding": "Persists Blob plus cursor and privacy generation; copies staged OPFS bytes into new Blobs before disposing temporary file."
+    },
+    {
+      "path": "apps/web/src/lib/offline-backup.ts",
+      "lines": "183–255",
+      "finding": "Reads cached chunks into new Blobs and rebuilds native export with current records and drafts."
+    },
+    {
+      "path": "apps/web/src/lib/offline-backup.ts",
+      "lines": "258–261",
+      "finding": "Fresh object URL; download anchor click; 60000 ms delayed revocation. No persisted object URL."
+    },
+    {
+      "path": "apps/web/src/components/BackupBundles.tsx",
+      "lines": "75–81",
+      "finding": "Calls synchronous downloadLocalBackup then immediately sets the backupDownloadMessage notice."
+    },
+    {
+      "path": "apps/web/src/lib/backup-copy.ts",
+      "lines": "8–13",
+      "before_english": "Downloaded a complete backup of N records.",
+      "before_zh_tw": "已下載 N 筆紀錄的完整備份。",
+      "proposed_english": "Download started for a complete backup of N records.",
+      "proposed_zh_tw": "已開始下載含 N 筆紀錄的完整備份。"
+    },
+    {
+      "path": "apps/web/src/lib/galaxy-watch-export.ts",
+      "lines": "40–50, 66–69",
+      "finding": "Existing save picker and writable-stream path; direct save is a distinct future ordinary UI comparison candidate."
+    },
+    {
+      "path": "apps/web/src/components/PagedAnalysisSources.tsx",
+      "lines": "46",
+      "finding": "Existing picker invocation directly inside button gesture."
+    },
+    {
+      "path": "apps/web/src/lib/media.ts",
+      "lines": "114–129",
+      "finding": "Small media reconstructed from stored chunks; media above 16 MiB can use account-scoped persistent OPFS file."
+    },
+    {
+      "path": "apps/web/src/components/MediaAttachments.tsx",
+      "lines": "78–92",
+      "finding": "Per-download URL; attachment URLs revoked after 30000 ms."
+    },
+    {
+      "path": "apps/web/src/lib/video-local.ts",
+      "lines": "52–55",
+      "finding": "Video download anchor is appended then removed; URL revoked after 60000 ms."
+    }
+  ],
+  "source_comparison": {
+    "files": [
+      ".artifacts/actual-refinement-368/after/atlas-source/apps/web/src/lib/offline-backup.ts",
+      ".artifacts/actual-refinement-369/after/atlas-source/apps/web/src/lib/offline-backup.ts"
+    ],
+    "method": "Python difflib.unified_diff over text",
+    "result": "No difference"
+  },
+  "host_configuration_read": {
+    "glib_gio": "2.80.0-6ubuntu3.9",
+    "gtk3": "3.24.41-4ubuntu1.2",
+    "appmenu_gtk3_package": "0.7.6-2.1ubuntu2",
+    "configured_gtk_modules": "colorreload-gtk-module:window-decorations-gtk-module",
+    "configuration_path": "/home/nvidia/.config/gtk-3.0/settings.ini",
+    "task_environment": {
+      "GTK_MODULES": null,
+      "GTK3_MODULES": null,
+      "GTK_PATH": null,
+      "XDG_CURRENT_DESKTOP": null,
+      "DESKTOP_SESSION": null,
+      "GDK_BACKEND": null,
+      "XDG_SESSION_TYPE": null
+    },
+    "observation_type": "Package metadata and configuration read; no browser process library mapping"
+  },
+  "upstream_primary_sources": [
+    {
+      "url": "https://issues.chromium.org/issues/551707091",
+      "observation": "Marked duplicate of issue 551107198 on 2026-11-04; related GTK startup failure."
+    },
+    {
+      "url": "https://chromium-review.googlesource.com/changes/chromium%2Fsrc~8488311?o=CURRENT_REVISION&o=CURRENT_COMMIT&o=CURRENT_FILES",
+      "change": 8488311,
+      "subject": "Revert GTK module pinning on Linux",
+      "status": "MERGED",
+      "branch": "main",
+      "position": 1708674,
+      "submitted_utc": "2026-10-01 06:22:27",
+      "observation": "Removes GTK module pinning, GTK_MODULES clearing and GtkSettings interceptor; no direct GIO callback edit."
+    },
+    {
+      "url": "https://chromium-review.googlesource.com/changes/chromium%2Fsrc~8305154?o=CURRENT_REVISION&o=CURRENT_COMMIT",
+      "change": 8305154,
+      "status": "MERGED",
+      "branch": "refs/branch-heads/7977",
+      "position": 2617,
+      "submitted_utc": "2026-09-08 20:57:50"
+    },
+    {
+      "url": "https://chromium.googlesource.com/chromium/src/+/refs/tags/152.0.7977.120",
+      "observation": "Official tag points to M152 revert."
+    },
+    {
+      "url": "https://developer.chrome.com/docs/capabilities/web-apis/file-system-access",
+      "observation": "Save picker requires a user gesture; obtain handle before asynchronous generation, write and close for direct file completion."
+    }
+  ],
+  "decisions": {
+    "minimal_confirmed_fix": "Change existing immediate backup notice to Download started in existing locales.",
+    "owner_accepted": true,
+    "implementation_owner": "/root/atlas_refinement_369",
+    "persistence_and_format": "Keep existing implementation",
+    "causal_status": "Local GTK/GIO attribution remains unproved by the recorded stderr.",
+    "new_browser_runs": 0,
+    "new_crash_runs": 0,
+    "product_source_edits": 0,
+    "git_mutations": 0,
+    "formal_deployment_mutations": 0
+  }
+}

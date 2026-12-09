@@ -1,0 +1,5 @@
+import fs from 'node:fs';import cp from 'node:child_process';import readline from 'node:readline';import {createRequire} from 'node:module';
+const require=createRequire('/home/nvidia/ping/productive-ui/package.json');const {chromium}=require('playwright');
+const base='/home/nvidia/ping/productive-ui',A=base+'/.artifacts/film-refinement-383',D=base+'/docs/reviews/v08/film-refinement-383',E=base+'/evidence/v08/film-refinement-383',P=A+'/after';const g={};
+fs.mkdirSync(D+'/steps',{recursive:true});console.log('NODE_CONTROLLER_READY',process.pid);
+for await (const line of readline.createInterface({input:process.stdin,terminal:false})){let m;try{m=JSON.parse(line);fs.writeFileSync(D+'/steps/'+m.id+'.mjs',m.code);fs.appendFileSync(E+'/controller.jsonl',JSON.stringify({at:new Date().toISOString(),id:m.id,code:m.code})+'\n');await eval('(async()=>{'+m.code+'\n})()');console.log('STEP_DONE',m.id)}catch(e){console.log('STEP_ERROR',m?.id,e.stack);fs.appendFileSync(E+'/failures.log',String(m?.id)+' '+e.stack+'\n')}}

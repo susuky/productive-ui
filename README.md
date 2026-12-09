@@ -18,7 +18,7 @@ Use Node.js **22.20 or later** with the [Skills CLI](https://github.com/vercel-l
 npx skills add "susuky/productive-ui#skill" --skill productive-ui
 ~~~
 
-The install branch contains the shipping Skill and its license. Working examples and review records live here. [Actual Codex, Claude Code and Cursor installations](docs/reviews/v08/release-checks/install-376/README.md) each received all 60 files unchanged.
+The install branch contains the shipping Skill and its license. Working examples, original reviews and [release verification](docs/reviews/v08/release-checks/completed-reviews-386/README.md) live here.
 
 Then give your agent an ordinary request:
 
@@ -38,7 +38,7 @@ Productive UI connects the decisions a design engineer makes across the whole pr
 | The ordinary task | Implements the complete flow, keeps primary work visible, and tests editing, undo, history, handoff and original files with real content. |
 | The next improvement | Uses the product, identifies the most consequential friction, repairs it and repeats the same task on desktop and phone. |
 
-The installed [60-file package](docs/reviews/v08/skill-refinement-359/README.md) loads the relevant guidance and tools for the current task: visual direction, brand material, interaction, accessibility, motion, charts, editable diagrams, Apple platforms and frontend implementation.
+The installed [60-file package](docs/reviews/v08/top-layer-measurement-390/REVIEWER-START.md) loads the relevant guidance and tools for the current task: visual direction, brand material, interaction, accessibility, motion, charts, editable diagrams, Apple platforms and frontend implementation.
 
 ## From a brief to something you can use
 
@@ -53,13 +53,13 @@ The installed [60-file package](docs/reviews/v08/skill-refinement-359/README.md)
 
 ## Improve the product through use
 
-**Training Atlas:** reading three saved plans now leaves every original draft unchanged. Its compact phone toolbar remains 51px high at normal text size and reflows at 200%. Two new complete planning tasks survive a whole-process offline restart and two empty native restores. [Actual paired screens and complete source](docs/reviews/v08/actual-refinement-368/README.md).
+**Training Atlas:** one Undo now removes a continuously typed sentence; the exercise menu stays operable at 320px with doubled text. Japanese Health, narrow Analysis and complete work continue through offline restart and two empty restores: 344 records, six attachments and eleven drafts. [Matched before/after and complete material](docs/reviews/v08/actual-refinement-384/BENCHMARK.md).
 
-**Kanso:** a continuous reading surface brings the first desktop paragraph from y=274 to y=182 while keeping the original 17px body text. Original history stays fully readable, and native undo/redo survives reload. Complete work includes 24 notes, 83 versions and 18 attachments. [Measurements](docs/reviews/v08/actual-refinement-365/BENCHMARK.md) · [Run the complete candidate](docs/reviews/v08/actual-refinement-365/REVIEWER-START.md).
+**Kanso:** the 320px toolbar falls from 99px to 53px. With 200% text, its history reading viewport grows from 63px to 262px while complete text stays readable. Long-note replacement, native Undo/Redo, offline work and two empty restores retain all original notes, versions and media. The final workspace contains 28 notes, 109 versions and 22 attachments. [Matched measurements](docs/reviews/v08/actual-refinement-379/BENCHMARK.md) · [Operate the complete candidate](docs/reviews/v08/actual-refinement-379/REVIEWER-START.md).
 
-**Silver Room:** the film-processing workspace handles incoming updates, pending edits, payments and complete customer delivery. Its final work contains 15 orders, four drafts, 104 history entries and 33 original files. [Before/after and runnable material](docs/reviews/v08/novice-refinement-351/README.md).
+**Silver Room:** scan-only rolls follow the correct workflow, reversals remain visible in history, and customer delivery stays with the complete work order. The final workspace contains 22 orders, 147 history entries, seven drafts and 42 original files. [Before/after, preserved failures and complete replay](docs/reviews/v08/film-refinement-383/REPORT.md).
 
-[Download complete candidates, original inputs and replay material](docs/reviews/v08/release-checks/verified-candidates-370/README.md).
+[Complete candidates, original inputs and replay material](docs/reviews/v08/release-checks/completed-reviews-386/README.md).
 
 ## Independent reviews
 
@@ -67,11 +67,14 @@ Reviewers receive ordinary tasks and complete workspaces, seal their own criteri
 
 | Exact reviewed product | Score | Daily use | World-class judgment |
 | --- | ---: | --- | --- |
-| [Atlas 358 · review 364](docs/reviews/v08/atlas-cold-364/phase1-final.md) | 88/100 | Yes | No |
-| [Kanso 356 · review 361](docs/reviews/v08/kanso-cold-361/phase1-report-sealed.md) | 89/100 | Yes | No |
-| [Silver Room 340 · review 345](docs/reviews/v08/novice-product-cold-345/review.md) | 94/100 | Yes | No |
+| [Cue 380 · review 388](docs/reviews/v08/cue-cold-388/phase1-review.md) | 85.4/100 | Yes | No |
+| [Atlas 369 · review 381](docs/reviews/v08/atlas-cold-381/FINAL-REVIEW.md) | 8.19/10 | Yes | No |
+| [Kanso 379 · review 382](docs/reviews/v08/kanso-cold-382/score-sealed.md) | 93/100 | Yes, verified Chromium 159 | No |
+| [Silver Room 351 · review 375](docs/reviews/v08/film-cold-375/REPORT.md) | 86/100 | Not as the sole studio system | No |
 
-The subsequent Atlas 368 and Kanso 365 repairs have complete implementation evidence and await their own independent judgments. Shipping Skill 359 now has sealed adoption reviews of [88/100](docs/reviews/v08/kanso-cold-361/phase2/adoption-report-sealed.md) and [86/100](docs/reviews/v08/atlas-cold-364/phase2-final.md). Both choose it as their main UI Skill and accept autonomous delivery; both retain specialists and judge the achieved novice result below world-class. Their separately built Soundings products scored 90/100 and 91/100. [Complete source, original attempts and replay](docs/reviews/v08/release-checks/completed-reviews-378/README.md).
+Each score belongs to the exact source and the reviewer's original scale. The subsequent Kanso 379, Silver Room 383 and Cue 380 refinements retain their own complete before/after work. [Latest delivery record](docs/reviews/v08/release-checks/completed-reviews-386/README.md).
+
+The current 60-file Skill combines the [shorter design workflow and observed product refinement](docs/reviews/v08/skill-refinement-374/BUILD-REPORT.md) with [native dialog and popover measurement repairs](docs/reviews/v08/top-layer-measurement-390/README.md). Its new adoption review is separate from the earlier Skill 359 judgments of [88/100](docs/reviews/v08/kanso-cold-361/phase2/adoption-report-sealed.md) and [86/100](docs/reviews/v08/atlas-cold-364/phase2-final.md). Both earlier reviewers chose it as their main UI Skill, retained specialists and judged their novice results below world-class. Their separately built products scored 90/100 and 91/100; [all original outcomes remain](docs/reviews/v08/release-checks/completed-reviews-378/README.md).
 
 [Complete review register](docs/reviews/v08/README.md) · [Comparison method](https://susuky.github.io/productive-ui/compare/) · [Earlier release notes and judgments](https://github.com/susuky/productive-ui/blob/ec3913c63bd83caae203ee4e93f6a56a5f0263c1/README.md).
 

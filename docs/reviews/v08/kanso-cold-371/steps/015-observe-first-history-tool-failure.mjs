@@ -1,0 +1,1 @@
+return {noteReads:state.noteReads.map(n=>({id:n.id,title:n.title})),versionsRead:state.versionReads.length,historyUI:await page.getByRole('complementary',{name:'版本歷史',exact:true}).ariaSnapshot(),currentTitle:await page.getByRole('textbox',{name:'筆記標題',exact:true}).inputValue()};

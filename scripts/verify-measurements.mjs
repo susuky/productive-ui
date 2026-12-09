@@ -11,6 +11,54 @@ export async function verifyMeasurementRegressions(browser, check) {
     try { await page.setContent(html); await task(page); } finally { await page.close(); }
   }
 
+
+  await check('native top-layer dialog escapes a scrolled document clip while retaining internal clips', () => fixture(
+    '<style>html{height:100%}body{margin:0;min-height:2000px}html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:8px;margin:0;padding:0;width:360px;height:500px;max-height:none;max-width:none;border:0}button{display:block;width:160px;height:44px}#inside-clip{height:24px;overflow:hidden}</style>' +
+    '<dialog id="native-modal"><button id="close-modal">Close</button><section id="modal-work" style="height:300px"><p>Complete editable work</p><div id="inside-clip"><button id="clipped-inside">Inside clipped content</button></div></section></dialog>',
+    async page => {
+      await page.evaluate(() => {scrollTo(0,400);document.querySelector('dialog').showModal();});
+      assert.ok(await page.evaluate(() => scrollY > 0));
+      const report = await page.evaluate(auditInterface, {root:'#native-modal'});
+      assert.ok(!report.findings.some(x => x.rule === 'control-clipped-by-ancestor' && x.selector === '#close-modal'), JSON.stringify(report.findings));
+      assert.ok(report.findings.some(x => x.rule === 'control-clipped-by-ancestor' && x.selector === '#clipped-inside' && x.ancestor === '#inside-clip'));
+      const work = await page.evaluate(measureWorkspace, {workspace:'#modal-work'});
+      assert.equal(work.workspace.fullyWithinClip, true);
+      assert.equal(work.workspace.fullyVisible, true);
+      const clipped = await page.evaluate(measureWorkspace, {workspace:'#clipped-inside'});
+      assert.equal(clipped.workspace.fullyWithinClip, false);
+      assert.equal(clipped.workspace.visibleHeight, 24);
+      await page.locator('#close-modal').click();
+    }
+  ));
+
+  await check('modeless dialog still respects its ordinary clipping ancestor', () => fixture(
+    '<style>body{margin:0}#ordinary-clip{position:relative;width:200px;height:100px;overflow:hidden}dialog{position:absolute;inset:0;margin:0;padding:0;width:260px;height:80px;border:0}button{display:block;border:0;padding:0;width:260px;height:44px}</style>' +
+    '<div id="ordinary-clip"><dialog id="modeless"><button id="ordinary-button">Ordinary action</button></dialog></div>',
+    async page => {
+      await page.evaluate(() => document.querySelector('dialog').show());
+      assert.equal(await page.locator('dialog').evaluate(el => el.matches(':modal')), false);
+      const report = await page.evaluate(auditInterface, {root:'#modeless'});
+      assert.ok(report.findings.some(x => x.rule === 'control-clipped-by-ancestor' && x.selector === '#ordinary-button' && x.ancestor === '#ordinary-clip'));
+      const work = await page.evaluate(measureWorkspace, {workspace:'#modeless'});
+      assert.equal(work.workspace.visibleWidth, 200);
+      assert.equal(work.workspace.fullyWithinClip, false);
+    }
+  ));
+
+  await check('open native popover escapes its ordinary ancestor clip', () => fixture(
+    '<style>body{margin:0}#popover-parent{position:relative;width:100px;height:30px;overflow:hidden}#top-popover{position:fixed;inset:80px auto auto 10px;margin:0;padding:0;width:260px;height:100px;border:0}button{display:block;width:240px;height:44px}</style>' +
+    '<div id="popover-parent"><div id="top-popover" popover="manual"><button id="popover-action">Popover action</button></div></div>',
+    async page => {
+      await page.evaluate(() => document.querySelector('#top-popover').showPopover());
+      const report = await page.evaluate(auditInterface, {root:'#top-popover'});
+      assert.ok(!report.findings.some(x => x.rule === 'control-clipped-by-ancestor'), JSON.stringify(report.findings));
+      const work = await page.evaluate(measureWorkspace, {workspace:'#top-popover'});
+      assert.equal(work.workspace.fullyWithinClip, true);
+      assert.equal(work.workspace.fullyVisible, true);
+      await page.locator('#popover-action').click();
+    }
+  ));
+
   await check('workspace separates clipped geometry from sampled overlay obstruction', () => fixture(
     '<style>body{margin:0}#workspace{width:800px;height:600px}button{width:160px;height:44px}</style>' +
     '<section id="workspace"><button id="record" class="record" onclick="this.textContent=\'Saved\'">Save</button></section>',

@@ -1,0 +1,72 @@
+.exercise-analysis { container: exercise-analysis / inline-size; }
+.exercise-analysis { min-width: 0; }
+.exercise-analysis-back { margin: 0 0 12px -12px; }
+.exercise-analysis-chart,.exercise-analysis-session { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.exercise-analysis-chart { padding: 20px; }
+.exercise-analysis-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); margin: 24px 0 32px; border-block: 1px solid var(--line); }
+.exercise-analysis-stats > div { padding: 22px 20px; }
+.exercise-analysis-stats > div + div { border-left: 1px solid var(--line); }
+.exercise-analysis-stats dt { color: var(--muted); font-size: 0.8125rem; }
+.exercise-analysis-stats dd { margin: 10px 0 0; font-size: clamp(1.375rem, 1rem + 1.5cqi, 1.875rem); font-weight: 600; font-variant-numeric: tabular-nums; }
+.exercise-analysis-history-heading { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.exercise-analysis-history-heading h2 { margin: 0 auto 0 0; font-size: 1.3125rem; }
+.exercise-analysis-history-heading select { width: auto; min-width: 150px; }
+.exercise-analysis-session { margin-bottom: 1.5rem; overflow: clip; }
+.exercise-analysis-session > header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 20px 8px; }
+.exercise-analysis-session h3 { margin: 0; font-size: 1.1875rem; }
+.exercise-analysis-session header p { color: var(--muted); margin: 6px 0 0; }
+.exercise-analysis-session-metrics { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 6px 20px 20px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.exercise-analysis-sets { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.exercise-analysis-sets th,.exercise-analysis-sets td { padding: 12px 20px; text-align: left; vertical-align: top; }
+.exercise-analysis-sets thead th { color: var(--muted); font-weight: 400; white-space: nowrap; }
+.exercise-analysis-sets tbody th { font-weight: 400; }
+.exercise-analysis-sets small { display: block; color: var(--muted); font-size: 0.8125rem; margin-top: 3px; }
+.exercise-analysis-sets .exercise-analysis-note { min-width: 160px; max-width: 420px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.set-block-title .exercise-analysis-link { appearance: none; display: inline; border: 0; border-radius: 0; background: none; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; text-underline-offset: 5px; }
+@media (hover: hover) { .set-block-title .exercise-analysis-link:hover { color: var(--accent); text-decoration: underline; } }
+.set-block-title .exercise-analysis-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.set-block-title .exercise-analysis-link:disabled { cursor: wait; opacity: .65; }
+@container exercise-analysis (inline-size < 38rem) {
+    .exercise-analysis-chart { padding: 14px 10px; }
+    .exercise-analysis-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .exercise-analysis-stats > div { padding: 18px 12px; }
+    .exercise-analysis-stats > div:nth-child(odd) { border-left: 0; }
+    .exercise-analysis-stats > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .exercise-analysis-history-heading h2 { flex: 1 1 100%; }
+    .exercise-analysis-history-heading select { flex: 1; }
+    .exercise-analysis-session > header { padding: 16px 12px 8px; }
+    .exercise-analysis-session-metrics { padding-inline: 12px; }
+    .exercise-analysis-sets th,.exercise-analysis-sets td { padding: 12px; }
+}
+
+.exercise-analysis-session > header { flex-wrap: wrap; }
+.exercise-analysis-session h3, .exercise-analysis-history-heading h2 { overflow-wrap: anywhere; }
+.exercise-analysis-history-heading select { min-block-size: 2.75rem; font-size: 1rem; }
+.exercise-analysis-sets { font-size: .875rem; }
+.exercise-analysis-sets thead th { background: var(--raised); }
+.exercise-analysis-session .table-scroll { overscroll-behavior-inline: contain; }
+
+.exercise-analysis { inline-size: 100%; }
+.exercise-analysis-chart, .exercise-analysis-session { inline-size: 100%; max-inline-size: none; min-inline-size: 0; }
+.exercise-analysis-chart > .strength-toolbar { flex-wrap: wrap; gap: .625rem; }
+.exercise-analysis-chart > .strength-toolbar > time { font-size: .8125rem; color: var(--muted); }
+@container exercise-analysis (inline-size < 38rem) {
+  .exercise-analysis-chart > .strength-toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+  .exercise-analysis-chart .strength-toolbar > :is(.strength-period-controls, .strength-calculation-controls) { display: contents; }
+  .exercise-analysis-chart .strength-toolbar :is(select, input) { inline-size: 100%; min-inline-size: 0; min-block-size: 2.75rem; font-size: .875rem; }
+  .exercise-analysis-chart .strength-period-controls > span { display: none; }
+  .exercise-analysis-chart .strength-toolbar > time, .exercise-analysis-chart .strength-toolbar .error-box { grid-column: 1 / -1; margin: 0; }
+  .exercise-analysis-stats { margin-block: 1rem 1.25rem; }
+}
+
+.exercise-analysis-hand-weights { white-space: nowrap; }
+
+.exercise-analysis .exercise-analysis-back { max-inline-size:calc(100% + 12px); white-space:normal; text-align:start; }
+/* Reflow at the actual text size, including fixed-root text enlargement. */
+@container exercise-analysis (inline-size < 17em) {
+ .exercise-analysis-chart > .strength-toolbar { grid-template-columns:minmax(0,1fr); }
+ .exercise-analysis-stats { grid-template-columns:minmax(0,1fr); }
+ .exercise-analysis-stats > div + div { border-inline-start:0; border-block-start:1px solid var(--line); }
+ .chart-inspection-row .chart-record-action { padding-inline:4px; }
+ .chart-inspection-row .chart-record-action > svg { display:none; }
+}

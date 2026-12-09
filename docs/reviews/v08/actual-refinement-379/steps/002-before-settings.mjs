@@ -1,0 +1,1 @@
+await page.getByRole('button',{name:'設定',exact:true}).click();return await snap('002-before-settings');

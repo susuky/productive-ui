@@ -1,0 +1,9 @@
+
+const browserStop=await stopBrowser();const runtimeStop=await stopRuntime();await sleep(1500);
+const records=[...browserStop.records,...runtimeStop.records];
+const still=proc.spawnSync('ps',['-p',records.map(x=>x.pid).join(','),'-o','pid=,ppid=,stat=,args='],{encoding:'utf8'});
+const ports=JSON.parse(proc.execFileSync('python',['-c',"import socket,json\nr=[]\nfor p in range(27120,27140):\n s=socket.socket();s.settimeout(.1);r.append({'port':p,'open':s.connect_ex(('127.0.0.1',p))==0});s.close()\nprint(json.dumps(r))"],{encoding:'utf8'}));
+const proof={at:new Date().toISOString(),browserStop,runtimeStop,afterDrain:{stdout:still.stdout,status:still.status},ports,allPortsClosed:ports.every(x=>!x.open),controllerPid:process.pid,controllerPendingFinalArchive:true};
+fs.writeFileSync(path.join(state.ev,'final-browser-server-stop-proof.json'),JSON.stringify(proof,null,2));
+const docs=path.join(root,'docs/reviews/v08/kanso-cold-371');const scoreFile=path.join(docs,'final-score-sealed.json');const sealed=JSON.parse(fs.readFileSync(scoreFile,'utf8'));fs.copyFileSync(scoreFile,path.join(docs,'final-score-sealed-initial-metadata.json'));sealed.source_binding=path.join(state.ev,'source-binding.json');sealed.metadata_correction={at:new Date().toISOString(),field:'source_binding',reason:'Absolute existing evidence path replaces an incorrect relative reference; scores and original seal time unchanged.'};fs.writeFileSync(scoreFile,JSON.stringify(sealed,null,2));
+return {allPortsClosed:proof.allPortsClosed,afterDrain:proof.afterDrain,runtimeExit:runtimeStop.exitCode,controllerPid:process.pid,controller:fs.readFileSync(path.join(docs,'controller.mjs'),'utf8'),browserRunner:fs.readFileSync(path.join(docs,'browser-runner.mjs'),'utf8'),evidenceFiles:fs.readdirSync(state.ev).filter(n=>/owned|stop|process|events|trace|runtime|first|enlargement|zoom|mobile/.test(n))};
