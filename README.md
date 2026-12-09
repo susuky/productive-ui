@@ -18,7 +18,7 @@ Use Node.js **22.20 or later** with the [Skills CLI](https://github.com/vercel-l
 npx skills add "susuky/productive-ui#skill" --skill productive-ui
 ~~~
 
-The install branch contains the shipping Skill and its license. Working examples and review records live here.
+The install branch contains the shipping Skill and its license. Working examples and review records live here. [Actual Codex, Claude Code and Cursor installations](docs/reviews/v08/release-checks/install-376/README.md) each received all 60 files unchanged.
 
 Then give your agent an ordinary request:
 
@@ -71,7 +71,7 @@ Reviewers receive ordinary tasks and complete workspaces, seal their own criteri
 | [Kanso 356 · review 361](docs/reviews/v08/kanso-cold-361/phase1-report-sealed.md) | 89/100 | Yes | No |
 | [Silver Room 340 · review 345](docs/reviews/v08/novice-product-cold-345/review.md) | 94/100 | Yes | No |
 
-The subsequent Atlas 368 and Kanso 365 repairs have complete implementation evidence and await their own independent judgments. Skill 359 is under independent assessment. The earlier Skill 352 reviews scored [90/100](docs/reviews/v08/kanso-cold-353/phase2/PHASE2-REPORT-SEALED.md) and [91/100](docs/reviews/v08/atlas-cold-354/phase2-skill-adoption-review.md): both adopted it as the main UI Skill and accepted autonomous design engineering; both retained specialist packages. Their novice-world-class decisions were No and Yes respectively.
+The subsequent Atlas 368 and Kanso 365 repairs have complete implementation evidence and await their own independent judgments. Shipping Skill 359 now has sealed adoption reviews of [88/100](docs/reviews/v08/kanso-cold-361/phase2/adoption-report-sealed.md) and [86/100](docs/reviews/v08/atlas-cold-364/phase2-final.md). Both choose it as their main UI Skill and accept autonomous delivery; both retain specialists and judge the achieved novice result below world-class. Their separately built Soundings products scored 90/100 and 91/100. [Complete source, original attempts and replay](docs/reviews/v08/release-checks/completed-reviews-378/README.md).
 
 [Complete review register](docs/reviews/v08/README.md) · [Comparison method](https://susuky.github.io/productive-ui/compare/) · [Earlier release notes and judgments](https://github.com/susuky/productive-ui/blob/ec3913c63bd83caae203ee4e93f6a56a5f0263c1/README.md).
 

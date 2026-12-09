@@ -18,7 +18,7 @@
 npx skills add "susuky/productive-ui#skill" --skill productive-ui
 ~~~
 
-安裝分支包含正式 Skill 與授權；實際作品及完整審查紀錄保存在此 repo。
+安裝分支包含正式 Skill 與授權；實際作品及完整審查紀錄保存在此 repo。[Codex、Claude Code 與 Cursor 實際安裝](docs/reviews/v08/release-checks/install-376/README.md) 各取得完整 60 檔，內容全部一致。
 
 接著用自己的話交代需求：
 
@@ -71,7 +71,7 @@ Reviewer 收到普通任務與完整工作區，先封存自己的判準與第�
 | [Kanso 356 · review 361](docs/reviews/v08/kanso-cold-361/phase1-report-sealed.md) | 89/100 | Yes | No |
 | [銀鹽 340 · review 345](docs/reviews/v08/novice-product-cold-345/review.md) | 94/100 | Yes | No |
 
-後續 Atlas 368 與 Kanso 365 修正已具備完整實作證據，將接受自己的獨立評分。Skill 359 正在獨立評估中。先前 Skill 352 的兩次審查為 [90/100](docs/reviews/v08/kanso-cold-353/phase2/PHASE2-REPORT-SEALED.md) 與 [91/100](docs/reviews/v08/atlas-cold-354/phase2-skill-adoption-review.md)：兩位都選它作為主要 UI Skill，認可自主設計工程能力，也各自保留專門套件；非設計者世界級判斷分別為 No 與 Yes。
+後續 Atlas 368 與 Kanso 365 修正已具備完整實作證據，將接受自己的獨立評分。正式 Skill 359 的採用審查已封存為 [88/100](docs/reviews/v08/kanso-cold-361/phase2/adoption-report-sealed.md) 與 [86/100](docs/reviews/v08/atlas-cold-364/phase2-final.md)。兩位都選它作為主要 UI Skill、認可自主完成，也都保留專門套件，並判定此次非設計者成品尚未達世界級。兩位各自做出的 Soundings 產品為 90/100 與 91/100。[完整來源、原始失敗與重播材料](docs/reviews/v08/release-checks/completed-reviews-378/README.md)。
 
 [完整審查索引](docs/reviews/v08/README.md) · [比較方式](https://susuky.github.io/productive-ui/compare/) · [歷次發布與原始評分](https://github.com/susuky/productive-ui/blob/ec3913c63bd83caae203ee4e93f6a56a5f0263c1/README.zh-TW.md)。
 
