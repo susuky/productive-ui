@@ -8581,3 +8581,298 @@ export const cases = [
     ]
   }
 ];
+
+// Current complete-work publications396 and400.
+{ const product=cases.find(item=>item.id==="atlas");
+  product.views.unshift(...[
+  {
+    "id": "atlas396-today-1440",
+    "label": "Today · desktop",
+    "width": 1440,
+    "height": 900,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "description": "Continue the active workout beside the complete daily log.",
+    "note": "Same original365records,6attachments and12drafts; identical selected workout and authored content.",
+    "beforeRevision": "Frozen384",
+    "afterRevision": "Candidate396",
+    "before": "products/training-atlas/v08/iteration-396/before-today-1440.jpg",
+    "beforeDimensions": {
+      "width": 1440,
+      "height": 900
+    },
+    "originalBefore": "evidence/v08/actual-refinement-396/before-today-1440.jpg",
+    "after": "products/training-atlas/v08/iteration-396/final-same-input-today-1440.jpg",
+    "afterDimensions": {
+      "width": 1440,
+      "height": 900
+    },
+    "originalAfter": "evidence/v08/actual-refinement-396/final-same-input-today-1440.jpg"
+  },
+  {
+    "id": "atlas396-today-390",
+    "label": "Today · phone",
+    "width": 390,
+    "height": 900,
+    "viewport": {
+      "width": 390,
+      "height": 900
+    },
+    "description": "Continue the active workout beside the complete daily log.",
+    "note": "Same original365records,6attachments and12drafts; identical selected workout and authored content.",
+    "beforeRevision": "Frozen384",
+    "afterRevision": "Candidate396",
+    "before": "products/training-atlas/v08/iteration-396/before-today-390.jpg",
+    "beforeDimensions": {
+      "width": 390,
+      "height": 900
+    },
+    "originalBefore": "evidence/v08/actual-refinement-396/before-today-390.jpg",
+    "after": "products/training-atlas/v08/iteration-396/final-same-input-today-390.jpg",
+    "afterDimensions": {
+      "width": 390,
+      "height": 900
+    },
+    "originalAfter": "evidence/v08/actual-refinement-396/final-same-input-today-390.jpg"
+  },
+  {
+    "id": "atlas396-today-320",
+    "label": "Today · narrow phone",
+    "width": 320,
+    "height": 900,
+    "viewport": {
+      "width": 320,
+      "height": 900
+    },
+    "description": "Continue the active workout beside the complete daily log.",
+    "note": "Same original365records,6attachments and12drafts; identical selected workout and authored content.",
+    "beforeRevision": "Frozen384",
+    "afterRevision": "Candidate396",
+    "before": "products/training-atlas/v08/iteration-396/before-today-320.jpg",
+    "beforeDimensions": {
+      "width": 320,
+      "height": 900
+    },
+    "originalBefore": "evidence/v08/actual-refinement-396/before-today-320.jpg",
+    "after": "products/training-atlas/v08/iteration-396/final-same-input-today-320.jpg",
+    "afterDimensions": {
+      "width": 320,
+      "height": 900
+    },
+    "originalAfter": "evidence/v08/actual-refinement-396/final-same-input-today-320.jpg"
+  },
+  {
+    "id": "atlas396-note-320",
+    "label": "Workout note · narrow phone",
+    "width": 320,
+    "height": 900,
+    "viewport": {
+      "width": 320,
+      "height": 900
+    },
+    "description": "Edit the complete original workout note with the primary controls in one row.",
+    "note": "Same original complete note and320px viewport.",
+    "beforeRevision": "Frozen384",
+    "afterRevision": "Candidate396",
+    "before": "products/training-atlas/v08/iteration-396/before-notes-320.jpg",
+    "beforeDimensions": {
+      "width": 320,
+      "height": 900
+    },
+    "originalBefore": "evidence/v08/actual-refinement-396/before-notes-320.jpg",
+    "after": "products/training-atlas/v08/iteration-396/final-same-input-note-320.jpg",
+    "afterDimensions": {
+      "width": 320,
+      "height": 900
+    },
+    "originalAfter": "evidence/v08/actual-refinement-396/final-same-input-note-320.jpg"
+  }
+]);
+  product.currentPublication={
+  "release": "actual-refinement-396",
+  "report": "../reviews/v08/actual-refinement-396/README.md",
+  "task": "Record a workout, revise complete notes and continue the full workspace offline.",
+  "beforeCommit": "Frozen384",
+  "afterCommit": "Frozen396",
+  "capture": "Matching complete365-record input with6original attachments and12drafts at1440,390and320px.",
+  "changes": [
+    "Bring Today’s log from663.5px to312.75px on the390px phone.",
+    "Reduce the320px active card from573.56px to196.31px while retaining workout identity and all exercise details.",
+    "Keep complete note editing and its primary actions in a compact footer."
+  ],
+  "checks": [
+    "All365original record IDs, original media bytes and untouched drafts survive the complete work.",
+    "Whole-browser/server cold offline and two genuinely empty recipients retain new work; final output371records,6media and12drafts.",
+    "Independent401 sealed90.62/100, daily useYes and world-classNo."
+  ],
+  "kept": "Complete original records, notes, media, pending plans and unfinished workout edits.",
+  "iteration": "Two rendered compositions and the first failed focus and contrast states remain in the source report.",
+  "method": "Same full input, matched viewports, actual native editing, downloads, whole-process cold offline and two empty recipients.",
+  "review": "Independent401:90.62/100; daily useYes; world-classNo.",
+  "viewIds": [
+    "atlas396-today-1440",
+    "atlas396-today-390",
+    "atlas396-today-320",
+    "atlas396-note-320"
+  ],
+  "defaultViews": {
+    "desktop": "atlas396-today-1440",
+    "phone": "atlas396-today-390"
+  },
+  "evidence": [
+    {
+      "label": "396 complete work and matched results",
+      "href": "../reviews/v08/actual-refinement-396/README.md"
+    },
+    {
+      "label": "401 sealed independent judgment",
+      "href": "../reviews/v08/atlas-cold-401/product-verdict-sealed.md"
+    },
+    {
+      "label": "396 source changes",
+      "href": "../reviews/v08/actual-refinement-396/source.patch"
+    },
+    {
+      "label": "Complete review entry",
+      "href": "../reviews/v08/actual-refinement-396/REVIEWER-START.md"
+    }
+  ]
+};
+}
+{ const product=cases.find(item=>item.id==="kanso");
+  product.views.unshift(...[
+  {
+    "id": "kanso400-reference-1440",
+    "label": "Reference · desktop",
+    "width": 1440,
+    "height": 900,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "description": "Read the same linked source while retaining the main note.",
+    "note": "Same1440×900 viewport and source-selection action. The reference change is complete; this capture precedes the final draft-row adjustment.",
+    "beforeRevision": "Frozen392",
+    "afterRevision": "Candidate400",
+    "before": "products/kanso/v08/iteration-400/before-source-replaced-main.png",
+    "beforeDimensions": {
+      "width": 1440,
+      "height": 900
+    },
+    "originalBefore": "evidence/v08/skill-cold-400/screens/before-source-replaced-main.png",
+    "after": "products/kanso/v08/iteration-400/route-reference-settled-1440.png",
+    "afterDimensions": {
+      "width": 1440,
+      "height": 900
+    },
+    "originalAfter": "evidence/v08/skill-cold-400/screens/route-reference-settled-1440.png"
+  },
+  {
+    "id": "kanso400-reference-390",
+    "label": "Reference · phone",
+    "width": 390,
+    "height": 844,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "description": "Read the same complete December plan in the reference pane.",
+    "note": "Same390×844 viewport, unchanged full source and top position; main-page reading becomes reference reading.",
+    "beforeRevision": "Frozen392",
+    "afterRevision": "Candidate400",
+    "before": "products/kanso/v08/iteration-400/before-imported-390.png",
+    "beforeDimensions": {
+      "width": 390,
+      "height": 844
+    },
+    "originalBefore": "evidence/v08/skill-cold-400/screens/before-imported-390.png",
+    "after": "products/kanso/v08/iteration-400/route-reference-settled-390.png",
+    "afterDimensions": {
+      "width": 390,
+      "height": 844
+    },
+    "originalAfter": "evidence/v08/skill-cold-400/screens/route-reference-settled-390.png"
+  },
+  {
+    "id": "kanso400-direct-text-200",
+    "label": "Direct text200% · desktop",
+    "width": 1440,
+    "height": 900,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "description": "Keep the new-note action in one row when text is doubled.",
+    "note": "Same full workshop note and1440×900 viewport; direct text200%, root16px/body14px. New-note action180→54px; final draft-row treatment included.",
+    "beforeRevision": "Frozen392",
+    "afterRevision": "Candidate400",
+    "before": "products/kanso/v08/iteration-400/direct-text-fixed-root16-before.png",
+    "beforeDimensions": {
+      "width": 1440,
+      "height": 900
+    },
+    "originalBefore": "evidence/v08/skill-cold-400/screens/direct-text-fixed-root16-before.png",
+    "after": "products/kanso/v08/iteration-400/direct-text-fixed-root16-after.png",
+    "afterDimensions": {
+      "width": 1440,
+      "height": 900
+    },
+    "originalAfter": "evidence/v08/skill-cold-400/screens/direct-text-fixed-root16-after.png"
+  }
+]);
+  product.currentPublication={
+  "release": "skill-cold-400",
+  "report": "../reviews/v08/skill-cold-400/PORTABLE.md",
+  "task": "Write a working note while reading its full source, then continue the complete workspace offline.",
+  "beforeCommit": "Frozen392",
+  "afterCommit": "Frozen400",
+  "capture": "Original35notes,136versions,25attachments,67aliases,6links and unfinished draft retained. Each image states the actual reading role, viewport and text condition.",
+  "changes": [
+    "Open related and suggested notes beside the main note, preserving reading and editing context.",
+    "Remove empty relationship frames and keep draft access in the existing navigation row.",
+    "With direct text200%, reduce the new-note action from180px to54px without changing complete content."
+  ],
+  "checks": [
+    "Full original notes, versions, media bytes and the unfinished draft survive actual editing and complete native transfers.",
+    "Whole-browser/server cold offline and two true empty recipients preserve continued work.",
+    "Fresh independent403 sealed89.3/100, daily useYes and world-classNo; the earlier400operator’s91remains separate."
+  ],
+  "kept": "Original complete notes, authored formatting, version history, attachments, aliases, links and draft.",
+  "iteration": "The original392source and400five-file patch are published alongside a complete portable source copy.",
+  "method": "Complete native UI work, original downloads, desktop/phone, actual native Chrome200%, cold offline and two genuinely empty recipients.",
+  "review": "Independent403:89.3/100; daily useYes; world-classNo.",
+  "viewIds": [
+    "kanso400-reference-1440",
+    "kanso400-reference-390",
+    "kanso400-direct-text-200"
+  ],
+  "defaultViews": {
+    "desktop": "kanso400-reference-1440",
+    "phone": "kanso400-reference-390"
+  },
+  "evidence": [
+    {
+      "label": "Complete portable400 source and startup",
+      "href": "../reviews/v08/skill-cold-400/PORTABLE.md"
+    },
+    {
+      "label": "403 sealed independent judgment",
+      "href": "../reviews/v08/kanso-cold-403/PRODUCT-VERDICT.md"
+    },
+    {
+      "label": "400 original operator outcome",
+      "href": "../reviews/v08/skill-cold-400/product-outcome-sealed.md"
+    },
+    {
+      "label": "Full native outputs",
+      "href": "../reviews/v08/skill-cold-400/NATIVE-OUTPUTS.md"
+    },
+    {
+      "label": "Exact screenshot conditions and source lineage",
+      "href": "../reviews/v08/skill-cold-400/PUBLICATION-HANDOFF.md"
+    }
+  ]
+};
+}

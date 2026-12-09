@@ -16,6 +16,19 @@ const fixedRoot = await page.evaluate(enlargeText, {factor: 2, includeRoot: fals
 const afterInteraction = await page.evaluate(observeEnlargedText, 'after-interaction');
 ~~~
 
+The includeRoot: false option keeps the HTML font fixed while body and other container fonts still grow. A rail sized in body em units can therefore grow too. Record the actual root, body and working-region dimensions in each mode.
+
+When that growth gives labels extra room, also inspect direct text and controls while preserving layout-container fonts:
+
+~~~js
+await page.evaluate(restoreText);
+const fixedContainers = await page.evaluate(enlargeText, {factor: 2, directText: true});
+// rootFontSize and bodyFontSize record the unchanged layout fonts.
+// Read full labels and operate the same control in its original-width region.
+~~~
+
+This mode doubles the premeasured fonts and numeric line heights of direct text-bearing descendants and native controls. HTML, body and containers without direct text keep their fonts; child content can still make a region reflow. Record each actual width, wrapping and control outcome, alongside the separate native browser zoom result.
+
 The helper captures original computed fonts and numeric line heights together, preserves native appearance, and applies a temporary constructed stylesheet so editor formatting is unchanged. Keep the measurement records, including nonnumeric line heights and new or disconnected elements. After an actual rerender, retain the observation before taking a fresh snapshot. Inspect visible composition, full labels, input bounds and useful content; document width alone can miss an empty first frame or a clipped internal control.
 
 ## Browser recipe

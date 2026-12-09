@@ -12,6 +12,8 @@ Be the product's design engineer. Choose the direction, build the complete exper
 
 Read project instructions and inspect existing routes, components, tokens, assets and data. Establish the normal preview and use an existing product's main task before changing it. Keep active services and real work intact; use original realistic inputs in an isolated instance where needed.
 
+For an existing product, start with [refinement](references/refinement.md) and one actual user task. Open another reference when a specific observed design or implementation decision needs it. Finish that change and its affected journey before broadening the work.
+
 Write one brief in the project's existing notes:
 
 **Person and goal → working object → next decision → completed result → device → work that must survive.**
@@ -93,7 +95,7 @@ Return to implementation after resolving the decision.
 | Decision | Reference |
 |---|---|
 | Composition, assets, identity and useful examples | [Art direction](references/art-direction.md), [reference examples](references/reference-examples.md) |
-| Next gain in an excellent product; critique or simplify | [Refinement](references/refinement.md), [quality frontier](references/quality-frontier.md), [review](references/review.md) |
+| Existing product: first observed improvement | Start with [Refinement](references/refinement.md); use [quality frontier](references/quality-frontier.md) when the next valuable gain is unclear, or [review](references/review.md) for a requested audit |
 | Type/CJK, color, responsive space and RTL | [Typography](references/typography.md), [color](references/color.md), [layout](references/layout.md), [RTL decisions](references/layout.md#compose-and-operate-right-to-left-work) |
 | Shared components and persistent design context | [Design systems](references/design-systems.md) |
 | Feedback, interruption, reduced motion | [Motion](references/motion.md) |

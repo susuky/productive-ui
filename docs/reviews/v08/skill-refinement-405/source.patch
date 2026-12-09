@@ -1,0 +1,109 @@
+--- a/skills/productive-ui/SKILL.md
++++ b/skills/productive-ui/SKILL.md
+@@ -11,6 +11,8 @@
+ ## Start with the person's work
+ 
+ Read project instructions and inspect existing routes, components, tokens, assets and data. Establish the normal preview and use an existing product's main task before changing it. Keep active services and real work intact; use original realistic inputs in an isolated instance where needed.
++
++For an existing product, start with [refinement](references/refinement.md) and one actual user task. Open another reference when a specific observed design or implementation decision needs it. Finish that change and its affected journey before broadening the work.
+ 
+ Write one brief in the project's existing notes:
+ 
+@@ -93,7 +95,7 @@
+ | Decision | Reference |
+ |---|---|
+ | Composition, assets, identity and useful examples | [Art direction](references/art-direction.md), [reference examples](references/reference-examples.md) |
+-| Next gain in an excellent product; critique or simplify | [Refinement](references/refinement.md), [quality frontier](references/quality-frontier.md), [review](references/review.md) |
++| Existing product: first observed improvement | Start with [Refinement](references/refinement.md); use [quality frontier](references/quality-frontier.md) when the next valuable gain is unclear, or [review](references/review.md) for a requested audit |
+ | Type/CJK, color, responsive space and RTL | [Typography](references/typography.md), [color](references/color.md), [layout](references/layout.md), [RTL decisions](references/layout.md#compose-and-operate-right-to-left-work) |
+ | Shared components and persistent design context | [Design systems](references/design-systems.md) |
+ | Feedback, interruption, reduced motion | [Motion](references/motion.md) |
+--- a/skills/productive-ui/references/refinement.md
++++ b/skills/productive-ui/references/refinement.md
+@@ -2,11 +2,13 @@
+ 
+ ## Establish what deserves to survive
+ 
+-Use this chapter after judging the rendered visual direction. A broad request to improve an ordinary existing app starts with [Art direction](art-direction.md) and [Typography](typography.md); then use the task observations below to improve how it works.
++Start here for an existing product. Use one complete ordinary task, inspect its desktop and phone frames, and choose the most valuable observed improvement. This first pass needs the current app and this chapter. Open a further reference for the decision that remains unresolved.
++
++Judge the current identity from populated reading and correction states. When it needs a new visual direction, use [Art direction](art-direction.md) to render two distinct compositions with identical content before expanding the implementation. Use [Typography](typography.md) for an actual type or mixed-script decision.
+ 
+ Complete the ordinary task in the current product. Capture the screen, starting state, and result. Name the successful qualities concretely: stable list position, recognizable status colors, readable density, predictable editing, or a strong visual identity. Keep these as constraints for the next iteration.
+ 
+-Start with the request's implied outcome. For a polished or world-class product, calibrate the next improvement using [Quality frontier](quality-frontier.md). Look for a missing capability or higher level of precision, not just a small reduction in spacing. “Make this excellent dashboard better” calls for finding a consequential opportunity and implementing it. Infer the relevant user and routine from the product, documentation, and available data. Ask for a missing fact only when it changes the task or implementation.
++Infer the user and routine from the product, documentation and complete available work. Choose a consequential opportunity and implement it. Consult [Quality frontier](quality-frontier.md) when an already strong product leaves the next valuable gain unclear. Ask for a missing fact only when it changes the task or implementation. Keep the initial plan to the chosen change, its ordinary operation and the comparison that decides whether it helps.
+ 
+ ## Replay the work around the obvious screen
+ 
+--- a/skills/productive-ui/references/measure.md
++++ b/skills/productive-ui/references/measure.md
+@@ -15,6 +15,19 @@
+ // Inspect reflow again; rootFontSize records the unchanged root.
+ const afterInteraction = await page.evaluate(observeEnlargedText, 'after-interaction');
+ ~~~
++
++The includeRoot: false option keeps the HTML font fixed while body and other container fonts still grow. A rail sized in body em units can therefore grow too. Record the actual root, body and working-region dimensions in each mode.
++
++When that growth gives labels extra room, also inspect direct text and controls while preserving layout-container fonts:
++
++~~~js
++await page.evaluate(restoreText);
++const fixedContainers = await page.evaluate(enlargeText, {factor: 2, directText: true});
++// rootFontSize and bodyFontSize record the unchanged layout fonts.
++// Read full labels and operate the same control in its original-width region.
++~~~
++
++This mode doubles the premeasured fonts and numeric line heights of direct text-bearing descendants and native controls. HTML, body and containers without direct text keep their fonts; child content can still make a region reflow. Record each actual width, wrapping and control outcome, alongside the separate native browser zoom result.
+ 
+ The helper captures original computed fonts and numeric line heights together, preserves native appearance, and applies a temporary constructed stylesheet so editor formatting is unchanged. Keep the measurement records, including nonnumeric line heights and new or disconnected elements. After an actual rerender, retain the observation before taking a fresh snapshot. Inspect visible composition, full labels, input bounds and useful content; document width alone can miss an empty first frame or a clipped internal control.
+ 
+--- a/skills/productive-ui/scripts/text-enlargement.mjs
++++ b/skills/productive-ui/scripts/text-enlargement.mjs
+@@ -4,11 +4,16 @@
+  */
+ export async function enlargeText(options = 2) {
+   const factor = typeof options === "number" ? options : (options.factor ?? 2);
+-  const includeRoot = typeof options === "number" || options.includeRoot !== false;
++  const directText = typeof options === "object" && options.directText === true;
++  const includeRoot = !directText && (typeof options === "number" || options.includeRoot !== false);
+   if (!Number.isFinite(factor) || factor <= 0) throw new Error('Text scale must be positive.');
+   window.__puiTextEnlargement?.restore();
+   const originalRootFontSize = getComputedStyle(document.documentElement).fontSize;
+-  const eligible = el => el instanceof Element && (includeRoot || el !== document.documentElement);
++  const originalBodyFontSize = getComputedStyle(document.body).fontSize;
++  const eligible = el => el instanceof Element && (includeRoot || el !== document.documentElement)
++    && (!directText || el !== document.body && !el.matches("script,style,template,noscript")
++      && ([...el.childNodes].some(node => node.nodeType === 3 && node.textContent.trim())
++        || el.matches("button,input,textarea,select,summary")));
+   // Use a constructed stylesheet so editors do not parse injected inline styles
+   // as authored formatting or replace their DOM in response to those mutations.
+   const readFonts = () => [...document.querySelectorAll('*')].filter(eligible)
+@@ -82,7 +87,7 @@
+       });
+     const connected = measurements.filter(record => record.connected);
+     return {
+-      label, factor, rootFontSize: {original: originalRootFontSize, actual: getComputedStyle(document.documentElement).fontSize}, originalSettled: originalStableFrames >= 2, method: 'constructed stylesheet; all Element originals captured together', roundingTolerancePx: 0.001, includesHTML: records.some(record => record.el === document.documentElement),
++      label, factor, directText, bodyFontSize: {original: originalBodyFontSize, actual: getComputedStyle(document.body).fontSize}, rootFontSize: {original: originalRootFontSize, actual: getComputedStyle(document.documentElement).fontSize}, originalSettled: originalStableFrames >= 2, method: directText ? 'constructed stylesheet; direct text and controls, fixed layout-container fonts' : 'constructed stylesheet; all Element originals captured together', roundingTolerancePx: 0.001, includesHTML: records.some(record => record.el === document.documentElement),
+       elementCount: records.length, connectedCount: connected.length,
+       disconnectedCount: measurements.length - connected.length, addedCount: added.length,
+       fontMismatchCount: connected.filter(record => !record.fontMatches).length,
+--- a/skills/productive-ui/scripts/audit-interface.mjs
++++ b/skills/productive-ui/scripts/audit-interface.mjs
+@@ -2,6 +2,8 @@
+ export function auditInterface({root = 'body', minTextPx = 12, targetPx = 24} = {}) {
+   const host = document.querySelector(root);
+   if (!host) throw new Error('Audit root did not match: ' + root);
++  // showModal makes the document outside its focused modal implicitly inert.
++  const modal = document.activeElement?.closest('dialog:modal');
+   const findings = [], manual = [];
+   const round = n => Math.round(n * 100) / 100;
+   const rgba = value => {
+@@ -134,6 +136,7 @@
+   }
+   let textNodes = 0, controls = 0;
+   for (const el of [host, ...host.querySelectorAll('*')]) {
++    if (modal && !modal.contains(el)) continue;
+     if (!visible(el) || /^(SCRIPT|STYLE|NOSCRIPT|SVG|PATH)$/.test(el.tagName) || el.closest('.visually-hidden,.sr-only,[aria-hidden="true"]')) continue;
+     const s = getComputedStyle(el), loc = selector(el);
+     const direct = el.matches('details:not([open])') ? '' : [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim();

@@ -1,0 +1,13 @@
+{
+  "reason": "Actual 1440px text200 screenshot shows clock glyphs overlapping title/owner despite zero automatic findings. Size the clock track from its full content; also fix adjacent two-column layout.",
+  "changes": [
+    [
+      "grid-template-columns:minmax(100px,.42fr) minmax(0,1fr) max-content",
+      "grid-template-columns:max-content minmax(0,1fr) max-content"
+    ],
+    [
+      ".next-cue.ledger-cue{grid-template-columns:minmax(0,.5fr) minmax(0,1fr)}",
+      ".next-cue.ledger-cue{grid-template-columns:max-content minmax(0,1fr)}"
+    ]
+  ]
+}

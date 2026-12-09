@@ -2,6 +2,8 @@
 export function auditInterface({root = 'body', minTextPx = 12, targetPx = 24} = {}) {
   const host = document.querySelector(root);
   if (!host) throw new Error('Audit root did not match: ' + root);
+  // showModal makes the document outside its focused modal implicitly inert.
+  const modal = document.activeElement?.closest('dialog:modal');
   const findings = [], manual = [];
   const round = n => Math.round(n * 100) / 100;
   const rgba = value => {
@@ -134,6 +136,7 @@ export function auditInterface({root = 'body', minTextPx = 12, targetPx = 24} = 
   }
   let textNodes = 0, controls = 0;
   for (const el of [host, ...host.querySelectorAll('*')]) {
+    if (modal && !modal.contains(el)) continue;
     if (!visible(el) || /^(SCRIPT|STYLE|NOSCRIPT|SVG|PATH)$/.test(el.tagName) || el.closest('.visually-hidden,.sr-only,[aria-hidden="true"]')) continue;
     const s = getComputedStyle(el), loc = selector(el);
     const direct = el.matches('details:not([open])') ? '' : [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim();

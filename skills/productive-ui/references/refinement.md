@@ -2,11 +2,13 @@
 
 ## Establish what deserves to survive
 
-Use this chapter after judging the rendered visual direction. A broad request to improve an ordinary existing app starts with [Art direction](art-direction.md) and [Typography](typography.md); then use the task observations below to improve how it works.
+Start here for an existing product. Use one complete ordinary task, inspect its desktop and phone frames, and choose the most valuable observed improvement. This first pass needs the current app and this chapter. Open a further reference for the decision that remains unresolved.
+
+Judge the current identity from populated reading and correction states. When it needs a new visual direction, use [Art direction](art-direction.md) to render two distinct compositions with identical content before expanding the implementation. Use [Typography](typography.md) for an actual type or mixed-script decision.
 
 Complete the ordinary task in the current product. Capture the screen, starting state, and result. Name the successful qualities concretely: stable list position, recognizable status colors, readable density, predictable editing, or a strong visual identity. Keep these as constraints for the next iteration.
 
-Start with the request's implied outcome. For a polished or world-class product, calibrate the next improvement using [Quality frontier](quality-frontier.md). Look for a missing capability or higher level of precision, not just a small reduction in spacing. “Make this excellent dashboard better” calls for finding a consequential opportunity and implementing it. Infer the relevant user and routine from the product, documentation, and available data. Ask for a missing fact only when it changes the task or implementation.
+Infer the user and routine from the product, documentation and complete available work. Choose a consequential opportunity and implement it. Consult [Quality frontier](quality-frontier.md) when an already strong product leaves the next valuable gain unclear. Ask for a missing fact only when it changes the task or implementation. Keep the initial plan to the chosen change, its ordinary operation and the comparison that decides whether it helps.
 
 ## Replay the work around the obvious screen
 
