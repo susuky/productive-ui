@@ -1,0 +1,62 @@
+[
+  {
+    "pid": 1641589,
+    "ppid": 2095,
+    "args": "node -e const readline=require('readline');const fs=require('fs');const cp=require('child_process');const path=require('path');const s={fs,cp,path,base:process.cwd(),started:new Date().toISOString(),children:[]};const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;let chain=Promise.resolve();console.log(JSON.stringify({ready:true,pid:process.pid,cwd:process.cwd(),at:s.started,disk:cp.spawnSync('df',['-Pk','/'],{encoding:'utf8'}).stdout,modules:['playwright','playwright-core','puppeteer'].map(n=>{try{return [n,require.resolve(n)]}catch{return [n,null]}}),chrome:cp.spawnSync('bash',['-lc','command -v google-chrome || command -v chromium || true'],{encoding:'utf8'}).stdout}));readline.createInterface({input:process.stdin,crlfDelay:Infinity}).on('line',line=>{chain=chain.then(async()=>{let x;try{x=JSON.parse(line);const r=await new AsyncFunction('s','require',x.code)(s,require);console.log(JSON.stringify({id:x.id,ok:true,result:r,at:new Date().toISOString()}));}catch(e){console.log(JSON.stringify({id:x?.id,ok:false,error:String(e),stack:e.stack,at:new Date().toISOString()}));}})});"
+  },
+  {
+    "pid": 1645380,
+    "ppid": 1641589,
+    "args": "python3 -m http.server 27640 --bind 127.0.0.1 --directory /home/nvidia/ping/productive-ui/docs/reviews/v08/actual-refinement-402/candidate"
+  },
+  {
+    "pid": 1645382,
+    "ppid": 1641589,
+    "args": "Xvfb :407 -screen 0 1600x1100x24 -nolisten tcp"
+  },
+  {
+    "pid": 1645473,
+    "ppid": 1641589,
+    "args": "/opt/google/chrome/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --no-sandbox --disable-dev-shm-usage --window-size=1600,1100 --user-data-dir=/home/nvidia/ping/productive-ui/.artifacts/cue-cold-407/profile-main --remote-debugging-pipe about:blank"
+  },
+  {
+    "pid": 1645494,
+    "ppid": 1645473,
+    "args": "/opt/google/chrome/chrome --type=zygote --no-zygote-sandbox --no-sandbox --crashpad-handler-pid=1645486 --enable-crash-reporter=, --user-data-dir=/home/nvidia/ping/productive-ui/.artifacts/cue-cold-407/profile-main --change-stack-guard-on-fork=enable"
+  },
+  {
+    "pid": 1645495,
+    "ppid": 1645473,
+    "args": "/opt/google/chrome/chrome --type=zygote --no-sandbox --crashpad-handler-pid=1645486 --enable-crash-reporter=, --user-data-dir=/home/nvidia/ping/productive-ui/.artifacts/cue-cold-407/profile-main --change-stack-guard-on-fork=enable"
+  },
+  {
+    "pid": 1645552,
+    "ppid": 1645473,
+    "args": "/opt/google/chrome/chrome --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-sandbox --disable-dev-shm-usage --crashpad-handler-pid=1645486 --enable-crash-reporter=, --user-data-dir=/home/nvidia/ping/productive-ui/.artifacts/cue-cold-407/profile-main --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,17246107681581826891,15907041192974432347,524288 --field-trial-handle=3,i,12796845939228541446,6525799417828441069,262144 --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --disable-features=AimEnabled,AvoidCorsURLLoaderRestartOnRedirect,AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsFirstBalancedModeAutoEnable,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,PreconnectToSearch,TcpPortRandomizationWin,ThirdPartyStoragePartitioning,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=7,i,12568576385862306702,10831381763860025955,4 --trace-process-track-uuid=3190708989122997041"
+  },
+  {
+    "pid": 1645560,
+    "ppid": 1645495,
+    "args": "/opt/google/chrome/chrome --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=utility --no-sandbox --disable-dev-shm-usage --crashpad-handler-pid=1645486 --enable-crash-reporter=, --user-data-dir=/home/nvidia/ping/productive-ui/.artifacts/cue-cold-407/profile-main --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,17060202796722147798,11919699406408780500,524288 --field-trial-handle=3,i,12796845939228541446,6525799417828441069,262144 --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --disable-features=AimEnabled,AvoidCorsURLLoaderRestartOnRedirect,AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsFirstBalancedModeAutoEnable,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,PreconnectToSearch,TcpPortRandomizationWin,ThirdPartyStoragePartitioning,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=7,i,12568576385862306702,10831381763860025955,4 --trace-process-track-uuid=3190708990060038890"
+  },
+  {
+    "pid": 1645592,
+    "ppid": 1645495,
+    "args": "/opt/google/chrome/chrome --type=renderer --top-chrome-webui --crashpad-handler-pid=1645486 --enable-crash-reporter=, --user-data-dir=/home/nvidia/ping/productive-ui/.artifacts/cue-cold-407/profile-main --change-stack-guard-on-fork=enable --no-sandbox --disable-dev-shm-usage --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --launch-time-ticks=519860401040 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,11652120730156982918,12664790247135781581,2097152 --field-trial-handle=3,i,12796845939228541446,6525799417828441069,262144 --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --disable-features=AimEnabled,AvoidCorsURLLoaderRestartOnRedirect,AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsFirstBalancedModeAutoEnable,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,PreconnectToSearch,TcpPortRandomizationWin,ThirdPartyStoragePartitioning,msEdgeUpdateLaunchServicesPreferredVers"
+  },
+  {
+    "pid": 1645606,
+    "ppid": 1645495,
+    "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=1645486 --enable-crash-reporter=, --user-data-dir=/home/nvidia/ping/productive-ui/.artifacts/cue-cold-407/profile-main --change-stack-guard-on-fork=enable --no-sandbox --disable-dev-shm-usage --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=7 --launch-time-ticks=519860426340 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,15560396050267175118,7121183475020852470,2097152 --field-trial-handle=3,i,12796845939228541446,6525799417828441069,262144 --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --disable-features=AimEnabled,AvoidCorsURLLoaderRestartOnRedirect,AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsFirstBalancedModeAutoEnable,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,PreconnectToSearch,TcpPortRandomizationWin,ThirdPartyStoragePartitioning,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSi"
+  },
+  {
+    "pid": 1645615,
+    "ppid": 1645495,
+    "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=1645486 --enable-crash-reporter=, --user-data-dir=/home/nvidia/ping/productive-ui/.artifacts/cue-cold-407/profile-main --change-stack-guard-on-fork=enable --no-sandbox --disable-dev-shm-usage --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --launch-time-ticks=519860455513 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,7897032024738547157,10758653994215665173,2097152 --field-trial-handle=3,i,12796845939228541446,6525799417828441069,262144 --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --disable-features=AimEnabled,AvoidCorsURLLoaderRestartOnRedirect,AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsFirstBalancedModeAutoEnable,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,PreconnectToSearch,TcpPortRandomizationWin,ThirdPartyStoragePartitioning,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSi"
+  },
+  {
+    "pid": 1645736,
+    "ppid": 1645494,
+    "args": "/opt/google/chrome/chrome --type=gpu-process --no-sandbox --disable-dev-shm-usage --disable-breakpad --ozone-platform=x11 --enable-unsafe-swiftshader --crashpad-handler-pid=1645486 --enable-crash-reporter=, --user-data-dir=/home/nvidia/ping/productive-ui/.artifacts/cue-cold-407/profile-main --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAAAgAAAEAAAAAAAAAAAAAGAASAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --use-gl=angle --use-angle=swiftshader-webgl --shared-files --metrics-shmem-handle=4,i,17888556420487045019,7851844089593103941,262144 --field-trial-handle=3,i,12796845939228541446,6525799417828441069,262144 --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --disable-features=AimEnabled,AvoidCorsURLLoaderRestartOnRedirect,AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsFirstBalancedModeAutoEnable,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,PreconnectToSearch,TcpPortRandomizationWin,ThirdPartyStoragePartitioning,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymiz"
+  }
+]

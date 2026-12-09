@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import cp from 'node:child_process';
+import readline from 'node:readline';
+const root='/home/nvidia/ping/productive-ui';
+const docs=path.join(root,'docs/reviews/v08/actual-refinement-408');
+const evidence=path.join(root,'evidence/v08/actual-refinement-408');
+const runtime=path.join(root,'.artifacts/actual-refinement-408');
+for (const p of [docs,evidence,runtime,path.join(evidence,'screens'),path.join(evidence,'native'),path.join(evidence,'raw')]) fs.mkdirSync(p,{recursive:true});
+const C={root,docs,evidence,runtime,children:{},contexts:{},pages:{}};
+const rawCommands=path.join(evidence,'raw/controller-commands.jsonl');
+const rawResults=path.join(evidence,'raw/controller-results.jsonl');
+C.save=(name,value)=>{const p=path.join(evidence,name);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,typeof value==='string'?value:JSON.stringify(value,null,2));return p;};
+C.spawn=(name,exe,args,opts={})=>{const log=fs.openSync(path.join(evidence,'raw',name+'.log'),'a');const proc=cp.spawn(exe,args,{cwd:root,env:{...process.env,...opts.env},stdio:['ignore',log,log],...opts});C.children[name]={proc,exe,args,log};return {name,pid:proc.pid};};
+C.stop=async name=>{const c=C.children[name];if(!c)return {name,absent:true};if(c.proc.exitCode!==null||c.proc.signalCode!==null){fs.closeSync(c.log);delete C.children[name];return {name,exitCode:c.proc.exitCode,signal:c.proc.signalCode};}const done=new Promise(resolve=>c.proc.once('exit',(code,signal)=>resolve({name,code,signal})));c.proc.kill('SIGTERM');const result=await done;fs.closeSync(c.log);delete C.children[name];return result;};
+C.capture=async(name,page)=>{await page.screenshot({path:path.join(evidence,'screens',name+'.png'),animations:'disabled'});const state=await page.evaluate(()=>({url:location.href,title:document.title,width:innerWidth,height:innerHeight,dpr:devicePixelRatio,scrollX,scrollY,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight,text:document.body.innerText}));C.save('raw/'+name+'.json',state);return {...state,text:state.text.slice(0,20000)};};
+C.close=async()=>{const result=[];for(const [name,ctx]of Object.entries(C.contexts)){try{await ctx.close();result.push({context:name,closed:true});}catch(e){result.push({context:name,error:String(e)});}delete C.contexts[name];}for(const name of Object.keys(C.children).reverse())result.push(await C.stop(name));return result;};
+const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
+const rl=readline.createInterface({input:process.stdin,crlfDelay:Infinity});
+console.log(JSON.stringify({ready:true,pid:process.pid,scope:'actual-refinement-408'}));
+for await(const line of rl){if(!line.trim())continue;let req;try{req=JSON.parse(line);}catch(e){console.log(JSON.stringify({parseError:String(e)}));continue;}fs.appendFileSync(rawCommands,JSON.stringify({time:new Date().toISOString(),...req})+'\n');let result;try{if(req.close){result=await C.close();}else{result=await new AsyncFunction('C','fs','path','cp',req.code)(C,fs,path,cp);}const output={id:req.id,time:new Date().toISOString(),ok:true,result:result??null};fs.appendFileSync(rawResults,JSON.stringify(output)+'\n');console.log(JSON.stringify(output));}catch(e){const output={id:req.id,time:new Date().toISOString(),ok:false,error:String(e),stack:e.stack};fs.appendFileSync(rawResults,JSON.stringify(output)+'\n');console.log(JSON.stringify(output));}if(req.close)break;}

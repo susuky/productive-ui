@@ -1,0 +1,13 @@
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import path from 'node:path';
+import fs from 'node:fs';
+const root=path.dirname(fileURLToPath(import.meta.url));
+const port=Number(process.argv[2]||27680);
+const data=path.resolve(process.argv[3]||path.join(root,'runtime'));
+const source=path.join(root,'candidate/source');
+fs.mkdirSync(data,{recursive:true});
+Object.assign(process.env,{DATA_DIR:data,KANSO_DIST_DIR:path.join(root,'candidate/dist'),PORT:String(port),PREVIEW_PORT:String(port+1),HOST:'127.0.0.1',APP_ORIGIN:'http://127.0.0.1:'+port,CODEX_ENABLED:'false'});
+const {startKanso}=await import(pathToFileURL(path.join(source,'server/index.mjs')).href);
+const runtime=await startKanso({dataDir:data,port,previewPort:port+1,host:'127.0.0.1',seed:false});
+console.log(JSON.stringify({url:'http://127.0.0.1:'+port,data}));
+for(const signal of ['SIGTERM','SIGINT'])process.once(signal,async()=>{await runtime.close();process.exit(0)});
