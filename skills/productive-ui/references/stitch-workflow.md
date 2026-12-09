@@ -53,7 +53,16 @@ For binary or large files, use the available service/official utility's file tra
 
 ## Generate, compare and implement
 
-Use the connected screen-generation or screen-editing tools, as exposed by the current service. Supply the actual project, design system, screen IDs, relevant screenshot and the user's task. Request materially different hierarchies with the same deciding content. Describe what must survive: records, authored text, states, actions and compact layout.
+Match the available schemas to the [official generation workflow](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-design/skills/generate-design/SKILL.md).
+
+- **V2:** Send generation, edits, variants and design-system changes through `conversation_send_message` with `project_id` and `text`. Put the device and requested change in `text`; attach existing `DESIGN.md` through `context_paths`, or its design-system node through `canvas_node_ids`. Include the actual target screen nodes for edits/variants. Keep shared theme values in the project design system.
+- **V1:** Use the exposed `generate_screen_from_text`, `edit_screens` or `generate_variants` schema with its project, screen and design-system identifiers.
+- **Timeout or unresolved response:** Retain the submitted request and returned conversation identity. Observe that work through `conversation_list` and `conversation_list_messages`, or `canvas_list`; resolve its existing outcome before another mutation. Do not resend the timed-out generation.
+- **Result:** Retain `responseText` (v2) or `outputComponents` (v1). Retrieve v2 screen `sourceUri` paths from `canvas_list` through `file_get`; use the service's `download_file` for v1 assets.
+
+Request materially different hierarchies with the same deciding content. Describe the records, authored text, states, actions and compact layout that must survive.
+
+For a multi-page brief, carry the project/design-system references, existing sitemap, current page and next useful page in the project's existing notes. Reuse the known page/node for a revision. After accepting a page, wire its actual navigation and update that short continuation note. The [official build loop](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-utilities/skills/stitch-loop/SKILL.md) supplies the service-specific iteration route.
 
 Open the actual returned screens. Compare first impression and the main task at the intended size. Choose the stronger composition, inspect its generated HTML or framework output, then implement the decision in the existing source architecture. Map its palette and geometry to shared tokens; retain the app's routing, storage, accessibility and interaction contracts. Use [Live design](live-design.md) for source-backed acceptance when the user is selecting together with the agent.
 
