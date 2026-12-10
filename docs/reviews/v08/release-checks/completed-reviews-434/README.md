@@ -49,6 +49,6 @@ The frozen [429 package](../../skill-refinement-429/PUBLIC-PACKAGE.md) has 60 fi
 
 ## Publication state
 
-Local integration and the checks above are complete. The publication receipt will record the actual normal push, public workflows, installed package and public responses after they occur.
+[Published result](PUBLISHED.md): the normal main push, all three public workflows and the actual Codex installation succeeded. All 60 delivered files equal frozen 429. Six complete public responses were checked against the intended release, and all three explicit-sitemap one-page audits have zero findings.
 
 The last retained complete Google query contains eight organic results with the owned targets absent; rank one remains unmet. This delivery makes no new Google query.
