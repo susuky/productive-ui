@@ -1,9 +1,9 @@
 """Observe the three existing workflows for this exact pushed main commit."""
 from pathlib import Path
-import datetime,json,subprocess
+import datetime,json,subprocess,sys
 root=Path.cwd();e=root/'evidence/v08/release-checks/current-refinements-456'
 publication=json.loads((e/'61-normal-commit-push.json').read_text());assert publication['passed']
-commit=publication['commit']
+commit=sys.argv[1] if len(sys.argv)>1 else publication['commit']
 command=['gh','api','repos/susuky/productive-ui/actions/runs?head_sha='+commit+'&per_page=50']
 p=subprocess.run(command,cwd=root,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=60)
 assert p.returncode==0,p.stderr.decode(errors='replace')
