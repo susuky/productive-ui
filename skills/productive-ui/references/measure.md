@@ -1,6 +1,24 @@
 # Measure the work, not the decoration
 
+[Viewport pass](#inspect-the-changed-layout-across-widths) · [Text enlargement](#measure-two-text-enlargement-states) · [Geometry](#browser-recipe) · [Active controls](#measure-required-controls-inside-the-active-surface) · [Audit CLI](#repeat-rendered-checks-in-ci)
+
 Use geometry to compare two implementations of the same screen. Pick the actual region where the task happens (the list, editor, canvas, or chart). Choose repeated rows only when the task uses repeated comparable records.
+
+## Inspect the changed layout across widths
+
+List the changed routes and states that expose their controls. Choose the real desktop, 390px, 320px and the relevant short viewport. Add both sides of each affected media-query boundary and container-query crossing; resolve query units in the target browser. Follow an observed mid-band failure to its first and worst width.
+
+Use the existing browser journey with complete content. For each selected width, start with a fresh route load, then open the changed menu, dialog or editor through its visible control. Also resize an already active task across the changed boundary and back; compare its selected record, full pending value and return position. A project-local [upstream viewport method](source-auditing.md#retrieve-a-focused-review-method) supplies a broader sweep when the requested scope needs one.
+
+For a directly reachable state, run the existing audit from the application project; set these variables to the Skill, preview URL and evidence directory:
+
+~~~sh
+node "$pui_dir/scripts/audit-page.mjs" "$preview_url" --viewport 390x480 --axe --ready main --out "$report_dir/390x480.json"
+~~~
+
+Use the actual ready selector; repeat for the selected widths. For an operated or authenticated state, run `page.evaluate(auditInterface, options)` and AxeBuilder on its existing page. Capture a readable viewport screenshot, scroll to the next required action, and measure any uncertain clipping with `measureWorkspace` below. Operate that action; inspect wrapping, overlay collisions and the complete label in the paint.
+
+Keep the first failure and compare the same state after the repair. Record **route/state → viewport and relevant container width → visible failure or awkwardness → owning change → action result**. Recheck the touched width bands and a previously successful desktop state. Keep native browser zoom and the text-enlargement measurements below as their own observed states.
 
 ## Measure two text-enlargement states
 

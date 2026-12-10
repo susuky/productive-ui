@@ -1,5 +1,7 @@
 # Produce a branded site with real materials
 
+Routes: [Find a direction, then render it](#find-a-direction-then-render-it) · [Explore a wider maintained material collection](#explore-a-wider-maintained-material-collection) · [Use Taste's material or complete page-production route](#use-tastes-material-or-complete-page-production-route) · [Compose the first useful frame from the working object](#compose-the-first-useful-frame-from-the-working-object) · [Materialize a coherent product system](#materialize-a-coherent-product-system) · [Apply and reuse the materials](#apply-and-reuse-the-materials) · [Choose and prepare media](#choose-and-prepare-media) · [Finish and prove the result](#finish-and-prove-the-result)
+
 Use this route for a company site, editorial product, campaign, shop, hospitality experience or portfolio whose first impression depends on typography, imagery and material. Keep the main transaction or useful action in the composition. For a dense working application, use its active object as the visual material.
 
 ## Find a direction, then render it
@@ -32,19 +34,60 @@ The search returns each direction's complete metadata, preview URL, reference UR
 
 Use a theme's type, palette balance and surface relationships as material. Compose the actual product around its own strongest subject, working object or offer. Render two different arrangements of the same complete content; a palette swap leaves the arrangement unresolved. Carry the chosen material into active controls, full content and the resulting customer output. Keep the acquired source and license alongside adopted tokens and assets. Fetch and license any required font through its original provider, or choose the project's appropriate available face and record that design choice.
 
-## Use Taste's type and material tools when they fit
-
-For a company site that needs a stronger type or material starting point, read Taste's current [tool contract](https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill/scripts/start.mjs) and the [reference for the asset family](https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill/SKILL.md#3-what-serves-which-page). Resolve its tools in the project's tool cache. Acquire the selected scripts, data and assets with their MIT notice; preserve relative paths. Productive UI remains the installed Skill and owns the design decisions.
-
-The Node 22+ material route needs `scripts/start.mjs`, `library/palettes.json`, `library/type.json` and its imported `assets/effects/fx.js`. List compatible type pairings, choose a palette from the library and a type ID from that output, then emit their font links and tokens:
+Choose the actual visitor's job and content structure independently of the material. Retrieve the maintained structure index, then acquire the selected recipe with the theme:
 
 ```sh
-node /absolute/tool-cache/taste/scripts/start.mjs types --page software
-node /absolute/tool-cache/taste/scripts/start.mjs css --page software \
-  --palette "$palette_id" --type "$type_id"
+python3 scripts/design-catalog.py structures document
+python3 scripts/design-catalog.py theme --id almanac --structure 02-long-document \
+  --out project/design-sources/almanac
 ```
 
-Set the two IDs to the agent's selected entries and use the actual page kind. Run from the project; `css` records the choice in its local history. Map the emitted tokens into existing roles. When adopting the emitted stylesheet links, acquire those files and their referenced assets; for a selected layout or motion fragment, read its upstream recipe and use its documented markup. Inspect the real text, crop and action in the product. This route uses `types`/`css`; Taste's `deal` operation also initializes its separate finish-gate state.
+Use the returned current ID. The `structure/` directory contains its anatomy, selected macrostructure, layout, state/responsive and hero/finish references. Read the actual job in `anatomy.md` and the selected structure before composing. Place the real action where that task needs it, then inspect the first useful frame, deeper content and completed result. Use `structure --id ... --out ...` when the material is already established.
+
+For an explicitly selected Inspo or Together AI workflow, use [provider design](provider-design.md). It retains the current Hallmark provider recipes and carries the chosen source or generated composition into the actual built page.
+
+## Use Taste's material or complete page-production route
+
+Use the light `types`/`css` route for a type or palette starting point. For a branded company, place, service or product site that needs the coordinated page kit, acquire its complete maintained package in the project tool cache:
+
+```sh
+python3 scripts/design-catalog.py production-kit --source taste \
+  --out project/.tools/taste
+```
+
+The acquisition preserves upstream scripts, libraries, references, starter markup and assets with their relative paths and MIT license. It does not install another Skill. Read its current `SKILL.md`, `references/sections.md`, `references/layout-v4.md` and the selected asset-family recipe. Its current tools require Node 22 or newer.
+
+Start from the actual product/place, true copy, supplied assets and primary action. Choose the page kind from that task. Use the existing project's components and copy selected public assets into its normal asset directory; an empty static project can use the acquired `assets/starter.html`.
+
+Use the maintained tools from the project directory, with the real page kind, trade and available material:
+
+```sh
+taste_tools="/absolute/project/.tools/taste"
+node "$taste_tools/scripts/start.mjs" types --page place
+node "$taste_tools/assets/layout/deal.mjs" --type place --has photo \
+  --history .taste-skill/layout-history.json
+node "$taste_tools/scripts/start.mjs" deal --page place --trade cafe \
+  --history .taste-skill/history.json
+```
+
+Read the produced IDs and recipe, then emit the chosen CSS through `start.mjs css --page ... --palette ... --type ...`. Use `start.mjs brand` when the actual brand supplies its colors. Keep the stylesheet links and their referenced assets together. Choose the composition that serves the supplied task; the tool's catalog supplies material and structure.
+
+Acquire real imagery through the selected `scripts/photos.mjs` contract or the media route below. Preserve its provenance and use the actual crop. Build the selected layout with its prescribed markup, replace the sample content and wire the primary action. If a selected motion fragment helps the story or operation, use `scripts/moments.mjs` and its in-page recipe; keep complete static and reduced-motion content. The current product state determines whether a large image, type moment or compact working object should lead.
+
+Run the kit's concrete page checks against the built artifact and inspect the screenshots. For a static page, the current commands include:
+
+```sh
+node "$taste_tools/scripts/copy-lint.mjs" index.html --kind place
+node "$taste_tools/scripts/consistency.mjs" index.html \
+  --widths 1440,390 --page place --category "cafe" --primary "Book a table" \
+  --profile .taste-skill/chrome-check
+node "$taste_tools/assets/layout/check.mjs" --url index.html \
+  --sizes 1440x900,390x844 --shots shots/layout --profile .taste-skill/chrome-check
+```
+
+Use the selected recipe's actual category, primary action and build root. When using Taste's finish workflow, initialize `gate.mjs --start` for that output and run its page gate after corrections. Keep a task-relevant design choice when a stylistic rule conflicts with the established product; judge the concrete result and operate its action. Keep browser processes scoped to this work and reuse the task's available browser for the required product interaction.
+
+For branded work needing a different maintained visual world, the same acquisition command accepts `--source impeccable`. Read its `reference/new-work-world.md` and use the current engine's concept/material route through [Live design](live-design.md#use-the-maintained-live-engine). Productive UI still owns the brief, alternative compositions and implementation.
 
 ## Compose the first useful frame from the working object
 
@@ -81,65 +124,52 @@ Have a fresh reviewer operate the same empty → loaded → correction → saved
 
 ## Materialize a coherent product system
 
-Write one short intent from the actual brief. The agent chooses these values; ordinary users do not select a mode or fill out this file. Use the existing product's vocabulary and meaningful sample content:
+Write one short intent from the actual brief. The agent chooses its values. Name the task, native working object, available next action, composition reason, density and language:
 
 ```json
 {
-  "name": "The product name",
-  "task": "Find the next record, understand its state, make a change and resume later.",
-  "object": "Records",
-  "first_action": "Open a record",
-  "reason": "Comparable values lead; details stay beside the selected work.",
-  "layout": "split",
-  "density": "compact",
+  "name": "Research notebook",
+  "task": "Read the source and correct the selected annotation.",
+  "object": "Document and annotations",
+  "first_action": "Edit the selected annotation",
+  "reason": "The source passage and its complete annotation stay together.",
+  "layout": "document-and-margin",
+  "density": "comfortable",
   "language": "en",
-  "states": {
-    "positive": "Complete",
-    "attention": "Waiting",
-    "negative": "Needs correction"
-  },
-  "examples": [
-    {"title": "A real-shaped record", "meta": "Owner · today", "value": "24", "state": "attention"},
-    {"title": "A neighboring record with a longer name", "meta": "Owner · yesterday", "value": "108", "state": "positive"}
-  ]
+  "states": {"attention": "Draft", "positive": "Saved", "negative": "Save needs attention"}
 }
 ```
-
-Choose `feature` when a representative object or image earns the entry, `split` for a collection and contextual detail, or `stack` for a reading sequence or narrow task. Density follows the working frequency and content. These are composition inputs, not domain templates. Keep the product's own reason in the intent.
-
-Keep complete deciding values in each example's `title`, `meta`, `value` and `state`; the preview selects and edits those exact values together. Add optional `labels` when a combined value needs the product's own field name:
-
-```json
-"labels": {
-  "title": "取書人 · 書名",
-  "meta": "取書日期 · 聯絡資訊",
-  "value": "金額",
-  "state": "取書狀態"
-}
-```
-
-These labels name the existing four fields in the preview editor. Existing intents remain valid and get localized labels from `language` (English, Chinese, Japanese or Korean; English otherwise). Keep phone numbers, dates, units and state meanings in the supplied records; use the actual missing value when a field is unknown. For a course preview, the same four labels could be `課程名稱`, `課程時間 · 人數`, `課程費用` and `課程狀態`.
-
-The generated preview opens on the authored working content: collection/detail for `split`, a single sequence for `stack`, and the selected object leading for `feature`. Task explanation and composition rationale stay in `DESIGN.md`. The header's Components control opens the generic state and validation demonstration. Edit preview applies a change to that page's in-memory copy, selecting another record uses its complete values, and reload restores the original examples. `first_action` remains in the design intent for the agent to connect to the product's actual behavior.
-
-
-The style provides initial material and palette. When the brief or existing brand calls for different values, the intent can override `colors` (six-digit hex background/text/accent/border), `type.display` and `type.body` (font stacks), `type.title_weight`, `radius` (px), and `content_width`/`reading_width`/`detail_width` (rem). Name colors and states by what they mean in the task. A Chinese, Japanese or Korean language code adds appropriate system font fallbacks.
 
 ```sh
 python3 scripts/design-catalog.py materialize --style field-notes \
   --intent project/design.intent.json --out project/public/brand
 ```
 
-The output combines the same decisions into:
+The default emits tokens, CSS, material, motion helpers and the intent. Apply them to the actual document, schedule, comparison, spatial object or transaction. Operate its named first action in the product. The generator leaves that structure with its source owner.
 
-- DTCG tokens and CSS for palette, semantic states, typography, density, layout and motion.
-- `design-system.intent.json` and `DESIGN.md`, recording the task, composition reason and state meanings.
-- `production.css`: scoped, responsive materials for a hero, workspace, collection, record, summary, form, native controls and dialog.
-- `production.mjs`: small arrival, reposition and retarget helpers that leave product state and focus with the application.
-- `material-preview.html`: selectable actual sample records, a contextual preview editor, and component states available from the header.
-- `material.svg`, `brand.css` and `ATTRIBUTION.json`; an optional locally downloaded image when `--asset` is selected.
+For a collection/detail product whose deciding facts fit `title/meta/value/state`, supply complete `examples`, actual `states` and optional `labels`, then request its preview explicitly:
 
-Omitting `--intent` uses the selected direction's defaults. For a new product, supply the task and content so the system describes the actual work. An empty catalog search calls for a reasoned direction and intent from the brief, then a rendered comparison.
+```sh
+python3 scripts/design-catalog.py materialize --style field-notes \
+  --intent project/record.intent.json --preview collection-detail \
+  --out project/public/record-material
+```
+
+That preview accepts `feature`, `split` or `stack` arrangements of the same record model. Its input records need a title and a state named in the intent; extra domain fields belong in the product's own representation. Use `labels` for the actual names of the four fields. It selects supplied records and edits an in-memory copy; reload restores the examples. Connect `first_action` to the real data owner when applying the materials. Use the header's Components control to inspect the empty, unfocused input and other component states.
+
+Choose color and state meanings from the product's actual lifecycle. A saved record can belong to an unfinished session. Keep the operation that completes the session explicit and keep the next usable action prominent.
+
+The intent can override six-digit hex `colors` (including `control-border`), `type.display` and `type.body` font stacks, `type.title_weight`, `radius` in px, and content/reading/detail widths in rem. Text sizes are emitted in rem; control boundaries have their own contrasting role. Chinese, Japanese and Korean language codes add system font fallbacks.
+
+Output:
+
+- `design-system.tokens.json` and `design-system.css`: palette, semantic states, typography, density, layout and motion.
+- `design-system.intent.json` and `DESIGN.md`: the actual object, next action, composition reason and state meanings.
+- `production.css` and `production.mjs`: scoped materials and small motion helpers; the application owns state, focus and persistence.
+- `material.svg`, `brand.css` and `ATTRIBUTION.json`; a downloaded image when selected.
+- `material-preview.html` only for explicit collection/detail preview mode.
+
+Apply these roles to the main task and one neighboring surface. Render actual content, perform the named action, inspect keyboard and phone use, then reopen its saved result.
 
 ## Apply and reuse the materials
 

@@ -4,13 +4,15 @@
     "review_actions": [
       "Read the installed Flutter version; inspect automatic platform adaptation before adding custom behavior.",
       "Test edge-swipe back, selection menus, text scaling and VoiceOver on an Apple runtime.",
-      "Keep extension targets and shared data ownership explicit when adding widgets or Live Activities."
+      "Keep extension targets and shared data ownership explicit when adding widgets or Live Activities.",
+      "For Apple Pay, inspect the installed payment SDK's native button wrapper and actual platform state; read its versioned source before choosing the control."
     ],
     "sources": [
       "https://docs.flutter.dev/ui/adaptive-responsive/platform-adaptations",
       "https://docs.flutter.dev/platform-integration/ios/app-extensions",
       "https://developer.apple.com/documentation/widgetkit",
-      "https://developer.apple.com/documentation/activitykit"
+      "https://developer.apple.com/documentation/activitykit",
+      "https://developer.apple.com/design/human-interface-guidelines/apple-pay"
     ]
   },
   "react-native": {
@@ -18,13 +20,15 @@
     "review_actions": [
       "Read the installed React Native version and its matching documentation.",
       "Check accessible roles, grouping, labels, focus and dynamic type with VoiceOver on device or simulator.",
-      "Test navigation gestures and keyboard avoidance with the actual native navigation implementation."
+      "Test navigation gestures and keyboard avoidance with the actual native navigation implementation.",
+      "For Apple Pay, inspect the installed payment SDK's native button wrapper and actual platform state; read its versioned source before choosing the control."
     ],
     "sources": [
       "https://reactnative.dev/docs/accessibility",
       "https://reactnative.dev/docs/platform-specific-code",
       "https://reactnative.dev/docs/turbo-native-modules-introduction",
-      "https://developer.apple.com/documentation/widgetkit"
+      "https://developer.apple.com/documentation/widgetkit",
+      "https://developer.apple.com/design/human-interface-guidelines/apple-pay"
     ]
   },
   "tauri": {
@@ -82,13 +86,15 @@
     "review_actions": [
       "Inspect NSTextView's allowsUndo and the actual responder/document UndoManager.",
       "Operate native text Undo/Redo, then Undo/Redo a committed document correction through the standard Edit menu and shortcuts.",
-      "With two document windows, verify commands target the focused document; save, close and reopen the complete work."
+      "With two document windows, verify commands target the focused document; save, close and reopen the complete work.",
+      "When checkout offers Apple Pay, use PKPaymentButton with the supported type/style and replay the native payment-sheet cancellation and result."
     ],
     "sources": [
       "https://developer.apple.com/documentation/appkit/nstextview",
       "https://developer.apple.com/documentation/appkit/nstextview/allowsundo",
       "https://developer.apple.com/documentation/appkit/nsdocument/undomanager",
-      "https://developer.apple.com/documentation/foundation/undomanager"
+      "https://developer.apple.com/documentation/foundation/undomanager",
+      "https://developer.apple.com/documentation/passkit/pkpaymentbutton"
     ]
   },
   "uikit": {
@@ -96,12 +102,14 @@
     "review_actions": [
       "Read UITextView and its delegate/text-container APIs against the installed SDK.",
       "Use the existing keyboard layout guide and Dynamic Type settings; operate the last line and Save with the keyboard present.",
-      "Keep native Undo/Redo and selection while committing the complete value to its intended record, then return."
+      "Keep native Undo/Redo and selection while committing the complete value to its intended record, then return.",
+      "When checkout offers Apple Pay, use PKPaymentButton with the supported type/style and replay the native payment-sheet cancellation and result."
     ],
     "sources": [
       "https://developer.apple.com/documentation/uikit/uitextview",
       "https://developer.apple.com/documentation/uikit/uikeyboardlayoutguide",
-      "https://developer.apple.com/documentation/uikit/scaling-fonts-automatically"
+      "https://developer.apple.com/documentation/uikit/scaling-fonts-automatically",
+      "https://developer.apple.com/documentation/passkit/pkpaymentbutton"
     ]
   },
   "swiftui": {
@@ -109,12 +117,14 @@
     "review_actions": [
       "Read TextEditor's binding and selection APIs against the deployment target.",
       "Keep text, focus and selection associated with the record's stable identity while navigation adapts.",
-      "Operate native editing and committed-action Undo/Redo, then save, navigate away and return to the complete value."
+      "Operate native editing and committed-action Undo/Redo, then save, navigate away and return to the complete value.",
+      "For Apple Pay checkout, use the supported PayWithApplePayButton initializer and bind authorization changes to the actual checkout state."
     ],
     "sources": [
       "https://developer.apple.com/documentation/swiftui/texteditor",
       "https://developer.apple.com/documentation/swiftui/environmentvalues/undomanager",
-      "https://developer.apple.com/documentation/swiftui/navigationsplitview"
+      "https://developer.apple.com/documentation/swiftui/navigationsplitview",
+      "https://developer.apple.com/documentation/passkit/paywithapplepaybutton"
     ]
   }
 }

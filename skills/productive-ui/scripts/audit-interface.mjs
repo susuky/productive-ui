@@ -175,6 +175,34 @@ export function auditInterface({root = 'body', minTextPx = 12, targetPx = 24} = 
       const inline = el.matches('a') && s.display === 'inline';
       if (!inline && (r.width < targetPx || r.height < targetPx)) findings.push({rule:'target-size', selector:loc, width:round(r.width), height:round(r.height), targetPx});
       if (!controlName(el)) findings.push({rule:'control-name', selector:loc});
+      const emptyMaterialField = el.matches('textarea.pui-control,input.pui-control:not([type]),input.pui-control:is([type=text],[type=search],[type=email],[type=tel],[type=url],[type=password],[type=number])')
+        && !el.value && !el.placeholder && el !== document.activeElement;
+      if (emptyMaterialField) {
+        const inside = background(el), outside = background(el.parentElement);
+        if (inside && outside) {
+          const pairRatio = (a, b) => (Math.max(lum(a), lum(b)) + .05) / (Math.min(lum(a), lum(b)) + .05);
+          const fillRatio = pairRatio(inside, outside);
+          const borders = ['Top','Right','Bottom','Left']
+            .filter(side => parseFloat(s['border' + side + 'Width']) > 0 && !['none','hidden'].includes(s['border' + side + 'Style']))
+            .map(side => {
+              const color = rgba(s['border' + side + 'Color']);
+              if (!color) return null;
+              const paint = over(color, inside);
+              return Math.min(pairRatio(paint, inside), pairRatio(paint, outside));
+            });
+          if (borders.includes(null)) {
+            manual.push({rule:'control-boundary-contrast', selector:loc, reason:'Inspect the non-sRGB boundary paint'});
+          } else {
+            const borderRatio = Math.max(0, ...borders);
+            if (fillRatio + .001 < 3 && borderRatio + .001 < 3) {
+              findings.push({rule:'control-boundary-contrast', selector:loc,
+                required:3, fillRatio:round(fillRatio), borderRatio:round(borderRatio)});
+            }
+          }
+        } else {
+          manual.push({rule:'control-boundary-contrast', selector:loc, reason:'Inspect the actual boundary against its painted background'});
+        }
+      }
       const clipping = clippedControl(el, r);
       if (clipping) findings.push({rule:'control-clipped-by-ancestor', selector:loc, name:controlName(el), ...clipping});
       const popup = el.closest('dialog[open],[role="dialog"],[role="menu"],[popover],details[open]');

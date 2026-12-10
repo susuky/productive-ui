@@ -84,6 +84,10 @@ async function verifyPresentation(page, filename, expected) {
       hasTouch:expected.window.touch, offline:true, serviceWorkers:'block'});
     const recipient = await context.newPage();
     await recipient.goto(pathToFileURL(filename).href);
+    // Chromium file pages need a transition after their initial offline context.
+    await context.setOffline(false);
+    await context.setOffline(true);
+    await recipient.waitForFunction(() => !navigator.onLine);
     await recipient.waitForFunction(() => ['replayed','partial'].includes(window.__puiCaptureReplay?.status));
     const observed = await recipient.evaluate(expected => {
       const nodes = expected.nodes.map(item => {
@@ -175,7 +179,9 @@ export async function captureDesign(page, {out, title = 'Screen', notes = ''} = 
       let untransformed = true;
       for (let ancestor = from; ancestor; ancestor = ancestor.parentElement) {
         const style = getComputedStyle(ancestor);
-        if (style.transform !== 'none' || style.scale !== 'none' || style.rotate !== 'none'
+        const matrix = new DOMMatrixReadOnly(style.transform === 'none' ? undefined : style.transform);
+        const translationOnly = matrix.is2D && matrix.a === 1 && matrix.b === 0 && matrix.c === 0 && matrix.d === 1;
+        if (!translationOnly || style.scale !== 'none' || style.rotate !== 'none'
             || Number(style.zoom) !== 1) { untransformed = false; break; }
       }
       if (untransformed) {
@@ -298,8 +304,8 @@ export async function captureDesign(page, {out, title = 'Screen', notes = ''} = 
     '</script><script data-pui-presentation-replay>(' + replayPresentation.toString() + ')();</script></body>');
   const filename = path.resolve(out,'screen.html');
   await fs.writeFile(filename, state.html);
-  await page.screenshot({path:path.join(out,'screen.png'),fullPage:true});
-  // Full-page screenshots can move a scrolled mobile source. Return its viewport.
+  await page.screenshot({path:path.join(out,'screen.png'),fullPage:false});
+  // Keep the source viewport aligned with the recorded presentation.
   await page.evaluate(position => scrollTo(position.x,position.y),state.observed.window);
   const verification = await verifyPresentation(page,filename,state.observed);
   const report = {title,url:page.url(),viewport:state.viewport,capturedAt:new Date().toISOString(),embedded,failed,
