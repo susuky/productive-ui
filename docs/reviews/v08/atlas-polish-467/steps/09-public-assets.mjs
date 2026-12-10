@@ -1,0 +1,1 @@
+export default async function(g){const r=await g.run('atlas463-public-assets-copy','python3',['docs/reviews/v08/release-checks/current-refinements-456/32-copy-atlas463-public-assets.py']);if(r.code!==0)throw Error(r.output);return r;}

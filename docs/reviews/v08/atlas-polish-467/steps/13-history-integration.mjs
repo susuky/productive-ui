@@ -1,0 +1,1 @@
+export default async function(g){const r=await g.run('reviewed-history-integration',g.node,['docs/reviews/v08/release-checks/current-refinements-456/33-integrate-reviewed-history.mjs']);if(r.code!==0)throw Error(r.output);return r;}

@@ -1,0 +1,415 @@
+{
+  "date": "2026-12-10",
+  "scope": "Two controlled replays on the same unchanged Atlas 463 B application and complete original failure-state native inputs",
+  "runs": {
+    "before": {
+      "inputs": [
+        {
+          "file": "recipient-main-after-continuation.atlas",
+          "recordCount": 410,
+          "inputBytes": 711744
+        },
+        {
+          "file": "b-custom-complete-custom-layout-before.atlas",
+          "recordCount": 409,
+          "inputBytes": 711606
+        }
+      ],
+      "source": ".artifacts/atlas-design-463/b/source",
+      "dist": ".artifacts/atlas-design-463/b/dist",
+      "measuredCommands": [
+        "02-original-navigation.mjs",
+        "03-observe-navigation.mjs",
+        "04-resume-navigation.mjs",
+        "05-original-layout.mjs",
+        "06-observe-layout.mjs",
+        "07-resume-layout.mjs",
+        "08-valid-neighbor.mjs"
+      ],
+      "postFailureRecoveryCommands": [
+        "03-observe-navigation.mjs",
+        "04-resume-navigation.mjs",
+        "06-observe-layout.mjs",
+        "07-resume-layout.mjs"
+      ],
+      "separateObservationCommands": [
+        "03-observe-navigation.mjs",
+        "06-observe-layout.mjs"
+      ],
+      "failures": [
+        {
+          "step": "02-original-navigation.mjs",
+          "error": "TimeoutError: locator.click: Timeout 30000ms exceeded."
+        },
+        {
+          "step": "05-original-layout.mjs",
+          "error": "TimeoutError: locator.click: Timeout 30000ms exceeded."
+        }
+      ],
+      "automaticObservation": {
+        "moreFeaturesNameAvailable": false,
+        "layoutDisclosure": null
+      },
+      "navigation": {
+        "control": "More features",
+        "route": "#/plans",
+        "mobileViewport": {
+          "width": 320,
+          "height": 568
+        },
+        "plansVisible": true
+      },
+      "layout": {
+        "control": "Adjust Today’s log",
+        "order": [
+          "workout",
+          "strength",
+          "timeline",
+          "training-trend"
+        ],
+        "defaultComposition": null,
+        "reloaded": true
+      },
+      "neighbor": {
+        "navigation": {
+          "action": "Desktop Plans → Today",
+          "route": "#/overview",
+          "visible": true
+        },
+        "layout": {
+          "action": "Move earlier → Done → reload",
+          "order": [
+            "workout",
+            "timeline",
+            "strength",
+            "training-trend"
+          ]
+        },
+        "passed": true
+      },
+      "closure": {
+        "mode": "before",
+        "port": 30469,
+        "portState": "closed",
+        "display": ":469",
+        "xDisplayPresent": false,
+        "browserConnected": false,
+        "liveOwnedDescendants": [],
+        "disk": {
+          "usedPercent": 77
+        }
+      },
+      "events": [
+        {
+          "time": "2026-12-10T09:45:02.610Z",
+          "type": "command-start",
+          "step": "00-checks.mjs"
+        },
+        {
+          "time": "2026-12-10T09:45:08.172Z",
+          "type": "command-complete",
+          "step": "00-checks.mjs"
+        },
+        {
+          "time": "2026-12-10T09:45:45.633Z",
+          "type": "command-start",
+          "step": "01-bootstrap.mjs"
+        },
+        {
+          "time": "2026-12-10T09:46:00.559Z",
+          "type": "command-complete",
+          "step": "01-bootstrap.mjs"
+        },
+        {
+          "time": "2026-12-10T09:46:31.364Z",
+          "type": "command-start",
+          "step": "02-original-navigation.mjs"
+        },
+        {
+          "time": "2026-12-10T09:47:02.472Z",
+          "type": "command-failed",
+          "step": "02-original-navigation.mjs"
+        },
+        {
+          "time": "2026-12-10T09:47:46.537Z",
+          "type": "command-start",
+          "step": "03-observe-navigation.mjs"
+        },
+        {
+          "time": "2026-12-10T09:47:47.074Z",
+          "type": "command-complete",
+          "step": "03-observe-navigation.mjs"
+        },
+        {
+          "time": "2026-12-10T09:48:00.354Z",
+          "type": "command-start",
+          "step": "04-resume-navigation.mjs"
+        },
+        {
+          "time": "2026-12-10T09:48:00.950Z",
+          "type": "command-complete",
+          "step": "04-resume-navigation.mjs"
+        },
+        {
+          "time": "2026-12-10T09:48:19.682Z",
+          "type": "command-start",
+          "step": "05-original-layout.mjs"
+        },
+        {
+          "time": "2026-12-10T09:48:51.209Z",
+          "type": "command-failed",
+          "step": "05-original-layout.mjs"
+        },
+        {
+          "time": "2026-12-10T09:49:15.725Z",
+          "type": "command-start",
+          "step": "06-observe-layout.mjs"
+        },
+        {
+          "time": "2026-12-10T09:49:15.757Z",
+          "type": "command-complete",
+          "step": "06-observe-layout.mjs"
+        },
+        {
+          "time": "2026-12-10T09:49:32.314Z",
+          "type": "command-start",
+          "step": "07-resume-layout.mjs"
+        },
+        {
+          "time": "2026-12-10T09:49:33.571Z",
+          "type": "command-complete",
+          "step": "07-resume-layout.mjs"
+        },
+        {
+          "time": "2026-12-10T09:49:55.549Z",
+          "type": "command-start",
+          "step": "08-valid-neighbor.mjs"
+        },
+        {
+          "time": "2026-12-10T09:49:57.220Z",
+          "type": "command-complete",
+          "step": "08-valid-neighbor.mjs"
+        },
+        {
+          "time": "2026-12-10T09:50:10.739Z",
+          "type": "command-start",
+          "step": "09-prepare-close.mjs"
+        },
+        {
+          "time": "2026-12-10T09:50:10.742Z",
+          "type": "command-complete",
+          "step": "09-prepare-close.mjs"
+        },
+        {
+          "time": "2026-12-10T09:50:27.958Z",
+          "type": "command-start",
+          "step": "close"
+        }
+      ]
+    },
+    "after": {
+      "inputs": [
+        {
+          "file": "recipient-main-after-continuation.atlas",
+          "recordCount": 410,
+          "inputBytes": 711744
+        },
+        {
+          "file": "b-custom-complete-custom-layout-before.atlas",
+          "recordCount": 409,
+          "inputBytes": 711606
+        }
+      ],
+      "source": ".artifacts/atlas-design-463/b/source",
+      "dist": ".artifacts/atlas-design-463/b/dist",
+      "measuredCommands": [
+        "02-original-navigation.mjs",
+        "04-resume-navigation.mjs",
+        "05-original-layout.mjs",
+        "07-resume-layout.mjs",
+        "08-valid-neighbor.mjs"
+      ],
+      "postFailureRecoveryCommands": [
+        "04-resume-navigation.mjs",
+        "07-resume-layout.mjs"
+      ],
+      "separateObservationCommands": [],
+      "failures": [
+        {
+          "step": "02-original-navigation.mjs",
+          "error": "TimeoutError: locator.click: Timeout 30000ms exceeded."
+        },
+        {
+          "step": "05-original-layout.mjs",
+          "error": "TimeoutError: locator.click: Timeout 30000ms exceeded."
+        }
+      ],
+      "automaticObservation": {
+        "moreFeaturesNameAvailable": true,
+        "layoutDisclosure": {
+          "name": "Adjust Today’s log",
+          "open": false
+        }
+      },
+      "navigation": {
+        "control": "More features",
+        "route": "#/plans",
+        "mobileViewport": {
+          "width": 320,
+          "height": 568
+        },
+        "plansVisible": true
+      },
+      "layout": {
+        "control": "Adjust Today’s log",
+        "order": [
+          "workout",
+          "strength",
+          "timeline",
+          "training-trend"
+        ],
+        "defaultComposition": null,
+        "reloaded": true
+      },
+      "neighbor": {
+        "navigation": {
+          "action": "Desktop Plans → Today",
+          "route": "#/overview",
+          "visible": true
+        },
+        "layout": {
+          "action": "Move earlier → Done → reload",
+          "order": [
+            "workout",
+            "timeline",
+            "strength",
+            "training-trend"
+          ]
+        },
+        "passed": true
+      },
+      "closure": {
+        "mode": "after",
+        "port": 30469,
+        "portState": "closed",
+        "display": ":469",
+        "xDisplayPresent": false,
+        "browserConnected": false,
+        "liveOwnedDescendants": [],
+        "disk": {
+          "usedPercent": 77
+        }
+      },
+      "events": [
+        {
+          "time": "2026-12-10T09:51:34.343Z",
+          "type": "command-start",
+          "step": "01-bootstrap.mjs"
+        },
+        {
+          "time": "2026-12-10T09:51:48.391Z",
+          "type": "command-complete",
+          "step": "01-bootstrap.mjs"
+        },
+        {
+          "time": "2026-12-10T09:52:13.496Z",
+          "type": "command-start",
+          "step": "02-original-navigation.mjs"
+        },
+        {
+          "time": "2026-12-10T09:52:44.854Z",
+          "type": "command-failed",
+          "step": "02-original-navigation.mjs"
+        },
+        {
+          "time": "2026-12-10T09:53:40.794Z",
+          "type": "command-start",
+          "step": "04-resume-navigation.mjs"
+        },
+        {
+          "time": "2026-12-10T09:53:41.385Z",
+          "type": "command-complete",
+          "step": "04-resume-navigation.mjs"
+        },
+        {
+          "time": "2026-12-10T09:53:55.257Z",
+          "type": "command-start",
+          "step": "05-original-layout.mjs"
+        },
+        {
+          "time": "2026-12-10T09:54:27.085Z",
+          "type": "command-failed",
+          "step": "05-original-layout.mjs"
+        },
+        {
+          "time": "2026-12-10T09:54:46.484Z",
+          "type": "command-start",
+          "step": "07-resume-layout.mjs"
+        },
+        {
+          "time": "2026-12-10T09:54:47.974Z",
+          "type": "command-complete",
+          "step": "07-resume-layout.mjs"
+        },
+        {
+          "time": "2026-12-10T09:55:02.668Z",
+          "type": "command-start",
+          "step": "08-valid-neighbor.mjs"
+        },
+        {
+          "time": "2026-12-10T09:55:04.552Z",
+          "type": "command-complete",
+          "step": "08-valid-neighbor.mjs"
+        },
+        {
+          "time": "2026-12-10T09:55:27.512Z",
+          "type": "command-start",
+          "step": "10-final-checks.mjs"
+        },
+        {
+          "time": "2026-12-10T09:55:33.212Z",
+          "type": "command-complete",
+          "step": "10-final-checks.mjs"
+        },
+        {
+          "time": "2026-12-10T09:55:48.695Z",
+          "type": "command-start",
+          "step": "09-prepare-close.mjs"
+        },
+        {
+          "time": "2026-12-10T09:55:48.697Z",
+          "type": "command-complete",
+          "step": "09-prepare-close.mjs"
+        },
+        {
+          "time": "2026-12-10T09:56:03.490Z",
+          "type": "command-start",
+          "step": "close"
+        }
+      ]
+    }
+  },
+  "measured": {
+    "matchedCompleteInputs": true,
+    "applicationSourceUnchanged": true,
+    "originalFailures": {
+      "before": 2,
+      "after": 2
+    },
+    "recoveryCommands": {
+      "before": 4,
+      "after": 2
+    },
+    "separateDiagnosticCommands": {
+      "before": 2,
+      "after": 0
+    },
+    "commandsIncludingOriginalFailuresAndValidNeighbor": {
+      "before": 7,
+      "after": 5
+    },
+    "savedRecoveryCommands": 2,
+    "validNeighborPassedInBoth": true
+  },
+  "method": "Count invoked modules in the paired task segment. Exclude bootstrap, repository/syntax checks, closure preparation and resource shutdown. Preserve both original failing instructions and their 30000 ms timeouts. Recovery uses the same existing live context. No elapsed-time or whole-project recurrence claim."
+}

@@ -103,13 +103,28 @@ def preview_copy(language):
     return PREVIEW_COPY.get(language.split("-")[0], PREVIEW_COPY["en"])
 
 
-def build_system(style, supplied):
+def build_system(style, supplied, preview_model=None):
+    preview_model = preview_model or supplied.get("preview_model")
+    if preview_model not in (None, "collection-detail"):
+        raise ValueError("Use collection-detail for the record preview, or omit preview_model for materials only.")
+    if preview_model:
+        if "examples" not in supplied or not isinstance(supplied["examples"], list):
+            raise ValueError("The collection-detail preview needs the actual records in examples; use materials only for another object.")
+        if not isinstance(supplied.get("states"), dict) or not supplied["states"]:
+            raise ValueError("Give the preview's actual state meanings in states.")
+        for item in supplied["examples"]:
+            if not isinstance(item, dict) or not isinstance(item.get("title"), str):
+                raise ValueError("Each collection-detail example needs its actual title.")
+            if set(item) - {"title", "meta", "value", "state"}:
+                raise ValueError("This object has fields outside the record preview. Omit --preview and apply the materials to its native product structure.")
+            if item.get("state", "attention") not in supplied["states"]:
+                raise ValueError("Every preview record state needs its actual meaning in states.")
     density = supplied.get("density", style.get("density", "comfortable"))
     rhythm = DENSITY[density]
     language = supplied.get("language", "en")
-    layout = supplied.get("layout", "split")
-    if layout not in ("feature", "split", "stack"):
-        raise ValueError("Use feature, split or stack for the material composition.")
+    layout = supplied.get("layout", "split" if preview_model else "product")
+    if preview_model and layout not in ("feature", "split", "stack"):
+        raise ValueError("Use feature, split or stack for the collection-detail preview.")
     palette = {**style["colors"], **supplied.get("colors", {})}
     bg, text, accent = (palette[key] for key in ("background", "text", "accent"))
     dark = luminance(bg) < .2
@@ -117,12 +132,17 @@ def build_system(style, supplied):
     surface = blend(bg, ground, .52)
     raised = blend(bg, ground, .86)
     muted = readable_ink(bg, blend(text, bg, .28))
+    control_border = palette.get("control-border", palette["border"])
+    if min(contrast(control_border, adjacent) for adjacent in (bg, surface, raised)) < 3:
+        control_border = next(ink for ink in (muted, text, "#141414", "#ffffff")
+                              if min(contrast(ink, adjacent) for adjacent in (bg, surface, raised)) >= 3)
     selected = blend(surface, accent, .16 if dark else .10)
     positive, attention, negative = (
         ("#86d3ad", "#f4c379", "#f2a0aa") if dark else
         ("#246348", "#80501d", "#a32e43"))
     colors = {
         **palette, "surface": surface, "raised": raised, "muted": muted,
+        "control-border": control_border,
         "action-text": readable_ink(accent, bg),
         "selection": selected, "selection-text": readable_ink(selected, text),
         "positive": positive, "positive-surface": blend(surface, positive, .12),
@@ -133,10 +153,10 @@ def build_system(style, supplied):
     typography = {
         "display": family(type_spec.get("display", style["display_font"]), language),
         "body": family(type_spec.get("body", style["body_font"]), language),
-        "size-body": dimension(rhythm["body"]),
-        "size-label": dimension(rhythm["label"]),
-        "size-title": dimension(rhythm["title"]),
-        "size-display": dimension(rhythm["display"]),
+        "size-body": dimension(rhythm["body"] / 16, "rem"),
+        "size-label": dimension(rhythm["label"] / 16, "rem"),
+        "size-title": dimension(rhythm["title"] / 16, "rem"),
+        "size-display": dimension(rhythm["display"] / 16, "rem"),
         "line-body": {"$type": "number", "$value": rhythm["line"]},
         "weight-body": {"$type": "fontWeight", "$value": 400},
         "weight-label": {"$type": "fontWeight", "$value": 550},
@@ -168,13 +188,10 @@ def build_system(style, supplied):
         "first_action": supplied.get("first_action", "Open"),
         "reason": supplied.get("reason", style["composition"]),
         "language": language, "layout": layout, "density": density,
+        "preview_model": preview_model,
         "style": style["id"], "material": style["material"],
-        "states": supplied.get("states", {
-            "positive": "Complete", "attention": "Needs attention", "negative": "Needs correction"}),
-        "examples": supplied.get("examples", [
-            {"title": "First item", "meta": "Representative content", "value": "24", "state": "attention"},
-            {"title": "Second item with a longer title", "meta": "Adjacent content", "value": "108", "state": "positive"},
-        ]),
+        "states": supplied.get("states", {}),
+        "examples": supplied.get("examples", []),
     }
     copy = preview_copy(language)
     intent["labels"] = {key: supplied.get("labels", {}).get(key, copy[key])
@@ -185,6 +202,12 @@ def build_system(style, supplied):
 def design_note(system):
     intent = system["intent"]
     states = "\n".join("- " + role + ": " + meaning for role, meaning in intent["states"].items())
+    preview_note = (
+        "Inspect material-preview.html for this collection/detail model. It edits only its in-memory records.\n"
+        "Reload restores the authored examples; wire the real first action to its actual data owner.\n"
+        if intent["preview_model"] else
+        "Apply these materials to the actual product structure and operate its named first action.\n"
+    )
     return (
         "\n## Product system\n\n"
         + "Task: " + intent["task"] + "\n\n"
@@ -193,12 +216,11 @@ def design_note(system):
         + "Reason: " + intent["reason"] + "\n\n"
         + "State meanings:\n" + states + "\n\n"
         + "Source values: design-system.tokens.json. Product decisions: design-system.intent.json.\n"
-        + "Reusable materials: production.css and production.mjs. Inspect material-preview.html before applying.\n"
-        + "Preview labels: " + json.dumps(intent["labels"], ensure_ascii=False) + ".\n"
-        + "The preview selects complete supplied records and edits only its in-memory copy. Reload restores the authored examples.\n"
-        + "The product's first action remains a design decision; connect it to its real data owner when applying the materials.\n"
+        + "Reusable materials: production.css and production.mjs.\n"
+        + preview_note
+        + "Make the available next action and deciding information prominent in the current product state.\n"
         + "Use the same roles in the neighboring view; keep product data, persistence and native controls in their existing owners.\n"
-        + "Replay a second record, keyboard focus, pending/error recovery, a narrow viewport and reload after applying.\n"
+        + "Replay the actual task, keyboard focus, pending/error recovery, a narrow viewport and reload after applying.\n"
     )
 
 
@@ -365,4 +387,8 @@ def write_resources(root, output, system):
         shutil.copyfile(root / "assets" / name, output / name)
     (output / "design-system.intent.json").write_text(
         json.dumps(system["intent"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (output / "material-preview.html").write_text(preview(system), encoding="utf-8")
+    preview_path = output / "material-preview.html"
+    if system["intent"]["preview_model"]:
+        preview_path.write_text(preview(system), encoding="utf-8")
+    elif preview_path.exists():
+        preview_path.unlink()

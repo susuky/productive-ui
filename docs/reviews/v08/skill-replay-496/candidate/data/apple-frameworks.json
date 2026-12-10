@@ -1,0 +1,130 @@
+{
+  "flutter": {
+    "boundary": "Use Flutter for the main app; use supported Cupertino/adaptive widgets for Apple conventions and native extensions for WidgetKit or ActivityKit surfaces.",
+    "review_actions": [
+      "Read the installed Flutter version; inspect automatic platform adaptation before adding custom behavior.",
+      "Test edge-swipe back, selection menus, text scaling and VoiceOver on an Apple runtime.",
+      "Keep extension targets and shared data ownership explicit when adding widgets or Live Activities.",
+      "For Apple Pay, inspect the installed payment SDK's native button wrapper and actual platform state; read its versioned source before choosing the control."
+    ],
+    "sources": [
+      "https://docs.flutter.dev/ui/adaptive-responsive/platform-adaptations",
+      "https://docs.flutter.dev/platform-integration/ios/app-extensions",
+      "https://developer.apple.com/documentation/widgetkit",
+      "https://developer.apple.com/documentation/activitykit",
+      "https://developer.apple.com/design/human-interface-guidelines/apple-pay"
+    ]
+  },
+  "react-native": {
+    "boundary": "Use React Native for shared app screens; native iOS targets own WidgetKit/ActivityKit extensions and unsupported native APIs.",
+    "review_actions": [
+      "Read the installed React Native version and its matching documentation.",
+      "Check accessible roles, grouping, labels, focus and dynamic type with VoiceOver on device or simulator.",
+      "Test navigation gestures and keyboard avoidance with the actual native navigation implementation.",
+      "For Apple Pay, inspect the installed payment SDK's native button wrapper and actual platform state; read its versioned source before choosing the control."
+    ],
+    "sources": [
+      "https://reactnative.dev/docs/accessibility",
+      "https://reactnative.dev/docs/platform-specific-code",
+      "https://reactnative.dev/docs/turbo-native-modules-introduction",
+      "https://developer.apple.com/documentation/widgetkit",
+      "https://developer.apple.com/design/human-interface-guidelines/apple-pay"
+    ]
+  },
+  "tauri": {
+    "boundary": "The webview owns web content; the Tauri shell owns windows, menus and operating-system integration.",
+    "review_actions": [
+      "Read the Cargo/package versions and match Tauri 1 or 2 documentation.",
+      "Operate application menu commands with two windows; verify the key window receives the action.",
+      "Check macOS titlebar, keyboard shortcuts, focus, text scaling, file dialogs and state restoration using the packaged app."
+    ],
+    "sources": [
+      "https://v2.tauri.app/learn/window-customization/",
+      "https://v2.tauri.app/learn/window-menu/",
+      "https://developer.apple.com/design/human-interface-guidelines/windows"
+    ]
+  },
+  "electron": {
+    "boundary": "The renderer owns page UI; Electron main-process APIs own native menus, windows and dialogs.",
+    "review_actions": [
+      "Read the installed Electron version and the corresponding API docs.",
+      "Verify menu roles and accelerators target the focused window and editable selection.",
+      "Exercise save/open, close with a draft, relaunch, accessibility and high text scale in the packaged app."
+    ],
+    "sources": [
+      "https://www.electronjs.org/docs/latest/api/menu",
+      "https://www.electronjs.org/docs/latest/api/browser-window",
+      "https://www.electronjs.org/docs/latest/tutorial/accessibility"
+    ]
+  },
+  "widgetkit": {
+    "boundary": "A WidgetKit extension presents a glanceable timeline and supported interactions outside the main app.",
+    "review_actions": [
+      "Use a real timeline entry and inspect every supported family, tinted state and accessibility text size.",
+      "Test deep links and supported App Intent actions through the actual widget.",
+      "Inspect privacy-sensitive content and unavailable/stale data states."
+    ],
+    "sources": [
+      "https://developer.apple.com/documentation/widgetkit",
+      "https://developer.apple.com/design/human-interface-guidelines/widgets"
+    ]
+  },
+  "activitykit": {
+    "boundary": "ActivityKit manages Live Activity state; WidgetKit/SwiftUI describes the visible system presentation.",
+    "review_actions": [
+      "Test start, state update, stale state, end and dismissal against the product's actual event lifecycle.",
+      "Inspect lock-screen and Dynamic Island presentations for the supported devices.",
+      "Use useful compact values; make a tap return to the corresponding in-app object."
+    ],
+    "sources": [
+      "https://developer.apple.com/documentation/activitykit",
+      "https://developer.apple.com/design/human-interface-guidelines/live-activities"
+    ]
+  },
+  "appkit": {
+    "boundary": "AppKit owns native text views, Edit-menu commands, windows and document lifecycle. Use NSTextView for multiline text and the document or responder UndoManager for reversible changes.",
+    "review_actions": [
+      "Inspect NSTextView's allowsUndo and the actual responder/document UndoManager.",
+      "Operate native text Undo/Redo, then Undo/Redo a committed document correction through the standard Edit menu and shortcuts.",
+      "With two document windows, verify commands target the focused document; save, close and reopen the complete work.",
+      "When checkout offers Apple Pay, use PKPaymentButton with the supported type/style and replay the native payment-sheet cancellation and result."
+    ],
+    "sources": [
+      "https://developer.apple.com/documentation/appkit/nstextview",
+      "https://developer.apple.com/documentation/appkit/nstextview/allowsundo",
+      "https://developer.apple.com/documentation/appkit/nsdocument/undomanager",
+      "https://developer.apple.com/documentation/foundation/undomanager",
+      "https://developer.apple.com/documentation/passkit/pkpaymentbutton"
+    ]
+  },
+  "uikit": {
+    "boundary": "UIKit text controls own native editing, selection and keyboard behavior. Use UITextView for multiline content and existing view-controller/responder state for the surrounding task.",
+    "review_actions": [
+      "Read UITextView and its delegate/text-container APIs against the installed SDK.",
+      "Use the existing keyboard layout guide and Dynamic Type settings; operate the last line and Save with the keyboard present.",
+      "Keep native Undo/Redo and selection while committing the complete value to its intended record, then return.",
+      "When checkout offers Apple Pay, use PKPaymentButton with the supported type/style and replay the native payment-sheet cancellation and result."
+    ],
+    "sources": [
+      "https://developer.apple.com/documentation/uikit/uitextview",
+      "https://developer.apple.com/documentation/uikit/uikeyboardlayoutguide",
+      "https://developer.apple.com/documentation/uikit/scaling-fonts-automatically",
+      "https://developer.apple.com/documentation/passkit/pkpaymentbutton"
+    ]
+  },
+  "swiftui": {
+    "boundary": "SwiftUI owns view state, selection and navigation. Use TextEditor for multiline editing and the environment UndoManager for reversible actions supported by the native host.",
+    "review_actions": [
+      "Read TextEditor's binding and selection APIs against the deployment target.",
+      "Keep text, focus and selection associated with the record's stable identity while navigation adapts.",
+      "Operate native editing and committed-action Undo/Redo, then save, navigate away and return to the complete value.",
+      "For Apple Pay checkout, use the supported PayWithApplePayButton initializer and bind authorization changes to the actual checkout state."
+    ],
+    "sources": [
+      "https://developer.apple.com/documentation/swiftui/texteditor",
+      "https://developer.apple.com/documentation/swiftui/environmentvalues/undomanager",
+      "https://developer.apple.com/documentation/swiftui/navigationsplitview",
+      "https://developer.apple.com/documentation/passkit/paywithapplepaybutton"
+    ]
+  }
+}

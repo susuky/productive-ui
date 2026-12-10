@@ -1,4 +1,4 @@
-import { cases } from './product-data.js?v=434';
+import { cases } from './product-data.js?v=456';
 
 const byId = (id) => document.getElementById(id);
 const productSelect = byId('product-select');

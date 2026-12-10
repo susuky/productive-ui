@@ -1,0 +1,89 @@
+{
+  "job": {
+    "id": "low-tide-2026",
+    "title": "Low Tide / 低潮",
+    "spec": "32-page two-colour zine",
+    "copies": 120
+  },
+  "actors": {
+    "client": "Mira Chen",
+    "coordinator": "Rowan",
+    "printer": "Tern Press"
+  },
+  "reservation": {
+    "id": "LT-14DEC",
+    "slot": "14 December 2026 · 10:00–12:00 UTC",
+    "deadline": "12 December 2026 · 17:00 UTC"
+  },
+  "note": "Keep the two blank pages before the colophon.\n\n請保留封底的留白，書名仍用 Low Tide / 低潮。\nThe corrected proof should preserve every caption and the original page order.",
+  "flow": [
+    {
+      "id": "manuscript",
+      "owner": "client",
+      "action": "Send manuscript",
+      "detail": "Start the proof handoff",
+      "next": "reserve"
+    },
+    {
+      "id": "reserve",
+      "owner": "coordinator",
+      "action": "Reserve slot · send proof",
+      "detail": "Create the first proof",
+      "next": "review"
+    },
+    {
+      "id": "review",
+      "owner": "client",
+      "action": "Review proof",
+      "detail": "Approve or request corrections",
+      "next": [
+        "revise",
+        "approve",
+        "release"
+      ]
+    },
+    {
+      "id": "revise",
+      "owner": "coordinator",
+      "action": "Correct the proof",
+      "detail": "Keep the same reserved slot",
+      "next": "review"
+    },
+    {
+      "id": "approve",
+      "owner": "client",
+      "action": "Approve before the deadline",
+      "detail": "Confirm the final proof",
+      "next": "handoff"
+    },
+    {
+      "id": "handoff",
+      "owner": "coordinator",
+      "action": "Send approved proof + slot",
+      "detail": "Carry the same reservation",
+      "next": "print"
+    },
+    {
+      "id": "print",
+      "owner": "printer",
+      "action": "Print the agreed quantity",
+      "detail": "Use the approved proof",
+      "next": "collect"
+    },
+    {
+      "id": "collect",
+      "owner": "coordinator",
+      "action": "Arrange collection",
+      "detail": "Hand over the completed edition",
+      "next": null
+    },
+    {
+      "id": "release",
+      "owner": "coordinator",
+      "action": "Release the reserved slot",
+      "detail": "Tell the client · request a new slot",
+      "next": "new-reservation"
+    }
+  ],
+  "expiry": "If the deadline passes before approval, Rowan releases the slot and tells Mira to arrange a new slot. An old approval never reactivates the released reservation."
+}

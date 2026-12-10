@@ -1,0 +1,25 @@
+{
+  "observed": "The320px completion count409/409 wrapped between digits. Completed state now shows the exact actual count once; active/incomplete progress retains both values.",
+  "replacements": [
+    [
+      "<dd>{restoreState.restoredRecords}/{restoreState.recordCount}</dd>",
+      "<dd>{restoreState.status === 'completed' ? restoreState.restoredRecords : restoreState.restoredRecords + '/' + restoreState.recordCount}</dd>"
+    ],
+    [
+      "<dt>{c('附件', 'Attachments', '添付ファイル')}</dt><dd>{restoreState.completedMedia}/{restoreState.mediaCount}</dd>",
+      "<dt>{c('附件', 'Files', '添付')}</dt><dd>{restoreState.status === 'completed' ? restoreState.completedMedia : restoreState.completedMedia + '/' + restoreState.mediaCount}</dd>"
+    ],
+    [
+      "restoreState.draftCount === null ? c('待還原', 'Pending', '待機中') : restoreState.completedDrafts + '/' + restoreState.draftCount",
+      "restoreState.draftCount === null ? c('待還原', 'Pending', '待機中') : restoreState.status === 'completed' ? restoreState.completedDrafts : restoreState.completedDrafts + '/' + restoreState.draftCount"
+    ]
+  ],
+  "types": {
+    "code": 0,
+    "signal": null
+  },
+  "build": {
+    "code": 0,
+    "signal": null
+  }
+}

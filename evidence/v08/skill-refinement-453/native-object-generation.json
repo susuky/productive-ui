@@ -1,0 +1,66 @@
+{
+  "intent": {
+    "name": "Session timeline",
+    "task": "Continue the active session after its planned sets have been recorded.",
+    "object": "Exercise timeline and session state",
+    "first_action": "Add a set or finish the session",
+    "reason": "The current exercise and available next operation determine emphasis.",
+    "language": "en",
+    "layout": "exercise-timeline",
+    "density": "compact",
+    "preview_model": null,
+    "style": "field-notes",
+    "material": "paper",
+    "states": {
+      "attention": "Session in progress",
+      "positive": "Session finished",
+      "negative": "Recording needs attention"
+    },
+    "examples": [
+      {
+        "exercise": "Sample exercise",
+        "planned_sets": 3,
+        "recorded_sets": 3,
+        "session_status": "in_progress",
+        "available_actions": [
+          "Add a set",
+          "Finish session"
+        ]
+      }
+    ],
+    "labels": {
+      "title": "Name",
+      "meta": "Details",
+      "value": "Value",
+      "state": "State"
+    }
+  },
+  "files": [
+    "ATTRIBUTION.json",
+    "DESIGN.md",
+    "brand.css",
+    "design-system.css",
+    "design-system.intent.json",
+    "design-system.tokens.json",
+    "material.svg",
+    "production.css",
+    "production.mjs"
+  ],
+  "explicitPreviewCommand": {
+    "name": "native-object-explicit-preview",
+    "argv": [
+      "python3",
+      "/home/nvidia/ping/productive-ui/docs/reviews/v08/skill-refinement-453/candidate/scripts/design-catalog.py",
+      "materialize",
+      "--style",
+      "field-notes",
+      "--intent",
+      "/home/nvidia/ping/productive-ui/docs/reviews/v08/skill-refinement-453/inputs/native-object-intent.json",
+      "--preview",
+      "collection-detail",
+      "--out",
+      "/home/nvidia/ping/productive-ui/evidence/v08/skill-refinement-453/nonrecord-preview-request"
+    ],
+    "exit_code": 1
+  }
+}

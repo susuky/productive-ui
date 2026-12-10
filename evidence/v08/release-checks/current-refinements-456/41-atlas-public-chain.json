@@ -1,0 +1,72 @@
+{
+  "startedAt": "2026-12-10T12:33:08.716272+00:00",
+  "baseline": {
+    "reusedExtraction": ".artifacts/completed-reviews-434/portable/atlas-refinement-369/after",
+    "archive": "https://github.com/susuky/productive-ui/releases/download/completed-reviews-386/atlas-refinement-369-full.tar.gz",
+    "exerciseArchive": "https://github.com/susuky/productive-ui/releases/download/completed-reviews-386/atlas-exercise-catalog.tar.gz",
+    "priorExtractionUse": "evidence/v08/release-checks/current-refinements-456/13-atlas457-public-reconstruction.json"
+  },
+  "method": "Apply published helpers to the existing extracted baseline; compare exact source lists and direct file bytes.",
+  "stages": [
+    {
+      "release": "atlas-design-463/b",
+      "prepare": {
+        "command": [
+          "node",
+          "/home/nvidia/ping/productive-ui/docs/reviews/v08/release-checks/current-refinements-456/prepare-atlas463.mjs",
+          "/home/nvidia/ping/productive-ui/.artifacts/current-refinements-456/reconstructed-atlas463-public41",
+          "b"
+        ],
+        "cwd": ".",
+        "exitCode": 0,
+        "milliseconds": 307,
+        "log": "evidence/v08/release-checks/current-refinements-456/41-atlas463-public-prepare.log"
+      },
+      "comparison": {
+        "expectedSource": ".artifacts/atlas-design-463/b/source",
+        "reconstructedSource": ".artifacts/current-refinements-456/reconstructed-atlas463-public41/atlas-source",
+        "expectedFiles": 1476,
+        "reconstructedFiles": 1476,
+        "different": [],
+        "missing": [],
+        "extra": [],
+        "completeFileBytesEqual": true
+      }
+    },
+    {
+      "release": "atlas-settings-473",
+      "prepare": {
+        "command": [
+          "node",
+          "/home/nvidia/ping/productive-ui/docs/reviews/v08/atlas-settings-473/prepare-atlas473.mjs",
+          "/home/nvidia/ping/productive-ui/.artifacts/current-refinements-456/reconstructed-atlas463-public41/atlas-source",
+          "/home/nvidia/ping/productive-ui/.artifacts/current-refinements-456/reconstructed-atlas473-public41"
+        ],
+        "cwd": ".",
+        "exitCode": 0,
+        "milliseconds": 630,
+        "log": "evidence/v08/release-checks/current-refinements-456/41-atlas473-public-prepare.log"
+      },
+      "comparison": {
+        "expectedSource": ".artifacts/atlas-settings-473/source",
+        "reconstructedSource": ".artifacts/current-refinements-456/reconstructed-atlas473-public41",
+        "expectedFiles": 1476,
+        "reconstructedFiles": 1476,
+        "different": [],
+        "missing": [],
+        "extra": [],
+        "completeFileBytesEqual": true
+      }
+    }
+  ],
+  "passed": true,
+  "buildEvidenceReused": {
+    "typecheck": "evidence/v08/atlas-settings-473/final-types.log",
+    "normalBuild": "evidence/v08/atlas-settings-473/settled-build.log",
+    "typecheckExitCode": 0,
+    "buildExitCode": 0
+  },
+  "buildDecision": "The reconstructed final 473 source is byte-equal to the frozen source whose normal typecheck and build already exited 0.",
+  "diskPercent": 78.1511731513308,
+  "finishedAt": "2026-12-10T12:33:10.346429+00:00"
+}

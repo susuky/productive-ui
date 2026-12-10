@@ -1,7 +1,7 @@
 ---
 name: productive-ui
 description: >-
-  Design and build polished, distinctive, working interfaces from a plain-language request. Use to create a website or app, improve an existing product, refine an already excellent interface, design systems and components, or review UI/UX and frontend quality. Covers visual direction, interaction, accessibility, responsive implementation, charts, editable diagrams, schedules and browser verification. Takes design decisions for users who have no design background.
+  Design and build polished, distinctive, working interfaces from a plain-language request. Use to create a website or app, improve an existing product, refine an already excellent interface, design systems and components, or review UI/UX and frontend quality. Covers visual direction, interaction, accessibility, responsive implementation, charts, editable diagrams, schedules and browser verification. Takes design decisions for users who have no design background. Also improves the project's agent workflow from its actual session and project history. Supports Chrome extensions and store preparation, real-component stress reports and state workbenches, live-effect explanations, Apple-style and heritage work, Brazilian Portuguese UI copy, selected Inspo/Together workflows, and sustained autonomous improvement.
 ---
 
 # Productive UI
@@ -14,6 +14,8 @@ Read project instructions and inspect the existing routes, components, assets an
 
 Write one brief in existing project notes: **person and goal → working object → next decision → completed result → device → work that must survive.** Infer ordinary design and engineering choices. Ask for a fact only when it changes an essential capability, recipient, brand restriction or irreversible action.
 
+Let the actual product state determine information weight. Read the lifecycle state and currently available action before choosing what leads the screen. All planned workout sets can be recorded while the session still offers rest, another set or Finish session; keep those actions and their deciding information available. A larger count earns emphasis when it helps the current decision. Resolve competing visual recipes against this task and state, then inspect the resulting ordinary action.
+
 Choose the scope from the request:
 
 | Request | First work | Completion |
@@ -21,8 +23,13 @@ Choose the scope from the request:
 | A specific defect or local polish | Operate the affected action; inherit the successful identity | Repair it and replay its nearest affected neighbor |
 | Better looks and use, a broad redesign, or an exceptional product | Follow the daily route; compare two compositions for its weakest recurring state | A visibly stronger ordinary journey **and** an observed improvement to its task |
 | A new product or flow | Compose one complete object and the result its recipient needs | A convincing end-to-end journey, then the remaining requested states |
+| Build/repair a Chrome extension or prepare its store release | [Chrome extensions](references/chrome-extensions.md) | Operated popup/panel/background journey and the requested CHROMEWEBSTORE.md |
+| Show a component under difficult inputs | [Scenario report](references/component-labs.md#make-a-scrollable-scenario-report) | Real component instances and observed breaks on a readable report page |
+| Work through every component state | [State workbench](references/component-labs.md#make-a-linkable-state-workbench) | Removable, linkable state controls with stable pending fixtures |
+| Explain a site's effect or animation | [Interface mechanisms](references/interface-mechanisms.md) | Actual paint layers and live motion explained with measured/derived/inferred evidence |
+| Improve a project while the person is away | [Autonomous session](references/autonomous-session.md) | Sustained evidenced batches, kept/reverted attempts and a useful return report |
 
-For an existing product, start with [refinement](references/refinement.md). Read one further reference when a concrete decision needs it, then return to the implementation. Keep the immediate plan to three actions: compose or repair, operate, compare. Cover the requested routes and states; keep working notes out of the product.
+For a specialist output above, follow its route immediately and complete that artifact. For design or implementation work on an existing product, start with [refinement](references/refinement.md). Read one further reference when a concrete decision needs it, then return to the implementation. Keep the immediate plan to three actions: compose or repair, operate, compare. Cover the requested routes and states; keep working notes out of the product.
 
 ## Make one working slice convincing
 
@@ -32,7 +39,7 @@ Use a strong populated **craft reference** for type, composition and material; u
 
 For a new identity or broad visual request, render **two materially different compositions of the same complete content and task** at the chosen point in the journey. Change the dominant object, reading order, type character or navigation/content relationship. View desktop and a narrow phone in reading and correction states before expanding screens or running broad checks.
 
-Choose from the painted result. A recognizable subject, deliberate type and clear next action should survive at normal size and as a thumbnail. If both routes look ordinary, change the main representation or asset. For a consequential direction, show the two frames to a fresh reviewer with only the user's task: ask which they would choose and what in the image decides it. Keep the first response; resolve its strongest concrete objection in the next paint.
+Judge each painted route against the requested quality before comparing them. Its subject, deliberate type and clear next action should survive at normal size and as a thumbnail. For a consequential direction, show both frames to a fresh reviewer with only the user's task. For an exceptional request, ask first whether either earns that description, then **A, B or neither** and what in the image decides it. Keep the first response. When neither meets the target, change the main representation or asset and repaint; resolve the strongest concrete objection before expanding the direction.
 
 Choose a compact grammar of type, spacing, semantic color, surfaces, controls and motion. Load actual licensed assets and inspect settled fonts, mixed scripts and image crops. Preserve an existing identity when its working states earn it. Use [art direction](references/art-direction.md) for unresolved composition.
 
@@ -70,7 +77,7 @@ Choose checks from what changed. Common rules above apply throughout; open a dee
 | Storage, offline behavior or installation updates | The affected failed write, whole-browser/server restart, offline return or existing installation update |
 | Native transfer or recipient delivery | Complete export into an empty recipient workspace, a useful next edit, full native values and original media |
 
-For affected web surfaces, use the existing [rendered audit](scripts/audit-page.mjs) with axe on default and active states, inspect the paint, and resolve relevant findings. Use both [200% text enlargement modes](references/measure.md#measure-two-text-enlargement-states) on changed active layouts. Use [workspace measurement](scripts/measure-workspace.mjs) for a concrete space or reachability question. Run relevant build and behavior checks; add regression coverage for a real changed behavior.
+For affected web surfaces, execute the [task accessibility pass](references/accessibility.md#finish-with-exercised-evidence) and [viewport pass](references/measure.md#inspect-the-changed-layout-across-widths): expose the actual state, run the existing rendered audit with axe, inspect the paint and operate completion. Use both [200% text enlargement modes](references/measure.md#measure-two-text-enlargement-states) on changed active layouts. Run relevant build and behavior checks; add regression coverage for a real changed behavior.
 
 Reuse unchanged evidence. Broaden checks when a new failure, shared dependency or required acceptance condition gives a concrete reason. Report task steps, readable space, retained context or actual composition; speed claims need traces or repeated timed tasks. [Measurement](references/measure.md) contains the methods.
 
@@ -79,6 +86,8 @@ For substantial work, have a fresh reviewer operate the result from the ordinary
 Finish when the requested journey works and its rendered identity remains convincing through ordinary use. Lead with the working result, matched before/after evidence and checks actually completed.
 
 ## Open only the reference needed now
+
+For a request to learn from sessions or improve the project's agent workflow, use [learning from work](references/learning-from-work.md). Follow the complete available history and project record into an authorized, operated improvement.
 
 Return to implementation after resolving the decision.
 
@@ -89,9 +98,10 @@ Return to implementation after resolving the decision.
 | Type/CJK, color, responsive space and RTL | [Typography](references/typography.md), [color](references/color.md), [layout](references/layout.md), [RTL decisions](references/layout.md#compose-and-operate-right-to-left-work) |
 | Shared components, design context and optional catalog search | [Design systems](references/design-systems.md) |
 | Feedback, interruption, reduced motion | [Motion](references/motion.md) |
-| Licensed media, maintained brand materials, stack guidance | [Brand production](references/brand-production.md) |
+| Licensed media, maintained brand materials, stack guidance | [Brand production](references/brand-production.md); [Inspo/Together methods](references/provider-design.md) for a selected provider workflow |
 | Stitch conversion or React Native/rendered walkthroughs | [Stitch](references/stitch-workflow.md), [screen outputs](references/screen-outputs.md) |
-| Platform behavior and current Apple guidance | [Platforms](references/platforms.md), [Apple lookup](references/apple-guidance.md) |
+| Browser primitives and support policy; native platform behavior | [Current web guidance](references/platforms.md#retrieve-current-web-platform-guidance), [platforms](references/platforms.md), [Apple lookup](references/apple-guidance.md) |
+| Apple-style web screens, retro/heritage direction or Brazilian Portuguese copy | [Selected Apple materials](references/apple-materials.md) |
 | Charts, units, missing observations, linked detail | Read [Charts](references/charts.md) before choosing the encoding |
 | Editable architecture, publication and native diagrams | [Diagrams](references/diagrams.md), [publication diagrams](references/publication-diagrams.md), [diagram import](references/diagram-import.md) |
 | Durations, dependencies, delay and critical paths | [Schedule networks](references/schedule-networks.md) |

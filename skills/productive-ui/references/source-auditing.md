@@ -1,6 +1,22 @@
-# Maintained source auditing and edit feedback
+# Maintained source tools and focused review
 
-Choose an optional engine for the observed need: Impeccable for source diagnostics or host feedback; Hallmark for its composition rules. Use the changed target and existing task replay.
+Choose the route for the current decision: [current browser implementation](platforms.md#retrieve-current-web-platform-guidance), [task accessibility](accessibility.md#finish-with-exercised-evidence), or [viewport inspection](measure.md#inspect-the-changed-layout-across-widths). Use Impeccable for source diagnostics or host feedback and Hallmark for its composition rules.
+
+## Retrieve a focused review method
+
+For a specialist pass, read the current upstream [better-accessibility](https://github.com/jakubkrehel/skills/blob/main/skills/better-accessibility/SKILL.md) or [viewport-audit](https://github.com/jakubkrehel/skills/blob/main/skills/viewport-audit/SKILL.md) method in the project tool cache:
+
+~~~sh
+review_route=viewport-audit
+review_dir=".tools/ui-review/$review_route"
+mkdir -p "$review_dir"
+curl --fail --location "https://raw.githubusercontent.com/jakubkrehel/skills/main/skills/$review_route/SKILL.md" --output "$review_dir/SKILL.md"
+curl --fail --location "https://raw.githubusercontent.com/jakubkrehel/skills/main/LICENSE" --output .tools/ui-review/LICENSE
+~~~
+
+Choose `better-accessibility` for changed semantics, input or focus; choose `viewport-audit` for changed width, wrapping or pane behavior. Retrieve a linked method file only when its component or browser operation is needed, retaining the same relative path, source URL and retrieval date. Read it fully and use the task's existing browser and evidence folder. These are maintained reference methods; Productive UI keeps the requested design scope and completes authorized repairs.
+
+Execute the corresponding pass linked above. Keep one result per cause: **state and width → observed blocked or awkward action → source criterion → owning change → same-state replay**. Carry the original finding and screenshot through the repair.
 
 ## Run Impeccable's maintained engine
 
@@ -16,6 +32,8 @@ node "$audit_cli" detect --list-rules --json
 node "$audit_cli" detect --json path/to/component.html
 node "$audit_cli" detect --sarif path/to/component.html > source-audit.sarif
 ```
+
+The current [npm entry](https://github.com/pbakaus/impeccable/blob/main/cli/bin/cli.js) resolves the official platform engine from the installed package and its optional platform dependency. Keep that package installation intact. For interactive structural variants, prepare the upstream reference/tool package and use the same engine through [Live design](live-design.md#use-the-maintained-live-engine); inspect its actual command help and returned session contract.
 
 Run against the changed source first. Retain the initial output, fix the source, and rerun the same target. Exit 0 means no primary findings, 1 an operational failure, and 2 findings. In CI, preserve that status while publishing the report. Read diagnostics before interpreting an empty report.
 

@@ -1,0 +1,97 @@
+{
+  "at": "2026-12-10T06:31:54.034Z",
+  "method": "Direct full-value comparison of every original record and draft; direct Buffer.equals for original attachment bytes. Exact account owner identifiers are remapped for comparison. No new digests are computed.",
+  "inputs": [
+    "inputs/40-author-complete.atlas",
+    "inputs/441-30-main-after-work.atlas"
+  ],
+  "outputs": [
+    "natives/50-main-after-work.atlas",
+    "natives/41-active-after-work.atlas",
+    "natives/64-recipient-continued.atlas"
+  ],
+  "legs": [
+    {
+      "label": "original-author-to-main-plan-edit",
+      "recordsBefore": 409,
+      "recordsAfter": 410,
+      "allOriginalIdsRetained": true,
+      "untouchedCount": 408,
+      "untouchedFullValuesEqual": true,
+      "expectedEditedIds": [
+        "8398e13c-7fcc-4a80-ab07-9780fe2eafbe"
+      ],
+      "addedIds": [
+        "e36af2fe-2aff-4c2a-8249-d28c3a2a2de3"
+      ],
+      "draftChangesAfterOwnerRemap": [
+        "planDrafts.0"
+      ],
+      "allOriginalMediaBytesEqual": true,
+      "mediaCount": 7
+    },
+    {
+      "label": "original-active-to-five-sets",
+      "recordsBefore": 409,
+      "recordsAfter": 409,
+      "allOriginalIdsRetained": true,
+      "untouchedCount": 406,
+      "untouchedFullValuesEqual": true,
+      "expectedEditedIds": [
+        "6931be9a-e60d-4d73-85a3-d844e7415516",
+        "213380b9-ab31-424a-99fd-e71a4d47230c",
+        "6086f46a-7e9d-4b30-b6ea-533649f20cdb"
+      ],
+      "addedIds": [],
+      "draftChangesAfterOwnerRemap": [],
+      "allOriginalMediaBytesEqual": true,
+      "mediaCount": 7
+    },
+    {
+      "label": "active-export-to-recipient-continued",
+      "recordsBefore": 409,
+      "recordsAfter": 409,
+      "allOriginalIdsRetained": true,
+      "untouchedCount": 408,
+      "untouchedFullValuesEqual": true,
+      "expectedEditedIds": [
+        "6931be9a-e60d-4d73-85a3-d844e7415516"
+      ],
+      "addedIds": [],
+      "draftChangesAfterOwnerRemap": [],
+      "allOriginalMediaBytesEqual": true,
+      "mediaCount": 7
+    }
+  ],
+  "intentionalChanges": {
+    "savedPlanDataExact": true,
+    "newPlanVersionTargetsExact": true,
+    "newPlanVersionNoteExact": true,
+    "newPlanVersionNumber": 2,
+    "recipientSessionDataExact": true,
+    "recipientCompleted": true,
+    "recipientNoteExact": true,
+    "completionTimestamp": "2026-12-10T06:25:54.641Z"
+  },
+  "drafts": {
+    "main": {
+      "before": 11,
+      "after": 10,
+      "consumed": "Saved Saturday plan draft as version 2",
+      "remainingSessionNoteDraftsExact": true
+    },
+    "active": {
+      "before": 11,
+      "after": 11,
+      "allFullValuesExactAfterOwnerRemap": true
+    },
+    "recipient": {
+      "before": 11,
+      "after": 11,
+      "allFullValuesExactAfterOwnerRemap": true
+    }
+  },
+  "fullValueCompanion": "66-full-value-preservation.json",
+  "rawDifferenceCompanion": "65-full-preservation-first-pass.json",
+  "passed": true
+}

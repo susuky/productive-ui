@@ -1,0 +1,5 @@
+export default async function(g){
+ const p=g.apps['after-complete'].page,observed=[];
+ for(const theme of ['Graphite','Track']){await p.getByRole('button',{name:'Appearance',exact:true}).click();const modal=p.getByRole('dialog');await modal.getByRole('button',{name:theme,exact:true}).click();await modal.getByRole('button',{name:'Apply',exact:true}).click();await modal.waitFor({state:'hidden'});await p.reload({waitUntil:'networkidle'});await p.getByRole('button',{name:'Appearance',exact:true}).waitFor({state:'visible'});await p.waitForTimeout(200);const value=await p.evaluate(()=>({theme:document.documentElement.dataset.atlasAppearance,scheme:document.documentElement.dataset.theme,bg:getComputedStyle(document.body).backgroundColor,accent:getComputedStyle(document.querySelector('.app-shell')).getPropertyValue('--accent'),overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth)}));observed.push({selected:theme,...value});await g.capture('theme-preference-'+theme.toLowerCase(),p);}
+ await g.fs.writeFile(g.path.join(g.evidence,'native-theme-preference.json'),JSON.stringify(observed,null,2));return observed;
+}

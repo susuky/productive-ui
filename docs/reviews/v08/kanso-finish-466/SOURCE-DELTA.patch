@@ -1,0 +1,197 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -4380,7 +4380,6 @@
+             />
+           )}
+           <div className="toolbar-actions">
+-            {!compact && <span className="record-property-controls" hidden={wideWorkspace || browseOnly || !active}/>}
+             {!browseOnly && active && !wideWorkspace && <DocumentTags key={active.id} tags={active.tags || []} disabled={opening} focus={editingTags === active.id} onFocus={() => setEditingTags("")} onSave={tags => { setTagsExpanded(true); void patchNote(active.id, { tags }); }} />}
+             {!wideWorkspace && (!active || browseOnly) && <WorkspaceModeMenu mode={workspaceMode} onSelect={mode => void applyWorkspaceMode(mode)}
+               navHidden={navHidden} listHidden={effectiveListHidden} onNav={() => setNavHidden(value => !value)}
+@@ -4414,11 +4413,6 @@
+             {!browseOnly && active && !wideWorkspace && (
+               <>
+ 
+-                {!compact && <button type="button" className="history-trigger" aria-label={uiText("版本歷史")}
+-                  title={uiText("版本歷史")} aria-pressed={panel === "history"}
+-                  aria-controls={panel === "history" ? "note-context-panel" : undefined} onClick={() => togglePanel("history")}>
+-                  <History size={16}/><span>{uiText("版本")}</span>
+-                </button>}
+                 <details className="document-menu">
+                   <summary className={"icon-button" + (compact ? " has-save-indicator" : "")} aria-labelledby={compact ? "note-actions-label current-note-save-status" : "note-actions-label"} title={uiText("筆記操作：移動、匯出與整理")}>
+                     <span id="note-actions-label" className="visually-hidden document-action-label">{uiText("筆記操作")}</span>
+@@ -4429,7 +4423,7 @@
+                     const action = (event.target as HTMLElement).closest("button,a");
+                     if (action && !action.closest("label,.document-utility")) event.currentTarget.closest("details")?.removeAttribute("open");
+                   }}>
+-                    {compact && <div className="document-utility mobile-document-state">{renderCurrentSaveStatus()}<span className="record-property-controls"/></div>}
++                    <div className="document-utility document-state">{compact && renderCurrentSaveStatus()}<span className="record-property-controls"/></div>
+                     <button type="button" onClick={event => {
+                       const trigger = event.currentTarget.closest("details")?.querySelector("summary");
+                       closeDocumentMenu();
+@@ -4437,6 +4431,7 @@
+                       setMoveNotes({ ids: [active.id], current: active.parentPageId ? "page-folder-" + active.parentPageId : active.notebook_id });
+                     }}>
+                       <Folder size={15} />{uiText("移至…")}</button>
++                    {active.kind === "document" && !hasCourseMaterial && !(active.expenseLedger || active.content?.expenseLedger) && <button type="button" onClick={() => document.querySelector<HTMLButtonElement>(".content-toolbar .note-find-trigger")?.click()}><Search size={15}/>{uiText("搜尋本文")}</button>}
+                 {compact && ["document", "markdown"].includes(active.kind) && <button
+                   className="mobile-format-action" type="button"
+                   aria-label={uiText("文字格式")} title={uiText("文字格式")}
+@@ -4448,11 +4443,12 @@
+                     trigger?.click();
+                   }}
+                 ><Type size={17}/><span>{uiText("格式")}</span></button>}
+-                {compact && <button type="button" className="mobile-history-action" aria-label={uiText("版本歷史")}
++                {<button type="button" className="document-history-action" aria-label={uiText("版本歷史")}
+                   title={uiText("版本歷史")} aria-pressed={panel === "history"}
+                   aria-controls={panel === "history" ? "note-context-panel" : undefined} onClick={() => togglePanel("history")}>
+                   <History size={16}/><span>{uiText("版本")}</span>
+                 </button>}
++                    <div className="note-task-menu-host"/>
+                     <button onClick={()=>void createChildPage(active.id)}><Plus size={15}/>{active.kind==="database"?uiText("新增資料列"):uiText("新增子頁面")}</button>
+                     {active.parentPageId&&!active.record&&<button onClick={()=>void createChildPage(active.parentPageId!)}><Plus size={15}/>{uiText("新增同層頁面")}</button>}
+                     <button onClick={() => {
+@@ -4502,7 +4498,7 @@
+ <div className="document-utility"><WorkspaceMentions embedded name={displayName} onOpen={(id,block)=>{closeDocumentMenu();void openNote(id,block);}}/>{!opening && !active.trashed && <DevicePresence embedded noteId={active.id}/>}</div>
+ <details className="document-submenu"><summary><span>{uiText("顯示與工作區")}</span><ChevronRight size={14}/></summary><div className="document-submenu-items">                    <button className="mobile-tab-action" onClick={() => showCommands(true)}><Plus size={15} />{uiText("在新分頁開啟")}</button>
+                     <button aria-expanded={!headerCollapsed} aria-controls="document-heading" onClick={() => setHeaderCollapsed(value => !value)}>{headerCollapsed ? <ChevronDown size={15}/> : <ChevronUp size={15}/>} {headerCollapsed ? uiText("展開頂部") : uiText("收合頂部")}</button>
+-                    <button className="mobile-agent-action" aria-pressed={agent} onClick={() => { setAgent(!agent); if (!agent) setPanel(""); }}><Sparkles size={15}/>{uiText("AI 助理")}</button>
++                    <button className="document-agent-action" aria-pressed={agent} onClick={() => { setAgent(!agent); if (!agent) setPanel(""); }}><Sparkles size={15}/>{uiText("AI 助理")}</button>
+                     {editorPanes.length > 0 && <button onClick={() => setSplitDirection(value => value === "horizontal" ? "vertical" : "horizontal")}><Columns2 size={15}/>{uiText("切換分割方向")}</button>}
+                     <WorkspaceModeMenu embedded mode={workspaceMode} onSelect={mode => void applyWorkspaceMode(mode)}
+                       navHidden={navHidden} listHidden={effectiveListHidden} onNav={() => setNavHidden(value => !value)}
+@@ -4881,7 +4877,7 @@
+           onClick={() => void showKnowledgeDesk()}><Compass size={21} /><span>{uiText("總覽")}</span></button>
+         <button type="button" aria-label={uiText("搜尋工作區")} onClick={() => showCommands()}><Search size={21} /><span>{uiText("搜尋")}</span></button>
+         <button type="button" className="mobile-dock-capture" data-ui-action="capture" data-has-draft={hasCaptureDraft || undefined} aria-label={captureLabel} onClick={() => void openCapture()}>
+-          <SquarePen size={21} /><span>{uiText(hasCaptureDraft ? "草稿" : "記錄")}</span></button>
++          <SquarePen size={21} /><span>{uiText("記錄")}</span></button>
+         <button type="button" aria-current={tasksView ? "page" : undefined} onClick={() => void showTasks()}>
+           <ListChecks size={21} /><span>{uiText("任務")}</span></button>
+       </nav>}
+--- a/src/components/BlockEditor.tsx
++++ b/src/components/BlockEditor.tsx
+@@ -1682,7 +1682,7 @@
+       >
+         <SideMenuController sideMenu={LayoutSideMenu} floatingUIOptions={{ elementProps: { style: { zIndex: 4 } } }} />
+         <FormattingToolbarController
+-          floatingUIOptions={{ useFloatingOptions: { placement: "bottom-start" }, elementProps: { style: { zIndex: 1200 } } }}
++          floatingUIOptions={{ useFloatingOptions: { placement: "bottom-start" }, useTransitionStylesProps: { duration: { open: 80, close: 0 } }, useTransitionStatusProps: { duration: { open: 80, close: 0 } }, elementProps: { style: { zIndex: 1200 } } }}
+           formattingToolbar={() => (
+             <FormattingToolbar>
+               {getFormattingToolbarItems().map(item => item.key === "fileDownloadButton"
+--- a/src/components/DocumentTags.tsx
++++ b/src/components/DocumentTags.tsx
+@@ -1,5 +1,5 @@
+ import { t as uiText, useLocale } from "../lib/i18n";
+-import { useEffect, useId, useRef, useState } from "react";
++import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+ import { Tag, X } from "lucide-react";
+ import { useAnchoredPopover } from "../lib/useAnchoredPopover";
+ import { isComposingKey } from "../lib/keyboard";
+@@ -16,7 +16,12 @@
+   useLocale();
+   const id = useId(), fieldId = useId();
+   const trigger = useRef<HTMLButtonElement>(null), panel = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null);
+-  const popover = useAnchoredPopover(trigger, panel, 360);
++  const anchor = useRef<HTMLElement | null>(null);
++  useLayoutEffect(() => {
++    const button = trigger.current;
++    anchor.current = button?.getClientRects().length ? button : button?.closest(".toolbar-actions")?.querySelector<HTMLElement>(".document-menu > summary") || null;
++  });
++  const popover = useAnchoredPopover(anchor, panel, 360);
+   const [working, setWorking] = useState(tags), [text, setText] = useState("");
+   const original = useRef(tags), history = useRef<string[][]>([]);
+   useEffect(() => {
+--- a/src/components/NoteFind.tsx
++++ b/src/components/NoteFind.tsx
+@@ -65,7 +65,11 @@
+ 
+   function close(returnFocus = true) {
+     setOpen(false);
+-    if (returnFocus) requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
++    if (returnFocus) requestAnimationFrame(() => {
++      const button = trigger.current;
++      const owner = button?.getClientRects().length ? button : host.current?.closest(".content-toolbar")?.querySelector<HTMLElement>(".document-menu > summary");
++      owner?.focus({ preventScroll: true });
++    });
+   }
+   function begin() {
+     document.querySelectorAll(".content-toolbar details[open]").forEach(menu => menu.removeAttribute("open"));
+--- a/src/components/NoteTasks.tsx
++++ b/src/components/NoteTasks.tsx
+@@ -23,7 +23,7 @@
+   const [items,setItems]=useState<Candidate[]>([]),[selected,setSelected]=useState(""),[draft,setDraft]=useState<TaskDraft|null>(null);
+   const [linked,setLinked]=useState<PersonalTask|null>(null);
+   // The surface ref is attached after child layout effects on a fresh note.
+-  useEffect(()=>{setHeading(host.current?.closest(".note-primary")?.closest(".content-workspace")?.querySelector(".content-toolbar .toolbar-actions")||host.current?.querySelector(".document-heading .document-properties")||host.current?.querySelector(".document-heading")||null);},[note.id,host]);
++  useEffect(()=>{setHeading(host.current?.closest(".note-primary")?.closest(".content-workspace")?.querySelector(".content-toolbar .note-task-menu-host, .content-toolbar:not(.has-note) .toolbar-actions")||host.current?.querySelector(".document-heading .document-properties")||host.current?.querySelector(".document-heading")||null);},[note.id,host]);
+   useEffect(()=>{
+     let timer:ReturnType<typeof setTimeout>|undefined,disposed=false;
+     const read=()=>{if(!disposed)setCount(noteTodoItems(note.kind,session.doc).filter(item=>!item.checked).length);};
+@@ -113,7 +113,7 @@
+   const label=linked?uiText("編輯任務"):uiText("安排待辦");
+   if(!heading)return null;
+   return <>
+-    {count>0&&createPortal(<div className="note-task-entry"><button type="button" aria-label={uiText("安排待辦，")+count+uiText(" 項未完成")} title={uiText("安排待辦")} onClick={()=>void prepare()}><CalendarDays size={16}/><span className="note-task-label">{uiText("安排待辦")}</span>{count>1&&<span className="note-task-count">{count}</span>}</button>{notice&&<span role="status">{notice}</span>}</div>,heading)}
++    {count>0&&createPortal(<div className="note-task-entry"><button type="button" aria-label={uiText("安排待辦，")+count+uiText(" 項未完成")} title={uiText("安排待辦")} onClick={event=>{event.currentTarget.closest(".document-menu")?.querySelector("summary")?.focus({preventScroll:true});void prepare();}}><CalendarDays size={16}/><span className="note-task-label">{uiText("安排待辦")}</span>{count>1&&<span className="note-task-count">{count}</span>}</button>{notice&&<span role="status">{notice}</span>}</div>,heading)}
+     {open&&<StructuredDialog label={label} className="task-editor note-task-dialog" onClose={()=>{if(!saving)setOpen(false);}}>
+       <form onSubmit={event=>{event.preventDefault();void save();}}><header><h2>{label}</h2><button type="button" className="icon-button" aria-label={uiText("關閉")} disabled={saving} onClick={()=>setOpen(false)}><X size={18}/></button></header>
+         {loading?<p role="status">{uiText("載入待辦…")}</p>:draft?<fieldset disabled={saving}>
+--- a/src/visual-direction-444.css
++++ b/src/visual-direction-444.css
+@@ -382,3 +382,54 @@
+  .note-primary .note-workspace.kind-document .block-formatting > .writing-bold { display:none; }
+  .note-primary .note-workspace.kind-document .block-formatting .mobile-inline-bold { display:flex; }
+ }
++
++/* Finish 466 A: the note identity owns the header; existing menus own commands. */
++.content-toolbar.has-note .toolbar-actions > :is(.document-tags-trigger,.outline-trigger,.agent-toggle),
++.content-toolbar.has-note .tab-area > .tab-add,
++.content-toolbar.has-note .note-find-trigger { display:none; }
++.content-toolbar.has-note .note-find { position:static; }
++.content-toolbar.has-note .note-find-panel { inset-inline-end:12px; inset-block-start:calc(100% + 6px); }
++.content-toolbar.has-note > .toolbar-actions { flex:0 0 auto; gap:6px; }
++.content-toolbar.has-note .document-menu .document-agent-action { display:flex; }
++
++.content-toolbar.has-note .document-menu .document-state {
++ display:flex; align-items:center; flex-wrap:wrap; gap:4px; margin:0 0 4px; padding:0 0 4px;
++ border-block-start:0; border-block-end:1px solid var(--border);
++}
++.content-toolbar.has-note .document-menu .document-state:not(:has(button)) { display:none; }
++.content-toolbar.has-note .document-menu .document-state .save-status .save-status-trigger {
++ inline-size:auto; min-inline-size:44px; gap:6px; padding-inline:8px; justify-content:flex-start;
++}
++.content-toolbar.has-note .document-menu .document-state .save-status .save-status-trigger > .save-status-label {
++ display:inline; max-inline-size:none; white-space:normal;
++}
++.content-toolbar.has-note .document-menu .document-state .save-status .save-status-compact { display:none; }
++.content-toolbar.has-note .document-menu .record-property-controls { display:flex; flex:1; }
++.content-toolbar.has-note .document-menu .record-property-controls > :is(.record-add-property,.record-property-toggle) {
++ display:flex; inline-size:auto; min-block-size:44px; gap:8px; padding:8px 10px; font-size:.875rem;
++}
++.content-toolbar.has-note .toolbar-actions .document-menu .record-property-controls > :is(.record-add-property,.record-property-toggle) > span { display:inline; }
++.content-toolbar.has-note .document-menu .note-task-entry { display:flex; margin:0; gap:4px; max-inline-size:none; }
++.content-toolbar.has-note .document-menu .note-task-entry > button {
++ display:flex; align-items:center; justify-content:flex-start; inline-size:100%; min-block-size:44px;
++ padding:8px 10px; border:0; border-radius:6px; gap:8px; color:var(--text); background:transparent;
++}
++.content-toolbar.has-note .document-menu .note-task-entry > button:hover { background:var(--hover); }
++.content-toolbar.has-note .document-menu .note-task-entry .note-task-label { display:inline; font:inherit; color:inherit; }
++.content-toolbar.has-note .document-menu .note-task-entry .note-task-count { margin-inline-start:auto; font:inherit; color:var(--muted); }
++.content-toolbar.has-note .document-menu .note-task-entry > [role=status] { max-inline-size:100%; white-space:normal; }
++.content-toolbar.has-note .document-menu .document-history-action { display:flex; gap:8px; min-block-size:44px; }
++
++@media(max-width:760px) {
++ .workspace .content-toolbar.has-note > .tab-area.has-current-note {
++  flex:1 1 0%; inline-size:auto; min-inline-size:0; max-inline-size:none;
++ }
++ .workspace .content-toolbar.has-note .tab-area.has-current-note .mobile-tabs-trigger.icon-button {
++  flex:1 1 auto; inline-size:100%; min-inline-size:0; max-inline-size:none; padding-inline:4px; gap:4px;
++ }
++ .content-toolbar.has-note .tab-area.has-current-note .mobile-current-identity .mobile-current-title {
++  font-size:.875rem; line-height:1.4;
++ }
++ .content-toolbar.has-note > .toolbar-actions { gap:0; }
++ .content-toolbar.has-note .note-find-panel { position:fixed; inset-inline:10px; inset-block-start:calc(var(--content-toolbar-size,52px) + 6px); }
++}

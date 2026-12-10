@@ -1,0 +1,90 @@
+{
+  "startedAt": "2026-12-10T16:28:03.928006+00:00",
+  "steps": [
+    {
+      "name": "static-case-render",
+      "command": [
+        "node",
+        "scripts/render-case-index.mjs",
+        "http://127.0.0.1:30120",
+        "/home/nvidia/ping/productive-ui/evidence/v08/release-checks/current-refinements-456/64-render"
+      ],
+      "exitCode": 0,
+      "log": "evidence/v08/release-checks/current-refinements-456/64-static-case-render.log"
+    },
+    {
+      "name": "syntax-0",
+      "command": [
+        "node",
+        "--check",
+        "docs/site.js"
+      ],
+      "exitCode": 0,
+      "log": "evidence/v08/release-checks/current-refinements-456/64-syntax-0.log"
+    },
+    {
+      "name": "syntax-1",
+      "command": [
+        "node",
+        "--check",
+        "docs/cases/product-data.js"
+      ],
+      "exitCode": 0,
+      "log": "evidence/v08/release-checks/current-refinements-456/64-syntax-1.log"
+    },
+    {
+      "name": "syntax-2",
+      "command": [
+        "node",
+        "--check",
+        "docs/cases/products.js"
+      ],
+      "exitCode": 0,
+      "log": "evidence/v08/release-checks/current-refinements-456/64-syntax-2.log"
+    },
+    {
+      "name": "syntax-3",
+      "command": [
+        "node",
+        "--check",
+        "scripts/render-product-studies.mjs"
+      ],
+      "exitCode": 0,
+      "log": "evidence/v08/release-checks/current-refinements-456/64-syntax-3.log"
+    },
+    {
+      "name": "syntax-4",
+      "command": [
+        "node",
+        "--check",
+        "skills/productive-ui/scripts/capture-design.mjs"
+      ],
+      "exitCode": 0,
+      "log": "evidence/v08/release-checks/current-refinements-456/64-syntax-4.log"
+    },
+    {
+      "name": "project-check",
+      "command": [
+        "python3",
+        "scripts/check.py"
+      ],
+      "exitCode": 0,
+      "log": "evidence/v08/release-checks/current-refinements-456/64-project-check.log"
+    }
+  ],
+  "fullHistoricalViewerRepeated": false,
+  "caseServer": {
+    "pid": 356101,
+    "exitCode": -15
+  },
+  "projectCheckWarnings": [],
+  "shipping": {
+    "candidate": 496,
+    "files": 68,
+    "bytes": 799148,
+    "allCompleteBytesEqual": true
+  },
+  "passed": true,
+  "port30120OpenAfter": false,
+  "finishedAt": "2026-12-10T16:28:11.614830+00:00"
+}

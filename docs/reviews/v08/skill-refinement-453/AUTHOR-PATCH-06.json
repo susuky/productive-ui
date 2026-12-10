@@ -1,0 +1,36 @@
+{
+  "author_mode": "informed",
+  "apply_after": "AUTHOR-PATCH-05.json",
+  "scope": "docs/reviews/v08/skill-refinement-453/candidate/",
+  "operations": [
+    {
+      "path": "docs/reviews/v08/skill-refinement-453/candidate/scripts/audit-interface.mjs",
+      "old_text": "      if (!controlName(el)) findings.push({rule:'control-name', selector:loc});\n      const clipping = clippedControl(el, r);",
+      "new_text": "      if (!controlName(el)) findings.push({rule:'control-name', selector:loc});\n      const emptyMaterialField = el.matches('textarea.pui-control,input.pui-control:not([type]),input.pui-control:is([type=text],[type=search],[type=email],[type=tel],[type=url],[type=password],[type=number])')\n        && !el.value && !el.placeholder && el !== document.activeElement;\n      if (emptyMaterialField) {\n        const inside = background(el), outside = background(el.parentElement);\n        if (inside && outside) {\n          const pairRatio = (a, b) => (Math.max(lum(a), lum(b)) + .05) / (Math.min(lum(a), lum(b)) + .05);\n          const fillRatio = pairRatio(inside, outside);\n          const borders = ['Top','Right','Bottom','Left']\n            .filter(side => parseFloat(s['border' + side + 'Width']) > 0 && !['none','hidden'].includes(s['border' + side + 'Style']))\n            .map(side => {\n              const color = rgba(s['border' + side + 'Color']);\n              if (!color) return null;\n              const paint = over(color, inside);\n              return Math.min(pairRatio(paint, inside), pairRatio(paint, outside));\n            });\n          if (borders.includes(null)) {\n            manual.push({rule:'control-boundary-contrast', selector:loc, reason:'Inspect the non-sRGB boundary paint'});\n          } else {\n            const borderRatio = Math.max(0, ...borders);\n            if (fillRatio + .001 < 3 && borderRatio + .001 < 3) {\n              findings.push({rule:'control-boundary-contrast', selector:loc,\n                required:3, fillRatio:round(fillRatio), borderRatio:round(borderRatio)});\n            }\n          }\n        } else {\n          manual.push({rule:'control-boundary-contrast', selector:loc, reason:'Inspect the actual boundary against its painted background'});\n        }\n      }\n      const clipping = clippedControl(el, r);"
+    },
+    {
+      "path": "docs/reviews/v08/skill-refinement-453/candidate/references/design-systems.md",
+      "old_text": "# Design systems: carry decisions into code\n",
+      "new_text": "# Design systems: carry decisions into code\n\nRoutes: [Establish the product's direction](#establish-the-products-direction) · [Produce one reusable system for the first complete flow](#produce-one-reusable-system-for-the-first-complete-flow) · [Persist only the context that changes decisions](#persist-only-the-context-that-changes-decisions) · [Turn visual decisions into useful roles](#turn-visual-decisions-into-useful-roles) · [Keep composition and behavior coherent](#keep-composition-and-behavior-coherent) · [Worked recipe: extend an established queue](#worked-recipe-extend-an-established-queue) · [Finish the representative slice](#finish-the-representative-slice) · [Exchange a design system across pages and tools](#exchange-a-design-system-across-pages-and-tools) · [Carry editable Figma decisions into existing code](#carry-editable-figma-decisions-into-existing-code) · [Query a maintained design catalog](#query-a-maintained-design-catalog)\n"
+    },
+    {
+      "path": "docs/reviews/v08/skill-refinement-453/candidate/references/brand-production.md",
+      "old_text": "# Produce a branded site with real materials\n",
+      "new_text": "# Produce a branded site with real materials\n\nRoutes: [Find a direction, then render it](#find-a-direction-then-render-it) · [Explore a wider maintained material collection](#explore-a-wider-maintained-material-collection) · [Use Taste's material or complete page-production route](#use-tastes-material-or-complete-page-production-route) · [Compose the first useful frame from the working object](#compose-the-first-useful-frame-from-the-working-object) · [Materialize a coherent product system](#materialize-a-coherent-product-system) · [Apply and reuse the materials](#apply-and-reuse-the-materials) · [Choose and prepare media](#choose-and-prepare-media) · [Finish and prove the result](#finish-and-prove-the-result)\n"
+    },
+    {
+      "path": "docs/reviews/v08/skill-refinement-453/candidate/references/live-design.md",
+      "old_text": "# Compare design variants on a running interface\n",
+      "new_text": "# Compare design variants on a running interface\n\nRoutes: [Use the maintained live engine](#use-the-maintained-live-engine) · [Run the picker](#run-the-picker) · [Program API](#program-api) · [Accept a source-backed proposal](#accept-a-source-backed-proposal) · [Compare Svelte component structures](#compare-svelte-component-structures) · [Install edit feedback](#install-edit-feedback) · [Accept, edit source, and reload](#accept-edit-source-and-reload) · [Sources](#sources)\n"
+    },
+    {
+      "path": "docs/reviews/v08/skill-refinement-453/candidate/references/apple-guidance.md",
+      "old_text": "# Apple guidance lookup and source-cited review\n",
+      "new_text": "# Apple guidance lookup and source-cited review\n\nRoutes: [Find the applicable rule](#find-the-applicable-rule) · [Broader topics and framework boundaries](#broader-topics-and-framework-boundaries) · [Read and apply the current source](#read-and-apply-the-current-source) · [Operate the review actions](#operate-the-review-actions) · [Audit the concrete capability in source](#audit-the-concrete-capability-in-source) · [Keep the current review sources available locally](#keep-the-current-review-sources-available-locally) · [Review through four useful perspectives](#review-through-four-useful-perspectives) · [Translate the principle into the project's framework](#translate-the-principle-into-the-projects-framework) · [Index ownership and maintenance](#index-ownership-and-maintenance)\n"
+    }
+  ],
+  "immediate_commands": [
+    "node --check docs/reviews/v08/skill-refinement-453/candidate/scripts/audit-interface.mjs"
+  ],
+  "scope_note": "The new boundary finding targets the existing generated .pui-control empty unfocused text field, using the audit's existing paint helpers. This is a scoped addition to the existing audit, not a new verification system. Long modified references gain compact routing links."
+}

@@ -1,0 +1,20 @@
+function showProduct(name, remember = false) {
+ const product=productStages[name],stage=document.querySelector('.product-stage');
+ if(!product||!stage)return;
+ stage.dataset.product=name;stage.dataset.native=String(Boolean(product.native));
+ const img=document.getElementById('stage-image'),phone=document.getElementById('stage-phone');
+ img.src=product.image;img.alt=product.alt;
+ if(product.width&&product.height){img.width=product.width;img.height=product.height;}
+ else{img.removeAttribute('width');img.removeAttribute('height');}
+ phone.srcset=product.mobileImage||product.image;
+ if(product.mobileWidth&&product.mobileHeight){phone.width=product.mobileWidth;phone.height=product.mobileHeight;}
+ else{phone.removeAttribute('width');phone.removeAttribute('height');}
+ const link=document.getElementById('stage-link');link.href=product.href;link.setAttribute('aria-label',product.label);
+ document.getElementById('stage-title').textContent=product.title;document.getElementById('stage-type').textContent=product.type;
+ document.querySelectorAll('.product-tabs [data-product]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.product===name)));
+ if(remember){
+  const url=new URL(location.href);
+  if(name==='atlas')url.searchParams.delete('work');else url.searchParams.set('work',name);
+  history.replaceState(history.state,'',url);
+ }
+}

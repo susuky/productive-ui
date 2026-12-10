@@ -1,0 +1,34 @@
+{
+  "archive": "evidence/v08/actual-cold-458/kanso443-source-build.tar.gz",
+  "bytes": 50153476,
+  "archiveEntries": 1409,
+  "source": ".artifacts/ordinary-refinement-443/visual-v4-a/source",
+  "build": ".artifacts/ordinary-refinement-443/visual-v4-a/dist",
+  "dependencyDirectory": "source/node_modules symlink omitted; package-lock.json included",
+  "package": {
+    "name": "kanso",
+    "version": "1.0.0",
+    "scripts": {
+      "dev": "node scripts/dev.mjs",
+      "build": "tsc --noEmit && vite build",
+      "start": "node server/index.mjs",
+      "pretest": "npm run build",
+      "test": "node --test --test-concurrency=2 tests/*.test.mjs",
+      "test:e2e": "playwright test",
+      "test:performance": "node scripts/performance.mjs",
+      "test:html": "npm run build && playwright test html-authoring.spec.ts",
+      "test:properties": "node --test --test-concurrency=2 tests/*.property.test.mjs",
+      "test:properties:browser": "node scripts/run-browser-properties.mjs",
+      "test:invariants": "verification/.venv/bin/python verification/prove_invariants.py",
+      "benchmark:database": "node scripts/benchmark-database-hotpaths.mjs",
+      "benchmark:editor": "node scripts/benchmark-editor-http.mjs",
+      "test:graph:audit": "node scripts/test-graph-audit.mjs",
+      "test:portable-workspace": "node scripts/test-portable-workspace.mjs",
+      "test:cross-device-notes": "node scripts/test-cross-device-notes.mjs",
+      "test:daily-workflows": "node scripts/test-daily-workflows.mjs",
+      "test:ai-live": "node tests/agent-live.browser.mjs"
+    }
+  },
+  "launcher": "docs/reviews/v08/actual-cold-458/launch-kanso.mjs",
+  "comparator": "docs/reviews/v08/actual-cold-458/compare-native.py"
+}

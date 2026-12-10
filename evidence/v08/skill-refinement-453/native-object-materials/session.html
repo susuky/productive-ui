@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Session timeline</title><link rel="stylesheet" href="brand.css">
+<style>
+body{margin:0;background:var(--color-background);color:var(--color-text);font-family:var(--type-body);font-size:var(--type-size-body);line-height:1.5}main{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,3rem)}header{display:flex;align-items:baseline;gap:1rem;justify-content:space-between}h1{font-family:var(--type-display);font-size:clamp(1.8rem,5vw,3rem);margin:.5rem 0}h2{font-size:1.2rem;margin:2rem 0 .8rem}ol{padding:0;list-style:none}li{border-block-end:1px solid var(--color-border);padding:1rem 0;display:flex;justify-content:space-between;gap:1rem}button{font:inherit;min-height:44px;padding:.65rem 1rem;border:1px solid var(--color-control-border);border-radius:4px;color:var(--color-text);background:var(--color-raised);cursor:pointer}button.primary{background:var(--color-accent);color:var(--color-action-text);border-color:var(--color-accent)}button:focus-visible{outline:3px solid var(--color-accent);outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}.muted{color:var(--color-muted)}@media(max-width:30rem){header{display:block}.actions button{flex:1}}
+</style></head><body><main><header><h1 id="heading">Session in progress</h1><p class="muted" id="progress"></p></header><section aria-labelledby="exercise"><h2 id="exercise"></h2><ol id="sets"></ol><div class="actions"><button id="add" type="button">Add a set</button><button id="finish" class="primary" type="button">Finish session</button></div><p id="status" role="status"></p></section></main>
+<script type="module">
+const intent=await(await fetch('design-system.intent.json')).json();
+const key='productive-ui-native-session-453';
+let state=JSON.parse(localStorage.getItem(key)||'null')||structuredClone(intent.examples[0]);
+const id=name=>document.getElementById(name);
+function render(){
+ const finished=state.session_status==='finished';
+ id('heading').textContent=finished?'Session finished':'Session in progress';
+ id('progress').textContent=state.recorded_sets+' sets recorded · '+state.planned_sets+' planned';
+ id('exercise').textContent=state.exercise;
+ id('sets').replaceChildren(...Array.from({length:state.recorded_sets},(_,i)=>{const li=document.createElement('li');const label=document.createElement('span');label.textContent='Set '+(i+1);const status=document.createElement('span');status.textContent='Recorded';li.append(label,status);return li}));
+ id('add').hidden=finished;id('finish').hidden=finished;
+ localStorage.setItem(key,JSON.stringify(state));window.sessionState=structuredClone(state);
+}
+id('add').addEventListener('click',()=>{state.recorded_sets+=1;id('status').textContent='Set recorded. Session is in progress.';render()});
+id('finish').addEventListener('click',()=>{state.session_status='finished';state.available_actions=[];id('status').textContent='Session saved.';render()});
+render();
+</script></body></html>
