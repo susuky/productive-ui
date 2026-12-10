@@ -94,7 +94,7 @@ Start from a running app, a screenshot, existing brand material or a native diag
 
 The public site has readable initial HTML, canonical and social metadata, structured data, a sitemap and traceable evidence. [Public observations](docs/discoverability/README.md).
 
-This work produced the separate [AI Discoverability repository](https://github.com/susuky/ai-discoverability) for traditional SEO, GEO and LLMO. Its [actual publication case](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/evidence-navigation-391) records readable initial HTML, current evidence navigation and observed public responses. Google rank one for the unquoted query productive-ui remains an unmet target in the retained observation.
+This work produced the separate [AI Discoverability repository](https://github.com/susuky/ai-discoverability) for traditional SEO, GEO and LLMO. Its [readable product-study case](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/product-studies-436) records readable initial HTML, current evidence navigation and observed public responses. Google rank one for the unquoted query productive-ui remains an unmet target in the retained observation.
 
 ## Contribute
 

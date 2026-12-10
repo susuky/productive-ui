@@ -94,7 +94,7 @@ Reviewer 先封存自己的標準與第一眼印象，操作完整工作，再�
 
 公開網站具備可直接閱讀的初始 HTML、canonical 與社群 metadata、結構化資料、sitemap，以及可追溯的原始證據。[公開觀察](docs/discoverability/README.md)。
 
-獨立公開的 [AI Discoverability repo](https://github.com/susuky/ai-discoverability) 處理 SEO、GEO 與 LLMO；[evidence-navigation-391 案例](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/evidence-navigation-391) 保留發布與證據導覽，**24 個測試通過**。Google 最新留存回應為 **HTTP 429**；此前完成的觀察包含八筆 organic 結果，均未出現 owned 網站或 repo。[較早完整 app 發布案例](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/promotion-362) 仍保留原始路由記錄。
+獨立公開的 [AI Discoverability repo](https://github.com/susuky/ai-discoverability) 處理 SEO、GEO 與 LLMO；[產品案例發布實測](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/product-studies-436)保留六個相同網址的完整前後回應；三個正式入口各一頁的檢查均無 finding，並已確認專案 sitemap 成員資格。Google 最新留存回應為 **HTTP 429**；此前完成的觀察包含八筆 organic 結果，均未出現 owned 網站或 repo。[較早完整 app 發布案例](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/promotion-362) 仍保留原始路由記錄。
 
 ## 參與改進
 
