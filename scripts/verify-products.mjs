@@ -8,7 +8,7 @@ import { cases } from '../docs/cases/product-data.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const docs = resolve(root, 'docs');
-const output = resolve(root, '.artifacts/case-viewer-review');
+const output = resolve(root, process.env.PRODUCT_CASE_REPORT_DIR || '.artifacts/case-viewer-review');
 const results = { cases: [], viewports: [], checks: [], pageErrors: [] };
 let server, browser, baseURL = process.env.BASE_URL;
 if (!baseURL) {

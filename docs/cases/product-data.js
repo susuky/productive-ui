@@ -8,6 +8,51 @@ export const cases = [
     "afterCommit": "Independent complete candidate314",
     "views": [
       {
+        "id": "atlas428-active-desktop",
+        "label": "Record a workout · desktop",
+        "width": 1440,
+        "height": 1000,
+        "description": "Four complete exercise cards replace two fully visible cards in the same 1440×1000 workspace.",
+        "before": "products/training-atlas/v08/iteration-428/06-before-active-desktop.png",
+        "after": "products/training-atlas/v08/iteration-428/13-after-active-desktop.png"
+      },
+      {
+        "id": "atlas428-journal-desktop",
+        "label": "Find a session · desktop",
+        "width": 1440,
+        "height": 1000,
+        "description": "The same query, date range and complete workspace; the actual input grows from 32.3125px to 911.578125px.",
+        "before": "products/training-atlas/v08/iteration-428/03-before-desktop-query.png",
+        "after": "products/training-atlas/v08/iteration-428/16-after-desktop-query.png"
+      },
+      {
+        "id": "atlas428-journal-phone",
+        "label": "Find a session · phone",
+        "width": 390,
+        "height": 844,
+        "description": "The same 90 seconds query and two results; first result moves from y375.78125 to y299.390625.",
+        "before": "products/training-atlas/v08/iteration-428/04-before-390-query.png",
+        "after": "products/training-atlas/v08/iteration-428/17-after-390-query.png"
+      },
+      {
+        "id": "atlas428-journal-narrow",
+        "label": "Find a session · narrow phone",
+        "width": 320,
+        "height": 640,
+        "description": "The same query and complete content; first result moves from y423.78125 to y321.78125.",
+        "before": "products/training-atlas/v08/iteration-428/05-before-320-query.png",
+        "after": "products/training-atlas/v08/iteration-428/18-after-320-query.png"
+      },
+      {
+        "id": "atlas428-active-phone",
+        "label": "Record a workout · phone",
+        "width": 390,
+        "height": 844,
+        "description": "The same complete exercise/set content in the active phone workspace.",
+        "before": "products/training-atlas/v08/iteration-428/07-before-active-390.png",
+        "after": "products/training-atlas/v08/iteration-428/14-after-active-390.png"
+      },
+      {
         "id": "atlas414-today-desktop",
         "label": "Today · desktop · 414",
         "width": 1440,
@@ -4007,56 +4052,144 @@ export const cases = [
       "phone": "atlas-refinement314-today-phone-normal"
     },
     "currentPublication": {
-      "release": "actual-refinement-414",
-      "report": "../reviews/v08/actual-refinement-414/REPORT.md",
-      "task": "Continue the current training, revisit a recent session and write the complete Plan comfortably.",
-      "beforeCommit": "Frozen 408 source",
-      "afterCommit": "Frozen 414 portable source",
-      "capture": "Matched application captures at the stated viewport using complete original work.",
+      "release": "actual-refinement-428",
+      "report": "../reviews/v08/actual-refinement-428/REPORT.md",
+      "task": "Record the next set and find a past session without losing the training context.",
+      "beforeCommit": "Frozen 414 source with complete 422 work",
+      "afterCommit": "Frozen 428 portable source",
+      "capture": "Matched real application captures with the same complete workspace and stated viewport.",
       "changes": [
-        "Current training and actual weights form one ordered working sheet.",
-        "Recent sessions sit in the existing log heading.",
-        "A long Plan note uses one scroll owner with a reachable Save action."
+        "Four complete exercise cards fit the desktop training workspace while set inputs retain their touch height.",
+        "Session search expands into the available width, with the matching records closer to its controls on phones.",
+        "Exercise history, previous values, notes and estimates remain part of the working session."
       ],
       "checks": [
-        "Same complete original input in both versions: 379 records, seven media entries and 13 drafts.",
-        "At 320px with 200% text, usable Plan editing height changes from 49px to 642px.",
-        "Native typing, Undo/Redo, save and reopen retain the complete 1,442-character continuation."
+        "The same full input contains 383 records, seven media entries and twelve drafts.",
+        "The actual desktop search input grows from 32.3125px to 911.578125px; the first matching result at 390px moves from y375.78125 to y299.390625.",
+        "All eight Journal views, filters, clear/reset, previous sets and estimated 1RM are operated with the complete work."
       ],
-      "kept": "All original record IDs, seven media entries and original binary contents remain. The completed Plan draft becomes saved versions; the other twelve drafts retain their full values.",
-      "iteration": "Fourteen changed files, independent portable build and complete native continuation.",
-      "method": "Rendered original and independently reconstructed candidate with the same complete input. Direct text enlargement and native Chromium 200% zoom are recorded separately.",
-      "review": "Independent 422: 85/100; daily use Yes; first-glance exceptional No; world-class No. Complete-work preservation scores 5/5.",
-      "viewIds": [
-        "atlas414-today-desktop",
-        "atlas414-today-phone",
-        "atlas414-plan-phone",
-        "atlas414-plan-text200"
-      ],
+      "kept": "All 383 original record IDs and seven original media files remain. The meaningful note continuation changes one record; the other 382 payloads retain their complete values. The twelve unfinished drafts remain, including the original 1,433-character Lower A note.",
+      "iteration": "Four changed source files; rebuilt application, original before/after frames, complete native continuation and an empty receiving workspace.",
+      "method": "Identical complete inputs, search text, dates and viewports. Native typing, Undo/Redo, save/reopen, original media and an empty receiver are recorded separately from visual measurements.",
+      "review": "Independent 430: 8.87/10; daily use Yes; first-sight exceptional No; world-class No. Complete-work preservation scores 10/10. The remaining findings concern deeper visual consistency, unfinished-work discovery and recent Health readings.",
       "defaultViews": {
-        "desktop": "atlas414-today-desktop",
-        "phone": "atlas414-today-phone"
+        "desktop": "atlas428-active-desktop",
+        "phone": "atlas428-journal-phone"
       },
       "evidence": [
         {
-          "label": "Complete before/after report",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-414/REPORT.md"
+          "label": "Matched changes and measurements",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-428/REPORT.md"
         },
         {
-          "label": "Build and run the complete source",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-414/PORTABLE.md"
+          "label": "Rebuild and run the complete source",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-428/PORTABLE.md"
+        },
+        {
+          "label": "Four-file source change",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-428/source-overlay.patch"
         },
         {
           "label": "Complete native output",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-414/natives/42-complete-final.atlas"
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-428/natives/50-complete-receiver.atlas"
         },
         {
-          "label": "Independent product review — 85/100",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-cold-422/PRODUCT-VERDICT.md"
+          "label": "Independent product review — 8.87/10",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-cold-430/PRODUCT.md"
         }
+      ],
+      "study": {
+        "slug": "training-atlas",
+        "headline": "A clearer next set.",
+        "description": "Record the next set. Find a past session. Productive UI gives Training Atlas more working space while preserving complete records, media and drafts.",
+        "desktop": "atlas428-active-desktop",
+        "phone": "atlas428-active-phone",
+        "imageAlt": "Training Atlas shows exercise names, previous sets and the current weight, reps and effort together.",
+        "imageCaption": "The complete active workout in candidate 428. Desktop and phone captures retain the original exercise and set content.",
+        "conditions": "Before and after use the same complete workspace, viewport and task. Pixel values are rounded here; the source report retains the measured values.",
+        "metrics": [
+          [
+            "Complete exercise cards · 1440×1000",
+            "2",
+            "4"
+          ],
+          [
+            "Search input width · desktop",
+            "32.3px",
+            "911.6px"
+          ],
+          [
+            "First result position · 390px",
+            "375.8px",
+            "299.4px"
+          ],
+          [
+            "Three-set card height",
+            "538.7px",
+            "437.6px"
+          ]
+        ],
+        "native": "The receiving workspace imports the complete backup and continues the note to 1,797 saved characters, with a 1,901-character unfinished continuation. All seven original media files are opened or downloaded on both sides."
+      },
+      "viewIds": [
+        "atlas428-active-desktop",
+        "atlas428-journal-desktop",
+        "atlas428-journal-phone",
+        "atlas428-journal-narrow",
+        "atlas428-active-phone"
       ]
     },
     "publicationHistory": [
+      {
+        "release": "actual-refinement-414",
+        "report": "../reviews/v08/actual-refinement-414/REPORT.md",
+        "task": "Continue the current training, revisit a recent session and write the complete Plan comfortably.",
+        "beforeCommit": "Frozen 408 source",
+        "afterCommit": "Frozen 414 portable source",
+        "capture": "Matched application captures at the stated viewport using complete original work.",
+        "changes": [
+          "Current training and actual weights form one ordered working sheet.",
+          "Recent sessions sit in the existing log heading.",
+          "A long Plan note uses one scroll owner with a reachable Save action."
+        ],
+        "checks": [
+          "Same complete original input in both versions: 379 records, seven media entries and 13 drafts.",
+          "At 320px with 200% text, usable Plan editing height changes from 49px to 642px.",
+          "Native typing, Undo/Redo, save and reopen retain the complete 1,442-character continuation."
+        ],
+        "kept": "All original record IDs, seven media entries and original binary contents remain. The completed Plan draft becomes saved versions; the other twelve drafts retain their full values.",
+        "iteration": "Fourteen changed files, independent portable build and complete native continuation.",
+        "method": "Rendered original and independently reconstructed candidate with the same complete input. Direct text enlargement and native Chromium 200% zoom are recorded separately.",
+        "review": "Independent 422: 85/100; daily use Yes; first-glance exceptional No; world-class No. Complete-work preservation scores 5/5.",
+        "viewIds": [
+          "atlas414-today-desktop",
+          "atlas414-today-phone",
+          "atlas414-plan-phone",
+          "atlas414-plan-text200"
+        ],
+        "defaultViews": {
+          "desktop": "atlas414-today-desktop",
+          "phone": "atlas414-today-phone"
+        },
+        "evidence": [
+          {
+            "label": "Complete before/after report",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-414/REPORT.md"
+          },
+          {
+            "label": "Build and run the complete source",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-414/PORTABLE.md"
+          },
+          {
+            "label": "Complete native output",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-414/natives/42-complete-final.atlas"
+          },
+          {
+            "label": "Independent product review — 85/100",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-cold-422/PRODUCT-VERDICT.md"
+          }
+        ]
+      },
       {
         "release": "actual-refinement-396",
         "report": "../reviews/v08/actual-refinement-396/README.md",
@@ -4117,6 +4250,60 @@ export const cases = [
     "beforeCommit": "Frozen complete candidate308",
     "afterCommit": "Independent complete candidate323",
     "views": [
+      {
+        "id": "kanso427-overview-desktop",
+        "label": "Find your notes · desktop",
+        "width": 1440,
+        "height": 900,
+        "description": "Same complete 42-note input. The full notebook name fits one line in its existing column.",
+        "before": "products/kanso/v08/iteration-427/419-populated-1440.png",
+        "after": "products/kanso/v08/iteration-427/427-populated-1440.png"
+      },
+      {
+        "id": "kanso427-overview-phone",
+        "label": "Find your notes · phone",
+        "width": 390,
+        "height": 844,
+        "description": "Same complete 37-note input and order; complete rows visible increase from 4 to 5.",
+        "before": "products/kanso/v08/iteration-427/419-37-overview390-settled.png",
+        "after": "products/kanso/v08/iteration-427/427-37-overview390-settled.png"
+      },
+      {
+        "id": "kanso427-empty-phone",
+        "label": "Start a note · phone",
+        "width": 390,
+        "height": 844,
+        "description": "Two genuinely empty workspaces at 390px; the primary action moves from y283.390625 to y192.3125.",
+        "before": "products/kanso/v08/iteration-427/419-empty390.png",
+        "after": "products/kanso/v08/iteration-427/427-empty390.png"
+      },
+      {
+        "id": "kanso427-edit-short",
+        "label": "Write · short phone",
+        "width": 390,
+        "height": 400,
+        "description": "Same original note and editing state; actions use the existing header.",
+        "before": "products/kanso/v08/iteration-427/419-edit390x400.png",
+        "after": "products/kanso/v08/iteration-427/427-final-edit390x400.png"
+      },
+      {
+        "id": "kanso427-history-short",
+        "label": "Read a version · short phone",
+        "width": 390,
+        "height": 400,
+        "description": "Same full note/version; usable reading area grows from 125.8125px to 239.8125px.",
+        "before": "products/kanso/v08/iteration-427/419-history-read390x400.png",
+        "after": "products/kanso/v08/iteration-427/427-final-history-read390x400.png"
+      },
+      {
+        "id": "kanso427-map-desktop",
+        "label": "Navigate a note · desktop",
+        "width": 1440,
+        "height": 900,
+        "description": "Same complete 1,583-character note and 32 paragraph destinations.",
+        "before": "products/kanso/v08/iteration-427/419-index-reading1440.png",
+        "after": "products/kanso/v08/iteration-427/427-index-reading1440.png"
+      },
       {
         "id": "kanso419-find-staffing-phone",
         "label": "Find a passage · phone · 419",
@@ -7686,49 +7873,138 @@ export const cases = [
       "phone": "kanso-refinement323-phone-normal"
     },
     "currentPublication": {
-      "release": "novice-builder-419",
-      "report": "../reviews/v08/novice-builder-419/RESULT.md",
-      "task": "Find the staffing passage in the complete working note and continue writing.",
-      "beforeCommit": "Frozen400",
-      "afterCommit": "Frozen419 ordinary-brief output",
-      "capture": "Two real application captures from the same complete note and arrival task.",
+      "release": "actual-refinement-427",
+      "report": "../reviews/v08/actual-refinement-427/RESULT.md",
+      "task": "Find a working note, keep writing, revisit a version and return to the same place.",
+      "beforeCommit": "Frozen 419 Index source",
+      "afterCommit": "Frozen 427 integrated source",
+      "capture": "Matched real application captures using the complete source input named for each view.",
       "changes": [
-        "A document map exposes meaningful destinations in ordinary text paragraphs.",
-        "The same staffing passage is reached in three actions before and two after.",
-        "The Index composition preserves a continuous writing surface and uses the existing phone toolbar."
+        "The populated note list fits more complete entries while long notebook names stay readable.",
+        "Writing, save feedback and history controls share the existing header, preserving the short phone's reading area.",
+        "Document search, native editing, paragraph navigation and return-to-reading position stay connected."
       ],
       "checks": [
-        "Matched 390×844 view, complete note text and the same destination block.",
-        "The complete native workspace is imported and continued in a genuinely empty recipient.",
-        "Final native work contains 37 notes, 142 versions, 25 attachments and one original unfinished draft."
+        "Desktop comparison uses the complete 42-note input; the matched phone overview uses the separate complete 37-note input.",
+        "At 390×400, history reading height grows from 125.8125px to 239.8125px.",
+        "The same 1,583-character note retains all 32 paragraph destinations; the reading position returns to 690px after Back and reload."
       ],
-      "kept": "Original note blocks, 139 original versions, 25 attachments and the unfinished draft remain; actual new work and its saved versions are retained in the full output.",
-      "iteration": "Independent ordinary-brief execution using frozen Skill 416, with two rendered compositions and a selected Index design.",
-      "method": "Before: open search, type the passage name, choose the matching note. After: open the document map and choose the passage. Complete text and destination match.",
-      "review": "The independent builder result is frozen. Its product review and exact-package adoption judgment are recorded separately.",
-      "viewIds": [
-        "kanso419-find-staffing-phone"
-      ],
+      "kept": "Every original note and version payload, all 25 attachment files and the original unfinished draft remain. The complete 424 input and the separate 419 workspace are operated and exported independently.",
+      "iteration": "Seventeen changed source files; complete source and build archives, two complete native continuations and original failed attempts.",
+      "method": "Full content and viewport match for each pair. The 42-note and 37-note comparisons retain separate inputs. Native Undo/Redo, finding, history restore, save/reload and empty-recipient continuation are operated in the actual app.",
+      "review": "Independent 431: 89.7/100 (89.72 unrounded); daily use Yes; exceptional first sight No; world-class Not yet. Complete native transfer passes. Remaining findings concern consecutive title Undo, the 320px active-note label and sustained writing composition.",
       "defaultViews": {
-        "desktop": "kanso419-find-staffing-phone",
-        "phone": "kanso419-find-staffing-phone"
+        "desktop": "kanso427-overview-desktop",
+        "phone": "kanso427-overview-phone"
       },
       "evidence": [
         {
-          "label": "Actual result and all original attempts",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-builder-419/RESULT.md"
+          "label": "Changes, full work and original attempts",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-427/RESULT.md"
         },
         {
           "label": "Which frames are matched",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-builder-419/FRAME-PAIRING.md"
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-427/FRAME-PAIRING.md"
         },
         {
           "label": "Complete source, build and native work",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-builder-419/REVIEWER-START.md"
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-427/REVIEWER-START.md"
+        },
+        {
+          "label": "Complete receiving workspace",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-427/natives/final-receiver-workspace.zip"
+        },
+        {
+          "label": "Independent product review — 89.7/100",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-cold-431/PRODUCT.md"
         }
+      ],
+      "study": {
+        "slug": "kanso",
+        "headline": "Stay with the writing.",
+        "description": "A clearer note list and more room to write. Productive UI keeps Kanso’s complete notes, versions, attachments and unfinished work together.",
+        "desktop": "kanso427-overview-desktop",
+        "phone": "kanso427-overview-phone",
+        "imageAlt": "Kanso presents complete working notes with their notebook names and recent activity in a continuous list.",
+        "imageCaption": "Candidate 427's populated overview. Desktop uses the complete 42-note input; the phone comparison uses its separate 37-note workspace.",
+        "conditions": "Each measurement compares the same full input, task and viewport. The source report keeps the two native workspaces separate and records all original attempts.",
+        "metrics": [
+          [
+            "Complete list rows · 390px",
+            "4",
+            "5"
+          ],
+          [
+            "Largest list row height",
+            "179.4px",
+            "127.7px"
+          ],
+          [
+            "History reading height · 390×400",
+            "125.8px",
+            "239.8px"
+          ],
+          [
+            "Long notebook name · desktop",
+            "2 lines",
+            "1 line"
+          ]
+        ],
+        "native": "The final receiving workspace contains 43 notes, 165 versions, 25 attachments and the original unfinished draft with its file. A second, separate continuation contains 38 notes, 143 versions, 25 attachments and the original draft."
+      },
+      "viewIds": [
+        "kanso427-overview-desktop",
+        "kanso427-overview-phone",
+        "kanso427-empty-phone",
+        "kanso427-edit-short",
+        "kanso427-history-short",
+        "kanso427-map-desktop"
       ]
     },
     "publicationHistory": [
+      {
+        "release": "novice-builder-419",
+        "report": "../reviews/v08/novice-builder-419/RESULT.md",
+        "task": "Find the staffing passage in the complete working note and continue writing.",
+        "beforeCommit": "Frozen400",
+        "afterCommit": "Frozen419 ordinary-brief output",
+        "capture": "Two real application captures from the same complete note and arrival task.",
+        "changes": [
+          "A document map exposes meaningful destinations in ordinary text paragraphs.",
+          "The same staffing passage is reached in three actions before and two after.",
+          "The Index composition preserves a continuous writing surface and uses the existing phone toolbar."
+        ],
+        "checks": [
+          "Matched 390×844 view, complete note text and the same destination block.",
+          "The complete native workspace is imported and continued in a genuinely empty recipient.",
+          "Final native work contains 37 notes, 142 versions, 25 attachments and one original unfinished draft."
+        ],
+        "kept": "Original note blocks, 139 original versions, 25 attachments and the unfinished draft remain; actual new work and its saved versions are retained in the full output.",
+        "iteration": "Independent ordinary-brief execution using frozen Skill 416, with two rendered compositions and a selected Index design.",
+        "method": "Before: open search, type the passage name, choose the matching note. After: open the document map and choose the passage. Complete text and destination match.",
+        "review": "The independent builder result is frozen. Its product review and exact-package adoption judgment are recorded separately.",
+        "viewIds": [
+          "kanso419-find-staffing-phone"
+        ],
+        "defaultViews": {
+          "desktop": "kanso419-find-staffing-phone",
+          "phone": "kanso419-find-staffing-phone"
+        },
+        "evidence": [
+          {
+            "label": "Actual result and all original attempts",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-builder-419/RESULT.md"
+          },
+          {
+            "label": "Which frames are matched",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-builder-419/FRAME-PAIRING.md"
+          },
+          {
+            "label": "Complete source, build and native work",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-builder-419/REVIEWER-START.md"
+          }
+        ]
+      },
       {
         "release": "skill-cold-400",
         "report": "../reviews/v08/skill-cold-400/PORTABLE.md",

@@ -1,0 +1,1 @@
+export default async g=>{const p=g.source.page;await p.setViewportSize({width:390,height:844});await p.getByRole('button',{name:'Back to list',exact:true}).click();await p.waitForTimeout(250);const s=await g.capture('11-training-list-390',p);return {image:s.image,body:s.state.body,aria:await p.locator('main').ariaSnapshot()};};

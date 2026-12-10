@@ -1,0 +1,164 @@
+{
+  "reviewer": "kanso-cold-431",
+  "task_id": "bcbb294164cf49b2b3b832c2b1b62fd2",
+  "candidate": "Kanso427 frozen candidate",
+  "sealed_at": "2026-12-10T00:42:10.373Z",
+  "phase": "product_only",
+  "rubric": "RUBRIC.md",
+  "rubric_changed_after_exposure": false,
+  "source_inspected": false,
+  "skill_inspected": false,
+  "other_reviews_inspected": false,
+  "target_grade": null,
+  "dimensions": [
+    {
+      "id": "visual",
+      "label": "Visual design and information hierarchy",
+      "weight": 22,
+      "score": 8.4,
+      "reason": "The editorial overview is distinctive and readable. The active editor has a more conventional visual hierarchy and dense top chrome."
+    },
+    {
+      "id": "daily",
+      "label": "Daily writing and reading",
+      "weight": 22,
+      "score": 8.8,
+      "reason": "Finding, body selection/Undo/Redo, selected-title replacement, history restore, saving and exact reading-position return passed. Consecutive title typing has per-character Undo unlike the native textarea control."
+    },
+    {
+      "id": "continuity",
+      "label": "Continuity and complete ownership",
+      "weight": 24,
+      "score": 9.8,
+      "reason": "Both complete native inputs and the empty-receiver continuation retained complete values, ordered content and original bytes. New work continued and survived reopening."
+    },
+    {
+      "id": "responsive",
+      "label": "Small screens and enlarged text",
+      "weight": 14,
+      "score": 9.3,
+      "reason": "390px,320px,390x400 draft and editing,23px reading text,and native Chrome200% remained operable. The320px active-note label has only52px."
+    },
+    {
+      "id": "discovery",
+      "label": "Discovery and mental model",
+      "weight": 10,
+      "score": 8.3,
+      "reason": "Collection search, writing and draft entry are clear. Narrow active headers devote most width to icons and require learning their purposes."
+    },
+    {
+      "id": "finish",
+      "label": "Interaction finish and feedback",
+      "weight": 8,
+      "score": 8.8,
+      "reason": "Calm saved/import/export feedback, full-screen mobile history and preserved reading context. Title Undo granularity is the clearest mismatch in polish."
+    }
+  ],
+  "weighted_total": 89.72,
+  "display_score": 89.7,
+  "verdicts": {
+    "daily_use": {
+      "answer": "yes",
+      "reason": "Pleasant reading/writing and unusually complete continuity made the tested daily workflow dependable."
+    },
+    "exceptional_first_sight": {
+      "answer": "no",
+      "reason": "The editorial index is attractive; the active editor and narrow header do not reach my predeclared exceptional standard."
+    },
+    "world_class_for_ordinary_user": {
+      "answer": "not_yet",
+      "reason": "Strong finished daily software, with a reproducible native-title Undo mismatch and remaining hierarchy/discovery friction."
+    }
+  },
+  "material_data_loss_observed": false,
+  "findings": [
+    {
+      "id": "K431-1",
+      "severity": "medium",
+      "topic": "Consecutive title input Undo",
+      "observation": "Typing ' - review' then Ctrl+Z yielded ' - revie'; plain native textarea in the same browser restored the complete original title in one Ctrl+Z. Selected whole-title replacement Undo/Redo succeeded.",
+      "evidence": [
+        "native-undo-redo.json",
+        "title-selection-undo.json",
+        "plain-native-title-control.json"
+      ]
+    },
+    {
+      "id": "K431-2",
+      "severity": "low",
+      "topic": "320px active note identity",
+      "observation": "The top current-note control has52px width and truncates the working title to a few characters while icon controls retain44px each.",
+      "evidence": [
+        "first-active-320.png",
+        "first-active-320.json",
+        "mobile320-history.json"
+      ]
+    },
+    {
+      "id": "K431-3",
+      "severity": "design_judgment",
+      "topic": "First-sight character",
+      "observation": "The populated serif index is the strongest composition. The active editor's conventional typography and toolbar reduce the distinctiveness of the sustained experience.",
+      "evidence": [
+        "FIRST-IMPRESSIONS.md",
+        "first-populated-1440.png",
+        "first-import-result.png"
+      ]
+    }
+  ],
+  "native_results": {
+    "initial_main": {
+      "notes": 43,
+      "versions": 165,
+      "attachments": 25,
+      "notebooks": 6,
+      "links": 9,
+      "drafts": 1,
+      "draft_files": 1,
+      "all_document_bytes_equal": true,
+      "all_version_bytes_equal": true,
+      "all_attachment_bytes_equal": true
+    },
+    "empty_receiver_roundtrip": {
+      "notes_before_import": 0,
+      "notes": 43,
+      "versions": 170,
+      "attachments": 25,
+      "notebooks": 6,
+      "links": 9,
+      "drafts": 1,
+      "draft_files": 1,
+      "all_document_bytes_equal": true,
+      "all_version_bytes_equal": true,
+      "all_attachment_bytes_equal": true,
+      "meaningful_edit_survived_reopen": true,
+      "versions_after_continuation": 171
+    },
+    "independent": {
+      "notes": 38,
+      "versions": 143,
+      "attachments": 25,
+      "notebooks": 6,
+      "links": 7,
+      "drafts": 1,
+      "draft_files": 1,
+      "all_document_bytes_equal": true,
+      "all_version_bytes_equal": true,
+      "all_attachment_bytes_equal": true
+    }
+  },
+  "comparison_method": "Top-level entity collections matched by identity; nested arrays compared in order; complete values inspected. Original attachment, document, version and draft-file bytes compared directly. Archive differences were25 attachment storage paths,exported_at,and sourceOrigins. No hashes.",
+  "evidence_root": "evidence/v08/kanso-cold-431",
+  "primary_evidence": [
+    "initial-import-ordered-comparison.json",
+    "receiver-ordered-comparison.json",
+    "receiver-final-ordered-changes.json",
+    "independent-ordered-comparison.json",
+    "receiver-continuation-settled.json",
+    "reading-and-saving.json",
+    "native-browser-zoom.json",
+    "draft-continuity.json",
+    "opened-original-attachment-comparison.json"
+  ],
+  "harness_failures_retained": true
+}

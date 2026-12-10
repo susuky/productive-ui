@@ -1,0 +1,1 @@
+export default async s=>{const env={...process.env,DISPLAY:':431'};s.spawnSync('import',['-window','root',s.path.join(s.evidence,'native-save-after-type.png')],{env,encoding:'utf8',timeout:5000});const r=s.spawnSync('xwininfo',['-root','-tree'],{env,encoding:'utf8'});return {windows:r.stdout,evidenceFiles:await s.fs.readdir(s.evidence)};};

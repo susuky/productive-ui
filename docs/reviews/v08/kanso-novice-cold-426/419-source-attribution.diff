@@ -1,0 +1,194 @@
+--- /home/nvidia/ping/productive-ui/.artifacts/skill-cold-400/candidate/source/src/App.tsx	2026-12-09 23:26:04.687082031 +0800
++++ /home/nvidia/ping/productive-ui/.artifacts/novice-builder-419/candidate/source/src/App.tsx	2026-12-10 05:13:56.352367369 +0800
+@@ -144,7 +144,7 @@
+ import { useContextMenu } from "./components/ContextMenu";
+ import NotebookPicker from "./components/NotebookPicker";
+ import NotebookSelect from "./components/NotebookSelect";
+-import { blockHeadings, type OutlineHeading } from "./lib/documentOutline";
++import { blockNavigation, type OutlineHeading } from "./lib/documentOutline";
+ import OutlineNavigation from "./components/OutlineNavigation";
+ import {
+   api,
+@@ -4390,7 +4390,7 @@
+               </button>
+             )}
+             {!browseOnly && active && !wideWorkspace && ["document", "markdown"].includes(active.kind) && outline.length >= 3 && <button
+-              className="outline-trigger" type="button" aria-label={uiText("章節")} title={uiText("文件章節")}
++              className="outline-trigger" type="button" aria-label={uiText("文件導覽")} title={uiText("文件導覽")}
+               aria-expanded={panel === "outline"} aria-controls="note-context-panel"
+               onClick={() => togglePanel("outline")}><List size={16}/></button>}
+             {!compact && currentSaveStatus}
+@@ -4452,7 +4452,7 @@
+                     {(active.kind === "document" ||
+                       active.kind === "markdown") && (
+                       <button onClick={() => togglePanel("outline")}>
+-                        <List size={15} />{uiText("文件大綱")}</button>
++                        <List size={15} />{uiText("文件導覽")}</button>
+                     )}
+                     <button
+                       onClick={() => {
+@@ -4720,14 +4720,14 @@
+             onPointerDown={event => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); }}
+             onPointerMove={event => { if (!event.currentTarget.hasPointerCapture(event.pointerId)) return; const rect=event.currentTarget.parentElement!.getBoundingClientRect(); setPanelWidth(Math.max(280,Math.min(600,rect.right-event.clientX))); }}
+             onPointerUp={event => event.currentTarget.releasePointerCapture(event.pointerId)}/>
+-          <aside id="note-context-panel" className={"context-panel" + (panel === "history" ? " history-panel" : "") + (panel === "graph" ? " graph-inspector" : panel === "outline" ? " outline-panel" : "")} aria-label={panel === "graph" ? uiText("局部圖譜") : panel === "links" ? uiText("關聯知識") : panel === "history" ? uiText("版本歷史") : uiText("文件大綱")}>
++          <aside id="note-context-panel" className={"context-panel" + (panel === "history" ? " history-panel" : "") + (panel === "graph" ? " graph-inspector" : panel === "outline" ? " outline-panel" : "")} aria-label={panel === "graph" ? uiText("局部圖譜") : panel === "links" ? uiText("關聯知識") : panel === "history" ? uiText("版本歷史") : uiText("文件導覽")}>
+             <header>
+               <h2>
+                 {panel === "graph" ? uiText("局部圖譜") : panel === "links"
+                   ? uiText("關聯知識")
+                   : panel === "history"
+                     ? uiText("版本歷史")
+-                    : uiText("文件大綱")}
++                    : uiText("文件導覽")}
+               </h2>
+               {panel === "history" && (<button type="button" className="version-snapshot-btn" aria-label={uiText("建立版本快照")}
+                     title={uiText("建立版本快照")} disabled={savingSnapshot}
+@@ -5376,8 +5376,8 @@
+         onAskAgent={selection => { setAgentSelection(selection); setAgent(true); setPanel(""); }}
+         onBlocksChange={(note, blocks) => {
+           if (activeId.current === note.id) {
+-            const headings = blockHeadings(blocks);
+-            setOutline(old => headings.length === old.length && headings.every((h, i) => h.id === old[i].id && h.title === old[i].title && h.level === old[i].level) ? old : headings);
++            const headings = blockNavigation(blocks);
++            setOutline(old => headings.length === old.length && headings.every((h, i) => h.id === old[i].id && h.title === old[i].title && h.level === old[i].level && h.kind === old[i].kind && h.shortLabel === old[i].shortLabel) ? old : headings);
+           }
+           const latest = cache.current.get(note.id) || note;
+           cacheNote({ ...latest, content: { ...latest.content, blocks } });
+
+--- /home/nvidia/ping/productive-ui/.artifacts/skill-cold-400/candidate/source/src/components/OutlineNavigation.tsx	2026-12-09 20:56:21.330979479 +0800
++++ /home/nvidia/ping/productive-ui/.artifacts/novice-builder-419/candidate/source/src/components/OutlineNavigation.tsx	2026-12-10 05:32:22.437794629 +0800
+@@ -1,5 +1,5 @@
+ import { t as uiText, useLocale } from "../lib/i18n";
+-import { useEffect, useState } from "react";
++import { useEffect, useRef, useState } from "react";
+ import type { EditorView } from "codemirror";
+ import {
+   revealOutlineHeading,
+@@ -31,6 +31,11 @@
+   useLocale();
+   const [current, setCurrent] = useState("");
+   const [query, setQuery] = useState("");
++  const listRef = useRef<HTMLElement>(null);
++  useEffect(() => {
++    listRef.current?.querySelector<HTMLElement>('[aria-current="location"]')?.scrollIntoView({ block: "nearest" });
++  }, [current]);
++  const passages = headings.some(heading => heading.kind === "passage");
+   const visible = headings.filter(heading => heading.title.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
+   function navigate(heading: OutlineHeading) {
+     setCurrent(heading.id);
+@@ -167,30 +172,31 @@
+   }, [headings]);
+ 
+   if (!headings.length)
+-    return <p className="empty-message">{uiText("加入標題後會出現在這裡。")}</p>;
++    return <p className="empty-message">{uiText("筆記有文字後會出現在這裡。")}</p>;
+   return (
+     <>
+-      {headings.length >= 12 && <input className="outline-search" type="search" aria-label={uiText("尋找章節")}
+-        placeholder={uiText("尋找章節")} value={query} onChange={event => setQuery(event.target.value)}
++      {headings.length >= 12 && <input className="outline-search" type="search" aria-label={uiText(passages ? "尋找段落" : "尋找章節")}
++        placeholder={uiText(passages ? "尋找段落" : "尋找章節")} value={query} onChange={event => setQuery(event.target.value)}
+         onKeyDown={event => {
+           if (event.key === "Enter" && visible.length === 1) { event.preventDefault(); navigate(visible[0]); }
+           if (event.key === "ArrowDown") { event.preventDefault(); event.currentTarget.nextElementSibling?.querySelector<HTMLButtonElement>("button")?.focus(); }
+         }}/>}
+-      <nav aria-label={uiText("文件章節")} className="ks-outline-list">
++      <nav ref={listRef} aria-label={uiText(passages ? "文件段落" : "文件章節")} className={"ks-outline-list" + (passages ? " passage-list" : "")}>
+       {visible.map((heading) => (
+         <button
+           type="button"
+-          className="outline-link"
++          className={"outline-link" + (heading.shortLabel ? " passage-short-label" : "")}
+           title={heading.title}
+           key={heading.id}
+           aria-current={current === heading.id ? "location" : undefined}
+           style={{ paddingInlineStart: 12 + (heading.level - 1) * 12 }}
+           onClick={() => navigate(heading)}
+         >
++          {passages && <span className="outline-number" aria-hidden="true">{String(headings.indexOf(heading) + 1).padStart(2, "0")}</span>}
+           <span className="outline-label">{heading.title}</span>
+         </button>
+       ))}
+-      {!visible.length && <p className="empty-message" role="status">{uiText("沒有符合的章節")}</p>}
++      {!visible.length && <p className="empty-message" role="status">{uiText(passages ? "沒有符合的段落" : "沒有符合的章節")}</p>}
+       </nav>
+     </>
+   );
+
+--- /home/nvidia/ping/productive-ui/.artifacts/skill-cold-400/candidate/source/src/lib/documentOutline.ts	2026-12-09 20:56:21.324979153 +0800
++++ /home/nvidia/ping/productive-ui/.artifacts/novice-builder-419/candidate/source/src/lib/documentOutline.ts	2026-12-10 05:12:21.070811117 +0800
+@@ -1,4 +1,4 @@
+-export type OutlineHeading = { id: string; title: string; level: number };
++export type OutlineHeading = { id: string; title: string; level: number; kind?: "passage"; shortLabel?: boolean };
+ 
+ type Block = {
+   id?: string;
+@@ -43,6 +43,19 @@
+   return headings;
+ }
+ 
++/** Plain work notes remain navigable without changing their native structure. */
++export function blockNavigation(blocks: Block[]): OutlineHeading[] {
++  const headings = blockHeadings(blocks);
++  if (headings.length) return headings;
++  const passages: OutlineHeading[] = [];
++  for (const block of documentBlocks(blocks)) {
++    const title = blockText(block.content).trim();
++    if (block.id && title) passages.push({ id: block.id, title, level: 1, kind: "passage",
++      shortLabel: block.type === "paragraph" && [...title].length <= 36 && !/[。！？.!?；;：:]$/.test(title) });
++  }
++  return passages;
++}
++
+ export const markdownHeadingEvent = "kanso:markdown-heading";
+ export const documentHeadingEvent = "kanso:document-heading";
+ 
+
+--- /dev/null	2026-12-04 01:03:55.723303595 +0800
++++ /home/nvidia/ping/productive-ui/.artifacts/novice-builder-419/candidate/source/src/daily-index.css	2026-12-10 05:21:32.481380571 +0800
+@@ -0,0 +1,31 @@
++:root:not([data-theme="dark"]) { --reading-paper:#ffffff; --reading-table:#f3f5ef; --reading-ink:#18362b; --border:#d5ded3; --selected:#e4edde; }
++:root:not([data-theme="dark"]) .sidebar { --sidebar:#eef2e9; --text:#294535; --muted:#516855; --accent:#244a33; --selected:#dce6d5; --border:#cad7c5; --hover:#e2eadc; background:var(--sidebar); border-inline-end:1px solid var(--border); }
++:root:not([data-theme="dark"]) .sidebar .primary-nav > button.active,:root:not([data-theme="dark"]) .sidebar .notebook-row.active {background:#dce6d5;}
++:root:not([data-theme="dark"]) .sidebar .section-label {color:#516855;}
++:root:not([data-theme="dark"]) .sidebar .new-note-control > .primary-button,:root:not([data-theme="dark"]) .sidebar .new-kind-toggle {background:#244a33;border-color:#244a33;color:#fff;}
++.sidebar .brand {font-family:var(--ui-font);font-size:25px;font-weight:750;min-block-size:58px;letter-spacing:-.05em;}
++.note-primary,.note-workspace.kind-document {background:var(--reading-paper);}
++.note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) {max-inline-size:830px;padding-inline:42px;}
++.note-workspace.kind-document > .document-heading {padding-block:27px 13px;}
++.kind-document .document-title {font-family:var(--ui-font);font-size:2.05rem;line-height:1.38;letter-spacing:-.025em;font-weight:750;color:var(--reading-ink);}
++.kind-document .block-formatting {background:var(--reading-paper);margin-block-end:12px;}
++.kind-document .bn-editor :is(p,li) {line-height:1.75;}
++:root:not([data-theme="dark"]) .outline-panel {background:#f3f5ef;}
++.outline-panel > header {border-block-end:2px solid var(--accent);padding-block-end:12px;}
++.outline-panel .outline-search {background:var(--reading-paper);}
++@media(max-width:760px) { .note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) {max-inline-size:none;padding-inline:1.3rem;} .note-workspace.kind-document > .document-heading {padding-block:17px 9px;} .kind-document .document-title,.kind-document .document-title-field[data-long-title] .document-title {font-family:var(--ui-font);font-size:1.55rem;line-height:1.4;font-weight:750;} }
++@media(max-width:360px) { .note-workspace.kind-document:not(.source-wide) > :is(.document-heading,.editor-region) {padding-inline:1.05rem;} }
++
++:root:not([data-theme="dark"]) .sidebar .primary-nav > button.active,:root:not([data-theme="dark"]) .sidebar .notebook-row.active {color:#244a33;}
++:root[data-theme="dark"] {--reading-paper:var(--surface);--reading-ink:var(--text);}
++.outline-panel .passage-list .outline-link {border-block-end:0;margin-block:0;padding-block:.45rem!important;}
++.outline-panel .passage-list .outline-label {-webkit-line-clamp:1;font-size:.875rem;font-weight:400;}
++.outline-panel .passage-list .passage-short-label {margin-block-start:.6rem;border-block-start:1px solid var(--border);padding-block-start:.8rem!important;}
++.outline-panel .passage-list .passage-short-label .outline-label {font-weight:650;color:var(--text);}
++.outline-panel .passage-list .outline-link[aria-current="location"] .outline-label {-webkit-line-clamp:3;font-weight:600;}
++@media(max-width:760px){.outline-panel .passage-list .outline-label {font-size:1rem;}}
++
++.outline-panel .outline-search::placeholder{color:var(--muted);opacity:1;}
++
++@media(max-width:760px){.note-workspace.kind-document:not(.source-wide)>:is(.document-heading,.editor-region){padding-inline:clamp(24px,1.3rem,28px);}}
++.outline-panel .outline-number{inline-size:2.4ch;white-space:nowrap;}
+
+--- /dev/null	2026-12-04 01:03:55.723303595 +0800
++++ /home/nvidia/ping/productive-ui/.artifacts/novice-builder-419/candidate/source/src/passage-map.css	2026-12-10 05:06:28.014722604 +0800
+@@ -0,0 +1,9 @@
++.outline-panel .passage-list .outline-link { display:flex; align-items:flex-start; gap:.65rem; padding:.65rem .55rem!important; border-radius:0; border-block-end:1px solid var(--border); min-block-size:44px; }
++.outline-panel .outline-number { flex:none; inline-size:1.6rem; padding-block-start:.08rem; color:var(--muted); font:500 .75rem/1.8 var(--font-mono); font-variant-numeric:tabular-nums; }
++.outline-panel .passage-list .outline-label { flex:1; min-inline-size:0; -webkit-line-clamp:2; font-size:.875rem; line-height:1.6; }
++.outline-panel .passage-list .outline-link[aria-current="location"] { box-shadow:inset 3px 0 var(--accent); }
++.outline-panel .passage-list .outline-link[aria-current="location"] .outline-number { color:var(--accent); }
++.outline-panel .outline-search { border-radius:4px; min-block-size:44px; }
++@media(max-width:760px) { .outline-panel .passage-list .outline-label { font-size:1rem; } }
++
++@media(max-width:760px) { .workspace .content-toolbar .toolbar-actions > .outline-trigger { display:inline-flex; inline-size:44px; min-inline-size:44px; min-block-size:44px; padding-inline:0; justify-content:center; } }
