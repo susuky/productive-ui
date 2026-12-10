@@ -1,0 +1,1 @@
+export default async(s,c)=>{const env={...process.env,DISPLAY:':431'};const r=s.spawnSync('import',['-window','root',s.path.join(s.evidence,c.name+'.png')],{env,encoding:'utf8',timeout:5000});return {status:r.status,windows:s.spawnSync('xwininfo',['-root','-tree'],{env,encoding:'utf8'}).stdout,files:(await s.fs.readdir(s.evidence)).filter(n=>n.endsWith('.zip'))};};

@@ -1,0 +1,1023 @@
+{
+  "task": "d3b941ffb40640759f2d91536667ca28",
+  "phase": "prepared-file-only",
+  "base": "evidence/v08/novice-builder-419/kanso-source.tar.gz",
+  "orderedHunks": [
+    {
+      "path": "src/App.tsx",
+      "hunks": [
+        {
+          "header": "@@ -126,6 +126,7 @@",
+          "lines": [
+            " import type { GraphRange } from \"./components/GraphView\";",
+            " import { PageTrail, WorkspaceTree, type TrailItem } from \"./components/WorkspaceNavigation\";",
+            " import { DocumentTitle, NoteSurface } from \"./components/NoteSurface\";",
+            "+import DocumentFind from \"./components/DocumentFind\";",
+            " import NoteIcon from \"./components/NoteIcon\";",
+            " import NotionImportReview, { type ImportReview, type ImportDecisions } from \"./components/NotionImportReview\";",
+            " import { NoteAppearanceControls, NoteAppearanceDialog } from \"./components/NoteAppearance\";"
+          ]
+        },
+        {
+          "header": "@@ -1306,6 +1307,10 @@",
+          "lines": [
+            "     const expenseTarget = initialSummary?.expenseTarget || expenseTargetFromId(id);",
+            "     if (expenseTarget) { id = expenseTarget.databaseId; expenseId = expenseTarget.rowId; initialSummary = undefined; }",
+            "     const route = new URLSearchParams(location.search);",
+            "+    // A search/deep-link jump belongs to its first arrival. Back and reload",
+            "+    // continue the reading position captured after that arrival.",
+            "+    const resolvedJump = history.state?.resolvedDocumentJump;",
+            "+    if ((mode === \"history\" || mode === \"initial\") && resolvedJump?.id === id && resolvedJump.block === block) block = undefined;",
+            "     if (!expenseId && (mode === \"initial\" || mode === \"history\" || retry) && route.get(\"note\") === id) expenseId = route.get(\"expense\") || undefined;",
+            "     setExpenseRequest({ databaseId: id, rowId: expenseId || \"\", properties: expenseProperties });",
+            "     setBrowseOnly(false);"
+          ]
+        },
+        {
+          "header": "@@ -4406,7 +4411,8 @@",
+          "lines": [
+            "                     trigger?.focus({ preventScroll: true });",
+            "                     trigger?.click();",
+            "                   }}",
+            "-                >{uiText(\"格式\")}</button>}",
+            "+                ><Type size={17}/><span>{uiText(\"格式\")}</span></button>}",
+            "+                {active.kind === \"document\" && !(active.expenseLedger || active.content?.expenseLedger) && <DocumentFind key={active.id} noteId={active.id}/>}",
+            "                 <button type=\"button\" className=\"history-trigger\" aria-label={uiText(\"版本歷史\")}",
+            "                   title={uiText(\"版本歷史\")} aria-pressed={panel === \"history\"}",
+            "                   aria-controls={panel === \"history\" ? \"note-context-panel\" : undefined} onClick={() => togglePanel(\"history\")}>"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/components/NoteSurface.tsx",
+      "hunks": [
+        {
+          "header": "@@ -112,6 +112,10 @@",
+          "lines": [
+            "         );",
+            "         if (!target) return;",
+            "         stopJump = scrollDocumentBlockIntoView(target);",
+            "+        const address = new URLSearchParams(location.search);",
+            "+        if (address.get(\"note\") === note.id && address.get(\"block\") === block) {",
+            "+          history.replaceState({ ...history.state, resolvedDocumentJump: { id: note.id, block } }, \"\", location.href);",
+            "+        }",
+            "       } else {",
+            "         if (saved > 0) {",
+            "           if (!node.querySelector(\".bn-editor\")) return;"
+          ]
+        },
+        {
+          "header": "@@ -238,6 +242,7 @@",
+          "lines": [
+            "     node.addEventListener(\"wheel\", stop, { passive: true });",
+            "     node.addEventListener(\"pointerdown\", stop);",
+            "     node.addEventListener(\"keydown\", stop);",
+            "+    node.addEventListener(\"kanso:find-in-note\", stop);",
+            "     window.addEventListener(\"pagehide\", persist);",
+            "     document.addEventListener(\"visibilitychange\", visibilityChanged);",
+            "     window.addEventListener(documentHeadingEvent, stop);"
+          ]
+        },
+        {
+          "header": "@@ -250,6 +255,7 @@",
+          "lines": [
+            "       node.removeEventListener(\"wheel\", stop);",
+            "       node.removeEventListener(\"pointerdown\", stop);",
+            "       node.removeEventListener(\"keydown\", stop);",
+            "+      node.removeEventListener(\"kanso:find-in-note\", stop);",
+            "       window.removeEventListener(\"pagehide\", persist);",
+            "       document.removeEventListener(\"visibilitychange\", visibilityChanged);",
+            "       window.removeEventListener(documentHeadingEvent, stop);"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/components/DocumentFind.tsx",
+      "hunks": [
+        {
+          "header": "@@ -0,0 +1,232 @@",
+          "lines": [
+            "+import { useEffect, useLayoutEffect, useRef, useState } from \"react\";",
+            "+import { ChevronDown, ChevronUp, Search, X } from \"lucide-react\";",
+            "+import { t as uiText, useLocale } from \"../lib/i18n\";",
+            "+import { isComposingKey } from \"../lib/keyboard\";",
+            "+import { documentReadingTop, scrollDocumentBlockIntoView } from \"../lib/documentOutline\";",
+            "+import \"./DocumentFind.css\";",
+            "+",
+            "+type Match = { range: Range; block: HTMLElement };",
+            "+",
+            "+function documentMatches(editor: HTMLElement, query: string): Match[] {",
+            "+  if (!query) return [];",
+            "+  const escaped = query.replace(/[.*+?^${}()|[\\]\\\\]/g, \"\\\\$&\");",
+            "+  const matches: Match[] = [];",
+            "+  for (const inline of editor.querySelectorAll<HTMLElement>(\".bn-inline-content\")) {",
+            "+    const nodes: Text[] = [];",
+            "+    const walker = document.createTreeWalker(inline, NodeFilter.SHOW_TEXT);",
+            "+    let part: Node | null;",
+            "+    while ((part = walker.nextNode())) nodes.push(part as Text);",
+            "+    const text = nodes.map(node => node.data).join(\"\");",
+            "+    for (const found of text.matchAll(new RegExp(escaped, \"giu\"))) {",
+            "+      const start = found.index!, end = start + found[0].length;",
+            "+      const range = document.createRange();",
+            "+      let offset = 0, started = false;",
+            "+      for (const node of nodes) {",
+            "+        const next = offset + node.length;",
+            "+        if (!started && start < next) { range.setStart(node, start - offset); started = true; }",
+            "+        if (started && end <= next) { range.setEnd(node, end - offset); break; }",
+            "+        offset = next;",
+            "+      }",
+            "+      const block = inline.closest<HTMLElement>(\".bn-block-outer\");",
+            "+      if (started && block) matches.push({ range, block });",
+            "+    }",
+            "+  }",
+            "+  return matches;",
+            "+}",
+            "+",
+            "+export default function DocumentFind({ noteId }: { noteId: string }) {",
+            "+  useLocale();",
+            "+  const [open, setOpen] = useState(false);",
+            "+  const [query, setQuery] = useState(\"\");",
+            "+  const [position, setPosition] = useState(0);",
+            "+  const [count, setCount] = useState(0);",
+            "+  const trigger = useRef<HTMLButtonElement>(null);",
+            "+  const popover = useRef<HTMLDivElement>(null);",
+            "+  const input = useRef<HTMLInputElement>(null);",
+            "+  const matches = useRef<Match[]>([]);",
+            "+  const current = useRef(0);",
+            "+  const returnRange = useRef<Range | null>(null);",
+            "+  const returnElement = useRef<HTMLElement | null>(null);",
+            "+  const stopReveal = useRef<(() => void) | undefined>(undefined);",
+            "+  const paintFrame = useRef(0);",
+            "+  const surface = () => document.querySelector<HTMLElement>('.note-workspace[aria-labelledby=\"note-tab-' + CSS.escape(noteId) + '\"]');",
+            "+  const editor = () => surface()?.querySelector<HTMLElement>(\".bn-editor\");",
+            "+",
+            "+  function rememberSelection() {",
+            "+    const selection = window.getSelection(), host = editor();",
+            "+    if (selection?.rangeCount && host?.contains(selection.anchorNode)) {",
+            "+      returnRange.current = selection.getRangeAt(0).cloneRange();",
+            "+      returnElement.current = host;",
+            "+    }",
+            "+  }",
+            "+",
+            "+  function close(restoreFocus = true) {",
+            "+    stopReveal.current?.();",
+            "+    cancelAnimationFrame(paintFrame.current);",
+            "+    setOpen(false);",
+            "+    if (!restoreFocus) return;",
+            "+    const range = returnRange.current, host = editor();",
+            "+    if (range?.startContainer.isConnected && host?.contains(range.startContainer)) {",
+            "+      host.focus({ preventScroll: true });",
+            "+      const selection = window.getSelection();",
+            "+      selection?.removeAllRanges();",
+            "+      selection?.addRange(range);",
+            "+    } else {",
+            "+      (returnElement.current?.isConnected ? returnElement.current : trigger.current)?.focus({ preventScroll: true });",
+            "+    }",
+            "+  }",
+            "+",
+            "+  function show() {",
+            "+    rememberSelection();",
+            "+    if (!returnElement.current) returnElement.current = document.activeElement as HTMLElement;",
+            "+    document.querySelectorAll(\".content-toolbar details[open]\").forEach(menu => menu.removeAttribute(\"open\"));",
+            "+    setOpen(true);",
+            "+    requestAnimationFrame(() => { input.current?.focus({ preventScroll: true }); input.current?.select(); });",
+            "+  }",
+            "+",
+            "+  function paint() {",
+            "+    if (!CSS.highlights) return;",
+            "+    CSS.highlights.set(\"kanso-note-find\", new Highlight(...matches.current.map(match => match.range)));",
+            "+    const active = matches.current[current.current];",
+            "+    const highlight = new Highlight(...(active ? [active.range] : []));",
+            "+    highlight.priority = 1;",
+            "+    CSS.highlights.set(\"kanso-note-find-current\", highlight);",
+            "+  }",
+            "+",
+            "+  function reveal(index: number) {",
+            "+    const total = matches.current.length;",
+            "+    if (!total) return;",
+            "+    current.current = (index + total) % total;",
+            "+    setPosition(current.current);",
+            "+    paint();",
+            "+    const active = matches.current[current.current], scroller = surface();",
+            "+    returnRange.current = active.range.cloneRange();",
+            "+    returnRange.current.collapse(false);",
+            "+    returnElement.current = editor() || null;",
+            "+    scroller?.dispatchEvent(new Event(\"kanso:find-in-note\"));",
+            "+    stopReveal.current?.();",
+            "+    stopReveal.current = scrollDocumentBlockIntoView(active.block);",
+            "+    cancelAnimationFrame(paintFrame.current);",
+            "+    paintFrame.current = requestAnimationFrame(() => {",
+            "+      stopReveal.current?.();",
+            "+      if (!scroller || !active.range.startContainer.isConnected) return;",
+            "+      const box = active.range.getBoundingClientRect();",
+            "+      const panel = popover.current?.getBoundingClientRect();",
+            "+      const top = Math.max(documentReadingTop(scroller), panel?.bottom || 0) + 22;",
+            "+      scroller.scrollTop += box.top - top;",
+            "+    });",
+            "+  }",
+            "+",
+            "+  useEffect(() => {",
+            "+    function keydown(event: KeyboardEvent) {",
+            "+      if (isComposingKey(event) || !event.key) return;",
+            "+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === \"f\" && !event.altKey",
+            "+        && !document.querySelector(\"dialog[open]\") && editor() && CSS.highlights) {",
+            "+        event.preventDefault();",
+            "+        show();",
+            "+      }",
+            "+    }",
+            "+    document.addEventListener(\"keydown\", keydown);",
+            "+    return () => document.removeEventListener(\"keydown\", keydown);",
+            "+  }, [noteId]);",
+            "+",
+            "+  useLayoutEffect(() => {",
+            "+    const panel = popover.current;",
+            "+    if (!panel) return;",
+            "+    if (!open) {",
+            "+      if (panel.matches(\":popover-open\")) panel.hidePopover();",
+            "+      CSS.highlights?.delete(\"kanso-note-find\");",
+            "+      CSS.highlights?.delete(\"kanso-note-find-current\");",
+            "+      return;",
+            "+    }",
+            "+    panel.showPopover();",
+            "+    function place() {",
+            "+      if (!panel) return;",
+            "+      const toolbar = trigger.current?.closest(\".content-toolbar\")?.getBoundingClientRect();",
+            "+      panel.style.top = (toolbar?.bottom || 48) + 8 + \"px\";",
+            "+    }",
+            "+    place();",
+            "+    input.current?.focus({ preventScroll: true });",
+            "+    const size = new ResizeObserver(place);",
+            "+    const toolbar = trigger.current?.closest(\".content-toolbar\");",
+            "+    if (toolbar) size.observe(toolbar);",
+            "+    window.addEventListener(\"resize\", place);",
+            "+    document.addEventListener(\"selectionchange\", rememberSelection);",
+            "+    function escape(event: KeyboardEvent) {",
+            "+      if (event.key === \"Escape\" && !isComposingKey(event) && !document.querySelector(\"dialog[open]\")) {",
+            "+        event.preventDefault();",
+            "+        event.stopPropagation();",
+            "+        close();",
+            "+      }",
+            "+    }",
+            "+    document.addEventListener(\"keydown\", escape, true);",
+            "+    function outside(event: PointerEvent) {",
+            "+      const target = event.target as HTMLElement;",
+            "+      if (target.closest(\".content-toolbar\") && !panel?.contains(target) && target !== trigger.current && !trigger.current?.contains(target)) close(false);",
+            "+    }",
+            "+    document.addEventListener(\"pointerdown\", outside, true);",
+            "+    return () => {",
+            "+      size.disconnect();",
+            "+      window.removeEventListener(\"resize\", place);",
+            "+      document.removeEventListener(\"selectionchange\", rememberSelection);",
+            "+      document.removeEventListener(\"keydown\", escape, true);",
+            "+      document.removeEventListener(\"pointerdown\", outside, true);",
+            "+      if (panel.matches(\":popover-open\")) panel.hidePopover();",
+            "+      CSS.highlights?.delete(\"kanso-note-find\");",
+            "+      CSS.highlights?.delete(\"kanso-note-find-current\");",
+            "+      stopReveal.current?.();",
+            "+      cancelAnimationFrame(paintFrame.current);",
+            "+    };",
+            "+  }, [open, noteId]);",
+            "+",
+            "+  useLayoutEffect(() => {",
+            "+    if (!open) return;",
+            "+    const host = editor();",
+            "+    if (!host) return;",
+            "+    let frame = 0;",
+            "+    function collect() {",
+            "+      matches.current = documentMatches(host!, query);",
+            "+      current.current = Math.min(current.current, Math.max(0, matches.current.length - 1));",
+            "+      setCount(matches.current.length);",
+            "+      setPosition(current.current);",
+            "+      paint();",
+            "+    }",
+            "+    current.current = 0;",
+            "+    collect();",
+            "+    if (matches.current.length) reveal(0);",
+            "+    const updates = new MutationObserver(() => {",
+            "+      cancelAnimationFrame(frame);",
+            "+      frame = requestAnimationFrame(collect);",
+            "+    });",
+            "+    updates.observe(host, { childList: true, subtree: true, characterData: true });",
+            "+    return () => { updates.disconnect(); cancelAnimationFrame(frame); };",
+            "+  }, [open, query, noteId]);",
+            "+",
+            "+  const status = !query ? \"\" : count ? `${position + 1} / ${count}` : uiText(\"無結果\");",
+            "+  return (",
+            "+    <>",
+            "+      <button ref={trigger} type=\"button\" className=\"icon-button document-find-trigger\"",
+            "+        aria-label={uiText(\"在筆記內尋找\")} title={uiText(\"在筆記內尋找\") + \" (Ctrl+F)\"}",
+            "+        aria-expanded={open} aria-controls={\"document-find-\" + noteId} onClick={() => open ? close() : show()}>",
+            "+        <Search size={17}/>",
+            "+      </button>",
+            "+      <div ref={popover} id={\"document-find-\" + noteId} popover=\"manual\" role=\"search\"",
+            "+        className=\"document-find-popover\" aria-label={uiText(\"在筆記內尋找\")}",
+            "+        onKeyDown={event => {",
+            "+          if (isComposingKey(event.nativeEvent)) return;",
+            "+          if (event.key === \"Escape\") { event.preventDefault(); event.stopPropagation(); close(); }",
+            "+          if (event.key === \"Enter\" && event.target === input.current) { event.preventDefault(); reveal(current.current + (event.shiftKey ? -1 : 1)); }",
+            "+        }}>",
+            "+        <input ref={input} type=\"search\" aria-label={uiText(\"在這篇筆記中尋找\")}",
+            "+          placeholder={uiText(\"在這篇筆記中尋找\")} value={query}",
+            "+          onChange={event => setQuery(event.currentTarget.value)} autoComplete=\"off\" spellCheck={false}/>",
+            "+        <div className=\"document-find-controls\">",
+            "+          <output role=\"status\" aria-live=\"polite\" aria-label={count ? uiText(\"第 {0} 處，共 {1} 處\", [position + 1, count]) : status}>{status}</output>",
+            "+          <button className=\"icon-button\" type=\"button\" aria-label={uiText(\"上一處\")} title={uiText(\"上一處\") + \" (Shift+Enter)\"} disabled={!count} onClick={() => reveal(current.current - 1)}><ChevronUp size={18}/></button>",
+            "+          <button className=\"icon-button\" type=\"button\" aria-label={uiText(\"下一處\")} title={uiText(\"下一處\") + \" (Enter)\"} disabled={!count} onClick={() => reveal(current.current + 1)}><ChevronDown size={18}/></button>",
+            "+          <button className=\"icon-button\" type=\"button\" aria-label={uiText(\"關閉尋找\")} title={uiText(\"關閉尋找\") + \" (Esc)\"} onClick={() => close()}><X size={18}/></button>",
+            "+        </div>",
+            "+      </div>",
+            "+    </>",
+            "+  );",
+            "+}"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/components/DocumentFind.css",
+      "hunks": [
+        {
+          "header": "@@ -0,0 +1,63 @@",
+          "lines": [
+            "+.document-find-popover {",
+            "+  position: fixed;",
+            "+  inset-inline-start: auto;",
+            "+  inset-inline-end: max(8px, calc((100vw - 1400px) / 2));",
+            "+  inset-block-end: auto;",
+            "+  margin: 0;",
+            "+  inline-size: min(460px, calc(100vw - 16px));",
+            "+  max-block-size: calc(100dvh - 90px);",
+            "+  overflow: auto;",
+            "+  padding: 7px;",
+            "+  border: 1px solid var(--border);",
+            "+  border-radius: 10px;",
+            "+  color: var(--text);",
+            "+  background: var(--surface);",
+            "+  box-shadow: var(--shadow);",
+            "+  font: inherit;",
+            "+}",
+            "+.document-find-popover:popover-open {",
+            "+  display: flex;",
+            "+  flex-wrap: wrap;",
+            "+  align-items: center;",
+            "+  gap: 4px;",
+            "+}",
+            "+.document-find-popover input {",
+            "+  flex: 1 1 7.5em;",
+            "+  min-inline-size: 0;",
+            "+  inline-size: 7.5em;",
+            "+  max-inline-size: 100%;",
+            "+  min-block-size: 40px;",
+            "+  padding: 8px 10px;",
+            "+  border: 1px solid transparent;",
+            "+  border-radius: 6px;",
+            "+  background: var(--list-surface);",
+            "+  color: var(--text);",
+            "+  font-size: max(1em, 16px);",
+            "+  line-height: 1.4;",
+            "+}",
+            "+.document-find-popover input:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }",
+            "+.document-find-popover input::-webkit-search-cancel-button { display: none; }",
+            "+.document-find-controls { display: flex; align-items: center; margin-inline-start: auto; gap: 1px; }",
+            "+.document-find-controls output { min-inline-size: 4ch; padding-inline: 5px; text-align: center; font-variant-numeric: tabular-nums; color: var(--muted); }",
+            "+.document-find-controls .icon-button { inline-size: 34px; min-inline-size: 34px; min-block-size: 40px; padding: 6px; }",
+            "+.document-find-trigger[aria-expanded=\"true\"] { color: var(--accent); background: var(--selected); }",
+            "+::highlight(kanso-note-find) { background-color: #f2df9a; color: #292c23; }",
+            "+::highlight(kanso-note-find-current) { background-color: #235643; color: #fffdf5; }",
+            "+:root[data-theme=\"dark\"]::highlight(kanso-note-find) { background-color: #66562a; color: #fff2c9; }",
+            "+:root[data-theme=\"dark\"]::highlight(kanso-note-find-current) { background-color: #c7ddae; color: #18382b; }",
+            "+@media (max-width: 620px) {",
+            "+  .content-toolbar .document-find-trigger { inline-size: 34px; min-inline-size: 34px; }",
+            "+  .document-find-popover { inset-inline-end: 8px; }",
+            "+  .document-find-controls .icon-button { inline-size: 36px; min-inline-size: 36px; min-block-size: 44px; }",
+            "+}",
+            "+",
+            "+/* Keep the current note recognizable when phone text is enlarged. */",
+            "+.content-toolbar.has-note .toolbar-actions > .mobile-format-entry > svg { display: none; }",
+            "+@media (max-width: 620px) {",
+            "+  .content-toolbar.has-note .toolbar-actions > .mobile-format-entry,",
+            "+  .content-toolbar.has-note .toolbar-actions > .history-trigger { inline-size: 44px; min-inline-size: 44px; min-block-size: 44px; padding: 0; gap: 0; }",
+            "+  .content-toolbar.has-note .toolbar-actions > .mobile-format-entry > span,",
+            "+  .content-toolbar.has-note .toolbar-actions > .history-trigger > span { display: none; }",
+            "+  .content-toolbar.has-note .toolbar-actions > .mobile-format-entry > svg,",
+            "+  .content-toolbar.has-note .toolbar-actions > .history-trigger > svg { display: block; }",
+            "+}"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "server/store.mjs",
+      "hunks": [
+        {
+          "header": "@@ -696,6 +696,10 @@",
+          "lines": [
+            "           searchParams.push(lt, lt, lt, lt);",
+            "         }",
+            "       }",
+            "+      // Saved titles remain valid ways to find the same note after a rename.",
+            "+      const aliasClause = tokens.map(() => \"instr(lower(a.title),?)\").join(\" AND \");",
+            "+      noteHits += \" UNION ALL SELECT a.note_id FROM note_aliases a WHERE \" + aliasClause;",
+            "+      for (const token of tokens) searchParams.push(token.toLowerCase());",
+            "       if (courseSearchSchema.get()) {",
+            "         if (tokens.every(t => [...t].length >= 3)) {",
+            "           noteHits += \" UNION ALL SELECT m.note_id FROM course_material_notes m JOIN course_sources c ON c.id=m.source_id WHERE c.rowid IN (SELECT rowid FROM course_sources_fts WHERE course_sources_fts MATCH ?)\";"
+          ]
+        },
+        {
+          "header": "@@ -776,9 +780,10 @@",
+          "lines": [
+            "             ? \"(\" + noteUpdatedDateSql + \"='') ASC,\" + noteUpdatedDateSql + \" ASC,n.id\"",
+            "             : noteUpdatedDateSql + \" DESC,n.id\";",
+            "     const normalizedTitle = \"lower(CASE WHEN n.title='Untitled' THEN COALESCE((SELECT placeholder FROM notion_nav_pages WHERE note_id=n.id),n.title) ELSE n.title END)\";",
+            "-    const order = q ? \"CASE WHEN \" + normalizedTitle + \"=? THEN 0 WHEN instr(\" + normalizedTitle +",
+            "-      \",?)=1 THEN 1 WHEN instr(\" + normalizedTitle + \",?)>0 THEN 2 ELSE 3 END,\" + orderForSort : orderForSort;",
+            "-    const titleParams = q ? Array(3).fill(searchPhrase) : [];",
+            "+    const order = q ? \"CASE WHEN \" + normalizedTitle + \"=? THEN 0 WHEN EXISTS(\" +",
+            "+      \"SELECT 1 FROM note_aliases a WHERE a.note_id=n.id AND lower(a.title)=?) THEN 1 WHEN instr(\" + normalizedTitle +",
+            "+      \",?)=1 THEN 2 WHEN instr(\" + normalizedTitle + \",?)>0 THEN 3 ELSE 4 END,\" + orderForSort : orderForSort;",
+            "+    const titleParams = q ? Array(4).fill(searchPhrase) : [];",
+            "     const limit = Math.max(1, Math.min(100000, Number(query.limit) || 100)),",
+            "       offset = Math.max(0, Number(query.offset) || 0);",
+            "     const withContent ="
+          ]
+        }
+      ]
+    },
+    {
+      "path": "server/graph-view.mjs",
+      "hunks": [
+        {
+          "header": "@@ -39,7 +39,7 @@",
+          "lines": [
+            "   snapshots.set(ctx, value);",
+            "   return value;",
+            " }",
+            "-// Search the existing full-text indexes and return identities only. The graph",
+            "+// Search the existing full-text indexes and saved titles, returning identities. The graph",
+            " // stays small even when a match occurs near the end of a long document.",
+            " function graphTextMatches(ctx, query) {",
+            "   const q = String(query || \"\").trim().toLocaleLowerCase();"
+          ]
+        },
+        {
+          "header": "@@ -53,7 +53,9 @@",
+          "lines": [
+            "   const sources = short",
+            "     ? graphStatement(db, \"SELECT c.id FROM course_short_fts f JOIN course_sources c ON c.rowid=f.rowid WHERE course_short_fts MATCH ? AND (instr(lower(c.title),?) OR instr(lower(c.content),?))\").all(short, q, q)",
+            "     : graphStatement(db, \"SELECT id FROM course_sources_fts WHERE course_sources_fts MATCH ?\").all(phrase);",
+            "-  return { notes: new Set(notes.map(row => row.id)), sources: new Set(sources.map(row => row.id)) };",
+            "+  const aliases = graphStatement(db,",
+            "+    \"SELECT a.note_id AS id FROM note_aliases a JOIN notes n ON n.id=a.note_id WHERE n.trashed=0 AND instr(lower(a.title),?)\").all(q);",
+            "+  return { notes: new Set([...notes, ...aliases].map(row => row.id)), sources: new Set(sources.map(row => row.id)) };",
+            " }",
+            " function filtered(ctx, graph, query) {",
+            "   const q = String(query.q || \"\").trim().toLocaleLowerCase(), matches = graphTextMatches(ctx, q);"
+          ]
+        },
+        {
+          "header": "@@ -262,8 +264,11 @@",
+          "lines": [
+            " export function searchGraph(ctx, query = {}) {",
+            "   const { graph, byId } = snapshot(ctx);",
+            "   const q = String(query.q || \"\").trim().toLocaleLowerCase();",
+            "+  const exactAliases = new Set(q ? graphStatement(ctx.db,",
+            "+    \"SELECT note_id FROM note_aliases WHERE lower(title)=?\").all(q).map(row => row.note_id) : []);",
+            "+  const rank = node => node.title.toLocaleLowerCase() === q ? 0 : exactAliases.has(node.id) ? 1 : 2;",
+            "   const nodes = filtered(ctx, graph, { q }).filter((node) => !node.virtual || node.course?.sourceId)",
+            "-    .sort((a, b) => Number(b.title.toLocaleLowerCase() === q) - Number(a.title.toLocaleLowerCase() === q) || a.title.localeCompare(b.title, \"zh-Hant\"))",
+            "+    .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title, \"zh-Hant\"))",
+            "     .slice(0, 30);",
+            "   const current = byId.get(String(query.include || \"\"));",
+            "   if (current && !nodes.some((node) => node.id === current.id)) nodes.unshift(current);"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/writer-controls.css",
+      "hunks": [
+        {
+          "header": "@@ -54,20 +54,20 @@",
+          "lines": [
+            "  .kind-document .block-formatting .formatting-extra .formatting-label { display:block; font-size:.875rem; line-height:1.3; text-align:center; }",
+            " }",
+            " @container document-editor (max-width:352px) {",
+            "- .kind-document .markdown-formatting.block-formatting { gap:2px; flex-wrap:wrap; }",
+            "+ .kind-document .markdown-formatting.block-formatting:has(.formatting-more) { gap:2px; flex-wrap:nowrap; }",
+            "  .kind-document .block-formatting > button,",
+            "- .kind-document .block-formatting .formatting-more-trigger { inline-size:40px; min-inline-size:40px; block-size:44px; flex:0 0 40px; }",
+            "- .kind-document .block-formatting > .writing-insert-trigger { inline-size:40px; min-inline-size:40px; flex:0 0 40px; padding-inline:0; white-space:nowrap; }",
+            "+ .kind-document .block-formatting .formatting-more-trigger { inline-size:44px; min-inline-size:44px; block-size:44px; flex:0 0 44px; }",
+            "+ .kind-document .block-formatting > .writing-insert-trigger { inline-size:44px; min-inline-size:44px; flex:0 0 44px; padding-inline:0; }",
+            "  .kind-document .block-formatting > .writing-insert-trigger > span { display:none; }",
+            "- .kind-document .block-formatting .paragraph-style-control { flex:0 0 auto; }",
+            "- .kind-document .block-formatting .paragraph-style-control > select { inline-size:3.8em; min-inline-size:3.8em; max-inline-size:none; padding-inline:3px; white-space:nowrap; }",
+            "+ .kind-document .markdown-formatting.block-formatting .paragraph-style-control { flex:0 0 44px; inline-size:44px; }",
+            "+ .kind-document .markdown-formatting.block-formatting .paragraph-style-control > svg { display:block; inset-inline-start:8px; }",
+            "+ .kind-document .markdown-formatting.block-formatting .paragraph-style-control > select {",
+            "+  inline-size:44px; min-inline-size:44px; max-inline-size:44px; min-block-size:44px;",
+            "+  font-size:0; padding-inline:0;",
+            "+ }",
+            " }",
+            " @container document-editor (max-width:272px) {",
+            "- .kind-document .markdown-formatting.block-formatting { gap:0; }",
+            "- .kind-document .markdown-formatting.block-formatting > button,",
+            "- .kind-document .markdown-formatting.block-formatting .formatting-more-trigger { inline-size:44px; min-inline-size:44px; flex-basis:44px; padding-inline:0; }",
+            "- .kind-document .block-formatting .paragraph-style-control > svg { display:none; }",
+            "- .kind-document .block-formatting .paragraph-style-control > select { inline-size:3.6em; min-inline-size:3.6em; max-inline-size:none; font-size:.875rem; padding-inline:3px; white-space:nowrap; }",
+            "+ .kind-document .markdown-formatting.block-formatting:has(.formatting-more) { gap:0; padding-inline:0; }",
+            " }",
+            " ",
+            " /* The complete title and version contents share one reading scroll area. */"
+          ]
+        },
+        {
+          "header": "@@ -88,4 +88,3 @@",
+          "lines": [
+            " ",
+            " .kind-document .block-formatting .paragraph-style-control > select, .kind-document .block-formatting > .writing-insert-trigger { white-space:nowrap; }",
+            " ",
+            "-@container document-editor (max-width:352px) { .kind-document .markdown-formatting.block-formatting:has(.formatting-more) { flex-wrap:wrap; } }"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/components/GraphLinkForm.tsx",
+      "hunks": [
+        {
+          "header": "@@ -45,6 +45,7 @@",
+          "lines": [
+            "   const editing = mode === \"edit\";",
+            "   const [remoteNotes, setRemoteNotes] = useState<Note[]>([]);",
+            "   const [search, setSearch] = useState(\"\");",
+            "+  const [searchResult, setSearchResult] = useState<{ query: string; ids: string[] }>({ query: \"\", ids: [] });",
+            "   const [searchError, setSearchError] = useState(\"\");",
+            "   const [searchRetry, setSearchRetry] = useState(0);",
+            "   const [draftType, setDraftType] = useState(() => labels[relation] || relation);"
+          ]
+        },
+        {
+          "header": "@@ -59,11 +60,13 @@",
+          "lines": [
+            "   useEffect(() => {",
+            "     const request = new AbortController();",
+            "     const timer = setTimeout(() => {",
+            "-      const params = new URLSearchParams({ q: search, include: sourceId || targetId || \"\" });",
+            "+      const params = new URLSearchParams({ q: search });",
+            "+      if (!search.trim()) params.set(\"include\", sourceId || targetId || \"\");",
+            "       api<{ nodes: Note[] }>(\"/graph/search?\" + params, { signal: request.signal })",
+            "         .then((value) => {",
+            "           if (request.signal.aborted) return;",
+            "           setRemoteNotes((old) => [...new Map([...old, ...value.nodes].map((node) => [node.id, node])).values()]);",
+            "+          setSearchResult({ query: search.trim().toLocaleLowerCase(), ids: value.nodes.map(node => node.id) });",
+            "           setSearchError(\"\");",
+            "         }).catch(() => { if (!request.signal.aborted) setSearchError(uiText(\"搜尋暫時無法完成，請重試。\")); });",
+            "     }, search ? 160 : 0);"
+          ]
+        },
+        {
+          "header": "@@ -143,12 +146,12 @@",
+          "lines": [
+            "   ) {",
+            "     const value = (selection.id && labelsById.get(selection.id)) || selection.text;",
+            "     const id = listId + suffix;",
+            "-    const options: string[] = [];",
+            "     const q = (choices.has(value) ? \"\" : value.trim()).toLocaleLowerCase();",
+            "-    for (const title of choices.keys()) {",
+            "-      if (title.toLocaleLowerCase().includes(q)) options.push(title);",
+            "-      if (options.length === 18) break;",
+            "-    }",
+            "+    // Keep the server's current-query matches and ranking, including saved titles",
+            "+    // and body text. The accumulated note cache supplies labels, not relevance.",
+            "+    const options = q && searchResult.query === q",
+            "+      ? searchResult.ids.map(id => labelsById.get(id)).filter((title): title is string => Boolean(title)).slice(0, 18)",
+            "+      : [...choices.keys()].filter(title => title.toLocaleLowerCase().includes(q)).slice(0, 18);",
+            "     const isOpen = activeField === suffix && options.length > 0;",
+            "     function choose(title: string) {",
+            "       const nextId = choices.get(title);"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/components/CommandPalette.tsx",
+      "hunks": [
+        {
+          "header": "@@ -1,4 +1,4 @@",
+          "lines": [
+            "-import { t as uiText, useLocale } from \"../lib/i18n\";",
+            "+import { t as uiText, useLocale, getFormatLocale } from \"../lib/i18n\";",
+            " import { useEffect, useId, useMemo, useRef, useState } from \"react\";",
+            " import {",
+            "   ArrowUpRight,"
+          ]
+        },
+        {
+          "header": "@@ -312,7 +312,7 @@",
+          "lines": [
+            "           const files = colliding ? note?.attachment_names || [] : [];",
+            "           const updated = note?.updated_at ? new Date(note.updated_at) : null;",
+            "           const dateLabel = updated && !Number.isNaN(updated.valueOf())",
+            "-            ? updated.toLocaleString(undefined, { month:\"short\", day:\"numeric\", hour:\"2-digit\", minute:\"2-digit\" }) : \"\";",
+            "+            ? updated.toLocaleString(getFormatLocale(), { month:\"short\", day:\"numeric\", hour:\"2-digit\", minute:\"2-digit\" }) : \"\";",
+            "           const identity = [...files, dateLabel].filter(Boolean).join(\" · \");",
+            "           const notebook =",
+            "             note && notebooks.find((n) => n.id === note.notebook_id);"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/components/FormattingMore.tsx",
+      "hunks": [
+        {
+          "header": "@@ -16,6 +16,23 @@",
+          "lines": [
+            "       if (!toolbar || !panel.current) return;",
+            "       const viewport = window.visualViewport;",
+            "       const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;",
+            "+      // The narrow toolbar expands in the document flow. Keep the selected",
+            "+      // text line below its new edge without replacing the editor selection.",
+            "+      if (getComputedStyle(panel.current).position === \"static\") {",
+            "+        panel.current.style.maxHeight = Math.max(88, Math.min(176, (bottom - toolbar.getBoundingClientRect().top) * .36)) + \"px\";",
+            "+        const scroller = toolbar.closest<HTMLElement>(\".note-workspace\");",
+            "+        const selection = window.getSelection();",
+            "+        if (scroller && selection?.rangeCount && selection.anchorNode && scroller.contains(selection.anchorNode)) {",
+            "+          const line = Array.from(selection.getRangeAt(0).getClientRects()).find(box => box.height > 0);",
+            "+          if (line) {",
+            "+            const top = toolbar.getBoundingClientRect().bottom + 12;",
+            "+            const end = Math.min(bottom, scroller.getBoundingClientRect().bottom) - 16;",
+            "+            if (line.top < top) scroller.scrollTop += line.top - top;",
+            "+            else if (line.bottom > end) scroller.scrollTop += line.bottom - end;",
+            "+          }",
+            "+        }",
+            "+        return;",
+            "+      }",
+            "       const bounds = toolbar.getBoundingClientRect();",
+            "       const below = bottom - bounds.bottom - 8;",
+            "       const above = bounds.top - (viewport?.offsetTop || 0) - 8;"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/working-controls.css",
+      "hunks": [
+        {
+          "header": "@@ -0,0 +1,32 @@",
+          "lines": [
+            "+/* Working controls keep the draft outcome and selected text in view. */",
+            "+.capture-modal.modal[open] {",
+            "+  block-size:min(640px,calc(100dvh - 24px));",
+            "+  max-block-size:calc(100dvh - 24px); overflow:hidden;",
+            "+}",
+            "+.capture-modal > .modal-inner {",
+            "+  display:flex; flex-direction:column; block-size:100%; max-block-size:100%; min-block-size:0;",
+            "+}",
+            "+.capture-modal .modal-header,.capture-modal footer { flex:none; }",
+            "+.capture-modal .capture-dropzone {",
+            "+  flex:1 1 0%; min-block-size:0; display:flex; flex-direction:column; overflow:auto;",
+            "+}",
+            "+.capture-modal .capture-dropzone textarea {",
+            "+  flex:1 1 0%; field-sizing:fixed; block-size:100%; min-block-size:5rem;",
+            "+  max-block-size:none; resize:none; overflow:auto; overscroll-behavior:contain;",
+            "+}",
+            "+.capture-modal .capture-files { flex:0 1 auto; max-block-size:24%; overflow:auto; overscroll-behavior:contain; }",
+            "+.capture-modal footer { border-block-start:1px solid var(--border); background:var(--surface); }",
+            "+.capture-modal footer > .primary-button { min-block-size:44px; }",
+            "+@container document-editor (max-width:42rem) {",
+            "+  .kind-document .markdown-formatting.block-formatting:has(.formatting-more[data-open=\"true\"]) { flex-wrap:wrap; }",
+            "+  .kind-document .block-formatting .formatting-more[data-open=\"true\"] { display:contents; }",
+            "+  .kind-document .block-formatting .formatting-more[data-open=\"true\"] .formatting-extra {",
+            "+    position:static; inset:auto; flex:0 0 100%; inline-size:100%;",
+            "+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr));",
+            "+    gap:4px; padding:6px 0; border:0; border-block-start:1px solid var(--border);",
+            "+    border-radius:0; box-shadow:none; background:var(--reading-paper,var(--surface));",
+            "+    overflow:auto; overscroll-behavior:contain;",
+            "+  }",
+            "+  .kind-document .block-formatting .formatting-extra button { min-block-size:52px; padding:4px 1px; gap:3px; }",
+            "+  .kind-document .block-formatting .formatting-extra .formatting-label { font-size:.75rem; overflow-wrap:anywhere; }",
+            "+}"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/App.tsx",
+      "hunks": [
+        {
+          "header": "@@ -4740,6 +4740,37 @@",
+          "lines": [
+            "                     onClick={() => void createManualSnapshot()}>",
+            "                     <Plus size={15}/><span>{savingSnapshot ? uiText(\"建立中…\") : uiText(\"快照\")}</span>",
+            "                   </button>)}",
+            "+              {panel === \"history\" && version && (",
+            "+              <button type=\"button\"",
+            "+                className=\"primary-button version-restore-btn\"",
+            "+                aria-label={uiText(\"還原此版本\")} title={uiText(\"還原此版本\")}",
+            "+                disabled={restoringVersion}",
+            "+                onClick={async () => {",
+            "+                  setRestoringVersion(true);",
+            "+                  try {",
+            "+                    const restored = await api<Note>(",
+            "+                      \"/notes/\" + active.id + \"/restore\",",
+            "+                      {",
+            "+                        method: \"POST\",",
+            "+                        body: JSON.stringify({ version_id: version.id }),",
+            "+                      },",
+            "+                    );",
+            "+                    cacheNote(restored);",
+            "+                    tabs.updateNote(restored);",
+            "+                    if (restored.id === activeId.current) {",
+            "+                      setActive(restored);",
+            "+                      setVersion(null);",
+            "+                      dismissPanel();",
+            "+                    }",
+            "+                    void loadList();",
+            "+                  } catch (error) {",
+            "+                    report(error);",
+            "+                  } finally { setRestoringVersion(false); }",
+            "+                }}",
+            "+              >",
+            "+                {restoringVersion ? uiText(\"還原中…\") : uiText(\"還原\")}",
+            "+              </button>",
+            "+              )}",
+            "               {[\"links\",\"graph\"].includes(panel) && <>",
+            "                 <button className=\"icon-button\" title={panel === \"graph\" ? uiText(\"關聯列表\") : uiText(\"局部圖譜\")} aria-label={panel === \"graph\" ? uiText(\"關聯列表\") : uiText(\"局部圖譜\")} onClick={() => setPanel(panel === \"graph\" ? \"links\" : \"graph\")}>{panel === \"graph\" ? <List size={16}/> : <Network size={16}/>}</button>",
+            "                 <button className=\"icon-button\" title={pinnedContext ? uiText(\"跟隨目前筆記\") : uiText(\"固定這篇筆記\")} aria-label={pinnedContext ? uiText(\"跟隨目前筆記\") : uiText(\"固定這篇筆記\")} aria-pressed={!!pinnedContext} onClick={() => setPinnedContext(pinnedContext ? null : {id:active.id,title:active.title})}>{pinnedContext ? <PinOff size={16}/> : <Pin size={16}/>}</button>"
+          ]
+        },
+        {
+          "header": "@@ -4817,34 +4848,7 @@",
+          "lines": [
+            "                         notes={allNotes}",
+            "                       />",
+            "                       </div>",
+            "-                    <button",
+            "-                      className=\"primary-button\"",
+            "-                      disabled={restoringVersion}",
+            "-                      onClick={async () => {",
+            "-                        setRestoringVersion(true);",
+            "-                        try {",
+            "-                          const restored = await api<Note>(",
+            "-                            \"/notes/\" + active.id + \"/restore\",",
+            "-                            {",
+            "-                              method: \"POST\",",
+            "-                              body: JSON.stringify({ version_id: version.id }),",
+            "-                            },",
+            "-                          );",
+            "-                          cacheNote(restored);",
+            "-                          tabs.updateNote(restored);",
+            "-                          if (restored.id === activeId.current) {",
+            "-                            setActive(restored);",
+            "-                            setVersion(null);",
+            "-                            dismissPanel();",
+            "-                          }",
+            "-                          void loadList();",
+            "-                        } catch (error) {",
+            "-                          report(error);",
+            "-                        } finally { setRestoringVersion(false); }",
+            "-                      }}",
+            "-                    >",
+            "-                      {restoringVersion ? uiText(\"還原中…\") : uiText(\"還原此版本\")}",
+            "-                    </button>",
+            "+",
+            "                     </FeatureBoundary>",
+            "                   </div>",
+            "                 )}"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/components/VersionContent.tsx",
+      "hunks": [
+        {
+          "header": "@@ -76,7 +76,8 @@",
+          "lines": [
+            "     if (!node) return;",
+            "     const change = node.querySelector<HTMLElement>(\".diff-add,.diff-del\");",
+            "     const reading = node.closest<HTMLElement>(\".version-reading\") || node;",
+            "-    reading.scrollTop = change ? change.getBoundingClientRect().top - reading.getBoundingClientRect().top + reading.scrollTop - 32 : 0;",
+            "+    const modeHeight = reading.querySelector<HTMLElement>(\".version-mode-bar\")?.getBoundingClientRect().height || 0;",
+            "+    reading.scrollTop = change ? change.getBoundingClientRect().top - reading.getBoundingClientRect().top + reading.scrollTop - modeHeight - 12 : 0;",
+            "   }, [diff]);",
+            "   return <>",
+            "     <div ref={region} className=\"version-diff\" tabIndex={0} role=\"region\" aria-label={uiText(\"版本差異\")}>"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/daily-reading.css",
+      "hunks": [
+        {
+          "header": "@@ -30,7 +30,7 @@",
+          "lines": [
+            " .knowledge-desk .desk-record-copy strong { font-size:1.2rem; font-weight:600; line-height:1.45; letter-spacing:normal; color:var(--reading-ink); }",
+            " .knowledge-desk .desk-record-copy > span { font-size:.9375rem; line-height:1.55; margin-block-start:5px; -webkit-line-clamp:1; }",
+            " .knowledge-desk :is(.desk-preview-book,.desk-preview-date) { display:none; }",
+            "-.knowledge-desk .desk-record-context { display:flex; flex-direction:column; gap:5px; min-inline-size:0; font-size:.8125rem; line-height:1.5; align-items:flex-end; }",
+            "+.knowledge-desk .desk-record-context { display:flex; flex-direction:column; gap:5px; min-inline-size:0; max-inline-size:none; justify-self:stretch; font-size:.8125rem; line-height:1.5; align-items:flex-end; }",
+            " .knowledge-desk .desk-record-context time { white-space:nowrap; font-variant-numeric:tabular-nums; }",
+            " .knowledge-desk .desk-record-more { opacity:1; align-self:flex-start; margin-block-start:11px; }",
+            " .knowledge-desk .desk-record-graph { align-self:center; }"
+          ]
+        },
+        {
+          "header": "@@ -52,7 +52,7 @@",
+          "lines": [
+            "  .knowledge-desk .desk-inner { padding:12px 18px 30px; }",
+            "  .knowledge-desk .desk-record-open { grid-template-columns:20px minmax(0,1fr); gap:5px 10px; padding-block:14px; }",
+            "  .knowledge-desk .desk-record-copy strong { font-size:1.125rem; }",
+            "- .knowledge-desk .desk-record-copy > span { -webkit-line-clamp:2; font-size:.9375rem; }",
+            "+ .knowledge-desk .desk-record-copy > span { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; font-size:.9375rem; }",
+            "  .knowledge-desk .desk-record-context { grid-column:2; flex-direction:row; flex-wrap:wrap; align-items:baseline; gap:3px 12px; }",
+            "  .knowledge-desk .desk-record-context > span { text-align:start; }",
+            "  .knowledge-desk .desk-record-graph { display:none; }"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/writer-controls.css",
+      "hunks": [
+        {
+          "header": "@@ -26,7 +26,6 @@",
+          "lines": [
+            " .history-panel .version-preview > :not(pre):not(.version-document):not(.version-diff):not(.version-grid-wrap):not(.version-elements):not(.version-reading) { flex:none; }",
+            " .history-panel .version-preview > :is(pre,.version-document,.version-diff,.version-grid-wrap,.version-elements) { flex:1 1 0%; min-block-size:0; max-block-size:none; margin-block:12px; overflow:auto; overscroll-behavior:contain; }",
+            " .history-panel .version-preview pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:1rem; line-height:1.75; }",
+            "-.history-panel .version-preview > .primary-button { align-self:flex-start; flex:none; min-block-size:40px; }",
+            " @media(max-width:760px) { .kanso-media-dialog.kanso-editor-dialog { padding:18px; } .block-formatting > .writing-insert-trigger { min-block-size:40px; } }",
+            " ",
+            " .history-panel .version-diff { font-size:1rem; line-height:1.65; }"
+          ]
+        },
+        {
+          "header": "@@ -84,7 +83,19 @@",
+          "lines": [
+            " }",
+            " .history-panel .version-reading > .version-document { font-size:1rem; line-height:1.7; overflow-wrap:anywhere; }",
+            " .history-panel .version-reading > .version-grid-wrap { overflow-x:auto; }",
+            "-.history-panel .version-preview > .primary-button { margin-block-start:10px; }",
+            " ",
+            " .kind-document .block-formatting .paragraph-style-control > select, .kind-document .block-formatting > .writing-insert-trigger { white-space:nowrap; }",
+            " ",
+            "+",
+            "+/* Keep history actions on its existing header, leaving the page for reading. */",
+            "+.history-panel > header .version-restore-btn { flex:none; min-block-size:40px; padding-inline:12px; }",
+            "+.history-panel > .version-actions { margin-block-end:10px; padding-block-end:8px; }",
+            "+.history-panel .version-reading > .version-mode-bar {",
+            "+ position:sticky; inset-block-start:0; z-index:1; min-block-size:40px;",
+            "+ margin-block:0 8px; padding-block:4px; background:var(--surface);",
+            "+}",
+            "+@media(max-width:760px) {",
+            "+ .workspace.with-mobile-dock:has(.history-panel) { --mobile-dock-space:0px; padding-block-end:0; }",
+            "+ .workspace.with-mobile-dock:has(.history-panel) > .mobile-dock { display:none; }",
+            "+ .history-panel > header .version-restore-btn { min-block-size:44px; }",
+            "+}"
+          ]
+        }
+      ]
+    }
+  ],
+  "catalogAdditions": {
+    "在筆記內尋找": [
+      "Find in note",
+      "In Notiz suchen",
+      "Etsi muistiinpanosta"
+    ],
+    "在這篇筆記中尋找": [
+      "Find in this note",
+      "In dieser Notiz suchen",
+      "Etsi tästä muistiinpanosta"
+    ],
+    "第 {0} 處，共 {1} 處": [
+      "Match {0} of {1}",
+      "Treffer {0} von {1}",
+      "Osumia {0}/{1}"
+    ],
+    "上一處": [
+      "Previous match",
+      "Vorheriger Treffer",
+      "Edellinen osuma"
+    ],
+    "下一處": [
+      "Next match",
+      "Nächster Treffer",
+      "Seuraava osuma"
+    ],
+    "關閉尋找": [
+      "Close find",
+      "Suche schließen",
+      "Sulje haku"
+    ],
+    "無結果": [
+      "No matches",
+      "Keine Treffer",
+      "Ei osumia"
+    ]
+  },
+  "additionalEdits": [
+    {
+      "path": "src/main.tsx",
+      "old": "import \"./passage-map.css\";",
+      "replacement": "import \"./working-controls.css\";\n\nimport \"./passage-map.css\";"
+    },
+    {
+      "path": "vite.config.ts",
+      "old": "/home/nvidia/ping/productive-ui/.artifacts/novice-builder-419/vite-cache",
+      "replacement": ".vite-cache"
+    }
+  ],
+  "retainedDesignFiles": [
+    "src/components/OutlineNavigation.tsx",
+    "src/lib/documentOutline.ts",
+    "src/daily-index.css",
+    "src/passage-map.css"
+  ],
+  "deferredFullComponentFiles": [
+    "src/components/CommandPalette.tsx",
+    "src/components/FormattingMore.tsx"
+  ],
+  "inputWorkspaces": [
+    {
+      "role": "primary",
+      "path": "evidence/v08/actual-refinement-424/final-native-workspace.zip",
+      "notes": 42,
+      "versions": 160,
+      "attachments": 25,
+      "drafts": 1
+    },
+    {
+      "role": "independent-continuation",
+      "path": "evidence/v08/novice-builder-419/natives/final-working-workspace.zip",
+      "notes": 37,
+      "versions": 142,
+      "attachments": 25,
+      "drafts": 1
+    }
+  ],
+  "preparedFullFiles": [
+    "src/App.tsx",
+    "server/store.mjs",
+    "server/graph-view.mjs",
+    "src/components/GraphLinkForm.tsx",
+    "src/writer-controls.css",
+    "src/components/NoteSurface.tsx",
+    "src/components/DocumentFind.tsx",
+    "src/components/DocumentFind.css",
+    "src/components/VersionContent.tsx",
+    "src/daily-reading.css",
+    "src/working-controls.css",
+    "src/main.tsx",
+    "vite.config.ts",
+    "src/lib/i18n-catalog.json"
+  ],
+  "retainedFullFiles": [
+    "src/components/OutlineNavigation.tsx",
+    "src/lib/documentOutline.ts",
+    "src/daily-index.css",
+    "src/passage-map.css"
+  ],
+  "portablePatch": "docs/reviews/v08/actual-refinement-427/integration-hunks.patch",
+  "sourceOverlay": ".artifacts/actual-refinement-427/candidate/source",
+  "sourceChecks": {
+    "appExactInverse": true,
+    "dailyExactInverse": true,
+    "catalogKeepsEvery419Key": true,
+    "designImportOrder": true,
+    "excludes415Composition": true
+  },
+  "patchChecks": {
+    "allPreparedValuesMatch": true,
+    "compare": {
+      "src/App.tsx": true,
+      "server/store.mjs": true,
+      "server/graph-view.mjs": true,
+      "src/components/GraphLinkForm.tsx": true,
+      "src/writer-controls.css": true,
+      "src/components/NoteSurface.tsx": true,
+      "src/components/DocumentFind.tsx": true,
+      "src/components/DocumentFind.css": true,
+      "src/components/VersionContent.tsx": true,
+      "src/daily-reading.css": true,
+      "src/working-controls.css": true,
+      "src/main.tsx": true,
+      "vite.config.ts": true,
+      "src/lib/i18n-catalog.json": true
+    },
+    "deferred": [
+      "src/components/CommandPalette.tsx",
+      "src/components/FormattingMore.tsx"
+    ],
+    "sections": 18,
+    "distinctFiles": 16
+  },
+  "completeSourceMaterialization": "pending-execution-slot"
+}

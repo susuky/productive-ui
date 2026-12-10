@@ -1,0 +1,12 @@
+import {isDeepStrictEqual} from 'node:util';
+export function remapOwner(value,from,to){if(typeof value==='string')return value.replaceAll(from,to);if(Array.isArray(value))return value.map(x=>remapOwner(x,from,to));if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k.replaceAll(from,to),remapOwner(v,from,to)]));return value;}
+export function valueDiff(a,b,path=''){if(isDeepStrictEqual(a,b))return [];if(a&&b&&typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)&&!Array.isArray(b)){return [...new Set([...Object.keys(a),...Object.keys(b)])].flatMap(k=>valueDiff(a[k],b[k],path+'/'+k));}return [{path,original:a,received:b}];}
+export function compareNative(a,b){
+ const ownerA=a.records.find(r=>r.type==='header').value.ownerId,ownerB=b.records.find(r=>r.type==='header').value.ownerId;
+ const old=a.records.filter(r=>r.type==='record').map(r=>r.value),next=b.records.filter(r=>r.type==='record').map(r=>r.value),byId=new Map(next.map(r=>[r.id,r]));
+ const records=old.map(r=>{const n=byId.get(r.id);if(!n)return {id:r.id,kind:r.kind,missing:true};const expected=remapOwner({kind:r.kind,deletedAt:r.deletedAt,data:r.data},ownerA,ownerB);const received={kind:n.kind,deletedAt:n.deletedAt,data:n.data};return {id:r.id,kind:r.kind,equal:isDeepStrictEqual(expected,received),differences:valueDiff(expected,received)};});
+ const oldHead=a.records.find(r=>r.type==='header').value,newHead=b.records.find(r=>r.type==='header').value;
+ const drafts={};for(const type of ['planDrafts','trainingDrafts','sessionNoteDrafts']){const orig=oldHead[type]||[],target=newHead[type]||[];drafts[type]={originalCount:orig.length,receivedCount:target.length,items:orig.map(d=>{const expected=remapOwner(d,ownerA,ownerB);const found=target.find(x=>x.key===expected.key);return {key:expected.key,equal:isDeepStrictEqual(expected,found),differences:valueDiff(expected,found)};})};}
+ const media=a.entries.filter(e=>e.type==='media').map(e=>{const n=b.entries.find(x=>x.id===e.id);return {id:e.id,name:e.name,originalBytes:e.bytes.length,receivedBytes:n?.bytes.length,bytesEqual:!!n&&e.bytes.equals(n.bytes)};});
+ return {records:{originalCount:old.length,receivedCount:next.length,preservedCount:records.filter(x=>x.equal).length,missing:records.filter(x=>x.missing),changed:records.filter(x=>!x.equal&&!x.missing),added:next.filter(n=>!old.some(o=>o.id===n.id)).map(r=>({id:r.id,kind:r.kind,data:r.data}))},drafts,media};
+}

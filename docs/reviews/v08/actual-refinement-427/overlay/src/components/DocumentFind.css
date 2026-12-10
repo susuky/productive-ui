@@ -1,0 +1,63 @@
+.document-find-popover {
+  position: fixed;
+  inset-inline-start: auto;
+  inset-inline-end: max(8px, calc((100vw - 1400px) / 2));
+  inset-block-end: auto;
+  margin: 0;
+  inline-size: min(460px, calc(100vw - 16px));
+  max-block-size: calc(100dvh - 90px);
+  overflow: auto;
+  padding: 7px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font: inherit;
+}
+.document-find-popover:popover-open {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.document-find-popover input {
+  flex: 1 1 7.5em;
+  min-inline-size: 0;
+  inline-size: 7.5em;
+  max-inline-size: 100%;
+  min-block-size: 40px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--list-surface);
+  color: var(--text);
+  font-size: max(1em, 16px);
+  line-height: 1.4;
+}
+.document-find-popover input:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.document-find-popover input::-webkit-search-cancel-button { display: none; }
+.document-find-controls { display: flex; align-items: center; margin-inline-start: auto; gap: 1px; }
+.document-find-controls output { min-inline-size: 4ch; padding-inline: 5px; text-align: center; font-variant-numeric: tabular-nums; color: var(--muted); }
+.document-find-controls .icon-button { inline-size: 34px; min-inline-size: 34px; min-block-size: 40px; padding: 6px; }
+.document-find-trigger[aria-expanded="true"] { color: var(--accent); background: var(--selected); }
+::highlight(kanso-note-find) { background-color: #f2df9a; color: #292c23; }
+::highlight(kanso-note-find-current) { background-color: #235643; color: #fffdf5; }
+:root[data-theme="dark"]::highlight(kanso-note-find) { background-color: #66562a; color: #fff2c9; }
+:root[data-theme="dark"]::highlight(kanso-note-find-current) { background-color: #c7ddae; color: #18382b; }
+@media (max-width: 620px) {
+  .content-toolbar .document-find-trigger { inline-size: 34px; min-inline-size: 34px; }
+  .document-find-popover { inset-inline-end: 8px; }
+  .document-find-controls .icon-button { inline-size: 36px; min-inline-size: 36px; min-block-size: 44px; }
+}
+
+/* Keep the current note recognizable when phone text is enlarged. */
+.content-toolbar.has-note .toolbar-actions > .mobile-format-entry > svg { display: none; }
+@media (max-width: 620px) {
+  .content-toolbar.has-note .toolbar-actions > .mobile-format-entry,
+  .content-toolbar.has-note .toolbar-actions > .history-trigger { inline-size: 44px; min-inline-size: 44px; min-block-size: 44px; padding: 0; gap: 0; }
+  .content-toolbar.has-note .toolbar-actions > .mobile-format-entry > span,
+  .content-toolbar.has-note .toolbar-actions > .history-trigger > span { display: none; }
+  .content-toolbar.has-note .toolbar-actions > .mobile-format-entry > svg,
+  .content-toolbar.has-note .toolbar-actions > .history-trigger > svg { display: block; }
+}

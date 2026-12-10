@@ -1,0 +1,1 @@
+export default async g=>{const p=g.source.page;await p.getByRole('button',{name:'Add workout log',exact:true}).click();const s=await g.capture('12-add-workout-390',p);return {image:s.image,body:s.state.body,fields:s.state.fields,aria:await p.getByRole('dialog').ariaSnapshot().catch(()=>p.locator('main').ariaSnapshot())};};

@@ -1,4 +1,4 @@
-import { cases } from './product-data.js?v=425';
+import { cases } from './product-data.js?v=434';
 
 const byId = (id) => document.getElementById(id);
 const productSelect = byId('product-select');
@@ -30,7 +30,19 @@ function render({ updateURL = false, announce = false } = {}) {
     .find((entry) => entry?.viewIds.includes(view.id));
   const product = publication ? { ...storedProduct, ...publication } : storedProduct;
   productSelect.value = product.id;
-  viewSelect.replaceChildren(...product.views.map((item) => new Option(item.label, item.id)));
+  const currentIds = new Set(storedProduct.currentPublication?.viewIds || []);
+  if (currentIds.size) {
+    const currentGroup = document.createElement('optgroup');
+    currentGroup.label = 'Current comparisons';
+    const earlierGroup = document.createElement('optgroup');
+    earlierGroup.label = 'Earlier comparisons';
+    for (const item of product.views) {
+      (currentIds.has(item.id) ? currentGroup : earlierGroup).append(new Option(item.label, item.id));
+    }
+    viewSelect.replaceChildren(currentGroup, ...(earlierGroup.children.length ? [earlierGroup] : []));
+  } else {
+    viewSelect.replaceChildren(...product.views.map((item) => new Option(item.label, item.id)));
+  }
   viewSelect.value = view.id;
   modeButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
   byId('product-title').textContent = product.title;

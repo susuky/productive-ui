@@ -18,7 +18,7 @@
 npx skills add "susuky/productive-ui#skill" --skill productive-ui
 ~~~
 
-安裝分支包含正式 Skill 與授權；實際作品、原始審查與[發布驗證](docs/reviews/v08/release-checks/completed-reviews-425/README.md)保存在此 repo。
+安裝分支包含正式 Skill 與授權；實際作品、原始審查與[發布驗證](docs/reviews/v08/release-checks/completed-reviews-434/README.md)保存在此 repo。
 
 接著用自己的話交代需求：
 
@@ -38,7 +38,7 @@ Productive UI 把設計工程師在整個產品裡要做的決定接起來：
 | 日常任務 | 實作完整流程，把主要工作放在眼前，用真實內容操作編輯、復原、歷史、交付與原始附件。 |
 | 下一次改進 | 親自使用產品，找出影響最大的摩擦，修正後在桌面與手機重做同一個任務。 |
 
-固定 [Skill 416 公開完整套件](docs/reviews/v08/skill-refinement-416/PUBLIC-PACKAGE.md) 為 **60 檔、702,207 B**。Agent 承擔一般設計決策，在大幅改版時先比較實際構圖，再依真實任務與改動選用對應工具。視覺方向、品牌素材、互動、無障礙、圖表、可編輯圖解與 Apple 平台都有對應入口。
+目前 [Skill 429 公開完整套件](docs/reviews/v08/skill-refinement-429/PUBLIC-PACKAGE.md) 為 **60 檔、705,228 B**，主要入口 **99 行**。Agent 把原有的兩種構圖比較用在最需要改善的日常狀態，沿著進入、列表、閱讀、編輯、儲存與返回繼續改進；對應的 Taste、UI UX Pro Max、Hallmark 工具路徑已有實際執行紀錄。
 
 ## 從普通需求到實際可用的產品
 
@@ -53,16 +53,15 @@ Productive UI 把設計工程師在整個產品裡要做的決定接起來：
 
 ## 目前可重播的產品
 
-**Training Atlas 414：**當前訓練、實際重量與近期紀錄形成同一個工作畫面。320px、200% 文字下，課表的可用編輯高度由 **49px 增至 642px**。同一份 379 筆原始紀錄接續成 383 筆，保留七筆附件資訊與其餘十二份草稿。[完整前後對比](docs/reviews/v08/actual-refinement-414/REPORT.md) · [完整來源與啟動方式](docs/reviews/v08/actual-refinement-414/PORTABLE.md)。
+**[Training Atlas 428](https://susuky.github.io/productive-ui/cases/training-atlas/)：**同一個桌面畫面可完整看到四個動作，搜尋欄由 **32.3px 增至 911.6px**，手機的符合紀錄更靠近操作區。完整 **383 筆紀錄、七份原始附件與十二份草稿**保留，並已實際匯入空白接收端繼續使用。[前後量測](docs/reviews/v08/actual-refinement-428/REPORT.md) · [完整候選與啟動方式](docs/reviews/v08/actual-refinement-428/REVIEWER-START.md)。
 
-**Kanso 419，一句普通需求：**獨立 builder 只接收固定 Skill 416 與既有產品，實際製作兩個不同構圖，選出 Index 閱讀與編輯版式。最後的完整工作區包含 **37 篇筆記、142 個版本、25 份附件及原本未完成的草稿**，並已交給真正空白的接收端繼續使用。[實際任務、完整來源與工作](docs/reviews/v08/novice-builder-419/REVIEWER-START.md)。
+**[Kanso 427](https://susuky.github.io/productive-ui/cases/kanso/)：**把筆記列表、閱讀、編輯、儲存與返回接成完整日常流程。390×400 的歷史閱讀區由 **125.8px 增至 239.8px**；手機列表由四筆完整內容增至五筆。原生復原／重做、歷史、文件搜尋與原閱讀位置都有實際操作。接收端的完整工作包含 **43 篇筆記、165 個版本、25 份附件與原本未完成的草稿**。[完整來源、build 與工作](docs/reviews/v08/actual-refinement-427/REVIEWER-START.md)。
 
-**Kanso 415：**原生別名選取、手機寫作工具列與清楚的文件邊界都有完整操作。獨立 reviewer 接續到 **41 篇筆記、156 個版本、25 份附件**，所有原始筆記與版本內容保留。[改動與量測](docs/reviews/v08/actual-refinement-415/RESULTS.md) · [420 原始判決](docs/reviews/v08/kanso-cold-420/PRODUCT-VERDICT.md)。
+**Cue Desk 423：**桌面可完整看到十個演出名稱，從 cue 返回時會回到原本的列表位置。原生修正、儲存、交接與接續保留 **10 場演出、34 項 cue、139 筆歷史與三份原始草稿**。[改動與原始嘗試](docs/reviews/v08/actual-refinement-423/AUTHOR-REPORT.md)。
 
-**Cue Desk 411：**連續的流程表保留目前 cue 與前後脈絡；短手機編輯器保留主要工作空間。獨立 reviewer 完成接續後，包含 **10 場演出、32 項 cue、133 筆歷史與三份草稿**。[完整候選](docs/reviews/v08/actual-refinement-411/REVIEWER-START.md) · [418 實際操作與判決](docs/reviews/v08/cue-cold-418/PRODUCT-VERDICT.md)。
+**Kanso 419，一句普通需求：**獨立 builder 使用固定 Skill 416，實際比較兩個構圖，產出 Index 閱讀與編輯體驗。[426 獨立評審](docs/reviews/v08/kanso-novice-cold-426/PRODUCT.md)給出 **8.4/10**、願意日常使用，世界級判斷為 No。後續 427 修正了該輪指出的列表密度、空白狀態與儲存回饋。[原始任務與完整產出](docs/reviews/v08/novice-builder-419/REVIEWER-START.md)。
 
 [較早完整產品與原始結果](docs/reviews/v08/README.md)。
-
 
 ## 獨立審查
 
@@ -70,12 +69,19 @@ Reviewer 先封存自己的標準與第一眼印象，操作完整工作，再�
 
 | 實際受測產品 | 原始分數 | 日常使用 | 世界級判斷 |
 | --- | ---: | --- | --- |
+| [Atlas 428 · review 430](docs/reviews/v08/atlas-cold-430/PRODUCT.md) | 8.87/10 | Yes | No |
+| [Kanso 427 · review 431](docs/reviews/v08/kanso-cold-431/PRODUCT.md) | 89.7/100 | Yes | Not yet |
+| [Kanso 419 · review 426](docs/reviews/v08/kanso-novice-cold-426/PRODUCT.md) | 8.4/10 | Yes | No |
 | [Atlas 414 · review 422](docs/reviews/v08/atlas-cold-422/PRODUCT-VERDICT.md) | 85/100 | Yes | No |
 | [Atlas 408 · review 412](docs/reviews/v08/atlas-cold-412/03-product-verdict-sealed.md) | 88.5/100 | Yes | No |
 | [Kanso 415 · review 420](docs/reviews/v08/kanso-cold-420/PRODUCT-VERDICT.md) | 8.715/10 | Yes | No |
 | [Cue 411 · review 418](docs/reviews/v08/cue-cold-418/PRODUCT-VERDICT.md) | 8.73/10 | Yes | No |
 
-固定 [Skill 416 完整套件](docs/reviews/v08/skill-refinement-416/PUBLIC-PACKAGE.md) 提前進行視覺構圖取捨，三份主要流程文字減少 **33.1%**。[418 獨立來源審查](docs/reviews/v08/cue-cold-418/SKILL-ADOPTION-VERDICT.md) 為 **8.70/10：安裝 Yes、主力 Yes、全面取代九套 No**。416 的普通需求產出 419 保留自己的完整來源與評估記錄。
+目前 [Skill 429 完整套件](docs/reviews/v08/skill-refinement-429/PUBLIC-PACKAGE.md) 保留原有驗證表，並把視覺比較前移到最弱的日常環節。[實際工具驗證](docs/reviews/v08/skill-refinement-429/VALIDATION.md)保留成功結果、仍存在的發現與第一次失敗。
+
+[430 獨立來源審查](docs/reviews/v08/atlas-cold-430/SOURCE.md)給 exact 429 **8.8/10**：安裝 Yes、主力 Yes，並願意在日常產品設計範圍內**移除另外九套常駐 Skill，只保留 Productive UI**。需要時經既有路徑使用上游工具與資料。Reviewer 支持普通使用者從需求開始，以及自主繼續改善；其先行封存的 Atlas 產品判斷維持 8.87/10、世界級 No。
+
+較早的固定 [Skill 416 完整套件](docs/reviews/v08/skill-refinement-416/PUBLIC-PACKAGE.md) 提前進行視覺構圖取捨，三份主要流程文字減少 **33.1%**。[418 獨立來源審查](docs/reviews/v08/cue-cold-418/SKILL-ADOPTION-VERDICT.md) 為 **8.70/10：安裝 Yes、主力 Yes、全面取代九套 No**。416 的普通需求產出 419 保留自己的完整來源與評估記錄。
 
 [完整審查索引](docs/reviews/v08/README.md) · [比較方式](https://susuky.github.io/productive-ui/compare/) · [較早發布與原始分數](https://github.com/susuky/productive-ui/blob/6f944d746259e372a84dd3e524f0833070272821/README.zh-TW.md)。
 

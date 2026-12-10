@@ -1,3 +1,4 @@
+import { renderProductStudies } from './render-product-studies.mjs';
 import { chromium } from 'playwright';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { cases } from '../docs/cases/product-data.js';
@@ -39,6 +40,7 @@ try {
  await interactive.close();
  if(!report.after.hasCurrentChange||!report.after.hasCurrentCheck||report.after.overflow||report.interactive.selected!=='kanso')throw new Error('Static or interactive case publication failed.');
 } finally {await browser.close();}
+report.studies=await renderProductStudies();
 await mkdir(reportDir,{recursive:true});
 await writeFile(reportDir+'/static-case-render.json',JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));

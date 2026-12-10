@@ -1,0 +1,9 @@
+export default async g=>{
+ await g.fs.appendFile(g.path.join(g.docs,'FIRST-IMPRESSIONS.md'),'\n## Active workout desktop, 1440 × 1000\n\nRecorded before editing or extended functional testing. The training surface is dense but controlled: four exercise cards fit in two columns, current set inputs are large, previous values sit alongside them, and exercise thumbnails clarify the movements. The condensed headings give it an athletic editorial voice. The top status/actions occupy one compact row, and notes/plan stay secondary. The pale, heavily outlined field grid feels more utilitarian than the overview, and the smallest previous-value text is noticeably fine. It is still a convincing working instrument, with the current work immediately understandable.\n\nEvidence: 08-active-desktop-first.png and complete UI/field values. Initial empty, populated and active impressions are now sealed before extended functional testing.\n');
+ const p=g.source.page;
+ await p.setViewportSize({width:390,height:844});await p.evaluate(()=>scrollTo(0,0));
+ const a=await g.capture('09-active-390',p);
+ await p.setViewportSize({width:320,height:720});await p.evaluate(()=>scrollTo(0,0));
+ const b=await g.capture('10-active-320',p);
+ return {mobile390:{image:a.image,viewport:a.state.viewport,scroll:a.state.scroll},mobile320:{image:b.image,viewport:b.state.viewport,scroll:b.state.scroll},buttons:await p.getByRole('button').evaluateAll(es=>es.map(e=>({name:e.getAttribute('aria-label')||e.innerText,rect:{x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height}})).filter(x=>x.rect.y>=0&&x.rect.y<720))};
+};

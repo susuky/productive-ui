@@ -1,0 +1,7 @@
+export default async g=>{
+ const p=g.receiver.page;await p.setViewportSize({width:1440,height:1000});await p.getByRole('link',{name:'Plans',exact:true}).click();await p.waitForTimeout(200);const s=await g.capture('34-receiver-plans',p);
+ const refs=g.originalNative.entries.filter(e=>e.type==='media').map(e=>({media:e.name,id:e.id,records:g.originalNative.records.filter(r=>r.type==='record'&&JSON.stringify(r.value.data).includes(e.id)).map(r=>({id:r.value.id,kind:r.value.kind,keys:Object.keys(r.value.data),names:Object.fromEntries(Object.entries(r.value.data).filter(([k,v])=>['name','title','sessionId','planId','mediaId'].includes(k)))}))}));
+ const h=g.originalNative.records.find(r=>r.type==='header').value;const drafts={plans:h.planDrafts.map(d=>({key:d.key,name:d.value.fields.name,sourceId:d.value.sourceId,note:d.value.fields.note})),notes:h.sessionNoteDrafts.map(d=>({key:d.key,valueKeys:Object.keys(d.value)}))};
+ await g.fs.writeFile(g.path.join(g.evidence,'34-original-work-map.json'),JSON.stringify({refs,drafts},null,2));
+ return {image:s.image,main:await p.locator('main').innerText(),aria:await p.locator('main').ariaSnapshot(),refs,noteDrafts:drafts.notes,planDrafts:drafts.plans.map(x=>({key:x.key,name:x.name,sourceId:x.sourceId}))};
+};

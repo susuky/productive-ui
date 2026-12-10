@@ -1,0 +1,115 @@
+{
+  "browser_failures": [
+    {
+      "input": {
+        "at": 1796856954.2692957,
+        "kind": "input",
+        "id": "candidate-matched-captures",
+        "op": "browser",
+        "code": "await page.reload({waitUntil:'domcontentloaded'});await page.locator('.set-entry-context').first().waitFor();let a=await captureActive('09-after-active-first-build',1440,1000);await page.getByRole('link',{name:'Journal',exact:true}).click();await page.getByRole('searchbox',{name:'Search exercises, dates, or notes',exact:true}).fill('90 seconds');await page.locator('.journal-query-field').waitFor();let d=await captureJournal('10-after-desktop-query',1440,1000);let n=await captureJournal('11-after-390-query',390,844);let s=await captureJournal('12-after-320-query',320,640);return {active:a.cards.map(x=>({title:x.title,rect:x.rect,children:x.children})),journal:[d,n,s]};"
+      },
+      "result": {
+        "id": "candidate-matched-captures",
+        "error": "TimeoutError",
+        "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: 'Journal', exact: true })\u001b[22m\n",
+        "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: 'Journal', exact: true })\u001b[22m\n\n    at eval (<anonymous>:2:234)\n    at async /home/nvidia/ping/productive-ui/.artifacts/actual-refinement-428/browser.cjs:16:22"
+      }
+    },
+    {
+      "input": {
+        "at": 1796857301.811739,
+        "kind": "input",
+        "id": "journal-range-week-day-month",
+        "op": "browser",
+        "code": "globalThis.viewLog=[];globalThis.saveView=async function(name){const data={name,url:page.url(),view:await page.getByLabel('Journal view',{exact:true}).inputValue(),cards:await page.locator('.day-card').count(),text:await page.locator('main').innerText(),controls:await page.locator('.journal-shell input[type=date],.journal-shell select').evaluateAll(es=>es.map(e=>({aria:e.getAttribute('aria-label'),value:e.value,options:e.tagName==='SELECT'?[...e.options].map(x=>({value:x.value,text:x.text})):undefined})))};viewLog.push(data);fs.writeFileSync(EVIDENCE+'/journal-views.json',JSON.stringify(viewLog,null,2));await page.screenshot({path:EVIDENCE+'/view-'+name+'.png'});return {name,url:data.url,cards:data.cards,controls:data.controls,text:data.text.slice(0,600)};};await page.getByLabel('Start date',{exact:true}).fill('2026-12-01');await page.getByLabel('End date',{exact:true}).fill('2026-12-09');const range=await saveView('range');await page.getByLabel('Journal view',{exact:true}).selectOption('week');const weekBefore=page.url();await page.getByRole('button',{name:'Previous period',exact:true}).click();const weekPrevious=page.url();await page.getByRole('button',{name:'Next period',exact:true}).click();const week=await saveView('week');await page.getByLabel('Journal view',{exact:true}).selectOption('day');await page.getByLabel('Jump to date',{exact:true}).fill('2026-12-03');const day=await saveView('day');await page.getByRole('button',{name:'Next period',exact:true}).click();const dayNext=page.url();await page.getByRole('button',{name:'Previous period',exact:true}).click();await page.getByLabel('Journal view',{exact:true}).selectOption('month');const month=await saveView('month');return {range,weekBefore,weekPrevious,week,day,dayNext,month,calendarButtons:await page.locator('.calendar-grid button').evaluateAll(es=>es.slice(0,12).map(e=>({text:e.innerText,aria:e.getAttribute('aria-label')})))};"
+      },
+      "result": {
+        "id": "journal-range-week-day-month",
+        "error": "Error",
+        "message": "locator.fill: Error: strict mode violation: getByLabel('Jump to date', { exact: true }) resolved to 2 elements:\n    1) <input type=\"date\" value=\"2026-12-09\" aria-label=\"Jump to date\"/> aka getByRole('textbox', { name: 'Jump to date' })\n    2) <button type=\"button\" aria-expanded=\"true\" aria-label=\"Jump to date\" class=\"journal-period-label\" aria-controls=\"journal-filter-panel\">…</button> aka getByRole('button', { name: 'Jump to date' })\n\nCall log:\n\u001b[2m  - waiting for getByLabel('Jump to date', { exact: true })\u001b[22m\n",
+        "stack": "locator.fill: Error: strict mode violation: getByLabel('Jump to date', { exact: true }) resolved to 2 elements:\n    1) <input type=\"date\" value=\"2026-12-09\" aria-label=\"Jump to date\"/> aka getByRole('textbox', { name: 'Jump to date' })\n    2) <button type=\"button\" aria-expanded=\"true\" aria-label=\"Jump to date\" class=\"journal-period-label\" aria-controls=\"journal-filter-panel\">…</button> aka getByRole('button', { name: 'Jump to date' })\n\nCall log:\n\u001b[2m  - waiting for getByLabel('Jump to date', { exact: true })\u001b[22m\n\n    at eval (<anonymous>:2:1371)\n    at async /home/nvidia/ping/productive-ui/.artifacts/actual-refinement-428/browser.cjs:16:22"
+      }
+    },
+    {
+      "input": {
+        "at": 1796857405.9707947,
+        "kind": "input",
+        "id": "journal-compare-saved-period-and-month",
+        "op": "browser",
+        "code": "await page.getByLabel('Start date',{exact:true}).fill('2026-12-01');await page.getByLabel('End date',{exact:true}).fill('2026-12-09');await page.getByLabel('Comparison start date',{exact:true}).fill('2026-12-03');await page.getByLabel('Comparison end date',{exact:true}).fill('2026-12-05');await saveView('compare');await page.getByLabel('Saved reading periods',{exact:true}).selectOption({label:'Bench setup · 3 December'});const saved={url:page.url(),view:await page.getByLabel('Journal view',{exact:true}).inputValue(),text:(await page.locator('main').innerText()).slice(0,900)};await page.getByLabel('Journal view',{exact:true}).selectOption('year');await page.getByRole('button',{name:'December 2026',exact:true}).click();const yearMonth={view:await page.getByLabel('Journal view',{exact:true}).inputValue(),url:page.url()};await page.getByRole('button',{name:/^Filter training/}).click();await page.getByLabel('Exercise / variation',{exact:true}).selectOption('');await page.getByLabel('Journal view',{exact:true}).selectOption('week');await page.getByRole('textbox',{name:'Jump to date',exact:true}).fill('2026-12-09');await page.getByRole('button',{name:'Filter training',exact:true}).click();await page.getByRole('searchbox').fill('90 seconds');await page.getByRole('button',{name:'All workouts',exact:true}).click();globalThis.touchUrl=page.url();fs.writeFileSync(EVIDENCE+'/journal-date-actions.json',JSON.stringify({saved,yearMonth,views:viewLog.map(x=>x.name)},null,2));return {saved,yearMonth,views:viewLog.map(x=>x.name),touchUrl};"
+      },
+      "result": {
+        "id": "journal-compare-saved-period-and-month",
+        "error": "TimeoutError",
+        "message": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Exercise / variation', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <select aria-label=\"Exercise / variation\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    60 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying select option action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+        "stack": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Exercise / variation', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <select aria-label=\"Exercise / variation\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    60 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying select option action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at eval (<anonymous>:2:954)\n    at async /home/nvidia/ping/productive-ui/.artifacts/actual-refinement-428/browser.cjs:16:22"
+      }
+    },
+    {
+      "input": {
+        "at": 1796857519.6835344,
+        "kind": "input",
+        "id": "open-existing-unfinished-note",
+        "op": "browser",
+        "code": "await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Notes',exact:true}).tap();return {dialogs:await page.getByRole('dialog').count(),text:(await page.locator('body').innerText()).slice(-6500),fields:await page.locator('textarea').evaluateAll(es=>es.map(e=>({label:e.getAttribute('aria-label')||e.labels?.[0]?.innerText,value:e.value,visible:e.getBoundingClientRect().height>0})))};"
+      },
+      "result": {
+        "id": "open-existing-unfinished-note",
+        "error": "TimeoutError",
+        "message": "locator.tap: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Notes', exact: true })\u001b[22m\n",
+        "stack": "locator.tap: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Notes', exact: true })\u001b[22m\n\n    at eval (<anonymous>:2:109)\n    at async /home/nvidia/ping/productive-ui/.artifacts/actual-refinement-428/browser.cjs:16:22"
+      }
+    },
+    {
+      "input": {
+        "at": 1796857974.8328831,
+        "kind": "input",
+        "id": "original-plan-health-and-native-export",
+        "op": "browser",
+        "code": "await page.getByRole('button',{name:'Open program',exact:true}).first().click();await page.getByRole('button',{name:'Resume draft',exact:true}).first().waitFor();const program=await page.locator('main').innerText();fs.writeFileSync(EVIDENCE+'/primary-original-program.txt',program);await page.screenshot({path:EVIDENCE+'/29-original-program-drafts.png'});await page.goto('http://127.0.0.1:29100/#/body/grip?date=2026-12-09',{waitUntil:'domcontentloaded'});await page.getByText(/Gym Dynamometer.*Cedar December/).first().waitFor();const grip=await page.locator('main').innerText();fs.writeFileSync(EVIDENCE+'/primary-grip-history.txt',grip);await page.screenshot({path:EVIDENCE+'/30-grip-history.png'});await page.getByRole('link',{name:'Data and settings',exact:true}).click();await page.getByRole('button',{name:'Download current backup',exact:true}).click();return {program:program.slice(0,900),grip,exportRequested:true};"
+      },
+      "result": {
+        "id": "original-plan-health-and-native-export",
+        "error": "TimeoutError",
+        "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Resume draft', exact: true }).first() to be visible\u001b[22m\n",
+        "stack": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Resume draft', exact: true }).first() to be visible\u001b[22m\n\n    at eval (<anonymous>:2:153)\n    at async /home/nvidia/ping/productive-ui/.artifacts/actual-refinement-428/browser.cjs:16:22"
+      }
+    },
+    {
+      "input": {
+        "at": 1796858045.515043,
+        "kind": "input",
+        "id": "preserve-plan-health-and-request-export",
+        "op": "browser",
+        "code": "fs.writeFileSync(EVIDENCE+'/primary-original-program.txt',await page.locator('main').innerText());await page.screenshot({path:EVIDENCE+'/29-original-program-drafts.png'});const draftButtons=await page.getByRole('button',{name:/^Resume draft:/}).count();await page.goto('http://127.0.0.1:29100/#/body/grip?date=2026-12-09',{waitUntil:'domcontentloaded'});await page.getByText(/Gym Dynamometer.*Cedar December/).first().waitFor();const grip=await page.locator('main').innerText();fs.writeFileSync(EVIDENCE+'/primary-grip-history.txt',grip);await page.screenshot({path:EVIDENCE+'/30-grip-history.png'});await page.getByRole('link',{name:'Data and settings',exact:true}).click();await page.getByRole('button',{name:'Download current backup',exact:true}).click();return {draftButtons,grip,exportRequested:true};"
+      },
+      "result": {
+        "id": "preserve-plan-health-and-request-export",
+        "error": "TimeoutError",
+        "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText(/Gym Dynamometer.*Cedar December/).first() to be visible\u001b[22m\n\u001b[2m    62 × locator resolved to hidden <option value=\"[\"manual\",\"dynamometer\",\"gym dynamometer · cedar december\",\"\",\"seated, elbow at 90 degrees\",\"\"]\">Gym Dynamometer · Cedar December · Dynamometer · …</option>\u001b[22m\n",
+        "stack": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText(/Gym Dynamometer.*Cedar December/).first() to be visible\u001b[22m\n\u001b[2m    62 × locator resolved to hidden <option value=\"[\"manual\",\"dynamometer\",\"gym dynamometer · cedar december\",\"\",\"seated, elbow at 90 degrees\",\"\"]\">Gym Dynamometer · Cedar December · Dynamometer · …</option>\u001b[22m\n\n    at eval (<anonymous>:2:419)\n    at async /home/nvidia/ping/productive-ui/.artifacts/actual-refinement-428/browser.cjs:16:22"
+      }
+    },
+    {
+      "input": {
+        "at": 1796858331.0160477,
+        "kind": "input",
+        "id": "receiver-preserved-original-unfinished-work",
+        "op": "browser",
+        "code": "await page.getByRole('searchbox').fill('leave this plan unfinished');await page.getByRole('button',{name:'All workouts',exact:true}).click();const lowerCard=page.locator('.day-card').filter({hasText:'Lower A — leave this plan unfinished'});await lowerCard.getByRole('button',{name:'Edit workout',exact:true}).click();await page.setViewportSize({width:320,height:640});await page.locator('.routine-block').first().waitFor();await page.screenshot({path:EVIDENCE+'/36-original-unfinished-lower-320.png'});const lowerWorkout=await page.locator('main').innerText();const lowerBounds=await page.evaluate(()=>({width:innerWidth,documentWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,inputs:[...document.querySelectorAll('.routine-block .metric-cell input')].filter(e=>e.getBoundingClientRect().height>0).map(e=>({label:e.getAttribute('aria-label'),value:e.value,width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height}))}));await page.getByText('Notes',{exact:true}).click();const lowerNote=await page.getByRole('textbox',{name:'Workout notes',exact:true}).inputValue();const inputFull=JSON.parse(fs.readFileSync(EVIDENCE+'/native-input-full-values.json','utf8'));const lowerOriginal=inputFull.find(x=>x.type==='record'&&x.value.kind==='sessions'&&JSON.stringify(x.value.data).includes('Lower A — leave this plan unfinished')).value;fs.writeFileSync(EVIDENCE+'/receiver-original-unfinished.json',JSON.stringify({lowerWorkout,lowerBounds,originalRecord:lowerOriginal,restoredNote:lowerNote,noteMatches:lowerNote===lowerOriginal.data.note},null,2));await page.screenshot({path:EVIDENCE+'/37-original-unfinished-note.png'});await page.getByRole('dialog').getByRole('button',{name:'Close',exact:true}).click();await page.goto(receiverCedarUrl,{waitUntil:'domcontentloaded'});await page.getByText('Notes',{exact:true}).click();return {lowerNoteLength:lowerNote.length,noteMatches:lowerNote===lowerOriginal.data.note,lowerBounds,cedarRestored:await page.getByRole('textbox',{name:'Workout notes',exact:true}).inputValue()===expectedDraft};"
+      },
+      "result": {
+        "id": "receiver-preserved-original-unfinished-work",
+        "error": "TimeoutError",
+        "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Notes', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <span>Notes</span>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+        "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Notes', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <span>Notes</span>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at eval (<anonymous>:2:1028)\n    at async /home/nvidia/ping/productive-ui/.artifacts/actual-refinement-428/browser.cjs:16:22"
+      }
+    }
+  ],
+  "controller_failures": [],
+  "tool_recovery_issue": {
+    "request_id": "actual-refinement-428-read-72",
+    "observed_error": "request_id already belongs to a different call",
+    "cause": "After context recovery, an old read request_id was reused with different bounded-read arguments. No mutation was sent. task_get recovered the existing successful output and next_cursor 249725."
+  }
+}

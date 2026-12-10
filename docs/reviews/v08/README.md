@@ -1,6 +1,15 @@
 # v0.8 review and iteration record
 
-## Current completed work — 425
+## Current completed work — 434
+
+- [Training Atlas 428](actual-refinement-428/REPORT.md): matched desktop/phone work, four complete exercise cards, full-width search and complete 383-record continuation. [Independent 430](atlas-cold-430/PRODUCT.md): 8.87/10, daily Yes, first-sight exceptional No, world-class No.
+- [Kanso 427](actual-refinement-427/RESULT.md): daily note-list/read/edit/save/return improvements, complete source/build and independent full native workspaces. [Independent 431](kanso-cold-431/PRODUCT.md): 89.7/100, daily Yes, first-sight exceptional No, world-class Not yet.
+- [Cue 423](actual-refinement-423/AUTHOR-REPORT.md): full show titles, retained list position and complete native continuation.
+- [Kanso 419 / independent 426](kanso-novice-cold-426/PRODUCT.md): 8.4/10, daily Yes, first-sight exceptional No, world-class No; the exact ordinary-brief 416 output.
+- [Frozen Skill 429](skill-refinement-429/PUBLIC-PACKAGE.md): 60 files / 705,228 bytes, 99-line main; maintained source tools were executed and original findings retained. [Independent source 430](atlas-cold-430/SOURCE.md): 8.8/10; install, primary and sole standing design Skill Yes within the ordinary daily-product remit, with callable upstream tools and references.
+- [Publication 434](release-checks/completed-reviews-434/README.md): readable product stories, current comparisons, source citations and actual publication observations.
+
+## Earlier completed work — 425
 
 - [Atlas414 / independent422](atlas-cold-422/PRODUCT-VERDICT.md): 85/100, daily Yes, first-glance exceptional No, world-class No; complete-work preservation 5/5.
 
