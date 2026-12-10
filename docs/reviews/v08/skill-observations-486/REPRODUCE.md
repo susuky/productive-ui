@@ -4,7 +4,7 @@
 
 The candidate/ directory contains the complete 68-file Skill. [PUBLIC-MANIFEST.json](PUBLIC-MANIFEST.json) lists every source file and the selected public evidence. Copy the candidate directory into a new Skill destination while retaining its internal paths, agents metadata, assets, data and licenses.
 
-For the repository's eventual shipping copy, the exact source-to-root mapping is [FINAL-SKILL486-INPUT.json](../release-checks/current-refinements-456/FINAL-SKILL486-INPUT.json). It records all 68 source paths, destination paths and byte lengths. It selects candidate 486 and keeps the 476, 481 and original product reviews attached to their own sources.
+For the repository's eventual shipping copy, the exact source-to-root mapping is `FINAL-SKILL486-INPUT.json` (internal release input). It records all 68 source paths, destination paths and byte lengths. It selects candidate 486 and keeps the 476, 481 and original product reviews attached to their own sources.
 
 The three changed references are:
 

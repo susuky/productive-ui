@@ -20,7 +20,7 @@ node docs/reviews/v08/release-checks/current-refinements-456/launch-kanso.mjs \
 
 Use Node 24, an available pair of ports and a new state directory. The application opens at the printed local URL. To rebuild the exact before source instead, pass `--release 433` and choose a different source directory.
 
-In Settings, import one complete native ZIP from [the four Kanso branches](../../../../../evidence/v08/release-checks/current-refinements-456/natives/kanso443/). Use `76-v4-native-complete.zip` for the matched 38-note images. `80-v4-recipient-continued.zip` is the separate 39-note, 149-version author continuation. The [independent 458 recipient](../../actual-cold-458/PRODUCT.md) has its own 39-note, 154-version branch.
+In Settings, import one complete native ZIP from the four retained Kanso branches (private input). Use `76-v4-native-complete.zip` for the matched 38-note images. `80-v4-recipient-continued.zip` is the separate 39-note, 149-version author continuation. The [independent 458 recipient](../../actual-cold-458/PRODUCT.md) has its own 39-note, 154-version branch.
 
 The executed public reconstruction compared all **573 source files** with the actual frozen 443 source: every complete value matched. Its normal TypeScript/Vite build exited **0**. [Reconstruction and build receipt](../../../../../evidence/v08/release-checks/current-refinements-456/12-kanso443-public-reconstruction.json).
 
@@ -45,6 +45,6 @@ NODE_BINARY=node python3 review-tools/launch-atlas.py \
 
 The preparation replays the established 428 and 437 layers, then adds the fifteen complete 447 files. Choose `457-a` or `457-b` for the nine-file design layer, or `447` for its unchanged prior source. Both 457 layers include the original two font files and their two OFL licenses. [Original handoff and matching states](../../atlas-design-457/HANDOFF-V5.md).
 
-Enter the local runtime's own access details and restore the complete native backup through the product UI. The [447 branches](../../../../../evidence/v08/release-checks/current-refinements-456/natives/atlas447/) and [457 inputs and continuations](../../../../../evidence/v08/release-checks/current-refinements-456/natives/atlas457/) retain their independent identities. For matched Today and Plans images, use `40-author-complete.atlas`: 409 records, seven media files and eleven drafts, with 10/10 sets and Review workout. For the active images, use `441-30-main-after-work.atlas`: the same counts with 3/5 sets and Continue workout.
+Enter the local runtime's own access details and restore the complete native backup through the product UI. The 447 branches (private input) and 457 inputs and continuations (private input) retain their independent identities. For matched Today and Plans images, use `40-author-complete.atlas`: 409 records, seven media files and eleven drafts, with 10/10 sets and Review workout. For the active images, use `441-30-main-after-work.atlas`: the same counts with 3/5 sets and Continue workout.
 
 Atlas447's independent 455 review remains **7.7/10**, daily Yes and world-class No. Subsequent 457 directions keep their own visual and operated judgments.

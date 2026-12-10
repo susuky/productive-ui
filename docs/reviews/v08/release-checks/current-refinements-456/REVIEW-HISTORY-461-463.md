@@ -45,6 +45,6 @@ The Atlas author's saved-plan branch contains 410 records. Reviewer 465's indepe
 - Atlas 463 author package: [120 named entries](../../../../../evidence/v08/atlas-design-463/public-manifest.json), with its 28 overlay files, nine native branches and original archive README mapped to public repository paths. Its original private handoff archive remains excluded.
 - Review 464: [51 named files](../../actual-cold-464/PUBLIC-WHITELIST.txt). Its entire private artifact tree remains excluded.
 - Review 465: [52 named files](../../actual-cold-465/PUBLIC-MANIFEST.json). Its private evidence directory and raw controller output remain excluded.
-- [Prepared history](HISTORY-461-463-REVIEWED.json): 24 additional matched views, using 30 new image copies and the existing exact 447 baseline images. [Exact additions](HISTORY-461-463-SCOPE.json) list 432 unique paths.
+- Prepared history (`HISTORY-461-463-REVIEWED.json`, internal release input): 24 additional matched views, using 30 new image copies and the existing exact 447 baseline images. Exact additions (`HISTORY-461-463-SCOPE.json`, internal release input) list 432 unique paths.
 
 The prepared integration preserves all existing 577 view objects, every existing publication-history object and both current publications. Its actual execution and targeted browser checks remain separate receipts.
