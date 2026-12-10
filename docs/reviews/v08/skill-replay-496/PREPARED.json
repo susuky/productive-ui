@@ -1,0 +1,21 @@
+{
+  "candidate": 496,
+  "baseline": 494,
+  "files": [
+    {
+      "path": "scripts/capture-design.mjs",
+      "replacements": [
+        {
+          "before": "    await recipient.goto(pathToFileURL(filename).href);\n",
+          "after": "    await recipient.goto(pathToFileURL(filename).href);\n    // Chromium file pages need a transition after their initial offline context.\n    await context.setOffline(false);\n    await context.setOffline(true);\n    await recipient.waitForFunction(() => !navigator.onLine);\n",
+          "count": 1
+        },
+        {
+          "before": "        if (style.transform !== 'none' || style.scale !== 'none' || style.rotate !== 'none'\n            || Number(style.zoom) !== 1) { untransformed = false; break; }",
+          "after": "        const matrix = new DOMMatrixReadOnly(style.transform === 'none' ? undefined : style.transform);\n        const translationOnly = matrix.is2D && matrix.a === 1 && matrix.b === 0 && matrix.c === 0 && matrix.d === 1;\n        if (!translationOnly || style.scale !== 'none' || style.rotate !== 'none'\n            || Number(style.zoom) !== 1) { untransformed = false; break; }",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

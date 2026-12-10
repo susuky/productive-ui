@@ -1,5 +1,7 @@
 # Platforms: route the task to the actual device
 
+[Current web guidance](#retrieve-current-web-platform-guidance) · [Desktop](#desktop-keep-commands-attached-to-the-task) · [Apple](#apple-use-native-hierarchy-and-sizing) · [Android](#android-respond-to-the-current-window) · [Stack lookup](#query-the-implementation-stack)
+
 ## Identify the implementation target
 
 Read the project manifest, runtime, supported browser or OS range, and available input surfaces. Start from the platform already in use. For a new product, infer the device from the requested routine and deployment environment. Choose a native capability when the task depends on it; use the project's supported web runtime for browser-delivered work.
@@ -9,6 +11,7 @@ Share task language and brand roles across platforms. Adapt navigation, layout, 
 | Target | Start with | Decisive replay |
 |---|---|---|
 | Browser | Semantic controls, existing router, responsive CSS | Deep link, Back, reload, keyboard, zoom |
+| Chrome extension | [Extension surfaces, lifecycle and store preparation](chrome-extensions.md) | Actual toolbar/popup/panel entry, worker restart and continued saved work |
 | Desktop app | Existing window framework, menus, shortcuts, stable panes | Resize, activate, switch windows, edit and save |
 | iOS/iPadOS | System controls, navigation, safe areas, text styles | Back, modal dismissal, keyboard, larger text, multitasking |
 | Android | Existing Material components, system Back, insets, adaptive layout | Back, rotation, font scale, keyboard, window resizing |
@@ -24,18 +27,22 @@ Choose layout changes where content stops fitting comfortably. A source list and
 
 ## Retrieve current web-platform guidance
 
-When choosing a browser API, replacing a legacy implementation, or answering a compatibility question, inspect the project's supported browsers and retrieve current official guidance for that exact capability. The [Modern Web Guidance standalone CLI](https://github.com/GoogleChrome/modern-web-guidance#quickstart) supplies on-demand search and retrieval:
+Before changing a browser primitive, translate the task into one capability and inspect the project's browser policy. Use the maintained [Modern Web Guidance CLI](https://github.com/GoogleChrome/modern-web-guidance#quickstart) as a project tool. Its current [package](https://github.com/GoogleChrome/modern-web-guidance/blob/main/package.json) requires Node 22+:
 
-    npx --yes --ignore-scripts modern-web-guidance@latest search "dialog backdrop animation"
-    npx --yes --ignore-scripts modern-web-guidance@latest retrieve animate-to-from-top-layer
+~~~sh
+npm install --prefix .tools/modern-web-guidance --no-package-lock --ignore-scripts --no-audit --no-fund modern-web-guidance@latest
+web_guidance=".tools/modern-web-guidance/node_modules/modern-web-guidance/skills/modern-web-guidance/modern-web.mjs"
+node "$web_guidance" search "dismiss modal dialog"
+node "$web_guidance" retrieve "ID_RETURNED_BY_SEARCH"
+~~~
 
-For an explicit modernization scan:
+Choose the ID from its matching description. Use a short capability query; rephrase once if needed. Read the complete retrieved guide, including any output file it names. For an uncovered capability, read the relevant current specification, MDN or browser-engine documentation.
 
-    npx --yes --ignore-scripts modern-web-guidance@latest legacy-scan path/to/source
+Apply the project's actual support range. With no custom policy, follow the guide's Baseline Widely available policy; inspect its prescribed fallback for newer features. Adapt the selected primitive through the existing framework and state owner. Replay its keyboard, dismissal, focus return and applicable reduced-motion behavior in the target browsers.
 
-Read the reported rule coverage and each matched implementation before choosing a change. Use current MDN, browser documentation and the installed runtime for capabilities outside the returned guides. Record the source, supported browser range and the observed behavior relevant to the decision.
+Keep one decision in the existing task note: **capability → source URL/date and tool version → supported browsers → chosen primitive or fallback → observed result**. Use the [accessibility pass](accessibility.md#finish-with-exercised-evidence) and [viewport pass](measure.md#inspect-the-changed-layout-across-widths) for the changed surface.
 
-Apply the smallest implementation that serves that support range. Replay the original interaction, keyboard dismissal, focus return and relevant reduced-motion behavior. Keep runtime guidance in this on-demand route so compatibility advice can change without installing another design method.
+Use `node "$web_guidance" legacy-scan path/to/source --json` for an explicitly requested broad modernization scan. Inspect each finding's `keepWhen`/`dropWhen`, retrieve its guide, and retain justified compatibility code.
 
 ## Desktop: keep commands attached to the task
 

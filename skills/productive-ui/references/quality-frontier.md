@@ -2,6 +2,8 @@
 
 Use this when a polished product's next gain is unclear or a significant new direction needs a stronger standard. The person supplies intent; the agent chooses the work and design decisions.
 
+For a sustained session while the person is away, use [autonomous work](autonomous-session.md): explore the scoped product, keep an evidenced idea pool and complete reversible batches until the stated time boundary.
+
 ## Scale the effort to the decision
 
 Use the scope and [verification table](../SKILL.md#verify-the-delivered-result) in the main instructions. A local fix inherits the successful grammar. A new flow starts with one complete slice and its return. A broad visual request includes a decisive composition choice and a useful task improvement. Keep reference gathering tied to the decision it will settle.

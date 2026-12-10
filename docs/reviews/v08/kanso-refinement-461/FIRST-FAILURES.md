@@ -1,0 +1,10 @@
+# First failures retained for Kanso 461
+
+- Initial insertion/undo/redo trials restored native content but left the caret in the preceding paragraph. Atomic insertion alone, a primer transaction, and a relative-position-only bookmark each retained their first failure. The final helper records the original native block ID and offset in native history metadata, restores the opposite stack bookmark, and returns the text selection after replay. Toolbar and keyboard paths, immediate typing, and replay after reload passed. No parallel undo stack or new persistence layer was added.
+- The first mobile Escape test dropped focus to BODY. The existing mobile toolbar hide selector did not account for its own portal menu. The final selector includes an expanded menu trigger; Insert and Block menus return focus to their visible original triggers.
+- The first Move script used a label different from the actual control, then queried a destination as a button although its native role is option. The observed option was used; native movement and reload were retained.
+- One audit import pointed to an absent root script. The frozen candidate 453 audit path was then used. Raw audit observations are kept.
+- The first native Chrome window search ran before the title reached the native window. The same actual window was observed, a 350ms title-settle step was added, and native Ctrl+plus zoom measured DPR 2.
+- The first visible-character measurement used a navigation selector that did not identify the mobile dock. The final metric uses actual hit-testing and complete character ranges; both measurements remain in evidence.
+- The raw target audit sees the painted 17px checkbox. Its original label has a 32px hit target; actual edge clicks verified the native target and restored the starting values. The checkbox was not enlarged merely to change the audit output.
+- The original author-reading desktop frame retained a floating formatting strip. It remains part of the independent first response. The later settled-state observation and screenshot are published separately.

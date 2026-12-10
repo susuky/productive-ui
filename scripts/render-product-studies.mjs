@@ -59,7 +59,7 @@ export async function renderProductStudies() {
       '<section class="study-body" aria-labelledby="decisions-title"><h2 id="decisions-title">What changed.</h2><ul class="study-changes">' + changeList + '</ul>' +
       '<h2>Keep the complete work.</h2><p>' + escape(publication.kept) + '</p><p>' + escape(study.native) + '</p>' +
       '<h2>Independent judgment.</h2><p>' + escape(publication.review) + '</p>' +
-      '<h2>Inspect the source.</h2><ul class="study-evidence">' + evidence + '</ul><p class="study-version">Reviewed application source: ' + escape(publication.release) + '.</p></section>\n' +
+      '<h2>Inspect the source.</h2><ul class="study-evidence">' + evidence + '</ul><p class="study-version">Application source: ' + escape(publication.release) + '.</p></section>\n' +
       '</article></main><footer class="wrap study-footer"><a href="../">All comparisons</a><a href="../../evidence/">Evidence</a><a href="../../install/">Use Productive UI</a></footer></body></html>\n';
     const directory = 'docs/cases/' + study.slug;
     await mkdir(directory, {recursive:true});

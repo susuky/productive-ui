@@ -42,10 +42,10 @@ Discover the available Stitch tools before issuing mutations. The current [offic
 
 For v2, `file_save` accepts the project and a files array with path, content and MIME type. Use `canvas_add` with the saved resource identifiers returned by that call:
 
-- Screen: `source_type: "SCREEN"`, its route title and actual desktop/mobile size.
-- Design system: `source_type: "DESIGN_SYSTEM"`, title “Design System”.
-- Standalone HTML prototype: `source_type: "HTML"`.
-- A supporting document: `source_type: "DOCUMENT"`.
+- Screen: `sourceType: "SCREEN"`, its route title and actual desktop/mobile size.
+- Design system: `sourceType: "DESIGN_SYSTEM"`, title “Design System”.
+- Standalone HTML prototype: `sourceType: "HTML"`.
+- A supporting document: `sourceType: "DOCUMENT"`.
 
 Place each visible file once. Updating that file updates its existing canvas object; do not create duplicate screens for a revision. A legacy project that the v2 service rejects needs its documented Canvas migration or a new authorized Canvas project. Retain the exact service response and follow its project-level action.
 
@@ -55,7 +55,7 @@ For binary or large files, use the available service/official utility's file tra
 
 Match the available schemas to the [official generation workflow](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-design/skills/generate-design/SKILL.md).
 
-- **V2:** Send generation, edits, variants and design-system changes through `conversation_send_message` with `project_id` and `text`. Put the device and requested change in `text`; attach existing `DESIGN.md` through `context_paths`, or its design-system node through `canvas_node_ids`. Include the actual target screen nodes for edits/variants. Keep shared theme values in the project design system.
+- **V2:** Send generation, edits, variants and design-system changes through `conversation_send_message` with `projectId` and `text`. Put the device and requested change in `text`; attach existing `DESIGN.md` through `contextPaths`, or its design-system node through `canvasNodeIds`. Include the actual target screen nodes for edits/variants. Keep shared theme values in the project design system.
 - **V1:** Use the exposed `generate_screen_from_text`, `edit_screens` or `generate_variants` schema with its project, screen and design-system identifiers.
 - **Timeout or unresolved response:** Retain the submitted request and returned conversation identity. Observe that work through `conversation_list` and `conversation_list_messages`, or `canvas_list`; resolve its existing outcome before another mutation. Do not resend the timed-out generation.
 - **Result:** Retain `responseText` (v2) or `outputComponents` (v1). Retrieve v2 screen `sourceUri` paths from `canvas_list` through `file_get`; use the service's `download_file` for v1 assets.
@@ -69,6 +69,19 @@ Open the actual returned screens. Compare first impression and the main task at 
 Reload the app from source and operate the completed journey, including a short phone and relevant failure/recovery states. Record the accepted screen/project identifiers, changed files and actual service operations alongside before/after views.
 
 If Stitch is not connected in the active environment, complete the local screen, design-system capture and source implementation. Record the remote operation as unexecuted and retain the concrete files ready for the connected service. A local capture is recorded as a local capture.
+
+## Select the requested build route
+
+After retrieving the actual screen and DESIGN.md, read the maintained recipe for the output the brief needs. Save that selected reference in the project tool cache with its source URL and license; keep Productive UI as the installed decision owner.
+
+| Requested output | Current official recipe | Implementation to carry through |
+|---|---|---|
+| React components | [React components](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-build/skills/react-components/SKILL.md) | Map the actual screen and tokens into the project's components, data and interactions. |
+| React/Vite data workspace | [Dashboard](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-build/skills/react-vite-dashboard/SKILL.md) | Preserve route identity and real query/loading/error/recovery state. Use installed framework versions and the project's data owner. |
+| shadcn components | [shadcn](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-build/skills/shadcn-ui/SKILL.md) | Discover the current component/registry schema and add the actual accessible primitive to the existing component setup. |
+| React Native or a product movie | [Screen outputs](screen-outputs.md) | Complete the native data/asset handoff or rendered walkthrough. |
+
+Run the selected recipe's concrete tool operation. Retrieve a real component or screen, use its actual props and data, and implement the accepted design in source. Operate the primary action and a relevant query failure/recovery. For a revision, update the existing screen/node and retrieve that new source; keep its accepted state and the app's reload result together.
 
 ## Deliver native screens and product movies
 

@@ -8,6 +8,1626 @@ export const cases = [
     "afterCommit": "Independent complete candidate314",
     "views": [
       {
+        "id": "atlas500-initial-today-1440",
+        "label": "Original active workout · 1440 px · 500",
+        "width": 1440,
+        "height": 900,
+        "description": "The original active workout, with Continue workout and the next Bench Press set in view.",
+        "note": "Initial 447 and final 500 retain the same original 3/5-set active workout: Bench Press 40.5 kg × 8, Next / Set 3 of 3. The final frame was captured from frozen 500.",
+        "beforeRevision": "Frozen Atlas 447",
+        "afterRevision": "Frozen Atlas 500; one CSS layer declaration",
+        "beforeSource": ".artifacts/actual-refinement-447/next/atlas-source",
+        "afterSource": ".artifacts/atlas-layer-500/source",
+        "sourceInput": "evidence/v08/atlas-layer-500/02b-matched-native-inputs.json",
+        "evidence": "docs/reviews/v08/atlas-layer-500/PRIMARY-COMPARISON.json",
+        "before": "products/training-atlas/v08/iteration-500/before-initial-today-1440.png",
+        "after": "products/training-atlas/v08/iteration-500/after-initial-today-1440.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/atlas-before-1440.png",
+        "originalAfter": "evidence/v08/atlas-layer-500/primary/today-1440.png"
+      },
+      {
+        "id": "atlas500-initial-today-390",
+        "label": "Original active workout · 390 px · 500",
+        "width": 390,
+        "height": 844,
+        "description": "The original active workout, with Continue workout and the next Bench Press set in view.",
+        "note": "Initial 447 and final 500 retain the same original 3/5-set active workout: Bench Press 40.5 kg × 8, Next / Set 3 of 3. The final frame was captured from frozen 500.",
+        "beforeRevision": "Frozen Atlas 447",
+        "afterRevision": "Frozen Atlas 500; one CSS layer declaration",
+        "beforeSource": ".artifacts/actual-refinement-447/next/atlas-source",
+        "afterSource": ".artifacts/atlas-layer-500/source",
+        "sourceInput": "evidence/v08/atlas-layer-500/02b-matched-native-inputs.json",
+        "evidence": "docs/reviews/v08/atlas-layer-500/PRIMARY-COMPARISON.json",
+        "before": "products/training-atlas/v08/iteration-500/before-initial-today-390.png",
+        "after": "products/training-atlas/v08/iteration-500/after-initial-today-390.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/atlas-before-390.png",
+        "originalAfter": "evidence/v08/atlas-layer-500/primary/today-390.png"
+      },
+      {
+        "id": "atlas500-draft-menu-390",
+        "label": "Reach the draft menu · 390 px · 500",
+        "width": 390,
+        "height": 844,
+        "description": "The native draft-actions popup stays above the sticky exercise heading.",
+        "note": "Separate fresh recipients restore the same 409-record original workspace. All 118 original control values and the complete 2,264-character note match. At the same overlapping point, 499 hits the heading and 500 hits the Discard draft button; the popup input receives native focus.",
+        "beforeRevision": "Frozen Atlas 499",
+        "afterRevision": "Frozen Atlas 500; one CSS layer declaration",
+        "beforeSource": ".artifacts/atlas-exercise-context-499/source",
+        "afterSource": ".artifacts/atlas-layer-500/source",
+        "sourceInput": "evidence/v08/atlas-layer-500/02b-matched-native-inputs.json",
+        "evidence": "docs/reviews/v08/atlas-layer-500/MATCHED-PAIRS.json",
+        "before": "products/training-atlas/v08/iteration-500/before-draft-menu-390.png",
+        "after": "products/training-atlas/v08/iteration-500/after-draft-menu-390.png",
+        "originalBefore": "evidence/v08/atlas-layer-500/frames/before-draft-menu-390.png",
+        "originalAfter": "evidence/v08/atlas-layer-500/frames/a-draft-menu-390.png"
+      },
+      {
+        "id": "atlas500-draft-menu-320",
+        "label": "Reach the draft menu · 320 px · 500",
+        "width": 320,
+        "height": 568,
+        "description": "The native draft-actions popup stays above the sticky exercise heading.",
+        "note": "Separate fresh recipients restore the same 409-record original workspace. All 118 original control values and the complete 2,264-character note match. At the same overlapping point, 499 hits the heading and 500 hits the Discard draft button; the popup input receives native focus.",
+        "beforeRevision": "Frozen Atlas 499",
+        "afterRevision": "Frozen Atlas 500; one CSS layer declaration",
+        "beforeSource": ".artifacts/atlas-exercise-context-499/source",
+        "afterSource": ".artifacts/atlas-layer-500/source",
+        "sourceInput": "evidence/v08/atlas-layer-500/02b-matched-native-inputs.json",
+        "evidence": "docs/reviews/v08/atlas-layer-500/MATCHED-PAIRS.json",
+        "before": "products/training-atlas/v08/iteration-500/before-draft-menu-320.png",
+        "after": "products/training-atlas/v08/iteration-500/after-draft-menu-320.png",
+        "originalBefore": "evidence/v08/atlas-layer-500/frames/before-draft-menu-320.png",
+        "originalAfter": "evidence/v08/atlas-layer-500/frames/a-draft-menu-320.png"
+      },
+      {
+        "id": "atlas499-initial-today-1440",
+        "label": "Original active workout · 1440 px · 499",
+        "width": 1440,
+        "height": 900,
+        "description": "The same original unfinished workout with three of five sets recorded.",
+        "note": "The complete original 441 workspace retains Bench Press 40.5 kg × 8, Next / Set 3 of 3 and Continue workout. Frozen 499 also retains the separately documented editor-popup regression.",
+        "beforeRevision": "Frozen Atlas 447",
+        "afterRevision": "Frozen Atlas 499; three existing owners",
+        "beforeSource": ".artifacts/actual-refinement-447/next/atlas-source",
+        "afterSource": ".artifacts/atlas-exercise-context-499/source",
+        "sourceInput": "evidence/v08/atlas-exercise-context-499/02-native-inputs.json",
+        "evidence": "docs/reviews/v08/atlas-exercise-context-499/PRIMARY-COMPARISON.json",
+        "before": "products/training-atlas/v08/iteration-499/before-initial-today-1440.png",
+        "after": "products/training-atlas/v08/iteration-499/after-initial-today-1440.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/atlas-before-1440.png",
+        "originalAfter": "evidence/v08/atlas-exercise-context-499/primary/today-1440.png"
+      },
+      {
+        "id": "atlas499-initial-today-390",
+        "label": "Original active workout · 390 px · 499",
+        "width": 390,
+        "height": 844,
+        "description": "The same original unfinished workout with three of five sets recorded.",
+        "note": "The complete original 441 workspace retains Bench Press 40.5 kg × 8, Next / Set 3 of 3 and Continue workout. Frozen 499 also retains the separately documented editor-popup regression.",
+        "beforeRevision": "Frozen Atlas 447",
+        "afterRevision": "Frozen Atlas 499; three existing owners",
+        "beforeSource": ".artifacts/actual-refinement-447/next/atlas-source",
+        "afterSource": ".artifacts/atlas-exercise-context-499/source",
+        "sourceInput": "evidence/v08/atlas-exercise-context-499/02-native-inputs.json",
+        "evidence": "docs/reviews/v08/atlas-exercise-context-499/PRIMARY-COMPARISON.json",
+        "before": "products/training-atlas/v08/iteration-499/before-initial-today-390.png",
+        "after": "products/training-atlas/v08/iteration-499/after-initial-today-390.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/atlas-before-390.png",
+        "originalAfter": "evidence/v08/atlas-exercise-context-499/primary/today-390.png"
+      },
+      {
+        "id": "atlas499-rest-equipment-390",
+        "label": "Rest and equipment · 390 px · 499",
+        "width": 390,
+        "height": 844,
+        "description": "Complete native exercise fields in the original 2,264-character plan draft.",
+        "note": "All 23 complete form entries and 118 native controls match. Fourteen secondary controls remain mounted; the immediate rest/equipment group exposes two. The observed draft-popup stacking regression remains in the original Save new plan frame.",
+        "beforeRevision": "Frozen Atlas 495",
+        "afterRevision": "Frozen Atlas 499; three existing owners",
+        "beforeSource": ".artifacts/atlas-navigation-495/source",
+        "afterSource": ".artifacts/atlas-exercise-context-499/source",
+        "sourceInput": "evidence/v08/atlas-exercise-context-499/02-native-inputs.json",
+        "evidence": "docs/reviews/v08/atlas-exercise-context-499/MATCHED-PAIRS.json",
+        "before": "products/training-atlas/v08/iteration-499/before-rest-equipment-390.png",
+        "after": "products/training-atlas/v08/iteration-499/after-rest-equipment-390.png",
+        "originalBefore": "evidence/v08/atlas-exercise-context-499/frames/before-rest-equipment-390.png",
+        "originalAfter": "evidence/v08/atlas-exercise-context-499/frames/a-rest-equipment-390.png"
+      },
+      {
+        "id": "atlas499-rest-equipment-320",
+        "label": "Rest and equipment · 320 px · 499",
+        "width": 320,
+        "height": 568,
+        "description": "Complete native exercise fields in the original 2,264-character plan draft.",
+        "note": "All 23 complete form entries and 118 native controls match. Fourteen secondary controls remain mounted; the immediate rest/equipment group exposes two. The observed draft-popup stacking regression remains in the original Save new plan frame.",
+        "beforeRevision": "Frozen Atlas 495",
+        "afterRevision": "Frozen Atlas 499; three existing owners",
+        "beforeSource": ".artifacts/atlas-navigation-495/source",
+        "afterSource": ".artifacts/atlas-exercise-context-499/source",
+        "sourceInput": "evidence/v08/atlas-exercise-context-499/02-native-inputs.json",
+        "evidence": "docs/reviews/v08/atlas-exercise-context-499/MATCHED-PAIRS.json",
+        "before": "products/training-atlas/v08/iteration-499/before-rest-equipment-320.png",
+        "after": "products/training-atlas/v08/iteration-499/after-rest-equipment-320.png",
+        "originalBefore": "evidence/v08/atlas-exercise-context-499/frames/before-rest-equipment-320.png",
+        "originalAfter": "evidence/v08/atlas-exercise-context-499/frames/a-rest-equipment-320.png"
+      },
+      {
+        "id": "atlas499-technique-scroll-320",
+        "label": "Current exercise while scrolling · 320 px · 499",
+        "width": 320,
+        "height": 568,
+        "description": "Complete native exercise fields in the original 2,264-character plan draft.",
+        "note": "All 23 complete form entries and 118 native controls match. Fourteen secondary controls remain mounted; the immediate rest/equipment group exposes two. The observed draft-popup stacking regression remains in the original Save new plan frame.",
+        "beforeRevision": "Frozen Atlas 495",
+        "afterRevision": "Frozen Atlas 499; three existing owners",
+        "beforeSource": ".artifacts/atlas-navigation-495/source",
+        "afterSource": ".artifacts/atlas-exercise-context-499/source",
+        "sourceInput": "evidence/v08/atlas-exercise-context-499/02-native-inputs.json",
+        "evidence": "docs/reviews/v08/atlas-exercise-context-499/MATCHED-PAIRS.json",
+        "before": "products/training-atlas/v08/iteration-499/before-technique-scroll-320.png",
+        "after": "products/training-atlas/v08/iteration-499/after-technique-scroll-320.png",
+        "originalBefore": "evidence/v08/atlas-exercise-context-499/frames/before-technique-scroll-320.png",
+        "originalAfter": "evidence/v08/atlas-exercise-context-499/frames/a-technique-scroll-320.png"
+      },
+      {
+        "id": "atlas495-program-1440",
+        "label": "Program actions · 1440 px · 495",
+        "width": 1440,
+        "height": 900,
+        "description": "Program actions in the complete restored native workspace.",
+        "note": "Separate empty recipients restore the same complete 409-record input, make the same December 5→19 schedule change and reload. Complete native values and all 26 original version payloads remain accounted for.",
+        "beforeRevision": "Frozen Atlas 492",
+        "afterRevision": "Frozen Atlas 495; six existing presentation owners",
+        "beforeSource": ".artifacts/atlas-density-492/source",
+        "afterSource": ".artifacts/atlas-navigation-495/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "docs/reviews/v08/atlas-navigation-495/MATCHED-PAIRS.json",
+        "before": "products/training-atlas/v08/iteration-495/before-program-1440.png",
+        "after": "products/training-atlas/v08/iteration-495/after-program-1440.png",
+        "originalBefore": "evidence/v08/atlas-navigation-495/frames/before-program-1440.png",
+        "originalAfter": "evidence/v08/atlas-navigation-495/frames/a-program-1440.png"
+      },
+      {
+        "id": "atlas495-program-320",
+        "label": "Program actions · 320 px · 495",
+        "width": 320,
+        "height": 568,
+        "description": "Program actions in the complete restored native workspace.",
+        "note": "Separate empty recipients restore the same complete 409-record input, make the same December 5→19 schedule change and reload. Complete native values and all 26 original version payloads remain accounted for.",
+        "beforeRevision": "Frozen Atlas 492",
+        "afterRevision": "Frozen Atlas 495; six existing presentation owners",
+        "beforeSource": ".artifacts/atlas-density-492/source",
+        "afterSource": ".artifacts/atlas-navigation-495/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "docs/reviews/v08/atlas-navigation-495/MATCHED-PAIRS.json",
+        "before": "products/training-atlas/v08/iteration-495/before-program-320.png",
+        "after": "products/training-atlas/v08/iteration-495/after-program-320.png",
+        "originalBefore": "evidence/v08/atlas-navigation-495/frames/before-program-320.png",
+        "originalAfter": "evidence/v08/atlas-navigation-495/frames/a-program-320.png"
+      },
+      {
+        "id": "atlas495-calendar-390",
+        "label": "Calendar actions · 390 px · 495",
+        "width": 390,
+        "height": 844,
+        "description": "Calendar actions in the complete restored native workspace.",
+        "note": "Separate empty recipients restore the same complete 409-record input, make the same December 5→19 schedule change and reload. Complete native values and all 26 original version payloads remain accounted for.",
+        "beforeRevision": "Frozen Atlas 492",
+        "afterRevision": "Frozen Atlas 495; six existing presentation owners",
+        "beforeSource": ".artifacts/atlas-density-492/source",
+        "afterSource": ".artifacts/atlas-navigation-495/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "docs/reviews/v08/atlas-navigation-495/MATCHED-PAIRS.json",
+        "before": "products/training-atlas/v08/iteration-495/before-calendar-390.png",
+        "after": "products/training-atlas/v08/iteration-495/after-calendar-390.png",
+        "originalBefore": "evidence/v08/atlas-navigation-495/frames/before-calendar-390.png",
+        "originalAfter": "evidence/v08/atlas-navigation-495/frames/a-calendar-390.png"
+      },
+      {
+        "id": "atlas495-calendar-320",
+        "label": "Calendar actions · 320 px · 495",
+        "width": 320,
+        "height": 568,
+        "description": "Calendar actions in the complete restored native workspace.",
+        "note": "Separate empty recipients restore the same complete 409-record input, make the same December 5→19 schedule change and reload. Complete native values and all 26 original version payloads remain accounted for. Final 320 px framing aligns the card and action tops on both sides; the original first frames remain retained.",
+        "beforeRevision": "Frozen Atlas 492",
+        "afterRevision": "Frozen Atlas 495; six existing presentation owners",
+        "beforeSource": ".artifacts/atlas-density-492/source",
+        "afterSource": ".artifacts/atlas-navigation-495/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "docs/reviews/v08/atlas-navigation-495/MATCHED-PAIRS.json",
+        "before": "products/training-atlas/v08/iteration-495/before-calendar-320.png",
+        "after": "products/training-atlas/v08/iteration-495/after-calendar-320.png",
+        "originalBefore": "evidence/v08/atlas-navigation-495/frames/before-calendar-aligned-320.png",
+        "originalAfter": "evidence/v08/atlas-navigation-495/frames/a-calendar-aligned-320.png"
+      },
+      {
+        "id": "atlas495-scrolled-note-390",
+        "label": "Current plan while reading · 390 px · 495",
+        "width": 390,
+        "height": 844,
+        "description": "Current plan while reading in the complete restored native workspace.",
+        "note": "Both sources retain the original complete 2,264-character note at scroll 600. The candidate presents the current plan name in the existing fixed heading and retains the fixed Save.",
+        "beforeRevision": "Frozen Atlas 492",
+        "afterRevision": "Frozen Atlas 495; six existing presentation owners",
+        "beforeSource": ".artifacts/atlas-density-492/source",
+        "afterSource": ".artifacts/atlas-navigation-495/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "docs/reviews/v08/atlas-navigation-495/MATCHED-PAIRS.json",
+        "before": "products/training-atlas/v08/iteration-495/before-scrolled-note-390.png",
+        "after": "products/training-atlas/v08/iteration-495/after-scrolled-note-390.png",
+        "originalBefore": "evidence/v08/atlas-navigation-495/frames/before-scrolled-note-390.png",
+        "originalAfter": "evidence/v08/atlas-navigation-495/frames/a-scrolled-note-390.png"
+      },
+      {
+        "id": "atlas495-scrolled-note-320",
+        "label": "Current plan while reading · 320 px · 495",
+        "width": 320,
+        "height": 568,
+        "description": "Current plan while reading in the complete restored native workspace.",
+        "note": "Both sources retain the original complete 2,264-character note at scroll 600. The candidate presents the current plan name in the existing fixed heading and retains the fixed Save.",
+        "beforeRevision": "Frozen Atlas 492",
+        "afterRevision": "Frozen Atlas 495; six existing presentation owners",
+        "beforeSource": ".artifacts/atlas-density-492/source",
+        "afterSource": ".artifacts/atlas-navigation-495/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "docs/reviews/v08/atlas-navigation-495/MATCHED-PAIRS.json",
+        "before": "products/training-atlas/v08/iteration-495/before-scrolled-note-320.png",
+        "after": "products/training-atlas/v08/iteration-495/after-scrolled-note-320.png",
+        "originalBefore": "evidence/v08/atlas-navigation-495/frames/before-scrolled-note-320.png",
+        "originalAfter": "evidence/v08/atlas-navigation-495/frames/a-scrolled-note-320.png"
+      },
+      {
+        "id": "atlas492-initial-today-390",
+        "label": "Active Today · 390 px · 492",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen Atlas 492 retains the original unfinished workout and labels the next exercise set explicitly.",
+        "note": "The original 447 and current 492 frames show the unchanged active workout at 3/5 sets recorded, with Continue workout and next Bench Press 40.5 kg × 8. The separate Saturday plan date was moved from 5 to 19 December.",
+        "beforeRevision": "Frozen Atlas 447; original complete 441 input",
+        "afterRevision": "Frozen Atlas 492; the same active workout",
+        "beforeSource": ".artifacts/actual-refinement-447/next/atlas-source",
+        "afterSource": ".artifacts/atlas-density-492/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "docs/reviews/v08/atlas-density-492/PRIMARY-COMPARISON.json",
+        "before": "products/training-atlas/v08/iteration-492/before-initial-today-390.png",
+        "after": "products/training-atlas/v08/iteration-492/after-initial-today-390.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/atlas-before-390.png",
+        "originalAfter": "evidence/v08/atlas-density-492/frames/a-today-390.png"
+      },
+      {
+        "id": "atlas492-initial-today-1440",
+        "label": "Active Today · 1440 px · 492",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen Atlas 492 retains the original unfinished workout and labels the next exercise set explicitly.",
+        "note": "The original 447 and current 492 frames show the unchanged active workout at 3/5 sets recorded, with Continue workout and next Bench Press 40.5 kg × 8. The separate Saturday plan date was moved from 5 to 19 December.",
+        "beforeRevision": "Frozen Atlas 447; original complete 441 input",
+        "afterRevision": "Frozen Atlas 492; the same active workout",
+        "beforeSource": ".artifacts/actual-refinement-447/next/atlas-source",
+        "afterSource": ".artifacts/atlas-density-492/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "docs/reviews/v08/atlas-density-492/PRIMARY-COMPARISON.json",
+        "before": "products/training-atlas/v08/iteration-492/before-initial-today-1440.png",
+        "after": "products/training-atlas/v08/iteration-492/after-initial-today-1440.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/atlas-before-1440.png",
+        "originalAfter": "evidence/v08/atlas-density-492/frames/a-today-1440.png"
+      },
+      {
+        "id": "atlas492-today-1440",
+        "label": "Active Today · 1440 px · 492",
+        "width": 1440,
+        "height": 900,
+        "description": "The next Bench Press set has an explicit exercise-level position.",
+        "note": "The same original active workout is retained. Next / Set 3 of 3 identifies the next Bench Press set; 3/5 records the whole workout’s saved sets.",
+        "beforeRevision": "Frozen Atlas 488; matched complete native state",
+        "afterRevision": "Frozen Atlas 492; four presentation owners",
+        "beforeSource": ".artifacts/atlas-schedule-488/source",
+        "afterSource": ".artifacts/atlas-density-492/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "docs/reviews/v08/atlas-density-492/MATCHED-PAIRS.json",
+        "before": "products/training-atlas/v08/iteration-492/before-today-1440.png",
+        "after": "products/training-atlas/v08/iteration-492/after-today-1440.png",
+        "originalBefore": "evidence/v08/atlas-density-492/frames/before-today-1440.png",
+        "originalAfter": "evidence/v08/atlas-density-492/frames/a-today-1440.png"
+      },
+      {
+        "id": "atlas492-today-390",
+        "label": "Active Today · 390 px · 492",
+        "width": 390,
+        "height": 844,
+        "description": "The next Bench Press set has an explicit exercise-level position.",
+        "note": "The same original active workout is retained. Next / Set 3 of 3 identifies the next Bench Press set; 3/5 records the whole workout’s saved sets.",
+        "beforeRevision": "Frozen Atlas 488; matched complete native state",
+        "afterRevision": "Frozen Atlas 492; four presentation owners",
+        "beforeSource": ".artifacts/atlas-schedule-488/source",
+        "afterSource": ".artifacts/atlas-density-492/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "docs/reviews/v08/atlas-density-492/MATCHED-PAIRS.json",
+        "before": "products/training-atlas/v08/iteration-492/before-today-390.png",
+        "after": "products/training-atlas/v08/iteration-492/after-today-390.png",
+        "originalBefore": "evidence/v08/atlas-density-492/frames/before-today-390.png",
+        "originalAfter": "evidence/v08/atlas-density-492/frames/a-today-390.png"
+      },
+      {
+        "id": "atlas492-plan-1440",
+        "label": "Complete plan · 1440 px · 492",
+        "width": 1440,
+        "height": 900,
+        "description": "The same complete draft opens directly onto its exercise controls.",
+        "note": "Both sources use the same full native input and reschedule. All 2,264 characters remain in the original draft, and the existing Save stays available.",
+        "beforeRevision": "Frozen Atlas 488; matched complete native state",
+        "afterRevision": "Frozen Atlas 492; four presentation owners",
+        "beforeSource": ".artifacts/atlas-schedule-488/source",
+        "afterSource": ".artifacts/atlas-density-492/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "docs/reviews/v08/atlas-density-492/MATCHED-PAIRS.json",
+        "before": "products/training-atlas/v08/iteration-492/before-plan-1440.png",
+        "after": "products/training-atlas/v08/iteration-492/after-plan-1440.png",
+        "originalBefore": "evidence/v08/atlas-density-492/frames/before-plan-1440.png",
+        "originalAfter": "evidence/v08/atlas-density-492/frames/a-plan-1440.png"
+      },
+      {
+        "id": "atlas492-plan-390",
+        "label": "Complete plan · 390 px · 492",
+        "width": 390,
+        "height": 844,
+        "description": "The same complete draft opens directly onto its exercise controls.",
+        "note": "Both sources use the same full native input and reschedule. All 2,264 characters remain in the original draft, and the existing Save stays available.",
+        "beforeRevision": "Frozen Atlas 488; matched complete native state",
+        "afterRevision": "Frozen Atlas 492; four presentation owners",
+        "beforeSource": ".artifacts/atlas-schedule-488/source",
+        "afterSource": ".artifacts/atlas-density-492/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "docs/reviews/v08/atlas-density-492/MATCHED-PAIRS.json",
+        "before": "products/training-atlas/v08/iteration-492/before-plan-390.png",
+        "after": "products/training-atlas/v08/iteration-492/after-plan-390.png",
+        "originalBefore": "evidence/v08/atlas-density-492/frames/before-plan-390.png",
+        "originalAfter": "evidence/v08/atlas-density-492/frames/a-plan-390.png"
+      },
+      {
+        "id": "atlas492-plan-320",
+        "label": "Complete plan · 320 px · 492",
+        "width": 320,
+        "height": 568,
+        "description": "The same complete draft opens directly onto its exercise controls.",
+        "note": "Both sources use the same full native input and reschedule. All 2,264 characters remain in the original draft, and the existing Save stays available.",
+        "beforeRevision": "Frozen Atlas 488; matched complete native state",
+        "afterRevision": "Frozen Atlas 492; four presentation owners",
+        "beforeSource": ".artifacts/atlas-schedule-488/source",
+        "afterSource": ".artifacts/atlas-density-492/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "docs/reviews/v08/atlas-density-492/MATCHED-PAIRS.json",
+        "before": "products/training-atlas/v08/iteration-492/before-plan-320.png",
+        "after": "products/training-atlas/v08/iteration-492/after-plan-320.png",
+        "originalBefore": "evidence/v08/atlas-density-492/frames/before-plan-320.png",
+        "originalAfter": "evidence/v08/atlas-density-492/frames/a-plan-320.png"
+      },
+      {
+        "id": "atlas492-data-1440",
+        "label": "Completed restore · 1440 px · 492",
+        "width": 1440,
+        "height": 900,
+        "description": "The same completed native restore keeps counts and existing actions compact.",
+        "note": "Both sources restore the complete original input, retaining 409 records, 7 files and 11 drafts. The final 492 Data frames have both actual fonts loaded and the entrance animation settled.",
+        "beforeRevision": "Frozen Atlas 488; matched complete native state",
+        "afterRevision": "Frozen Atlas 492; four presentation owners",
+        "beforeSource": ".artifacts/atlas-schedule-488/source",
+        "afterSource": ".artifacts/atlas-density-492/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "docs/reviews/v08/atlas-density-492/MATCHED-PAIRS.json",
+        "before": "products/training-atlas/v08/iteration-492/before-data-1440.png",
+        "after": "products/training-atlas/v08/iteration-492/after-data-1440.png",
+        "originalBefore": "evidence/v08/atlas-density-492/frames/before-data-1440.png",
+        "originalAfter": "evidence/v08/atlas-density-492/frames/a-data-1440.png"
+      },
+      {
+        "id": "atlas492-data-390",
+        "label": "Completed restore · 390 px · 492",
+        "width": 390,
+        "height": 844,
+        "description": "The same completed native restore keeps counts and existing actions compact.",
+        "note": "Both sources restore the complete original input, retaining 409 records, 7 files and 11 drafts. The final 492 Data frames have both actual fonts loaded and the entrance animation settled.",
+        "beforeRevision": "Frozen Atlas 488; matched complete native state",
+        "afterRevision": "Frozen Atlas 492; four presentation owners",
+        "beforeSource": ".artifacts/atlas-schedule-488/source",
+        "afterSource": ".artifacts/atlas-density-492/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "docs/reviews/v08/atlas-density-492/MATCHED-PAIRS.json",
+        "before": "products/training-atlas/v08/iteration-492/before-data-390.png",
+        "after": "products/training-atlas/v08/iteration-492/after-data-390.png",
+        "originalBefore": "evidence/v08/atlas-density-492/frames/before-data-390.png",
+        "originalAfter": "evidence/v08/atlas-density-492/frames/a-data-390.png"
+      },
+      {
+        "id": "atlas492-data-320",
+        "label": "Completed restore · 320 px · 492",
+        "width": 320,
+        "height": 568,
+        "description": "The same completed native restore keeps counts and existing actions compact.",
+        "note": "Both sources restore the complete original input, retaining 409 records, 7 files and 11 drafts. The final 492 Data frames have both actual fonts loaded and the entrance animation settled.",
+        "beforeRevision": "Frozen Atlas 488; matched complete native state",
+        "afterRevision": "Frozen Atlas 492; four presentation owners",
+        "beforeSource": ".artifacts/atlas-schedule-488/source",
+        "afterSource": ".artifacts/atlas-density-492/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "docs/reviews/v08/atlas-density-492/MATCHED-PAIRS.json",
+        "before": "products/training-atlas/v08/iteration-492/before-data-320.png",
+        "after": "products/training-atlas/v08/iteration-492/after-data-320.png",
+        "originalBefore": "evidence/v08/atlas-density-492/frames/before-data-320.png",
+        "originalAfter": "evidence/v08/atlas-density-492/frames/a-data-320.png"
+      },
+      {
+        "id": "atlas488-initial-today-390",
+        "label": "Active Today · 390 px · 488",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen Atlas 488 retains the original unfinished workout at 390×844.",
+        "note": "The original 447 frame and current 488 frame show the unchanged active workout: 3/5 sets, Continue workout, next Bench Press 40.5 kg × 8. The 488 workspace includes the separately recorded reschedule of one other plan from 5 to 19 December.",
+        "beforeRevision": "Frozen Atlas 447; original complete 441 input",
+        "afterRevision": "Frozen Atlas 488; the same active workout after the recorded plan reschedule",
+        "beforeSource": ".artifacts/actual-refinement-447/next/atlas-source",
+        "afterSource": ".artifacts/atlas-schedule-488/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/atlas-schedule-488/PRIMARY-FRAMES.json",
+        "before": "products/training-atlas/v08/iteration-488/before-initial-today-390.png",
+        "after": "products/training-atlas/v08/iteration-488/after-initial-today-390.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/atlas-before-390.png",
+        "originalAfter": "evidence/v08/atlas-schedule-488/primary/today-390.png"
+      },
+      {
+        "id": "atlas488-initial-today-1440",
+        "label": "Active Today · 1440 px · 488",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen Atlas 488 retains the original unfinished workout at 1440×900.",
+        "note": "The original 447 frame and current 488 frame show the unchanged active workout: 3/5 sets, Continue workout, next Bench Press 40.5 kg × 8. The 488 workspace includes the separately recorded reschedule of one other plan from 5 to 19 December.",
+        "beforeRevision": "Frozen Atlas 447; original complete 441 input",
+        "afterRevision": "Frozen Atlas 488; the same active workout after the recorded plan reschedule",
+        "beforeSource": ".artifacts/actual-refinement-447/next/atlas-source",
+        "afterSource": ".artifacts/atlas-schedule-488/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/atlas-schedule-488/PRIMARY-FRAMES.json",
+        "before": "products/training-atlas/v08/iteration-488/before-initial-today-1440.png",
+        "after": "products/training-atlas/v08/iteration-488/after-initial-today-1440.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/atlas-before-1440.png",
+        "originalAfter": "evidence/v08/atlas-schedule-488/primary/today-1440.png"
+      },
+      {
+        "id": "atlas488-week1-1440",
+        "label": "Rescheduled plan · Week 1 · 1440 px · 488",
+        "width": 1440,
+        "height": 900,
+        "description": "Both sources show the same complete native data after moving Saturday — Mixed C to 19 December.",
+        "note": "Both freshly restored sources perform the identical native date change and normal reload. Frozen 484 leaves the session in Week 1; 488 places it in Week 3. The complete post-action record data is equal.",
+        "beforeRevision": "Frozen Atlas 484; native reschedule completed",
+        "afterRevision": "Frozen Atlas 488; identical completed native reschedule",
+        "beforeSource": ".artifacts/atlas-entry-484/source",
+        "afterSource": ".artifacts/atlas-schedule-488/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/atlas-schedule-488/03-native-reschedule-comparison.json",
+        "before": "products/training-atlas/v08/iteration-488/before-week1-1440.png",
+        "after": "products/training-atlas/v08/iteration-488/after-week1-1440.png",
+        "originalBefore": "evidence/v08/atlas-schedule-488/frames/before-week1-1440.png",
+        "originalAfter": "evidence/v08/atlas-schedule-488/frames/a-week1-1440.png"
+      },
+      {
+        "id": "atlas488-week3-1440",
+        "label": "Rescheduled plan · Week 3 · 1440 px · 488",
+        "width": 1440,
+        "height": 900,
+        "description": "Both sources show the same complete native data after moving Saturday — Mixed C to 19 December.",
+        "note": "Both freshly restored sources perform the identical native date change and normal reload. Frozen 484 leaves the session in Week 1; 488 places it in Week 3. The complete post-action record data is equal.",
+        "beforeRevision": "Frozen Atlas 484; native reschedule completed",
+        "afterRevision": "Frozen Atlas 488; identical completed native reschedule",
+        "beforeSource": ".artifacts/atlas-entry-484/source",
+        "afterSource": ".artifacts/atlas-schedule-488/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/atlas-schedule-488/03-native-reschedule-comparison.json",
+        "before": "products/training-atlas/v08/iteration-488/before-week3-1440.png",
+        "after": "products/training-atlas/v08/iteration-488/after-week3-1440.png",
+        "originalBefore": "evidence/v08/atlas-schedule-488/frames/before-week3-1440.png",
+        "originalAfter": "evidence/v08/atlas-schedule-488/frames/a-week3-1440.png"
+      },
+      {
+        "id": "atlas488-week1-390",
+        "label": "Rescheduled plan · Week 1 · 390 px · 488",
+        "width": 390,
+        "height": 844,
+        "description": "Both sources show the same complete native data after moving Saturday — Mixed C to 19 December.",
+        "note": "Both freshly restored sources perform the identical native date change and normal reload. Frozen 484 leaves the session in Week 1; 488 places it in Week 3. The complete post-action record data is equal.",
+        "beforeRevision": "Frozen Atlas 484; native reschedule completed",
+        "afterRevision": "Frozen Atlas 488; identical completed native reschedule",
+        "beforeSource": ".artifacts/atlas-entry-484/source",
+        "afterSource": ".artifacts/atlas-schedule-488/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/atlas-schedule-488/03-native-reschedule-comparison.json",
+        "before": "products/training-atlas/v08/iteration-488/before-week1-390.png",
+        "after": "products/training-atlas/v08/iteration-488/after-week1-390.png",
+        "originalBefore": "evidence/v08/atlas-schedule-488/frames/before-week1-390.png",
+        "originalAfter": "evidence/v08/atlas-schedule-488/frames/a-week1-390.png"
+      },
+      {
+        "id": "atlas488-week3-390",
+        "label": "Rescheduled plan · Week 3 · 390 px · 488",
+        "width": 390,
+        "height": 844,
+        "description": "Both sources show the same complete native data after moving Saturday — Mixed C to 19 December.",
+        "note": "Both freshly restored sources perform the identical native date change and normal reload. Frozen 484 leaves the session in Week 1; 488 places it in Week 3. The complete post-action record data is equal.",
+        "beforeRevision": "Frozen Atlas 484; native reschedule completed",
+        "afterRevision": "Frozen Atlas 488; identical completed native reschedule",
+        "beforeSource": ".artifacts/atlas-entry-484/source",
+        "afterSource": ".artifacts/atlas-schedule-488/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/atlas-schedule-488/03-native-reschedule-comparison.json",
+        "before": "products/training-atlas/v08/iteration-488/before-week3-390.png",
+        "after": "products/training-atlas/v08/iteration-488/after-week3-390.png",
+        "originalBefore": "evidence/v08/atlas-schedule-488/frames/before-week3-390.png",
+        "originalAfter": "evidence/v08/atlas-schedule-488/frames/a-week3-390.png"
+      },
+      {
+        "id": "atlas488-week1-320",
+        "label": "Rescheduled plan · Week 1 · 320 px · 488",
+        "width": 320,
+        "height": 568,
+        "description": "Both sources show the same complete native data after moving Saturday — Mixed C to 19 December.",
+        "note": "Both freshly restored sources perform the identical native date change and normal reload. Frozen 484 leaves the session in Week 1; 488 places it in Week 3. The complete post-action record data is equal.",
+        "beforeRevision": "Frozen Atlas 484; native reschedule completed",
+        "afterRevision": "Frozen Atlas 488; identical completed native reschedule",
+        "beforeSource": ".artifacts/atlas-entry-484/source",
+        "afterSource": ".artifacts/atlas-schedule-488/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/atlas-schedule-488/03-native-reschedule-comparison.json",
+        "before": "products/training-atlas/v08/iteration-488/before-week1-320.png",
+        "after": "products/training-atlas/v08/iteration-488/after-week1-320.png",
+        "originalBefore": "evidence/v08/atlas-schedule-488/frames/before-week1-320.png",
+        "originalAfter": "evidence/v08/atlas-schedule-488/frames/a-week1-320.png"
+      },
+      {
+        "id": "atlas488-week3-320",
+        "label": "Rescheduled plan · Week 3 · 320 px · 488",
+        "width": 320,
+        "height": 568,
+        "description": "Both sources show the same complete native data after moving Saturday — Mixed C to 19 December.",
+        "note": "Both freshly restored sources perform the identical native date change and normal reload. Frozen 484 leaves the session in Week 1; 488 places it in Week 3. The complete post-action record data is equal.",
+        "beforeRevision": "Frozen Atlas 484; native reschedule completed",
+        "afterRevision": "Frozen Atlas 488; identical completed native reschedule",
+        "beforeSource": ".artifacts/atlas-entry-484/source",
+        "afterSource": ".artifacts/atlas-schedule-488/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/atlas-schedule-488/03-native-reschedule-comparison.json",
+        "before": "products/training-atlas/v08/iteration-488/before-week3-320.png",
+        "after": "products/training-atlas/v08/iteration-488/after-week3-320.png",
+        "originalBefore": "evidence/v08/atlas-schedule-488/frames/before-week3-320.png",
+        "originalAfter": "evidence/v08/atlas-schedule-488/frames/a-week3-320.png"
+      },
+      {
+        "id": "atlas484-initial-today-390",
+        "label": "Active Today · 390 px · 484",
+        "width": 390,
+        "height": 844,
+        "description": "Actual frozen Atlas 484 today at 390×844.",
+        "note": "Native active workout remains 3/5 sets recorded. This primary capture follows the separately recorded plan-only save and continuation. Before source: 447. The active workout remains 3/5 sets recorded with Continue workout and next Bench Press 40.5 kg × 8.",
+        "beforeRevision": "Frozen Atlas 447; original complete input",
+        "afterRevision": "Frozen Atlas 484; actual primary frame",
+        "beforeSource": ".artifacts/actual-refinement-447/next/atlas-source",
+        "afterSource": ".artifacts/atlas-entry-484/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/atlas-entry-484/PRIMARY-FRAMES.json",
+        "before": "products/training-atlas/v08/iteration-484/before-initial-today-390.png",
+        "after": "products/training-atlas/v08/iteration-484/after-initial-today-390.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/atlas-before-390.png",
+        "originalAfter": "evidence/v08/atlas-entry-484/primary/today-390.png"
+      },
+      {
+        "id": "atlas484-initial-today-1440",
+        "label": "Active Today · 1440 px · 484",
+        "width": 1440,
+        "height": 900,
+        "description": "Actual frozen Atlas 484 today at 1440×900.",
+        "note": "Native active workout remains 3/5 sets recorded. This primary capture follows the separately recorded plan-only save and continuation. Before source: 447. The active workout remains 3/5 sets recorded with Continue workout and next Bench Press 40.5 kg × 8.",
+        "beforeRevision": "Frozen Atlas 447; original complete input",
+        "afterRevision": "Frozen Atlas 484; actual primary frame",
+        "beforeSource": ".artifacts/actual-refinement-447/next/atlas-source",
+        "afterSource": ".artifacts/atlas-entry-484/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/atlas-entry-484/PRIMARY-FRAMES.json",
+        "before": "products/training-atlas/v08/iteration-484/before-initial-today-1440.png",
+        "after": "products/training-atlas/v08/iteration-484/after-initial-today-1440.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/atlas-before-1440.png",
+        "originalAfter": "evidence/v08/atlas-entry-484/primary/today-1440.png"
+      },
+      {
+        "id": "atlas484-plan-1440",
+        "label": "Plan entry · 1440 px · 484",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen Atlas 480 and 484 use the complete original native input at 1440×900.",
+        "note": "Original complete 2,264-character plan draft before the later deliberate edits.",
+        "beforeRevision": "Frozen Atlas 480",
+        "afterRevision": "Frozen Atlas 484",
+        "beforeSource": ".artifacts/native-finishing-480/atlas/source",
+        "afterSource": ".artifacts/atlas-entry-484/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/atlas-entry-484/04-matched-entry-final.json",
+        "before": "products/training-atlas/v08/iteration-484/before-plan-1440.png",
+        "after": "products/training-atlas/v08/iteration-484/after-plan-1440.png",
+        "originalBefore": "evidence/v08/atlas-entry-484/frames-final/before-plan-1440.png",
+        "originalAfter": "evidence/v08/atlas-entry-484/frames-final/a-plan-1440.png"
+      },
+      {
+        "id": "atlas484-data-1440",
+        "label": "Restore complete · 1440 px · 484",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen Atlas 480 and 484 use the complete original native input at 1440×900.",
+        "note": "Complete original native restore; 409 records, 7 files, 11 drafts.",
+        "beforeRevision": "Frozen Atlas 480",
+        "afterRevision": "Frozen Atlas 484",
+        "beforeSource": ".artifacts/native-finishing-480/atlas/source",
+        "afterSource": ".artifacts/atlas-entry-484/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/atlas-entry-484/04-matched-entry-final.json",
+        "before": "products/training-atlas/v08/iteration-484/before-data-1440.png",
+        "after": "products/training-atlas/v08/iteration-484/after-data-1440.png",
+        "originalBefore": "evidence/v08/atlas-entry-484/frames-final/before-data-1440.png",
+        "originalAfter": "evidence/v08/atlas-entry-484/frames-final/a-data-1440.png"
+      },
+      {
+        "id": "atlas484-plan-390",
+        "label": "Plan entry · 390 px · 484",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen Atlas 480 and 484 use the complete original native input at 390×844.",
+        "note": "Original complete 2,264-character plan draft before the later deliberate edits.",
+        "beforeRevision": "Frozen Atlas 480",
+        "afterRevision": "Frozen Atlas 484",
+        "beforeSource": ".artifacts/native-finishing-480/atlas/source",
+        "afterSource": ".artifacts/atlas-entry-484/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/atlas-entry-484/04-matched-entry-final.json",
+        "before": "products/training-atlas/v08/iteration-484/before-plan-390.png",
+        "after": "products/training-atlas/v08/iteration-484/after-plan-390.png",
+        "originalBefore": "evidence/v08/atlas-entry-484/frames-final/before-plan-390.png",
+        "originalAfter": "evidence/v08/atlas-entry-484/frames-final/a-plan-390.png"
+      },
+      {
+        "id": "atlas484-data-390",
+        "label": "Restore complete · 390 px · 484",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen Atlas 480 and 484 use the complete original native input at 390×844.",
+        "note": "Complete original native restore; 409 records, 7 files, 11 drafts.",
+        "beforeRevision": "Frozen Atlas 480",
+        "afterRevision": "Frozen Atlas 484",
+        "beforeSource": ".artifacts/native-finishing-480/atlas/source",
+        "afterSource": ".artifacts/atlas-entry-484/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/atlas-entry-484/04-matched-entry-final.json",
+        "before": "products/training-atlas/v08/iteration-484/before-data-390.png",
+        "after": "products/training-atlas/v08/iteration-484/after-data-390.png",
+        "originalBefore": "evidence/v08/atlas-entry-484/frames-final/before-data-390.png",
+        "originalAfter": "evidence/v08/atlas-entry-484/frames-final/a-data-390.png"
+      },
+      {
+        "id": "atlas484-plan-320",
+        "label": "Plan entry · 320 px · 484",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen Atlas 480 and 484 use the complete original native input at 320×568.",
+        "note": "Original complete 2,264-character plan draft before the later deliberate edits.",
+        "beforeRevision": "Frozen Atlas 480",
+        "afterRevision": "Frozen Atlas 484",
+        "beforeSource": ".artifacts/native-finishing-480/atlas/source",
+        "afterSource": ".artifacts/atlas-entry-484/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/atlas-entry-484/04-matched-entry-final.json",
+        "before": "products/training-atlas/v08/iteration-484/before-plan-320.png",
+        "after": "products/training-atlas/v08/iteration-484/after-plan-320.png",
+        "originalBefore": "evidence/v08/atlas-entry-484/frames-final/before-plan-320.png",
+        "originalAfter": "evidence/v08/atlas-entry-484/frames-final/a-plan-320.png"
+      },
+      {
+        "id": "atlas484-data-320",
+        "label": "Restore complete · 320 px · 484",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen Atlas 480 and 484 use the complete original native input at 320×568.",
+        "note": "Complete original native restore; 409 records, 7 files, 11 drafts.",
+        "beforeRevision": "Frozen Atlas 480",
+        "afterRevision": "Frozen Atlas 484",
+        "beforeSource": ".artifacts/native-finishing-480/atlas/source",
+        "afterSource": ".artifacts/atlas-entry-484/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/atlas-entry-484/04-matched-entry-final.json",
+        "before": "products/training-atlas/v08/iteration-484/before-data-320.png",
+        "after": "products/training-atlas/v08/iteration-484/after-data-320.png",
+        "originalBefore": "evidence/v08/atlas-entry-484/frames-final/before-data-320.png",
+        "originalAfter": "evidence/v08/atlas-entry-484/frames-final/a-data-320.png"
+      },
+      {
+        "id": "atlas480-initial-today-1440",
+        "label": "Today: original unfinished workout · desktop · 480",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen Atlas 447 and 480 use the identical complete native input at 1440×900.",
+        "note": "The same complete 441 input in Atlas 447 and 480: 3/5 sets recorded, Continue workout, next Bench Press 40.5 kg × 8; no new set entered before capture.",
+        "beforeRevision": "Frozen Atlas 447; original complete native input",
+        "afterRevision": "Frozen Atlas 480; the same complete input",
+        "beforeSource": ".artifacts/actual-refinement-447/next/atlas-source",
+        "afterSource": ".artifacts/native-finishing-480/atlas/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/native-finishing-480/23-initial-to-final-comparisons.json",
+        "before": "products/training-atlas/v08/iteration-480/before-initial-today-1440.png",
+        "after": "products/training-atlas/v08/iteration-480/after-initial-today-1440.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/atlas-before-1440.png",
+        "originalAfter": "evidence/v08/native-finishing-480/initial-to-final/atlas-a-1440.png"
+      },
+      {
+        "id": "atlas480-initial-today-390",
+        "label": "Today: original unfinished workout · phone · 480",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen Atlas 447 and 480 use the identical complete native input at 390×844.",
+        "note": "The same complete 441 input in Atlas 447 and 480: 3/5 sets recorded, Continue workout, next Bench Press 40.5 kg × 8; no new set entered before capture.",
+        "beforeRevision": "Frozen Atlas 447; original complete native input",
+        "afterRevision": "Frozen Atlas 480; the same complete input",
+        "beforeSource": ".artifacts/actual-refinement-447/next/atlas-source",
+        "afterSource": ".artifacts/native-finishing-480/atlas/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/native-finishing-480/23-initial-to-final-comparisons.json",
+        "before": "products/training-atlas/v08/iteration-480/before-initial-today-390.png",
+        "after": "products/training-atlas/v08/iteration-480/after-initial-today-390.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/atlas-before-390.png",
+        "originalAfter": "evidence/v08/native-finishing-480/initial-to-final/atlas-a-390.png"
+      },
+      {
+        "id": "atlas480-plan-initial-1440",
+        "label": "Original plan draft · desktop · 480",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen Atlas 473 and 480 use the identical complete native input at 1440×900.",
+        "note": "The complete 2,264-character original plan note is equal. Sets, weight and reps start at 213.75 px in the final options state. Native order actions share the exercise header; zero horizontal overflow.",
+        "beforeRevision": "Frozen Atlas 473; original complete native input",
+        "afterRevision": "Frozen Atlas 480; the same complete input",
+        "beforeSource": ".artifacts/atlas-settings-473/source",
+        "afterSource": ".artifacts/native-finishing-480/atlas/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/native-finishing-480/17-atlas-plan-comparisons.json",
+        "before": "products/training-atlas/v08/iteration-480/before-plan-initial-1440.png",
+        "after": "products/training-atlas/v08/iteration-480/after-plan-initial-1440.png",
+        "originalBefore": "evidence/v08/native-finishing-480/atlas-plan-final-reloaded/before-initial-1440.png",
+        "originalAfter": "evidence/v08/native-finishing-480/atlas-plan-final-reloaded/a-initial-1440.png"
+      },
+      {
+        "id": "atlas480-plan-options-1440",
+        "label": "Native exercise options · desktop · 480",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen Atlas 473 and 480 use the identical complete native input at 1440×900.",
+        "note": "The complete 2,264-character original plan note is equal. Sets, weight and reps start at 213.75 px in the final options state. Native order actions share the exercise header; zero horizontal overflow.",
+        "beforeRevision": "Frozen Atlas 473; original complete native input",
+        "afterRevision": "Frozen Atlas 480; the same complete input",
+        "beforeSource": ".artifacts/atlas-settings-473/source",
+        "afterSource": ".artifacts/native-finishing-480/atlas/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/native-finishing-480/17-atlas-plan-comparisons.json",
+        "before": "products/training-atlas/v08/iteration-480/before-plan-options-1440.png",
+        "after": "products/training-atlas/v08/iteration-480/after-plan-options-1440.png",
+        "originalBefore": "evidence/v08/native-finishing-480/atlas-plan-final-reloaded/before-options-1440.png",
+        "originalAfter": "evidence/v08/native-finishing-480/atlas-plan-final-reloaded/a-options-1440.png"
+      },
+      {
+        "id": "atlas480-plan-initial-390",
+        "label": "Original plan draft · phone · 480",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen Atlas 473 and 480 use the identical complete native input at 390×844.",
+        "note": "The complete 2,264-character original plan note is equal. Sets, weight and reps start at 203.96875 px in the final options state. Native order actions share the exercise header; zero horizontal overflow.",
+        "beforeRevision": "Frozen Atlas 473; original complete native input",
+        "afterRevision": "Frozen Atlas 480; the same complete input",
+        "beforeSource": ".artifacts/atlas-settings-473/source",
+        "afterSource": ".artifacts/native-finishing-480/atlas/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/native-finishing-480/17-atlas-plan-comparisons.json",
+        "before": "products/training-atlas/v08/iteration-480/before-plan-initial-390.png",
+        "after": "products/training-atlas/v08/iteration-480/after-plan-initial-390.png",
+        "originalBefore": "evidence/v08/native-finishing-480/atlas-plan-final-reloaded/before-initial-390.png",
+        "originalAfter": "evidence/v08/native-finishing-480/atlas-plan-final-reloaded/a-initial-390.png"
+      },
+      {
+        "id": "atlas480-plan-options-390",
+        "label": "Native exercise options · phone · 480",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen Atlas 473 and 480 use the identical complete native input at 390×844.",
+        "note": "The complete 2,264-character original plan note is equal. Sets, weight and reps start at 203.96875 px in the final options state. Native order actions share the exercise header; zero horizontal overflow.",
+        "beforeRevision": "Frozen Atlas 473; original complete native input",
+        "afterRevision": "Frozen Atlas 480; the same complete input",
+        "beforeSource": ".artifacts/atlas-settings-473/source",
+        "afterSource": ".artifacts/native-finishing-480/atlas/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/native-finishing-480/17-atlas-plan-comparisons.json",
+        "before": "products/training-atlas/v08/iteration-480/before-plan-options-390.png",
+        "after": "products/training-atlas/v08/iteration-480/after-plan-options-390.png",
+        "originalBefore": "evidence/v08/native-finishing-480/atlas-plan-final-reloaded/before-options-390.png",
+        "originalAfter": "evidence/v08/native-finishing-480/atlas-plan-final-reloaded/a-options-390.png"
+      },
+      {
+        "id": "atlas480-plan-initial-320",
+        "label": "Original plan draft · narrow phone · 480",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen Atlas 473 and 480 use the identical complete native input at 320×568.",
+        "note": "The complete 2,264-character original plan note is equal. Sets, weight and reps start at 207.796875 px in the final options state. Native order actions share the exercise header; zero horizontal overflow.",
+        "beforeRevision": "Frozen Atlas 473; original complete native input",
+        "afterRevision": "Frozen Atlas 480; the same complete input",
+        "beforeSource": ".artifacts/atlas-settings-473/source",
+        "afterSource": ".artifacts/native-finishing-480/atlas/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/native-finishing-480/17-atlas-plan-comparisons.json",
+        "before": "products/training-atlas/v08/iteration-480/before-plan-initial-320.png",
+        "after": "products/training-atlas/v08/iteration-480/after-plan-initial-320.png",
+        "originalBefore": "evidence/v08/native-finishing-480/atlas-plan-final-reloaded/before-initial-320.png",
+        "originalAfter": "evidence/v08/native-finishing-480/atlas-plan-final-reloaded/a-initial-320.png"
+      },
+      {
+        "id": "atlas480-plan-options-320",
+        "label": "Native exercise options · narrow phone · 480",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen Atlas 473 and 480 use the identical complete native input at 320×568.",
+        "note": "The complete 2,264-character original plan note is equal. Sets, weight and reps start at 207.796875 px in the final options state. Native order actions share the exercise header; zero horizontal overflow.",
+        "beforeRevision": "Frozen Atlas 473; original complete native input",
+        "afterRevision": "Frozen Atlas 480; the same complete input",
+        "beforeSource": ".artifacts/atlas-settings-473/source",
+        "afterSource": ".artifacts/native-finishing-480/atlas/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/native-finishing-480/17-atlas-plan-comparisons.json",
+        "before": "products/training-atlas/v08/iteration-480/before-plan-options-320.png",
+        "after": "products/training-atlas/v08/iteration-480/after-plan-options-320.png",
+        "originalBefore": "evidence/v08/native-finishing-480/atlas-plan-final-reloaded/before-options-320.png",
+        "originalAfter": "evidence/v08/native-finishing-480/atlas-plan-final-reloaded/a-options-320.png"
+      },
+      {
+        "id": "atlas480-restore-complete-1440",
+        "label": "Native complete restore outcome · desktop · 480",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen Atlas 473 and 480 use the identical complete native input at 1440×900.",
+        "note": "The same restored workspace contains 409 records, 7 files and 11 drafts. Completed status top 360 → 312 px; height 255.78125 → 174.59375 px; zero horizontal overflow.",
+        "beforeRevision": "Frozen Atlas 473; original complete native input",
+        "afterRevision": "Frozen Atlas 480; the same complete input",
+        "beforeSource": ".artifacts/atlas-settings-473/source",
+        "afterSource": ".artifacts/native-finishing-480/atlas/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/native-finishing-480/21-atlas-data-comparisons.json",
+        "before": "products/training-atlas/v08/iteration-480/before-restore-complete-1440.png",
+        "after": "products/training-atlas/v08/iteration-480/after-restore-complete-1440.png",
+        "originalBefore": "evidence/v08/native-finishing-480/atlas-data-completed/before-1440.png",
+        "originalAfter": "evidence/v08/native-finishing-480/atlas-data-completed/a-1440.png"
+      },
+      {
+        "id": "atlas480-restore-complete-390",
+        "label": "Native complete restore outcome · phone · 480",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen Atlas 473 and 480 use the identical complete native input at 390×844.",
+        "note": "The same restored workspace contains 409 records, 7 files and 11 drafts. Completed status top 467.59375 → 371.59375 px; height 398.15625 → 174.59375 px; zero horizontal overflow.",
+        "beforeRevision": "Frozen Atlas 473; original complete native input",
+        "afterRevision": "Frozen Atlas 480; the same complete input",
+        "beforeSource": ".artifacts/atlas-settings-473/source",
+        "afterSource": ".artifacts/native-finishing-480/atlas/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/native-finishing-480/21-atlas-data-comparisons.json",
+        "before": "products/training-atlas/v08/iteration-480/before-restore-complete-390.png",
+        "after": "products/training-atlas/v08/iteration-480/after-restore-complete-390.png",
+        "originalBefore": "evidence/v08/native-finishing-480/atlas-data-completed/before-390.png",
+        "originalAfter": "evidence/v08/native-finishing-480/atlas-data-completed/a-390.png"
+      },
+      {
+        "id": "atlas480-restore-complete-320",
+        "label": "Native complete restore outcome · narrow phone · 480",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen Atlas 473 and 480 use the identical complete native input at 320×568.",
+        "note": "The same restored workspace contains 409 records, 7 files and 11 drafts. Completed status top 491.59375 → 371.59375 px; height 398.15625 → 174.59375 px; zero horizontal overflow.",
+        "beforeRevision": "Frozen Atlas 473; original complete native input",
+        "afterRevision": "Frozen Atlas 480; the same complete input",
+        "beforeSource": ".artifacts/atlas-settings-473/source",
+        "afterSource": ".artifacts/native-finishing-480/atlas/source",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/441-original-active.atlas",
+        "evidence": "evidence/v08/native-finishing-480/21-atlas-data-comparisons.json",
+        "before": "products/training-atlas/v08/iteration-480/before-restore-complete-320.png",
+        "after": "products/training-atlas/v08/iteration-480/after-restore-complete-320.png",
+        "originalBefore": "evidence/v08/native-finishing-480/atlas-data-completed/before-320.png",
+        "originalAfter": "evidence/v08/native-finishing-480/atlas-data-completed/a-320.png"
+      },
+      {
+        "id": "atlas473-data-1440",
+        "label": "Backup and restore · desktop · 473",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen Atlas 467 and 473 use the same complete restored native workspace at 1440×900.",
+        "note": "Download current backup moves from y 639.7 to 195 px; Restore from complete backup moves from y 870.7 to 260 px. Both actions are above the bottom navigation after the change. The visible restore state retains 409 records, seven attachments and eleven drafts. Both frames have zero horizontal overflow.",
+        "beforeRevision": "Frozen Atlas 467; original complete workspace after restore",
+        "afterRevision": "Frozen Atlas 473; identical complete restored workspace",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/40-original-complete.atlas",
+        "before": "products/training-atlas/v08/iteration-473/before-data-1440.png",
+        "after": "products/training-atlas/v08/iteration-473/after-data-1440.png",
+        "originalBefore": "evidence/v08/atlas-settings-473/matched-final/before-data-1440.png",
+        "originalAfter": "evidence/v08/atlas-settings-473/matched-final/after-data-1440.png"
+      },
+      {
+        "id": "atlas473-options-1440",
+        "label": "Plan options · desktop · 473",
+        "width": 1440,
+        "height": 900,
+        "description": "The original plan and its complete 2,264-character note are opened through each existing UI at 1440×900.",
+        "note": "Rest requires 2 → 1 disclosures. Its field starts 570.3 → 38.4 px below the final disclosure. Rest and equipment appear first; the same eleven fields remain present. The complete original note and native plan values are unchanged, with zero horizontal overflow.",
+        "beforeRevision": "Frozen Atlas 467; original plan, native options opened",
+        "afterRevision": "Frozen Atlas 473; the same original plan and values",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/40-original-complete.atlas",
+        "before": "products/training-atlas/v08/iteration-473/before-options-1440.png",
+        "after": "products/training-atlas/v08/iteration-473/after-options-1440.png",
+        "originalBefore": "evidence/v08/atlas-settings-473/plan-matched-v2/before-options-1440.png",
+        "originalAfter": "evidence/v08/atlas-settings-473/plan-matched-v2/after-options-1440.png"
+      },
+      {
+        "id": "atlas473-data-390",
+        "label": "Backup and restore · phone · 473",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen Atlas 467 and 473 use the same complete restored native workspace at 390×844.",
+        "note": "Download current backup moves from y 893 to 256.6 px; Restore from complete backup moves from y 1176 to 319.6 px. Both actions are above the bottom navigation after the change. The visible restore state retains 409 records, seven attachments and eleven drafts. Both frames have zero horizontal overflow.",
+        "beforeRevision": "Frozen Atlas 467; original complete workspace after restore",
+        "afterRevision": "Frozen Atlas 473; identical complete restored workspace",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/40-original-complete.atlas",
+        "before": "products/training-atlas/v08/iteration-473/before-data-390.png",
+        "after": "products/training-atlas/v08/iteration-473/after-data-390.png",
+        "originalBefore": "evidence/v08/atlas-settings-473/matched-final/before-data-390.png",
+        "originalAfter": "evidence/v08/atlas-settings-473/matched-final/after-data-390.png"
+      },
+      {
+        "id": "atlas473-options-390",
+        "label": "Plan options · phone · 473",
+        "width": 390,
+        "height": 844,
+        "description": "The original plan and its complete 2,264-character note are opened through each existing UI at 390×844.",
+        "note": "Rest requires 2 → 1 disclosures. Its field starts 946.3 → 38.4 px below the final disclosure. Rest and equipment appear first; the same eleven fields remain present. The complete original note and native plan values are unchanged, with zero horizontal overflow.",
+        "beforeRevision": "Frozen Atlas 467; original plan, native options opened",
+        "afterRevision": "Frozen Atlas 473; the same original plan and values",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/40-original-complete.atlas",
+        "before": "products/training-atlas/v08/iteration-473/before-options-390.png",
+        "after": "products/training-atlas/v08/iteration-473/after-options-390.png",
+        "originalBefore": "evidence/v08/atlas-settings-473/plan-matched-v2/before-options-390.png",
+        "originalAfter": "evidence/v08/atlas-settings-473/plan-matched-v2/after-options-390.png"
+      },
+      {
+        "id": "atlas473-data-320",
+        "label": "Backup and restore · narrow phone · 473",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen Atlas 467 and 473 use the same complete restored native workspace at 320×568.",
+        "note": "Download current backup moves from y 929.7 to 256.6 px; Restore from complete backup moves from y 1212.7 to 319.6 px. Both actions are above the bottom navigation after the change. The visible restore state retains 409 records, seven attachments and eleven drafts. Both frames have zero horizontal overflow.",
+        "beforeRevision": "Frozen Atlas 467; original complete workspace after restore",
+        "afterRevision": "Frozen Atlas 473; identical complete restored workspace",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/40-original-complete.atlas",
+        "before": "products/training-atlas/v08/iteration-473/before-data-320.png",
+        "after": "products/training-atlas/v08/iteration-473/after-data-320.png",
+        "originalBefore": "evidence/v08/atlas-settings-473/matched-final/before-data-320.png",
+        "originalAfter": "evidence/v08/atlas-settings-473/matched-final/after-data-320.png"
+      },
+      {
+        "id": "atlas473-options-320",
+        "label": "Plan options · narrow phone · 473",
+        "width": 320,
+        "height": 568,
+        "description": "The original plan and its complete 2,264-character note are opened through each existing UI at 320×568.",
+        "note": "Rest requires 2 → 1 disclosures. Its field starts 946.3 → 38.4 px below the final disclosure. Rest and equipment appear first; the same eleven fields remain present. The complete original note and native plan values are unchanged, with zero horizontal overflow.",
+        "beforeRevision": "Frozen Atlas 467; original plan, native options opened",
+        "afterRevision": "Frozen Atlas 473; the same original plan and values",
+        "sourceInput": "evidence/v08/release-checks/current-refinements-456/natives/atlas463/40-original-complete.atlas",
+        "before": "products/training-atlas/v08/iteration-473/before-options-320.png",
+        "after": "products/training-atlas/v08/iteration-473/after-options-320.png",
+        "originalBefore": "evidence/v08/atlas-settings-473/plan-matched-v2/before-options-320.png",
+        "originalAfter": "evidence/v08/atlas-settings-473/plan-matched-v2/after-options-320.png"
+      },
+      {
+        "id": "atlas467-today-1440",
+        "label": "Today · desktop · 467",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen 463 B and 467 use the same complete original native input at 1440×900.",
+        "note": "All complete main text and session text are equal. The original complete branch has 10/10 sets recorded. Both preserve 409 records, seven original attachments and eleven unfinished drafts.",
+        "beforeRevision": "Frozen Atlas 463 B v5; original complete native input",
+        "afterRevision": "Frozen Atlas 467; identical full native input",
+        "before": "products/training-atlas/v08/iteration-467/before-today-1440.png",
+        "after": "products/training-atlas/v08/iteration-467/after-today-1440.png",
+        "originalBefore": "evidence/v08/atlas-polish-467/frames/before-today-1440.png",
+        "originalAfter": "evidence/v08/atlas-polish-467/frames/after-today-1440.png"
+      },
+      {
+        "id": "atlas467-today-390",
+        "label": "Today · phone · 467",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen 463 B and 467 use the same complete original native input at 390×844.",
+        "note": "All complete main text and session text are equal. The original complete branch has 10/10 sets recorded. Both preserve 409 records, seven original attachments and eleven unfinished drafts.",
+        "beforeRevision": "Frozen Atlas 463 B v5; original complete native input",
+        "afterRevision": "Frozen Atlas 467; identical full native input",
+        "before": "products/training-atlas/v08/iteration-467/before-today-390.png",
+        "after": "products/training-atlas/v08/iteration-467/after-today-390.png",
+        "originalBefore": "evidence/v08/atlas-polish-467/frames/before-today-390.png",
+        "originalAfter": "evidence/v08/atlas-polish-467/frames/after-today-390.png"
+      },
+      {
+        "id": "atlas467-today-320",
+        "label": "Today · narrow phone · 467",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen 463 B and 467 use the same complete original native input at 320×568.",
+        "note": "All complete main text and session text are equal. The original complete branch has 10/10 sets recorded. Both preserve 409 records, seven original attachments and eleven unfinished drafts.",
+        "beforeRevision": "Frozen Atlas 463 B v5; original complete native input",
+        "afterRevision": "Frozen Atlas 467; identical full native input",
+        "before": "products/training-atlas/v08/iteration-467/before-today-320.png",
+        "after": "products/training-atlas/v08/iteration-467/after-today-320.png",
+        "originalBefore": "evidence/v08/atlas-polish-467/frames/before-today-320.png",
+        "originalAfter": "evidence/v08/atlas-polish-467/frames/after-today-320.png"
+      },
+      {
+        "id": "atlas467-plans-1440",
+        "label": "Plans · desktop · 467",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen 463 B and 467 use the same complete original native input at 1440×900.",
+        "note": "All complete main text and session text are equal. The original complete branch has 10/10 sets recorded. Both preserve 409 records, seven original attachments and eleven unfinished drafts.",
+        "beforeRevision": "Frozen Atlas 463 B v5; original complete native input",
+        "afterRevision": "Frozen Atlas 467; identical full native input",
+        "before": "products/training-atlas/v08/iteration-467/before-plans-1440.png",
+        "after": "products/training-atlas/v08/iteration-467/after-plans-1440.png",
+        "originalBefore": "evidence/v08/atlas-polish-467/frames/before-plans-1440.png",
+        "originalAfter": "evidence/v08/atlas-polish-467/frames/after-plans-1440.png"
+      },
+      {
+        "id": "atlas467-plans-390",
+        "label": "Plans · phone · 467",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen 463 B and 467 use the same complete original native input at 390×844.",
+        "note": "All complete main text and session text are equal. The original complete branch has 10/10 sets recorded. Both preserve 409 records, seven original attachments and eleven unfinished drafts.",
+        "beforeRevision": "Frozen Atlas 463 B v5; original complete native input",
+        "afterRevision": "Frozen Atlas 467; identical full native input",
+        "before": "products/training-atlas/v08/iteration-467/before-plans-390.png",
+        "after": "products/training-atlas/v08/iteration-467/after-plans-390.png",
+        "originalBefore": "evidence/v08/atlas-polish-467/frames/before-plans-390.png",
+        "originalAfter": "evidence/v08/atlas-polish-467/frames/after-plans-390.png"
+      },
+      {
+        "id": "atlas467-plans-320",
+        "label": "Plans · narrow phone · 467",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen 463 B and 467 use the same complete original native input at 320×568.",
+        "note": "All complete main text and session text are equal. The original complete branch has 10/10 sets recorded. Both preserve 409 records, seven original attachments and eleven unfinished drafts.",
+        "beforeRevision": "Frozen Atlas 463 B v5; original complete native input",
+        "afterRevision": "Frozen Atlas 467; identical full native input",
+        "before": "products/training-atlas/v08/iteration-467/before-plans-320.png",
+        "after": "products/training-atlas/v08/iteration-467/after-plans-320.png",
+        "originalBefore": "evidence/v08/atlas-polish-467/frames/before-plans-320.png",
+        "originalAfter": "evidence/v08/atlas-polish-467/frames/after-plans-320.png"
+      },
+      {
+        "id": "atlas467-active-1440",
+        "label": "Active workout · desktop · 467",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen 463 B and 467 use the same complete original native input at 1440×900.",
+        "note": "All complete main text and session text are equal. The original active branch has 3/5 sets recorded. Both preserve 409 records, seven original attachments and eleven unfinished drafts.",
+        "beforeRevision": "Frozen Atlas 463 B v5; original complete native input",
+        "afterRevision": "Frozen Atlas 467; identical full native input",
+        "before": "products/training-atlas/v08/iteration-467/before-active-1440.png",
+        "after": "products/training-atlas/v08/iteration-467/after-active-1440.png",
+        "originalBefore": "evidence/v08/atlas-polish-467/frames/before-active-1440.png",
+        "originalAfter": "evidence/v08/atlas-polish-467/frames/after-active-1440.png"
+      },
+      {
+        "id": "atlas467-active-390",
+        "label": "Active workout · phone · 467",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen 463 B and 467 use the same complete original native input at 390×844.",
+        "note": "All complete main text and session text are equal. The original active branch has 3/5 sets recorded. Both preserve 409 records, seven original attachments and eleven unfinished drafts.",
+        "beforeRevision": "Frozen Atlas 463 B v5; original complete native input",
+        "afterRevision": "Frozen Atlas 467; identical full native input",
+        "before": "products/training-atlas/v08/iteration-467/before-active-390.png",
+        "after": "products/training-atlas/v08/iteration-467/after-active-390.png",
+        "originalBefore": "evidence/v08/atlas-polish-467/frames/before-active-390.png",
+        "originalAfter": "evidence/v08/atlas-polish-467/frames/after-active-390.png"
+      },
+      {
+        "id": "atlas467-active-320",
+        "label": "Active workout · narrow phone · 467",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen 463 B and 467 use the same complete original native input at 320×568.",
+        "note": "All complete main text and session text are equal. The original active branch has 3/5 sets recorded. Both preserve 409 records, seven original attachments and eleven unfinished drafts.",
+        "beforeRevision": "Frozen Atlas 463 B v5; original complete native input",
+        "afterRevision": "Frozen Atlas 467; identical full native input",
+        "before": "products/training-atlas/v08/iteration-467/before-active-320.png",
+        "after": "products/training-atlas/v08/iteration-467/after-active-320.png",
+        "originalBefore": "evidence/v08/atlas-polish-467/frames/before-active-320.png",
+        "originalAfter": "evidence/v08/atlas-polish-467/frames/after-active-320.png"
+      },
+      {
+        "id": "atlas463-a-today-1440",
+        "label": "Today · desktop · 463 A",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen 447 and direction A v5 use the same complete 409-record native workspace at 1440×900.",
+        "note": "Original input 40-original-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The images use matched original native contexts.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 463 A v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-today-1440.png",
+        "after": "products/training-atlas/v08/iteration-463/a-today-1440.png",
+        "originalBefore": "evidence/v08/actual-refinement-447/frames/freeze-today-1440.png",
+        "originalAfter": "evidence/v08/atlas-design-463/frames-v5/a-today-1440.png"
+      },
+      {
+        "id": "atlas463-a-today-390",
+        "label": "Today · phone · 463 A",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen 447 and direction A v5 use the same complete 409-record native workspace at 390×844.",
+        "note": "Original input 40-original-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The images use matched original native contexts.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 463 A v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-today-390.png",
+        "after": "products/training-atlas/v08/iteration-463/a-today-390.png",
+        "originalBefore": "evidence/v08/actual-refinement-447/frames/freeze-today-390.png",
+        "originalAfter": "evidence/v08/atlas-design-463/frames-v5/a-today-390.png"
+      },
+      {
+        "id": "atlas463-a-today-320",
+        "label": "Today · narrow phone · 463 A",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen 447 and direction A v5 use the same complete 409-record native workspace at 320×568.",
+        "note": "Original input 40-original-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The images use matched original native contexts.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 463 A v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-today-320.png",
+        "after": "products/training-atlas/v08/iteration-463/a-today-320.png",
+        "originalBefore": "evidence/v08/actual-refinement-447/frames/freeze-today-320.png",
+        "originalAfter": "evidence/v08/atlas-design-463/frames-v5/a-today-320.png"
+      },
+      {
+        "id": "atlas463-a-plans-1440",
+        "label": "Plans · desktop · 463 A",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen 447 and direction A v5 use the same complete 409-record native workspace at 1440×900.",
+        "note": "Original input 40-original-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The images use matched original native contexts.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 463 A v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-plans-1440.png",
+        "after": "products/training-atlas/v08/iteration-463/a-plans-1440.png",
+        "originalBefore": "evidence/v08/actual-refinement-447/frames/freeze-plans-1440.png",
+        "originalAfter": "evidence/v08/atlas-design-463/frames-v5/a-plans-1440.png"
+      },
+      {
+        "id": "atlas463-a-plans-390",
+        "label": "Plans · phone · 463 A",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen 447 and direction A v5 use the same complete 409-record native workspace at 390×844.",
+        "note": "Original input 40-original-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The images use matched original native contexts.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 463 A v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-plans-390.png",
+        "after": "products/training-atlas/v08/iteration-463/a-plans-390.png",
+        "originalBefore": "evidence/v08/actual-refinement-447/frames/freeze-plans-390.png",
+        "originalAfter": "evidence/v08/atlas-design-463/frames-v5/a-plans-390.png"
+      },
+      {
+        "id": "atlas463-a-plans-320",
+        "label": "Plans · narrow phone · 463 A",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen 447 and direction A v5 use the same complete 409-record native workspace at 320×568.",
+        "note": "Original input 40-original-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The images use matched original native contexts.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 463 A v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-plans-320.png",
+        "after": "products/training-atlas/v08/iteration-463/a-plans-320.png",
+        "originalBefore": "evidence/v08/actual-refinement-447/frames/freeze-plans-320.png",
+        "originalAfter": "evidence/v08/atlas-design-463/frames-v5/a-plans-320.png"
+      },
+      {
+        "id": "atlas463-a-active-1440",
+        "label": "Active · desktop · 463 A",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen 447 and direction A v5 use the same complete 409-record native workspace at 1440×900.",
+        "note": "Original input 441-original-active.atlas; seven original media files and eleven unfinished drafts. 3/5 recorded; Continue workout. The images use matched original native contexts.",
+        "beforeRevision": "Frozen 447 source; original 441-30-main-after-work.atlas",
+        "afterRevision": "Atlas 463 A v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-active-1440.png",
+        "after": "products/training-atlas/v08/iteration-463/a-active-1440.png",
+        "originalBefore": "evidence/v08/actual-refinement-447/frames/state-aware-active-1440.png",
+        "originalAfter": "evidence/v08/atlas-design-463/frames-v5/a-active-1440.png"
+      },
+      {
+        "id": "atlas463-a-active-390",
+        "label": "Active · phone · 463 A",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen 447 and direction A v5 use the same complete 409-record native workspace at 390×844.",
+        "note": "Original input 441-original-active.atlas; seven original media files and eleven unfinished drafts. 3/5 recorded; Continue workout. The images use matched original native contexts.",
+        "beforeRevision": "Frozen 447 source; original 441-30-main-after-work.atlas",
+        "afterRevision": "Atlas 463 A v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-active-390.png",
+        "after": "products/training-atlas/v08/iteration-463/a-active-390.png",
+        "originalBefore": "evidence/v08/actual-refinement-447/frames/state-aware-active-390.png",
+        "originalAfter": "evidence/v08/atlas-design-463/frames-v5/a-active-390.png"
+      },
+      {
+        "id": "atlas463-a-active-320",
+        "label": "Active · narrow phone · 463 A",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen 447 and direction A v5 use the same complete 409-record native workspace at 320×568.",
+        "note": "Original input 441-original-active.atlas; seven original media files and eleven unfinished drafts. 3/5 recorded; Continue workout. The images use matched original native contexts.",
+        "beforeRevision": "Frozen 447 source; original 441-30-main-after-work.atlas",
+        "afterRevision": "Atlas 463 A v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-active-320.png",
+        "after": "products/training-atlas/v08/iteration-463/a-active-320.png",
+        "originalBefore": "evidence/v08/actual-refinement-447/frames/state-aware-active-320.png",
+        "originalAfter": "evidence/v08/atlas-design-463/frames-v5/a-active-320.png"
+      },
+      {
+        "id": "atlas463-b-today-1440",
+        "label": "Today · desktop · 463 B",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen 447 and direction B v5 use the same complete 409-record native workspace at 1440×900.",
+        "note": "Original input 40-original-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The images use matched original native contexts.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 463 B v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-today-1440.png",
+        "after": "products/training-atlas/v08/iteration-463/b-today-1440.png",
+        "originalBefore": "evidence/v08/actual-refinement-447/frames/freeze-today-1440.png",
+        "originalAfter": "evidence/v08/atlas-design-463/frames-v5/b-today-1440.png"
+      },
+      {
+        "id": "atlas463-b-today-390",
+        "label": "Today · phone · 463 B",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen 447 and direction B v5 use the same complete 409-record native workspace at 390×844.",
+        "note": "Original input 40-original-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The images use matched original native contexts.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 463 B v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-today-390.png",
+        "after": "products/training-atlas/v08/iteration-463/b-today-390.png",
+        "originalBefore": "evidence/v08/actual-refinement-447/frames/freeze-today-390.png",
+        "originalAfter": "evidence/v08/atlas-design-463/frames-v5/b-today-390.png"
+      },
+      {
+        "id": "atlas463-b-today-320",
+        "label": "Today · narrow phone · 463 B",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen 447 and direction B v5 use the same complete 409-record native workspace at 320×568.",
+        "note": "Original input 40-original-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The images use matched original native contexts.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 463 B v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-today-320.png",
+        "after": "products/training-atlas/v08/iteration-463/b-today-320.png",
+        "originalBefore": "evidence/v08/actual-refinement-447/frames/freeze-today-320.png",
+        "originalAfter": "evidence/v08/atlas-design-463/frames-v5/b-today-320.png"
+      },
+      {
+        "id": "atlas463-b-plans-1440",
+        "label": "Plans · desktop · 463 B",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen 447 and direction B v5 use the same complete 409-record native workspace at 1440×900.",
+        "note": "Original input 40-original-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The images use matched original native contexts.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 463 B v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-plans-1440.png",
+        "after": "products/training-atlas/v08/iteration-463/b-plans-1440.png",
+        "originalBefore": "evidence/v08/actual-refinement-447/frames/freeze-plans-1440.png",
+        "originalAfter": "evidence/v08/atlas-design-463/frames-v5/b-plans-1440.png"
+      },
+      {
+        "id": "atlas463-b-plans-390",
+        "label": "Plans · phone · 463 B",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen 447 and direction B v5 use the same complete 409-record native workspace at 390×844.",
+        "note": "Original input 40-original-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The images use matched original native contexts.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 463 B v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-plans-390.png",
+        "after": "products/training-atlas/v08/iteration-463/b-plans-390.png",
+        "originalBefore": "evidence/v08/actual-refinement-447/frames/freeze-plans-390.png",
+        "originalAfter": "evidence/v08/atlas-design-463/frames-v5/b-plans-390.png"
+      },
+      {
+        "id": "atlas463-b-plans-320",
+        "label": "Plans · narrow phone · 463 B",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen 447 and direction B v5 use the same complete 409-record native workspace at 320×568.",
+        "note": "Original input 40-original-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The images use matched original native contexts.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 463 B v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-plans-320.png",
+        "after": "products/training-atlas/v08/iteration-463/b-plans-320.png",
+        "originalBefore": "evidence/v08/actual-refinement-447/frames/freeze-plans-320.png",
+        "originalAfter": "evidence/v08/atlas-design-463/frames-v5/b-plans-320.png"
+      },
+      {
+        "id": "atlas463-b-active-1440",
+        "label": "Active · desktop · 463 B",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen 447 and direction B v5 use the same complete 409-record native workspace at 1440×900.",
+        "note": "Original input 441-original-active.atlas; seven original media files and eleven unfinished drafts. 3/5 recorded; Continue workout. The images use matched original native contexts.",
+        "beforeRevision": "Frozen 447 source; original 441-30-main-after-work.atlas",
+        "afterRevision": "Atlas 463 B v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-active-1440.png",
+        "after": "products/training-atlas/v08/iteration-463/b-active-1440.png",
+        "originalBefore": "evidence/v08/actual-refinement-447/frames/state-aware-active-1440.png",
+        "originalAfter": "evidence/v08/atlas-design-463/frames-v5/b-active-1440.png"
+      },
+      {
+        "id": "atlas463-b-active-390",
+        "label": "Active · phone · 463 B",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen 447 and direction B v5 use the same complete 409-record native workspace at 390×844.",
+        "note": "Original input 441-original-active.atlas; seven original media files and eleven unfinished drafts. 3/5 recorded; Continue workout. The images use matched original native contexts.",
+        "beforeRevision": "Frozen 447 source; original 441-30-main-after-work.atlas",
+        "afterRevision": "Atlas 463 B v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-active-390.png",
+        "after": "products/training-atlas/v08/iteration-463/b-active-390.png",
+        "originalBefore": "evidence/v08/actual-refinement-447/frames/state-aware-active-390.png",
+        "originalAfter": "evidence/v08/atlas-design-463/frames-v5/b-active-390.png"
+      },
+      {
+        "id": "atlas463-b-active-320",
+        "label": "Active · narrow phone · 463 B",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen 447 and direction B v5 use the same complete 409-record native workspace at 320×568.",
+        "note": "Original input 441-original-active.atlas; seven original media files and eleven unfinished drafts. 3/5 recorded; Continue workout. The images use matched original native contexts.",
+        "beforeRevision": "Frozen 447 source; original 441-30-main-after-work.atlas",
+        "afterRevision": "Atlas 463 B v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-active-320.png",
+        "after": "products/training-atlas/v08/iteration-463/b-active-320.png",
+        "originalBefore": "evidence/v08/actual-refinement-447/frames/state-aware-active-320.png",
+        "originalAfter": "evidence/v08/atlas-design-463/frames-v5/b-active-320.png"
+      },
+      {
+        "id": "atlas457-a-today-1440",
+        "label": "Today · desktop · 457 A",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen 447 and direction A v5 use the same complete 409-record native workspace at 1440×900.",
+        "note": "Original input 40-author-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The final images precede saved-work exercises.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 457 A v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-today-1440.png",
+        "after": "products/training-atlas/v08/iteration-457/a-today-1440.png"
+      },
+      {
+        "id": "atlas457-a-today-390",
+        "label": "Today · phone · 457 A",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen 447 and direction A v5 use the same complete 409-record native workspace at 390×844.",
+        "note": "Original input 40-author-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The final images precede saved-work exercises.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 457 A v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-today-390.png",
+        "after": "products/training-atlas/v08/iteration-457/a-today-390.png"
+      },
+      {
+        "id": "atlas457-a-today-320",
+        "label": "Today · narrow phone · 457 A",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen 447 and direction A v5 use the same complete 409-record native workspace at 320×568.",
+        "note": "Original input 40-author-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The final images precede saved-work exercises.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 457 A v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-today-320.png",
+        "after": "products/training-atlas/v08/iteration-457/a-today-320.png"
+      },
+      {
+        "id": "atlas457-a-plans-1440",
+        "label": "Plans · desktop · 457 A",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen 447 and direction A v5 use the same complete 409-record native workspace at 1440×900.",
+        "note": "Original input 40-author-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The final images precede saved-work exercises.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 457 A v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-plans-1440.png",
+        "after": "products/training-atlas/v08/iteration-457/a-plans-1440.png"
+      },
+      {
+        "id": "atlas457-a-plans-390",
+        "label": "Plans · phone · 457 A",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen 447 and direction A v5 use the same complete 409-record native workspace at 390×844.",
+        "note": "Original input 40-author-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The final images precede saved-work exercises.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 457 A v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-plans-390.png",
+        "after": "products/training-atlas/v08/iteration-457/a-plans-390.png"
+      },
+      {
+        "id": "atlas457-a-plans-320",
+        "label": "Plans · narrow phone · 457 A",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen 447 and direction A v5 use the same complete 409-record native workspace at 320×568.",
+        "note": "Original input 40-author-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The final images precede saved-work exercises.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 457 A v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-plans-320.png",
+        "after": "products/training-atlas/v08/iteration-457/a-plans-320.png"
+      },
+      {
+        "id": "atlas457-a-active-1440",
+        "label": "Active · desktop · 457 A",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen 447 and direction A v5 use the same complete 409-record native workspace at 1440×900.",
+        "note": "Original input 441-30-main-after-work.atlas; seven original media files and eleven unfinished drafts. 3/5 recorded; Continue workout. The final images precede saved-work exercises.",
+        "beforeRevision": "Frozen 447 source; original 441-30-main-after-work.atlas",
+        "afterRevision": "Atlas 457 A v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-active-1440.png",
+        "after": "products/training-atlas/v08/iteration-457/a-active-1440.png"
+      },
+      {
+        "id": "atlas457-a-active-390",
+        "label": "Active · phone · 457 A",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen 447 and direction A v5 use the same complete 409-record native workspace at 390×844.",
+        "note": "Original input 441-30-main-after-work.atlas; seven original media files and eleven unfinished drafts. 3/5 recorded; Continue workout. The final images precede saved-work exercises.",
+        "beforeRevision": "Frozen 447 source; original 441-30-main-after-work.atlas",
+        "afterRevision": "Atlas 457 A v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-active-390.png",
+        "after": "products/training-atlas/v08/iteration-457/a-active-390.png"
+      },
+      {
+        "id": "atlas457-a-active-320",
+        "label": "Active · narrow phone · 457 A",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen 447 and direction A v5 use the same complete 409-record native workspace at 320×568.",
+        "note": "Original input 441-30-main-after-work.atlas; seven original media files and eleven unfinished drafts. 3/5 recorded; Continue workout. The final images precede saved-work exercises.",
+        "beforeRevision": "Frozen 447 source; original 441-30-main-after-work.atlas",
+        "afterRevision": "Atlas 457 A v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-active-320.png",
+        "after": "products/training-atlas/v08/iteration-457/a-active-320.png"
+      },
+      {
+        "id": "atlas457-b-today-1440",
+        "label": "Today · desktop · 457 B",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen 447 and direction B v5 use the same complete 409-record native workspace at 1440×900.",
+        "note": "Original input 40-author-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The final images precede saved-work exercises.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 457 B v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-today-1440.png",
+        "after": "products/training-atlas/v08/iteration-457/b-today-1440.png"
+      },
+      {
+        "id": "atlas457-b-today-390",
+        "label": "Today · phone · 457 B",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen 447 and direction B v5 use the same complete 409-record native workspace at 390×844.",
+        "note": "Original input 40-author-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The final images precede saved-work exercises.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 457 B v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-today-390.png",
+        "after": "products/training-atlas/v08/iteration-457/b-today-390.png"
+      },
+      {
+        "id": "atlas457-b-today-320",
+        "label": "Today · narrow phone · 457 B",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen 447 and direction B v5 use the same complete 409-record native workspace at 320×568.",
+        "note": "Original input 40-author-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The final images precede saved-work exercises.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 457 B v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-today-320.png",
+        "after": "products/training-atlas/v08/iteration-457/b-today-320.png"
+      },
+      {
+        "id": "atlas457-b-plans-1440",
+        "label": "Plans · desktop · 457 B",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen 447 and direction B v5 use the same complete 409-record native workspace at 1440×900.",
+        "note": "Original input 40-author-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The final images precede saved-work exercises.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 457 B v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-plans-1440.png",
+        "after": "products/training-atlas/v08/iteration-457/b-plans-1440.png"
+      },
+      {
+        "id": "atlas457-b-plans-390",
+        "label": "Plans · phone · 457 B",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen 447 and direction B v5 use the same complete 409-record native workspace at 390×844.",
+        "note": "Original input 40-author-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The final images precede saved-work exercises.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 457 B v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-plans-390.png",
+        "after": "products/training-atlas/v08/iteration-457/b-plans-390.png"
+      },
+      {
+        "id": "atlas457-b-plans-320",
+        "label": "Plans · narrow phone · 457 B",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen 447 and direction B v5 use the same complete 409-record native workspace at 320×568.",
+        "note": "Original input 40-author-complete.atlas; seven original media files and eleven unfinished drafts. 10/10 recorded; Review workout. The final images precede saved-work exercises.",
+        "beforeRevision": "Frozen 447 source; original 40-author-complete.atlas",
+        "afterRevision": "Atlas 457 B v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-plans-320.png",
+        "after": "products/training-atlas/v08/iteration-457/b-plans-320.png"
+      },
+      {
+        "id": "atlas457-b-active-1440",
+        "label": "Active · desktop · 457 B",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen 447 and direction B v5 use the same complete 409-record native workspace at 1440×900.",
+        "note": "Original input 441-30-main-after-work.atlas; seven original media files and eleven unfinished drafts. 3/5 recorded; Continue workout. The final images precede saved-work exercises.",
+        "beforeRevision": "Frozen 447 source; original 441-30-main-after-work.atlas",
+        "afterRevision": "Atlas 457 B v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-active-1440.png",
+        "after": "products/training-atlas/v08/iteration-457/b-active-1440.png"
+      },
+      {
+        "id": "atlas457-b-active-390",
+        "label": "Active · phone · 457 B",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen 447 and direction B v5 use the same complete 409-record native workspace at 390×844.",
+        "note": "Original input 441-30-main-after-work.atlas; seven original media files and eleven unfinished drafts. 3/5 recorded; Continue workout. The final images precede saved-work exercises.",
+        "beforeRevision": "Frozen 447 source; original 441-30-main-after-work.atlas",
+        "afterRevision": "Atlas 457 B v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-active-390.png",
+        "after": "products/training-atlas/v08/iteration-457/b-active-390.png"
+      },
+      {
+        "id": "atlas457-b-active-320",
+        "label": "Active · narrow phone · 457 B",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen 447 and direction B v5 use the same complete 409-record native workspace at 320×568.",
+        "note": "Original input 441-30-main-after-work.atlas; seven original media files and eleven unfinished drafts. 3/5 recorded; Continue workout. The final images precede saved-work exercises.",
+        "beforeRevision": "Frozen 447 source; original 441-30-main-after-work.atlas",
+        "afterRevision": "Atlas 457 B v5 source; identical full native input",
+        "before": "products/training-atlas/v08/iteration-457/before-active-320.png",
+        "after": "products/training-atlas/v08/iteration-457/b-active-320.png"
+      },
+      {
         "id": "atlas428-active-desktop",
         "label": "Record a workout · desktop",
         "width": 1440,
@@ -4052,94 +5672,1281 @@ export const cases = [
       "phone": "atlas-refinement314-today-phone-normal"
     },
     "currentPublication": {
-      "release": "actual-refinement-428",
-      "report": "../reviews/v08/actual-refinement-428/REPORT.md",
-      "task": "Record the next set and find a past session without losing the training context.",
-      "beforeCommit": "Frozen 414 source with complete 422 work",
-      "afterCommit": "Frozen 428 portable source",
-      "capture": "Matched real application captures with the same complete workspace and stated viewport.",
+      "release": "atlas-layer-500",
+      "beforeCommit": "Frozen Atlas 499 matched draft menu; initial 447 active workout",
+      "afterCommit": "Frozen Atlas 500; one CSS layer declaration",
+      "task": "Continue the original workout and keep the complete plan's native draft actions reachable above its sticky exercise heading.",
       "changes": [
-        "Four complete exercise cards fit the desktop training workspace while set inputs retain their touch height.",
-        "Session search expands into the available width, with the matching records closer to its controls on phones.",
-        "Exercise history, previous values, notes and estimates remain part of the working session."
+        "The existing draft-actions popup stays above the sticky exercise heading at both phone widths.",
+        "The original active workout keeps Continue workout and its next Bench Press set visible.",
+        "The complete native fields, grouped secondary controls and explicit Save new plan action remain in the preserved source chain."
       ],
-      "checks": [
-        "The same full input contains 383 records, seven media entries and twelve drafts.",
-        "The actual desktop search input grows from 32.3125px to 911.578125px; the first matching result at 390px moves from y375.78125 to y299.390625.",
-        "All eight Journal views, filters, clear/reset, previous sets and estimated 1RM are operated with the complete work."
-      ],
-      "kept": "All 383 original record IDs and seven original media files remain. The meaningful note continuation changes one record; the other 382 payloads retain their complete values. The twelve unfinished drafts remain, including the original 1,433-character Lower A note.",
-      "iteration": "Four changed source files; rebuilt application, original before/after frames, complete native continuation and an empty receiving workspace.",
-      "method": "Identical complete inputs, search text, dates and viewports. Native typing, Undo/Redo, save/reopen, original media and an empty receiver are recorded separately from visual measurements.",
-      "review": "Independent 430: 8.87/10; daily use Yes; first-sight exceptional No; world-class No. Complete-work preservation scores 10/10. The remaining findings concern deeper visual consistency, unfinished-work discovery and recent Health readings.",
-      "defaultViews": {
-        "desktop": "atlas428-active-desktop",
-        "phone": "atlas428-journal-phone"
-      },
+      "kept": "Both matched recipients restore 409 records, seven files and 11 drafts from the complete original workspace. All 118 original native control values and the 2,264-character note match. The original workout stays active with three of five prescribed sets recorded.",
+      "review": "Frozen 500 has an author-operated same-original menu comparison at 390 and 320 px, native input focus, a normal build and complete 1,476-file public reconstruction. The single CSS change fixes the observed 499 popup regression. Independent actual review 493 remains on frozen Atlas 492: visual 8.0, try 8.2, daily-use inclination 8.2 / Yes and world-class dimension 7.8 / No. Its first response and actual-use report remain unchanged; 500 has no new independent product grade.",
+      "report": "../reviews/v08/atlas-layer-500/REPORT.md",
       "evidence": [
         {
-          "label": "Matched changes and measurements",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-428/REPORT.md"
+          "label": "Frozen source and operated menu correction",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-layer-500/REPORT.md"
         },
         {
-          "label": "Rebuild and run the complete source",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-428/PORTABLE.md"
+          "label": "Exact one-owner source map",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-layer-500/SOURCE-MAP.json"
         },
         {
-          "label": "Four-file source change",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-428/source-overlay.patch"
+          "label": "Complete 1,476-file public replay",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-layer-500/SOURCE-REPLAY.json"
         },
         {
-          "label": "Complete native output",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-428/natives/50-complete-receiver.atlas"
+          "label": "Same-original 390 and 320 px native hit tests",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-layer-500/03-matched-menu-layer.json"
         },
         {
-          "label": "Independent product review — 8.87/10",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-cold-430/PRODUCT.md"
+          "label": "Fresh complete native imports on both sides",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-layer-500/02b-matched-native-inputs.json"
+        },
+        {
+          "label": "Exact matched menu frames",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-layer-500/MATCHED-PAIRS.json"
+        },
+        {
+          "label": "Same original active workout from 447 to 500",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-layer-500/PRIMARY-COMPARISON.json"
+        },
+        {
+          "label": "Actual final Today state",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-layer-500/PRIMARY-TODAY.json"
+        },
+        {
+          "label": "Retained original regression and entry correction",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-layer-500/FIRST-FAILURES.md"
+        },
+        {
+          "label": "Complete public source reconstruction",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-layer-500/REPRODUCE.md"
+        },
+        {
+          "label": "Predecessor 499 complete native save and reload",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-exercise-context-499/04-native-fields-and-copy.json"
+        },
+        {
+          "label": "Independent actual review 493 of frozen 492",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/daily-products-cold-493/ATLAS-AFTER-USE.md"
         }
       ],
+      "viewIds": [
+        "atlas500-initial-today-1440",
+        "atlas500-initial-today-390",
+        "atlas500-draft-menu-390",
+        "atlas500-draft-menu-320"
+      ],
+      "defaultViews": {
+        "desktop": "atlas500-initial-today-1440",
+        "phone": "atlas500-initial-today-390"
+      },
+      "capture": "Two strict 499→500 native draft-menu pairs at 390/320; two same-original 447→500 active Today views at 1440/390.",
+      "checks": [
+        "The normal build exited 0; all TypeScript source remains unchanged from checked 499.",
+        "The public helper reconstructs all 1,476 complete files: one CSS owner changes and 1,475 files remain identical.",
+        "At both phone widths, the same native point changes from the blocking heading to the intended popup button; input focus succeeds and overflow is zero.",
+        "All 118 complete native control values and the full 2,264-character note remain equal. Final Today retains the original active 3/5-set workout."
+      ],
+      "iteration": "Final frozen 500 follows the exact 499 menu-layer finding. Earlier 488/492 independent product judgments and all original failure images retain their original source associations.",
+      "method": "Restore the same complete original workspace into fresh recipients, open the same original plan and disclosures, align the existing popup and header, then compare actual native hit targets at matching points. Retain the initial active-workout source when comparing Today.",
       "study": {
         "slug": "training-atlas",
-        "headline": "A clearer next set.",
-        "description": "Record the next set. Find a past session. Productive UI gives Training Atlas more working space while preserving complete records, media and drafts.",
-        "desktop": "atlas428-active-desktop",
-        "phone": "atlas428-active-phone",
-        "imageAlt": "Training Atlas shows exercise names, previous sets and the current weight, reps and effort together.",
-        "imageCaption": "The complete active workout in candidate 428. Desktop and phone captures retain the original exercise and set content.",
-        "conditions": "Before and after use the same complete workspace, viewport and task. Pixel values are rounded here; the source report retains the measured values.",
+        "desktop": "atlas500-initial-today-1440",
+        "phone": "atlas500-initial-today-390",
+        "headline": "Keep the next set and its plan within reach.",
+        "description": "Continue the original workout and use the complete plan's native actions without the exercise heading blocking them.",
+        "imageAlt": "Training Atlas 500 — the original active workout, three of five sets recorded, with Continue workout and the next Bench Press set.",
+        "imageCaption": "Frozen 500 Today at 1440 and 390 px, retaining the original 447 unfinished workout. Strict menu comparisons use the same original plan in 499 and 500.",
+        "conditions": "Initial/current Today uses the same original active workout. Strict phone menu pairs use fresh complete 409-record imports and identical 118 native controls.",
         "metrics": [
           [
-            "Complete exercise cards · 1440×1000",
-            "2",
-            "4"
+            "Native hit at overlapping menu point",
+            "Sticky heading",
+            "Discard draft button"
           ],
           [
-            "Search input width · desktop",
-            "32.3px",
-            "911.6px"
+            "Complete original controls compared",
+            "118",
+            "118"
           ],
           [
-            "First result position · 390px",
-            "375.8px",
-            "299.4px"
+            "Original plan note",
+            "2,264 characters",
+            "2,264 characters"
           ],
           [
-            "Three-set card height",
-            "538.7px",
-            "437.6px"
+            "Original active workout",
+            "3/5 sets recorded",
+            "3/5 sets recorded"
           ]
         ],
-        "native": "The receiving workspace imports the complete backup and continues the note to 1,797 saved characters, with a 1,901-character unfinished continuation. All seven original media files are opened or downloaded on both sides."
-      },
-      "viewIds": [
-        "atlas428-active-desktop",
-        "atlas428-journal-desktop",
-        "atlas428-journal-phone",
-        "atlas428-journal-narrow",
-        "atlas428-active-phone"
-      ]
+        "native": "Both fresh matched states restore the complete 409-record workspace, seven files and 11 drafts. All original control values and the full note remain equal. The popup input receives native focus at both widths, and the original workout stays active."
+      }
     },
     "publicationHistory": [
+      {
+        "release": "atlas-exercise-context-499",
+        "beforeCommit": "Frozen Atlas 495 matched editor; initial 447 active workout",
+        "afterCommit": "Frozen Atlas 499; three existing owners",
+        "task": "Keep the current exercise and immediate rest/equipment fields visible while preserving complete native draft values.",
+        "changes": [
+          "Rest and equipment remain immediate; the other native secondary fields retain their mounted values inside the existing disclosures.",
+          "The current exercise heading stays aligned with the editor's scroll content edge.",
+          "The copy-mode submit reads Save new plan, and its accessible status consumes no visible row."
+        ],
+        "kept": "All 23 complete form entries and 118 native controls match before and after. The original note retains all 2,264 characters. After actual rest/equipment/tempo changes, normal Save, reload and native reopen retain the complete expected values.",
+        "review": "Frozen 499 records the completed author-operated field/save checks and a real popup stacking regression: its new sticky heading paints over the existing draft-actions menu. The original image and source remain retained; the separate 500 correction has its own exact source and receipt. Independent actual review 493 assessed frozen Atlas 492: visual 8.0, try 8.2, daily-use inclination 8.2 / Yes, and world-class dimension 7.8 / No.",
+        "report": "../reviews/v08/atlas-exercise-context-499/REPORT.md",
+        "evidence": [
+          {
+            "label": "Frozen report and retained visual regression",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-exercise-context-499/REPORT.md"
+          },
+          {
+            "label": "Exact three-owner source map",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-exercise-context-499/SOURCE-MAP.json"
+          },
+          {
+            "label": "Complete 1,476-file public reconstruction",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-exercise-context-499/SOURCE-REPLAY.json"
+          },
+          {
+            "label": "Three matched original-draft pairs",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-exercise-context-499/MATCHED-PAIRS.json"
+          },
+          {
+            "label": "Complete form values and exercise context",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-exercise-context-499/03-matched-exercise-context.json"
+          },
+          {
+            "label": "Actual save, reload and all 118 values",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-exercise-context-499/04-native-fields-and-copy.json"
+          },
+          {
+            "label": "Original observed popup regression",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-exercise-context-499/frames/a-save-new-plan-320.png"
+          },
+          {
+            "label": "Same original active workout",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-exercise-context-499/PRIMARY-COMPARISON.json"
+          },
+          {
+            "label": "Retained first observations",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-exercise-context-499/FIRST-FAILURES.md"
+          },
+          {
+            "label": "Complete public reconstruction instructions",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-exercise-context-499/REPRODUCE.md"
+          }
+        ],
+        "viewIds": [
+          "atlas499-initial-today-1440",
+          "atlas499-initial-today-390",
+          "atlas499-rest-equipment-390",
+          "atlas499-rest-equipment-320",
+          "atlas499-technique-scroll-320"
+        ],
+        "defaultViews": {
+          "desktop": "atlas499-initial-today-1440",
+          "phone": "atlas499-initial-today-390"
+        },
+        "capture": "Three strict 495→499 editor pairs and two same-original 447→499 active-workout views.",
+        "checks": [
+          "Normal typecheck/build exited 0.",
+          "The public helper reconstructs all 1,476 complete files: three owners changed and 1,473 remain exact.",
+          "All 23 form entries, 118 native controls and the complete 2,264-character original draft match.",
+          "Actual native Save, reload and reopen retain the full modified values; the observed popup stacking failure remains recorded."
+        ],
+        "iteration": "Frozen historical 499 preserves its actual native successes and the specific menu-stacking regression that led to 500.",
+        "method": "Restore the same complete original workspace into separate states. Compare complete values, use the existing native fields and disclosures, then save and reopen normally. Preserve the first failing popup image.",
+        "study": {
+          "slug": "training-atlas",
+          "desktop": "atlas499-initial-today-1440",
+          "phone": "atlas499-initial-today-390",
+          "headline": "Keep exercise context while editing.",
+          "description": "Immediate rest/equipment fields and a persistent exercise heading retain the complete native draft.",
+          "imageAlt": "Atlas 499 — the same original active workout, three of five prescribed sets recorded.",
+          "imageCaption": "Original 447→499 active workout at 1440 and 390 px. The separate editor frames retain the observed popup stacking regression.",
+          "conditions": "Same complete original native input and unchanged active workout; editor pairs use complete 23-entry and 118-control comparisons.",
+          "metrics": [
+            [
+              "Immediate secondary controls",
+              "12 visible",
+              "2 visible"
+            ],
+            [
+              "Mounted secondary controls",
+              "14",
+              "14"
+            ],
+            [
+              "Complete native controls compared",
+              "118",
+              "118"
+            ],
+            [
+              "Original plan note",
+              "2,264 characters",
+              "2,264 characters"
+            ]
+          ],
+          "native": "Actual native Save, reload and reopen preserve all modified fields and the complete original note. The original popup failure remains visible in its own frame."
+        }
+      },
+      {
+        "release": "atlas-navigation-495",
+        "beforeCommit": "Frozen Atlas 492; same complete native input",
+        "afterCommit": "Frozen Atlas 495; six presentation owners",
+        "task": "Read the current program and plan while keeping secondary management actions in their existing controls.",
+        "changes": [
+          "Program management moves into the existing toolbar overflow, giving date metadata its full available width.",
+          "Calendar keeps Use workout and Reschedule together and places Replace/Skip in the existing menu.",
+          "The existing fixed editor heading retains the current plan name after the name field scrolls away."
+        ],
+        "kept": "Both matched native states retain all 409 original records, the original program and all 26 original plan-version values. The sole intended data change is the same December 5→19 schedule move. The matched complete datasets are equal, and the complete original 2,264-character note stays intact. The native Save-as-new recovery adds one plan and one version while preserving the complete 2,362-character continued note.",
+        "review": "Frozen 495 has six author-operated native comparison pairs, a normal typecheck/build and complete public source reconstruction. Independent review 493 assessed frozen baseline Atlas 492: visual 8.0, try 8.2, daily-use inclination 8.2 / Yes and world-class dimension 7.8 / No. The original continued-note Save conflict in 495 retains all 2,362 characters and remains recorded alongside its subsequent native recovery.",
+        "report": "../reviews/v08/atlas-navigation-495/REPORT.md",
+        "evidence": [
+          {
+            "label": "Frozen source and actual navigation results",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-navigation-495/REPORT.md"
+          },
+          {
+            "label": "Exact six-owner source map",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-navigation-495/SOURCE-MAP.json"
+          },
+          {
+            "label": "Complete 1,476-file public replay",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-navigation-495/SOURCE-REPLAY.json"
+          },
+          {
+            "label": "Six strict native pairs",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-navigation-495/MATCHED-PAIRS.json"
+          },
+          {
+            "label": "Actual geometry, complete text and fixed Save",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-navigation-495/03-matched-navigation.json"
+          },
+          {
+            "label": "Complete original data and version preservation",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-navigation-495/04-complete-data-preservation.json"
+          },
+          {
+            "label": "Original native Save conflict with full text retained",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-navigation-495/PUBLIC-CONFLICT-OBSERVATION.json"
+          },
+          {
+            "label": "Retained first failures",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-navigation-495/FIRST-FAILURES.md"
+          },
+          {
+            "label": "Complete public reconstruction",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-navigation-495/REPRODUCE.md"
+          },
+          {
+            "label": "Independent 493 review of exact baseline 492",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/daily-products-cold-493/ATLAS-AFTER-USE.md"
+          },
+          {
+            "label": "Actual menus and complete Save-as-new/reload",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-navigation-495/05-native-actions-and-note.json"
+          },
+          {
+            "label": "Aligned final Calendar comparison at 320 px",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-navigation-495/CALENDAR-ALIGNED320.json"
+          }
+        ],
+        "viewIds": [
+          "atlas495-program-1440",
+          "atlas495-program-320",
+          "atlas495-calendar-390",
+          "atlas495-calendar-320",
+          "atlas495-scrolled-note-390",
+          "atlas495-scrolled-note-320"
+        ],
+        "defaultViews": {
+          "desktop": "atlas495-program-1440",
+          "phone": "atlas495-program-320"
+        },
+        "capture": "Six strict 492→495 pairs: Program 1440/320, Calendar 390/320, and the complete scrolled plan note 390/320.",
+        "checks": [
+          "Normal typecheck and build exited 0.",
+          "The public helper reconstructs all 1,476 complete files: six owners changed and 1,470 remain unchanged.",
+          "Both complete native datasets match after the same intended date change, with all original program and 26 plan-version values exact.",
+          "All twelve matched frames have zero horizontal overflow; the full 2,264-character note and fixed Save remain intact.",
+          "The native conflict recovery saves and reopens all 2,362 continued characters; all originals and 26 original versions remain accounted for, with one intentional new plan and version."
+        ],
+        "iteration": "Frozen 495 addresses specific navigation and editing-context costs. The original independent 487/493 judgments retain their 488/492 source associations.",
+        "method": "Restore the same complete native input in separate states, repeat the same schedule change and normal reload, then operate the existing page/menu entries at the same width and scroll. Compare full native values, complete notes and real control geometry.",
+        "study": {
+          "slug": "training-atlas",
+          "desktop": "atlas495-program-1440",
+          "phone": "atlas495-program-320",
+          "headline": "Keep actions close to the plan.",
+          "description": "Read full program metadata, use secondary actions in place, and keep the current plan named while editing.",
+          "imageAlt": "Atlas 495 — complete restored program with management actions in its existing overflow.",
+          "imageCaption": "Matched 492→495 Program at 1440 and 320 px, retaining the complete native workspace.",
+          "conditions": "Same complete 409-record input and intended December 5→19 schedule move; matching native surfaces and viewport widths.",
+          "metrics": [
+            [
+              "Program metadata width · 320 px",
+              "104.86 px",
+              "273 px"
+            ],
+            [
+              "Calendar action area height",
+              "96 px",
+              "44 px"
+            ],
+            [
+              "Complete original plan note",
+              "2,264 characters",
+              "2,264 characters"
+            ],
+            [
+              "Original plan-version values",
+              "26 retained",
+              "26 retained"
+            ]
+          ],
+          "native": "The complete matched native datasets remain equal after the same intended date change. The original program, all original versions and the full plan note remain present. The first native Save conflict preserves the entire continued draft."
+        }
+      },
+      {
+        "release": "atlas-density-492",
+        "beforeCommit": "Frozen Atlas 488 matched Today/Plan/Data; initial 447 Today",
+        "afterCommit": "Frozen Atlas 492; four presentation owners",
+        "task": "Continue the active workout, resume its complete plan draft, and reach the existing backup actions without unnecessary phone spacing.",
+        "changes": [
+          "The existing Plan layout brings the first exercise higher while retaining the complete collapsed draft and fixed Save.",
+          "Completed restore status and its details control share their existing row; the original counts and backup actions remain visible.",
+          "Today labels the next exercise set as Next / Set 3 of 3 while retaining the workout-level 3/5 sets recorded."
+        ],
+        "kept": "Both sources account for all 409 original records after the same intentional date move. Complete data for 408 originals stays equal, the original program and all 26 plan-version payloads remain exact, and the complete post-action data matches. The resumed plan note retains all 2,264 characters; the active workout remains unchanged.",
+        "review": "Independent review 493 operated exact Atlas 492: visual craft 8.0, desire to try 8.2, daily-use inclination 8.2 / Yes, and world-class dimension 7.8 / No; a non-designer could be happy to ship it. Its original first scores remain 8.0 / 8.2 / 8.0 / 7.7. The complete 2,264-character note continued to 2,558 characters, survived save/reload in both reader and editor, and retained rest 210s and the exact equipment entry. Continue reopened the original workout at 3/5 recorded sets.",
+        "report": "../reviews/v08/daily-products-cold-493/ATLAS-AFTER-USE.md",
+        "evidence": [
+          {
+            "label": "Frozen source and operated result",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-density-492/REPORT.md"
+          },
+          {
+            "label": "Exact source map",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-density-492/SOURCE-MAP.json"
+          },
+          {
+            "label": "Executed complete 1,476-file reconstruction",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-density-492/SOURCE-REPLAY.json"
+          },
+          {
+            "label": "Eight strict native comparison pairs",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-density-492/MATCHED-PAIRS.json"
+          },
+          {
+            "label": "Final settled density measurements",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-density-492/03-matched-density.json"
+          },
+          {
+            "label": "Complete original record-data preservation",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-density-492/04-complete-data-preservation.json"
+          },
+          {
+            "label": "Actual Chrome 200% and native focus",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-density-492/NATIVE200.json"
+          },
+          {
+            "label": "Same active workout: initial 447 to current 492",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-density-492/PRIMARY-COMPARISON.json"
+          },
+          {
+            "label": "Retained first findings and capture conditions",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-density-492/FIRST-FAILURES.md"
+          },
+          {
+            "label": "Complete public reconstruction instructions",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-density-492/REPRODUCE.md"
+          },
+          {
+            "label": "Independent actual review 493 of this exact source",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/daily-products-cold-493/ATLAS-AFTER-USE.md"
+          },
+          {
+            "label": "Original sealed first look 493",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/daily-products-cold-493/ATLAS-FIRST-LOOK.md"
+          },
+          {
+            "label": "Complete native continuation and first driver failures",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/daily-products-cold-493/receipt.json"
+          }
+        ],
+        "viewIds": [
+          "atlas492-initial-today-390",
+          "atlas492-initial-today-1440",
+          "atlas492-today-1440",
+          "atlas492-today-390",
+          "atlas492-plan-1440",
+          "atlas492-plan-390",
+          "atlas492-plan-320",
+          "atlas492-data-1440",
+          "atlas492-data-390",
+          "atlas492-data-320"
+        ],
+        "defaultViews": {
+          "desktop": "atlas492-initial-today-1440",
+          "phone": "atlas492-initial-today-390"
+        },
+        "capture": "Eight strict 488→492 pairs: Today at 1440/390, Plan and Data at 1440/390/320. Two additional initial-to-current Today views retain the original 447 active workout.",
+        "checks": [
+          "TypeScript and the normal build exited 0; the final status-label build also exited 0.",
+          "The public helper reconstructs all 1,476 complete source files: four owners changed and 1,472 files unchanged.",
+          "All recorded Plan and Data frames have zero horizontal overflow, with complete 2,264-character plan text retained.",
+          "Actual Chrome 200% records 1440×900/DPR1 → 720×450/DPR2, zero overflow, native focus, Escape and complete text."
+        ],
+        "iteration": "Frozen 492 follows 488 and retains its schedule-grouping correction. All earlier source-specific product and Skill judgments remain in their original review records.",
+        "method": "Restore the same complete native input in separate states, repeat the same existing-plan date change and normal reload, and compare the same view at each width. Preserve the original active workout and complete plan note. Capture final Data frames after the actual fonts and finite animation settle.",
+        "study": {
+          "slug": "training-atlas",
+          "desktop": "atlas492-initial-today-1440",
+          "phone": "atlas492-initial-today-390",
+          "headline": "Keep the next set within reach.",
+          "description": "Continue the unfinished workout and reach full plan and backup actions in a more compact phone layout.",
+          "imageAlt": "Training Atlas 492 — original active workout at 3/5 sets recorded, Continue workout and next Bench Press 40.5 kg × 8.",
+          "imageCaption": "Frozen 492 Today at 1440 and 390 px. The original workout is unchanged; Next / Set 3 of 3 gives the next Bench Press set its exercise-level context.",
+          "conditions": "Strict 488→492 pairs use the same complete input and date move. Primary 447→492 Today retains the same unfinished workout.",
+          "metrics": [
+            [
+              "First exercise top · 390 px",
+              "322.39 px",
+              "211 px"
+            ],
+            [
+              "First exercise top · 320 px",
+              "322.39 px",
+              "236 px"
+            ],
+            [
+              "Restore action bottom · phone",
+              "568.19 px",
+              "440.39 px"
+            ],
+            [
+              "Complete original plan note",
+              "2,264 characters",
+              "2,264 characters"
+            ]
+          ],
+          "native": "Both native states retain the complete 409-record input after the same intentional schedule change. The original program, 26 plan versions and full 2,264-character draft remain exact. Actual Chrome 200% preserves reachable controls, focus return and complete writing."
+        }
+      },
+      {
+        "release": "atlas-schedule-488",
+        "beforeCommit": "Frozen Atlas 484 matched program views; initial 447 Today",
+        "afterCommit": "Frozen Atlas 488; three presentation owners",
+        "task": "Continue the active workout, reschedule the existing Saturday session, and resume its complete plan draft in the correct week.",
+        "changes": [
+          "Dated program sessions use the current scheduled date for week grouping.",
+          "After moving the same session from 5 to 19 December, all three viewports show it once in Week 3 and remove it from Week 1.",
+          "The program overview draft preview uses the same current-week grouping; native reschedule writes remain unchanged."
+        ],
+        "kept": "All 409 original records remain accounted for. Across both native operations, 408 complete record data payloads are unchanged; the sole intentional edit is the named plan’s schedule date. Original program data and all 26 original plan-version payloads remain exact. The resumed note retains all 2,264 characters.",
+        "review": "Independent review 487 of exact Atlas 488: original visual first look 8.2; after native use, visual craft 8.1, core workflow 8.5, daily use 8.4 / Yes and exceptional/world-class outcome 8.0 / Not yet. The reviewer resumed the full original draft, saved practical rest/equipment changes, continued the note, reloaded, moved the same session to Week 3 without shifting later sessions and returned to the actual unfinished set.",
+        "report": "../reviews/v08/final-native-cold-487/ATLAS-PRODUCT.md",
+        "evidence": [
+          {
+            "label": "Frozen source and actual reschedule",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-schedule-488/REPORT.md"
+          },
+          {
+            "label": "Exact complete source map",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-schedule-488/SOURCE-MAP.json"
+          },
+          {
+            "label": "Executed 1,476-file public reconstruction",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-schedule-488/SOURCE-REPLAY.json"
+          },
+          {
+            "label": "Six strict native comparison pairs",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-schedule-488/03-native-reschedule-comparison.json"
+          },
+          {
+            "label": "All 409 original record data payloads",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-schedule-488/04-complete-data-preservation.json"
+          },
+          {
+            "label": "Original input and frame conditions",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-schedule-488/MATCHED-PAIRS.json"
+          },
+          {
+            "label": "Current Today, full plan and restore frames",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-schedule-488/PRIMARY-FRAMES.json"
+          },
+          {
+            "label": "Original finding and driver recoveries",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-schedule-488/FIRST-FAILURES.md"
+          },
+          {
+            "label": "Complete public reconstruction instructions",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-schedule-488/REPRODUCE.md"
+          },
+          {
+            "label": "Original independent first response",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-native-cold-487/ATLAS-FIRST-LOOK.md"
+          },
+          {
+            "label": "Independent complete native review",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-native-cold-487/ATLAS-PRODUCT.md"
+          },
+          {
+            "label": "Original and continued complete text",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/final-native-cold-487/ATLAS-RECEIPT.json"
+          },
+          {
+            "label": "All original records, versions and media",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/final-native-cold-487/ATLAS-NATIVE-RECEIPT.json"
+          }
+        ],
+        "viewIds": [
+          "atlas488-initial-today-390",
+          "atlas488-initial-today-1440",
+          "atlas488-week1-1440",
+          "atlas488-week3-1440",
+          "atlas488-week1-390",
+          "atlas488-week3-390",
+          "atlas488-week1-320",
+          "atlas488-week3-320"
+        ],
+        "defaultViews": {
+          "desktop": "atlas488-initial-today-1440",
+          "phone": "atlas488-initial-today-390"
+        },
+        "capture": "Six strict Week 1/Week 3 pairs at 1440/390/320, plus original-to-current Today at 1440/390. Eight separately recorded current frames include Today, the original plan and completed restore.",
+        "checks": [
+          "Normal TypeScript and Vite builds exited 0.",
+          "The public helper reconstructs all 1,476 source files with complete bytes equal: three owners changed and 1,473 files unchanged.",
+          "The complete post-action data matches between the two sources; original program data and 26 plan versions remain exact.",
+          "All paired and current frames record zero horizontal overflow; resumed draft text remains 2,264 characters.",
+          "Independent 487 retained all 409 originals, all 26 original plan versions and all 7 media byte sequences; two intended saves added two versions and preserved the exact continued 2,489-character note."
+        ],
+        "iteration": "Frozen 488 retains the first visual 8.2 and subsequent 8.1 / 8.5 / 8.4 / 8.0 dimension judgments from independent 487. Later density changes retain their own source association.",
+        "method": "For each strict pair, restore the same complete original 441 input into two empty states, perform the same native reschedule with following-session shifting disabled, reload, and compare the same week and viewport. The primary Today comparison retains the unchanged active workout and records the separate plan-date edit.",
+        "study": {
+          "slug": "training-atlas",
+          "desktop": "atlas488-initial-today-1440",
+          "phone": "atlas488-initial-today-390",
+          "headline": "Find the session in its new week.",
+          "description": "Continue the unfinished workout and move an existing session to the correct week while retaining its original complete plan draft.",
+          "imageAlt": "Training Atlas 488 — unfinished native workout with 3/5 sets recorded, Continue workout and next Bench Press 40.5 kg × 8.",
+          "imageCaption": "Frozen 488 at 1440 and 390 px. The active workout is unchanged at 3/5 sets; the separately recorded Saturday plan has moved from 5 to 19 December.",
+          "conditions": "Frozen 484 → 488: identical complete native input and reschedule, Week 1 and Week 3 at 1440/390/320. Primary Today uses the original 447 workout lineage.",
+          "metrics": [
+            [
+              "Moved session in Week 1 · all three widths",
+              "1",
+              "0"
+            ],
+            [
+              "Moved session in Week 3 · all three widths",
+              "0",
+              "1"
+            ],
+            [
+              "Original plan-version data retained",
+              "26 of 26",
+              "26 of 26"
+            ],
+            [
+              "Resumed original note",
+              "2,264 characters",
+              "2,264 characters"
+            ]
+          ],
+          "native": "Independent 487 resumed the 2,264-character draft, saved rest and equipment changes, then continued it to 2,489 characters and reloaded the exact full value. The existing plan moved from 5 to 19 December without changing other schedules; Week 3 contained that same plan. All 26 original versions, 7 media, 24 sessions, 80 exercise blocks and 214 sets remained complete."
+        }
+      },
+      {
+        "release": "atlas-entry-484",
+        "beforeCommit": "Frozen Atlas 480 affected surfaces; initial 447 Today",
+        "afterCommit": "Frozen Atlas 484",
+        "task": "Continue the active workout and complete a useful plan edit without losing the original long note.",
+        "changes": [
+          "The complete plan note sits in its native disclosure, bringing the first exercise to y = 322.39 px on 390 and 320 px screens.",
+          "The phone first view exposes six exercise inputs at 390 px and three at 320 px; desktop uses two exercise columns.",
+          "The completed restore result leads the existing restore entry, retaining the exact 409 records, 7 files and 11 drafts."
+        ],
+        "kept": "The original 2,264-character plan note is exact in all matched frames and survives Save while closed. Rest changes from 90 to 120 seconds and the equipment choice survives reopening. A meaningful continuation to 2,420 characters remains exact after Save and reload.",
+        "review": "Author-operated frozen 484 evidence includes the complete original plan, closed-note native Save, reopened fields, full-text continuation, reload and actual Chrome 200%. The existing independent grades retain their original candidate associations.",
+        "report": "../reviews/v08/atlas-entry-484/REPORT.md",
+        "evidence": [
+          {
+            "label": "Frozen source and operated result",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-entry-484/REPORT.md"
+          },
+          {
+            "label": "Original failures and recoveries",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-entry-484/FIRST-FAILURES.md"
+          },
+          {
+            "label": "Exact complete source map",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-entry-484/SOURCE-MAP.json"
+          },
+          {
+            "label": "Executed complete public reconstruction",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-entry-484/SOURCE-REPLAY.json"
+          },
+          {
+            "label": "Exact source and frame association",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-entry-484/MATCHED-PAIRS.json"
+          },
+          {
+            "label": "Closed-note save and complete continuation",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-entry-484/05-closed-note-save.json"
+          },
+          {
+            "label": "Matched plan and restore observations",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-entry-484/04-matched-entry-final.json"
+          },
+          {
+            "label": "Actual native Chrome 200%",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-entry-484/NATIVE200.json"
+          }
+        ],
+        "viewIds": [
+          "atlas484-initial-today-390",
+          "atlas484-initial-today-1440",
+          "atlas484-plan-1440",
+          "atlas484-data-1440",
+          "atlas484-plan-390",
+          "atlas484-data-390",
+          "atlas484-plan-320",
+          "atlas484-data-320"
+        ],
+        "defaultViews": {
+          "desktop": "atlas484-initial-today-1440",
+          "phone": "atlas484-initial-today-390"
+        },
+        "capture": "Six original-input plan/Data pairs at 1440/390/320, plus actual frozen-source primary Today at 1440/390. The separately recorded plan continuation remains identified.",
+        "checks": [
+          "The public helper reconstructs all 1,476 files with complete bytes equal; four source owners change.",
+          "The normal source build exited 0.",
+          "Actual Chrome zoom changed 1440×900/DPR1 to 720×450/DPR2; native focus, Escape and reachable actions passed.",
+          "The recorded paired and primary frames have zero horizontal overflow."
+        ],
+        "iteration": "Frozen 484 follows 480. Source, author work and any later independent review remain explicitly associated with this candidate.",
+        "method": "Compare the same full original plan/restore input before deliberate edits. Primary Today retains the original active workout while the author’s plan continuation is separately recorded.",
+        "study": {
+          "slug": "training-atlas",
+          "desktop": "atlas484-initial-today-1440",
+          "phone": "atlas484-initial-today-390",
+          "headline": "Reach the next edit.",
+          "description": "Continue the active workout, reach the exercise fields on a phone, and keep the complete plan note through native save and reload.",
+          "imageAlt": "Training Atlas 484 — unfinished native workout with 3/5 sets recorded and its next Bench Press set.",
+          "imageCaption": "Frozen 484 at 1440 and 390 px. The active workout has 3/5 sets recorded; the separately recorded plan edit keeps its full note.",
+          "conditions": "Matched complete original plan and restored workspace, frozen 480 → 484, normal desktop and phone views.",
+          "metrics": [
+            [
+              "First exercise top · 390 px",
+              "2,120.39 px",
+              "322.39 px"
+            ],
+            [
+              "Visible exercise inputs · 390 px",
+              "0",
+              "6"
+            ],
+            [
+              "First exercise top · 320 px",
+              "2,473.83 px",
+              "322.39 px"
+            ],
+            [
+              "Completed restore top · phone",
+              "371.59 px",
+              "318.59 px"
+            ]
+          ],
+          "native": "The native closed-note Save preserved all 2,264 original characters and the changed rest/equipment. The continued 2,420-character value survived another Save and normal reload; native 200% retained it."
+        }
+      },
+      {
+        "release": "native-finishing-480",
+        "beforeCommit": "Atlas 447 for initial Today; Atlas 473 for affected native surfaces",
+        "afterCommit": "Frozen Atlas 480 complete source",
+        "task": "Continue the original active workout and use the complete plan and native restore controls.",
+        "changes": [
+          "Native order actions share the exercise header; the 390 px header height changes from 76.30 to 44 px.",
+          "At 320 px, sets, weight and reps align at y = 207.796875 px while retaining the entire plan note.",
+          "The completed restore shows the actual 409 records, 7 files and 11 drafts; its 320 px top changes from 491.59 to 371.59 px."
+        ],
+        "kept": "The matched original workspace has 409 records, seven media and eleven drafts. The full 2,264-character plan note remains equal; native up/down actions restore the complete original exercise order.",
+        "review": "Independent review 483 of exact Atlas 480: first visual craft 8.4/10; after the complete native journey, craft 8.3/10, desire to try 8.5/10 and repeated-use inclination 8.1/10, world-class No. The reviewer corrected existing sets, continued the active workout, saved the full plan note, rescheduled the same session, transferred the complete workspace into an independently empty recipient and continued the original draft.",
+        "report": "../reviews/v08/atlas-cold-483/PRODUCT.md",
+        "evidence": [
+          {
+            "label": "Frozen author result",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/REPORT.md"
+          },
+          {
+            "label": "Exact source map",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/SOURCE-MAP.json"
+          },
+          {
+            "label": "Every paired source and input",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/MATCHED-PAIRS.json"
+          },
+          {
+            "label": "Complete public source reconstruction instructions",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/REPRODUCE.md"
+          },
+          {
+            "label": "First failures retained",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/FIRST-FAILURES.md"
+          },
+          {
+            "label": "Actual native Chrome 200% actions",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/native-finishing-480/26-native200-actions.json"
+          },
+          {
+            "label": "Actual 320 px text enlargement",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/native-finishing-480/29-text200-actions.json"
+          },
+          {
+            "label": "Native plan actions and complete note",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/native-finishing-480/24b-plan-actions.json"
+          },
+          {
+            "label": "Original independent first look",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-cold-483/FIRST-LOOK.md"
+          },
+          {
+            "label": "Complete independent native journey",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-cold-483/PRODUCT.md"
+          },
+          {
+            "label": "Intended edits recorded before operation",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-cold-483/INTENDED-EDITS.md"
+          }
+        ],
+        "defaultViews": {
+          "desktop": "atlas480-initial-today-1440",
+          "phone": "atlas480-initial-today-390"
+        },
+        "capture": "Eleven matched pairs: initial-to-final Today at 1440/390, original plan and options at 1440/390/320, and completed restore at 1440/390/320.",
+        "checks": [
+          "Complete source: 1,476 files, four changed and 1,472 unchanged.",
+          "Normal project builds exited 0; the final paired states report zero horizontal overflow.",
+          "Real headed zoom changed 1440×900/DPR1 to 720×450/DPR2; reachable actions, Escape and focus return passed.",
+          "Root-200% and all-text-200% native actions at 320 px preserved the complete original text.",
+          "Independent 483 retained all 409 originals, all 26 original plan versions and all 7 media byte sequences; the complete 411-record source and recipient exports matched after explicit owner mapping."
+        ],
+        "iteration": "Frozen 480 retains the independent 483 first craft 8.4 and actual craft 8.3 / try 8.5 / repeated use 8.1 / world-class No. Later 484 and 488 corrections keep their own exact source and evidence.",
+        "method": "Initial pairs use the same complete input in the original 447/433 baseline and frozen 480; affected-surface pairs use 473/472. Match source, route, native input and viewport for every comparison.",
+        "viewIds": [
+          "atlas480-initial-today-1440",
+          "atlas480-initial-today-390",
+          "atlas480-plan-initial-1440",
+          "atlas480-plan-options-1440",
+          "atlas480-plan-initial-390",
+          "atlas480-plan-options-390",
+          "atlas480-plan-initial-320",
+          "atlas480-plan-options-320",
+          "atlas480-restore-complete-1440",
+          "atlas480-restore-complete-390",
+          "atlas480-restore-complete-320"
+        ]
+      },
+      {
+        "release": "atlas-settings-473",
+        "beforeCommit": "Frozen Atlas 467 complete source",
+        "afterCommit": "Frozen Atlas 473; six source owners over 467",
+        "task": "Continue the original training plan and workout, restore the complete workspace into an empty account, and continue the transferred work.",
+        "changes": [
+          "Complete backup and restore lead the Data route; refresh and Google backup stay with Saved backups.",
+          "Phone Data uses the native select and compact disclosures for secondary formats.",
+          "Native plan options place rest and equipment first while retaining all eleven original fields."
+        ],
+        "kept": "Reviewer 478 retained all 409 original records and seven media records. The seven deliberately changed original records, three added records, 26 exact original plan versions and nine other original note drafts are separately accounted for.",
+        "review": "Independent review 478: the original six Data/plan-options frames remain 7/10 visually; the later Today/Plans first view is 8/10. The completed whole-product task is 8/10, daily use Yes, world-class No. Native editing, actual Chrome 200%, full export/import into an independently empty account and meaningful continuation were completed before the Skill assessment.",
+        "report": "../reviews/v08/atlas-cold-478/PRODUCT.md",
+        "evidence": [
+          {
+            "label": "Frozen source and authored result",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-settings-473/RESULT.md"
+          },
+          {
+            "label": "Reconstruct the complete public source",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-settings-473/REPRODUCE.md"
+          },
+          {
+            "label": "Executed complete public chain",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/current-refinements-456/41-atlas-public-chain.json"
+          },
+          {
+            "label": "Original secondary-screen first look",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-cold-478/FIRST-LOOK.md"
+          },
+          {
+            "label": "Additional primary-screen first look",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-cold-478/PRIMARY-FIRST-VIEW.md"
+          },
+          {
+            "label": "Completed independent product review",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-cold-478/PRODUCT.md"
+          },
+          {
+            "label": "Complete native preservation and intentional changes",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-cold-478/preservation-summary.json"
+          }
+        ],
+        "defaultViews": {
+          "desktop": "atlas473-data-1440",
+          "phone": "atlas473-data-390"
+        },
+        "capture": "Six same-input pairs cover complete backup/restore and plan options at 1440, 390 and 320 px. Reviewer Today/Plans and recipient frames retain their separately named native branches.",
+        "checks": [
+          "The complete public chain reconstructs all 1,476 files with direct byte equality.",
+          "The original TypeScript and normal build exited 0.",
+          "The original 2,264-character plan note and all native fields remain in the paired option views.",
+          "Independent native save/reload, actual zoom, complete transfer and recipient continuation are recorded."
+        ],
+        "iteration": "Frozen 473 follows 467. Reviewer 478 sealed each visual stage, then the actual product verdict, then the separate frozen-476 Skill decision.",
+        "method": "Match the original native input and viewport for authored pairs. Keep 40's active session with all sets recorded distinct from 441's unfinished 3/5-set session.",
+        "viewIds": [
+          "atlas473-data-1440",
+          "atlas473-options-1440",
+          "atlas473-data-390",
+          "atlas473-options-390",
+          "atlas473-data-320",
+          "atlas473-options-320"
+        ]
+      },
+      {
+        "release": "actual-refinement-428",
+        "report": "../reviews/v08/actual-refinement-428/REPORT.md",
+        "task": "Record the next set and find a past session without losing the training context.",
+        "beforeCommit": "Frozen 414 source with complete 422 work",
+        "afterCommit": "Frozen 428 portable source",
+        "capture": "Matched real application captures with the same complete workspace and stated viewport.",
+        "changes": [
+          "Four complete exercise cards fit the desktop training workspace while set inputs retain their touch height.",
+          "Session search expands into the available width, with the matching records closer to its controls on phones.",
+          "Exercise history, previous values, notes and estimates remain part of the working session."
+        ],
+        "checks": [
+          "The same full input contains 383 records, seven media entries and twelve drafts.",
+          "The actual desktop search input grows from 32.3125px to 911.578125px; the first matching result at 390px moves from y375.78125 to y299.390625.",
+          "All eight Journal views, filters, clear/reset, previous sets and estimated 1RM are operated with the complete work."
+        ],
+        "kept": "All 383 original record IDs and seven original media files remain. The meaningful note continuation changes one record; the other 382 payloads retain their complete values. The twelve unfinished drafts remain, including the original 1,433-character Lower A note.",
+        "iteration": "Four changed source files; rebuilt application, original before/after frames, complete native continuation and an empty receiving workspace.",
+        "method": "Identical complete inputs, search text, dates and viewports. Native typing, Undo/Redo, save/reopen, original media and an empty receiver are recorded separately from visual measurements.",
+        "review": "Independent 430: 8.87/10; daily use Yes; first-sight exceptional No; world-class No. Complete-work preservation scores 10/10. The remaining findings concern deeper visual consistency, unfinished-work discovery and recent Health readings.",
+        "defaultViews": {
+          "desktop": "atlas428-active-desktop",
+          "phone": "atlas428-journal-phone"
+        },
+        "evidence": [
+          {
+            "label": "Matched changes and measurements",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-428/REPORT.md"
+          },
+          {
+            "label": "Rebuild and run the complete source",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-428/PORTABLE.md"
+          },
+          {
+            "label": "Four-file source change",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-428/source-overlay.patch"
+          },
+          {
+            "label": "Complete native output",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-428/natives/50-complete-receiver.atlas"
+          },
+          {
+            "label": "Independent product review — 8.87/10",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-cold-430/PRODUCT.md"
+          }
+        ],
+        "study": {
+          "slug": "training-atlas",
+          "headline": "A clearer next set.",
+          "description": "Record the next set. Find a past session. Productive UI gives Training Atlas more working space while preserving complete records, media and drafts.",
+          "desktop": "atlas428-active-desktop",
+          "phone": "atlas428-active-phone",
+          "imageAlt": "Training Atlas shows exercise names, previous sets and the current weight, reps and effort together.",
+          "imageCaption": "The complete active workout in candidate 428. Desktop and phone captures retain the original exercise and set content.",
+          "conditions": "Before and after use the same complete workspace, viewport and task. Pixel values are rounded here; the source report retains the measured values.",
+          "metrics": [
+            [
+              "Complete exercise cards · 1440×1000",
+              "2",
+              "4"
+            ],
+            [
+              "Search input width · desktop",
+              "32.3px",
+              "911.6px"
+            ],
+            [
+              "First result position · 390px",
+              "375.8px",
+              "299.4px"
+            ],
+            [
+              "Three-set card height",
+              "538.7px",
+              "437.6px"
+            ]
+          ],
+          "native": "The receiving workspace imports the complete backup and continues the note to 1,797 saved characters, with a 1,901-character unfinished continuation. All seven original media files are opened or downloaded on both sides."
+        },
+        "viewIds": [
+          "atlas428-active-desktop",
+          "atlas428-journal-desktop",
+          "atlas428-journal-phone",
+          "atlas428-journal-narrow",
+          "atlas428-active-phone"
+        ]
+      },
+      {
+        "release": "atlas-polish-467",
+        "beforeCommit": "Frozen Atlas 463 B v5 complete source",
+        "afterCommit": "Frozen Atlas 467; three complete replacements over 463 B",
+        "task": "Continue the original workout and plan draft, then move the complete workspace to an empty recipient and keep working.",
+        "changes": [
+          "Phone plan cards use less vertical space while retaining their complete content; the 320 px card height changes from 671.44 to 567.94 px.",
+          "The existing bottom navigation is opaque, and ordinary routes use the native Track palette consistently.",
+          "The existing workout status follows the native completed-session value and reads Workout completed after Finish and reload."
+        ],
+        "kept": "The matched frames use the same complete original 409 records, seven media files and eleven unfinished drafts. Independent review 471 retains all 409 records, all ten original session-note drafts, the continued original plan draft and all seven media files through native transfer. The 2,264-character original plan note remains exact inside the 2,650- and 2,945-character continuations.",
+        "review": "Independent review 471: first visual response 8.0/10; completed product assessment 8.2/10. Daily use Yes. World-class UI/UX No. Active Today scores 8.8 visually at 1440 px; the whole-product first score includes Data and settings at 7.0 desktop and 6.6 mobile. The original first attempts and later recoveries remain in the product report.",
+        "report": "../reviews/v08/actual-cold-471/PRODUCT.md",
+        "evidence": [
+          {
+            "label": "Frozen source and authored changes",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-polish-467/RESULT.md"
+          },
+          {
+            "label": "Exact source and frame association",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-polish-467/frame-source-association.json"
+          },
+          {
+            "label": "Matched measurements",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-polish-467/BENCHMARK.md"
+          },
+          {
+            "label": "Reconstruct the exact public source",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/current-refinements-456/ATLAS467-RUN.md"
+          },
+          {
+            "label": "Independent first visual response",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-471/FIRST-GLANCE.md"
+          },
+          {
+            "label": "Independent product review — 8.2/10",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-471/PRODUCT.md"
+          },
+          {
+            "label": "Independent sealed scores",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-471/SCORES.md"
+          },
+          {
+            "label": "Complete native record, draft and media comparison",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-cold-471/native-comparison.json"
+          }
+        ],
+        "viewIds": [
+          "atlas467-today-1440",
+          "atlas467-today-390",
+          "atlas467-today-320",
+          "atlas467-plans-1440",
+          "atlas467-plans-390",
+          "atlas467-plans-320",
+          "atlas467-active-1440",
+          "atlas467-active-390",
+          "atlas467-active-320"
+        ],
+        "defaultViews": {
+          "desktop": "atlas467-active-1440",
+          "phone": "atlas467-active-390"
+        },
+        "capture": "Nine matched before/after views use identical complete native inputs at 1440×900, 390×844 and 320×568. Today and Plans use the recorded branch; Active uses the separate original three-of-five-set branch. Completed-workout and Data/settings images remain separately named.",
+        "checks": [
+          "The complete source contains 1,476 files; three change and the other 1,473 retain their complete bytes.",
+          "The normal TypeScript and Vite checks exited 0.",
+          "All nine matched views retain complete main and session text, with zero horizontal overflow.",
+          "Independent review 471 completed narrow and actual Chrome 200% editing, native save/reload, export/import into an empty recipient and meaningful continuation."
+        ],
+        "iteration": "Frozen 467 follows selected 463 B. Reviewer 471 operated this exact source and sealed the product judgment before reading Skill 468.",
+        "method": "Use the same complete source inputs, native workspace, viewport and route for each pair. Keep the author and independent review branches distinct."
+      },
+      {
+        "release": "atlas-design-463-a-v5",
+        "beforeCommit": "Frozen Training Atlas 447 complete source",
+        "afterCommit": "Atlas 463 A v5; fourteen-file overlay over frozen 447",
+        "task": "Compare direction A against frozen 447 on Today, Plans and the active workout with identical complete native inputs.",
+        "changes": [
+          "A uses an orange-on-ink workout surface, a separate recent-work column and athletic condensed type.",
+          "Today reveals the first unrecorded native set; Continue opens its real logger and brings the pending Log row into view at 390 and 320 px.",
+          "Rapid edits save from the native row's latest draft when focus leaves the row. The plan preview uses the current native draft title.",
+          "Local Albert Sans and Saira Condensed fonts retain their original OFL licenses."
+        ],
+        "kept": "Matched images use the original 409 records, seven attachments and eleven unfinished drafts. The author's saved-plan branch advances to 410 records; reviewer 465's independent 409-record branch retains every original ID through transfer and continued work. Each branch keeps its own native comparison.",
+        "review": "Independent review 465: first visual response 8.0/10. World-class first glance No. The reviewer selected B for actual work; A retains its visual judgment.",
+        "report": "../reviews/v08/actual-cold-465/FIRST-RESPONSE.md",
+        "evidence": [
+          {
+            "label": "Frozen v5 source and frame association",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-design-463/frame-source-association-v5.json"
+          },
+          {
+            "label": "Complete source and authored native work",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-463/HANDOFF-V5.md"
+          },
+          {
+            "label": "Reconstruct and run the exact public source",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/current-refinements-456/ATLAS463-RUN.md"
+          },
+          {
+            "label": "Original source replay and normal build",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-design-463/minimal-overlay-replay.json"
+          },
+          {
+            "label": "Original author first failures",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-463/FIRST-FAILURES-V5.md"
+          },
+          {
+            "label": "Independent first visual response",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-465/FIRST-RESPONSE.md"
+          }
+        ],
+        "viewIds": [
+          "atlas463-a-today-1440",
+          "atlas463-a-today-390",
+          "atlas463-a-today-320",
+          "atlas463-a-plans-1440",
+          "atlas463-a-plans-390",
+          "atlas463-a-plans-320",
+          "atlas463-a-active-1440",
+          "atlas463-a-active-390",
+          "atlas463-a-active-320"
+        ],
+        "defaultViews": {
+          "desktop": "atlas463-a-active-1440",
+          "phone": "atlas463-a-active-390"
+        },
+        "capture": "Actual normal-build captures use the same original complete native input for frozen 447 and direction A. Today and Plans use the complete branch; Active uses the separate 441 branch.",
+        "checks": [
+          "Both final source directions passed the ordinary TypeScript check and Vite build.",
+          "All eighteen final frames retain the matching full native inputs at 1440×900, 390×844 and 320×568.",
+          "The author reconstructed B from the fourteen-file overlay and compared all 1,476 complete source files; bytes matched and both ordinary checks exited 0.",
+          "Native rapid correction, next-set continuation, complete draft work, custom overview order, native transfer and real Chrome 200% were operated."
+        ],
+        "iteration": "Atlas 463 A v5 is frozen with its final eighteen-frame set. Independent reviewer 465 retained its separate A visual response.",
+        "method": "Compare frozen 447 and 463 A with the same full native workspace, viewport and route. Preserve complete original inputs, author branches and independent reviewer branches separately."
+      },
+      {
+        "release": "atlas-design-463-b-v5",
+        "beforeCommit": "Frozen Training Atlas 447 complete source",
+        "afterCommit": "Atlas 463 B v5; fourteen-file overlay over frozen 447",
+        "task": "Compare direction B against frozen 447 on Today, Plans and the active workout with identical complete native inputs.",
+        "changes": [
+          "B puts the actual next-set prescription on a light working surface beside the dark workout context, with aligned exercise results.",
+          "Today reveals the first unrecorded native set; Continue opens its real logger and brings the pending Log row into view at 390 and 320 px.",
+          "Rapid edits save from the native row's latest draft when focus leaves the row. The plan preview uses the current native draft title.",
+          "Local Albert Sans and Saira Condensed fonts retain their original OFL licenses."
+        ],
+        "kept": "Matched images use the original 409 records, seven attachments and eleven unfinished drafts. The author's saved-plan branch advances to 410 records; reviewer 465's independent 409-record branch retains every original ID through transfer and continued work. Each branch keeps its own native comparison.",
+        "review": "Independent review 465: first visual response 8.4/10; completed product assessment 8.8/10. Daily use Yes. World-class UI/UX No. The complete 409-record journey included narrow editing, actual Chrome 200%, native transfer to an empty recipient and continued work.",
+        "report": "../reviews/v08/actual-cold-465/PRODUCT.md",
+        "evidence": [
+          {
+            "label": "Frozen v5 source and frame association",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-design-463/frame-source-association-v5.json"
+          },
+          {
+            "label": "Complete source and authored native work",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-463/HANDOFF-V5.md"
+          },
+          {
+            "label": "Reconstruct and run the exact public source",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/current-refinements-456/ATLAS463-RUN.md"
+          },
+          {
+            "label": "Original source replay and normal build",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-design-463/minimal-overlay-replay.json"
+          },
+          {
+            "label": "Original author first failures",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-463/FIRST-FAILURES-V5.md"
+          },
+          {
+            "label": "Independent first visual response",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-465/FIRST-RESPONSE.md"
+          },
+          {
+            "label": "Independent product review — 8.8/10",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-465/PRODUCT.md"
+          },
+          {
+            "label": "Independent scores and preservation results",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-465/SCORES.json"
+          }
+        ],
+        "viewIds": [
+          "atlas463-b-today-1440",
+          "atlas463-b-today-390",
+          "atlas463-b-today-320",
+          "atlas463-b-plans-1440",
+          "atlas463-b-plans-390",
+          "atlas463-b-plans-320",
+          "atlas463-b-active-1440",
+          "atlas463-b-active-390",
+          "atlas463-b-active-320"
+        ],
+        "defaultViews": {
+          "desktop": "atlas463-b-active-1440",
+          "phone": "atlas463-b-active-390"
+        },
+        "capture": "Actual normal-build captures use the same original complete native input for frozen 447 and direction B. Today and Plans use the complete branch; Active uses the separate 441 branch.",
+        "checks": [
+          "Both final source directions passed the ordinary TypeScript check and Vite build.",
+          "All eighteen final frames retain the matching full native inputs at 1440×900, 390×844 and 320×568.",
+          "The author reconstructed B from the fourteen-file overlay and compared all 1,476 complete source files; bytes matched and both ordinary checks exited 0.",
+          "Native rapid correction, next-set continuation, complete draft work, custom overview order, native transfer and real Chrome 200% were operated."
+        ],
+        "iteration": "Atlas 463 B v5 is frozen with its final eighteen-frame set. Independent reviewer 465 operated exact B v5.",
+        "method": "Compare frozen 447 and 463 B with the same full native workspace, viewport and route. Preserve complete original inputs, author branches and independent reviewer branches separately."
+      },
+      {
+        "release": "atlas-design-457-a-v5",
+        "beforeCommit": "Frozen Training Atlas 447 complete source",
+        "afterCommit": "Atlas 457 A v5; nine-file overlay over frozen 447",
+        "task": "Compare direction A against frozen 447 on Today, Plans and the active workout with identical complete native inputs.",
+        "changes": [
+          "A uses a compact dark session panel, condensed headings and a stable progress column.",
+          "Today and Plans retain the native review, continuation and disclosure actions.",
+          "The final paint repairs intrinsic widths, flex direction and enlarged text while retaining the native lifecycle."
+        ],
+        "kept": "The original input has 409 records, seven original attachments and eleven unfinished drafts. Today/Plans use complete40; Active uses the separate 441 branch. Every original field and attachment is retained in the author’s native comparisons after account identity mapping.",
+        "review": "Independent review 460: first visual response 7.6/10; completed product assessment 7.8/10. Daily use Yes. World-class UI/UX No. A fast multi-field correction first reopened repetitions as 8 instead of the intended 7; the original failure and subsequent correction remain recorded.",
+        "report": "../reviews/v08/actual-cold-460/PRODUCT.md",
+        "evidence": [
+          {
+            "label": "Frozen v5 image and native association",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-457/REVIEWER-ENTRY-V5.md"
+          },
+          {
+            "label": "Complete source and authored native work",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-457/HANDOFF-V5.md"
+          },
+          {
+            "label": "Reconstruct and run the exact source",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/current-refinements-456/PUBLIC-RUN.md"
+          },
+          {
+            "label": "Original author first failures",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-457/RUNTIME-AND-FIRST-FAILURES.md"
+          },
+          {
+            "label": "Independent first visual response",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-460/FIRST-RESPONSE.md"
+          },
+          {
+            "label": "Independent product review — 7.8/10",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-460/PRODUCT.md"
+          },
+          {
+            "label": "Complete native transfer comparison",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-cold-460/21-native-transport.json"
+          }
+        ],
+        "viewIds": [
+          "atlas457-a-today-1440",
+          "atlas457-a-today-390",
+          "atlas457-a-today-320",
+          "atlas457-a-plans-1440",
+          "atlas457-a-plans-390",
+          "atlas457-a-plans-320",
+          "atlas457-a-active-1440",
+          "atlas457-a-active-390",
+          "atlas457-a-active-320"
+        ],
+        "defaultViews": {
+          "desktop": "atlas457-a-active-1440",
+          "phone": "atlas457-a-active-390"
+        },
+        "capture": "Actual normal-build captures use the same original full native input for source 447 and direction A. Complete40 and active441 remain separate native branches.",
+        "checks": [
+          "Both final TypeScript checks and normal Vite builds exited 0.",
+          "All 18 final frames retain the matching 409-record input, seven original media files and eleven unfinished drafts at 1440×900, 390×844 and 320×568.",
+          "Each nine-file source layer includes five authored files, both existing fonts and their OFL licenses; its exact final text patch replays from 447."
+        ],
+        "iteration": "Atlas 457 A v5, frozen before the author’s saved-work exercises. Independent 460 later operated this exact A source.",
+        "method": "Compare frozen 447 and 457 A with the same complete native workspace, viewport and route. Today/Plans use 40-author-complete.atlas; Active uses 441-30-main-after-work.atlas."
+      },
+      {
+        "release": "atlas-design-457-b-v5",
+        "beforeCommit": "Frozen Training Atlas 447 complete source",
+        "afterCommit": "Atlas 457 B v5; nine-file overlay over frozen 447",
+        "task": "Compare direction B against frozen 447 on Today, Plans and the active workout with identical complete native inputs.",
+        "changes": [
+          "B uses a separate authored composition and puts recent records before progress in the default overview.",
+          "Saved custom overview layouts retain their native ordering.",
+          "The final paint repairs intrinsic widths, flex direction and enlarged text while retaining the native lifecycle."
+        ],
+        "kept": "The original input has 409 records, seven original attachments and eleven unfinished drafts. Today/Plans use complete40; Active uses the separate 441 branch. Every original field and attachment is retained in the author’s native comparisons after account identity mapping.",
+        "review": "Independent review 460: first visual response 7.3/10 from all nine final B images. World-class first impression No. The reviewer selected A for subsequent hands-on work; B retains this visual-only judgment.",
+        "report": "../reviews/v08/actual-cold-460/FIRST-RESPONSE.md",
+        "evidence": [
+          {
+            "label": "Frozen v5 image and native association",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-457/REVIEWER-ENTRY-V5.md"
+          },
+          {
+            "label": "Complete source and authored native work",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-457/HANDOFF-V5.md"
+          },
+          {
+            "label": "Reconstruct and run the exact source",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/current-refinements-456/PUBLIC-RUN.md"
+          },
+          {
+            "label": "Original author first failures",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-457/RUNTIME-AND-FIRST-FAILURES.md"
+          },
+          {
+            "label": "Independent first visual response",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-460/FIRST-RESPONSE.md"
+          }
+        ],
+        "viewIds": [
+          "atlas457-b-today-1440",
+          "atlas457-b-today-390",
+          "atlas457-b-today-320",
+          "atlas457-b-plans-1440",
+          "atlas457-b-plans-390",
+          "atlas457-b-plans-320",
+          "atlas457-b-active-1440",
+          "atlas457-b-active-390",
+          "atlas457-b-active-320"
+        ],
+        "defaultViews": {
+          "desktop": "atlas457-b-active-1440",
+          "phone": "atlas457-b-active-390"
+        },
+        "capture": "Actual normal-build captures use the same original full native input for source 447 and direction B. Complete40 and active441 remain separate native branches.",
+        "checks": [
+          "Both final TypeScript checks and normal Vite builds exited 0.",
+          "All 18 final frames retain the matching 409-record input, seven original media files and eleven unfinished drafts at 1440×900, 390×844 and 320×568.",
+          "Each nine-file source layer includes five authored files, both existing fonts and their OFL licenses; its exact final text patch replays from 447."
+        ],
+        "iteration": "Atlas 457 B v5, frozen before the author’s saved-work exercises. Independent 460 retains its separate B visual-only judgment.",
+        "method": "Compare frozen 447 and 457 B with the same complete native workspace, viewport and route. Today/Plans use 40-author-complete.atlas; Active uses 441-30-main-after-work.atlas."
+      },
       {
         "release": "actual-refinement-414",
         "report": "../reviews/v08/actual-refinement-414/REPORT.md",
@@ -4250,6 +7057,966 @@ export const cases = [
     "beforeCommit": "Frozen complete candidate308",
     "afterCommit": "Independent complete candidate323",
     "views": [
+      {
+        "id": "kanso497-initial-writing-390",
+        "label": "Original writing · 390 px · 497",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen Kanso 497 shows the complete original workshop note at 390×844.",
+        "note": "The original 433 and current 497 frames show the same original note with its complete unchanged 1,594-character body. Candidate 497 was loaded from the full 38-note workspace.",
+        "beforeRevision": "Frozen Kanso 433; original complete 38-note input",
+        "afterRevision": "Frozen Kanso 497; the same unchanged original note",
+        "beforeSource": ".artifacts/novice-builder-433/candidate/source",
+        "afterSource": ".artifacts/kanso-list-497/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "docs/reviews/v08/kanso-list-497/PRIMARY-COMPARISON.json",
+        "before": "products/kanso/v08/iteration-497/before-initial-writing-390.png",
+        "after": "products/kanso/v08/iteration-497/after-initial-writing-390.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/kanso-before-390.png",
+        "originalAfter": "evidence/v08/kanso-list-497/primary/original-390.png"
+      },
+      {
+        "id": "kanso497-initial-writing-1440",
+        "label": "Original writing · 1440 px · 497",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen Kanso 497 shows the complete original workshop note at 1440×900.",
+        "note": "The original 433 and current 497 frames show the same original note with its complete unchanged 1,594-character body. Candidate 497 was loaded from the full 38-note workspace.",
+        "beforeRevision": "Frozen Kanso 433; original complete 38-note input",
+        "afterRevision": "Frozen Kanso 497; the same unchanged original note",
+        "beforeSource": ".artifacts/novice-builder-433/candidate/source",
+        "afterSource": ".artifacts/kanso-list-497/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "docs/reviews/v08/kanso-list-497/PRIMARY-COMPARISON.json",
+        "before": "products/kanso/v08/iteration-497/before-initial-writing-1440.png",
+        "after": "products/kanso/v08/iteration-497/after-initial-writing-1440.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/kanso-before-1440.png",
+        "originalAfter": "evidence/v08/kanso-list-497/primary/original-1440.png"
+      },
+      {
+        "id": "kanso497-all-notes-1440",
+        "label": "Compact list · 1440 px · 497",
+        "width": 1440,
+        "height": 900,
+        "description": "The original workshop note remains open beside the complete native All notes list.",
+        "note": "Separate empty recipients import the same complete 38-note workspace. Ordinary wheel traversal retains all original note identities and order; metadata-to-separator overlaps fall from 35 to zero.",
+        "beforeRevision": "Frozen Kanso 490",
+        "afterRevision": "Frozen Kanso 497; one CSS declaration",
+        "beforeSource": ".artifacts/kanso-reading-490/source",
+        "afterSource": ".artifacts/kanso-list-497/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "docs/reviews/v08/kanso-list-497/MATCHED-PAIRS.json",
+        "before": "products/kanso/v08/iteration-497/before-all-notes-1440.png",
+        "after": "products/kanso/v08/iteration-497/after-all-notes-1440.png",
+        "originalBefore": "evidence/v08/kanso-list-497/frames/before-all-notes-1440.png",
+        "originalAfter": "evidence/v08/kanso-list-497/frames/a-all-notes-1440.png"
+      },
+      {
+        "id": "kanso497-all-notes-end-1440",
+        "label": "End of complete list · 1440 px · 497",
+        "width": 1440,
+        "height": 900,
+        "description": "The original workshop note remains open beside the complete native All notes list.",
+        "note": "Separate empty recipients import the same complete 38-note workspace. Ordinary wheel traversal retains all original note identities and order; metadata-to-separator overlaps fall from 35 to zero.",
+        "beforeRevision": "Frozen Kanso 490",
+        "afterRevision": "Frozen Kanso 497; one CSS declaration",
+        "beforeSource": ".artifacts/kanso-reading-490/source",
+        "afterSource": ".artifacts/kanso-list-497/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "docs/reviews/v08/kanso-list-497/MATCHED-PAIRS.json",
+        "before": "products/kanso/v08/iteration-497/before-all-notes-end-1440.png",
+        "after": "products/kanso/v08/iteration-497/after-all-notes-end-1440.png",
+        "originalBefore": "evidence/v08/kanso-list-497/frames/before-all-notes-end-1440.png",
+        "originalAfter": "evidence/v08/kanso-list-497/frames/a-all-notes-end-1440.png"
+      },
+      {
+        "id": "kanso497-overview-1440",
+        "label": "Complete collection · 1440 px · 497",
+        "width": 1440,
+        "height": 900,
+        "description": "The complete 38-note collection in frozen Kanso 497.",
+        "note": "Both sources use the same complete original native workspace. This full-collection entry complements the strictly measured compact split-pane correction; no text or list item is removed.",
+        "beforeRevision": "Frozen Kanso 490; complete collection",
+        "afterRevision": "Frozen Kanso 497; complete collection",
+        "beforeSource": ".artifacts/kanso-reading-490/source",
+        "afterSource": ".artifacts/kanso-list-497/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "docs/reviews/v08/kanso-list-497/MATCHED-PAIRS.json",
+        "before": "products/kanso/v08/iteration-497/before-overview-1440.png",
+        "after": "products/kanso/v08/iteration-497/after-overview-1440.png",
+        "originalBefore": "evidence/v08/kanso-reading-490/frames/a-overview-1440.png",
+        "originalAfter": "evidence/v08/kanso-list-497/primary/overview-1440.png"
+      },
+      {
+        "id": "kanso497-overview-390",
+        "label": "Complete collection · 390 px · 497",
+        "width": 390,
+        "height": 844,
+        "description": "The complete 38-note collection in frozen Kanso 497.",
+        "note": "Both sources use the same complete original native workspace. This full-collection entry complements the strictly measured compact split-pane correction; no text or list item is removed.",
+        "beforeRevision": "Frozen Kanso 490; complete collection",
+        "afterRevision": "Frozen Kanso 497; complete collection",
+        "beforeSource": ".artifacts/kanso-reading-490/source",
+        "afterSource": ".artifacts/kanso-list-497/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "docs/reviews/v08/kanso-list-497/MATCHED-PAIRS.json",
+        "before": "products/kanso/v08/iteration-497/before-overview-390.png",
+        "after": "products/kanso/v08/iteration-497/after-overview-390.png",
+        "originalBefore": "evidence/v08/kanso-reading-490/frames/a-overview-390.png",
+        "originalAfter": "evidence/v08/kanso-list-497/primary/overview-390.png"
+      },
+      {
+        "id": "kanso490-initial-writing-390",
+        "label": "Original writing · 390 px · 490",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen Kanso 490 shows the complete original workshop note at 390×844.",
+        "note": "The original 433 and current 490 frames show note 248070a7-c870-4b91-ae22-f84eb4868485 with its unchanged 1,594-character body. The 490 workspace separately contains the recorded working-copy continuation.",
+        "beforeRevision": "Frozen Kanso 433; original complete 38-note input",
+        "afterRevision": "Frozen Kanso 490; the same unchanged original note",
+        "beforeSource": ".artifacts/novice-builder-433/candidate/source",
+        "afterSource": ".artifacts/kanso-reading-490/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "docs/reviews/v08/kanso-reading-490/PRIMARY-COMPARISON.json",
+        "before": "products/kanso/v08/iteration-490/before-initial-writing-390.png",
+        "after": "products/kanso/v08/iteration-490/after-initial-writing-390.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/kanso-before-390.png",
+        "originalAfter": "evidence/v08/kanso-reading-490/primary/original-390.png"
+      },
+      {
+        "id": "kanso490-initial-writing-1440",
+        "label": "Original writing · 1440 px · 490",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen Kanso 490 shows the complete original workshop note at 1440×900.",
+        "note": "The original 433 and current 490 frames show note 248070a7-c870-4b91-ae22-f84eb4868485 with its unchanged 1,594-character body. The 490 workspace separately contains the recorded working-copy continuation.",
+        "beforeRevision": "Frozen Kanso 433; original complete 38-note input",
+        "afterRevision": "Frozen Kanso 490; the same unchanged original note",
+        "beforeSource": ".artifacts/novice-builder-433/candidate/source",
+        "afterSource": ".artifacts/kanso-reading-490/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "docs/reviews/v08/kanso-reading-490/PRIMARY-COMPARISON.json",
+        "before": "products/kanso/v08/iteration-490/before-initial-writing-1440.png",
+        "after": "products/kanso/v08/iteration-490/after-initial-writing-1440.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/kanso-before-1440.png",
+        "originalAfter": "evidence/v08/kanso-reading-490/primary/original-1440.png"
+      },
+      {
+        "id": "kanso490-overview-1440",
+        "label": "Collection · 1440 px · 490",
+        "width": 1440,
+        "height": 900,
+        "description": "The same native collection with quieter titles, previews and aligned metadata.",
+        "note": "Both sources import the same full 38-note workspace. All 18 captured row identities, titles, previews and metadata strings are equal.",
+        "beforeRevision": "Frozen Kanso 485; matched native workspace",
+        "afterRevision": "Frozen Kanso 490; five presentation and copy owners",
+        "beforeSource": ".artifacts/kanso-identity-485/source",
+        "afterSource": ".artifacts/kanso-reading-490/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/kanso-reading-490/03-matched-reading.json",
+        "before": "products/kanso/v08/iteration-490/before-overview-1440.png",
+        "after": "products/kanso/v08/iteration-490/after-overview-1440.png",
+        "originalBefore": "evidence/v08/kanso-reading-490/frames/before-overview-1440.png",
+        "originalAfter": "evidence/v08/kanso-reading-490/frames/a-overview-1440.png"
+      },
+      {
+        "id": "kanso490-overview-390",
+        "label": "Collection · 390 px · 490",
+        "width": 390,
+        "height": 844,
+        "description": "The same native collection with quieter titles, previews and aligned metadata.",
+        "note": "Both sources import the same full 38-note workspace. All 15 captured row identities, titles, previews and metadata strings are equal.",
+        "beforeRevision": "Frozen Kanso 485; matched native workspace",
+        "afterRevision": "Frozen Kanso 490; five presentation and copy owners",
+        "beforeSource": ".artifacts/kanso-identity-485/source",
+        "afterSource": ".artifacts/kanso-reading-490/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/kanso-reading-490/03-matched-reading.json",
+        "before": "products/kanso/v08/iteration-490/before-overview-390.png",
+        "after": "products/kanso/v08/iteration-490/after-overview-390.png",
+        "originalBefore": "evidence/v08/kanso-reading-490/frames/before-overview-390.png",
+        "originalAfter": "evidence/v08/kanso-reading-490/frames/a-overview-390.png"
+      },
+      {
+        "id": "kanso490-overview-320",
+        "label": "Collection · 320 px · 490",
+        "width": 320,
+        "height": 568,
+        "description": "The same native collection with quieter titles, previews and aligned metadata.",
+        "note": "Both sources import the same full 38-note workspace. All 13 captured row identities, titles, previews and metadata strings are equal.",
+        "beforeRevision": "Frozen Kanso 485; matched native workspace",
+        "afterRevision": "Frozen Kanso 490; five presentation and copy owners",
+        "beforeSource": ".artifacts/kanso-identity-485/source",
+        "afterSource": ".artifacts/kanso-reading-490/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/kanso-reading-490/03-matched-reading.json",
+        "before": "products/kanso/v08/iteration-490/before-overview-320.png",
+        "after": "products/kanso/v08/iteration-490/after-overview-320.png",
+        "originalBefore": "evidence/v08/kanso-reading-490/frames/before-overview-320.png",
+        "originalAfter": "evidence/v08/kanso-reading-490/frames/a-overview-320.png"
+      },
+      {
+        "id": "kanso490-writing-1440",
+        "label": "Working note · 1440 px · 490",
+        "width": 1440,
+        "height": 900,
+        "description": "The same complete working note with a clearer switching cue and retained writing.",
+        "note": "Both sources retain the same complete 1,594-character working note. Mobile headers remain 53 px; the desktop reading container narrows from 864 to 768 px.",
+        "beforeRevision": "Frozen Kanso 485; matched native workspace",
+        "afterRevision": "Frozen Kanso 490; five presentation and copy owners",
+        "beforeSource": ".artifacts/kanso-identity-485/source",
+        "afterSource": ".artifacts/kanso-reading-490/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/kanso-reading-490/03-matched-reading.json",
+        "before": "products/kanso/v08/iteration-490/before-writing-1440.png",
+        "after": "products/kanso/v08/iteration-490/after-writing-1440.png",
+        "originalBefore": "evidence/v08/kanso-reading-490/frames/before-writing-1440.png",
+        "originalAfter": "evidence/v08/kanso-reading-490/frames/a-writing-1440.png"
+      },
+      {
+        "id": "kanso490-writing-390",
+        "label": "Working note · 390 px · 490",
+        "width": 390,
+        "height": 844,
+        "description": "The same complete working note with a clearer switching cue and retained writing.",
+        "note": "Both sources retain the same complete 1,594-character working note. Mobile headers remain 53 px; the desktop reading container narrows from 864 to 768 px.",
+        "beforeRevision": "Frozen Kanso 485; matched native workspace",
+        "afterRevision": "Frozen Kanso 490; five presentation and copy owners",
+        "beforeSource": ".artifacts/kanso-identity-485/source",
+        "afterSource": ".artifacts/kanso-reading-490/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/kanso-reading-490/03-matched-reading.json",
+        "before": "products/kanso/v08/iteration-490/before-writing-390.png",
+        "after": "products/kanso/v08/iteration-490/after-writing-390.png",
+        "originalBefore": "evidence/v08/kanso-reading-490/frames/before-writing-390.png",
+        "originalAfter": "evidence/v08/kanso-reading-490/frames/a-writing-390.png"
+      },
+      {
+        "id": "kanso490-writing-320",
+        "label": "Working note · 320 px · 490",
+        "width": 320,
+        "height": 568,
+        "description": "The same complete working note with a clearer switching cue and retained writing.",
+        "note": "Both sources retain the same complete 1,594-character working note. Mobile headers remain 53 px; the desktop reading container narrows from 864 to 768 px.",
+        "beforeRevision": "Frozen Kanso 485; matched native workspace",
+        "afterRevision": "Frozen Kanso 490; five presentation and copy owners",
+        "beforeSource": ".artifacts/kanso-identity-485/source",
+        "afterSource": ".artifacts/kanso-reading-490/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/kanso-reading-490/03-matched-reading.json",
+        "before": "products/kanso/v08/iteration-490/before-writing-320.png",
+        "after": "products/kanso/v08/iteration-490/after-writing-320.png",
+        "originalBefore": "evidence/v08/kanso-reading-490/frames/before-writing-320.png",
+        "originalAfter": "evidence/v08/kanso-reading-490/frames/a-writing-320.png"
+      },
+      {
+        "id": "kanso490-reading-390",
+        "label": "Reading · 390 px · 490",
+        "width": 390,
+        "height": 844,
+        "description": "The same complete working note with a clearer switching cue and retained writing.",
+        "note": "Both sources retain the working-note identity at the same recorded reading position. The compact header stays 53 px, while the completed sync status preserves its accessible name.",
+        "beforeRevision": "Frozen Kanso 485; matched native workspace",
+        "afterRevision": "Frozen Kanso 490; five presentation and copy owners",
+        "beforeSource": ".artifacts/kanso-identity-485/source",
+        "afterSource": ".artifacts/kanso-reading-490/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/kanso-reading-490/03-matched-reading.json",
+        "before": "products/kanso/v08/iteration-490/before-reading-390.png",
+        "after": "products/kanso/v08/iteration-490/after-reading-390.png",
+        "originalBefore": "evidence/v08/kanso-reading-490/frames/before-reading-390.png",
+        "originalAfter": "evidence/v08/kanso-reading-490/frames/a-reading-390.png"
+      },
+      {
+        "id": "kanso490-reading-320",
+        "label": "Reading · 320 px · 490",
+        "width": 320,
+        "height": 568,
+        "description": "The same complete working note with a clearer switching cue and retained writing.",
+        "note": "Both sources retain the working-note identity at the same recorded reading position. The compact header stays 53 px, while the completed sync status preserves its accessible name.",
+        "beforeRevision": "Frozen Kanso 485; matched native workspace",
+        "afterRevision": "Frozen Kanso 490; five presentation and copy owners",
+        "beforeSource": ".artifacts/kanso-identity-485/source",
+        "afterSource": ".artifacts/kanso-reading-490/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/kanso-reading-490/03-matched-reading.json",
+        "before": "products/kanso/v08/iteration-490/before-reading-320.png",
+        "after": "products/kanso/v08/iteration-490/after-reading-320.png",
+        "originalBefore": "evidence/v08/kanso-reading-490/frames/before-reading-320.png",
+        "originalAfter": "evidence/v08/kanso-reading-490/frames/a-reading-320.png"
+      },
+      {
+        "id": "kanso485-initial-writing-390",
+        "label": "Original writing · 390 px · 485",
+        "width": 390,
+        "height": 844,
+        "description": "Actual frozen Kanso 485 writing at 390×844.",
+        "note": "Native primary collection or original writing view from the complete 38-note input. Before source: 433. The supplied complete input contains the original 38 notes.",
+        "beforeRevision": "Frozen Kanso 433; original complete input",
+        "afterRevision": "Frozen Kanso 485; actual primary frame",
+        "beforeSource": ".artifacts/novice-builder-433/candidate/source",
+        "afterSource": ".artifacts/kanso-identity-485/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/kanso-identity-485/PRIMARY-FRAMES.json",
+        "before": "products/kanso/v08/iteration-485/before-initial-writing-390.png",
+        "after": "products/kanso/v08/iteration-485/after-initial-writing-390.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/kanso-before-390.png",
+        "originalAfter": "evidence/v08/kanso-identity-485/primary/writing-390.png"
+      },
+      {
+        "id": "kanso485-overview-390",
+        "label": "Complete collection · 390 px · 485",
+        "width": 390,
+        "height": 844,
+        "description": "Actual frozen Kanso 485 overview at 390×844.",
+        "note": "Native primary collection or original writing view from the complete 38-note input. Before source: 480. The supplied complete input contains the original 38 notes.",
+        "beforeRevision": "Frozen Kanso 480; original complete input",
+        "afterRevision": "Frozen Kanso 485; actual primary frame",
+        "beforeSource": ".artifacts/native-finishing-480/kanso/source",
+        "afterSource": ".artifacts/kanso-identity-485/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/kanso-identity-485/PRIMARY-FRAMES.json",
+        "before": "products/kanso/v08/iteration-485/before-overview-390.png",
+        "after": "products/kanso/v08/iteration-485/after-overview-390.png",
+        "originalBefore": "evidence/v08/native-finishing-480/kanso-matched/a-overview-390.png",
+        "originalAfter": "evidence/v08/kanso-identity-485/primary/overview-390.png"
+      },
+      {
+        "id": "kanso485-initial-writing-1440",
+        "label": "Original writing · 1440 px · 485",
+        "width": 1440,
+        "height": 900,
+        "description": "Actual frozen Kanso 485 writing at 1440×900.",
+        "note": "Native primary collection or original writing view from the complete 38-note input. Before source: 433. The supplied complete input contains the original 38 notes.",
+        "beforeRevision": "Frozen Kanso 433; original complete input",
+        "afterRevision": "Frozen Kanso 485; actual primary frame",
+        "beforeSource": ".artifacts/novice-builder-433/candidate/source",
+        "afterSource": ".artifacts/kanso-identity-485/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/kanso-identity-485/PRIMARY-FRAMES.json",
+        "before": "products/kanso/v08/iteration-485/before-initial-writing-1440.png",
+        "after": "products/kanso/v08/iteration-485/after-initial-writing-1440.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/kanso-before-1440.png",
+        "originalAfter": "evidence/v08/kanso-identity-485/primary/writing-1440.png"
+      },
+      {
+        "id": "kanso485-overview-1440",
+        "label": "Complete collection · 1440 px · 485",
+        "width": 1440,
+        "height": 900,
+        "description": "Actual frozen Kanso 485 overview at 1440×900.",
+        "note": "Native primary collection or original writing view from the complete 38-note input. Before source: 480. The supplied complete input contains the original 38 notes.",
+        "beforeRevision": "Frozen Kanso 480; original complete input",
+        "afterRevision": "Frozen Kanso 485; actual primary frame",
+        "beforeSource": ".artifacts/native-finishing-480/kanso/source",
+        "afterSource": ".artifacts/kanso-identity-485/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/kanso-identity-485/PRIMARY-FRAMES.json",
+        "before": "products/kanso/v08/iteration-485/before-overview-1440.png",
+        "after": "products/kanso/v08/iteration-485/after-overview-1440.png",
+        "originalBefore": "evidence/v08/native-finishing-480/kanso-matched/a-overview-1440.png",
+        "originalAfter": "evidence/v08/kanso-identity-485/primary/overview-1440.png"
+      },
+      {
+        "id": "kanso485-original-390",
+        "label": "Original note identity · 390 px · 485",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen Kanso 480 and 485 use the complete original native input at 390×844.",
+        "note": "The same complete native note is scrolled to inspect its compact identity header. Each source's actual body scroll offset is retained in the receipt.",
+        "beforeRevision": "Frozen Kanso 480",
+        "afterRevision": "Frozen Kanso 485",
+        "beforeSource": ".artifacts/native-finishing-480/kanso/source",
+        "afterSource": ".artifacts/kanso-identity-485/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/kanso-identity-485/04-reading-identities-final.json",
+        "before": "products/kanso/v08/iteration-485/before-original-390.png",
+        "after": "products/kanso/v08/iteration-485/after-original-390.png",
+        "originalBefore": "evidence/v08/kanso-identity-485/frames/before-original-390.png",
+        "originalAfter": "evidence/v08/kanso-identity-485/frames/a-original-390.png"
+      },
+      {
+        "id": "kanso485-working-390",
+        "label": "Working note identity · 390 px · 485",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen Kanso 480 and 485 use the complete original native input at 390×844.",
+        "note": "The same complete native note is scrolled to inspect its compact identity header. Each source's actual body scroll offset is retained in the receipt.",
+        "beforeRevision": "Frozen Kanso 480",
+        "afterRevision": "Frozen Kanso 485",
+        "beforeSource": ".artifacts/native-finishing-480/kanso/source",
+        "afterSource": ".artifacts/kanso-identity-485/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/kanso-identity-485/04-reading-identities-final.json",
+        "before": "products/kanso/v08/iteration-485/before-working-390.png",
+        "after": "products/kanso/v08/iteration-485/after-working-390.png",
+        "originalBefore": "evidence/v08/kanso-identity-485/frames/before-working-390.png",
+        "originalAfter": "evidence/v08/kanso-identity-485/frames/a-working-390.png"
+      },
+      {
+        "id": "kanso485-original-320",
+        "label": "Original note identity · 320 px · 485",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen Kanso 480 and 485 use the complete original native input at 320×568.",
+        "note": "The same complete native note is scrolled to inspect its compact identity header. Each source's actual body scroll offset is retained in the receipt.",
+        "beforeRevision": "Frozen Kanso 480",
+        "afterRevision": "Frozen Kanso 485",
+        "beforeSource": ".artifacts/native-finishing-480/kanso/source",
+        "afterSource": ".artifacts/kanso-identity-485/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/kanso-identity-485/04-reading-identities-final.json",
+        "before": "products/kanso/v08/iteration-485/before-original-320.png",
+        "after": "products/kanso/v08/iteration-485/after-original-320.png",
+        "originalBefore": "evidence/v08/kanso-identity-485/frames/before-original-320.png",
+        "originalAfter": "evidence/v08/kanso-identity-485/frames/a-original-320.png"
+      },
+      {
+        "id": "kanso485-working-320",
+        "label": "Working note identity · 320 px · 485",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen Kanso 480 and 485 use the complete original native input at 320×568.",
+        "note": "The same complete native note is scrolled to inspect its compact identity header. Each source's actual body scroll offset is retained in the receipt.",
+        "beforeRevision": "Frozen Kanso 480",
+        "afterRevision": "Frozen Kanso 485",
+        "beforeSource": ".artifacts/native-finishing-480/kanso/source",
+        "afterSource": ".artifacts/kanso-identity-485/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/kanso-identity-485/04-reading-identities-final.json",
+        "before": "products/kanso/v08/iteration-485/before-working-320.png",
+        "after": "products/kanso/v08/iteration-485/after-working-320.png",
+        "originalBefore": "evidence/v08/kanso-identity-485/frames/before-working-320.png",
+        "originalAfter": "evidence/v08/kanso-identity-485/frames/a-working-320.png"
+      },
+      {
+        "id": "kanso480-initial-writing-1440",
+        "label": "Writing: original complete note · desktop · 480",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen Kanso 433 and 480 use the identical complete native input at 1440×900.",
+        "note": "The same complete 38-note input in Kanso 433 and 480. The full rendered 1,594-character note is equal.",
+        "beforeRevision": "Frozen Kanso 433; original complete native input",
+        "afterRevision": "Frozen Kanso 480; the same complete input",
+        "beforeSource": ".artifacts/novice-builder-433/candidate/source",
+        "afterSource": ".artifacts/native-finishing-480/kanso/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/native-finishing-480/23-initial-to-final-comparisons.json",
+        "before": "products/kanso/v08/iteration-480/before-initial-writing-1440.png",
+        "after": "products/kanso/v08/iteration-480/after-initial-writing-1440.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/kanso-before-1440.png",
+        "originalAfter": "evidence/v08/native-finishing-480/initial-to-final/kanso-a-1440.png"
+      },
+      {
+        "id": "kanso480-initial-writing-390",
+        "label": "Writing: original complete note · phone · 480",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen Kanso 433 and 480 use the identical complete native input at 390×844.",
+        "note": "The same complete 38-note input in Kanso 433 and 480. The full rendered 1,594-character note is equal.",
+        "beforeRevision": "Frozen Kanso 433; original complete native input",
+        "afterRevision": "Frozen Kanso 480; the same complete input",
+        "beforeSource": ".artifacts/novice-builder-433/candidate/source",
+        "afterSource": ".artifacts/native-finishing-480/kanso/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/native-finishing-480/23-initial-to-final-comparisons.json",
+        "before": "products/kanso/v08/iteration-480/before-initial-writing-390.png",
+        "after": "products/kanso/v08/iteration-480/after-initial-writing-390.png",
+        "originalBefore": "evidence/v08/native-finishing-480/initial-to-final/kanso-before-390.png",
+        "originalAfter": "evidence/v08/native-finishing-480/initial-to-final/kanso-a-390.png"
+      },
+      {
+        "id": "kanso480-overview-1440",
+        "label": "Complete note collection · desktop · 480",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen Kanso 472 and 480 use the identical complete native input at 1440×900.",
+        "note": "Shared row strings remain equal. First note title width 841.625 → 841.625 px; 9 full rows and 9 visible excerpt rows; zero horizontal overflow.",
+        "beforeRevision": "Frozen Kanso 472; original complete native input",
+        "afterRevision": "Frozen Kanso 480; the same complete input",
+        "beforeSource": ".artifacts/kanso-overview-472/a/source",
+        "afterSource": ".artifacts/native-finishing-480/kanso/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/native-finishing-480/kanso-comparisons.json",
+        "before": "products/kanso/v08/iteration-480/before-overview-1440.png",
+        "after": "products/kanso/v08/iteration-480/after-overview-1440.png",
+        "originalBefore": "evidence/v08/native-finishing-480/kanso-matched/before-overview-1440.png",
+        "originalAfter": "evidence/v08/native-finishing-480/kanso-matched/a-overview-1440.png"
+      },
+      {
+        "id": "kanso480-overview-1024",
+        "label": "Complete note collection · tablet · 480",
+        "width": 1024,
+        "height": 768,
+        "description": "Frozen Kanso 472 and 480 use the identical complete native input at 1024×768.",
+        "note": "Shared row strings remain equal. First note title width 500.5625 → 500.5625 px; 6 full rows and 6 visible excerpt rows; zero horizontal overflow.",
+        "beforeRevision": "Frozen Kanso 472; original complete native input",
+        "afterRevision": "Frozen Kanso 480; the same complete input",
+        "beforeSource": ".artifacts/kanso-overview-472/a/source",
+        "afterSource": ".artifacts/native-finishing-480/kanso/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/native-finishing-480/kanso-comparisons.json",
+        "before": "products/kanso/v08/iteration-480/before-overview-1024.png",
+        "after": "products/kanso/v08/iteration-480/after-overview-1024.png",
+        "originalBefore": "evidence/v08/native-finishing-480/kanso-matched/before-overview-1024.png",
+        "originalAfter": "evidence/v08/native-finishing-480/kanso-matched/a-overview-1024.png"
+      },
+      {
+        "id": "kanso480-overview-390",
+        "label": "Complete note collection · phone · 480",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen Kanso 472 and 480 use the identical complete native input at 390×844.",
+        "note": "Shared row strings remain equal. First note title width 302 → 338 px; 6 full rows and 6 visible excerpt rows; zero horizontal overflow.",
+        "beforeRevision": "Frozen Kanso 472; original complete native input",
+        "afterRevision": "Frozen Kanso 480; the same complete input",
+        "beforeSource": ".artifacts/kanso-overview-472/a/source",
+        "afterSource": ".artifacts/native-finishing-480/kanso/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/native-finishing-480/kanso-comparisons.json",
+        "before": "products/kanso/v08/iteration-480/before-overview-390.png",
+        "after": "products/kanso/v08/iteration-480/after-overview-390.png",
+        "originalBefore": "evidence/v08/native-finishing-480/kanso-matched/before-overview-390.png",
+        "originalAfter": "evidence/v08/native-finishing-480/kanso-matched/a-overview-390.png"
+      },
+      {
+        "id": "kanso480-overview-320",
+        "label": "Complete note collection · narrow phone · 480",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen Kanso 472 and 480 use the identical complete native input at 320×568.",
+        "note": "Shared row strings remain equal. First note title width 232 → 268 px; 4 full rows and 4 visible excerpt rows; zero horizontal overflow.",
+        "beforeRevision": "Frozen Kanso 472; original complete native input",
+        "afterRevision": "Frozen Kanso 480; the same complete input",
+        "beforeSource": ".artifacts/kanso-overview-472/a/source",
+        "afterSource": ".artifacts/native-finishing-480/kanso/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/native-finishing-480/kanso-comparisons.json",
+        "before": "products/kanso/v08/iteration-480/before-overview-320.png",
+        "after": "products/kanso/v08/iteration-480/after-overview-320.png",
+        "originalBefore": "evidence/v08/native-finishing-480/kanso-matched/before-overview-320.png",
+        "originalAfter": "evidence/v08/native-finishing-480/kanso-matched/a-overview-320.png"
+      },
+      {
+        "id": "kanso480-document-menu-1440",
+        "label": "Native document menu · desktop · 480",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen Kanso 472 and 480 use the identical complete native input at 1440×900.",
+        "note": "Menu height 504.28125 → 378.28125 px; internal overflow 0 → 0 px. Original actions remain in their relevant submenus; the repeated synced-status control is removed on phone. Full note: 1,594 characters.",
+        "beforeRevision": "Frozen Kanso 472; original complete native input",
+        "afterRevision": "Frozen Kanso 480; the same complete input",
+        "beforeSource": ".artifacts/kanso-overview-472/a/source",
+        "afterSource": ".artifacts/native-finishing-480/kanso/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/native-finishing-480/05b-kanso-menu-comparisons.json",
+        "before": "products/kanso/v08/iteration-480/before-document-menu-1440.png",
+        "after": "products/kanso/v08/iteration-480/after-document-menu-1440.png",
+        "originalBefore": "evidence/v08/native-finishing-480/kanso-menu-v2/before-1440.png",
+        "originalAfter": "evidence/v08/native-finishing-480/kanso-menu-v2/a-1440.png"
+      },
+      {
+        "id": "kanso480-document-menu-390",
+        "label": "Native document menu · phone · 480",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen Kanso 472 and 480 use the identical complete native input at 390×844.",
+        "note": "Menu height 658 → 389 px; internal overflow 0 → 0 px. Original actions remain in their relevant submenus; the repeated synced-status control is removed on phone. Full note: 1,594 characters.",
+        "beforeRevision": "Frozen Kanso 472; original complete native input",
+        "afterRevision": "Frozen Kanso 480; the same complete input",
+        "beforeSource": ".artifacts/kanso-overview-472/a/source",
+        "afterSource": ".artifacts/native-finishing-480/kanso/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/native-finishing-480/05b-kanso-menu-comparisons.json",
+        "before": "products/kanso/v08/iteration-480/before-document-menu-390.png",
+        "after": "products/kanso/v08/iteration-480/after-document-menu-390.png",
+        "originalBefore": "evidence/v08/native-finishing-480/kanso-menu-v2/before-390.png",
+        "originalAfter": "evidence/v08/native-finishing-480/kanso-menu-v2/a-390.png"
+      },
+      {
+        "id": "kanso480-document-menu-320",
+        "label": "Native document menu · narrow phone · 480",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen Kanso 472 and 480 use the identical complete native input at 320×568.",
+        "note": "Menu height 441 → 389 px; internal overflow 217 → 0 px. Original actions remain in their relevant submenus; the repeated synced-status control is removed on phone. Full note: 1,594 characters.",
+        "beforeRevision": "Frozen Kanso 472; original complete native input",
+        "afterRevision": "Frozen Kanso 480; the same complete input",
+        "beforeSource": ".artifacts/kanso-overview-472/a/source",
+        "afterSource": ".artifacts/native-finishing-480/kanso/source",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "evidence": "evidence/v08/native-finishing-480/05b-kanso-menu-comparisons.json",
+        "before": "products/kanso/v08/iteration-480/before-document-menu-320.png",
+        "after": "products/kanso/v08/iteration-480/after-document-menu-320.png",
+        "originalBefore": "evidence/v08/native-finishing-480/kanso-menu-v2/before-320.png",
+        "originalAfter": "evidence/v08/native-finishing-480/kanso-menu-v2/a-320.png"
+      },
+      {
+        "id": "kanso472-overview-1440",
+        "label": "All notes · desktop · 472 A",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen Kanso 466 and 472 A show the same complete collection at 1440×900.",
+        "note": "All paired note-title, excerpt and metadata strings are equal. Complete visible rows: 9 → 9; rows with excerpts: 0 → 9. The collection header is 64 → 64 px tall, and the first note title has 948.9 → 841.6 px. Both have zero horizontal overflow.",
+        "beforeRevision": "Frozen Kanso 466; original complete 38-note workspace",
+        "afterRevision": "Frozen Kanso 472 A; identical complete workspace",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "before": "products/kanso/v08/iteration-472/before-overview-1440.png",
+        "after": "products/kanso/v08/iteration-472/after-overview-1440.png",
+        "originalBefore": "evidence/v08/kanso-overview-472/matched-release/before-overview-1440.png",
+        "originalAfter": "evidence/v08/kanso-overview-472/matched-release/a-overview-1440.png"
+      },
+      {
+        "id": "kanso472-overview-1024",
+        "label": "All notes · tablet · 472 A",
+        "width": 1024,
+        "height": 768,
+        "description": "Frozen Kanso 466 and 472 A show the same complete collection at 1024×768.",
+        "note": "All paired note-title, excerpt and metadata strings are equal. Complete visible rows: 7 → 6; rows with excerpts: 0 → 6. The collection header is 64 → 64 px tall, and the first note title has 557.9 → 500.6 px. Both have zero horizontal overflow.",
+        "beforeRevision": "Frozen Kanso 466; original complete 38-note workspace",
+        "afterRevision": "Frozen Kanso 472 A; identical complete workspace",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "before": "products/kanso/v08/iteration-472/before-overview-1024.png",
+        "after": "products/kanso/v08/iteration-472/after-overview-1024.png",
+        "originalBefore": "evidence/v08/kanso-overview-472/matched-release/before-overview-1024.png",
+        "originalAfter": "evidence/v08/kanso-overview-472/matched-release/a-overview-1024.png"
+      },
+      {
+        "id": "kanso472-overview-390",
+        "label": "All notes · phone · 472 A",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen Kanso 466 and 472 A show the same complete collection at 390×844.",
+        "note": "All paired note-title, excerpt and metadata strings are equal. Complete visible rows: 6 → 6; rows with excerpts: 6 → 6. The collection header is 60 → 60 px tall, and the first note title has 197 → 302 px. Both have zero horizontal overflow.",
+        "beforeRevision": "Frozen Kanso 466; original complete 38-note workspace",
+        "afterRevision": "Frozen Kanso 472 A; identical complete workspace",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "before": "products/kanso/v08/iteration-472/before-overview-390.png",
+        "after": "products/kanso/v08/iteration-472/after-overview-390.png",
+        "originalBefore": "evidence/v08/kanso-overview-472/matched-release/before-overview-390.png",
+        "originalAfter": "evidence/v08/kanso-overview-472/matched-release/a-overview-390.png"
+      },
+      {
+        "id": "kanso472-overview-320",
+        "label": "All notes · narrow phone · 472 A",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen Kanso 466 and 472 A show the same complete collection at 320×568.",
+        "note": "All paired note-title, excerpt and metadata strings are equal. Complete visible rows: 3 → 4; rows with excerpts: 3 → 4. The collection header is 118.6 → 60 px tall, and the first note title has 127 → 232 px. Both have zero horizontal overflow.",
+        "beforeRevision": "Frozen Kanso 466; original complete 38-note workspace",
+        "afterRevision": "Frozen Kanso 472 A; identical complete workspace",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "before": "products/kanso/v08/iteration-472/before-overview-320.png",
+        "after": "products/kanso/v08/iteration-472/after-overview-320.png",
+        "originalBefore": "evidence/v08/kanso-overview-472/matched-release/before-overview-320.png",
+        "originalAfter": "evidence/v08/kanso-overview-472/matched-release/a-overview-320.png"
+      },
+      {
+        "id": "kanso472-writing-1440",
+        "label": "Writing · desktop · 472 A",
+        "width": 1440,
+        "height": 900,
+        "description": "The same complete original note is open in frozen Kanso 466 and 472 A at 1440×900.",
+        "note": "The complete 1,594-character writing text is equal before and after, with zero horizontal overflow. The complete native preservation record retains all 38 original notes, all 148 version records and payloads, all 26 media files and the original pending capture.",
+        "beforeRevision": "Frozen Kanso 466; original complete note",
+        "afterRevision": "Frozen Kanso 472 A; the same complete note",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "before": "products/kanso/v08/iteration-472/before-writing-1440.png",
+        "after": "products/kanso/v08/iteration-472/after-writing-1440.png",
+        "originalBefore": "evidence/v08/kanso-overview-472/writing-release/before-1440.png",
+        "originalAfter": "evidence/v08/kanso-overview-472/writing-release/a-1440.png"
+      },
+      {
+        "id": "kanso472-writing-390",
+        "label": "Writing · phone · 472 A",
+        "width": 390,
+        "height": 844,
+        "description": "The same complete original note is open in frozen Kanso 466 and 472 A at 390×844.",
+        "note": "The complete 1,594-character writing text is equal before and after, with zero horizontal overflow. The complete native preservation record retains all 38 original notes, all 148 version records and payloads, all 26 media files and the original pending capture.",
+        "beforeRevision": "Frozen Kanso 466; original complete note",
+        "afterRevision": "Frozen Kanso 472 A; the same complete note",
+        "sourceInput": "evidence/v08/kanso-overview-472/input-complete-workspace.zip",
+        "before": "products/kanso/v08/iteration-472/before-writing-390.png",
+        "after": "products/kanso/v08/iteration-472/after-writing-390.png",
+        "originalBefore": "evidence/v08/kanso-overview-472/writing-release/before-390.png",
+        "originalAfter": "evidence/v08/kanso-overview-472/writing-release/a-390.png"
+      },
+      {
+        "id": "kanso466-reading-1440",
+        "label": "Read the original note · desktop · 466",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen 461 and selected composition A of 466 use the same complete 38-note input at 1440×900.",
+        "note": "Every displayed title and complete document body is equal. The candidate preserves the original notes, history, media and unfinished capture. Separate author and recipient work remain in their own native branches.",
+        "beforeRevision": "Frozen Kanso 461; complete original 38-note input",
+        "afterRevision": "Frozen Kanso 466 selected composition A; identical full native input",
+        "before": "products/kanso/v08/iteration-466/before-reading-1440.png",
+        "after": "products/kanso/v08/iteration-466/after-reading-1440.png",
+        "originalBefore": "evidence/v08/kanso-finish-466/matched/before-reading-1440.png",
+        "originalAfter": "evidence/v08/kanso-finish-466/matched/after-a-reading-1440.png"
+      },
+      {
+        "id": "kanso466-reading-390",
+        "label": "Read the original note · phone · 466",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen 461 and selected composition A of 466 use the same complete 38-note input at 390×844.",
+        "note": "Every displayed title and complete document body is equal. The candidate preserves the original notes, history, media and unfinished capture. Separate author and recipient work remain in their own native branches.",
+        "beforeRevision": "Frozen Kanso 461; complete original 38-note input",
+        "afterRevision": "Frozen Kanso 466 selected composition A; identical full native input",
+        "before": "products/kanso/v08/iteration-466/before-reading-390.png",
+        "after": "products/kanso/v08/iteration-466/after-reading-390.png",
+        "originalBefore": "evidence/v08/kanso-finish-466/matched/before-reading-390.png",
+        "originalAfter": "evidence/v08/kanso-finish-466/matched/after-a-reading-390.png"
+      },
+      {
+        "id": "kanso466-reading-320",
+        "label": "Read the original note · narrow phone · 466",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen 461 and selected composition A of 466 use the same complete 38-note input at 320×568.",
+        "note": "Every displayed title and complete document body is equal. The candidate preserves the original notes, history, media and unfinished capture. Separate author and recipient work remain in their own native branches.",
+        "beforeRevision": "Frozen Kanso 461; complete original 38-note input",
+        "afterRevision": "Frozen Kanso 466 selected composition A; identical full native input",
+        "before": "products/kanso/v08/iteration-466/before-reading-320.png",
+        "after": "products/kanso/v08/iteration-466/after-reading-320.png",
+        "originalBefore": "evidence/v08/kanso-finish-466/matched/before-reading-320.png",
+        "originalAfter": "evidence/v08/kanso-finish-466/matched/after-a-reading-320.png"
+      },
+      {
+        "id": "kanso466-structured-1440",
+        "label": "Read the native heading copy · desktop · 466",
+        "width": 1440,
+        "height": 900,
+        "description": "Frozen 461 and selected composition A of 466 use the same complete 38-note input at 1440×900.",
+        "note": "Every displayed title and complete document body is equal. The candidate preserves the original notes, history, media and unfinished capture. Separate author and recipient work remain in their own native branches.",
+        "beforeRevision": "Frozen Kanso 461; complete original 38-note input",
+        "afterRevision": "Frozen Kanso 466 selected composition A; identical full native input",
+        "before": "products/kanso/v08/iteration-466/before-structured-1440.png",
+        "after": "products/kanso/v08/iteration-466/after-structured-1440.png",
+        "originalBefore": "evidence/v08/kanso-finish-466/matched/before-structured-1440.png",
+        "originalAfter": "evidence/v08/kanso-finish-466/matched/after-a-structured-1440.png"
+      },
+      {
+        "id": "kanso466-structured-390",
+        "label": "Read the native heading copy · phone · 466",
+        "width": 390,
+        "height": 844,
+        "description": "Frozen 461 and selected composition A of 466 use the same complete 38-note input at 390×844.",
+        "note": "Every displayed title and complete document body is equal. The candidate preserves the original notes, history, media and unfinished capture. Separate author and recipient work remain in their own native branches.",
+        "beforeRevision": "Frozen Kanso 461; complete original 38-note input",
+        "afterRevision": "Frozen Kanso 466 selected composition A; identical full native input",
+        "before": "products/kanso/v08/iteration-466/before-structured-390.png",
+        "after": "products/kanso/v08/iteration-466/after-structured-390.png",
+        "originalBefore": "evidence/v08/kanso-finish-466/matched/before-structured-390.png",
+        "originalAfter": "evidence/v08/kanso-finish-466/matched/after-a-structured-390.png"
+      },
+      {
+        "id": "kanso466-structured-320",
+        "label": "Read the native heading copy · narrow phone · 466",
+        "width": 320,
+        "height": 568,
+        "description": "Frozen 461 and selected composition A of 466 use the same complete 38-note input at 320×568.",
+        "note": "Every displayed title and complete document body is equal. The candidate preserves the original notes, history, media and unfinished capture. Separate author and recipient work remain in their own native branches.",
+        "beforeRevision": "Frozen Kanso 461; complete original 38-note input",
+        "afterRevision": "Frozen Kanso 466 selected composition A; identical full native input",
+        "before": "products/kanso/v08/iteration-466/before-structured-320.png",
+        "after": "products/kanso/v08/iteration-466/after-structured-320.png",
+        "originalBefore": "evidence/v08/kanso-finish-466/matched/before-structured-320.png",
+        "originalAfter": "evidence/v08/kanso-finish-466/matched/after-a-structured-320.png"
+      },
+      {
+        "id": "kanso461-reading-1440",
+        "label": "Read the original note · desktop · 461",
+        "width": 1440,
+        "height": 900,
+        "description": "The same complete 38-note workspace and full document at 1440×900.",
+        "note": "Both native applications import the same complete workspace. Every original note is preserved, and the displayed titles and complete document bodies are equal. The heading copy is a separately authored native document with its full text preserved.",
+        "beforeRevision": "Frozen 443 final v4 source; complete 38-note native input",
+        "afterRevision": "Frozen 461 source; identical complete native input",
+        "before": "products/kanso/v08/iteration-461/before-reading-1440.png",
+        "after": "products/kanso/v08/iteration-461/after-reading-1440.png",
+        "originalBefore": "evidence/v08/kanso-refinement-461/final-pairs/before-reading-1440.png",
+        "originalAfter": "evidence/v08/kanso-refinement-461/final-pairs/after-reading-1440.png"
+      },
+      {
+        "id": "kanso461-reading-390",
+        "label": "Read the original note · phone · 461",
+        "width": 390,
+        "height": 844,
+        "description": "The same complete 38-note workspace and full document at 390×844.",
+        "note": "Both native applications import the same complete workspace. Every original note is preserved, and the displayed titles and complete document bodies are equal. The heading copy is a separately authored native document with its full text preserved.",
+        "beforeRevision": "Frozen 443 final v4 source; complete 38-note native input",
+        "afterRevision": "Frozen 461 source; identical complete native input",
+        "before": "products/kanso/v08/iteration-461/before-reading-390.png",
+        "after": "products/kanso/v08/iteration-461/after-reading-390.png",
+        "originalBefore": "evidence/v08/kanso-refinement-461/final-pairs/before-reading-390.png",
+        "originalAfter": "evidence/v08/kanso-refinement-461/final-pairs/after-reading-390.png"
+      },
+      {
+        "id": "kanso461-reading-320",
+        "label": "Read the original note · narrow phone · 461",
+        "width": 320,
+        "height": 568,
+        "description": "The same complete 38-note workspace and full document at 320×568.",
+        "note": "Both native applications import the same complete workspace. Every original note is preserved, and the displayed titles and complete document bodies are equal. The heading copy is a separately authored native document with its full text preserved.",
+        "beforeRevision": "Frozen 443 final v4 source; complete 38-note native input",
+        "afterRevision": "Frozen 461 source; identical complete native input",
+        "before": "products/kanso/v08/iteration-461/before-reading-320.png",
+        "after": "products/kanso/v08/iteration-461/after-reading-320.png",
+        "originalBefore": "evidence/v08/kanso-refinement-461/final-pairs/before-reading-320.png",
+        "originalAfter": "evidence/v08/kanso-refinement-461/final-pairs/after-reading-320.png"
+      },
+      {
+        "id": "kanso461-structured-1440",
+        "label": "Read the native heading copy · desktop · 461",
+        "width": 1440,
+        "height": 900,
+        "description": "The same complete 38-note workspace and full document at 1440×900.",
+        "note": "Both native applications import the same complete workspace. Every original note is preserved, and the displayed titles and complete document bodies are equal. The heading copy is a separately authored native document with its full text preserved.",
+        "beforeRevision": "Frozen 443 final v4 source; complete 38-note native input",
+        "afterRevision": "Frozen 461 source; identical complete native input",
+        "before": "products/kanso/v08/iteration-461/before-structured-1440.png",
+        "after": "products/kanso/v08/iteration-461/after-structured-1440.png",
+        "originalBefore": "evidence/v08/kanso-refinement-461/final-pairs/before-structured-1440.png",
+        "originalAfter": "evidence/v08/kanso-refinement-461/final-pairs/after-structured-1440.png"
+      },
+      {
+        "id": "kanso461-structured-390",
+        "label": "Read the native heading copy · phone · 461",
+        "width": 390,
+        "height": 844,
+        "description": "The same complete 38-note workspace and full document at 390×844.",
+        "note": "Both native applications import the same complete workspace. Every original note is preserved, and the displayed titles and complete document bodies are equal. The heading copy is a separately authored native document with its full text preserved.",
+        "beforeRevision": "Frozen 443 final v4 source; complete 38-note native input",
+        "afterRevision": "Frozen 461 source; identical complete native input",
+        "before": "products/kanso/v08/iteration-461/before-structured-390.png",
+        "after": "products/kanso/v08/iteration-461/after-structured-390.png",
+        "originalBefore": "evidence/v08/kanso-refinement-461/final-pairs/before-structured-390.png",
+        "originalAfter": "evidence/v08/kanso-refinement-461/final-pairs/after-structured-390.png"
+      },
+      {
+        "id": "kanso461-structured-320",
+        "label": "Read the native heading copy · narrow phone · 461",
+        "width": 320,
+        "height": 568,
+        "description": "The same complete 38-note workspace and full document at 320×568.",
+        "note": "Both native applications import the same complete workspace. Every original note is preserved, and the displayed titles and complete document bodies are equal. The heading copy is a separately authored native document with its full text preserved.",
+        "beforeRevision": "Frozen 443 final v4 source; complete 38-note native input",
+        "afterRevision": "Frozen 461 source; identical complete native input",
+        "before": "products/kanso/v08/iteration-461/before-structured-320.png",
+        "after": "products/kanso/v08/iteration-461/after-structured-320.png",
+        "originalBefore": "evidence/v08/kanso-refinement-461/final-pairs/before-structured-320.png",
+        "originalAfter": "evidence/v08/kanso-refinement-461/final-pairs/after-structured-320.png"
+      },
+      {
+        "id": "kanso443-overview-1440",
+        "label": "Find a note · desktop · 443",
+        "width": 1440,
+        "height": 900,
+        "description": "The same complete 38-note workspace and full note list at 1440×900.",
+        "note": "Both native applications import the same complete workspace. All note, title and body values are equal. The heading copy is a separately authored native document with its full text preserved.",
+        "beforeRevision": "Frozen 433 source; complete 38-note native input",
+        "afterRevision": "Candidate 443 final v4 source; identical complete native input",
+        "before": "products/kanso/v08/iteration-443/before-overview-1440.png",
+        "after": "products/kanso/v08/iteration-443/after-overview-1440.png"
+      },
+      {
+        "id": "kanso443-overview-390",
+        "label": "Find a note · phone · 443",
+        "width": 390,
+        "height": 844,
+        "description": "The same complete 38-note workspace and full note list at 390×844.",
+        "note": "Both native applications import the same complete workspace. All note, title and body values are equal. The heading copy is a separately authored native document with its full text preserved.",
+        "beforeRevision": "Frozen 433 source; complete 38-note native input",
+        "afterRevision": "Candidate 443 final v4 source; identical complete native input",
+        "before": "products/kanso/v08/iteration-443/before-overview-390.png",
+        "after": "products/kanso/v08/iteration-443/after-overview-390.png"
+      },
+      {
+        "id": "kanso443-overview-320",
+        "label": "Find a note · narrow phone · 443",
+        "width": 320,
+        "height": 568,
+        "description": "The same complete 38-note workspace and full note list at 320×568.",
+        "note": "Both native applications import the same complete workspace. All note, title and body values are equal. The heading copy is a separately authored native document with its full text preserved.",
+        "beforeRevision": "Frozen 433 source; complete 38-note native input",
+        "afterRevision": "Candidate 443 final v4 source; identical complete native input",
+        "before": "products/kanso/v08/iteration-443/before-overview-320.png",
+        "after": "products/kanso/v08/iteration-443/after-overview-320.png"
+      },
+      {
+        "id": "kanso443-reading-1440",
+        "label": "Read the original note · desktop · 443",
+        "width": 1440,
+        "height": 900,
+        "description": "The same complete 38-note workspace and full document at 1440×900.",
+        "note": "Both native applications import the same complete workspace. All note, title and body values are equal. The heading copy is a separately authored native document with its full text preserved.",
+        "beforeRevision": "Frozen 433 source; complete 38-note native input",
+        "afterRevision": "Candidate 443 final v4 source; identical complete native input",
+        "before": "products/kanso/v08/iteration-443/before-reading-1440.png",
+        "after": "products/kanso/v08/iteration-443/after-reading-1440.png"
+      },
+      {
+        "id": "kanso443-reading-390",
+        "label": "Read the original note · phone · 443",
+        "width": 390,
+        "height": 844,
+        "description": "The same complete 38-note workspace and full document at 390×844.",
+        "note": "Both native applications import the same complete workspace. All note, title and body values are equal. The heading copy is a separately authored native document with its full text preserved.",
+        "beforeRevision": "Frozen 433 source; complete 38-note native input",
+        "afterRevision": "Candidate 443 final v4 source; identical complete native input",
+        "before": "products/kanso/v08/iteration-443/before-reading-390.png",
+        "after": "products/kanso/v08/iteration-443/after-reading-390.png"
+      },
+      {
+        "id": "kanso443-reading-320",
+        "label": "Read the original note · narrow phone · 443",
+        "width": 320,
+        "height": 568,
+        "description": "The same complete 38-note workspace and full document at 320×568.",
+        "note": "Both native applications import the same complete workspace. All note, title and body values are equal. The heading copy is a separately authored native document with its full text preserved.",
+        "beforeRevision": "Frozen 433 source; complete 38-note native input",
+        "afterRevision": "Candidate 443 final v4 source; identical complete native input",
+        "before": "products/kanso/v08/iteration-443/before-reading-320.png",
+        "after": "products/kanso/v08/iteration-443/after-reading-320.png"
+      },
+      {
+        "id": "kanso443-structured-1440",
+        "label": "Read the native heading copy · desktop · 443",
+        "width": 1440,
+        "height": 900,
+        "description": "The same complete 38-note workspace and full document at 1440×900.",
+        "note": "Both native applications import the same complete workspace. All note, title and body values are equal. The heading copy is a separately authored native document with its full text preserved.",
+        "beforeRevision": "Frozen 433 source; complete 38-note native input",
+        "afterRevision": "Candidate 443 final v4 source; identical complete native input",
+        "before": "products/kanso/v08/iteration-443/before-structured-1440.png",
+        "after": "products/kanso/v08/iteration-443/after-structured-1440.png"
+      },
+      {
+        "id": "kanso443-structured-390",
+        "label": "Read the native heading copy · phone · 443",
+        "width": 390,
+        "height": 844,
+        "description": "The same complete 38-note workspace and full document at 390×844.",
+        "note": "Both native applications import the same complete workspace. All note, title and body values are equal. The heading copy is a separately authored native document with its full text preserved.",
+        "beforeRevision": "Frozen 433 source; complete 38-note native input",
+        "afterRevision": "Candidate 443 final v4 source; identical complete native input",
+        "before": "products/kanso/v08/iteration-443/before-structured-390.png",
+        "after": "products/kanso/v08/iteration-443/after-structured-390.png"
+      },
+      {
+        "id": "kanso443-structured-320",
+        "label": "Read the native heading copy · narrow phone · 443",
+        "width": 320,
+        "height": 568,
+        "description": "The same complete 38-note workspace and full document at 320×568.",
+        "note": "Both native applications import the same complete workspace. All note, title and body values are equal. The heading copy is a separately authored native document with its full text preserved.",
+        "beforeRevision": "Frozen 433 source; complete 38-note native input",
+        "afterRevision": "Candidate 443 final v4 source; identical complete native input",
+        "before": "products/kanso/v08/iteration-443/before-structured-320.png",
+        "after": "products/kanso/v08/iteration-443/after-structured-320.png"
+      },
       {
         "id": "kanso427-overview-desktop",
         "label": "Find your notes · desktop",
@@ -7873,95 +11640,858 @@ export const cases = [
       "phone": "kanso-refinement323-phone-normal"
     },
     "currentPublication": {
-      "release": "actual-refinement-427",
-      "report": "../reviews/v08/actual-refinement-427/RESULT.md",
-      "task": "Find a working note, keep writing, revisit a version and return to the same place.",
-      "beforeCommit": "Frozen 419 Index source",
-      "afterCommit": "Frozen 427 integrated source",
-      "capture": "Matched real application captures using the complete source input named for each view.",
+      "release": "kanso-list-497",
+      "beforeCommit": "Frozen Kanso 490 list; original 433 writing",
+      "afterCommit": "Frozen Kanso 497; one CSS owner",
+      "task": "Find similar long-named notes beside the preserved original, keep list metadata readable, and continue reading at phone width.",
       "changes": [
-        "The populated note list fits more complete entries while long notebook names stay readable.",
-        "Writing, save feedback and history controls share the existing header, preserving the short phone's reading area.",
-        "Document search, native editing, paragraph navigation and return-to-reading position stay connected."
+        "The compact list uses its existing measured row height without redundant outer padding, placing metadata above the separator.",
+        "All 38 original notes remain reachable in their complete original order.",
+        "The same complete original workshop note remains readable at 1440 and 390 px."
       ],
-      "checks": [
-        "Desktop comparison uses the complete 42-note input; the matched phone overview uses the separate complete 37-note input.",
-        "At 390×400, history reading height grows from 125.8125px to 239.8125px.",
-        "The same 1,583-character note retains all 32 paragraph destinations; the reading position returns to 690px after Back and reload."
-      ],
-      "kept": "Every original note and version payload, all 25 attachment files and the original unfinished draft remain. The complete 424 input and the separate 419 workspace are operated and exported independently.",
-      "iteration": "Seventeen changed source files; complete source and build archives, two complete native continuations and original failed attempts.",
-      "method": "Full content and viewport match for each pair. The 42-note and 37-note comparisons retain separate inputs. Native Undo/Redo, finding, history restore, save/reload and empty-recipient continuation are operated in the actual app.",
-      "review": "Independent 431: 89.7/100 (89.72 unrounded); daily use Yes; exceptional first sight No; world-class Not yet. Complete native transfer passes. Remaining findings concern consecutive title Undo, the 320px active-note label and sustained writing composition.",
-      "defaultViews": {
-        "desktop": "kanso427-overview-desktop",
-        "phone": "kanso427-overview-phone"
-      },
+      "kept": "Both empty recipients import the same full 38-note native workspace. Actual wheel traversal reaches every original note in its original order. The primary original note keeps all 1,594 characters at both captured widths.",
+      "review": "Frozen 497 records the targeted list correction: 35 metadata overlaps become zero, with all 38 original note identities and order retained. Independent review 493 assessed exact baseline Kanso 490: visual craft 7.7, desire to try 8.0, daily-use inclination 7.9 / Yes and world-class dimension 7.5 / No. Its first scores and full actual-use report remain unchanged. Independent image reviewer 498 viewed three exact 497 frames and assigned visual 8, try 8, daily intent 8 and world-class dimension 7 / No; that image-only response involved zero product runtime actions.",
+      "report": "../reviews/v08/kanso-list-497/REPORT.md",
       "evidence": [
         {
-          "label": "Changes, full work and original attempts",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-427/RESULT.md"
+          "label": "Frozen source and operated correction",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-list-497/REPORT.md"
         },
         {
-          "label": "Which frames are matched",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-427/FRAME-PAIRING.md"
+          "label": "Exact one-owner source map",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-list-497/SOURCE-MAP.json"
         },
         {
-          "label": "Complete source, build and native work",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-427/REVIEWER-START.md"
+          "label": "Executed complete 573-file reconstruction",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-list-497/SOURCE-REPLAY.json"
         },
         {
-          "label": "Complete receiving workspace",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-427/natives/final-receiver-workspace.zip"
+          "label": "Whole 38-note list traversal and separator measurements",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-list-497/03-matched-list.json"
         },
         {
-          "label": "Independent product review — 89.7/100",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-cold-431/PRODUCT.md"
+          "label": "Same original note from 433 to 497",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-list-497/PRIMARY-COMPARISON.json"
+        },
+        {
+          "label": "Complete original text at 1440 and 390 px",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-list-497/PRIMARY-ORIGINAL.json"
+        },
+        {
+          "label": "Retained first finding and entry correction",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-list-497/FIRST-FAILURES.md"
+        },
+        {
+          "label": "Complete public source reconstruction",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-list-497/REPRODUCE.md"
+        },
+        {
+          "label": "Independent actual review 493 of frozen baseline 490",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/daily-products-cold-493/KANSO-AFTER-USE.md"
+        },
+        {
+          "label": "Actual complete-collection primary frames",
+          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-list-497/PRIMARY-OVERVIEW.json"
+        },
+        {
+          "label": "Independent 498 first response to three exact 497 images",
+          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-skill-cold-498/KANSO-497-FIRST-VISUAL.md"
         }
       ],
+      "viewIds": [
+        "kanso497-initial-writing-390",
+        "kanso497-initial-writing-1440",
+        "kanso497-all-notes-1440",
+        "kanso497-all-notes-end-1440",
+        "kanso497-overview-1440",
+        "kanso497-overview-390"
+      ],
+      "defaultViews": {
+        "desktop": "kanso497-initial-writing-1440",
+        "phone": "kanso497-initial-writing-390"
+      },
+      "capture": "Two strict 490→497 compact-list pairs at 1440; complete-collection views at 1440/390; same-original 433→497 writing at 1440/390.",
+      "checks": [
+        "The normal build exited 0.",
+        "The public helper reconstructs all 573 complete source files: one changed CSS owner and 572 unchanged files.",
+        "Whole-list wheel traversal reaches all 38 original notes in order, with zero horizontal overflow and zero separator overlaps.",
+        "The complete 1,594-character original note remains exact at 1440 and 390 px."
+      ],
+      "iteration": "Frozen 497 addresses the compact-list finding from actual review 493 of 490. Earlier source-specific first impressions, after-use grades and native continuations retain their original candidates.",
+      "method": "Import the same complete native workspace into separate empty states, open the original note beside All notes, and traverse the complete list with ordinary wheel input. Compare metadata against actual row separators. Retain the original 433 screenshot when comparing the same complete original note with current 497.",
       "study": {
         "slug": "kanso",
-        "headline": "Stay with the writing.",
-        "description": "A clearer note list and more room to write. Productive UI keeps Kanso’s complete notes, versions, attachments and unfinished work together.",
-        "desktop": "kanso427-overview-desktop",
-        "phone": "kanso427-overview-phone",
-        "imageAlt": "Kanso presents complete working notes with their notebook names and recent activity in a continuous list.",
-        "imageCaption": "Candidate 427's populated overview. Desktop uses the complete 42-note input; the phone comparison uses its separate 37-note workspace.",
-        "conditions": "Each measurement compares the same full input, task and viewport. The source report keeps the two native workspaces separate and records all original attempts.",
+        "desktop": "kanso497-initial-writing-1440",
+        "phone": "kanso497-initial-writing-390",
+        "headline": "Keep the writing and its context readable.",
+        "description": "Read the preserved original and scan similar long-named notes without metadata crossing its row separator.",
+        "imageAlt": "Kanso 497 — the same complete original workshop note at 1440 and 390 px.",
+        "imageCaption": "The original 1,594-character note in frozen 497. Separate strict 490→497 list pairs retain all 38 original notes and their order.",
+        "conditions": "Primary writing compares the same original note in 433 and 497. Strict compact-list pairs compare the same complete native workspace in 490 and 497.",
         "metrics": [
           [
-            "Complete list rows · 390px",
-            "4",
-            "5"
+            "Overlapping metadata rows · full list",
+            "35",
+            "0"
           ],
           [
-            "Largest list row height",
-            "179.4px",
-            "127.7px"
+            "Minimum metadata-to-separator gap",
+            "−3.80 px",
+            "9.20 px"
           ],
           [
-            "History reading height · 390×400",
-            "125.8px",
-            "239.8px"
+            "Original notes reached in order",
+            "38",
+            "38"
           ],
           [
-            "Long notebook name · desktop",
-            "2 lines",
-            "1 line"
+            "Complete original note",
+            "1,594 characters",
+            "1,594 characters"
           ]
         ],
-        "native": "The final receiving workspace contains 43 notes, 165 versions, 25 attachments and the original unfinished draft with its file. A second, separate continuation contains 38 notes, 143 versions, 25 attachments and the original draft."
-      },
-      "viewIds": [
-        "kanso427-overview-desktop",
-        "kanso427-overview-phone",
-        "kanso427-empty-phone",
-        "kanso427-edit-short",
-        "kanso427-history-short",
-        "kanso427-map-desktop"
-      ]
+        "native": "Fresh native recipients import the same 38-note workspace. Ordinary scrolling reaches the complete original list, and the original note retains all 1,594 characters. Review 493's actual continuation and scores remain attributed to frozen 490."
+      }
     },
     "publicationHistory": [
+      {
+        "release": "kanso-reading-490",
+        "beforeCommit": "Frozen Kanso 485 matched collection/working views; initial 433 original writing",
+        "afterCommit": "Frozen Kanso 490; five presentation and copy owners",
+        "task": "Find and open the intended note, distinguish the original and working copy, and continue complete writing at desktop and phone widths.",
+        "changes": [
+          "The existing note picker says Open another note and 開啟另一篇筆記; its native handler remains the same.",
+          "The compact phone title gains 36.015625 px of width while its header remains 53 px.",
+          "Collection titles and previews use quieter emphasis and aligned desktop metadata; the desktop reading container narrows from 864 to 768 px."
+        ],
+        "kept": "Both empty native states imported the same complete 38-note workspace with equal complete list fields. The matched working text remains 1,594 characters. Actual continuation extends only the working copy to 1,643 characters, reloads it exactly, and returns to the unchanged 1,594-character original.",
+        "review": "Independent review 493 operated exact Kanso 490: visual craft 7.7, desire to try 8.0, daily-use inclination 7.9 / Yes, and world-class dimension 7.5 / No. Its original first scores remain 8.1 / 8.0 / 7.8 / 7.6. The complete working copy continued from 1,594 to 1,682 characters and reloaded exactly; returning to the original retained all 1,594 characters. The compact desktop list metadata collision remains a recorded finishing defect.",
+        "report": "../reviews/v08/daily-products-cold-493/KANSO-AFTER-USE.md",
+        "evidence": [
+          {
+            "label": "Frozen source and operated result",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-reading-490/REPORT.md"
+          },
+          {
+            "label": "Exact source map",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-reading-490/SOURCE-MAP.json"
+          },
+          {
+            "label": "Executed complete 573-file reconstruction",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-reading-490/SOURCE-REPLAY.json"
+          },
+          {
+            "label": "Eight strict matched pairs",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-reading-490/MATCHED-PAIRS.json"
+          },
+          {
+            "label": "Complete matched input and measurements",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-reading-490/03-matched-reading.json"
+          },
+          {
+            "label": "Bilingual native switching and exact continuation",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-reading-490/04-native-continuation.json"
+          },
+          {
+            "label": "Same original note: initial 433 to current 490",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-reading-490/PRIMARY-COMPARISON.json"
+          },
+          {
+            "label": "Current original writing source and text",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-reading-490/PRIMARY-ORIGINAL.json"
+          },
+          {
+            "label": "Retained first findings",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-reading-490/FIRST-FAILURES.md"
+          },
+          {
+            "label": "Complete public reconstruction instructions",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-reading-490/REPRODUCE.md"
+          },
+          {
+            "label": "Actual Chrome 200% and native focus",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-reading-490/NATIVE200.json"
+          },
+          {
+            "label": "Independent actual review 493 of this exact source",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/daily-products-cold-493/KANSO-AFTER-USE.md"
+          },
+          {
+            "label": "Original sealed first look 493",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/daily-products-cold-493/KANSO-FIRST-LOOK.md"
+          },
+          {
+            "label": "Complete native continuation and first driver failures",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/daily-products-cold-493/receipt.json"
+          }
+        ],
+        "viewIds": [
+          "kanso490-initial-writing-390",
+          "kanso490-initial-writing-1440",
+          "kanso490-overview-1440",
+          "kanso490-overview-390",
+          "kanso490-overview-320",
+          "kanso490-writing-1440",
+          "kanso490-writing-390",
+          "kanso490-writing-320",
+          "kanso490-reading-390",
+          "kanso490-reading-320"
+        ],
+        "defaultViews": {
+          "desktop": "kanso490-initial-writing-1440",
+          "phone": "kanso490-initial-writing-390"
+        },
+        "capture": "Eight strict 485→490 pairs across collection, writing and reading at 1440/390/320; two additional original-note comparisons use the frozen 433 before frames at 1440/390.",
+        "checks": [
+          "The normal build exited 0.",
+          "The public helper reconstructs all 573 files with complete bytes equal: five owners changed and 568 files unchanged.",
+          "All sixteen strict frames have zero horizontal overflow; captured collection strings and complete writing text match.",
+          "Actual 320 px bilingual note switching, working-copy continuation, normal reload and return to the original retained the exact full text.",
+          "Actual Chrome 200% records 1440×900/DPR1 → 720×450/DPR2, zero overflow, native focus, Escape and the complete 1,594-character note."
+        ],
+        "iteration": "Frozen 490 responds to the exact 485 findings from review 487. Earlier 480, 485 and their independent scores retain their original source association.",
+        "method": "Use the same complete native workspace in empty baseline and candidate states for the strict comparisons. Keep original and working note IDs distinct. The initial-to-current comparison uses the unchanged original; the intentional working-copy edit has its own receipt.",
+        "study": {
+          "slug": "kanso",
+          "desktop": "kanso490-initial-writing-1440",
+          "phone": "kanso490-initial-writing-390",
+          "headline": "Open the right note and keep writing.",
+          "description": "Clearer note switching, calmer collection scanning and a closer reading measure preserve the complete original and working copy.",
+          "imageAlt": "Kanso 490 — complete original workshop note in the native writing surface, with the note identity visible in its compact header.",
+          "imageCaption": "Frozen 490 original writing at 1440 and 390 px. The same original note retains all 1,594 characters; working-copy continuation is recorded separately.",
+          "conditions": "Strict 485→490 comparisons use the same 38-note input. Primary 433→490 images retain the same original note ID and complete body.",
+          "metrics": [
+            [
+              "320 px note-title space",
+              "147.98 px",
+              "184 px"
+            ],
+            [
+              "390 px note-title space",
+              "217.98 px",
+              "254 px"
+            ],
+            [
+              "Desktop reading container",
+              "864 px",
+              "768 px"
+            ],
+            [
+              "Mobile header height",
+              "53 px",
+              "53 px"
+            ]
+          ],
+          "native": "At 320 px, Open another note / 開啟另一篇筆記 uses the existing native picker. The working copy grows from 1,594 to 1,643 characters, reloads with the exact appended paragraph, and leaves the original 1,594-character note unchanged."
+        }
+      },
+      {
+        "release": "kanso-identity-485",
+        "beforeCommit": "Frozen Kanso 480 identity/collection; initial 433 writing",
+        "afterCommit": "Frozen Kanso 485",
+        "task": "Read the correct original or working note, keep its complete writing, and return through native navigation.",
+        "changes": [
+          "The compact phone title uses up to two lines inside its existing 53 px header.",
+          "All four tested original/working titles fit at 390 and 320 px, including the working-version distinction.",
+          "Reduced motion removes the native navigation backdrop animation while retaining its normal 220 ms reveal."
+        ],
+        "kept": "The complete 38-note input is imported into a genuinely empty state. Original list identity fields stay exact; the same original and working notes are rendered, and the native reading view retains 1,594 characters.",
+        "review": "Independent review 487 of exact Kanso 485: visual craft 8.4/10, core workflow quality 8.6/10, daily-use inclination 8.6/10 and Yes; exceptional/world-class outcome 8.1/10, not yet. The reviewer kept both similar documents in the 320 px picker, continued the correct working copy from 1,594 to 1,658 characters, reloaded, returned to the unchanged original, and exported the complete native workspace. Opening another note, overview emphasis, compact status and wide reading measure remain concrete deductions.",
+        "report": "../reviews/v08/final-native-cold-487/KANSO-PRODUCT.md",
+        "evidence": [
+          {
+            "label": "Frozen source and operated result",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-identity-485/REPORT.md"
+          },
+          {
+            "label": "Original failures and recoveries",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-identity-485/FIRST-FAILURES.md"
+          },
+          {
+            "label": "Exact complete source map",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-identity-485/SOURCE-MAP.json"
+          },
+          {
+            "label": "Executed complete public reconstruction",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-identity-485/SOURCE-REPLAY.json"
+          },
+          {
+            "label": "Exact source and frame association",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-identity-485/MATCHED-PAIRS.json"
+          },
+          {
+            "label": "Full phone title identities",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-identity-485/04-reading-identities-final.json"
+          },
+          {
+            "label": "Native reduced-motion replay",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-identity-485/05-native-motion.json"
+          },
+          {
+            "label": "Actual native Chrome 200%",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-identity-485/NATIVE200.json"
+          },
+          {
+            "label": "Original independent first look for Kanso 485",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-native-cold-487/KANSO-FIRST-LOOK.md"
+          },
+          {
+            "label": "Independent native product review 487",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-native-cold-487/KANSO-PRODUCT.md"
+          },
+          {
+            "label": "Full original and continued document text",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/final-native-cold-487/KANSO-RECEIPT.json"
+          },
+          {
+            "label": "Complete native values and direct bytes",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/final-native-cold-487/KANSO-NATIVE-RECEIPT.json"
+          }
+        ],
+        "viewIds": [
+          "kanso485-initial-writing-390",
+          "kanso485-overview-390",
+          "kanso485-initial-writing-1440",
+          "kanso485-overview-1440",
+          "kanso485-original-390",
+          "kanso485-working-390",
+          "kanso485-original-320",
+          "kanso485-working-320"
+        ],
+        "defaultViews": {
+          "desktop": "kanso485-initial-writing-1440",
+          "phone": "kanso485-initial-writing-390"
+        },
+        "capture": "Four scrolled reading-identity pairs at 390/320, plus actual frozen-source writing and collection at 1440/390. Each scrolled comparison retains its observed body scroll offset.",
+        "checks": [
+          "The public helper reconstructs all 573 files with complete bytes equal; two CSS owners change.",
+          "The normal source build exited 0.",
+          "Actual Chrome zoom changed 1440×900/DPR1 to 720×450/DPR2; native focus, Escape and reachable actions passed.",
+          "The recorded paired and primary frames have zero horizontal overflow.",
+          "Independent 487 retained 37 complete unchanged notes, all 148 original version binaries and all 25 attachment bytes; the intended working-copy continuation survived native export and ordinary reload."
+        ],
+        "iteration": "Frozen 485 follows 480. Independent 487 retains its first visual 8.4 and later dimension scores on this exact source. Any subsequent Kanso 490 changes and review keep their own source association.",
+        "method": "Compare the original and working note identities at each phone width using the same complete input; preserve each observed scroll position and the native motion preference.",
+        "study": {
+          "slug": "kanso",
+          "desktop": "kanso485-initial-writing-1440",
+          "phone": "kanso485-initial-writing-390",
+          "headline": "Know which note you are reading.",
+          "description": "Keep the original and working note titles visible in the compact phone header, with complete writing and native navigation.",
+          "imageAlt": "Kanso 485 — complete original workshop note in the native writing surface.",
+          "imageCaption": "Frozen 485 original writing view at 1440 and 390 px, using the complete supplied workspace.",
+          "conditions": "Frozen 480 → 485 on the same original/working notes at 390 and 320 px; the header remains 53 px.",
+          "metrics": [
+            [
+              "Complete phone title identities",
+              "1 of 4",
+              "4 of 4"
+            ],
+            [
+              "Compact header height",
+              "53 px",
+              "53 px"
+            ],
+            [
+              "Reduced-motion backdrop animations",
+              "1",
+              "0"
+            ]
+          ],
+          "native": "The complete 38-note input was restored into the reviewer’s new empty state. The working copy grew from 1,594 to 1,658 characters and reloaded exactly; the original remained unchanged. Native export retained all 148 original version binaries, all 25 attachment bytes and the original capture draft values. Author evidence separately records actual Chrome 200%."
+        }
+      },
+      {
+        "release": "native-finishing-480",
+        "beforeCommit": "Kanso 433 for initial writing; Kanso 472 for affected native surfaces",
+        "afterCommit": "Frozen Kanso 480 complete source",
+        "task": "Read the complete workshop note, locate work in the collection and use its native document actions.",
+        "changes": [
+          "The 320 px note title grows from 232 to 268 px by recovering space from repeated default icons and non-manual grips.",
+          "The 390 px document menu height changes from 658 to 389 px; 320 px internal overflow changes from 217 to 0 px.",
+          "Existing properties and workspace utilities stay inside their relevant native submenus, while repeated synced status is removed."
+        ],
+        "kept": "All 38 original notes and fields, 148 version records and payloads, 26 media files and the unfinished capture survive the final native UI export. The 25 attachment changes are installation-path rebasing; complete reading text remains 1,594 characters.",
+        "review": "Independent review 482: first visual craft 8.4/10; completed product use 8.6/10, daily use Yes, world-class No. The reviewer continued the original long note, organized and found it again, operated native Chrome 200% by keyboard, exported the complete workspace, restored it into a separately empty recipient, and continued the transferred unfinished draft. The 320 px scrolled header and uniform overview hierarchy remain the recorded craft deductions.",
+        "report": "../reviews/v08/kanso-cold-482/PRODUCT.md",
+        "evidence": [
+          {
+            "label": "Frozen author result",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/REPORT.md"
+          },
+          {
+            "label": "Exact source map",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/SOURCE-MAP.json"
+          },
+          {
+            "label": "Every paired source and input",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/MATCHED-PAIRS.json"
+          },
+          {
+            "label": "Complete public source reconstruction instructions",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/REPRODUCE.md"
+          },
+          {
+            "label": "First failures retained",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/FIRST-FAILURES.md"
+          },
+          {
+            "label": "Actual native Chrome 200% actions",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/native-finishing-480/26-native200-actions.json"
+          },
+          {
+            "label": "Actual 320 px text enlargement",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/native-finishing-480/29-text200-actions.json"
+          },
+          {
+            "label": "Complete original native preservation",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/native-finishing-480/31-complete-native-preservation.json"
+          },
+          {
+            "label": "Sealed original first look",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-cold-482/FIRST-LOOK.md"
+          },
+          {
+            "label": "Independent completed Kanso 480 product review",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-cold-482/PRODUCT.md"
+          },
+          {
+            "label": "Original complete notes and versions retained",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-cold-482/source-preservation.json"
+          },
+          {
+            "label": "Transfer into a separately empty recipient",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-cold-482/recipient-roundtrip.json"
+          },
+          {
+            "label": "Continued unfinished draft and original media",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-cold-482/final-preservation.json"
+          }
+        ],
+        "defaultViews": {
+          "desktop": "kanso480-initial-writing-1440",
+          "phone": "kanso480-initial-writing-390"
+        },
+        "capture": "Nine matched pairs: initial-to-final writing at 1440/390, collection at 1440/1024/390/320, and native document menu at 1440/390/320.",
+        "checks": [
+          "Complete source: 573 files, three changed and 570 unchanged.",
+          "Normal project builds exited 0; the final paired states report zero horizontal overflow.",
+          "Real headed zoom changed 1440×900/DPR1 to 720×450/DPR2; reachable actions, Escape and focus return passed.",
+          "Root-200% and all-text-200% native actions at 320 px preserved the complete original text.",
+          "Independent reviewer 482 completed the native source-to-empty-recipient journey and continued the transferred draft; original notes, version payloads and all 26 original media remain accounted for."
+        ],
+        "iteration": "Frozen 480 keeps its original 8.4 first response and later 8.6 actual-use verdict. Separate Kanso 485 owns the subsequent header and reduced-motion changes; its review retains its own source association.",
+        "method": "Initial pairs use the same complete input in the original 447/433 baseline and frozen 480; affected-surface pairs use 473/472. Match source, route, native input and viewport for every comparison.",
+        "viewIds": [
+          "kanso480-initial-writing-1440",
+          "kanso480-initial-writing-390",
+          "kanso480-overview-1440",
+          "kanso480-overview-1024",
+          "kanso480-overview-390",
+          "kanso480-overview-320",
+          "kanso480-document-menu-1440",
+          "kanso480-document-menu-390",
+          "kanso480-document-menu-320"
+        ]
+      },
+      {
+        "release": "kanso-overview-472",
+        "beforeCommit": "Frozen Kanso 466 complete source",
+        "afterCommit": "Frozen Kanso 472 A; four native source owners",
+        "task": "Find the relevant workshop note in the complete collection and continue its original full writing.",
+        "changes": [
+          "The desktop collection shows the note excerpts in a complete-width layout.",
+          "The 320 px header height changes from 118.6 to 60 px; the note title grows from 127 to 232 px, and complete visible rows from three to four.",
+          "Existing note-menu priority, mobile search and the main landmark stay with the native owners."
+        ],
+        "kept": "The full 38-note input, 148 original version records and payloads, 26 media files and unfinished capture remain preserved. The writing comparisons retain the complete 1,594-character text.",
+        "review": "Independent review 479: eight native images, first visual craft 7.6/10, world-class No. The reviewer was interested in trying the workshop handoff and did not choose an immediate main-notebook switch from those images. The planned 472 runtime ended before it began. Its later source-adoption Yes belongs to frozen Skill 476.",
+        "report": "../reviews/v08/kanso-cold-479/PRODUCT-FIRST-SCOPE.md",
+        "evidence": [
+          {
+            "label": "Frozen source and authored work",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-overview-472/REPORT.md"
+          },
+          {
+            "label": "Matched measurements",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-overview-472/BENCHMARK.json"
+          },
+          {
+            "label": "Complete public-source reconstruction",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-overview-472/28-public-reconstruction-final.json"
+          },
+          {
+            "label": "All original native records and media",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-overview-472/31-complete-native-preservation.json"
+          },
+          {
+            "label": "Original independent first look",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-cold-479/FIRST-LOOK.md"
+          },
+          {
+            "label": "Sealed image-only scope",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-cold-479/PRODUCT-FIRST-SCOPE.md"
+          }
+        ],
+        "defaultViews": {
+          "desktop": "kanso472-writing-1440",
+          "phone": "kanso472-writing-390"
+        },
+        "capture": "Four collection pairs at 1440, 1024, 390 and 320 px, plus two full-writing pairs at 1440 and 390 px; all use the identical complete native input.",
+        "checks": [
+          "The public helper reconstructs all 573 source files with complete bytes equal; the normal build exited 0.",
+          "Matched full text and native preservation retain the original complete workspace.",
+          "The actual native menu, keyboard focus and 200% paths are recorded in the author evidence."
+        ],
+        "iteration": "Frozen selected A follows 466. Independent 479's original image-only score remains attached to 472.",
+        "method": "Use the same full native input and viewport for both sources; preserve author operations and independent image judgments under their own evidence.",
+        "viewIds": [
+          "kanso472-overview-1440",
+          "kanso472-overview-1024",
+          "kanso472-overview-390",
+          "kanso472-overview-320",
+          "kanso472-writing-1440",
+          "kanso472-writing-390"
+        ]
+      },
+      {
+        "release": "Final Kanso 443 v4, 11-file source overlay over frozen 433",
+        "viewIds": [
+          "kanso443-overview-1440",
+          "kanso443-overview-390",
+          "kanso443-overview-320",
+          "kanso443-reading-1440",
+          "kanso443-reading-390",
+          "kanso443-reading-320",
+          "kanso443-structured-1440",
+          "kanso443-structured-390",
+          "kanso443-structured-320"
+        ],
+        "defaultViews": {
+          "desktop": "kanso443-structured-1440",
+          "phone": "kanso443-structured-390"
+        },
+        "report": "../reviews/v08/ordinary-refinement-443/RESULT.md",
+        "task": "Find, read, write and continue complete notes across desktop and phone.",
+        "beforeCommit": "Frozen 433 complete source",
+        "afterCommit": "Frozen 443 final v4 source",
+        "capture": "Nine native before/after pairs share the same complete 38-note input. Full titles and document body values are equal.",
+        "changes": [
+          "The compact header leaves the note central, with native mobile formatting and a readable full title.",
+          "Ordinary text selection and native block operations keep their correct editing modes.",
+          "The complete capture draft remains available with a 44px Save control at short phone heights.",
+          "The medium-width editor gutter keeps native block controls visible; real browser 200% zoom remains operable."
+        ],
+        "checks": [
+          "Normal TypeScript/Vite build exits 0.",
+          "Nine matched before/after pairs preserve complete note values and have zero horizontal overflow.",
+          "Nine responsive widths were inspected; observed tablet clipping was repaired and the actual visible controls replayed.",
+          "Native add/delete/drag, paused title typing, Undo/Redo, actual 200% browser zoom and complete export/import/continued work were operated."
+        ],
+        "kept": "All 36 earliest original notes, 144 original version payloads and 26 media files survive the final 39-note recipient workspace unchanged. Complete pending capture content and its original file remain available.",
+        "iteration": "The source is frozen after the native-editor, header, control-contrast and tablet-gutter refinements. Independent reviewer 458 operated this exact candidate and completed a separate native handoff.",
+        "method": "Original failing sequences are retained; corrections are compared on the same content and device sizes. Native media use stable IDs and direct byte equality.",
+        "review": "Independent review 458: first visual response 8.3/10; completed product assessment 8.7/10. Daily use Yes. World-class UI/UX No; remaining deductions concern action discovery and reading density at 320px.",
+        "evidence": [
+          {
+            "label": "Current source and observed work",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/ordinary-refinement-443/RESULT.md"
+          },
+          {
+            "label": "Nine matched pairs",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/ordinary-refinement-443/MATCHED-PAIRS.json"
+          },
+          {
+            "label": "Complete native preservation",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/ordinary-refinement-443/84-original-input-final-native.json"
+          },
+          {
+            "label": "Benchmark scope",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/ordinary-refinement-443/BENCHMARK.json"
+          },
+          {
+            "label": "Original first failures",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/ordinary-refinement-443/FIRST-FAILURES.md"
+          },
+          {
+            "label": "Run the exact candidate",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/ordinary-refinement-443/REVIEWER-START.md"
+          },
+          {
+            "label": "Independent product review 458",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-458/PRODUCT.md"
+          },
+          {
+            "label": "Independent native continuation",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-cold-458/56-input-to-recipient-continued-native.json"
+          }
+        ],
+        "study": {
+          "slug": "kanso",
+          "desktop": "kanso443-structured-1440",
+          "phone": "kanso443-structured-390",
+          "headline": "Stay with the writing.",
+          "description": "Kanso keeps a clear reading surface while complete note editing, history, native files and continued work remain available on desktop and phone.",
+          "imageAlt": "Kanso's complete workshop note with native section headings and compact editing controls.",
+          "imageCaption": "Actual Kanso 443 at 1440×900; the phone view uses the same full native document at 390×844.",
+          "conditions": "Nine matched pairs use the identical 38-note native workspace, with original notes and a separately authored full-text heading copy. The full preservation comparison spans the earlier 36-note input through author and recipient work.",
+          "metrics": [
+            [
+              "Matched note/title/body values",
+              "Complete 38-note input",
+              "Equal in all 9 pairs"
+            ],
+            [
+              "Original notes retained through continuation",
+              "36 complete notes",
+              "36 unchanged; 39 total after new work"
+            ],
+            [
+              "Original history payloads retained",
+              "144 complete versions",
+              "144 unchanged; 149 total after new work"
+            ],
+            [
+              "Original media files retained",
+              "26 original files",
+              "26 byte-equal files"
+            ]
+          ],
+          "native": "The author exports 38 notes and 148 versions. A fresh recipient imports them, creates and corrects another substantial note, reloads it and exports 39 notes and 149 versions. Four complete native branches remain independently available."
+        }
+      },
+      {
+        "release": "kanso-finish-466",
+        "beforeCommit": "Frozen Kanso 461 complete source",
+        "afterCommit": "Frozen Kanso 466 selected composition A; six-file overlay over 461",
+        "task": "Read, write and organize a useful workshop handoff, then continue the complete native workspace in an empty recipient.",
+        "changes": [
+          "The centered document retains its paper-and-ink composition; visible desktop header commands reduce from 12 to 6.",
+          "The existing note menu owns properties, body search, history and scheduling. At 390 and 320 px, the title gains 46 px of width while visible header controls reduce from four to three.",
+          "The native formatting popover closes without its 250 ms visible closing snapshot. Selection, native formatting and undo/redo remain in the existing editor owners."
+        ],
+        "kept": "All 38 original note records, 148 original version payloads, 26 media payloads and the unfinished capture remain unchanged in independent review 470. Its recipient continues the new handoff and exports 39 notes and 155 versions. The author's separate recipient branch contains 39 notes and 151 versions.",
+        "review": "Independent review 470: first visual response 8.0/10; completed product assessment 8.2/10. Willing to use Yes. World-class UI/UX No. The reading and writing surface is stronger than the desktop overview; tall title/date rows hide useful context and the long actions menu gives ordinary and specialist work similar emphasis. Original first attempts and recoveries remain in the report.",
+        "report": "../reviews/v08/actual-cold-470/PRODUCT.md",
+        "evidence": [
+          {
+            "label": "Frozen source and authored work",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-finish-466/REPORT.md"
+          },
+          {
+            "label": "Matched full-content observations and affected native work",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-finish-466/VERIFICATION.json"
+          },
+          {
+            "label": "Public reconstruction — 573 complete source files equal",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-finish-466/14-public-reconstruction.json"
+          },
+          {
+            "label": "Reconstruct and run the exact public source",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-finish-466/HANDOFF.md"
+          },
+          {
+            "label": "Original author first failures",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-finish-466/FIRST-FAILURES.md"
+          },
+          {
+            "label": "Independent first visual response",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-470/FIRST-GLANCE.md"
+          },
+          {
+            "label": "Independent product review — 8.2/10",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-470/PRODUCT.md"
+          },
+          {
+            "label": "Independent review and selected evidence",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-470/README.md"
+          }
+        ],
+        "viewIds": [
+          "kanso466-reading-1440",
+          "kanso466-reading-390",
+          "kanso466-reading-320",
+          "kanso466-structured-1440",
+          "kanso466-structured-390",
+          "kanso466-structured-320"
+        ],
+        "defaultViews": {
+          "desktop": "kanso466-structured-1440",
+          "phone": "kanso466-structured-390"
+        },
+        "capture": "Six matched before/after pairs use the same complete 38-note native input at 1440×900, 390×844 and 320×568. Every displayed title and full document body is equal. Author-created notes, overview states and recipient work remain in separate named frames.",
+        "checks": [
+          "The complete public reconstruction contains 573 files and is byte-equal to the already-built frozen source. The recorded normal build exited 0.",
+          "All six matched pairs retain complete title/body values with zero horizontal overflow.",
+          "Native body search, formatting, undo/redo after reload, menu focus and actual Chrome 200% were operated.",
+          "Independent review 470 completed writing, organization, narrow and actual native-zoom continuation, full export/import and meaningful recipient continuation."
+        ],
+        "iteration": "Frozen selected composition A follows 461. The retained composition B is an injected prototype and is absent from this normal build. Reviewer 470 operated exact 466, then separately assessed Skill 468.",
+        "method": "Compare the complete original contents in identical native contexts. Preserve the initial toolbar frames and timing observations; keep each independent recipient branch and score attached to its actual candidate."
+      },
+      {
+        "release": "kanso-refinement-461",
+        "beforeCommit": "Frozen Kanso 443 final v4 complete source",
+        "afterCommit": "Frozen Kanso 461; five-file overlay over 443",
+        "task": "Read, write, organize and continue complete notes across desktop, narrow screens and an empty native recipient.",
+        "changes": [
+          "The narrow reading gutter gains 24 px of useful body width while retaining 17 px type.",
+          "Native Insert exposes checklist and writing-block actions in the existing toolbar.",
+          "Native block history restores the insertion position after empty-block undo and redo; Escape returns focus from the portal menu to its original trigger.",
+          "The note Move action is reachable earlier in the existing action menu."
+        ],
+        "kept": "All 38 original notes, 148 version payloads, 26 media files and the pending capture survive the author's 39-note, 152-version recipient continuation. In independent review 464, all original note contents and media survive; one original note retains two changed activity timestamps after the reviewer's mistaken page move and UI recovery.",
+        "review": "Independent review 464: first visual response 8.0/10; completed product assessment 8.2/10. Daily use Yes. World-class UI/UX No. The toolbar timing addendum identifies the original reading screenshot as an immediate post-click capture; no settled 400 ms state was measured in that review. Original scores and frames remain unchanged.",
+        "report": "../reviews/v08/actual-cold-464/PRODUCT.md",
+        "evidence": [
+          {
+            "label": "Frozen source and complete native work",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-refinement-461/RESULT.md"
+          },
+          {
+            "label": "Six complete-content matched pairs",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-refinement-461/29-final-matched-pairs.json"
+          },
+          {
+            "label": "Public 573-file reconstruction and normal build",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-refinement-461/40-public-source-reconstruction.json"
+          },
+          {
+            "label": "Reconstruct and run the exact public source",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/current-refinements-456/KANSO461-RUN.md"
+          },
+          {
+            "label": "Original author first failures",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-refinement-461/FIRST-FAILURES.md"
+          },
+          {
+            "label": "Independent first visual response",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-464/FIRST-RESPONSE.md"
+          },
+          {
+            "label": "Independent product review — 8.2/10",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-464/PRODUCT.md"
+          },
+          {
+            "label": "Toolbar capture timing addendum",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-464/TOOLBAR-TIMING-ADDENDUM.md"
+          },
+          {
+            "label": "Independent transfer and continued work",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-cold-464/29-transfer-and-continuation.json"
+          }
+        ],
+        "viewIds": [
+          "kanso461-reading-1440",
+          "kanso461-reading-390",
+          "kanso461-reading-320",
+          "kanso461-structured-1440",
+          "kanso461-structured-390",
+          "kanso461-structured-320"
+        ],
+        "defaultViews": {
+          "desktop": "kanso461-structured-1440",
+          "phone": "kanso461-structured-390"
+        },
+        "capture": "Six before/after pairs use the same complete 38-note native workspace. Every displayed title and full document body is equal. The separate 39-note author overview and reading states remain separately named.",
+        "checks": [
+          "The public helper reconstructed all 573 source files with direct complete byte equality; the normal build exited 0.",
+          "All six matched pairs preserve complete title and body values with zero horizontal overflow.",
+          "Native checklist insertion, keyboard and toolbar undo/redo, reload before continuation, block move/delete, note Move and actual Chrome 200% were operated.",
+          "The author and independent reviewer each restored a complete export into an empty native recipient and continued meaningful work."
+        ],
+        "iteration": "Frozen five-file candidate 461 follows the native insertion, cursor restoration, menu focus and narrow reading refinements. Reviewer 464 used this exact source and build.",
+        "method": "Compare complete native contents at identical viewport sizes; preserve every first failed sequence and keep later timing observations in an additive report."
+      },
+      {
+        "release": "actual-refinement-427",
+        "report": "../reviews/v08/actual-refinement-427/RESULT.md",
+        "task": "Find a working note, keep writing, revisit a version and return to the same place.",
+        "beforeCommit": "Frozen 419 Index source",
+        "afterCommit": "Frozen 427 integrated source",
+        "capture": "Matched real application captures using the complete source input named for each view.",
+        "changes": [
+          "The populated note list fits more complete entries while long notebook names stay readable.",
+          "Writing, save feedback and history controls share the existing header, preserving the short phone's reading area.",
+          "Document search, native editing, paragraph navigation and return-to-reading position stay connected."
+        ],
+        "checks": [
+          "Desktop comparison uses the complete 42-note input; the matched phone overview uses the separate complete 37-note input.",
+          "At 390×400, history reading height grows from 125.8125px to 239.8125px.",
+          "The same 1,583-character note retains all 32 paragraph destinations; the reading position returns to 690px after Back and reload."
+        ],
+        "kept": "Every original note and version payload, all 25 attachment files and the original unfinished draft remain. The complete 424 input and the separate 419 workspace are operated and exported independently.",
+        "iteration": "Seventeen changed source files; complete source and build archives, two complete native continuations and original failed attempts.",
+        "method": "Full content and viewport match for each pair. The 42-note and 37-note comparisons retain separate inputs. Native Undo/Redo, finding, history restore, save/reload and empty-recipient continuation are operated in the actual app.",
+        "review": "Independent 431: 89.7/100 (89.72 unrounded); daily use Yes; exceptional first sight No; world-class Not yet. Complete native transfer passes. Remaining findings concern consecutive title Undo, the 320px active-note label and sustained writing composition.",
+        "defaultViews": {
+          "desktop": "kanso427-overview-desktop",
+          "phone": "kanso427-overview-phone"
+        },
+        "evidence": [
+          {
+            "label": "Changes, full work and original attempts",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-427/RESULT.md"
+          },
+          {
+            "label": "Which frames are matched",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-427/FRAME-PAIRING.md"
+          },
+          {
+            "label": "Complete source, build and native work",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-427/REVIEWER-START.md"
+          },
+          {
+            "label": "Complete receiving workspace",
+            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-427/natives/final-receiver-workspace.zip"
+          },
+          {
+            "label": "Independent product review — 89.7/100",
+            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-cold-431/PRODUCT.md"
+          }
+        ],
+        "study": {
+          "slug": "kanso",
+          "headline": "Stay with the writing.",
+          "description": "A clearer note list and more room to write. Productive UI keeps Kanso’s complete notes, versions, attachments and unfinished work together.",
+          "desktop": "kanso427-overview-desktop",
+          "phone": "kanso427-overview-phone",
+          "imageAlt": "Kanso presents complete working notes with their notebook names and recent activity in a continuous list.",
+          "imageCaption": "Candidate 427's populated overview. Desktop uses the complete 42-note input; the phone comparison uses its separate 37-note workspace.",
+          "conditions": "Each measurement compares the same full input, task and viewport. The source report keeps the two native workspaces separate and records all original attempts.",
+          "metrics": [
+            [
+              "Complete list rows · 390px",
+              "4",
+              "5"
+            ],
+            [
+              "Largest list row height",
+              "179.4px",
+              "127.7px"
+            ],
+            [
+              "History reading height · 390×400",
+              "125.8px",
+              "239.8px"
+            ],
+            [
+              "Long notebook name · desktop",
+              "2 lines",
+              "1 line"
+            ]
+          ],
+          "native": "The final receiving workspace contains 43 notes, 165 versions, 25 attachments and the original unfinished draft with its file. A second, separate continuation contains 38 notes, 143 versions, 25 attachments and the original draft."
+        },
+        "viewIds": [
+          "kanso427-overview-desktop",
+          "kanso427-overview-phone",
+          "kanso427-empty-phone",
+          "kanso427-edit-short",
+          "kanso427-history-short",
+          "kanso427-map-desktop"
+        ]
+      },
       {
         "release": "novice-builder-419",
         "report": "../reviews/v08/novice-builder-419/RESULT.md",

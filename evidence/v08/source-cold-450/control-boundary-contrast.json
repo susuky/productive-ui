@@ -1,0 +1,151 @@
+{
+  "review_id": "source-cold-450",
+  "method": "Static numerical analysis of opaque sRGB values declared in candidate sources. The candidate program and browser were not run.",
+  "applicable_control": "The empty input#sample-field.pui-control in the generated component dialog; the same class styles the edit fields.",
+  "source_paths": [
+    "docs/reviews/v08/skill-refinement-445/candidate/data/design-catalog.json",
+    "docs/reviews/v08/skill-refinement-445/candidate/scripts/material-system.py",
+    "docs/reviews/v08/skill-refinement-445/candidate/assets/production.css",
+    "docs/reviews/v08/skill-refinement-445/candidate/scripts/audit-interface.mjs"
+  ],
+  "source_relationships": [
+    "build_system copies the style palette, including border.",
+    "ground is #ffffff for light palettes and #151820 when background relative luminance is below 0.2.",
+    "raised blends background toward ground at 0.86, rounding each sRGB channel.",
+    ".pui-control uses border: 1px solid var(--color-border) and background: var(--color-raised).",
+    ".pui-dialog uses background: var(--color-background).",
+    "The generated sample input has neither an initial value nor a placeholder.",
+    "audit-interface.mjs examines text samples for contrast; its control checks cover target size, accessible name, ancestor clipping and popup position, without a control-boundary contrast check."
+  ],
+  "formula": {
+    "channel_linearization": "For channel c in [0,1], c/12.92 when c <= 0.04045; otherwise ((c+0.055)/1.055)^2.4.",
+    "luminance": "L = 0.2126 R + 0.7152 G + 0.0722 B after channel linearization.",
+    "contrast": "(max(L1,L2)+0.05)/(min(L1,L2)+0.05).",
+    "boundary_threshold": 3
+  },
+  "normative_interpretation_source": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+  "interpretation": "For an empty custom input whose shape identifies the editable region, either an identifying boundary or its contrasting fill needs to supply the visual cue. Every supplied style's border and fill contrast ratios are below 3:1 for this source-defined state.",
+  "rows": [
+    {
+      "style": "field-notes",
+      "border": "#DCD7C6",
+      "raised": "#fdfdfc",
+      "background": "#F4F1E8",
+      "border_to_raised": 1.415,
+      "border_to_background": 1.275,
+      "raised_to_background": 1.11,
+      "body_text_to_background": 10.722
+    },
+    {
+      "style": "ink-lab",
+      "border": "#D8DBDF",
+      "raised": "#fefefd",
+      "background": "#F7F7F2",
+      "border_to_raised": 1.376,
+      "border_to_background": 1.293,
+      "raised_to_background": 1.065,
+      "body_text_to_background": 16.066
+    },
+    {
+      "style": "clay-shelf",
+      "border": "#D8C2AA",
+      "raised": "#fdfcfa",
+      "background": "#F1E7DA",
+      "border_to_raised": 1.676,
+      "border_to_background": 1.406,
+      "raised_to_background": 1.192,
+      "body_text_to_background": 11.113
+    },
+    {
+      "style": "night-observatory",
+      "border": "#30424C",
+      "raised": "#151921",
+      "background": "#121D25",
+      "border_to_raised": 1.684,
+      "border_to_background": 1.636,
+      "raised_to_background": 1.03,
+      "body_text_to_background": 14.619
+    },
+    {
+      "style": "signal-red",
+      "border": "#DBD5CB",
+      "raised": "#fefefd",
+      "background": "#FBF9F4",
+      "border_to_raised": 1.446,
+      "border_to_background": 1.387,
+      "raised_to_background": 1.043,
+      "body_text_to_background": 15.485
+    },
+    {
+      "style": "coastal-index",
+      "border": "#CDDCE0",
+      "raised": "#fdfdfd",
+      "background": "#F0F3EF",
+      "border_to_raised": 1.385,
+      "border_to_background": 1.259,
+      "raised_to_background": 1.1,
+      "body_text_to_background": 10.381
+    },
+    {
+      "style": "carbon-workshop",
+      "border": "#505755",
+      "raised": "#171a20",
+      "background": "#202323",
+      "border_to_raised": 2.353,
+      "border_to_background": 2.138,
+      "raised_to_background": 1.1,
+      "body_text_to_background": 13.773
+    },
+    {
+      "style": "botanical-ledger",
+      "border": "#CCD6BF",
+      "raised": "#fdfdfc",
+      "background": "#EFF2E7",
+      "border_to_raised": 1.48,
+      "border_to_background": 1.329,
+      "raised_to_background": 1.114,
+      "body_text_to_background": 10.215
+    },
+    {
+      "style": "electric-type",
+      "border": "#D2C1EA",
+      "raised": "#fdfcfe",
+      "background": "#F1EBF9",
+      "border_to_raised": 1.635,
+      "border_to_background": 1.433,
+      "raised_to_background": 1.141,
+      "body_text_to_background": 13.863
+    },
+    {
+      "style": "museum-card",
+      "border": "#D9D1C1",
+      "raised": "#fefefc",
+      "background": "#F8F5EC",
+      "border_to_raised": 1.503,
+      "border_to_background": 1.392,
+      "raised_to_background": 1.08,
+      "body_text_to_background": 12.417
+    },
+    {
+      "style": "cobalt-civic",
+      "border": "#CAD5E1",
+      "raised": "#fdfefe",
+      "background": "#F2F5F8",
+      "border_to_raised": 1.472,
+      "border_to_background": 1.36,
+      "raised_to_background": 1.083,
+      "body_text_to_background": 12.167
+    },
+    {
+      "style": "saffron-table",
+      "border": "#E7D3A4",
+      "raised": "#fefdfa",
+      "background": "#FBF2D8",
+      "border_to_raised": 1.449,
+      "border_to_background": 1.319,
+      "raised_to_background": 1.098,
+      "body_text_to_background": 11.286
+    }
+  ],
+  "recommended_correction": "Separate decorative rule color from an essential control-boundary role; select a boundary with at least 3:1 against its adjacent source colors and carry that role into the generated CSS. Add a scoped check for generated empty inputs."
+}

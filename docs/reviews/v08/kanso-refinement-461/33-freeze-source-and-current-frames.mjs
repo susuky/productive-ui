@@ -1,0 +1,17 @@
+export default async function(s){
+ const files=['src/App.tsx','src/components/BlockEditor.tsx','src/components/MarkdownEditor.css','src/lib/documentUndo.ts','src/visual-direction-444.css'];
+ const handoff=s.path.join(s.artifacts,'handoff'),overlay=s.path.join(handoff,'source-overlay');await s.fs.mkdir(overlay,{recursive:true});
+ const rows=[];for(const file of files){const before=await s.fs.readFile(s.path.join(s.baselineSource,file)),after=await s.fs.readFile(s.path.join(s.source,file));if(before.equals(after))throw Error('Expected changed source '+file);const dest=s.path.join(overlay,file);await s.fs.mkdir(s.path.dirname(dest),{recursive:true});await s.fs.writeFile(dest,after);rows.push({file,beforeBytes:before.length,afterBytes:after.length,overlayExact:after.equals(await s.fs.readFile(dest))});}
+ async function inventory(dir,prefix=''){const result=[];for(const e of await s.fs.readdir(s.path.join(dir,prefix),{withFileTypes:true})){if(['node_modules','.git','dist'].includes(e.name))continue;const rel=s.path.join(prefix,e.name);if(e.isDirectory())result.push(...await inventory(dir,rel));else if(e.isFile())result.push(rel);}return result.sort();}
+ const baseline=await inventory(s.baselineSource),candidate=await inventory(s.source),unexpected=[];for(const file of baseline){if(files.includes(file))continue;try{if(!(await s.fs.readFile(s.path.join(s.baselineSource,file))).equals(await s.fs.readFile(s.path.join(s.source,file))))unexpected.push(file);}catch{unexpected.push(file);}}
+ const added=candidate.filter(x=>!baseline.includes(x));if(unexpected.length||added.length)throw Error('Unexpected non-overlay source differences '+JSON.stringify({unexpected,added}));
+ const sourceMap={source:s.source,dist:s.dist,baselineSource:s.baselineSource,baselineDist:s.baselineDist,baselineFiles:baseline.length,candidateFiles:candidate.length,changed:rows,otherSourceFilesEqual:true,sourceChain:'Public Kanso 427 source archive, apply public 433 overlay, apply public 443 overlay, then these five files.'};await s.fs.writeFile(s.path.join(handoff,'SOURCE-MAP.json'),JSON.stringify(sourceMap,null,2)+'\n');await s.record('33-source-map.json',sourceMap);
+ const p=s.candidatePage;s.page=p;const frames=[];
+ for(const[width,height]of[[1440,900],[390,844],[320,568]]){
+  await p.setViewportSize({width,height});await p.goto(s.noteUrl);await p.getByRole('textbox',{name:'筆記內容',exact:true}).waitFor();await p.evaluate(()=>document.fonts.ready);
+  const pane=p.locator('.note-workspace.kind-document').filter({visible:true});await pane.hover();await p.mouse.wheel(0,-100000);await s.delay(150);await p.locator('.content-toolbar').click({position:{x:4,y:4}});await s.shot('33-author-reading-'+width,p);frames.push({state:'author-reading',width,height,path:'33-author-reading-'+width+'.png',url:p.url()});
+  const home=p.getByRole('button',{name:width>760?'kanso 筆記總覽':'筆記總覽',exact:true}).filter({visible:true});await home.click();await s.delay(180);await p.evaluate(()=>document.fonts.ready);await s.shot('33-overview-'+width,p);frames.push({state:'overview',width,height,path:'33-overview-'+width+'.png',url:p.url()});
+ }
+ await s.record('33-current-frame-source-map.json',{source:s.source,dist:s.dist,noteCount:39,frameInput:'Original complete 38-note workspace plus the new 461 author note; these are standalone candidate frames, separate from the exact-content 29 matched pairs.',frames});
+ s.finalSourceFiles=files;s.handoff=handoff;return{sourceMap,frames,disk:await s.disk()};
+}

@@ -1,0 +1,37 @@
+.lab-report{height:100dvh;overflow:auto;padding:28px 24px 64px;background:var(--bg,#fafaf7);color:var(--text,#223d31)}
+.lab-report-head{max-width:900px;margin-bottom:40px}.lab-report h1{font-size:1.75rem;margin:0 0 12px}.lab-report-head p{font-size:1rem;line-height:1.6}
+.lab-scenario{margin:0 0 44px}.lab-scenario h2{font-size:1.25rem;margin:0 0 6px}.lab-scenario>p{font-size:0.875rem;margin:0 0 12px;color:var(--muted,#637165)}
+.lab-case-scroll{max-width:100%;overflow:auto;padding-bottom:4px}.lab-case,.lab-squeezed{max-width:none;box-shadow:0 0 0 1px #cbd2c5;overflow:hidden}
+.lab-case iframe,.lab-squeezed iframe{display:block;border:0;flex:0 0 auto;max-width:none;background:#fff}
+.lab-squeezed{display:flex}.lab-sibling{width:180px;flex:0 0 180px;padding:16px;background:#e8e9e6}
+.lab-finding{max-width:900px;color:#8c351b!important;border-left:3px solid #a44126;padding-left:12px}
+@media(max-width:600px){.lab-report{padding:20px 12px}.lab-report h1{font-size:1.5rem}}
+
+.lab-workbench{container:lab-workbench/inline-size;height:100dvh;overflow:auto;padding:20px 24px;background:#f0f0ee;color:#171717;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.lab-bench-head{display:flex;align-items:center;gap:10px;margin:0 auto 16px;max-width:1256px;height:36px}
+.lab-bench-head h1{font:600 1.25rem/1.2 system-ui;margin:0;margin-right:auto;color:#171717}
+.lab-bench-head a,.lab-bench-head button{all:unset;box-sizing:border-box;font:500 0.8125rem/1.2 system-ui;cursor:pointer;padding:8px;border-radius:4px;color:#262626}
+.lab-bench-head a:hover,.lab-bench-head button:hover{background:#ddd}
+.lab-bench-head a:focus-visible,.lab-bench-head button:focus-visible{outline:2px solid #111;outline-offset:2px}
+.lab-state-layout{display:flex;flex-direction:column;gap:12px;max-width:1024px;margin:auto}
+.lab-switcher{all:unset;display:none;flex-direction:column;gap:16px;padding:6px;background:#181818;color:#fff;border-radius:10px;max-height:calc(100dvh - 96px);overflow-y:auto;font:0.8125rem/1.2 system-ui}
+.lab-state-group{display:flex;flex-direction:column;gap:2px}
+.lab-state-group h2{display:flex;gap:6px;margin:0;padding:8px 10px 4px;font:600 0.75rem/1.2 system-ui;color:#aaa}
+.lab-switcher button{all:unset;box-sizing:border-box;padding:9px 10px;color:#ccc;cursor:pointer;line-height:1.4;border-radius:5px;transition:font-weight 150ms ease}
+.lab-switcher button[aria-pressed=true]{background:#3c3c3c;color:#fff;font-weight:650}
+.lab-switcher button:hover{background:#303030}.lab-switcher button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.lab-select{display:flex;align-items:center;gap:12px;min-width:0;height:38px}
+.lab-select select{box-sizing:border-box;width:100%;height:38px;min-width:0;border:0;border-radius:6px;background:#181818;color:#fff;padding:7px 12px;font:500 0.875rem/1.2 system-ui}
+.lab-select select:focus-visible{outline:2px solid #333;outline-offset:2px}.lab-select span{font:13px system-ui;white-space:nowrap;color:#444}
+.lab-state-stage{height:calc(100dvh - 142px);min-height:300px;min-width:0;background:white;box-shadow:0 0 0 1px #c7c7c2}
+.lab-state-stage iframe{width:100%;height:100%;border:0;display:block}
+.lab-controls-hidden .lab-switcher,.lab-controls-hidden .lab-select{visibility:hidden}
+@container lab-workbench (min-width:1256px){.lab-state-layout{display:grid;grid-template-columns:208px 1024px;gap:24px;max-width:none;justify-content:center;align-items:start}.lab-switcher{display:flex;position:sticky;top:0}.lab-select{display:none}.lab-state-stage{height:calc(100dvh - 96px)}}
+@media(max-width:600px){.lab-workbench{padding:12px}.lab-bench-head{gap:3px;margin-bottom:12px}.lab-bench-head h1{font-size:1.125rem}.lab-bench-head a,.lab-bench-head button{padding:6px}.lab-state-stage{height:calc(100dvh - 122px);min-height:280px}}
+@media(prefers-reduced-motion:reduce){.lab-switcher button{transition:none}}
+
+.lab-switcher{box-sizing:border-box}
+
+.lab-bench-head{height:auto;min-height:36px;flex-wrap:wrap}.lab-bench-head button:disabled{opacity:.4;cursor:default}.lab-bench-head button[aria-pressed=true]{background:#252525;color:#fff}.lab-bench-head h1{white-space:nowrap}
+
+.lab-select{height:auto;min-height:2.375rem}.lab-select select{height:auto;min-height:2.375rem}

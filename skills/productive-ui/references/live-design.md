@@ -1,8 +1,52 @@
 # Compare design variants on a running interface
 
+Routes: [Use the maintained live engine](#use-the-maintained-live-engine) · [Run the picker](#run-the-picker) · [Program API](#program-api) · [Accept a source-backed proposal](#accept-a-source-backed-proposal) · [Compare Svelte component structures](#compare-svelte-component-structures) · [Install edit feedback](#install-edit-feedback) · [Accept, edit source, and reload](#accept-edit-source-and-reload) · [Sources](#sources)
+
 Use this workflow when the user wants to point at a live interface and choose between real alternatives with the agent. For ordinary autonomous design, the agent chooses the design and implements it directly. No extra mode selection or approval step is required.
 
 The small browser helper adds a temporary element picker and comparison controls. Use CSS alternatives for layout styles, or the Svelte workflow below for real component structures. It uses the existing browser session or local Playwright page. Use the agent's normal source edit for autonomous work, or attach the source bridge below when Accept should apply an explicit proposal.
+
+## Use the maintained live engine
+
+Choose this route for framework-aware structural variants, live parameters or an interactive session that must survive interruption. Keep the simple picker below for a small CSS comparison or the existing Svelte source flow.
+
+Acquire the current tool/reference package and reuse the official npm engine from [Source auditing](source-auditing.md#run-impeccables-maintained-engine):
+
+```sh
+python3 scripts/design-catalog.py production-kit --source impeccable \
+  --out project/.tools/impeccable-source
+```
+
+Read the acquired `reference/live.md`. Read `reference/live-setup.md` when boot identifies missing setup. Keep the package intact so the official launcher and reference paths remain usable. The [current npm entry](https://github.com/pbakaus/impeccable/blob/main/cli/bin/cli.js) dispatches to the official platform engine. Use its installed package and platform dependency rather than copying only that entry script.
+
+From the actual app's project directory, resolve absolute paths and launch against the existing target:
+
+```sh
+impeccable_cli="/absolute/project/.tools/impeccable/node_modules/impeccable/cli/bin/cli.js"
+export IMPECCABLE_SKILL_DIR="/absolute/project/.tools/impeccable-source"
+node "$impeccable_cli" --version
+node "$impeccable_cli" --help
+node "$impeccable_cli" live --allow-missing-context --dev-url --auto-config --target .
+```
+
+Use the returned `projectRoot`, actual page URL and session identity. Open that route in the existing browser. Reuse its dev server. Service `live-poll` through a yielded process and continue observing the same process when it waits. Follow the current returned schema and acquired workflow for the selected framework.
+
+| Event or state | Required action |
+|---|---|
+| `generate` | Use the returned scaffold, source target, prop contract and CSS authoring mode. Render complete structural alternatives with the same real content; expose useful coarse parameters through the documented parameter schema. Publish the actual manifest/source and reply for this event ID. |
+| `steer` | Apply the requested page-level change and reply `steer_done` for its event ID. |
+| `accept` | Read `_acceptResult` and `_completionAck`; the poll may already have committed the chosen variant. Finish the cleanup it requests before the next poll. |
+| `discard` | Preserve the restored original. Complete a pending discard acknowledgement with `live-complete --id EVENT_ID --discarded` when requested. |
+| `variant_mount_failed` | Correct the actual variant file or manifest, then reply `done --file PATH` for the same event. |
+| `manual_edit_apply` | Apply the returned source operations once; reply with the event ID and canonical `status/appliedEntryIds/failed/files/notes` result. Use `partial` or `error` for uncompleted entries. |
+| Interrupted session | Run `live-status` or `live-resume`; continue the recorded session and unfinished event. |
+| `exit` | Stop this helper through `live-server stop`, which removes its injection; keep an existing product server running. |
+
+When acceptance reports `carbonize: true`, move accepted CSS into its real owner, bake the chosen parameter values, replace temporary selectors with semantic classes, unwrap the accepted content and remove the session's temporary styles/markers. Then run `live-complete --id EVENT_ID` and observe its completed phase. For a compiled component path, use its returned mechanical acceptance result and remaining work.
+
+After acceptance and cleanup, reload the application from source and operate the real action. Check that the displayed parameter choice persists. Exercise discard and resumed work when those session paths are used. Record the engine version, source/cache paths, event IDs, accepted file and actual replay result. A downloaded package remains `not_started` until the live engine runs; an unexecuted session remains marked as such.
+
+For a selected new-brand concept workflow, the same maintained engine can run its acquired `reference/new-work-world.md` route, including `concept-seed`. Read the returned material and relevant mode file, then carry the chosen design into the actual product. The ordinary task and active state decide which of its visual suggestions apply.
 
 ## Run the picker
 

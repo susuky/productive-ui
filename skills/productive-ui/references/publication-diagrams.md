@@ -23,11 +23,42 @@ python3 scripts/diagram-workspace.py prepare --type swimlane --type sequence   -
 
 Read the selected type and the project's actual brand profile. The prepared directory includes a local catalogue, `SOURCES.json`, shared primitives, semantic patterns, profile/style/output guidance, four format-specific import guides, and the upstream check/render/export and import scripts. Continue from those local files. Run `prepare` again when intentionally refreshing the dependency; the returned source list records the actual retrieval time.
 
+Read the selected type's complete method for additional helpers and templates. Keep those dependencies in their original relative layout with the package notices before claiming that specialized check.
+
+For `--type schedule-network`, preparation also retains the repository's schedule verifier, its two sibling modules, its maintained tests and three examples under `type-tools/schedule-network/`. This preserves the repository layout expected by that verifier:
+
+~~~sh
+python3 project/.tools/diagram-design/type-tools/schedule-network/scripts/verify-schedule-network.py project/schedule.html
+~~~
+
+At initial preparation, run the retained `verify-schedule-network.py --all` and `test-verify-schedule-network.py` from that same scripts directory. For a delivered diagram, run the verifier on its actual path, inspect the recomputed fields and follow the rendered precedence links. Use this specialized checker for the bounded schedule format described in the selected reference; preserve the existing native schedule model and its complete meaning through the [schedule route](schedule-networks.md).
+
 Keep named brand profiles in the project's existing design directory, separate from the tool cache. Reuse the same profile for the next diagram; changing a client or publication selects that client's saved profile. Preserve the supplied fonts, palette and typography hierarchy. Carry the complete source model and profile into the delivery so a later update can change a relationship or value and regenerate the same output.
 
 For imported diagrams, read [diagram import](diagram-import.md) and the prepared source-format guide before translating. Retain original IDs, labels, edges, groups, ordering and complete semantic values; keep the original file alongside the editable result. Inspect a visible source/result comparison and the recipient's requested export. A structural correction belongs in the editable model so its native source and exported formats agree.
 
 Deliver the model, profile, self-contained working HTML/SVG, requested PNG/PDF and an existing short project note that names the actual regeneration command. Open the exported files at their intended size, then make one meaningful source correction and regenerate the affected formats. This checks the normal next use of the package.
+
+## Add explanatory motion when the relationship needs it
+
+For ordered explanation or an explicit animation request, prepare the same selected type with its motion assets:
+
+```sh
+python3 scripts/diagram-workspace.py prepare --type sequence --motion \
+  --out project/.tools/diagram-design
+```
+
+Read the acquired `references/animation.md` and build from `assets/template-motion.html`. Keep its controller and control attributes intact; replace the diagram's complete semantic content and IDs. The prepared `assets/` and `scripts/` directories remain siblings so `self_check.py` can read the canonical template.
+
+Operate Play, Pause, Previous, Next and Replay. Inspect complete static output, no-script content and reduced-motion behavior. Export the complete frame through the same existing export tools.
+
+```sh
+python3 project/.tools/diagram-design/scripts/self_check.py project/diagram.html
+python3 project/.tools/diagram-design/scripts/export_svg.py \
+  project/diagram.html project/diagram.svg --system-fonts
+```
+
+The installed package's self-checker owns this workflow. Repository contribution scripts use a different directory tree; keep them with their original repository when that work is requested.
 
 ## Use the upstream check, render, and export tools
 

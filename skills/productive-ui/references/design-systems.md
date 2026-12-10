@@ -1,5 +1,7 @@
 # Design systems: carry decisions into code
 
+Routes: [Establish the product's direction](#establish-the-products-direction) · [Produce one reusable system for the first complete flow](#produce-one-reusable-system-for-the-first-complete-flow) · [Persist only the context that changes decisions](#persist-only-the-context-that-changes-decisions) · [Turn visual decisions into useful roles](#turn-visual-decisions-into-useful-roles) · [Keep composition and behavior coherent](#keep-composition-and-behavior-coherent) · [Worked recipe: extend an established queue](#worked-recipe-extend-an-established-queue) · [Finish the representative slice](#finish-the-representative-slice) · [Exchange a design system across pages and tools](#exchange-a-design-system-across-pages-and-tools) · [Carry editable Figma decisions into existing code](#carry-editable-figma-decisions-into-existing-code) · [Query a maintained design catalog](#query-a-maintained-design-catalog)
+
 ## Establish the product's direction
 
 Infer the task, audience, content, and working rhythm from the request and project. Give the visual direction a concrete reason: a research notebook needs comfortable reading and precise references; an operations console needs comparable values and stable context; a creative portfolio needs memorable composition and strong imagery.
@@ -10,11 +12,13 @@ For an existing product, inspect what actually ships. Sample the main workspace,
 
 ## Produce one reusable system for the first complete flow
 
-For a new app or cross-screen redesign, use [Brand production](brand-production.md#materialize-a-coherent-product-system) to turn the chosen direction and a short product intent into the same DTCG tokens, production materials and state meanings. This applies to working applications as well as image-led sites. Infer the intent from the ordinary brief; keep the user focused on the useful result.
+For a new app or cross-screen redesign, use [Brand production](brand-production.md#materialize-a-coherent-product-system) to emit DTCG tokens, production materials and actual state meanings. Apply them to the product's existing object and task structure. Infer the intent from the ordinary brief.
 
-Name the primary object, next action, density, language and three state meanings. Use these to choose the collection/detail layout, type, palette, controls and motion. Supply actual records with complete deciding facts, a long title and a neighboring state; use the materializer's `labels` for product vocabulary. Select and edit the second record in the preview, inspect its list/detail relationship on desktop and phone, then carry the chosen roles into the product.
+Name the object, the next available action, the facts needed to choose it, density and language. A document keeps its text and annotations; a schedule keeps time and placement; a comparison keeps aligned alternatives; a transaction keeps its steps and result. Generate materials independently of these structures.
 
-Apply the output to the main journey and one adjacent surface. Keep product data, accessible primitives, routing and persistence in their existing owners. Save a real change, reopen it, then use the same materials on another record. Update the intent and shared roles when the product evidence calls for a change; page-specific overrides need a concrete reason.
+Opt into the materializer's `--preview collection-detail` only when its `title/meta/value/state` fields fully express the actual collection/detail object. Supply actual records and state meanings, including a long title and a neighboring state. Use its `labels` for the product vocabulary. Otherwise apply the tokens directly to the actual working slice. Choose the page structure from the task; keep material selection independent.
+
+Apply the output to the main journey and one adjacent surface. Keep product data, accessible primitives, routing and persistence in their existing owners. Perform the named first action, save a real change and reopen the result. Update shared roles from that product evidence.
 
 ## Persist only the context that changes decisions
 

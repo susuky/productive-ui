@@ -46,6 +46,8 @@ def main():
     prepare = commands.add_parser("prepare", help="Save selected type references, shared production guidance and maintained tools locally.")
     prepare.add_argument("--type", action="append", required=True, dest="types")
     prepare.add_argument("--out", required=True, type=Path)
+    prepare.add_argument("--motion", action="store_true",
+                         help="Include the canonical motion template and its production contract.")
     args = parser.parse_args()
     rows = catalogue()
     if args.command == "catalog":
@@ -65,6 +67,17 @@ def main():
     files.update({"scripts/"+name:PACKAGE+"scripts/"+name for name in TOOLS})
     files.update({"references/"+name:PACKAGE+"references/"+name for name in SHARED})
     files.update({row["reference"]:row["source_url"] for row in selected})
+    if "schedule-network" in args.types:
+        type_root = "type-tools/schedule-network/"
+        type_scripts = ["verify-schedule-network.py", "verify_static_svg_visibility.py",
+                        "html_comments.py", "test-verify-schedule-network.py"]
+        files.update({type_root+"scripts/"+name:RAW+"scripts/"+name for name in type_scripts})
+        for suffix in ("", "-dark", "-full"):
+            name = "example-schedule-network"+suffix+".html"
+            files[type_root+"skills/diagram-design/assets/"+name] = PACKAGE+"assets/"+name
+    if args.motion:
+        files["assets/template-motion.html"] = PACKAGE + "assets/template-motion.html"
+        files["references/animation.md"] = PACKAGE + "references/animation.md"
     args.out.mkdir(parents=True, exist_ok=True)
     def save(item):
         name, url = item
@@ -78,9 +91,14 @@ def main():
     record = {"source":"https://github.com/cathrynlavery/diagram-design",
               "retrieved_at":datetime.now(timezone.utc).isoformat(),
               "available_types":len(rows), "selected_types":selected, "files":downloaded,
+              "motion":args.motion,
+              "specialist_checks": (["type-tools/schedule-network/scripts/verify-schedule-network.py",
+                                     "type-tools/schedule-network/scripts/test-verify-schedule-network.py"]
+                                    if "schedule-network" in args.types else []),
               "mcp_command":["python3",str((args.out/"scripts/mcp_server.py").resolve())],
               "read_next":["references/profiles.md",*[row["reference"] for row in selected],
-                           "references/primitives-core.md","references/output-spec.md"],
+                           "references/primitives-core.md","references/output-spec.md",
+                           *(["references/animation.md","assets/template-motion.html"] if args.motion else [])],
               "next_action":"Keep the project's brand profile and editable model beside its output. Read the selected references; use the local check/render/export tools on the actual diagram."}
     (args.out/"catalog.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2)+"\n")
     (args.out/"SOURCES.json").write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n")

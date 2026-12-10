@@ -1,5 +1,5 @@
 {
-  "reviewed_at": "2026-12-09T04:58:41.497821+00:00",
+  "reviewed_at": "2026-12-10T05:07:53Z",
   "scope": "Focused self-authored lookup/review index for iPhone, iPad and Mac; actions are prompts for observed review, not automatic conformance findings.",
   "entries": [
     {
@@ -887,6 +887,123 @@
       "reading_url": "https://developer.apple.com/design/human-interface-guidelines/undo-and-redo.md",
       "verified_at": "2026-12-09T04:58:37.278912+00:00",
       "source_availability": []
+    },
+    {
+      "id": "apple-pay",
+      "title": "Apple Pay source, marks and checkout state",
+      "platforms": [
+        "ios",
+        "ipados",
+        "macos"
+      ],
+      "framework": "design",
+      "topics": [
+        "technologies",
+        "payments",
+        "source-audit"
+      ],
+      "keywords": [
+        "apple",
+        "pay",
+        "applepay",
+        "payment",
+        "checkout",
+        "wallet",
+        "付款",
+        "支付"
+      ],
+      "applies_when": "Use when the actual app offers Apple Pay or source code draws its payment button or mark.",
+      "review_actions": [
+        "Inspect the payment-button source and use Apple's button API for Apple Pay-branded controls.",
+        "Use Apple's supplied mark artwork to identify availability; inspect the actual asset and placement.",
+        "Check supported-device availability and a missing required option; keep the payment entry and direct correction usable.",
+        "Operate a test checkout through the payment sheet, cancellation, recoverable error and confirmation."
+      ],
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/apple-pay",
+      "reading_url": "https://developer.apple.com/design/human-interface-guidelines/apple-pay.md",
+      "verified_at": "2026-12-10T05:07:53Z",
+      "source_availability": []
+    },
+    {
+      "id": "native-payment-button",
+      "title": "Native PassKit payment button",
+      "platforms": [
+        "ios",
+        "ipados",
+        "macos"
+      ],
+      "framework": "design",
+      "topics": [
+        "technologies",
+        "payments",
+        "source-audit"
+      ],
+      "keywords": [
+        "pkpaymentbutton",
+        "native",
+        "payment",
+        "applepay",
+        "uikit",
+        "appkit",
+        "原生",
+        "支付"
+      ],
+      "applies_when": "Use for UIKit/AppKit payment controls or a cross-platform SDK that bridges to the native PassKit button.",
+      "review_actions": [
+        "Locate PKPaymentButton or the SDK's actual native wrapper in source; select its supported type and style.",
+        "Use its native size and corner-radius API and inspect the resulting control in the supported Apple runtime.",
+        "Follow the button into the existing payment state owner; preserve cancellation and retry."
+      ],
+      "source_url": "https://developer.apple.com/documentation/passkit/pkpaymentbutton",
+      "reading_url": "https://developer.apple.com/documentation/passkit/pkpaymentbutton.md",
+      "verified_at": "2026-12-10T05:07:53Z",
+      "source_availability": [
+        "iOS: 8.3.0 -",
+        "iPadOS: 8.3.0 -",
+        "macCatalyst: 13.1.0 -",
+        "macOS: 11.0.0 -",
+        "visionOS: 1.0.0 -"
+      ]
+    },
+    {
+      "id": "swiftui-payment-button",
+      "title": "SwiftUI PayWithApplePayButton",
+      "platforms": [
+        "ios",
+        "ipados",
+        "macos"
+      ],
+      "framework": "swiftui",
+      "topics": [
+        "technologies",
+        "payments",
+        "source-audit"
+      ],
+      "keywords": [
+        "swiftui",
+        "paywithapplepaybutton",
+        "payment",
+        "applepay",
+        "checkout",
+        "支付"
+      ],
+      "applies_when": "Use for a SwiftUI checkout exposing Apple Pay within the deployment target supported by its chosen initializer.",
+      "review_actions": [
+        "Use PayWithApplePayButton with a supported label, style and initializer for the installed SDK.",
+        "Connect the payment request and authorization changes to the actual checkout owner.",
+        "Inspect the native rendered button, fallback and cancelled or completed test-payment result."
+      ],
+      "source_url": "https://developer.apple.com/documentation/passkit/paywithapplepaybutton",
+      "reading_url": "https://developer.apple.com/documentation/passkit/paywithapplepaybutton.md",
+      "verified_at": "2026-12-10T05:07:53Z",
+      "source_availability": [
+        "iOS: 16.0.0 -",
+        "iPadOS: 16.0.0 -",
+        "macCatalyst: -",
+        "macOS: 13.0.0 -",
+        "visionOS: -",
+        "watchOS: 9.0.0 -"
+      ]
     }
   ]
 }

@@ -1,5 +1,7 @@
 # Accessibility: complete the same task
 
+[Task pass](#finish-with-exercised-evidence) · [Criteria](#use-concrete-visual-checks) · [Rendered audit](#browser-audit-recipe) · [Axe](#independent-checks-during-editing)
+
 ## Inspect the interaction first
 
 Use semantic elements and established accessible components. Give each control a name that describes its action. Keep a visible label on fields whose meaning matters after typing. Mark decorative icons as decorative; name icon-only actions.
@@ -81,7 +83,7 @@ node path/to/productive-ui/scripts/watch-interface.mjs http://localhost:5173 --w
 
 Watch the actual source directories; keep the output outside them. The watcher audits immediately and after source changes, queues changes made during an active audit, and records each run's exit code. Stop it when the work is finished. In CI, run the ordinary audit command after the project's build and preview are ready. Use --after-click for a directly reachable menu or state.
 
-For an authenticated or stateful test, use the project's existing browser context and the official AxeBuilder({page}).analyze() API after each meaningful state is exposed. Create the page with browser.newContext() and context.newPage(). Keep the rendered checks and original axe result beside the task's interaction evidence.
+For an authenticated or stateful test, use the project's existing authorized browser context. Open the actual menu, editor or error state, wait for its visible content, then run `page.evaluate(auditInterface, {root: '#app'})` and `new AxeBuilder({page}).analyze()` with the real root selector. Import AxeBuilder from `@axe-core/playwright`. Preserve both original results and a viewport screenshot beside the operated task; inspect axe's incomplete checks in that painted state. See the [official stateful example](https://playwright.dev/docs/accessibility-testing#configuring-axe-to-scan-a-specific-part-of-a-page).
 
 Sources: [axe-core API](https://github.com/dequelabs/axe-core/blob/develop/doc/API.md), [official Playwright integration](https://github.com/dequelabs/axe-core-npm/tree/develop/packages/playwright).
 
@@ -103,6 +105,10 @@ Check text selection, copy and paste, reduced motion, and touch interaction. Tes
 
 ## Finish with exercised evidence
 
-Follow automated findings with the task itself: find the item, edit, save, navigate away, return, and correct a mistake.
+Scope the pass to the changed task and its affected default, open, pending, error and completed states. Use the existing [current review method](source-auditing.md#retrieve-a-focused-review-method) when a specialist inspection is needed.
 
-Report which keyboard and assistive-technology flows were exercised. Use any remaining failed action to choose the next repair.
+1. Complete the route with Tab/Shift+Tab, Enter/Space, the widget's arrow keys and Escape. Inspect visible focus, its unobstructed target and where focus returns after completion or dismissal.
+2. Inspect the changed control's accessible name, role, value and state in the browser accessibility tree. For changed assistive-technology behavior, walk that route with the target screen reader and record the actual announcements, reading order and completed result.
+3. Run the rendered/axe checks in the exposed states above, inspect their paint and operate the same completion at the affected narrow width and enlarged text. Repair the owning cause, then repeat its first failing action with the same complete input.
+
+Keep one compact result: **task/state and input mode → observed failure and applicable criterion → owning repair → replay result**. Name the keyboard and screen-reader flows actually exercised. Carry an unexecuted flow as the next concrete check.

@@ -1,0 +1,20 @@
+export default async function(s){
+ const native=s.native461;
+ s.saveNativePicker=async destination=>{const focus=native(['getwindowfocus','getwindowname']);if(focus!=='Warning: this site can see edits you make')throw Error('Expected the observed native Save dialog');
+  native(['mousemove','400','25','click','1']);native(['key','--clearmodifiers','ctrl+a']);native(['type','--clearmodifiers','--delay','1',destination]);native(['mousemove','1075','800','click','1']);
+  for(let i=0;i<100;i++){try{const bytes=(await s.fs.stat(destination)).size;if(bytes)return bytes;}catch{}await s.delay(200);}throw Error('Native export did not finish');};
+ const restoredBytes=await s.saveNativePicker(s.recipientRestoredExport);
+ const compare=s.spawnSync('python3',[s.path.join(s.root,'.artifacts/ordinary-refinement-443/handoff/compare-native.py'),s.authorExport,s.recipientRestoredExport,s.path.join(s.evidence,'37-author-recipient-native-values.json')],{encoding:'utf8'});if(compare.status!==0)throw Error(compare.stderr);await s.fs.writeFile(s.path.join(s.evidence,'37-author-recipient-comparison.txt'),compare.stdout);
+ const report=JSON.parse(await s.fs.readFile(s.path.join(s.evidence,'37-author-recipient-native-values.json'),'utf8'));const changes=Object.fromEntries(Object.entries(report.collections).map(([k,v])=>[k,{missing:v.missing,added:v.added,changed:v.changed.map(x=>({id:x.id,fields:Object.keys(x.fields)}))}]));
+ if(report.collections.notes.missing.length||report.collections.notes.changed.length||report.originalVersionPayloads.missing.length||report.originalVersionPayloads.changed.length||report.originalMedia.count!==report.originalMedia.preserved)throw Error('Recipient lost native content');
+ const p=s.recipientPage;s.page=p;await p.goto(s.recipientNoteUrl);await p.getByRole('textbox',{name:'筆記內容',exact:true}).waitFor();await p.setViewportSize({width:320,height:568});
+ await p.getByRole('checkbox',{name:'確認停車區照明，並把可借用的雨傘放到入口右側。',exact:true}).check();
+ const body=p.getByRole('textbox',{name:'筆記內容',exact:true});await body.click();await p.keyboard.press('Control+End');await p.keyboard.press('Enter');
+ await p.getByRole('button',{name:'插入',exact:true}).click();await p.getByRole('menuitem',{name:'標題',exact:true}).click();await p.keyboard.insertText('回報與下次準備');await p.keyboard.press('Enter');
+ await p.keyboard.insertText('散場後已把三把雨傘送回小屋，東側入口的延長線收進藍色箱子。下一班先與林先生確認車輛動線，再把今夜的照明位置畫在交接紙上；保留原本的雨備決策，讓星期日的志工能從同一份紀錄繼續。');await p.keyboard.press('Enter');
+ await p.getByRole('button',{name:'插入',exact:true}).click();await p.getByRole('menuitem',{name:'待辦清單',exact:true}).click();await p.keyboard.insertText('星期日前確認引導牌、雨傘與字幕測試片已放回固定位置。');
+ const read=()=>p.locator('.bn-block-content').evaluateAll(es=>es.map(e=>({type:e.dataset.contentType,text:e.innerText})));const complete=await read();await s.delay(700);await p.reload();await body.waitFor();const reloaded=await read();const checked=await p.getByRole('checkbox',{name:'確認停車區照明，並把可借用的雨傘放到入口右側。',exact:true}).isChecked();const passed=JSON.stringify(complete)===JSON.stringify(reloaded)&&checked;
+ await s.record('37-recipient-continued-work.json',{complete,reloaded,firstTaskCompleted:checked,passed});if(!passed)throw Error('Recipient continuation did not survive reload');await s.shot('37-recipient-continued-320',p);
+ s.recipientContinuedExport=s.path.join(s.evidence,'natives/03-recipient-continued.zip');await p.setViewportSize({width:1440,height:900});await p.bringToFront();await p.getByRole('button',{name:'設定',exact:true}).filter({visible:true}).click();await p.getByRole('button',{name:'匯出工作空間',exact:true}).click();await s.delay(400);s.spawnSync('import',['-display',':461','-window','root',s.path.join(s.evidence,'37-recipient-continued-picker.png')]);
+ return{restoredBytes,counts:report.counts,changes,otherChangeKeys:Object.keys(report.otherChanges),originalVersions:report.originalVersionPayloads,media:{count:report.originalMedia.count,preserved:report.originalMedia.preserved},continuedPassed:passed,nativeFocus:native(['getwindowfocus','getwindowname'])};
+}

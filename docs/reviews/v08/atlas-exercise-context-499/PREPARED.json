@@ -1,0 +1,56 @@
+{
+  "candidate": 499,
+  "baseline": 495,
+  "files": [
+    {
+      "path": "apps/web/src/pages/Plans.tsx",
+      "replacements": [
+        {
+          "before": "<AdvancedSetFields inline values={entry.advanced || advancedSetValues(target)} onChange={advanced => setEntries(value => value.map(item => item.key === entry.key ? { ...item, advanced } : item))}/>",
+          "after": "<AdvancedSetFields inline group=\"rest-equipment\" values={entry.advanced || advancedSetValues(target)} onChange={advanced => setEntries(value => value.map(item => item.key === entry.key ? { ...item, advanced } : item))}/><details className=\"plan-target-more\"><summary aria-label={c('技術與處方設定', 'Technique and prescription settings', 'フォームと処方の設定')} title={c('技術與處方設定', 'Technique and prescription settings', 'フォームと処方の設定')}><Icon name=\"more\" size={20}/></summary><AdvancedSetFields inline group=\"technique\" values={entry.advanced || advancedSetValues(target)} onChange={advanced => setEntries(value => value.map(item => item.key === entry.key ? { ...item, advanced } : item))}/>",
+          "count": 1
+        },
+        {
+          "before": "{!entry.individual && !load && <DraftPercentageFields prefix={'pct' + i} value={target.percentagePrescription} raw={raw}/>}</details></section>;",
+          "after": "{!entry.individual && !load && <DraftPercentageFields prefix={'pct' + i} value={target.percentagePrescription} raw={raw}/>}</details></details></section>;",
+          "count": 1
+        },
+        {
+          "before": "{source.current.copy && <p role=\"status\" className=\"small muted\">",
+          "after": "{source.current.copy && <p role=\"status\" className=\"sr-only\">",
+          "count": 1
+        },
+        {
+          "before": "{saving ? t('儲存中…') : c('儲存', 'Save', '保存')}",
+          "after": "{saving ? t('儲存中…') : source.current.copy ? c('儲存新課表', 'Save new plan', '新しいプランを保存') : c('儲存', 'Save', '保存')}",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "apps/web/src/components/AdvancedSetFields.tsx",
+      "replacements": [
+        {
+          "before": "export function AdvancedSetFields({ values, onChange, disabled = false, inline = false }: { values: Record<string, string>; onChange: (value: Record<string, string>) => void; disabled?: boolean; inline?: boolean }) {",
+          "after": "export function AdvancedSetFields({ values, onChange, disabled = false, inline = false, group = 'all' }: { values: Record<string, string>; onChange: (value: Record<string, string>) => void; disabled?: boolean; inline?: boolean; group?: 'all' | 'rest-equipment' | 'technique' }) {",
+          "count": 1
+        },
+        {
+          "before": "        {input('restSeconds', c('這組休息秒數', 'Rest seconds for this set', 'このセットの休憩秒数'), { type: 'number', min: 0, max: 3600, step: 1 })}{input('equipment', c('器材', 'Equipment', '器具'), { maxLength: 160 })}",
+          "after": "        {group !== 'technique' && <>{input('restSeconds', c('這組休息秒數', 'Rest seconds for this set', 'このセットの休憩秒数'), { type: 'number', min: 0, max: 3600, step: 1 })}{input('equipment', c('器材', 'Equipment', '器具'), { maxLength: 160 })}</>}\n        {group !== 'rest-equipment' && <>",
+          "count": 1
+        },
+        {
+          "before": "    </div></Container>;",
+          "after": "        </>}\n    </div></Container>;",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "apps/web/src/pages/PlanEditor.css",
+      "replacements": [],
+      "append": "\n/* Keep the exercise name at the top of its own working card. */\n.plan-form .plan-target-card > header { position:sticky; inset-block-start:0; z-index:3; background:var(--surface); }\n/* The existing disclosure row also holds its less-used settings control. */\n.plan-form .plan-target-options { position:relative; }\n.plan-form .plan-target-options > summary { padding-inline-end:52px; }\n.plan-form .plan-target-options > .plan-target-more { margin:0; }\n.plan-form .plan-target-more > summary { position:absolute; inset-block-start:0; inset-inline-end:0; display:flex; align-items:center; justify-content:center; inline-size:44px; min-block-size:44px; padding:0; list-style:none; border-radius:var(--radius); cursor:pointer; color:var(--accent); }\n.plan-form .plan-target-more > summary::-webkit-details-marker { display:none; }\n.plan-form .plan-target-more > summary::after { display:none; }\n.plan-form .plan-target-more > summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }\n.plan-form .plan-target-more > :not(summary) { margin-block:.5rem; }\n"
+    }
+  ]
+}

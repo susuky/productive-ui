@@ -87,7 +87,7 @@ Also inspect focus and input during movement: type while results change, reopen 
 
 ## Coordinate related surfaces
 
-An anchored menu arrives as one surface. Individual menu-item staggering delays scanning. A table correction moves the changed row or its marker. A reading detail can update without animating every paragraph.
+An anchored menu arrives as one surface. Individual menu-item staggering delays scanning. A text toolbar follows the current selection: when selection collapses or typing resumes, clear its painted copy immediately if it would cover the active passage. Inspect the first dismissed frame and the settled state; a retained exit snapshot can remain visible after editor state has closed it. Preserve the native selection and focus behavior. A table correction moves the changed row or its marker. A reading detail can update without animating every paragraph.
 
 When an editorial introduction fits the brief, let its most meaningful object establish the sequence. Essential content is present from the first frame, controls work immediately, and a return visit resumes work without replaying the introduction. The [brand production](brand-production.md#compose-the-first-useful-frame-from-the-working-object) route carries the same visual decision into empty, loaded and active states.
 

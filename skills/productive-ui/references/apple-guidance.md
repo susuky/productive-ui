@@ -1,6 +1,10 @@
 # Apple guidance lookup and source-cited review
 
+Routes: [Find the applicable rule](#find-the-applicable-rule) · [Broader topics and framework boundaries](#broader-topics-and-framework-boundaries) · [Read and apply the current source](#read-and-apply-the-current-source) · [Operate the review actions](#operate-the-review-actions) · [Audit the concrete capability in source](#audit-the-concrete-capability-in-source) · [Keep the current review sources available locally](#keep-the-current-review-sources-available-locally) · [Review through four useful perspectives](#review-through-four-useful-perspectives) · [Translate the principle into the project's framework](#translate-the-principle-into-the-projects-framework) · [Index ownership and maintenance](#index-ownership-and-maintenance)
+
 Use this route for a concrete Apple HIG question, a native framework decision, or an Apple-platform review of a Flutter, React Native, Tauri or Electron app. Start with the project's actual framework and supported OS/SDK.
+
+For retro Mac/classic iOS character, Apple-style web building or Brazilian Portuguese UI copy, use [selected Apple materials](apple-materials.md). It retains the maintained heritage, web-build, copy and style resources for the chosen task.
 
 ## Find the applicable rule
 
@@ -77,6 +81,24 @@ These are review actions to perform. A lookup result records inspected guidance;
 
 For each finding, write: applicability condition → Apple source → observed behavior → specific correction or accepted behavior. Keep the user's workflow and current implementation in view. Use existing native controls and menus where they already serve the action.
 
+## Audit the concrete capability in source
+
+Read the actual source and supported framework before a specialist review. Start with the app's exposed capability: payment, document editing, navigation, widgets, live state or a custom material. Trace its visible control to the owning implementation and read the matching current Apple article.
+
+For Apple Pay, use the focused routes:
+
+~~~sh
+python3 scripts/apple-guidance.py --id apple-pay --article --cache-dir project/.tools/apple-sources
+python3 scripts/apple-guidance.py --id native-payment-button --article --cache-dir project/.tools/apple-sources
+python3 scripts/apple-guidance.py --id swiftui-payment-button --framework SwiftUI --article --cache-dir project/.tools/apple-sources
+~~~
+
+Inspect the actual payment control, icon/image asset and SDK wrapper. Apple's [button guidance](https://developer.apple.com/design/human-interface-guidelines/apple-pay#Using-Apple-Pay-buttons) routes Apple Pay-branded buttons through its native API. [PKPaymentButton](https://developer.apple.com/documentation/passkit/pkpaymentbutton) supplies UIKit/AppKit controls; [PayWithApplePayButton](https://developer.apple.com/documentation/passkit/paywithapplepaybutton) supplies the SwiftUI view. For cross-platform code, inspect the installed payment SDK's real native wrapper and current supported API.
+
+Use [Apple's supplied mark](https://developer.apple.com/apple-pay/marketing/) for availability messaging. Trace a manually drawn branded button or altered mark to the source owner and replace it through the applicable native control or official asset. Keep the implementation appropriate to the actual capability and supported runtime.
+
+Review availability, missing required options, cancellation, correction and confirmation in the project's test checkout. Tie each finding to the exact source location, official article heading, visible consequence and corrected operation. For another specialist capability, apply the same source-to-native-control route using its current HIG and framework articles.
+
 ## Keep the current review sources available locally
 
 Use a project-local source directory when the review spans several sessions or continues without network access. The existing lookup can save the complete official article, original URL, API metadata and actual read time:
@@ -96,6 +118,19 @@ python3 scripts/apple-guidance.py --id typography --platform iPhone --framework 
 ~~~
 
 Offline mode makes no network request. Its output identifies a saved source and the original read time. A later live `--read` or `--article` with the same directory refreshes that selected article. Keep these source files with the project's working reference material. Report the actual source time when it affects an API or platform decision.
+
+### Prepare the offline review scope
+
+Before an offline review, populate the existing cache for the actual foundation, platform and capability topics. Keep those complete articles with the configured project or installed review environment. Use the same `--id ... --article --cache-dir ...` operation for every selected topic, then read the actual text with `--offline --article`.
+
+For a requested broad offline HIG corpus, the existing index can be populated without adding another cache format:
+
+~~~sh
+python3 scripts/apple-guidance.py --limit 250 --article \
+  --cache-dir project/.tools/apple-sources --format json > project/apple-source-read.json
+~~~
+
+Inspect the command status and its per-source results. Record the topics whose articles were saved. During offline work, cite their source headings and actual read times. Refresh only the sources needed by a later version-specific decision.
 
 ## Review through four useful perspectives
 
@@ -126,6 +161,6 @@ Translate the responsibility and the runtime behavior before choosing a similarl
 
 ## Index ownership and maintenance
 
-The focused index is **data/apple-guidance.json**: 23 reviewed entries covering HIG, SwiftUI, UIKit and AppKit. **data/apple-topics.json** contains 166 official topic links; **data/apple-frameworks.json** carries implementation boundaries and primary routes. Each has an original URL, readable URL, inspection time, platform/framework tags, applicability conditions and self-authored review actions. The original 18 focused entries retain their 2026-12-05 inspection times. The five text-editing and Undo/Redo entries carry their actual 2026-12-09 official-source reads. Catalog discovery and live article reads retain their own dates.
+The focused index is **data/apple-guidance.json**: 26 reviewed entries covering HIG, SwiftUI, UIKit, AppKit and payment-control source audits. **data/apple-topics.json** contains 166 official topic links; **data/apple-frameworks.json** carries implementation boundaries and primary routes. Preserve each entry's own inspection time. The three payment entries were read from current Apple sources on 2026-12-10; older entries retain their original dates. Catalog discovery and live article reads retain their own dates.
 
 Update the relevant entry after reading its current primary page. Store concise original guidance and source metadata. Current source reads happen on demand. The optional project-local source directory supports complete offline article reading; the installed Skill carries the focused index and framework routes.

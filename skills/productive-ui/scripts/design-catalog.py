@@ -2,7 +2,9 @@
 """Search original directions and official stack routes; materialize a small licensed brand kit."""
 import argparse
 import importlib.util
+import io
 import json
+import zipfile
 import re
 import urllib.request
 import urllib.parse
@@ -243,9 +245,115 @@ def theme(args):
         "metadata": selected, "files": ["theme.md", "preview.jpg", "tokens.css", "LICENSE.txt"],
         "use": "Inspect the material and preview. Apply chosen token/type/surface relationships in the project's own composition; keep original source and license beside the adopted materials."
     }
+    if args.structure:
+        record["structure"] = acquire_structure(args.structure, output / "structure")
+        record["files"].append("structure/")
     (output / "SOURCE.json").write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"status": "acquired", "out": str(output), **record},
                      ensure_ascii=False, indent=2))
+
+
+
+def structure_catalog():
+    url = HALLMARK_THEMES + "references/macrostructures.md"
+    document = fetch_material_source(url).decode("utf-8")
+    rows = []
+    for line in document.splitlines():
+        match = re.search(r"\]\(macrostructures/([a-z0-9-]+)\.md\)", line)
+        if match:
+            description = re.sub(r"\[[^\]]+\]\([^)]+\)", "", line).lstrip("- ").replace("**", "").strip()
+            rows.append({"id": match.group(1), "description": description,
+                         "reference_url": HALLMARK_THEMES + "references/macrostructures/" + match.group(1) + ".md"})
+    return rows, document, url
+
+
+def structures(args):
+    rows, _, source_url = structure_catalog()
+    terms = words(" ".join(args.query))
+    selected = [row for row in rows if not terms or terms & words(row["id"] + " " + row["description"])]
+    print(json.dumps({"source_url": source_url, "results": selected}, ensure_ascii=False, indent=2))
+
+
+def acquire_structure(structure_id, output):
+    rows, index, source_url = structure_catalog()
+    selected = next((row for row in rows if row["id"] == structure_id), None)
+    if selected is None:
+        raise ValueError("Choose a current structure ID from the structures command.")
+    names = [
+        "references/anatomy.md", "references/layout.md",
+        "references/macrostructures/" + structure_id + ".md",
+        "references/interaction-and-states.md", "references/responsive.md",
+        "references/review-hero.md", "references/review-finish.md"
+    ]
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "references").mkdir(exist_ok=True)
+    (output / "references/macrostructures.md").write_text(index, encoding="utf-8")
+    files = ["references/macrostructures.md"]
+    for name in names:
+        destination = output / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(fetch_material_source(HALLMARK_THEMES + name))
+        files.append(name)
+    (output / "LICENSE").write_bytes(fetch_material_source(HALLMARK_RAW + "LICENSE"))
+    files.append("LICENSE")
+    record = {**selected, "source_url": source_url,
+              "retrieved_at": datetime.now(timezone.utc).isoformat(), "files": files,
+              "read_next": ["references/anatomy.md", "references/macrostructures/" + structure_id + ".md",
+                            "references/layout.md"],
+              "next_action": "Build this structure around the actual task and content, then operate its primary action."}
+    (output / "SOURCE.json").write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return record
+
+
+def structure(args):
+    record = acquire_structure(args.id, Path(args.out))
+    print(json.dumps({"status": "acquired", "out": args.out, **record}, ensure_ascii=False, indent=2))
+
+
+PRODUCTION_PACKAGES = {
+    "taste": {"repository": "Leonxlnx/taste-skill", "path": "skills/taste-skill",
+              "read_next": ["SKILL.md", "references/sections.md", "references/layout-v4.md", "references/photos.md"],
+              "entry": "scripts/start.mjs"},
+    "impeccable": {"repository": "pbakaus/impeccable", "path": "plugin/skills/impeccable",
+                   "read_next": ["reference/live.md", "reference/live-setup.md"],
+                   "entry": "scripts/impeccable"},
+}
+
+
+def production_kit(args):
+    package = PRODUCTION_PACKAGES[args.source]
+    source_url = "https://codeload.github.com/" + package["repository"] + "/zip/refs/heads/main"
+    output = Path(args.out)
+    output.mkdir(parents=True, exist_ok=True)
+    files = []
+    with zipfile.ZipFile(io.BytesIO(fetch_material_source(source_url))) as archive:
+        archive_root = archive.infolist()[0].filename.split("/", 1)[0] + "/"
+        prefix = archive_root + package["path"] + "/"
+        for item in archive.infolist():
+            if item.is_dir() or not item.filename.startswith(prefix):
+                continue
+            name = item.filename[len(prefix):]
+            destination = output / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(archive.read(item))
+            executable_bits = (item.external_attr >> 16) & 0o111
+            if executable_bits:
+                destination.chmod(destination.stat().st_mode | executable_bits)
+            files.append(name)
+        (output / "LICENSE").write_bytes(archive.read(archive_root + "LICENSE"))
+        if "LICENSE" not in files:
+            files.append("LICENSE")
+    record = {"source": args.source, "repository": "https://github.com/" + package["repository"],
+              "archive_url": source_url, "package_path": package["path"],
+              "retrieved_at": datetime.now(timezone.utc).isoformat(), "files": files,
+              "read_next": package["read_next"], "entry": package["entry"],
+              "runtime_status": "not_started",
+              "use": "Project tool dependency. Read the selected production contract; run its real entry point in the project."}
+    (output / "SOURCE.json").write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"status": "acquired", "source": args.source, "out": str(output),
+                      "file_count": len(files), "entry": str(output / package["entry"]),
+                      "read_next": [str(output / name) for name in package["read_next"]],
+                      "runtime_status": "not_started"}, ensure_ascii=False, indent=2))
 
 
 def photos(args):
@@ -421,7 +529,7 @@ def materialize(args):
     spec = importlib.util.spec_from_file_location("pui_materials", ROOT / "scripts" / "material-system.py")
     materials = importlib.util.module_from_spec(spec); spec.loader.exec_module(materials)
     intent = json.loads(Path(args.intent).read_text(encoding="utf-8")) if args.intent else {}
-    system = materials.build_system(style, intent)
+    system = materials.build_system(style, intent, preview_model=args.preview)
     tokens, css = exporter.export(exporter.merge(kit_tokens(style), system["tokens"]))
     (output / "design-system.tokens.json").write_text(json.dumps(tokens, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output / "design-system.css").write_text(css, encoding="utf-8")
@@ -450,8 +558,10 @@ def materialize(args):
     print(json.dumps({
         "status": "materialized", "style": args.style,
         "files": sorted(p.name for p in output.iterdir() if p.is_file()),
-        "out": str(output), "preview": str(output / "material-preview.html"),
-        "system": {key: system["intent"][key] for key in ("layout", "density", "language")},
+        "out": str(output),
+        "preview": str(output / "material-preview.html") if system["intent"]["preview_model"] else None,
+        "system": {key: system["intent"][key] for key in ("layout", "density", "language", "preview_model")},
+        "next_action": "Operate the named first action in the actual product structure using these materials.",
         "assets": attribution["assets"]
     }, ensure_ascii=False, indent=2))
 
@@ -468,7 +578,9 @@ def main():
     build = commands.add_parser("materialize")
     build.add_argument("--style", required=True)
     build.add_argument("--asset")
-    build.add_argument("--intent", help="Agent-authored product task, layout, density, language and state meanings as JSON.")
+    build.add_argument("--intent", help="Actual product object, first action, density, language and state meanings as JSON.")
+    build.add_argument("--preview", choices=["collection-detail"],
+                       help="Opt in only when title/meta/value/state fully represent the actual collection/detail object.")
     build.add_argument("--out", required=True)
     acquire_parser = commands.add_parser("acquire")
     acquire_parser.add_argument("--record", required=True)
@@ -488,8 +600,19 @@ def main():
     theme_parser = commands.add_parser("theme", help="Acquire one complete Hallmark material direction and its preview, tokens and license.")
     theme_parser.add_argument("--id", required=True)
     theme_parser.add_argument("--out", required=True)
+    theme_parser.add_argument("--structure", help="Acquire the selected Hallmark structure and task/layout production references beside the material.")
+    structures_parser = commands.add_parser("structures", help="List current Hallmark page structures by actual task or content.")
+    structures_parser.add_argument("query", nargs="*")
+    structure_parser = commands.add_parser("structure", help="Acquire one selected Hallmark structure and its production references.")
+    structure_parser.add_argument("--id", required=True)
+    structure_parser.add_argument("--out", required=True)
+    kit_parser = commands.add_parser("production-kit", help="Acquire an intact maintained production tool/asset package into the project cache.")
+    kit_parser.add_argument("--source", choices=sorted(PRODUCTION_PACKAGES), required=True)
+    kit_parser.add_argument("--out", required=True)
     args = parser.parse_args()
-    {"search":search, "materialize":materialize, "acquire":acquire, "photos":photos, "themes":themes, "theme":theme}[args.command](args)
+    {"search":search, "materialize":materialize, "acquire":acquire, "photos":photos,
+     "themes":themes, "theme":theme, "structures":structures, "structure":structure,
+     "production-kit":production_kit}[args.command](args)
 
 if __name__ == "__main__":
     main()
