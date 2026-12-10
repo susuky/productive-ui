@@ -27,7 +27,7 @@ The author's complete B replay compared all **1,476 source files** against froze
 
 ## Restore the complete workspace
 
-Open the launcher's local URL, enter that isolated runtime's own access details, and use the ordinary native restore UI. The [published native files](../../../../../evidence/v08/release-checks/current-refinements-456/natives/atlas463/) retain these separate branches:
+Open the launcher's local URL, enter that isolated runtime's own access details, and use the ordinary native restore UI. The retained native files (private input) keep these separate branches:
 
 | Native file | Work represented |
 | --- | --- |

@@ -48,7 +48,7 @@ The sealed reports, original scores, first-response files, complete native endpo
 
 ## Executed preflight
 
-The first unchanged `python3 scripts/check.py` run returned **exit 1 in 4,785 ms**, with **129 broken-link observations**. Disk use was **76.59%**. The complete [first output](../../../../../evidence/v08/release-checks/current-refinements-456/00-first-check.log) and [command result](../../../../../evidence/v08/release-checks/current-refinements-456/00-first-check.json) remain intact.
+The first unchanged `python3 scripts/check.py` run returned **exit 1 in 4,785 ms**, with **129 broken-link observations**. Disk use was **76.59%**. The complete first output remains intact in the private release workspace. The original [command result](../../../../../evidence/v08/release-checks/current-refinements-456/00-first-check.json) remains public.
 
 The observations came from 99 relative links inside captured upstream READMEs and 30 inside the partial seven-file 445 replacement directory. Nine complete README texts are now .md.txt archives; their original .md paths locate those exact files. The seven original 445 replacement values and original manifest are also preserved as .txt archives. The replacement command restores those full values into a chosen copy of frozen 429. The complete candidate 445 and sealed source review 450 remain unchanged.
 
