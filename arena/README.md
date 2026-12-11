@@ -1,27 +1,64 @@
 # Productive UI Arena
 
-Run the same working-interface task with different skills, then evaluate the delivered files.
+Find a skill for the work, inspect the original attempts, or run a comparison with the same conditions.
+
+- [Public directory and results](../docs/arena/index.html)
+- [Protocol and admission conditions](protocol.md)
+- [Maintainer sources and available arms](competitors.json)
+
+## Run an arm
+
+From the repository root, using the installed Node.js and Playwright dependencies:
 
 ```bash
-mkdir -p .artifacts/arena/my-candidate
-cp arena/tasks/queue/index.html .artifacts/arena/my-candidate/
-cp arena/tasks/queue/TASK.md .artifacts/arena/my-candidate/
-# Give a fresh agent TASK.md and this directory, with the chosen skill.
-node scripts/arena-evaluate.mjs --candidate .artifacts/arena/my-candidate --id my-run --arm productive-ui
+node scripts/arena-run.mjs prepare --arm oil-ui --id oil-ui-queue-1 --cohort queue-2026-12
 ```
 
-Use `BROWSER_CHANNEL=chromium` with Playwright Chromium, or installed Chrome by default. The evaluator opens its own temporary local server and closes it afterward.
+This copies the public queue fixture into an isolated candidate directory and creates `.artifacts/arena/oil-ui-queue-1/run.json`. Fill the actual model, model settings, tools, skill revision, fixture revision and budget before generation. Give a fresh agent only its candidate TASK.md, candidate files and selected skill. Keep evaluators and other candidates outside that context.
 
-Pass `--metadata path/to/run.json` to include observed model, budget and cost data. See [run.example.json](run.example.json). The run is written to `docs/arena/runs/<id>.json` with matching screenshots. Add `--publish` to include it on the [offline report page](../docs/arena/index.html).
-
-The original fixture can be evaluated directly:
+After the agent finishes, record its actual elapsed time, status, interruptions and files used:
 
 ```bash
-node scripts/arena-evaluate.mjs --candidate arena/tasks/queue --id queue-baseline --arm fixture-baseline --kind fixture-baseline --publish
+node scripts/arena-run.mjs evaluate --metadata .artifacts/arena/oil-ui-queue-1/run.json
 ```
 
-[Protocol](protocol.md) · [Available arms](competitors.json) · [Queue task](tasks/queue/TASK.md)
+Unpublished evaluation stays under `.artifacts/arena/evaluations/`. Set BROWSER_CHANNEL=chromium to use Playwright Chromium; the default is installed Chrome. The evaluator starts and closes its own local server.
 
-The report separates task assertions, geometry, readability and anonymous visual votes. Candidate generation happens in your chosen agent; evaluator execution never starts paid model calls or production services.
+To publish the reviewed candidate and every observed check:
 
-Add `--publish-source` for an original isolated candidate to publish its HTML, CSS, JavaScript and local visual assets beside the run. Review the candidate directory before using this option.
+```bash
+node scripts/arena-run.mjs evaluate --metadata .artifacts/arena/oil-ui-queue-1/run.json --publish --publish-source
+node scripts/render-arena-directory.mjs
+node scripts/render-arena-index.mjs
+```
+
+Use a new ID for every attempt. The wrapper refuses to overwrite an existing public report. A failed task check produces a nonzero exit code and still preserves the report.
+
+## Preserve unavailable and failed attempts
+
+Set status to dependency-unavailable or generation-failed in the metadata. Record the actual dependency observation or interruptions, then:
+
+```bash
+node scripts/arena-run.mjs record --metadata .artifacts/arena/oil-ui-queue-1/run.json --publish
+node scripts/render-arena-directory.mjs
+node scripts/render-arena-index.mjs
+```
+
+These records have no task score. Service-assisted arms use separate conditions and name the service that was available or unavailable.
+
+## What is measured
+
+The public queue is a practice fixture with eleven task checks. The frozen December 4, 2026 batch used queue-v1.4.5; its inputs and observations stay unchanged. New runs use the current queue-v1.4.6 adapter and belong to a new cohort. The original queue-v1.3 entry remains available as scripts/arena-evaluate.mjs for historical reproduction.
+
+Repeat each arm at least three times under the same model, tools, starting code and total budget. Record all attempts, including failed generation and missing services. A combination uses the same total budget and lists every skill.
+
+For a claim about another domain, add its task, fixture and outcome evaluator and rerun each arm in fresh contexts. Mark held-out tasks as holdout only when builders have not seen their answers or evaluator. No cross-domain or holdout result is currently published by this queue batch.
+
+## Verify the report
+
+```bash
+VERIFY_OUTPUT_DIR=.artifacts/arena-check node scripts/verify-arena.mjs
+node scripts/verify-arena-run.mjs
+```
+
+The report works offline. It separates task checks, actual failures, generation conditions and local blind-review votes. Candidate generation uses your chosen agent; these scripts do not start model calls.

@@ -14,7 +14,7 @@ const id=option('id','queue-baseline');
 if(!/^[a-z0-9][a-z0-9._-]*$/i.test(id))throw new Error('Use a simple run ID.');
 const channel=process.env.BROWSER_CHANNEL||'chrome';
 const metadata=option('metadata',null)?JSON.parse(await readFile(resolve(root,option('metadata')), 'utf8')):{};
-const out=join(root,'docs/arena');
+const out=resolve(root,process.env.ARENA_OUTPUT_DIR||'docs/arena');
 await mkdir(join(out,'runs'),{recursive:true});
 await mkdir(join(out,'images'),{recursive:true});
 const results={
@@ -228,5 +228,5 @@ finally{
   published.sort((a,b)=>a.id.localeCompare(b.id));
   await writeFile(join(out,'data.js'),'window.ARENA_RESULTS = '+JSON.stringify(published,null,2).replace(/<\/script/gi,'<\\/script')+';\n');
 }
-console.log(JSON.stringify({id,...results.summary,report:'docs/arena/runs/'+id+'.json'},null,2));
+console.log(JSON.stringify({id,...results.summary,report:relative(root,join(out,'runs',id+'.json'))},null,2));
 process.exitCode=results.summary.failed?1:0;

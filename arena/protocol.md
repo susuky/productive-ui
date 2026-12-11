@@ -2,6 +2,34 @@
 
 Evaluate whether a skill helps an agent deliver a better working interface.
 
+
+## Current directory and observed coverage
+
+The [public skill directory](../docs/arena/index.html) describes maintainer-documented focus, checked on 2026-12-11. Follow each source for its current installation and scope. Historical queue results retain their December 4 inputs. Oil UI refers to its open-source edition; Oil UI Pro is a separate licensed arm.
+
+The frozen batch contains 30 rendered original runs and three unavailable Stitch attempts. Its common evaluator is queue-v1.4.5. New queue runs use the current queue-v1.4.6 adapter in a new cohort. Keep those cohorts identifiable in the report; the table is a set of task observations.
+
+## Admit a new arm or attempt
+
+1. Add a stable arm ID, official maintainer source, documented focus, edition and setup to arena/competitors.json. Name any required service. The directory has no quality score for an untested arm.
+2. Use scripts/arena-run.mjs prepare to create isolated inputs. Fill run.json with the exact host model label, model settings, tool access, service mode, skill revision, fixture revision, cohort and budget. The modelSettings field may be a plain description such as an observed host-default setting.
+3. Record whether a time limit was enforced, the actual elapsed time, available token/cost observations and every interruption. Use null for an unavailable cost. Give each repetition a fresh context and a unique run ID.
+4. Use arena-run.mjs evaluate after generation. Publish all outcomes with --publish; publish the reviewed static candidate with --publish-source. An evaluated failure remains a result with its full check details.
+5. For dependency-unavailable or generation-failed, use arena-run.mjs record. Include the observed service outcome or interruptions. The report retains the attempt without assigning a task score.
+6. Regenerate the directory and static report with scripts/render-arena-directory.mjs and scripts/render-arena-index.mjs. These are local operations; release uses the repository's normal publication process.
+
+A service-assisted arm names each service and its availability, and belongs to a separately declared cohort. A combination declares every skill and shares the same total generation budget as the other arms. Each edition has its own arm when the workflow or licensed inputs differ.
+
+Blind pairing requires different arms with the same task, model and settings, tools, service conditions, fixture, evaluator, split, cohort and budget. Legacy v08 pairs use their frozen protocol. The original failures stay eligible for visual review, with task results revealed after voting. Votes remain local to the reviewing browser until exported.
+
+## Practice, new domains and holdouts
+
+The queue prompt, fixture and checks are public practice material. Declare this split as public-practice. Holdout evaluation requires a new task whose answers and checks have not been shown to its builders; record that exposure and keep the evaluator outside their context.
+
+For a new domain, add the task brief, original fixture data and outcome evaluator before running every arm. Example work could be appointment rescheduling or invoice reconciliation; these are proposed domains with no measurements here. Freeze meaningful outcomes such as saved state, preserved records, recovery and completed handoff. Publish the first outputs before repair. Run specialist skills on relevant tasks and keep results grouped by domain.
+
+No matched holdout or cross-domain batch is published with these queue trials. A public comparison claim identifies the task, model, budget, skill revisions and sample count and links the raw attempts.
+
 ## A paired run
 
 1. Copy the same task fixture into separate candidate directories. Give each agent only TASK.md and its candidate directory.

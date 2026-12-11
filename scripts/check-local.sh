@@ -14,6 +14,7 @@ export FESTIVAL_EVIDENCE_DIR="$output/festival"
 export QUEUE_REPORT="$output/queue-verification.json"
 export QUEUE_EVIDENCE_PREFIX="$output/queue-"
 export PUI_AUDIT_EVIDENCE="$output/audit"
+export SCOPE_EVIDENCE_DIR="$output/scope"
 export BROWSER_CHANNEL="${BROWSER_CHANNEL:-chromium}"
 python3 scripts/check.py
 python3 scripts/test-build-pages.py
@@ -24,3 +25,7 @@ npm test
 npm run test:audit
 npm run test:export
 npm run test:diagram
+
+node scripts/verify-arena-run.mjs
+node scripts/verify-scope.mjs
+node scripts/verify-discoverability.mjs

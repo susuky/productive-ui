@@ -35,3 +35,7 @@ This repository publishes an agent skill and working comparison demos for softwa
 - Local-first verification: run focused checks locally and `npm run check:local` for release candidates. Do not dispatch GitHub Actions for routine development. GitHub Pages, install branch and search notification workflows are manual release operations; publish only when needed. Keep fresh test output temporary, not in tracked docs or evidence.
 
 - Keep stable product and capability names in examples and current evidence directories. Do not create permanent numbered review directories for completed iterations. Retire previous review materials to their existing Git revision; link to the exact historical version when needed. Keep current original inputs, working examples, matched comparisons and independent conclusions only.
+
+## Current joint delivery
+
+Follow `WORKING_PLAN.md` for the current Productive UI + AI Discoverability agreement. Keep at most seven unfinished cards across these coordinated projects; reuse the two existing parent cards and complete work before opening more. Use Ping Stack with inherited model/settings and fresh independent review. Keep useful Work products and current benchmark evidence. Remove disposable output when the round ends. The checkout budgets are 10 GiB total / 1 GiB maintained source excluding Git and dependencies for Productive UI, and 50 MiB for AI Discoverability. Keep root below 80%; do not rewrite history or move residue to HDD. Do not put iteration ledgers back into README or llms.txt.

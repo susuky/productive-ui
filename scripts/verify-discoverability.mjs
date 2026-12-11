@@ -3,12 +3,12 @@ import { createServer } from 'node:http';
 import { readFile, stat, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
 const phase=process.argv[2]||'after';
-const root=resolve('docs'),out=resolve(root,'discoverability',phase);
+const root=resolve('docs'),out=resolve(process.env.VERIFY_OUTPUT_DIR||'.artifacts','discoverability',phase);
 await mkdir(out,{recursive:true});
 const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2','.xml':'application/xml','.txt':'text/plain'};
 const server=createServer(async(req,res)=>{try {let path=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!path.startsWith(root+'/')&&path!==root){res.writeHead(403).end();return;}if((await stat(path)).isDirectory())path=resolve(path,'index.html');res.setHeader('Content-Type',types[extname(path)]||'application/octet-stream');res.end(await readFile(path));}catch{res.writeHead(404).end('Not found');}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
-const browser=await chromium.launch({channel:'chrome',headless:true});
+const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chromium',headless:true});
 const expected='npx skills add "susuky/productive-ui#skill" --skill productive-ui';
 const result={observedAt:new Date().toISOString(),phase,browser:browser.version(),home:[],pages:[],failures:[]};
 function check(condition,message){if(!condition)result.failures.push(message);}
@@ -21,11 +21,14 @@ try{
    const r=kicker.getBoundingClientRect();
    return {title:document.title,canonical:document.querySelector('link[rel=canonical]')?.href??null,kicker:kicker.textContent.trim(),kickerRect:{width:r.width,height:r.height},overflow:document.documentElement.scrollWidth>innerWidth,command:command.textContent,commandOverflow:pre.scrollWidth>pre.clientWidth,tokens:[...command.querySelectorAll('.command-token')].map(n=>({text:n.textContent,rects:n.getClientRects().length,width:n.getBoundingClientRect().width})),mend:[...document.querySelectorAll('.real-products-grid>a')].find(a=>a.textContent.includes('MEND'))?.getAttribute('href')};
   });item.viewport={width,height};
+  item.commandEndVisible=await page.locator('#install-command').evaluate(code=>{const pre=code.closest('pre');pre.scrollLeft=pre.scrollWidth;const last=code.lastElementChild.getBoundingClientRect(),box=pre.getBoundingClientRect();const readable=last.right<=box.right+1&&last.left>=box.left-1;pre.scrollLeft=0;return readable;});
   await page.screenshot({path:resolve(out,'home-'+width+'.jpg'),type:'jpeg',quality:85});
   await page.locator('.hero-install').screenshot({path:resolve(out,'install-'+width+'.png')});
   await page.getByRole('button',{name:'Copy installation command',exact:true}).click();item.clipboard=await page.evaluate(()=>navigator.clipboard.readText());item.copyStatus=await page.locator('#copy-status').textContent();
   check(item.clipboard===expected,'Home '+width+': exact install clipboard');
-  if(phase!=='before'){check(!item.overflow,'Home '+width+': document overflow');check(!item.commandOverflow,'Home '+width+': command overflow');check(item.tokens.length===6&&item.tokens.every(t=>t.rects===1),'Home '+width+': unbroken command tokens');check(item.mend==='apps/mend/','Home '+width+': latest completed MEND link');}
+  if(phase!=='before'){check(!item.overflow,'Home '+width+': document overflow');check(item.commandEndVisible,'Home '+width+': complete single-line command can be read');check(item.tokens.length===6&&item.tokens.every(t=>t.rects===1),'Home '+width+': unbroken command tokens');check(item.mend==='apps/mend/','Home '+width+': latest completed MEND link');}
+  check(await page.locator('header a[href="work/"]').isVisible(),'Home '+width+': product collection visible in navigation');
+  await page.locator('header a[href="work/"]').click();await page.getByRole('link',{name:'Open app: Scope',exact:true}).click();check(new URL(page.url()).pathname==='/apps/scope/','Home '+width+': navigate through Work to usable Scope');
   result.home.push(item);await context.close();
  }
  if(phase!=='before'){
@@ -37,9 +40,38 @@ try{
    const page=await context.newPage();const response=await page.goto(origin+path,{waitUntil:'networkidle'});
    const entry=await page.evaluate(()=>({title:document.title,description:document.querySelector('meta[name=description]')?.content,canonical:document.querySelector('link[rel=canonical]')?.getAttribute('href'),og:document.querySelector('meta[property="og:url"]')?.content,schemas:[...document.querySelectorAll('script[type="application/ld+json"]')].map(s=>JSON.parse(s.textContent)),textLength:document.body.innerText.length,overflow:document.documentElement.scrollWidth>innerWidth,links:[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))}));entry.path=path;entry.status=response.status();
    check(entry.status===200,path+': HTTP200');check(entry.canonical==='https://susuky.github.io/productive-ui'+path,path+': canonical URL');check(Boolean(entry.description),path+': description');check(entry.og===entry.canonical,path+': social canonical');
-   if(['/about/','/install/','/evidence/','/compare/','/studies/current-input/','/studies/editable-diagram/','/studies/figma-handoff/','/studies/plain-brief-native/'].includes(path)){check(entry.textLength>500,path+': server-readable content');check(!entry.overflow,path+': mobile overflow');await page.screenshot({path:resolve(out,path.split('/').filter(Boolean).join('-')+'-390.jpg'),type:'jpeg',quality:85,fullPage:true});}
+   if(['/about/','/install/','/evidence/','/compare/','/work/','/ui-design-skill/','/studies/current-input/','/studies/editable-diagram/','/studies/figma-handoff/','/studies/plain-brief-native/'].includes(path)){check(entry.textLength>500,path+': server-readable content');check(!entry.overflow,path+': mobile overflow');await page.screenshot({path:resolve(out,path.split('/').filter(Boolean).join('-')+'-390.jpg'),type:'jpeg',quality:85,fullPage:true});}
    result.pages.push(entry);await page.close();
   }await context.close();
+
+  const catalog=JSON.parse(await readFile(resolve(root,'work/catalog.json'),'utf8')).projects;
+  const visibleCards=page=>page.locator('.work-card:visible').count();
+  for(const [width,height] of [[1440,1000],[390,844],[320,780]]){
+   const wc=await browser.newContext({viewport:{width,height}});const wp=await wc.newPage();
+   await wp.goto(origin+'/work/',{waitUntil:'networkidle'});
+   check(await visibleCards(wp)===catalog.length,'Work '+width+': all catalog entries');
+   check(await wp.locator('.work-details a').count()===catalog.length,'Work '+width+': source for every entry');
+   const filter=async value=>{if(width>600){await wp.locator('[data-filter="'+value+'"]').click();}else{await wp.locator('#project-type').selectOption(value);}};
+   await filter('browser');check(await visibleCards(wp)===catalog.filter(p=>p.access==='browser').length,'Work '+width+': usable filter');
+   await filter('case');check(await visibleCards(wp)===catalog.filter(p=>p.access==='case').length,'Work '+width+': case filter');
+   await wp.goBack();check(new URL(wp.url()).searchParams.get('type')==='browser','Work '+width+': previous filter URL');
+   check(await visibleCards(wp)===catalog.filter(p=>p.access==='browser').length,'Work '+width+': previous filter restored');
+   await wp.locator('#project-search').fill('scope');check(await visibleCards(wp)===1,'Work '+width+': scope search');
+   await wp.reload({waitUntil:'networkidle'});check(await visibleCards(wp)===1&&await wp.locator('#project-search').inputValue()==='scope','Work '+width+': search URL reload');
+   await wp.locator('#project-search').fill('no-such-product-000');check(await wp.locator('#work-empty').isVisible(),'Work '+width+': empty recovery visible');
+   await wp.locator('#reset-projects').click();check(await visibleCards(wp)===catalog.length,'Work '+width+': reset restores entries');
+   check(await wp.evaluate(()=>document.activeElement.id==='project-search'),'Work '+width+': reset returns keyboard focus');
+   check(await wp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Work '+width+': no overflow');
+   await wp.screenshot({path:resolve(out,'work-'+width+'.jpg'),type:'jpeg',quality:85});
+   if(width===1440){for(const item of catalog){const url=new URL(item.href,origin+'/work/').href;const response=await wc.request.get(url);check(response.status()===200,'Work entry: '+item.name);const img=await wc.request.get(new URL(item.image,origin+'/work/').href);check(img.status()===200,'Work image: '+item.name);}}
+   for(const path of ['/ui-design-skill/','/evidence/','/compare/']){
+    await wp.goto(origin+path,{waitUntil:'networkidle'});
+    check(await wp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+' '+width+': no overflow');
+    if(width===320||width===1440)await wp.screenshot({path:resolve(out,path.split('/')[1]+'-'+width+'.jpg'),type:'jpeg',quality:85});
+   }
+   await wc.close();
+  }
+
   const context2=await browser.newContext({viewport:{width:320,height:780},permissions:['clipboard-read','clipboard-write']});const page=await context2.newPage();await page.goto(origin+'/install/',{waitUntil:'networkidle'});await page.getByRole('button',{name:'Copy installation command',exact:true}).click();result.installClipboard=await page.evaluate(()=>navigator.clipboard.readText());check(result.installClipboard===expected,'Install page: exact clipboard');check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Install page320: no overflow');await page.screenshot({path:resolve(out,'install-page-320.jpg'),type:'jpeg',quality:85});await context2.close();
  }
 }finally{await browser.close();server.close();}

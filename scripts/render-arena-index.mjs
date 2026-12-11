@@ -1,31 +1,24 @@
+import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-const origin=process.argv[2]||'http://127.0.0.1:5840';
-const reportDir=process.argv[3]||'docs/reviews/v08/release-checks/current-15';
+import { resolve } from 'node:path';
+const origin=process.argv[2];
+const reportDir=process.argv[3]||'.artifacts/arena-static';
 const path='docs/arena/index.html';
-const source=await readFile(path,'utf8');
-const head=source.match(/<head>[\s\S]*?<\/head>/)[0];
-const report={observedAt:new Date().toISOString(),origin,source:'unchanged published attempt data'};
-const browser=await chromium.launch({channel:'chrome',headless:true});
+const source=await readFile(path,'utf8'),head=source.match(/<head>[\s\S]*?<\/head>/)[0];
+const entry=origin?origin+'/arena/':'file://'+resolve(path);
+const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true});
+const report={observedAt:new Date().toISOString(),entry};
 try{
- const before=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:640}});
- const a=await before.newPage();await a.goto(origin+'/arena/');
- report.before={textLength:(await a.locator('main').innerText()).length,trialRows:await a.locator('.batch-table tbody tr').count()};await before.close();
  const context=await browser.newContext({viewport:{width:1440,height:900}});
- const page=await context.newPage();await page.goto(origin+'/arena/',{waitUntil:'networkidle'});
- let output=(await page.content()).replace(/<head>[\s\S]*?<\/head>/,()=>head);
- const fallback='<noscript><style>.tabs,.results-toolbar,#download{display:none}</style><p class="batch-note">The complete trial table and selected run are below. Trial links open their original JSON observations. <a href="../compare/">Read the comparison and visual review</a>.</p></noscript>';
- output=output.replace(/<noscript>[\s\S]*?<\/noscript>/,'').replace('<section id="results">',fallback+'<section id="results">');
+ const page=await context.newPage();await page.goto(entry,{waitUntil:'load'});
+ await page.waitForFunction(()=>document.querySelectorAll('[data-skill]').length>0&&document.querySelectorAll('#run-select option').length>0);
+ const output=(await page.content()).replace(/<head>[\s\S]*?<\/head>/,()=>head);
  await writeFile(path,output+'\n');await context.close();
  const plain=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:640}});
- const b=await plain.newPage();await b.goto(origin+'/arena/');
- report.after={textLength:(await b.locator('main').innerText()).length,trialRows:await b.locator('.batch-table tbody tr').count(),defaultRun:await b.locator('.summary h2').innerText(),taskScore:await b.locator('.score strong').innerText(),firstTrialHref:await b.locator('.batch-table [data-run]').first().getAttribute('href'),overflow:await b.evaluate(()=>document.documentElement.scrollWidth>innerWidth)};
- await mkdir(reportDir,{recursive:true});await b.screenshot({path:reportDir+'/arena-static-390.jpg',quality:82});await plain.close();
- const interactive=await browser.newContext({viewport:{width:390,height:640}});
- const c=await interactive.newPage();await c.goto(origin+'/arena/',{waitUntil:'networkidle'});
- await c.locator('.batch-table [data-run]').first().click();
- report.interactive={selected:await c.locator('#run-select').inputValue(),runURL:new URL(c.url()).searchParams.get('run'),defaultRun:await c.locator('.summary h2').innerText()};
- await c.locator('#blind-tab').click();report.interactive.blindImages=await c.locator('#pair img').count();await interactive.close();
- if(report.after.trialRows!==11||report.after.textLength<1500||report.after.overflow||!report.after.firstTrialHref.startsWith('runs/')||report.interactive.blindImages!==2)throw new Error('Arena static or interactive publication failed');
-}finally{await browser.close();await mkdir(reportDir,{recursive:true});await writeFile(reportDir+'/static-arena-render.json',JSON.stringify(report,null,2)+'\n');}
+ const p=await plain.newPage();await p.goto(entry,{waitUntil:'load'});
+ report.static={skills:await p.locator('[data-skill]').count(),trialRows:await p.locator('.batch-table tbody tr').count(),firstTrialHref:await p.locator('.batch-table [data-run]').first().getAttribute('href'),overflow:await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth)};
+ assert.ok(report.static.skills>=15);assert.equal(report.static.trialRows,11);assert.ok(report.static.firstTrialHref.startsWith('runs/'));assert.equal(report.static.overflow,false);
+ await plain.close();
+}finally{await browser.close();await mkdir(reportDir,{recursive:true});await writeFile(reportDir+'/static-arena-render.json',JSON.stringify(report,null,2)+'\n')}
 console.log(JSON.stringify(report,null,2));
