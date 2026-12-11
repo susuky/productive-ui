@@ -1,1 +1,0 @@
-await page.getByRole('button',{name:'關閉面板',exact:true}).click();await page.setViewportSize({width:320,height:640});await page.getByRole('textbox',{name:'筆記內容',exact:true}).click();await page.keyboard.press('Control+Home');await page.locator('.mobile-format-entry').click();return await capture379('044-final-active-320-toolbar');

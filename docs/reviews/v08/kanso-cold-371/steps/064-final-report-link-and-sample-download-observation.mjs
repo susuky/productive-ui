@@ -1,8 +1,0 @@
-
-const docs=path.join(root,'docs/reviews/v08/kanso-cold-371');const checked=[];
-for(const name of ['FINAL.md','REVIEWER-START.md','REPLAY.md','REPLAY-INDEX.md']){const text=fs.readFileSync(path.join(docs,name),'utf8');for(const m of text.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)){if(!/^(http|#)/.test(m[1]))checked.push({file:name,target:m[1],exists:fs.existsSync(path.resolve(docs,m[1]))});}}
-const py="import zipfile,json,pathlib,sys\nr=pathlib.Path(sys.argv[1]);e=r/'evidence/v08/kanso-cold-371';z=zipfile.ZipFile(r/'.artifacts/kanso-cold-371/bundle/kanso365-review/frozen/native/final-native-output.zip');v=json.loads(z.read('workspace.json'));a=next(a for a in v['attachments'] if a['note_id']=='1833b959-9edf-4354-8726-0075c5179b47' and a['name']=='workshop-layout.png');d=v['captureDrafts'][0]['files'][0]['path'];snap=next(x for x in v['versions'] if x['id']=='b4b02c53-fd07-40fb-a6e3-b5ceac083792');print(json.dumps({'finalImageDownloadExact':(e/'downloads/after-second-restore-workshop-layout.png').read_bytes()==z.read('attachments/'+a['path']),'finalDraftDownloadExact':(e/'downloads/after-second-restore-original-unsaved-draft-attachment.txt').read_bytes()==z.read(d),'oldestSnapshotOriginalContent':snap['content']},ensure_ascii=False))";
-const samples=JSON.parse(proc.execFileSync('python',['-c',py,root],{encoding:'utf8'}));
-const stat=fs.statfsSync(root);const result={at:new Date().toISOString(),checkedLinks:checked,allLinksExist:checked.every(x=>x.exists),samples,freeDiskBytes:stat.bavail*stat.bsize};
-fs.writeFileSync(path.join(state.ev,'final-deliverable-link-and-download-observation.json'),JSON.stringify(result,null,2));
-return {allLinksExist:result.allLinksExist,linkCount:checked.length,samples,freeDiskBytes:result.freeDiskBytes};

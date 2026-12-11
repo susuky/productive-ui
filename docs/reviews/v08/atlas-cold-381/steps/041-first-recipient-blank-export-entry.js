@@ -1,1 +1,0 @@
-const p=R.recipient1.page;await p.getByRole('link',{name:'資料與設定',exact:true}).click();const tab=p.getByRole('button',{name:/^(Import and backup|匯入與備份)$/});if(await tab.count())await tab.click();const s=await R.snap('52-first-empty-backup-screen',R.recipient1);return {aria:s.aria,oldRecipe:await R.fs.readFile(R.path.join(R.docs,'steps/006-empty-export-restore-entry.js'),'utf8')};

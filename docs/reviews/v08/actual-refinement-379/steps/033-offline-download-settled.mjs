@@ -1,1 +1,0 @@
-const dialog=page.getByRole('dialog',{name:'離線下載',exact:true});await dialog.getByText(/已下載/).waitFor({timeout:120000});await snap('033-full-workspace-downloaded');const text=await dialog.innerText();save('033-offline-ready.json',{at:new Date().toISOString(),text});await dialog.getByRole('button',{name:'關閉',exact:true}).click();return {ready:text};

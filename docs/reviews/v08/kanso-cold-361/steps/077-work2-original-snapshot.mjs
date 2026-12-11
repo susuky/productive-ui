@@ -1,7 +1,0 @@
-import { chromium } from '/home/nvidia/ping/productive-ui/node_modules/playwright/index.mjs';
-import fs from 'node:fs';
-const browser=await chromium.connectOverCDP('http://127.0.0.1:26982');
-const context=browser.contexts()[0]; const page=context.pages()[0];
-page.setDefaultTimeout(12000);
-const base='/home/nvidia/ping/productive-ui/evidence/v08/kanso-cold-361';await page.getByLabel('選擇媒體檔案',{exact:true}).setInputFiles(base+'/reading-host-run-sheet.csv');await page.getByRole('button',{name:'插入',exact:true}).last().click();const link=page.getByRole('link',{name:'下載附件 reading-host-run-sheet.csv',exact:true});await link.waitFor();const dp=page.waitForEvent('download');await link.click();await(await dp).saveAs(base+'/work2-downloaded-original.csv');await page.keyboard.press('Control+s');await page.getByRole('button',{name:'版本歷史',exact:true}).click();const sel=page.getByRole('combobox',{name:'選擇版本',exact:true});const before=await sel.locator('option').evaluateAll(es=>es.map(e=>e.value));await page.getByRole('button',{name:'建立版本快照',exact:true}).click();await page.waitForFunction(n=>document.querySelector('select[aria-label="選擇版本"]').options.length>n,before.length);const after=await sel.locator('option').evaluateAll(es=>es.map(e=>({value:e.value,label:e.textContent})));const first=after.find(x=>!before.includes(x.value));fs.writeFileSync(base+'/work2-versions.json',JSON.stringify({first,options:after},null,2));await page.locator('.history-panel').getByRole('button',{name:'關閉面板',exact:true}).click();console.log({first,download:link});
-process.exit(0);

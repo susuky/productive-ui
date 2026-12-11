@@ -1,1 +1,0 @@
-return {snapshot:await R.snap('08-after-first-export-timeout'),pages:R.main.context.pages().map(p=>p.url()),files:await R.fs.readdir(R.path.join(R.art,'runtime-main','exports')).catch(e=>String(e)),recentEvents:R.events.slice(-10)};

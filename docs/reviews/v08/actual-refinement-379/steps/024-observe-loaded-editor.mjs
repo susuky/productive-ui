@@ -1,1 +1,0 @@
-return {scripts:await page.evaluate(()=>[...document.scripts].map(s=>s.src)),editorResources:await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>/BlockEditor/.test(e.name)).map(e=>({name:e.name,transferSize:e.transferSize,encodedBodySize:e.encodedBodySize}))),serviceWorker:await page.evaluate(()=>navigator.serviceWorker.controller?.scriptURL)};

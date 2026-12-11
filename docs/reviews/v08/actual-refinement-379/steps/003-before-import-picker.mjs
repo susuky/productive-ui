@@ -1,1 +1,0 @@
-await page.getByRole('button',{name:'匯入檔案',exact:true}).click();return await snap('003-before-import-picker');

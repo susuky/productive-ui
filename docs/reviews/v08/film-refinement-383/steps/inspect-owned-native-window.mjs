@@ -1,1 +1,0 @@
-console.log(cp.execFileSync('xwininfo',['-root','-tree'],{env:{...process.env,DISPLAY:':383'}}).toString());console.log('PAGE',g.page.url(),await g.page.title());

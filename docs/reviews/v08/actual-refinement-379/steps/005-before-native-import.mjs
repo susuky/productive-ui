@@ -1,1 +1,0 @@
-await page.locator('#workspace-import-files').setInputFiles(path.join(own,'inputs/reviewer371-full-native.zip'));await page.getByRole('dialog',{name:'匯入檔案',exact:true}).waitFor();return await snap('005-before-native-import');
