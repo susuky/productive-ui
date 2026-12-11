@@ -47,15 +47,14 @@ python3 -m http.server 8765 --directory docs
 
 Open `http://localhost:8765/`. The demo also opens directly from `docs/demo/index.html`.
 
-Run the repository and browser checks:
+Run the repository and browser checks locally before publishing:
 
 ```bash
-python3 scripts/check.py
-node --check docs/site.js
-node --check docs/demo/demo.js
 npm install --ignore-scripts --package-lock=false
 npx playwright install chromium
-BROWSER_CHANNEL=chromium npm test
+npm run check:local
 ```
+
+Install dependencies only when missing or changed. The local check uses temporary output, keeps the published evidence unchanged, and cleans up on exit. Run focused checks during development; run the complete suite once for a release candidate. GitHub Actions checks are manual-only. Publish the site and install branch only for an intended release, not on every push; the existing workflows remain available by manual dispatch. IndexNow can also be run locally with `scripts/submit-indexnow.py`.
 
 Follow [the results page](docs/results.md) for screenshots and measurements. Keep before/after tasks equivalent. Exercise the changed behavior and refresh the observations and screenshots that describe it.

@@ -31,3 +31,5 @@ This repository publishes an agent skill and working comparison demos for softwa
 - Keep public cases concise: final source or patch, original input, matched evidence, actual failures and independent verdicts. Use `.artifacts/` for disposable workspaces, builds, browser profiles, caches and command journals. Remove these at the end of each completed round; avoid duplicate full-repository copies and do not commit development controllers, incomplete downloads, or commit/push logs.
 - Use the portable workspace meter with explicit selectors. Keep release measurements and published screenshots aligned with the current demo.
 - Keep the one-line installation and measured improvement visible on the initial landing-page view. Test navigation, installation copy, keyboard and short mobile viewports.
+
+- Local-first verification: run focused checks locally and `npm run check:local` for release candidates. Do not dispatch GitHub Actions for routine development. GitHub Pages, install branch and search notification workflows are manual release operations; publish only when needed. Keep fresh test output temporary, not in tracked docs or evidence.

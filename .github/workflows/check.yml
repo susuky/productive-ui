@@ -1,8 +1,6 @@
 name: Check
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -16,35 +14,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: python3 scripts/check.py
-      - run: node --check docs/site.js && node --check docs/demo/demo.js && node --check docs/evidence.js && node --check docs/arena/arena.js && node --check docs/cases/case.js && node --check docs/cases/products.js && node --check docs/cases/product-data.js && node --check scripts/verify-products.mjs && node --check scripts/arena-evaluate.mjs && node --check scripts/verify-quality.mjs && node --check scripts/verify-measurements.mjs && node --check scripts/verify-studies.mjs && node --check scripts/verify-arena.mjs && node --check skills/productive-ui/scripts/measure-workspace.mjs && node --check skills/productive-ui/scripts/audit-interface.mjs
-      - run: node --check docs/studies/squoosh/verify.mjs
-      - run: node --check docs/studies/squoosh/study.js
-      - run: node --check scripts/verify-margin-design.mjs
-      - run: node --check docs/arena/notes/queue-v07-verify.mjs
-      - run: node --check scripts/verify-festival.mjs && node --check docs/studies/festival/app.js && node --check scripts/capture-showcase.mjs
       - run: npm install --ignore-scripts --package-lock=false
       - run: npx playwright install --with-deps chromium
-      - run: BROWSER_CHANNEL=chromium npm test
-      - run: npm run test:audit
-      - run: npm run test:export
-      - run: npm run test:diagram
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: browser-results
-          include-hidden-files: true
-          path: |
-            .artifacts/independent-audit/
-            docs/measurements.json
-            docs/quality-checks.json
-            docs/arena/report-checks.json
-            docs/cases/product-checks.json
-            docs/studies/checks.json
-            .artifacts/v07-festival/verification.json
-            .artifacts/v07-festival/final-*.jpg
-            docs/studies/margin/v07/verification.json
-            docs/arena/notes/queue-v07-verification.json
-            docs/arena/images/queue-v07-*.png
-            docs/assets/*-after.png
-            docs/assets/*-mobile.png
+      - run: npm run check:local

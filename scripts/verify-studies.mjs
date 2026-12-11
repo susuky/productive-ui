@@ -15,7 +15,7 @@ assert(args.length === 0 || (args.length === 2 && args[0] === '--candidate'), 'U
 const candidates = args.length
   ? [{ name: 'candidate', path: args[1].replace(/\/$/, '') }]
   : [{ name: 'initial', path: 'docs/studies/margin/initial' }, { name: 'refined', path: 'docs/studies/margin' }];
-const evidence = '.artifacts/forward-v05/independent-review';
+const evidence = process.env.STUDY_EVIDENCE_DIR || '.artifacts/forward-v05/independent-review';
 const desktop = { width: 1440, height: 1000 };
 const phone = { width: 375, height: 812 };
 const narrow = { width: 320, height: 640 };
@@ -377,7 +377,7 @@ try {
   await new Promise(r => server.close(r));
 }
 report.status = report.versions.every(v => v.status === 'passed') ? 'passed' : 'failed';
-const output = args.length ? evidence + '/candidate-checks.json' : 'docs/studies/checks.json';
+const output = process.env.VERIFY_OUTPUT_DIR ? resolve(process.env.VERIFY_OUTPUT_DIR, 'study-checks.json') : args.length ? evidence + '/candidate-checks.json' : 'docs/studies/checks.json';
 await mkdir(dirname(resolve(repo, output)), { recursive: true });
 await writeFile(resolve(repo, output), JSON.stringify(report, null, 2) + '\n');
 console.log(report.status.toUpperCase() + ': ' + output);

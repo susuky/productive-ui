@@ -69,7 +69,7 @@ try{
  });
  await check('Report and case have no uncaught application errors',()=>assert.deepEqual(result.consoleErrors,[]));
 }finally{
- await mkdir('docs/arena',{recursive:true});await writeFile('docs/arena/report-checks.json',JSON.stringify(result,null,2)+'\n');await browser.close();await new Promise(ok=>server.close(ok));
+ const output=resolve(process.env.VERIFY_OUTPUT_DIR||'docs/arena');await mkdir(output,{recursive:true});await writeFile(resolve(output,'report-checks.json'),JSON.stringify(result,null,2)+'\n');await browser.close();await new Promise(ok=>server.close(ok));
 }
 console.log(JSON.stringify({passed:result.checks.filter(c=>c.status==='passed').length,failed:result.checks.filter(c=>c.status==='failed').length}));
 process.exitCode=result.checks.some(c=>c.status==='failed')?1:0;

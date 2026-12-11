@@ -16,4 +16,4 @@ The desktop and phone interfaces support film intake, per-roll instructions, ori
 
 For an independent review, record your own criteria and first impression before reading implementation reports. Preserve complete text, drafts, history and original media while doing real work. Record your actual results and any failed actions.
 
-Local package: `.artifacts/novice-refinement-351/frozen/`.
+Download and extract the [complete portable source and native data](https://github.com/susuky/productive-ui/releases/download/verified-candidates-362/silver-room351-full-materials.tar.gz) before running the local server.
