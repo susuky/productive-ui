@@ -1,0 +1,79 @@
+{
+  "resourceReservation": {
+    "requestedDisplay": 171,
+    "occupiedDisplayUntouched": true,
+    "actualDisplay": 172,
+    "ports": [
+      30730,
+      30732,
+      30733
+    ]
+  },
+  "driverMistakes": [
+    {
+      "stage": "controller launch",
+      "issue": "Absolute cwd was rejected before execution; relative cwd succeeded",
+      "productImpact": false
+    },
+    {
+      "stage": "Atlas native Save dialog",
+      "issue": "First pointer click after absolute filename entry left the same OS dialog open with no file after 45 seconds; actual pointer location was X1074 Y799, WINDOW0",
+      "recovery": "Observed unchanged dialog and absent file, then used Alt+S once in the same dialog; product completed the original export",
+      "downloadClicks": 1,
+      "pointerClicks": 1,
+      "saveMnemonicEvents": 1,
+      "productImpact": false
+    },
+    {
+      "stage": "Kanso adjacent overview capture",
+      "issue": "Generic wait on document.getAnimations().finished did not resolve although the native overview was responsive",
+      "recovery": "Read-only screenshot of own X172; closed only Kanso tab, retaining the existing browser context and other tabs; reopened home in that same context; bounded waits used thereafter",
+      "productImpact": false,
+      "firstCaptureRead": "The initial kanso-overview-320.png read returned FileNotFoundError while the capture batch was still pending; the later actual capture was opened successfully."
+    },
+    {
+      "stage": "Kanso native Save dialog",
+      "issue": "First Alt+S immediately after absolute filename entry left the same OS dialog open and no file",
+      "recovery": "Observed unchanged dialog and absent file, then Alt+S in that same dialog; one original export completed",
+      "exportClicks": 1,
+      "saveMnemonicEvents": 2,
+      "productImpact": false
+    },
+    {
+      "stage": "Native archive inspection",
+      "issue": "Initial read-only Atlas parser used a nonexistent chunk-reference id field; inspected native metadata showed the existing chunk identifier in its sha256 field.",
+      "recovery": "Corrected lookup to the native existing identifier without computing a digest; source and exported archive unchanged.",
+      "productImpact": false
+    },
+    {
+      "stage": "Native archive inspection",
+      "issue": "Initial Kanso notes-entry inspection assumed JSON; the actual notes entries are Markdown.",
+      "recovery": "Read the existing workspace metadata and Markdown in their actual formats; archive unchanged.",
+      "productImpact": false
+    },
+    {
+      "stage": "Controller command transport",
+      "issue": "An oversized stdin payload was rejected before delivery.",
+      "recovery": "Split the intended inspection into smaller commands on the same controller.",
+      "productImpact": false
+    }
+  ],
+  "settledCTA": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "state": "Another original active workout after reviewed original was completed",
+    "label": "Finish workout",
+    "disabled": false,
+    "color": "rgb(255, 255, 255)",
+    "backgroundColor": "rgb(20, 88, 197)",
+    "opacity": "1",
+    "runningAnimations": [],
+    "image": "evidence/v08/final-acceptance-cold-521/atlas-settled-390.png",
+    "imagePersonallyViewed": true,
+    "originalFirstLookScoresPreserved": true
+  },
+  "driverStallClarification": "The final rejection stack identified page.evaluate in the custom settle helper waiting for animations, correcting the earlier heading-wait hypothesis.",
+  "finalizationObservation": "The function orchestration runtime was replaced during a task-status update. Own task_get showed no pending/running work and confirmed the update had not applied; no native operation or artifact mutation was repeated."
+}
