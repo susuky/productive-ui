@@ -139,12 +139,12 @@ while runtime_queue:
     scan_runtime(origin.read_text(), origin, document)
 
 raster = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"}
-records = {".json", ".jsonl", ".log"}
+records = {".json", ".jsonl", ".ndjson", ".log", ".txt", ".patch", ".py", ".pyc", ".mjs", ".ts", ".tsx"}
 archives, retained_runtime = {}, []
 for origin in all_files:
     suffix = origin.suffix.lower()
     candidate = origin.is_relative_to(reviews) and (
-        suffix in raster or (suffix in records and origin.stat().st_size >= 1024 * 1024)
+        suffix in raster or suffix in records
     )
     retained = origin in protected_files or bool(protected_trees.intersection(origin.parents))
     if suffix == ".zip" or (candidate and not retained):
