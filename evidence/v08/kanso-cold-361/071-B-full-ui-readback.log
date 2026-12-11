@@ -1,9 +1,0 @@
-{"notes":23,"versions":76,"downloads":17,"failures":0,"expected":{"notes":23,"versions":76,"attachments":17}}
-file:///home/nvidia/ping/productive-ui/docs/reviews/v08/kanso-cold-361/steps/071-B-full-ui-readback.mjs:3
-const {runFullReadback}=await import('../readback.mjs');await runFullReadback(page,'restore-B-full-ui','/home/nvidia/ping/productive-ui/evidence/v08/kanso-cold-361/native-B-restored-workspace.json','/home/nvidia/ping/productive-ui/evidence/v08/kanso-cold-361');await page.getByRole('button',{name:'快速記錄 · 草稿',exact:true}).click();const text=await page.getByRole('textbox',{name:'快速記錄內容',exact:true}).inputValue();const p=page.waitForEvent('download');await page.getByRole('link',{name:'下載 original-unsaved-draft-attachment.txt',exact:true}).click();await(await p).saveAs('/home/nvidia/ping/productive-ui/evidence/v08/kanso-cold-361/B-original-draft-attachment.txt');fs.writeFileSync('/home/nvidia/ping/productive-ui/evidence/v08/kanso-cold-361/B-original-draft-full.json',JSON.stringify({text},null,2));await page.keyboard.press('Escape');console.log('B_COMPLETE');
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^
-
-ReferenceError: fs is not defined
-    at file:///home/nvidia/ping/productive-ui/docs/reviews/v08/kanso-cold-361/steps/071-B-full-ui-readback.mjs:3:667
-
-Node.js v24.15.0

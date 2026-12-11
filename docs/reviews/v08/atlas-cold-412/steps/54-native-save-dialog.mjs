@@ -1,1 +1,0 @@
-await g.page.getByRole('button',{name:'Download current backup',exact:true}).click();await g.page.waitForTimeout(600);await g.run('import',['-display',':412','-window','root',g.ev+'/screens/54-native-save-dialog.png']);return {screen:g.ev+'/screens/54-native-save-dialog.png',visibleWindows:await g.run('xdotool',['search','--onlyvisible','--name','.*'])};

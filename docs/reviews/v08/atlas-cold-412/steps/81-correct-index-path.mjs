@@ -1,1 +1,0 @@
-const p=g.doc+'/04-evidence-index.md';const t=await g.fs.readFile(p,'utf8');await g.fs.writeFile(p,t.replaceAll('22-nativezoom200-browser.png','22-native-zoom200-browser.png'));return {indexCorrected:true};

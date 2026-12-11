@@ -1,1 +1,0 @@
-await new (Object.getPrototypeOf(async function(){}).constructor)('R',await R.fs.readFile(R.path.join(R.docs,'native200-benchmark.js'),'utf8'))(R);const before=await R.captureNative200(R.bef,'before',R.benchmarkUrl);const after=await R.captureNative200(R.aft,'after',R.afterBenchmarkUrl);return {before,after};

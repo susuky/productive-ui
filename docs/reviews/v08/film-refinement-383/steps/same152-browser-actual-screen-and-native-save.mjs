@@ -1,4 +1,0 @@
-
-fs.appendFileSync(E+'/collector-notes.txt','Chrome152 cold Page.captureScreenshot failed before native export was invoked. Continue the same cold browser and capture the actual Xvfb screen; no browser relaunch or export repetition.\n');
-cp.execFileSync('python3',['-c',"from PIL import ImageGrab; ImageGrab.grab(xdisplay=':383').save("+JSON.stringify(E+'/chrome152-cold-xvfb-screen.png')+")"]);
-console.log('COLD152_STATE',g.page.isClosed(),(await g.page.locator('body').innerText()).slice(-2400));await g.page.getByRole('button',{name:'工作室資料',exact:true}).click();await g.page.getByRole('button',{name:'匯出完整工作室',exact:true}).click();console.log('NATIVE152_WINDOW',cp.execFileSync('xwininfo',['-root','-tree'],{env:{...process.env,DISPLAY:':383'}}).toString());fs.writeFileSync(E+'/chrome152-cold-requests.json',JSON.stringify(g.requests152,null,2));console.log('NATIVE152_SAVE_INVOKED_ONCE');

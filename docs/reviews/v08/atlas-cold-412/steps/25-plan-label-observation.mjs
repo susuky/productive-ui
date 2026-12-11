@@ -1,1 +1,0 @@
-return {dialogCount:await g.page.getByRole('dialog').count(),dialog:await g.page.getByRole('dialog').ariaSnapshot(),nameMatches:await g.page.getByRole('textbox',{name:/Plan name/}).count(),disk:await g.run('df',['-h','/'])};

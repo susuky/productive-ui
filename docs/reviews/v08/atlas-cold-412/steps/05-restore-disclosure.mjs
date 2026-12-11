@@ -1,1 +1,0 @@
-g.brief=async(label,page=g.page)=>{const c=await g.capture(label,page);return {...c,controls:c.controls.filter(x=>x.rect.width>0&&x.rect.height>0).map(x=>({tag:x.tag,text:x.text,label:x.label,type:x.type,placeholder:x.placeholder}))};}; await g.page.getByText('從完整備份還原',{exact:true}).click(); return await g.brief('05-restore-disclosure');

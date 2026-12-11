@@ -1,1 +1,0 @@
-await g.page.getByRole('dialog',{name:'More features'}).getByRole('link',{name:'Journal',exact:true}).click();await g.capture('35-journal-phone');return {actualNoteBefore:g.actualNoteBefore,journal:await g.page.locator('main').ariaSnapshot()};

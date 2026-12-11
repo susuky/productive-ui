@@ -1,1 +1,0 @@
-g.original=g.path.join(g.root,'evidence/v08/atlas-cold-401/native/original-complete-input.atlas'); await g.fs.copyFile(g.original,g.path.join(g.ev,'native/original-complete-input.atlas')); await g.page.getByLabel('選擇完整備份',{exact:true}).setInputFiles(g.original); return await g.brief('06-backup-preview');

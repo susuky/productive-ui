@@ -1,1 +1,0 @@
-return {url:R.main.page.url(),aria:await R.main.page.locator('body').ariaSnapshot(),links:await R.main.page.locator('a').evaluateAll(nodes=>nodes.map(n=>({text:n.textContent,href:n.getAttribute('href')})))};

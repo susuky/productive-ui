@@ -1,1 +1,0 @@
-const files=await g.fs.readdir(g.doc);return {reportExists:files.includes('03-product-verdict-sealed.md'),scoreExists:files.includes('03-product-scores-sealed.json'),step78Exists:(await g.fs.readdir(g.doc+'/steps')).includes('78-seal-product-verdict.mjs')};
