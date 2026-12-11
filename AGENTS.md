@@ -28,5 +28,6 @@ This repository publishes an agent skill and working comparison demos for softwa
 - Add no hashes, checksums, fingerprints, or extra file-integrity machinery. Do not add defensive infrastructure for hypothetical problems.
 - Run `python3 scripts/check.py` and syntax-check changed JavaScript. Inspect rendered desktop and mobile layouts before publishing UI changes.
 - Use the existing main branch. Stage only this project's deliverables.
+- Keep public cases concise: final source or patch, original input, matched evidence, actual failures and independent verdicts. Use `.artifacts/` for disposable workspaces, builds, browser profiles, caches and command journals. Remove these at the end of each completed round; avoid duplicate full-repository copies and do not commit development controllers, incomplete downloads, or commit/push logs.
 - Use the portable workspace meter with explicit selectors. Keep release measurements and published screenshots aligned with the current demo.
 - Keep the one-line installation and measured improvement visible on the initial landing-page view. Test navigation, installation copy, keyboard and short mobile viewports.

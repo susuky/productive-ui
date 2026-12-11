@@ -71,4 +71,4 @@ The original media were also inspected directly:185 bench-setup image1200×800,1
 
 ## Closure
 
-`12-closure-and-freeze.json` is the authoritative final PID/port/disk/disposable-state receipt. `operations.ndjson` retains stage starts, errors, browser/server/Xvfb exits and original download events. Original `.crdownload` files remain under exports with their original names.
+`12-closure-and-freeze.json` is the authoritative final PID/port/disk/disposable-state receipt. `operations.ndjson` retains stage starts, errors, browser/server/Xvfb exits and original download events. Original `.crdownload` files are available at the [historical release revision](https://github.com/susuky/productive-ui/tree/af86070e68417c0d305a4a725a20a40cea198f64/evidence/v08/atlas-evolution-196/exports) with their original names.
