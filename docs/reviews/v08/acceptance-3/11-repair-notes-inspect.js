@@ -1,1 +1,0 @@
-const r={};for(const k of ['evolved','continued']){const p=pages[k];await p.getByText('Session details & notes',{exact:true}).click();r[k]=await p.getByRole('dialog').ariaSnapshot();await p.screenshot({path:out+'/evidence/repair-'+k+'-notes-editor-phone.png'});}fs.writeFileSync(out+'/evidence/repair-notes-editors.json',JSON.stringify(r,null,2));return r;

@@ -8,7 +8,7 @@ This refinement adds a directory-scoped service worker and its registration scri
 
 The operated replay entered the complete original multilingual inquiry, edited the middle of the long text while offline, saved, reloaded, closed the browser, reopened it offline, returned online, downloaded the native JSON and imported it through a filechooser into a new empty profile. All 14 native keys were retained; the existing save/import/download timestamps are recorded separately. The 320 px and 390 × 480 inquiry views retain the original layout.
 
-- [Implementation and replay report](../../../reviews/v08/manri-refinement-50/README.md)
+- [Implementation and replay report](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/manri-refinement-50/README.md)
 - [Material sources](credits.html)
 - [繁體中文](README.zh-TW.md)
 

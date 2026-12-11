@@ -1,8 +1,0 @@
-title='港邊閱讀實驗地圖：觀察、回想與比較｜Harbor lab · observe, recall, compare, repeat'
-enter(page.get_by_role('textbox',name='筆記標題',exact=True),title)
-info={'title':title,'url':page.url,'text':['觀察 06:40\nHarbor reading · 25 minutes','週日回看\nCompare five sessions']};(BASE/'authored-kanso-board.json').write_text(json.dumps(info,ensure_ascii=False,indent=2))
-page.get_by_role('button',name='展開繪圖工具',exact=True).click()
-page.wait_for_timeout(250)
-save('15-board-native-tools')
-emit(page.locator('main').aria_snapshot())
-emit(page.locator('canvas').evaluate_all("es=>es.map(e=>({cls:e.className,width:e.width,height:e.height,rect:JSON.parse(JSON.stringify(e.getBoundingClientRect()))}))"))

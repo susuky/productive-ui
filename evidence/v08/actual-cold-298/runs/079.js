@@ -1,1 +1,0 @@
-const a=r.pages.final,k=r.pages.kansoFinal;await a.getByLabel('Select complete backup',{exact:true}).setInputFiles(r.finalExports.atlas);const as=await r.snapshot(a,'atlas-final-import-file-review');return {atlas:r.brief(as),kansoFileInputs:await k.locator('input[type=file]').evaluateAll(es=>es.map(e=>e.outerHTML))};

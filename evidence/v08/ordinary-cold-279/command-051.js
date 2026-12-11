@@ -1,1 +1,0 @@
-return await snap('bookshop-after-reservation-save');

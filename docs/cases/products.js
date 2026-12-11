@@ -47,7 +47,7 @@ function render({ updateURL = false, announce = false } = {}) {
   modeButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
   byId('product-title').textContent = product.title;
   byId('product-task').textContent = product.task;
-  byId('report-link').href = 'https://github.com/susuky/productive-ui/blob/main/docs/cases/' + product.report;
+  byId('report-link').href = product.report.startsWith('https://') ? product.report : 'https://github.com/susuky/productive-ui/blob/main/docs/cases/' + product.report;
   const shots = byId('product-shots');
   shots.dataset.mode = mode;
   shots.dataset.format = view.width < 600 ? 'phone' : 'desktop';

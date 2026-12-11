@@ -1,9 +1,0 @@
-# First Skill390-render impression — sealed before refinement
-
-First actual candidate: Folio, same complete 51,958-byte native input, no records changed, exported bytes/values equal. Personally viewed default and original LX41 editor at 1440×900, 390×844 and 320×640. This note is sealed before showing Ledger or changing implementation.
-
-**First-eye visual judgment: 4.0/5.** Today is now the first show in the list with an inline date marker; original pending work is visible as a count and a warm-colored Resume button. Dark pine, warm paper and lime keep the stage identity coherent. The next cue's primary completion action is now visible in the initial phone screenshot at both 390 and 320. Full long material remains below it; the editor stays calm, text-dominant, with usable fixed footer actions and preserved paragraph spacing. The 1440 view has readable order, clear current cue, and no decorative clutter.
-
-The first render still feels like one large cue card plus a thin list. The desktop right column leaves much unused vertical space after the three rows, while the phone's full cue note still delays access to the rest of the rundown. Desktop metadata and row text are small relative to the title/time. At 320, the toolbar wraps into two lines; controls fit, but the time/title header still consumes more space than the short actual decision needs. It is polished and useful, not yet an exceptional fast operating surface. This is a visual/interaction first impression, not an adoption score.
-
-Screens: evidence/v08/skill-cold-394/04-first-folio-{1440,390,320}.png and corresponding 04-first-folio-editor-*.png. Exact native: 04-first-folio-native.json. Initial implementation choices were written before the first render in first-implementation-before-render.md. Later improvements do not alter this note or Phase1's 85.4 product score.

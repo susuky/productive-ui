@@ -1,1 +1,0 @@
-const A=pages.atlas;const choose=A.waitForEvent('filechooser');await A.getByRole('button',{name:'選擇完整備份',exact:true}).click();await (await choose).setFiles(inputs.atlas);return {shot:await snap('atlas','selected-original-backup'),aria:await A.locator('body').ariaSnapshot()};

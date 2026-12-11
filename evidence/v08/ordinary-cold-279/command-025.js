@@ -1,1 +1,0 @@
-return await snap('morrow-current-after-touch-attempt');

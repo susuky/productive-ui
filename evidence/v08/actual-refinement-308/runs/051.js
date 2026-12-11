@@ -1,1 +1,0 @@
-const p=r.pages.kansoFresh;const s=await r.snapshot(p,'kanso-new-work-image-upload-result');return {tail:s.text.slice(-2200),buttons:s.controls.filter(x=>x.tag==='BUTTON'&&x.text).map(x=>x.text),links:s.controls.filter(x=>x.tag==='A'&&x.label).map(x=>({label:x.label,href:x.href})),inputs:s.controls.filter(x=>x.tag==='INPUT'&&x.type==='file')};

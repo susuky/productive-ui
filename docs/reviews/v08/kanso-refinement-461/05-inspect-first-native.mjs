@@ -1,5 +1,0 @@
-export default async function(s){
- const p=s.candidatePage;s.page=p;
- const state=await p.evaluate(()=>({url:location.href,active:document.activeElement?.outerHTML,body:document.querySelector('.bn-editor')?.innerText,blocks:[...document.querySelectorAll('.bn-block-content')].map(e=>({type:e.dataset.contentType,text:e.innerText,html:e.innerHTML})),checks:[...document.querySelectorAll('input[type=checkbox],[role=checkbox]')].map(e=>({tag:e.tagName,checked:e.checked,text:e.closest('.bn-block-content')?.innerText})),toolbar:[...document.querySelectorAll('.block-formatting button')].filter(e=>e.getClientRects().length).map(e=>({name:e.getAttribute('aria-label'),cls:e.className}))}));
- await s.record('05-native-first-observation.json',state);await s.shot('05-native-first-observation',p);return state;
-}

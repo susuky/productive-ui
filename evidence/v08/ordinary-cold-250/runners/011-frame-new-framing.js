@@ -1,1 +1,0 @@
-await page.getByRole('button',{name:'＋ 新接一件',exact:true}).click();const s=await snap('new-case');return {capture:s.capture,aria:s.aria};

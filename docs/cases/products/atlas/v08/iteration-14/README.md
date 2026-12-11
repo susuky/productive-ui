@@ -1,6 +1,6 @@
 # Atlas v08 · iteration 14
 
-Feedback-informed correction of the frozen [daily-products-cold-9 first verdict](../../../../../reviews/v08/daily-products-cold-9/first-verdict.md). The builder had the prior iteration and review context. The independent verdict and its scores remain unchanged.
+Feedback-informed correction of the frozen [daily-products-cold-9 first verdict](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-products-cold-9/first-verdict.md). The builder had the prior iteration and review context. The independent verdict and its scores remain unchanged.
 
 ## Shipped result
 

@@ -1,7 +1,0 @@
-# Soundings independent visual review — criteria
-
-Established before opening candidate screenshots. Evaluate the same complete data in read and edit states at 1440, 390 and 320 px. Score each category from 0–10 and use equal weighting: (1) first-view impact and visual hierarchy; (2) recognizable harbour/tide-observation identity with clear discrete measurements; (3) compositional quality under full data and editing; (4) primary action clarity and usable space for complete bilingual handover notes; (5) coherence across desktop and both phone widths.
-
-A high score requires an immediately legible working surface, a distinctive visual idea connected to the harbour task, well-proportioned type and spacing, and enough uninterrupted text space to read or revise a long note. Long content should remain readable, and open work/history/handover actions should retain understandable priority. Attractive empty space receives credit only when it improves comprehension or concentration. Text size, contrast, narrow wrapping and action placement count more than decorative consistency.
-
-Choose one direction for further development and name at most three concrete high-value improvements. The evaluation uses direct visual inspection of the twelve supplied screenshots only; every inspected image and state will be recorded in the inspection log. No author report, previous review or product source will be consulted.

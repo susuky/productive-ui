@@ -1,1 +1,0 @@
-await capture('frame-imported-1440');const initial=await snap('frame-imported-1440');await p.locator('#data-open').click();const baseline=await grab(()=>p.locator('#export-workspace').click(),'frame-imported-native.json');await p.getByRole('button',{name:'關閉資料與設定',exact:true}).click();return {initial,baseline};

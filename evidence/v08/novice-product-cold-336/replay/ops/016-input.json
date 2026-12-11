@@ -1,3 +1,0 @@
-{
-  "code": "const a=C.A.page;const r=cp.spawnSync('xdotool',['search','--onlyvisible','--name','.'],{env:{...process.env,DISPLAY:':336'},encoding:'utf8'});const ids=r.stdout.trim().split('\\n').filter(Boolean);const wins=ids.map(id=>({id,title:cp.execFileSync('xdotool',['getwindowname',id],{env:{...process.env,DISPLAY:':336'},encoding:'utf8'}).trim()}));return {status:r.status,stderr:r.stderr,title:await a.title(),wins,before:await a.evaluate(()=>({innerWidth,outerWidth,devicePixelRatio,visualScale:visualViewport.scale}))};"
-}

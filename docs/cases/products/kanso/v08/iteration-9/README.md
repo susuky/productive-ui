@@ -82,7 +82,7 @@ The initial candidate passed 19/20. Its manual-camera replay exposed the initial
 
 The first baseline probe used a Space gesture that did not actually register a manual camera. It was replaced by an observed wheel pan; the [initial probe](baseline-initial-probe.json) is retained. The final fixture waits for seeding to complete and gives all 14 fictional notes deterministic dates, keeping the featured note and list order matched.
 
-The findings source remains the [frozen independent review](../../../../../reviews/v08/daily-products-cold-6/kanso-first-judgment.md). This iteration's evidence is the recorded interaction and layout results above.
+The findings source remains the [frozen independent review](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-products-cold-6/kanso-first-judgment.md). This iteration's evidence is the recorded interaction and layout results above.
 
 ## Reproduce
 

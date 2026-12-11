@@ -8,7 +8,7 @@
 | 同一標題區 | 299px | 94px |
 | 短空草稿卡，最後調整 | 約 361px | 287px |
 
-[匹配量測資料](../../../../../reviews/v08/daily-cold-23-followup/files/matched-before.json) · [對照結果](../../../../../reviews/v08/daily-cold-23-followup/files/matched-after.json) · [完整標題可見圖序](../../../../../reviews/v08/daily-cold-23-followup/title-reading.html) · [Narrow patch](../../../../../reviews/v08/daily-cold-23-followup/files/patches/atlas.patch)
+[匹配量測資料](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-23-followup/files/matched-before.json) · [對照結果](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-23-followup/files/matched-after.json) · [完整標題可見圖序](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-23-followup/title-reading.html) · [Narrow patch](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-23-followup/files/patches/atlas.patch)
 
 ## Files
 
@@ -23,4 +23,4 @@ Build exit 0。Atlas npm run typecheck（根目錄 tsconfig.json）exit 0。
 
 原始獨立評閱的 92／91 與採用判斷維持封存；本次是封存後建置追蹤。
 
-[README](README.md) · [Release metadata](release.json) · [精簡交接](../../../../../reviews/v08/daily-cold-23-followup/handoff.md)
+[README](README.md) · [Release metadata](release.json) · [精簡交接](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-23-followup/handoff.md)

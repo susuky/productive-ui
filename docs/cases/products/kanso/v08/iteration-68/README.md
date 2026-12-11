@@ -29,6 +29,6 @@ Independent cold72 operated actual integrated68:93/100; daily adoption Yes; worl
 
 [Actual deployment](deployment.json) · [Public browser observation](public-browser.json)
 
-[Complete decisions, source patch, native data and replay](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-evolution-68/REPORT.md).
+[Complete decisions, source patch, native data and replay](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-evolution-68/REPORT.md).
 
 The public URL presents its existing authentication gateway. The deployment receipt verifies the actual upstream app assets; independent review72 uses that exact integrated build in an isolated account. The note comparisons use build05; the actual build also retains the concurrent database toolbar changes outside these five edited paths.

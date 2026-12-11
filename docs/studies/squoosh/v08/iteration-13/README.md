@@ -29,6 +29,6 @@ The sample snapshots all visible computed fonts and numeric line heights before 
 ## Implementation
 Six source files changed relative to iteration12. The existing IndexedDB utility stores the active file and editor settings; source decoding preserves restored resize values. /editor serves the application document online and through the existing service worker. No dependency or second persistence store was added.
 
-[Source patch](source.patch) · [Verification](verification.json) · [Provenance](provenance.json) · [Fresh upstream rebuild](../../reproduce-13/README.md) · [Raw evidence](https://github.com/susuky/productive-ui/tree/main/evidence/v08/squoosh-iteration-13)
+[Source patch](source.patch) · [Verification](verification.json) · [Provenance](provenance.json) · [Fresh upstream rebuild](../../reproduce-13/README.md) · [Raw evidence](https://github.com/susuky/productive-ui/tree/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-13)
 
 This repair has no assigned score. Previous independent verdicts and failed probes remain unchanged.

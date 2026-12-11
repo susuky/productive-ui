@@ -2,7 +2,7 @@ export const cases = [
   {
     "id": "atlas",
     "title": "Training Atlas",
-    "report": "../reviews/v08/actual-refinement-314/HANDOFF.md",
+    "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-314/HANDOFF.md",
     "task": "Record a workout, revise a note and carry the complete workspace offline.",
     "beforeCommit": "Frozen integration312",
     "afterCommit": "Independent complete candidate314",
@@ -6180,35 +6180,35 @@ export const cases = [
     "evidence": [
       {
         "label": "Candidate314 complete handoff",
-        "href": "../reviews/v08/actual-refinement-314/HANDOFF.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-314/HANDOFF.md"
       },
       {
         "label": "Candidate314 original evidence and final controls",
-        "href": "../reviews/v08/actual-refinement-314/EVIDENCE-INDEX.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-314/EVIDENCE-INDEX.md"
       },
       {
         "label": "Candidate314 exact source and build",
-        "href": "../reviews/v08/actual-refinement-314/source-freeze.json"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-314/source-freeze.json"
       },
       {
         "label": "Deployed integration190 · exact native and cold evidence",
-        "href": "../reviews/v08/release-checks/integration-190/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/integration-190/README.md"
       },
       {
         "label": "Independent cold189 · sealed87",
-        "href": "../reviews/v08/atlas-cold-189/03-phase1-sealed-review.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-189/03-phase1-sealed-review.md"
       },
       {
         "label": "Deployed integration171 · full native proof",
-        "href": "../reviews/v08/release-checks/integration-171/final-report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/integration-171/final-report.md"
       },
       {
         "label": "Actual153 integration, configured units and deployment",
-        "href": "../reviews/v08/release-checks/integration-157/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/integration-157/README.md"
       },
       {
         "label": "Full native lifecycle and original failed attempts",
-        "href": "../reviews/v08/atlas-evolution-153/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-evolution-153/README.md"
       },
       {
         "label": "Matched original139 to actual153 recording views",
@@ -6216,103 +6216,103 @@ export const cases = [
       },
       {
         "label": "Cold149 sealed judgment of actual139:8.08/10, complete own workload and original deductions",
-        "href": "../reviews/v08/atlas-cold-149/phase1-sealed-report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-149/phase1-sealed-report.md"
       },
       {
         "label": "Atlas139 actual integration, native transfer and public deployment",
-        "href": "../reviews/v08/release-checks/integration-142/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/integration-142/README.md"
       },
       {
         "label": "Atlas139 complete cold-offline operations and original attempts",
-        "href": "../reviews/v08/atlas-evolution-139/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-evolution-139/README.md"
       },
       {
         "label": "Atlas127 exact final source and pending-field follow-up",
-        "href": "../reviews/v08/atlas-evolution-127/effective-manifest.json"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-evolution-127/effective-manifest.json"
       },
       {
         "label": "Atlas127 actual source integration and deployment",
-        "href": "../reviews/v08/release-checks/integration-131/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/integration-131/README.md"
       },
       {
         "label": "Cold134 sealed judgment of the preceding Atlas127 input:93/100",
-        "href": "../reviews/v08/atlas-cold-134/phase1-sealed.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-134/phase1-sealed.md"
       },
       {
         "label": "Earlier independent UI judgment: actual Atlas120,94/100",
-        "href": "../reviews/v08/atlas-cold-123/phase1.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-123/phase1.md"
       },
       {
         "label": "Atlas120 actual frontend integration and deployment",
-        "href": "../reviews/v08/atlas-evolution-120/ACTUAL.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-evolution-120/ACTUAL.md"
       },
       {
         "label": "Atlas120 complete before/after and follow-up",
-        "href": "../reviews/v08/atlas-evolution-120/report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-evolution-120/report.md"
       },
       {
         "label": "Final mixed weight/time/reps selector follow-up",
-        "href": "../reviews/v08/atlas-evolution-120/followup-results.json"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-evolution-120/followup-results.json"
       },
       {
         "label": "Atlas112 actual integration and deployment",
-        "href": "../reviews/v08/atlas-evolution-112/INTEGRATION.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-evolution-112/INTEGRATION.md"
       },
       {
         "label": "Atlas115 independent frozen UI review",
-        "href": "../reviews/v08/atlas-cold-115/phase1.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-115/phase1.md"
       },
       {
         "label": "Atlas112 complete matched native replay",
-        "href": "../reviews/v08/atlas-evolution-112/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-evolution-112/README.md"
       },
       {
         "label": "Cold107 frozen actual104 UI judgment and complete native evidence",
-        "href": "../reviews/v08/atlas-cold-107/phase1.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-107/phase1.md"
       },
       {
         "label": "Atlas104 actual integration and deployment",
-        "href": "../reviews/v08/atlas-evolution-104/INTEGRATION.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-evolution-104/INTEGRATION.md"
       },
       {
         "label": "Atlas104 complete before/after native replay",
-        "href": "../reviews/v08/atlas-evolution-104/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-evolution-104/README.md"
       },
       {
         "label": "Cold100 frozen92.75/100 and complete native preservation",
-        "href": "../reviews/v08/atlas-cold-100/phase1.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-100/phase1.md"
       },
       {
         "label": "Atlas96 matched states and actual deployment",
-        "href": "../reviews/v08/atlas-evolution-96/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-evolution-96/README.md"
       },
       {
         "label": "Cold94 frozen UI and complete native transfer",
-        "href": "../reviews/v08/atlas-cold-94/phase1-review.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-94/phase1-review.md"
       },
       {
         "label": "Atlas93 matched32-state replay and actual deployment",
-        "href": "../reviews/v08/atlas-evolution-93/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-evolution-93/README.md"
       },
       {
         "label": "Cold87 frozen UI and adoption judgment",
-        "href": "../reviews/v08/atlas-cold-87/phase1-score.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-87/phase1-score.md"
       },
       {
         "label": "Atlas78 implementation and complete native ledger",
-        "href": "../reviews/v08/atlas-evolution-78/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-evolution-78/README.md"
       },
       {
         "label": "Fresh cold82 sealed UI verdict",
-        "href": "../reviews/v08/atlas-cold-82/ui-verdict.frozen.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-82/ui-verdict.frozen.md"
       },
       {
         "label": "Actual source integration and tests",
-        "href": "../reviews/v08/release-checks/integration-80/integrate-atlas78.py"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/integration-80/integrate-atlas78.py"
       },
       {
         "label": "Atlas67 measured decisions, complete originals and replay",
-        "href": "../reviews/v08/atlas-evolution-67/candidate-report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-evolution-67/candidate-report.md"
       },
       {
         "label": "Atlas67 actual frontend deployment",
@@ -6320,11 +6320,11 @@ export const cases = [
       },
       {
         "label": "Earlier sealed independent UI review",
-        "href": "../reviews/v08/atlas-cold-73/ui-verdict.frozen.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-73/ui-verdict.frozen.md"
       },
       {
         "label": "Complete source, original failures and native comparisons",
-        "href": "../reviews/v08/atlas-experience-51/REPORT.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-experience-51/REPORT.md"
       },
       {
         "label": "Actual frontend deployment",
@@ -6332,7 +6332,7 @@ export const cases = [
       },
       {
         "label": "Atlas44 full inputs, failures and native comparisons",
-        "href": "../reviews/v08/atlas-refinement-44/REPORT.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-refinement-44/REPORT.md"
       },
       {
         "label": "Actual integrated frontend deployment",
@@ -6340,7 +6340,7 @@ export const cases = [
       },
       {
         "label": "Atlas40 full native records, original failures and precise changes",
-        "href": "../reviews/v08/atlas-refinement-40/REPORT.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-refinement-40/REPORT.md"
       },
       {
         "label": "Actual integrated40 deployment",
@@ -6348,7 +6348,7 @@ export const cases = [
       },
       {
         "label": "Atlas36 complete native records, original failures and matched views",
-        "href": "../reviews/v08/atlas-refinement-36/REPORT.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-refinement-36/REPORT.md"
       },
       {
         "label": "Actual integrated36 deployment",
@@ -6356,7 +6356,7 @@ export const cases = [
       },
       {
         "label": "Atlas34 compositions, complete native records and original attempts",
-        "href": "../reviews/v08/atlas-refinement-34/report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-refinement-34/report.md"
       },
       {
         "label": "Actual Atlas34 frontend deployment",
@@ -6364,7 +6364,7 @@ export const cases = [
       },
       {
         "label": "Atlas33 matched implementation, native restore and original failures",
-        "href": "../reviews/v08/atlas-refinement-33/report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-refinement-33/report.md"
       },
       {
         "label": "Actual integrated service and frontend deployment",
@@ -6380,19 +6380,19 @@ export const cases = [
       },
       {
         "label": "Atlas30 implementation and exact original failures",
-        "href": "../reviews/v08/atlas-finish-30/report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-finish-30/report.md"
       },
       {
         "label": "Visual26 composition and native comparisons",
-        "href": "../reviews/v08/daily-visual-26/report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-visual-26/report.md"
       },
       {
         "label": "Independent daily25 original verdict",
-        "href": "../reviews/v08/daily-cold-25/phase-1-report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-25/phase-1-report.md"
       },
       {
         "label": "Iteration 24 · implementation and all original attempts",
-        "href": "../reviews/v08/daily-cold-24-followup/atlas-builder-result.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-24-followup/atlas-builder-result.md"
       },
       {
         "label": "Matched normal and enlarged measurements",
@@ -6408,11 +6408,11 @@ export const cases = [
       },
       {
         "label": "Original independent review24",
-        "href": "../reviews/v08/daily-cold-24/phase1-report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-24/phase1-report.md"
       },
       {
         "label": "Iteration 23 · implementation, original input and native readback",
-        "href": "../reviews/v08/daily-cold-23-followup/handoff.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-23-followup/handoff.md"
       },
       {
         "label": "Iteration 24 · merged production build",
@@ -6424,11 +6424,11 @@ export const cases = [
       },
       {
         "label": "Independent prior-build review 23",
-        "href": "../reviews/v08/daily-cold-23/report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-23/report.md"
       },
       {
         "label": "Iteration 22 · implementation, actual input and native readback",
-        "href": "../reviews/v08/daily-cold-22-followup/handoff.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-22-followup/handoff.md"
       },
       {
         "label": "Iteration 23 · merged production frontend",
@@ -6440,11 +6440,11 @@ export const cases = [
       },
       {
         "label": "Independent first-use review 22 and original actions",
-        "href": "../reviews/v08/daily-cold-22/verdict.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-22/verdict.md"
       },
       {
         "label": "Iteration 21 · implementation, real inputs and fresh readback",
-        "href": "../reviews/v08/daily-cold-21-followup/handoff.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-21-followup/handoff.md"
       },
       {
         "label": "Iteration 22 · deployed frontend",
@@ -6548,23 +6548,23 @@ export const cases = [
       },
       {
         "label": "Complete handoff",
-        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-257/HANDOFF.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-257/HANDOFF.md"
       },
       {
         "label": "Save-state qualification",
-        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-257/SAVE-REVIEW-QUALIFICATION.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-257/SAVE-REVIEW-QUALIFICATION.md"
       },
       {
         "label": "Source patch",
-        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-257/atlas-today-257.patch"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-257/atlas-today-257.patch"
       },
       {
         "label": "Native final inventory",
-        "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-257/native-final-inventory.json"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/actual-refinement-257/native-final-inventory.json"
       },
       {
         "label": "Independent source and build",
-        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-257/SOURCE-BUILD-LINKAGE.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-257/SOURCE-BUILD-LINKAGE.md"
       }
     ],
     "defaultViews": {
@@ -6582,55 +6582,55 @@ export const cases = [
       ],
       "kept": "All recorded values, unit conversions, aggregate volume, native controls, dates, seven media items and 11 drafts; all CSS and the remaining 1,475 files.",
       "review": "Independent native review 523 operated frozen Atlas 522 before reading the Skill or alternative instructions. Desktop first impression / willingness to try are 8.8 / 9.0; phone 8.6 / 9.0. Daily usability is 9.2 / Yes and world-class finished quality for the tested workout/history/backup experience is 9.0 / Yes, with zero material product defects observed. Two actual sets, Finish, normal reload, the original five saved sets and one native export succeed; per-hand units remain explicit. All original identities, unaffected full records, media and ordered drafts are preserved under the observed recipient mapping.",
-      "report": "../reviews/v08/atlas-journal-522/REPORT.md",
+      "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-journal-522/REPORT.md",
       "evidence": [
         {
           "label": "Matched geometry",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-journal-522/MATCHED-SUMMARY.json"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-journal-522/MATCHED-SUMMARY.json"
         },
         {
           "label": "Final native reading",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-journal-522/05-AFTER-NATIVE.json"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-journal-522/05-AFTER-NATIVE.json"
         },
         {
           "label": "Complete native comparison",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-journal-522/08-NATIVE-EXPORT-COMPARISON.json"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-journal-522/08-NATIVE-EXPORT-COMPARISON.json"
         },
         {
           "label": "Normal build",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-journal-522/03-BUILD.json"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-journal-522/03-BUILD.json"
         },
         {
           "label": "Full source replay",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-journal-522/SOURCE-REPLAY.json"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-journal-522/SOURCE-REPLAY.json"
         },
         {
           "label": "Source owner",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-journal-522/SOURCE-MAP.json"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-journal-522/SOURCE-MAP.json"
         },
         {
           "label": "First attempts",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-journal-522/FIRST-FAILURES.md"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-journal-522/FIRST-FAILURES.md"
         },
         {
           "label": "Same-context continuation",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-journal-522/BROWSER-RECOVERY.json"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-journal-522/BROWSER-RECOVERY.json"
         },
         {
           "label": "Reproduction",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-journal-522/REPRODUCE.md"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-journal-522/REPRODUCE.md"
         },
         {
           "label": "Runtime closure",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-journal-522/CONTROLLER-CLOSE.json"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-journal-522/CONTROLLER-CLOSE.json"
         },
         {
           "label": "Historical review 521 on Atlas 520",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-acceptance-cold-521/REPORT.md"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/final-acceptance-cold-521/REPORT.md"
         },
         {
           "label": "Independent actual-use review 523 of atlas-journal-522",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-final-cold-523/REPORT.md"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-final-cold-523/REPORT.md"
         }
       ],
       "viewIds": [
@@ -6718,55 +6718,55 @@ export const cases = [
         ],
         "kept": "Original calculation, manual/calculated branches, effective per-hand context, all native controls and handlers, existing toolbar widths, original media link and complete native records/drafts/media.",
         "review": "Independent native review 521 operated frozen Atlas 520. Before the main journey, desktop first impression / willingness to try were 9.0 / 9.4 and phone 8.7 / 9.0. Daily use is 8.9 / Yes; world-class finished-product quality is 8.7 / No. The sole material finding is the saved Journal omitting the per-hand qualifier from the original dumbbell loads. Two actual sets, Finish, reload, all five saved values and native export succeeded. Original judgments remain attached to Atlas 520.",
-        "report": "../reviews/v08/atlas-summary-520/REPORT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-summary-520/REPORT.md",
         "evidence": [
           {
             "label": "Actual matched summary geometry",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-summary-520/MATCHED-SUMMARY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-summary-520/MATCHED-SUMMARY.json"
           },
           {
             "label": "Native disclosure and complete values",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-summary-520/05-AFTER-NATIVE.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-summary-520/05-AFTER-NATIVE.json"
           },
           {
             "label": "Native exports, media and drafts",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-summary-520/08-NATIVE-EXPORT-COMPARISON.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-summary-520/08-NATIVE-EXPORT-COMPARISON.json"
           },
           {
             "label": "History tabs and native navigation",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-summary-520/10-TABS.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-summary-520/10-TABS.json"
           },
           {
             "label": "Normal typecheck and production build",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-summary-520/03-BUILD.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-summary-520/03-BUILD.json"
           },
           {
             "label": "Complete source replay",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-summary-520/SOURCE-REPLAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-summary-520/SOURCE-REPLAY.json"
           },
           {
             "label": "Exact three-owner source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-summary-520/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-summary-520/SOURCE-MAP.json"
           },
           {
             "label": "First failures retained",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-summary-520/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-summary-520/FIRST-FAILURES.md"
           },
           {
             "label": "Reproduction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-summary-520/REPRODUCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-summary-520/REPRODUCE.md"
           },
           {
             "label": "Owned runtime closure",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-summary-520/CONTROLLER-CLOSE.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-summary-520/CONTROLLER-CLOSE.json"
           },
           {
             "label": "Review 519 on frozen Atlas 518",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-product-cold-519/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-product-cold-519/REPORT.md"
           },
           {
             "label": "Independent actual-use review 521 of atlas-summary-520",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-acceptance-cold-521/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/final-acceptance-cold-521/REPORT.md"
           }
         ],
         "viewIds": [
@@ -6858,59 +6858,59 @@ export const cases = [
         ],
         "kept": "Original records, dates, set payloads, media and drafts survive under explicit recipient-owner mapping. The two strength calculations, all native input controls, handlers and navigation destinations remain unchanged.",
         "review": "Independent native review 519 of frozen Atlas 518: desktop first impression 8.5 / willingness to try 9.0; phone 8.8 / 9.2, sealed before Continue. Daily use 9.1 / Yes; world-class finished-product quality 9.0 / Yes. No material product findings. Two independently chosen actual Logs, Finish, Today, normal reload, reopening, Back and one native OS Save export completed. Dense 1RM captions and the narrow tab rail's fading edge remain minor visual friction.",
-        "report": "../reviews/v08/atlas-meaning-518/REPORT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-meaning-518/REPORT.md",
         "evidence": [
           {
             "label": "Native daily refinement",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-meaning-518/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-meaning-518/REPORT.md"
           },
           {
             "label": "Exact six-owner source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-meaning-518/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-meaning-518/SOURCE-MAP.json"
           },
           {
             "label": "Complete source replay",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-meaning-518/SOURCE-REPLAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-meaning-518/SOURCE-REPLAY.json"
           },
           {
             "label": "Matched layout and metric meaning",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-meaning-518/MATCHED-MEANING.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-meaning-518/MATCHED-MEANING.json"
           },
           {
             "label": "Complete native controls and set payloads",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-meaning-518/06-MATCHED-NATIVE.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-meaning-518/06-MATCHED-NATIVE.json"
           },
           {
             "label": "Full export, media and drafts",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-meaning-518/08-NATIVE-EXPORT-COMPARISON.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-meaning-518/08-NATIVE-EXPORT-COMPARISON.json"
           },
           {
             "label": "Adjacent filters, tabs and return",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-meaning-518/10-ADJACENT.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-meaning-518/10-ADJACENT.json"
           },
           {
             "label": "Final per-hand meaning and complete values",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-meaning-518/13-PER-HAND-UNITS.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-meaning-518/13-PER-HAND-UNITS.json"
           },
           {
             "label": "Normal typecheck and production build",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-meaning-518/03-BUILD.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-meaning-518/03-BUILD.json"
           },
           {
             "label": "Retained first failures",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-meaning-518/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-meaning-518/FIRST-FAILURES.md"
           },
           {
             "label": "Reconstruction and native operation",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-meaning-518/REPRODUCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-meaning-518/REPRODUCE.md"
           },
           {
             "label": "Owned runtime closure",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-meaning-518/CONTROLLER-CLOSE.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-meaning-518/CONTROLLER-CLOSE.json"
           },
           {
             "label": "Independent actual-use review 519 of atlas-meaning-518",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-product-cold-519/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-product-cold-519/REPORT.md"
           }
         ],
         "viewIds": [
@@ -7001,63 +7001,63 @@ export const cases = [
         ],
         "kept": "The original active selection, dates, sorting and native handlers remain unchanged. Both versions restore the same 409 records, seven media files and 11 drafts, then complete the same two native Logs and Finish. All 37 initial and 33 reopened control values match. Native exports retain all 409 identities, all 24 session dates, 406 unaffected whole records, the three previously completed sets, seven complete media byte sequences and all 11 complete drafts after explicit account mapping.",
         "review": "Independent native review 517 of frozen Atlas 516: desktop first impression 8.2 / willingness to try 8.4; phone 7.8 / 8.1, sealed before the main journey. Daily use 8.6 / Yes; world-class quality 8.0 / No. Two actual Logs, Finish, Today, reload, reopening and native Save export completed. Remaining findings concern the meaning of different estimated 1RM values, tablet Training log hierarchy and the oversized Today note strip. Original scores stay attached to 516.",
-        "report": "../reviews/v08/atlas-context-516/REPORT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-context-516/REPORT.md",
         "evidence": [
           {
             "label": "Focused completion context",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-context-516/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-context-516/REPORT.md"
           },
           {
             "label": "Exact two-owner source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-context-516/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-context-516/SOURCE-MAP.json"
           },
           {
             "label": "Complete source replay",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-context-516/SOURCE-REPLAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-context-516/SOURCE-REPLAY.json"
           },
           {
             "label": "Matched dates, return route and weight columns",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-context-516/MATCHED-CONTEXT.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-context-516/MATCHED-CONTEXT.json"
           },
           {
             "label": "Complete native values and original identity",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-context-516/06-MATCHED-NATIVE.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-context-516/06-MATCHED-NATIVE.json"
           },
           {
             "label": "Native export and complete media bytes",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-context-516/08-NATIVE-EXPORT-COMPARISON.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-context-516/08-NATIVE-EXPORT-COMPARISON.json"
           },
           {
             "label": "Three locale observations",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-context-516/10-LOCALIZED-CONTEXT.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-context-516/10-LOCALIZED-CONTEXT.json"
           },
           {
             "label": "Original photos and adjacent routes",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-context-516/11-SOURCE-AND-PHOTOS.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-context-516/11-SOURCE-AND-PHOTOS.json"
           },
           {
             "label": "Fresh original Today",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-context-516/PRIMARY-TODAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-context-516/PRIMARY-TODAY.json"
           },
           {
             "label": "Normal typecheck and production build",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-context-516/03-BUILD.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-context-516/03-BUILD.json"
           },
           {
             "label": "Retained first failures",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-context-516/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-context-516/FIRST-FAILURES.md"
           },
           {
             "label": "Reconstruction and native operation",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-context-516/REPRODUCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-context-516/REPRODUCE.md"
           },
           {
             "label": "Owned runtime closure",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-context-516/CONTROLLER-CLOSE.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-context-516/CONTROLLER-CLOSE.json"
           },
           {
             "label": "Independent actual-use review 517 of atlas-context-516",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-native-cold-517/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-native-cold-517/REPORT.md"
           }
         ],
         "viewIds": [
@@ -7143,51 +7143,51 @@ export const cases = [
         ],
         "kept": "Native restore contains 409 records, seven media files and 11 drafts. All 37 initial controls and 33 reopened controls match across versions; the five complete saved set payloads, original date and identity remain equal. Native exports retain all 409 identities, 406 unaffected full payloads, the three already-recorded sets, seven complete media byte sequences and all 11 complete draft values after recipient account mapping. Existing Log, Rest, Finish, Today log selection and the other active hero retain their original operations.",
         "review": "Independent native review 515 of frozen Atlas 514: desktop first impression 8.5 / willingness to try 9.0; phone 8.0 / 8.5, sealed before Continue. Final daily use 8.5 / Yes; world-class quality 8.0 / No. The native two-Log, Finish, Today, reload, reopen and export journey completed. The reviewer found an undated previous-day active card after completion, a Today record returning to the workout list, and a missing visible per-hand qualifier in completed tables. All original first impressions and findings remain attached to 514.",
-        "report": "../reviews/v08/atlas-daily-514/REPORT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-daily-514/REPORT.md",
         "evidence": [
           {
             "label": "Focused daily workout refinement",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-daily-514/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-daily-514/REPORT.md"
           },
           {
             "label": "Exact four-owner source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-daily-514/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-daily-514/SOURCE-MAP.json"
           },
           {
             "label": "Complete source replay and inherited media",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-daily-514/SOURCE-REPLAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-daily-514/SOURCE-REPLAY.json"
           },
           {
             "label": "Matched geometry and full native values",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-daily-514/MATCHED-DAILY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-daily-514/MATCHED-DAILY.json"
           },
           {
             "label": "Native export and complete media bytes",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-daily-514/08-NATIVE-EXPORT-COMPARISON.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-daily-514/08-NATIVE-EXPORT-COMPARISON.json"
           },
           {
             "label": "Complete drafts, Rest and original photos",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-daily-514/10-DRAFTS-REST-PHOTOS.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-daily-514/10-DRAFTS-REST-PHOTOS.json"
           },
           {
             "label": "Fresh original Today",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-daily-514/PRIMARY-TODAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-daily-514/PRIMARY-TODAY.json"
           },
           {
             "label": "Normal typecheck and production build",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-daily-514/03-BUILD.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-daily-514/03-BUILD.json"
           },
           {
             "label": "Retained first failures",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-daily-514/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-daily-514/FIRST-FAILURES.md"
           },
           {
             "label": "Reconstruction and native operation",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-daily-514/REPRODUCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-daily-514/REPRODUCE.md"
           },
           {
             "label": "Independent actual-use review 515 of atlas-daily-514",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-final-cold-515/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-final-cold-515/REPORT.md"
           }
         ],
         "viewIds": [
@@ -7268,47 +7268,47 @@ export const cases = [
         ],
         "kept": "Each empty recipient restores the original 409 records, seven files and 11 drafts. All 37 initial control values and all five complete saved set payloads match across versions. The original date and identity, full reopened session and set data, ordinary incomplete return preference, other active hero selection and original exercise photos are preserved.",
         "review": "Independent actual-use reviewer 511 assessed frozen Atlas 510: first impression 8.1, willingness to try 8.5, daily use 8.3 and world-class 8.0 / No. Initial desktop first/try 8.2/8.6 and phone 8.0/8.5 remain unchanged. The native completion/reload/export journey passed; the report retains three layout and completion-access findings.",
-        "report": "../reviews/v08/atlas-completion-510/REPORT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-completion-510/REPORT.md",
         "evidence": [
           {
             "label": "Focused completion handoff",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-completion-510/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-completion-510/REPORT.md"
           },
           {
             "label": "Exact one-owner frozen source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-completion-510/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-completion-510/SOURCE-MAP.json"
           },
           {
             "label": "Complete public replay with inherited media",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-completion-510/SOURCE-REPLAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-completion-510/SOURCE-REPLAY.json"
           },
           {
             "label": "Matched native completion and complete values",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-completion-510/08-MATCHED-COMPLETION.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-completion-510/08-MATCHED-COMPLETION.json"
           },
           {
             "label": "Current-day and historical completion scope",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-completion-510/09-COMPLETION-SCOPE.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-completion-510/09-COMPLETION-SCOPE.json"
           },
           {
             "label": "Fresh original Today",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-completion-510/PRIMARY-TODAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-completion-510/PRIMARY-TODAY.json"
           },
           {
             "label": "Normal typecheck, build and original media",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-completion-510/04-BUILD.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-completion-510/04-BUILD.json"
           },
           {
             "label": "Retained first failures",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-completion-510/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-completion-510/FIRST-FAILURES.md"
           },
           {
             "label": "Reconstruction and native operation",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-completion-510/REPRODUCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-completion-510/REPRODUCE.md"
           },
           {
             "label": "Independent actual-use review 511 of atlas-completion-510",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-product-cold-511/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/final-product-cold-511/REPORT.md"
           }
         ],
         "viewIds": [
@@ -7380,47 +7380,47 @@ export const cases = [
         ],
         "kept": "Each final recipient restores the original 409 records, seven files and 11 drafts. All 37 initial and reloaded native control values match; all 35 post-Log values match. Original Today retains 3/5, Bench Press 40.5 kg × 8 and the same exercise photos. Native handlers, labels, dates, sorting and the desktop 18px margin are preserved.",
         "review": "Independent actual-use review 507 operated Atlas 506 without reading author reports, earlier grades or product implementation: desktop and phone first impression 8.5, final willingness to try 9, daily usability 9 and world-class dimension 9; world-class Yes for the demonstrated workflow. Original desktop willingness 8.5 and phone willingness 9 are retained. The original 409-record workout progressed from 3/5 to completed 5/5; both newly logged values and the original date survived phone reload, reopening and a fresh desktop context. One low-severity issue remains: the explicit return to Today retains Recent, requiring a filter change to locate the just-completed session.",
-        "report": "../reviews/v08/atlas-entry-506/REPORT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-entry-506/REPORT.md",
         "evidence": [
           {
             "label": "Focused mobile entry correction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-entry-506/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-entry-506/REPORT.md"
           },
           {
             "label": "Exact one-owner frozen source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-entry-506/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-entry-506/SOURCE-MAP.json"
           },
           {
             "label": "Complete public replay with inherited media",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-entry-506/SOURCE-REPLAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-entry-506/SOURCE-REPLAY.json"
           },
           {
             "label": "Native entry, original photos and complete values",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-entry-506/06-FINAL-MATCHED-ENTRY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-entry-506/06-FINAL-MATCHED-ENTRY.json"
           },
           {
             "label": "Native Log and same-state reload",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-entry-506/07-FINAL-NATIVE-LOG-AND-RELOAD.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-entry-506/07-FINAL-NATIVE-LOG-AND-RELOAD.json"
           },
           {
             "label": "Fresh original Today",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-entry-506/PRIMARY-TODAY-FINAL.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-entry-506/PRIMARY-TODAY-FINAL.json"
           },
           {
             "label": "Normal build and original media dependency",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-entry-506/02b-BUILD-WITH-MEDIA.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-entry-506/02b-BUILD-WITH-MEDIA.json"
           },
           {
             "label": "Retained first failures",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-entry-506/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-entry-506/FIRST-FAILURES.md"
           },
           {
             "label": "Reconstruction and normal build",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-entry-506/REPRODUCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-entry-506/REPRODUCE.md"
           },
           {
             "label": "Independent actual-use review 507 of atlas-entry-506",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-final-cold-507/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-final-cold-507/REPORT.md"
           }
         ],
         "viewIds": [
@@ -7493,51 +7493,51 @@ export const cases = [
         ],
         "kept": "Fresh recipients restore all 409 records, seven files and 11 drafts. All 35 complete controls match in the four expanded/collapsed states and after the same normal reload. Original Today retains 3/5 recorded and Bench Press 40.5 kg × 8. Active rest, native persistence, session identities, selection and dates are preserved.",
         "review": "Independent actual-use review 505 operated Atlas 503: desktop and phone first impression 8.4, willingness to try 8.7 and daily usability 8.8; world-class No. The original native workout completed and persisted. Its phone-entry exercise heading was partially obscured by the fixed header; the observation and scores remain attached to 503.",
-        "report": "../reviews/v08/atlas-title-503/REPORT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-title-503/REPORT.md",
         "evidence": [
           {
             "label": "Author correction and actual native results",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-title-503/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-title-503/REPORT.md"
           },
           {
             "label": "Exact three-owner frozen source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-title-503/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-title-503/SOURCE-MAP.json"
           },
           {
             "label": "Complete 1,476-file public reconstruction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-title-503/SOURCE-REPLAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-title-503/SOURCE-REPLAY.json"
           },
           {
             "label": "390 and 320 px expanded/collapsed comparisons",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-title-503/06-MATCHED-WORKOUT.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-title-503/06-MATCHED-WORKOUT.json"
           },
           {
             "label": "Native phone Log, reload and completion",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-title-503/08-PHONE-CONTINUITY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-title-503/08-PHONE-CONTINUITY.json"
           },
           {
             "label": "Active Rest and Today CTA",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-title-503/07-COMPLETION-AND-CTA.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-title-503/07-COMPLETION-AND-CTA.json"
           },
           {
             "label": "Fresh original Today state",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-title-503/PRIMARY-TODAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-title-503/PRIMARY-TODAY.json"
           },
           {
             "label": "Original failure records and corrections",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-title-503/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-title-503/FIRST-FAILURES.md"
           },
           {
             "label": "Reconstruct and reproduce",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-title-503/REPRODUCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-title-503/REPRODUCE.md"
           },
           {
             "label": "Independent review 502 of frozen Atlas 500",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-daily-cold-502/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/final-daily-cold-502/REPORT.md"
           },
           {
             "label": "Independent actual-use review 505 of atlas-title-503",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-daily-cold-505/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/final-daily-cold-505/REPORT.md"
           }
         ],
         "viewIds": [
@@ -7616,55 +7616,55 @@ export const cases = [
         ],
         "kept": "Both matched recipients restore 409 records, seven files and 11 drafts from the complete original workspace. All 118 original native control values and the 2,264-character note match. The original workout stays active with three of five prescribed sets recorded.",
         "review": "Frozen 500 has an author-operated same-original menu comparison at 390 and 320 px, native input focus, a normal build and complete 1,476-file public reconstruction. The single CSS change fixes the observed 499 popup regression. Independent actual review 493 remains on frozen Atlas 492: visual 8.0, try 8.2, daily-use inclination 8.2 / Yes and world-class dimension 7.8 / No. Its first response and actual-use report remain unchanged; 500 has no new independent product grade.",
-        "report": "../reviews/v08/atlas-layer-500/REPORT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-layer-500/REPORT.md",
         "evidence": [
           {
             "label": "Frozen source and operated menu correction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-layer-500/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-layer-500/REPORT.md"
           },
           {
             "label": "Exact one-owner source map",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-layer-500/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-layer-500/SOURCE-MAP.json"
           },
           {
             "label": "Complete 1,476-file public replay",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-layer-500/SOURCE-REPLAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-layer-500/SOURCE-REPLAY.json"
           },
           {
             "label": "Same-original 390 and 320 px native hit tests",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-layer-500/03-matched-menu-layer.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-layer-500/03-matched-menu-layer.json"
           },
           {
             "label": "Fresh complete native imports on both sides",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-layer-500/02b-matched-native-inputs.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-layer-500/02b-matched-native-inputs.json"
           },
           {
             "label": "Exact matched menu frames",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-layer-500/MATCHED-PAIRS.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-layer-500/MATCHED-PAIRS.json"
           },
           {
             "label": "Same original active workout from 447 to 500",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-layer-500/PRIMARY-COMPARISON.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-layer-500/PRIMARY-COMPARISON.json"
           },
           {
             "label": "Actual final Today state",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-layer-500/PRIMARY-TODAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-layer-500/PRIMARY-TODAY.json"
           },
           {
             "label": "Retained original regression and entry correction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-layer-500/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-layer-500/FIRST-FAILURES.md"
           },
           {
             "label": "Complete public source reconstruction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-layer-500/REPRODUCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-layer-500/REPRODUCE.md"
           },
           {
             "label": "Predecessor 499 complete native save and reload",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-exercise-context-499/04-native-fields-and-copy.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-exercise-context-499/04-native-fields-and-copy.json"
           },
           {
             "label": "Independent actual review 493 of frozen 492",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/daily-products-cold-493/ATLAS-AFTER-USE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-products-cold-493/ATLAS-AFTER-USE.md"
           }
         ],
         "viewIds": [
@@ -7732,47 +7732,47 @@ export const cases = [
         ],
         "kept": "All 23 complete form entries and 118 native controls match before and after. The original note retains all 2,264 characters. After actual rest/equipment/tempo changes, normal Save, reload and native reopen retain the complete expected values.",
         "review": "Frozen 499 records the completed author-operated field/save checks and a real popup stacking regression: its new sticky heading paints over the existing draft-actions menu. The original image and source remain retained; the separate 500 correction has its own exact source and receipt. Independent actual review 493 assessed frozen Atlas 492: visual 8.0, try 8.2, daily-use inclination 8.2 / Yes, and world-class dimension 7.8 / No.",
-        "report": "../reviews/v08/atlas-exercise-context-499/REPORT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-exercise-context-499/REPORT.md",
         "evidence": [
           {
             "label": "Frozen report and retained visual regression",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-exercise-context-499/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-exercise-context-499/REPORT.md"
           },
           {
             "label": "Exact three-owner source map",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-exercise-context-499/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-exercise-context-499/SOURCE-MAP.json"
           },
           {
             "label": "Complete 1,476-file public reconstruction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-exercise-context-499/SOURCE-REPLAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-exercise-context-499/SOURCE-REPLAY.json"
           },
           {
             "label": "Three matched original-draft pairs",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-exercise-context-499/MATCHED-PAIRS.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-exercise-context-499/MATCHED-PAIRS.json"
           },
           {
             "label": "Complete form values and exercise context",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-exercise-context-499/03-matched-exercise-context.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-exercise-context-499/03-matched-exercise-context.json"
           },
           {
             "label": "Actual save, reload and all 118 values",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-exercise-context-499/04-native-fields-and-copy.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-exercise-context-499/04-native-fields-and-copy.json"
           },
           {
             "label": "Original observed popup regression",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-exercise-context-499/frames/a-save-new-plan-320.png"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-exercise-context-499/frames/a-save-new-plan-320.png"
           },
           {
             "label": "Same original active workout",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-exercise-context-499/PRIMARY-COMPARISON.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-exercise-context-499/PRIMARY-COMPARISON.json"
           },
           {
             "label": "Retained first observations",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-exercise-context-499/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-exercise-context-499/FIRST-FAILURES.md"
           },
           {
             "label": "Complete public reconstruction instructions",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-exercise-context-499/REPRODUCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-exercise-context-499/REPRODUCE.md"
           }
         ],
         "viewIds": [
@@ -7841,55 +7841,55 @@ export const cases = [
         ],
         "kept": "Both matched native states retain all 409 original records, the original program and all 26 original plan-version values. The sole intended data change is the same December 5→19 schedule move. The matched complete datasets are equal, and the complete original 2,264-character note stays intact. The native Save-as-new recovery adds one plan and one version while preserving the complete 2,362-character continued note.",
         "review": "Frozen 495 has six author-operated native comparison pairs, a normal typecheck/build and complete public source reconstruction. Independent review 493 assessed frozen baseline Atlas 492: visual 8.0, try 8.2, daily-use inclination 8.2 / Yes and world-class dimension 7.8 / No. The original continued-note Save conflict in 495 retains all 2,362 characters and remains recorded alongside its subsequent native recovery.",
-        "report": "../reviews/v08/atlas-navigation-495/REPORT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-navigation-495/REPORT.md",
         "evidence": [
           {
             "label": "Frozen source and actual navigation results",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-navigation-495/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-navigation-495/REPORT.md"
           },
           {
             "label": "Exact six-owner source map",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-navigation-495/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-navigation-495/SOURCE-MAP.json"
           },
           {
             "label": "Complete 1,476-file public replay",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-navigation-495/SOURCE-REPLAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-navigation-495/SOURCE-REPLAY.json"
           },
           {
             "label": "Six strict native pairs",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-navigation-495/MATCHED-PAIRS.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-navigation-495/MATCHED-PAIRS.json"
           },
           {
             "label": "Actual geometry, complete text and fixed Save",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-navigation-495/03-matched-navigation.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-navigation-495/03-matched-navigation.json"
           },
           {
             "label": "Complete original data and version preservation",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-navigation-495/04-complete-data-preservation.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-navigation-495/04-complete-data-preservation.json"
           },
           {
             "label": "Original native Save conflict with full text retained",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-navigation-495/PUBLIC-CONFLICT-OBSERVATION.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-navigation-495/PUBLIC-CONFLICT-OBSERVATION.json"
           },
           {
             "label": "Retained first failures",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-navigation-495/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-navigation-495/FIRST-FAILURES.md"
           },
           {
             "label": "Complete public reconstruction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-navigation-495/REPRODUCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-navigation-495/REPRODUCE.md"
           },
           {
             "label": "Independent 493 review of exact baseline 492",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/daily-products-cold-493/ATLAS-AFTER-USE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-products-cold-493/ATLAS-AFTER-USE.md"
           },
           {
             "label": "Actual menus and complete Save-as-new/reload",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-navigation-495/05-native-actions-and-note.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-navigation-495/05-native-actions-and-note.json"
           },
           {
             "label": "Aligned final Calendar comparison at 320 px",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-navigation-495/CALENDAR-ALIGNED320.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-navigation-495/CALENDAR-ALIGNED320.json"
           }
         ],
         "viewIds": [
@@ -7960,59 +7960,59 @@ export const cases = [
         ],
         "kept": "Both sources account for all 409 original records after the same intentional date move. Complete data for 408 originals stays equal, the original program and all 26 plan-version payloads remain exact, and the complete post-action data matches. The resumed plan note retains all 2,264 characters; the active workout remains unchanged.",
         "review": "Independent review 493 operated exact Atlas 492: visual craft 8.0, desire to try 8.2, daily-use inclination 8.2 / Yes, and world-class dimension 7.8 / No; a non-designer could be happy to ship it. Its original first scores remain 8.0 / 8.2 / 8.0 / 7.7. The complete 2,264-character note continued to 2,558 characters, survived save/reload in both reader and editor, and retained rest 210s and the exact equipment entry. Continue reopened the original workout at 3/5 recorded sets.",
-        "report": "../reviews/v08/daily-products-cold-493/ATLAS-AFTER-USE.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-products-cold-493/ATLAS-AFTER-USE.md",
         "evidence": [
           {
             "label": "Frozen source and operated result",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-density-492/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-density-492/REPORT.md"
           },
           {
             "label": "Exact source map",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-density-492/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-density-492/SOURCE-MAP.json"
           },
           {
             "label": "Executed complete 1,476-file reconstruction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-density-492/SOURCE-REPLAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-density-492/SOURCE-REPLAY.json"
           },
           {
             "label": "Eight strict native comparison pairs",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-density-492/MATCHED-PAIRS.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-density-492/MATCHED-PAIRS.json"
           },
           {
             "label": "Final settled density measurements",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-density-492/03-matched-density.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-density-492/03-matched-density.json"
           },
           {
             "label": "Complete original record-data preservation",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-density-492/04-complete-data-preservation.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-density-492/04-complete-data-preservation.json"
           },
           {
             "label": "Actual Chrome 200% and native focus",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-density-492/NATIVE200.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-density-492/NATIVE200.json"
           },
           {
             "label": "Same active workout: initial 447 to current 492",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-density-492/PRIMARY-COMPARISON.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-density-492/PRIMARY-COMPARISON.json"
           },
           {
             "label": "Retained first findings and capture conditions",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-density-492/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-density-492/FIRST-FAILURES.md"
           },
           {
             "label": "Complete public reconstruction instructions",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-density-492/REPRODUCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-density-492/REPRODUCE.md"
           },
           {
             "label": "Independent actual review 493 of this exact source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/daily-products-cold-493/ATLAS-AFTER-USE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-products-cold-493/ATLAS-AFTER-USE.md"
           },
           {
             "label": "Original sealed first look 493",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/daily-products-cold-493/ATLAS-FIRST-LOOK.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-products-cold-493/ATLAS-FIRST-LOOK.md"
           },
           {
             "label": "Complete native continuation and first driver failures",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/daily-products-cold-493/receipt.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/daily-products-cold-493/receipt.json"
           }
         ],
         "viewIds": [
@@ -8086,59 +8086,59 @@ export const cases = [
         ],
         "kept": "All 409 original records remain accounted for. Across both native operations, 408 complete record data payloads are unchanged; the sole intentional edit is the named plan’s schedule date. Original program data and all 26 original plan-version payloads remain exact. The resumed note retains all 2,264 characters.",
         "review": "Independent review 487 of exact Atlas 488: original visual first look 8.2; after native use, visual craft 8.1, core workflow 8.5, daily use 8.4 / Yes and exceptional/world-class outcome 8.0 / Not yet. The reviewer resumed the full original draft, saved practical rest/equipment changes, continued the note, reloaded, moved the same session to Week 3 without shifting later sessions and returned to the actual unfinished set.",
-        "report": "../reviews/v08/final-native-cold-487/ATLAS-PRODUCT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/final-native-cold-487/ATLAS-PRODUCT.md",
         "evidence": [
           {
             "label": "Frozen source and actual reschedule",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-schedule-488/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-schedule-488/REPORT.md"
           },
           {
             "label": "Exact complete source map",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-schedule-488/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-schedule-488/SOURCE-MAP.json"
           },
           {
             "label": "Executed 1,476-file public reconstruction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-schedule-488/SOURCE-REPLAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-schedule-488/SOURCE-REPLAY.json"
           },
           {
             "label": "Six strict native comparison pairs",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-schedule-488/03-native-reschedule-comparison.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-schedule-488/03-native-reschedule-comparison.json"
           },
           {
             "label": "All 409 original record data payloads",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-schedule-488/04-complete-data-preservation.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-schedule-488/04-complete-data-preservation.json"
           },
           {
             "label": "Original input and frame conditions",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-schedule-488/MATCHED-PAIRS.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-schedule-488/MATCHED-PAIRS.json"
           },
           {
             "label": "Current Today, full plan and restore frames",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-schedule-488/PRIMARY-FRAMES.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-schedule-488/PRIMARY-FRAMES.json"
           },
           {
             "label": "Original finding and driver recoveries",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-schedule-488/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-schedule-488/FIRST-FAILURES.md"
           },
           {
             "label": "Complete public reconstruction instructions",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-schedule-488/REPRODUCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-schedule-488/REPRODUCE.md"
           },
           {
             "label": "Original independent first response",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-native-cold-487/ATLAS-FIRST-LOOK.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/final-native-cold-487/ATLAS-FIRST-LOOK.md"
           },
           {
             "label": "Independent complete native review",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-native-cold-487/ATLAS-PRODUCT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/final-native-cold-487/ATLAS-PRODUCT.md"
           },
           {
             "label": "Original and continued complete text",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/final-native-cold-487/ATLAS-RECEIPT.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/final-native-cold-487/ATLAS-RECEIPT.json"
           },
           {
             "label": "All original records, versions and media",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/final-native-cold-487/ATLAS-NATIVE-RECEIPT.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/final-native-cold-487/ATLAS-NATIVE-RECEIPT.json"
           }
         ],
         "viewIds": [
@@ -8211,39 +8211,39 @@ export const cases = [
         ],
         "kept": "The original 2,264-character plan note is exact in all matched frames and survives Save while closed. Rest changes from 90 to 120 seconds and the equipment choice survives reopening. A meaningful continuation to 2,420 characters remains exact after Save and reload.",
         "review": "Author-operated frozen 484 evidence includes the complete original plan, closed-note native Save, reopened fields, full-text continuation, reload and actual Chrome 200%. The existing independent grades retain their original candidate associations.",
-        "report": "../reviews/v08/atlas-entry-484/REPORT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-entry-484/REPORT.md",
         "evidence": [
           {
             "label": "Frozen source and operated result",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-entry-484/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-entry-484/REPORT.md"
           },
           {
             "label": "Original failures and recoveries",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-entry-484/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-entry-484/FIRST-FAILURES.md"
           },
           {
             "label": "Exact complete source map",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-entry-484/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-entry-484/SOURCE-MAP.json"
           },
           {
             "label": "Executed complete public reconstruction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-entry-484/SOURCE-REPLAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-entry-484/SOURCE-REPLAY.json"
           },
           {
             "label": "Exact source and frame association",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-entry-484/MATCHED-PAIRS.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-entry-484/MATCHED-PAIRS.json"
           },
           {
             "label": "Closed-note save and complete continuation",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-entry-484/05-closed-note-save.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-entry-484/05-closed-note-save.json"
           },
           {
             "label": "Matched plan and restore observations",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-entry-484/04-matched-entry-final.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-entry-484/04-matched-entry-final.json"
           },
           {
             "label": "Actual native Chrome 200%",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-entry-484/NATIVE200.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-entry-484/NATIVE200.json"
           }
         ],
         "viewIds": [
@@ -8315,51 +8315,51 @@ export const cases = [
         ],
         "kept": "The matched original workspace has 409 records, seven media and eleven drafts. The full 2,264-character plan note remains equal; native up/down actions restore the complete original exercise order.",
         "review": "Independent review 483 of exact Atlas 480: first visual craft 8.4/10; after the complete native journey, craft 8.3/10, desire to try 8.5/10 and repeated-use inclination 8.1/10, world-class No. The reviewer corrected existing sets, continued the active workout, saved the full plan note, rescheduled the same session, transferred the complete workspace into an independently empty recipient and continued the original draft.",
-        "report": "../reviews/v08/atlas-cold-483/PRODUCT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-483/PRODUCT.md",
         "evidence": [
           {
             "label": "Frozen author result",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/native-finishing-480/REPORT.md"
           },
           {
             "label": "Exact source map",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/native-finishing-480/SOURCE-MAP.json"
           },
           {
             "label": "Every paired source and input",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/MATCHED-PAIRS.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/native-finishing-480/MATCHED-PAIRS.json"
           },
           {
             "label": "Complete public source reconstruction instructions",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/REPRODUCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/native-finishing-480/REPRODUCE.md"
           },
           {
             "label": "First failures retained",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/native-finishing-480/FIRST-FAILURES.md"
           },
           {
             "label": "Actual native Chrome 200% actions",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/native-finishing-480/26-native200-actions.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/native-finishing-480/26-native200-actions.json"
           },
           {
             "label": "Actual 320 px text enlargement",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/native-finishing-480/29-text200-actions.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/native-finishing-480/29-text200-actions.json"
           },
           {
             "label": "Native plan actions and complete note",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/native-finishing-480/24b-plan-actions.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/native-finishing-480/24b-plan-actions.json"
           },
           {
             "label": "Original independent first look",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-cold-483/FIRST-LOOK.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-483/FIRST-LOOK.md"
           },
           {
             "label": "Complete independent native journey",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-cold-483/PRODUCT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-483/PRODUCT.md"
           },
           {
             "label": "Intended edits recorded before operation",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-cold-483/INTENDED-EDITS.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-483/INTENDED-EDITS.md"
           }
         ],
         "defaultViews": {
@@ -8402,35 +8402,35 @@ export const cases = [
         ],
         "kept": "Reviewer 478 retained all 409 original records and seven media records. The seven deliberately changed original records, three added records, 26 exact original plan versions and nine other original note drafts are separately accounted for.",
         "review": "Independent review 478: the original six Data/plan-options frames remain 7/10 visually; the later Today/Plans first view is 8/10. The completed whole-product task is 8/10, daily use Yes, world-class No. Native editing, actual Chrome 200%, full export/import into an independently empty account and meaningful continuation were completed before the Skill assessment.",
-        "report": "../reviews/v08/atlas-cold-478/PRODUCT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-478/PRODUCT.md",
         "evidence": [
           {
             "label": "Frozen source and authored result",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-settings-473/RESULT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-settings-473/RESULT.md"
           },
           {
             "label": "Reconstruct the complete public source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-settings-473/REPRODUCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-settings-473/REPRODUCE.md"
           },
           {
             "label": "Executed complete public chain",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/current-refinements-456/41-atlas-public-chain.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/release-checks/current-refinements-456/41-atlas-public-chain.json"
           },
           {
             "label": "Original secondary-screen first look",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-cold-478/FIRST-LOOK.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-478/FIRST-LOOK.md"
           },
           {
             "label": "Additional primary-screen first look",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-cold-478/PRIMARY-FIRST-VIEW.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-478/PRIMARY-FIRST-VIEW.md"
           },
           {
             "label": "Completed independent product review",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-cold-478/PRODUCT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-478/PRODUCT.md"
           },
           {
             "label": "Complete native preservation and intentional changes",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-cold-478/preservation-summary.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-cold-478/preservation-summary.json"
           }
         ],
         "defaultViews": {
@@ -8457,7 +8457,7 @@ export const cases = [
       },
       {
         "release": "actual-refinement-428",
-        "report": "../reviews/v08/actual-refinement-428/REPORT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-428/REPORT.md",
         "task": "Record the next set and find a past session without losing the training context.",
         "beforeCommit": "Frozen 414 source with complete 422 work",
         "afterCommit": "Frozen 428 portable source",
@@ -8483,23 +8483,23 @@ export const cases = [
         "evidence": [
           {
             "label": "Matched changes and measurements",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-428/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-428/REPORT.md"
           },
           {
             "label": "Rebuild and run the complete source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-428/PORTABLE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-428/PORTABLE.md"
           },
           {
             "label": "Four-file source change",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-428/source-overlay.patch"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/actual-refinement-428/source-overlay.patch"
           },
           {
             "label": "Complete native output",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-428/natives/50-complete-receiver.atlas"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/actual-refinement-428/natives/50-complete-receiver.atlas"
           },
           {
             "label": "Independent product review — 8.87/10",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-cold-430/PRODUCT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-430/PRODUCT.md"
           }
         ],
         "study": {
@@ -8555,39 +8555,39 @@ export const cases = [
         ],
         "kept": "The matched frames use the same complete original 409 records, seven media files and eleven unfinished drafts. Independent review 471 retains all 409 records, all ten original session-note drafts, the continued original plan draft and all seven media files through native transfer. The 2,264-character original plan note remains exact inside the 2,650- and 2,945-character continuations.",
         "review": "Independent review 471: first visual response 8.0/10; completed product assessment 8.2/10. Daily use Yes. World-class UI/UX No. Active Today scores 8.8 visually at 1440 px; the whole-product first score includes Data and settings at 7.0 desktop and 6.6 mobile. The original first attempts and later recoveries remain in the product report.",
-        "report": "../reviews/v08/actual-cold-471/PRODUCT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-471/PRODUCT.md",
         "evidence": [
           {
             "label": "Frozen source and authored changes",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-polish-467/RESULT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-polish-467/RESULT.md"
           },
           {
             "label": "Exact source and frame association",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-polish-467/frame-source-association.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-polish-467/frame-source-association.json"
           },
           {
             "label": "Matched measurements",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-polish-467/BENCHMARK.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-polish-467/BENCHMARK.md"
           },
           {
             "label": "Reconstruct the exact public source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/current-refinements-456/ATLAS467-RUN.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/current-refinements-456/ATLAS467-RUN.md"
           },
           {
             "label": "Independent first visual response",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-471/FIRST-GLANCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-471/FIRST-GLANCE.md"
           },
           {
             "label": "Independent product review — 8.2/10",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-471/PRODUCT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-471/PRODUCT.md"
           },
           {
             "label": "Independent sealed scores",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-471/SCORES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-471/SCORES.md"
           },
           {
             "label": "Complete native record, draft and media comparison",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-cold-471/native-comparison.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/actual-cold-471/native-comparison.json"
           }
         ],
         "viewIds": [
@@ -8628,31 +8628,31 @@ export const cases = [
         ],
         "kept": "Matched images use the original 409 records, seven attachments and eleven unfinished drafts. The author's saved-plan branch advances to 410 records; reviewer 465's independent 409-record branch retains every original ID through transfer and continued work. Each branch keeps its own native comparison.",
         "review": "Independent review 465: first visual response 8.0/10. World-class first glance No. The reviewer selected B for actual work; A retains its visual judgment.",
-        "report": "../reviews/v08/actual-cold-465/FIRST-RESPONSE.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-465/FIRST-RESPONSE.md",
         "evidence": [
           {
             "label": "Frozen v5 source and frame association",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-design-463/frame-source-association-v5.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-design-463/frame-source-association-v5.json"
           },
           {
             "label": "Complete source and authored native work",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-463/HANDOFF-V5.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-design-463/HANDOFF-V5.md"
           },
           {
             "label": "Reconstruct and run the exact public source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/current-refinements-456/ATLAS463-RUN.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/current-refinements-456/ATLAS463-RUN.md"
           },
           {
             "label": "Original source replay and normal build",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-design-463/minimal-overlay-replay.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-design-463/minimal-overlay-replay.json"
           },
           {
             "label": "Original author first failures",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-463/FIRST-FAILURES-V5.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-design-463/FIRST-FAILURES-V5.md"
           },
           {
             "label": "Independent first visual response",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-465/FIRST-RESPONSE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-465/FIRST-RESPONSE.md"
           }
         ],
         "viewIds": [
@@ -8693,39 +8693,39 @@ export const cases = [
         ],
         "kept": "Matched images use the original 409 records, seven attachments and eleven unfinished drafts. The author's saved-plan branch advances to 410 records; reviewer 465's independent 409-record branch retains every original ID through transfer and continued work. Each branch keeps its own native comparison.",
         "review": "Independent review 465: first visual response 8.4/10; completed product assessment 8.8/10. Daily use Yes. World-class UI/UX No. The complete 409-record journey included narrow editing, actual Chrome 200%, native transfer to an empty recipient and continued work.",
-        "report": "../reviews/v08/actual-cold-465/PRODUCT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-465/PRODUCT.md",
         "evidence": [
           {
             "label": "Frozen v5 source and frame association",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-design-463/frame-source-association-v5.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-design-463/frame-source-association-v5.json"
           },
           {
             "label": "Complete source and authored native work",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-463/HANDOFF-V5.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-design-463/HANDOFF-V5.md"
           },
           {
             "label": "Reconstruct and run the exact public source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/current-refinements-456/ATLAS463-RUN.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/current-refinements-456/ATLAS463-RUN.md"
           },
           {
             "label": "Original source replay and normal build",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/atlas-design-463/minimal-overlay-replay.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-design-463/minimal-overlay-replay.json"
           },
           {
             "label": "Original author first failures",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-463/FIRST-FAILURES-V5.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-design-463/FIRST-FAILURES-V5.md"
           },
           {
             "label": "Independent first visual response",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-465/FIRST-RESPONSE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-465/FIRST-RESPONSE.md"
           },
           {
             "label": "Independent product review — 8.8/10",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-465/PRODUCT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-465/PRODUCT.md"
           },
           {
             "label": "Independent scores and preservation results",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-465/SCORES.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-465/SCORES.json"
           }
         ],
         "viewIds": [
@@ -8765,35 +8765,35 @@ export const cases = [
         ],
         "kept": "The original input has 409 records, seven original attachments and eleven unfinished drafts. Today/Plans use complete40; Active uses the separate 441 branch. Every original field and attachment is retained in the author’s native comparisons after account identity mapping.",
         "review": "Independent review 460: first visual response 7.6/10; completed product assessment 7.8/10. Daily use Yes. World-class UI/UX No. A fast multi-field correction first reopened repetitions as 8 instead of the intended 7; the original failure and subsequent correction remain recorded.",
-        "report": "../reviews/v08/actual-cold-460/PRODUCT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-460/PRODUCT.md",
         "evidence": [
           {
             "label": "Frozen v5 image and native association",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-457/REVIEWER-ENTRY-V5.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-design-457/REVIEWER-ENTRY-V5.md"
           },
           {
             "label": "Complete source and authored native work",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-457/HANDOFF-V5.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-design-457/HANDOFF-V5.md"
           },
           {
             "label": "Reconstruct and run the exact source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/current-refinements-456/PUBLIC-RUN.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/current-refinements-456/PUBLIC-RUN.md"
           },
           {
             "label": "Original author first failures",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-457/RUNTIME-AND-FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-design-457/RUNTIME-AND-FIRST-FAILURES.md"
           },
           {
             "label": "Independent first visual response",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-460/FIRST-RESPONSE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-460/FIRST-RESPONSE.md"
           },
           {
             "label": "Independent product review — 7.8/10",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-460/PRODUCT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-460/PRODUCT.md"
           },
           {
             "label": "Complete native transfer comparison",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-cold-460/21-native-transport.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/actual-cold-460/21-native-transport.json"
           }
         ],
         "viewIds": [
@@ -8832,27 +8832,27 @@ export const cases = [
         ],
         "kept": "The original input has 409 records, seven original attachments and eleven unfinished drafts. Today/Plans use complete40; Active uses the separate 441 branch. Every original field and attachment is retained in the author’s native comparisons after account identity mapping.",
         "review": "Independent review 460: first visual response 7.3/10 from all nine final B images. World-class first impression No. The reviewer selected A for subsequent hands-on work; B retains this visual-only judgment.",
-        "report": "../reviews/v08/actual-cold-460/FIRST-RESPONSE.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-460/FIRST-RESPONSE.md",
         "evidence": [
           {
             "label": "Frozen v5 image and native association",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-457/REVIEWER-ENTRY-V5.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-design-457/REVIEWER-ENTRY-V5.md"
           },
           {
             "label": "Complete source and authored native work",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-457/HANDOFF-V5.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-design-457/HANDOFF-V5.md"
           },
           {
             "label": "Reconstruct and run the exact source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/current-refinements-456/PUBLIC-RUN.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/current-refinements-456/PUBLIC-RUN.md"
           },
           {
             "label": "Original author first failures",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-design-457/RUNTIME-AND-FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-design-457/RUNTIME-AND-FIRST-FAILURES.md"
           },
           {
             "label": "Independent first visual response",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-460/FIRST-RESPONSE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-460/FIRST-RESPONSE.md"
           }
         ],
         "viewIds": [
@@ -8881,7 +8881,7 @@ export const cases = [
       },
       {
         "release": "actual-refinement-414",
-        "report": "../reviews/v08/actual-refinement-414/REPORT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-414/REPORT.md",
         "task": "Continue the current training, revisit a recent session and write the complete Plan comfortably.",
         "beforeCommit": "Frozen 408 source",
         "afterCommit": "Frozen 414 portable source",
@@ -8913,25 +8913,25 @@ export const cases = [
         "evidence": [
           {
             "label": "Complete before/after report",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-414/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-414/REPORT.md"
           },
           {
             "label": "Build and run the complete source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-414/PORTABLE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-414/PORTABLE.md"
           },
           {
             "label": "Complete native output",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-414/natives/42-complete-final.atlas"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/actual-refinement-414/natives/42-complete-final.atlas"
           },
           {
             "label": "Independent product review — 85/100",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-cold-422/PRODUCT-VERDICT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-422/PRODUCT-VERDICT.md"
           }
         ]
       },
       {
         "release": "actual-refinement-396",
-        "report": "../reviews/v08/actual-refinement-396/README.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-396/README.md",
         "task": "Record a workout, revise complete notes and continue the full workspace offline.",
         "beforeCommit": "Frozen384",
         "afterCommit": "Frozen396",
@@ -8963,19 +8963,19 @@ export const cases = [
         "evidence": [
           {
             "label": "396 complete work and matched results",
-            "href": "../reviews/v08/actual-refinement-396/README.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-396/README.md"
           },
           {
             "label": "401 sealed independent judgment",
-            "href": "../reviews/v08/atlas-cold-401/product-verdict-sealed.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-cold-401/product-verdict-sealed.md"
           },
           {
             "label": "396 source changes",
-            "href": "../reviews/v08/actual-refinement-396/source.patch"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-396/source.patch"
           },
           {
             "label": "Complete review entry",
-            "href": "../reviews/v08/actual-refinement-396/REVIEWER-START.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-396/REVIEWER-START.md"
           }
         ]
       }
@@ -8984,7 +8984,7 @@ export const cases = [
   {
     "id": "kanso",
     "title": "Kanso",
-    "report": "../reviews/v08/actual-refinement-323/IMPLEMENTATION-SEALED.md",
+    "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-323/IMPLEMENTATION-SEALED.md",
     "task": "Find a note, keep writing and carry the complete workspace offline.",
     "beforeCommit": "Frozen complete candidate308",
     "afterCommit": "Independent complete candidate323",
@@ -13576,7 +13576,7 @@ export const cases = [
     "evidence": [
       {
         "label": "Candidate323 sealed implementation",
-        "href": "../reviews/v08/actual-refinement-323/IMPLEMENTATION-SEALED.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-323/IMPLEMENTATION-SEALED.md"
       },
       {
         "label": "Candidate323 complete before/after gallery",
@@ -13584,23 +13584,23 @@ export const cases = [
       },
       {
         "label": "Candidate323 complete evidence index",
-        "href": "../reviews/v08/actual-refinement-323/EVIDENCE-INDEX.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-323/EVIDENCE-INDEX.md"
       },
       {
         "label": "Deployed integration168 · capture and attachment proof",
-        "href": "../reviews/v08/release-checks/integration-168/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/integration-168/README.md"
       },
       {
         "label": "Cold159 sealed judgment of deployed155:83.86/100, daily Yes, first sight Yes, sustained world-class No",
-        "href": "../reviews/v08/kanso-cold-159/phase1-report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-cold-159/phase1-report.md"
       },
       {
         "label": "Actual155 integration, preserved concurrent CSS and deployment",
-        "href": "../reviews/v08/release-checks/integration-158/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/integration-158/README.md"
       },
       {
         "label": "Exact candidate155 full native lifecycle, source and original attempts",
-        "href": "../reviews/v08/kanso-evolution-155/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-evolution-155/README.md"
       },
       {
         "label": "Matched actual140→155 full-workload images and geometry",
@@ -13608,83 +13608,83 @@ export const cases = [
       },
       {
         "label": "Cold150 sealed judgment of actual140:86/100, full native and cold-offline results",
-        "href": "../reviews/v08/kanso-cold-150/phase1-report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-cold-150/phase1-report.md"
       },
       {
         "label": "Kanso140 actual source, deployment and affected-layout replay",
-        "href": "../reviews/v08/release-checks/integration-143/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/integration-143/README.md"
       },
       {
         "label": "Kanso140 complete implementation and original attempts",
-        "href": "../reviews/v08/kanso-evolution-140/handoff.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-evolution-140/handoff.md"
       },
       {
         "label": "Kanso140 complete native binary and raw-difference report",
-        "href": "../reviews/v08/kanso-evolution-140/native-data-report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-evolution-140/native-data-report.md"
       },
       {
         "label": "Cold135 sealed judgment of preceding integrated126:92/100",
-        "href": "../reviews/v08/kanso-cold-135/phase1-report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-cold-135/phase1-report.md"
       },
       {
         "label": "Earlier independent UI judgment: actual Kanso113,8.89/10",
-        "href": "../reviews/v08/kanso-cold-118/phase1.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-cold-118/phase1.md"
       },
       {
         "label": "Kanso113 actual integration and deployment",
-        "href": "../reviews/v08/kanso-evolution-113/INTEGRATION.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-evolution-113/INTEGRATION.md"
       },
       {
         "label": "Kanso113 complete native before/after replay",
-        "href": "../reviews/v08/kanso-evolution-113/report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-evolution-113/report.md"
       },
       {
         "label": "Cold106 frozen actual105 judgment and complete native evidence",
-        "href": "../reviews/v08/kanso-cold-106/phase1.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-cold-106/phase1.md"
       },
       {
         "label": "Kanso105 actual integration and deployment",
-        "href": "../reviews/v08/kanso-evolution-105/INTEGRATION.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-evolution-105/INTEGRATION.md"
       },
       {
         "label": "Kanso105 original native replay and action checks",
-        "href": "../reviews/v08/kanso-evolution-105/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-evolution-105/README.md"
       },
       {
         "label": "Kanso98 matched native operation and deployment",
-        "href": "../reviews/v08/kanso-evolution-98/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-evolution-98/README.md"
       },
       {
         "label": "Cold99 frozen96.4/100 judgment and complete preservation",
-        "href": "../reviews/v08/kanso-cold-99/phase1.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-cold-99/phase1.md"
       },
       {
         "label": "Cold92 original97/100 and package decision",
-        "href": "../reviews/v08/kanso-cold-92/phase1.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-cold-92/phase1.md"
       },
       {
         "label": "Kanso89 implementation and complete native replay",
-        "href": "../reviews/v08/kanso-evolution-89/implementation-and-validation.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-evolution-89/implementation-and-validation.md"
       },
       {
         "label": "Actual nine-file integration",
-        "href": "../reviews/v08/release-checks/integration-86/kanso89-actual-integration.patch"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/integration-86/kanso89-actual-integration.patch"
       },
       {
         "label": "Kanso77 implementation, alternatives and complete native ledger",
-        "href": "../reviews/v08/kanso-evolution-77/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-evolution-77/README.md"
       },
       {
         "label": "Fresh cold83 sealed UI verdict",
-        "href": "../reviews/v08/kanso-cold-83/phase1-frozen-verdict.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-cold-83/phase1-frozen-verdict.md"
       },
       {
         "label": "Actual integration preserving concurrent work",
-        "href": "../reviews/v08/release-checks/integration-86/kanso77-actual-integration.patch"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/integration-86/kanso77-actual-integration.patch"
       },
       {
         "label": "Kanso68 measured decisions, complete originals and replay",
-        "href": "../reviews/v08/kanso-evolution-68/REPORT.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-evolution-68/REPORT.md"
       },
       {
         "label": "Kanso68 actual frontend deployment",
@@ -13692,11 +13692,11 @@ export const cases = [
       },
       {
         "label": "Earlier sealed independent UI review",
-        "href": "../reviews/v08/kanso-cold-72/sealed-ui-verdict.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-cold-72/sealed-ui-verdict.md"
       },
       {
         "label": "Complete source, original failures and native comparisons",
-        "href": "../reviews/v08/kanso-refinement-59/REPORT.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-refinement-59/REPORT.md"
       },
       {
         "label": "Actual frontend deployment",
@@ -13704,7 +13704,7 @@ export const cases = [
       },
       {
         "label": "Kanso42 full inputs, failures and native comparisons",
-        "href": "../reviews/v08/kanso-refinement-42/implementation-report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-refinement-42/implementation-report.md"
       },
       {
         "label": "Actual integrated frontend deployment",
@@ -13720,7 +13720,7 @@ export const cases = [
       },
       {
         "label": "Kanso36 complete native records, original failures and matched views",
-        "href": "../reviews/v08/kanso-refinement-36/REPORT.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-refinement-36/REPORT.md"
       },
       {
         "label": "Actual integrated36 deployment",
@@ -13728,7 +13728,7 @@ export const cases = [
       },
       {
         "label": "Kanso34 full native operations, paired captures and original attempts",
-        "href": "../reviews/v08/kanso-refinement-34/report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-refinement-34/report.md"
       },
       {
         "label": "Actual merged Kanso34 frontend deployment",
@@ -13736,7 +13736,7 @@ export const cases = [
       },
       {
         "label": "Native30 complete operations, original failures and frozen source",
-        "href": "../reviews/v08/kanso-native-30/report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-native-30/report.md"
       },
       {
         "label": "Actual merged source and frontend deployment",
@@ -13744,11 +13744,11 @@ export const cases = [
       },
       {
         "label": "Visual26 composition and exact matched evidence",
-        "href": "../reviews/v08/daily-visual-26/report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-visual-26/report.md"
       },
       {
         "label": "Independent daily25 original verdict and native scene",
-        "href": "../reviews/v08/daily-cold-25/phase-1-report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-25/phase-1-report.md"
       },
       {
         "label": "Matched captures and reproduction",
@@ -13756,7 +13756,7 @@ export const cases = [
       },
       {
         "label": "Complete builder operations and failures",
-        "href": "../reviews/v08/daily-cold-24-followup/kanso-builder-report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-24-followup/kanso-builder-report.md"
       },
       {
         "label": "Matched viewport and state data",
@@ -13768,11 +13768,11 @@ export const cases = [
       },
       {
         "label": "Original independent review 24",
-        "href": "../reviews/v08/daily-cold-24/phase1-report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-24/phase1-report.md"
       },
       {
         "label": "Iteration 23 · implementation, original input and native readback",
-        "href": "../reviews/v08/daily-cold-23-followup/handoff.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-23-followup/handoff.md"
       },
       {
         "label": "Iteration 23 · merged production build",
@@ -13784,11 +13784,11 @@ export const cases = [
       },
       {
         "label": "Independent prior-build review 23",
-        "href": "../reviews/v08/daily-cold-23/report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-23/report.md"
       },
       {
         "label": "Iteration 22 · implementation, actual input and native readback",
-        "href": "../reviews/v08/daily-cold-22-followup/handoff.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-22-followup/handoff.md"
       },
       {
         "label": "Iteration 22 · merged production frontend",
@@ -13800,11 +13800,11 @@ export const cases = [
       },
       {
         "label": "Independent first-use review 22 and original actions",
-        "href": "../reviews/v08/daily-cold-22/verdict.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-22/verdict.md"
       },
       {
         "label": "Iteration 21 · implementation, real inputs and fresh readback",
-        "href": "../reviews/v08/daily-cold-21-followup/handoff.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-21-followup/handoff.md"
       },
       {
         "label": "Iteration 21 · deployed frontend",
@@ -13912,19 +13912,19 @@ export const cases = [
       },
       {
         "label": "Candidate handoff",
-        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-integration-255/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-integration-255/README.md"
       },
       {
         "label": "Complete native result",
-        "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-integration-255/verification-summary.json"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/actual-integration-255/verification-summary.json"
       },
       {
         "label": "Source patch",
-        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-integration-255/source.patch"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-integration-255/source.patch"
       },
       {
         "label": "Independent-copy scope",
-        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/integration-251/SCOPE-CORRECTION.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/integration-251/SCOPE-CORRECTION.md"
       }
     ],
     "defaultViews": {
@@ -13943,59 +13943,59 @@ export const cases = [
       ],
       "kept": "All 38 original note records, titles, identities and order, 148 versions and payloads, 26 media payloads and the one capture draft remain exact. The existing collection composition, green/ivory writing surface and 16/14 px phone search preview remain in place.",
       "review": "Independent native review 521 operated frozen Kanso 512. Before the main journey, desktop first impression / willingness to try were 9.0 / 9.2 and phone 9.1 / 9.3. Daily use is 9.3 / Yes; world-class finished-product quality is 9.1 / Yes, with zero material product findings. Native search, one real edit, autosave, reload, tab reopening, keyboard focus/scroll return and complete native export succeeded. All original notes, versions, attachments and the capture draft remain preserved.",
-      "report": "../reviews/v08/kanso-wrap-512/REPORT.md",
+      "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-wrap-512/REPORT.md",
       "evidence": [
         {
           "label": "Frozen 512 author report",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-wrap-512/REPORT.md"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-wrap-512/REPORT.md"
         },
         {
           "label": "Exact matched images and source association",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-wrap-512/MATCHED-PAIRS.json"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-wrap-512/MATCHED-PAIRS.json"
         },
         {
           "label": "Final normal and 200% title observations",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-wrap-512/07-final-wrap-and-text200.json"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-wrap-512/07-final-wrap-and-text200.json"
         },
         {
           "label": "Native search locale and opening behavior",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-wrap-512/05-native-search-locale.json"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-wrap-512/05-native-search-locale.json"
         },
         {
           "label": "Final source search frames",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-wrap-512/12-final-search-frames.json"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-wrap-512/12-final-search-frames.json"
         },
         {
           "label": "Complete native preservation",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-wrap-512/11-complete-native-preservation.json"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-wrap-512/11-complete-native-preservation.json"
         },
         {
           "label": "Retained first failures and shared return observation",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-wrap-512/FIRST-FAILURES.md"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-wrap-512/FIRST-FAILURES.md"
         },
         {
           "label": "Exact two-owner source map",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-wrap-512/SOURCE-MAP.json"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-wrap-512/SOURCE-MAP.json"
         },
         {
           "label": "Executed 573-file public reconstruction",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-wrap-512/SOURCE-REPLAY.json"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-wrap-512/SOURCE-REPLAY.json"
         },
         {
           "label": "Fresh final-source writing and collection frames",
-          "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-wrap-512/PRIMARY-FRAMES.json"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-wrap-512/PRIMARY-FRAMES.json"
         },
         {
           "label": "Reconstruct and run the frozen source",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-wrap-512/REPRODUCE.md"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-wrap-512/REPRODUCE.md"
         },
         {
           "label": "Independent 509 actual review of frozen 508",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-final-cold-509/REPORT.md"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-final-cold-509/REPORT.md"
         },
         {
           "label": "Independent actual-use review 521 of kanso-wrap-512",
-          "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-acceptance-cold-521/REPORT.md"
+          "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/final-acceptance-cold-521/REPORT.md"
         }
       ],
       "viewIds": [
@@ -14079,63 +14079,63 @@ export const cases = [
         ],
         "kept": "All 38 original titles, note fields, identities and order, 148 versions and payloads, 26 media payloads and the original capture draft are retained. The green/ivory writing surface, 352px compact desktop list, 672px prose measure and frozen 504 phone search remain in place.",
         "review": "Independent cold actual-use review 509 operated frozen Kanso 508: desktop first impression 8.0, phone first impression 8.5, willingness to try 8.5, daily usability 8.5 and world-class finish 8.0; world-class No. The original scores were recorded before the native journeys. Search, reading, return, a clearly labeled keyboard edit, reload and native export succeeded. Two minor finish gaps remain in this source: an isolated title-prefix separator at 1024px and English month/AM-PM search dates inside the Traditional Chinese interface.",
-        "report": "../reviews/v08/kanso-collection-508/REPORT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-collection-508/REPORT.md",
         "evidence": [
           {
             "label": "Frozen 508 author report",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-collection-508/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-collection-508/REPORT.md"
           },
           {
             "label": "Two actual compositions and the selection",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-collection-508/03-two-directions-summary.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-collection-508/03-two-directions-summary.json"
           },
           {
             "label": "Final matched collection measurements",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-collection-508/07-final-matched-collection.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-collection-508/07-final-matched-collection.json"
           },
           {
             "label": "Original 38-note traversal and return",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-collection-508/05-native-collection-actions.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-collection-508/05-native-collection-actions.json"
           },
           {
             "label": "Changed-surface 200% text observations",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-collection-508/04-targeted-accessibility-summary.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-collection-508/04-targeted-accessibility-summary.json"
           },
           {
             "label": "Final accessibility correction and normal build",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-collection-508/06-final-region-and-build.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-collection-508/06-final-region-and-build.json"
           },
           {
             "label": "Complete native preservation after import, reload and export",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-collection-508/16-complete-native-preservation.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-collection-508/16-complete-native-preservation.json"
           },
           {
             "label": "Retained first failures",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-collection-508/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-collection-508/FIRST-FAILURES.md"
           },
           {
             "label": "Exact two-owner source map",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-collection-508/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-collection-508/SOURCE-MAP.json"
           },
           {
             "label": "Executed 573-file public reconstruction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-collection-508/SOURCE-REPLAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-collection-508/SOURCE-REPLAY.json"
           },
           {
             "label": "Fresh current writing and collection frames",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-collection-508/PRIMARY-FRAMES-SUMMARY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-collection-508/PRIMARY-FRAMES-SUMMARY.json"
           },
           {
             "label": "Reconstruct and run the selected source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-collection-508/REPRODUCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-collection-508/REPRODUCE.md"
           },
           {
             "label": "Independent 505 actual review of frozen 504",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-daily-cold-505/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/final-daily-cold-505/REPORT.md"
           },
           {
             "label": "Independent actual-use review 509 of kanso-collection-508",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-final-cold-509/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-final-cold-509/REPORT.md"
           }
         ],
         "viewIds": [
@@ -14216,55 +14216,55 @@ export const cases = [
         ],
         "kept": "The same original 38-note native workspace, all 148 versions and payloads, 26 media payloads, the original capture draft, complete titles, result order and the 1,594-character original note are retained. Existing saved list widths and native resizing remain in use.",
         "review": "Independent actual-use review 505 operated Kanso 504: desktop first impression 8.3, phone first impression 8.2, willingness to try 8.5 and daily usability 8.6; world-class No. Desktop and phone search, editing, save, return, reload and native export succeeded. The reviewer found the reading surface more refined than the collection of similar long titles.",
-        "report": "../reviews/v08/kanso-search-504/REPORT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-search-504/REPORT.md",
         "evidence": [
           {
             "label": "Frozen 504 author report",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-search-504/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-search-504/REPORT.md"
           },
           {
             "label": "Exact three-owner source map",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-search-504/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-search-504/SOURCE-MAP.json"
           },
           {
             "label": "Executed complete 573-file reconstruction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-search-504/SOURCE-REPLAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-search-504/SOURCE-REPLAY.json"
           },
           {
             "label": "Baseline, first iteration and final measurements",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-search-504/BENCHMARK.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-search-504/BENCHMARK.json"
           },
           {
             "label": "Final native search, keyboard and return actions",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-search-504/15-final-native-search-actions.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-search-504/15-final-native-search-actions.json"
           },
           {
             "label": "Full result strings and original list order",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-search-504/15-final-search-list-comparison.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-search-504/15-final-search-list-comparison.json"
           },
           {
             "label": "Complete original native preservation",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-search-504/16-complete-native-preservation.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-search-504/16-complete-native-preservation.json"
           },
           {
             "label": "Fresh original writing and collection frames",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-search-504/PRIMARY-FRAMES.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-search-504/PRIMARY-FRAMES.json"
           },
           {
             "label": "Retained first observations and corrections",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-search-504/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-search-504/FIRST-FAILURES.md"
           },
           {
             "label": "Reconstruct and run the selected source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-search-504/REPRODUCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-search-504/REPRODUCE.md"
           },
           {
             "label": "Independent 502 actual-use review of frozen 497",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-daily-cold-502/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/final-daily-cold-502/REPORT.md"
           },
           {
             "label": "Independent actual-use review 505 of kanso-search-504",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-daily-cold-505/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/final-daily-cold-505/REPORT.md"
           }
         ],
         "viewIds": [
@@ -14353,51 +14353,51 @@ export const cases = [
         ],
         "kept": "Both empty recipients import the same full 38-note native workspace. Actual wheel traversal reaches every original note in its original order. The primary original note keeps all 1,594 characters at both captured widths.",
         "review": "Frozen 497 records the targeted list correction: 35 metadata overlaps become zero, with all 38 original note identities and order retained. Independent review 493 assessed exact baseline Kanso 490: visual craft 7.7, desire to try 8.0, daily-use inclination 7.9 / Yes and world-class dimension 7.5 / No. Its first scores and full actual-use report remain unchanged. Independent image reviewer 498 viewed three exact 497 frames and assigned visual 8, try 8, daily intent 8 and world-class dimension 7 / No; that image-only response involved zero product runtime actions.",
-        "report": "../reviews/v08/kanso-list-497/REPORT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-list-497/REPORT.md",
         "evidence": [
           {
             "label": "Frozen source and operated correction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-list-497/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-list-497/REPORT.md"
           },
           {
             "label": "Exact one-owner source map",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-list-497/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-list-497/SOURCE-MAP.json"
           },
           {
             "label": "Executed complete 573-file reconstruction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-list-497/SOURCE-REPLAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-list-497/SOURCE-REPLAY.json"
           },
           {
             "label": "Whole 38-note list traversal and separator measurements",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-list-497/03-matched-list.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-list-497/03-matched-list.json"
           },
           {
             "label": "Same original note from 433 to 497",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-list-497/PRIMARY-COMPARISON.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-list-497/PRIMARY-COMPARISON.json"
           },
           {
             "label": "Complete original text at 1440 and 390 px",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-list-497/PRIMARY-ORIGINAL.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-list-497/PRIMARY-ORIGINAL.json"
           },
           {
             "label": "Retained first finding and entry correction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-list-497/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-list-497/FIRST-FAILURES.md"
           },
           {
             "label": "Complete public source reconstruction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-list-497/REPRODUCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-list-497/REPRODUCE.md"
           },
           {
             "label": "Independent actual review 493 of frozen baseline 490",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/daily-products-cold-493/KANSO-AFTER-USE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-products-cold-493/KANSO-AFTER-USE.md"
           },
           {
             "label": "Actual complete-collection primary frames",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-list-497/PRIMARY-OVERVIEW.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-list-497/PRIMARY-OVERVIEW.json"
           },
           {
             "label": "Independent 498 first response to three exact 497 images",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-skill-cold-498/KANSO-497-FIRST-VISUAL.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/final-skill-cold-498/KANSO-497-FIRST-VISUAL.md"
           }
         ],
         "viewIds": [
@@ -14467,63 +14467,63 @@ export const cases = [
         ],
         "kept": "Both empty native states imported the same complete 38-note workspace with equal complete list fields. The matched working text remains 1,594 characters. Actual continuation extends only the working copy to 1,643 characters, reloads it exactly, and returns to the unchanged 1,594-character original.",
         "review": "Independent review 493 operated exact Kanso 490: visual craft 7.7, desire to try 8.0, daily-use inclination 7.9 / Yes, and world-class dimension 7.5 / No. Its original first scores remain 8.1 / 8.0 / 7.8 / 7.6. The complete working copy continued from 1,594 to 1,682 characters and reloaded exactly; returning to the original retained all 1,594 characters. The compact desktop list metadata collision remains a recorded finishing defect.",
-        "report": "../reviews/v08/daily-products-cold-493/KANSO-AFTER-USE.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-products-cold-493/KANSO-AFTER-USE.md",
         "evidence": [
           {
             "label": "Frozen source and operated result",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-reading-490/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-reading-490/REPORT.md"
           },
           {
             "label": "Exact source map",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-reading-490/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-reading-490/SOURCE-MAP.json"
           },
           {
             "label": "Executed complete 573-file reconstruction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-reading-490/SOURCE-REPLAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-reading-490/SOURCE-REPLAY.json"
           },
           {
             "label": "Eight strict matched pairs",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-reading-490/MATCHED-PAIRS.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-reading-490/MATCHED-PAIRS.json"
           },
           {
             "label": "Complete matched input and measurements",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-reading-490/03-matched-reading.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-reading-490/03-matched-reading.json"
           },
           {
             "label": "Bilingual native switching and exact continuation",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-reading-490/04-native-continuation.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-reading-490/04-native-continuation.json"
           },
           {
             "label": "Same original note: initial 433 to current 490",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-reading-490/PRIMARY-COMPARISON.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-reading-490/PRIMARY-COMPARISON.json"
           },
           {
             "label": "Current original writing source and text",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-reading-490/PRIMARY-ORIGINAL.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-reading-490/PRIMARY-ORIGINAL.json"
           },
           {
             "label": "Retained first findings",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-reading-490/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-reading-490/FIRST-FAILURES.md"
           },
           {
             "label": "Complete public reconstruction instructions",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-reading-490/REPRODUCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-reading-490/REPRODUCE.md"
           },
           {
             "label": "Actual Chrome 200% and native focus",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-reading-490/NATIVE200.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-reading-490/NATIVE200.json"
           },
           {
             "label": "Independent actual review 493 of this exact source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/daily-products-cold-493/KANSO-AFTER-USE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-products-cold-493/KANSO-AFTER-USE.md"
           },
           {
             "label": "Original sealed first look 493",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/daily-products-cold-493/KANSO-FIRST-LOOK.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-products-cold-493/KANSO-FIRST-LOOK.md"
           },
           {
             "label": "Complete native continuation and first driver failures",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/daily-products-cold-493/receipt.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/daily-products-cold-493/receipt.json"
           }
         ],
         "viewIds": [
@@ -14598,55 +14598,55 @@ export const cases = [
         ],
         "kept": "The complete 38-note input is imported into a genuinely empty state. Original list identity fields stay exact; the same original and working notes are rendered, and the native reading view retains 1,594 characters.",
         "review": "Independent review 487 of exact Kanso 485: visual craft 8.4/10, core workflow quality 8.6/10, daily-use inclination 8.6/10 and Yes; exceptional/world-class outcome 8.1/10, not yet. The reviewer kept both similar documents in the 320 px picker, continued the correct working copy from 1,594 to 1,658 characters, reloaded, returned to the unchanged original, and exported the complete native workspace. Opening another note, overview emphasis, compact status and wide reading measure remain concrete deductions.",
-        "report": "../reviews/v08/final-native-cold-487/KANSO-PRODUCT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/final-native-cold-487/KANSO-PRODUCT.md",
         "evidence": [
           {
             "label": "Frozen source and operated result",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-identity-485/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-identity-485/REPORT.md"
           },
           {
             "label": "Original failures and recoveries",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-identity-485/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-identity-485/FIRST-FAILURES.md"
           },
           {
             "label": "Exact complete source map",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-identity-485/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-identity-485/SOURCE-MAP.json"
           },
           {
             "label": "Executed complete public reconstruction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-identity-485/SOURCE-REPLAY.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-identity-485/SOURCE-REPLAY.json"
           },
           {
             "label": "Exact source and frame association",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-identity-485/MATCHED-PAIRS.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-identity-485/MATCHED-PAIRS.json"
           },
           {
             "label": "Full phone title identities",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-identity-485/04-reading-identities-final.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-identity-485/04-reading-identities-final.json"
           },
           {
             "label": "Native reduced-motion replay",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-identity-485/05-native-motion.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-identity-485/05-native-motion.json"
           },
           {
             "label": "Actual native Chrome 200%",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-identity-485/NATIVE200.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-identity-485/NATIVE200.json"
           },
           {
             "label": "Original independent first look for Kanso 485",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-native-cold-487/KANSO-FIRST-LOOK.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/final-native-cold-487/KANSO-FIRST-LOOK.md"
           },
           {
             "label": "Independent native product review 487",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-native-cold-487/KANSO-PRODUCT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/final-native-cold-487/KANSO-PRODUCT.md"
           },
           {
             "label": "Full original and continued document text",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/final-native-cold-487/KANSO-RECEIPT.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/final-native-cold-487/KANSO-RECEIPT.json"
           },
           {
             "label": "Complete native values and direct bytes",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/final-native-cold-487/KANSO-NATIVE-RECEIPT.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/final-native-cold-487/KANSO-NATIVE-RECEIPT.json"
           }
         ],
         "viewIds": [
@@ -14714,59 +14714,59 @@ export const cases = [
         ],
         "kept": "All 38 original notes and fields, 148 version records and payloads, 26 media files and the unfinished capture survive the final native UI export. The 25 attachment changes are installation-path rebasing; complete reading text remains 1,594 characters.",
         "review": "Independent review 482: first visual craft 8.4/10; completed product use 8.6/10, daily use Yes, world-class No. The reviewer continued the original long note, organized and found it again, operated native Chrome 200% by keyboard, exported the complete workspace, restored it into a separately empty recipient, and continued the transferred unfinished draft. The 320 px scrolled header and uniform overview hierarchy remain the recorded craft deductions.",
-        "report": "../reviews/v08/kanso-cold-482/PRODUCT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-cold-482/PRODUCT.md",
         "evidence": [
           {
             "label": "Frozen author result",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/native-finishing-480/REPORT.md"
           },
           {
             "label": "Exact source map",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/SOURCE-MAP.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/native-finishing-480/SOURCE-MAP.json"
           },
           {
             "label": "Every paired source and input",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/MATCHED-PAIRS.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/native-finishing-480/MATCHED-PAIRS.json"
           },
           {
             "label": "Complete public source reconstruction instructions",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/REPRODUCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/native-finishing-480/REPRODUCE.md"
           },
           {
             "label": "First failures retained",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/native-finishing-480/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/native-finishing-480/FIRST-FAILURES.md"
           },
           {
             "label": "Actual native Chrome 200% actions",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/native-finishing-480/26-native200-actions.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/native-finishing-480/26-native200-actions.json"
           },
           {
             "label": "Actual 320 px text enlargement",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/native-finishing-480/29-text200-actions.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/native-finishing-480/29-text200-actions.json"
           },
           {
             "label": "Complete original native preservation",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/native-finishing-480/31-complete-native-preservation.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/native-finishing-480/31-complete-native-preservation.json"
           },
           {
             "label": "Sealed original first look",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-cold-482/FIRST-LOOK.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-cold-482/FIRST-LOOK.md"
           },
           {
             "label": "Independent completed Kanso 480 product review",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-cold-482/PRODUCT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-cold-482/PRODUCT.md"
           },
           {
             "label": "Original complete notes and versions retained",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-cold-482/source-preservation.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-cold-482/source-preservation.json"
           },
           {
             "label": "Transfer into a separately empty recipient",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-cold-482/recipient-roundtrip.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-cold-482/recipient-roundtrip.json"
           },
           {
             "label": "Continued unfinished draft and original media",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-cold-482/final-preservation.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-cold-482/final-preservation.json"
           }
         ],
         "defaultViews": {
@@ -14807,31 +14807,31 @@ export const cases = [
         ],
         "kept": "The full 38-note input, 148 original version records and payloads, 26 media files and unfinished capture remain preserved. The writing comparisons retain the complete 1,594-character text.",
         "review": "Independent review 479: eight native images, first visual craft 7.6/10, world-class No. The reviewer was interested in trying the workshop handoff and did not choose an immediate main-notebook switch from those images. The planned 472 runtime ended before it began. Its later source-adoption Yes belongs to frozen Skill 476.",
-        "report": "../reviews/v08/kanso-cold-479/PRODUCT-FIRST-SCOPE.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-cold-479/PRODUCT-FIRST-SCOPE.md",
         "evidence": [
           {
             "label": "Frozen source and authored work",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-overview-472/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-overview-472/REPORT.md"
           },
           {
             "label": "Matched measurements",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-overview-472/BENCHMARK.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-overview-472/BENCHMARK.json"
           },
           {
             "label": "Complete public-source reconstruction",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-overview-472/28-public-reconstruction-final.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-overview-472/28-public-reconstruction-final.json"
           },
           {
             "label": "All original native records and media",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-overview-472/31-complete-native-preservation.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-overview-472/31-complete-native-preservation.json"
           },
           {
             "label": "Original independent first look",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-cold-479/FIRST-LOOK.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-cold-479/FIRST-LOOK.md"
           },
           {
             "label": "Sealed image-only scope",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-cold-479/PRODUCT-FIRST-SCOPE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-cold-479/PRODUCT-FIRST-SCOPE.md"
           }
         ],
         "defaultViews": {
@@ -14872,7 +14872,7 @@ export const cases = [
           "desktop": "kanso443-structured-1440",
           "phone": "kanso443-structured-390"
         },
-        "report": "../reviews/v08/ordinary-refinement-443/RESULT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-refinement-443/RESULT.md",
         "task": "Find, read, write and continue complete notes across desktop and phone.",
         "beforeCommit": "Frozen 433 complete source",
         "afterCommit": "Frozen 443 final v4 source",
@@ -14896,35 +14896,35 @@ export const cases = [
         "evidence": [
           {
             "label": "Current source and observed work",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/ordinary-refinement-443/RESULT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-refinement-443/RESULT.md"
           },
           {
             "label": "Nine matched pairs",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/ordinary-refinement-443/MATCHED-PAIRS.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-refinement-443/MATCHED-PAIRS.json"
           },
           {
             "label": "Complete native preservation",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/ordinary-refinement-443/84-original-input-final-native.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/ordinary-refinement-443/84-original-input-final-native.json"
           },
           {
             "label": "Benchmark scope",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/ordinary-refinement-443/BENCHMARK.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-refinement-443/BENCHMARK.json"
           },
           {
             "label": "Original first failures",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/ordinary-refinement-443/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-refinement-443/FIRST-FAILURES.md"
           },
           {
             "label": "Run the exact candidate",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/ordinary-refinement-443/REVIEWER-START.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-refinement-443/REVIEWER-START.md"
           },
           {
             "label": "Independent product review 458",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-458/PRODUCT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-458/PRODUCT.md"
           },
           {
             "label": "Independent native continuation",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-cold-458/56-input-to-recipient-continued-native.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/actual-cold-458/56-input-to-recipient-continued-native.json"
           }
         ],
         "study": {
@@ -14973,39 +14973,39 @@ export const cases = [
         ],
         "kept": "All 38 original note records, 148 original version payloads, 26 media payloads and the unfinished capture remain unchanged in independent review 470. Its recipient continues the new handoff and exports 39 notes and 155 versions. The author's separate recipient branch contains 39 notes and 151 versions.",
         "review": "Independent review 470: first visual response 8.0/10; completed product assessment 8.2/10. Willing to use Yes. World-class UI/UX No. The reading and writing surface is stronger than the desktop overview; tall title/date rows hide useful context and the long actions menu gives ordinary and specialist work similar emphasis. Original first attempts and recoveries remain in the report.",
-        "report": "../reviews/v08/actual-cold-470/PRODUCT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-470/PRODUCT.md",
         "evidence": [
           {
             "label": "Frozen source and authored work",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-finish-466/REPORT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-finish-466/REPORT.md"
           },
           {
             "label": "Matched full-content observations and affected native work",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-finish-466/VERIFICATION.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-finish-466/VERIFICATION.json"
           },
           {
             "label": "Public reconstruction — 573 complete source files equal",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-finish-466/14-public-reconstruction.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-finish-466/14-public-reconstruction.json"
           },
           {
             "label": "Reconstruct and run the exact public source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-finish-466/HANDOFF.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-finish-466/HANDOFF.md"
           },
           {
             "label": "Original author first failures",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-finish-466/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-finish-466/FIRST-FAILURES.md"
           },
           {
             "label": "Independent first visual response",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-470/FIRST-GLANCE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-470/FIRST-GLANCE.md"
           },
           {
             "label": "Independent product review — 8.2/10",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-470/PRODUCT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-470/PRODUCT.md"
           },
           {
             "label": "Independent review and selected evidence",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-470/README.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-470/README.md"
           }
         ],
         "viewIds": [
@@ -15043,43 +15043,43 @@ export const cases = [
         ],
         "kept": "All 38 original notes, 148 version payloads, 26 media files and the pending capture survive the author's 39-note, 152-version recipient continuation. In independent review 464, all original note contents and media survive; one original note retains two changed activity timestamps after the reviewer's mistaken page move and UI recovery.",
         "review": "Independent review 464: first visual response 8.0/10; completed product assessment 8.2/10. Daily use Yes. World-class UI/UX No. The toolbar timing addendum identifies the original reading screenshot as an immediate post-click capture; no settled 400 ms state was measured in that review. Original scores and frames remain unchanged.",
-        "report": "../reviews/v08/actual-cold-464/PRODUCT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-464/PRODUCT.md",
         "evidence": [
           {
             "label": "Frozen source and complete native work",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-refinement-461/RESULT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-refinement-461/RESULT.md"
           },
           {
             "label": "Six complete-content matched pairs",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-refinement-461/29-final-matched-pairs.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-461/29-final-matched-pairs.json"
           },
           {
             "label": "Public 573-file reconstruction and normal build",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/kanso-refinement-461/40-public-source-reconstruction.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-461/40-public-source-reconstruction.json"
           },
           {
             "label": "Reconstruct and run the exact public source",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/current-refinements-456/KANSO461-RUN.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/current-refinements-456/KANSO461-RUN.md"
           },
           {
             "label": "Original author first failures",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-refinement-461/FIRST-FAILURES.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-refinement-461/FIRST-FAILURES.md"
           },
           {
             "label": "Independent first visual response",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-464/FIRST-RESPONSE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-464/FIRST-RESPONSE.md"
           },
           {
             "label": "Independent product review — 8.2/10",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-464/PRODUCT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-464/PRODUCT.md"
           },
           {
             "label": "Toolbar capture timing addendum",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-cold-464/TOOLBAR-TIMING-ADDENDUM.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-cold-464/TOOLBAR-TIMING-ADDENDUM.md"
           },
           {
             "label": "Independent transfer and continued work",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-cold-464/29-transfer-and-continuation.json"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/actual-cold-464/29-transfer-and-continuation.json"
           }
         ],
         "viewIds": [
@@ -15106,7 +15106,7 @@ export const cases = [
       },
       {
         "release": "actual-refinement-427",
-        "report": "../reviews/v08/actual-refinement-427/RESULT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-427/RESULT.md",
         "task": "Find a working note, keep writing, revisit a version and return to the same place.",
         "beforeCommit": "Frozen 419 Index source",
         "afterCommit": "Frozen 427 integrated source",
@@ -15132,23 +15132,23 @@ export const cases = [
         "evidence": [
           {
             "label": "Changes, full work and original attempts",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-427/RESULT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-427/RESULT.md"
           },
           {
             "label": "Which frames are matched",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-427/FRAME-PAIRING.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-427/FRAME-PAIRING.md"
           },
           {
             "label": "Complete source, build and native work",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/actual-refinement-427/REVIEWER-START.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-427/REVIEWER-START.md"
           },
           {
             "label": "Complete receiving workspace",
-            "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/actual-refinement-427/natives/final-receiver-workspace.zip"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/actual-refinement-427/natives/final-receiver-workspace.zip"
           },
           {
             "label": "Independent product review — 89.7/100",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-cold-431/PRODUCT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-cold-431/PRODUCT.md"
           }
         ],
         "study": {
@@ -15195,7 +15195,7 @@ export const cases = [
       },
       {
         "release": "novice-builder-419",
-        "report": "../reviews/v08/novice-builder-419/RESULT.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/novice-builder-419/RESULT.md",
         "task": "Find the staffing passage in the complete working note and continue writing.",
         "beforeCommit": "Frozen400",
         "afterCommit": "Frozen419 ordinary-brief output",
@@ -15224,21 +15224,21 @@ export const cases = [
         "evidence": [
           {
             "label": "Actual result and all original attempts",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-builder-419/RESULT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/novice-builder-419/RESULT.md"
           },
           {
             "label": "Which frames are matched",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-builder-419/FRAME-PAIRING.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/novice-builder-419/FRAME-PAIRING.md"
           },
           {
             "label": "Complete source, build and native work",
-            "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-builder-419/REVIEWER-START.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/novice-builder-419/REVIEWER-START.md"
           }
         ]
       },
       {
         "release": "skill-cold-400",
-        "report": "../reviews/v08/skill-cold-400/PORTABLE.md",
+        "report": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/skill-cold-400/PORTABLE.md",
         "task": "Write a working note while reading its full source, then continue the complete workspace offline.",
         "beforeCommit": "Frozen392",
         "afterCommit": "Frozen400",
@@ -15269,23 +15269,23 @@ export const cases = [
         "evidence": [
           {
             "label": "Complete portable400 source and startup",
-            "href": "../reviews/v08/skill-cold-400/PORTABLE.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/skill-cold-400/PORTABLE.md"
           },
           {
             "label": "403 sealed independent judgment",
-            "href": "../reviews/v08/kanso-cold-403/PRODUCT-VERDICT.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-cold-403/PRODUCT-VERDICT.md"
           },
           {
             "label": "400 original operator outcome",
-            "href": "../reviews/v08/skill-cold-400/product-outcome-sealed.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/skill-cold-400/product-outcome-sealed.md"
           },
           {
             "label": "Full native outputs",
-            "href": "../reviews/v08/skill-cold-400/NATIVE-OUTPUTS.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/skill-cold-400/NATIVE-OUTPUTS.md"
           },
           {
             "label": "Exact screenshot conditions and source lineage",
-            "href": "../reviews/v08/skill-cold-400/PUBLICATION-HANDOFF.md"
+            "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/skill-cold-400/PUBLICATION-HANDOFF.md"
           }
         ]
       }
@@ -15746,35 +15746,35 @@ export const cases = [
     "evidence": [
       {
         "label": "Complete app and startup",
-        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-evolution-329/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/novice-evolution-329/README.md"
       },
       {
         "label": "Independent sealed product judgment",
-        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-product-cold-336/phase1-sealed-score.json"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/novice-product-cold-336/phase1-sealed-score.json"
       },
       {
         "label": "Original criteria",
-        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-product-cold-336/pre-exposure-rubric.json"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/novice-product-cold-336/pre-exposure-rubric.json"
       },
       {
         "label": "Full implementation report and first failures",
-        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-evolution-329/report.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/novice-evolution-329/report.md"
       },
       {
         "label": "Native evidence index",
-        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-evolution-329/evidence-index.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/novice-evolution-329/evidence-index.md"
       },
       {
         "label": "Matched original native values",
-        "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/novice-evolution-329/matched-final-native-comparison.json"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/novice-evolution-329/matched-final-native-comparison.json"
       },
       {
         "label": "Final exact startup comparison",
-        "href": "https://github.com/susuky/productive-ui/blob/main/evidence/v08/novice-evolution-329/exact-startup-qualified-native-comparison.json"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/novice-evolution-329/exact-startup-qualified-native-comparison.json"
       },
       {
         "label": "Frozen Skill and forward execution",
-        "href": "https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/skill-evolution-330/README.md"
+        "href": "https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/skill-evolution-330/README.md"
       }
     ]
   }

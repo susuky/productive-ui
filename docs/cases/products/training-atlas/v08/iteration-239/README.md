@@ -15,6 +15,6 @@ The same complete 91-record native workspace and three originals. Recorded-set v
 
 Native import, ordinary disclosure operations, complete native re-export and direct original-byte comparison. Both sides use the same file, viewport and theme. Today is retained in this change.
 
-[Complete implementation, source and delivery evidence](../../../../../reviews/v08/actual-refinement-239/RESULTS.md).
+[Complete implementation, source and delivery evidence](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-239/RESULTS.md).
 
 Independent236 sealed the frozen231 version at 85/100: daily adoption Yes, world-class No. The deployed239 refinement has separate matched operated evidence.

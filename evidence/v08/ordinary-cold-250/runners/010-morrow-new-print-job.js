@@ -1,1 +1,0 @@
-await page.getByRole('button',{name:'New print job',exact:true}).click();const s=await snap('new-job');return {capture:s.capture,aria:s.aria};

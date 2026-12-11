@@ -1,1 +1,0 @@
-The first workspace fill used a name selector that matched both the visible empty-state form and a hidden dialog form. Playwright strict mode stopped before writing. Use the observed visible controls. This is a selector error, not a product failure.

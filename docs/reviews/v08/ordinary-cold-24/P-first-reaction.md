@@ -1,3 +1,0 @@
-# P: immediate desktop reaction
-
-This is a pottery class roster. The date rail and class details immediately reveal the workflow; seat counts and waitlist are visible beside the title. The terracotta palette and bowl mark suit the workshop, and the filled 新增報名 button clearly wins over the outlined 新增課程. The repeated table edit/cancel actions look functional but visually ordinary. My preregistered pottery scenario was a making project; its breakfast-bowl title and detailed making instructions can serve as a workshop title/course notes, with the named recipient as a student. This mapping is recorded before opening the form; the original input file remains untouched.

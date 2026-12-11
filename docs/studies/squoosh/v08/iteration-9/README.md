@@ -4,7 +4,7 @@
 
 **The short-screen download controls and selected codec now remain fully readable at actual 200% text.** AVIF Quality leads the compact form, and Fit keeps a stable label. The compression outputs and deliberate pan/zoom are preserved.
 
-This is a feedback refinement of the frozen [review 12](../../../../reviews/v08/mature-and-diagram-cold-12/final-review.md). Its Squoosh score remains **92/100**. The original iteration-8 source, build and review evidence remain unchanged.
+This is a feedback refinement of the frozen [review 12](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-12/final-review.md). Its Squoosh score remains **92/100**. The original iteration-8 source, build and review evidence remain unchanged.
 
 ## Matched result
 
@@ -88,8 +88,8 @@ For the constrained replay: open Large photo, enable Resize and enter width 800,
 
 Large browser traces are kept with the repository's raw evidence:
 
-- [Frozen iteration-8 comparison trace](https://github.com/susuky/productive-ui/blob/main/evidence/v08/squoosh-iteration-9/traces/before.zip)
-- [Final iteration-9 trace](https://github.com/susuky/productive-ui/blob/main/evidence/v08/squoosh-iteration-9/traces/final.zip)
-- [Original CSS prototypes](https://github.com/susuky/productive-ui/blob/main/evidence/v08/squoosh-iteration-9/traces/initial-prototypes.zip)
+- [Frozen iteration-8 comparison trace](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-9/traces/before.zip)
+- [Final iteration-9 trace](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-9/traces/final.zip)
+- [Original CSS prototypes](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-9/traces/initial-prototypes.zip)
 - [First candidate](https://github.com/susuky/productive-ui/blob/main/evidence/v08/squoosh-iteration-9/prototypes/first-candidate/browser-trace.zip)
 - [Candidate before the codec-glyph correction](https://github.com/susuky/productive-ui/blob/main/evidence/v08/squoosh-iteration-9/prototypes/pre-select-glyph-fix/browser-trace.zip)

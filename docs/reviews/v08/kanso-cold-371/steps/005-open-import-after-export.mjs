@@ -1,1 +1,0 @@
-await page.getByRole('button',{name:'設定',exact:true}).click();await page.getByRole('button',{name:'匯入檔案',exact:true}).click();return {aria:await page.locator('body').ariaSnapshot(),inputs:await page.locator('input[type=file]').count(),emptyBytes:fs.statSync(path.join(state.ev,'downloads/empty-main.zip')).size};

@@ -1,1 +1,0 @@
-await r.stopBrowser('cold');await r.stopBackend('main');await r.stopBrowser('controlCold');await r.stopBackend('control');const p=r.pages.atlas2;await p.goto(r.newAtlasURL);await p.waitForTimeout(600);return r.brief(await r.snapshot(p,'atlas-complete-new-work-desktop'));

@@ -1,1 +1,0 @@
-The empty-workspace preparation completed removal successfully, then timed out trying to close a data dialog the product had already closed. Resumed the same context after checking visible state; did not repeat removal. Original source retained in prepare-offline-and-comparison.py; raw TimeoutError in managed process output.

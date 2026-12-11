@@ -10,4 +10,4 @@ The original first delivery scores 90. Its self-selected improvement scores 94 f
 - [Rejected featured composition](rejected-featured/app/index.html)
 - [Source before the failed-save repair](storage-before/app/index.html)
 - [Complete original native example](v2-final-native-before.json)
-- [Sealed rubric and report](../../reviews/v08/ordinary-cold-36/phase2-report.md)
+- [Sealed rubric and report](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-cold-36/phase2-report.md)

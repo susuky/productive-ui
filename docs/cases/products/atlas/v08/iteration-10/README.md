@@ -45,7 +45,7 @@ Each card retains its drag handle and title. Move earlier, move later, width and
 |---|---|
 | ![Original edited row close to bottom navigation](before/constrained-edit-390x360.png) | ![Edited row with its exercise heading and usable room below](after/constrained-edit-390x360.png) |
 
-The [independent review screenshot](../../../../../reviews/v08/daily-products-cold-6/atlas-constrained-edit-390x360.png) recorded a partly clipped row. In both controlled baseline runs here, the whole row was visible with only 8.16px below it. The deployed replay provides 53.16px while preserving the exercise heading. Those distinct observations are retained in the evidence.
+The [independent review screenshot](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-products-cold-6/atlas-constrained-edit-390x360.png) recorded a partly clipped row. In both controlled baseline runs here, the whole row was visible with only 8.16px below it. The deployed replay provides 53.16px while preserving the exercise heading. Those distinct observations are retained in the evidence.
 
 At a visual viewport shorter than 480px, the existing focus reveal positions the whole row with its nearby exercise heading when it fits. It also runs after a field change, including RPE selection. Completing the fourth bench set reveals the next row in seated row. The 390 × 360 scenario is a reduced browser viewport; the evidence records its actual visual viewport dimensions.
 

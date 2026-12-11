@@ -1,9 +1,0 @@
-export type GeneratedText = { label?: string; caption?: string; visual?: import("./html-rendered-source.mjs").VisualLocator; rendered?: boolean; editable?: boolean; tag: string; domId?: string; attrs?: Record<string, string>; shared?: boolean; ancestry?: { tag: string; id?: string; index: number; count?: number }[]; sameTextCount?: number; html: string; outerHtml?: string; text: string };
-export type GeneratedTarget = { path: string; from: number; to: number; raw: string; value: string; innerFrom: number; innerTo: number; rich: boolean };
-export function locateGeneratedText(files: Record<string, string>, previewPath: string, target: GeneratedText): GeneratedTarget | null;
-type GeneratedChange = {path: string; edit: {from: number; to: number; insert: string}; relatedEdits: {path: string; from: number; to: number; insert: string}[]; createdFiles?: Record<string, string>; rich?: boolean; requiresPreviewRefresh?: boolean; nextRow?: Pick<GeneratedRow, "path" | "listFrom" | "index"> | null};
-export function editGeneratedText(files: Record<string, string>, previewPath: string, target: GeneratedText, markup: string): GeneratedChange;
-export function editGeneratedElement(files: Record<string, string>, previewPath: string, target: GeneratedText, operation: Record<string, any>): GeneratedChange | null;
-export type GeneratedRow = { path: string; listFrom: number; index: number; count: number; from: number; to: number };
-export function locateGeneratedSelections(files: Record<string, string>, previewPath: string, targets: GeneratedText[]): Array<{ text: GeneratedTarget | null; source: { path: string; from: number; to: number; stringDelimiter?: string } | null; row: GeneratedRow | null }>;
-export function editGeneratedRow(files: Record<string, string>, previewPath: string, target: GeneratedText, kind: string): GeneratedChange | null;

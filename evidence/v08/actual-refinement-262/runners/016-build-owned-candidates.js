@@ -1,1 +1,0 @@
-const cp=require('node:child_process');const log=fs.openSync(path.join(out,'build-child.log'),'w');globalThis.build262=cp.spawn('python3',[path.join(docs,'build-private.py')],{cwd:root,stdio:['ignore',log,log]});fs.closeSync(log);return{pid:build262.pid,log:path.relative(root,path.join(out,'build-child.log'))};

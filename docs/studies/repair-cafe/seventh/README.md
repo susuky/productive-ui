@@ -47,4 +47,4 @@ From the repository root with Python Playwright installed, run `python3 docs/stu
 
 ## Independent review of this version
 
-[Cold review 8](../../../reviews/v08/polish-cold-8/criterion-ledger.md) operated this version anonymously as A against the sixth version as B. The first preference was frozen before reading the rubric: A was preferred and judged world-class for the completed six-session workflow. Scores are **90/100 for seventh/A and 82/100 for sixth/B**. Mobile wordmark/save visibility, secondary schedule text and the compact-height volunteer view remain explicit deductions.
+[Cold review 8](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/polish-cold-8/criterion-ledger.md) operated this version anonymously as A against the sixth version as B. The first preference was frozen before reading the rubric: A was preferred and judged world-class for the completed six-session workflow. Scores are **90/100 for seventh/A and 82/100 for sixth/B**. Mobile wordmark/save visibility, secondary schedule text and the compact-height volunteer view remain explicit deductions.

@@ -30,7 +30,7 @@ This candidate fixes clipping at true 200% text size and makes Close visible on 
 | Desktop 2× method and resting zoom | Lanczos3 complete at 28.8 px; 100% button 156 × 41.39 px, scrollHeight = clientHeight. |
 | Final desktop page errors | None. |
 
-Evidence: [desktop-final-results.json](../../../../../evidence/v08/squoosh-iteration-11/desktop-final-results.json), [actual desktop WebP](../../../../../evidence/v08/squoosh-iteration-11/after-desktop-900x600-q65.webp), and [desktop zoom record](../../../../../evidence/v08/squoosh-iteration-11/desktop-zoom-final.json).
+Evidence: [desktop-final-results.json](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/desktop-final-results.json), [actual desktop WebP](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/after-desktop-900x600-q65.webp), and [desktop zoom record](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/desktop-zoom-final.json).
 
 ### True 2× text and required controls
 
@@ -47,27 +47,27 @@ The measurement records full bounds, clipped visible bounds and 25 elementFromPo
 
 Every candidate control and open menu action reached 25/25 hit samples at its operated position. Format taps focused the select in all three mobile cases. Both downloads completed; Close returned to upload. Raw records retain 0.14–0.31 px edge differences in three dimension-input heights, within the helper's 0.5 px geometry tolerance. Text and actual operation stayed visible and usable.
 
-- [Complete control matrix](../../../../../evidence/v08/squoosh-iteration-11/required-control-matrix.json)
-- [390 × 844](../../../../../evidence/v08/squoosh-iteration-11/after-390x844-results.json)
-- [320 × 568](../../../../../evidence/v08/squoosh-iteration-11/after-320x568-results.json)
-- [390 × 480](../../../../../evidence/v08/squoosh-iteration-11/after-390x480-results.json)
+- [Complete control matrix](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/required-control-matrix.json)
+- [390 × 844](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/after-390x844-results.json)
+- [320 × 568](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/after-320x568-results.json)
+- [390 × 480](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/after-390x480-results.json)
 
 ### Matched evidence
 
 | View | Frozen iteration 10 | Candidate iteration 11 |
 | --- | --- | --- |
-| 390 × 844, 2× opening state | [Before](../../../../../evidence/v08/squoosh-iteration-11/before-390x844-2x-start.png) | [After](../../../../../evidence/v08/squoosh-iteration-11/after-390x844-2x-start.png) |
-| Same viewport, open menu | [Before](../../../../../evidence/v08/squoosh-iteration-11/before-390x844-2x-menu.png) | [After](../../../../../evidence/v08/squoosh-iteration-11/after-390x844-2x-menu.png) |
-| Same viewport, Light | [Before](../../../../../evidence/v08/squoosh-iteration-11/before-390x844-2x-light.png) | [After](../../../../../evidence/v08/squoosh-iteration-11/after-390x844-2x-light.png) |
-| Candidate Edit continuity | [Before collapse](../../../../../evidence/v08/squoosh-iteration-11/after-desktop-continuity-before.jpg) | [After reopen](../../../../../evidence/v08/squoosh-iteration-11/after-desktop-continuity-after.jpg) |
+| 390 × 844, 2× opening state | [Before](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/before-390x844-2x-start.png) | [After](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/after-390x844-2x-start.png) |
+| Same viewport, open menu | [Before](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/before-390x844-2x-menu.png) | [After](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/after-390x844-2x-menu.png) |
+| Same viewport, Light | [Before](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/before-390x844-2x-light.png) | [After](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/after-390x844-2x-light.png) |
+| Candidate Edit continuity | [Before collapse](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/after-desktop-continuity-before.jpg) | [After reopen](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/after-desktop-continuity-after.jpg) |
 
-The matched mobile run uses the same graphic, settings, viewport, font method and sequence. [matched-mobile.py](../../../../../evidence/v08/squoosh-iteration-11/matched-mobile.py) retains the replay.
+The matched mobile run uses the same graphic, settings, viewport, font method and sequence. [matched-mobile.py](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/matched-mobile.py) retains the replay.
 
 ## Preserved failures
 
-The short-window prototype had a geometrically complete format select with **5/25 reachable samples** beneath the enlarged sticky title. Its [screenshot](../../../../../evidence/v08/squoosh-iteration-11/prototypes/short-sticky-header/after-390x480-2x-format.png), [results](../../../../../evidence/v08/squoosh-iteration-11/prototypes/short-sticky-header/after-390x480-results.json) and CSS are retained. Final short-window operation reached 25/25 and changed format.
+The short-window prototype had a geometrically complete format select with **5/25 reachable samples** beneath the enlarged sticky title. Its [screenshot](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/prototypes/short-sticky-header/after-390x480-2x-format.png), [results](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/prototypes/short-sticky-header/after-390x480-results.json) and CSS are retained. Final short-window operation reached 25/25 and changed format.
 
-The desktop prototype's 84 × 39 px zoom had 71 px scrollHeight against 37 px clientHeight. Its [screenshot](../../../../../evidence/v08/squoosh-iteration-11/prototypes/desktop-text/desktop-small-image-2x.jpg) and [final screenshot](../../../../../evidence/v08/squoosh-iteration-11/after-desktop-small-image-2x.jpg) show the correction.
+The desktop prototype's 84 × 39 px zoom had 71 px scrollHeight against 37 px clientHeight. Its [screenshot](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/prototypes/desktop-text/desktop-small-image-2x.jpg) and [final screenshot](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/after-desktop-small-image-2x.jpg) show the correction.
 
 [provenance.json](provenance.json) records incorrect probe assumptions about the PNG accessible label and the short layout's active select, the observed service-worker update toast during development, and the corrected fresh-context replays. A delivery-worker logger collision occurred after product verification and server-log handoff; it is retained separately.
 
@@ -80,7 +80,7 @@ From the repository root:
 
 The helper copies the frozen base at .artifacts/v08/squoosh-iteration-10-after into a fresh runtime and applies the six overlays. Use --base PATH for another copy of that checkout, and --runtime PATH for a fresh destination. Existing base dependencies are symlinked; otherwise npm ci runs. The active preview already has a built runtime.
 
-[build.txt](build.txt) records the final successful npm run build. Both helper and server passed Python compilation. Ongoing requests go to ignored runtime/server-live.log; the completed [server.log](../../../../../evidence/v08/squoosh-iteration-11/server.log) is retained.
+[build.txt](build.txt) records the final successful npm run build. Both helper and server passed Python compilation. Ongoing requests go to ignored runtime/server-live.log; the completed [server.log](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/server.log) is retained.
 
 ## Status
 

@@ -1,1 +1,0 @@
-return {atlas:await pages.atlas.locator('body').ariaSnapshot(),restoreCode:fs.readdirSync(path.join(out,'runners')).filter(x=>/^(005|007)-/.test(x)).map(x=>({name:x,code:fs.readFileSync(path.join(out,'runners',x),'utf8')})),gridCss:fs.readFileSync(path.join(art,'atlas-source/apps/web/src/components/AtlasVisual.css'),'utf8').slice(-4600)};

@@ -2,7 +2,7 @@
 
 The short-phone capture keeps the destination readable beside Save, moves its attachment action into the existing header, and carries complete unfinished capture text, destination and original attachment through native workspace transfer.
 
-[Operate Kanso](https://kanso.learning-shelf.workers.dev/) · [Implementation and matched measurements](../../../../../reviews/v08/kanso-evolution-165/implementation-report.md) · [Exact actual integration, native transfer and deployment](../../../../../reviews/v08/release-checks/integration-168/README.md) · [Independent cold169 judgment](../../../../../reviews/v08/kanso-cold-169/phase1-sealed.md)
+[Operate Kanso](https://kanso.learning-shelf.workers.dev/) · [Implementation and matched measurements](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-evolution-165/implementation-report.md) · [Exact actual integration, native transfer and deployment](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/integration-168/README.md) · [Independent cold169 judgment](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-cold-169/phase1-sealed.md)
 
 ## Same unfinished capture, same viewport
 

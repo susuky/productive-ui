@@ -1,1 +1,0 @@
-return {url:S.page.url(),body:(await S.page.locator('body').innerText()).slice(-5500),dialogs:await S.page.getByRole('dialog').allTextContents(),options:await S.page.getByRole('option').allTextContents()};

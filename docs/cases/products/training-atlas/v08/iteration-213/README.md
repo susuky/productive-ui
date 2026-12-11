@@ -32,14 +32,14 @@ Images are exact copies of the original source PNGs. [Paired-view record](paired
 
 ## Exact implementation and evidence
 
-- [Delivered Atlas213: implementation and exact results](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/integration-213/ATLAS-DELIVERY.md)
-- [Exact final implementation patch](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/integration-213/atlas-final-source.patch)
-- [Complete final native replay](https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-213/atlas-native-final/complete-native-proof.json)
-- [Complete plan application](https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-213/atlas-native-final/native/plan-application-complete.json)
-- [Final matched home measurements](https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-213/atlas-native-final/matched-home-metrics.json)
-- [Actual deployment receipt](https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-213/atlas-deployment/deployment.json)
-- [Public browser verification](https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-213/atlas-deployment/public-browser.json)
-- [Builder decisions and original evidence](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-evolution-208/README.md)
+- [Delivered Atlas213: implementation and exact results](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/integration-213/ATLAS-DELIVERY.md)
+- [Exact final implementation patch](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/integration-213/atlas-final-source.patch)
+- [Complete final native replay](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/release-checks/integration-213/atlas-native-final/complete-native-proof.json)
+- [Complete plan application](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/release-checks/integration-213/atlas-native-final/native/plan-application-complete.json)
+- [Final matched home measurements](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/release-checks/integration-213/atlas-native-final/matched-home-metrics.json)
+- [Actual deployment receipt](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/release-checks/integration-213/atlas-deployment/deployment.json)
+- [Public browser verification](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/release-checks/integration-213/atlas-deployment/public-browser.json)
+- [Builder decisions and original evidence](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-evolution-208/README.md)
 
 ## Earlier publication
 

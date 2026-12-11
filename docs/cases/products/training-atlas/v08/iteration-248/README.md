@@ -18,4 +18,4 @@ Matched native viewports:1440 ×960,390 ×844,390 ×667 and320 ×568. Both runs 
 - The91 original records, three original images and unfinished plan survive; two entered sets produce93 records.
 - Independent review252 is a separate frozen-candidate assessment; its observed issues and grades remain unchanged.
 
-[Complete candidate report](../../../../../reviews/v08/actual-refinement-248/HANDOFF.md).
+[Complete candidate report](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-248/HANDOFF.md).

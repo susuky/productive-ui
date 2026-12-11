@@ -1,1 +1,0 @@
-const fs=require('node:fs'),path=require('node:path');return ['025-candidate-stillwork-offline-reopen-failure','026-candidate-manri-offline-reopen-failure'].map(s=>{const d=JSON.parse(fs.readFileSync(path.join(ev,'captures',s+'.json'),'utf8'));return {name:s,url:d.url,body:d.body,aria:d.aria}});

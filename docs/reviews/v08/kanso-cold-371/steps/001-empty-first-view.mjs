@@ -1,1 +1,0 @@
-await page.goto('http://127.0.0.1:27120');await page.waitForTimeout(800);await shot('001-empty-first-view');return {text:await page.locator('body').innerText(),aria:await page.locator('body').ariaSnapshot()};

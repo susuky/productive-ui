@@ -1,1 +1,0 @@
-const baseline=await grab(()=>p.getByRole('button',{name:'匯出全部資料',exact:true}).click(),'bookshop-imported-native.json');await p.getByRole('button',{name:'完成',exact:true}).click();await p.locator('#navDesk').click();await capture('bookshop-desk-1440');return {baseline,ui:await snap('bookshop-desk-1440')};

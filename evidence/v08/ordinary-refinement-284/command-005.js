@@ -1,1 +1,0 @@
-await startServer('a276');await startServer('a277');await startBrowser('main');const out=[];for(const name of ['frame','manri','morrow','stillwork','borrowed','bookshop']){await openProduct(name,'main');out.push(await loadNative(name));}return out;

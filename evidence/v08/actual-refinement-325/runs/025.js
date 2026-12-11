@@ -1,1 +1,0 @@
-const p=r.browsers[r.active].page;await p.goto(r.progressUrl);await p.waitForTimeout(400);return await p.locator('.topbar').evaluate(e=>({html:e.outerHTML.slice(0,7000),children:[...e.children].map(x=>({cls:x.className,text:x.textContent,rect:JSON.parse(JSON.stringify(x.getBoundingClientRect())),display:getComputedStyle(x).display,gap:getComputedStyle(x).gap}))}));

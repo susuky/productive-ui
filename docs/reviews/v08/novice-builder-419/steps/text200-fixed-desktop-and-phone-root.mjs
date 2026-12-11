@@ -1,1 +1,0 @@
-const results=[];results.push(await S.textScaleRun({width:1440,height:1000},'fixed-root'));results.push(await S.textScaleRun({width:1440,height:1000},'direct-text'));results.push(await S.textScaleRun({width:390,height:844},'root'));return results;

@@ -1,1 +1,0 @@
-const p=r.pages.main;r.originalAtlas=r.out+'/inputs/atlas-original.atlas';await p.locator('input[type=file]').last().setInputFiles(r.originalAtlas);await p.getByRole('button',{name:'還原到此帳號',exact:true}).waitFor();const s=await r.snapshot(p,'03-original-restore-preview');return {tail:s.text.slice(-3000),checkboxes:s.controls.filter(x=>x.type==='checkbox')};

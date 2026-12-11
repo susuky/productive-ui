@@ -21,6 +21,6 @@ The base build is frozen before editing. Matched captures use the same photo, We
 
 ## Delivery
 
-[README](README.md), [source patch](source.patch), [validation report](../../../../reviews/v08/squoosh-iteration-8/review.md), [provenance](../../../../reviews/v08/squoosh-iteration-8/provenance.json), and [serving helper](serve.py).
+[README](README.md), [source patch](source.patch), [validation report](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/squoosh-iteration-8/review.md), [provenance](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/squoosh-iteration-8/provenance.json), and [serving helper](serve.py).
 
 The implementation and validation use one owned remote worker. Private baseline and candidate HTTP servers run as threads inside it. The existing shared server is left to the parent task for persistent deployment. No Git staging or commit is performed.

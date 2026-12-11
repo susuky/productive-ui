@@ -1,1 +1,0 @@
-await page.getByRole('button',{name:'返回工具清單',exact:true}).click();await page.getByRole('button',{name:/^T09 \/ 攝影工具/}).click();await page.getByRole('button',{name:'登記歸還',exact:true}).click();await page.waitForTimeout(250);const s=await snap('return-form-narrow');return {capture:s.capture,aria:s.aria};

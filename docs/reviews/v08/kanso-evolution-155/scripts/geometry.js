@@ -1,9 +1,0 @@
-() => {
- const bounds=e=>{if(!e)return null;const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom,right:r.right,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight};};
- const visible=e=>e.checkVisibility({checkVisibilityCSS:true,checkOpacity:true});
- return {viewport:{width:innerWidth,height:innerHeight},rootFont:getComputedStyle(document.documentElement).fontSize,zoom:getComputedStyle(document.documentElement).zoom,overflow:document.documentElement.scrollWidth-innerWidth,
- toolbar:bounds(document.querySelector(".content-toolbar")),dock:bounds(document.querySelector(".mobile-dock")),workspace:bounds(document.querySelector(".note-workspace")),title:bounds(document.querySelector(".document-title")),firstHeading:bounds(document.querySelector(".bn-editor h1,.bn-editor h2,.bn-editor h3")),firstParagraph:bounds(document.querySelector(".bn-editor p")),body:bounds(document.querySelector(".bn-editor")),
- listRows:[...document.querySelectorAll(".note-open")].filter(visible).map(e=>({title:e.textContent,bounds:bounds(e)})),treeRows:[...document.querySelectorAll(".tree-virtual-row")].filter(visible).map(e=>({name:e.querySelector(".notebook-name")?.textContent,bounds:bounds(e)})),
- results:[...document.querySelectorAll(".command-row")].filter(visible).map(e=>({title:e.getAttribute("aria-label")||e.textContent,bounds:bounds(e)})),
- controls:[...document.querySelectorAll(".content-toolbar button,.content-toolbar summary,.command-search button,.command-search summary")].filter(visible).map(e=>({name:e.getAttribute("aria-label")||e.textContent,bounds:bounds(e)}))};
-}

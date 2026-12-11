@@ -1,1 +1,0 @@
-const p=r.pages.main; await p.setViewportSize({width:1440,height:900}); await p.goto('http://127.0.0.1:26320/#/overview'); await p.locator('[data-overview-workout]').waitFor(); return await p.locator('[data-overview-workout]').evaluate(el=>el.outerHTML);

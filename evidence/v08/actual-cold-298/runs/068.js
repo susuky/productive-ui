@@ -1,1 +1,0 @@
-const p=r.pages.kansoFresh;return {selects:await p.locator('select').evaluateAll(es=>es.map(e=>({outer:e.outerHTML}))),inputs:await p.locator('input').evaluateAll(es=>es.filter(e=>e.getBoundingClientRect().width).map(e=>({outer:e.outerHTML}))),relevantButtons:await p.getByRole('button').allTextContents(),newAtlasURL:r.newAtlasURL,newKansoURL:r.newKansoURL};

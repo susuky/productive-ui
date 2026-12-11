@@ -1,1 +1,0 @@
-const A=pages.atlas;await A.getByRole('status').filter({hasText:'Restored 91 records and 3 attachments.'}).waitFor();await A.getByText('Plan & review',{exact:true}).click();await A.getByRole('link',{name:'Journal',exact:true}).click();return {shot:await snap('atlas','journal-first-view'),aria:await A.locator('body').ariaSnapshot()};

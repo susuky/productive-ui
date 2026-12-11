@@ -1,1 +1,0 @@
-return {buttons:await S.page.getByRole('button').evaluateAll(a=>a.filter(x=>{const r=x.getBoundingClientRect();return r.width&&r.y>=0&&r.y<844}).map(x=>({text:x.textContent,name:x.getAttribute('aria-label'),title:x.title}))),body:await S.page.locator('aside').evaluateAll(a=>a.map(x=>({class:x.className,text:x.textContent.slice(0,300)})))};

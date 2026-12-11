@@ -1,1 +1,0 @@
-p=await s.context.newPage();pages.manri=p;await p.setViewportSize({width:1440,height:1000});await p.goto('http://127.0.0.1:25661/studies/plain-brief-photography/#studio');await capture('manri-first-1440');return await snap('manri-first-1440');

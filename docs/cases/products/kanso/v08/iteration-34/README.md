@@ -11,6 +11,6 @@ The six-file candidate delta was merged into actual source while preserving the 
 - [Paired views and comparison conditions](paired-views.json)
 - [Actual deployment](deployment.json)
 - [Public signed-out observation](public-browser.json)
-- [Complete implementation, native comparisons and original failures](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-refinement-34/report.md)
+- [Complete implementation, native comparisons and original failures](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-refinement-34/report.md)
 
-The independent daily35 reviewer operated this exact integrated34 frontend and scored it89/100:daily adoption Yes,world-class No. [Complete sealed judgment, original inputs and deductions](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/daily-cold-35/PHASE1-SEALED.md).
+The independent daily35 reviewer operated this exact integrated34 frontend and scored it89/100:daily adoption Yes,world-class No. [Complete sealed judgment, original inputs and deductions](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-35/PHASE1-SEALED.md).

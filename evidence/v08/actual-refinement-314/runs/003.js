@@ -1,1 +1,0 @@
-const p=r.pages.main;await p.getByText('從完整備份還原',{exact:true}).click();const s=await r.snapshot(p,'02-native-restore-open');return {tail:s.text.slice(-2500),inputs:s.controls.filter(x=>x.tag==='INPUT').map(x=>({type:x.type,label:x.label}))};

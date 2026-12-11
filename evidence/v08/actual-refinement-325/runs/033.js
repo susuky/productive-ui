@@ -1,1 +1,0 @@
-const p=r.pages.candidate;return {url:p.url(),text:await p.locator('.routine-block').first().innerText(),controls:await p.locator('.routine-block').first().locator('button,select').evaluateAll(es=>es.map(e=>({tag:e.tagName,label:e.getAttribute('aria-label'),text:e.innerText,value:e.value}))) };

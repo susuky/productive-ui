@@ -1,8 +1,0 @@
-const fs=require('node:fs'),path=require('node:path');const failures=[
-{step:'initial inventory',job:'678a5414c72f41be8e6d01123bc5a73a',result:'Absolute cwd rejected before execution; relative cwd succeeded.',productEffect:'none'},
-{step:'CSS inspection',job:'2bdd938217014d74920cbac2ecfbb494',result:'Process capacity rejected before execution; continued in existing worker.',productEffect:'none'},
-{step:'Stillwork link dispatch',job:'bf83dc8baeaa461a8fbc9bc8849a80c7',result:'Process capacity rejected before execution; native journey ran once in run017.',productEffect:'none'},
-{step:'MANRI record count',run:20,result:'Active filter omitted booked second client.',correction:21,productEffect:'Native All inquiries showed both preserved records.'},
-{step:'Stillwork offline locator',run:25,result:'Assumed first-document heading; actual saved editor was second document with title textbox.',correction:29,productEffect:'Offline document and original loaded; observed locator passed.'},
-{step:'MANRI offline locator',run:26,result:'Assumed list header; reload restored selected client detail.',correction:30,productEffect:'Saved follow-up loaded; native Back to inquiries revealed header.'},
-{step:'package dispatch',result:'Oversized write_stdin payloads rejected with INVALID_ARGUMENT before reaching worker. Run032 confirmed unchanged output and empty review directory after first attempt.',correction:'Bounded package steps from run033.',productEffect:'none'}];fs.writeFileSync(path.join(ev,'first-failures.json'),JSON.stringify(failures,null,2)+'\n');return {retainedFailures:failures.length};

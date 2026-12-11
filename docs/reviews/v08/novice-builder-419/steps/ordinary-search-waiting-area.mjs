@@ -1,1 +1,0 @@
-await S.page.getByRole('combobox',{name:'搜尋與指令'}).fill('等待區');await S.page.waitForTimeout(400);return {dialogs:await S.page.getByRole('dialog').allTextContents(),capture:await S.capture(S.page,'before-search-waiting-area'),options:await S.page.getByRole('option').allTextContents()};

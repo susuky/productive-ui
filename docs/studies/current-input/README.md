@@ -2,11 +2,11 @@
 
 ## Current refinements
 
-[Operate the current versions](https://susuky.github.io/productive-ui/studies/current-input/). The latest completed [cold review of refinement 1](../../reviews/v08/ordinary-final-cold-11/final-review.md) scored coffee **91**, queue **89**, and MEND **92**. It selected Productive UI as a generalist default and accepted autonomous improvement within the operated scope. Its sole-skill and world-class verdicts were No.
+[Operate the current versions](https://susuky.github.io/productive-ui/studies/current-input/). The latest completed [cold review of refinement 1](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-final-cold-11/final-review.md) scored coffee **91**, queue **89**, and MEND **92**. It selected Productive UI as a generalist default and accepted autonomous improvement within the operated scope. Its sole-skill and world-class verdicts were No.
 
-The current refinement 2 fixes the observed enlarged-header, pending-export, long-title and draft-discovery gaps. [Coffee and queue matched replay](../../reviews/v08/ordinary-refinement-2/README.md) retains 19 targeted checks and actual exports; [MEND replay](../../reviews/v08/mend-refinement-2/review.md) retains all 55 observations, five resolved exploratory assertions and no unresolved failure. The queue again passes the unchanged evaluator **11/11**. These are implementation observations; the frozen review remains attached to refinement 1.
+The current refinement 2 fixes the observed enlarged-header, pending-export, long-title and draft-discovery gaps. [Coffee and queue matched replay](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-refinement-2/README.md) retains 19 targeted checks and actual exports; [MEND replay](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mend-refinement-2/review.md) retains all 55 observations, five resolved exploratory assertions and no unresolved failure. The queue again passes the unchanged evaluator **11/11**. These are implementation observations; the frozen review remains attached to refinement 1.
 
-The original apps, the initial **92 / 85 / 93** verdict and [refinement 1](../../reviews/v08/ordinary-refinement-1/README.md) stay available.
+The original apps, the initial **92 / 85 / 93** verdict and [refinement 1](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-refinement-1/README.md) stay available.
 
 
 [Open the three working products](https://susuky.github.io/productive-ui/studies/current-input/).
@@ -44,7 +44,7 @@ node scripts/arena-evaluate-v08.mjs \
   --metadata docs/studies/current-input/existing-product/evidence/common-evaluator-metadata.json
 ~~~
 
-Operation checks and visual judgments have separate records. [Independent review ledger](../../reviews/v08/README.md).
+Operation checks and visual judgments have separate records. [Independent review ledger](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/README.md).
 
 ## Exact tasks and inputs
 

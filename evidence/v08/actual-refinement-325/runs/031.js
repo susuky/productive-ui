@@ -1,1 +1,0 @@
-const p=r.pages.candidate;await p.getByRole('button',{name:'Import and backup',exact:true}).click();r.prework=await r.download('candidate','prework-original-retention',()=>p.getByRole('button',{name:'Create backup',exact:true}).click());await r.snapshot(p,'prework-native-export-complete');return {path:r.prework.completed.filePath,bytes:r.prework.bytes};

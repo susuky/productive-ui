@@ -1,1 +1,0 @@
-r.slim=s=>({...s,controls:s.controls.filter(x=>JSON.parse(x.rect).width>0).map(({rect,...x})=>x)});await r.pages.kanso.getByRole('button',{name:'設定',exact:true}).click();return r.slim(await r.snapshot(r.pages.kanso,'kanso-settings-import'));

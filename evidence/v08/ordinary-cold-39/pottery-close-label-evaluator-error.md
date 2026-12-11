@@ -1,1 +1,0 @@
-The complete-title dialog close button is labeled 返回名單, whereas the prior edit form used 關閉. The evaluator reused the previous form label and timed out. Inspected the live dialog and used its actual 返回名單 control. No product deduction.

@@ -1,1 +1,0 @@
-return {dialogs:await page.getByRole('dialog').allTextContents(),aria:await page.getByRole('tabpanel').first().ariaSnapshot(),fileInputs:await page.locator('input[type=file]').evaluateAll(es=>es.map(e=>({accept:e.accept,hidden:e.hidden,outer:e.outerHTML})))};

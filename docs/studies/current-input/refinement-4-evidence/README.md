@@ -1,6 +1,6 @@
 # Refinement 4 — three ordinary-language product studies
 
-This feedback-informed build follows the completed independent review in [ordinary-final-cold-13](../../../reviews/v08/ordinary-final-cold-13/final-review.md). That review was frozen at **2026-12-05 03:03:00 UTC**, with A **88**, B **90**, and C **90**. The reviewer then changed roles to implement the requested repairs. Those scores and review files remain unchanged.
+This feedback-informed build follows the completed independent review in [ordinary-final-cold-13](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-final-cold-13/final-review.md). That review was frozen at **2026-12-05 03:03:00 UTC**, with A **88**, B **90**, and C **90**. The reviewer then changed roles to implement the requested repairs. Those scores and review files remain unchanged.
 
 ## Delivered products
 

@@ -9,7 +9,7 @@ The single Nutrition.css change is integrated into the actual repository and the
 - [Paired views](paired-views.json)
 - [Deployment](deployment.json)
 - [Public browser](public-browser.json)
-- [Complete builder report, alternatives and original probes](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-refinement-34/report.md)
+- [Complete builder report, alternatives and original probes](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-refinement-34/report.md)
 - [Previous native set restore and fresh-login proof](../iteration-33/README.md)
 
-The independent daily35 reviewer operated this exact integrated34 frontend and scored it86/100:daily adoption Yes,world-class No. [Complete sealed judgment, original inputs and deductions](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/daily-cold-35/PHASE1-SEALED.md).
+The independent daily35 reviewer operated this exact integrated34 frontend and scored it86/100:daily adoption Yes,world-class No. [Complete sealed judgment, original inputs and deductions](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-35/PHASE1-SEALED.md).

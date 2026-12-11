@@ -1,3 +1,0 @@
-# H: immediate entry reaction
-
-The landing page has the strongest editorial composition of the four: huge mixed serif/sans headline, deep forest-green foundation, and a warm bookshop preview that feels like designed work rather than a generic dashboard. The installation command and Copy are visible, and a compact 3→7 conversation claim points toward a measurable workspace comparison. I read that number as page content, not as review evidence. The tradeoff is direction: the visual hero sends attention to a bookshop while the useful workspace comparison is a much smaller text link. I would first expect to open the large preview. No linked reports or score pages were opened.

@@ -34,7 +34,7 @@ Test sizes: 1440×900, 390×844 and 320×568. Text enlargement captures every HT
 
 A long original Traditional Chinese family brief was entered through the real fields, read from native localStorage, downloaded, imported into a fresh context and reloaded. Failed-write exports and the successful retry are retained.
 
-Full check results and sources: [review](https://github.com/susuky/productive-ui/tree/main/docs/reviews/v08/brand-first-40/README.md).
+Full check results and sources: [review](https://github.com/susuky/productive-ui/tree/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/brand-first-40/README.md).
 
 ## Files
 
@@ -47,4 +47,4 @@ Full check results and sources: [review](https://github.com/susuky/productive-ui
 Photography: Zura Modebadze, Elina Fairytale and cottonbro studio through Pexels; Michael Dam through Unsplash. Noto Serif TC and Cormorant Garamond use the SIL Open Font License 1.1. Exact source and license links are attached to each record.
 
 
-Current refinement: [MANRI v2](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/ordinary-refinement-44/photo-final-v2/DELTA.md). The frozen first handoff remains in [initial/](https://susuky.github.io/productive-ui/studies/plain-brief-photography/initial/).
+Current refinement: [MANRI v2](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-refinement-44/photo-final-v2/DELTA.md). The frozen first handoff remains in [initial/](https://susuky.github.io/productive-ui/studies/plain-brief-photography/initial/).

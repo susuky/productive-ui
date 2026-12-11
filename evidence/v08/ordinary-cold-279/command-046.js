@@ -1,1 +1,0 @@
-await p.locator('#backupFile').setInputFiles(path.join(root,'docs/reviews/v08/ordinary-refinement-277/reviewer-inputs/bookshop-all.json'));return await snap('bookshop-import-preview');

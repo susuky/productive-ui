@@ -1,1 +1,0 @@
-await page.locator('input[type=file]').setInputFiles(path.join(state.bundle,'frozen/native/final-native-output.zip'));await page.waitForTimeout(900);await shot('006-import-full-input');return {aria:await page.locator('body').ariaSnapshot()};

@@ -1,1 +1,0 @@
-const out=[];await page.goto(url);await page.waitForTimeout(400);for(const [label,w,h] of [['desktop',1440,960],['phone',390,844],['narrow',320,568],['2x-effective',720,480]]){await page.setViewportSize({width:w,height:h});await page.waitForTimeout(180);out.push(await snap(label));}return {captures:out,body:(await page.locator('body').innerText()).slice(0,6500)}

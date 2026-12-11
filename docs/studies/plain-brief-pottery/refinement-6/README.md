@@ -1,6 +1,6 @@
 # 土間 — refinement 6
 
-[Open the working pottery register](app/) · [Prior delivered version](../refinement-5/app/) · [Original independent review](../../../reviews/v08/ordinary-cold-21/verdict.md)
+[Open the working pottery register](app/) · [Prior delivered version](../refinement-5/app/) · [Original independent review](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-cold-21/verdict.md)
 
 The course register places enrolment next to the selected course, keeps capacity with its existing date/time context, and brings the roster closer to the title. A warm clay selection, serif heading, compact course ledger and stronger text establish a recognizable pottery-workshop character.
 
@@ -37,6 +37,6 @@ The measurement below uses that same authored long course name, a page scrolled 
 
 The first candidate's passing operation run is retained under attempt-1. Its long enlarged title placed the roster too far down; the second candidate adds the in-place disclosure and retains the first screenshots, script, logs and source. The original independent review and original benchmark are unchanged. This implementation assigns itself no reviewer score.
 
-[Matched screenshots, raw measurements and scripts](https://github.com/susuky/productive-ui/tree/main/evidence/v08/plain-brief-pottery-refinement-6) · [Source patch](https://github.com/susuky/productive-ui/blob/main/evidence/v08/plain-brief-pottery-refinement-6/source.patch)
+[Matched screenshots, raw measurements and scripts](https://github.com/susuky/productive-ui/tree/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/plain-brief-pottery-refinement-6) · [Source patch](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/plain-brief-pottery-refinement-6/source.patch)
 
 Run the checked-in verify-refinement.py with Playwright and the project docs server at port 5840 to repeat the visible input, export, offline and fresh import sequence.

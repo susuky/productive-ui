@@ -1,1 +1,0 @@
-return {online:await page.evaluate(()=>navigator.onLine),runtime:state.runtime,failures:state.coldFailures.slice(-30),uiStatus:await page.locator('body').innerText().then(t=>t.slice(-800)),activePages:context.pages().map(p=>p.url())};

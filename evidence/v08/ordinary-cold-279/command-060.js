@@ -1,1 +1,0 @@
-const exported=await grab(()=>p.getByRole('button',{name:'匯出全部資料',exact:true}).click(),'bookshop-before-cold.json'); await p.getByRole('button',{name:'完成',exact:true}).click(); p=pages.manri; await p.setViewportSize({width:390,height:844}); await text200(); await p.locator('#followup-notes').focus().catch(()=>{}); return {exported,ui:await snap('manri-text200-risk-inspect')};

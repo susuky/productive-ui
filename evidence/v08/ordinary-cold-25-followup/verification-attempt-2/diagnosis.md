@@ -1,2 +1,0 @@
-# Second required-gate run
-verify-demo passed 22/23; verify-quality passed 12/12, including all empty and imported scenes. The remaining failure was a harness mistake: example cleanup attempted to click Workspace options inside the embedded, headerless preview. The corrected gate follows the visible Open workspace link destination in a new page of the same browser context, uses its actual Workspace options control, and verifies original draft preservation and Undo. Product source is unchanged by this correction.

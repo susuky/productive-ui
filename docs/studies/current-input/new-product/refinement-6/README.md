@@ -8,4 +8,4 @@ The reviewer’s actual imported note uses the same complete recipe in both vers
 
 Only recipe typography changed: readable ink, 1 rem, 1.8 line height and a 58 ch maximum measure. No storage or behavior changes.
 
-Evidence: [matched measurements and downloaded data](../../../../reviews/v08/release-checks/ordinary-16-repairs/coffee-results.json). Source delta: [source.patch](source.patch). Frozen 2026-12-05T06:12:41.265353+00:00.
+Evidence: [matched measurements and downloaded data](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/ordinary-16-repairs/coffee-results.json). Source delta: [source.patch](source.patch). Frozen 2026-12-05T06:12:41.265353+00:00.

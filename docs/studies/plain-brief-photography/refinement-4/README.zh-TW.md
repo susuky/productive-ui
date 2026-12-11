@@ -8,7 +8,7 @@
 
 實際重播從完整原創中英長文開始，離線修改中段、保存、重新載入、關閉整個瀏覽器、離線重開、恢復連線，再原生下載並透過檔案選擇器匯入全新空白瀏覽器。全部 14 個原生欄位皆保留；既有保存、匯入與下載更新的時間欄位另列比對。320 px 與 390 × 480 畫面保留原版配置。
 
-- [實作與重播報告](../../../reviews/v08/manri-refinement-50/README.md)
+- [實作與重播報告](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/manri-refinement-50/README.md)
 - [素材來源](credits.html)
 - [English](README.md)
 

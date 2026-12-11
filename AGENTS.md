@@ -33,3 +33,5 @@ This repository publishes an agent skill and working comparison demos for softwa
 - Keep the one-line installation and measured improvement visible on the initial landing-page view. Test navigation, installation copy, keyboard and short mobile viewports.
 
 - Local-first verification: run focused checks locally and `npm run check:local` for release candidates. Do not dispatch GitHub Actions for routine development. GitHub Pages, install branch and search notification workflows are manual release operations; publish only when needed. Keep fresh test output temporary, not in tracked docs or evidence.
+
+- Keep stable product and capability names in examples and current evidence directories. Do not create permanent numbered review directories for completed iterations. Retire previous review materials to their existing Git revision; link to the exact historical version when needed. Keep current original inputs, working examples, matched comparisons and independent conclusions only.

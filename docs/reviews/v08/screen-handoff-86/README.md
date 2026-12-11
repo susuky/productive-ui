@@ -1,6 +1,6 @@
 # A working screen, a native component and a real walkthrough
 
-[Open the React Native Web screen](https://susuky.github.io/productive-ui/reviews/v08/screen-handoff-86/demo/) · [Watch the walkthrough](https://susuky.github.io/productive-ui/reviews/v08/screen-handoff-86/walkthrough.mp4) · [Inspect the complete handoff](https://susuky.github.io/productive-ui/reviews/v08/screen-handoff-86/)
+[Open the React Native Web screen](https://github.com/susuky/productive-ui/tree/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/screen-handoff-86/demo) · [Watch the walkthrough](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/screen-handoff-86/walkthrough.mp4) · [Inspect the complete handoff](https://github.com/susuky/productive-ui/tree/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/screen-handoff-86)
 
 The source is an actually operated [頁邊 bookshop refinement3](../../../studies/plain-brief-bookshop/refinement-3/) pickup flow. One complete book and a four-field bilingual pickup note travel into a controlled React Native screen. The user can edit, save, reopen, export and import the full record. The browser preview uses the same native component through React Native Web.
 
@@ -8,14 +8,14 @@ The source is an actually operated [頁邊 bookshop refinement3](../../../studie
 
 | File | Use |
 |---|---|
-| [PickupScreen.tsx](PickupScreen.tsx) | Controlled React Native screen: native primitives, StyleSheet, complete data and callbacks. |
-| [WebHarness.tsx](WebHarness.tsx) | Executable browser host with local persistence, JSON import and export. |
-| [inputs.json](inputs.json) | Original complete book, draft, observed source and semantic palette. |
-| [source-capture/](source-capture/) | Actual filled source screen, embedded HTML, DESIGN.md and offline value comparison. |
-| [demo/](demo/) | Portable compiled preview. Open index.html directly while offline. |
-| [video.tsx](video.tsx) | Editable Remotion composition using four actual operated screens. |
-| [walkthrough.mp4](walkthrough.mp4) | 720 × 1280, 30 fps, 16 seconds; rendered and actually played. |
-| [execution.json](execution.json) | Exact executed targets, commands and results. |
+| [PickupScreen.tsx](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/screen-handoff-86/PickupScreen.tsx) | Controlled React Native screen: native primitives, StyleSheet, complete data and callbacks. |
+| [WebHarness.tsx](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/screen-handoff-86/WebHarness.tsx) | Executable browser host with local persistence, JSON import and export. |
+| [inputs.json](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/screen-handoff-86/inputs.json) | Original complete book, draft, observed source and semantic palette. |
+| [source-capture/](https://github.com/susuky/productive-ui/tree/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/screen-handoff-86/source-capture) | Actual filled source screen, embedded HTML, DESIGN.md and offline value comparison. |
+| [demo/](https://github.com/susuky/productive-ui/tree/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/screen-handoff-86/demo) | Portable compiled preview. Open index.html directly while offline. |
+| [video.tsx](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/screen-handoff-86/video.tsx) | Editable Remotion composition using four actual operated screens. |
+| [walkthrough.mp4](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/screen-handoff-86/walkthrough.mp4) | 720 × 1280, 30 fps, 16 seconds; rendered and actually played. |
+| [execution.json](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/screen-handoff-86/execution.json) | Exact executed targets, commands and results. |
 
 The host owns persistence. A native product imports PickupScreen and supplies its existing storage, navigation, transfer callbacks and bundled image source. The component's cover prop accepts React Native ImageSourcePropType.
 
@@ -32,7 +32,7 @@ The host owns persistence. A native product imports PickupScreen and supplies it
 | Stitch remote operations | Empty operation list; this example's input is the operated local source. |
 | Android / iOS runtime | Not executed in this environment. |
 
-Full evidence is under [evidence/v08/screen-handoff-86](../../../../evidence/v08/screen-handoff-86/). The original and edited records are separate. Middle-edit and Undo/Redo checks compare the complete string. Transfer compares the complete saved record, including the original book's descriptive fields.
+Full evidence is under [evidence/v08/screen-handoff-86](https://github.com/susuky/productive-ui/tree/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/screen-handoff-86). The original and edited records are separate. Middle-edit and Undo/Redo checks compare the complete string. Transfer compares the complete saved record, including the original book's descriptive fields.
 
 ## Reproduce
 
@@ -51,6 +51,6 @@ To use the compiled preview, open demo/index.html. Import the provided original/
 
 ## Source and assets
 
-The book-cover artwork and screen layout come from this project's original 頁邊 example. The display font is bundled with its [SIL Open Font License](FONT-LICENSE.txt). The movie uses screenshots of the actual local source and the actual native-component browser host. Source palettes and selected content are recorded in inputs.json. No provider screen ID or native-device result is fabricated.
+The book-cover artwork and screen layout come from this project's original 頁邊 example. The display font is bundled with its [SIL Open Font License](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/screen-handoff-86/FONT-LICENSE.txt). The movie uses screenshots of the actual local source and the actual native-component browser host. Source palettes and selected content are recorded in inputs.json. No provider screen ID or native-device result is fabricated.
 
 Workflow reference: [Screen outputs](../../../../skills/productive-ui/references/screen-outputs.md).

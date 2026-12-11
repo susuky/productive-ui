@@ -25,4 +25,4 @@ python3 -m http.server 8940 --bind 127.0.0.1 --directory docs/studies/plain-brie
 第一個運作版本、兩種構圖、後續候選、最終 source、失敗紀錄與實際選擇時間序都在 .artifacts/brand-first-40/。完整結果見 docs/reviews/v08/brand-first-40/README.md。
 
 
-Current refinement: [MANRI v2](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/ordinary-refinement-44/photo-final-v2/DELTA.md). The frozen first handoff remains in [initial/](https://susuky.github.io/productive-ui/studies/plain-brief-photography/initial/).
+Current refinement: [MANRI v2](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-refinement-44/photo-final-v2/DELTA.md). The frozen first handoff remains in [initial/](https://susuky.github.io/productive-ui/studies/plain-brief-photography/initial/).

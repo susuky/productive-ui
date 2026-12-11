@@ -1,8 +1,0 @@
---- a/skills/productive-ui/references/frontend-engineering.md
-+++ b/skills/productive-ui/references/frontend-engineering.md
-@@ -119,3 +119,5 @@
- ## Verify the installed offline entry
- 
- When a service worker supports offline use, test the exact published entry and asset URLs, including query parameters. Install in a fresh browser profile, wait for service-worker control, clear only the ordinary HTTP cache, then disconnect and reopen the same route. Inspect the actual stylesheet, module execution and complete saved content. Precache the URLs the entry requests; the Coffee study's first offline reopen lost its typography and list because its HTML used versioned URLs while its precache listed unversioned files. Replay the installed route after the precise repair. On a shared origin, resolve offline requests from the current installation's cache and limit old-version cleanup to that installation. Warm the stable and archived entries together, close the whole browser and server, then reopen both offline and continue saving their complete native work; a global cache lookup can otherwise return an older entry.
-+
-+Also upgrade a previously used browser with its complete work and fresh HTTP cache still present. Observe the actual new application code after the new worker takes control, then reopen offline and continue the pending work. A new Cache Storage name can still be filled with old HTTP-cached files: Bookshop, MANRI and Morrow reproduced this with a ten-minute asset cache. Fetch current precache entries during installation, for example with `new Request(url, {cache: "reload"})` in the existing list, then verify both the update and offline continuation. Keep the old-source reproduction with the exact fix.
