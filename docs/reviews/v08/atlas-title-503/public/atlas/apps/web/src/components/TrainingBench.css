@@ -1,0 +1,236 @@
+/* Direction A: precision training bench. Uses the person's existing palette. */
+html body .app-shell {--radius:12px}
+html body .app-shell .sidebar {background:var(--bg);border-color:var(--line)}
+html body .app-shell .sidebar nav a,html body .app-shell .sidebar-secondary>summary {border-radius:7px;font-weight:500}
+html body .app-shell .sidebar nav a.active {background:var(--surface);box-shadow:inset 3px 0 var(--accent);color:var(--ink)}
+html body .app-shell .sidebar nav a.active svg {color:var(--accent)}
+html body .app-shell .main-content .today-overview.atlas-today:not(.is-first-day) .today-heading h1 {font-size:1.25rem;font-weight:600}
+html body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper] {
+ background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;
+ --workout-ink:var(--ink);--workout-muted:var(--appearance-muted);--muted:var(--appearance-muted);--line:var(--appearance-line);
+ padding:1.4rem 1.5rem;gap:.55rem 1.5rem;box-shadow:inset 3px 0 var(--accent);
+}
+html body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper] h2.active-session-title {font-family:inherit;font-size:2rem;line-height:1.2;font-weight:650;letter-spacing:-.035em;color:var(--ink);max-inline-size:30ch;text-wrap:pretty}
+html body .today-workout[data-session-layout=paper] .active-session-heading {color:var(--muted);font-size:.8125rem;gap:.5rem 1rem}
+html body .today-workout[data-session-layout=paper] .active-session-status>span {background:var(--accent);width:6px;height:6px}
+html body .today-workout[data-session-layout=paper] .active-session-count strong {font-size:1.125rem;color:var(--ink)}
+html body .today-workout[data-session-layout=paper] .active-session-actions {gap:.5rem .8rem}
+html body .today-workout[data-session-layout=paper] .active-session-actions>.btn.primary {background:var(--accent);color:var(--on-accent);border-color:transparent;border-radius:8px;min-block-size:48px;padding:.6rem 1rem;font-size:.9375rem;font-weight:650}
+html body .today-workout[data-session-layout=paper] .active-session-actions>.btn.primary:hover {background:var(--accent-hover)}
+html body .today-workout[data-session-layout=paper] .active-session-disclosure {color:var(--muted);font-size:.75rem}
+html body .today-workout[data-session-layout=paper] .active-session-disclosure svg {color:var(--accent)}
+html body .today-workout[data-session-layout=paper] .active-session-preview {margin:.65rem 0 0;padding:1rem 0 0;border-color:var(--line);gap:.75rem 1.5rem}
+html body .today-workout[data-session-layout=paper] .active-session-preview>li {grid-template-columns:44px minmax(0,1fr) auto;gap:10px}
+html body .today-workout[data-session-layout=paper] .active-session-preview>li:nth-child(even) {border-color:var(--line)}
+html body .today-workout[data-session-layout=paper] .active-session-image,html body .today-workout[data-session-layout=paper] .active-session-image :is(.exercise-thumbnail,img) {width:44px;height:44px;border-radius:6px}
+html body .today-workout[data-session-layout=paper] .active-session-exercise>strong {font-size:.9375rem;font-weight:600}
+html body .today-workout[data-session-layout=paper] .active-session-exercise>small {font-size:.75rem;color:var(--muted)}
+html body .today-workout[data-session-layout=paper] .active-session-load {color:var(--ink);font-size:1.125rem}
+html body .today-workout[data-session-layout=paper] .active-session-load small {color:var(--muted);font-size:.75rem}
+html body .today-workout[data-session-layout=paper]>.today-workout-footer,html body .today-workout[data-session-layout=paper]>.today-plan-list {color:var(--muted)}
+html body .today-workout[data-session-layout=paper] :focus-visible {outline-color:var(--accent)}
+html body .app-shell .main-content .today-overview.atlas-today .overview-layout-block>.overview-activity {background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:1rem 0 0}
+html body .app-shell .main-content .today-overview.atlas-today .overview-exercise-progress>button {padding:.95rem 0}
+html body .app-shell .main-content .today-overview.atlas-today [data-exercise-progress] .progress-value {font-size:2rem;font-weight:600;letter-spacing:-.04em}
+html body .app-shell .main-content .today-overview.atlas-today .overview-activity .chart-readout {background:var(--surface);border-radius:8px}
+html body .app-shell .main-content .today-overview.atlas-today .section-heading h2,html body .app-shell .main-content .today-overview.atlas-today .today-timeline h2 {font-size:1rem;font-weight:600}
+html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .session-title h1 {font-size:2rem;line-height:1.2;letter-spacing:-.035em}
+html body .app-shell .main-content .training-page .workout-editor.atlas-ledger>.workout-command-bar {border-bottom:1px solid var(--line);padding-block:.25rem .75rem}
+html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member))>.training-exercise-block {border:0}
+html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member)) .routine-block {padding:1.25rem;margin:1rem 0 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);column-gap:1.75rem}
+html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table :is(input,select):not(:disabled) {background:var(--surface);border:1px solid transparent;border-block-end-color:var(--line);border-radius:4px;font-weight:600}
+html body .app-shell .main-content .training-page .workout-editor.atlas-ledger tbody[data-next-set=true] .routine-set-control {border-color:var(--accent)}
+html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-title h2,html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .exercise-analysis-link {font-size:1.3rem;line-height:1.25}
+html body .app-shell .main-content .exercise-comparison {border-radius:12px;background:var(--surface);border-color:var(--line);box-shadow:none}
+html body .app-shell .main-content .strength-exercise-chip {border-radius:6px;background:var(--bg)}
+html body .app-shell .main-content .strength-navigation button {font-weight:500}
+html body .app-shell .main-content .strength-navigation button.selected {color:var(--ink);border-color:var(--accent)}
+html body .app-shell .main-content .chart-inspection {background:var(--bg);border-radius:8px}
+@media(max-width:1099px) {
+ html body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper] {padding:1rem;gap:.5rem}
+ html body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper] h2.active-session-title {font-size:1.5rem;line-height:1.25}
+ html body .today-workout[data-session-layout=paper] .active-session-preview {padding:.75rem 0 0;margin:.25rem 0 0;gap:0}
+ html body .today-workout[data-session-layout=paper] .active-session-preview>li {padding:.45rem 0}
+ html body .today-workout[data-session-layout=paper] .active-session-preview>li:nth-child(even) {padding-inline-start:0;border-color:var(--line)}
+ html body .today-workout[data-session-layout=paper] .active-session-actions>.btn.primary {min-block-size:44px;font-size:.875rem;padding:.5rem .75rem}
+ html body .today-workout[data-session-layout=paper] .active-session-load {font-size:1rem}
+}
+@media(max-width:760px) {
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .session-title h1 {font-size:1.25rem}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member)) .routine-block {padding:1rem .65rem;margin-inline:-.25rem;border-radius:8px}
+ html body .app-shell .main-content .today-overview.atlas-today [data-exercise-progress] .progress-value {font-size:1.75rem}
+ html body .app-shell .mobile-nav {box-shadow:none;background:var(--sidebar);border-color:var(--line)}
+}
+@container active-session (max-width:18em) {
+ html body .today-workout[data-session-layout=paper] .active-session-preview>li {grid-template-columns:36px minmax(0,1fr);gap:4px 10px}
+ html body .today-workout[data-session-layout=paper] .active-session-image,html body .today-workout[data-session-layout=paper] .active-session-image :is(.exercise-thumbnail,img) {width:36px;height:36px}
+ html body .today-workout[data-session-layout=paper] .active-session-load {grid-column:2;grid-row:2;align-items:flex-start}
+ html body .today-workout[data-session-layout=paper] .active-session-load>span {white-space:normal}
+}
+
+/* The same current-work surface spans the workout and its evidence. */
+@container training (min-width:64em) {
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger>.workout-exercises:not(:has(.superset-member)) {grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member)) .routine-block {display:block;padding:1rem}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block>header {display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:.75rem .25rem;margin-block-end:1rem}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-heading {display:flex;flex-direction:row;gap:.75rem;min-inline-size:0;grid-column:1;grid-row:1}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-heading>:first-child,html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-heading>:first-child>img {width:48px;height:48px;min-width:48px;border-radius:7px}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-title {grid-column:auto;grid-row:auto}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-block-title h2,html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .exercise-analysis-link {font-size:1.125rem}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .routine-table-wrap .routine-set-table[data-shared-columns] .previous-cell {width:6.25rem}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table .previous-value {white-space:normal;font-size:.875rem;line-height:1.45}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table .metric-cell input,html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table .set-effort-controls select {font-size:1.125rem;padding-inline:.25rem}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .set-plan-reference {font-size:.875rem;line-height:1.45}
+}
+html body .app-shell .main-content .strength-scope-toolbar {gap:.5rem 1rem;margin-block-end:1rem}
+html body .app-shell .main-content .strength-scope-toolbar>.strength-period-controls {flex:0 1 auto}
+html body .app-shell .main-content .strength-scope-toolbar>time {flex:1 1 8em;min-inline-size:0;max-inline-size:20em;margin-inline-start:auto;text-align:end;line-height:1.4}
+html body .app-shell .main-content .exercise-comparison>.strength-toolbar {justify-content:flex-start;margin-block-end:.75rem}
+html body .app-shell .main-content .strength-selected-exercises {align-items:stretch;gap:.5rem;margin:.5rem 0 1rem}
+html body .app-shell .main-content .strength-selected-exercises>.strength-exercise-picker {margin-inline-start:0}
+html body .app-shell .main-content .strength-selected-exercises>.strength-exercise-picker>summary {height:100%;border:1px dashed var(--line);border-radius:6px;padding-inline:.75rem}
+html body .app-shell .main-content .strength-exercise-chip {padding-inline:.5rem .125rem;gap:.25rem}
+html body .app-shell .main-content .strength-exercise-chip .strength-chip-remove {flex-basis:36px;min-inline-size:36px;min-block-size:44px}
+@media(max-width:760px) {
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger>.workout-session-header>.compact-session-top {padding-block-end:2px}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger:has(>.workout-command-bar)>.workout-command-bar {padding-block:0 6px;gap:4px}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-command-bar>.session-date-summary {flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px .65rem;min-block-size:44px}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .workout-exercises:not(:has(.superset-member)) .routine-block {margin-block-start:.65rem}
+ html body .app-shell .main-content:has(.strength-navigation)>.page-heading {margin-block-end:.75rem}
+ html body .app-shell .main-content:has(.strength-navigation)>.page-heading h1 {font-size:1.75rem}
+ html body .app-shell .main-content .strength-navigation {margin-block-end:.75rem;padding:.1875rem;border-radius:8px}
+ html body .app-shell .main-content .strength-navigation button {min-block-size:44px;padding:.5rem .75rem}
+ html body .app-shell .main-content .strength-scope-toolbar {margin-block-end:.75rem;gap:.5rem}
+ html body .app-shell .main-content .strength-scope-toolbar>time {flex-basis:8em;font-size:.75rem}
+ html body .app-shell .main-content .strength-scope-toolbar .strength-period-controls select {font-size:.875rem;min-inline-size:0}
+ html body .app-shell .main-content .exercise-comparison {padding:.75rem;border-radius:10px}
+ html body .app-shell .main-content .exercise-comparison>.strength-toolbar {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:.5rem;margin-block-end:.5rem}
+ html body .app-shell .main-content .exercise-comparison>.strength-toolbar>select,html body .app-shell .main-content .strength-calculation-controls select {min-inline-size:0;width:100%;max-inline-size:100%;padding-inline-start:.6rem}
+ html body .app-shell .main-content .strength-calculation-controls {min-inline-size:0}
+ html body .app-shell .main-content .strength-selected-exercises {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:.8125rem}
+ html body .app-shell .main-content .strength-exercise-chip {min-inline-size:0;gap:.125rem;padding-inline:.375rem .0625rem}
+ html body .app-shell .main-content .strength-exercise-chip button {padding-inline:.125rem;font-size:inherit;overflow-wrap:normal;line-height:1.3}
+ html body .app-shell .main-content .strength-selected-exercises>.strength-exercise-picker>summary {padding:.25rem .5rem;font-size:inherit}
+ html body .app-shell .main-content .strength-selected-exercises>.strength-exercise-picker {min-inline-size:0;position:static}
+ html body .app-shell .main-content .exercise-comparison {position:relative}
+ html body .app-shell .main-content .strength-picker-content {inset-inline:.75rem;top:auto;width:auto;max-inline-size:calc(100% - 1.5rem);margin-block-start:.25rem}
+}
+@container workspace (max-width:17em) {
+ html body .app-shell .main-content .exercise-comparison>.strength-toolbar,html body .app-shell .main-content .strength-selected-exercises {grid-template-columns:minmax(0,1fr)}
+ html body .app-shell .main-content .strength-scope-toolbar>time {text-align:start;max-inline-size:none;flex-basis:100%}
+}
+
+@media(max-width:360px) {
+ html body .today-workout[data-session-layout=paper] .active-session-actions {flex-wrap:nowrap;gap:8px}
+ html body .today-workout[data-session-layout=paper] .active-session-actions>.btn.primary {flex:1 1 auto;min-inline-size:0}
+ html body .today-workout[data-session-layout=paper] .active-session-disclosure {flex:0 0 44px;min-inline-size:44px;min-block-size:44px;border:1px solid var(--line);border-radius:8px}
+ html body .today-workout[data-session-layout=paper] .active-session-disclosure>span {position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media(max-width:220px) {
+ html body .today-workout[data-session-layout=paper] .active-session-actions {flex-wrap:wrap}
+ html body .today-workout[data-session-layout=paper] .active-session-actions>.btn.primary {flex-basis:100%}
+}
+
+/* Narrow work areas keep the exercise name below its image and actions. */
+@container training (max-width:16em) {
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block>header {display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:.5rem;margin-block-end:.75rem}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .set-block-heading {display:contents}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .set-block-heading>.exercise-thumbnail {grid-column:1;grid-row:1}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .set-block-title {display:block;grid-column:1/-1;grid-row:2;min-inline-size:0}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .set-block-title>h2 {margin:0}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block .exercise-analysis-link {max-inline-size:100%;overflow-wrap:normal;word-break:normal;text-align:start}
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block>header>.workout-exercise-actions {grid-column:2;grid-row:1}
+}
+/* At actual 200% page zoom the bottom Today link already provides home. */
+@media(max-width:280px) {
+ html body .app-shell .topbar {display:flex;justify-content:space-between;gap:4px;padding-inline:4px}
+ html body .app-shell .topbar .mobile-heading,html body .app-shell .topbar .topbar-actions {display:contents}
+ html body .app-shell .topbar .mobile-heading:has(.mobile-back)>.mobile-brand {display:none}
+ html body .app-shell .topbar .sync-indicator {flex:0 0 44px;min-inline-size:44px;min-block-size:44px;padding-inline:0;justify-content:center}
+}
+
+/* One existing navigation row at the smallest usable page widths. */
+html body .more-navigation .mobile-overflow-destination {display:none}
+html body .app-shell .main-content .workout-editor .session-save-state:has(.session-local-confirmation) {display:inline-flex}
+html body .app-shell .main-content .workout-editor .session-local-confirmation {display:inline-flex;align-items:center;gap:.25rem;position:static;inline-size:auto;block-size:auto;margin:0;padding:0;overflow:visible;clip:auto;clip-path:none;white-space:nowrap;color:var(--muted)}
+html body .app-shell .main-content .workout-editor .session-local-confirmation>svg {color:var(--accent);flex:none}
+html body .app-shell .main-content .workout-editor .session-save-inline,html body .app-shell .main-content .workout-editor .session-finish {white-space:normal;line-height:1.25}
+@media(max-width:760px) {
+ html body .app-shell .main-content .training-page .workout-editor.atlas-ledger:has(>.workout-command-bar)>.workout-command-bar>.session-date-summary {flex:1 1 3.5rem;min-inline-size:0}
+ html body .app-shell .main-content .workout-editor .workout-quick-actions {gap:4px}
+}
+@media(max-width:280px) {
+ html body .app-shell>.mobile-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding-block:3px max(3px,env(safe-area-inset-bottom));padding-inline:4px}
+ html body .app-shell>.mobile-nav>.mobile-overflow-destination {display:none}
+ html body .more-navigation .mobile-overflow-destination {display:flex}
+ html body .app-shell>.mobile-nav:has(>.mobile-overflow-destination.active)>.mobile-more {color:var(--accent);background:var(--accent-bg)}
+ html body .app-shell>.mobile-nav :is(a,.mobile-more) {min-inline-size:44px;min-block-size:44px;padding:2px 0;gap:2px}
+ html body .app-shell:has(.mobile-nav) .main-content {padding-block-end:calc(5rem + env(safe-area-inset-bottom))}
+}
+
+html body .app-shell .main-content .workout-editor .session-save-inline {padding-inline:.5rem}
+
+/* Keep the existing save feedback scoped to set values beside the notes action. */
+@media (max-width: 480px) {
+  .training-page .session-local-confirmation > svg { display: none; }
+}
+
+/* The title keeps its reading measure as text grows independently of the viewport. */
+@container workspace (max-width:60em) {
+ html body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper] {grid-template-columns:minmax(0,1fr)}
+ html body .today-workout[data-session-layout=paper] .active-session-heading {grid-column:1;grid-row:1}
+ html body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper] h2.active-session-title {grid-column:1;grid-row:2;max-inline-size:none}
+ html body .today-workout[data-session-layout=paper] .active-session-actions {grid-column:1;grid-row:3;justify-content:space-between}
+ html body .today-workout[data-session-layout=paper] .active-session-preview {grid-column:1;grid-row:4}
+}
+@container active-session (max-width:36em) {
+ html body .today-workout[data-session-layout=paper] .active-session-preview {grid-template-columns:minmax(0,1fr)}
+ html body .today-workout[data-session-layout=paper] .active-session-preview>li:nth-child(even) {padding-inline-start:0;border-inline-start:0}
+}
+html body .app-shell .main-content .today-overview.atlas-today [data-exercise-progress] .progress-context {font-size:.8125rem;line-height:1.5}
+html body .app-shell .main-content .today-overview.atlas-today [data-exercise-progress] .progress-context>small {font-size:inherit}
+html body .today-workout[data-session-layout=paper] .active-session-exercise>small {font-size:.8125rem}
+@media(max-width:760px) {
+ html body .app-shell .main-content {padding-inline:16px}
+ html body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper] {padding:16px;gap:8px}
+ html body .app-shell .main-content .today-overview:not(.is-first-day) .today-heading-identity {flex:1 1 min-content}
+ html body .app-shell .main-content .today-overview:not(.is-first-day) .today-heading-actions {flex:0 0 auto}
+ html body .app-shell .main-content .today-heading .today-heading-actions :is(.btn,.page-coach-anchor .btn.icon.page-coach-button) {inline-size:44px;min-inline-size:44px;block-size:44px;min-block-size:44px;padding:8px}
+ html body .app-shell .main-content .today-overview:not(.is-first-day) .today-heading .training-date>.training-date-compact {font-size:.8125rem}
+ /* The existing bar owns one row; its text size determines the available destinations. */
+ html body .app-shell>.mobile-nav {display:block;container:mobile-navigation / inline-size;font-size:.75rem;overflow:visible;padding:4px max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
+ html body .app-shell>.mobile-nav>.mobile-nav-items {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ html body .app-shell>.mobile-nav .mobile-nav-items>:is(a,.mobile-more) {display:flex;min-inline-size:44px;min-block-size:52px;padding:4px 2px;gap:2px;font-size:inherit;line-height:1.25;white-space:nowrap}
+ html body .app-shell>.mobile-nav .mobile-nav-items> :is(a,.mobile-more)>span {line-height:1.25}
+ html body .more-navigation .mobile-overflow-destination {display:flex}
+ html body .app-shell:has(.mobile-nav) .main-content {padding-block-end:calc(80px + env(safe-area-inset-bottom))}
+}
+@container mobile-navigation (max-width:25em) {
+ html body .app-shell>.mobile-nav>.mobile-nav-items {grid-template-columns:repeat(3,minmax(0,1fr))}
+ html body .app-shell>.mobile-nav>.mobile-nav-items>.mobile-overflow-destination {display:none}
+ html body .app-shell>.mobile-nav>.mobile-nav-items:has(>.mobile-overflow-destination.active)>.mobile-more {color:var(--accent);background:var(--accent-bg)}
+}
+@media(max-width:280px) {
+ html body .app-shell .main-content {padding-inline:8px}
+ html body .app-shell .main-content .today-overview.atlas-today .today-workout[data-session-layout=paper] {padding:12px}
+}
+
+/* Share the header's first line, with the date below, even when only text grows. */
+@media(max-width:760px) {
+ html body .app-shell .main-content .today-overview:not(.is-first-day) .today-heading {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 8px}
+ html body .app-shell .main-content .today-overview:not(.is-first-day) .today-heading-identity {display:contents}
+ html body .app-shell .main-content .today-overview:not(.is-first-day) .today-heading-identity>h1 {grid-column:1;grid-row:1}
+ html body .app-shell .main-content .today-overview:not(.is-first-day) .today-heading-identity>.training-date {grid-column:1/-1;grid-row:2}
+ html body .app-shell .main-content .today-overview:not(.is-first-day) .today-heading-actions {grid-column:2;grid-row:1}
+}
+@media(max-width:280px) {
+ html body .app-shell .main-content .today-overview:not(.is-first-day) .today-heading {grid-template-columns:minmax(0,1fr)}
+ html body .app-shell .main-content .today-overview:not(.is-first-day) .today-heading-actions {grid-column:1;grid-row:3}
+}
+
+html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-set-table :is(input,select):focus {border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block:has(.routine-set-table[data-shared-columns]) .set-block-metadata {display:none}
+
+/* Recorded exercises keep their existing summary and reopen control together. */
+html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block.is-recorded-block {display:block}
+html body .app-shell .main-content .training-page .workout-editor.atlas-ledger .routine-block.is-recorded-block .set-block-tools {display:none}

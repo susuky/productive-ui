@@ -1,0 +1,54 @@
+.training-prescription { container: prescription / inline-size; margin: 0 clamp(.5rem, 2cqi, 1.125rem) .75rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.training-prescription > summary, .prescription-load > summary, .prescription-max > summary, .prescription-forecast > summary { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .5rem; min-block-size: 44px; padding: .625rem .75rem; cursor: pointer; list-style: none; outline-offset: 3px; }
+.training-prescription > summary::-webkit-details-marker, .prescription-load > summary::-webkit-details-marker, .prescription-max > summary::-webkit-details-marker, .prescription-forecast > summary::-webkit-details-marker { display: none; }
+.training-prescription > summary::after, .prescription-load > summary::after, .prescription-max > summary::after, .prescription-forecast > summary::after { content: ''; inline-size: 6px; block-size: 6px; border-inline-end: 1.5px solid currentColor; border-block-end: 1.5px solid currentColor; transform: rotate(45deg); flex-shrink: 0; margin-inline-start: .25rem; }
+.training-prescription[open] > summary::after, .prescription-load[open] > summary::after, .prescription-max[open] > summary::after, .prescription-forecast[open] > summary::after { transform: rotate(225deg); }
+.training-prescription summary:focus-visible { outline: 2px solid var(--accent); }
+.training-prescription > summary > span:first-child { font-weight: 600; }
+.training-prescription > summary > strong, .prescription-load > summary > strong, .prescription-max > summary > span:last-of-type { margin-inline-start: auto; }
+.prescription-body { padding: 0 .75rem .75rem; }
+.prescription-body :is(input, select, .btn) { min-block-size: 44px; font-size: 1rem; }
+.prescription-calculator-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-block-end: .5rem; }
+.prescription-calculator-heading h3 { margin: 0; font-size: 1rem; }
+.prescription-calculator-heading select { inline-size: 4.5rem; }
+.one-rm-fields { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr)); gap: .5rem; margin-block-end: .625rem; }
+.one-rm-fields .field, .prescription-fields .field { margin: 0; min-inline-size: 0; }
+.one-rm-fields input { padding-inline: .5rem; min-inline-size: 0; }
+.one-rm-fields .field > span { font-size: .8125rem; }
+.one-rm-calculator > .btn { inline-size: 100%; }
+.prescription-formula { font-size: .8125rem; color: var(--muted); line-height: 1.5; margin: .5rem 0; }
+.one-rm-result { padding-block: .5rem; }
+.prescription-load, .prescription-max { border-block-start: 1px solid var(--line); margin-block-start: .5rem; }
+.prescription-load > summary { padding-inline: 0; }
+.prescription-max > summary { padding-inline: 0; font-size: .875rem; }
+.prescription-max > summary > span:last-of-type { color: var(--muted); font-size: .8125rem; }
+.prescription-max-controls { display: flex; align-items: end; gap: .5rem; flex-wrap: wrap; margin-block-end: .625rem; }
+.prescription-max-controls .field { flex: 1; min-inline-size: 8rem; margin: 0; }
+.prescription-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .625rem; padding-block: .5rem; }
+.prescription-check { display: flex; align-items: center; gap: .5rem; min-block-size: 44px; font-size: .875rem; }
+.prescription-check input { min-block-size: auto; }
+.prescription-history { inline-size: 100%; border-collapse: collapse; font-size: .8125rem; margin-block: .5rem .75rem; font-variant-numeric: tabular-nums; }
+.prescription-history :is(th, td) { text-align: end; padding: .375rem .25rem; border-block-end: 1px solid var(--line); }
+.prescription-history :is(th, td):first-child { text-align: start; }
+.prescription-result { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+.prescription-result > div { display: grid; gap: .25rem; min-inline-size: 0; }
+.prescription-result output { font-size: 1.125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.prescription-result small { font-size: .8125rem; color: var(--muted); }
+.prescription-result button { flex-shrink: 0; white-space: normal; }
+.prescription-notice { font-size: .875rem; color: var(--accent); margin-block-end: 0; }
+.prescription-forecast { margin-block-start: .75rem; }
+.prescription-forecast > summary { padding-inline: 0; font-size: .875rem; }
+.set-prescription-target { display: block; font-size: .8125rem; color: var(--muted); margin-block-start: 3px; line-height: 1.4; }
+.adaptive-prescription { border-block-start: 1px solid var(--line); padding-block-start: .75rem; display: grid; gap: .5rem; }
+.adaptive-prescription > details { overflow-x: auto; }
+.relative-prescription { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding-block: .75rem; }
+@container prescription (inline-size < 26rem) { .prescription-body { padding-inline: .625rem; } .prescription-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Keep the source date and complete load readable within the existing toolbar. */
+.training-prescription > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; column-gap: .5rem; }
+.training-prescription > summary::after { grid-column: 2; grid-row: 1; }
+.training-prescription > summary > .prescription-summary-label { grid-column: 1; grid-row: 1; }
+.training-prescription > summary > .prescription-summary-reading { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; font-variant-numeric: tabular-nums; }
+.prescription-summary-reading time { color: var(--muted); white-space: nowrap; }
+.prescription-summary-reading strong { margin-inline-start: auto; white-space: nowrap; }
+.workout-editor .routine-block .set-block-tools > .training-prescription > summary { padding-block: 5px; }

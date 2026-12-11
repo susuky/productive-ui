@@ -16,9 +16,9 @@ Use Node.js **22.20 or later** with the [Skills CLI](https://github.com/vercel-l
 npx skills add "susuky/productive-ui#skill" --skill productive-ui
 ~~~
 
-[![Training Atlas — active Today; source atlas-layer-500](docs/cases/products/training-atlas/v08/iteration-500/after-initial-today-1440.png)](https://susuky.github.io/productive-ui/cases/training-atlas/)
+[![Training Atlas — active Today; source atlas-journal-522](docs/cases/products/training-atlas/v08/iteration-522/after-today-1440.png)](https://susuky.github.io/productive-ui/cases/training-atlas/)
 
-The install branch contains the shipping Skill and its license. Working examples, original reviews and [release verification](docs/reviews/v08/release-checks/current-refinements-456/README.md) live here.
+The install branch contains the shipping Skill and its license. Working examples, original reviews and [release verification](docs/reviews/v08/release-checks/review-502-followup/README.md) live here.
 
 Then give your agent an ordinary request:
 
@@ -38,12 +38,17 @@ Productive UI connects the decisions a design engineer makes across the whole pr
 | The ordinary task | Implements the complete flow, keeps primary work visible, and tests editing, undo, history, handoff and original files with real content. |
 | The next improvement | Uses the product, identifies the most consequential friction, repairs it and repeats the same task on desktop and phone. |
 
+<details>
+<summary>Shipping Skill and executed verification</summary>
+
 <!-- selected-source-496 -->
 The shipping [68-file Skill 496](docs/reviews/v08/skill-replay-496/REPORT.md) contains **799,148 bytes**. [Independent source reviewer 498](docs/reviews/v08/final-skill-cold-498/REVIEW.md) chooses installation, primary use, sole standing design instructions and removal of all nine overlapping entries, retaining official engines, services and licensed materials. The reviewer fully read 44 of 68 files, including all 35 references and eight implementations; its [exact scope](evidence/v08/final-skill-cold-498/READ-SCOPE.json) and [original sole/remove-nine No response](docs/reviews/v08/final-skill-cold-498/FIRST-RESPONSE.md) remain public. One capture helper changes from 494 and 67 files remain identical. The [actual offline presentation replay](evidence/v08/skill-replay-496/ACTUAL-REPLAY.json) retains the 390 × 568 viewport and source scroll, reduces geometry differences from 11 to 0, and verifies offline at the unchanged 0.001 CSS px criterion. The [earlier 491 assessment](docs/reviews/v08/skill-cold-491/REVIEW.md) remains attributed to frozen 489.
 
 The executed work retains its source versions: [469 actual workflow learning](docs/reviews/v08/learning-cold-469/RESULT.md) belongs to 468; [477 specialty tasks](docs/reviews/v08/specialties-cold-477/AUTHORING-REPORT.md) to 476; [the intact official launcher and engine 4.13.1](docs/reviews/v08/skill-toolkit-481/REPORT.md) to 481; [backdrop and motion observation](docs/reviews/v08/skill-observations-486/REPORT.md) to 486; and [the current official Stitch field correction](docs/reviews/v08/skill-stitch-contract-489/REPORT.md) to 489. The two independent 486 source decisions remain visible: [482 chose sole standing use](docs/reviews/v08/kanso-cold-482/SKILL.md), while [483 retained the Stitch entry](docs/reviews/v08/atlas-cold-483/SKILL.md) for the field-name finding.
 
 The earlier [60-file package 453](docs/reviews/v08/skill-refinement-453/PUBLIC-PACKAGE.md) contains 743,908 bytes of task-specific guidance and working tools for visual direction, brand material, native editing, interaction, accessibility, motion, charts, editable diagrams, Apple platforms and frontend implementation. Its [executed results](docs/reviews/v08/skill-refinement-453/RESULT.md) include native material generation, maintained live refinement, complete downloads, motion controls and a photographed production page.
+
+</details>
 
 ## From a brief to something you can use
 
@@ -58,13 +63,34 @@ The earlier [60-file package 453](docs/reviews/v08/skill-refinement-453/PUBLIC-P
 
 ## Improve the product through use
 
-**[Training Atlas](https://susuky.github.io/productive-ui/cases/training-atlas/):** Continue the original workout and use the complete plan's native actions without the exercise heading blocking them. Frozen 500 has an author-operated same-original menu comparison at 390 and 320 px, native input focus, a normal build and complete 1,476-file public reconstruction. The single CSS change fixes the observed 499 popup regression. Independent actual review 493 remains on frozen Atlas 492: visual 8.0, try 8.2, daily-use inclination 8.2 / Yes and world-class dimension 7.8 / No. Its first response and actual-use report remain unchanged; 500 has no new independent product grade. [Source and complete work](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-layer-500/REPORT.md).
+**[Training Atlas](https://susuky.github.io/productive-ui/cases/training-atlas/):** Journal carries the same per-hand meaning as the saved workout. Compact weight × reps notation retains every value and RPE in the existing layout. Independent native review 523 operated frozen Atlas 522 before reading the Skill or alternative instructions. Desktop first impression / willingness to try are 8.8 / 9.0; phone 8.6 / 9.0. Daily usability is 9.2 / Yes and world-class finished quality for the tested workout/history/backup experience is 9.0 / Yes, with zero material product defects observed. Two actual sets, Finish, normal reload, the original five saved sets and one native export succeed; per-hand units remain explicit. All original identities, unaffected full records, media and ordered drafts are preserved under the observed recipient mapping. [Source and complete work](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-journal-522/REPORT.md).
 
-**[Kanso](https://susuky.github.io/productive-ui/cases/kanso/):** Read the preserved original and scan similar long-named notes without metadata crossing its row separator. Frozen 497 records the targeted list correction: 35 metadata overlaps become zero, with all 38 original note identities and order retained. Independent review 493 assessed exact baseline Kanso 490: visual craft 7.7, desire to try 8.0, daily-use inclination 7.9 / Yes and world-class dimension 7.5 / No. Its first scores and full actual-use report remain unchanged. Independent image reviewer 498 viewed three exact 497 frames and assigned visual 8, try 8, daily intent 8 and world-class dimension 7 / No; that image-only response involved zero product runtime actions. [Source and complete work](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-list-497/REPORT.md).
+**[Kanso](https://susuky.github.io/productive-ui/cases/kanso/):** The original collection keeps its type hierarchy while a bounded prefix column and the existing language formatter finish two text details. Independent native review 521 operated frozen Kanso 512. Before the main journey, desktop first impression / willingness to try were 9.0 / 9.2 and phone 9.1 / 9.3. Daily use is 9.3 / Yes; world-class finished-product quality is 9.1 / Yes, with zero material product findings. Native search, one real edit, autosave, reload, tab reopening, keyboard focus/scroll return and complete native export succeeded. All original notes, versions, attachments and the capture draft remain preserved. [Source and complete work](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-wrap-512/REPORT.md).
 
 | Kanso · writing | Kanso · collection |
 | --- | --- |
-| [![Kanso writing; source kanso-list-497](docs/cases/products/kanso/v08/iteration-497/after-initial-writing-1440.png)](https://susuky.github.io/productive-ui/cases/kanso/) | [![Kanso collection; source kanso-list-497](docs/cases/products/kanso/v08/iteration-497/after-overview-1440.png)](https://susuky.github.io/productive-ui/cases/kanso/) |
+| [![Kanso writing; source kanso-wrap-512](docs/cases/products/kanso/v08/iteration-512/after-writing-1440.png)](https://susuky.github.io/productive-ui/cases/kanso/) | [![Kanso collection; source kanso-wrap-512](docs/cases/products/kanso/v08/iteration-512/after-overview-1440.png)](https://susuky.github.io/productive-ui/cases/kanso/) |
+
+<details>
+<summary>Earlier complete product improvements</summary>
+
+[Independent actual-use review 505](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-daily-cold-505/REPORT.md): Atlas 503 scored 8.4 desktop/phone first impression, 8.7 willingness to try and 8.8 daily usability; Kanso 504 scored 8.3 desktop / 8.2 phone first impression, 8.5 willingness to try and 8.6 daily usability. Both world-class verdicts are No. For shipping Skill 496, primary workflow, sole standing UI/UX workflow and removal of the nine standing alternatives are all Yes. The no-design-background world-class acceptance, allowing autonomous multiple-round iteration, is No. The review combines selected official-source reading with actual native use of both products; it executes no new autonomous generation session or matched competitor builds.
+
+[Independent combined review 521](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-acceptance-cold-521/REPORT.md): Independent review 521 operated Atlas 520 and Kanso 512 before reading shipping Skill 496 and nine official alternatives. It chooses Yes for primary workflow, sole standing UI/UX Skill and removal of the nine standing instruction packages, retaining official tools, services and selected specialist recipes on demand. It also answers Yes to non-designers obtaining world-class data-rich web products through multiple autonomous rounds, explicitly as a capability/adoption assessment. Atlas 520 receives daily 8.9 / Yes and finished-product 8.7 / No for the Journal per-hand-unit finding; Kanso 512 receives daily 9.3 / Yes and finished-product 9.1 / Yes with zero material findings. Two native product journeys and exports were executed. Fresh AFK/novice generations, matched competitor builds, no-Skill controls and human preference trials are all zero. All original viewport scores remain unchanged.
+
+[Independent Atlas review 507 — atlas-entry-506](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-final-cold-507/REPORT.md): Independent cold runtime review 507 of Atlas 506 scored desktop/phone first impression 8.5, final willingness to try 9, daily usability 9 and world-class dimension 9, with world-class Yes for this demonstrated native workflow. The original two remaining sets, completion and dates persisted across phone reload, reopening and a fresh desktop context; 320px had no horizontal overflow. A low-severity completion-to-Today filter handoff remains open. This review evaluates the frozen product and does not execute or grade autonomous Skill generation or matched competitor builds.
+
+[Independent Kanso review 509 — kanso-collection-508](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-final-cold-509/REPORT.md): Independent cold product review 509 of Kanso 508 scored desktop first impression 8.0, phone first impression 8.5, willingness to try 8.5, daily usability 8.5 and world-class finish 8.0; willingness and daily use are Yes, world-class No. It records two minor finish gaps: a separator isolated on its own line at 1024×768 and inconsistent native-search date localization. The complete original 38 note identities, titles, order and positions survive; 37 records are unchanged and one receives the explicit reviewer addition while retaining all 20 original content blocks. Reload and native export preserve the original draft, all 25 attachment bodies and all 148 original versions; one new version corresponds to the actual edit. This review operates the frozen product; it does not execute autonomous Skill generation or matched competitor builds.
+
+[Independent Atlas review 511 — atlas-completion-510](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-product-cold-511/REPORT.md): Frozen Atlas 510: first impression 8.1, willingness to try 8.5, daily use 8.3 and world-class 8.0 / No. Initial desktop first/try remain 8.2/8.6 and phone 8.0/8.5. The reviewer completed two native sets, Finish, Today, reload and reopening; all 409 record identities, the original date, three completed set payloads and seven media payloads were retained, with the actual new 44×9 and 18×11 values saved. Three findings concern the sparse completed Today layout, repeated narrow-screen labels/history text and access to session completion during recording.
+
+[Independent Atlas review 515 — atlas-daily-514](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-final-cold-515/REPORT.md): Frozen Atlas 514: first impression 8.5 desktop / 8.0 phone; willingness to try 9.0 / 8.5. Daily use 8.5 / Yes; world-class quality 8.0 / No. The original-data journey and export preserve 409 identities, 406 unaffected full record values after the explicit new-account owner mapping, the three already-completed sets, seven media payloads and 11 drafts. The remaining observations concern the date of the next active workout, returning to the originating Today view and the visible per-hand unit in completed tables.
+
+[Independent Atlas review 517 — atlas-context-516](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-native-cold-517/REPORT.md): Frozen Atlas 516: first impression 8.2 desktop / 7.8 phone; willingness to try 8.4 / 8.1. Daily use 8.6 / Yes; world-class quality 8.0 / No. The full phone journey and native export preserve 409 identities, 406 unaffected complete records after the explicit recipient owner mapping, the three already-completed sets, seven complete media payloads and 11 drafts. Remaining observations concern estimated 1RM meaning across screens, tablet record retrieval and the Today note strip.
+
+[Independent Atlas review 519 — atlas-meaning-518](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-product-cold-519/REPORT.md): Frozen Atlas 518: first impression 8.5 desktop / 8.8 phone; willingness to try 9.0 / 9.2. Daily use 9.1 / Yes; world-class finished-product quality 9.0 / Yes. No material findings. The reviewer independently logged 43.5×7/RPE8.5 and per-hand 19×9/RPE7.5, finished, returned, reloaded, reopened and exported. All 409 identities, 406 unaffected complete records, three original completed sets, seven complete media payloads/metadata and eleven ordered drafts remain intact after the exact recipient owner mapping.
+
+[Independent actual-use review 502](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-daily-cold-502/REPORT.md) assessed Atlas 500 and Kanso 497 before these repairs. Atlas: first 8.6, try 8.4, daily 7.6, world-class 7.8 / No. Kanso: first 8.8, try 8.8, daily 8.5, world-class 8.4 / No. The original grades and native-operation evidence remain unchanged.
 
 ### Earlier complete improvements
 
@@ -80,9 +106,20 @@ The earlier [60-file package 453](docs/reviews/v08/skill-refinement-453/PUBLIC-P
 
 [Earlier complete products and original outcomes](docs/reviews/v08/README.md).
 
+</details>
+
 ## Independent reviews
 
+[Independent Atlas review 523 — atlas-journal-522](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-final-cold-523/REPORT.md): Independent native review 523 operated frozen Atlas 522 before reading the Skill or alternative instructions. Desktop first impression / willingness to try are 8.8 / 9.0; phone 8.6 / 9.0. Daily usability is 9.2 / Yes and world-class finished quality for the tested workout/history/backup experience is 9.0 / Yes, with zero material product defects observed. Two actual sets, Finish, normal reload, the original five saved sets and one native export succeed; per-hand units remain explicit. All original identities, unaffected full records, media and ordered drafts are preserved under the observed recipient mapping.
+
+[Independent Kanso review 521 — kanso-wrap-512](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-acceptance-cold-521/REPORT.md): Independent native review 521 operated frozen Kanso 512. Before the main journey, desktop first impression / willingness to try were 9.0 / 9.2 and phone 9.1 / 9.3. Daily use is 9.3 / Yes; world-class finished-product quality is 9.1 / Yes, with zero material product findings. Native search, one real edit, autosave, reload, tab reopening, keyboard focus/scroll return and complete native export succeeded. All original notes, versions, attachments and the capture draft remain preserved.
+
+[Independent actual-use review 523](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-final-cold-523/REPORT.md): Fresh review 523 operated frozen Atlas 522 before reading shipping Skill 496 and the nine official alternative sources. Atlas receives daily 9.2 / Yes and finished quality 9.0 / Yes for the tested workout/history/backup experience, with zero material product defects observed. The reviewer chooses Yes for primary workflow, sole standing Skill, removal of nine standing instruction groups while retaining official capabilities on demand, and non-designers achieving world-class results through autonomous multiple-round iteration; Skill workflow suitability is 9.1 / 10. These are capability/adoption judgments. This review executes one Atlas native journey and export; Kanso runtime actions, fresh AFK/novice generations, matched competitor builds, no-Skill controls and human preference trials are zero. Original per-viewport scores remain unchanged.
+
 Reviewers seal their own criteria and first impressions, operate complete work, and retain their original failures and scores. Product judgments precede Skill/source assessment.
+
+<details>
+<summary>Earlier independent reviews and original outcomes</summary>
 
 | Exact reviewed product | Original score | Daily use | World-class judgment |
 | --- | ---: | --- | --- |
@@ -131,6 +168,8 @@ The [independent 430 source assessment](docs/reviews/v08/atlas-cold-430/SOURCE.m
 The earlier [fixed 60-file Skill 416](docs/reviews/v08/skill-refinement-416/PUBLIC-PACKAGE.md) brings visual composition earlier and reduces the three main workflow texts by **33.1%**. Its [independent source assessment](docs/reviews/v08/cue-cold-418/SKILL-ADOPTION-VERDICT.md) is **8.70/10: install Yes, primary Yes, sole replacement of all nine No**. The ordinary-brief 419 output has its own exact source and evaluation record.
 
 [Complete review register](docs/reviews/v08/README.md) · [Comparison method](https://susuky.github.io/productive-ui/compare/) · [Earlier release notes and judgments](https://github.com/susuky/productive-ui/blob/6f944d746259e372a84dd3e524f0833070272821/README.md).
+
+</details>
 
 
 ## Work with existing sources

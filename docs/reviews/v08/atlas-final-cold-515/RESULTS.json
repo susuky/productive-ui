@@ -1,0 +1,216 @@
+{
+  "candidate": "Frozen Training Atlas 514",
+  "review": "Independent native review 515",
+  "sealedAt": "2026-12-10T21:40:14.446143+00:00",
+  "scores": {
+    "firstImpression": {
+      "1440": 8.5,
+      "390": 8
+    },
+    "willingnessToTry": {
+      "1440": 9,
+      "390": 8.5
+    },
+    "dailyUse": 8.5,
+    "worldClassQuality": 8.0,
+    "scale": 10
+  },
+  "verdict": {
+    "wouldUseDaily": true,
+    "worldClass": false
+  },
+  "firstImpressionsSealedBeforeFlow": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "capturedFrame": "first-1440-before-flow.png",
+      "firstImpression": 8.5,
+      "willingnessToTry": 9,
+      "scoredAt": "2026-12-10T21:20:25.187Z",
+      "beforeMainFlow": true,
+      "notes": [
+        "The active workout and next set dominate appropriately; 3 of 5 recorded and Continue workout form an immediate return path.",
+        "The split hero makes the next exercise and both remaining contexts easy to scan; secondary history does not compete with the main action.",
+        "The visual language is coherent and polished. Muted small metadata and the large title block still leave room for a tighter top-level composition."
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "capturedFrame": "first-390-before-flow.png",
+      "firstImpression": 8,
+      "willingnessToTry": 8.5,
+      "scoredAt": "2026-12-10T21:21:17.526Z",
+      "beforeMainFlow": true,
+      "notes": [
+        "The phone layout preserves the next-set task and recorded count without horizontal crowding. The fixed navigation is easy to identify.",
+        "Continue workout has a washed-out label against its blue fill in the first frame and looks less available than its importance warrants.",
+        "The main card fills roughly half the viewport. I would try it because the next action and remaining workload are clear."
+      ]
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "role": "First impression and completed record"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "role": "First impression and full primary journey"
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "role": "Bounded layout and return-navigation sanity"
+    },
+    {
+      "width": 1024,
+      "height": 800,
+      "role": "Bounded primary-record layout sanity"
+    }
+  ],
+  "primaryJourneyCompleted": true,
+  "nativeImportCounts": {
+    "records": 409,
+    "files": 7,
+    "drafts": 11
+  },
+  "enteredValues": [
+    {
+      "exercise": "Bench Press",
+      "set": 3,
+      "weight": 41.5,
+      "weightMode": "total",
+      "unit": "kg",
+      "reps": 7,
+      "RPE": 8.5
+    },
+    {
+      "exercise": "Dumbbell Incline Row",
+      "set": 2,
+      "weight": 18.5,
+      "weightMode": "per_hand",
+      "unit": "kg",
+      "reps": 9,
+      "RPE": 8
+    }
+  ],
+  "normalReloadAndReopenPassed": true,
+  "nativeExport": {
+    "method": "Download current backup > native Save dialog > focused filename > Save",
+    "message": "Complete backup saved.",
+    "bytes": 710923
+  },
+  "preservation": {
+    "comparison": "Complete parsed JSON values with an explicit native new-account owner mapping; raw media bytes compared directly.",
+    "originalCounts": {
+      "records": 409,
+      "media": 7,
+      "drafts": 11,
+      "archiveBytes": 710671
+    },
+    "exportedCounts": {
+      "records": 409,
+      "media": 7,
+      "drafts": 11,
+      "archiveBytes": 710923
+    },
+    "nativeOwnerMapping": {
+      "recordUserIdsReassigned": 409,
+      "headerOwnerIdReassigned": true,
+      "draftOwnerFieldsAndKeysReassigned": 11,
+      "otherFieldsNormalized": 0,
+      "draftArrayOrderChanged": false
+    },
+    "all409OriginalRecordIdsPreserved": true,
+    "all409CreatedAtPreserved": true,
+    "all24SessionDatesPreserved": true,
+    "exactly3IntendedRecordsChangedAfterOwnerMapping": true,
+    "uneditedRecordsFullValueEqualAfterOwnerMapping": 406,
+    "all3OriginalCompletedSetsFullValueEqualAfterOwnerMapping": true,
+    "all3OriginalCompletedSetDataEqualRaw": true,
+    "allOriginalPlannedSnapshotsPreserved": true,
+    "all11DraftsFullValueEqualAfterOwnerMapping": true,
+    "allHeaderValuesEqualAfterOwnerMapping": true,
+    "all7MediaIdsMetadataAndBytesPreserved": true,
+    "enteredValuesPersisted": true,
+    "targetSessionCompleted": true,
+    "changedRecordKinds": {
+      "sessions": 1,
+      "sets": 2
+    },
+    "intentionalChanges": {
+      "session": [
+        "status active to completed",
+        "recordedAt added",
+        "revision and updatedAt advanced"
+      ],
+      "twoSets": [
+        "weight/reps/RPE entered through UI",
+        "status planned to completed",
+        "revision and updatedAt advanced"
+      ],
+      "rowSetOptionalFields": "The previously sparse planned row gained empty/null/default optional fields when logged; all original unrelated fields retained."
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "title": "Previous-day active workout promoted without its date",
+      "steps": [
+        "Finish original workout",
+        "Back to Today",
+        "Normal reload"
+      ],
+      "observed": "A 2026-12-09 active workout with 10/10 sets becomes the primary Finish workout card under Today 12/10/2026, without a card date.",
+      "impact": "The completion handoff and date of the next Finish action require interpretation.",
+      "frame": "today-normal-reload-390.png"
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "title": "Today record entry returns to the workout list",
+      "steps": [
+        "Today",
+        "Open completed workout from Today log",
+        "Press Back to list"
+      ],
+      "observedRoute": "#/train?view=history",
+      "impact": "Returning to the originating Today page requires its navigation item.",
+      "frame": "return-context-320.png"
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "title": "Completed table omits the visible per-hand qualifier",
+      "steps": [
+        "Read active Dumbbell Incline Row plan line",
+        "Finish workout",
+        "Reopen completed record"
+      ],
+      "observed": "Weight per hand is visible in the active plan line; completed table headers show kg for both total and per-hand modes. Accessible names and native weightMode remain correct.",
+      "impact": "Reading the saved load requires an inference about the measurement basis.",
+      "frames": [
+        "row-original-values-390.png",
+        "completed-reopened-1440.png"
+      ]
+    }
+  ],
+  "boundedCounts": {
+    "publicFiles": 17,
+    "publicImages": 13,
+    "viewports": 4,
+    "uiDriverFailuresRetained": 2,
+    "setupArgumentValidationFailuresRetained": 1,
+    "observedBrowserConsoleErrors": 1
+  },
+  "cleanup": "CLEANUP.json",
+  "publicManifest": "PUBLIC-MANIFEST.json"
+}

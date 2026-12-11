@@ -16,9 +16,9 @@
 npx skills add "susuky/productive-ui#skill" --skill productive-ui
 ~~~
 
-[![Training Atlas — active Today; source atlas-layer-500](docs/cases/products/training-atlas/v08/iteration-500/after-initial-today-1440.png)](https://susuky.github.io/productive-ui/cases/training-atlas/)
+[![Training Atlas — active Today; source atlas-journal-522](docs/cases/products/training-atlas/v08/iteration-522/after-today-1440.png)](https://susuky.github.io/productive-ui/cases/training-atlas/)
 
-安裝分支包含正式 Skill 與授權；實際作品、原始審查與[發布驗證](docs/reviews/v08/release-checks/current-refinements-456/README.md)保存在此 repo。
+安裝分支包含正式 Skill 與授權；實際作品、原始審查與[發布驗證](docs/reviews/v08/release-checks/review-502-followup/README.md)保存在此 repo。
 
 接著用自己的話交代需求：
 
@@ -38,12 +38,17 @@ Productive UI 把設計工程師在整個產品裡要做的決定接起來：
 | 日常任務 | 實作完整流程，把主要工作放在眼前，用真實內容操作編輯、復原、歷史、交付與原始附件。 |
 | 下一次改進 | 親自使用產品，找出影響最大的摩擦，修正後在桌面與手機重做同一個任務。 |
 
+<details>
+<summary>正式 Skill 與實際驗證</summary>
+
 <!-- selected-source-496 -->
 目前 [Skill 496 完整套件](docs/reviews/v08/skill-replay-496/REPORT.md)為 **68 檔、799,148 B**。[獨立來源審查 498](docs/reviews/v08/final-skill-cold-498/REVIEW.md)選擇安裝、主力、唯一常駐入口及移除九套重疊指令，保留官方引擎、服務與授權素材。審查完整閱讀 44／68 檔，包含全部 35 份 reference 與八份實作；[精確閱讀範圍](evidence/v08/final-skill-cold-498/READ-SCOPE.json)及[最初 sole／remove-nine 的 No](docs/reviews/v08/final-skill-cold-498/FIRST-RESPONSE.md)完整保留。相較 494 只改一份 capture helper，其餘 67 檔完全相同。[實際離線回放](evidence/v08/skill-replay-496/ACTUAL-REPLAY.json)保留 390 × 568 viewport 與來源捲動位置，幾何差異由 11 降至 0，在原有 0.001 CSS px 判準下驗證 offline 為 true；[較早的 491 判斷](docs/reviews/v08/skill-cold-491/REVIEW.md)仍屬於 frozen 489。
 
 實際工作保留各自來源：[469 的工作流程學習](docs/reviews/v08/learning-cold-469/RESULT.md)屬於 468；[477 的專業任務](docs/reviews/v08/specialties-cold-477/AUTHORING-REPORT.md)屬於 476；[完整官方 launcher 與 4.13.1 引擎操作](docs/reviews/v08/skill-toolkit-481/REPORT.md)屬於 481；[backdrop 與動態觀察](docs/reviews/v08/skill-observations-486/REPORT.md)屬於 486；[當前官方 Stitch 欄位修正](docs/reviews/v08/skill-stitch-contract-489/REPORT.md)屬於 489。兩份 486 來源判斷都保留：[482 選擇唯一常駐入口](docs/reviews/v08/kanso-cold-482/SKILL.md)，[483 因欄位名稱問題保留 Stitch 入口](docs/reviews/v08/atlas-cold-483/SKILL.md)。
 
 較早的 [Skill 453 公開完整套件](docs/reviews/v08/skill-refinement-453/PUBLIC-PACKAGE.md) 為 **60 檔、743,908 B**。Agent 依實際任務決定構圖、互動與原生工作流程；[執行紀錄](docs/reviews/v08/skill-refinement-453/RESULT.md)包含設計素材生成、持續維護的即時調整工具、完整下載、動態圖解操作與使用真實照片的製作案例。
+
+</details>
 
 ## 從普通需求到實際可用的產品
 
@@ -58,13 +63,34 @@ Productive UI 把設計工程師在整個產品裡要做的決定接起來：
 
 ## 目前可重播的產品
 
-**[Training Atlas](https://susuky.github.io/productive-ui/cases/training-atlas/)：**同一段 3/5 組未完成訓練保留下一組 Bench Press 40.5 kg × 8。修正手機草稿選單被固定練習標題遮擋的實際問題；390 與 320 px 的原生點擊都命中選單按鈕，118 個完整控制值與 2,264 字元原稿逐值相同。 [來源與完整工作](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-layer-500/REPORT.md)。
+**[Training Atlas](https://susuky.github.io/productive-ui/cases/training-atlas/)：**Training Atlas 522 在日誌原有數值旁補齊每手重量語義，以「16 kg/hand × 10」保留完整重量、次數與 RPE。320 px 五組完整值仍留在首屏可讀區，卡片維持 422.14 px；409 筆紀錄、33 個控制值、7 份媒體與 11 份草稿逐值保留。首頁使用同一最終來源的新鮮 Today 桌面與手機原生畫面。 [來源與完整工作](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-journal-522/REPORT.md)。
 
-**[Kanso](https://susuky.github.io/productive-ui/cases/kanso/)：**保留同一篇完整 1,594 字元原稿與全部 38 篇筆記的原有順序；修正桌面窄列表的 metadata 碰線，完整捲動時從 35 列降至 0，最小間距由 −3.80px 增至 9.20px。 [來源與完整工作](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-list-497/REPORT.md)。
+**[Kanso](https://susuky.github.io/productive-ui/cases/kanso/)：**1024px 總覽的原始長標題不再讓分隔符獨占一行：前綴欄由 128px 調整為 144px，首列由 109.625px 降至 88.640625px，14／20px 字級保留。搜尋日期跟隨目前介面語言，繁中與英文原生路徑均實測；相同 5 筆結果、完整 38 篇筆記、148 份版本、26 份媒體及原始暫存草稿均保留。 [來源與完整工作](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-wrap-512/REPORT.md)。
 
 | Kanso · writing | Kanso · collection |
 | --- | --- |
-| [![Kanso writing; source kanso-list-497](docs/cases/products/kanso/v08/iteration-497/after-initial-writing-1440.png)](https://susuky.github.io/productive-ui/cases/kanso/) | [![Kanso collection; source kanso-list-497](docs/cases/products/kanso/v08/iteration-497/after-overview-1440.png)](https://susuky.github.io/productive-ui/cases/kanso/) |
+| [![Kanso writing; source kanso-wrap-512](docs/cases/products/kanso/v08/iteration-512/after-writing-1440.png)](https://susuky.github.io/productive-ui/cases/kanso/) | [![Kanso collection; source kanso-wrap-512](docs/cases/products/kanso/v08/iteration-512/after-overview-1440.png)](https://susuky.github.io/productive-ui/cases/kanso/) |
+
+<details>
+<summary>較早的完整產品改進</summary>
+
+[獨立實際使用審查 505](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-daily-cold-505/REPORT.md)：Atlas 503：桌面／手機第一眼 8.4、願試 8.7、日用 8.8；Kanso 504：桌面第一眼 8.3、手機 8.2、願試 8.5、日用 8.6，兩者世界級判定均為 No。Skill 496 作主要流程、唯一常駐 UI/UX 流程、移除九套常駐替代 Skills 均為 Yes；允許自主多輪迭代、讓無設計背景者做出世界級成果的本次驗收為 No。審查包含官方來源選讀與兩產品原生操作，新自主生成回合與同條件競品生成數均為零。
+
+[獨立綜合審查 521](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-acceptance-cold-521/REPORT.md)：獨立審查 521 先操作 Atlas 520 與 Kanso 512，再閱讀正式 Skill 496 與九個官方替代來源。主要工作流程、唯一常駐 UI/UX Skill、移除九套常駐指令皆為 Yes，官方工具、服務與選中的專項配方按需保留。對非設計背景使用者經多輪自主迭代完成世界級資料型網頁產品，也以能力／採用評估回答 Yes。Atlas 520 日用 8.9／Yes、完成品 8.7／No，原因是 Journal 缺少每手單位；Kanso 512 日用 9.3／Yes、完成品 9.1／Yes，實質問題為零。本輪實際完成兩個原生產品旅程與匯出；新 AFK／新手生成、同條件競品 build、無 Skill 對照及人類偏好試驗均為零，所有原始 viewport 分數保持不變。
+
+[獨立 Atlas 審查 507 — atlas-entry-506](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-final-cold-507/REPORT.md)：無上下文獨立實測 507 審查 Atlas 506：桌面／手機第一眼 8.5、最終願試 9、日用 9、世界級完成度 9，這段原生流程的世界級判定為 Yes。剩餘兩組記錄、完成狀態與原始日期通過手機 reload、重新開啟及新桌面 context，320px 無橫向溢出。完成後返回 Today 仍保留 Recent 篩選是一項低嚴重度待辦。此輪評估凍結產品，未執行或評分 Skill 自主生成或同條件競品生成。
+
+[獨立 Kanso 審查 509 — kanso-collection-508](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-final-cold-509/REPORT.md)：無上下文獨立審查 509 實測 Kanso 508：桌面第一眼 8.0、手機 8.5、願試 8.5、日用 8.5、世界級完成度 8.0；願試與日用為 Yes，世界級為 No。兩項 minor 為 1024×768 前綴分隔符獨占一行，以及繁中介面搜尋日期出現英文月份／AM-PM。38 篇原始 identity、完整標題、順序與 position 保留；37 筆完全不變，1 筆明確追加 reviewer 區塊並保留原始 20 個區塊。reload 與原生匯出保留原草稿、25 份附件內容及原 148 份版本，新增 1 份版本對應實際編輯。此輪操作凍結產品，未執行 Skill 自主生成或同條件競品生成。
+
+[獨立 Atlas 審查 511 — atlas-completion-510](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-product-cold-511/REPORT.md)：凍結 Atlas 510：第一眼 8.1、試用意願 8.5、日用 8.3、世界級 8.0／No。原始桌機第一眼／試用 8.2／8.6、手機 8.0／8.5 保留。Reviewer 實際記錄兩組、Finish、回 Today、重新載入並重開；409 個原紀錄身分、原日期、三組既有完整資料與七份媒體保留，實際新值 44×9、18×11 保存。三項發現是完成後 Today 留白、窄版重複欄標與歷史文字，以及記錄時的結束訓練入口。
+
+[獨立 Atlas 審查 515 — atlas-daily-514](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-final-cold-515/REPORT.md)：凍結 Atlas 514：桌面／手機第一眼 8.5／8.0，試用意願 9.0／8.5；日用 8.5／Yes，世界級完成度 8.0／No。原生流程及匯出保留 409 個原始身分、明列新帳戶擁有者映射後的 406 筆未修改完整資料、原有三組完成紀錄、七份媒體及十一份草稿。剩餘觀察是下一個 active workout 的日期、返回原先 Today，以及完成表格的可見每手重量單位。
+
+[獨立 Atlas 審查 517 — atlas-context-516](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-native-cold-517/REPORT.md)：凍結 Atlas 516：桌面／手機第一眼 8.2／7.8，試用意願 8.4／8.1；日用 8.6／Yes，世界級完成度 8.0／No。完整手機流程及原生匯出保留 409 個身分、明列新帳戶擁有者映射後的 406 筆未修改完整資料、原有三組完成紀錄、七份完整媒體及十一份草稿。剩餘觀察是跨畫面的預估 1RM 定義、平板紀錄查找效率與 Today 備註的視覺比重。
+
+[獨立 Atlas 審查 519 — atlas-meaning-518](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-product-cold-519/REPORT.md)：凍結 Atlas 518：桌面／手機第一眼 8.5／8.8，試用意願 9.0／9.2；日用 9.1／Yes，世界級完成度 9.0／Yes，沒有實質產品問題。審查者自行記錄 43.5×7／RPE8.5 與每手 19×9／RPE7.5，完成、返回、重載、重開並原生匯出。409 個身分、406 筆未修改完整紀錄、三組原有完成紀錄、七份完整媒體及 metadata、十一份有序草稿，在精確擁有者映射後保留。
+
+[獨立實際使用審查 502](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-daily-cold-502/REPORT.md)評估修正前的 Atlas 500 與 Kanso 497。Atlas：第一眼 8.6、試用意願 8.4、日用 7.6、世界級 7.8／No；Kanso：8.8、8.8、8.5、8.4／No。原始分數與原生操作證據完整保留。
 
 ### 較早的完整改進
 
@@ -80,9 +106,20 @@ Productive UI 把設計工程師在整個產品裡要做的決定接起來：
 
 [較早完整產品與原始結果](docs/reviews/v08/README.md)。
 
+</details>
+
 ## 獨立審查
 
+[獨立 Atlas 審查 523 — atlas-journal-522](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-final-cold-523/REPORT.md)：獨立原生審查 523 先操作凍結 Atlas 522，再閱讀 Skill 與替代來源。桌面第一眼／試用意願為 8.8／9.0，手機為 8.6／9.0；日常使用 9.2／Yes，受測訓練、歷史與備份流程的世界級完成品 9.0／Yes，沒有觀察到實質產品缺陷。兩組實際輸入、Finish、正常重載、原紀錄五組保存值與一次原生匯出皆成功，每手單位保持明確。所有原始身分、未操作完整紀錄、媒體與有順序的草稿均在實際 recipient 映射後保留。
+
+[獨立 Kanso 審查 521 — kanso-wrap-512](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/final-acceptance-cold-521/REPORT.md)：獨立原生審查 521 操作凍結 Kanso 512。主流程前的桌面第一眼／試用意願為 9.0／9.2，手機為 9.1／9.3；日常使用 9.3／Yes，世界級完成品 9.1／Yes，沒有實質產品問題。原生搜尋、一次實際編輯、自動儲存、重載、關頁再開、鍵盤焦點／捲動返回與完整匯出皆成功，原始筆記、版本、附件與 capture draft 完整保留。
+
+[獨立實際使用審查 523](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-final-cold-523/REPORT.md)：全新審查 523 先操作凍結 Atlas 522，再閱讀正式 Skill 496 與九個官方替代來源。Atlas 日用 9.2／Yes，受測訓練、歷史與備份流程的完成品 9.0／Yes，沒有觀察到實質產品缺陷。主要工作流程、唯一常駐 Skill、移除九套常駐指令並保留按需官方能力，以及非設計背景使用者經自主多輪迭代做到世界級，四項皆為 Yes；Skill 工作流程適用性為 9.1／10。這些是能力與採用判斷。本輪實際執行一次 Atlas 原生旅程與匯出；Kanso runtime、新 AFK／新手生成、同條件競品 build、無 Skill 對照及人類偏好試驗皆為零。原始 viewport 分數保持不變。
+
 Reviewer 先封存自己的標準與第一眼印象，操作完整工作，再評估 Skill 與來源。原始分數與失敗紀錄都保留在實際受測版本上。
+
+<details>
+<summary>歷次獨立審查與原始結果</summary>
 
 | 實際受測產品 | 原始分數 | 日常使用 | 世界級判斷 |
 | --- | ---: | --- | --- |
@@ -131,6 +168,8 @@ Reviewer 先封存自己的標準與第一眼印象，操作完整工作，再�
 較早的固定 [Skill 416 完整套件](docs/reviews/v08/skill-refinement-416/PUBLIC-PACKAGE.md) 提前進行視覺構圖取捨，三份主要流程文字減少 **33.1%**。[418 獨立來源審查](docs/reviews/v08/cue-cold-418/SKILL-ADOPTION-VERDICT.md) 為 **8.70/10：安裝 Yes、主力 Yes、全面取代九套 No**。416 的普通需求產出 419 保留自己的完整來源與評估記錄。
 
 [完整審查索引](docs/reviews/v08/README.md) · [比較方式](https://susuky.github.io/productive-ui/compare/) · [較早發布與原始分數](https://github.com/susuky/productive-ui/blob/6f944d746259e372a84dd3e524f0833070272821/README.zh-TW.md)。
+
+</details>
 
 
 ## 使用既有來源

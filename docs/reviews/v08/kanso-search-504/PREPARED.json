@@ -1,0 +1,22 @@
+{
+  "candidate": 504,
+  "baseline": 497,
+  "reason": "Readable mobile search and a wider adjustable desktop note-list default",
+  "edits": [
+    {
+      "path": "src/writing-desk.css",
+      "before": "@media(max-width:760px) {\n .modal.command-modal { inset-block-start:12px; max-block-size:calc(100dvh - 24px); }\n .command-modal .command-results { max-block-size:calc(100dvh - 112px); }\n}",
+      "after": "@media(max-width:760px) {\n .modal.command-modal { inset-block-start:12px; inline-size:calc(100vw - 24px); max-block-size:calc(100dvh - 24px); }\n .command-modal .command-results { max-block-size:calc(100dvh - 92px); }\n .command-modal .command-results .command-row[data-result-kind] .result-copy { gap:4px; }\n .command-modal .command-results .command-row[data-result-kind] .result-copy > strong { font-size:16px; line-height:1.45; }\n .command-modal .command-results .command-row[data-result-kind] .result-copy > small:not(.result-notebook) { font-size:14px; line-height:1.55; color:var(--text); }\n}"
+    },
+    {
+      "path": "src/lib/useWorkspaceLayout.ts",
+      "before": "listWidth: Number(localStorage.getItem(\"kanso-list-width\")) || 278,",
+      "after": "listWidth: Number(localStorage.getItem(\"kanso-list-width\")) || 352,"
+    },
+    {
+      "path": "src/App.tsx",
+      "before": "defaultWidth={278}",
+      "after": "defaultWidth={352}"
+    }
+  ]
+}
