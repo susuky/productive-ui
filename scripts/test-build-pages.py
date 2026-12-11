@@ -30,6 +30,7 @@ with tempfile.TemporaryDirectory(prefix="productive-ui-pages318-") as directory:
 <video poster="shots/portrait.webp"></video><object data="exports/native.json"></object>
 <a href="../../../evidence/sample/">Evidence directory</a>
 <a href="exports/native.json" download>Original native data</a>
+<a href="record.json">Original record</a><a href="controller.mjs">Original controller</a>
 <a href="/productive-ui/reviews/proof/archive.zip?download=1#file">Archive</a>
 <img src="DATA_VALUE"><img srcset="DATA_VALUE 1x, shots/mobile.jpg 2x">
 <div style="background-image:url(shots/css-inline.png)"></div>
@@ -74,9 +75,13 @@ const evidence='../../../evidence/sample/';</script>
     assert 'srcset="' + raw + 'docs/reviews/proof/shots/mobile.jpg,' + raw + 'docs/reviews/proof/shots/portrait.webp 2x"' in result
     checks.append("HTML src, href, srcset (including adjacent candidates), data attrs, poster and object downloads use exact revision URLs")
     assert data in result and '"body":"shots/desktop.png"' in result
-    assert (out / "reviews/proof/record.json").read_bytes() == (docs / "reviews/proof/record.json").read_bytes()
-    assert (out / "reviews/proof/controller.mjs").read_text() == controller
-    checks.append("base64, native record content, application/json and Node controllers stay verbatim; Node filenames do not protect screenshots")
+    assert not (out / "reviews/proof/record.json").exists()
+    assert not (out / "reviews/proof/controller.mjs").exists()
+    assert raw + "docs/reviews/proof/record.json" in result
+    assert raw + "docs/reviews/proof/controller.mjs" in result
+    assert (docs / "reviews/proof/record.json").read_text() == json.dumps({"longBody": "Do not alter shots/desktop.png", "image": data})
+    assert (docs / "reviews/proof/controller.mjs").read_text() == controller
+    checks.append("non-runtime records and Node controllers remain verbatim in Git; public download links use original source")
     md = (out / "reviews/proof/README.md").read_text()
     assert raw + "docs/reviews/proof/shots/desktop.png" in md
     assert '[wide]: ' + raw + "docs/reviews/proof/shots/portrait.webp" in md
