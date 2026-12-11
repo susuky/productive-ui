@@ -22,11 +22,11 @@ The original 960×640 RGBA calibration PNG is **19,763 bytes**. Iteration 11 ini
 
 The input-aware default chooses lossless WebP to retain fine graphic detail as well as alpha. The user can continue to select any codec or quality. Copy/import Undo restores the previous automatic-selection state along with the prior settings.
 
-- [Before](../../../../../evidence/v08/squoosh-iteration-12/before-squoosh-own-image.png) · [After](../../../../../evidence/v08/squoosh-iteration-12/after-transparent-default-desktop.png)
-- [Actual default WebP](../../../../../evidence/v08/squoosh-iteration-12/after-transparent-default.webp)
-- [Actual ordinary JPEG](../../../../../evidence/v08/squoosh-iteration-12/after-ordinary-jpeg.jpg)
-- [Decoded output results](../../../../../evidence/v08/squoosh-iteration-12/decoded-results.json)
-- [Doubled-text active controls](../../../../../evidence/v08/squoosh-iteration-12/after-transparent-active-390-2x.png)
+- [Before](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-12/before-squoosh-own-image.png) · [After](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-12/after-transparent-default-desktop.png)
+- [Actual default WebP](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-12/after-transparent-default.webp)
+- [Actual ordinary JPEG](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-12/after-ordinary-jpeg.jpg)
+- [Decoded output results](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-12/decoded-results.json)
+- [Doubled-text active controls](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-12/after-transparent-active-390-2x.png)
 
 ## Exact change
 

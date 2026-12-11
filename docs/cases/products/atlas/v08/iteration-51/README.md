@@ -7,4 +7,4 @@ Independent daily61 operated the deployed final11 frontend: 86/100, daily adopti
 - [Matched before/after views](paired-views.json)
 - [Actual deployment](deployment.json)
 - [Public browser observation](public-browser.json)
-- [Complete report](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-experience-51/REPORT.md)
+- [Complete report](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-experience-51/REPORT.md)

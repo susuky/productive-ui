@@ -1,1 +1,0 @@
-await p.getByRole('button',{name:'Close quantity comparison',exact:true}).click();await p.locator('#edit-details').click();return await snap('morrow-details');

@@ -4,7 +4,7 @@
 
 **All 14 arrow annotations now use Excalidraw's native text binding.** Moving Worker by +80, +30 updates its connected routes and their rendered labels; the renamed Parse worker and bindings survive a real file save and reopen. The diagram also draws the return from cited source pages to the web reader and to the original PDF.
 
-This is a feedback refinement of the [original delivery](../current-input/output/README.md), using the findings in [review 12](../../../reviews/v08/mature-and-diagram-cold-12/final-review.md). The original diagram and its **91/100** score remain frozen.
+This is a feedback refinement of the [original delivery](../current-input/output/README.md), using the findings in [review 12](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-12/final-review.md). The original diagram and its **91/100** score remain frozen.
 
 <img src="output/document-reader.svg" alt="Document-reader architecture with upload, parsing, search, questions and links to the original PDF" width="900">
 
@@ -82,7 +82,7 @@ The development record retains the generator indentation correction, the initial
 
 Large traces are kept as raw repository evidence:
 
-- [Browser preview, matched sizes and actual SVG downloads](https://github.com/susuky/productive-ui/blob/main/evidence/v08/editable-diagram-refinement-1/traces/preview.zip)
-- [Native editing and saves](https://github.com/susuky/productive-ui/blob/main/evidence/v08/editable-diagram-refinement-1/traces/native-edit.zip)
-- [Native file reopening](https://github.com/susuky/productive-ui/blob/main/evidence/v08/editable-diagram-refinement-1/traces/native-reopen.zip)
+- [Browser preview, matched sizes and actual SVG downloads](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/editable-diagram-refinement-1/traces/preview.zip)
+- [Native editing and saves](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/editable-diagram-refinement-1/traces/native-edit.zip)
+- [Native file reopening](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/editable-diagram-refinement-1/traces/native-reopen.zip)
 - [First native import](https://github.com/susuky/productive-ui/blob/main/evidence/v08/editable-diagram-refinement-1/evidence/prototypes/first-native-import-trace.zip)

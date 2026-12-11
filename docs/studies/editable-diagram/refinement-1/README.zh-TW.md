@@ -4,7 +4,7 @@
 
 **14 個箭頭標籤全部改用 Excalidraw 原生文字綁定。** 將 Worker 改名為 Parse worker，再將整組移動 +80、+30，相關箭頭與文字會隨原生路徑重新定位；實際下載、重開後仍保留。圖中也直接畫出引用頁面返回網頁閱讀器與原始 PDF 的關係。
 
-本輪依據[凍結第 12 次評審](../../../reviews/v08/mature-and-diagram-cold-12/final-review.md)修正。[原始交付](../current-input/output/README.md)及 **91/100** 評分保持原樣。
+本輪依據[凍結第 12 次評審](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-12/final-review.md)修正。[原始交付](../current-input/output/README.md)及 **91/100** 評分保持原樣。
 
 ## 交付與改變
 
@@ -50,4 +50,4 @@ python3 -m http.server 5840 --directory docs
 
 [原始碼](source/build-diagram.py) · [語意模型](output/architecture.json) · [執行事件](evidence/raw-actions.ndjson) · [失敗與修正](evidence/failed-attempts.json) · [來源](evidence/provenance.json)
 
-所有大型 trace 保留在 [evidence/v08/editable-diagram-refinement-1](https://github.com/susuky/productive-ui/tree/main/evidence/v08/editable-diagram-refinement-1)。[移轉對照](evidence/trace-locations.json)記錄原路徑與目前位置；截圖、實際下載與事件繼續放在本資料夾。
+所有大型 trace 保留在 [evidence/v08/editable-diagram-refinement-1](https://github.com/susuky/productive-ui/tree/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/editable-diagram-refinement-1)。[移轉對照](evidence/trace-locations.json)記錄原路徑與目前位置；截圖、實際下載與事件繼續放在本資料夾。

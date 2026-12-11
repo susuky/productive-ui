@@ -10,7 +10,7 @@ The frozen frontend is deployed at http://127.0.0.1:4310/ and preserved at /tmp/
 | Long board title and tools consumed narrow canvas | The existing compact tab/title arrangement covers phone widths | before-board-320x568-2x.png → after-board-320x568-2x.png |
 | Enlarged list titles, excerpts and timestamps overlapped | Virtual rows measure rendered copy height; navigation/header controls grow with text and metadata can wrap | before-long-note-1440x900-2x.png → after-long-note-1440x900-2x.png; before-all-notes-desktop-2x.png → after-all-notes-desktop-2x.png |
 
-All named files are in [the evidence directory](../../../../../../evidence/v08/kanso-iteration-18/). Board and prose have matched original-data captures at1440×900,390×640,320×568, and390×420. Computed font and line-height samples were taken independently before doubling absolute pixel values.
+All named files are in [the evidence directory](https://github.com/susuky/productive-ui/tree/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-iteration-18). Board and prose have matched original-data captures at1440×900,390×640,320×568, and390×420. Computed font and line-height samples were taken independently before doubling absolute pixel values.
 
 ## Camera and native continuity
 

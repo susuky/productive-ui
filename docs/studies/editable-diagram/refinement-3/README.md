@@ -33,15 +33,15 @@ Verification used that actual download and the official file-picker and Save to 
 | Actual edited Save to file download | **85,054 bytes**, 79 elements |
 | Fresh-context reopen | New text, moved Google group and connections preserved |
 
-The official editor normalized legacy binding fields during import/save. [native-roundtrip-changes.json](../../../../evidence/v08/editable-diagram-refinement-3/native-roundtrip-changes.json) retains element-level changes.
+The official editor normalized legacy binding fields during import/save. [native-roundtrip-changes.json](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/editable-diagram-refinement-3/native-roundtrip-changes.json) retains element-level changes.
 
 | Native step | Evidence |
 | --- | --- |
-| Header handoff | [Both actions](../../../../evidence/v08/editable-diagram-refinement-3/handoff-download-then-editor.png) |
-| Open actual native download | [Imported](../../../../evidence/v08/editable-diagram-refinement-3/native-imported.png) |
-| Change text and move component | [Edited](../../../../evidence/v08/editable-diagram-refinement-3/native-edited.png) |
-| Save and fresh-context reopen | [Reopened](../../../../evidence/v08/editable-diagram-refinement-3/native-reopened.png) |
-| Saved editable artifact | [native-edited.excalidraw](../../../../evidence/v08/editable-diagram-refinement-3/native-edited.excalidraw) |
+| Header handoff | [Both actions](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/editable-diagram-refinement-3/handoff-download-then-editor.png) |
+| Open actual native download | [Imported](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/editable-diagram-refinement-3/native-imported.png) |
+| Change text and move component | [Edited](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/editable-diagram-refinement-3/native-edited.png) |
+| Save and fresh-context reopen | [Reopened](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/editable-diagram-refinement-3/native-reopened.png) |
+| Saved editable artifact | [native-edited.excalidraw](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/editable-diagram-refinement-3/native-edited.excalidraw) |
 
 ## README and responsive evidence
 
@@ -49,17 +49,17 @@ Actual SVG downloads were embedded by relative image links at **680 px**, in mat
 
 | Frozen refinement 2 | Candidate refinement 3 |
 | --- | --- |
-| [README before](../../../../evidence/v08/editable-diagram-refinement-3/readme-680-before.png) | [README after](../../../../evidence/v08/editable-diagram-refinement-3/readme-680-after.png) |
+| [README before](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/editable-diagram-refinement-3/readme-680-before.png) | [README after](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/editable-diagram-refinement-3/readme-680-after.png) |
 
-The Ask state is recorded in [desktop-ask.png](../../../../evidence/v08/editable-diagram-refinement-3/desktop-ask.png).
+The Ask state is recorded in [desktop-ask.png](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/editable-diagram-refinement-3/desktop-ask.png).
 
 The page was operated at **390 × 844, 320 × 568 and 390 × 480**, normally and with true 2× text. All current computed font sizes, including html, were snapshotted before mutation, then each original absolute px value was doubled. No page zoom was used.
 
 At 2×, the summary measured **163.72 × 57 px**, and each menu link **207.66 × 63 px**. All had 25/25 reachable samples and no horizontal document overflow. Each mobile case actually downloaded SVG and native. The 320 px case also followed Open editor to the official site.
 
-Desktop keyboard operation completed: Enter opens; the first and second Tab reach Download file and Open editor; Escape closes and restores summary focus; outside click closes. [keyboard-results.json](../../../../evidence/v08/editable-diagram-refinement-3/keyboard-results.json) records this.
+Desktop keyboard operation completed: Enter opens; the first and second Tab reach Download file and Open editor; Escape closes and restores summary focus; outside click closes. [keyboard-results.json](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/editable-diagram-refinement-3/keyboard-results.json) records this.
 
-Mobile records: [390 × 844](../../../../evidence/v08/editable-diagram-refinement-3/390x844-results.json), [320 × 568](../../../../evidence/v08/editable-diagram-refinement-3/320x568-results.json), [390 × 480](../../../../evidence/v08/editable-diagram-refinement-3/390x480-results.json).
+Mobile records: [390 × 844](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/editable-diagram-refinement-3/390x844-results.json), [320 × 568](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/editable-diagram-refinement-3/320x568-results.json), [390 × 480](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/editable-diagram-refinement-3/390x480-results.json).
 
 ## Rebuild
 
@@ -69,7 +69,7 @@ From the repository root:
 
 The generator reads [composition.py](source/composition.py) and [native-text-metrics.json](output/native-text-metrics.json), then writes the static preview, SVG, native file and architecture data. No layout engine was added.
 
-Python compilation and the preview JavaScript's node --check passed. [syntax-and-health.json](../../../../evidence/v08/editable-diagram-refinement-3/syntax-and-health.json) records these checks and HTTP responses.
+Python compilation and the preview JavaScript's node --check passed. [syntax-and-health.json](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/editable-diagram-refinement-3/syntax-and-health.json) records these checks and HTTP responses.
 
 ## Status
 

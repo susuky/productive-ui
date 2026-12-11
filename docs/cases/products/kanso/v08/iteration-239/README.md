@@ -15,6 +15,6 @@ The same complete 12-note native workspace at 1440 × 1000, with paired editor v
 
 The complete native fixture is imported on both builds. Both open the same result, append the same ordinary Chinese sentence, save and reload. Before and after source and first attempts remain available.
 
-[Complete implementation, source and delivery evidence](../../../../../reviews/v08/actual-refinement-239/RESULTS.md).
+[Complete implementation, source and delivery evidence](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-239/RESULTS.md).
 
 Independent236 sealed the frozen231 version at 84/100: daily adoption Yes, world-class No. The deployed239 refinement has separate matched operated evidence.

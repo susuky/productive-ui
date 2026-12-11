@@ -1,1 +1,0 @@
-r.pages.kanso=await r.browsers.main.context.newPage();await r.pages.kanso.setViewportSize({width:1440,height:900});await r.pages.kanso.goto('http://127.0.0.1:26061');return await r.snapshot(r.pages.kanso,'kanso-empty-start');

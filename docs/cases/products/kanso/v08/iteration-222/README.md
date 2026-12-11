@@ -32,16 +32,16 @@ Images are exact copies of the original source PNGs. [Paired-view record](paired
 
 ## Exact implementation and evidence
 
-- [Exact three-file integration222 source patch](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/integration-222/kanso-actual-source.patch)
-- [Original six-file overview and offline-state patch](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-evolution-212/02-minimal-source.patch)
-- [Current-source integration inputs](https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-222/kanso/source-inputs.json)
-- [Complete final native, cold and restore replay](https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-222/kanso-native/complete-proof.json)
-- [Settled matched capture measurements](https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-222/kanso-native-clean/matched-home-metrics.json)
-- [Actual deployment receipt](https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-222/kanso-deployment/deployment.json)
-- [Actual-service browser verification](https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/integration-222/kanso-deployment/browser.json)
-- [Save220 source diagnosis · dated builder report](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-save-220/README.md)
-- [Original218 offline-save failure](https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/kanso-spacing-218/native/complete-proof.json)
-- [Original218 expected and reopened text](https://github.com/susuky/productive-ui/blob/main/evidence/v08/release-checks/kanso-spacing-218/offline-reload-diagnosis.json)
+- [Exact three-file integration222 source patch](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/integration-222/kanso-actual-source.patch)
+- [Original six-file overview and offline-state patch](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-evolution-212/02-minimal-source.patch)
+- [Current-source integration inputs](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/release-checks/integration-222/kanso/source-inputs.json)
+- [Complete final native, cold and restore replay](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/release-checks/integration-222/kanso-native/complete-proof.json)
+- [Settled matched capture measurements](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/release-checks/integration-222/kanso-native-clean/matched-home-metrics.json)
+- [Actual deployment receipt](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/release-checks/integration-222/kanso-deployment/deployment.json)
+- [Actual-service browser verification](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/release-checks/integration-222/kanso-deployment/browser.json)
+- [Save220 source diagnosis · dated builder report](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-save-220/README.md)
+- [Original218 offline-save failure](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/release-checks/kanso-spacing-218/native/complete-proof.json)
+- [Original218 expected and reopened text](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/release-checks/kanso-spacing-218/offline-reload-diagnosis.json)
 
 ## Earlier publication
 

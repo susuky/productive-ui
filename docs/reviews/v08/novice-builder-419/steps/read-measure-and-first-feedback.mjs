@@ -1,1 +1,0 @@
-return {measure:S.fs.readFileSync(S.root+'/docs/reviews/v08/skill-refinement-416/candidate/references/measure.md','utf8'), outline:S.fs.readFileSync(S.source+'/src/components/OutlineNavigation.tsx','utf8'), map:S.fs.readFileSync(S.source+'/src/lib/documentOutline.ts','utf8'), feedback:S.fs.readFileSync(S.root+'/docs/reviews/v08/kanso-visual-421/first-response.md','utf8')};

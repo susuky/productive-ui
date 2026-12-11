@@ -1,1 +1,0 @@
-await p.locator('#confirm-import').click();await capture('morrow-imported-1440');const initial=await snap('morrow-imported-1440');await p.getByLabel('Workspace menu',{exact:true}).click();const baseline=await grab(()=>p.locator('#export').click(),'morrow-imported-native.json');return {initial,baseline};

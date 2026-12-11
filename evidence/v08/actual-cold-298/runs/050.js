@@ -1,1 +1,0 @@
-const a=r.pages.cold,k=r.pages.kansoCold;const s=await r.snapshot(a,'atlas-create-backup-first-outcome');return r.brief(s);

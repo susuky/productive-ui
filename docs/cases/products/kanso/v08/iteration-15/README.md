@@ -1,6 +1,6 @@
 # Kanso iteration 15 — keep the native canvas state and finish export in place
 
-Iteration 15 addresses the six concrete Kanso findings from [daily cold review 13](../../../../../reviews/v08/daily-final-cold-13/first-verdict.md). The review remains frozen at **88/100** for iteration 14. This document records implementation and verification; the next independent review owns the assessment of iteration 15.
+Iteration 15 addresses the six concrete Kanso findings from [daily cold review 13](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-final-cold-13/first-verdict.md). The review remains frozen at **88/100** for iteration 14. This document records implementation and verification; the next independent review owns the assessment of iteration 15.
 
 The native canvas now restores its group selection after reload, labels excerpt framing as “聚焦卡片”, and exports editable files, PNG and SVG directly from Kanso's existing canvas menu.
 

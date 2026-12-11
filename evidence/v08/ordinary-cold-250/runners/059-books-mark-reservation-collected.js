@@ -1,1 +1,0 @@
-await page.getByRole('button',{name:'將 林佳穎 的 YB-0001 記為已取書',exact:true}).click();await page.waitForTimeout(250);const s=await snap('collected');return {capture:s.capture,aria:s.aria};

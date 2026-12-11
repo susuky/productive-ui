@@ -52,7 +52,7 @@ For the normal method, set the Simulator text size to Large. Before the large me
 
 [Online-03](https://github.com/susuky/productive-ui/actions/runs/47549190577) completed the normal empty-start journey and AX5 long reading before retaining its metadata-width failure. Online-04 completed the changed date save/relaunch and remaining AX5 metadata/caret/continuation flow on the frozen source. [Offline-05](https://github.com/susuky/productive-ui/actions/runs/47551483594) completed a real bounded network-route outage with write, save, terminate, relaunch and exact readback.
 
-The [public builder record](https://github.com/susuky/productive-ui/tree/main/docs/reviews/v08/native-cold-21-followup) identifies exact revisions, every original failed attempt, native keyboard geometry, actual offline observations, before/after images and the publication manifest. The prior independent review remains sealed in docs/reviews/v08/native-cold-21.
+The [public builder record](https://github.com/susuky/productive-ui/tree/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/native-cold-21-followup) identifies exact revisions, every original failed attempt, native keyboard geometry, actual offline observations, before/after images and the publication manifest. The prior independent review remains sealed in docs/reviews/v08/native-cold-21.
 
 ## Implementation
 

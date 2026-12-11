@@ -1,1 +1,0 @@
-const p=pages['kanso-final-restore'];const dialog=p.getByRole('dialog',{name:'快速記錄'});await dialog.getByRole('button',{name:'儲存',exact:true}).click();await dialog.waitFor({state:'hidden'});return {saved:await snap('kanso-final-restore','restored-capture-saved'),aria:await p.locator('body').ariaSnapshot()};

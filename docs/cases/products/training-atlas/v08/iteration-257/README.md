@@ -17,4 +17,4 @@ Same complete91-record/three-original workspace, Today view and1440 ×900,390 ×
 - The final native archive contains91 original record IDs and three original1200 ×800 files; all five session-note prefixes remain.
 - Save logic is unchanged. Nine baseline attempts retain notes; the separate qualification corrects the earlier background-status interpretation.
 
-[Complete handoff](../../../../../reviews/v08/actual-refinement-257/HANDOFF.md).
+[Complete handoff](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/actual-refinement-257/HANDOFF.md).

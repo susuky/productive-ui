@@ -1,1 +1,0 @@
-await capture('frame-quote-first-failure');const first=await snap('frame-quote-first-failure');return {first,width:await p.locator('#width').inputValue(),notes:await p.locator('#notes').inputValue(),downloads:s.downloads.slice(-3).map(x=>({name:x.suggestedFilename,state:x.state,file:x.filePath}))};

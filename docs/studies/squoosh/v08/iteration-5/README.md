@@ -1,6 +1,6 @@
 # Squoosh iteration 5 — reachable short-height settings
 
-[Source change](source.patch) · [Actual replay](verification.json) · [Reproduce](verify.py) · [Prior independent observation](../../../../reviews/v08/polish-cold-8/criterion-ledger.md)
+[Source change](source.patch) · [Actual replay](verification.json) · [Reproduce](verify.py) · [Prior independent observation](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/polish-cold-8/criterion-ledger.md)
 
 A fresh reviewer operated iteration 4 at 390 × 400 and found Width and Height below the visible settings area. Keyboard focus could reach Height while the output row covered it. This iteration repairs that exact layout state.
 

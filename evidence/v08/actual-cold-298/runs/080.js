@@ -1,1 +1,0 @@
-const a=r.pages.final,k=r.pages.kansoFinal;await a.getByRole('button',{name:'Confirm or resume restore',exact:true}).click();await k.locator('#workspace-import-files').setInputFiles(r.finalExports.kanso);await a.waitForTimeout(2500);return {atlas:r.brief(await r.snapshot(a,'atlas-final-first-restore-progress')),kanso:r.brief(await r.snapshot(k,'kanso-final-restore-progress'))};

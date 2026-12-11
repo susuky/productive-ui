@@ -12,7 +12,7 @@ All forty font observations are complete and include HTML. Original/requested/ac
 
 The older candidate matrix and early screenshots remain in the builder record. They are not substituted for the strict pairs, because some used different open-tab states or canvas positions.
 
-[Paired views and measurements](paired-views.json) · [Complete raw capture and font evidence](https://github.com/susuky/productive-ui/tree/main/evidence/v08/kanso-matched-29) · [Source and native-operation record](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/daily-cold-24-followup/kanso-builder-report.md).
+[Paired views and measurements](paired-views.json) · [Complete raw capture and font evidence](https://github.com/susuky/productive-ui/tree/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-matched-29) · [Source and native-operation record](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-cold-24-followup/kanso-builder-report.md).
 
 ## Operated change
 

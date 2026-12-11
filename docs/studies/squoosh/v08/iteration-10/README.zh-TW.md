@@ -1,6 +1,6 @@
 # Squoosh iteration 10：即時對應目前設定的下載與輸入復原
 
-新候選位於 **http://127.0.0.1:5934/**；frozen iteration 9 的 5924 保留。這次修改在 [獨立 review 完整凍結](../../../../reviews/v08/mature-and-diagram-cold-13/final-review.md) 後開始。原 review 的 **90/100** 屬於 iteration 9，未改動；iteration 10 交由另一位全新情境的 reviewer 評判。
+新候選位於 **http://127.0.0.1:5934/**；frozen iteration 9 的 5924 保留。這次修改在 [獨立 review 完整凍結](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-13/final-review.md) 後開始。原 review 的 **90/100** 屬於 iteration 9，未改動；iteration 10 交由另一位全新情境的 reviewer 評判。
 
 ## 實際完成的結果
 

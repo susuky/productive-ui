@@ -1,1 +1,0 @@
-const p=S.pages.atlas;const fc=p.waitForEvent('filechooser');await p.getByRole('button',{name:'選擇完整備份',exact:true}).click();await (await fc).setFiles(path.join(E,'inputs/atlas-fresh-submitted-next-edit.atlas'));await p.getByRole('button',{name:'確認還原或接續',exact:true}).waitFor();return await dump('atlas','native-baseline-import-preview');

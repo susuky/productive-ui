@@ -4,7 +4,7 @@
 
 **短視窗在實際文字放大 200% 後，下載按鈕與選中的格式都能完整顯示。** AVIF 的 Quality 移到第一項，Fit 保持固定文字；壓縮輸出與使用者選定的縮放、平移維持原有行為。
 
-本輪依據[凍結的第 12 次評審](../../../../reviews/v08/mature-and-diagram-cold-12/final-review.md)修正。原評分 **92/100**、第 8 版原始碼、建置與評審證據均保留。
+本輪依據[凍結的第 12 次評審](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-12/final-review.md)修正。原評分 **92/100**、第 8 版原始碼、建置與評審證據均保留。
 
 ## 實際差異
 
@@ -42,4 +42,4 @@
 
 重建指令與完整驗證方法見 [English README](README.md)。本地凍結來源／建置在 `.artifacts/v08/squoosh-iteration-9-after/`；比較期間 5914 維持第 8 版，5924 提供第 9 版。
 
-[執行事件](raw-actions.ndjson)、[失敗與修正紀錄](failed-attempts.json)、截圖、下載及 patch 保留在此資料夾。大型原始 trace 位於 [evidence/v08/squoosh-iteration-9](https://github.com/susuky/productive-ui/tree/main/evidence/v08/squoosh-iteration-9)，[移轉對照](trace-locations.json)保留原路徑、目前位置與檔案大小。
+[執行事件](raw-actions.ndjson)、[失敗與修正紀錄](failed-attempts.json)、截圖、下載及 patch 保留在此資料夾。大型原始 trace 位於 [evidence/v08/squoosh-iteration-9](https://github.com/susuky/productive-ui/tree/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-9)，[移轉對照](trace-locations.json)保留原路徑、目前位置與檔案大小。

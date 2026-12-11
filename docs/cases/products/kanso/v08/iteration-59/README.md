@@ -7,4 +7,4 @@ Independent daily61 operated integrated59: 88/100, daily adoption Yes, world-cla
 - [Matched before/after views](paired-views.json)
 - [Actual deployment](deployment.json)
 - [Public browser observation](public-browser.json)
-- [Complete report](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-refinement-59/REPORT.md)
+- [Complete report](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-refinement-59/REPORT.md)

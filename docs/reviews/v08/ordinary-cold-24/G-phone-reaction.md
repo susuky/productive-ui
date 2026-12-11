@@ -1,1 +1,0 @@
-On the phone the three navigation labels still fit one clear row, the borrower field is full width, and the next action sits directly below it. There is no secondary explanatory row competing with the task.

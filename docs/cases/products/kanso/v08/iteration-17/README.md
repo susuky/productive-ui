@@ -1,6 +1,6 @@
 # Kanso iteration 17 — readable sticky notes
 
-This round repairs the two findings from the frozen [operated review](../../../../../reviews/v08/daily-and-mature-cold-17/first-verdict.md). The working source changes are limited to `src/components/CanvasEditor.tsx` and `src/components/canvas-focus.css`. The existing dirty working tree was retained.
+This round repairs the two findings from the frozen [operated review](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-and-mature-cold-17/first-verdict.md). The working source changes are limited to `src/components/CanvasEditor.tsx` and `src/components/canvas-focus.css`. The existing dirty working tree was retained.
 
 ## Result
 
@@ -19,20 +19,20 @@ The actual before/after native downloads differ in one user-visible field: the o
 
 A new two-line sticky was saved and reopened; the native scene then contained 26 elements. The regression also creates a new default sticky through the UI, exports it, uses native Undo, and confirms restoration. Reload preserves the exact saved camera, including **110%** zoom. Matched viewport changes retain identical before/after camera records.
 
-- [Native element comparison](../../../../../../evidence/v08/kanso-iteration-17/matched-native-elements.json)
-- [Operated results](../../../../../../evidence/v08/kanso-iteration-17/verification-results.json)
-- [Regression results](../../../../../../evidence/v08/kanso-iteration-17/regression/results.json)
-- [Actual reloaded native board](../../../../../../evidence/v08/kanso-iteration-17/after-new-sticky-reloaded.excalidraw)
-- [Hint geometry and cameras](../../../../../../evidence/v08/kanso-iteration-17/hint-and-camera-results.json)
+- [Native element comparison](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-iteration-17/matched-native-elements.json)
+- [Operated results](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-iteration-17/verification-results.json)
+- [Regression results](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-iteration-17/regression/results.json)
+- [Actual reloaded native board](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-iteration-17/after-new-sticky-reloaded.excalidraw)
+- [Hint geometry and cameras](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-iteration-17/hint-and-camera-results.json)
 
 ## Matched views
 
 | State | Before | After |
 |---|---|---|
-| Desktop, original and authored styles | [Before](../../../../../../evidence/v08/kanso-iteration-17/before-desktop.png) | [After](../../../../../../evidence/v08/kanso-iteration-17/after-desktop.png) |
-| 390×640, doubled text, menu open | [Before](../../../../../../evidence/v08/kanso-iteration-17/before-390-menu-2x.png) | [After](../../../../../../evidence/v08/kanso-iteration-17/after-390-menu-2x.png) |
-| 320×568, doubled text | [Before](../../../../../../evidence/v08/kanso-iteration-17/before-320x568-2x.png) | [After](../../../../../../evidence/v08/kanso-iteration-17/after-320x568-2x.png) |
-| 390×420, doubled text | [Before](../../../../../../evidence/v08/kanso-iteration-17/before-390x420-2x.png) | [After](../../../../../../evidence/v08/kanso-iteration-17/after-390x420-2x.png) |
+| Desktop, original and authored styles | [Before](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-iteration-17/before-desktop.png) | [After](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-iteration-17/after-desktop.png) |
+| 390×640, doubled text, menu open | [Before](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-iteration-17/before-390-menu-2x.png) | [After](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-iteration-17/after-390-menu-2x.png) |
+| 320×568, doubled text | [Before](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-iteration-17/before-320x568-2x.png) | [After](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-iteration-17/after-320x568-2x.png) |
+| 390×420, doubled text | [Before](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-iteration-17/before-390x420-2x.png) | [After](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-iteration-17/after-390x420-2x.png) |
 
 Every current element's computed font and line height was recorded before any size changed. Each received twice its own original computed value after responsive redraw settled.
 
@@ -45,7 +45,7 @@ cd /home/nvidia/ping/kanso
 npm run build -- --outDir /tmp/kanso-v08/dist-iteration17-final
 ```
 
-The [neutral fixture instructions](fixture-setup.md) provide fresh private reviewer setup. The matched repair uses [fixture-server.mjs](fixture-server.mjs) with two private copies of the review workspace and the [authored control scene](../../../../../../evidence/v08/kanso-iteration-17/fixture-scene.json). Private runtime data and browser state are excluded from publication.
+The [neutral fixture instructions](fixture-setup.md) provide fresh private reviewer setup. The matched repair uses [fixture-server.mjs](fixture-server.mjs) with two private copies of the review workspace and the [authored control scene](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-iteration-17/fixture-scene.json). Private runtime data and browser state are excluded from publication.
 
 [verify.py](verify.py) is a browser regression against those two private fixtures:
 
@@ -56,7 +56,7 @@ The [neutral fixture instructions](fixture-setup.md) provide fresh private revie
   --output evidence/v08/kanso-iteration-17/replay
 ```
 
-The first regression compared native edit timestamps/nonces as if they were authored content. Its actual differences are retained in [regression-first-probe-metadata.json](../../../../../../evidence/v08/kanso-iteration-17/regression-first-probe-metadata.json). The final test compares user-visible fields, native structure and the camera; it passed.
+The first regression compared native edit timestamps/nonces as if they were authored content. Its actual differences are retained in [regression-first-probe-metadata.json](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-iteration-17/regression-first-probe-metadata.json). The final test compares user-visible fields, native structure and the camera; it passed.
 
 ## Delivery
 

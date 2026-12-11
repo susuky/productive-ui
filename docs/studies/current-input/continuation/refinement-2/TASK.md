@@ -23,6 +23,6 @@ The existing local schedule key and undo history are retained. Session drafts no
 
 ## Evidence
 
-[Validation report](../../../../reviews/v08/mend-refinement-2/review.md) and [provenance](../../../../reviews/v08/mend-refinement-2/provenance.json) document the operated URLs, context isolation, exact enlargement method and real downloads.
+[Validation report](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mend-refinement-2/review.md) and [provenance](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mend-refinement-2/provenance.json) document the operated URLs, context isolation, exact enlargement method and real downloads.
 
 The same owned remote worker performs this implementation and the next Squoosh iteration. MEND browser contexts are closed after their traces are saved. No server restart or Git staging/commit is part of this task.

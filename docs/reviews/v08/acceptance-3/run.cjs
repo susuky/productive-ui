@@ -1,1 +1,0 @@
-const fs=require('fs'),http=require('http');const code=fs.readFileSync(process.argv[2],'utf8');const port=Number(fs.readFileSync(__dirname+'/browser-port.txt','utf8'));const req=http.request({host:'127.0.0.1',port,method:'POST'},res=>{res.pipe(process.stdout)});req.end(code);

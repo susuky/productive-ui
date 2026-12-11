@@ -1,1 +1,0 @@
-return {searchRun:fs.readFileSync(path.join(out,'runners',fs.readdirSync(path.join(out,'runners')).find(x=>x.startsWith('030-'))),'utf8'),kanso:await pages.kanso.locator('body').ariaSnapshot(),atlasControls:await pages.atlas.getByRole('dialog').ariaSnapshot()};

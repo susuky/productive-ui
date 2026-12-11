@@ -1,8 +1,0 @@
-emit({'beforeHelp':page.get_by_role('button',name='說明',exact=True).bounding_box(),'canvas':page.locator('canvas').evaluate_all("(els)=>els.map(e=>JSON.parse(JSON.stringify(e.getBoundingClientRect())))")})
-page.get_by_role('button',name='展開繪圖工具',exact=True).click()
-page.wait_for_timeout(300)
-emit({'afterHelp':page.get_by_role('button',name='說明',exact=True).bounding_box()})
-page.get_by_role('button',name='說明',exact=True).click()
-page.wait_for_timeout(300)
-save('30-native-help-visible')
-emit(page.get_by_role('dialog').aria_snapshot())

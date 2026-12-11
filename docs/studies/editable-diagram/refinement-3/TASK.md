@@ -18,4 +18,4 @@ Understand document upload, parsing, indexing and source-based answers. Download
 - Complete a real native save/reopen with edits and preserved connections.
 - Assign no new score.
 
-This is feedback-informed refinement. The frozen 96/100 verdict remains in [first-verdict.md](../../../reviews/v08/mature-and-diagram-cold-15/first-verdict.md). Original delivery and subsequent refinements are distinguished in [final-review.md](../../../reviews/v08/mature-and-diagram-cold-15/final-review.md).
+This is feedback-informed refinement. The frozen 96/100 verdict remains in [first-verdict.md](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-15/first-verdict.md). Original delivery and subsequent refinements are distinguished in [final-review.md](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-15/final-review.md).

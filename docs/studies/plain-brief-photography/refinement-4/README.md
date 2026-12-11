@@ -8,4 +8,4 @@ Import, download and Undo report their result inside the existing draft menu. Co
 
 The native schema remains manri-inquiry/v1 with its original 14 fields. After the initial online visit installs the local service worker, the complete site and inquiry reopen offline.
 
-[Matched benchmark, native transfer evidence and reproduction instructions](../../../reviews/v08/manri-refinement-60/README.md).
+[Matched benchmark, native transfer evidence and reproduction instructions](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/manri-refinement-60/README.md).

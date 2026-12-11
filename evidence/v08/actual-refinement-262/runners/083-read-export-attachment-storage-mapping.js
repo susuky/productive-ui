@@ -1,1 +1,0 @@
-return JSON.parse(require('node:child_process').execFileSync('python3',['-c','import zipfile,json,sys; print(json.dumps([{ "file":p,"firstAttachment":json.loads(zipfile.ZipFile(p).read("workspace.json"))["attachments"][0]} for p in sys.argv[1:]],ensure_ascii=False))',inputs.kanso,path.join(out,'native/kanso-candidate-export.zip')],{encoding:'utf8'}));

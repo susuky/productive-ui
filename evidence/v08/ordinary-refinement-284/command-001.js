@@ -1,1 +1,0 @@
-const results=[];for(const name of ['frame','manri','morrow','stillwork','borrowed','bookshop']){await openProduct(name);results.push(await loadNative(name));}return results;

@@ -1,3 +1,0 @@
-{
-  "code": "const a=C.A.page;await a.bringToFront();await a.evaluate(()=>scrollTo(0,0));const before=await a.evaluate(()=>({innerWidth,outerWidth,devicePixelRatio,visualScale:visualViewport.scale}));\nconst ids=cp.execFileSync('xdotool',['search','--onlyvisible','--class','Chrome'],{env:{...process.env,DISPLAY:':336'},encoding:'utf8'}).trim().split('\\n');const wins=ids.map(id=>({id,title:cp.execFileSync('xdotool',['getwindowname',id],{env:{...process.env,DISPLAY:':336'},encoding:'utf8'}).trim()}));return {title:await a.title(),before,wins};"
-}

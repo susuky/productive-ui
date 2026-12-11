@@ -2,7 +2,7 @@
 
 [開啟預覽](output/) · [Excalidraw 原生檔](output/document-reader.excalidraw) · [README 用 SVG](output/document-reader.svg) · [PNG](output/diagram.png)
 
-這次修改在 [cold-13 完整獨立 review](../../../reviews/v08/mature-and-diagram-cold-13/final-review.md) 凍結後進行。原本 **90/100** 屬於 refinement 1，分數與證據不動。refinement 2 交給另一位全新 reviewer 評判。
+這次修改在 [cold-13 完整獨立 review](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-13/final-review.md) 凍結後進行。原本 **90/100** 屬於 refinement 1，分數與證據不動。refinement 2 交給另一位全新 reviewer 評判。
 
 ## 閱讀結果
 

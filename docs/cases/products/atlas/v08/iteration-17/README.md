@@ -1,6 +1,6 @@
 # Atlas iteration 17 — complete the daily recording flow at large text sizes
 
-Iteration 17 addresses the seven concrete Atlas findings from [daily cold review 13](../../../../../reviews/v08/daily-final-cold-13/first-verdict.md). The review remains frozen at **82/100** for iteration 16. This document records implementation and verification of iteration 17; the next independent review owns its assessment.
+Iteration 17 addresses the seven concrete Atlas findings from [daily cold review 13](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-final-cold-13/first-verdict.md). The review remains frozen at **82/100** for iteration 16. This document records implementation and verification of iteration 17; the next independent review owns its assessment.
 
 The largest change is in the set logger. At a 390 × 640 viewport, the same 36px input text now fits in a 375px document instead of the iteration-16 document's 522px width. Weight, reps, RPE, Record/Save and the set menu remain available. Fields wrap according to their font-relative intrinsic widths.
 

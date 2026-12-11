@@ -1,5 +1,0 @@
-page.set_viewport_size({'width':1440,'height':900})
-page.goto('http://127.0.0.1:6451/#/');page.wait_for_timeout(1300)
-page.get_by_role('button',name='編輯總覽',exact=True).click();page.wait_for_timeout(300)
-save('22-overview-edit-default')
-emit(page.locator('[data-overview-block-grid]').evaluate("""e=>({classes:e.className,children:[...e.children].map(x=>({tag:x.tagName,cls:x.className,id:x.getAttribute('data-overview-block')})),blocks:[...e.querySelectorAll('[data-overview-block]')].map(x=>({id:x.dataset.overviewBlock,width:x.dataset.width,rect:x.getBoundingClientRect().toJSON(),handle:x.querySelector('summary')?.getAttribute('aria-label')}))})"""))

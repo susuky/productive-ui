@@ -34,7 +34,7 @@ Test sizes: 1440×900, 390×844 and 320×568. Text enlargement captures every HT
 
 A long original Traditional Chinese family brief was entered through the real fields, read from native localStorage, downloaded, imported into a fresh context and reloaded. Failed-write exports and the successful retry are retained.
 
-Full check results and sources: [review](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/brand-first-40/README.md).
+Full check results and sources: [review](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/brand-first-40/README.md).
 
 ## Files
 
@@ -51,4 +51,4 @@ Photography: Zura Modebadze, Elina Fairytale and cottonbro studio through Pexels
 
 The date-specific inquiry path stores its actual chosen date in the portable native draft. Narrow and enlarged-text forms give each field usable width, and the service comparison reads as complete plan sections on a small phone. Full authored notes, original saved references and legacy imports remain available.
 
-[Matched original inputs, all attempts and complete native comparisons](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/ordinary-refinement-44/REPORT.md) record this refinement. The original first handoff remains in the neighboring initial directory.
+[Matched original inputs, all attempts and complete native comparisons](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-refinement-44/REPORT.md) record this refinement. The original first handoff remains in the neighboring initial directory.

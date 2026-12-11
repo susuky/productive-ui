@@ -1,3 +1,0 @@
-{
-  "code": "await C.A.page.getByRole('button',{name:'關閉',exact:true}).click();\nawait C.B.page.getByRole('button',{name:'繼續接件',exact:true}).tap();\nconst d=C.B.page.getByRole('dialog');\nawait d.getByRole('button',{name:'儲存工作單',exact:true}).tap();\nawait C.B.page.waitForTimeout(500);\nreturn {after:await shot('B','B-seed-draft-submit'),controls:await values('B')};"
-}

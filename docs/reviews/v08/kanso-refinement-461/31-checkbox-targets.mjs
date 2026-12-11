@@ -1,6 +1,0 @@
-export default async function(s){
- const p=s.candidatePage;s.page=p;await p.setViewportSize({width:320,height:568});await p.goto(s.noteUrl);await p.getByRole('textbox',{name:'筆記內容',exact:true}).waitFor();
- const checkboxes=await p.locator('.bn-editor input[type=checkbox]').evaluateAll(es=>es.map(e=>({html:e.outerHTML,parent:e.parentElement.outerHTML,rect:e.getBoundingClientRect().toJSON(),parentRect:e.parentElement.getBoundingClientRect().toJSON(),style:{appearance:getComputedStyle(e).appearance,width:getComputedStyle(e).width,height:getComputedStyle(e).height,margin:getComputedStyle(e).margin,transform:getComputedStyle(e).transform},parentStyle:{display:getComputedStyle(e.parentElement).display,padding:getComputedStyle(e.parentElement).padding}})));
- const css=await s.fs.readFile(s.path.join(s.source,'src/visual-direction-444.css'),'utf8');const lines=css.split('\n');const snippets=[];for(let i=0;i<lines.length;i++)if(/checkbox|checkListItem|formatting-focus|writing-insert|mobile-block/i.test(lines[i]))snippets.push({line:i+1,text:lines.slice(Math.max(0,i-3),i+6).join('\n')});
- await s.record('31-checkbox-actual-targets.json',{checkboxes});return{checkboxes,snippets};
-}

@@ -1,1 +1,0 @@
-await S.page.getByRole('button',{name:'設定',exact:true}).click();return {text:await S.page.locator('body').innerText(),inputs:await S.page.locator('input').evaluateAll(a=>a.map(x=>({type:x.type,accept:x.accept,outer:x.outerHTML})))};

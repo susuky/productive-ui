@@ -1,1 +1,0 @@
-await S.page.locator('#workspace-import-files').setInputFiles(S.path.join(S.root,'evidence/v08/skill-cold-400/natives/before-whole-cold-return.zip'));await S.page.waitForTimeout(1200);return {text:await S.page.locator('body').innerText(),capture:await S.capture(S.page,'before-imported-settings')};

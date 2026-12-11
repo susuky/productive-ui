@@ -1,6 +1,6 @@
 # 慢日 MANRI｜台南獨立攝影概念工作室
 
-目前公開版本為 **refinement 19**。詢問草稿原有的參考照片控制可依選取順序上傳多張原圖、預覽、下載原檔與移除；JSON／EML 保留完整原始 bytes、名稱、ID、MIME、大小、日期與尺寸，TXT 保留完整原文與有序圖片資訊。完整長稿、saved／pending 與 11 張原圖已完成原生儲存、重新整理、全新還原及整個瀏覽器冷啟離線重開。[19 凍結來源與原生證據](../../reviews/v08/ordinary-evolution-187/README.md) · [canonical 整合與實際畫面](../../reviews/v08/release-checks/integration-193/README.md)。19 尚無新的獨立評分。
+目前公開版本為 **refinement 19**。詢問草稿原有的參考照片控制可依選取順序上傳多張原圖、預覽、下載原檔與移除；JSON／EML 保留完整原始 bytes、名稱、ID、MIME、大小、日期與尺寸，TXT 保留完整原文與有序圖片資訊。完整長稿、saved／pending 與 11 張原圖已完成原生儲存、重新整理、全新還原及整個瀏覽器冷啟離線重開。[19 凍結來源與原生證據](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-evolution-187/README.md) · [canonical 整合與實際畫面](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/integration-193/README.md)。19 尚無新的獨立評分。
 
 直接開啟 index.html，即可看作品、比較個人人像／家庭日常／個人品牌方案，整理並保留詢問草稿。網站的文案、品牌、方案內容與視覺均已完成。
 
@@ -27,4 +27,4 @@ python3 -m http.server 8940 --bind 127.0.0.1 --directory docs/studies/plain-brie
 第一個運作版本、兩種構圖、後續候選、最終 source、失敗紀錄與實際選擇時間序都在 .artifacts/brand-first-40/。完整結果見 docs/reviews/v08/brand-first-40/README.md。
 
 
-Earlier refinement: [MANRI v2](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/ordinary-refinement-44/photo-final-v2/DELTA.md). The frozen first handoff remains in [initial/](https://susuky.github.io/productive-ui/studies/plain-brief-photography/initial/).
+Earlier refinement: [MANRI v2](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-refinement-44/photo-final-v2/DELTA.md). The frozen first handoff remains in [initial/](https://susuky.github.io/productive-ui/studies/plain-brief-photography/initial/).

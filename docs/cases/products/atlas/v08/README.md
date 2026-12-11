@@ -10,7 +10,7 @@
 
 The unplanned Today card is **121 px shorter** at 1440 × 900; daily journal values share a compact line; recovery date labels remain separated at 390 px. **23/23** related tests, typecheck, production build and normal deployment pass. Exact values, an unrecorded draft and recorded-set corrections survive the operated save/reload flow.
 
-[Independent cold review 12](../../../../reviews/v08/daily-final-cold-12/) scored the previous iteration 15 at **87/100**. Its frozen findings and this implementation’s evidence remain separate.
+[Independent cold review 12](https://github.com/susuky/productive-ui/tree/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-final-cold-12) scored the previous iteration 15 at **87/100**. Its frozen findings and this implementation’s evidence remain separate.
 
 ## Iteration 15
 
@@ -63,14 +63,14 @@ The task and composition refinement at this checkpoint is [iteration 10](iterati
 
 | Review | Artifact actually inspected | Score /100 | Consequential observation |
 |---|---|---:|---|
-| [Initial cold product review](../../../../reviews/v08/cold-products-1/first-report.md) | Original supplied product before its subsequent repair passes | 68 | First findings retained in the original report. |
-| [Acceptance 1](../../../../reviews/v08/acceptance-1/judgments.json) | Supplied v08 snapshot for that review | 74 | Actual set/reload, sleep/date and custom-width operations. |
-| [Acceptance 2](../../../../reviews/v08/acceptance-2/criterion-ledger.md) | Iteration 4 | 68 | Focused weight field fell behind fixed navigation at short height. |
-| [Acceptance 3](../../../../reviews/v08/acceptance-3/criterion-ledger.md) | Iteration 5 | 80 | Completed and reloaded 67.5 kg × 7 at RPE 8.5; retained custom layout and exact 71.312 ms HRV for December 3. The 320 px sleep title wrapped vertically. |
-| [Acceptance 5](../../../../reviews/v08/acceptance-5/criterion-ledger.md) | Iteration 8 | 74 | The real pointer Done/immediate-reload path reverted overview preferences; iteration 9 repairs it. |
-| [Daily products 6](../../../../reviews/v08/daily-products-cold-6/criterion-ledger.md) | Iteration 9 | 84 | Daily adoption yes; the short-height row, customization controls/composition and completed exercise summary motivate iteration 10. |
+| [Initial cold product review](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/cold-products-1/first-report.md) | Original supplied product before its subsequent repair passes | 68 | First findings retained in the original report. |
+| [Acceptance 1](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/acceptance-1/judgments.json) | Supplied v08 snapshot for that review | 74 | Actual set/reload, sleep/date and custom-width operations. |
+| [Acceptance 2](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/acceptance-2/criterion-ledger.md) | Iteration 4 | 68 | Focused weight field fell behind fixed navigation at short height. |
+| [Acceptance 3](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/acceptance-3/criterion-ledger.md) | Iteration 5 | 80 | Completed and reloaded 67.5 kg × 7 at RPE 8.5; retained custom layout and exact 71.312 ms HRV for December 3. The 320 px sleep title wrapped vertically. |
+| [Acceptance 5](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/acceptance-5/criterion-ledger.md) | Iteration 8 | 74 | The real pointer Done/immediate-reload path reverted overview preferences; iteration 9 repairs it. |
+| [Daily products 6](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-products-cold-6/criterion-ledger.md) | Iteration 9 | 84 | Daily adoption yes; the short-height row, customization controls/composition and completed exercise summary motivate iteration 10. |
 
-Iteration 5 addresses the observed focused-input path; iteration 6 addresses the narrow sleep title. Review 4 inspected iteration 7 and recorded the immediate-reload failure repaired by iteration 8. Review 5 inspected iteration 8 in a fresh synthetic account and observed the custom-layout race repaired in iteration 9. The separate daily review 6 operates iteration 9 and records the next actual costs addressed by iteration 10. [Complete review/version index](../../../../reviews/v08/README.md).
+Iteration 5 addresses the observed focused-input path; iteration 6 addresses the narrow sleep title. Review 4 inspected iteration 7 and recorded the immediate-reload failure repaired by iteration 8. Review 5 inspected iteration 8 in a fresh synthetic account and observed the custom-layout race repaired in iteration 9. The separate daily review 6 operates iteration 9 and records the next actual costs addressed by iteration 10. [Complete review/version index](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/README.md).
 
 ## Original v08 implementation and baseline
 
@@ -138,7 +138,7 @@ The original checkpoint remains preserved alongside the completed cold reviews a
 
 ## Earlier independent daily review 7
 
-[Cold review 7](../../../../reviews/v08/daily-products-cold-7/criterion-ledger.md) operated iteration 10 in a fresh fictional workspace and awarded **94/100**. It would use the product daily and affirms world-class quality for the operated training/recovery loop. Its first judgment preceded the rubric and author-run build records; its complete operations, screenshots and remaining costs are retained.
+[Cold review 7](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-products-cold-7/criterion-ledger.md) operated iteration 10 in a fresh fictional workspace and awarded **94/100**. It would use the product daily and affirms world-class quality for the operated training/recovery loop. Its first judgment preceded the rubric and author-run build records; its complete operations, screenshots and remaining costs are retained.
 
 ## Iteration 11: deployed checkpoint
 
@@ -146,7 +146,7 @@ The original checkpoint remains preserved alongside the completed cold reviews a
 
 ## Iteration 12: HRV comparison after applying a range
 
-[Source, matched views and nine actual flows](iteration-12/README.md). The applied custom form collapses, placing the complete 180 px plot in the 390 × 640 first frame after source return/reload. The existing legend explains period means and changes; the 320 px title fits one line. Four matched contexts retain exact readings and routes. The broader [cold review 8](../../../../reviews/v08/daily-products-cold-8/score-ledger.md) scored the previous iteration 11 at 82/100 and retained its daily-use Yes; this subsequent repair has separate author-run evidence.
+[Source, matched views and nine actual flows](iteration-12/README.md). The applied custom form collapses, placing the complete 180 px plot in the 390 × 640 first frame after source return/reload. The existing legend explains period means and changes; the 320 px title fits one line. Four matched contexts retain exact readings and routes. The broader [cold review 8](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-products-cold-8/score-ledger.md) scored the previous iteration 11 at 82/100 and retained its daily-use Yes; this subsequent repair has separate author-run evidence.
 
 ## Iteration 13: find and arrange the desired metric
 

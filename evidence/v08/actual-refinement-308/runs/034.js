@@ -1,1 +1,0 @@
-const browser=await r.stopBrowser('kansoPrepared');const proc=r.backends.first.k;proc.child.kill('SIGTERM');const backend=await proc.exited;await r.fs.writeFile(r.out+'/kanso-prepared-build-three-close.json',JSON.stringify({browser,backend},null,2));return {browser,backend};

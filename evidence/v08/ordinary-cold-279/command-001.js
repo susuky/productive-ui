@@ -1,1 +1,0 @@
-await p.goto('http://127.0.0.1:25660/demo/?scene=inbox&mode=after'); await capture('stillwork-first-1440'); return await ui();

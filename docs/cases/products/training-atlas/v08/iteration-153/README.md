@@ -15,7 +15,7 @@ The enlarged short-phone header adds working height; that regression remains rec
 
 The actual configured-unit replay imports all 33 records and both original images, preserves explicit m/s preferences, and saves 5.3 km / 37 min as canonical 5300 m / 2220 s. That deliberate Saturday edit is separate from the unchanged Monday session shown here.
 
-The [actual integration report](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/release-checks/integration-157/README.md) contains source, build, actual UI and deployment results. The [frozen builder handoff](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-evolution-153/README.md) retains complete native online/offline transfers, original failures and every input.
+The [actual integration report](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/integration-157/README.md) contains source, build, actual UI and deployment results. The [frozen builder handoff](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-evolution-153/README.md) retains complete native online/offline transfers, original failures and every input.
 
 Deployment used the existing service without a backend restart. The public browser loaded the current entry files with no page errors; [deployment.json](deployment.json) contains the observed result.
 

@@ -1,1 +1,0 @@
-await p.getByText('Transfer',{exact:true}).click();const baseline=await grab(()=>p.getByRole('button',{name:'Export workspace',exact:true}).click(),'stillwork-imported-native.json');await p.getByRole('button',{name:'Documents',exact:true}).filter({visible:true}).first().click();await capture('stillwork-documents-1440');return {baseline,ui:await snap('stillwork-documents-1440')};

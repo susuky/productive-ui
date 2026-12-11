@@ -1,6 +1,6 @@
 # 銀鹽 Silver Room — forward execution329
 
-[Open the matched comparison](https://susuky.github.io/productive-ui/cases/?case=silver-room&mode=compare) · [Complete runnable app](https://github.com/susuky/productive-ui/tree/main/docs/reviews/v08/novice-evolution-329)
+[Open the matched comparison](https://susuky.github.io/productive-ui/cases/?case=silver-room&mode=compare) · [Complete runnable app](https://github.com/susuky/productive-ui/tree/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/novice-evolution-329)
 
 A fresh agent received an ordinary film-lab request, the complete existing app and native input, and frozen Productive UI Skill330. It chose and operated two visual compositions, completed a shared phone/laptop service, and retained the first usable result before further feedback.
 
@@ -37,12 +37,12 @@ Whole-browser/server cold return retained saved and unfinished work. First empty
 
 The independent reviewer336 sealed **84/100**, daily-use **Yes**, first-view wow **No**, and world-class **No**, before reading the Skill or competing repositories. Its own criterion weights and first impression were sealed before the operation chain.
 
-[Sealed product score](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-product-cold-336/phase1-sealed-score.json) · [Predeclared criteria](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-product-cold-336/pre-exposure-rubric.json)
+[Sealed product score](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/novice-product-cold-336/phase1-sealed-score.json) · [Predeclared criteria](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/novice-product-cold-336/pre-exposure-rubric.json)
 
 ## Sources and native evidence
 
-- [Complete implementation report](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-evolution-329/report.md)
-- [Source, before/first/final captures, native downloads, original failures and runtime comparison](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/novice-evolution-329/evidence-index.md)
-- [Skill330 and precise contribution attribution](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/skill-evolution-330/README.md)
+- [Complete implementation report](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/novice-evolution-329/report.md)
+- [Source, before/first/final captures, native downloads, original failures and runtime comparison](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/novice-evolution-329/evidence-index.md)
+- [Skill330 and precise contribution attribution](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/skill-evolution-330/README.md)
 
 Chrome152 exited withSIGSEGV during the builder's native export. The same saved state and unchanged product path completed in already-installed Chrome for Testing159, whose location root supplied after that failure. Both runtime observations remain recorded.

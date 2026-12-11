@@ -4,7 +4,7 @@ An empty correspondence desk, a direct complete-contact view and native conversa
 
 The running snapshot is [demo/](demo/). Its frozen baseline is [refinement 37](../refinement-37/demo/). The populated workspace preserves the baseline's visual direction.
 
-[Implementation report, matched views and replay](../../../reviews/v08/stillwork-evolution-65/REPORT.md) contain the full native benchmark and source patch.
+[Implementation report, matched views and replay](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/stillwork-evolution-65/REPORT.md) contain the full native benchmark and source patch.
 
 ## Record changes
 

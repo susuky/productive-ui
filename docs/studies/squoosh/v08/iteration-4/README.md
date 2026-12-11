@@ -12,7 +12,7 @@ The same refinement also compacts the occasional editing controls, gives desktop
 
 | Item | Recorded provenance |
 | --- | --- |
-| Work requested | Direct refinement of the six concrete Squoosh-after findings in the frozen [acceptance-5 criterion ledger](../../../../reviews/v08/acceptance-5/criterion-ledger.md), with an explicit implementation brief from the coordinating agent. |
+| Work requested | Direct refinement of the six concrete Squoosh-after findings in the frozen [acceptance-5 criterion ledger](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/acceptance-5/criterion-ledger.md), with an explicit implementation brief from the coordinating agent. |
 | Baseline | The current iteration-3 source and normal build from `.artifacts/v08/squoosh-options`, copied before editing to `.artifacts/v08/squoosh-iteration-4-before`. Earlier source copies and study evidence were preserved. |
 | Instructions read during this iteration | Repository `AGENTS.md`, the WebCodex task-continuation skill, preceding Squoosh evidence and actual source. |
 | Shipping Productive UI skill | `skills/productive-ui/SKILL.md` was not read or invoked during this iteration. |

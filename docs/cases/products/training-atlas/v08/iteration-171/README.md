@@ -2,7 +2,7 @@
 
 The actual training frontend brings the first set input **116.8125px earlier** at 320×568 with measured 2× text. Ordinary numeric replacement, Undo, Redo, one Save and Reload preserve the intended values during background synchronization. All **98 original records** and both full original media files survive native fresh-account restoration.
 
-[Operate Training Atlas](https://app.training-atlas.workers.dev/) · [Full integration and deployment report](../../../../../reviews/v08/release-checks/integration-171/final-report.md) · [Complete native comparison](../../../../../../evidence/v08/release-checks/integration-171/final-layout-native/native-verification.json)
+[Operate Training Atlas](https://app.training-atlas.workers.dev/) · [Full integration and deployment report](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/integration-171/final-report.md) · [Complete native comparison](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/release-checks/integration-171/final-layout-native/native-verification.json)
 
 ## Matched original workload
 
@@ -16,7 +16,7 @@ Both frontends import the complete original cold161 archive through native resto
 | 390×480 | 2× | 395.171875px | 317.171875px | 78px |
 | 320×568 | 2× | 478.375px | 361.5625px | 116.8125px |
 
-[All raw geometry and text coverage](../../../../../../evidence/v08/release-checks/integration-171/final-layout-native/matched-layout.json). All ten frames have zero horizontal document overflow. Every enlarged-text frame covers all rendered text and finite line heights at 2×, with root 16px and zoom 1.
+[All raw geometry and text coverage](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/release-checks/integration-171/final-layout-native/matched-layout.json). All ten frames have zero horizontal document overflow. Every enlarged-text frame covers all rendered text and finite line heights at 2×, with root 16px and zoom 1.
 
 ### 1440×960, 1× text
 

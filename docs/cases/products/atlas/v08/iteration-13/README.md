@@ -1,6 +1,6 @@
 # Atlas iteration 13 — find a metric and adjust the overview
 
-**Status:** deployed to [Training Atlas](https://app.training-atlas.workers.dev). This scoped refinement addresses the remaining Today-header, metric-catalog and adjustment-affordance observations in [daily review 8](../../../../../reviews/v08/daily-products-cold-8/score-ledger.md). The review's **82/100** remains attached to iteration 11 and its operated scope.
+**Status:** deployed to [Training Atlas](https://app.training-atlas.workers.dev). This scoped refinement addresses the remaining Today-header, metric-catalog and adjustment-affordance observations in [daily review 8](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-products-cold-8/score-ledger.md). The review's **82/100** remains attached to iteration 11 and its operated scope.
 
 [Source patch](source.patch) · [Matched measurements](comparison.json) · [Actual flows](verification.json) · [Public verification](public-verification.json)
 

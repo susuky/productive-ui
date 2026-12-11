@@ -2,7 +2,7 @@
 
 [Use MEND](index.html) · [Task](TASK.md) · [Matched observations](evidence/matched-results.json) · [Focused workflow replay](evidence/verification-followup.json) · [Source changes](source.patch)
 
-[Cold review 8](../../../reviews/v08/polish-cold-8/criterion-ledger.md) preferred the seventh version and scored its operated six-session workflow 90/100. Its remaining deductions identify phone recognition, saved-status placement, secondary schedule type and volunteer visibility at 390 × 400. This direct refinement addresses those observations in the existing header, schedule and editor.
+[Cold review 8](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/polish-cold-8/criterion-ledger.md) preferred the seventh version and scored its operated six-session workflow 90/100. Its remaining deductions identify phone recognition, saved-status placement, secondary schedule type and volunteer visibility at 390 × 400. This direct refinement addresses those observations in the existing header, schedule and editor.
 
 | Same entered work and viewport | Seventh | Eighth |
 |---|---:|---:|

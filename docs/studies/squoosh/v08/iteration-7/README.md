@@ -1,6 +1,6 @@
 # Squoosh — iteration 7
 
-A feedback-informed repair of the two remaining Squoosh findings in [cold review 10](../../../../reviews/v08/polish-cold-10/review.md): useful image inspection while short-window settings are open, and unobstructed sample choices during the real first-install offline notification.
+A feedback-informed repair of the two remaining Squoosh findings in [cold review 10](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/polish-cold-10/review.md): useful image inspection while short-window settings are open, and unobstructed sample choices during the real first-install offline notification.
 
 ## Result
 

@@ -8,6 +8,6 @@ The exact actual-source build is deployed through the existing frontend path. Th
 - [Actual deployment](deployment.json)
 - [Public browser observation](public-browser.json)
 - [Exact source integration](source-integration.json)
-- [Complete report and original evidence](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/atlas-refinement-36/REPORT.md)
+- [Complete report and original evidence](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-refinement-36/REPORT.md)
 
 Sealed daily35 operated the integrated34 frontend: 86/100, daily adoption Yes and world-class No. Fresh daily38 independently operates the integrated36 frontend.

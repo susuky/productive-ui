@@ -2,7 +2,7 @@
 
 [Use MEND](index.html) · [Task](TASK.md) · [Matched observations](evidence/refinement-results.json) · [Actual workflow replay](evidence/verification-followup.json) · [Source patch](source.patch)
 
-The [fresh adoption review](../../../reviews/v08/skill-adoption-cold-9/final-review.md) operated seventh and identified a collision under CSS magnification, the cost of a long fixed editor title, and a possible phone action-layout change. Eighth had already restored the phone wordmark and saved status. This next direct refinement addresses the remaining observations and preserves the completed eighth version.
+The [fresh adoption review](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/skill-adoption-cold-9/final-review.md) operated seventh and identified a collision under CSS magnification, the cost of a long fixed editor title, and a possible phone action-layout change. Eighth had already restored the phone wordmark and saved status. This next direct refinement addresses the remaining observations and preserves the completed eighth version.
 
 ## Result
 

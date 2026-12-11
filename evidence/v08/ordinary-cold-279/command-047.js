@@ -1,1 +1,0 @@
-p.once('dialog',async d=>{fs.appendFileSync(path.join(ev,'native-dialogs.jsonl'),JSON.stringify({product:'bookshop',message:d.message()})+'\n');await d.accept();});await p.getByRole('button',{name:'匯入並取代',exact:true}).click();await capture('bookshop-imported-1440');const initial=await snap('bookshop-imported-1440');return initial;

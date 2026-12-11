@@ -1,1 +1,0 @@
-await S.run(['import','-display',':419','-window','root',S.path.join(S.evidence,'native-save-first-attempt.png')]);return {window:await S.run(['xdotool','getwindowfocus','getwindowname'],{env:{...process.env,DISPLAY:':419'}})};

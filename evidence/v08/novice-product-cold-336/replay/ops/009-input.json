@@ -1,3 +1,0 @@
-{
-  "code": "const a=C.A.page;const s=await shot('A','first-product-failure-redo-disabled');\nconst d=await download('A',()=>a.getByRole('button',{name:'匯出完整工作室',exact:true}).click(),'first-failure-native.json');const j=JSON.parse(fs.readFileSync(d.path,'utf8'));const info={s,download:d,redoDisabled:await a.getByRole('button',{name:'重做上一個操作',exact:true}).isDisabled(),undo:j.state.undo,redo:j.state.redo,historyTail:j.state.history.slice(-4),order:j.state.orders.find(o=>o.number==='SR-0047')};\nfs.writeFileSync(path.join(evidence,'first-product-failure-redo-disabled.json'),JSON.stringify(info,null,2));return info;"
-}

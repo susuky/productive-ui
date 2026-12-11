@@ -21,19 +21,19 @@
 
 最終欄位、格式、下載、View options、展開選項和 Close，在實際操作位置均為 25/25 命中點。格式實際點擊取得焦點，兩種下載完成，Close 回到上傳頁。三筆欄位高度保留 0.14–0.31 px 邊緣差值。
 
-- [控制矩陣](../../../../../evidence/v08/squoosh-iteration-11/required-control-matrix.json)
-- [桌面保留工作與下載](../../../../../evidence/v08/squoosh-iteration-11/desktop-final-results.json)
-- [390 × 844](../../../../../evidence/v08/squoosh-iteration-11/after-390x844-results.json)
-- [320 × 568](../../../../../evidence/v08/squoosh-iteration-11/after-320x568-results.json)
-- [390 × 480](../../../../../evidence/v08/squoosh-iteration-11/after-390x480-results.json)
+- [控制矩陣](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/required-control-matrix.json)
+- [桌面保留工作與下載](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/desktop-final-results.json)
+- [390 × 844](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/after-390x844-results.json)
+- [320 × 568](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/after-320x568-results.json)
+- [390 × 480](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/after-390x480-results.json)
 
 短視窗原型曾讓 sticky Edit 蓋住格式選單：幾何完整但只有 5/25 命中點。最終版改為隨內容捲動，恢復 25/25 並完成切換。桌面原型的 100% 與 Lanczos3 裁切亦已修正；所有失敗與修正證據保留。
 
 | 比較 | Before | After |
 | --- | --- | --- |
-| 390 × 844，2 倍文字 | [凍結版](../../../../../evidence/v08/squoosh-iteration-11/before-390x844-2x-start.png) | [候選](../../../../../evidence/v08/squoosh-iteration-11/after-390x844-2x-start.png) |
-| View options | [凍結版](../../../../../evidence/v08/squoosh-iteration-11/before-390x844-2x-menu.png) | [候選](../../../../../evidence/v08/squoosh-iteration-11/after-390x844-2x-menu.png) |
-| Light 與 Close | [凍結版](../../../../../evidence/v08/squoosh-iteration-11/before-390x844-2x-light.png) | [候選](../../../../../evidence/v08/squoosh-iteration-11/after-390x844-2x-light.png) |
+| 390 × 844，2 倍文字 | [凍結版](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/before-390x844-2x-start.png) | [候選](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/after-390x844-2x-start.png) |
+| View options | [凍結版](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/before-390x844-2x-menu.png) | [候選](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/after-390x844-2x-menu.png) |
+| Light 與 Close | [凍結版](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/before-390x844-2x-light.png) | [候選](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-11/after-390x844-2x-light.png) |
 
 [source.patch](source.patch) 對照凍結來源；[source/](source/) 保留六個 CSS overlay。重建步驟見 [English README](README.md#build-and-serve)，建置輸出見 [build.txt](build.txt)。後續請求寫入 ignored runtime，本輪 server log 已停止追加。
 

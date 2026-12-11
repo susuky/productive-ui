@@ -1,1 +1,0 @@
-const k=pages.kanso;return {url:k.url(),buttons:await k.getByRole('button').evaluateAll(ns=>ns.map(n=>({name:n.getAttribute('aria-label')||n.innerText,title:n.title})).filter(x=>(x.name||'').length<160)),margin:await pages.margin.locator('body').ariaSnapshot(),festival:(await pages.festival.getByRole('main').ariaSnapshot()).slice(0,6000)};

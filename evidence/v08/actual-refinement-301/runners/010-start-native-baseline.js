@@ -1,1 +1,0 @@
-const closed=await closeBrowser();const stopped=await stop('atlas');const server=await start('atlas','baseline','before');const chrome=await browser('baseline');const page=await open('atlas');return {closed,stopped,server,chrome,page};

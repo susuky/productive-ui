@@ -1,1 +1,0 @@
-await page.getByRole('button',{name:'新增工具',exact:true}).click();const s=await snap('new-tool');return {capture:s.capture,aria:s.aria};

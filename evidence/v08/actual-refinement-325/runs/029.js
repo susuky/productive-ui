@@ -1,1 +1,0 @@
-const p=r.pages.candidate;await p.getByRole('button',{name:'Preferences and permissions',exact:true}).click();await p.waitForTimeout(300);return {text:await p.locator('main').innerText(),buttons:await p.getByRole('button').allTextContents()};

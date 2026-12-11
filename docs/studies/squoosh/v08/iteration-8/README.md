@@ -1,6 +1,6 @@
 # Squoosh — iteration 8
 
-[Task](TASK.md) · [Complete upstream patch](upstream-to-iteration-8.patch) · [Iteration 7 → 8 patch](source.patch) · [Validation report](../../../../reviews/v08/squoosh-iteration-8/review.md) · [Matched comparisons](../../../../reviews/v08/squoosh-iteration-8/comparison.json)
+[Task](TASK.md) · [Complete upstream patch](upstream-to-iteration-8.patch) · [Iteration 7 → 8 patch](source.patch) · [Validation report](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/squoosh-iteration-8/review.md) · [Matched comparisons](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/squoosh-iteration-8/comparison.json)
 
 Iteration 8 repairs three operated findings: copy feedback covering essential controls, small phone quality targets, and Resize closing or relocking after a desktop/phone transition.
 
@@ -60,7 +60,7 @@ The app was operated in fresh service-worker-enabled browser contexts with real 
 
 Every output was downloaded through the app and decoded with Pillow. The encoding comparison uses each selected encoder's settings; the table records outputs rather than a matched-quality ranking.
 
-[Structured checks](../../../../reviews/v08/squoosh-iteration-8/validation.json), [measurements](../../../../reviews/v08/squoosh-iteration-8/measurements.json), [raw actions](../../../../reviews/v08/squoosh-iteration-8/events.jsonl), screenshots, traces and real downloads are retained in the review directory. Earlier independent review scores remain unchanged.
+[Structured checks](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/squoosh-iteration-8/validation.json), [measurements](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/squoosh-iteration-8/measurements.json), [raw actions](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/squoosh-iteration-8/events.jsonl), screenshots, traces and real downloads are retained in the review directory. Earlier independent review scores remain unchanged.
 
 ## Build and serve
 

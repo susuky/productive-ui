@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { access, readFile, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, extname, resolve, relative, sep } from 'node:path';
@@ -28,6 +29,32 @@ if (!baseURL) {
 }
 baseURL = baseURL.replace(/\/?$/, '/');
 const url = (query = '') => new URL('cases/' + query, baseURL).href;
+const reportUrl = (report) => report.startsWith('https://') ? report : 'https://github.com/susuky/productive-ui/blob/main/docs/cases/' + report;
+async function repositoryEvidence(href) {
+  const match = href.match(/^https:\/\/github\.com\/susuky\/productive-ui\/(blob|tree)\/([^/]+)\/(.+)$/);
+  assert.ok(match, href);
+  const [, kind, revision, path] = match;
+  const file = decodeURIComponent(path.split(/[?#]/, 1)[0]).replace(/\/$/, '');
+  if (revision === 'main') {
+    await access(resolve(root, file));
+    return;
+  }
+  // Historical cases live in the original Git revision. Local full clones
+  // verify the original object; shallow CI clones request the published path.
+  try {
+    execFileSync('git', ['cat-file', '-e', revision + '^{commit}'], { cwd: root, stdio: 'ignore' });
+  } catch {
+    const response = await fetch(kind === 'blob'
+      ? 'https://raw.githubusercontent.com/susuky/productive-ui/' + revision + '/' + file
+      : href);
+    assert.ok(response.ok, href);
+    await response.body?.cancel();
+    return;
+  }
+  const type = execFileSync('git', ['cat-file', '-t', revision + ':' + file], { cwd: root, encoding: 'utf8' }).trim();
+  assert.equal(type, kind === 'blob' ? 'blob' : 'tree', href);
+}
+
 async function ready(page) {
   await page.locator('#product-select option').first().waitFor({ state: 'attached' });
   await page.waitForFunction(() => ['before-image', 'after-image'].every((id) => {
@@ -55,7 +82,7 @@ async function selected(page, product, view) {
   const publication = expectedPublication(product, view);
   assert.equal(await page.locator('#product-task').textContent(), publication.task);
   assert.equal(await page.locator('#review-verdict').textContent(), publication.review);
-  assert.ok((await page.locator('#report-link').getAttribute('href')).endsWith('/' + publication.report));
+  assert.equal(await page.locator('#report-link').getAttribute('href'), reportUrl(publication.report));
   const images = await page.locator('#product-shots img').evaluateAll((nodes) => nodes.map((img) => ({
     src: new URL(img.currentSrc).pathname, width: img.naturalWidth, height: img.naturalHeight, alt: img.alt
   })));
@@ -75,7 +102,8 @@ try {
     ['kanso', 'skill-cold-400', '../reviews/v08/skill-cold-400/PORTABLE.md']
   ]) {
     const publication = cases.find(product => product.id === id).publicationHistory.find(item => item.release === release);
-    assert.equal(publication.report, report, id + ' historical source report');
+    assert.equal(publication.report, 'https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/' + report.replace(/^\.\.\//, ''), id + ' historical source report');
+    await repositoryEvidence(publication.report);
   }
   await mkdir(output, { recursive: true });
   browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome', headless: true });
@@ -114,16 +142,13 @@ try {
         assert.equal(response.status(), 200, item.href); assert.ok((await response.body()).length > 0);
         record.evidence.push({ label: item.label, href: item.href, status: response.status() });
       } else {
-        const repositoryPrefix = 'https://github.com/susuky/productive-ui/blob/main/';
-        assert.ok(item.href.startsWith(repositoryPrefix), item.href);
-        const evidencePath = resolve(root, decodeURIComponent(item.href.slice(repositoryPrefix.length)));
-        const body = await readFile(evidencePath);
-        assert.ok(body.length > 0, item.href);
-        record.evidence.push({ label: item.label, href: item.href, source: 'repository', path: relative(root, evidencePath), bytes: body.length });
+        await repositoryEvidence(item.href);
+        record.evidence.push({ label: item.label, href: item.href, source: 'repository' });
       }
     }
-    await access(resolve(docs, 'cases', publication.report));
-    assert.ok((await page.locator('#report-link').getAttribute('href')).endsWith('/' + publication.report));
+    if (publication.report.startsWith('https://')) await repositoryEvidence(publication.report);
+    else await access(resolve(docs, 'cases', publication.report));
+    assert.equal(await page.locator('#report-link').getAttribute('href'), reportUrl(publication.report));
     results.cases.push(record);
     await page.locator('.product-method summary').click();
   }

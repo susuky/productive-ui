@@ -2,7 +2,7 @@
 
 Iteration 10 makes the downloadable file follow the current valid image and compression settings immediately. The existing photograph, comparison view, controls and manual camera remain in place while work runs. A failed image now has a local recovery action, and a successful new selection clears that error.
 
-This is a feedback-informed implementation made **after** the independent review was frozen. The [first verdict](../../../../reviews/v08/mature-and-diagram-cold-13/first-verdict.md) and [complete independent review](../../../../reviews/v08/mature-and-diagram-cold-13/final-review.md) remain unchanged: their Squoosh score of **90/100** belongs to frozen iteration 9. A different fresh reviewer will judge iteration 10.
+This is a feedback-informed implementation made **after** the independent review was frozen. The [first verdict](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-13/first-verdict.md) and [complete independent review](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-13/final-review.md) remain unchanged: their Squoosh score of **90/100** belongs to frozen iteration 9. A different fresh reviewer will judge iteration 10.
 
 ## Operated result
 
@@ -17,7 +17,7 @@ The final build is served at **http://127.0.0.1:5934/**. Frozen iteration 9 rema
 | Replace an existing photo with a corrupt file | — | The valid photograph remained visible. Both camera transforms stayed at scale 1.5, x −110, y −231.57421875. Choosing the next valid image cleared the local error. |
 | Keyboard download with enlarged text | — | Quality 41 at actual 200% text: Enter on the pending download produced no file; Enter after readiness downloaded a 419,382-byte JPEG, 3872 × 2592. |
 
-The before files are preserved in the frozen review: [immediate stale q35 download](../../../../reviews/v08/mature-and-diagram-cold-13/photo-immediate-after-q35.webp), [settled q65](../../../../reviews/v08/mature-and-diagram-cold-13/photo-phone-1280-q65-settled.webp), and [settled q35](../../../../reviews/v08/mature-and-diagram-cold-13/photo-1280-q35-settled.webp). New files include [final q65](i10-final-q65.webp), [final q35](i10-final-q35.webp), [rapid final WebP](i10-rapid-final-640-q80.webp), [changed-format JPEG](i10-format-640-q55.jpg), and [recovered output](i10-recovered-output.jpg).
+The before files are preserved in the frozen review: [immediate stale q35 download](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-13/photo-immediate-after-q35.webp), [settled q65](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-13/photo-phone-1280-q65-settled.webp), and [settled q35](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-13/photo-1280-q35-settled.webp). New files include [final q65](i10-final-q65.webp), [final q35](i10-final-q35.webp), [rapid final WebP](i10-rapid-final-640-q80.webp), [changed-format JPEG](i10-format-640-q55.jpg), and [recovered output](i10-recovered-output.jpg).
 
 ![Current settings immediately show Updating in the existing result row](19-final-immediate-q35-updating.jpg)
 

@@ -1,1 +1,0 @@
-const A=pages.atlas;await A.getByText('More',{exact:true}).click();await A.getByRole('button',{name:'Workout images and videos',exact:true}).click();await A.getByRole('dialog').waitFor();return {shot:await snap('atlas','mixed-workout-attachments-before-empty'),aria:await A.getByRole('dialog').ariaSnapshot()};

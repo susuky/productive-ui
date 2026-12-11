@@ -1,1 +1,0 @@
-await r.event({type:'controller-normal-close-requested',pid:process.pid});r.server.close(()=>{void r.event({type:'controller-server-closed',pid:process.pid});});return {controllerPid:process.pid,normalServerCloseRequested:true,productChildrenAlreadyExited:30};

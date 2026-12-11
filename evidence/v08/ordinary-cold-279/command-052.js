@@ -1,1 +1,0 @@
-const slip=await grab(()=>p.getByRole('button',{name:'下載預留單',exact:true}).click(),'bookshop-reservation.txt');await p.getByRole('button',{name:'關閉',exact:true}).click();await p.locator('#navBooks').click();await capture('bookshop-management-1440');return {slip,ui:await snap('bookshop-management-1440')};

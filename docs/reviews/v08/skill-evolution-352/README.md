@@ -6,15 +6,15 @@ A frozen Productive UI package with two reproduced tool repairs and one operated
 
 | Work | Same-input result | Evidence |
 |---|---|---|
-| 345 opened editor, 320 × 844 | Complete 313-character value, dialog bounds, scrollTop 491, caret 313, native modal and 0.5 backdrop retained offline | [Final comparison](../../../../evidence/v08/skill-evolution-352/verified/minimal345-320-after/comparison.json) |
-| 343 opened editor, 1440 × 900 | Complete 754-character value, scrollTop 259, caret 754, native modal and 0.45 backdrop retained offline | [Final comparison](../../../../evidence/v08/skill-evolution-352/verified/atlas343-1440-after/comparison.json) |
-| 343 same content, 320 × 844 | Window scroll 337, textarea scroll 617, full values, geometry, selection, focus and backdrop retained | [Final comparison](../../../../evidence/v08/skill-evolution-352/verified/atlas343-320-after/comparison.json) |
-| Normal screens and selected text | Seven final cases match all independently observed fields; each source remains unchanged | [Capture summary](../../../../evidence/v08/skill-evolution-352/verified/capture-summary.json) |
-| Explicit WinUI query | SwiftUI/JavaFX/Avalonia results become the WinUI route, with Microsoft keyboard, dialog and navigation sources | [Catalog cases](../../../../evidence/v08/skill-evolution-352/catalog/summary.json) |
-| Motion interruption | Arrival resumes at opacity 0.903365; reorder reversal starts at the same painted x, with a 0 px jump | [Same-input motion](../../../../evidence/v08/skill-evolution-352/demo-complete/summary.json) |
-| Branded working product | Same complete records in chart/ledger compositions; save, reload, reopen and JSON export preserve all content at desktop/320 px | [Operated demo results](../../../../evidence/v08/skill-evolution-352/demo-complete/summary.json) |
+| 345 opened editor, 320 × 844 | Complete 313-character value, dialog bounds, scrollTop 491, caret 313, native modal and 0.5 backdrop retained offline | [Final comparison](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/skill-evolution-352/verified/minimal345-320-after/comparison.json) |
+| 343 opened editor, 1440 × 900 | Complete 754-character value, scrollTop 259, caret 754, native modal and 0.45 backdrop retained offline | [Final comparison](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/skill-evolution-352/verified/atlas343-1440-after/comparison.json) |
+| 343 same content, 320 × 844 | Window scroll 337, textarea scroll 617, full values, geometry, selection, focus and backdrop retained | [Final comparison](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/skill-evolution-352/verified/atlas343-320-after/comparison.json) |
+| Normal screens and selected text | Seven final cases match all independently observed fields; each source remains unchanged | [Capture summary](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/skill-evolution-352/verified/capture-summary.json) |
+| Explicit WinUI query | SwiftUI/JavaFX/Avalonia results become the WinUI route, with Microsoft keyboard, dialog and navigation sources | [Catalog cases](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/skill-evolution-352/catalog/summary.json) |
+| Motion interruption | Arrival resumes at opacity 0.903365; reorder reversal starts at the same painted x, with a 0 px jump | [Same-input motion](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/skill-evolution-352/demo-complete/summary.json) |
+| Branded working product | Same complete records in chart/ledger compositions; save, reload, reopen and JSON export preserve all content at desktop/320 px | [Operated demo results](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/skill-evolution-352/demo-complete/summary.json) |
 
-The complete source diff and exact changed-file inventory are in [source.diff](source.diff) and [changed-files.json](changed-files.json). [Benchmark](benchmark.md) preserves the before/after inputs, failures and actual checks. [Sources](sources.md) records full acquisitions and licenses.
+The complete source diff and exact changed-file inventory are in [source.diff](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/skill-evolution-352/source.diff) and [changed-files.json](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/skill-evolution-352/changed-files.json). [Benchmark](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/skill-evolution-352/benchmark.md) preserves the before/after inputs, failures and actual checks. [Sources](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/skill-evolution-352/sources.md) records full acquisitions and licenses.
 
 ## What changed
 
@@ -46,7 +46,7 @@ The motion reference now contains concrete interruption, retarget and slow-inspe
 
 ## Tide room: an operated production example
 
-[Demo source](demo/index.html) is an original fictional harbour observation log. Three records include IDs, times, measured water levels, observers and complete multilingual notes. The input lives in [input.json](demo/input.json). All editing and JSON export use these complete records.
+[Demo source](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/skill-evolution-352/demo/index.html) is an original fictional harbour observation log. Three records include IDs, times, measured water levels, observers and complete multilingual notes. The input lives in [input.json](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/skill-evolution-352/demo/input.json). All editing and JSON export use these complete records.
 
 The existing catalog acquires Hallmark's Almanac material and license; materialize produces the local kit. The custom application uses ordinary HTML/CSS/modules and the kit's motion helpers. A pale chart sheet, dated folio, dark ink and magenta selected point make the working object the identity. Available system sans, Georgia and monospace faces keep the rendered typography local.
 
@@ -61,7 +61,7 @@ The first screenshot exposed inherited body typography flattening the intended d
 
 The test operates empty → loaded → selected → edited → saved → reload → reopen → export, compares every complete output value, checks Escape/focus return, and runs axe on the settled product. It also retargets the actual marker, inspects it at slow speed, and changes reduced motion during movement. There are desktop and 320 px versions of both compositions plus a fresh reduced-motion phone case.
 
-![Chart composition](../../../../evidence/v08/skill-evolution-352/demo-complete/chart-1440-loaded.png)
+![Chart composition](https://raw.githubusercontent.com/susuky/productive-ui/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/skill-evolution-352/demo-complete/chart-1440-loaded.png)
 
 ## Reproduce
 
@@ -83,7 +83,7 @@ python3 -m http.server 26822 --bind 127.0.0.1 \
   --directory docs/reviews/v08/skill-evolution-352
 ~~~
 
-Open `http://127.0.0.1:26822/demo/`, then stop that server when finished. [Neutral reviewer entry](reviewer-entry.md) provides the ordinary brief and setup without the repair diagnosis.
+Open `http://127.0.0.1:26822/demo/`, then stop that server when finished. [Neutral reviewer entry](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/skill-evolution-352/reviewer-entry.md) provides the ordinary brief and setup without the repair diagnosis.
 
 ## Scope and remaining evidence
 
@@ -93,6 +93,6 @@ The platform result supplies official implementation routes. This delivery does 
 
 The sealed 343/345 adoption reports remain unchanged. Their specialist preferences are retained as historical observations: motion and brand production drove this focused implementation; Stitch, Hallmark and Apple retain their actual connected/material/platform routes. A new isolated reviewer will determine adoption after integration.
 
-The full repository link gate reports 252 pre-existing relative links in the frozen 345 upstream-source collection. Its first output is retained in [repo-check-first.log](../../../../evidence/v08/skill-evolution-352/repo-check-first.log). No message refers to 352. The package check covers this new owned delivery and records its actual result.
+The full repository link gate reports 252 pre-existing relative links in the frozen 345 upstream-source collection. Its first output is retained in [repo-check-first.log](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/skill-evolution-352/repo-check-first.log). No message refers to 352. The package check covers this new owned delivery and records its actual result.
 
-[Cleanup](../../../../evidence/v08/skill-evolution-352/cleanup.json) and `worker-completion.json` in the same evidence directory record closed owned processes, drained managed output and released ports. Shipping skills, prior frozen roots and formal product worktrees were not edited. Parent integration owns Git and publication.
+[Cleanup](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/skill-evolution-352/cleanup.json) and `worker-completion.json` in the same evidence directory record closed owned processes, drained managed output and released ports. Shipping skills, prior frozen roots and formal product worktrees were not edited. Parent integration owns Git and publication.

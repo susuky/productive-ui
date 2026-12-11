@@ -1,1 +1,0 @@
-const p=r.pages.kansoFresh;const s=await r.snapshot(p,'kanso-new-work-csv-upload-state');return {tail:s.text.slice(-1900),visibleButtons:await p.getByRole('button').evaluateAll(xs=>xs.filter(x=>x.getBoundingClientRect().height>0).map(x=>({name:x.getAttribute('aria-label'),text:x.innerText}))),inputs:s.controls.filter(x=>x.tag==='INPUT'&&JSON.parse(x.rect).height>0)};

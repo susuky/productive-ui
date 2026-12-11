@@ -55,7 +55,7 @@ A real storage-write exception kept the draft and a reachable Save control. Retr
 
 [Main replay](evolved/replay.mjs) · [Edge cases](evolved/edge-replay.mjs) · [Raw results](evolved/evidence/replay-results.json) · [Edge results](evolved/evidence/edge-results.json) · [Exact patch](evolved/changes.patch).
 
-The original and evolved sources remain separate. Their builder verification is published with its provenance; independent acceptance decisions belong in the [v08 review collection](../../reviews/v08/README.md).
+The original and evolved sources remain separate. Their builder verification is published with its provenance; independent acceptance decisions belong in the [v08 review collection](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/README.md).
 
 
 ## Third ordinary follow-up
@@ -70,7 +70,7 @@ A fourth fresh-context builder received the same ordinary phone-event request, t
 
 The fourth app moves its date into the existing green header and exposes a direct note editor from each expanded handover note. At 390 × 844 the first session moves from y282.09 to y181.69, and four complete sessions fit. The focused note editor keeps Save available on a short phone; original assignments, notes, conflict remedies, persisted work and Undo history remain.
 
-The builder completed 21 operational groups and three direct-file checks. Its first HTML export newline failure and a later time-label clipping observation are kept beside the final passing evidence. Independent review 4 completed the actual before/after note edit, assignments, conflict suggestion, save/reload, Undo and six-session HTML/CSV exports. Its frozen [artifact judgment](../../reviews/v08/acceptance-4/mend-first-verdict.md) prefers the fourth app for event use and also records the full-editor title wrap and larger desktop rows. The final overall acceptance decision is published separately.
+The builder completed 21 operational groups and three direct-file checks. Its first HTML export newline failure and a later time-label clipping observation are kept beside the final passing evidence. Independent review 4 completed the actual before/after note edit, assignments, conflict suggestion, save/reload, Undo and six-session HTML/CSV exports. Its frozen [artifact judgment](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/acceptance-4/mend-first-verdict.md) prefers the fourth app for event use and also records the full-editor title wrap and larger desktop rows. The final overall acceptance decision is published separately.
 
 | Continued phone | Fourth phone |
 | --- | --- |
@@ -80,7 +80,7 @@ The [fifth ordinary continuation](fifth/README.md) completed in 827.905 seconds 
 
 ## Eighth: act on the independent seventh-version review
 
-The [eighth direct refinement](eighth/README.md) keeps mobile identity and saved status in the existing header, raises secondary schedule type and shows all four volunteer choices at 390 × 400. Eight matched groups and five targeted failure/retry/keyboard/export groups pass. The separate [seventh-version review](../../reviews/v08/polish-cold-8/criterion-ledger.md) remains 90/100.
+The [eighth direct refinement](eighth/README.md) keeps mobile identity and saved status in the existing header, raises secondary schedule type and shows all four volunteer choices at 390 × 400. Eight matched groups and five targeted failure/retry/keyboard/export groups pass. The separate [seventh-version review](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/polish-cold-8/criterion-ledger.md) remains 90/100.
 
 ## Ninth: intrinsic header grouping and long editing content
 

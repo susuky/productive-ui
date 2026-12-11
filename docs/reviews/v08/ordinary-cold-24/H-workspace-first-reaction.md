@@ -1,3 +1,0 @@
-# H: immediate workspace reaction
-
-The workspace feels like a competent, restrained inbox: seven complete list entries, a prominent message subject, and a reply composer anchored in the current conversation. The three top-level sections are easy to name and locate. The cool blue-gray palette is quieter and less distinctive than the landing page, so the strongest first-look impression comes from layout clarity rather than personality. I can immediately infer reading, replying and archiving. I have not interacted with its data yet.

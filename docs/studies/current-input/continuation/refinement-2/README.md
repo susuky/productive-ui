@@ -1,6 +1,6 @@
 # MEND — refinement 2
 
-[Open the app](app/) · [Task](TASK.md) · [Source patch](source.patch) · [Validation report](../../../../reviews/v08/mend-refinement-2/review.md)
+[Open the app](app/) · [Task](TASK.md) · [Source patch](source.patch) · [Validation report](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mend-refinement-2/review.md)
 
 This continuation makes unfinished work visible and keeps editing usable with enlarged text. It starts from refinement 1 and preserves the six Saturday sessions, four volunteers, entered handover notes, overlap resolver, export formats and prior undo history.
 
@@ -24,9 +24,9 @@ For text enlargement, every existing element's computed font size was doubled af
 
 Completed flows include a 112-character title, long multiline notes, closing and reloading drafts, direct Resume, ordinary title edits, volunteer assignment, injected device-storage failure, retry, reload, Undo, replacement cover, continuing a draft after cover changes, keyboard navigation and real CSV/HTML downloads. The CSV was parsed with preserved line breaks; the HTML was opened and rendered with all six session headings.
 
-[Raw actions and observations](../../../../reviews/v08/mend-refinement-2/events.jsonl), [structured checks](../../../../reviews/v08/mend-refinement-2/validation.json), screenshots, browser traces and downloaded files are retained under the validation directory.
+[Raw actions and observations](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mend-refinement-2/events.jsonl), [structured checks](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mend-refinement-2/validation.json), screenshots, browser traces and downloaded files are retained under the validation directory.
 
-JavaScript syntax validation passes. The repository link gate reports missing relative targets in separate imported review documents; its complete output is retained in [check-output.txt](../../../../reviews/v08/mend-refinement-2/check-output.txt).
+JavaScript syntax validation passes. The repository link gate reports missing relative targets in separate imported review documents; its complete output is retained in [check-output.txt](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mend-refinement-2/check-output.txt).
 
 ## Run
 

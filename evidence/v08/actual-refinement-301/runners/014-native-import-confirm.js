@@ -1,1 +1,0 @@
-const p=S.pages.atlas;await p.getByRole('button',{name:'確認還原或接續',exact:true}).click();await wait(1200);return await dump('atlas','native-baseline-import-progress');

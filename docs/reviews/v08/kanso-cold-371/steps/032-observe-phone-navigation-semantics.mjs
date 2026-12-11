@@ -1,1 +1,0 @@
-return {aria:await page.locator('body').ariaSnapshot(),formattingVisible:await page.getByRole('toolbar',{name:'文字格式',exact:true}).isVisible()};

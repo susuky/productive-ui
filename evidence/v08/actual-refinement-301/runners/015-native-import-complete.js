@@ -1,1 +1,0 @@
-const p=S.pages.atlas;await p.getByRole('button',{name:'確認還原或接續',exact:true}).waitFor();await p.waitForFunction(()=>[...document.querySelectorAll('button')].some(x=>/^(確認還原或接續|Confirm or resume restore)$/.test(x.textContent)&&!x.disabled),{},{timeout:45000});return await dump('atlas','native-baseline-import-complete');

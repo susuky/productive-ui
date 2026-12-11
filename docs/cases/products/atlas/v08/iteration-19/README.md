@@ -11,7 +11,7 @@ The frozen changes are deployed at http://127.0.0.1:3001/. The final frontend is
 | Enlarged journal columns and date clipping | Cards follow readable text width, headers wrap, native date input reserves enough width, period details wrap | before-journal-1440x900-2x.png → after-journal-1440x900-2x.png; after-journal-date-320-2x.png shows complete12/04/2026 |
 | Session narrative required nested menus | An existing toolbar slot opens the existing training form directly; the narrative sits below the title | after-note-direct-open.png and final-narrative-completed-save-reopen.png |
 
-The evidence files above are in [the evidence directory](../../../../../../evidence/v08/atlas-iteration-19/). Home and journal have matched original-data captures at1440×900,390×640,320×568, and390×420, with normal and independently doubled computed text/line height. Font samples and geometry are retained.
+The evidence files above are in [the evidence directory](https://github.com/susuky/productive-ui/tree/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/atlas-iteration-19). Home and journal have matched original-data captures at1440×900,390×640,320×568, and390×420, with normal and independently doubled computed text/line height. Font samples and geometry are retained.
 
 ## Work continuity
 

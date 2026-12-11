@@ -6,7 +6,7 @@ The integrated actual build retains concurrent checklist and embedded-database w
 - [Actual deployment](deployment.json)
 - [Public browser observation](public-browser.json)
 - [Precise source integration](source-integration.json)
-- [Complete original evidence](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/kanso-refinement-42/implementation-report.md)
+- [Complete original evidence](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-refinement-42/implementation-report.md)
 
 Independent daily41:89.5/100, daily adoption Yes, world-class No for its operated Kanso40 task. The original score remains sealed. Independent daily45 is operating the subsequent integrated42 build from an empty workspace.
 

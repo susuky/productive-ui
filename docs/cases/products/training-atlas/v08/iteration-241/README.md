@@ -16,4 +16,4 @@ Same 91-record native workspace and three original images. Desktop viewport: 144
 - 390/320 px and both forms of 200% text are recorded with the original measurements and responsive-chart qualification.
 - The tested frontend is served by the existing actual application process.
 
-[Complete implementation and evidence](../../../../../reviews/v08/atlas-refinement-241/RESULTS.md).
+[Complete implementation and evidence](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/atlas-refinement-241/RESULTS.md).

@@ -1,1 +1,0 @@
-const p=r.root+'/.artifacts/actual-refinement-308/kanso/kanso-source/src/App.tsx'; const s=await r.fs.readFile(p,'utf8'); const i=s.indexOf('function releaseBackupRequest'); const j=s.indexOf('async function downloadBackup'); return {release:s.slice(i,i+950),download:s.slice(j,j+4300),browsers:[...r.browsers.keys()]};

@@ -14,9 +14,9 @@ This round registers three new independent generations using original queue fixt
 
 First generation took 362.155 seconds. The original tester searched for exact button name “Archive”; this candidate uses “Archive release”. Actual archive, Undo and reload preserve all eight CSV records and all columns. Version1.4.6 accepts both names and keeps all eleven behavioral assertions unchanged. The revision was registered before replaying every original completed output.
 
-The real first-delivery failure is visible editable detail after a search excludes that record. A separate two-line refinement derives detail from the visible collection and refreshes it after search. [Matched before/after observations](../../../evidence/v08/release31-benchmark/trial1-followup/matched-search-observations.json) retain record REL-105 and its unsaved owner when the query is cleared; Save and reload retain the new owner.
+The real first-delivery failure is visible editable detail after a search excludes that record. A separate two-line refinement derives detail from the visible collection and refreshes it after search. [Matched before/after observations](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/release31-benchmark/trial1-followup/matched-search-observations.json) retain record REL-105 and its unsaved owner when the query is cleared; Save and reload retain the new owner.
 
-[Operate the original](../candidates/queue-release31-productive-ui-1/) · [Operate the refinement](../candidates/queue-release31-productive-ui-1-followup/) · [Exact patch](../../../evidence/v08/release31-benchmark/trial1-followup/change.patch)
+[Operate the original](../candidates/queue-release31-productive-ui-1/) · [Operate the refinement](../candidates/queue-release31-productive-ui-1-followup/) · [Exact patch](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/release31-benchmark/trial1-followup/change.patch)
 
 ## All three new independent first deliveries
 
@@ -48,4 +48,4 @@ Trial 1's separate repair remains feedback-informed. It receives no independent 
 
 [Complete replay summary](replay-summary.json) links every new result. Original reports and sources were not edited. These results evaluate behavior; the original visual vote remains attached to its original review.
 
-Three unavailable Stitch attempts remain unavailable. Original failures and evaluator output remain under each run or the [replay evidence](../../../evidence/v08/release31-benchmark/evaluator-replay/complete.json).
+Three unavailable Stitch attempts remain unavailable. Original failures and evaluator output remain under each run or the [replay evidence](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/release31-benchmark/evaluator-replay/complete.json).

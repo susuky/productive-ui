@@ -1,1 +1,0 @@
-await page.getByRole('button',{name:'選家庭',exact:true}).click();const s=await snap('inquiry');return {capture:s.capture,aria:s.aria};

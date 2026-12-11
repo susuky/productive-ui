@@ -1,2 +1,0 @@
-for rel in ['docs/studies/editable-diagram/current-input/TASK.md','docs/studies/editable-diagram/current-input/registration.json','docs/studies/editable-diagram/current-input/output/README.md','docs/studies/editable-diagram/current-input/output/implementation-notes.md','docs/studies/editable-diagram/refinement-1/TASK.md','docs/studies/editable-diagram/refinement-2/TASK.md','docs/studies/editable-diagram/refinement-2/README.md','docs/studies/editable-diagram/refinement-2/evidence/provenance.json']:
- print('\nFILE '+rel+'\n'+(R/rel).read_text())

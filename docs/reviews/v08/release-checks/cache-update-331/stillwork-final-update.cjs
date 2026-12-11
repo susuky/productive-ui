@@ -1,1 +1,0 @@
-await use('stillwork');const update=await updateInstalled();const observed=await observeUpgrade('stillwork','readability-final');fs.writeFileSync(path.join(E,'stillwork-readability-final.json'),JSON.stringify({update,...observed},null,2));return{current:observed.allLoadedSourcesCurrent,update,native:observed.native.filePath};

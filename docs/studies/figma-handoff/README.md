@@ -34,7 +34,7 @@ The eight records are study-authored/sample coffee data. The long record was aut
 | Second working page | Emitted CSS supplies 20px journal spacing, 24px archive spacing and the forest action color |
 | Second-page restore, Undo and download | All eight imported records remain exact |
 
-Evidence: [original data flow](../../../evidence/v08/figma-handoff-20/journey-results.json), [independent consumer](../../../evidence/v08/figma-handoff-20/external-consumer-result.json), [equal-width geometry](../../../evidence/v08/figma-handoff-20/final/component-comparison.json), [full matrix](../../../evidence/v08/figma-handoff-20/final/matched-matrix.json).
+Evidence: [original data flow](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/figma-handoff-20/journey-results.json), [independent consumer](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/figma-handoff-20/external-consumer-result.json), [equal-width geometry](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/figma-handoff-20/final/component-comparison.json), [full matrix](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/figma-handoff-20/final/matched-matrix.json).
 
 ## Reproduce the export
 
@@ -60,7 +60,7 @@ The first operation probe matched the visible row action and hidden detail actio
 
 Figma screenshot URLs returned empty downloads in the execution environment. The tool's inline PNG response supplied the original pixels. A later proposed resize was rejected by automatic approval review over a possible private-content transfer. The final comparison reads the existing 320px instance and renders the browser at the same component width.
 
-[Raw evidence](../../../evidence/v08/figma-handoff-20/) retains original failures, source exports, Figma operations and [replay code](../../../evidence/v08/figma-handoff-20/figma-replay.json).
+[Raw evidence](https://github.com/susuky/productive-ui/tree/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/figma-handoff-20) retains original failures, source exports, Figma operations and [replay code](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/figma-handoff-20/figma-replay.json).
 
 ## Specifications
 

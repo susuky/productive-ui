@@ -10,7 +10,7 @@
 
 Deep-document reading reclaims the mobile formatting row. Selection, source access and deliberate camera position survive reload and return; native object and board-export actions have distinct scopes. **11/11** deep-reading checks and the production build pass. The healthy normal Docker deployment retains the original data mount.
 
-[Independent cold review 12](../../../../reviews/v08/daily-final-cold-12/) scored the previous iteration 13 at **93/100**, with its original arithmetic correction preserved. The new implementation has separate matched captures, real native exports and operated continuity evidence.
+[Independent cold review 12](https://github.com/susuky/productive-ui/tree/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-final-cold-12) scored the previous iteration 13 at **93/100**, with its original arithmetic correction preserved. The new implementation has separate matched captures, real native exports and operated continuity evidence.
 
 ## Iteration 13
 
@@ -63,14 +63,14 @@ The active caret at 390 px width moves from y503.86–526.86, below the reduced 
 
 | Review | Artifact actually inspected | Score /100 | Consequential observation |
 |---|---|---:|---|
-| [Initial cold product review](../../../../reviews/v08/cold-products-1/first-report.md) | Original supplied product before subsequent repair passes | 74 | First findings retained in the original report. |
-| [Acceptance 1](../../../../reviews/v08/acceptance-1/judgments.json) | Supplied v08 snapshot for that review | 74 | Search/write/tag/reload/return, long document, graph and real source canvas. |
-| [Acceptance 2](../../../../reviews/v08/acceptance-2/criterion-ledger.md) | Iteration 3 | 68 | Saved content persisted; narrow canvas framing and a clipped local-graph node failed the observed task gates. |
-| [Acceptance 3](../../../../reviews/v08/acceptance-3/criterion-ledger.md) | Iteration 5 | 78 | Content and source identity persisted; the unselected original-note return and focused-caret resize paths remained unfinished. |
-| [Acceptance 5](../../../../reviews/v08/acceptance-5/criterion-ledger.md) | Iteration 8 | 80 | Content and real source cards persist; short active writing and graph framing remain cramped. |
-| [Daily products 6](../../../../reviews/v08/daily-products-cold-6/criterion-ledger.md) | Iteration 8 | 80 | Daily adoption yes; app Back adds a selection and a second phone card becomes too small. |
+| [Initial cold product review](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/cold-products-1/first-report.md) | Original supplied product before subsequent repair passes | 74 | First findings retained in the original report. |
+| [Acceptance 1](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/acceptance-1/judgments.json) | Supplied v08 snapshot for that review | 74 | Search/write/tag/reload/return, long document, graph and real source canvas. |
+| [Acceptance 2](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/acceptance-2/criterion-ledger.md) | Iteration 3 | 68 | Saved content persisted; narrow canvas framing and a clipped local-graph node failed the observed task gates. |
+| [Acceptance 3](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/acceptance-3/criterion-ledger.md) | Iteration 5 | 78 | Content and source identity persisted; the unselected original-note return and focused-caret resize paths remained unfinished. |
+| [Acceptance 5](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/acceptance-5/criterion-ledger.md) | Iteration 8 | 80 | Content and real source cards persist; short active writing and graph framing remain cramped. |
+| [Daily products 6](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-products-cold-6/criterion-ledger.md) | Iteration 8 | 80 | Daily adoption yes; app Back adds a selection and a second phone card becomes too small. |
 
-Iterations 6 and 7 address those actual graph, return and resize paths. Review 4 ended before its Kanso live review. Review 5 and a separate fresh daily-product review each score iteration 8 at 80/100. The latter would use it daily and observes the exact source-return and second-card costs addressed by iteration 9. [Complete review/version index](../../../../reviews/v08/README.md).
+Iterations 6 and 7 address those actual graph, return and resize paths. Review 4 ended before its Kanso live review. Review 5 and a separate fresh daily-product review each score iteration 8 at 80/100. The latter would use it daily and observes the exact source-return and second-card costs addressed by iteration 9. [Complete review/version index](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/README.md).
 
 ## Original v08 matched comparison
 
@@ -100,8 +100,8 @@ Replay URLs, exact commands, source decisions, raw checks and maintained fixture
 
 ## Earlier independent daily review 7
 
-[Cold review 7](../../../../reviews/v08/daily-products-cold-7/criterion-ledger.md) operated iteration 9 in a fresh fictional workspace and awarded **86/100**. It would use the product daily and identifies further research-workspace craft refinements. Its first judgment preceded the rubric and author-run build records; its complete operations, screenshots and remaining costs are retained.
+[Cold review 7](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-products-cold-7/criterion-ledger.md) operated iteration 9 in a fresh fictional workspace and awarded **86/100**. It would use the product daily and identifies further research-workspace craft refinements. Its first judgment preceded the rubric and author-run build records; its complete operations, screenshots and remaining costs are retained.
 
 ## Iteration 11: faithful relation evidence and complete drawing controls
 
-[Six matched pairs, source, actual operations and deployment](iteration-11/README.md). Database relations show typed field values instead of literal object strings, and native drawing controls open within the available canvas. Empty progress metadata moves into its existing entry; featured titles show an opening affordance and research actions lead the existing More menu. Twenty-three operated browser observations, seven graph tests and typecheck/build pass. The normal production container retains the original data mount, and the public origin serves its Google sign-in entry. The [broader cold review 8](../../../../reviews/v08/daily-products-cold-8/score-ledger.md) remains 78/100 on the previous iteration 10.
+[Six matched pairs, source, actual operations and deployment](iteration-11/README.md). Database relations show typed field values instead of literal object strings, and native drawing controls open within the available canvas. Empty progress metadata moves into its existing entry; featured titles show an opening affordance and research actions lead the existing More menu. Twenty-three operated browser observations, seven graph tests and typecheck/build pass. The normal production container retains the original data mount, and the public origin serves its Google sign-in entry. The [broader cold review 8](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/daily-products-cold-8/score-ledger.md) remains 78/100 on the previous iteration 10.

@@ -1,1 +1,0 @@
-await page.getByLabel('移轉草稿',{exact:true}).click();const s=await snap('options');return {capture:s.capture,aria:s.aria,runnerCorrection:'Summary selector included hidden studio transfer menu; corrected to observed accessible label.'};

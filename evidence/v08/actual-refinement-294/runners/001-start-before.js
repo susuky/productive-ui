@@ -1,1 +1,0 @@
-return {atlas:await start('atlas','main','before'),kanso:await start('kanso','main','before'),browser:await browser('main'),a:await open('atlas'),k:await open('kanso')};

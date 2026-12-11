@@ -1,1 +1,0 @@
-const source=await r.fs.readFile(r.out+'/runs/041.js','utf8');const result=await new (Object.getPrototypeOf(async function(){}).constructor)('r',source.replaceAll('sealed-menu','final-menu'))(r);await r.pages[r.active].setViewportSize({width:1440,height:900});return result;

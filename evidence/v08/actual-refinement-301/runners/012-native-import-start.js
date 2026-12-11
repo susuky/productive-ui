@@ -1,1 +1,0 @@
-const p=S.pages.atlas;await p.getByRole('link',{name:'匯入既有紀錄',exact:true}).click();await p.getByText('從完整備份還原',{exact:true}).click();return {inputs:fs.readdirSync(E).filter(x=>x.endsWith('.atlas')),page:await dump('atlas','native-baseline-import-start')};

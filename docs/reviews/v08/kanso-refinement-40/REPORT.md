@@ -6,14 +6,14 @@ The isolated final candidate preserves the original canvas on its first ordinary
 
 Only **`src/components/CanvasEditor.tsx`** changes. The actual Kanso source still equals the preserved before source. The precise patch passes `git apply --check` against the actual repository. Integration and publication belong to the parent task.
 
-- [Precise final patch](kanso-refinement40.patch)
-- [Complete comparison results](../../../../evidence/v08/kanso-refinement-40/comparisons/summary.json)
-- [Source/build provenance](../../../../evidence/v08/kanso-refinement-40/provenance.json)
-- [Independent operation packet](OPERATIONS.md)
+- [Precise final patch](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-refinement-40/kanso-refinement40.patch)
+- [Complete comparison results](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/comparisons/summary.json)
+- [Source/build provenance](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/provenance.json)
+- [Independent operation packet](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-refinement-40/OPERATIONS.md)
 
 ## Original evidence and scope
 
-The input is the sealed daily-cold-38 review. Its original complete workspace ZIP, native canvas files, screenshots, inputs and operation log were copied unchanged into [original-review](../../../../evidence/v08/kanso-refinement-40/original-review/REPORT.md). The copied records preserve the initial failure as well as the reviewer's later settled success.
+The input is the sealed daily-cold-38 review. Its original complete workspace ZIP, native canvas files, screenshots, inputs and operation log were copied unchanged into [original-review](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/original-review/REPORT.md). The copied records preserve the initial failure as well as the reviewer's later settled success.
 
 The original authored scene has 10 native-exported elements. The workspace note retains 15 stored elements, including the earlier authoring history. The long annotation is:
 
@@ -40,17 +40,17 @@ The reproduced baseline changed the annotation width exactly as the sealed revie
 
 The final first and settled files are completely equal to each other. Compared with the original reload export, their sole raw difference is the source origin, from port 20381 to 20404. Every element field, ID, dimension, complete string and binding is equal. The complete authored workspace note also has zero field differences, including its 15 stored elements and timestamps.
 
-Evidence: [before first differences](../../../../evidence/v08/kanso-refinement-40/before/first-diffs.json), [before settled differences](../../../../evidence/v08/kanso-refinement-40/before/settled-diffs.json), [final first native file](../../../../evidence/v08/kanso-refinement-40/final/first-immediate.excalidraw), [final settled native file](../../../../evidence/v08/kanso-refinement-40/final/later-settled.excalidraw), [every native record field](../../../../evidence/v08/kanso-refinement-40/comparisons/native-records-every-field.json).
+Evidence: [before first differences](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/before/first-diffs.json), [before settled differences](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/before/settled-diffs.json), [final first native file](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/final/first-immediate.excalidraw), [final settled native file](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/final/later-settled.excalidraw), [every native record field](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/comparisons/native-records-every-field.json).
 
 The ordinary two-click native export completed about 1.092 seconds after the selected search result in the reproduced before run and 1.074 seconds in the final run. The elapsed time includes opening the editor and executing its controls; the test added zero delay before the first export. The reproduced before screenshot was captured after the fonts had settled. The sealed screenshot below retains the actual visible clipping.
 
 ### Sealed first failure, 1440 × 900
 
-![Sealed first export frame with the English ending clipped](../../../../evidence/v08/kanso-refinement-40/original-review/kanso-34-fresh-original-canvas.jpg)
+![Sealed first export frame with the English ending clipped](https://raw.githubusercontent.com/susuky/productive-ui/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/original-review/kanso-34-fresh-original-canvas.jpg)
 
 ### Final first export, 1440 × 900
 
-![Final first export with the complete original annotation](../../../../evidence/v08/kanso-refinement-40/final/03-first-immediate.jpg)
+![Final first export with the complete original annotation](https://raw.githubusercontent.com/susuky/productive-ui/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/final/03-first-immediate.jpg)
 
 ### The boundary between imported and edited text
 
@@ -64,12 +64,12 @@ Candidate01 removed the host remeasurement entirely. It passed the original impo
 
 The final candidate completes measurements for actual text edits. The same cold authoring sequence now produces **608 × 75 on its first export**. First and settled exports are completely equal. Reload preserves its full text and geometry; its sole difference is the native `boundElements: null` to `[]` normalization.
 
-- [First candidate source patch](candidate01.patch)
-- [First candidate native output](../../../../evidence/v08/kanso-refinement-40/candidate01/cold-authoring-first.excalidraw)
-- [First candidate visible failure](../../../../evidence/v08/kanso-refinement-40/candidate01/19-cold-authored-long-text.jpg)
-- [Final cold-authoring native output](../../../../evidence/v08/kanso-refinement-40/final/cold-authoring-first.excalidraw)
-- [Final cold-authoring frame](../../../../evidence/v08/kanso-refinement-40/final/19-cold-authored-long-text.jpg)
-- [First/settled/reload complete comparison](../../../../evidence/v08/kanso-refinement-40/final/cold-authoring-diffs.json)
+- [First candidate source patch](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/kanso-refinement-40/candidate01.patch)
+- [First candidate native output](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/candidate01/cold-authoring-first.excalidraw)
+- [First candidate visible failure](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/candidate01/19-cold-authored-long-text.jpg)
+- [Final cold-authoring native output](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/final/cold-authoring-first.excalidraw)
+- [Final cold-authoring frame](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/final/19-cold-authored-long-text.jpg)
+- [First/settled/reload complete comparison](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/final/cold-authoring-diffs.json)
 
 ## 2. Native import uses the prepared empty canvas
 
@@ -88,7 +88,7 @@ The empty-canvas path applies the restored native elements and files through the
 
 The direct native file case preserves all 10 IDs, all geometry, complete multilingual strings, actual arrow bindings, text containers, card links and custom data. The complete raw differences are the seven original `boundElements: null` entries normalized to `[]` and the changed source origin. Immediate, settled, reload and another fresh-context exports all retain these results.
 
-Evidence: [before empty import](../../../../evidence/v08/kanso-refinement-40/before/empty-import-summary.json), [final empty import](../../../../evidence/v08/kanso-refinement-40/final/empty-import-summary.json), [nonempty preservation](../../../../evidence/v08/kanso-refinement-40/final/nonempty-import-summary.json), [fresh-context verification](../../../../evidence/v08/kanso-refinement-40/final/fresh-context-summary.json).
+Evidence: [before empty import](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/before/empty-import-summary.json), [final empty import](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/final/empty-import-summary.json), [nonempty preservation](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/final/nonempty-import-summary.json), [fresh-context verification](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/final/fresh-context-summary.json).
 
 ## 3. Selected content uses the existing Focus control
 
@@ -109,13 +109,13 @@ The original helper snapshots all HTMLElement font sizes together and applies ex
 
 | Matched view | Before | Final |
 |---|---|---|
-| Phone, 390 × 844, all content | [before](../../../../evidence/v08/kanso-refinement-40/before/05-phone-fit.jpg) | [final](../../../../evidence/v08/kanso-refinement-40/final/26-phone-fit-clean.jpg) |
-| Short phone, 390 × 420, all content | [before](../../../../evidence/v08/kanso-refinement-40/before/06-short-fit.jpg) | [final](../../../../evidence/v08/kanso-refinement-40/final/27-short-fit-clean.jpg) |
-| Short phone, true 2×, all content | [before](../../../../evidence/v08/kanso-refinement-40/before/07-short-2x-fit.jpg) | [final](../../../../evidence/v08/kanso-refinement-40/final/28-short-2x-fit-clean.jpg) |
-| Selected Station B | [disabled focus](../../../../evidence/v08/kanso-refinement-40/before/08-station-selected-short-2x.jpg) | [focused result](../../../../evidence/v08/kanso-refinement-40/final/29-station-focus-short-2x-clean.jpg) |
-| Long annotation | Original full string retained | [focus](../../../../evidence/v08/kanso-refinement-40/final/16-annotation-focus-short-2x.jpg), [native pan to ending](../../../../evidence/v08/kanso-refinement-40/final/17-annotation-pan-to-ending-short-2x.jpg) |
+| Phone, 390 × 844, all content | [before](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/before/05-phone-fit.jpg) | [final](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/final/26-phone-fit-clean.jpg) |
+| Short phone, 390 × 420, all content | [before](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/before/06-short-fit.jpg) | [final](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/final/27-short-fit-clean.jpg) |
+| Short phone, true 2×, all content | [before](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/before/07-short-2x-fit.jpg) | [final](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/final/28-short-2x-fit-clean.jpg) |
+| Selected Station B | [disabled focus](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/before/08-station-selected-short-2x.jpg) | [focused result](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/final/29-station-focus-short-2x-clean.jpg) |
+| Long annotation | Original full string retained | [focus](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/final/16-annotation-focus-short-2x.jpg), [native pan to ending](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/final/17-annotation-pan-to-ending-short-2x.jpg) |
 
-Evidence: [typography measurements](../../../../evidence/v08/kanso-refinement-40/comparisons/typography-observations.json), [clean matched state](../../../../evidence/v08/kanso-refinement-40/final/clean-matched-state.json), [native touch observation](../../../../evidence/v08/kanso-refinement-40/final/native-touch-observation.json), [all native record comparisons](../../../../evidence/v08/kanso-refinement-40/comparisons/native-records-every-field.json).
+Evidence: [typography measurements](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/comparisons/typography-observations.json), [clean matched state](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/final/clean-matched-state.json), [native touch observation](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/final/native-touch-observation.json), [all native record comparisons](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/comparisons/native-records-every-field.json).
 
 ## Complete workspace comparison and explicit normalizations
 
@@ -143,13 +143,13 @@ Only `workspace.json` changes among common ZIP members. The importer/editor adds
 
 A second fresh browser context opened the original long document, child and both canvases. All 15 original nonempty document lines, the complete correction and the complete child string were present in the native UI. All original 17 note objects remained unchanged relative to the completed initial import after the subsequent import/reading operations.
 
-- [Every workspace field and record](../../../../evidence/v08/kanso-refinement-40/comparisons/workspace-records-every-field.json)
-- [Explicit normalizations](../../../../evidence/v08/kanso-refinement-40/comparisons/explicit-normalizations.json)
-- [Every normalized fixture block](../../../../evidence/v08/kanso-refinement-40/comparisons/fixture-block-normalization.json)
-- [Common ZIP byte comparison](../../../../evidence/v08/kanso-refinement-40/comparisons/native-package-byte-comparison.json)
-- [Complete original-string comparison](../../../../evidence/v08/kanso-refinement-40/comparisons/complete-original-string-comparison.json)
-- [Authored records and actual relations](../../../../evidence/v08/kanso-refinement-40/comparisons/authored-records-and-relations.json)
-- [Original records after subsequent operations](../../../../evidence/v08/kanso-refinement-40/final/original-records-after-all-operations.json)
+- [Every workspace field and record](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/comparisons/workspace-records-every-field.json)
+- [Explicit normalizations](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/comparisons/explicit-normalizations.json)
+- [Every normalized fixture block](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/comparisons/fixture-block-normalization.json)
+- [Common ZIP byte comparison](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/comparisons/native-package-byte-comparison.json)
+- [Complete original-string comparison](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/comparisons/complete-original-string-comparison.json)
+- [Authored records and actual relations](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/comparisons/authored-records-and-relations.json)
+- [Original records after subsequent operations](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/final/original-records-after-all-operations.json)
 
 ## Failures retained
 
@@ -168,7 +168,7 @@ The sealed failure files, reproduced before failures, candidate01 regression and
 | Premature follow-up probe | A queued canvas step ran while that failed search remained on home and timed out on Return to canvas. It was rerun after observing the actual canvas state. |
 | Repository documentation gate | The shared check exited 1 on the parallel Atlas snapshot's missing rubric/sealed links. The parent task owns the final repository-wide rerun. |
 
-Full details: [failure index](../../../../evidence/v08/kanso-refinement-40/failures.json), [actions.ndjson](../../../../evidence/v08/kanso-refinement-40/actions.ndjson).
+Full details: [failure index](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/failures.json), [actions.ndjson](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/actions.ndjson).
 
 ## Verification and handoff
 
@@ -183,4 +183,4 @@ Both candidate builds passed TypeScript and Vite. The final patch passes the act
 
 Six browser contexts, Chromium and Playwright closed normally. The before, candidate01 and final services were stopped by their owned process IDs and their final output was drained. **Browser and all three services exited 0.** No other runtime was stopped.
 
-[Final build log](../../../../evidence/v08/kanso-refinement-40/final-build.log) · [Validation](../../../../evidence/v08/kanso-refinement-40/validation.json) · [Runtime cleanup](../../../../evidence/v08/kanso-refinement-40/runtime-cleanup.json)
+[Final build log](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/final-build.log) · [Validation](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/validation.json) · [Runtime cleanup](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/kanso-refinement-40/runtime-cleanup.json)

@@ -4,7 +4,7 @@
 
 Refinement 2 improves the diagram's ordinary reading and editing tasks: understand ingestion and question/citation flows at a 680 px README width, then edit a label, move a connected component, save and reopen it in the normal Excalidraw editor.
 
-This is feedback-informed work performed after [cold-13's independent review](../../../reviews/v08/mature-and-diagram-cold-13/final-review.md) was completely frozen. Its **90/100** diagram score belongs to refinement 1 and stays unchanged. This candidate receives a new fresh review.
+This is feedback-informed work performed after [cold-13's independent review](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-13/final-review.md) was completely frozen. Its **90/100** diagram score belongs to refinement 1 and stays unchanged. This candidate receives a new fresh review.
 
 ## Composition
 

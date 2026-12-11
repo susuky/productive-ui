@@ -1,6 +1,6 @@
 # Feedback refinement — Squoosh iteration 9
 
-Continue the existing Squoosh implementation from frozen iteration 8. Repair the concrete findings in [review 12](../../../../reviews/v08/mature-and-diagram-cold-12/final-review.md):
+Continue the existing Squoosh implementation from frozen iteration 8. Repair the concrete findings in [review 12](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-12/final-review.md):
 
 - Keep both complete download targets and result labels visible at 320 × 360 with actual 200% font size and numeric line height.
 - Keep the selected codec glyphs readable in the compact native select.

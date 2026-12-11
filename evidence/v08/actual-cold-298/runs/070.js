@@ -1,1 +1,0 @@
-const p=r.pages.kansoFresh;return {text:(await p.locator('body').innerText()).slice(-3500),listboxes:await p.getByRole('listbox').evaluateAll(es=>es.map(e=>e.outerHTML)),buttons:await p.getByRole('button').allTextContents()};

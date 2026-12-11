@@ -1,1 +1,0 @@
-const href=await page.getByRole('link',{name:'Open live example',exact:true}).getAttribute('href');await page.goto(href,{waitUntil:'domcontentloaded',timeout:30000});await page.waitForTimeout(700);const s=await snap('desktop');return {capture:s.capture,aria:s.aria.slice(0,18000)};

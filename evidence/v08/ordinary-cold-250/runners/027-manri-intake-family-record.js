@@ -1,1 +1,0 @@
-await page.getByRole('button',{name:'收進目前草稿',exact:true}).click();const s=await snap('intake');return {capture:s.capture,aria:s.aria};

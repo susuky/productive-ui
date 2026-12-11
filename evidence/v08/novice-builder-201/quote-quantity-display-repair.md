@@ -1,1 +1,0 @@
-Visual inspection of the downloaded quote found the representative area 0.27846 m² displayed as 0.2785 while its line cost used the full value. Expanded the shared decimal formatter to eight fractional digits. The live breakdown and exported quote now show 0.27846 × 1600 = 445.536; final total remains NT$1,664. Original quote retained as quote-before-quantity-display.html.

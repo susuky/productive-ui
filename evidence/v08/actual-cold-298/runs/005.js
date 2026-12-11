@@ -1,1 +1,0 @@
-await r.pages.main.getByRole('link',{name:'資料與設定',exact:true}).click();return r.slim(await r.snapshot(r.pages.main,'atlas-data-empty'));

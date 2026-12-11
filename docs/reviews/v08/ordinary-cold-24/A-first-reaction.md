@@ -1,3 +1,0 @@
-# A: immediate desktop reaction
-
-The warm paper, deep green selected card, restrained red primary button and serif Chinese type make this feel like a quiet personal tasting notebook. I immediately understand the left list/right detail relationship and notice 記一杯. Large whitespace gives the coffee identity; the giant bean name and pour-over drawing remain secondary to the task. Sample markings are visible without a tutorial. My first concern is whether the illustrated, quotation-like note treatment will handle a long real tasting entry. This is recorded before opening any form.

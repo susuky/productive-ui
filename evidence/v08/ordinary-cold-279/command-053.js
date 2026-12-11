@@ -1,1 +1,0 @@
-await p.getByRole('button',{name:'接續新書草稿',exact:true}).click();await capture('bookshop-pending-1440');return await snap('bookshop-pending-1440');

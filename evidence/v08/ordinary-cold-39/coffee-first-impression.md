@@ -1,2 +1,0 @@
-# First impression, before interaction
-Warm paper palette, serif typography and restrained red/green accents feel coherent and distinctive. Record list, detail and the primary 記一杯 action are immediately clear. Data management lives in one compact header control. Recipe quantities can be scanned at a glance. The illustrated V60 takes generous space but leaves the core record visible. Slightly quiet metadata and small text may become a phone/readability issue; this is a hypothesis to test, not a deduction yet.

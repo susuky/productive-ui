@@ -20,6 +20,6 @@
 
 本輪只修改一個 TypeScript 檔案，第 11 輪的六份 CSS 改善完整沿用。無損 WebP 讓透明圖像的細線與圖形內容保持清楚，格式與品質仍可隨時調整。
 
-[實際 WebP](../../../../../evidence/v08/squoosh-iteration-12/after-transparent-default.webp)、[輸出解碼紀錄](../../../../../evidence/v08/squoosh-iteration-12/decoded-results.json)、[修正後畫面](../../../../../evidence/v08/squoosh-iteration-12/after-transparent-default-desktop.png)與[精確修補檔](source.patch)均已保留。
+[實際 WebP](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-12/after-transparent-default.webp)、[輸出解碼紀錄](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-12/decoded-results.json)、[修正後畫面](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-12/after-transparent-default-desktop.png)與[精確修補檔](source.patch)均已保留。
 
 完整建置命令與驗收範圍見 [English report](README.md)。[從原始版本重建](../../reproduce-12/README.md)已實際完成。此修正不自行重評；原先獨立評分與第 11 輪維持封存。

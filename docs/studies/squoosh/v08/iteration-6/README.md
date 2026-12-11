@@ -67,7 +67,7 @@ The drop area is 310 px rather than 348 px on phones, and the existing image cho
 
 ## Task and instruction provenance
 
-This is a **feedback-informed refinement**, prompted by the remaining Squoosh findings in the frozen [cold review 8 criterion ledger](../../../../reviews/v08/polish-cold-8/criterion-ledger.md). That ledger scores the pre-iteration-5 build; its score is preserved.
+This is a **feedback-informed refinement**, prompted by the remaining Squoosh findings in the frozen [cold review 8 criterion ledger](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/polish-cold-8/criterion-ledger.md). That ledger scores the pre-iteration-5 build; its score is preserved.
 
 Before source edits, iteration 5's source/build were copied to `.artifacts/v08/squoosh-iteration-6-before/`. The full **22-file shipping input** is retained under [input/productive-ui](input/productive-ui/SKILL.md). The implementation actually read the core, Art direction, Typography, Refinement, Frontend engineering and the rendered audit implementation. [registration.json](registration.json) records its source commit and exact read list. This experiment contributes a measured existing-product refinement, with its intervention history.
 
