@@ -193,7 +193,7 @@ try {
   console.error(results.failure); process.exitCode = 1;
 } finally {
   await writeFile(resolve(output, 'results.json'), JSON.stringify(results, null, 2) + '\n');
-  await writeFile(resolve(docs, 'cases/product-checks.json'), JSON.stringify(results, null, 2) + '\n');
+  if (!process.env.VERIFY_OUTPUT_DIR) await writeFile(resolve(docs, 'cases/product-checks.json'), JSON.stringify(results, null, 2) + '\n');
   await browser?.close();
   if (server) await new Promise((accept) => server.close(accept));
 }
