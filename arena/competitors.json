@@ -5,74 +5,297 @@
       "id": "no-skill",
       "name": "No skill",
       "source": null,
-      "setup": "Fresh agent with the task and candidate files."
+      "setup": "Fresh agent with the task and candidate files.",
+      "kind": "control",
+      "focus": "A fresh agent receives the same task, files, tools and budget without an added design skill.",
+      "categories": [
+        "control"
+      ],
+      "serviceMode": "local"
     },
     {
       "id": "productive-ui",
       "name": "Productive UI",
       "source": "https://github.com/susuky/productive-ui",
       "skill": "skills/productive-ui",
-      "setup": "Load the complete skill directory and let its references route by task."
+      "setup": "Load the complete skill directory and let its references route by task.",
+      "focus": "Complete working interfaces from a plain-language task, with visual direction, preserved workflows and browser verification.",
+      "categories": [
+        "new",
+        "existing",
+        "audit"
+      ],
+      "scope": "General product design and frontend work",
+      "serviceMode": "local",
+      "sources": [
+        "https://github.com/susuky/productive-ui/blob/main/skills/productive-ui/SKILL.md"
+      ],
+      "kind": "skill"
     },
     {
       "id": "modern-web-guidance",
       "name": "Modern Web Guidance",
       "source": "https://github.com/GoogleChrome/modern-web-guidance",
-      "setup": "Use the upstream documented install and relevant web guidance skill."
+      "setup": "Use the upstream documented install and relevant web guidance skill.",
+      "focus": "Modern browser APIs, compatibility, accessibility and performance; choosing native platform solutions for implementation.",
+      "categories": [
+        "existing",
+        "audit",
+        "platform"
+      ],
+      "scope": "Web platform implementation",
+      "serviceMode": "local",
+      "sources": [
+        "https://github.com/GoogleChrome/modern-web-guidance/blob/main/README.md"
+      ],
+      "kind": "skill"
     },
     {
       "id": "stitch-skills",
       "name": "Stitch Skills",
       "source": "https://github.com/google-labs-code/stitch-skills",
-      "setup": "Use the upstream documented workflow. Record whether required design services are available."
+      "setup": "Use the upstream documented workflow. Record whether required design services are available.",
+      "focus": "Generate and edit designs through Google Stitch, then turn retrieved screens into frontend implementations.",
+      "categories": [
+        "new"
+      ],
+      "scope": "Stitch design generation and handoff",
+      "serviceMode": "service-assisted",
+      "dependency": "Authenticated Google Stitch MCP",
+      "sources": [
+        "https://github.com/google-labs-code/stitch-skills/blob/main/README.md"
+      ],
+      "kind": "skill"
     },
     {
       "id": "jakub-skills",
       "name": "Jakub Krehel Skills",
       "source": "https://github.com/jakubkrehel/skills",
-      "setup": "Record exactly which upstream design skills were loaded."
+      "setup": "Record exactly which upstream design skills were loaded.",
+      "focus": "Focused review and refinement of layout, typography, color, UI copy, accessibility, component details and motion.",
+      "categories": [
+        "existing",
+        "audit",
+        "interaction"
+      ],
+      "scope": "Interface review and component craft",
+      "serviceMode": "local",
+      "sources": [
+        "https://github.com/jakubkrehel/skills/blob/main/README.md"
+      ],
+      "kind": "skill"
     },
     {
       "id": "taste-skill",
       "name": "Taste Skill",
       "source": "https://github.com/Leonxlnx/taste-skill",
-      "setup": "Use the upstream documented design skill and defaults."
+      "setup": "Use the upstream documented design skill and defaults.",
+      "focus": "Company websites and landing pages with deliberate composition, real imagery, a consistent design system and browser finish checks.",
+      "categories": [
+        "new"
+      ],
+      "scope": "Company websites and landing pages",
+      "serviceMode": "local",
+      "sources": [
+        "https://github.com/Leonxlnx/taste-skill/blob/main/README.md"
+      ],
+      "kind": "skill"
     },
     {
       "id": "impeccable",
       "name": "Impeccable",
       "source": "https://github.com/pbakaus/impeccable",
-      "setup": "Use the upstream documented install; record invoked passes."
+      "setup": "Use the upstream documented install; record invoked passes.",
+      "focus": "Targeted critique and improvement of hierarchy, type, spacing, copy, responsiveness, onboarding and final polish.",
+      "categories": [
+        "new",
+        "existing",
+        "audit"
+      ],
+      "scope": "Broad design improvement toolkit",
+      "serviceMode": "local",
+      "sources": [
+        "https://impeccable.style/",
+        "https://github.com/pbakaus/impeccable"
+      ],
+      "kind": "skill"
     },
     {
       "id": "ui-ux-pro-max",
       "name": "UI UX Pro Max",
       "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "setup": "Use upstream retrieval workflow; record query and relevant references."
+      "setup": "Use upstream retrieval workflow; record query and relevant references.",
+      "focus": "Searchable design guidance for palettes, typography, UI patterns, charts and stack-specific choices; generates reusable design systems.",
+      "categories": [
+        "new",
+        "existing"
+      ],
+      "scope": "Design direction and design systems",
+      "serviceMode": "local",
+      "sources": [
+        "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+      ],
+      "kind": "skill"
     },
     {
       "id": "hallmark",
       "name": "Hallmark",
       "source": "https://github.com/Nutlope/hallmark",
-      "setup": "Use the upstream documented skill and exploration workflow."
+      "setup": "Use the upstream documented skill and exploration workflow.",
+      "focus": "Explore material-based visual themes, build around the visitor's task, then review the result in the browser.",
+      "categories": [
+        "new",
+        "existing",
+        "audit"
+      ],
+      "scope": "Visual themes and page redesign",
+      "serviceMode": "local",
+      "sources": [
+        "https://github.com/Nutlope/hallmark"
+      ],
+      "kind": "skill"
     },
     {
       "id": "diagram-design",
       "name": "Diagram Design",
       "source": "https://github.com/cathrynlavery/diagram-design",
-      "setup": "Use for tasks involving meaningful relationships and diagrams."
+      "setup": "Use for tasks involving meaningful relationships and diagrams.",
+      "focus": "Editorial diagrams in self-contained HTML and SVG, including brand-aware treatment of relationships and structured information.",
+      "categories": [
+        "specialist"
+      ],
+      "scope": "Diagram specialist",
+      "serviceMode": "local",
+      "sources": [
+        "https://github.com/cathrynlavery/diagram-design"
+      ],
+      "coverageNote": "Use a diagram task to assess its specialist scope.",
+      "kind": "skill"
     },
     {
       "id": "apple-design",
       "name": "Apple Design Skill",
       "source": "https://github.com/dickwu/apple-design-skill",
-      "setup": "Use the upstream platform routing relevant to the stated target."
+      "setup": "Use the upstream platform routing relevant to the stated target.",
+      "focus": "A community-maintained reviewer that applies Apple Human Interface Guidelines to native and cross-platform interface work.",
+      "categories": [
+        "existing",
+        "audit",
+        "platform"
+      ],
+      "scope": "Platform conventions and UI review",
+      "serviceMode": "local",
+      "sources": [
+        "https://github.com/dickwu/apple-design-skill"
+      ],
+      "coverageNote": "Use a platform-specific task to assess its specialist scope.",
+      "kind": "skill"
     },
     {
       "id": "combined",
       "name": "Selected combination",
       "source": null,
-      "setup": "Declare every loaded skill and revision; use the same total budget as individual arms."
+      "setup": "Declare every loaded skill and revision; use the same total budget as individual arms.",
+      "kind": "combination",
+      "focus": "A declared combination of skills under one shared total budget.",
+      "categories": [
+        "control"
+      ],
+      "serviceMode": "declared"
+    },
+    {
+      "id": "oil-ui",
+      "name": "Oil UI",
+      "source": "https://github.com/oil-oil/oil-ui",
+      "kind": "skill",
+      "edition": "Open source",
+      "focus": "Establish a visual direction, compare distinct alternatives on request, and refine layouts using desktop and mobile screenshots.",
+      "scope": "Visual direction and screenshot-led refinement",
+      "categories": [
+        "new",
+        "existing",
+        "audit"
+      ],
+      "serviceMode": "local",
+      "setup": "Use the open-source oil-ui skill and record its exact revision. Record optional image or browser tools. Oil UI Pro belongs in a separate licensed arm.",
+      "sources": [
+        "https://github.com/oil-oil/oil-ui",
+        "https://ui.oiloil.org/en/guide/"
+      ],
+      "coverageNote": "Open-source candidate. Oil UI Pro uses separate licensed inputs."
+    },
+    {
+      "id": "frontend-design",
+      "name": "Anthropic Frontend Design",
+      "source": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+      "kind": "skill",
+      "focus": "Choose an intentional visual direction, build it against the brief, and critique typography, composition, content and interaction.",
+      "scope": "New interfaces and visual redesign",
+      "categories": [
+        "new",
+        "existing"
+      ],
+      "serviceMode": "local",
+      "setup": "Load skills/frontend-design from an exact anthropics/skills revision; use the same task and tools as the other arms.",
+      "sources": [
+        "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md"
+      ]
+    },
+    {
+      "id": "interface-design",
+      "name": "Interface Design",
+      "source": "https://github.com/Dammyjay93/interface-design",
+      "kind": "skill",
+      "focus": "Design dashboards, settings and data-heavy product screens with explicit hierarchy and a reusable system of spacing, surfaces and components.",
+      "scope": "Product UI and design-system continuity",
+      "categories": [
+        "new",
+        "existing",
+        "audit"
+      ],
+      "serviceMode": "local",
+      "setup": "Use the core interface-design skill. Start with identical existing design-system files and record any system.md created during the run.",
+      "sources": [
+        "https://github.com/Dammyjay93/interface-design"
+      ]
+    },
+    {
+      "id": "web-design-guidelines",
+      "name": "Vercel Web Design Guidelines",
+      "source": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines",
+      "kind": "skill",
+      "focus": "Review UI code for practical accessibility and usability issues in semantics, focus, forms, motion, overflow and performance.",
+      "scope": "Implementation audit",
+      "categories": [
+        "existing",
+        "audit"
+      ],
+      "serviceMode": "local",
+      "setup": "Load the skill and its bundled guideline snapshot. Use an audit or repair brief and record both versions.",
+      "sources": [
+        "https://vercel.com/docs/agent-resources/skills",
+        "https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md"
+      ]
+    },
+    {
+      "id": "emil-design-eng",
+      "name": "Emil Design Engineering",
+      "source": "https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng",
+      "kind": "skill",
+      "focus": "Refine press and hover feedback, popovers, tooltip timing and animation decisions, including where frequent actions benefit from less motion.",
+      "scope": "Component interaction and motion",
+      "categories": [
+        "existing",
+        "interaction"
+      ],
+      "serviceMode": "local",
+      "setup": "Load emil-design-eng at a recorded revision. Declare any additional animation skills as a combination arm.",
+      "sources": [
+        "https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md",
+        "https://github.com/emilkowalski/skills/blob/main/README.md"
+      ]
     }
-  ]
+  ],
+  "sourcesCheckedAt": "2026-12-11",
+  "catalogMethod": "Documented focus from maintainer sources. Historical coverage identifies the frozen 2026-12-04 queue batch; each later admitted attempt retains its own tested revision and conditions."
 }

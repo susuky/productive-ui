@@ -11,7 +11,7 @@ function render() {
   const query = input.value.trim().toLocaleLowerCase();
   let count = 0;
   cards.forEach(card => {
-    const matches = (category === 'all' || card.dataset.category === category) &&
+    const matches = (category === 'all' || card.dataset.category === category || card.dataset.access === category) &&
       (!query || (card.dataset.search + ' ' + card.textContent).toLocaleLowerCase().includes(query));
     card.hidden = !matches;
     if (matches) count += 1;

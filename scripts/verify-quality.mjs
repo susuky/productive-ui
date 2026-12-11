@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,stat} from 'node:fs/promises';
 import {resolve,extname} from 'node:path';
 import {chromium} from 'playwright';
 import {auditInterface} from '../skills/productive-ui/scripts/audit-interface.mjs';
@@ -14,8 +14,9 @@ const server=createServer(async(req,res)=>{
   try{
     const parts=new URL(req.url,'http://localhost').pathname.split('/').filter(Boolean),version=parts.shift();
     if(!roots[version]){res.writeHead(404);res.end();return;}
-    const file=resolve(roots[version],parts.join('/')||'index.html');
+    let file=resolve(roots[version],parts.join('/')||'index.html');
     if(!file.startsWith(roots[version]+'/')){res.writeHead(404);res.end();return;}
+    if((await stat(file)).isDirectory())file=resolve(file,'index.html');
     const data=await readFile(file);
     res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream'});res.end(data);
   }catch{res.writeHead(404);res.end();}
@@ -99,7 +100,7 @@ try{
     assert.deepEqual(failures,[]);
   });
 
-  await check('workspace and install share the phone header and remain in the first frame at true 2x text',async()=>{
+  await check('product collection and install share the phone header and remain in the first frame at true 2x text',async()=>{
     for(const width of [320,390])for(const two of [false,true]){
       const page=await browser.newPage({viewport:{width,height:420}});
       await page.goto(base+'/current/index.html');
@@ -110,12 +111,16 @@ try{
         for(const r of rows){r.e.style.setProperty('font-size',r.font*2+'px','important');if(r.line!=='normal')r.e.style.setProperty('line-height',parseFloat(r.line)*2+'px','important');}
         return rows.map(({e,...r})=>({...r,actualFont:getComputedStyle(e).fontSize,actualLine:getComputedStyle(e).lineHeight,actualAppearance:getComputedStyle(e).appearance}));
       });
-      const entry=await page.getByRole('link',{name:'Open workspace',exact:true}).boundingBox();
+      const workLink=page.getByRole('link',{name:'The work',exact:true});
+      const entry=await workLink.boundingBox();
       const install=await page.getByRole('button',{name:'Copy install command',exact:true}).boundingBox();
       for(const box of [entry,install])assert.ok(box&&box.x>=0&&box.x+box.width<=width+1&&box.y>=0&&box.y+box.height<=420&&box.height>=44);
       assert.ok(Math.abs((entry.y+entry.height/2)-(install.y+install.height/2))<8);
       if(two){assert.ok(fonts.some(r=>r.tag==='HTML'));assert.ok(fonts.every(r=>Math.abs(parseFloat(r.actualFont)-r.font*2)<.02));assert.ok(fonts.every(r=>r.actualAppearance===r.appearance));}
-      result.observations.push({fixture:'first-frame-workspace-entry',viewport:{width,height:420},two,entry,install,fonts});
+      result.observations.push({fixture:'first-frame-product-collection',viewport:{width,height:420},two,entry,install,fonts});
+      await workLink.click();
+      await page.waitForURL('**/work/');
+      assert.ok(await page.getByRole('searchbox',{name:'Find a project',exact:true}).isVisible());
       await page.close();
     }
   });
