@@ -20,7 +20,7 @@ Xvfb PID3753711 and its private display:1 were closed at14:51:27 with exit0. All
 
 `raw/after-013-reconnected-draft-saved.json` contains the complete saved repository. Both continuation attempts compared every record field and the complete outbox with that receipt before clicking Create backup. They retained92 records and an empty outbox.
 
-The original interrupted downloads remain in `evidence/v08/atlas-evolution-196/exports/` with their original `.crdownload` names. They have not been promoted or renamed to completed native exports. The read-only `inspect-interrupted-native.py` helper inspects existing frame lengths, complete records and full original PNG bytes and writes a separate result.
+The original interrupted downloads are preserved at the [historical release revision](https://github.com/susuky/productive-ui/tree/af86070e68417c0d305a4a725a20a40cea198f64/evidence/v08/atlas-evolution-196/exports) with their original `.crdownload` names; the incomplete binaries were removed from the maintained checkout during closeout. They have not been promoted or renamed to completed native exports. The read-only `inspect-interrupted-native.py` helper inspects existing frame lengths, complete records and full original PNG bytes and writes a separate result.
 
 ## Fixed source lifetime inspection
 

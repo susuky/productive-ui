@@ -130,7 +130,7 @@ Four original downloads did not reach a browser-completed event in the earlier p
 3. Same target profile, Chrome152 headful: confirmed SIGTRAP about240ms after download start.
 4. Original source90, Chrome152 headful after its first reconnect: confirmed SIGSEGV at the completion boundary.
 
-The files had complete native framing, complete90/92 domain values and all three exact original PNG payloads. They were retained as interrupted files, never promoted to completed exports. The original native comparison false result and all full differences remain.
+The files had complete native framing, complete90/92 domain values and all three exact original PNG payloads. They were retained as interrupted files, never promoted to completed exports; the original partial downloads are available at the [historical release revision](https://github.com/susuky/productive-ui/tree/af86070e68417c0d305a4a725a20a40cea198f64/evidence/v08/atlas-evolution-196/exports). The original native comparison false result and all full differences remain.
 
 Chrome stderr did not provide a decisive fatal assertion or stack. The local export uses copied byte-backed native chunks and a60-second object-URL release; the observed failures occurred within a fraction of a second. No application Blob/OPFS lifetime workaround was added.
 
