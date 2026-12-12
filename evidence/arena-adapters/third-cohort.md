@@ -55,3 +55,7 @@ The first night-rail-candidate-2 observation passed the preserved timetable and 
 ## [Seat v8](third-v8-seat.patch) · Waiting guests need an empty place
 
 The seat-v7 replay of seating-plan-frontend-design-2 reached the refusal to place a waiting guest in occupied H4. Its dialog omits occupied seats and states that waiting guests need an empty place. The adapter recognizes that explicit refusal, then checks the unchanged full assignments and continues. The original seat-v7 replay is retained. No submitted source, action outcome or expected record changed.
+
+## [Rail v5](third-v5-rail.patch) · Train buttons and service notes
+
+The first night-rail-candidate-1 observation reached all three active layouts but did not open its Service note for S08 dialog. The keyboard lookup also selected the text within Onward train S04 instead of its named button. The adapter recognizes First train, Onward train and Second train prefixes, including when checking the complete eligible set. It opens a visible note control when the required note is not already displayed, reads the original multiline content, and closes the dialog. The first rail-v4 report remains available. Train eligibility, transfer minutes, favorites and full original-record comparisons are unchanged.

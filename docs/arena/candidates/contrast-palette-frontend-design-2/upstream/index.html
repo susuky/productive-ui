@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kestrel palette · Contrast Ratio</title>
+  <link rel="canonical" href="https://www.siegemedia.com/contrast-ratio">
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" type="image/png" href="about:blank">
+</head>
+<body>
+  <!-- Offline study copy. Changes and upstream source are documented in ../SOURCE.md. -->
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4L4 16Zm10-10 4 4"/></symbol>
+    <symbol id="yes" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="no" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header class="mast">
+    <h1><span>contrast</span> <span>ratio</span></h1>
+    <button id="download" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+      Download JSON
+    </button>
+  </header>
+  <main>
+    <section id="palette" aria-labelledby="projectTitle">
+      <div class="heading">
+        <h2 id="projectTitle">Kestrel palette</h2>
+        <button class="smallScreen" id="toCalculator">Calculator <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+        <span id="summary" role="status"></span>
+      </div>
+      <div class="context"><span>Normal text needs <b>4.5:1</b> or higher</span></div>
+      <table aria-label="Text colors on each surface">
+        <thead><tr id="columns"><td><div class="axes"><span>Surface →</span><span>Text ↓</span></div></td></tr></thead>
+        <tbody id="pairs"></tbody>
+      </table>
+      <p class="tip"><svg aria-hidden="true"><use href="#pencil"/></svg> Edit a color by name. Select a sample to try it in the calculator.</p>
+    </section>
+    <section id="calculator" aria-labelledby="calculatorTitle">
+      <div class="heading">
+        <h2 id="calculatorTitle" tabindex="-1">Calculator</h2>
+        <button id="toPalette" class="smallScreen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg> Palette</button>
+      </div>
+      <p class="context"><strong id="pairName">Custom pair</strong> <span>Edits stay here.</span></p>
+      <div class="preview">
+        <div class="color-display" id="backgroundDisplay">
+          <div class="specimen">Kestrel
+            <svg viewBox="0 0 110 76" aria-hidden="true" class="bird">
+              <path d="M2 9 47 21 72 38 84 34Q94 28 100 35L108 38 101 39 94 43 85 51 63 55 36 73 26 68 49 47 37 39 12 25 33 31 7 17 31 23ZM72 32 56 21 82 4 78 14 88 6 83 17 80 28Z"/>
+            </svg>
+          </div>
+          <p>A kestrel <em>hovers</em> over <b>rye.</b></p>
+        </div>
+        <div class="color-display" id="foregroundDisplay"></div>
+      </div>
+      <div class="controls">
+        <div class="foreground">
+          <label for="foreground">Text color</label>
+          <div class="input-wrapper">
+            <input id="foregroundColorPicker" class="color-picker" type="color" aria-label="Text color picker">
+            <input id="foreground" class="text-input" value="hsla(200,0%,0%,.7)" spellcheck="false" autocomplete="off">
+          </div>
+          <div class="light">Relative luminance <output for="foreground" class="rl" aria-label="Text relative luminance"></output></div>
+        </div>
+        <button id="swap" aria-label="Swap colors">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 20V4m-5 5 5-5 5 5M16 4v16m-5-5 5 5 5-5"/></svg>Swap
+        </button>
+        <div class="background">
+          <label for="background">Background</label>
+          <div class="input-wrapper">
+            <input id="backgroundColorPicker" class="color-picker" type="color" aria-label="Background color picker">
+            <input id="background" class="text-input" value="white" spellcheck="false" autocomplete="off">
+          </div>
+          <div class="light">Relative luminance <output for="background" class="rl" aria-label="Background relative luminance"></output></div>
+        </div>
+      </div>
+      <div class="reading">
+        <output for="background foreground" class="contrast" aria-live="polite">
+          <strong>?</strong><span class="error"></span><span id="decision"></span>
+        </output>
+        <button id="copyLink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3M7 10l-3 3a5 5 0 0 0 7 7l3-3M8 16l8-8"/></svg><span aria-live="polite">Copy link</span></button>
+      </div>
+      <section id="results">
+        <div>Precise contrast <output for="background foreground" id="preciseContrast" aria-label="Precise contrast"></output></div>
+        <output for="background foreground" id="wcag"></output>
+      </section>
+    </section>
+  </main>
+  <footer>
+    <span>By <a href="http://lea.verou.me" rel="noopener" target="_blank">Lea Verou</a> and <a href="https://github.com/SethFalco">Seth Falco</a></span>
+    <a href="https://www.w3.org/TR/WCAG/#contrast-minimum">WCAG 2.1</a>
+    <a href="https://github.com/siege-media/contrast-ratio">GitHub</a>
+    <a href="MIT-LICENSE">MIT license</a>
+    <a class="siege" href="https://www.siegemedia.com"><img src="./sm-logo.svg" alt=""> Siege Media</a>
+  </footer>
+  <dialog id="editor" aria-labelledby="editTitle">
+    <form id="editForm" novalidate>
+      <h2 id="editTitle"></h2>
+      <p id="editScope"></p>
+      <label for="hex">Hex color</label>
+      <div class="input-wrapper">
+        <span id="swatch"></span>
+        <input id="hex" spellcheck="false" aria-describedby="hint" autocomplete="off" autofocus>
+      </div>
+      <p id="hint" role="status"></p>
+      <div class="actions">
+        <button type="button" id="cancelEdit">Cancel</button>
+        <button type="submit">Save color</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="incrementable/incrementable.js" id="incrementable"></script>
+  <script src="color.js"></script>
+  <script src="contrast-ratio.js"></script>
+  <script src="palette.js"></script>
+</body>
+</html>

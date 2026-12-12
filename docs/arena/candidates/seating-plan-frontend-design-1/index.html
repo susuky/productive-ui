@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Maple Hall winter supper</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="plan.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="undo-icon" viewBox="0 0 24 24"><path d="m8 4-6 6 6 6M3 10h11a7 7 0 0 1 7 7v2"/></symbol>
+      <symbol id="folder" viewBox="0 0 24 24"><path d="M2 18V5q0-1 1-1h6l3 3h8v3M2 19l3-9h17l-3 10H3z"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+      <symbol id="swap" viewBox="0 0 24 24"><path d="M2 8h19l-5-5M22 16H3l5 5"/></symbol>
+      <symbol id="star" viewBox="0 0 64 64">
+        <path id="twig" d="M32 32V2m-7 6 7 7 7-7M22 15l10 10 10-10"/>
+        <use href="#twig" transform="rotate(60 32 32)"/><use href="#twig" transform="rotate(120 32 32)"/>
+        <use href="#twig" transform="rotate(180 32 32)"/><use href="#twig" transform="rotate(240 32 32)"/>
+        <use href="#twig" transform="rotate(300 32 32)"/>
+      </symbol>
+    </defs>
+  </svg>
+  <main>
+    <header>
+      <div class="brand">
+        <svg class="icon rosette" aria-hidden="true"><use href="#star"/></svg>
+        <div><h1 id="event">Maple Hall winter supper</h1><time id="date"></time></div>
+      </div>
+      <nav aria-label="Plan actions">
+        <button id="undo" disabled><svg class="icon" aria-hidden="true"><use href="#undo-icon"/></svg>Undo</button>
+        <button id="open"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>Open<span> plan</span></button>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+        <button id="download" class="primary"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Download<span> plan</span></button>
+      </nav>
+    </header>
+    <section aria-labelledby="waiting-title">
+      <div class="line"><h2 id="waiting-title">Waiting <span id="count"></span></h2><span class="hint">Select a guest or place</span></div>
+      <div id="waiting"></div>
+    </section>
+    <section aria-labelledby="tables-title">
+      <div class="line"><h2 id="tables-title">Tables</h2><span id="totals"></span></div>
+      <div id="tables"></div>
+    </section>
+    <div class="notice" id="status" role="status"></div>
+  </main>
+  <dialog id="picker" aria-labelledby="action" aria-describedby="reason">
+    <div class="top">
+      <button id="close-picker" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      <h2 id="action"></h2>
+      <div id="subtitle"></div>
+      <p id="note"></p>
+      <p id="reason" role="status"></p>
+    </div>
+    <div id="choices"></div>
+    <div class="foot">
+      <button id="remove">Move to waiting</button>
+      <button id="cancel">Cancel</button>
+    </div>
+  </dialog>
+</body>
+</html>

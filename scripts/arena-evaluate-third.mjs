@@ -30,14 +30,14 @@ function localServer(fixture,submitted){
   });
 }
 
-export async function evaluateDomain(run,{root,out,published=false,publishSource=false}){
+export async function evaluateDomain(run,{root,out,published=false,publishSource=false,starterDirectory=null}){
   const {task,id}=run, directory=join(root,'arena/third-cohort'),fixture=join(directory,task);
   const protocol=await readJSON(join(directory,'protocol.json')),candidate=resolve(root,run.candidate);
   const entry=run.entry||protocol.runtime.entry[task];
   const views=Object.fromEntries(names.map((name,i)=>[name,protocol.visual.viewports[i]]));
   const obs={actions:[],downloads:[],workflows:[],infrastructure:[]};
   const report={kind:'agent-evaluation',prompt:'arena/third-cohort/'+task+'/TASK.md',...run,entry,
-    formatVersion:1,evaluatorRevision:task+'-'+({'seating-plan':'v8','night-rail':'v4','contrast-palette':'v2'}[task]),generatedAt:new Date().toISOString(),published,
+    formatVersion:1,evaluatorRevision:task+'-'+({'seating-plan':'v8','night-rail':'v5','contrast-palette':'v2'}[task]),generatedAt:new Date().toISOString(),published,
     environment:{channel:'chrome',browser:null,deviceScaleFactor:1,reducedMotion:'reduce'},
     method:{...views,entry,protocol:'arena/third-cohort/protocol.json',states:protocol.visual.states,
       initial:protocol.visual.initial,active:protocol.visual.active[task],
@@ -46,7 +46,7 @@ export async function evaluateDomain(run,{root,out,published=false,publishSource
     timing:{clockOrigin:null,startedAt:null,finishedAt:null,builderObservedWorkingSeconds:null,method:null,assistance:null,interruptions:null,...run.timing},
     checks:protocol.tasks[task].map(([key,name])=>({key,name,status:'unassessed'})),
     observations:obs,screenshots:{},activeScreenshots:{},visualVotes:[],consoleErrors:[]};
-  const server=localServer(fixture,join(candidate,dirname(entry)));
+  const server=localServer(starterDirectory||fixture,join(candidate,dirname(entry)));
   let browser,origin;
   async function session(view,fn,{keyboard=false,starter=false,stage='task'}={}){
     const context=await browser.newContext({viewport:views[view],reducedMotion:'reduce',deviceScaleFactor:1,
@@ -474,7 +474,7 @@ async function rail(fixture){
     if(await tab.count()===1&&(await tab.getAttribute('aria-pressed')==='false'||await exists(tableView)))await act(ui,tab);
   }
   async function service(ui,id,action){
-    const direct=ui.p.getByRole('button',{name:new RegExp('^'+id+'\\b','i')}).filter({visible:true});
+    const direct=ui.p.getByRole('button',{name:new RegExp('^(?:(?:first|onward|second) train )?'+id+'\\b','i')}).filter({visible:true});
     if(action!==starRe&&await direct.count()===1)return direct.first();
     const row=await nearest(controls(ui.p,action),token(id));
     if(row)return row;
@@ -539,7 +539,7 @@ async function rail(fixture){
       const option=await service(ui,id,/\b(?:choose|select|take|connect|pick|book|use|plan|continue)\b/i);
       if(!await option.isEnabled())unknown('Inspect connection '+id+' at '+minutes+' minutes');
     }
-    const trains=ui.p.getByRole('button',{name:/^S\d+\b/i}).filter({visible:true});
+    const trains=ui.p.getByRole('button',{name:/^(?:(?:onward|second) train )?S\d+\b/i}).filter({visible:true});
     if(await trains.count()){
       const found=[];
       for(const button of await trains.all()){
@@ -583,7 +583,12 @@ async function rail(fixture){
           await press(ui,/^Favorite M43$/);
           await ui.p.goto(ui.url);await ready(ui);await timetable(ui);
           await requireNames(ui,/sample|fictional|demo/i,/M43/,/S08/);
-          await requireNames(ui,/Use the "Bay" exit\.\s*Lift beside coach 3\./i);
+          const note=/Use the "Bay" exit\.\s*Lift beside coach 3\./i;
+          if(!note.test(await visible(ui))){
+            await press(ui,/\b(?:service )?notes?(?: for)? S08\b/i);
+            await requireNames(ui,note);
+            await press(ui,/^close(?: note)?$/i,ui.p.getByRole('dialog').filter({visible:true}));
+          }else await requireNames(ui,note);
           await verifyAll(ui,['M41','S12','M43'],'upgrade');
         },
         filters:async()=>{
