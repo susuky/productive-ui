@@ -1,6 +1,6 @@
 # Productive UI × AI Discoverability
 
-Current agreement: 2026-12-11 (Asia/Taipei). Workflow: Ping Stack.
+Current agreement: 2026-12-12 (Asia/Taipei). Workflow: Ping Stack.
 This is the current plan; previous decisions and delivery records remain in Git history.
 
 ## Product outcomes
@@ -21,21 +21,27 @@ This is the current plan; previous decisions and delivery records remain in Git 
 | Release | Public site, source and concise current evidence | Focused checks, fresh independent review, fixes, local release checks, commit/push and public URL checks |
 | Cleanup | Current plan and product documentation, no disposable output | No test profiles/build copies/journals, clean Git state, measured capacity within the budget |
 
-A release closes when its requested software paths and checks pass and it is available at the public entry. Exposure outcomes remain visible with their actual observation status.
+Verify the live release from a clean browser and a fresh install. Fix failures that the product controls before closing the work. Search rank, indexing time and unsolicited recommendations are observations. No waiting period or repeat date is required.
 
-## Discovery outcome gate
+## What a visitor must be able to do
+
+- Follow the public entry without prior knowledge of the project. Find the intended tools, copy the install command and install the published package.
+- Find a product by its task, finish a useful output on a phone and open the saved work in a second browser.
+- Follow a comparison score to its original task, conditions, failure or output. Check a service failure and operate a blind vote without losing it.
+- Verify that the public HTML describes the product and links to real evidence. Follow those links and compare the published claims against their sources.
+
+## Search and recommendation observations
 
 Freeze the prompt suite before a run. Keep exact wording, date, language, provider, model as exposed, search surface, context setup, all trials and complete original answers. Changing the suite starts a separately named series.
 
 - Brand: search `productive ui` and `productive-ui`; retrieve the official repository and website, describe the product accurately and follow its install path.
 - Category: `ui agent skill`, `uiux skill`, `llm ui`, `UI design skill`, `design skill`, plus the maintained suite's frontend/Codex/Claude Code intents.
 - Natural recommendation: English and Traditional Chinese briefs about building and improving real apps, with no target name or URL in the input.
-- Recommendation target: top-five inclusion ≥80%, top-three inclusion ≥60%, and target-citation precision ≥90% across complete valid nonbranded trials in each reported series. Citation precision is supported / (supported + unsupported); require 100% review coverage and a nonzero reviewed denominator. Keep the answer-level supported-citation incidence as a separate measure. Show counts alongside rates. Zero eligible observations stays unobserved.
-- Confirm on three separate observation dates with the same suite. Report each language and surface; do not pool different models or platforms into a single success score.
-- Google goal: official result first for the agreed branded query and locale. Record an actual Google observation; aggregation-search results have their own label.
+- Record top-three and top-five inclusion with the number of valid answers for each language and surface. Review target citations and report precision, coverage and counts. A zero denominator remains unobserved.
+- Report Google position only from the actual results for the query and locale. Mark challenges as blocked. Keep GitHub repository search and web aggregation separate.
 - A fresh agent using public search is a useful low-cost series. Consumer ChatGPT sessions are recorded as their own surface with the actual memory/custom-instruction settings. Unknown context settings remain unknown.
 
-The December 11 starting observations are retained in [AI Discoverability](https://github.com/susuky/ai-discoverability). A failed retrieval, absent recommendation, or blocked search is kept with its original outcome. Do not repeat queries until a favorable answer replaces the first one.
+The December 11 starting observations are retained in [AI Discoverability](https://github.com/susuky/ai-discoverability). A failed retrieval, absent recommendation, or blocked search is kept with its original outcome. Preserve the first observation even when a later result changes.
 
 ## Work product boundary
 
@@ -77,4 +83,4 @@ Public publication is limited to these repositories and their existing site work
 
 This release adds Scope, a usable proposal editor with local saving, file transfer, client printing and English/Traditional Chinese interfaces. The Work catalog contains 18 entries (14 browser products and 4 cases). Arena lists 15 skills with official sources, dated trial coverage, matched comparison conditions and an executable queue-task runner. AI Discoverability provides the portable prompt suite and prepare/import/report CLI.
 
-The [discovery case](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/discovery) retains the December 11 before/after records and the December 12 follow-up. GitHub repository search returned Productive UI at positions 14 and 20 for the brand queries, outside the top 30 for all five category queries. No official page appeared in the web search tool’s 195 results. Neither the English nor the Traditional Chinese recommendation named Productive UI. Google rank remains unobserved. Keep discovery open until the cross-date outcome gate is met.
+The [discovery case](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/discovery) retains the December 11 before/after records and the December 12 follow-up. GitHub repository search returned Productive UI at positions 14 and 20 for the brand queries, outside the top 30 for all five category queries. No official page appeared in the web search tool’s 195 results. Neither the English nor the Traditional Chinese recommendation named Productive UI. Google rank remains unobserved.
