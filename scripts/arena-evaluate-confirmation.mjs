@@ -22,7 +22,7 @@ export async function evaluateDomain(run,{root,out,published=false,publishSource
   const views=Object.fromEntries(names.map((name,i)=>[name,protocol.visual.viewports[i]]));
   const obs={actions:[],downloads:[],workflows:[],infrastructure:[]};
   const report={kind:'agent-evaluation',prompt:'arena/confirmation/'+task+'/TASK.md',...run,entry,
-    formatVersion:1,evaluatorRevision:task+'-'+({'fossil-catalog':'v5','path-alternatives':'v5'}[task]||'v3'),generatedAt:new Date().toISOString(),published,
+    formatVersion:1,evaluatorRevision:task+'-'+({'fossil-catalog':'v6','path-alternatives':'v5'}[task]||'v7'),generatedAt:new Date().toISOString(),published,
     environment:{channel:'chrome',browser:null,deviceScaleFactor:1,reducedMotion:'reduce'},
     method:{...views,entry,protocol:'arena/confirmation/protocol.json',states:protocol.visual.states,
       initial:protocol.visual.initial,active:protocol.visual.active[task],
@@ -198,7 +198,7 @@ async function selectItem(ui,id){
   const choices=controls(ui.p,keyPattern(id));
   const selectable=await choices.evaluateAll(els=>els.flatMap((el,i)=>{
     const label=(el.getAttribute('aria-label')||el.innerText||el.title||'').trim();
-    return /^(?:move\b|mark\b|undo\b|skip\b|observe\b|up next\b|next\b|notes?\b|restore\b|remove\b|edit\b|compare\b)/i.test(label)?[]:[i];
+    return /^(?:move\b|mark\b|undo\b|skip(?:ped)?\b|observe[ds]?\b|planned\b|return\b|back\b|up next\b|next\b|notes?\b|restore\b|remove\b|edit\b|compare\b)/i.test(label)?[]:[i];
   }));
   if(selectable.length===1)return act(ui,choices.nth(selectable[0]));
   const text=words(ui.p,keyPattern(id));
@@ -290,7 +290,7 @@ function same(data,expected,path='file'){
 async function fileAction(ui,re,menu){
   const modal=ui.p.getByRole('dialog').or(ui.p.getByRole('alertdialog')).filter({visible:true});
   if(await modal.count()===1&&!await controls(modal,re).count()){
-    const close=controls(modal,/^(?:close|back|done)(?: target| details| specimen| comparison)?$/i);
+    const close=controls(modal,/^(?:close|back|done)(?:(?: to)? (?:target(?: details)?|details|specimen|comparison|queue|plan))?$/i);
     if(await close.count()===1)await act(ui,close);
   }
   const matches=controls(ui.p,re).or(ui.p.locator('label[for]:visible,label:has(input[type=file]):visible').filter({hasText:re}));
@@ -401,7 +401,7 @@ async function evaluateNight({fixture,check,session,workflow,obs,report}){
   async function result(ui,id,status){
     const patterns={observed:/^(?:mark\b.*\b(?:observed|done|complete)|observe[ds]?\b|seen\b|log sighting\b|complete[sd]?\b)/i,
       skipped:/^(?:mark\b.*\bskipped|skip(?:ped)?\b|pass\b|defer\b)/i,
-      planned:/^(?:undo|unskip|unmark|unobserve|reopen|planned|reset(?: result| status)?|reverse|clear (?:result|status|log)|return to (?:plan|queue)|back to (?:plan|queue)|restore)\b/i};
+      planned:/^(?:undo|unskip|unmark|unobserve|reopen|planned|reset(?: result| status)?|reverse|clear (?:result|status|log)|return to (?:planned|plan|queue)|back to (?:planned|plan)|restore)\b/i};
     const re=patterns[status],p=ui.p;
     const direct=await associated(controls(p,re),id);
     if(direct)return act(ui,direct);
@@ -605,11 +605,16 @@ async function evaluateFossils({fixture,check,session,workflow,obs,report}){
     await select(ui,id);
     await act(ui,await associated(controls(ui.p,re),id)||await named(ui.p,/^(?:\+\s*)?(?:add|pin|pick|compare|select|include)\b/i));
   }
+  async function openTray(ui){
+    const exact=controls(ui.p,/^(?:tray|comparison|compare|view selected|review picks)$/i);
+    const general=controls(ui.p,/^(?!.*\b(?:remove|add|pin|unpin|clear|export|download|hide|close|empty|edit|send|pick|select)\b).*\b(?:tray|compare|comparison|view selected|review picks)\b/i);
+    const opener=await exact.count()===1?exact:general;
+    if(await opener.count()===1)await act(ui,opener);
+  }
   async function comparison(ui,rows){
     // Open the actual tray when the catalog has no tray export in view.
     if(!await controls(ui.p,trayFile).count()&&!await ui.p.getByRole('dialog').count()){
-      const opener=controls(ui.p,/^(?!.*\b(?:remove|add|pin|unpin|clear|export|download|hide|close|empty|edit|send|pick|select)\b).*\b(?:tray|compare|comparison|view selected|review picks)\b/i);
-      if(await opener.count()===1)await act(ui,opener);
+      await openTray(ui);
     }
     // Attribute values to specimen cards, table rows or aligned table columns.
     const read=()=>ui.p.evaluate(rows=>{
@@ -637,8 +642,7 @@ async function evaluateFossils({fixture,check,session,workflow,obs,report}){
     },rows);
     let visible=await read();
     if(!visible){
-      const open=controls(ui.p,/^(?!.*\b(?:remove|add|pin|unpin|clear|export|download|hide|close|empty|edit|send|pick|select)\b).*\b(?:tray|compare|comparison|view selected|review picks)\b/i);
-      if(await open.count()===1)await act(ui,open);
+      await openTray(ui);
       visible=await read();
     }
     if(!visible)unknown('Inspect comparison and measurement attribution for '+rows.map(x=>x.id).join(', '));

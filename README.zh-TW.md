@@ -50,13 +50,13 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 - 改善既有系統時保留完整紀錄、草稿、歷史與有效操作。
 - 實際走完主要流程，查看桌面與手機畫面，對實質變更進行獨立審查。
 
-[正式 Skill](skills/productive-ui/SKILL.md)按需求載入排版、佈局、互動、前端工程、圖表、圖解、元件與平台參考。一般設計決策由 agent 處理。
+[Skill 套件](skills/productive-ui/SKILL.md)按需求載入排版、佈局、互動、前端工程、圖表、圖解、元件與平台參考。一般設計決策由 agent 處理。
 
 ## Arena：看各種 UI/UX skill 適合什麼
 
 [Arena](https://susuky.github.io/productive-ui/arena/)提供有來源的 skill 比較、標明日期的實測與盲評入口。每個試驗保留任務、skill 版本、模型及工具條件、實際功能結果、失敗與畫面。
 
-[陌生領域比較](https://susuky.github.io/productive-ui/arena/domain-study.html)讓全新代理從零製作種子庫、改善帳務系統，以及擴充 AudioMass 音訊編輯器。相同模型與工具條件下，保留首次提交、實際操作檢查與匿名設計判斷。
+[陌生領域比較](https://susuky.github.io/productive-ui/arena/domain-study.html)讓全新代理從零製作種子庫、改善帳務系統，以及擴充 AudioMass 音訊編輯器。相同模型與工具條件下，保留首次提交、實際操作檢查與匿名設計判斷。另有[修訂後的確認研究](https://susuky.github.io/productive-ui/arena/confirmation-study.html)，用觀星計畫、標本目錄與真正的 SvgPathEditor 檢查工作狀態的設計。
 
 試試[從零做工作坊報到名單](https://susuky.github.io/productive-ui/arena/?view=results&run=checkin-productive-ui-1)，或[替現有佇列加上批次交接](https://susuky.github.io/productive-ui/arena/?view=results&run=handoff-productive-ui-1)。[比較四種做法](docs/arena/review.md)，每題各跑三次，包含不使用技能、各自使用和兩者合用。
 
