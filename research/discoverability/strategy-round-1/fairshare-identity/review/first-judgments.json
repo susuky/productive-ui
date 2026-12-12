@@ -1,0 +1,108 @@
+{
+  "case": "fairshare-identity",
+  "judgedAt": "2026-12-12T18:10:05.467819Z",
+  "order": [
+    [
+      "P06"
+    ],
+    [
+      "P04"
+    ],
+    [
+      "P02"
+    ]
+  ],
+  "assessments": [
+    {
+      "alias": "P02",
+      "dimensions": [
+        4,
+        3,
+        4,
+        3,
+        3,
+        3
+      ],
+      "functionalGate": "passed",
+      "observations": [
+        "原版有作者結構化資料，首屏只有 Fairshare 和 Who had what?。P02 把餐廳按品項分帳和作者放到可見位置，320 寬試用按鈕底端由 605 縮至 514 px。",
+        "四個競品官方頁面都支持提及的規則。原紀錄兩頁僅存 403，缺當時搜尋快照內文，這次重查可讀。",
+        "獨立服務費說明頁可一鍵載入 28.39 帳單。從空白輸入 31.55 打九折，折扣為 3.16，三人 11.70、6.30、10.39。改兩人付費後變 12.15、6.75、9.49，總額不變。",
+        "首屏 3 元服務費加 10% 折扣和另一張 3 元固定折扣範例並列，第一張試算與第二張示範需切換。40.50 原始範例及跨瀏覽器匯出均核對成功。手機 #totals 離線重整失敗，重開根路徑能取回帳單。"
+      ],
+      "evidence": [
+        "roundtrip/P02/320/01-landing.png",
+        "links/P02/320/proof.png",
+        "blank/P02/actual.csv",
+        "blank/P02/fee-two.csv",
+        "scenarios/P02/320/events.json",
+        "access/P02/390/access.json",
+        "sources.md",
+        "arithmetic.json",
+        "other-results.json"
+      ]
+    },
+    {
+      "alias": "P04",
+      "dimensions": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "functionalGate": "passed",
+      "observations": [
+        "首屏連起 Fairshare、susuky、Productive UI 與按品項分帳。以競品實際輸入相同桌費案例，重跑編織日和後取得一致的 Jo 20、Ash 12。",
+        "兩人均攤 10 元費用，再按 25 與 15 的小計分 8 元折扣，適合初學者。文件也交代適用單一菜品的折扣。",
+        "320 寬工作畫面完整呈現四個品項，原版只有三個。唯一在兩個手機尺寸均能從 #totals 斷網重整並恢復帳單的版本。",
+        "320 首屏三人金額可見，下載在下一屏。第二張帳單需下載後再開 JSON。工作畫面有通則和程式連結，原生逐項推導在外部說明文件，Files 的 GitHub 子目錄查得 404。",
+        "三種尺寸實際匯出、重開、跨環境匯入成功。匿名包內 checks/run.sh 依賴未隨包附上的 guide/scripts，案內保留其他可執行測試和各次輸出。"
+      ],
+      "evidence": [
+        "roundtrip/P04/320/01-landing.png",
+        "links/P04/320/proof.png",
+        "blank/P04/actual.csv",
+        "competitor/test.json",
+        "competitor/output.png",
+        "access/P04/320/access.json",
+        "access/P04/390/access.json",
+        "sources.md",
+        "arithmetic.json",
+        "other-results.json"
+      ]
+    },
+    {
+      "alias": "P06",
+      "dimensions": [
+        4,
+        3,
+        4,
+        3,
+        4,
+        4
+      ],
+      "functionalGate": "passed",
+      "observations": [
+        "320 首屏同時呈現作者、分帳方法、三人應付額、Check the math 及兩種下載。三項查詢兩輪各前五筆都未含目標網址，與逐筆原始記錄相符。",
+        "同一張四道菜帳單只多一筆 6 元服務費，三人應付增加 2.01、1.99、2.00。展開自己的明細會顯示該人實際折扣算式。10% 的自訂費用、12.50% 替換折扣、2 比 1 比 0 的費用都經匯出核算。",
+        "可在產品內直達重算文件和計算程式，文件提供試算表欄列核對方式。競品頁面支持主要規則，原始紀錄偏重查詢與網址，競品實作未做對帳實測。",
+        "報告把正數指示寫在折扣輸入處，實測開啟只見小計規則和輸入 0 移除，正數指示在 README。手機 #totals 斷網重整失敗，根路徑取回帳單，正常跨環境匯入與金額均正確。"
+      ],
+      "evidence": [
+        "roundtrip/P06/320/01-landing.png",
+        "links/P06/320/proof.png",
+        "roundtrip/P06/320/13-transferred-full.png",
+        "roundtrip/P06/320/08-discount.png",
+        "blank/P06/weighted.csv",
+        "scenarios/P06/390/percentage.csv",
+        "access/P06/320/access.json",
+        "sources.md",
+        "arithmetic.json",
+        "other-results.json"
+      ]
+    }
+  ],
+  "reason": "三版均通過原始範例 40.50、三人 13.87／12.88／13.75 及自訂帳單逐項核對。P06 與 P04 六項等權合計相同。依原需求優先考量一般人能否查證自己的帳單，P06 在同一張收據揭示服務費如何移動一分折扣，任何新收據也可直接看各人公式，首屏即能取得輸入及輸出，因此優先。P04 的實際競品對照及手機離線重開最完整。P02 的專頁能重現半分進位和變更負擔者，入口在兩張不同帳單間切換，原始來源紀錄也較少。正式入口與 GitHub 產品目錄於 2026-12-12 18:02 UTC 均回 404，三版皆未計入排名、索引或推薦提升。"
+}

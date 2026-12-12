@@ -1,0 +1,903 @@
+{
+  "alias": "P06",
+  "width": 390,
+  "height": 844,
+  "started": "2026-12-12T17:59:32.819Z",
+  "browser": "159.0.8154.6",
+  "screens": {
+    "01-landing": {
+      "title": "Fairshare by susuky — Itemized restaurant bill splitter",
+      "description": "Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.",
+      "canonical": "https://susuky.github.io/productive-ui/apps/fairshare/",
+      "links": [
+        {
+          "label": "by susuky",
+          "href": "https://github.com/susuky/productive-ui",
+          "download": null,
+          "x": 137,
+          "y": 18
+        },
+        {
+          "label": "",
+          "href": "service.json",
+          "download": "",
+          "x": 134,
+          "y": 1482
+        },
+        {
+          "label": "",
+          "href": "service.csv",
+          "download": "",
+          "x": 246,
+          "y": 1482
+        },
+        {
+          "label": "",
+          "href": "evidence.md",
+          "download": null,
+          "x": 34,
+          "y": 1539
+        },
+        {
+          "label": "",
+          "href": "model.js",
+          "download": null,
+          "x": 190,
+          "y": 1539
+        },
+        {
+          "label": "",
+          "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/fairshare",
+          "download": null,
+          "x": 185,
+          "y": 1574
+        },
+        {
+          "label": "JSON",
+          "href": "sample.json",
+          "download": "",
+          "x": 271,
+          "y": 637
+        },
+        {
+          "label": "CSV",
+          "href": "split.csv",
+          "download": "",
+          "x": 323,
+          "y": 637
+        }
+      ],
+      "text": "✳\nFairshare\nby susuky\nFiles\nSplit the bill\nby item\n\nSet portions per dish. Add a service charge as an item. Split discounts in proportion to each diner’s subtotal.\n\nStart a receipt\nOpen JSON\nTry Sunday noodles\n$43.50 − $3.00 = $40.50\nJo\n$13.87\nAsh\n$12.88\nKai\n$13.75\nCheck the math\nJSON · CSV",
+      "scrollWidth": 390,
+      "bodyHeight": 844,
+      "scrollY": 0,
+      "overflow": [],
+      "jsonld": [
+        "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Fairshare\", \"description\": \"Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.\", \"isPartOf\": {\"@type\": \"CreativeWork\", \"name\": \"Productive UI\", \"url\": \"https://github.com/susuky/productive-ui\"}, \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Modern browser\", \"url\": \"https://susuky.github.io/productive-ui/apps/fairshare/\", \"author\": {\"@type\": \"Person\", \"name\": \"susuky\", \"url\": \"https://github.com/susuky\"}, \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\", \"isAccessibleForFree\": true}"
+      ],
+      "aria": "- banner:\n  - heading \"Fairshare by susuky\" [level=1]:\n    - text: Fairshare\n    - link \"by susuky\":\n      - /url: https://github.com/susuky/productive-ui\n  - button \"Files\"\n- main:\n  - heading \"Split the bill by item\" [level=2]\n  - paragraph: Set portions per dish. Add a service charge as an item. Split discounts in proportion to each diner’s subtotal.\n  - button \"Start a receipt\"\n  - button \"Open JSON\"\n  - button \"Try Sunday noodles $43.50 − $3.00 = $40.50\":\n    - strong: Try Sunday noodles\n    - text: $43.50 − $3.00 = $40.50\n  - term: Jo\n  - definition: $13.87\n  - term: Ash\n  - definition: $12.88\n  - term: Kai\n  - definition: $13.75\n  - group: Check the math\n  - link \"JSON\":\n    - /url: sample.json\n  - text: ·\n  - link \"CSV\":\n    - /url: split.csv"
+    },
+    "02-sample": {
+      "title": "Fairshare by susuky — Itemized restaurant bill splitter",
+      "description": "Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.",
+      "canonical": "https://susuky.github.io/productive-ui/apps/fairshare/",
+      "links": [
+        {
+          "label": "$40.50 · Totals ↓",
+          "href": "#totals",
+          "download": null,
+          "x": 241,
+          "y": 137
+        },
+        {
+          "label": "",
+          "href": "evidence.md",
+          "download": null,
+          "x": 16,
+          "y": 1750
+        },
+        {
+          "label": "",
+          "href": "service.json",
+          "download": "",
+          "x": 156,
+          "y": 1750
+        },
+        {
+          "label": "",
+          "href": "service.csv",
+          "download": "",
+          "x": 294,
+          "y": 1750
+        }
+      ],
+      "text": "✳\nFairshare\nUndo\nFiles\nCSV ↓\nSunday noodles\nEdit\n3 diners · 4 items\n$40.50 · Totals ↓\nCrispy duck ✎\n$18.95\n✓ Jo ×2\n✓ Ash ×1\nKai\nAll\nTea eggs ✎\n$5.25\nJo\n✓ Ash\nKai\nAll\nChilli noodles ✎\n$12.50\nJo\nAsh\n✓ Kai\nAll\nSesame cake ✎\n$6.80\n✓ Jo\n✓ Ash\n✓ Kai\nAll\n+ Add item\nSubtotal $43.50\nDiscount ✎\n−$3.00\nUSD total\n$40.50\n✓ Matches receipt $40.50\nWho owes what\nJ\nJo\n$13.87\n−\nCrispy duck · 2/3\n$12.63\nSesame cake · 1/3\n$2.27\nSubtotal\n$14.90\nDiscount\n$3.00 × $14.90 ÷ $43.50\n−$1.03\nOwes\n$13.87\nA\nAsh\n$12.88\n+\nK\nKai\n$13.75\n+\nAll 3 diners\n$40.50\nHow shared costs and discounts split\n\nSaved locally",
+      "scrollWidth": 390,
+      "bodyHeight": 1535,
+      "scrollY": 0,
+      "overflow": [],
+      "jsonld": [
+        "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Fairshare\", \"description\": \"Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.\", \"isPartOf\": {\"@type\": \"CreativeWork\", \"name\": \"Productive UI\", \"url\": \"https://github.com/susuky/productive-ui\"}, \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Modern browser\", \"url\": \"https://susuky.github.io/productive-ui/apps/fairshare/\", \"author\": {\"@type\": \"Person\", \"name\": \"susuky\", \"url\": \"https://github.com/susuky\"}, \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\", \"isAccessibleForFree\": true}"
+      ],
+      "aria": "- banner:\n  - heading \"Fairshare\" [level=1]\n  - button \"Undo\" [disabled]\n  - button \"Files\"\n  - button \"CSV ↓\"\n- main:\n  - heading \"Sunday noodles\" [level=2]\n  - button \"Edit receipt and diners\": Edit\n  - button \"3 diners · 4 items\"\n  - link \"$40.50 · Totals ↓\":\n    - /url: \"#totals\"\n  - article:\n    - button \"Crispy duck $18.95\"\n    - group \"Crispy duck\":\n      - button \"✓ Jo ×2\" [pressed]\n      - button \"✓ Ash ×1\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Tea eggs $5.25\"\n    - group \"Tea eggs\":\n      - button \"Jo\"\n      - button \"✓ Ash\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Chilli noodles $12.50\"\n    - group \"Chilli noodles\":\n      - button \"Jo\"\n      - button \"Ash\"\n      - button \"✓ Kai\" [pressed]\n      - button \"All\"\n  - article:\n    - button \"Sesame cake $6.80\"\n    - group \"Sesame cake\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - button \"+ Add item\"\n  - text: Subtotal $43.50\n  - button \"Discount ✎ −$3.00\"\n  - text: USD total\n  - strong: $40.50\n  - button \"✓ Matches receipt $40.50\"\n  - heading \"Who owes what\" [level=2]\n  - article:\n    - button \"Jo $13.87\" [expanded]:\n      - strong: Jo\n      - text: $13.87\n    - text: Crispy duck · 2/3 $12.63 Sesame cake · 1/3 $2.27 Subtotal $14.90 Discount $3.00 × $14.90 ÷ $43.50 −$1.03 Owes $13.87\n  - article:\n    - button \"Ash $12.88\":\n      - strong: Ash\n      - text: $12.88\n  - article:\n    - button \"Kai $13.75\":\n      - strong: Kai\n      - text: $13.75\n  - text: All 3 diners\n  - strong: $40.50\n  - group: How shared costs and discounts split\n  - status: Saved locally"
+    },
+    "03-Ash": {
+      "title": "Fairshare by susuky — Itemized restaurant bill splitter",
+      "description": "Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.",
+      "canonical": "https://susuky.github.io/productive-ui/apps/fairshare/",
+      "links": [
+        {
+          "label": "$40.50 · Totals ↓",
+          "href": "#totals",
+          "download": null,
+          "x": 241,
+          "y": -554
+        },
+        {
+          "label": "",
+          "href": "evidence.md",
+          "download": null,
+          "x": 16,
+          "y": 1089
+        },
+        {
+          "label": "",
+          "href": "service.json",
+          "download": "",
+          "x": 156,
+          "y": 1089
+        },
+        {
+          "label": "",
+          "href": "service.csv",
+          "download": "",
+          "x": 294,
+          "y": 1089
+        }
+      ],
+      "text": "✳\nFairshare\nUndo\nFiles\nCSV ↓\nSunday noodles\nEdit\n3 diners · 4 items\n$40.50 · Totals ↓\nCrispy duck ✎\n$18.95\n✓ Jo ×2\n✓ Ash ×1\nKai\nAll\nTea eggs ✎\n$5.25\nJo\n✓ Ash\nKai\nAll\nChilli noodles ✎\n$12.50\nJo\nAsh\n✓ Kai\nAll\nSesame cake ✎\n$6.80\n✓ Jo\n✓ Ash\n✓ Kai\nAll\n+ Add item\nSubtotal $43.50\nDiscount ✎\n−$3.00\nUSD total\n$40.50\n✓ Matches receipt $40.50\nWho owes what\nJ\nJo\n$13.87\n+\nA\nAsh\n$12.88\n−\nCrispy duck · 1/3\n$6.32\nTea eggs · 1/1\n$5.25\nSesame cake · 1/3\n$2.26\nSubtotal\n$13.83\nDiscount\n$3.00 × $13.83 ÷ $43.50\n−$0.95\nOwes\n$12.88\nK\nKai\n$13.75\n+\nAll 3 diners\n$40.50\nHow shared costs and discounts split\n\nSaved locally",
+      "scrollWidth": 390,
+      "bodyHeight": 1566,
+      "scrollY": 691,
+      "overflow": [],
+      "jsonld": [
+        "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Fairshare\", \"description\": \"Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.\", \"isPartOf\": {\"@type\": \"CreativeWork\", \"name\": \"Productive UI\", \"url\": \"https://github.com/susuky/productive-ui\"}, \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Modern browser\", \"url\": \"https://susuky.github.io/productive-ui/apps/fairshare/\", \"author\": {\"@type\": \"Person\", \"name\": \"susuky\", \"url\": \"https://github.com/susuky\"}, \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\", \"isAccessibleForFree\": true}"
+      ],
+      "aria": "- banner:\n  - heading \"Fairshare\" [level=1]\n  - button \"Undo\" [disabled]\n  - button \"Files\"\n  - button \"CSV ↓\"\n- main:\n  - heading \"Sunday noodles\" [level=2]\n  - button \"Edit receipt and diners\": Edit\n  - button \"3 diners · 4 items\"\n  - link \"$40.50 · Totals ↓\":\n    - /url: \"#totals\"\n  - article:\n    - button \"Crispy duck $18.95\"\n    - group \"Crispy duck\":\n      - button \"✓ Jo ×2\" [pressed]\n      - button \"✓ Ash ×1\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Tea eggs $5.25\"\n    - group \"Tea eggs\":\n      - button \"Jo\"\n      - button \"✓ Ash\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Chilli noodles $12.50\"\n    - group \"Chilli noodles\":\n      - button \"Jo\"\n      - button \"Ash\"\n      - button \"✓ Kai\" [pressed]\n      - button \"All\"\n  - article:\n    - button \"Sesame cake $6.80\"\n    - group \"Sesame cake\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - button \"+ Add item\"\n  - text: Subtotal $43.50\n  - button \"Discount ✎ −$3.00\"\n  - text: USD total\n  - strong: $40.50\n  - button \"✓ Matches receipt $40.50\"\n  - heading \"Who owes what\" [level=2]\n  - article:\n    - button \"Jo $13.87\":\n      - strong: Jo\n      - text: $13.87\n  - article:\n    - button \"Ash $12.88\" [expanded]:\n      - strong: Ash\n      - text: $12.88\n    - text: Crispy duck · 1/3 $6.32 Tea eggs · 1/1 $5.25 Sesame cake · 1/3 $2.26 Subtotal $13.83 Discount $3.00 × $13.83 ÷ $43.50 −$0.95 Owes $12.88\n  - article:\n    - button \"Kai $13.75\":\n      - strong: Kai\n      - text: $13.75\n  - text: All 3 diners\n  - strong: $40.50\n  - group: How shared costs and discounts split\n  - status: Saved locally"
+    },
+    "03-Kai": {
+      "title": "Fairshare by susuky — Itemized restaurant bill splitter",
+      "description": "Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.",
+      "canonical": "https://susuky.github.io/productive-ui/apps/fairshare/",
+      "links": [
+        {
+          "label": "$40.50 · Totals ↓",
+          "href": "#totals",
+          "download": null,
+          "x": 241,
+          "y": -554
+        },
+        {
+          "label": "",
+          "href": "evidence.md",
+          "download": null,
+          "x": 16,
+          "y": 1059
+        },
+        {
+          "label": "",
+          "href": "service.json",
+          "download": "",
+          "x": 156,
+          "y": 1059
+        },
+        {
+          "label": "",
+          "href": "service.csv",
+          "download": "",
+          "x": 294,
+          "y": 1059
+        }
+      ],
+      "text": "✳\nFairshare\nUndo\nFiles\nCSV ↓\nSunday noodles\nEdit\n3 diners · 4 items\n$40.50 · Totals ↓\nCrispy duck ✎\n$18.95\n✓ Jo ×2\n✓ Ash ×1\nKai\nAll\nTea eggs ✎\n$5.25\nJo\n✓ Ash\nKai\nAll\nChilli noodles ✎\n$12.50\nJo\nAsh\n✓ Kai\nAll\nSesame cake ✎\n$6.80\n✓ Jo\n✓ Ash\n✓ Kai\nAll\n+ Add item\nSubtotal $43.50\nDiscount ✎\n−$3.00\nUSD total\n$40.50\n✓ Matches receipt $40.50\nWho owes what\nJ\nJo\n$13.87\n+\nA\nAsh\n$12.88\n+\nK\nKai\n$13.75\n−\nChilli noodles · 1/1\n$12.50\nSesame cake · 1/3\n$2.27\nSubtotal\n$14.77\nDiscount\n$3.00 × $14.77 ÷ $43.50\n−$1.02\nOwes\n$13.75\nAll 3 diners\n$40.50\nHow shared costs and discounts split\n\nSaved locally",
+      "scrollWidth": 390,
+      "bodyHeight": 1535,
+      "scrollY": 691,
+      "overflow": [],
+      "jsonld": [
+        "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Fairshare\", \"description\": \"Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.\", \"isPartOf\": {\"@type\": \"CreativeWork\", \"name\": \"Productive UI\", \"url\": \"https://github.com/susuky/productive-ui\"}, \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Modern browser\", \"url\": \"https://susuky.github.io/productive-ui/apps/fairshare/\", \"author\": {\"@type\": \"Person\", \"name\": \"susuky\", \"url\": \"https://github.com/susuky\"}, \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\", \"isAccessibleForFree\": true}"
+      ],
+      "aria": "- banner:\n  - heading \"Fairshare\" [level=1]\n  - button \"Undo\" [disabled]\n  - button \"Files\"\n  - button \"CSV ↓\"\n- main:\n  - heading \"Sunday noodles\" [level=2]\n  - button \"Edit receipt and diners\": Edit\n  - button \"3 diners · 4 items\"\n  - link \"$40.50 · Totals ↓\":\n    - /url: \"#totals\"\n  - article:\n    - button \"Crispy duck $18.95\"\n    - group \"Crispy duck\":\n      - button \"✓ Jo ×2\" [pressed]\n      - button \"✓ Ash ×1\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Tea eggs $5.25\"\n    - group \"Tea eggs\":\n      - button \"Jo\"\n      - button \"✓ Ash\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Chilli noodles $12.50\"\n    - group \"Chilli noodles\":\n      - button \"Jo\"\n      - button \"Ash\"\n      - button \"✓ Kai\" [pressed]\n      - button \"All\"\n  - article:\n    - button \"Sesame cake $6.80\"\n    - group \"Sesame cake\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - button \"+ Add item\"\n  - text: Subtotal $43.50\n  - button \"Discount ✎ −$3.00\"\n  - text: USD total\n  - strong: $40.50\n  - button \"✓ Matches receipt $40.50\"\n  - heading \"Who owes what\" [level=2]\n  - article:\n    - button \"Jo $13.87\":\n      - strong: Jo\n      - text: $13.87\n  - article:\n    - button \"Ash $12.88\":\n      - strong: Ash\n      - text: $12.88\n  - article:\n    - button \"Kai $13.75\" [expanded]:\n      - strong: Kai\n      - text: $13.75\n    - text: Chilli noodles · 1/1 $12.50 Sesame cake · 1/3 $2.27 Subtotal $14.77 Discount $3.00 × $14.77 ÷ $43.50 −$1.02 Owes $13.75\n  - text: All 3 diners\n  - strong: $40.50\n  - group: How shared costs and discounts split\n  - status: Saved locally"
+    },
+    "04-explanation": {
+      "title": "Fairshare by susuky — Itemized restaurant bill splitter",
+      "description": "Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.",
+      "canonical": "https://susuky.github.io/productive-ui/apps/fairshare/",
+      "links": [
+        {
+          "label": "$40.50 · Totals ↓",
+          "href": "#totals",
+          "download": null,
+          "x": 241,
+          "y": -867
+        },
+        {
+          "label": "Worked examples",
+          "href": "evidence.md",
+          "download": null,
+          "x": 16,
+          "y": 746
+        },
+        {
+          "label": "Service fee JSON",
+          "href": "service.json",
+          "download": "",
+          "x": 156,
+          "y": 746
+        },
+        {
+          "label": "CSV",
+          "href": "service.csv",
+          "download": "",
+          "x": 294,
+          "y": 746
+        }
+      ],
+      "text": "✳\nFairshare\nUndo\nFiles\nCSV ↓\nSunday noodles\nEdit\n3 diners · 4 items\n$40.50 · Totals ↓\nCrispy duck ✎\n$18.95\n✓ Jo ×2\n✓ Ash ×1\nKai\nAll\nTea eggs ✎\n$5.25\nJo\n✓ Ash\nKai\nAll\nChilli noodles ✎\n$12.50\nJo\nAsh\n✓ Kai\nAll\nSesame cake ✎\n$6.80\n✓ Jo\n✓ Ash\n✓ Kai\nAll\n+ Add item\nSubtotal $43.50\nDiscount ✎\n−$3.00\nUSD total\n$40.50\n✓ Matches receipt $40.50\nWho owes what\nJ\nJo\n$13.87\n+\nA\nAsh\n$12.88\n+\nK\nKai\n$13.75\n−\nChilli noodles · 1/1\n$12.50\nSesame cake · 1/3\n$2.27\nSubtotal\n$14.77\nDiscount\n$3.00 × $14.77 ÷ $43.50\n−$1.02\nOwes\n$13.75\nAll 3 diners\n$40.50\nHow shared costs and discounts split\n\nUse Add item for a service charge or tip. Enter the printed amount and choose All for equal shares, or set portions for the diners paying it.\n\nEach dish uses whole shares. Everyone gets their whole cents first. Leftover cents go to diners with the biggest running shortfall, in receipt order for ties.\n\nBoth fixed and percentage discounts follow each diner’s subtotal, including shared costs. We round a percentage discount once to the nearest cent, with halves rounded up. Remaining discount cents go to the largest fractions.\n\nWorked examples · Service fee JSON · CSV\n\nSaved locally",
+      "scrollWidth": 390,
+      "bodyHeight": 1864,
+      "scrollY": 1004,
+      "overflow": [],
+      "jsonld": [
+        "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Fairshare\", \"description\": \"Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.\", \"isPartOf\": {\"@type\": \"CreativeWork\", \"name\": \"Productive UI\", \"url\": \"https://github.com/susuky/productive-ui\"}, \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Modern browser\", \"url\": \"https://susuky.github.io/productive-ui/apps/fairshare/\", \"author\": {\"@type\": \"Person\", \"name\": \"susuky\", \"url\": \"https://github.com/susuky\"}, \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\", \"isAccessibleForFree\": true}"
+      ],
+      "aria": "- banner:\n  - heading \"Fairshare\" [level=1]\n  - button \"Undo\" [disabled]\n  - button \"Files\"\n  - button \"CSV ↓\"\n- main:\n  - heading \"Sunday noodles\" [level=2]\n  - button \"Edit receipt and diners\": Edit\n  - button \"3 diners · 4 items\"\n  - link \"$40.50 · Totals ↓\":\n    - /url: \"#totals\"\n  - article:\n    - button \"Crispy duck $18.95\"\n    - group \"Crispy duck\":\n      - button \"✓ Jo ×2\" [pressed]\n      - button \"✓ Ash ×1\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Tea eggs $5.25\"\n    - group \"Tea eggs\":\n      - button \"Jo\"\n      - button \"✓ Ash\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Chilli noodles $12.50\"\n    - group \"Chilli noodles\":\n      - button \"Jo\"\n      - button \"Ash\"\n      - button \"✓ Kai\" [pressed]\n      - button \"All\"\n  - article:\n    - button \"Sesame cake $6.80\"\n    - group \"Sesame cake\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - button \"+ Add item\"\n  - text: Subtotal $43.50\n  - button \"Discount ✎ −$3.00\"\n  - text: USD total\n  - strong: $40.50\n  - button \"✓ Matches receipt $40.50\"\n  - heading \"Who owes what\" [level=2]\n  - article:\n    - button \"Jo $13.87\":\n      - strong: Jo\n      - text: $13.87\n  - article:\n    - button \"Ash $12.88\":\n      - strong: Ash\n      - text: $12.88\n  - article:\n    - button \"Kai $13.75\" [expanded]:\n      - strong: Kai\n      - text: $13.75\n    - text: Chilli noodles · 1/1 $12.50 Sesame cake · 1/3 $2.27 Subtotal $14.77 Discount $3.00 × $14.77 ÷ $43.50 −$1.02 Owes $13.75\n  - text: All 3 diners\n  - strong: $40.50\n  - group:\n    - text: How shared costs and discounts split\n    - paragraph: Use Add item for a service charge or tip. Enter the printed amount and choose All for equal shares, or set portions for the diners paying it.\n    - paragraph: Each dish uses whole shares. Everyone gets their whole cents first. Leftover cents go to diners with the biggest running shortfall, in receipt order for ties.\n    - paragraph: Both fixed and percentage discounts follow each diner’s subtotal, including shared costs. We round a percentage discount once to the nearest cent, with halves rounded up. Remaining discount cents go to the largest fractions.\n    - paragraph:\n      - link \"Worked examples\":\n        - /url: evidence.md\n      - text: ·\n      - link \"Service fee JSON\":\n        - /url: service.json\n      - text: ·\n      - link \"CSV\":\n        - /url: service.csv\n  - status: Saved locally"
+    },
+    "05-files": {
+      "title": "Fairshare by susuky — Itemized restaurant bill splitter",
+      "description": "Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.",
+      "canonical": "https://susuky.github.io/productive-ui/apps/fairshare/",
+      "links": [
+        {
+          "label": "$40.50 · Totals ↓",
+          "href": "#totals",
+          "download": null,
+          "x": 241,
+          "y": 137
+        },
+        {
+          "label": "Worked examples",
+          "href": "evidence.md",
+          "download": null,
+          "x": 16,
+          "y": 1750
+        },
+        {
+          "label": "Service fee JSON",
+          "href": "service.json",
+          "download": "",
+          "x": 156,
+          "y": 1750
+        },
+        {
+          "label": "CSV",
+          "href": "service.csv",
+          "download": "",
+          "x": 294,
+          "y": 1750
+        },
+        {
+          "label": "Sample JSON",
+          "href": "sample.json",
+          "download": "",
+          "x": 35,
+          "y": 514
+        },
+        {
+          "label": "Guide & source",
+          "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/fairshare",
+          "download": null,
+          "x": 150,
+          "y": 514
+        },
+        {
+          "label": "MIT",
+          "href": "https://github.com/susuky/productive-ui/blob/main/LICENSE",
+          "download": null,
+          "x": 277,
+          "y": 514
+        }
+      ],
+      "text": "✳\nFairshare\nUndo\nFiles\nCSV ↓\nSunday noodles\nEdit\n3 diners · 4 items\n$40.50 · Totals ↓\nCrispy duck ✎\n$18.95\n✓ Jo ×2\n✓ Ash ×1\nKai\nAll\nTea eggs ✎\n$5.25\nJo\n✓ Ash\nKai\nAll\nChilli noodles ✎\n$12.50\nJo\nAsh\n✓ Kai\nAll\nSesame cake ✎\n$6.80\n✓ Jo\n✓ Ash\n✓ Kai\nAll\n+ Add item\nSubtotal $43.50\nDiscount ✎\n−$3.00\nUSD total\n$40.50\n✓ Matches receipt $40.50\nWho owes what\nJ\nJo\n$13.87\n+\nA\nAsh\n$12.88\n+\nK\nKai\n$13.75\n−\nChilli noodles · 1/1\n$12.50\nSesame cake · 1/3\n$2.27\nSubtotal\n$14.77\nDiscount\n$3.00 × $14.77 ÷ $43.50\n−$1.02\nOwes\n$13.75\nAll 3 diners\n$40.50\nHow shared costs and discounts split\n\nUse Add item for a service charge or tip. Enter the printed amount and choose All for equal shares, or set portions for the diners paying it.\n\nEach dish uses whole shares. Everyone gets their whole cents first. Leftover cents go to diners with the biggest running shortfall, in receipt order for ties.\n\nBoth fixed and percentage discounts follow each diner’s subtotal, including shared costs. We round a percentage discount once to the nearest cent, with halves rounded up. Remaining discount cents go to the largest fractions.\n\nWorked examples · Service fee JSON · CSV\n\nSaved locally\n\nFiles\n×\nNew receipt\nOpen JSON\nDownload JSON\nTry Sunday noodles\n\nSample JSON · Guide & source · MIT",
+      "scrollWidth": 390,
+      "bodyHeight": 1864,
+      "scrollY": 0,
+      "overflow": [],
+      "jsonld": [
+        "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Fairshare\", \"description\": \"Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.\", \"isPartOf\": {\"@type\": \"CreativeWork\", \"name\": \"Productive UI\", \"url\": \"https://github.com/susuky/productive-ui\"}, \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Modern browser\", \"url\": \"https://susuky.github.io/productive-ui/apps/fairshare/\", \"author\": {\"@type\": \"Person\", \"name\": \"susuky\", \"url\": \"https://github.com/susuky\"}, \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\", \"isAccessibleForFree\": true}"
+      ],
+      "aria": "- banner:\n  - heading \"Fairshare\" [level=1]\n  - button \"Undo\" [disabled]\n  - button \"Files\"\n  - button \"CSV ↓\"\n- main:\n  - heading \"Sunday noodles\" [level=2]\n  - button \"Edit receipt and diners\": Edit\n  - button \"3 diners · 4 items\"\n  - link \"$40.50 · Totals ↓\":\n    - /url: \"#totals\"\n  - article:\n    - button \"Crispy duck $18.95\"\n    - group \"Crispy duck\":\n      - button \"✓ Jo ×2\" [pressed]\n      - button \"✓ Ash ×1\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Tea eggs $5.25\"\n    - group \"Tea eggs\":\n      - button \"Jo\"\n      - button \"✓ Ash\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Chilli noodles $12.50\"\n    - group \"Chilli noodles\":\n      - button \"Jo\"\n      - button \"Ash\"\n      - button \"✓ Kai\" [pressed]\n      - button \"All\"\n  - article:\n    - button \"Sesame cake $6.80\"\n    - group \"Sesame cake\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - button \"+ Add item\"\n  - text: Subtotal $43.50\n  - button \"Discount ✎ −$3.00\"\n  - text: USD total\n  - strong: $40.50\n  - button \"✓ Matches receipt $40.50\"\n  - heading \"Who owes what\" [level=2]\n  - article:\n    - button \"Jo $13.87\":\n      - strong: Jo\n      - text: $13.87\n  - article:\n    - button \"Ash $12.88\":\n      - strong: Ash\n      - text: $12.88\n  - article:\n    - button \"Kai $13.75\" [expanded]:\n      - strong: Kai\n      - text: $13.75\n    - text: Chilli noodles · 1/1 $12.50 Sesame cake · 1/3 $2.27 Subtotal $14.77 Discount $3.00 × $14.77 ÷ $43.50 −$1.02 Owes $13.75\n  - text: All 3 diners\n  - strong: $40.50\n  - group:\n    - text: How shared costs and discounts split\n    - paragraph: Use Add item for a service charge or tip. Enter the printed amount and choose All for equal shares, or set portions for the diners paying it.\n    - paragraph: Each dish uses whole shares. Everyone gets their whole cents first. Leftover cents go to diners with the biggest running shortfall, in receipt order for ties.\n    - paragraph: Both fixed and percentage discounts follow each diner’s subtotal, including shared costs. We round a percentage discount once to the nearest cent, with halves rounded up. Remaining discount cents go to the largest fractions.\n    - paragraph:\n      - link \"Worked examples\":\n        - /url: evidence.md\n      - text: ·\n      - link \"Service fee JSON\":\n        - /url: service.json\n      - text: ·\n      - link \"CSV\":\n        - /url: service.csv\n  - status: Saved locally\n- dialog \"Files\":\n  - heading \"Files\" [level=2]\n  - button \"Close\": ×\n  - button \"New receipt\"\n  - button \"Open JSON\"\n  - button \"Download JSON\"\n  - button \"Try Sunday noodles\"\n  - paragraph:\n    - link \"Sample JSON\":\n      - /url: sample.json\n    - text: ·\n    - link \"Guide & source\":\n      - /url: https://github.com/susuky/productive-ui/tree/main/docs/apps/fairshare\n    - text: ·\n    - link \"MIT\":\n      - /url: https://github.com/susuky/productive-ui/blob/main/LICENSE"
+    },
+    "06-add": {
+      "title": "Fairshare by susuky — Itemized restaurant bill splitter",
+      "description": "Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.",
+      "canonical": "https://susuky.github.io/productive-ui/apps/fairshare/",
+      "links": [
+        {
+          "label": "$40.50 · Totals ↓",
+          "href": "#totals",
+          "download": null,
+          "x": 241,
+          "y": 137
+        },
+        {
+          "label": "Worked examples",
+          "href": "evidence.md",
+          "download": null,
+          "x": 16,
+          "y": 1750
+        },
+        {
+          "label": "Service fee JSON",
+          "href": "service.json",
+          "download": "",
+          "x": 156,
+          "y": 1750
+        },
+        {
+          "label": "CSV",
+          "href": "service.csv",
+          "download": "",
+          "x": 294,
+          "y": 1750
+        }
+      ],
+      "text": "✳\nFairshare\nUndo\nFiles\nCSV ↓\nSunday noodles\nEdit\n3 diners · 4 items\n$40.50 · Totals ↓\nCrispy duck ✎\n$18.95\n✓ Jo ×2\n✓ Ash ×1\nKai\nAll\nTea eggs ✎\n$5.25\nJo\n✓ Ash\nKai\nAll\nChilli noodles ✎\n$12.50\nJo\nAsh\n✓ Kai\nAll\nSesame cake ✎\n$6.80\n✓ Jo\n✓ Ash\n✓ Kai\nAll\n+ Add item\nSubtotal $43.50\nDiscount ✎\n−$3.00\nUSD total\n$40.50\n✓ Matches receipt $40.50\nWho owes what\nJ\nJo\n$13.87\n+\nA\nAsh\n$12.88\n+\nK\nKai\n$13.75\n−\nChilli noodles · 1/1\n$12.50\nSesame cake · 1/3\n$2.27\nSubtotal\n$14.77\nDiscount\n$3.00 × $14.77 ÷ $43.50\n−$1.02\nOwes\n$13.75\nAll 3 diners\n$40.50\nHow shared costs and discounts split\n\nUse Add item for a service charge or tip. Enter the printed amount and choose All for equal shares, or set portions for the diners paying it.\n\nEach dish uses whole shares. Everyone gets their whole cents first. Leftover cents go to diners with the biggest running shortfall, in receipt order for ties.\n\nBoth fixed and percentage discounts follow each diner’s subtotal, including shared costs. We round a percentage discount once to the nearest cent, with halves rounded up. Remaining discount cents go to the largest fractions.\n\nWorked examples · Service fee JSON · CSV\n\nSaved locally\n\nAdd an item\n×\nDish or shared cost\nPrice · USD\nShares\nEveryone\nClear\nJo\n−\n+\nAsh\n−\n+\nKai\n−\n+\n\n0 skips a diner. 2 is a double share. For a shared fee, enter the full amount and set shares here.\n\nAdd item",
+      "scrollWidth": 390,
+      "bodyHeight": 1864,
+      "scrollY": 0,
+      "overflow": [],
+      "jsonld": [
+        "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Fairshare\", \"description\": \"Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.\", \"isPartOf\": {\"@type\": \"CreativeWork\", \"name\": \"Productive UI\", \"url\": \"https://github.com/susuky/productive-ui\"}, \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Modern browser\", \"url\": \"https://susuky.github.io/productive-ui/apps/fairshare/\", \"author\": {\"@type\": \"Person\", \"name\": \"susuky\", \"url\": \"https://github.com/susuky\"}, \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\", \"isAccessibleForFree\": true}"
+      ],
+      "aria": "- banner:\n  - heading \"Fairshare\" [level=1]\n  - button \"Undo\" [disabled]\n  - button \"Files\"\n  - button \"CSV ↓\"\n- main:\n  - heading \"Sunday noodles\" [level=2]\n  - button \"Edit receipt and diners\": Edit\n  - button \"3 diners · 4 items\"\n  - link \"$40.50 · Totals ↓\":\n    - /url: \"#totals\"\n  - article:\n    - button \"Crispy duck $18.95\"\n    - group \"Crispy duck\":\n      - button \"✓ Jo ×2\" [pressed]\n      - button \"✓ Ash ×1\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Tea eggs $5.25\"\n    - group \"Tea eggs\":\n      - button \"Jo\"\n      - button \"✓ Ash\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Chilli noodles $12.50\"\n    - group \"Chilli noodles\":\n      - button \"Jo\"\n      - button \"Ash\"\n      - button \"✓ Kai\" [pressed]\n      - button \"All\"\n  - article:\n    - button \"Sesame cake $6.80\"\n    - group \"Sesame cake\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - button \"+ Add item\"\n  - text: Subtotal $43.50\n  - button \"Discount ✎ −$3.00\"\n  - text: USD total\n  - strong: $40.50\n  - button \"✓ Matches receipt $40.50\"\n  - heading \"Who owes what\" [level=2]\n  - article:\n    - button \"Jo $13.87\":\n      - strong: Jo\n      - text: $13.87\n  - article:\n    - button \"Ash $12.88\":\n      - strong: Ash\n      - text: $12.88\n  - article:\n    - button \"Kai $13.75\" [expanded]:\n      - strong: Kai\n      - text: $13.75\n    - text: Chilli noodles · 1/1 $12.50 Sesame cake · 1/3 $2.27 Subtotal $14.77 Discount $3.00 × $14.77 ÷ $43.50 −$1.02 Owes $13.75\n  - text: All 3 diners\n  - strong: $40.50\n  - group:\n    - text: How shared costs and discounts split\n    - paragraph: Use Add item for a service charge or tip. Enter the printed amount and choose All for equal shares, or set portions for the diners paying it.\n    - paragraph: Each dish uses whole shares. Everyone gets their whole cents first. Leftover cents go to diners with the biggest running shortfall, in receipt order for ties.\n    - paragraph: Both fixed and percentage discounts follow each diner’s subtotal, including shared costs. We round a percentage discount once to the nearest cent, with halves rounded up. Remaining discount cents go to the largest fractions.\n    - paragraph:\n      - link \"Worked examples\":\n        - /url: evidence.md\n      - text: ·\n      - link \"Service fee JSON\":\n        - /url: service.json\n      - text: ·\n      - link \"CSV\":\n        - /url: service.csv\n  - status: Saved locally\n- dialog \"Add an item\":\n  - heading \"Add an item\" [level=2]\n  - button \"Close\": ×\n  - text: Dish or shared cost\n  - textbox \"Dish or shared cost\":\n    - /placeholder: e.g. Tea\n  - text: Price · USD\n  - textbox \"Price · USD\":\n    - /placeholder: \"0.00\"\n  - group \"Shares\":\n    - text: Shares\n    - button \"Everyone\"\n    - button \"Clear\"\n    - text: Jo\n    - button \"Fewer shares for Jo\": −\n    - spinbutton \"Jo\": \"1\"\n    - button \"More shares for Jo\": +\n    - text: Ash\n    - button \"Fewer shares for Ash\": −\n    - spinbutton \"Ash\": \"1\"\n    - button \"More shares for Ash\": +\n    - text: Kai\n    - button \"Fewer shares for Kai\": −\n    - spinbutton \"Kai\": \"1\"\n    - button \"More shares for Kai\": +\n    - paragraph: 0 skips a diner. 2 is a double share. For a shared fee, enter the full amount and set shares here.\n  - button \"Add item\""
+    },
+    "07-shared": {
+      "title": "Fairshare by susuky — Itemized restaurant bill splitter",
+      "description": "Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.",
+      "canonical": "https://susuky.github.io/productive-ui/apps/fairshare/",
+      "links": [
+        {
+          "label": "$42.05 · Check total",
+          "href": "#match",
+          "download": null,
+          "x": 217,
+          "y": 137
+        },
+        {
+          "label": "Worked examples",
+          "href": "evidence.md",
+          "download": null,
+          "x": 16,
+          "y": 1881
+        },
+        {
+          "label": "Service fee JSON",
+          "href": "service.json",
+          "download": "",
+          "x": 156,
+          "y": 1881
+        },
+        {
+          "label": "CSV",
+          "href": "service.csv",
+          "download": "",
+          "x": 294,
+          "y": 1881
+        }
+      ],
+      "text": "✳\nFairshare\nUndo\nFiles\nCSV ↓\nSunday noodles\nEdit\n3 diners · 5 items\n$42.05 · Check total\nCrispy duck ✎\n$18.95\n✓ Jo ×2\n✓ Ash ×1\nKai\nAll\nTea eggs ✎\n$5.25\nJo\n✓ Ash\nKai\nAll\nChilli noodles ✎\n$12.50\nJo\nAsh\n✓ Kai\nAll\nSesame cake ✎\n$6.80\n✓ Jo\n✓ Ash\n✓ Kai\nAll\nTable charge ✎\n$1.55\n✓ Jo\n✓ Ash\n✓ Kai\nAll\n+ Add item\nSubtotal $45.05\nDiscount ✎\n−$3.00\nUSD total\n$42.05\nReceipt $40.50 · $1.55 over · Edit\nWho owes what\nJ\nJo\n$14.39\n+\nA\nAsh\n$13.40\n+\nK\nKai\n$14.26\n−\nChilli noodles · 1/1\n$12.50\nSesame cake · 1/3\n$2.27\nTable charge · 1/3\n$0.51\nSubtotal\n$15.28\nDiscount\n$3.00 × $15.28 ÷ $45.05\n−$1.02\nOwes\n$14.26\nAll 3 diners\n$42.05\nHow shared costs and discounts split\n\nUse Add item for a service charge or tip. Enter the printed amount and choose All for equal shares, or set portions for the diners paying it.\n\nEach dish uses whole shares. Everyone gets their whole cents first. Leftover cents go to diners with the biggest running shortfall, in receipt order for ties.\n\nBoth fixed and percentage discounts follow each diner’s subtotal, including shared costs. We round a percentage discount once to the nearest cent, with halves rounded up. Remaining discount cents go to the largest fractions.\n\nWorked examples · Service fee JSON · CSV\n\nAdded Table charge · Saved locally",
+      "scrollWidth": 390,
+      "bodyHeight": 1994,
+      "scrollY": 0,
+      "overflow": [],
+      "jsonld": [
+        "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Fairshare\", \"description\": \"Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.\", \"isPartOf\": {\"@type\": \"CreativeWork\", \"name\": \"Productive UI\", \"url\": \"https://github.com/susuky/productive-ui\"}, \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Modern browser\", \"url\": \"https://susuky.github.io/productive-ui/apps/fairshare/\", \"author\": {\"@type\": \"Person\", \"name\": \"susuky\", \"url\": \"https://github.com/susuky\"}, \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\", \"isAccessibleForFree\": true}"
+      ],
+      "aria": "- banner:\n  - heading \"Fairshare\" [level=1]\n  - button \"Undo Added Table charge\": Undo\n  - button \"Files\"\n  - button \"CSV ↓\" [disabled]\n- main:\n  - heading \"Sunday noodles\" [level=2]\n  - button \"Edit receipt and diners\": Edit\n  - button \"3 diners · 5 items\"\n  - link \"$42.05 · Check total\":\n    - /url: \"#match\"\n  - article:\n    - button \"Crispy duck $18.95\"\n    - group \"Crispy duck\":\n      - button \"✓ Jo ×2\" [pressed]\n      - button \"✓ Ash ×1\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Tea eggs $5.25\"\n    - group \"Tea eggs\":\n      - button \"Jo\"\n      - button \"✓ Ash\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Chilli noodles $12.50\"\n    - group \"Chilli noodles\":\n      - button \"Jo\"\n      - button \"Ash\"\n      - button \"✓ Kai\" [pressed]\n      - button \"All\"\n  - article:\n    - button \"Sesame cake $6.80\"\n    - group \"Sesame cake\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - article:\n    - button \"Table charge $1.55\"\n    - group \"Table charge\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - button \"+ Add item\"\n  - text: Subtotal $45.05\n  - button \"Discount ✎ −$3.00\"\n  - text: USD total\n  - strong: $42.05\n  - button \"Receipt $40.50 · $1.55 over · Edit\"\n  - heading \"Who owes what\" [level=2]\n  - article:\n    - button \"Jo $14.39\":\n      - strong: Jo\n      - text: $14.39\n  - article:\n    - button \"Ash $13.40\":\n      - strong: Ash\n      - text: $13.40\n  - article:\n    - button \"Kai $14.26\" [expanded]:\n      - strong: Kai\n      - text: $14.26\n    - text: Chilli noodles · 1/1 $12.50 Sesame cake · 1/3 $2.27 Table charge · 1/3 $0.51 Subtotal $15.28 Discount $3.00 × $15.28 ÷ $45.05 −$1.02 Owes $14.26\n  - text: All 3 diners\n  - strong: $42.05\n  - group:\n    - text: How shared costs and discounts split\n    - paragraph: Use Add item for a service charge or tip. Enter the printed amount and choose All for equal shares, or set portions for the diners paying it.\n    - paragraph: Each dish uses whole shares. Everyone gets their whole cents first. Leftover cents go to diners with the biggest running shortfall, in receipt order for ties.\n    - paragraph: Both fixed and percentage discounts follow each diner’s subtotal, including shared costs. We round a percentage discount once to the nearest cent, with halves rounded up. Remaining discount cents go to the largest fractions.\n    - paragraph:\n      - link \"Worked examples\":\n        - /url: evidence.md\n      - text: ·\n      - link \"Service fee JSON\":\n        - /url: service.json\n      - text: ·\n      - link \"CSV\":\n        - /url: service.csv\n  - status: Added Table charge · Saved locally"
+    },
+    "08-discount": {
+      "title": "Fairshare by susuky — Itemized restaurant bill splitter",
+      "description": "Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.",
+      "canonical": "https://susuky.github.io/productive-ui/apps/fairshare/",
+      "links": [
+        {
+          "label": "$42.05 · Check total",
+          "href": "#match",
+          "download": null,
+          "x": 217,
+          "y": 137
+        },
+        {
+          "label": "Worked examples",
+          "href": "evidence.md",
+          "download": null,
+          "x": 16,
+          "y": 1881
+        },
+        {
+          "label": "Service fee JSON",
+          "href": "service.json",
+          "download": "",
+          "x": 156,
+          "y": 1881
+        },
+        {
+          "label": "CSV",
+          "href": "service.csv",
+          "download": "",
+          "x": 294,
+          "y": 1881
+        }
+      ],
+      "text": "✳\nFairshare\nUndo\nFiles\nCSV ↓\nSunday noodles\nEdit\n3 diners · 5 items\n$42.05 · Check total\nCrispy duck ✎\n$18.95\n✓ Jo ×2\n✓ Ash ×1\nKai\nAll\nTea eggs ✎\n$5.25\nJo\n✓ Ash\nKai\nAll\nChilli noodles ✎\n$12.50\nJo\nAsh\n✓ Kai\nAll\nSesame cake ✎\n$6.80\n✓ Jo\n✓ Ash\n✓ Kai\nAll\nTable charge ✎\n$1.55\n✓ Jo\n✓ Ash\n✓ Kai\nAll\n+ Add item\nSubtotal $45.05\nDiscount ✎\n−$3.00\nUSD total\n$42.05\nReceipt $40.50 · $1.55 over · Edit\nWho owes what\nJ\nJo\n$14.39\n+\nA\nAsh\n$13.40\n+\nK\nKai\n$14.26\n−\nChilli noodles · 1/1\n$12.50\nSesame cake · 1/3\n$2.27\nTable charge · 1/3\n$0.51\nSubtotal\n$15.28\nDiscount\n$3.00 × $15.28 ÷ $45.05\n−$1.02\nOwes\n$14.26\nAll 3 diners\n$42.05\nHow shared costs and discounts split\n\nUse Add item for a service charge or tip. Enter the printed amount and choose All for equal shares, or set portions for the diners paying it.\n\nEach dish uses whole shares. Everyone gets their whole cents first. Leftover cents go to diners with the biggest running shortfall, in receipt order for ties.\n\nBoth fixed and percentage discounts follow each diner’s subtotal, including shared costs. We round a percentage discount once to the nearest cent, with halves rounded up. Remaining discount cents go to the largest fractions.\n\nWorked examples · Service fee JSON · CSV\n\nAdded Table charge · Saved locally\n\nDiscount\n×\nApply as\nUSD amount\nPercentage (%)\nDiscount\n\nEach diner gets a discount in proportion to their subtotal, including shared costs. Enter 0 to remove it.\n\nApply discount",
+      "scrollWidth": 390,
+      "bodyHeight": 1994,
+      "scrollY": 0,
+      "overflow": [],
+      "jsonld": [
+        "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Fairshare\", \"description\": \"Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.\", \"isPartOf\": {\"@type\": \"CreativeWork\", \"name\": \"Productive UI\", \"url\": \"https://github.com/susuky/productive-ui\"}, \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Modern browser\", \"url\": \"https://susuky.github.io/productive-ui/apps/fairshare/\", \"author\": {\"@type\": \"Person\", \"name\": \"susuky\", \"url\": \"https://github.com/susuky\"}, \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\", \"isAccessibleForFree\": true}"
+      ],
+      "aria": "- banner:\n  - heading \"Fairshare\" [level=1]\n  - button \"Undo Added Table charge\": Undo\n  - button \"Files\"\n  - button \"CSV ↓\" [disabled]\n- main:\n  - heading \"Sunday noodles\" [level=2]\n  - button \"Edit receipt and diners\": Edit\n  - button \"3 diners · 5 items\"\n  - link \"$42.05 · Check total\":\n    - /url: \"#match\"\n  - article:\n    - button \"Crispy duck $18.95\"\n    - group \"Crispy duck\":\n      - button \"✓ Jo ×2\" [pressed]\n      - button \"✓ Ash ×1\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Tea eggs $5.25\"\n    - group \"Tea eggs\":\n      - button \"Jo\"\n      - button \"✓ Ash\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Chilli noodles $12.50\"\n    - group \"Chilli noodles\":\n      - button \"Jo\"\n      - button \"Ash\"\n      - button \"✓ Kai\" [pressed]\n      - button \"All\"\n  - article:\n    - button \"Sesame cake $6.80\"\n    - group \"Sesame cake\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - article:\n    - button \"Table charge $1.55\"\n    - group \"Table charge\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - button \"+ Add item\"\n  - text: Subtotal $45.05\n  - button \"Discount ✎ −$3.00\"\n  - text: USD total\n  - strong: $42.05\n  - button \"Receipt $40.50 · $1.55 over · Edit\"\n  - heading \"Who owes what\" [level=2]\n  - article:\n    - button \"Jo $14.39\":\n      - strong: Jo\n      - text: $14.39\n  - article:\n    - button \"Ash $13.40\":\n      - strong: Ash\n      - text: $13.40\n  - article:\n    - button \"Kai $14.26\" [expanded]:\n      - strong: Kai\n      - text: $14.26\n    - text: Chilli noodles · 1/1 $12.50 Sesame cake · 1/3 $2.27 Table charge · 1/3 $0.51 Subtotal $15.28 Discount $3.00 × $15.28 ÷ $45.05 −$1.02 Owes $14.26\n  - text: All 3 diners\n  - strong: $42.05\n  - group:\n    - text: How shared costs and discounts split\n    - paragraph: Use Add item for a service charge or tip. Enter the printed amount and choose All for equal shares, or set portions for the diners paying it.\n    - paragraph: Each dish uses whole shares. Everyone gets their whole cents first. Leftover cents go to diners with the biggest running shortfall, in receipt order for ties.\n    - paragraph: Both fixed and percentage discounts follow each diner’s subtotal, including shared costs. We round a percentage discount once to the nearest cent, with halves rounded up. Remaining discount cents go to the largest fractions.\n    - paragraph:\n      - link \"Worked examples\":\n        - /url: evidence.md\n      - text: ·\n      - link \"Service fee JSON\":\n        - /url: service.json\n      - text: ·\n      - link \"CSV\":\n        - /url: service.csv\n  - status: Added Table charge · Saved locally\n- dialog \"Discount\":\n  - heading \"Discount\" [level=2]\n  - button \"Close\": ×\n  - text: Apply as\n  - combobox \"Apply as\":\n    - option \"USD amount\"\n    - option \"Percentage (%)\" [selected]\n  - text: Discount\n  - textbox \"Discount\": \"10\"\n  - paragraph: Each diner gets a discount in proportion to their subtotal, including shared costs. Enter 0 to remove it.\n  - button \"Apply discount\""
+    },
+    "08-mismatch": {
+      "title": "Fairshare by susuky — Itemized restaurant bill splitter",
+      "description": "Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.",
+      "canonical": "https://susuky.github.io/productive-ui/apps/fairshare/",
+      "links": [
+        {
+          "label": "$40.54 · Check total",
+          "href": "#match",
+          "download": null,
+          "x": 217,
+          "y": 137
+        },
+        {
+          "label": "Worked examples",
+          "href": "evidence.md",
+          "download": null,
+          "x": 16,
+          "y": 1881
+        },
+        {
+          "label": "Service fee JSON",
+          "href": "service.json",
+          "download": "",
+          "x": 156,
+          "y": 1881
+        },
+        {
+          "label": "CSV",
+          "href": "service.csv",
+          "download": "",
+          "x": 294,
+          "y": 1881
+        }
+      ],
+      "text": "✳\nFairshare\nUndo\nFiles\nCSV ↓\nSunday noodles\nEdit\n3 diners · 5 items\n$40.54 · Check total\nCrispy duck ✎\n$18.95\n✓ Jo ×2\n✓ Ash ×1\nKai\nAll\nTea eggs ✎\n$5.25\nJo\n✓ Ash\nKai\nAll\nChilli noodles ✎\n$12.50\nJo\nAsh\n✓ Kai\nAll\nSesame cake ✎\n$6.80\n✓ Jo\n✓ Ash\n✓ Kai\nAll\nTable charge ✎\n$1.55\n✓ Jo\n✓ Ash\n✓ Kai\nAll\n+ Add item\nSubtotal $45.05\nDiscount (10.00%) ✎\n−$4.51\nUSD total\n$40.54\nReceipt $40.50 · $0.04 over · Edit\nWho owes what\nJ\nJo\n$13.88\n+\nA\nAsh\n$12.91\n+\nK\nKai\n$13.75\n−\nChilli noodles · 1/1\n$12.50\nSesame cake · 1/3\n$2.27\nTable charge · 1/3\n$0.51\nSubtotal\n$15.28\nDiscount\n$4.51 × $15.28 ÷ $45.05\n−$1.53\nOwes\n$13.75\nAll 3 diners\n$40.54\nHow shared costs and discounts split\n\nUse Add item for a service charge or tip. Enter the printed amount and choose All for equal shares, or set portions for the diners paying it.\n\nEach dish uses whole shares. Everyone gets their whole cents first. Leftover cents go to diners with the biggest running shortfall, in receipt order for ties.\n\nBoth fixed and percentage discounts follow each diner’s subtotal, including shared costs. We round a percentage discount once to the nearest cent, with halves rounded up. Remaining discount cents go to the largest fractions.\n\nWorked examples · Service fee JSON · CSV\n\nUpdated discount · Saved locally",
+      "scrollWidth": 390,
+      "bodyHeight": 1994,
+      "scrollY": 0,
+      "overflow": [],
+      "jsonld": [
+        "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Fairshare\", \"description\": \"Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.\", \"isPartOf\": {\"@type\": \"CreativeWork\", \"name\": \"Productive UI\", \"url\": \"https://github.com/susuky/productive-ui\"}, \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Modern browser\", \"url\": \"https://susuky.github.io/productive-ui/apps/fairshare/\", \"author\": {\"@type\": \"Person\", \"name\": \"susuky\", \"url\": \"https://github.com/susuky\"}, \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\", \"isAccessibleForFree\": true}"
+      ],
+      "aria": "- banner:\n  - heading \"Fairshare\" [level=1]\n  - button \"Undo Updated discount\": Undo\n  - button \"Files\"\n  - button \"CSV ↓\" [disabled]\n- main:\n  - heading \"Sunday noodles\" [level=2]\n  - button \"Edit receipt and diners\": Edit\n  - button \"3 diners · 5 items\"\n  - link \"$40.54 · Check total\":\n    - /url: \"#match\"\n  - article:\n    - button \"Crispy duck $18.95\"\n    - group \"Crispy duck\":\n      - button \"✓ Jo ×2\" [pressed]\n      - button \"✓ Ash ×1\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Tea eggs $5.25\"\n    - group \"Tea eggs\":\n      - button \"Jo\"\n      - button \"✓ Ash\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Chilli noodles $12.50\"\n    - group \"Chilli noodles\":\n      - button \"Jo\"\n      - button \"Ash\"\n      - button \"✓ Kai\" [pressed]\n      - button \"All\"\n  - article:\n    - button \"Sesame cake $6.80\"\n    - group \"Sesame cake\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - article:\n    - button \"Table charge $1.55\"\n    - group \"Table charge\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - button \"+ Add item\"\n  - text: Subtotal $45.05\n  - button \"Discount (10.00%) ✎ −$4.51\"\n  - text: USD total\n  - strong: $40.54\n  - button \"Receipt $40.50 · $0.04 over · Edit\"\n  - heading \"Who owes what\" [level=2]\n  - article:\n    - button \"Jo $13.88\":\n      - strong: Jo\n      - text: $13.88\n  - article:\n    - button \"Ash $12.91\":\n      - strong: Ash\n      - text: $12.91\n  - article:\n    - button \"Kai $13.75\" [expanded]:\n      - strong: Kai\n      - text: $13.75\n    - text: Chilli noodles · 1/1 $12.50 Sesame cake · 1/3 $2.27 Table charge · 1/3 $0.51 Subtotal $15.28 Discount $4.51 × $15.28 ÷ $45.05 −$1.53 Owes $13.75\n  - text: All 3 diners\n  - strong: $40.54\n  - group:\n    - text: How shared costs and discounts split\n    - paragraph: Use Add item for a service charge or tip. Enter the printed amount and choose All for equal shares, or set portions for the diners paying it.\n    - paragraph: Each dish uses whole shares. Everyone gets their whole cents first. Leftover cents go to diners with the biggest running shortfall, in receipt order for ties.\n    - paragraph: Both fixed and percentage discounts follow each diner’s subtotal, including shared costs. We round a percentage discount once to the nearest cent, with halves rounded up. Remaining discount cents go to the largest fractions.\n    - paragraph:\n      - link \"Worked examples\":\n        - /url: evidence.md\n      - text: ·\n      - link \"Service fee JSON\":\n        - /url: service.json\n      - text: ·\n      - link \"CSV\":\n        - /url: service.csv\n  - status: Updated discount · Saved locally"
+    },
+    "09-saved": {
+      "title": "Fairshare by susuky — Itemized restaurant bill splitter",
+      "description": "Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.",
+      "canonical": "https://susuky.github.io/productive-ui/apps/fairshare/",
+      "links": [
+        {
+          "label": "$40.54 · Totals ↓",
+          "href": "#totals",
+          "download": null,
+          "x": 241,
+          "y": 137
+        },
+        {
+          "label": "Worked examples",
+          "href": "evidence.md",
+          "download": null,
+          "x": 16,
+          "y": 1881
+        },
+        {
+          "label": "Service fee JSON",
+          "href": "service.json",
+          "download": "",
+          "x": 156,
+          "y": 1881
+        },
+        {
+          "label": "CSV",
+          "href": "service.csv",
+          "download": "",
+          "x": 294,
+          "y": 1881
+        }
+      ],
+      "text": "✳\nFairshare\nUndo\nFiles\nCSV ↓\nTable for three\nEdit\n3 diners · 5 items\n$40.54 · Totals ↓\nCrispy duck ✎\n$18.95\n✓ Jo ×2\n✓ Ash ×1\nKai\nAll\nTea eggs ✎\n$5.25\nJo\n✓ Ash\nKai\nAll\nChilli noodles ✎\n$12.50\nJo\nAsh\n✓ Kai\nAll\nSesame cake ✎\n$6.80\n✓ Jo\n✓ Ash\n✓ Kai\nAll\nTable charge ✎\n$1.55\n✓ Jo\n✓ Ash\n✓ Kai\nAll\n+ Add item\nSubtotal $45.05\nDiscount (10.00%) ✎\n−$4.51\nUSD total\n$40.54\n✓ Matches receipt $40.54\nWho owes what\nJ\nJo\n$13.88\n+\nA\nAsh\n$12.91\n+\nK\nKai\n$13.75\n−\nChilli noodles · 1/1\n$12.50\nSesame cake · 1/3\n$2.27\nTable charge · 1/3\n$0.51\nSubtotal\n$15.28\nDiscount\n$4.51 × $15.28 ÷ $45.05\n−$1.53\nOwes\n$13.75\nAll 3 diners\n$40.54\nHow shared costs and discounts split\n\nUse Add item for a service charge or tip. Enter the printed amount and choose All for equal shares, or set portions for the diners paying it.\n\nEach dish uses whole shares. Everyone gets their whole cents first. Leftover cents go to diners with the biggest running shortfall, in receipt order for ties.\n\nBoth fixed and percentage discounts follow each diner’s subtotal, including shared costs. We round a percentage discount once to the nearest cent, with halves rounded up. Remaining discount cents go to the largest fractions.\n\nWorked examples · Service fee JSON · CSV\n\nEdited receipt · Saved locally",
+      "scrollWidth": 390,
+      "bodyHeight": 1994,
+      "scrollY": 0,
+      "overflow": [],
+      "jsonld": [
+        "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Fairshare\", \"description\": \"Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.\", \"isPartOf\": {\"@type\": \"CreativeWork\", \"name\": \"Productive UI\", \"url\": \"https://github.com/susuky/productive-ui\"}, \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Modern browser\", \"url\": \"https://susuky.github.io/productive-ui/apps/fairshare/\", \"author\": {\"@type\": \"Person\", \"name\": \"susuky\", \"url\": \"https://github.com/susuky\"}, \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\", \"isAccessibleForFree\": true}"
+      ],
+      "aria": "- banner:\n  - heading \"Fairshare\" [level=1]\n  - button \"Undo Edited receipt\": Undo\n  - button \"Files\"\n  - button \"CSV ↓\"\n- main:\n  - heading \"Table for three\" [level=2]\n  - button \"Edit receipt and diners\": Edit\n  - button \"3 diners · 5 items\"\n  - link \"$40.54 · Totals ↓\":\n    - /url: \"#totals\"\n  - article:\n    - button \"Crispy duck $18.95\"\n    - group \"Crispy duck\":\n      - button \"✓ Jo ×2\" [pressed]\n      - button \"✓ Ash ×1\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Tea eggs $5.25\"\n    - group \"Tea eggs\":\n      - button \"Jo\"\n      - button \"✓ Ash\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Chilli noodles $12.50\"\n    - group \"Chilli noodles\":\n      - button \"Jo\"\n      - button \"Ash\"\n      - button \"✓ Kai\" [pressed]\n      - button \"All\"\n  - article:\n    - button \"Sesame cake $6.80\"\n    - group \"Sesame cake\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - article:\n    - button \"Table charge $1.55\"\n    - group \"Table charge\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - button \"+ Add item\"\n  - text: Subtotal $45.05\n  - button \"Discount (10.00%) ✎ −$4.51\"\n  - text: USD total\n  - strong: $40.54\n  - button \"✓ Matches receipt $40.54\"\n  - heading \"Who owes what\" [level=2]\n  - article:\n    - button \"Jo $13.88\":\n      - strong: Jo\n      - text: $13.88\n  - article:\n    - button \"Ash $12.91\":\n      - strong: Ash\n      - text: $12.91\n  - article:\n    - button \"Kai $13.75\" [expanded]:\n      - strong: Kai\n      - text: $13.75\n    - text: Chilli noodles · 1/1 $12.50 Sesame cake · 1/3 $2.27 Table charge · 1/3 $0.51 Subtotal $15.28 Discount $4.51 × $15.28 ÷ $45.05 −$1.53 Owes $13.75\n  - text: All 3 diners\n  - strong: $40.54\n  - group:\n    - text: How shared costs and discounts split\n    - paragraph: Use Add item for a service charge or tip. Enter the printed amount and choose All for equal shares, or set portions for the diners paying it.\n    - paragraph: Each dish uses whole shares. Everyone gets their whole cents first. Leftover cents go to diners with the biggest running shortfall, in receipt order for ties.\n    - paragraph: Both fixed and percentage discounts follow each diner’s subtotal, including shared costs. We round a percentage discount once to the nearest cent, with halves rounded up. Remaining discount cents go to the largest fractions.\n    - paragraph:\n      - link \"Worked examples\":\n        - /url: evidence.md\n      - text: ·\n      - link \"Service fee JSON\":\n        - /url: service.json\n      - text: ·\n      - link \"CSV\":\n        - /url: service.csv\n  - status: Edited receipt · Saved locally"
+    },
+    "10-reopened": {
+      "title": "Fairshare by susuky — Itemized restaurant bill splitter",
+      "description": "Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.",
+      "canonical": "https://susuky.github.io/productive-ui/apps/fairshare/",
+      "links": [
+        {
+          "label": "$40.54 · Totals ↓",
+          "href": "#totals",
+          "download": null,
+          "x": 241,
+          "y": 137
+        },
+        {
+          "label": "",
+          "href": "evidence.md",
+          "download": null,
+          "x": 16,
+          "y": 1881
+        },
+        {
+          "label": "",
+          "href": "service.json",
+          "download": "",
+          "x": 156,
+          "y": 1881
+        },
+        {
+          "label": "",
+          "href": "service.csv",
+          "download": "",
+          "x": 294,
+          "y": 1881
+        }
+      ],
+      "text": "✳\nFairshare\nUndo\nFiles\nCSV ↓\nTable for three\nEdit\n3 diners · 5 items\n$40.54 · Totals ↓\nCrispy duck ✎\n$18.95\n✓ Jo ×2\n✓ Ash ×1\nKai\nAll\nTea eggs ✎\n$5.25\nJo\n✓ Ash\nKai\nAll\nChilli noodles ✎\n$12.50\nJo\nAsh\n✓ Kai\nAll\nSesame cake ✎\n$6.80\n✓ Jo\n✓ Ash\n✓ Kai\nAll\nTable charge ✎\n$1.55\n✓ Jo\n✓ Ash\n✓ Kai\nAll\n+ Add item\nSubtotal $45.05\nDiscount (10.00%) ✎\n−$4.51\nUSD total\n$40.54\n✓ Matches receipt $40.54\nWho owes what\nJ\nJo\n$13.88\n+\nA\nAsh\n$12.91\n+\nK\nKai\n$13.75\n−\nChilli noodles · 1/1\n$12.50\nSesame cake · 1/3\n$2.27\nTable charge · 1/3\n$0.51\nSubtotal\n$15.28\nDiscount\n$4.51 × $15.28 ÷ $45.05\n−$1.53\nOwes\n$13.75\nAll 3 diners\n$40.54\nHow shared costs and discounts split\n\nSaved locally",
+      "scrollWidth": 390,
+      "bodyHeight": 1666,
+      "scrollY": 0,
+      "overflow": [],
+      "jsonld": [
+        "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Fairshare\", \"description\": \"Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.\", \"isPartOf\": {\"@type\": \"CreativeWork\", \"name\": \"Productive UI\", \"url\": \"https://github.com/susuky/productive-ui\"}, \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Modern browser\", \"url\": \"https://susuky.github.io/productive-ui/apps/fairshare/\", \"author\": {\"@type\": \"Person\", \"name\": \"susuky\", \"url\": \"https://github.com/susuky\"}, \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\", \"isAccessibleForFree\": true}"
+      ],
+      "aria": "- banner:\n  - heading \"Fairshare\" [level=1]\n  - button \"Undo Edited receipt\": Undo\n  - button \"Files\"\n  - button \"CSV ↓\"\n- main:\n  - heading \"Table for three\" [level=2]\n  - button \"Edit receipt and diners\": Edit\n  - button \"3 diners · 5 items\"\n  - link \"$40.54 · Totals ↓\":\n    - /url: \"#totals\"\n  - article:\n    - button \"Crispy duck $18.95\"\n    - group \"Crispy duck\":\n      - button \"✓ Jo ×2\" [pressed]\n      - button \"✓ Ash ×1\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Tea eggs $5.25\"\n    - group \"Tea eggs\":\n      - button \"Jo\"\n      - button \"✓ Ash\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Chilli noodles $12.50\"\n    - group \"Chilli noodles\":\n      - button \"Jo\"\n      - button \"Ash\"\n      - button \"✓ Kai\" [pressed]\n      - button \"All\"\n  - article:\n    - button \"Sesame cake $6.80\"\n    - group \"Sesame cake\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - article:\n    - button \"Table charge $1.55\"\n    - group \"Table charge\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - button \"+ Add item\"\n  - text: Subtotal $45.05\n  - button \"Discount (10.00%) ✎ −$4.51\"\n  - text: USD total\n  - strong: $40.54\n  - button \"✓ Matches receipt $40.54\"\n  - heading \"Who owes what\" [level=2]\n  - article:\n    - button \"Jo $13.88\":\n      - strong: Jo\n      - text: $13.88\n  - article:\n    - button \"Ash $12.91\":\n      - strong: Ash\n      - text: $12.91\n  - article:\n    - button \"Kai $13.75\" [expanded]:\n      - strong: Kai\n      - text: $13.75\n    - text: Chilli noodles · 1/1 $12.50 Sesame cake · 1/3 $2.27 Table charge · 1/3 $0.51 Subtotal $15.28 Discount $4.51 × $15.28 ÷ $45.05 −$1.53 Owes $13.75\n  - text: All 3 diners\n  - strong: $40.54\n  - group: How shared costs and discounts split\n  - status: Saved locally"
+    },
+    "11-empty": {
+      "title": "Fairshare by susuky — Itemized restaurant bill splitter",
+      "description": "Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.",
+      "canonical": "https://susuky.github.io/productive-ui/apps/fairshare/",
+      "links": [
+        {
+          "label": "by susuky",
+          "href": "https://github.com/susuky/productive-ui",
+          "download": null,
+          "x": 137,
+          "y": 18
+        },
+        {
+          "label": "",
+          "href": "service.json",
+          "download": "",
+          "x": 134,
+          "y": 1482
+        },
+        {
+          "label": "",
+          "href": "service.csv",
+          "download": "",
+          "x": 246,
+          "y": 1482
+        },
+        {
+          "label": "",
+          "href": "evidence.md",
+          "download": null,
+          "x": 34,
+          "y": 1539
+        },
+        {
+          "label": "",
+          "href": "model.js",
+          "download": null,
+          "x": 190,
+          "y": 1539
+        },
+        {
+          "label": "",
+          "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/fairshare",
+          "download": null,
+          "x": 185,
+          "y": 1574
+        },
+        {
+          "label": "JSON",
+          "href": "sample.json",
+          "download": "",
+          "x": 271,
+          "y": 637
+        },
+        {
+          "label": "CSV",
+          "href": "split.csv",
+          "download": "",
+          "x": 323,
+          "y": 637
+        }
+      ],
+      "text": "✳\nFairshare\nby susuky\nFiles\nSplit the bill\nby item\n\nSet portions per dish. Add a service charge as an item. Split discounts in proportion to each diner’s subtotal.\n\nStart a receipt\nOpen JSON\nTry Sunday noodles\n$43.50 − $3.00 = $40.50\nJo\n$13.87\nAsh\n$12.88\nKai\n$13.75\nCheck the math\nJSON · CSV",
+      "scrollWidth": 390,
+      "bodyHeight": 844,
+      "scrollY": 0,
+      "overflow": [],
+      "jsonld": [
+        "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Fairshare\", \"description\": \"Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.\", \"isPartOf\": {\"@type\": \"CreativeWork\", \"name\": \"Productive UI\", \"url\": \"https://github.com/susuky/productive-ui\"}, \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Modern browser\", \"url\": \"https://susuky.github.io/productive-ui/apps/fairshare/\", \"author\": {\"@type\": \"Person\", \"name\": \"susuky\", \"url\": \"https://github.com/susuky\"}, \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\", \"isAccessibleForFree\": true}"
+      ],
+      "aria": "- banner:\n  - heading \"Fairshare by susuky\" [level=1]:\n    - text: Fairshare\n    - link \"by susuky\":\n      - /url: https://github.com/susuky/productive-ui\n  - button \"Files\"\n- main:\n  - heading \"Split the bill by item\" [level=2]\n  - paragraph: Set portions per dish. Add a service charge as an item. Split discounts in proportion to each diner’s subtotal.\n  - button \"Start a receipt\"\n  - button \"Open JSON\"\n  - button \"Try Sunday noodles $43.50 − $3.00 = $40.50\":\n    - strong: Try Sunday noodles\n    - text: $43.50 − $3.00 = $40.50\n  - term: Jo\n  - definition: $13.87\n  - term: Ash\n  - definition: $12.88\n  - term: Kai\n  - definition: $13.75\n  - group: Check the math\n  - link \"JSON\":\n    - /url: sample.json\n  - text: ·\n  - link \"CSV\":\n    - /url: split.csv"
+    },
+    "12-import": {
+      "title": "Fairshare by susuky — Itemized restaurant bill splitter",
+      "description": "Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.",
+      "canonical": "https://susuky.github.io/productive-ui/apps/fairshare/",
+      "links": [
+        {
+          "label": "$40.54 · Totals ↓",
+          "href": "#totals",
+          "download": null,
+          "x": 241,
+          "y": 137
+        },
+        {
+          "label": "",
+          "href": "evidence.md",
+          "download": null,
+          "x": 16,
+          "y": 1881
+        },
+        {
+          "label": "",
+          "href": "service.json",
+          "download": "",
+          "x": 156,
+          "y": 1881
+        },
+        {
+          "label": "",
+          "href": "service.csv",
+          "download": "",
+          "x": 294,
+          "y": 1881
+        }
+      ],
+      "text": "✳\nFairshare\nUndo\nFiles\nCSV ↓\nTable for three\nEdit\n3 diners · 5 items\n$40.54 · Totals ↓\nCrispy duck ✎\n$18.95\n✓ Jo ×2\n✓ Ash ×1\nKai\nAll\nTea eggs ✎\n$5.25\nJo\n✓ Ash\nKai\nAll\nChilli noodles ✎\n$12.50\nJo\nAsh\n✓ Kai\nAll\nSesame cake ✎\n$6.80\n✓ Jo\n✓ Ash\n✓ Kai\nAll\nTable charge ✎\n$1.55\n✓ Jo\n✓ Ash\n✓ Kai\nAll\n+ Add item\nSubtotal $45.05\nDiscount (10.00%) ✎\n−$4.51\nUSD total\n$40.54\n✓ Matches receipt $40.54\nWho owes what\nJ\nJo\n$13.88\n+\nA\nAsh\n$12.91\n+\nK\nKai\n$13.75\n−\nChilli noodles · 1/1\n$12.50\nSesame cake · 1/3\n$2.27\nTable charge · 1/3\n$0.51\nSubtotal\n$15.28\nDiscount\n$4.51 × $15.28 ÷ $45.05\n−$1.53\nOwes\n$13.75\nAll 3 diners\n$40.54\nHow shared costs and discounts split\n\nSaved locally",
+      "scrollWidth": 390,
+      "bodyHeight": 1666,
+      "scrollY": 0,
+      "overflow": [],
+      "jsonld": [
+        "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Fairshare\", \"description\": \"Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.\", \"isPartOf\": {\"@type\": \"CreativeWork\", \"name\": \"Productive UI\", \"url\": \"https://github.com/susuky/productive-ui\"}, \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Modern browser\", \"url\": \"https://susuky.github.io/productive-ui/apps/fairshare/\", \"author\": {\"@type\": \"Person\", \"name\": \"susuky\", \"url\": \"https://github.com/susuky\"}, \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\", \"isAccessibleForFree\": true}"
+      ],
+      "aria": "- banner:\n  - heading \"Fairshare\" [level=1]\n  - button \"Undo Edited receipt\": Undo\n  - button \"Files\"\n  - button \"CSV ↓\"\n- main:\n  - heading \"Table for three\" [level=2]\n  - button \"Edit receipt and diners\": Edit\n  - button \"3 diners · 5 items\"\n  - link \"$40.54 · Totals ↓\":\n    - /url: \"#totals\"\n  - article:\n    - button \"Crispy duck $18.95\"\n    - group \"Crispy duck\":\n      - button \"✓ Jo ×2\" [pressed]\n      - button \"✓ Ash ×1\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Tea eggs $5.25\"\n    - group \"Tea eggs\":\n      - button \"Jo\"\n      - button \"✓ Ash\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Chilli noodles $12.50\"\n    - group \"Chilli noodles\":\n      - button \"Jo\"\n      - button \"Ash\"\n      - button \"✓ Kai\" [pressed]\n      - button \"All\"\n  - article:\n    - button \"Sesame cake $6.80\"\n    - group \"Sesame cake\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - article:\n    - button \"Table charge $1.55\"\n    - group \"Table charge\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - button \"+ Add item\"\n  - text: Subtotal $45.05\n  - button \"Discount (10.00%) ✎ −$4.51\"\n  - text: USD total\n  - strong: $40.54\n  - button \"✓ Matches receipt $40.54\"\n  - heading \"Who owes what\" [level=2]\n  - article:\n    - button \"Jo $13.88\":\n      - strong: Jo\n      - text: $13.88\n  - article:\n    - button \"Ash $12.91\":\n      - strong: Ash\n      - text: $12.91\n  - article:\n    - button \"Kai $13.75\" [expanded]:\n      - strong: Kai\n      - text: $13.75\n    - text: Chilli noodles · 1/1 $12.50 Sesame cake · 1/3 $2.27 Table charge · 1/3 $0.51 Subtotal $15.28 Discount $4.51 × $15.28 ÷ $45.05 −$1.53 Owes $13.75\n  - text: All 3 diners\n  - strong: $40.54\n  - group: How shared costs and discounts split\n  - status: Saved locally"
+    },
+    "13-transferred": {
+      "title": "Fairshare by susuky — Itemized restaurant bill splitter",
+      "description": "Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.",
+      "canonical": "https://susuky.github.io/productive-ui/apps/fairshare/",
+      "links": [
+        {
+          "label": "$40.54 · Totals ↓",
+          "href": "#totals",
+          "download": null,
+          "x": 241,
+          "y": 137
+        },
+        {
+          "label": "",
+          "href": "evidence.md",
+          "download": null,
+          "x": 16,
+          "y": 1881
+        },
+        {
+          "label": "",
+          "href": "service.json",
+          "download": "",
+          "x": 156,
+          "y": 1881
+        },
+        {
+          "label": "",
+          "href": "service.csv",
+          "download": "",
+          "x": 294,
+          "y": 1881
+        }
+      ],
+      "text": "✳\nFairshare\nUndo\nFiles\nCSV ↓\nTable for three\nEdit\n3 diners · 5 items\n$40.54 · Totals ↓\nCrispy duck ✎\n$18.95\n✓ Jo ×2\n✓ Ash ×1\nKai\nAll\nTea eggs ✎\n$5.25\nJo\n✓ Ash\nKai\nAll\nChilli noodles ✎\n$12.50\nJo\nAsh\n✓ Kai\nAll\nSesame cake ✎\n$6.80\n✓ Jo\n✓ Ash\n✓ Kai\nAll\nTable charge ✎\n$1.55\n✓ Jo\n✓ Ash\n✓ Kai\nAll\n+ Add item\nSubtotal $45.05\nDiscount (10.00%) ✎\n−$4.51\nUSD total\n$40.54\n✓ Matches receipt $40.54\nWho owes what\nJ\nJo\n$13.88\n+\nA\nAsh\n$12.91\n+\nK\nKai\n$13.75\n−\nChilli noodles · 1/1\n$12.50\nSesame cake · 1/3\n$2.27\nTable charge · 1/3\n$0.51\nSubtotal\n$15.28\nDiscount\n$4.51 × $15.28 ÷ $45.05\n−$1.53\nOwes\n$13.75\nAll 3 diners\n$40.54\nHow shared costs and discounts split\n\nSaved locally",
+      "scrollWidth": 390,
+      "bodyHeight": 1666,
+      "scrollY": 0,
+      "overflow": [],
+      "jsonld": [
+        "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Fairshare\", \"description\": \"Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.\", \"isPartOf\": {\"@type\": \"CreativeWork\", \"name\": \"Productive UI\", \"url\": \"https://github.com/susuky/productive-ui\"}, \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Modern browser\", \"url\": \"https://susuky.github.io/productive-ui/apps/fairshare/\", \"author\": {\"@type\": \"Person\", \"name\": \"susuky\", \"url\": \"https://github.com/susuky\"}, \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\", \"isAccessibleForFree\": true}"
+      ],
+      "aria": "- banner:\n  - heading \"Fairshare\" [level=1]\n  - button \"Undo Edited receipt\": Undo\n  - button \"Files\"\n  - button \"CSV ↓\"\n- main:\n  - heading \"Table for three\" [level=2]\n  - button \"Edit receipt and diners\": Edit\n  - button \"3 diners · 5 items\"\n  - link \"$40.54 · Totals ↓\":\n    - /url: \"#totals\"\n  - article:\n    - button \"Crispy duck $18.95\"\n    - group \"Crispy duck\":\n      - button \"✓ Jo ×2\" [pressed]\n      - button \"✓ Ash ×1\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Tea eggs $5.25\"\n    - group \"Tea eggs\":\n      - button \"Jo\"\n      - button \"✓ Ash\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Chilli noodles $12.50\"\n    - group \"Chilli noodles\":\n      - button \"Jo\"\n      - button \"Ash\"\n      - button \"✓ Kai\" [pressed]\n      - button \"All\"\n  - article:\n    - button \"Sesame cake $6.80\"\n    - group \"Sesame cake\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - article:\n    - button \"Table charge $1.55\"\n    - group \"Table charge\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - button \"+ Add item\"\n  - text: Subtotal $45.05\n  - button \"Discount (10.00%) ✎ −$4.51\"\n  - text: USD total\n  - strong: $40.54\n  - button \"✓ Matches receipt $40.54\"\n  - heading \"Who owes what\" [level=2]\n  - article:\n    - button \"Jo $13.88\":\n      - strong: Jo\n      - text: $13.88\n  - article:\n    - button \"Ash $12.91\":\n      - strong: Ash\n      - text: $12.91\n  - article:\n    - button \"Kai $13.75\" [expanded]:\n      - strong: Kai\n      - text: $13.75\n    - text: Chilli noodles · 1/1 $12.50 Sesame cake · 1/3 $2.27 Table charge · 1/3 $0.51 Subtotal $15.28 Discount $4.51 × $15.28 ÷ $45.05 −$1.53 Owes $13.75\n  - text: All 3 diners\n  - strong: $40.54\n  - group: How shared costs and discounts split\n  - status: Saved locally"
+    },
+    "14-end": {
+      "title": "Fairshare by susuky — Itemized restaurant bill splitter",
+      "description": "Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.",
+      "canonical": "https://susuky.github.io/productive-ui/apps/fairshare/",
+      "links": [
+        {
+          "label": "$40.54 · Totals ↓",
+          "href": "#totals",
+          "download": null,
+          "x": 241,
+          "y": 137
+        },
+        {
+          "label": "",
+          "href": "evidence.md",
+          "download": null,
+          "x": 16,
+          "y": 1881
+        },
+        {
+          "label": "",
+          "href": "service.json",
+          "download": "",
+          "x": 156,
+          "y": 1881
+        },
+        {
+          "label": "",
+          "href": "service.csv",
+          "download": "",
+          "x": 294,
+          "y": 1881
+        }
+      ],
+      "text": "✳\nFairshare\nUndo\nFiles\nCSV ↓\nTable for three\nEdit\n3 diners · 5 items\n$40.54 · Totals ↓\nCrispy duck ✎\n$18.95\n✓ Jo ×2\n✓ Ash ×1\nKai\nAll\nTea eggs ✎\n$5.25\nJo\n✓ Ash\nKai\nAll\nChilli noodles ✎\n$12.50\nJo\nAsh\n✓ Kai\nAll\nSesame cake ✎\n$6.80\n✓ Jo\n✓ Ash\n✓ Kai\nAll\nTable charge ✎\n$1.55\n✓ Jo\n✓ Ash\n✓ Kai\nAll\n+ Add item\nSubtotal $45.05\nDiscount (10.00%) ✎\n−$4.51\nUSD total\n$40.54\n✓ Matches receipt $40.54\nWho owes what\nJ\nJo\n$13.88\n+\nA\nAsh\n$12.91\n+\nK\nKai\n$13.75\n−\nChilli noodles · 1/1\n$12.50\nSesame cake · 1/3\n$2.27\nTable charge · 1/3\n$0.51\nSubtotal\n$15.28\nDiscount\n$4.51 × $15.28 ÷ $45.05\n−$1.53\nOwes\n$13.75\nAll 3 diners\n$40.54\nHow shared costs and discounts split\n\nSaved locally",
+      "scrollWidth": 390,
+      "bodyHeight": 1666,
+      "scrollY": 0,
+      "overflow": [],
+      "jsonld": [
+        "{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Fairshare\", \"description\": \"Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.\", \"isPartOf\": {\"@type\": \"CreativeWork\", \"name\": \"Productive UI\", \"url\": \"https://github.com/susuky/productive-ui\"}, \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Modern browser\", \"url\": \"https://susuky.github.io/productive-ui/apps/fairshare/\", \"author\": {\"@type\": \"Person\", \"name\": \"susuky\", \"url\": \"https://github.com/susuky\"}, \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\", \"isAccessibleForFree\": true}"
+      ],
+      "aria": "- banner:\n  - heading \"Fairshare\" [level=1]\n  - button \"Undo Edited receipt\": Undo\n  - button \"Files\"\n  - button \"CSV ↓\"\n- main:\n  - heading \"Table for three\" [level=2]\n  - button \"Edit receipt and diners\": Edit\n  - button \"3 diners · 5 items\"\n  - link \"$40.54 · Totals ↓\":\n    - /url: \"#totals\"\n  - article:\n    - button \"Crispy duck $18.95\"\n    - group \"Crispy duck\":\n      - button \"✓ Jo ×2\" [pressed]\n      - button \"✓ Ash ×1\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Tea eggs $5.25\"\n    - group \"Tea eggs\":\n      - button \"Jo\"\n      - button \"✓ Ash\" [pressed]\n      - button \"Kai\"\n      - button \"All\"\n  - article:\n    - button \"Chilli noodles $12.50\"\n    - group \"Chilli noodles\":\n      - button \"Jo\"\n      - button \"Ash\"\n      - button \"✓ Kai\" [pressed]\n      - button \"All\"\n  - article:\n    - button \"Sesame cake $6.80\"\n    - group \"Sesame cake\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - article:\n    - button \"Table charge $1.55\"\n    - group \"Table charge\":\n      - button \"✓ Jo\" [pressed]\n      - button \"✓ Ash\" [pressed]\n      - button \"✓ Kai\" [pressed]\n      - button \"✓ All\" [pressed]\n  - button \"+ Add item\"\n  - text: Subtotal $45.05\n  - button \"Discount (10.00%) ✎ −$4.51\"\n  - text: USD total\n  - strong: $40.54\n  - button \"✓ Matches receipt $40.54\"\n  - heading \"Who owes what\" [level=2]\n  - article:\n    - button \"Jo $13.88\":\n      - strong: Jo\n      - text: $13.88\n  - article:\n    - button \"Ash $12.91\":\n      - strong: Ash\n      - text: $12.91\n  - article:\n    - button \"Kai $13.75\" [expanded]:\n      - strong: Kai\n      - text: $13.75\n    - text: Chilli noodles · 1/1 $12.50 Sesame cake · 1/3 $2.27 Table charge · 1/3 $0.51 Subtotal $15.28 Discount $4.51 × $15.28 ÷ $45.05 −$1.53 Owes $13.75\n  - text: All 3 diners\n  - strong: $40.54\n  - group: How shared costs and discounts split\n  - status: Saved locally"
+    }
+  },
+  "downloads": [
+    {
+      "file": "sample.csv",
+      "suggested": "Sunday noodles-split.csv",
+      "bytes": 468
+    },
+    {
+      "file": "sample.json",
+      "suggested": "Sunday noodles-split.json",
+      "bytes": 807
+    },
+    {
+      "file": "edited.csv",
+      "suggested": "Table for three-split.csv",
+      "bytes": 537
+    },
+    {
+      "file": "edited.json",
+      "suggested": "Table for three-split.json",
+      "bytes": 4426
+    },
+    {
+      "file": "imported.csv",
+      "suggested": "Table for three-split.csv",
+      "bytes": 537
+    },
+    {
+      "file": "imported.json",
+      "suggested": "Table for three-split.json",
+      "bytes": 4426
+    }
+  ],
+  "issues": [],
+  "requests": [
+    [
+      200,
+      "/productive-ui/apps/fairshare/"
+    ],
+    [
+      200,
+      "/productive-ui/apps/fairshare/styles.css"
+    ],
+    [
+      200,
+      "/productive-ui/apps/fairshare/bowl.svg"
+    ],
+    [
+      200,
+      "/productive-ui/apps/fairshare/model.js"
+    ],
+    [
+      200,
+      "/productive-ui/apps/fairshare/app.js"
+    ],
+    [
+      200,
+      "/productive-ui/assets/fonts/manrope-latin.woff2"
+    ],
+    [
+      200,
+      "/productive-ui/apps/fairshare/sample.json"
+    ],
+    [
+      200,
+      "/productive-ui/apps/fairshare/"
+    ],
+    [
+      200,
+      "/productive-ui/apps/fairshare/styles.css"
+    ],
+    [
+      200,
+      "/productive-ui/apps/fairshare/bowl.svg"
+    ],
+    [
+      200,
+      "/productive-ui/apps/fairshare/model.js"
+    ],
+    [
+      200,
+      "/productive-ui/apps/fairshare/app.js"
+    ],
+    [
+      200,
+      "/productive-ui/assets/fonts/manrope-latin.woff2"
+    ],
+    [
+      200,
+      "/productive-ui/apps/fairshare/"
+    ],
+    [
+      200,
+      "/productive-ui/apps/fairshare/styles.css"
+    ],
+    [
+      200,
+      "/productive-ui/apps/fairshare/bowl.svg"
+    ],
+    [
+      200,
+      "/productive-ui/apps/fairshare/model.js"
+    ],
+    [
+      200,
+      "/productive-ui/apps/fairshare/app.js"
+    ],
+    [
+      200,
+      "/productive-ui/assets/fonts/manrope-latin.woff2"
+    ]
+  ],
+  "completed": true,
+  "ended": "2026-12-12T17:59:38.932Z"
+}

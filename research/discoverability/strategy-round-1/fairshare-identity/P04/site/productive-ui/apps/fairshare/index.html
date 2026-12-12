@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efdc">
+  <title>Fairshare by susuky — Split a restaurant bill by item</title>
+  <meta name="description" content="Split a restaurant bill in your browser with Fairshare by susuky. Assign shared dishes and fees, divide a discount by subtotal and check each share in a CSV.">
+  <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/fairshare/">
+  <meta property="og:title" content="Fairshare by susuky — Split a restaurant bill by item">
+  <meta property="og:description" content="Split a restaurant bill in your browser with Fairshare by susuky. Assign shared dishes and fees, divide a discount by subtotal and check each share in a CSV.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://susuky.github.io/productive-ui/apps/fairshare/">
+  <meta property="og:image" content="https://susuky.github.io/productive-ui/apps/fairshare/preview.jpg">
+  <meta property="og:image:alt" content="Sunday noodles with a shared duck dish, a discount and three diner totals.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>header button,#welcome .actions,#welcome [data-sample]{display:none}</style></noscript>
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Fairshare", "description": "Split a restaurant bill in your browser with Fairshare by susuky. Assign shared dishes and fees, divide a discount by subtotal and check each share in a CSV.", "applicationCategory": "FinanceApplication", "operatingSystem": "Modern browser", "url": "https://susuky.github.io/productive-ui/apps/fairshare/", "author": {"@type": "Person", "name": "susuky", "url": "https://github.com/susuky"}, "license": "https://github.com/susuky/productive-ui/blob/main/LICENSE", "isAccessibleForFree": true}</script>
+</head>
+<body>
+<header>
+ <h1><span aria-hidden="true">✳</span> Fairshare</h1>
+ <button id="undo" disabled title="Undo (Ctrl or ⌘ Z)">Undo</button>
+ <button id="files" aria-haspopup="dialog">Files</button>
+ <button id="export" class="primary" hidden>CSV ↓</button>
+</header>
+<main>
+ <p id="warning" role="alert" hidden></p>
+ <section id="welcome">
+  <div>
+   <h2>Split dinner<br>by item</h2>
+   <p><a href="https://github.com/susuky/productive-ui">Fairshare by susuky</a> runs in your browser as part of Productive UI.</p>
+   <p>Tap a dish to set shares. Add a service fee as an item and tap <b>All</b> to split it equally. We divide a fixed or percentage discount in proportion to each subtotal, fees included.</p>
+   <div class="actions"><button data-create class="primary">Start a receipt</button><button data-import>Open JSON</button></div>
+   <noscript>Enable JavaScript to edit a receipt or use the example files below.</noscript>
+  </div>
+  <div class="ticket example" id="example">
+   <button data-sample>
+    <img src="bowl.svg" alt="">
+    <strong>Try Sunday noodles</strong>
+   </button>
+   <noscript><strong>Sunday noodles</strong></noscript>
+   <div class="equation">$43.50 − $3.00 = $40.50</div>
+   <div class="portions"><span>Jo $13.87</span><span>Ash $12.88</span><span>Kai $13.75</span></div>
+   <details>
+    <summary>Check the split</summary>
+    <p>Jo and Ash split the $18.95 duck in a 2 to 1 ratio. Kai skipped it. Jo owes $12.63 for duck and $2.27 for a third of the $6.80 cake.</p>
+    <p>Jo’s $14.90 share of $43.50 earns $1.03 of the $3 discount. That leaves $13.87. Tap any diner in the example to see each line.</p>
+    <p>Sharing a table fee? In this <a href="table-fee.json" download>two-person receipt</a>, Jo and Ash each pay $5 of a $10 fee. Their subtotals are $25 and $15, so an $8 discount saves them $5 and $3. Check the <a href="table-fee.csv" download>$32 split in CSV</a>.</p>
+    <p>Use Open JSON to try either receipt. See the <a href="model.js">calculation</a> in the app’s source.</p>
+   </details>
+   <div class="files"><a href="sample.json" download>Receipt JSON</a> · <a href="split.csv" download>Itemized CSV</a></div>
+  </div>
+ </section>
+ <div id="work" hidden>
+  <section class="ticket" id="receipt">
+   <div class="row heading"><h2 id="title"></h2><button id="settings" aria-label="Edit receipt and diners">Edit</button></div>
+   <div class="row overview"><button id="people"></button><a id="jump" href="#totals">Totals ↓</a></div>
+   <div id="items"></div>
+   <div class="row subtotal"><button class="primary" id="add">+ Add item</button><span id="sum"></span></div>
+   <button id="discount" class="row"></button>
+   <div class="row final"><b id="currency"></b><strong id="net"></strong></div>
+   <button id="match"></button>
+  </section>
+  <section id="totals" tabindex="-1">
+   <div class="row heading"><h2>Who owes what</h2><img src="bowl.svg" alt=""></div>
+   <div id="diners"></div>
+   <div class="row final"><span id="count"></span><strong id="check"></strong></div>
+   <details id="rounding"><summary>How the cents split</summary>
+    <p>Enter a shared cost as an item. Use All for equal shares, or tap the item to set weights. For example, 2, 1 and 0 give two thirds, one third and none.</p>
+    <p>We allocate whole cents first. Among diners with a fraction left on this line, extra cents go to those furthest behind across the receipt. Diner order breaks ties.</p>
+    <p>The whole bill, including fees, gets one discount. We round a percentage discount once to the nearest cent, with halves rounded up. Each diner’s credit is the discount times their subtotal divided by the table subtotal. Extra cents go to the largest fractions, then by diner order.</p>
+    <p>Compare the final total with your receipt. Use CSV to check the amounts for every diner or <a href="model.js">read the calculation</a>.</p>
+   </details>
+   <p id="status" role="status"></p>
+  </section>
+ </div>
+</main>
+<dialog id="panel" aria-labelledby="label">
+ <div class="row"><h2 id="label"></h2><button id="close" aria-label="Close">×</button></div>
+ <form id="form">
+  <div id="content"></div>
+  <p id="error" role="alert" hidden></p>
+  <div class="row" id="actions"><button type="button" id="delete">Delete item</button><button type="submit" class="primary" id="apply">Save</button></div>
+ </form>
+</dialog>
+<input id="load" type="file" hidden accept=".json,application/json">
+</body>
+</html>

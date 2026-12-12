@@ -1,0 +1,880 @@
+[
+  {
+    "alias": "original",
+    "title": "Subtitle Studio — Edit WebVTT subtitles against a local video",
+    "meta": [
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "<meta name=\"theme-color\" content=\"#111318\">",
+      "<meta name=\"description\" content=\"Time captions with the keyboard or by touch. Open a local video and WebVTT file, preview changes offline and download corrected subtitles.\">",
+      "<link rel=\"canonical\" href=\"https://susuky.github.io/productive-ui/apps/subtitle-studio/\">",
+      "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+      "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Subtitle Studio\", \"description\": \"Time captions with the keyboard or by touch. Open a local video and WebVTT file, preview changes offline and download corrected subtitles.\", \"applicationCategory\": \"MultimediaApplication\", \"operatingSystem\": \"Modern browser\", \"url\": \"https://susuky.github.io/productive-ui/apps/subtitle-studio/\", \"author\": {\"@type\": \"Person\", \"name\": \"susuky\", \"url\": \"https://github.com/susuky\"}, \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\", \"isAccessibleForFree\": true}</script>"
+    ],
+    "sources": [
+      {
+        "origin": "README",
+        "href": "https://susuky.github.io/productive-ui/apps/subtitle-studio/",
+        "snapshot": "productive-ui/apps/subtitle-studio/index.html",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "sundown.webm",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.webm",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "sundown.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.vtt",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "timed.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/timed.vtt",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "preview.jpg",
+        "snapshot": "productive-ui/apps/subtitle-studio/preview.jpg",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "phone.jpg",
+        "snapshot": "productive-ui/apps/subtitle-studio/phone.jpg",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "evidence.md",
+        "snapshot": "productive-ui/apps/subtitle-studio/evidence.md",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "README",
+        "href": "../../../LICENSE",
+        "snapshot": "LICENSE",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "../../assets/fonts/Manrope-OFL.txt",
+        "snapshot": "productive-ui/assets/fonts/Manrope-OFL.txt",
+        "exists": false
+      },
+      {
+        "origin": "home",
+        "href": "sundown.webm",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.webm",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "sundown.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.vtt",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "home",
+        "href": "https://github.com/susuky/productive-ui/blob/main/LICENSE",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "files",
+        "href": "sundown.webm",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.webm",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "sundown.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.vtt",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "files",
+        "href": "https://github.com/susuky/productive-ui/blob/main/LICENSE",
+        "snapshot": null,
+        "exists": null
+      }
+    ]
+  },
+  {
+    "alias": "P01",
+    "title": "Subtitle Studio — Open-source WebVTT editor for subtitle timing",
+    "meta": [
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "<meta name=\"theme-color\" content=\"#111318\">",
+      "<meta name=\"description\" content=\"Fix subtitle text and timing against a local video. Shift one cue or all captions, preview offline and download WebVTT (.vtt). Try the 12-second example without an upload.\">",
+      "<link rel=\"canonical\" href=\"https://susuky.github.io/productive-ui/apps/subtitle-studio/\">",
+      "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+      "<script type=\"application/ld+json\">{\n  \"@context\": \"https://schema.org\",\n  \"@type\": [\n    \"SoftwareApplication\",\n    \"SoftwareSourceCode\"\n  ],\n  \"name\": \"Subtitle Studio\",\n  \"description\": \"Fix subtitle text and timing against a local video. Shift one cue or all captions, preview offline and download WebVTT (.vtt). Try the 12-second example without an upload.\",\n  \"applicationCategory\": \"MultimediaApplication\",\n  \"operatingSystem\": \"Modern browser\",\n  \"url\": \"https://susuky.github.io/productive-ui/apps/subtitle-studio/\",\n  \"author\": {\n    \"@type\": \"Person\",\n    \"name\": \"susuky\",\n    \"url\": \"https://github.com/susuky\"\n  },\n  \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\",\n  \"isAccessibleForFree\": true,\n  \"codeRepository\": \"https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio\",\n  \"image\": \"https://susuky.github.io/productive-ui/apps/subtitle-studio/preview.jpg\",\n  \"featureList\": [\n    \"Edit WebVTT text and cue timing\",\n    \"Shift all cues by the same amount\",\n    \"Download a UTF-8 WebVTT file\"\n  ],\n  \"softwareHelp\": {\n    \"@type\": \"CreativeWork\",\n    \"url\": \"https://susuky.github.io/productive-ui/apps/subtitle-studio/timing.html\",\n    \"name\": \"How to fix subtitle timing in a WebVTT file\"\n  }\n}</script>"
+    ],
+    "sources": [
+      {
+        "origin": "README",
+        "href": "https://susuky.github.io/productive-ui/apps/subtitle-studio/?demo=sundown",
+        "snapshot": "productive-ui/apps/subtitle-studio/index.html",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "https://susuky.github.io/productive-ui/apps/subtitle-studio/",
+        "snapshot": "productive-ui/apps/subtitle-studio/index.html",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "https://susuky.github.io/productive-ui/apps/subtitle-studio/timing.html#playback",
+        "snapshot": "productive-ui/apps/subtitle-studio/timing.html",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "../../../LICENSE",
+        "snapshot": "LICENSE",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "preview.jpg",
+        "snapshot": "productive-ui/apps/subtitle-studio/preview.jpg",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "https://susuky.github.io/productive-ui/apps/subtitle-studio/?demo=sundown",
+        "snapshot": "productive-ui/apps/subtitle-studio/index.html",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "phone.jpg",
+        "snapshot": "productive-ui/apps/subtitle-studio/phone.jpg",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "short.jpg",
+        "snapshot": "productive-ui/apps/subtitle-studio/short.jpg",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "evidence.md",
+        "snapshot": "productive-ui/apps/subtitle-studio/evidence.md",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "README",
+        "href": "sundown.webm",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.webm",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "sundown.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.vtt",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "timed.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/timed.vtt",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "http://127.0.0.1:8000/apps/subtitle-studio/",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "README",
+        "href": "http://127.0.0.1:8000/apps/subtitle-studio/timing.html",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "README",
+        "href": "../../../LICENSE",
+        "snapshot": "LICENSE",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "https://susuky.github.io/productive-ui/assets/fonts/Manrope-OFL.txt",
+        "snapshot": "productive-ui/assets/fonts/Manrope-OFL.txt",
+        "exists": false
+      },
+      {
+        "origin": "home",
+        "href": "timing.html",
+        "snapshot": "productive-ui/apps/subtitle-studio/timing.html",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "home",
+        "href": "https://github.com/susuky/productive-ui/blob/main/LICENSE",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "home",
+        "href": "?demo=sundown",
+        "snapshot": "productive-ui/apps/subtitle-studio/index.html",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "sundown.webm",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.webm",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "sundown.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.vtt",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "timing.html",
+        "snapshot": "productive-ui/apps/subtitle-studio/timing.html",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "home",
+        "href": "https://github.com/susuky/productive-ui/blob/main/LICENSE",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "files",
+        "href": "timing.html",
+        "snapshot": "productive-ui/apps/subtitle-studio/timing.html",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "files",
+        "href": "https://github.com/susuky/productive-ui/blob/main/LICENSE",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "files",
+        "href": "?demo=sundown",
+        "snapshot": "productive-ui/apps/subtitle-studio/index.html",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "sundown.webm",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.webm",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "sundown.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.vtt",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "timing.html",
+        "snapshot": "productive-ui/apps/subtitle-studio/timing.html",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "files",
+        "href": "https://github.com/susuky/productive-ui/blob/main/LICENSE",
+        "snapshot": null,
+        "exists": null
+      }
+    ]
+  },
+  {
+    "alias": "P05",
+    "title": "Subtitle Studio — Open-source WebVTT editor by susuky",
+    "meta": [
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "<meta name=\"theme-color\" content=\"#111318\">",
+      "<meta name=\"description\" content=\"Fix WebVTT timing and text against a local video in your browser. Try a 12-second clip, shift a cue and download a .vtt file. Open source by susuky.\">",
+      "<link rel=\"canonical\" href=\"https://susuky.github.io/productive-ui/apps/subtitle-studio/\">",
+      "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+      "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Subtitle Studio\", \"description\": \"Fix WebVTT timing and text against a local video in your browser. Try a 12-second clip, shift a cue and download a .vtt file. Open source by susuky.\", \"applicationCategory\": \"MultimediaApplication\", \"operatingSystem\": \"Modern browser\", \"url\": \"https://susuky.github.io/productive-ui/apps/subtitle-studio/\", \"author\": {\"@type\": \"Person\", \"name\": \"susuky\", \"url\": \"https://github.com/susuky\"}, \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\", \"isAccessibleForFree\": true}</script>"
+    ],
+    "sources": [
+      {
+        "origin": "README",
+        "href": "https://susuky.github.io/productive-ui/apps/subtitle-studio/",
+        "snapshot": "productive-ui/apps/subtitle-studio/index.html",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "https://susuky.github.io/productive-ui/apps/subtitle-studio/playback.html",
+        "snapshot": "productive-ui/apps/subtitle-studio/playback.html",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "README",
+        "href": "../../../LICENSE",
+        "snapshot": "LICENSE",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "https://github.com/susuky",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "README",
+        "href": "https://susuky.github.io/productive-ui/apps/subtitle-studio/",
+        "snapshot": "productive-ui/apps/subtitle-studio/index.html",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "sundown.webm",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.webm",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "sundown.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.vtt",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "timed.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/timed.vtt",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "evidence.md",
+        "snapshot": "productive-ui/apps/subtitle-studio/evidence.md",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "preview.jpg",
+        "snapshot": "productive-ui/apps/subtitle-studio/preview.jpg",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "phone.jpg",
+        "snapshot": "productive-ui/apps/subtitle-studio/phone.jpg",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "short.jpg",
+        "snapshot": "productive-ui/apps/subtitle-studio/short.jpg",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "../../assets/fonts/Manrope-OFL.txt",
+        "snapshot": "productive-ui/assets/fonts/Manrope-OFL.txt",
+        "exists": false
+      },
+      {
+        "origin": "README",
+        "href": "http://127.0.0.1:8000/apps/subtitle-studio/",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "home",
+        "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "home",
+        "href": "https://github.com/susuky/productive-ui/blob/main/LICENSE",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "home",
+        "href": "sundown.webm",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.webm",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "sundown.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.vtt",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "timed.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/timed.vtt",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "playback.html",
+        "snapshot": "productive-ui/apps/subtitle-studio/playback.html",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "sundown.webm",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.webm",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "sundown.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.vtt",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "playback.html",
+        "snapshot": "productive-ui/apps/subtitle-studio/playback.html",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "home",
+        "href": "https://github.com/susuky/productive-ui/blob/main/LICENSE",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "files",
+        "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "files",
+        "href": "https://github.com/susuky/productive-ui/blob/main/LICENSE",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "files",
+        "href": "sundown.webm",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.webm",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "sundown.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.vtt",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "timed.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/timed.vtt",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "playback.html",
+        "snapshot": "productive-ui/apps/subtitle-studio/playback.html",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "sundown.webm",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.webm",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "sundown.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.vtt",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "playback.html",
+        "snapshot": "productive-ui/apps/subtitle-studio/playback.html",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "files",
+        "href": "https://github.com/susuky/productive-ui/blob/main/LICENSE",
+        "snapshot": null,
+        "exists": null
+      }
+    ]
+  },
+  {
+    "alias": "P07",
+    "title": "Subtitle Studio by susuky — Open-source SRT & WebVTT editor",
+    "meta": [
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "<meta name=\"theme-color\" content=\"#111318\">",
+      "<meta name=\"description\" content=\"Fix subtitle timing and text in your browser without uploading video. Try a 12-second clip, shift one cue or the whole track, then download SRT or WebVTT.\">",
+      "<link rel=\"canonical\" href=\"https://susuky.github.io/productive-ui/apps/subtitle-studio/\">",
+      "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+      "<script type=\"application/ld+json\">{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"SoftwareApplication\",\n  \"name\": \"Subtitle Studio\",\n  \"description\": \"Fix subtitle timing and text in your browser without uploading video. Try a 12-second clip, shift one cue or the whole track, then download SRT or WebVTT.\",\n  \"applicationCategory\": \"MultimediaApplication\",\n  \"operatingSystem\": \"Modern browser\",\n  \"url\": \"https://susuky.github.io/productive-ui/apps/subtitle-studio/\",\n  \"author\": {\n    \"@type\": \"Person\",\n    \"name\": \"susuky\",\n    \"url\": \"https://github.com/susuky\"\n  },\n  \"license\": \"https://github.com/susuky/productive-ui/blob/main/LICENSE\",\n  \"isAccessibleForFree\": true,\n  \"featureList\": [\n    \"Import UTF-8 SRT or WebVTT\",\n    \"Preview subtitles on local video\",\n    \"Move one cue or the entire track by 100 ms\",\n    \"Download SRT or WebVTT\"\n  ],\n  \"screenshot\": \"https://susuky.github.io/productive-ui/apps/subtitle-studio/preview.jpg\",\n  \"isPartOf\": {\n    \"@type\": \"SoftwareSourceCode\",\n    \"name\": \"Productive UI\",\n    \"codeRepository\": \"https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio\"\n  }\n}</script>"
+    ],
+    "sources": [
+      {
+        "origin": "README",
+        "href": "https://susuky.github.io/productive-ui/apps/subtitle-studio/",
+        "snapshot": "productive-ui/apps/subtitle-studio/index.html",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "https://susuky.github.io/productive-ui/apps/subtitle-studio/#practice",
+        "snapshot": "productive-ui/apps/subtitle-studio/index.html",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "evidence.md",
+        "snapshot": "productive-ui/apps/subtitle-studio/evidence.md",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "README",
+        "href": "../../../LICENSE",
+        "snapshot": "LICENSE",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "sundown.webm",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.webm",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "early.srt",
+        "snapshot": "productive-ui/apps/subtitle-studio/early.srt",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "synced.srt",
+        "snapshot": "productive-ui/apps/subtitle-studio/synced.srt",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "sundown.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.vtt",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "evidence.md",
+        "snapshot": "productive-ui/apps/subtitle-studio/evidence.md",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "timed.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/timed.vtt",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "https://github.com/susuky/productive-ui",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "README",
+        "href": "model.js",
+        "snapshot": "productive-ui/apps/subtitle-studio/model.js",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "app.js",
+        "snapshot": "productive-ui/apps/subtitle-studio/app.js",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "sw.js",
+        "snapshot": "productive-ui/apps/subtitle-studio/sw.js",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "preview.jpg",
+        "snapshot": "productive-ui/apps/subtitle-studio/preview.jpg",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "phone.jpg",
+        "snapshot": "productive-ui/apps/subtitle-studio/phone.jpg",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "short.jpg",
+        "snapshot": "productive-ui/apps/subtitle-studio/short.jpg",
+        "exists": true
+      },
+      {
+        "origin": "README",
+        "href": "https://github.com/susuky/productive-ui/blob/main/docs/assets/fonts/Manrope-OFL.txt",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "home",
+        "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "home",
+        "href": "https://github.com/susuky/productive-ui/blob/main/LICENSE",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "home",
+        "href": "early.srt",
+        "snapshot": "productive-ui/apps/subtitle-studio/early.srt",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "sundown.webm",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.webm",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "synced.srt",
+        "snapshot": "productive-ui/apps/subtitle-studio/synced.srt",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "sundown.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.vtt",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "evidence.md",
+        "snapshot": "productive-ui/apps/subtitle-studio/evidence.md",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "timed.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/timed.vtt",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "model.js",
+        "snapshot": "productive-ui/apps/subtitle-studio/model.js",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "app.js",
+        "snapshot": "productive-ui/apps/subtitle-studio/app.js",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "sundown.webm",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.webm",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "sundown.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.vtt",
+        "exists": true
+      },
+      {
+        "origin": "home",
+        "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "home",
+        "href": "https://github.com/susuky/productive-ui/blob/main/LICENSE",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "files",
+        "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "files",
+        "href": "https://github.com/susuky/productive-ui/blob/main/LICENSE",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "files",
+        "href": "early.srt",
+        "snapshot": "productive-ui/apps/subtitle-studio/early.srt",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "sundown.webm",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.webm",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "synced.srt",
+        "snapshot": "productive-ui/apps/subtitle-studio/synced.srt",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "sundown.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.vtt",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "evidence.md",
+        "snapshot": "productive-ui/apps/subtitle-studio/evidence.md",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "timed.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/timed.vtt",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "model.js",
+        "snapshot": "productive-ui/apps/subtitle-studio/model.js",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "app.js",
+        "snapshot": "productive-ui/apps/subtitle-studio/app.js",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "sundown.webm",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.webm",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "sundown.vtt",
+        "snapshot": "productive-ui/apps/subtitle-studio/sundown.vtt",
+        "exists": true
+      },
+      {
+        "origin": "files",
+        "href": "https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio",
+        "snapshot": null,
+        "exists": null
+      },
+      {
+        "origin": "files",
+        "href": "https://github.com/susuky/productive-ui/blob/main/LICENSE",
+        "snapshot": null,
+        "exists": null
+      }
+    ]
+  }
+]

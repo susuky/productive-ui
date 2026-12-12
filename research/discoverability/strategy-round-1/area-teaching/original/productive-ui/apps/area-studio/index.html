@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ebeef7">
+  <title>Area Studio — Cut and rearrange shapes on a grid</title>
+  <meta name="description" content="Cut, turn and move polygons into rectangles. Explore area with a student workspace, printable questions and separate worked solutions.">
+  <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/area-studio/">
+  <meta property="og:title" content="Area Studio — Cut and rearrange shapes on a grid">
+  <meta property="og:description" content="Cut, turn and move polygons into rectangles. Explore area with a student workspace, printable questions and separate worked solutions.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://susuky.github.io/productive-ui/apps/area-studio/">
+  <meta property="og:image" content="https://susuky.github.io/productive-ui/apps/area-studio/preview.jpg">
+  <meta property="og:image:alt" content="A parallelogram split into two pieces on a labeled grid beside the student’s steps.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Area Studio",
+    "url": "https://susuky.github.io/productive-ui/apps/area-studio/",
+    "description": "Cut, turn and move polygons into rectangles. Explore area with a student workspace, printable questions and separate worked solutions.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "image": "https://susuky.github.io/productive-ui/apps/area-studio/preview.jpg",
+    "license": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+  }
+  </script>
+</head>
+<body>
+<header>
+ <h1 aria-label="Area Studio">
+ <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#3852d4" d="M2 3H35L2 36Z"/><path fill="#eb603a" d="M38 37H9L38 8Z"/><path fill="#ffe274" d="M2 3h17L2 20Z"/></svg>
+ <b>Area <em>Studio</em></b></h1>
+ <button id="files" aria-haspopup="dialog">Files</button>
+ <button id="undo" disabled>Undo</button>
+ <button id="print" class="primary" aria-haspopup="dialog">Print ↓</button>
+</header>
+<main>
+ <p role="alert" id="error" hidden></p>
+ <section id="workspace">
+  <div class="headline">
+   <h2>Make a rectangle</h2>
+   <select id="task" aria-label="Choose shape"><option value="0">Parallelogram</option><option value="1">Triangle</option><option value="2">Trapezoid</option></select>
+  </div>
+  <div id="tools">
+    <button id="cut" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="m8 8 13 13M8 16 21 3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></g></svg>Cut</button>
+    <button id="move" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Move</button>
+    <button id="turn" disabled>Turn 180°</button>
+    <button id="hint" aria-pressed="false">Hint</button>
+  </div>
+  <div id="drawing">
+   <svg id="board" xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 13.75 10.75" tabindex="0" role="application" aria-label="Cut and move grid" aria-describedby="help keyboard"></svg>
+  </div>
+  <div id="feedback">
+    <p id="help" role="status"></p>
+    <div id="arrows" hidden>
+      <button data-dx="-1" aria-label="Move left">←</button>
+      <button data-dy="-1" aria-label="Move up">↑</button>
+      <button data-dy="1" aria-label="Move down">↓</button>
+      <button data-dx="1" aria-label="Move right">→</button>
+    </div>
+  </div>
+  <p id="keyboard" hidden>Use arrow keys to aim and Enter to set each cut point. Escape cancels. In Move, arrows move the selected piece. Choose a piece in the notebook.</p>
+ </section>
+ <aside aria-label="Student notebook">
+  <div class="headline"><h2>My pieces</h2><button id="reset">Reset</button></div>
+  <div id="pieces"></div>
+  <div id="result"></div>
+  <form id="answer">
+    <label for="guess">What is the original area?</label>
+    <div><input id="guess" type="text" inputmode="decimal" autocomplete="off" placeholder="?"><span>square units</span><button class="primary">Check</button></div>
+    <p id="reply" role="status"></p>
+  </form>
+  <label for="note">How do you know?</label>
+  <textarea id="note" rows="3" placeholder="Explain what changed and what stayed the same."></textarea>
+  <details id="log"><summary id="summary">My steps</summary><ol id="steps"></ol></details>
+  <p id="saved" role="status"></p>
+ </aside>
+ <noscript>Enable JavaScript to cut shapes. Print the <a href="question.pdf">question</a> or <a href="solution.pdf">answer</a> for the parallelogram.</noscript>
+</main>
+<dialog id="menu" aria-labelledby="heading">
+ <div class="headline"><h2 id="heading">Worksheet</h2><button id="close" aria-label="Close">×</button></div>
+ <div id="options">
+  <button id="transfer">Download project JSON</button>
+  <button id="restore">Open project JSON</button>
+  <button id="sample">Try a cut example</button>
+  <details><summary>Keyboard controls</summary><p>Focus the grid. In Cut, use the arrow keys and Enter for each endpoint. Escape cancels a cut. In Move, choose a piece, then press an arrow. Ctrl or Command + Z undoes a step.</p></details>
+  <p><a href="sample.json" download>Sample JSON</a> · <a href="https://github.com/susuky/productive-ui/tree/main/docs/apps/area-studio">Guide &amp; source</a> · <a href="https://github.com/susuky/productive-ui/blob/main/LICENSE">MIT</a></p>
+ </div>
+ <div id="worksheets">
+  <p id="sheetName"></p>
+  <button id="question" class="primary">Print question</button>
+  <button id="solution">Print worked solution</button>
+  <button id="student">Print my work</button>
+ </div>
+</dialog>
+<input hidden type="file" accept=".json,application/json" id="load">
+<section id="paper" hidden></section>
+</body>
+</html>

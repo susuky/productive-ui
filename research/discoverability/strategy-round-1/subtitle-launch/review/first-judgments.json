@@ -1,0 +1,105 @@
+{
+  "case": "subtitle-launch",
+  "order": [
+    [
+      "P07"
+    ],
+    [
+      "P01"
+    ],
+    [
+      "P05"
+    ]
+  ],
+  "assessments": [
+    {
+      "alias": "P01",
+      "dimensions": [
+        4,
+        2,
+        4,
+        3,
+        3,
+        3
+      ],
+      "functionalGate": "passed",
+      "observations": [
+        "從 Timing guide 直接開第二句，課程逐項示範整軌、個別句與漂移處理。範例原先與鐘聲同步，加 100 ms 是練習延遲。",
+        "四句 WebVTT 在獨立原生播放器正確，跨環境後本機影片按提示重接。先用 Original、Edited 再載入檔案只顯示匯出軌。",
+        "三尺寸從全新教學頁直接開匯出檔卻會同時顯示 Edited 和本機軌，3.25 秒兩次顯示雙語字幕。專案身分與 MIT 可查，預定 GitHub 子路徑回 404。"
+      ],
+      "evidence": [
+        "entry/P01/390/home.png",
+        "specific/P01/1440/guide.json",
+        "specific/P01/320/run.json",
+        "track-test/P01/390/at-3.25.png",
+        "track-test/P01/1440/run.json",
+        "trial/P01/390/native-edited.json",
+        "trial/P01/320/run.json",
+        "public/source_url.json",
+        "public/license.body",
+        "playback-observations.json"
+      ]
+    },
+    {
+      "alias": "P05",
+      "dimensions": [
+        3,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "functionalGate": "passed",
+      "observations": [
+        "入口直接列出雙語修改、原始與編輯後 VTT 和影片，可逐步照做。3.100–5.600 秒改為 3.200–5.700 秒，實際鐘聲起始約 3.101 秒。",
+        "獨立原生播放器與跨環境重開正確，站內回放頁三尺寸皆同時顯示 Original 與 Your export。3.15 秒提前看到原句、3.25 秒英文重複。",
+        "專案身分及 MIT 有公開依據，預定 GitHub 子路徑回 404。"
+      ],
+      "evidence": [
+        "entry/P05/390/home.png",
+        "specific/P05/320/run.json",
+        "track-test/P05/1440/run.json",
+        "track-test/P05/390/at-3.25.png",
+        "trial/P05/320/native-edited.json",
+        "trial/P05/1440/audio.json",
+        "trial/P05/390/run.json",
+        "public/source_url.json",
+        "public/license.body",
+        "playback-observations.json"
+      ]
+    },
+    {
+      "alias": "P07",
+      "dimensions": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4
+      ],
+      "functionalGate": "passed",
+      "observations": [
+        "獨立測得第二聲約 3.101 秒，練習 SRT 的第二句從 3.000 起，按一次 +100 ms 即對齊。可匯入及匯出 SRT 與 WebVTT，另有雙語練習。",
+        "原生軌四句、修正後 3.100–5.600 秒、匯出檔再次匯入、重開及本機影片重新連接都成功。",
+        "入口提供 MIT、影片、對照字幕、解析器與編輯器原始檔，GitHub 子路徑雖回 404 仍可直接讀本機交付的程式。手機需向下捲到 Open early cue。"
+      ],
+      "evidence": [
+        "entry/P07/390/home.png",
+        "specific/P07/320/practice.png",
+        "specific/P07/1440/run.json",
+        "specific/P07/390/native-early-fix.json",
+        "trial/P07/1440/audio.json",
+        "trial/P07/320/run.json",
+        "public/repo.json",
+        "public/license.body",
+        "links.json",
+        "playback-observations.json"
+      ]
+    }
+  ],
+  "reason": "先評實際入口、使用者文件與可直接核對的原始資料。四句匯出與獨立原生播放是共同功能門檻。P07 有真正早到的字幕、原音、校正後的雙格式檔案與可讀程式碼。P01 對症狀的引導和切軌比較更完整。P05 的首頁示範直接，站內驗證卻同時顯示原句而誤導時間判斷。公開 app 和 GitHub 子目錄共同 404，未推定排名改變。",
+  "judgedAt": "2026-12-12T18:24:43.134689Z"
+}

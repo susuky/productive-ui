@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Edit WebVTT and SRT captions and transcripts against your video or audio, entirely in your browser." />
+    <title>vtt-studio</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23234'/%3E%3Crect x='6' y='19' width='20' height='3' rx='1.5' fill='%23fff'/%3E%3Crect x='9' y='24' width='14' height='3' rx='1.5' fill='%23fff'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/vtt-studio/assets/index-FWF5YKqZ.js"></script>
+    <link rel="stylesheet" crossorigin href="/vtt-studio/assets/index-D9uPGCXZ.css">
+  </head>
+  <body>
+    <a class="skip" href="#cue-list">Skip to cues</a>
+    <header class="topbar">
+      <h1 class="brand">vtt-studio</h1>
+      <div class="group" role="group" aria-label="Open">
+        <label class="btn">Open media<input id="open-media" type="file" accept="video/*,audio/*" hidden /></label>
+        <label class="btn">Open captions<input id="open-captions" type="file" accept=".vtt,.srt,text/vtt" hidden /></label>
+        <button id="new-doc" class="btn" type="button">New</button>
+        <button id="load-sample" class="btn" type="button">Load sample</button>
+      </div>
+      <div class="group" role="group" aria-label="Export">
+        <button id="export-vtt" class="btn primary" type="button">Export VTT</button>
+        <button id="export-srt" class="btn" type="button">SRT</button>
+        <button id="export-txt" class="btn" type="button">Transcript</button>
+      </div>
+      <div class="group" role="group" aria-label="History">
+        <button id="undo" class="btn" type="button" aria-keyshortcuts="Control+Z Meta+Z">Undo</button>
+        <button id="redo" class="btn" type="button" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z">Redo</button>
+        <button id="help" class="btn" type="button" aria-haspopup="dialog">Shortcuts</button>
+      </div>
+    </header>
+
+    <div id="draft-banner" class="banner" role="region" aria-label="Saved draft" hidden>
+      <span id="draft-text"></span>
+      <button id="draft-restore" class="btn primary" type="button">Restore</button>
+      <button id="draft-discard" class="btn" type="button">Discard</button>
+    </div>
+
+    <main class="layout">
+      <section class="stage" aria-label="Player">
+        <div class="video-wrap" id="video-wrap">
+          <video id="video" playsinline preload="auto"></video>
+          <div id="video-empty" class="video-empty">
+            <p>Drop a video or audio file and a .vtt or .srt file here, or use the buttons above.</p>
+            <p class="small">Files stay on this computer. Nothing is uploaded.</p>
+          </div>
+          <div id="overlay" class="overlay" aria-hidden="true"></div>
+        </div>
+        <div class="transport">
+          <button id="play" class="btn" type="button" aria-keyshortcuts="Space">Play</button>
+          <output id="clock" class="clock" aria-live="off">0:00.000</output>
+          <span id="media-name" class="media-name"></span>
+        </div>
+        <div class="tools" role="group" aria-label="Edit selected cue">
+          <button class="btn" type="button" data-action="insert">Insert</button>
+          <button class="btn" type="button" data-action="split">Split</button>
+          <button class="btn" type="button" data-action="merge">Merge next</button>
+          <button class="btn" type="button" data-action="set-start">Start here</button>
+          <button class="btn" type="button" data-action="set-end">End here</button>
+          <button class="btn danger" type="button" data-action="delete">Delete</button>
+        </div>
+        <form id="shift-form" class="shift">
+          <label for="shift-amount">Shift all cues by</label>
+          <input id="shift-amount" inputmode="decimal" placeholder="-1.5" size="7" />
+          <span>seconds</span>
+          <button class="btn" type="submit">Apply</button>
+        </form>
+        <section class="issues-panel" aria-labelledby="issues-title">
+          <h2 id="issues-title">Checks <span id="issue-count" class="count"></span></h2>
+          <ul id="issue-list" class="issue-list"></ul>
+        </section>
+      </section>
+
+      <section class="cues" aria-labelledby="cues-title">
+        <h2 id="cues-title">Cues <span id="cue-count" class="count"></span></h2>
+        <ol id="cue-list" class="cue-list" tabindex="-1"></ol>
+        <datalist id="speaker-names"></datalist>
+      </section>
+    </main>
+
+    <section class="timeline" aria-label="Timeline">
+      <canvas id="timeline" aria-label="Timeline with waveform and cues. Click to seek, drag cue edges to retime."></canvas>
+      <div class="zoom">
+        <button id="zoom-out" class="btn" type="button" aria-label="Zoom out">-</button>
+        <button id="zoom-in" class="btn" type="button" aria-label="Zoom in">+</button>
+      </div>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="drop" class="drop" hidden>Drop to open</div>
+
+    <dialog id="help-dialog" aria-labelledby="help-title">
+      <h2 id="help-title">Keyboard shortcuts</h2>
+      <p class="small">Shortcuts work when the focus is not in a text field. Press Esc to leave a field.</p>
+      <table id="shortcut-table">
+        <thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <form method="dialog"><button class="btn primary">Close</button></form>
+    </dialog>
+
+  </body>
+</html>

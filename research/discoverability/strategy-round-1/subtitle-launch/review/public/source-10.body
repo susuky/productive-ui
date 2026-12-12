@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Subtitle Editor for SRT and VTT, Free | OpenSubs</title>
+  <meta name="description" content="A free subtitle editor in your browser: open an .srt or .vtt, fix the text and the start and end times, add, split or merge lines, export. Nothing is uploaded." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-180.png" />
+  <link rel="canonical" href="https://opensubs.app/subtitle-editor" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="OpenSubs" />
+  <meta property="og:title" content="Subtitle Editor for SRT and VTT, Free | OpenSubs" />
+  <meta property="og:description" content="A free subtitle editor in your browser: open an .srt or .vtt, fix the text and the start and end times, add, split or merge lines, export. Nothing is uploaded." />
+  <meta property="og:url" content="https://opensubs.app/subtitle-editor" />
+  <meta property="og:image" content="https://opensubs.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Subtitle Editor for SRT and VTT, Free | OpenSubs" />
+  <meta name="twitter:description" content="A free subtitle editor in your browser: open an .srt or .vtt, fix the text and the start and end times, add, split or merge lines, export. Nothing is uploaded." />
+  <meta name="twitter:image" content="https://opensubs.app/og-image.png" />
+  <link rel="stylesheet" crossorigin href="/assets/main-B8GX0OBr.css">
+  <style>
+
+  body {
+    margin: 0;
+  }
+
+  .site-chrome,
+  #app {
+    background: var(--bg-page);
+    color: var(--text-body);
+  }
+
+  :root {
+    --container-max: 1200px;
+    --gutter-page-lg: 48px;
+    --header-height: 64px;
+  }
+
+  .wrap {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding-inline: var(--gutter-page-lg);
+  }
+
+  @media (max-width: 900px) {
+    .wrap { padding-inline: var(--space-6); }
+  }
+
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in oklab, var(--bg-page) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: var(--border-width) solid var(--border-hairline);
+  }
+
+  .site-header .wrap {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    height: var(--header-height);
+  }
+
+  .site-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none;
+  }
+
+  .brand-tile {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: color-mix(in oklab, var(--app-accent) 16%, transparent);
+    color: var(--app-accent);
+  }
+
+  .brand-tile svg { display: block; }
+
+  .brand-word {
+    font: var(--weight-medium) 17px/1 var(--font-display, var(--font-sans));
+    letter-spacing: -0.04em;
+    color: var(--text-strong);
+  }
+
+  .brand-word .muted { color: var(--text-muted); }
+  .brand-word .dot { color: var(--app-accent); }
+
+  .site-header .site-nav {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 24px;
+  }
+
+  .site-header .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .site-header .header-actions > a:not(.site-btn) {
+    color: var(--text-muted);
+    text-decoration: none;
+    font: var(--type-ui);
+  }
+
+  .site-header .header-actions > a:not(.site-btn):hover { color: var(--text-strong); }
+  .site-header .header-actions > a.header-gh {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: var(--radius-md);
+    color: var(--text-strong); transition: var(--transition-control);
+  }
+  .site-header .header-actions > a.header-gh:hover { background: var(--surface-hover); }
+  .site-header .header-gh svg { width: 20px; height: 20px; fill: currentColor; }
+
+  .site-header nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font: var(--type-ui);
+  }
+
+  .site-header nav a:hover { color: var(--text-strong); }
+
+  @media (max-width: 760px) {
+    .site-header .wrap {
+      flex-wrap: wrap;
+      height: auto;
+      padding-block: 10px;
+      gap: 0 16px;
+    }
+    .site-header .site-nav {
+      order: 3;
+      flex-basis: 100%;
+      gap: 18px;
+      padding-block: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-inline: calc(var(--space-6) * -1);
+      padding-inline: var(--space-6);
+    }
+    .site-header .site-nav::-webkit-scrollbar { display: none; }
+    .site-header .site-nav a { white-space: nowrap; }
+    .site-header .header-actions { margin-left: auto; }
+  }
+
+  section, .hero { scroll-margin-top: 5.5rem; }
+  @media (max-width: 760px) {
+    section, .hero { scroll-margin-top: 7.5rem; }
+  }
+
+  .site-header .lang {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .site-header .lang select {
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.3rem 1.6rem 0.3rem 0.5rem;
+    border: 1px solid var(--border-hairline, #dfe3e9);
+    border-radius: var(--radius-md, 8px);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .site-header .lang select:hover {
+    background: var(--surface-hover, rgba(0, 0, 0, 0.04));
+  }
+
+  .site-header .lang-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+
+  .site-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: 0.7rem var(--space-5);
+    border-radius: var(--radius-full);
+    border: var(--border-width) solid transparent;
+    font: var(--type-ui);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--duration-base) var(--ease-standard);
+  }
+
+  .site-btn-primary {
+    background: var(--brand);
+    color: var(--brand-contrast);
+  }
+
+  .site-btn-primary:hover { background: var(--brand-strong); }
+
+  .site-btn-sm { padding: 0 var(--space-4); height: 34px; }
+
+  .site-btn-secondary {
+    border-color: var(--border-strong);
+    color: var(--text-strong);
+  }
+
+  .site-btn-secondary:hover { background: var(--surface-hover); }
+
+  .btn-lg { padding: 0.9rem var(--space-6); font-size: 1.02rem; }
+
+
+  .hero { padding: var(--space-12) 0 var(--space-10); text-align: center; }
+
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin: 0 0 var(--space-5);
+    color: var(--text-strong);
+    text-wrap: balance;
+  }
+
+  .hero .subhead {
+    font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+    line-height: 1.3;
+    color: var(--text-strong);
+    margin: 0 auto var(--space-4);
+    max-width: 34rem;
+    text-wrap: balance;
+  }
+
+  .hero .lede {
+    font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+    color: var(--text-muted);
+    max-width: 40rem;
+    margin: 0 auto var(--space-8);
+    text-wrap: pretty;
+  }
+
+  .hero .cta { display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap; }
+
+  .hero .reassure {
+    margin-top: var(--space-5);
+    font: var(--type-caption, var(--type-ui));
+    color: var(--text-faint);
+  }
+
+
+  .strip {
+    margin: var(--space-16) auto 0;
+    max-width: 46rem;
+    border: var(--border-width) solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--surface-card);
+  }
+
+  .strip-frame {
+    position: relative;
+    aspect-ratio: 16 / 5;
+    display: grid;
+    place-items: end center;
+    padding-bottom: var(--space-7);
+    background:
+      radial-gradient(120% 120% at 30% 10%, color-mix(in oklab, var(--blue) 22%, transparent), transparent 60%),
+      radial-gradient(120% 120% at 80% 80%, color-mix(in oklab, var(--violet) 26%, transparent), transparent 60%),
+      var(--bg-sunken);
+  }
+
+  .caption-line {
+    font-size: clamp(1.3rem, 4.4vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    -webkit-text-stroke: 0.09em var(--black);
+    paint-order: stroke fill;
+    text-align: center;
+    line-height: 1.2;
+    padding: 0 var(--space-5);
+  }
+
+  .caption-line .lit {
+    color: var(--yellow);
+    display: inline-block;
+    font-size: 1.26em;
+    text-shadow:
+      0 0 0.3em color-mix(in oklab, var(--yellow) 70%, transparent),
+      0 0 0.7em color-mix(in oklab, var(--yellow) 45%, transparent);
+  }
+
+  .strip-note {
+    padding: var(--space-3) var(--space-5);
+    border-top: var(--border-width) solid var(--border-hairline);
+    font: var(--type-caption, var(--type-ui));
+    color: var(--text-faint);
+    text-align: center;
+  }
+
+
+  section {
+    padding: var(--space-20) 0;
+    border-top: var(--border-width) solid var(--border-hairline);
+  }
+
+  section:first-of-type { border-top: 0; }
+
+  .section-head { max-width: 42rem; margin-bottom: var(--space-10); }
+
+  h2 {
+    font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0 0 var(--space-3);
+    color: var(--text-strong);
+    text-wrap: balance;
+  }
+
+  .section-head p { color: var(--text-muted); margin: 0; font-size: 1.05rem; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-5);
+  }
+
+  .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  @media (max-width: 62rem) {
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 34rem) {
+    .grid-4 { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  .site-card {
+    padding: var(--space-6);
+    border: var(--border-width) solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    background: var(--surface-card);
+  }
+
+  .site-card h3 {
+    margin: 0 0 var(--space-2);
+    font-size: 1.05rem;
+    color: var(--text-strong);
+  }
+
+  .site-card p { margin: 0; color: var(--text-muted); font-size: 0.95rem; line-height: 1.55; }
+
+  .site-tag {
+    display: inline-block;
+    margin-bottom: var(--space-3);
+    padding: 0.18rem var(--space-2);
+    border-radius: var(--radius-sm);
+    font: var(--type-caption, var(--type-ui));
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .tag-free { background: var(--brand-soft); color: var(--text-brand); }
+  .tag-paid { background: color-mix(in oklab, var(--blue) 20%, transparent); color: var(--text-strong); }
+
+
+  .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--space-5); }
+
+  .price-card { padding: var(--space-7); }
+
+  .price-card .amount {
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text-strong);
+    line-height: 1;
+    margin-bottom: var(--space-2);
+  }
+
+  .price-card .amount small { font-size: 0.9rem; font-weight: 400; color: var(--text-faint); }
+
+  .price-card ul { margin: var(--space-5) 0 0; padding-left: 1.15rem; }
+  .price-card li { color: var(--text-muted); margin-bottom: var(--space-2); font-size: 0.95rem; }
+
+  .featured { border-color: var(--brand); }
+
+
+  details {
+    border-bottom: var(--border-width) solid var(--border-hairline);
+    padding: var(--space-5) 0;
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 1.05rem;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--text-faint); font-weight: 400; }
+  details[open] summary::after { content: "\2212"; }
+  details p { color: var(--text-muted); margin: var(--space-3) 0 0; max-width: 46rem; }
+
+
+  footer {
+    border-top: var(--border-width) solid var(--border-hairline);
+    padding: var(--space-8) 0;
+    color: var(--text-faint);
+    font: var(--type-ui);
+  }
+
+  footer .wrap { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+  footer a { color: var(--text-muted); text-decoration: none; }
+  footer a:hover { color: var(--text-strong); }
+  footer .spacer { margin-left: auto; }
+  footer .socials { display: inline-flex; gap: var(--space-1); }
+  footer .social {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 36px; height: 36px; padding: 0 var(--space-2); border-radius: var(--radius-md);
+    color: var(--text-strong);
+    transition: var(--transition-control);
+  }
+  footer .social:hover { background: var(--surface-hover); }
+  footer .source { display: inline-flex; align-items: center; gap: var(--space-2); }
+  footer .social svg, footer .source svg { width: 20px; height: 20px; fill: currentColor; }
+  footer .source svg { fill: var(--text-strong); }
+  footer .social .yt { width: auto; }
+  @media (pointer: coarse) { footer .social { min-width: 44px; height: 44px; } }
+  footer .downloads { display: inline-flex; align-items: center; gap: var(--space-2); }
+  footer .dl-chip {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: var(--radius-sm, 6px);
+    background: color-mix(in oklab, var(--app-accent) 16%, transparent);
+    color: var(--app-accent);
+  }
+  footer .dl-chip svg { width: 14px; height: 14px; }
+  @media (max-width: 640px) {
+    footer .wrap { row-gap: var(--space-2); }
+    footer .spacer { flex-basis: 100%; height: 0; margin: 0; }
+    footer .socials { margin-left: -8px; }
+  }
+  @media (max-width: 640px) and (pointer: coarse) { footer .socials { margin-left: -12px; } }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+    .plain-list{margin:0 0 18px;padding-left:20px;display:grid;gap:10px;max-width:68ch}
+    .plain-list li{color:var(--ink-2,#4a5568);line-height:1.6}
+    .fine-print{margin-top:28px;font-size:.82rem;color:var(--ink-3,#8a94a6)}
+
+  .lang-row { display: flex; flex-wrap: wrap; gap: var(--space-3, 12px); align-items: center; }
+  footer .lang-row { width: 100%; margin-top: var(--space-4, 16px); }
+  .lang-row a { color: var(--text-muted); text-decoration: none; }
+  .lang-row a:hover { color: var(--text-strong); }
+  .lang-row a[aria-current="page"] { color: var(--text-strong); font-weight: 600; }
+
+  .lang-menu { position: relative; }
+  .lang-menu > summary {
+    display: inline-flex; align-items: center; padding: 4px;
+    color: var(--text-muted); cursor: pointer; list-style: none;
+  }
+  .lang-menu > summary::-webkit-details-marker { display: none; }
+  .lang-menu > summary:hover { color: var(--text-strong); }
+  .lang-menu[open] > nav {
+    position: absolute; right: 0; top: calc(100% + 6px); z-index: 20;
+    display: flex; flex-direction: column; gap: 2px; min-width: 160px; padding: 6px;
+    border: var(--border-width, 1px) solid var(--border-hairline, #dfe3e9);
+    border-radius: var(--radius-md, 8px); background: var(--bg-page, #fff);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+  .lang-menu nav a { padding: 6px 10px; border-radius: 6px; color: var(--text-muted); text-decoration: none; }
+  .lang-menu nav a:hover { background: var(--surface-hover, rgba(0, 0, 0, 0.04)); color: var(--text-strong); }
+  .lang-menu nav a[aria-current="page"] { color: var(--text-strong); font-weight: 600; }
+  @media (max-width: 640px) {
+    .lang-menu[open] > nav {
+      position: fixed; right: 12px; left: auto; top: 56px; max-width: calc(100vw - 24px);
+    }
+  }
+
+    :root:root {
+
+      --app-accent: #00c896;
+      --sub-accent: 0 200 150;
+      --sub-ink: #007c5d;
+      --sub-ink-deep: #087553;
+
+    }
+
+    .subhead .oss { color: var(--sub-ink); font-weight: 600; }
+
+    section + section { border-top-color: transparent; }
+
+    :root:root { --bg-page: #f7f4ec; --surface-card: #ffffff; }
+
+    .site-chrome { background: var(--bg-page); }
+    .site-chrome section:nth-of-type(even) { background: rgb(var(--sub-accent) / 0.045); }
+
+    .shot { margin: 0; }
+    .shot video {
+      display: block; width: 100%; height: auto; background: #000;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 2px 6px rgb(16 40 32 / 0.08), 0 18px 44px rgb(16 40 32 / 0.12);
+    }
+    .shot figcaption {
+      margin-top: var(--space-3);
+      font: var(--type-caption, var(--type-ui)); color: var(--text-faint);
+    }
+    .shot-lead { margin-bottom: var(--space-8); }
+    .shot-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+    @media (max-width: 860px) { .shot-row { grid-template-columns: 1fr; } }
+
+    .step-num {
+      display: inline-grid; place-items: center;
+      width: 26px; height: 26px; margin-bottom: var(--space-3);
+      border-radius: 999px;
+      background: rgb(var(--sub-accent) / 0.16); color: var(--sub-ink);
+      font: var(--type-caption, var(--type-ui)); font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .site-eyebrow {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      margin: 0 0 var(--space-5);
+      padding: 0.34rem var(--space-4);
+      border-radius: 999px;
+      border: 0;
+      background: rgb(var(--sub-accent) / 0.10);
+      color: var(--sub-ink);
+      font: var(--type-ui); font-weight: 500;
+    }
+    .site-eyebrow svg { flex: none; }
+
+    .hero h1 { font-size: clamp(2.1rem, 5.2vw, 3.9rem); }
+
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr)); }
+
+    .step-num {
+      width: 34px; height: 34px;
+      font-size: 1.05rem; font-weight: 700;
+    }
+
+    .card-icon {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+    .card-icon svg {
+      width: 44px; height: 44px; padding: 10px; box-sizing: border-box;
+      border-radius: 12px;
+      background: rgb(var(--sub-accent) / 0.13);
+      color: var(--sub-ink-deep);
+    }
+    .card-icon b {
+      font-size: 1.15rem; font-weight: 700; color: rgb(var(--sub-accent) / 0.55);
+      font-variant-numeric: tabular-nums; line-height: 1;
+    }
+
+    .site-card, .featured {
+      border-color: transparent;
+      box-shadow: 0 1px 2px rgb(16 40 32 / 0.05),
+                  0 8px 24px rgb(16 40 32 / 0.06);
+    }
+
+    .restore-card,
+    .route.selected,
+    .style-tile.selected,
+    .drop-zone.active,
+    .screen.drag-over .dropzone {
+      border-color: transparent !important;
+      box-shadow: none !important;
+    }
+
+    .section-head p, .hero .subhead { text-wrap: pretty; }
+
+    .section-head h2 { max-width: none; }
+    .section-head > p { max-width: 42rem; }
+    .section-head { max-width: none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Subtitle Editor for SRT and VTT, Free | OpenSubs",
+      "description": "A free subtitle editor in your browser: open an .srt or .vtt, fix the text and the start and end times, add, split or merge lines, export. Nothing is uploaded.",
+      "url": "https://opensubs.app/subtitle-editor"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this subtitle editor free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Opening a file, editing it and exporting it are free, with no account and no watermark."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I edit an SRT file online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open opensubs.app, choose Open an .srt or .vtt, and type over any line that is wrong or change its start and end time. Then save it from the Export tab as .srt. The file stays in your browser the whole time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I change subtitle timings in the subtitle editor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Type a line's start or end time, or set it from the current playback position when the video is open. The times are checked: a line has to start before it ends, cannot overlap the lines beside it and cannot run past the end of the video. Lines can also be added, deleted, split and merged, and Undo steps back through every change. There is no timeline to drag them on."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need the video to edit subtitles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Editing the text, typing new start and end times and exporting need only the subtitle file. The video is needed to set a time from the playback position, to add or split a line at the playhead, to watch the lines play over it, to burn them in, or to generate new subtitles from its audio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which files does this SRT editor open and save?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It opens .srt and .vtt, and saves .srt, .vtt and .ass, or the words alone as .txt. Opening a .vtt and saving it as .srt is how to convert VTT to SRT."
+          }
+        },
+                {
+          "@type": "Question",
+          "name": "Can I edit subtitles on my phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the browser, yes: the subtitle editor in the web app works at phone width. The OpenSubs phone apps get the same editing in a later store update."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my subtitle file uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. There is no upload endpoint in the product. The file is read and edited in your browser."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script defer src="/script.js" data-website-id="e0c9b9ba-a17c-4d90-bb01-071195e741e5"></script>
+<link rel="stylesheet" href="/opensubs-refresh.css?v=132d1d4205">
+<script type="module" src="/openapps-header-fit.js?v=9c02b3be34"></script>
+<script type="module" src="/openapps-community.js?v=acba354f19"></script>
+</head>
+<body>
+<header class="site-header" data-header-fit>
+  <div class="wrap" data-header-row>
+    <a class="site-brand" href="/">
+      <span class="brand-tile" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="4.5" width="20" height="15" rx="2.6" stroke="currentColor" stroke-width="2"/>
+          <rect x="6" y="13" width="7.5" height="2.4" rx="1.2" fill="currentColor"/>
+          <rect x="15" y="13" width="3" height="2.4" rx="1.2" fill="currentColor" opacity="0.55"/>
+        </svg>
+      </span>
+      <span class="brand-word" translate="no"><span class="muted">Open</span>Subs<span class="dot">.</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#how">How it works</a>
+      <a href="/#privacy">Privacy</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#downloads">Downloads</a>
+      <a href="/styles">Styles</a>
+      <a href="/blog">Blog</a>
+    </nav>
+    <div class="header-actions">
+      <openapps-community variant="header" product="OpenSubs" telegram-url="https://t.me/openappsnetwork/57" x-url="https://x.com/OpenSubsApp" x-handle="@OpenSubsApp"></openapps-community>
+      <details class="lang-menu">
+        <summary aria-label="Site language" title="Site language"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg></summary>
+        <nav aria-label="Site language">
+          <a href="/" lang="en" translate="no" aria-current="page">English</a>
+          <a href="/zh-Hans" lang="zh-Hans" translate="no">简体中文</a>
+          <a href="/zh-Hant" lang="zh-Hant" translate="no">繁體中文</a>
+          <a href="/ja" lang="ja" translate="no">日本語</a>
+          <a href="/ko" lang="ko" translate="no">한국어</a>
+          <a href="/de" lang="de" translate="no">Deutsch</a>
+          <a href="/es" lang="es" translate="no">Español</a>
+          <a href="/pt" lang="pt" translate="no">Português</a>
+        </nav>
+      </details>
+      <div id="account"></div>
+      <a class="site-btn site-btn-primary site-btn-sm" href="/#app">Open the app</a>
+    </div>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <h1>A free subtitle editor for SRT and VTT files</h1>
+    <p class="subhead">
+            Open an .srt or .vtt in this subtitle editor, correct the words of any
+      line, change when each line starts and ends, and export the file again.
+      Lines can be added, deleted, split and merged, and every step can be
+      undone. It runs in your browser, nothing is uploaded, and there is no
+      account.
+    </p>
+    <div class="cta">
+      <a class="site-btn site-btn-primary btn-lg" href="/#app">Open the subtitle editor</a>
+      <a class="site-btn site-btn-secondary btn-lg" href="/transcribe-video">Make subtitles from a video</a>
+    </div>
+    <p class="reassure">Free. No account, no watermark. Opens .srt and .vtt; saves .srt, .vtt, .ass and .txt.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How to use the subtitle editor</h2>
+      <p>
+        OpenSubs is a <a href="/">subtitle generator</a>, and the subtitle editor is the part
+        of it where lines get checked and corrected. It works the same on a
+        file you already have as on subtitles the app has just written.
+      </p>
+    </div>
+    <ol class="plain-list">
+      <li>Open <a href="/">opensubs.app</a> and choose <b>Open an .srt or .vtt</b>, or drop the file anywhere on the page. No video is needed to edit the text or type new times.</li>
+      <li>Every line appears in a list, with its start time beside it. If a video is open too, click the time and the video jumps to that line.</li>
+      <li>Type over any line to correct it. Each line is a plain text box, and a line break you type stays a line break in the file.</li>
+      <li>To change when a line appears, type its start or end time, such as 1:02.5. With the video open, you can instead play to the right moment and use <b>Start at playhead</b> or <b>End at playhead</b>.</li>
+      <li>Use <b>Add after</b>, <b>Delete</b>, <b>Split at cursor</b> and <b>Merge with next</b> to change the lines themselves; with the video open there are also <b>Add at playhead</b> and <b>Split at playhead</b>. <b>Undo</b> and <b>Redo</b> step through every change.</li>
+      <li>Open the <b>Export</b> tab and save the result as .srt, .vtt or .ass.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What the subtitle editor changes, and what it leaves alone</h2>
+      <p>
+                A subtitle file is two things: when each line appears, and what it
+        says. This subtitle editor edits both.
+      </p>
+    </div>
+    <div class="grid">
+      <div class="site-card">
+        <h3>The words, line by line</h3>
+        <p>
+          Fix a name the speech model misheard, a word in the wrong language,
+          a missing comma. The change is in the next file you export.
+        </p>
+      </div>
+      <div class="site-card">
+                <h3>The timings, line by line</h3>
+        <p>
+          Type a line's start and end time, or set either one from the current
+          playback position. The subtitle editor checks them: a line has to
+          start before it ends, cannot overlap the lines beside it, and cannot
+          run past the end of the video.
+        </p>
+      </div>
+      <div class="site-card">
+        <h3>Add, delete, split, merge</h3>
+        <p>
+          Add a line at the playhead or after another line, delete one, split
+          one at the cursor or at the playhead, or merge it with the next.
+          Undo and Redo step back and forth through every change, times and
+          text alike.
+        </p>
+      </div>
+      <div class="site-card">
+        <h3>Both languages of a translation</h3>
+        <p>
+          Once the subtitles are translated, each line shows its original
+          under the translation, and both can be edited. Splitting a line cuts
+          the other language in proportion and marks both halves
+          &ldquo;Check the translation&rdquo;, so you know to read them again.
+        </p>
+      </div>
+      <div class="site-card">
+        <h3>At phone width</h3>
+        <p>
+          The subtitle editor in the web app works on a phone-sized screen.
+          The OpenSubs phone apps get the same editing in a later store
+          update.
+        </p>
+      </div>
+      <div class="site-card">
+        <h3>Files in any encoding</h3>
+        <p>
+          Plenty of subtitle files are not UTF-8. When the encoding is a guess,
+          the subtitle editor says so and lets you pick another: GB18030, Big5,
+          Shift_JIS, EUC-KR, Windows-1251 or Windows-1252. The file is re-read
+          and nothing is lost.
+        </p>
+      </div>
+      <div class="site-card">
+        <h3>In your browser, not on a server</h3>
+        <p>
+          The file is read in the tab. Opening and editing a subtitle file
+          downloads no speech model and sends nothing anywhere.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="export">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>After the edit: style, translate, burn in</h2>
+      <p>
+        An opened file goes through the rest of the app like generated
+        subtitles do. Pick one of the <a href="/styles">twelve styles</a>, add
+        word-by-word highlighting, which runs off the line timings, or
+        <a href="/translate-subtitles">translate the subtitles</a> into another
+        language with the timings left where they were. Open the video as well and you can
+        <a href="/burn-subtitles-into-video">burn the subtitles into it</a> and
+        export an MP4. The .ass export keeps the style you chose; .srt and .vtt
+        are plain text that every player reads. Every export, .srt, .vtt, .ass
+        or .txt, and the burned MP4 use the lines as you edited them.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What this subtitle editor will not do</h2>
+      <p>
+        Worth knowing before you start, so the subtitle editor is not a
+        surprise halfway through a file.
+      </p>
+    </div>
+    <ul class="plain-list">
+            <li>Drag lines along a timeline. There is no timeline: times are typed or set from the playback position, one line at a time.</li>
+      <li>Edit subtitles in the browser extension or the desktop app. Neither has a subtitle editor; an .srt the extension saved can be opened here.</li>
+      <li>Keep WebVTT positioning and styling. Cue settings such as <code>line:90%</code> and <code>STYLE</code> blocks are not read, so they are not in the export.</li>
+      <li>Open .ass files. It opens .srt and .vtt, and it can save .ass.</li>
+      <li>Size words by loudness. That needs the audio, so it is offered only for subtitles the app transcribed itself.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What leaves your machine</h2>
+      <p>
+        Nothing. The file is read in the tab, and nothing is uploaded. You can
+        check it rather than take it on trust: open the Network tab, then open
+        and export a subtitle file. You will see the app's own files loading from opensubs.app or your browser's cache, and no request carrying your subtitle file.
+      </p>
+    </div>
+    <div class="section-head">
+      <p>
+        The source is public under the AGPL-3.0-or-later,
+        <a href="https://github.com/open-subs/opensubs">on GitHub</a>. Questions, or a problem to report: email
+        hello@opensubs.app.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Questions</h2>
+    </div>
+    <details>
+      <summary>Is this subtitle editor free?</summary>
+      <p>Yes. Opening a file, editing it and exporting it are free, with no account and no watermark.</p>
+    </details>
+    <details>
+      <summary>How do I edit an SRT file online?</summary>
+      <p>Open opensubs.app, choose Open an .srt or .vtt, and type over any line that is wrong or change its start and end time. Then save it from the Export tab as .srt. The file stays in your browser the whole time.</p>
+    </details>
+    <details>
+      <summary>Can I change subtitle timings in the subtitle editor?</summary>
+      <p>Yes. Type a line's start or end time, or set it from the current playback position when the video is open. The times are checked: a line has to start before it ends, cannot overlap the lines beside it and cannot run past the end of the video. Lines can also be added, deleted, split and merged, and Undo steps back through every change. There is no timeline to drag them on.</p>
+    </details>
+    <details>
+      <summary>Do I need the video to edit subtitles?</summary>
+      <p>No. Editing the text, typing new start and end times and exporting need only the subtitle file. The video is needed to set a time from the playback position, to add or split a line at the playhead, to watch the lines play over it, to burn them in, or to generate new subtitles from its audio.</p>
+    </details>
+    <details>
+      <summary>Which files does this SRT editor open and save?</summary>
+      <p>It opens .srt and .vtt, and saves .srt, .vtt and .ass, or the words alone as .txt. Opening a .vtt and saving it as .srt is how to <a href="/vtt-to-srt">convert VTT to SRT</a>.</p>
+    </details>
+        <details>
+      <summary>Can I edit subtitles on my phone?</summary>
+      <p>In the browser, yes: the subtitle editor in the web app works at phone width. The OpenSubs phone apps get the same editing in a later store update.</p>
+    </details>
+    <details>
+      <summary>Is my subtitle file uploaded?</summary>
+      <p>No. There is no upload endpoint in the product. The file is read and edited in your browser.</p>
+    </details>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 OpenSubs</span>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <a href="/styles">Styles</a>
+    <a href="/burn-subtitles-into-video">Burn subtitles in</a>
+    <a href="/translate-subtitles">Translate subtitles</a>
+    <a href="/bilingual-subtitles">Bilingual subtitles</a>
+    <a href="/subtitle-sites">Subtitle sites</a>
+    <a href="/subtitle-editor">Subtitle editor</a>
+    <a href="/caption-generator">Caption generator</a>
+    <a href="/vtt-to-srt">VTT to SRT</a>
+    <a href="/srt-file-generator">SRT file generator</a>
+    <a href="/browser-extension">Browser extension</a>
+    <a href="/transcribe-video">Transcribe video</a>
+    <a href="/whisper-in-browser">Whisper in the browser</a>
+    <a href="/blog">Blog</a>
+    <a href="/blog/caption-vs-subtitle">Captions vs subtitles</a>
+    <a class="downloads" href="https://github.com/open-subs/opensubs/releases"><span class="dl-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></span>Downloads</a>
+    <span class="spacer"></span>
+    <span class="socials"><a class="social" href="https://t.me/openappsnetwork/57" target="_blank" rel="noopener" aria-label="OpenSubs on Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="social" href="https://x.com/OpenSubsApp" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a class="social" href="https://www.youtube.com/@OpenSubsapp" aria-label="YouTube" title="YouTube"><svg class="yt" viewBox="0 0 396.53 277.78" aria-hidden="true" focusable="false"><path fill="#FF0033" d="M158.73 198.41L261.56 138.74L158.73 79.37ZM43.45 269.38C26.36 264.74 13.03 251.13 8.11 234.33C0 203.34 0 138.74 0 138.74C0 138.74 0 74.15 8.11 43.45C13.03 26.36 26.36 13.03 43.45 8.4C74.15 0 198.12 0 198.12 0C198.12 0 322.38 0 353.09 8.4C370.46 13.03 383.5 26.36 388.13 43.45C396.53 74.15 396.53 138.74 396.53 138.74C396.53 138.74 396.53 203.34 388.13 234.33C383.5 251.13 370.46 264.74 353.09 269.38C322.38 277.78 198.12 277.78 198.12 277.78C198.12 277.78 74.15 277.78 43.45 269.38"/><path fill="#FFFFFF" d="M158.73 198.41L261.56 138.74L158.73 79.37Z"/></svg></a></span>
+    <a class="source" href="https://github.com/open-subs/opensubs"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3.93.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source, AGPL-3.0-or-later</a>
+  </div>
+  <div class="wrap">
+    <nav class="lang-row" aria-label="Site language">
+      <a href="/" lang="en" translate="no" aria-current="page">English</a>
+      <a href="/zh-Hans" lang="zh-Hans" translate="no">简体中文</a>
+      <a href="/zh-Hant" lang="zh-Hant" translate="no">繁體中文</a>
+      <a href="/ja" lang="ja" translate="no">日本語</a>
+      <a href="/ko" lang="ko" translate="no">한국어</a>
+      <a href="/de" lang="de" translate="no">Deutsch</a>
+      <a href="/es" lang="es" translate="no">Español</a>
+      <a href="/pt" lang="pt" translate="no">Português</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

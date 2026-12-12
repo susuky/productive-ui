@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <title>How to fix subtitle timing in a WebVTT file — Subtitle Studio</title>
+  <meta name="description" content="Subtitles too early or late? Follow a 100 ms edit in a 12-second clip, shift a whole WebVTT track or just one cue, and play your downloaded captions.">
+  <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/subtitle-studio/timing.html">
+  <meta property="og:title" content="How to fix subtitle timing in a WebVTT file">
+  <meta property="og:description" content="Compare the original and delayed captions, then play your own .vtt download against Sundown.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://susuky.github.io/productive-ui/apps/subtitle-studio/timing.html">
+  <meta property="og:image" content="https://susuky.github.io/productive-ui/apps/subtitle-studio/preview.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="guide">
+<header>
+  <a class="brand" href="./">‹ Subtitle Studio</a>
+  <a href="https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio">GitHub</a>
+  <a href="https://github.com/susuky/productive-ui/blob/main/LICENSE">MIT</a>
+</header>
+<main>
+  <h1>How to fix subtitle timing in a WebVTT file</h1>
+  <p>When a caption appears before the sound, move it later with <b>+100 ms</b>. If the sound comes first, move the caption earlier with <b>−100 ms</b>.</p>
+  <div class="lesson">
+    <section>
+      <h2>Delay one line by 100 ms</h2>
+      <ol>
+        <li><a href="./?demo=sundown">Try Sundown in the editor</a>. The second caption starts at the bell, 3.100 seconds into the clip.</li>
+        <li>Leave <b>Move cue</b> selected and tap <b>+100 ms</b> once. The line now runs from <b>3.200 to 5.700 s</b>. Its duration stays at 2.500 seconds.</li>
+        <li>In the text box, add <b lang="zh-Hant">聽到第二聲。</b> on a new line above the English caption. Press Play to review it.</li>
+        <li>Choose <b>Download VTT</b> (VTT ↓ on a phone). Follow <b>Play your downloaded VTT with Sundown</b> and open <b>Sundown-timed.vtt</b> to compare it with the example.</li>
+      </ol>
+    </section>
+    <section id="playback">
+      <h2>Check your downloaded captions</h2>
+      <video id="sample" preload="auto" controls playsinline aria-label="Sundown with selectable WebVTT captions" src="sundown.webm">
+        <track kind="captions" srclang="en" label="Original" src="sundown.vtt" default>
+        <track kind="captions" srclang="en" label="Edited · English and Chinese" src="timed.vtt">
+      </video>
+      <div class="actions" id="versions">
+        <button data-track="0" aria-pressed="true">Original</button>
+        <button data-track="1" aria-pressed="false">Edited</button>
+        <button id="choose">Open .vtt</button>
+        <input type="file" id="local" accept=".vtt,text/vtt" hidden>
+      </div>
+      <p id="result" role="status">Select a track to replay the second bell.</p>
+      <p class="downloads"><a href="sundown.webm" download>Video</a> · <a href="sundown.vtt" download>Original VTT</a> · <a href="timed.vtt" download>Edited VTT</a></p>
+    </section>
+  </div>
+  <section class="own">
+    <h2>Sync captions with your own video</h2>
+    <p><a href="./">Open Subtitle Studio</a>, choose <b>Open video</b> and <b>Import VTT</b>, then play a line near each end. Use a browser-playable video and a UTF-8 .vtt file. Your files stay in this browser.</p>
+    <ul>
+      <li><b>Every line is equally late.</b> Select <b>All cues</b>. For a delay of 300 ms, press <b>−100 ms</b> three times. The first start time must stay at or above zero.</li>
+      <li><b>Only one line is off.</b> Pick it in the transcript and use <b>Move cue</b>. To change just one boundary, pause at the right frame and tap <b>Set here</b> for Start or End.</li>
+      <li><b>The gap grows over time.</b> Adjust affected lines individually or use a two-point sync tool for a uniform time stretch. All cues applies a constant shift.</li>
+    </ul>
+    <p>Load the downloaded .vtt alongside the original video in a WebVTT player. Check the first and last lines and any cue you changed. The .vtt is a separate text track. The video stays unchanged.</p>
+  </section>
+</main>
+<script>
+const video=document.getElementById('sample')
+const result=document.getElementById('result')
+const local=document.getElementById('local')
+const buttons=[...document.querySelectorAll('#versions button')]
+let fileURL
+function describe(track){
+  const cues=track.track.cues
+  if(!cues?.length){
+    result.textContent='No captions loaded. Choose a WebVTT file with timed cues.'
+    return
+  }
+  const cue=cues[1]||cues[0]
+  result.textContent=track.label+' · '+cues.length+' cues · '+(cues[1]?'Second':'First')+' cue '+cue.startTime.toFixed(3)+'–'+cue.endTime.toFixed(3)+' s'
+}
+function select(index){
+  const tracks=video.querySelectorAll('track')
+  for(const [i,t] of tracks.entries()) t.track.mode=i===index?'showing':'disabled'
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+  const track=tracks[index]
+  result.textContent='Loading captions…'
+  track.onload=()=>{if(track.track.mode==='showing')describe(track)}
+  track.onerror=()=>{if(track.track.mode==='showing')result.textContent='Could not load the captions. Choose a valid .vtt file.'}
+  if(track.readyState===2)describe(track)
+  video.currentTime=2.8
+  video.play().catch(()=>{ /* Playback can also start from the native controls. */ })
+}
+buttons[0].onclick=()=>select(0)
+buttons[1].onclick=()=>select(1)
+buttons[2].onclick=()=>local.click()
+local.onchange=()=>{
+  const file=local.files[0]
+  if(!file)return
+  local.value=''
+  if(fileURL){
+    video.querySelector('track:last-of-type').remove()
+    URL.revokeObjectURL(fileURL)
+  }
+  const track=document.createElement('track')
+  track.kind='captions'
+  track.label=file.name
+  fileURL=URL.createObjectURL(new Blob([file],{type:'text/vtt'}))
+  track.src=fileURL
+  video.append(track)
+  select(2)
+}
+</script>
+</body>
+</html>

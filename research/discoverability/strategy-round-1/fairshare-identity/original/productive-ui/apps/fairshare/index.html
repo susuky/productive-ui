@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efdc">
+  <title>Fairshare — Split an itemized receipt</title>
+  <meta name="description" content="Assign dishes, set uneven shares, apply a discount and reconcile the last cent. Export an itemized CSV or transfer the receipt with JSON.">
+  <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/fairshare/">
+  <meta property="og:title" content="Fairshare — Split an itemized receipt">
+  <meta property="og:description" content="Assign dishes, set uneven shares, apply a discount and reconcile the last cent. Export an itemized CSV or transfer the receipt with JSON.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://susuky.github.io/productive-ui/apps/fairshare/">
+  <meta property="og:image" content="https://susuky.github.io/productive-ui/apps/fairshare/preview.jpg">
+  <meta property="og:image:alt" content="Sunday noodles with a shared duck dish, a discount and three diner totals.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Fairshare", "description": "Assign dishes, set uneven shares, apply a discount and reconcile the last cent. Export an itemized CSV or transfer the receipt with JSON.", "applicationCategory": "FinanceApplication", "operatingSystem": "Modern browser", "url": "https://susuky.github.io/productive-ui/apps/fairshare/", "author": {"@type": "Person", "name": "susuky", "url": "https://github.com/susuky"}, "license": "https://github.com/susuky/productive-ui/blob/main/LICENSE", "isAccessibleForFree": true}</script>
+</head>
+<body>
+<header>
+ <h1><span aria-hidden="true">✳</span> Fairshare</h1>
+ <button id="undo" disabled title="Undo (Ctrl or ⌘ Z)">Undo</button>
+ <button id="files" aria-haspopup="dialog">Files</button>
+ <button id="export" class="primary" hidden>CSV ↓</button>
+</header>
+<main>
+ <p id="warning" role="alert" hidden></p>
+ <section id="welcome">
+  <div>
+   <h2>Who had<br>what?</h2>
+   <p>Tap names under each dish. Split the discount and settle up to the cent.</p>
+   <div class="actions"><button data-create class="primary">Start a receipt</button><button data-import>Open JSON</button></div>
+  </div>
+  <button class="ticket" data-sample>
+   <img src="bowl.svg" alt="">
+   <strong>Try Sunday noodles</strong>
+   <span>3 diners · $40.50</span>
+  </button>
+  <noscript>Enable JavaScript to split a receipt. <a href="sample.json" download>Sample receipt</a></noscript>
+ </section>
+ <div id="work" hidden>
+  <section class="ticket" id="receipt">
+   <div class="row heading"><h2 id="title"></h2><button id="settings" aria-label="Edit receipt and diners">Edit</button></div>
+   <div class="row overview"><button id="people"></button><a id="jump" href="#totals">Totals ↓</a></div>
+   <div id="items"></div>
+   <div class="row subtotal"><button class="primary" id="add">+ Add item</button><span id="sum"></span></div>
+   <button id="discount" class="row"></button>
+   <div class="row final"><b id="currency"></b><strong id="net"></strong></div>
+   <button id="match"></button>
+  </section>
+  <section id="totals" tabindex="-1">
+   <div class="row heading"><h2>Who owes what</h2><img src="bowl.svg" alt=""></div>
+   <div id="diners"></div>
+   <div class="row final"><span id="count"></span><strong id="check"></strong></div>
+   <details id="rounding"><summary>How the cents split</summary>
+    <p>Each dish uses whole shares. Everyone gets their whole cents first. Leftover cents go to diners with the biggest running shortfall, in receipt order for ties.</p>
+    <p>The discount follows each person's subtotal. We round a percentage discount once to the nearest cent, with halves rounded up. Remaining discount cents go to the largest fractions.</p>
+   </details>
+   <p id="status" role="status"></p>
+  </section>
+ </div>
+</main>
+<dialog id="panel" aria-labelledby="label">
+ <div class="row"><h2 id="label"></h2><button id="close" aria-label="Close">×</button></div>
+ <form id="form">
+  <div id="content"></div>
+  <p id="error" role="alert" hidden></p>
+  <div class="row" id="actions"><button type="button" id="delete">Delete item</button><button type="submit" class="primary" id="apply">Save</button></div>
+ </form>
+</dialog>
+<input id="load" type="file" hidden accept=".json,application/json">
+</body>
+</html>

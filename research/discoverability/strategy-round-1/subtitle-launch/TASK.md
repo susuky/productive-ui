@@ -1,0 +1,1 @@
+Help people who need to correct video subtitles find the right open-source tool, try a real example and export usable captions. Research how relevant alternatives explain this job, improve the repository and public entry, then verify the complete route.
