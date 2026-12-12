@@ -5,10 +5,11 @@ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{
   const url=new URL(event.request.url);
   if(event.request.method!=='GET'||url.origin!==self.location.origin)return;
+  if(event.request.mode==='navigate')url.search='';
   const owned=url.pathname.startsWith(new URL('./',self.location).pathname)||url.pathname.endsWith('/assets/fonts/manrope-latin.woff2');
   if(!owned)return;
   event.respondWith(fetch(event.request).then(response=>{
-    if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(event.request,copy)));}
+    if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(url.href,copy)));}
     return response;
-  }).catch(()=>caches.match(event.request).then(cached=>cached||Response.error())));
+  }).catch(()=>caches.match(url.href).then(cached=>cached||Response.error())));
 });

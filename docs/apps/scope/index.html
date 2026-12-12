@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#215c47">
 <title>Scope — Offline proposal builder for freelancers</title>
-<meta name="description" content="Price client work without an account. Save proposals offline, print to PDF or move editable quotes between devices with a JSON file.">
+<meta name="description" content="Price client work without an account. Compare optional costs, print a PDF and move editable quotes between devices with JSON. Works offline in English and Traditional Chinese.">
 <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/scope/">
 <meta property="og:title" content="Scope — Offline proposal builder for freelancers">
-<meta property="og:description" content="Price client work without an account. Save proposals offline, print to PDF or move editable quotes between devices with a JSON file.">
+<meta property="og:description" content="Price client work without an account. Compare optional costs, print a PDF and move editable quotes between devices with JSON. Works offline in English and Traditional Chinese.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://susuky.github.io/productive-ui/apps/scope/">
 <meta property="og:image" content="https://susuky.github.io/productive-ui/apps/scope/preview.jpg">
 <meta property="og:image:alt" content="Scope proposal editor with grouped deliverables, quantities, unit prices and a visible proposal total.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="styles.css">
+<noscript><style>#library-button,.global-actions,.start-actions,.sample-sheet .button{display:none}</style></noscript>
 <script src="model.js" defer></script>
 <script src="strings.js" defer></script>
 <script src="app.js" defer></script>
@@ -32,11 +33,32 @@
 </header>
 <div id="storage-error" class="error-banner" role="alert" hidden></div>
 <div id="undo-notice" class="undo-notice" role="status" hidden></div>
-<main id="workspace"><div id="app" tabindex="-1"><noscript>
-  <h1>Scope — Offline proposal builder</h1>
-  <p>Enable JavaScript to price a proposal. Your work stays in this browser. Use Print to save a client PDF or export JSON to keep editing on another device.</p>
-  <a href="https://github.com/susuky/productive-ui/tree/main/docs/apps/scope">Instructions and source</a>
-</noscript></div>
+<main id="workspace"><div id="app" tabindex="-1">
+  <section id="start" class="empty-state">
+    <div class="start-copy">
+      <h1 data-label="emptyTitle">Price a client proposal</h1>
+      <p data-label="emptyIntro">Group your deliverables, price optional work and print a PDF. Your proposals stay in this browser.</p>
+      <div class="start-actions">
+        <button type="button" class="button primary" data-action="new" data-label="create">Create a proposal</button>
+        <button type="button" class="button quiet" data-action="import" data-label="import">Import JSON</button>
+      </div>
+      <noscript><p>Enable JavaScript to edit and save. Import a Scope JSON backup to add new proposals and update matching ones. Other proposals stay in place.</p></noscript>
+      <noscript><p class="guide-links"><a href="https://github.com/susuky/productive-ui/tree/main/docs/apps/scope" data-label="guide">Guide &amp; source</a> · <a href="https://github.com/susuky/productive-ui/blob/main/LICENSE" data-label="license">MIT license</a></p></noscript>
+    </div>
+    <article class="sample-sheet">
+      <header><p data-label="printScope">Project proposal</p>
+        <button type="button" class="button" data-action="sample" data-label="sample">Try an example</button>
+      </header>
+      <h2 id="example-client">Morrow Coffee</h2>
+      <div><span id="example-design">Direction &amp; design</span><span id="design-cost">2,100.00</span></div>
+      <div><span id="example-build">Website development</span><span id="build-cost">2,400.00</span></div>
+      <label><input id="example-option" type="checkbox"><span><span id="example-extra">Seasonal landing page</span> <small data-label="optional">Optional</small></span><span id="extra-cost">450.00</span></label>
+      <div class="example-total"><strong data-label="total">Proposal total</strong>
+        <output for="example-option"><span id="example-base">USD 4,500.00</span><span id="example-full">USD 4,950.00</span></output>
+      </div>
+    </article>
+  </section>
+</div>
 <article id="client-proposal" class="paper" aria-label="Client proposal" hidden></article></main>
 <div id="toast" role="status" class="toast" hidden></div>
 <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>

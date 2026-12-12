@@ -134,10 +134,18 @@ function examples() {
   update();
 }
 
+// Imported copies keep their original names and a distinct label in the picker.
+function deckLabel(index) {
+  const d = state.decks[index];
+  const sameName = state.decks.filter(other => other.name === d.name);
+  const suffix = sameName.length > 1 ? ' · ' + (sameName.indexOf(d) + 1) + '/' + sameName.length : '';
+  return escape(d.name) + suffix;
+}
+
 function deckList() {
   return `<ul>${state.decks.map((d, i) =>
     `<li><button type="button" data-action="pick" data-index="${i}" data-color="${d.color}" ${i === state.selected ? 'aria-current="true"' : ''}>
-      ${icon('stack')}<bdi>${escape(d.name)}</bdi>
+      ${icon('stack')}<bdi>${deckLabel(i)}</bdi>
       <span class="count">${d.queue.length}<span class="sr"> ${t('due', '張待複習')}</span></span>
     </button></li>`).join('')}</ul>`;
 }
@@ -155,12 +163,14 @@ function renderRail() {
 }
 
 function welcome() {
-  return `<div class="sheet welcome" tabindex="-1">
+  return `<div class="sheet welcome first-deck" tabindex="-1">
     ${icon('stack')}
-    <h1>${t('Your first deck', '第一副學習卡')}</h1>
+    <h1>${t('Daily flashcards', '每日單字卡')}</h1>
+    <p>${t('Review offline. Missed cards come back this round.', '離線複習，記不住的卡片會在這回合再出現。')}</p>
     <div class="start">${button('new', t('Create a deck', '建立牌組'), 'plus', 'primary')}
-    ${button('sample', t('Try sample decks', '試用範例牌組'), '', 'outline')}</div>
-    <p>${t('Decks save in this browser.', '牌組儲存在這個瀏覽器。')} ${button('restore', t('Import a backup', '匯入備份'), '', 'inline')}</p>
+      ${button('csv', t('Import CSV', '匯入 CSV'), 'upload', 'outline')}</div>
+    <div class="start secondary">${button('sample', t('Try sample decks', '試用範例牌組'), '', 'inline')}
+      ${button('restore', t('Import backup', '匯入備份'), '', 'inline')}</div>
   </div>`;
 }
 
@@ -181,7 +191,7 @@ function review(d) {
       <h2>${next ? t('Done for today', '今天複習完了') : t('No cards yet', '還沒有卡片')}</h2>
       ${next ? `<p>${t('Next review', '下次複習')} · ${formatDate(next)}</p>` : ''}
       <div class="start">${!next ? button('add', t('Add a card', '新增卡片'), 'plus', 'primary') + button('csv', t('Import CSV', '匯入 CSV'), 'upload', 'outline')
-        : other >= 0 ? button('next', t('Review', '複習') + ' ' + escape(state.decks[other].name), 'layers', 'primary') : ''}</div></div>`;
+        : other >= 0 ? button('next', t('Review', '複習') + ' ' + deckLabel(other), 'layers', 'primary') : ''}</div></div>`;
   }
   const prompt = `<span class="term ${c.front.length > 20 ? 'phrase' : ''}" dir="auto">${escape(c.front)}</span>`;
   const reveal = t('Show answer', '看答案');
@@ -209,10 +219,10 @@ function review(d) {
 function render(focus = false) {
   const d = current();
   document.documentElement.lang = state.locale;
-  document.title = (d ? d.name : t('Daily flashcards', '每日單字卡')) + ' — Recall';
+  document.title = d ? d.name + ' — Recall' : t('Recall by Productive UI — Offline flashcards with spaced repetition', 'Recall by Productive UI — 離線間隔複習單字卡');
   $('#skip').textContent = t('Skip to cards', '跳到卡片');
   renderRail();
-  $('#toolbar').innerHTML = d ? `<h1><button type="button" data-action="settings" aria-label="${escape(d.name)} · ${t('Deck settings', '牌組設定')}"><bdi>${escape(d.name)}</bdi>${icon('down')}</button></h1>
+  $('#toolbar').innerHTML = d ? `<h1><button type="button" data-action="settings" aria-label="${deckLabel(state.selected)} · ${t('Deck settings', '牌組設定')}"><bdi>${deckLabel(state.selected)}</bdi>${icon('down')}</button></h1>
     <div class="actions">${d.cards.length ? button('all', `<span>${t('All cards', '所有卡片')}</span>`, 'layers', 'outline')
       + button('add', `<span>${t('Add card', '新增卡片')}</span>`, 'plus', 'outline') : ''}</div>` : '';
   const desk = $('#desk');
@@ -415,14 +425,14 @@ document.addEventListener('click', event => {
 });
 
 function deckSettings() {
-  openDialog(panel, escape(current().name), `<div class="options">
+  openDialog(panel, deckLabel(state.selected), `<div class="options">
     ${button('rename', t('Rename deck', '重新命名牌組'), 'pencil')}
     ${button('csv', t('Import CSV', '匯入 CSV'), 'upload')}
     ${button('deleteDeck', t('Delete deck', '刪除牌組'), '', 'danger')}</div>`);
   panel.querySelector('[data-action="deleteDeck"]').onclick = () => {
     const d = current();
     confirmAction(t('Delete deck?', '刪除牌組？'),
-      t(`Permanently delete “${escape(d.name)}” and ${cardCount(d.cards.length)}?`, `永久刪除「${escape(d.name)}」及其中的 ${cardCount(d.cards.length)}？`),
+      t(`Permanently delete “${deckLabel(state.selected)}” and ${cardCount(d.cards.length)}?`, `永久刪除「${deckLabel(state.selected)}」及其中的 ${cardCount(d.cards.length)}？`),
       t('Delete deck', '刪除牌組'), () => {
         state.decks.splice(state.selected, 1);
         state.selected = state.decks.length ? Math.min(state.selected, state.decks.length - 1) : null;
@@ -473,7 +483,9 @@ async function pickFile(input) {
 
 function openCSV(f) {
   openDialog(panel, t('Import CSV', '匯入 CSV'), `<form method="dialog" novalidate>
-    ${filePicker('csv-file', 'csv', t('Choose CSV file', '選擇 CSV 檔'))}
+    ${current() && f.name === undefined ? '' : `<label for="csv-name">${t('Deck name', '牌組名稱')}</label><input id="csv-name" required autofocus>`}
+    <div class="line csv-files">${filePicker('csv-file', 'csv', t('Choose CSV', '選擇 CSV'))}
+      <a href="french.csv" download>${t('Example CSV', 'CSV 範例')}</a></div>
     <label for="csv-source">${t('CSV · question,answer', 'CSV · 題目,答案')}</label>
     <textarea name="source" id="csv-source" rows="5" required spellcheck="false" placeholder="le ciel,${t('the sky', '天空')}"></textarea>
     <label class="checkbox" for="header"><input type="checkbox" name="header" id="header">${t('First row is a header', '第一列是欄位名稱')}</label>
@@ -482,6 +494,11 @@ function openCSV(f) {
     <div class="actions">${button('close', t('Cancel', '取消'))}<button type="submit" class="primary">${t('Preview', '預覽')}</button></div>
   </form>`);
   const source = $('#csv-source'), header = $('#header'), picker = $('#csv-file');
+  const name = $('#csv-name');
+  if (name) {
+    name.value = f.name || '';
+    name.oninput = () => changed(false);
+  }
   const submit = panel.querySelector('[type="submit"]');
   let rows = null;
   source.value = f.source;
@@ -492,7 +509,8 @@ function openCSV(f) {
     $('.preview').replaceChildren();
     submit.textContent = t('Preview', '預覽');
     if (detectHeader) header.checked = /^\s*"?(front|question|題目|正面)"?,\s*"?(back|answer|答案|背面)"?\s*(\n|$)/i.test(source.value);
-    state.draft = source.value ? { kind: 'csv', source: source.value, header: header.checked } : null;
+    state.draft = source.value || name?.value ? { kind: 'csv', source: source.value, header: header.checked } : null;
+    if (name && state.draft) state.draft.name = name.value;
     save();
   }
   let firstLine = source.value.split('\n', 1)[0];
@@ -513,7 +531,9 @@ function openCSV(f) {
   };
   panel.querySelector('form').onsubmit = event => {
     event.preventDefault();
+    if (name && !name.value.trim()) return fieldError(name, t('Name your deck.', '請填寫牌組名稱。'));
     if (rows) {
+      if (name) state.selected = state.decks.push(deck(name.value.trim(), state.decks.length % 5)) - 1;
       add(current(), rows);
       state.draft = null;
       panel.close();
@@ -526,7 +546,7 @@ function openCSV(f) {
       if (header.checked) parsed.shift();
       if (!parsed.length) return fieldError(source, t('Add a question and answer separated by a comma.', '請用半形逗號分隔題目和答案。'));
       rows = parsed;
-      $('.preview').innerHTML = `<strong>${escape(current().name)} · ${cardCount(rows.length)}</strong>` +
+      $('.preview').innerHTML = `<strong>${name ? escape(name.value.trim()) : deckLabel(state.selected)} · ${cardCount(rows.length)}</strong>` +
         rows.slice(0, 3).map(([front, back]) => `<p><bdi>${escape(front)}</bdi><bdi>${escape(back)}</bdi></p>`).join('');
       submit.textContent = t('Import', '匯入');
       submit.scrollIntoView({ block: 'nearest' });
@@ -549,7 +569,8 @@ function backup() {
     <div class="options">
       ${state.decks.length ? button('export', t('Export all decks as JSON', '匯出所有牌組為 JSON'), 'download', 'primary') : ''}
       ${filePicker('backup-file', 'json', t('Import JSON backup', '匯入 JSON 備份'))}
-    </div><div role="alert" id="error"></div><div id="preview" role="status"></div>`);
+    </div><div role="alert" id="error"></div><div id="preview" role="status"></div>
+    <p class="links"><a href="https://github.com/susuky/productive-ui/tree/main/docs/apps/recall">${t('Guide &amp; source', '使用說明與原始碼')}</a> · <a href="https://github.com/susuky/productive-ui/blob/main/LICENSE">${t('MIT license', 'MIT 授權')}</a></p>`);
   const input = $('#backup-file');
   input.onchange = async () => {
     clearError();

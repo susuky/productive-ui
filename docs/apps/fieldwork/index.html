@@ -3,13 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Loomlet · Bead loom patterns</title>
-  <meta name="description" content="Draw a bracelet repeat, count beads by color and weave one row at a time. Save your pattern and place on this device.">
+  <title>Loomlet — Bead loom pattern maker and row counter</title>
+  <meta name="description" content="Draw bracelet patterns, count beads by color and follow each row offline. Print a chart or move your pattern and progress with a JSON file.">
   <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/fieldwork/">
   <meta property="og:url" content="https://susuky.github.io/productive-ui/apps/fieldwork/">
-  <meta property="og:title" content="Loomlet · Bead loom patterns">
+  <meta property="og:title" content="Loomlet — Bead loom pattern maker and row counter">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://susuky.github.io/productive-ui/apps/fieldwork/preview.jpg">
+  <meta property="og:description" content="Draw bracelet patterns, count beads by color and follow each row offline. Print a chart or move your pattern and progress with a JSON file.">
+  <meta property="og:image:alt" content="Loomlet showing the Desert bloom bracelet, an editable repeat and totals for six bead colors.">
+  <meta name="twitter:card" content="summary_large_image">
+  <noscript><style>header button,#editor{display:none} #catalog{display:block;position:static;margin:2rem auto;border:0} #catalog>div,#catalog form button,#tryCheck{display:none}</style></noscript>
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
 </head>
@@ -101,8 +105,29 @@
       <button id="import">Import</button>
     </div>
     <div id="patterns"></div>
+    <details id="starter" open>
+      <summary>Weave a two-color check</summary>
+      <p>Three beads per row · Two rows × two repeats</p>
+      <div class="check-grid">
+        <ol>
+          <li><b>A</b> <b>B</b> <b>A</b></li>
+          <li><b>B</b> <b>A</b> <b>B</b></li>
+        </ol>
+        <span>A · Porcelain<br>B · Juniper</span>
+      </div>
+      <p>Start with 6 A and 6 B. After row 1, you’ll need 4 A and 5 B for the last three rows.</p>
+      <div class="line">
+        <button id="tryCheck" class="primary">Open pattern</button>
+        <a href="starter.loomlet.json" id="checkFile" download>Download JSON</a>
+      </div>
+    </details>
     <p id="importError" role="alert"></p>
-    <form method="dialog"><button autofocus>Close</button></form>
+    <noscript><p>Enable JavaScript to design your own repeat, print a chart and keep your place offline. Use Patterns → Import to reopen a saved pattern and continue weaving.</p></noscript>
+    <form method="dialog" class="line">
+      <a href="https://github.com/susuky/productive-ui/tree/main/docs/apps/fieldwork">Guide &amp; source</a>
+      <a href="https://github.com/susuky/productive-ui/blob/main/LICENSE">MIT license</a>
+      <button autofocus>Close</button>
+    </form>
   </dialog>
   <input type="file" accept=".json,application/json" id="file" hidden>
   <dialog id="setup" aria-labelledby="setupTitle">

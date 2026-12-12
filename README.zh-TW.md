@@ -6,7 +6,7 @@
 
 ## 安裝
 
-在專案目錄使用 Node.js 22.20 以上版本執行下列指令，Skills CLI 會直接從 [susuky/productive-ui](https://github.com/susuky/productive-ui/tree/skill) 安裝。
+在專案目錄開啟終端機，使用 Node.js 22.20 以上版本貼上下列指令，Skills CLI 會直接從 [susuky/productive-ui](https://github.com/susuky/productive-ui/tree/skill) 安裝。
 
 ```bash
 npx skills add "susuky/productive-ui#skill" --skill productive-ui
@@ -14,7 +14,7 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 在安裝程式中選擇你使用的 agent。`skill` 分支提供[完整套件](skills/productive-ui/)，`main` 保存網站、作品與評測。詳見[安裝說明](https://susuky.github.io/productive-ui/install/)。
 
-直接說明你要完成的工作。
+在程式代理中開啟專案，再於對話欄說明你要完成的工作。
 
 > 使用 productive-ui，做一個接案提案工具。我需要調整交付範圍、項目與費用，保存不同提案，再產出客戶看得懂的列印版本。手機也要能用。
 
@@ -23,6 +23,8 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 > 使用 productive-ui。每次交班我都要把好幾筆發版工作交給同一位同事。我想一次交接，選錯人也能復原。請保留我目前的篩選條件。
 
 ## 直接使用作品
+
+開啟 [Release queue](https://susuky.github.io/productive-ui/apps/release-queue/)，找到 **REL-107 — Billing worker retry**，把負責人改成 **Mina**。重新載入確認已保存，再封存並按 **Undo** 復原。[原始任務](arena/tasks/queue/TASK.md)與[同題比較](https://susuky.github.io/productive-ui/arena/?view=results&run=queue-v08-productive-ui-1)保留需求、各次原始產出與實測結果。
 
 2026 年 12 月 5 日以同一份收件匣在 1440 × 900 畫面量測，能完整看到的對話從 **3 筆增加到 7 筆**。可直接比對[原始畫面](docs/reviews/v08/release-checks/home-23/measurement/inbox-before.jpg)與[改版後畫面](docs/reviews/v08/release-checks/home-23/measurement/inbox-after.jpg)，或查看[量測結果](docs/reviews/v08/release-checks/home-23/measurement/measurements.json)。
 

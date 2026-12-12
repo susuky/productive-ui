@@ -2,6 +2,10 @@
 
 [Original request and usage](README.md) · [Desktop](preview.jpg) · [Phone](phone.jpg) · [Browser journey](../../../scripts/verify-recall.mjs)
 
+## First deck from a CSV
+
+Download the [two-card CSV](french.csv) with JavaScript off. Open Recall with JavaScript enabled at 320 × 480, choose **Import CSV**, enter a name, load the file and reload. Preview and import both rows. Press Space, 1, Space to see *la clairière* and 林間空地. The earlier version required creating an empty deck before importing.
+
 ## Daily review
 
 Both captures show the same fourth card in **French outdoors**. Choose **Try sample decks**, reveal and mark the first three cards **Got it**, then reveal *la clairière*. No progress is seeded.

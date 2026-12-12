@@ -24,7 +24,7 @@ window.ScopeModel = (() => {
   }, { included: 0, selected: 0, optional: 0, total: 0 });
   const empty = locale => ({ app: 'Scope', version: 1, locale, selectedId: null, proposals: [], lastDeleted: null });
   function proposal(locale) {
-    const date = today(), end = new Date(date + 'T12:00:00'); end.setDate(end.getDate() + 30);
+    const date = today(), end = new Date(date); end.setUTCDate(end.getUTCDate() + 30);
     return { id: uid(), title: locale === 'en' ? 'Untitled proposal' : '未命名提案', clientName: '', clientContact: '', authorName: '', authorContact: '', issueDate: date, validUntil: end.toISOString().slice(0, 10), currency: locale === 'en' ? 'USD' : 'TWD', summary: '', exclusions: '', notes: '', groups: [], createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
   }
   function sample(locale) {
