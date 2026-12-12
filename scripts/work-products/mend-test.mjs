@@ -46,7 +46,7 @@ try{
  await press(q,'Resume 1 draft');assert.equal(await q.getByLabel('Handover notes',{exact:true}).inputValue(),'Keep the blue thread for Ada. 交班草稿');
  await press(q,'Close notes');assert.equal(await q.getByLabel('Filter by volunteer',{exact:true}).inputValue(),'p1');
  assert.equal(await q.locator('#conflict-filter').getAttribute('aria-pressed'),'true');
- await press(q,'Overlaps 1');await press(q,'Resume draft for Clothes worth keeping');assert.equal(await q.getByLabel('Handover notes',{exact:true}).inputValue(),'Keep the blue thread for Ada. 交班草稿');await press(q,'Save note');await press(q,'Undo last change');await press(q,'Undo last change');await q.reload();
+ await press(q,'Overlaps 1');if(!await q.getByRole('button',{name:'Edit notes for Clothes worth keeping',exact:true}).isVisible())await press(q,'Notes for Clothes worth keeping');await press(q,'Edit notes for Clothes worth keeping');assert.equal(await q.getByLabel('Handover notes',{exact:true}).inputValue(),'Keep the blue thread for Ada. 交班草稿');await press(q,'Save note');await press(q,'Undo last change');await press(q,'Undo last change');await q.reload();
  const restored=JSON.parse(await readFile(await download(q,'Save workspace (.json)','restored.json'),'utf8'));assert.deepEqual(restored.sessions,original.sessions);assert.deepEqual(restored.history,original.history);assert.equal(restored.noteDrafts.length,0);assert.deepEqual(restored.view,data.view);
  const csv=await download(q,'Spreadsheet (.csv)','schedule.csv'),html=await download(q,'Shareable schedule (.html)','schedule.html');
  const share=await fresh.newPage();await share.goto(pathToFileURL(html).href);assert.equal(await share.locator('article').count(),6);await share.getByRole('heading',{name:'Toasters & kettles',exact:true}).waitFor();assert((await share.locator('body').innerText()).includes('Bring the multimeter and spare fuses.'));await share.screenshot({path:out+'/'+width+'-shared.jpg',quality:80});
@@ -129,12 +129,13 @@ try{
    await press(v,'Resume draft for '+title);
    if(mode==='discard-shift'){
     await press(v,'Discard');const d=await get('discarded');assert.deepEqual(d.noteDrafts,both.noteDrafts);assert.deepEqual(d.sessionDrafts,[]);assert.deepEqual(d.sessions,original.sessions);assert.deepEqual(d.history,original.history);
+    await press(v,'Edit '+title);await v.getByLabel('Starts',{exact:true}).fill('12:41');await press(v,'Close editor and keep draft');const reopened=await get('note-first-time-draft');assert.deepEqual(reopened.noteDrafts,both.noteDrafts);assert.deepEqual(reopened.sessionDrafts,[['s4',{start:'12:41'}]]);
    }else if(mode==='close-then-discard-note'){
     await v.keyboard.press('Escape');const kept=await get('closed');assert.deepEqual(kept.noteDrafts,both.noteDrafts);assert.deepEqual(kept.sessionDrafts,both.sessionDrafts);
     await note(v);await press(v,'Discard');await press(v,'Resume draft for '+title);await press(v,'Save');const d=await get('saved');const expected=structuredClone(original.sessions);expected.find(s=>s.id==='s4').start='12:38';assert.deepEqual(d.sessions,expected);assert.deepEqual(d.noteDrafts,[]);assert.deepEqual(d.sessionDrafts,[]);
    }else{
     await press(v,'Save');const d=await get('saved');assert.deepEqual(d.noteDrafts,both.noteDrafts);assert.deepEqual(d.sessionDrafts,[]);assert.equal(d.sessions.find(s=>s.id==='s4').notes,original.sessions.find(s=>s.id==='s4').notes);
-    await press(v,'Resume draft for '+title);assert.equal(await v.getByLabel('Handover notes',{exact:true}).inputValue(),hold);await press(v,'Save note');await press(v,'Undo last change');await press(v,'Undo last change');const restored=await get('restored');assert.deepEqual(restored.sessions,original.sessions);assert.deepEqual(restored.history,original.history);
+    await note(v);assert.equal(await v.getByLabel('Handover notes',{exact:true}).inputValue(),hold);await press(v,'Save note');await press(v,'Undo last change');await press(v,'Undo last change');const restored=await get('restored');assert.deepEqual(restored.sessions,original.sessions);assert.deepEqual(restored.history,original.history);
    }
    r.draftChoices.push({mode,passed:true});await c.close();
   }

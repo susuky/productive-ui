@@ -39,7 +39,7 @@ function render(){
   $('#empty h3').textContent=overlapsOnly&&!count?'No overlaps left.':'A clear workbench.';
   $('#empty p').hidden=overlapsOnly&&!count;
   $('#sessions').innerHTML=list.map(s=>{
-    const cf=conflicts(s),expanded=openNotes.has(s.id),changed=lastChange?.ids.includes(s.id),pending=sessionDrafts.has(s.id)||noteDrafts.has(s.id);
+    const cf=conflicts(s),expanded=openNotes.has(s.id),changed=lastChange?.ids.includes(s.id),pending=sessionDrafts.has(s.id);
     return '<article class="session '+(cf.length?'overlap':'')+(changed?' is-updated':'')+((s.notes||'').length>160?' has-long-note':'')+'" data-id="'+s.id+'">'+
       '<div class="time"><span class="start">'+clockMarkup(s.start)+'</span><span class="end"><span class="end-prefix">until </span>'+clockMarkup(s.end)+'</span></div>'+
       '<div class="session-info"><h3>'+esc(s.title)+(changed?'<span class="saved-mark" role="img" aria-label="Saved">✓</span>':'')+'</h3>'+
@@ -247,7 +247,7 @@ $('#sessions').addEventListener('click',e=>{
     return;
   }
   const b=e.target.closest('[data-edit]');
-  if(b){const id=b.dataset.edit;noteDrafts.has(id)&&!sessionDrafts.has(id)?openNoteEditor(id):openEditor(id,sessionDrafts.has(id))}
+  if(b){const id=b.dataset.edit;openEditor(id,sessionDrafts.has(id))}
 });$('#close-editor').onclick=()=>closeEditor();$('#cancel-edit').onclick=()=>{sessionDrafts.delete(selected);storeSessionDrafts(selected,false,[DRAFT_KEY]);closeEditor(false)};$('#editor').addEventListener('cancel',()=>{rememberEditorDraft();render();setTimeout(()=>focusSessionAction(selected),0)});for(const input of [$('#start'),$('#end')])input.addEventListener('input',choices);
 $('#session-form').addEventListener('submit',e=>{
   e.preventDefault();if(e.isComposing)return;
