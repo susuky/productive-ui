@@ -66,7 +66,7 @@ header {
   padding:16px max(var(--edge),calc(50% - 586px));
 }
 .brand {gap:10px;text-transform:uppercase;min-width:0;line-height:1;overflow-wrap:anywhere}
-.brand div {
+.brand h1 {
   font-weight:970;
   font-stretch:85%;
   font-size:1.52rem;
@@ -99,7 +99,7 @@ main {
   flex:none;
 }
 .table svg {width:1.08em;height:1.08em;stroke-width:1.7}
-h1 {font-size:clamp(1.1rem,2.4vw,1.56rem);font-weight:580;letter-spacing:-.035em;overflow-wrap:anywhere}
+#event {font-size:clamp(1.1rem,2.4vw,1.56rem);font-weight:580;letter-spacing:-.035em;overflow-wrap:anywhere}
 #undo {margin-left:auto;border-color:#a8acae;background:#fffef9;flex:none}
 #undo:disabled {border-color:var(--rule);color:#686e73;background:transparent}
 #notice {background:#fff8dd;border-left:4px solid #cf6011;padding:10px 15px;margin-bottom:10px;overflow-wrap:anywhere}
@@ -292,7 +292,7 @@ input {width:100%;padding:10px 12px;border:1px solid #929899;border-radius:7px;f
   header {padding-block:9px}
   .brand {gap:6px}
   .brand img {width:36px;height:36px}
-  .brand div {font-size:1.21rem}
+  .brand h1 {font-size:1.21rem}
   .brand small {font-size:.75rem;letter-spacing:.01em;margin-top:2px}
   .files {gap:3px}
   .files button {width:44px;padding:0}
@@ -320,7 +320,7 @@ input {width:100%;padding:10px 12px;border:1px solid #929899;border-radius:7px;f
   .heading {gap:8px;margin-bottom:5px}
   .table {font-size:1.05rem;padding-right:8px}
   .table svg {display:none}
-  h1 {font-size:1rem}
+  #event {font-size:1rem}
   .board {padding-top:8px}
   .strip {gap:7px}
   .strip h2 {font-size:.88rem}
@@ -333,7 +333,7 @@ input {width:100%;padding:10px 12px;border:1px solid #929899;border-radius:7px;f
 }
 @media(max-width:32em) {
   .heading {flex-wrap:wrap}
-  .brand div {max-width:50vw}
+  .brand h1 {max-width:50vw}
 }
 @media(prefers-reduced-motion:no-preference) {
   .point,.add {transition:transform 70ms,background-color 120ms}
@@ -369,7 +369,7 @@ select:focus-visible {outline:3px solid var(--blue);outline-offset:3px}
 @media(max-width:700px) {
   header {gap:7px}
   .brand img {width:28px;height:28px}
-  .brand div {font-size:1.13rem}
+  .brand h1 {font-size:1.13rem}
   .brand small {font-size:.65rem}
   .files {gap:2px}
   .files button {width:auto;min-width:44px;padding:0 7px;font-size:.86rem}
@@ -387,3 +387,26 @@ select:focus-visible {outline:3px solid var(--blue);outline-offset:3px}
 .tally {font-size:max(.875rem,1.5vw)}
 .result span {font-size:.875rem}
 #phase {font-size:max(.875rem,1.3vw)}
+
+/* Keep the score cards first, with the quick trial beside the format. */
+#guide {margin:clamp(10px,2svh,18px) auto 12px;line-height:1.5;overflow-wrap:anywhere}
+.guide-heading {display:flex;gap:6px 12px;align-items:center;justify-content:space-between}
+#guide-title {font-size:clamp(1.08rem,2.3vw,1.42rem);letter-spacing:-.025em;line-height:1.2}
+#practice {flex:none;background:var(--blue);color:white;padding:6px 14px;font-size:.95rem;line-height:1.1}
+#practice[hidden] {display:none}
+#guide p {margin:8px 0}
+.guide-tips {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space)}
+#guide details {margin:12px 0;border-block:1px solid var(--rule)}
+#guide summary {cursor:pointer;font-weight:700;min-height:44px;padding:10px 0}
+#guide footer {font-size:.9rem;line-height:2}
+#guide a {color:#1a43ae;text-underline-offset:3px}
+#guide :is(summary,a):focus-visible {outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:700px) {
+  .guide-tips {display:block}
+  #practice {padding-inline:9px;max-width:40%}
+}
+@media(max-height:500px) {
+  header {padding-block:1px}
+  .tally {padding-bottom:4px}
+  #guide {margin-top:5px}
+}

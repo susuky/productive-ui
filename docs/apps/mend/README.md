@@ -1,29 +1,31 @@
-# MEND
+# MEND · Repair café volunteer scheduler
 
-Plan a six-session repair café, find volunteer overlaps and keep the handover notes with the work.
+[Open MEND](https://susuky.github.io/productive-ui/apps/mend/) · [Resolve two clashes](https://susuky.github.io/productive-ui/apps/mend/?overlaps=1) · [Phone handover guide](https://susuky.github.io/productive-ui/apps/mend/handover.html#phone)
 
-[Open MEND](https://susuky.github.io/productive-ui/apps/mend/) · [Example workspace](sample.json) · [Original request](../../studies/current-input/continuation/TASK.md)
+Use MEND to amend a six-session repair café rota and pass the work to another organiser without an account. This planner uses four named volunteers and one fixed event at Oakfield Community Hall on 5 December 2026.
 
-## Use the schedule
+## Resolve the double bookings
 
-Open a session to change its time, workbench, volunteers or notes. A shared free slot appears when an assignment overlaps. Select a volunteer or use **Overlaps** to focus the list. **Undo** restores the preceding saved change, including after reloading.
+[Start with the original workspace](sample.json). A fresh browser opens the same rota. If you have work to keep, save your workspace before loading a different file.
 
-Click the note beside a session to read or edit handover details. Closing an editor keeps its unfinished draft, and **Resume** returns to it.
+1. Under **Overlaps**, select Priya’s 45-minute clash. Keep her on Toasters & kettles, then select **Save assignment**. Marta stays on Clothes worth keeping.
+2. Keep Elliot on Chairs, stools & small fixes during his 15-minute clash. Priya stays on Lamps & little electronics. After saving, verify **0 overlaps** and **6/6 covered**. One volunteer per session counts as covered. Compare the [saved rota](rota.csv).
+3. If you keep Elliot on Lamps instead, choose **Available cover** for Chairs and check their skills. To keep the entire Clothes crew, use **Edit → Move** on that session in the original rota. The suggested 10:45–12:15 slot fits both volunteers.
 
-## Move to another device
+Choose **Show all sessions** to return to the rota. Open **Edit** to change times, volunteers, name, workbench or notes. Select a volunteer to filter the list.
 
-1. Open **Files → Workspace (.json)**. The file contains all six sessions, the saved undo history, unfinished session and note drafts, and the current filter and expanded notes.
-2. On the other device, open **Files → Open workspace…** and choose that file.
-3. Review the session and draft counts, then open the workspace. Continue editing a draft or undo a saved change.
+## Hand over an editable schedule
 
-The included [example](sample.json) is a real download from a clean MEND workspace.
+1. Click a note, expanding **Notes** first on phones. **Save note** commits the change. Closing with **×** keeps a draft for **Resume**. **Cancel** discards a note draft.
+2. Before closing your tab, choose **Files → Save workspace (.json)** and send that file privately to the next organiser. It includes all six sessions, undo history, unfinished session and note drafts, the current filters and expanded notes.
+3. On the other phone, choose **Files → Open workspace…**, select the file, review the preview and confirm replacement. Tap the draft count at the top to resume even when a filter hides the session. Save the note, reload and choose **Show all sessions** if the draft was outside the filter. **Undo** restores the preceding saved state.
 
-## Share or print
+Try the [working handover](handover.json) with one saved Chairs note, an unfinished Last fixes note and the Overlaps filter active. Follow the [worked example](handover.html) to reproduce both downloads. Pass a fresh file after further changes. The devices keep separate copies.
 
-**Shareable schedule (.html)** downloads a complete, readable schedule that opens independently in a browser. **Spreadsheet (.csv)** includes all sessions, times, volunteers, notes and overlap details. **Print schedule** uses the browser's print dialog.
+**Shareable schedule (.html)** opens independently in a browser. **Spreadsheet (.csv)** includes all saved sessions, times, volunteers, notes and overlap details. **Print schedule** uses the browser print dialog. Save drafts before sharing the finished schedule.
 
 ## Run locally
 
-Serve the Productive UI `docs/` directory and open `/apps/mend/`. MEND uses the browser's local storage for the saved schedule and session storage for unfinished editor drafts. A workspace download carries both to another browser.
+Serve the Productive UI docs directory over HTTP and open /apps/mend/. In a preview mounted at /productive-ui/ use /productive-ui/apps/mend/. MEND uses local storage for saved sessions and session storage for unfinished drafts.
 
-Source code is in this directory. [MIT license](../../../LICENSE).
+[MEND source by susuky](https://github.com/susuky/productive-ui/tree/main/docs/apps/mend) · [Application source](assets/app.js) · [Original request](../../studies/current-input/continuation/TASK.md) · [MIT license](LICENSE)
