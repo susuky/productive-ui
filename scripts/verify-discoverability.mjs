@@ -25,6 +25,7 @@ try{
   await page.screenshot({path:resolve(out,'home-'+width+'.jpg'),type:'jpeg',quality:85});
   await page.locator('.hero-install').screenshot({path:resolve(out,'install-'+width+'.png')});
   await page.getByRole('button',{name:'Copy installation command',exact:true}).click();item.clipboard=await page.evaluate(()=>navigator.clipboard.readText());item.copyStatus=await page.locator('#copy-status').textContent();
+  if(phase!=='before'&&width===1440)check(!item.commandOverflow,'Home desktop: entire install command visible without scrolling');
   check(item.clipboard===expected,'Home '+width+': exact install clipboard');
   if(phase!=='before'){check(!item.overflow,'Home '+width+': document overflow');check(item.commandEndVisible,'Home '+width+': complete single-line command can be read');check(item.tokens.length===6&&item.tokens.every(t=>t.rects===1),'Home '+width+': unbroken command tokens');check(item.mend==='apps/mend/','Home '+width+': latest completed MEND link');}
   check(await page.locator('header a[href="work/"]').isVisible(),'Home '+width+': product collection visible in navigation');
@@ -46,18 +47,33 @@ try{
 
   const catalog=JSON.parse(await readFile(resolve(root,'work/catalog.json'),'utf8')).projects;
   const visibleCards=page=>page.locator('.work-card:visible').count();
+  const early=await browser.newPage({viewport:{width:390,height:640}});
+  let resume;
+  const delayed=new Promise(resolve=>{resume=resolve});
+  await early.route('**/work.js',async route=>{await delayed;await route.continue()},{times:1});
+  await early.goto(origin+'/work/',{waitUntil:'commit'});
+  await early.locator('#project-search').fill('報價');
+  resume();
+  await early.waitForLoadState('load');
+  check(new URL(early.url()).searchParams.get('q')==='報價','Work: preserve input before the deferred script loads');
+  check((await early.locator('.work-card:visible h2').allTextContents()).join('|')==='Scope|留白 Frame Studio','Work: show both matching products');
+  await early.close();
   for(const [width,height] of [[1440,1000],[390,844],[320,780]]){
    const wc=await browser.newContext({viewport:{width,height}});const wp=await wc.newPage();
    await wp.goto(origin+'/work/',{waitUntil:'networkidle'});
    check(await visibleCards(wp)===catalog.length,'Work '+width+': all catalog entries');
    check(await wp.locator('.work-details a').count()===catalog.length,'Work '+width+': source for every entry');
-   const filter=async value=>{if(width>600){await wp.locator('[data-filter="'+value+'"]').click();}else{await wp.locator('#project-type').selectOption(value);}};
+   const filter=async value=>{if(width>600){await wp.locator('.work-filters button[value="'+value+'"]').click();}else{await wp.locator('#project-type').selectOption(value);}};
    await filter('browser');check(await visibleCards(wp)===catalog.filter(p=>p.access==='browser').length,'Work '+width+': usable filter');
    await filter('case');check(await visibleCards(wp)===catalog.filter(p=>p.access==='case').length,'Work '+width+': case filter');
    await wp.goBack();check(new URL(wp.url()).searchParams.get('type')==='browser','Work '+width+': previous filter URL');
    check(await visibleCards(wp)===catalog.filter(p=>p.access==='browser').length,'Work '+width+': previous filter restored');
    await wp.locator('#project-search').fill('scope');check(await visibleCards(wp)===1,'Work '+width+': scope search');
    await wp.reload({waitUntil:'networkidle'});check(await visibleCards(wp)===1&&await wp.locator('#project-search').inputValue()==='scope','Work '+width+': search URL reload');
+   for(const query of ['proposal app','client proposals','接案提案']){
+    await wp.locator('#project-search').fill(query);
+    check((await wp.locator('.work-card:visible h2').allTextContents()).join()==='Scope','Work '+width+': '+query);
+   }
    await wp.locator('#project-search').fill('no-such-product-000');check(await wp.locator('#work-empty').isVisible(),'Work '+width+': empty recovery visible');
    await wp.locator('#reset-projects').click();check(await visibleCards(wp)===catalog.length,'Work '+width+': reset restores entries');
    check(await wp.evaluate(()=>document.activeElement.id==='project-search'),'Work '+width+': reset returns keyboard focus');
@@ -67,6 +83,11 @@ try{
    for(const path of ['/ui-design-skill/','/evidence/','/compare/']){
     await wp.goto(origin+path,{waitUntil:'networkidle'});
     check(await wp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+' '+width+': no overflow');
+    if(path==='/compare/'&&width===1440){
+     const trials=JSON.parse(await readFile(resolve(root,'arena/v08/results.json'),'utf8')).rows.flatMap(row=>row.trials).filter(t=>t.summary);
+     const scores=await wp.locator('.trials a').evaluateAll(links=>links.map(a=>[new URL(a.href).searchParams.get('run'),Number(a.textContent)]));
+     check(scores.length===trials.length&&trials.every(t=>scores.some(([id,passed])=>id===t.id&&passed===t.summary.passed)),'Compare: every score links to its matching original run');
+    }
     if(width===320||width===1440)await wp.screenshot({path:resolve(out,path.split('/')[1]+'-'+width+'.jpg'),type:'jpeg',quality:85});
    }
    await wc.close();

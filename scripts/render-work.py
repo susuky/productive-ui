@@ -22,7 +22,7 @@ for item in entries:
 content = PAGE.read_text()
 content = re.sub(r'(<div class="work-grid" id="projects">).*?(</div>\s*<div class="work-empty")',
                  lambda m: m[1] + "\n" + "\n".join(cards) + "\n" + m[2], content, flags=re.S)
-content = re.sub(r'(data-filter="all"[^>]*>All <span>)\d+', lambda m:m[1]+str(len(entries)), content)
+content = re.sub(r'(value="all"[^>]*>All <span>)\d+', lambda m:m[1]+str(len(entries)), content)
 content = re.sub(r'(<p class="sr-only" id="work-count"[^>]*>)\d+ projects', lambda m:m[1]+str(len(entries))+" projects", content)
 schema = {"@context":"https://schema.org","@type":"CollectionPage","@id":BASE+"#collection",
           "name":"Working UI Examples","url":BASE,

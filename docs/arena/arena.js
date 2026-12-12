@@ -12,11 +12,16 @@ const same=(a,b)=>{
  if(a.cohort||b.cohort)return !!(a.cohort&&a.cohort===b.cohort&&a.modelSettings&&JSON.stringify(a.modelSettings)===JSON.stringify(b.modelSettings)&&a.tools?.length&&b.tools?.length&&JSON.stringify([...a.tools].sort())===JSON.stringify([...b.tools].sort())&&a.serviceMode&&a.serviceMode===b.serviceMode&&JSON.stringify(a.services||[])===JSON.stringify(b.services||[])&&a.split&&a.split===b.split);
  return historicalIds.has(a.id)&&historicalIds.has(b.id);
 };
-let pair=null,selections={},votes=[];
-try{votes=JSON.parse(localStorage.getItem('productive-arena-votes')||'[]')}catch{}
+let pair=null,revealed=false,selections={},unsaved=[];
+function readVotes(){
+ let saved=[];
+ try{saved=JSON.parse(localStorage.getItem('productive-arena-votes')||'[]')}catch{}
+ return saved.concat(unsaved);
+}
+const reviewed=(votes,[a,b])=>votes.some(v=>(v.a===a.id&&v.b===b.id)||(v.a===b.id&&v.b===a.id));
 function download(name,value){const u=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 $('#download').onclick=()=>download('productive-ui-arena-results.json',reports);
-$('#export-votes').onclick=()=>download('productive-ui-arena-votes.json',votes);
+$('#export-votes').onclick=()=>download('productive-ui-arena-votes.json',readVotes());
 function render(run){
  if(!run){$('#run-content').innerHTML='<div class="empty"><h2>No published run</h2><a href="?view=conditions">Prepare a comparison</a></div>';return}
  const outcome=run.summary;
@@ -73,10 +78,10 @@ function filterSkills(){
  const query=$('#skill-search').value.trim().toLowerCase(),focus=$('#skill-focus').value,coverage=$('#skill-coverage').value;
  let count=0;document.querySelectorAll('[data-skill]').forEach(row=>{row.hidden=!(row.dataset.search.includes(query)&&(focus==='all'||row.dataset.categories.split(' ').includes(focus))&&(coverage==='all'||row.dataset.coverage===coverage));if(!row.hidden)count++});
  $('#skill-count').textContent=count+' '+(count===1?'skill':'skills');$('#skill-empty').hidden=count>0;
- const url=new URL(location.href);for(const [key,value]of [['q',query],['focus',focus],['coverage',coverage]]){if(value&&value!=='all')url.searchParams.set(key,value);else url.searchParams.delete(key)}history.replaceState(null,'',url);
+ const url=new URL(location.href);for(const [key,value]of [['q',query],['focus',focus],['coverage',coverage]]){if(value&&(key==='q'||value!=='all'))url.searchParams.set(key,value);else url.searchParams.delete(key)}history.replaceState(null,'',url);
 }
-$('#skill-search').value=params.get('q')||'';
-for(const [id,key]of [['skill-focus','focus'],['skill-coverage','coverage']])if([...$('#'+id).options].some(o=>o.value===params.get(key)))$('#'+id).value=params.get(key);
+$('#skill-search').value ||= params.get('q')||'';
+for(const [id,key]of [['skill-focus','focus'],['skill-coverage','coverage']])if($('#'+id).value==='all'&&[...$('#'+id).options].some(o=>o.value===params.get(key)))$('#'+id).value=params.get(key);
 $('#skill-search').oninput=filterSkills;$('#skill-focus').onchange=filterSkills;$('#skill-coverage').onchange=filterSkills;
 $('#clear-skills').onclick=()=>{$('#skill-search').value='';$('#skill-focus').value='all';$('#skill-coverage').value='all';filterSkills();$('#skill-search').focus()};
 filterSkills();
@@ -93,24 +98,61 @@ $('#copy-prepare').onclick=async()=>{try{await navigator.clipboard.writeText($('
 function newPair(){
  const candidates=runs.filter(r=>r.kind==='agent-evaluation'&&r.summary&&r.screenshots?.desktop&&r.screenshots?.mobile);
  const pairs=[];for(let a=0;a<candidates.length;a++)for(let b=a+1;b<candidates.length;b++)if(same(candidates[a],candidates[b]))pairs.push([candidates[a],candidates[b]]);
- selections={};$('#reveal').disabled=true;document.querySelectorAll('[data-vote]').forEach(b=>b.setAttribute('aria-pressed','false'));
- if(!pairs.length){pair=null;$('#pair').innerHTML='';$('#vote-controls').hidden=true;$('#blind-status').textContent='Blind review needs two different arms with matching task, model settings, tools, services, evaluator and budget.';return}
- pair=pairs[Math.floor(Math.random()*pairs.length)];if(Math.random()<.5)pair.reverse();renderPair();
- $('#vote-controls').hidden=false;$('#blind-status').textContent='Task: find a blocked release, assign its owner, save, and return to the queue. Compare the task and visual craft separately.';
+ const votes=readVotes();
+ const unseen=pairs.filter(candidate=>!reviewed(votes,candidate));
+ if(!unseen.length){
+  pair=null;$('#pair').innerHTML='';$('#vote-controls').hidden=true;
+  $('#shuffle').disabled=$('#blind-state').disabled=$('#blind-viewport').disabled=true;
+  $('#blind-status').textContent=pairs.length?'You’ve reviewed all matching pairs.':'Blind review needs two different arms with matching task, model settings, tools, services, evaluator and budget.';
+  return;
+ }
+ pair=unseen[Math.floor(Math.random()*unseen.length)];if(Math.random()<.5)pair.reverse();
+ revealed=false;$('#vote-controls').hidden=false;
+ renderPair();
+}
+function lockVoting(locked){
+ document.querySelectorAll('#vote-controls fieldset').forEach(field=>field.disabled=locked);
 }
 function renderPair(){
  if(!pair)return;const viewport=$('#blind-viewport').value;
+ lockVoting(true);
+ selections={};$('#reveal').disabled=true;document.querySelectorAll('[data-vote]').forEach(b=>b.setAttribute('aria-pressed','false'));
  const shot=r=>$('#blind-state').value==='entry'?(window.ARENA_ENTRIES||[]).find(x=>x.id===r.id)?.views.find(x=>x.name===viewport)?.image||r.screenshots[viewport]:r.screenshots[viewport];
  $('#pair').innerHTML='<div class="pair '+viewport+'">'+pair.map((r,i)=>'<figure><figcaption>'+['A','B'][i]+'</figcaption><img src="'+esc(shot(r))+'" alt="Candidate '+['A','B'][i]+' '+viewport+' interface"></figure>').join('')+'</div>';
+ if(revealed)return;
+ const images=[...document.querySelectorAll('#pair img')];
+ $('#blind-status').textContent='Loading both previews…';
+ function checkPreviews(){
+  if(!images[0].isConnected||revealed)return;
+  if(images.some(img=>img.complete&&!img.naturalWidth)){
+   $('#blind-status').textContent='Preview unavailable. Choose New pair to try again.';
+  }else if(images.every(img=>img.naturalWidth>0&&img.complete)){
+   $('#blind-status').textContent='Find a blocked release, assign its owner, save, and return to the queue.';
+   lockVoting(false);
+  }
+ }
+ for(const img of images)img.onload=img.onerror=checkPreviews;
 }
-$('#blind-viewport').onchange=()=>{selections={};$('#reveal').disabled=true;document.querySelectorAll('[data-vote]').forEach(b=>b.setAttribute('aria-pressed','false'));renderPair()};
-$('#blind-state').onchange=$('#blind-viewport').onchange;
+$('#blind-viewport').onchange=renderPair;
+$('#blind-state').onchange=renderPair;
 $('#shuffle').onclick=newPair;
 document.querySelectorAll('[data-vote]').forEach(button=>button.onclick=()=>{selections[button.dataset.vote]=button.dataset.choice;document.querySelectorAll('[data-vote="'+button.dataset.vote+'"]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));$('#reveal').disabled=!(selections.task&&selections.craft)});
 $('#reveal').onclick=()=>{
  if(!pair||!selections.task||!selections.craft)return;
- votes.push({task:pair[0].task,cohort:pair[0].cohort||'queue-v08-2026-12-04',viewport:$('#blind-viewport').value,state:$('#blind-state').value,a:pair[0].id,b:pair[1].id,taskPreference:selections.task,visualPreference:selections.craft,createdAt:new Date().toISOString()});
- let stored=true;try{localStorage.setItem('productive-arena-votes',JSON.stringify(votes))}catch{stored=false}
- $('#blind-status').textContent='A: '+label(pair[0])+' ('+pair[0].id+', '+pair[0].summary.passed+'/'+pair[0].summary.total+' task checks). B: '+label(pair[1])+' ('+pair[1].id+', '+pair[1].summary.passed+'/'+pair[1].summary.total+' task checks). '+(stored?'Vote saved in this browser.':'Vote ready to export for this session.');$('#reveal').disabled=true;
+ revealed=true;lockVoting(true);
+ const votes=readVotes();
+ let status='Already reviewed in another tab.';
+ if(!reviewed(votes,pair)){
+  const vote={task:pair[0].task,cohort:pair[0].cohort||'queue-v08-2026-12-04',viewport:$('#blind-viewport').value,state:$('#blind-state').value,a:pair[0].id,b:pair[1].id,taskPreference:selections.task,visualPreference:selections.craft,createdAt:new Date().toISOString()};
+  try{
+   localStorage.setItem('productive-arena-votes',JSON.stringify([...votes,vote]));
+   unsaved=[];status='Vote saved in this browser.';
+  }catch{
+   unsaved.push(vote);status='Vote ready to export for this session.';
+  }
+ }
+ $('#blind-status').textContent='A: '+label(pair[0])+' ('+pair[0].id+', '+pair[0].summary.passed+'/'+pair[0].summary.total+' task checks). B: '+label(pair[1])+' ('+pair[1].id+', '+pair[1].summary.passed+'/'+pair[1].summary.total+' task checks). '+status;
+ $('#reveal').disabled=true;
+ $('#shuffle').focus();
 };
 setView(params.get('view')||(params.has('run')?'results':'skills'),false);

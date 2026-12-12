@@ -3,7 +3,20 @@ window.ScopeModel = (() => {
   const KEY = 'scope.workspace.v1';
   const uid = () => crypto.randomUUID();
   const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
-  const amount = item => Math.round((item.quantity * item.unitPrice + Number.EPSILON) * 100);
+  // Multiply the entered decimals exactly, then round each nonnegative line to cents.
+  function decimal(value) {
+    const [base, exponent = 0] = String(value).split('e');
+    const [whole, fraction = ''] = base.split('.');
+    return { digits: BigInt(whole + fraction), scale: fraction.length - Number(exponent) };
+  }
+  function amount(item) {
+    const quantity = decimal(item.quantity), price = decimal(item.unitPrice);
+    const product = quantity.digits * price.digits;
+    const scale = quantity.scale + price.scale - 2;
+    if (scale <= 0) return Number(product * 10n ** BigInt(-scale));
+    const divisor = 10n ** BigInt(scale);
+    return Number((product + divisor / 2n) / divisor);
+  }
   const totals = proposal => proposal.groups.reduce((sum, group) => {
     group.items.forEach(item => { sum[item.mode] += amount(item); });
     sum.total = sum.included + sum.selected;

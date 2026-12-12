@@ -11,6 +11,10 @@ for arm,name in names.items():
   if run['arm']!=arm:continue
   item={k:run.get(k) for k in ['id','repetition','status','generation','summary','dependency','evaluatedAt']}
   item['report']='runs/'+run['id']+'.json' if run.get('evaluatedAt') else None
+  if not item['summary']:
+   generation=json.loads((root/'docs/arena/v08'/(run['id']+'-generation.json')).read_text())
+   item.update({key:run[key] for key in ('model','skillRevision','budget')})
+   item['completedAt']=generation['completedAt']
   trials.append(item)
  completed=[t for t in trials if t.get('summary')]
  rows.append({'arm':arm,'name':name,'trials':trials,'evaluated':len(completed),'passed':sum(t['summary']['passed'] for t in completed),'total':sum(t['summary']['total'] for t in completed)})

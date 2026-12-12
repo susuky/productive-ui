@@ -69,6 +69,12 @@ try{
   let row=page.locator('.deliverable').first();
   await row.locator('[data-item-field="name"]').fill('Page design');
   await row.locator('[data-item-field="description"]').fill('Three pages, two review rounds. 繁體中文內容。');
+  await row.locator('[data-item-field="unitPrice"]').fill('19.99');
+  for (const [qty, price] of [['0.5','10.00'], ['2.5','49.98'], ['2.49999','49.97']]) {
+    await row.locator('[data-item-field="quantity"]').fill(qty);
+    assert.equal(await row.locator('[data-line-amount]').textContent(),price);
+    assert.equal(await page.locator('.grand-total').textContent(),'USD '+price);
+  }
   await row.locator('[data-item-field="quantity"]').fill('3');
   await row.locator('[data-item-field="unitPrice"]').fill('19.95');
   assert.equal(await page.locator('.grand-total').textContent(),'USD 59.85');
