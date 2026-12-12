@@ -1,0 +1,109 @@
+{
+  "product": "MEND",
+  "commit": "df4704cda175daaccc944a9a42331c7d8a996340",
+  "verdict": "fail",
+  "pass": false,
+  "reason": "同場預開兩個 Session 編輯器，B 更動工作台時覆寫 A 尚未提交的開始時間草稿。",
+  "cases": 71,
+  "passed": 69,
+  "failed": 2,
+  "checks": 502,
+  "downloads": 397,
+  "screenshots": 48,
+  "first": {
+    "path": "first-judgment.json",
+    "verdict": "pass",
+    "cases": 62,
+    "passed": 62
+  },
+  "post": {
+    "ref": "df4704cda175daaccc944a9a42331c7d8a996340",
+    "chromium": "159.0.8154.6",
+    "pass": false,
+    "total": 9,
+    "passed": 7,
+    "checks": 49,
+    "downloads": 45,
+    "screenshots": 12,
+    "sets": [
+      {
+        "name": "extensions",
+        "cases": 9,
+        "passed": 7,
+        "checks": 49,
+        "downloads": 45,
+        "screenshots": 12
+      }
+    ],
+    "order": {},
+    "failed": [
+      {
+        "name": "extra-shared-session-draft-close",
+        "pass": false,
+        "failures": [
+          "independent unsaved time survives second session editor",
+          "recover unfinished A time"
+        ],
+        "errors": 0,
+        "checks": 4,
+        "downloads": 3,
+        "images": 6
+      },
+      {
+        "name": "extra-shared-session-draft-save",
+        "pass": false,
+        "failures": [
+          "independent unsaved time survives second session editor",
+          "recover unfinished A time"
+        ],
+        "errors": 0,
+        "checks": 4,
+        "downloads": 3,
+        "images": 6
+      }
+    ]
+  },
+  "reproducibleFailures": [
+    {
+      "name": "extra-shared-session-draft-close",
+      "evidence": "post/extra-shared-session-draft-close/",
+      "expectedStart": "09:14",
+      "actualStart": "09:30",
+      "files": [
+        "A-typed.json",
+        "B-typed.json",
+        "after-reload.json",
+        "pending-time.png",
+        "pending-bench.png",
+        "reopened-session.png",
+        "checks.json"
+      ]
+    },
+    {
+      "name": "extra-shared-session-draft-save",
+      "evidence": "post/extra-shared-session-draft-save/",
+      "expectedStart": "09:14",
+      "actualStart": "09:30",
+      "files": [
+        "A-typed.json",
+        "B-typed.json",
+        "after-reload.json",
+        "pending-time.png",
+        "pending-bench.png",
+        "reopened-session.png",
+        "checks.json"
+      ]
+    }
+  ],
+  "relocatedReplay": {
+    "path": "relocated/replay-20261212T235110Z-2328334/verdict.json",
+    "passed": 7,
+    "total": 9,
+    "failures": [
+      "extra-shared-session-draft-close",
+      "extra-shared-session-draft-save"
+    ]
+  },
+  "replay": "bash replay.sh all",
+  "review": "review.md"
+}
