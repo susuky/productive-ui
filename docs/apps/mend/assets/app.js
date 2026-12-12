@@ -180,9 +180,33 @@ function storeSessionDrafts(id,replace=false,keys=[DRAFT_KEY,NOTE_DRAFT_KEY]){
     readDrafts();draftStorageError=false;updateSaveStatus();return true;
   }catch{draftStorageError=true;updateSaveStatus();return false}
 }
+function refreshOpenEditors(incoming){
+  if($('#editor').open&&editorBase){
+    const next=incoming.find(s=>s.id===selected);
+    if(next){
+      const checked=[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value);
+      const unchanged=checked.length===editorBase.volunteers.length&&checked.every(id=>editorBase.volunteers.includes(id));
+      for(const name of EDIT_FIELDS){const field=$('#'+name);if(field.value===editorBase[name])field.value=next[name]}
+      if(unchanged)for(const field of document.querySelectorAll('[name=volunteer]'))field.checked=next.volunteers.includes(field.value);
+      editorBase=structuredClone(next);
+      $('#editor-heading').textContent=$('#title').value||next.title;
+      $('#editor-kicker').textContent=$('#station').value;
+      availability();
+    }
+  }
+  if($('#note-editor').open){
+    const next=incoming.find(s=>s.id===noteSelected);
+    if(next){
+      if($('#note-text').value===noteBase)$('#note-text').value=next.notes;
+      noteBase=next.notes;
+      $('#note-heading').textContent=next.title;
+      $('#note-context').textContent=clockText(next.start)+'–'+clockText(next.end)+' · '+next.station;
+    }
+  }
+}
 addEventListener('storage',event=>{
   if(event.storageArea!==localStorage||![KEY,DRAFT_KEY,NOTE_DRAFT_KEY].includes(event.key))return;
-  try{if(event.key===KEY){readSaved();lastChange=null}readDrafts();updateSaveStatus();if(!$('#editor').open&&!$('#note-editor').open)render()}catch{}
+  try{if(event.key===KEY){readSaved();const update=JSON.parse(event.newValue||'null');refreshOpenEditors(update?.sessions||sessions);lastChange=null}readDrafts();updateSaveStatus();if(!$('#editor').open&&!$('#note-editor').open)render()}catch{}
 });
 function rememberEditorDraft(){
   if(!selected)return;
@@ -250,6 +274,7 @@ $('#sessions').addEventListener('click',e=>{
 });$('#close-editor').onclick=()=>closeEditor();$('#cancel-edit').onclick=()=>{sessionDrafts.delete(selected);storeSessionDrafts(selected,false,[DRAFT_KEY]);closeEditor(false)};$('#editor').addEventListener('cancel',()=>{rememberEditorDraft();render();setTimeout(()=>focusSessionAction(selected),0)});for(const input of [$('#start'),$('#end')])input.addEventListener('input',choices);
 $('#session-form').addEventListener('submit',e=>{
   e.preventDefault();if(e.isComposing)return;
+  readSaved();refreshOpenEditors(sessions);
   const data=Object.fromEntries(new FormData(e.target));
   const form={...Object.fromEntries(EDIT_FIELDS.map(k=>[k,data[k]])),volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};
   const changes=changedFields(form,editorBase||sessions.find(s=>s.id===selected));
@@ -280,11 +305,11 @@ $('#export-html').onclick=()=>{readSaved();const rows=[...sessions].sort((a,b)=>
 $('#session-form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.isComposing)e.preventDefault()});
 
 /* The list remains the reading surface; this editor is the direct handover path. */
-let noteSelected=null;
+let noteSelected=null,noteBase=null;
 function openNoteEditor(id){
   readSaved();try{readDrafts()}catch{}
   noteSelected=id;
-  const s=sessions.find(x=>x.id===id);
+  const s=sessions.find(x=>x.id===id);noteBase=s.notes;
   $('#note-heading').textContent=s.title;
   $('#note-context').textContent=clockText(s.start)+'–'+clockText(s.end)+' · '+s.station;
   $('#note-text').value=noteDrafts.has(id)?noteDrafts.get(id):s.notes;
@@ -309,8 +334,9 @@ $('#cancel-note').onclick=()=>closeNoteEditor(true);
 $('#note-editor').addEventListener('cancel',()=>{render();setTimeout(focusNoteSource,0)});
 $('#note-form').addEventListener('submit',e=>{
   e.preventDefault();if(e.isComposing)return;
+  readSaved();refreshOpenEditors(sessions);
   const value=$('#note-text').value;
-  readSaved();try{readDrafts()}catch{}const current=sessions.find(s=>s.id===noteSelected);
+  try{readDrafts()}catch{}const current=sessions.find(s=>s.id===noteSelected);
   if(value===current.notes){noteDrafts.delete(noteSelected);storeSessionDrafts(noteSelected);closeNoteEditor();return;}
   const before=structuredClone(sessions),beforeHistory=structuredClone(history);
   sessions=sessions.map(s=>s.id===noteSelected?{...s,notes:value}:s);
