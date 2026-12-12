@@ -29,7 +29,7 @@ Choose **Open video** for a file your browser can play. Select **Import VTT / SR
 
 ### Choose an export
 
-**VTT ↓** keeps WebVTT cue identifiers, inline markup, cue settings and header data. NOTE, STYLE and REGION blocks are grouped before the time-sorted cues. Check positioning and styled text in the destination player.
+**VTT ↓** keeps WebVTT cue identifiers, cue settings and header data. Timing edits retain the imported inline markup. The text field shows the readable caption; rewriting a caption exports that cue as plain text, with `&` and `<` escaped for playback. Text such as `Tickets < $5` or a literal `&lt;` stays exactly as typed. NOTE, STYLE and REGION blocks are grouped before the time-sorted cues. Check positioning and styled text in the destination player.
 
 **SRT ↓** writes UTF-8 plain text in playback order, renumbered from 1 with comma milliseconds. It keeps caption line breaks and drops WebVTT styles, positioning and notes. Use standard SRT times such as `00:00:03,100 --> 00:00:05,600` and a blank line between captions. Both exports keep the original video untouched.
 
