@@ -139,6 +139,29 @@ try{
    }
    r.draftChoices.push({mode,passed:true});await c.close();
   }
+  r.nestedNotes=[];
+  for(const mode of ['discard-temp','discard-reverted','save-session-notes','save-note-first','same-text']){
+   const c=await browser.newContext({viewport:{width,height},hasTouch:true}),v=await c.newPage();v.setDefaultTimeout(7000);await v.goto(url);
+   const get=async suffix=>JSON.parse(await readFile(await download(v,'Save workspace (.json)',mode+'-'+suffix+'.json'),'utf8'));
+   await note(v);await v.getByLabel('Handover notes',{exact:true}).fill(hold);await press(v,'Close notes');
+   await press(v,'Edit '+title);await v.getByLabel('Starts',{exact:true}).fill('12:38');await v.locator('#session-details summary').tap();
+   await v.getByLabel('Session notes',{exact:true}).fill('TEMP / 班次中的備註');
+   if(mode==='discard-reverted')await v.getByLabel('Session notes',{exact:true}).fill(original.sessions.find(s=>s.id==='s4').notes);
+   await press(v,'Close editor and keep draft');
+   const both=await get('both');assert.deepEqual(both.noteDrafts,[['s4',hold]]);assert.equal(both.sessionDrafts[0][1].start,'12:38');assert.deepEqual(both.sessions,original.sessions);
+   if(mode.startsWith('discard')){
+    await press(v,'Resume draft for '+title);await press(v,'Discard');await v.reload();const d=await get('discarded');assert.deepEqual(d.noteDrafts,[['s4',hold]]);assert.deepEqual(d.sessionDrafts,[]);assert.deepEqual(d.sessions,original.sessions);assert.deepEqual(d.history,original.history);
+   }else if(mode==='save-session-notes'){
+    await press(v,'Resume draft for '+title);await press(v,'Save');const d=await get('session-saved');assert.deepEqual(d.noteDrafts,[['s4',hold]]);assert.deepEqual(d.sessionDrafts,[]);assert.equal(d.sessions.find(s=>s.id==='s4').notes,'TEMP / 班次中的備註');
+    await note(v);assert.equal(await v.getByLabel('Handover notes',{exact:true}).inputValue(),hold);await press(v,'Save note');await press(v,'Undo last change');await press(v,'Undo last change');const restored=await get('restored');assert.deepEqual(restored.sessions,original.sessions);assert.deepEqual(restored.history,original.history);
+   }else{
+    await note(v);if(mode==='same-text')await v.getByLabel('Handover notes',{exact:true}).fill('TEMP / 班次中的備註');await press(v,'Save note');const d=await get('note-saved');assert.deepEqual(d.noteDrafts,[]);assert.equal(d.sessionDrafts[0][1].start,'12:38');assert.equal(d.sessionDrafts[0][1].notes,mode==='same-text'?undefined:'TEMP / 班次中的備註');
+    await press(v,'Resume draft for '+title);await press(v,'Save');const saved=await get('both-saved');assert.equal(saved.sessions.find(s=>s.id==='s4').notes,'TEMP / 班次中的備註');assert.deepEqual(saved.sessionDrafts,[]);
+    await note(v);await v.getByLabel('Handover notes',{exact:true}).fill('NEXT / 下一則');await press(v,'Save note');const next=await get('next');assert.deepEqual(next.sessionDrafts,[]);assert.deepEqual(next.noteDrafts,[]);
+    await press(v,'Undo last change');await press(v,'Undo last change');await press(v,'Undo last change');const restored=await get('restored');assert.deepEqual(restored.sessions,original.sessions);assert.deepEqual(restored.history,original.history);
+   }
+   r.nestedNotes.push({mode,passed:true});await c.close();
+  }
   const c=await browser.newContext({viewport:{width,height},hasTouch:true}),a=await c.newPage(),b=await c.newPage();for(const page of [a,b]){page.setDefaultTimeout(7000);await page.goto(url)}
   const padded='  取件說明\n請保留\n';await note(a);await a.getByLabel('Handover notes',{exact:true}).fill(padded);await press(a,'Save note');
   await press(b,'Edit '+title);await b.getByLabel('Starts',{exact:true}).fill('12:38');await note(a);await a.getByLabel('Handover notes',{exact:true}).fill('最新取件說明');await press(a,'Save note');await press(b,'Save');

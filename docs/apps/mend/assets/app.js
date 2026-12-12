@@ -190,9 +190,8 @@ function rememberEditorDraft(){
   draft.volunteers=[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value);
   const changes=changedFields(draft,editorBase||sessions.find(s=>s.id===selected));
   Object.keys(changes).length?sessionDrafts.set(selected,changes):sessionDrafts.delete(selected);
-  if('notes' in changes)noteDrafts.delete(selected);
   $('#editor-heading').textContent=draft.title||sessions.find(s=>s.id===selected).title;
-  if(!storeSessionDrafts(selected,false,'notes' in changes?[DRAFT_KEY,NOTE_DRAFT_KEY]:[DRAFT_KEY]))$('#form-message').textContent='Draft kept here. This device could not store it for a reload.';
+  if(!storeSessionDrafts(selected,false,[DRAFT_KEY]))$('#form-message').textContent='Draft kept here. This device could not store it for a reload.';
 }
 function openEditor(id,resume=false){
   readSaved();try{readDrafts()}catch{}
@@ -261,8 +260,8 @@ $('#session-form').addEventListener('submit',e=>{
   const before=structuredClone(sessions),beforeHistory=structuredClone(history);
   sessions=sessions.map(s=>s.id===selected?updated:s);history=[...history,before].slice(-20);
   if(!save()){sessions=before;history=beforeHistory;$('#form-message').textContent='Could not save.';$('#session-form button[type=submit]').textContent='Retry';return}
-  sessionDrafts.delete(selected);if('notes' in changes)noteDrafts.delete(selected);
-  storeSessionDrafts(selected,false,'notes' in changes?[DRAFT_KEY,NOTE_DRAFT_KEY]:[DRAFT_KEY]);
+  try{readDrafts()}catch{}
+  sessionDrafts.delete(selected);storeSessionDrafts(selected);
   lastChange={ids:[selected],message:'Saved '+updated.title};render();closeEditor(false);
 });
 $('#undo').onclick=()=>{
@@ -312,7 +311,7 @@ $('#note-form').addEventListener('submit',e=>{
   e.preventDefault();if(e.isComposing)return;
   const value=$('#note-text').value;
   readSaved();try{readDrafts()}catch{}const current=sessions.find(s=>s.id===noteSelected);
-  if(value===current.notes){closeNoteEditor(true);return;}
+  if(value===current.notes){noteDrafts.delete(noteSelected);storeSessionDrafts(noteSelected);closeNoteEditor();return;}
   const before=structuredClone(sessions),beforeHistory=structuredClone(history);
   sessions=sessions.map(s=>s.id===noteSelected?{...s,notes:value}:s);
   history=[...history,before].slice(-20);
@@ -321,7 +320,8 @@ $('#note-form').addEventListener('submit',e=>{
     $('#note-message').textContent='Could not save.';$('#note-form button[type=submit]').textContent='Retry';
     return;
   }
-  noteDrafts.delete(noteSelected);if(sessionDrafts.has(noteSelected)){const draft=sessionDrafts.get(noteSelected);delete draft.notes;if(!Object.keys(draft).length)sessionDrafts.delete(noteSelected)}storeSessionDrafts(noteSelected);lastChange={ids:[noteSelected],message:'Saved note for '+current.title};render();closeNoteEditor();
+  try{readDrafts()}catch{}
+  noteDrafts.delete(noteSelected);storeSessionDrafts(noteSelected);lastChange={ids:[noteSelected],message:'Saved note for '+current.title};render();closeNoteEditor();
 });
 $('#note-form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.isComposing)e.preventDefault()});
 document.addEventListener('click',e=>{if(!e.target.closest('.export'))$('.export').open=false});
