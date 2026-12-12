@@ -24,6 +24,19 @@ Compute filtered lists, totals, and selected records from their source. Keep a s
 
 Keep a component boundary around a meaningful behavior: a form owns its draft and field errors; a record pane owns selection-dependent content; a reusable control owns focus behavior. When different sibling roles render the same record, key each by role and record identity, such as `title:${id}` and `tags:${id}`; keep those keys stable through ordinary updates. See [React's sibling-key rules](https://react.dev/learn/rendering-lists#rules-of-keys). Extract repeated behavior or independently changing regions. Keep a one-off arrangement local.
 
+## Check scope and precision at the boundary
+
+Pick the smallest example that can expose a wrong result. Write down the expected outcome from the original data before using the interface.
+
+| Boundary | Exercise | Inspect |
+|---|---|---|
+| A view and the data behind it | Narrow the view, change records with different prior values, then reverse the change | Which IDs changed, their individual restored values, the untouched records and any later independent edit |
+| A calculated document | Use a fractional quantity whose subtotal lands exactly halfway between two display units | Apply the product's rounding rule at the agreed stage using exact units or the existing decimal library. Compare line items, total, saved document and recipient output |
+| A control available before startup finishes | Delay the script or initial response. Type into the visible field and let initialization complete | The user's latest input, matching results, focus and URL survive. Keep one usable copy of the control in the accessibility tree |
+| Two clients or tabs | Make distinct edits from the same starting state. Return to the first and continue | Both independent changes remain. A conflict on the same value follows the product's explicit resolution rule |
+
+For a group action, show the affected count close to the action while it is available. Decide what happens when the view changes with a selection. Keep hidden selections discoverable or clear them when leaving their scope. Restore the affected values by identity so a correction cannot rewind unrelated work.
+
 ## Make async work follow current intent
 
 Prefer the framework's loader or existing query client; use its request keys, cancellation, and mutation handling. React's [data-fetching guidance](https://react.dev/learn/synchronizing-with-effects#fetching-data) explains cleanup and framework integration.
@@ -37,6 +50,8 @@ Keep useful previous content during refresh when its identity remains clear. On 
 Tie generated output to the current input and settings. Mark the existing output action pending as soon as the person changes a parameter, including the debounce interval before computation begins. Re-enable Download or Apply when the accepted result belongs to those visible settings. Keep a previous preview useful while identifying its updating state. Replay a parameter edit followed immediately by Download, then another edit during computation; inspect the actual resulting file. A successful replacement should clear the transient error from the failed input it supersedes.
 
 ## Tie saving to the storage boundary
+
+For shared browser storage, start two tabs from the same record. Save in one, return to a suspended editor in the other and save a correction. Also submit together and reload immediately. Read both results from a fresh tab. Use the store’s transaction or serialize the read and write. When the saved version changed, preserve the pending edit for recovery and show which version is current.
 
 Use the existing deletion and restoration protocol for Undo. A locally restored row must retain its original ID, content and relationships through the actual persistence boundary. For a synchronized product, exercise deletion, Undo, accepted synchronization and a fresh login with no copied browser state; inspect the complete native record. Follow a rejected restore through the existing validation, transaction and outbox path and repair that transition. Keep ordinary writes to deleted records subject to their established rules.
 
