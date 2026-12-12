@@ -16,7 +16,7 @@ for item in entries:
     e = {key: escape(str(value), quote=True) for key, value in item.items()}
     action = "Open app" if item["access"] == "browser" else "View case"
     cards.append(f'''<article class="work-card" data-category="{e['category']}" data-access="{e['access']}" data-search="{e['keywords']}">
-<a href="{e['href']}" aria-label="{action}: {e['name']}"><div class="work-image {e.get('imageClass','')}"><img src="{e['image']}" width="{e['width']}" height="{e['height']}" alt="{e['alt']}" loading="lazy"></div><div class="work-caption"><h2>{e['name']}</h2><span>{action} <b aria-hidden="true">↗</b></span></div></a>
+<a href="{e['href']}" aria-label="{e['name']} {action}"><div class="work-image {e.get('imageClass','')}"><img src="{e['image']}" width="{e['width']}" height="{e['height']}" alt="{e['alt']}" loading="lazy"></div><div class="work-caption"><h2>{e['name']}</h2> <span>{action} <b aria-hidden="true">↗</b></span></div></a>
 <div class="work-details"><p>{e['task']}</p><a href="{e['source']}" aria-label="{e.get('sourceLabel','Source')} for {e['name']}">{e.get('sourceLabel','Source')}</a></div>
 </article>''')
 content = PAGE.read_text()

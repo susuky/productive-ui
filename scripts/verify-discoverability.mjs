@@ -42,7 +42,7 @@ try{
    await page.reload({waitUntil:'load'});
    check(await page.locator('.product-tabs [aria-pressed="true"]').getAttribute('data-product')===key,'Home '+width+': '+key+' preserved');
   }
-  await page.locator('header a[href="work/"]').click();await page.getByRole('link',{name:'Open app: Scope',exact:true}).click();check(new URL(page.url()).pathname==='/apps/scope/','Home '+width+': navigate through Work to usable Scope');
+  await page.locator('header a[href="work/"]').click();await page.getByRole('link',{name:'Scope Open app',exact:true}).click();check(new URL(page.url()).pathname==='/apps/scope/','Home '+width+': navigate through Work to usable Scope');
   result.home.push(item);await context.close();
  }
  if(phase!=='before'){

@@ -56,6 +56,8 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 [Arena](https://susuky.github.io/productive-ui/arena/)提供有來源的 skill 比較、標明日期的實測與盲評入口。每個試驗保留任務、skill 版本、模型及工具條件、實際功能結果、失敗與畫面。
 
+[三個領域的同條件比較](https://susuky.github.io/productive-ui/arena/fourth-study.html)涵蓋桌球計分器、麵包店取貨，以及 Nayuki QR 產生器的擴充。使用 gpt-6.3-astra/max 與相同試驗條件，三位全新 agent reviewer 匿名評比 Productive UI 與 Anthropic Frontend Design；Productive UI 在 **9 組視覺比較中獲選 7 組**，在 **9 組操作便利性比較中獲選 8 組**。研究保留全部 18 份首次提交、原始檢查、揭露身分前儲存的判決與先前各輪結果。
+
 [陌生領域比較](https://susuky.github.io/productive-ui/arena/domain-study.html)讓全新代理從零製作種子庫、改善帳務系統，以及擴充 AudioMass 音訊編輯器。相同模型與工具條件下，保留首次提交、實際操作檢查與匿名設計判斷。另有[修訂後的確認研究](https://susuky.github.io/productive-ui/arena/confirmation-study.html)，用觀星計畫、標本目錄與真正的 SvgPathEditor 檢查工作狀態的設計。
 
 試試[從零做工作坊報到名單](https://susuky.github.io/productive-ui/arena/?view=results&run=checkin-productive-ui-1)，或[替現有佇列加上批次交接](https://susuky.github.io/productive-ui/arena/?view=results&run=handoff-productive-ui-1)。[比較四種做法](docs/arena/review.md)，每題各跑三次，包含不使用技能、各自使用和兩者合用。
