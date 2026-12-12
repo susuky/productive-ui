@@ -224,6 +224,7 @@ function quantities() {
   document.querySelector("aside h2").textContent = weaving ? "Beads left" : "Bead colors";
   $("colors").classList.toggle("many", count > 9999);
   $("count").textContent = weaving ? count : amount(count, "bead");
+  $("mobileCount").textContent = amount(count, "bead") + " left";
   $all(".pick b").forEach((value, i) => {
     value.textContent = counts[i];
     value.nextElementSibling.textContent = counts[i] === 1 ? " bead" : " beads";
@@ -253,7 +254,9 @@ function replace(next, restore) {
   if (changed) {
     bead = 0;
     active().done = restore;
+    delete active().jumpFrom;
   }
+  if (active().jumpFrom > total(next)) delete active().jumpFrom;
   active().design = work = next;
   if (changed) chart();
   else refresh();
@@ -415,6 +418,16 @@ function preview() {
   position.style.setProperty("--anchor", (Math.min(done + .5, length) / length * -100) + "%");
   position.textContent = done === length ? "Complete" : `Row ${done + 1} of ${length}`;
   $("strip").append(position);
+  if (active().weaving) {
+    strip.style.setProperty("--cursor", position.style.getPropertyValue("--position"));
+    strip.style.setProperty("--column", (100 / length) + "%");
+    strip.setAttribute("aria-valuemax", length);
+    strip.setAttribute("aria-valuenow", Math.min(done+1,length));
+    strip.setAttribute("aria-valuetext", position.textContent);
+    $("rowNumber").max = length;
+    $("rowNumber").value = done === length ? "" : done + 1;
+    $("undoJump").hidden = active().jumpFrom === undefined;
+  }
   if (!active().weaving) $("notice").textContent = position.textContent;
 }
 
@@ -427,7 +440,19 @@ function mode() {
   $("dimensions").disabled = weaving;
   $("settings").disabled = weaving;
   for (const button of $all(".color button")) button.disabled = weaving;
-  if (weaving) rowGuide();
+  const bracelet = document.querySelector(".bracelet");
+  $("seek").hidden = !weaving;
+  if (weaving) {
+    $("meter").after(bracelet);
+    strip.tabIndex = 0;
+    strip.setAttribute("role", "slider");
+    strip.setAttribute("aria-label", "Full bracelet, next row");
+    strip.setAttribute("aria-valuemin", "1");
+    rowGuide();
+  } else {
+    document.querySelector(".desk").append(bracelet);
+    for (const name of ["tabindex","role","aria-label","aria-valuemin","aria-valuemax","aria-valuenow","aria-valuetext"]) strip.removeAttribute(name);
+  }
 }
 
 function rowGuide() {
@@ -468,13 +493,60 @@ function rowGuide() {
   $("notice").textContent = $("current").textContent + ". " + $all("#recipe li").map(item => item.textContent).join(", ");
 }
 
-function mark(done) {
+function mark(done, jumpFrom) {
   active().done = done;
+  active().jumpFrom = jumpFrom;
   rowGuide();
   quantities();
   preview();
   save();
 }
+
+function jumpTo(next) {
+  if (next === active().done) { preview(); return; }
+  mark(next, active().done);
+}
+
+$("seek").onsubmit = event => {
+  event.preventDefault();
+  jumpTo($("rowNumber").valueAsNumber - 1);
+  $("strip").focus({preventScroll:true});
+};
+$("undoJump").onclick = () => {
+  mark(active().jumpFrom);
+  $("strip").focus({preventScroll:true});
+};
+const strip = $("strip");
+function rowAt(clientX) {
+  const {left, width} = strip.getBoundingClientRect();
+  return Math.max(0, Math.min(total(work) - 1, Math.floor((clientX - left) * total(work) / width)));
+}
+strip.onpointerdown = event => {
+  if (!active().weaving || !event.isPrimary || event.button !== 0) return;
+  strip.setPointerCapture(event.pointerId);
+};
+strip.onpointermove = event => {
+  if (!strip.hasPointerCapture(event.pointerId)) return;
+  const row = rowAt(event.clientX);
+  strip.style.setProperty("--cursor", (row + .5) / total(work) * 100 + "%");
+  $("rowNumber").value = row + 1;
+};
+strip.onpointercancel = () => { if (active().weaving) preview(); };
+strip.onpointerup = event => {
+  if (!strip.hasPointerCapture(event.pointerId)) return;
+  strip.releasePointerCapture(event.pointerId);
+  jumpTo(rowAt(event.clientX));
+};
+strip.onkeydown = event => {
+  if (!active().weaving) return;
+  const {done} = active(), length = total(work);
+  const moves = { ArrowRight: done+1, ArrowLeft: done-1, ArrowUp: done+1, ArrowDown: done-1,
+    Home: 0, End: length-1, PageUp: done+10, PageDown: done-10 };
+  if (Object.hasOwn(moves,event.key)) {
+    event.preventDefault();
+    jumpTo(Math.max(0,Math.min(length-1,moves[event.key])));
+  }
+};
 
 function confirmChange(title, message, action, onConfirm) {
   $("confirmTitle").textContent = title;
@@ -607,8 +679,8 @@ $("retry").onclick = save;
 $("export").onclick = () => $("transfer").showModal();
 
 $("downloadFile").onclick = () => {
-  const { design, done, weaving, selected, symbols } = active();
-  const content = JSON.stringify({design, done, weaving, selected, symbols}, null, 2);
+  const { design, done, weaving, selected, symbols, jumpFrom } = active();
+  const content = JSON.stringify({design, done, weaving, selected, symbols, jumpFrom}, null, 2);
   const file = new Blob([content], {type: "application/json"});
   const link = document.createElement("a");
   link.href = URL.createObjectURL(file);
@@ -620,7 +692,7 @@ $("downloadFile").onclick = () => {
 const validText = (value, length) => typeof value === "string" && value.trim() && value.length <= length && !/[\r\n]/.test(value);
 const inRange = (n, low, high) => Number.isInteger(n) && n >= low && n <= high;
 function fromFile(data) {
-  const { design, done, weaving, symbols, selected } = data;
+  const { design, done, weaving, symbols, selected, jumpFrom } = data;
   const { name, rows, palette, repeats } = design;
   if (!validText(name, 50) || !inRange(repeats, 1, 40)
     || !Array.isArray(rows) || !inRange(rows.length, 1, 32) || !inRange(rows[0].length, 1, 15)
@@ -628,9 +700,10 @@ function fromFile(data) {
     || !Array.isArray(palette) || palette.length !== 6
     || !palette.every(p => Array.isArray(p) && p.length === 2 && validText(p[0], 28) &&
         typeof p[1] === "string" && /^#[0-9a-f]{6}$/i.test(p[1]))
+    || (jumpFrom !== undefined && !inRange(jumpFrom, 0, total(design)))
     || !inRange(done, 0, total(design)) || !inRange(selected, 0, 5)
     || typeof weaving !== "boolean" || typeof symbols !== "boolean") throw Error("Invalid pattern");
-  return { ...project({name, rows, repeats, palette}), done, weaving, symbols, selected };
+  return { ...project({name, rows, repeats, palette}), done, weaving, symbols, selected, jumpFrom };
 }
 $("starter").open = false;
 $("starter").ontoggle = () => {

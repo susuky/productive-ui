@@ -62,6 +62,28 @@ window.ScopeModel = (() => {
     ];
     return p;
   }
+  // Revisions share line IDs. The records and their prices are independent.
+  function revision(source, proposals) {
+    const p = structuredClone(source);
+    const family = source.revision?.family || source.id;
+    const numbers = proposals.filter(v => v.revision?.family === family).map(v => v.revision.number);
+    p.id = uid();
+    p.revision = { family, parent: source.id, number: 1 + Math.max(0, ...numbers) };
+    p.createdAt = p.updatedAt = new Date().toISOString();
+    return p;
+  }
+  function changes(previous, next) {
+    const byId = p => new Map(p.groups.flatMap(g => g.items.map(i => [i.id, i])));
+    const old = byId(previous), now = byId(next);
+    const included = i => !i || i.mode === 'optional' ? 0 : amount(i);
+    const result = [];
+    for (const id of new Set([...now.keys(), ...old.keys()])) {
+      const before = old.get(id), after = now.get(id);
+      if (before && after && ['mode', 'name', 'description', 'quantity', 'unitPrice'].every(key => before[key] === after[key])) continue;
+      result.push({ id, before, after, delta: included(after) - included(before) });
+    }
+    return result;
+  }
   function validate(value) {
     const fail = () => { throw new Error('Invalid Scope file'); };
     const str = v => typeof v === 'string';
@@ -79,6 +101,8 @@ window.ScopeModel = (() => {
     const validProposal = p => {
       if (!obj(p) || !str(p.id) || !p.id || !['title', 'clientName', 'clientContact', 'authorName', 'authorContact', 'summary', 'exclusions', 'notes', 'createdAt', 'updatedAt'].every(k => str(p[k]))) fail();
       if (!['TWD', 'USD'].includes(p.currency) || !date(p.issueDate) || !date(p.validUntil) || !Array.isArray(p.groups) || !distinct(p.groups)) fail();
+      if (p.revision !== undefined && (!obj(p.revision) || !str(p.revision.family) || !str(p.revision.parent)
+        || !Number.isSafeInteger(p.revision.number) || p.revision.number < 1)) fail();
       p.groups.forEach(validGroup);
       const ids = p.groups.flatMap(g => g.items.map(i => i.id));
       if (new Set(ids).size !== ids.length || !Object.values(totals(p)).every(Number.isSafeInteger)) fail();
@@ -95,5 +119,5 @@ window.ScopeModel = (() => {
     }
     return value;
   }
-  return { KEY, uid, today, amount, totals, empty, proposal, sample, validate, parse: text => validate(JSON.parse(text)) };
+  return { KEY, uid, today, amount, totals, empty, proposal, sample, revision, changes, validate, parse: text => validate(JSON.parse(text)) };
 })();

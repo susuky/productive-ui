@@ -30,17 +30,23 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 | 產品 | 可以做什麼 | 入口 |
 | --- | --- | --- |
-| Scope | 建立提案、計價、複製、列印，以 JSON 匯出及換機接續 | [開啟工具](https://susuky.github.io/productive-ui/apps/scope/) · [原始需求](docs/apps/scope/README.zh-TW.md) · [程式碼](docs/apps/scope/) · [預覽](docs/apps/scope/preview.jpg) |
+| Subtitle Studio | 對照本機影片修正字幕時間，用鍵盤或觸控操作並匯出 WebVTT | [開啟編輯器](https://susuky.github.io/productive-ui/apps/subtitle-studio/) · [範例與程式碼](docs/apps/subtitle-studio/) |
+| Fairshare | 分配各自餐點、共同費用與折扣，匯出每一分錢都對得上的明細 | [開始分帳](https://susuky.github.io/productive-ui/apps/fairshare/) · [範例與程式碼](docs/apps/fairshare/) |
+| Area Studio | 分割及重組幾何圖形、檢查面積守恆，分別列印題目與解答 | [探索面積](https://susuky.github.io/productive-ui/apps/area-studio/) · [範例與程式碼](docs/apps/area-studio/) |
+| Court Score | 桌球記分、發球順序、局點與賽末點，復原每一球並跨手機交接 | [使用 Court Score](https://susuky.github.io/productive-ui/apps/court-score/) |
+| Scope | 保存原始及修訂報價、比較價差，分別列印並以 JSON 換機接續 | [開啟工具](https://susuky.github.io/productive-ui/apps/scope/) · [原始需求](docs/apps/scope/README.zh-TW.md) · [程式碼](docs/apps/scope/) · [預覽](docs/apps/scope/preview.jpg) |
 | Loomlet | 設計珠織手環，計算每種顏色的珠數，用手機逐排記錄進度 | [開始設計](https://susuky.github.io/productive-ui/apps/fieldwork/) · [原始需求與程式碼](docs/apps/fieldwork/) |
-| Recall | 匯入 CSV 字卡，離線複習、修正答案，把進度帶到另一台裝置 | [開始複習](https://susuky.github.io/productive-ui/apps/recall/) · [原始需求與程式碼](docs/apps/recall/) |
-| Stillwork | 操作收件匣、編輯與分析工作區 | [開啟工作區](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) |
-| Release queue | 指派工作、處理阻礙、封存與復原 | [開啟工具](https://susuky.github.io/productive-ui/apps/release-queue/) · [原始任務](arena/tasks/queue/TASK.md) · [查看實測](https://susuky.github.io/productive-ui/arena/?view=results&run=queue-v08-productive-ui-1) |
+| Recall | 離線複習、重新匯入修正字卡，保留排程並避免重複 | [開始複習](https://susuky.github.io/productive-ui/apps/recall/) · [原始需求與程式碼](docs/apps/recall/) |
+| Stillwork | 在撰寫與客戶對話間切換，保留草稿與原始位置 | [開啟工作區](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) |
+| Release queue | 批次交接選取的發版、匯出篩選結果，選錯人可復原 | [開啟工具](https://susuky.github.io/productive-ui/apps/release-queue/) · [原始任務](arena/tasks/queue/TASK.md) · [查看實測](https://susuky.github.io/productive-ui/arena/?view=results&run=queue-v08-productive-ui-1) |
 | MEND | 安排維修咖啡館的場次與志工 | [開啟工具](https://susuky.github.io/productive-ui/apps/mend/) |
 | Cue Desk | 編排與執行演出流程 | [開啟工具](https://susuky.github.io/productive-ui/apps/cue-desk/) |
 | Folio／銀鹽 Silver Room | 用原始工作資料啟動完整本機範例 | [啟動說明](examples/README.md) |
 | Kanso／Training Atlas | 查看既有產品改造、同條件畫面、來源與原生操作證據 | [設計案例](https://susuky.github.io/productive-ui/cases/) |
 
-[完整作品集](https://susuky.github.io/productive-ui/work/)涵蓋商店、創作工作室、學習、維修與媒體工具。入口會標明瀏覽器工具、本機產品或設計案例。有用的成果持續保留並發展成產品。
+[完整作品集](https://susuky.github.io/productive-ui/work/)可依用途與介面類型尋找產品，每個項目的 **Files** 提供需求、現有範例、程式碼、驗收資料及授權。入口會標明瀏覽器工具、本機產品或設計案例。有用的成果持續保留並發展成產品。
+
+新代理已在桌面、390 px 與 320 px 操作八個產品。[查看實際下載、原始失敗、修正與重播方式](research/work-continuity/)。
 
 ## Skill 負責的工作
 

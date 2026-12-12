@@ -31,7 +31,9 @@ let query = context.query || '';
 let filter = context.filter || 'active';
 let queueScroll = context.scroll || 0;
 let drafts = context.drafts || {};
-let undoRecord = null, retryAction = null;
+let checked = new Set(context.checked);
+let undoRecord = context.undoRecord || null, retryAction = null;
+const owners = ['Nora','Alex','Mina'];
 let errors = {}, saved = {}, composing = false, exportScope = 'view';
 const exportRows = () => exportScope==='all' ? items : visible();
 const mobile = () => matchMedia('(max-width:900px)').matches;
@@ -39,7 +41,7 @@ const pending = id => Boolean(drafts[id] && drafts[id]!==items.find(x=>x.id===id
 const effectiveOwner = x => drafts[x.id] || x.owner;
 const visible = () => items.filter(x => (filter === 'active' ? x.status !== 'archived' : x.status === filter) && [x.id,x.title,x.service,effectiveOwner(x)].join(' ').toLowerCase().includes(query.toLowerCase())).sort((a,b)=>Number(b.status==='blocked')-Number(a.status==='blocked'));
 function saveContext() {
-  try {sessionStorage.setItem('release-queue-view',JSON.stringify({selected,query,filter,scroll:queueScroll,drafts}));}
+  try {sessionStorage.setItem('release-queue-view',JSON.stringify({selected,query,filter,scroll:queueScroll,drafts,checked:[...checked],undoRecord}));}
   catch {}
 }
 function persist(next) {
@@ -69,18 +71,70 @@ function renderFilters() {
   });
 }
 function ownerOptions(x) {
-  return ['Nora','Alex','Mina'].map(n=>'<option'+(n===(drafts[x.id]||x.owner)?' selected':'')+'>'+n+'</option>').join('');
+  return owners.map(n=>'<option'+(n===(drafts[x.id]||x.owner)?' selected':'')+'>'+n+'</option>').join('');
 }
+function syncSelection() {
+  const available = [...document.querySelectorAll('[data-batch-id]:enabled')];
+  checked = new Set(available.filter(el=>el.checked).map(el=>el.dataset.batchId));
+  $('#selection').hidden = !checked.size;
+  $('#assign-open').textContent = 'Assign ('+checked.size+')';
+  $('#select-view').disabled = !available.length;
+  $('#select-view').checked = checked.size>0 && checked.size===available.length;
+  $('#select-view').indeterminate = checked.size>0 && checked.size<available.length;
+  saveContext();
+}
+function selectVisible(value) {
+  document.querySelectorAll('[data-batch-id]:enabled').forEach(el=>{el.checked=value;});
+  syncSelection();
+}
+$('#select-view').onchange = e=>selectVisible(e.target.checked);
+$('#clear-selection').onclick = ()=>{
+  selectVisible(false);
+  (document.querySelector('[data-batch-id]:enabled') || $('#search')).focus();
+};
+$('#assign-open').onclick = ()=>{
+  const rows = visible().filter(x=>checked.has(x.id));
+  $('#assign-title').textContent = 'Assign '+rows.length+(rows.length===1?' release':' releases');
+  $('#assign-rows').innerHTML = rows.map(x=>'<li><span>'+esc(x.title)+'<small>'+esc(x.id)+'</small></span><b>'+esc(x.owner)+'</b></li>').join('');
+  $('#batch-owner').innerHTML = '<option value="">Choose owner</option>'+owners.map(name=>'<option'+(rows.every(x=>x.owner===name)?' disabled':'')+'>'+name+'</option>').join('');
+  $('#assign-error').hidden = true;
+  $('#assign-dialog').showModal();
+};
+$('#cancel-assign').onclick = ()=>$('#assign-dialog').close();
+$('#assign-form').onsubmit = e=>{
+  e.preventDefault();
+  const owner = $('#batch-owner').value;
+  const previous = items.filter(x=>checked.has(x.id) && x.owner!==owner).map(x=>({id:x.id, owner:x.owner}));
+  if(previous.length){
+    const next = items.map(x=>checked.has(x.id)?{...x,owner}:x);
+    if(!persist(next)){
+      $('#assign-error').hidden = false;
+      return;
+    }
+    previous.forEach(x=>{saved[x.id]=true;});
+    undoRecord = {owner, previous, message:previous.length+(previous.length===1?' release':' releases')+' → '+owner};
+  }
+  $('#assign-dialog').close();
+  checked.clear();
+  renderDetail();
+  renderQueue();
+  if(undoRecord)notify(undoRecord.message,{undo:true});
+  else notify('Already assigned to '+owner+'.');
+  (undoRecord?$('#undo'):$('#search')).focus({preventScroll:true});
+};
 function renderQueue() {
   const rows=visible();
   $('.workspace').classList.toggle('single-result',rows.length===1);
   $('#result-count').textContent=rows.length+' '+(rows.length===1?'release':'releases');
   $('#queue').innerHTML=rows.length?rows.map(x=>'<li class="release-row'+(selected===x.id?' selected':'')+(errors[x.id]?' has-error':'')+'">'+
-    '<button class="record" data-id="'+x.id+'" aria-pressed="'+(selected===x.id)+'" aria-label="'+esc(x.title)+', '+x.id+', '+esc(x.service)+', '+labels[x.status]+', assigned to '+esc(effectiveOwner(x))+(pending(x.id)?', unsaved assignment':'')+'">'+
+    '<label class="batch-pick"><input type="checkbox" data-batch-id="'+x.id+'" aria-label="Select '+x.id+', '+esc(x.title)+'"'+(pending(x.id)?' disabled':checked.has(x.id)?' checked':'')+'></label>'+
+    '<button class="record" data-id="'+x.id+'" aria-pressed="'+(selected===x.id)+'" aria-description="Assigned to '+esc(effectiveOwner(x))+(pending(x.id)?', unsaved assignment':'')+'">'+
     '<span class="row-id">'+x.id+'</span><span class="release-info"><strong>'+esc(x.title)+'</strong><span class="meta"><span class="mobile-id">'+x.id+' · </span>'+esc(x.service)+'</span></span><span class="row-summary">'+esc(x.note)+'</span>'+badge(x.status,'row-status')+'</button>'+
     '<div class="owner-cell"><select class="inline-owner" data-owner-id="'+x.id+'" aria-label="Assign '+x.id+' to">'+ownerOptions(x)+'</select><span class="owner-feedback'+(pending(x.id)?' pending':'')+'" role="status">'+(pending(x.id)?'Unsaved':saved[x.id]?'Saved':'')+'</span></div>'+
     (errors[x.id]?'<div class="row-error" role="status"><span>Couldn’t save this assignment.</span><button data-retry-id="'+x.id+'">Retry</button></div>':'')+'</li>').join(''):
     '<li class="empty"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg><h2>'+(query?'No matching releases':filter==='archived'?'No archived releases':'No '+(filter==='active'?'active':filter)+' releases')+'</h2><p>'+(query?'Try another name, service, or owner.':filter==='archived'?'Archived releases will appear here.':'Choose another status to continue.')+'</p><button id="clear">Clear filters</button></li>';
+  document.querySelectorAll('[data-batch-id]').forEach(el=>el.onchange=syncSelection);
+  syncSelection();
   document.querySelectorAll('[data-id]').forEach(b=>{
     b.onclick=()=>openRelease(b.dataset.id);
     b.onkeydown=e=>{
@@ -163,8 +217,9 @@ function archiveRelease(id) {
   if(!persist(items.map(item=>item.id===id?updated:item))){
     notify('Couldn’t '+(x.status==='archived'?'restore':'archive')+' '+id+'. Try again.',{error:true,retry:()=>archiveRelease(id)});return;
   }
-  undoRecord=previous;selected=null;saveContext();render();
-  notify(id+' '+(updated.status==='archived'?'archived':'restored')+'.',{undo:true});
+  undoRecord={previous, message:id+' '+(updated.status==='archived'?'archived':'restored')+'.'};
+  selected=null;saveContext();render();
+  notify(undoRecord.message,{undo:true});
   (document.querySelector('[data-id="'+nextId+'"]')||document.querySelector('[data-filter="'+filter+'"]'))?.focus({preventScroll:true});
 }
 $('#search').value=query;
@@ -173,16 +228,26 @@ $('#search').oncompositionstart=()=>composing=true;
 $('#search').oncompositionend=()=>composing=false;
 $('#undo').onclick=()=>{
   if(!undoRecord)return;
-  const record={...undoRecord};
-  if(!persist(items.map(x=>x.id===record.id?record:x))){
+  const {previous,owner} = undoRecord;
+  const next = items.map(x=>{
+    if(owner){
+      const old = previous.find(row=>row.id===x.id);
+      return old && x.owner===owner ? {...x,owner:old.owner} : x;
+    }
+    return x.id===previous.id ? {...previous,owner:x.owner} : x;
+  });
+  if(!persist(next)){
     notify('Couldn’t undo. Try again.',{error:true,undo:true});return;
   }
-  undoRecord=null;render();notify(record.id+' restored to '+record.status+'.');
-  (document.querySelector('[data-id="'+record.id+'"]')||document.querySelector('[data-filter="'+filter+'"]'))?.focus({preventScroll:true});
+  const focusId = owner ? previous[0].id : previous.id;
+  undoRecord=null;
+  render();
+  notify(owner?'Assignment undone.':previous.id+' restored to '+previous.status+'.');
+  (document.querySelector('[data-id="'+focusId+'"]')||document.querySelector('[data-filter="'+filter+'"]'))?.focus({preventScroll:true});
 };
 $('#retry').onclick=()=>retryAction?.();
 $('#dismiss').onclick=()=>{
-  hideNotice();
+  undoRecord=null;saveContext();hideNotice();
   (selected?$('#detail-title'):document.querySelector('[data-filter="'+filter+'"]'))?.focus({preventScroll:true});
 };
 function downloadExport() {
@@ -191,7 +256,9 @@ function downloadExport() {
   const csv=(exportScope==='all'?'id,title,service,owner,status':'id,title,service,owner,status,notes')+'\n'+rows.map(x=>(exportScope==='all'?[x.id,x.title,x.service,x.owner,x.status]:[x.id,x.title,x.service,x.owner,x.status,x.note]).map(cell).join(',')).join('\n');
   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
   const a=document.createElement('a');a.href=url;a.download='releases.csv';a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Exported '+rows.length+' '+(rows.length===1?'release.':'releases.'));
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  if(undoRecord)notify(undoRecord.message,{undo:true});
+  else notify('Exported '+rows.length+' '+(rows.length===1?'release.':'releases.'));
 }
 function requestExport(scope='view'){
   exportScope=scope;$('#export-options').open=false;
@@ -225,7 +292,7 @@ window.addEventListener('scroll',()=>{
   if(mobile()&&!selected){queueScroll=window.scrollY;saveContext();}
 },{passive:true});
 document.addEventListener('keydown',e=>{
-  if(e.isComposing||composing)return;
+  if(e.isComposing||composing||$('dialog[open]'))return;
   if(e.key==='Escape'&&$('#export-options').open){e.preventDefault();$('#export-options').open=false;$('#export-options summary').focus();return;}
   if(e.key==='Escape'&&selected){e.preventDefault();closeDetail();return;}
   const editing=e.target.matches('input,select,textarea,[contenteditable="true"]');
@@ -237,6 +304,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 render();
+if(undoRecord)notify(undoRecord.message,{undo:true});
 if(mobile()&&!selected)requestAnimationFrame(()=>window.scrollTo(0,queueScroll));
 
 document.addEventListener('click',e=>{if(!e.target.closest('#export-options'))$('#export-options').open=false;});

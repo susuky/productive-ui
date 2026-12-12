@@ -10,8 +10,12 @@ For a quick start, choose **Patterns → Weave a two-color check → Open patter
 
 **Weave.** Read each numbered row from top to bottom on a wide chart and left to right on a phone. **Weave** shows the stringing order left to right. Mark each finished row or go back one. The counter follows the first unfinished row across repeats. Design shows full quantities and Weave shows what remains.
 
+**Find a row.** In Weave, tap the full bracelet or drag its outline. For an exact position enter the next unfinished row and choose **Go**. With the bracelet focused, use arrows for one row, Page Up or Page Down for ten, and Home or End for the first or last row. **Undo jump** returns to the previous position until you take another step.
+
+In Desert bloom, set the next row to 54 and then 34. The sequence is E A A A F B F A A A E with 627 beads left. **Undo jump** brings back row 54 and 407 beads.
+
 Patterns hold 1–15 beads across, 1–32 rows per repeat, 1–40 repeats and six colors. Counts exclude spare beads. The browser saves each pattern, its place and up to 30 design changes locally. Tabs in the same browser profile share progress. Conflicting edits create a separate copy in **Patterns**. Clearing site data removes saved patterns.
 
-**Export** downloads the current pattern and progress as JSON or prints the chart. To continue elsewhere, choose **Patterns → Import**. Each import adds a separate copy. Undo history stays on the original device.
+**Export** downloads the current pattern and progress as JSON or prints the chart. To continue elsewhere, choose **Patterns → Import**. Each import adds a separate copy. The JSON includes the last row jump so you can undo it after transfer. Design edit history stays on the original device.
 
 [Transfer and recovery tests](evidence.md) · [Source](https://github.com/susuky/productive-ui/tree/main/docs/apps/fieldwork) · [MIT license](../../../LICENSE) · [Manrope license](Manrope-OFL.txt) · [Newsreader license](Newsreader-OFL.txt)

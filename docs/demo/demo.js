@@ -69,7 +69,8 @@ let scene = ['inbox','editor','analytics'].includes(params.get('scene')) ? param
 let mode = params.get('mode') === 'before' ? 'before' : 'after';
 let selectedTicket = state.tickets.some(t=>t.id===returnView.selectedTicket) ? returnView.selectedTicket : state.tickets.find(t=>t.status!=='archived')?.id ?? null;
 let selectedNote = state.notes.some(n=>n.id===recoveredSelection) ? recoveredSelection : state.notes[0]?.id ?? null;
-let inboxQuery = '', inboxFilter = 'active', detailOpen = returnView.scene===scene ? returnView.detailOpen===true : scene==='editor'&&state.documentView?.detailOpen===true, notesQuery = '';
+let replyPosition = returnView.replyPosition || null;
+let inboxQuery = returnView.inboxQuery || '', inboxFilter = returnView.inboxFilter || 'active', detailOpen = returnView.scene===scene ? returnView.detailOpen===true : scene==='editor'&&state.documentView?.detailOpen===true, notesQuery = '';
 let range = 14, analyticsView = 'chart', editorPreview = true;
 let undoArchive = null, toastTimer;
 const positions = new Map(state.documentView?.positions);
@@ -246,8 +247,13 @@ function toast(message,action,callback,completed=false) {
   box.hidden=false;placeToast();
   if(!action)toastTimer=setTimeout(()=>{box.hidden=true;},4200);
 }
+function saveView() {
+  const activeDraft = ticketById()?.draft?.trim();
+  const reply = activeDraft ? {inboxQuery,inboxFilter,replyPosition} : {};
+  try{localStorage.setItem(storageKey+'.view',JSON.stringify({scene,selectedTicket,detailOpen,...reply}));}catch(_){}
+}
 function setUrl() {
-  try{localStorage.setItem(storageKey+'.view',JSON.stringify({scene,selectedTicket,detailOpen}));}catch(_){}
+  saveView();
   const u=new URL(location.href);u.searchParams.set('scene',scene);u.searchParams.set('mode',mode);
   try {history.replaceState(null,'',u);} catch (_) {}
 }
@@ -292,6 +298,10 @@ function rememberWorkspacePosition() {
   const content=$('.thread-content') || documentScrollport() || $('.analytics-workspace');
   if(content && content.clientHeight) positions.set(renderedScene+'-'+renderedRecord,content.scrollTop);
   if(renderedScene==='editor')rememberDocumentPosition(renderedRecord);
+  const reply=$('#reply-text');
+  if(renderedScene==='inbox' && reply?.clientHeight && reply.value.trim()){
+    replyPosition={id:renderedRecord,start:reply.selectionStart,end:reply.selectionEnd,direction:reply.selectionDirection,scrollTop:reply.scrollTop,threadTop:content.scrollTop};
+  }
 }
 function render() {
   $('.demo-bar').append($('.demo-options'));
@@ -317,7 +327,31 @@ function render() {
   }
   placeTransfer();placeToast();bindWorkspaceMenus();
 }
-function changeScene(next){$('.scene-picker').open=false;if(next===scene)return;const fromSidebar=document.activeElement?.matches('[data-nav]');scene=next;detailOpen=false;render();if(fromSidebar)$('[data-nav="'+scene+'"]')?.focus();}
+function resumeReply() {
+  const reply=$('#reply-text');
+  if(mode!=='after'||!reply?.value.trim()||!reply.clientHeight)return;
+  reply.focus({preventScroll:true});
+  if(replyPosition?.id===selectedTicket){
+    const {start,end,direction,scrollTop}=replyPosition;
+    reply.setSelectionRange(start,end,direction);
+    reply.scrollTop=scrollTop;
+    $('.thread-content').scrollTop=replyPosition.threadTop;
+  }else{
+    reply.setSelectionRange(reply.value.length,reply.value.length);
+  }
+  fitReply();
+}
+function changeScene(next){
+  $('.scene-picker').open=false;
+  if(next===scene)return;
+  const fromSidebar=document.activeElement?.matches('[data-nav]');
+  scene=next;
+  const ticket=ticketById();
+  detailOpen=Boolean(scene==='inbox'&&mode==='after'&&ticket?.draft.trim()&&ticket.status!=='archived');
+  render();
+  if(detailOpen)resumeReply();
+  else if(fromSidebar)$('[data-nav="'+scene+'"]')?.focus();
+}
 function visibleTickets() {
   return state.tickets.filter(t=>(inboxFilter==='archived'?t.status==='archived':inboxFilter==='open'?t.status==='open':inboxFilter==='waiting'?t.status==='waiting':t.status!=='archived')&&(t.name+' '+t.email+' '+t.subject+' '+t.body+' '+t.replies.join(' ')).toLowerCase().includes(inboxQuery.toLowerCase()));
 }
@@ -334,7 +368,7 @@ function inbox() {
 function ticketList() {
  const tickets=visibleTickets();
  if(!tickets.length)return '<div class="empty"><strong>No conversations</strong>'+(inboxQuery?'Try a different search.':inboxFilter==='archived'?'Archived messages will appear here.':'You are all caught up.')+'</div>';
- return tickets.map(t=>'<button class="ticket '+(selectedTicket===t.id?'selected':'')+'" data-ticket="'+t.id+'" data-record aria-pressed="'+(selectedTicket===t.id)+'"><span class="ticket-avatar" aria-hidden="true">'+esc(t.name.split(/\s+/).map(x=>x[0]).slice(0,2).join(''))+'</span><span class="ticket-copy"><span class="ticket-top"><span class="ticket-name">'+esc(t.name)+'</span>'+(t.draft?.trim()?'<span class="ticket-draft">Draft</span>':t.status==='open'?'<span class="ticket-dot" aria-label="Needs reply"></span>':'')+'<span class="ticket-time">'+activityTime('conversation',t.id)+'</span></span><span class="ticket-subject">'+esc(t.subject)+'</span><span class="ticket-preview">'+esc(t.preview)+'</span></span></button>').join('');
+ return tickets.map(t=>'<button class="ticket '+(selectedTicket===t.id?'selected':'')+'" data-ticket="'+t.id+'" data-record aria-pressed="'+(selectedTicket===t.id)+'"><span class="ticket-avatar" aria-hidden="true">'+esc(t.name.split(/\s+/).map(x=>x[0]).slice(0,2).join(''))+'</span><span class="ticket-copy"><span class="ticket-top"><span class="ticket-name">'+esc(t.name)+'</span>'+(t.draft?.trim()?'<span class="ticket-draft">Draft</span>':t.status==='open'?'<span class="ticket-dot" aria-label="Needs reply"></span>':'')+'<span class="ticket-time">'+activityTime('conversation',t.id)+'</span></span><span class="ticket-subject">'+esc(t.subject)+'</span><span class="ticket-preview">'+esc(t.draft?.trim()||t.preview)+'</span></span></button>').join('');
 }
 function thread() {
   const t=ticketById();
@@ -374,7 +408,8 @@ function fitReply(){
   if(document.activeElement===field){
     const form=$('#reply-form'),region=$('.thread-content');
     const clipped=form.getBoundingClientRect().bottom-region.getBoundingClientRect().bottom;
-    if(clipped>0)region.scrollTop+=clipped;
+    if(clipped>0&&form.offsetHeight<=region.clientHeight)region.scrollTop+=clipped;
+    else if(field.getBoundingClientRect().top>=region.getBoundingClientRect().bottom)field.scrollIntoView({block:'start'});
   }
 }
 function bindThread() {
@@ -393,7 +428,24 @@ function bindThread() {
     undoArchive={id:t.id,status:t.status,filter:inboxFilter,detail:detailOpen};t.archivedFrom=t.status;t.status='archived';const stored=persistActivity('archive',t.id);selectedTicket=visibleTickets()[0]?.id??null;detailOpen=false;render();$('#inbox-filter')?.focus({preventScroll:true});
     toast(stored?'Conversation archived.':'Conversation archived in this tab. Browser storage is unavailable.','Undo',()=>{const undo=state.tickets.find(x=>x.id===undoArchive?.id);if(undo){undo.status=undoArchive.status;delete undo.archivedFrom;selectedTicket=undo.id;inboxFilter=undoArchive.filter;detailOpen=undoArchive.detail;const restored=persistActivity('restore',undo.id);render();(detailOpen&&matchMedia('(max-width:760px)').matches?$('#back-inbox'):$('[data-ticket="'+undo.id+'"]'))?.focus();toast(restored?'Conversation restored.':'Conversation restored in this tab. Browser storage is unavailable.');}undoArchive=null;});
   });
-  $('#reply-text')?.addEventListener('input',e=>{fitReply();const t=ticketById();t.draft=e.target.value;$('#send-reply').disabled=!t.draft.trim();const kept=persist(),signal=$('#reply-draft-state');signal.hidden=!t.draft.trim();signal.textContent=kept?'Draft kept':'Kept in this tab';if(!kept)toast('Draft kept in this tab. Browser storage is unavailable.');});
+  $('#reply-text')?.addEventListener('input',e=>{
+    fitReply();
+    const ticket=ticketById(),hadDraft=Boolean(ticket.draft.trim());
+    ticket.draft=e.target.value;
+    const draft=ticket.draft.trim();
+    if(hadDraft!==Boolean(draft)){
+      $('#ticket-list').innerHTML=ticketList();
+      bindTicketList();
+    }else{
+      const preview=$('[data-ticket="'+selectedTicket+'"] .ticket-preview');
+      if(preview)preview.textContent=draft||ticket.preview;
+    }
+    $('#send-reply').disabled=!draft;
+    const kept=persist(),signal=$('#reply-draft-state');
+    signal.hidden=!draft;
+    signal.textContent=kept?'Draft kept':'Kept in this tab';
+    if(!kept)toast('Draft kept in this tab. Browser storage is unavailable.');
+  });
   $('#reply-form')?.addEventListener('submit',e=>{e.preventDefault();sendReply();});
   $('#reply-text')?.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();sendReply();}});
 }
@@ -861,7 +913,7 @@ $('#notes-import-dialog form').addEventListener('submit',event=>{
       const saved=savedNotes.find(item=>item.id===n.id);
       if(noteChanged(n,saved)){dirtyNotes.add(n.id);histories.set(n.id,{past:[{title:saved?.title??'Untitled',body:saved?.body??'',...(saved?.attachments?{attachments:saved.attachments}:{})}],future:[]});}
     }
-    inboxQuery='';inboxFilter='active';undoArchive=null;scene='inbox';
+    inboxQuery='';inboxFilter='active';undoArchive=null;replyPosition=null;scene='inbox';
   }
   notesQuery='';positions.clear();renderedScene=null;editorPreview=true;detailOpen=false;render();
   toast(next.kind==='notes'?'Imported '+next.notes.length+' documents.':'Workspace imported.',null,null,true);
@@ -1019,6 +1071,7 @@ addEventListener('pagehide',()=>{
     if(!saved)return;
     const workspace=JSON.parse(saved);
     workspace.documentView=documentViewSnapshot();
+    saveView();
     localStorage.setItem(storageKey,JSON.stringify(workspace));
   } catch (_) {}
 });
@@ -1053,5 +1106,6 @@ addEventListener('resize',()=>document.querySelectorAll('details[open]').forEach
 
 addEventListener('resize',placeTransfer);
 render();
+if(scene==='inbox'&&detailOpen)resumeReply();
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 })();

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <title>Subtitle Studio by susuky — Open-source SRT &amp; WebVTT editor</title>
+  <meta name="description" content="Fix subtitle timing and text in your browser without uploading video. Try a 12-second clip, shift one cue or the whole track, then download SRT or WebVTT.">
+  <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/subtitle-studio/">
+  <meta property="og:title" content="Subtitle Studio by susuky — Open-source SRT &amp; WebVTT editor">
+  <meta property="og:description" content="Fix subtitle timing and text in your browser without uploading video. Try a 12-second clip, shift one cue or the whole track, then download SRT or WebVTT.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://susuky.github.io/productive-ui/apps/subtitle-studio/">
+  <meta property="og:image" content="https://susuky.github.io/productive-ui/apps/subtitle-studio/preview.jpg">
+  <meta property="og:image:alt" content="A sunset sail with the current subtitle, a timed track and four editable cues">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Subtitle Studio",
+  "description": "Fix subtitle timing and text in your browser without uploading video. Try a 12-second clip, shift one cue or the whole track, then download SRT or WebVTT.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Modern browser",
+  "url": "https://susuky.github.io/productive-ui/apps/subtitle-studio/",
+  "author": {
+    "@type": "Person",
+    "name": "susuky",
+    "url": "https://github.com/susuky"
+  },
+  "license": "https://github.com/susuky/productive-ui/blob/main/LICENSE",
+  "isAccessibleForFree": true,
+  "featureList": [
+    "Import UTF-8 SRT or WebVTT",
+    "Preview subtitles on local video",
+    "Move one cue or the entire track by 100 ms",
+    "Download SRT or WebVTT"
+  ],
+  "screenshot": "https://susuky.github.io/productive-ui/apps/subtitle-studio/preview.jpg",
+  "isPartOf": {
+    "@type": "SoftwareSourceCode",
+    "name": "Productive UI",
+    "codeRepository": "https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio"
+  }
+}</script>
+</head>
+<body>
+<header>
+  <h1 aria-label="Subtitle Studio"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill="#92f3d5" d="M5 3h24q4 0 4 4v17q0 4-4 4H16l-8 5v-5H5q-4 0-4-4V7q0-4 4-4Z"/><path d="M7 13h7m3 0h10M7 19h12m3 0h5" stroke="#111318" stroke-width="3"/></svg><b>Subtitle</b> <span>Studio</span></h1>
+  <button id="files" aria-haspopup="dialog">Files <span aria-hidden="true">⌄</span></button>
+  <span id="save" role="status"></span>
+  <nav class="credit" aria-label="Project"><a href="https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio">susuky<span> / Source</span></a> · <a href="https://github.com/susuky/productive-ui/blob/main/LICENSE">MIT</a></nav>
+  <button id="undo" title="Undo (Ctrl or ⌘ Z)" aria-label="Undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M4 10h10a7 7 0 0 1 7 7v2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Undo</span></button>
+  <button class="primary" id="export" aria-label="Download VTT subtitles (WebVTT)" disabled><span>Download </span>VTT ↓</button>
+  <button id="srt" aria-label="Download SRT subtitles (plain text)" title="Download plain-text SRT" disabled>SRT ↓</button>
+</header>
+<main>
+  <div id="alert" role="alert" hidden></div>
+  <section id="welcome">
+    <article>
+      <h2>Fix subtitle<br>timing<span>.</span></h2>
+      <p>Edit SRT and WebVTT captions against your video in this free, open-source browser editor. Your files stay on this device.</p>
+      <div class="actions"><button class="primary" data-open="video">Open video</button><button data-open="vtt">Import VTT / SRT</button></div>
+      <button data-open="json" class="link">Restore a project</button>
+    </article>
+    <button data-demo class="cover">
+      <video src="sundown.webm#t=3.1" preload="metadata" muted playsinline aria-hidden="true"></video>
+      <span><strong>▶　Try Sundown</strong>　12 s · 4 cues</span>
+    </button>
+    <noscript>Enable JavaScript to edit. Download the practice files below to try them in another player.</noscript>
+    <details id="practice" open>
+      <summary>Fix a caption that appears 100 ms early</summary>
+      <div class="lesson">
+        <div>
+          <p>In the <a href="early.srt" download>practice SRT</a>, cue 02 starts at 3.000 s, just before the second bell in <a href="sundown.webm" download>Sundown</a>. Open the cue, tap <b>+100 ms</b> once, then play it back. Download SRT or WebVTT.</p>
+          <div class="actions"><button data-demo="early">Open early cue</button><span>3.100–5.600 s · <a href="synced.srt" download>Fixed SRT</a> · <a href="sundown.vtt" download>Original VTT</a></span></div>
+        </div>
+        <p>Check your download in the <a href="playback.html">native video player</a> or read the <a href="evidence.md">playback results</a> or try a <a href="timed.vtt" download>bilingual edit</a>. For a delay across the entire video, choose <b>All cues</b> and shift the track together.<br><a href="model.js">Subtitle parser</a> · <a href="app.js">Editor code</a></p>
+      </div>
+    </details>
+  </section>
+  <div id="editor" hidden>
+    <section class="deck" aria-label="Video and timeline">
+      <div id="screen">
+        <video id="film" playsinline preload="auto" aria-label="Video preview"></video>
+        <div id="subtitles" aria-hidden="true"></div>
+        <button id="reconnect" data-open="video">Open video</button>
+      </div>
+      <div class="transport">
+        <button id="play" aria-label="Play" title="Play or pause (K)"></button>
+        <output id="clock" aria-live="off"></output>
+        <input id="seek" type="range" min="0" step="1" value="0" aria-label="Playhead in milliseconds">
+        <span id="length"></span>
+        <button id="speed" title="Change playback speed">1×</button>
+      </div>
+      <div id="track" aria-hidden="true" title="Jump to a cue"><div id="markers"></div><div id="head"></div></div>
+      <div class="source"><button class="link" data-open="video" id="movie"></button><button class="link" id="keys">Keyboard shortcuts</button></div>
+    </section>
+    <section class="script" aria-label="Subtitles">
+      <div class="nav">
+        <h2 id="number">Cues</h2>
+        <button id="prev" aria-label="Previous cue" title="Previous cue (P)">‹</button>
+        <button id="next" aria-label="Next cue" title="Next cue (N)">›</button>
+        <button id="add" title="Add at playhead">+ Cue</button>
+        <button id="remove" aria-label="Delete cue" title="Delete cue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18m-12 0V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      </div>
+      <div id="fields">
+        <div class="times">
+          <div><label for="start">Start</label><button data-set="start" title="Set start at playhead" aria-label="Set here, start at playhead">Set here</button><input id="start" spellcheck="false"></div>
+          <div><label for="end">End</label><button data-set="end" title="Set end at playhead" aria-label="Set here, end at playhead">Set here</button><input id="end" spellcheck="false"></div>
+        </div>
+        <div class="adjust">
+          <button id="earlier" aria-label="−100 ms move earlier" title="Earlier ([)">−100 ms</button>
+          <select id="target" aria-label="Adjust timing for"><option value="both">Move cue</option><option value="start">Start</option><option value="end">End</option><option value="all">All cues</option></select>
+          <button id="later" aria-label="+100 ms move later" title="Later (])">+100 ms</button>
+        </div>
+        <textarea id="caption" rows="2" placeholder="Type a caption" aria-label="Caption text" spellcheck="true"></textarea>
+      </div>
+      <div id="message" role="status"></div>
+      <div class="listhead"><h3 id="filename"></h3><button class="link" data-open="vtt">Import VTT / SRT</button></div>
+      <div id="rows"></div>
+    </section>
+  </div>
+</main>
+<dialog id="menu" aria-labelledby="heading">
+ <form method="dialog"><h2 id="heading">Files</h2><button aria-label="Close">×</button></form>
+ <div id="options">
+  <button data-open="video">Open or replace video</button><button data-open="vtt">Import WebVTT or SRT</button>
+  <button id="backup">Download project JSON</button><button data-open="json">Restore project JSON</button>
+  <p>Project files contain the subtitles and undo history. Reopen your original video on the other device.</p>
+  <div class="actions"><button data-demo>Try Sundown</button><button id="clear">New project</button></div>
+  <p><a href="sundown.webm" download>Sample video</a> · <a href="sundown.vtt" download>Sample VTT</a> · <button class="link" data-demo="early">Open early cue</button></p>
+  <p><a href="playback.html">Check your export</a> · <a href="https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio">Guide &amp; source</a> · <a href="https://github.com/susuky/productive-ui/blob/main/LICENSE">MIT</a></p>
+ </div>
+ <div id="shortcuts" hidden>
+   <p><kbd>K</kbd> or Space　 Play / pause</p><p><kbd>[</kbd> <kbd>]</kbd>　Earlier / later by 100 ms</p><p>Hold Shift for 10 ms. Choose Start, End, Move cue or All cues above the caption.</p>
+   <p><kbd>P</kbd> <kbd>N</kbd>　Previous / next cue</p><p><kbd>I</kbd> <kbd>O</kbd>　Set start / end here</p><p><kbd>Ctrl / ⌘ Z</kbd>　Undo</p>
+ </div>
+</dialog>
+<input hidden type="file" id="video" accept="video/*"><input hidden type="file" id="vtt" accept=".vtt,.srt,text/vtt,application/x-subrip"><input hidden type="file" id="json" accept=".json,application/json">
+</body>
+</html>

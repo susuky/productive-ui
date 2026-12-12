@@ -350,6 +350,44 @@ h3 { font-size: 1rem; margin-block: .8rem; }
   #chart { --unit: clamp(max(24px,1.5rem), (100cqi - 1.3rem) / var(--width),38px); }
   .column b { padding-inline-start: .12rem; }
 }
+.in-progress .bracelet { border: 0; padding: 0; margin-block-end: 1rem; }
+.in-progress .bracelet > .line { margin-block-end: .25rem; }
+.in-progress #dimensions, .in-progress #marker, #mobileCount { display: none; }
+#strip[role="slider"] { cursor: crosshair; min-block-size: 44px; touch-action: pan-y; user-select: none; }
+#strip[role="slider"]::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: var(--cursor);
+  inset-block: 0;
+  inline-size: max(4px,var(--column));
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
+  border-radius: 2px;
+  pointer-events: none;
+}
+#seek { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+#seek label { font-size: .95rem; }
+#seek button, #rowNumber { min-block-size: 44px; border: 1px solid #718478; padding: .4rem .65rem; border-radius: .5rem; }
+#rowNumber { inline-size: 4.5em; text-align: center; padding-inline: .15rem; appearance: textfield; }
+#rowNumber::-webkit-inner-spin-button { appearance: none; }
+#undoJump { color: var(--accent); }
+#seek button[hidden], #seek[hidden] { display:none; }
+#weaving > #meter { margin-block: .4rem .25rem; }
+#count { color: var(--ink); font-weight: 800; font-size: 1.16rem; }
+@media(max-width:52rem) {
+  .in-progress .bracelet h2 { display:none; }
+  .in-progress .bracelet #seek { flex: 1; }
+  #mobileCount { display: block; color: var(--ink); font-weight: 800; }
+  .progress > div { font-size: .88rem; text-align: end; }
+  #seek #undoJump { margin-inline-start: auto; }
+}
+@media(max-width:37rem) {
+  .in-progress .bracelet { margin-block-end: .55rem; }
+  #seek label { font-size: .88rem; }
+  #rowNumber { inline-size: 3.8em; }
+  #seek button { font-size: .9rem; padding-inline: .55rem; }
+  #seek { gap: .3rem; }
+}
 @media print {
   header, main, dialog { display: none; }
   :root { background: white; color: black; }

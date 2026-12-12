@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check a WebVTT export with Sundown | Subtitle Studio</title>
+  <meta name="description" content="Play the original and edited captions on a 12-second film, then try your own Sundown .vtt in the browser's native video player.">
+  <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/subtitle-studio/playback.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Check a WebVTT export with Sundown | Subtitle Studio">
+  <meta property="og:description" content="Play the original and edited captions on a 12-second film, then try your own Sundown .vtt in the browser's native video player.">
+  <meta property="og:url" content="https://susuky.github.io/productive-ui/apps/subtitle-studio/playback.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="player">
+  <a href="./">← Subtitle Studio</a>
+  <h1>Check your Sundown export</h1>
+  <p>Play the second bell. The edited caption should appear at <b>3.200 s</b> and disappear at <b>5.700 s</b>. Use the player’s captions menu to switch between the two tracks.</p>
+  <video controls playsinline preload="metadata" src="sundown.webm" aria-label="Sundown with selectable captions">
+    <track kind="captions" src="timed.vtt" srclang="en" label="Edited · 中文 + English" default>
+    <track kind="captions" src="sundown.vtt" srclang="en" label="Original · English">
+  </video>
+  <div id="custom" hidden>
+    <label for="file">Play your downloaded Sundown VTT</label>
+    <input id="file" type="file" accept=".vtt,text/vtt">
+    <output id="result" for="file"></output>
+  </div>
+  <p><a href="sundown.vtt" download>Original VTT</a> · Cue 02, 3.100–5.600 s<br>A higher note follows.</p>
+  <p><a href="timed.vtt" download>Edited VTT</a> · Cue 02, 3.200–5.700 s<br><span lang="zh-Hant">聽到第二聲。</span><br>A higher note follows.</p>
+  <p>To reproduce the edit, open <a href="./">Subtitle Studio</a> and choose <b>Try Sundown</b>. With <b>Move cue</b> selected, press <b>+100 ms</b> once, insert the Chinese line above the English text and choose <b>Download VTT</b>. The other three cues keep their times.</p>
+  <nav><a href="sundown.webm" download>Download video</a> · <a href="https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio">Source by susuky</a></nav>
+</main>
+<script>
+  const player = document.querySelector('video')
+  const input = document.getElementById('file')
+  const result = document.getElementById('result')
+  document.getElementById('custom').hidden = false
+  let local
+  input.onchange = () => {
+    const file = input.files[0]
+    if (!file) return
+    if (local) URL.revokeObjectURL(local.src)
+    for (const track of player.textTracks) track.mode = 'disabled'
+    player.querySelectorAll('track').forEach(track => track.remove())
+    player.pause()
+    local = document.createElement('track')
+    local.kind = 'captions'
+    local.label = 'Your export'
+    local.srclang = 'en'
+    local.src = URL.createObjectURL(new Blob([file], {type:'text/vtt'}))
+    const track = local.track
+    result.textContent = ''
+    local.onload = () => {
+      for (const other of player.textTracks) other.mode = other === track ? 'showing' : 'disabled'
+      const cues = track.cues
+      if (!cues.length) return local.onerror()
+      const second = cues[1]
+      result.textContent = cues.length + (cues.length === 1 ? ' cue' : ' cues') +
+        (second ? ' · Cue 02, ' + second.startTime.toFixed(3) + '–' + second.endTime.toFixed(3) + ' s' : '')
+      player.currentTime = 2.9
+    }
+    local.onerror = () => { result.textContent = 'No captions loaded. Choose a WebVTT export from the Sundown example.' }
+    for (const t of player.textTracks) t.mode = 'disabled'
+    player.append(local)
+    track.mode = 'showing'
+  }
+</script>
+</body>
+</html>

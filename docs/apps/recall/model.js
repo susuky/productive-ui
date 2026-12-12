@@ -22,6 +22,31 @@ const Recall = (() => {
     }
   }
 
+  function compareCSV(deck, rows) {
+    const key = value => value.trim().normalize('NFC');
+    const existing = new Map(), incoming = new Map();
+    const identical = [], additions = [], conflicts = [];
+    deck.cards.forEach(({ front, back }, index) => {
+      const k = key(front);
+      if (!existing.has(k)) existing.set(k, []);
+      existing.get(k).push({ back, index });
+    });
+    for (const [front, back] of rows) {
+      const k = key(front), prior = existing.get(k) || [];
+      if (!incoming.has(k)) incoming.set(k, { front, prior, answers: [] });
+      const { answers } = incoming.get(k);
+      if (prior.some(c => key(c.back) === key(back)) || answers.some(a => key(a) === key(back))) {
+        identical.push([front, back]);
+      } else answers.push(back);
+    }
+    for (const row of incoming.values()) {
+      if (!row.answers.length) continue;
+      if (row.prior.length || row.answers.length > 1) conflicts.push(row);
+      else additions.push([row.front, row.answers[0]]);
+    }
+    return { additions, identical, conflicts };
+  }
+
   function dueToday(d) {
     const today = day();
     const queued = new Set(d.queue);
@@ -130,5 +155,5 @@ const Recall = (() => {
     return data;
   }
 
-  return { key, intervals, day, deck, add, dueToday, grade, undo, remove, parseCSV, read };
+  return { key, intervals, day, deck, add, dueToday, grade, undo, remove, parseCSV, compareCSV, read };
 })();
