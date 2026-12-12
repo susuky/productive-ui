@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fieldbook · Fossil catalog</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="shell nav">
+      <a id="home" href="#catalog" aria-label="Fieldbook catalog"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M23 22c2-4-4-6-6-2s3 10 9 6c8-5 2-17-8-15C3 14 8 36 23 34c22-3 18-35-6-31C3 5-3 23 8 35M28 33l-3-6m10-1-6-3m7-6-6 1m2-8-5 4m-2-10-2 7m-6-8 1 8M9 7l5 6M4 14l7 3m-8 5 7-1m-5 9 6-4"/></svg><span>Fieldbook</span></a>
+      <div class="actions">
+        <button id="download" aria-label="Download catalog JSON"><i data-icon="down"></i><span>Catalog JSON</span></button>
+        <button id="tray-toggle" class="solid" aria-controls="tray" aria-expanded="false"><i data-icon="tray"></i><span><span class="wide">Teaching </span>tray</span><b id="tray-count">0</b></button>
+      </div>
+    </div>
+  </header>
+  <div class="shell" id="problem" role="alert"></div>
+  <main class="shell" data-pane="catalog">
+    <section id="catalog" aria-labelledby="catalog-title">
+      <div class="bar">
+        <h1 id="catalog-title" tabindex="-1">Fossil catalog</h1>
+        <output id="count">Loading…</output>
+      </div>
+      <div class="filters">
+        <label class="search"><i data-icon="find"></i><input type="search" id="query" aria-label="Search specimens" placeholder="Search specimens, sites, IDs…"></label>
+        <label><select id="group" aria-label="Group"><option value="">All groups</option></select></label>
+      </div>
+      <div class="columns row" aria-hidden="true"><span>Specimen / locality</span><span>Length</span><span>Width</span><span>Tray</span></div>
+      <ul id="records"></ul>
+      <div class="empty" id="no-match" hidden>No matching specimens<button id="clear">Clear filters</button></div>
+    </section>
+    <div id="inspector">
+      <section id="detail" aria-labelledby="identity" hidden>
+        <div class="bar tight">
+          <button class="back" id="back"><i data-icon="back"></i><span>Catalog</span></button>
+          <span id="kind"></span>
+          <button id="pick"></button>
+        </div>
+        <h2 id="identity" tabindex="-1"><span id="accession"></span><em id="species"></em></h2>
+        <figure>
+          <div id="drawing" aria-hidden="true"></div>
+          <figcaption><span>Length <strong id="length"></strong></span><span>Width <strong id="width"></strong></span></figcaption>
+        </figure>
+        <dl><dt>Locality</dt><dd id="locality"></dd><dt>Formation</dt><dd id="formation"></dd><dt>Age</dt><dd id="age"></dd></dl>
+        <div id="reading">
+          <div class="bar">
+            <h3>Field note</h3>
+            <span id="feedback" role="status"></span>
+            <button id="edit"><i data-icon="edit"></i>Edit record</button>
+          </div>
+          <p id="note"></p>
+        </div>
+        <form id="editor" hidden novalidate>
+          <div class="dimensions">
+            <label>Length (mm)<input id="edit-length" type="number" min="0" step="any" inputmode="decimal" required></label>
+            <label>Width (mm)<input id="edit-width" type="number" min="0" step="any" inputmode="decimal" required></label>
+          </div>
+          <label>Note<textarea id="edit-note" rows="3"></textarea></label>
+          <div role="alert" id="invalid"></div>
+          <div class="actions"><button class="solid" type="submit">Save</button><button type="button" id="cancel">Cancel</button></div>
+        </form>
+        <details id="log">
+          <summary>Record history <span id="history-count"></span></summary>
+          <p id="no-history">No edits yet.</p>
+          <ol id="history"></ol>
+        </details>
+      </section>
+      <section id="tray" aria-labelledby="tray-title" hidden>
+        <div class="bar tight">
+          <button class="back" id="close-tray"><i data-icon="back"></i>Catalog</button>
+          <button id="tray-json" class="solid" aria-label="Download tray JSON"><i data-icon="down"></i>Tray JSON</button>
+        </div>
+        <h2 id="tray-title" tabindex="-1">Teaching tray <span id="amount"></span></h2>
+        <div class="empty" id="empty-tray"><i data-icon="tray"></i><strong>Your tray is empty</strong>Use + in the catalog to add specimens.</div>
+        <ol id="picks"></ol>
+      </section>
+      <div class="empty" id="unselected" hidden>Select a specimen to view its record.</div>
+    </div>
+  </main>
+  <div class="sr" role="status" id="announce"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

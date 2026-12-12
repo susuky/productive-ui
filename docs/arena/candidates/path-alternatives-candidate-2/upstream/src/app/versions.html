@@ -1,0 +1,93 @@
+<section class="versions" aria-label="Path versions">
+  <div class="controls">
+    @if (naming) {
+      <form
+        (submit)="$event.preventDefault(); save()"
+        (keydown.escape)="edit(false); $event.stopPropagation()"
+      >
+        <input
+          id="version-name"
+          aria-label="Version name"
+          placeholder="Version name"
+          autocomplete="off"
+          [value]="draft"
+          (input)="draft = $any($event.target).value; error = ''"
+          [attr.aria-invalid]="!!error"
+          aria-describedby="version-error"
+        />
+        <button type="submit" class="primary" aria-label="Save version">Save</button>
+        <button type="button" aria-label="Cancel new version" (click)="edit(false)">
+          <mat-icon>close</mat-icon>
+        </button>
+        <div role="alert" id="version-error">{{ error }}</div>
+      </form>
+    } @else {
+      @if (reference(); as ref) {
+        <button
+          class="phone-reference"
+          [attr.aria-label]="'Stop comparing ' + ref.name"
+          (click)="reference.set(null)"
+        >
+          <i></i><span>{{ ref.name }}</span
+          ><mat-icon>close</mat-icon>
+        </button>
+      }
+      <div class="heading" [class.has-reference]="reference()">
+        <strong>Versions</strong>
+        <span class="working" [title]="current()?.name || ''">{{
+          current()?.name || 'Working path'
+        }}</span>
+      </div>
+      <button id="new-version" class="primary" (click)="edit(true)">
+        <mat-icon>add</mat-icon>Save version
+      </button>
+    }
+  </div>
+  @if (saved().length) {
+    <div id="version-list">
+      @for (v of thumbnails(); track v.name) {
+        <div
+          class="saved-version"
+          [class.compared]="reference()?.name === v.name"
+          role="group"
+          [attr.aria-label]="v.name"
+        >
+          <div class="name">
+            <svg aria-hidden="true" [attr.viewBox]="v.frame">
+              <path
+                [attr.d]="v.path"
+                fill="currentColor"
+                fill-opacity=".25"
+                stroke="currentColor"
+                stroke-width="1.25"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+            <span [title]="v.name">{{ v.name }}</span>
+            @if (v.path === path()) {
+              <mat-icon title="Matches working path">check</mat-icon>
+            }
+          </div>
+          <div class="actions">
+            <button
+              (click)="compare(v)"
+              [attr.aria-label]="'Compare ' + v.name"
+              [attr.aria-pressed]="reference()?.name === v.name"
+            >
+              <i></i>Compare
+            </button>
+            <button
+              (click)="restore.emit(v); status = 'Restored ' + v.name"
+              [attr.aria-label]="'Restore ' + v.name"
+            >
+              Restore
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <span class="hint">Save an outline to compare it as you edit.</span>
+  }
+  <span class="sr-only" role="status">{{ status }}</span>
+</section>

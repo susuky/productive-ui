@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c111c">
+  <title>Observing night</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="art.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <svg class="brand" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M4 18 29 6l5 11-26 8zM28 5l6 13M5 21l-4 2M19 22l-8 14m8-14 8 14m-8-14v12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+        <path fill="currentColor" d="m9 1 1.7 5L16 8l-5.3 1.5L9 15l-2-5.5L2 8l5-2z"/>
+      </svg>
+      <b id="club"></b>
+      <span id="sample" hidden>Sample data</span>
+      <div class="files">
+        <button id="open" title="Open night JSON" aria-label="Open night JSON" data-icon="folder"><span>Open</span></button>
+        <input type="file" accept=".json,application/json" id="file" hidden>
+        <button id="download" title="Download whole night as JSON" aria-label="Download JSON for whole night" data-icon="download" disabled><span>Download<span class="wide"> JSON</span></span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Observing night</h1>
+      <div id="meta"></div>
+    </div>
+    <div id="message" role="alert" hidden><span></span><button id="dismiss" aria-label="Dismiss message" data-icon="close"></button></div>
+    <p id="loading" role="status">Opening night…</p>
+    <div id="desk" hidden>
+      <section aria-label="Target queue">
+        <div class="tools">
+          <div class="summary">
+            <button id="next" title="Go to next planned target"></button>
+            <div id="progress"></div>
+          </div>
+          <div class="finder">
+            <label for="find" data-icon="search"><span class="sr">Search by name or catalog ID</span></label>
+            <input type="search" id="find" placeholder="Search by name or catalog ID" autocomplete="off" spellcheck="false">
+            <span id="matches" role="status"></span>
+            <button id="clear" data-icon="close" aria-label="Clear search" hidden></button>
+          </div>
+        </div>
+        <ol id="queue"></ol>
+        <div id="empty" hidden>No matching targets. <button id="reset">Show all</button></div>
+      </section>
+      <div id="side"></div>
+    </div>
+    <div class="sr" role="status" id="feedback"></div>
+  </main>
+  <article id="editor" aria-labelledby="identity" hidden>
+    <div class="hero">
+      <img alt="" id="chart">
+      <div class="heroContent">
+        <div class="detail"><span id="catalog"></span><span id="badge"></span></div>
+        <h2 id="identity"></h2>
+      </div>
+    </div>
+    <div id="fields">
+      <div id="details"></div>
+      <div class="choices">
+        <button id="observe" data-icon="check">Observed</button>
+        <button id="skip" data-icon="skip">Skip</button>
+      </div>
+      <div class="noteHead"><label for="note">Notes</label>
+        <button id="restore" data-icon="back" hidden>Return to planned</button>
+        <span id="save"></span></div>
+      <textarea id="note" rows="4" placeholder="Add an observing note…"></textarea>
+    </div>
+  </article>
+  <dialog aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">Open this night?</h2>
+    <p id="incoming"></p>
+    <p>This will replace the night saved in this browser.</p>
+    <div class="confirm">
+      <button id="cancel">Cancel</button>
+      <button id="replace">Open night</button>
+    </div>
+  </dialog>
+</body>
+</html>

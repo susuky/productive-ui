@@ -23,8 +23,8 @@ const server=createServer(async(req,res)=>{
   }catch{res.writeHead(404).end('Not found');}
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-const url='http://127.0.0.1:'+server.address().port+'/apps/scope/';
-const browser=await chromium.launch({headless:true,...(process.argv[2]==='chrome'?{channel:'chrome'}:{})}), contexts=[];
+const url=process.argv.find(arg=>/^https?:\/\//.test(arg))||'http://127.0.0.1:'+server.address().port+'/apps/scope/';
+const browser=await chromium.launch({headless:true,...(process.argv.includes('chrome')?{channel:'chrome'}:{})}), contexts=[];
 let page,persistent;
 const done=name=>{checks.push(name);console.log('PASS '+name);};
 async function createPage(){

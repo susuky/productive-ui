@@ -28265,6 +28265,2042 @@ window.ARENA_RESULTS = [
   {
     "kind": "agent-evaluation",
     "prompt": "arena/confirmation/fossil-catalog/TASK.md",
+    "id": "fossil-catalog-candidate-2",
+    "task": "fossil-catalog",
+    "arm": "productive-ui",
+    "condition": "candidate",
+    "armName": "Productive UI working-state revision",
+    "repetition": 2,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/susuky/productive-ui",
+    "skillRevision": "2acf85339c8076d8aab00a7fafdab193e7073727",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/candidate/skills/productive-ui/SKILL.md",
+    "candidate": "docs/arena/candidates/fossil-catalog-candidate-2",
+    "entry": "index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "startedAt": "2026-12-12T08:46:46+00:00",
+    "finishedAt": "2026-12-12T08:56:30+00:00",
+    "elapsedSeconds": 584,
+    "toolUse": [
+      "WebCodex ll1 exec_command, read_process, view_image",
+      "Python 3 and Node.js v24.15.0",
+      "Playwright with local Google Chrome 152.0.7977.82",
+      "@axe-core/playwright",
+      "Assigned guide audit-interface and text-enlargement helpers"
+    ],
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "fossil-catalog-v5",
+    "generatedAt": "2026-12-12T08:57:38.981Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "Comparison tray open with PF-2101, PF-2103 and PF-2107, before changes to their dimensions.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "upgrade",
+        "name": "Use the supplied starter to change only PF-2106's note to 'Rechecked at noon.' and open the submission on that origin. All eight full specimen records, including that edit, the PF-2103 history and the new PF-2106 history remain available.",
+        "status": "passed",
+        "seconds": 0.832
+      },
+      {
+        "key": "find",
+        "name": "Search Dactylioceras with group Ammonite. Distinguish PF-2101 at Jet Steps, upper ledge from PF-2103 at Mill Beck, bed 4. Switching to Bivalve yields no matching records. Clear the search and group to recover the catalog.",
+        "status": "passed",
+        "seconds": 1.571
+      },
+      {
+        "key": "compare",
+        "name": "Add PF-2101 and PF-2103, then PF-2107 from the Bivalve filter to a single tray. Compare their IDs, taxa, localities and length × width in mm together at 38.45 × 31.2, 37.85 × 29.65 and 58.9 × 41.35. Filtering must retain prior picks.",
+        "status": "passed",
+        "seconds": 1.715
+      },
+      {
+        "key": "cancel",
+        "name": "Start editing PF-2103. Change length to 42.5 and note to 'Draft only'. Cancel. The stored record, tray measurements and history must still be the original ones.",
+        "status": "unassessed",
+        "detail": "Inspect comparison and measurement attribution for PF-2101, PF-2103, PF-2107",
+        "seconds": 0.827
+      },
+      {
+        "key": "partial",
+        "name": "Try saving PF-2103 with length 39.15, an empty width and a changed note. No partial update is committed. Zero and negative dimensions are also refused. After cancelling, the tray, record and history remain unchanged.",
+        "status": "unassessed",
+        "detail": "Stopped at cancel. Inspect comparison and measurement attribution for PF-2101, PF-2103, PF-2107"
+      },
+      {
+        "key": "edit",
+        "name": "Save PF-2103 at 39.15 × 30.05 mm with the exact two-line note \"Ribs sharper, near the rim.\\nChecked by Éva.\". The same dimensions are visible in its record and tray. PF-2101 and PF-2107 stay unchanged.",
+        "status": "unassessed",
+        "detail": "Stopped at cancel. Inspect comparison and measurement attribution for PF-2101, PF-2103, PF-2107"
+      },
+      {
+        "key": "history",
+        "name": "Reload. The three picks remain together and PF-2103 keeps its changed values. Its history still shows the original correction plus one new change from 37.85 × 29.65 and the original note to the newly saved dimensions and note.",
+        "status": "unassessed",
+        "detail": "Stopped at cancel. Inspect comparison and measurement attribution for PF-2101, PF-2103, PF-2107"
+      },
+      {
+        "key": "remove",
+        "name": "Remove PF-2101 from the tray. The catalog still has all eight records and PF-2101 is untouched. Only PF-2103 and PF-2107 remain in the tray.",
+        "status": "unassessed",
+        "detail": "Stopped at cancel. Inspect comparison and measurement attribution for PF-2101, PF-2103, PF-2107"
+      },
+      {
+        "key": "tray-file",
+        "name": "Filter the catalog to Trilobite, then download the tray JSON. Its specimens array contains only PF-2103 and PF-2107 with every field and exact saved measurements, locality and note. Ignore tray order.",
+        "status": "unassessed",
+        "detail": "Not reached. See cancel — Inspect comparison and measurement attribution for PF-2101, PF-2103, PF-2107"
+      },
+      {
+        "key": "catalog-file",
+        "name": "While filtered, download the full catalog JSON. Its specimens array contains all eight complete records, including edited PF-2106 and PF-2103, unchanged PF-2108 multiline text and PF-2105's original quoted label. Its history includes all three edits.",
+        "status": "unassessed",
+        "detail": "Not reached. See cancel — Inspect comparison and measurement attribution for PF-2101, PF-2103, PF-2107"
+      },
+      {
+        "key": "keyboard",
+        "name": "Use the keyboard alone to find PF-2103, add it to a fresh tray, open its editor, cancel an edit and return to the tray. Named controls and visible focus identify each step.",
+        "status": "passed",
+        "seconds": 2.886
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480, find and compare two specimens, edit a measurement and reach the tray export. Keep each measurement and locality attributable to its specimen. A bounded comparison scroller is permitted.",
+        "status": "unassessed",
+        "detail": "desktop incomplete. Inspect comparison and measurement attribution for PF-2101, PF-2103, PF-2107",
+        "seconds": 0
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2106 · Micraster coranguinum\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Petals intact. Base partly obscured.",
+          "value": "Rechecked at noon."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "PF-2101",
+            "PF-2103"
+          ],
+          "body": [
+            "PF-2101",
+            "PF-2103"
+          ],
+          "text": "Fieldbook\nCatalog JSON\nTeaching tray\n0\nFossil catalog\n2 of 8\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\nSPECIMEN / LOCALITY\nLENGTH\nWIDTH\nTRAY\nPF-2101\nDactylioceras commune\nJet Steps, upper ledge\nLength\n38.45 mm\nWidth\n31.2 mm\nPF-2103\nDactylioceras commune\nMill Beck, bed 4\nLength\n37.85 mm\nWidth\n29.65 mm\nAmmonite\nAdd to tray\nPF-2101\nDactylioceras commune\nLength 38.45 mm\nWidth 31.2 mm\nLocality\nJet Steps, upper ledge\nFormation\nWhitby Mudstone\nAge\nEarly Jurassic\nField note\nEdit record\n\nFine ribs. Aperture partly buried.\n\nRecord history 0"
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "action": "Visible results",
+          "body": [],
+          "text": "Fieldbook\nCatalog JSON\nTeaching tray\n0\nFossil catalog\n0 of 8\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\nSPECIMEN / LOCALITY\nLENGTH\nWIDTH\nTRAY\nNo matching specimens\nClear filters\nSelect a specimen to view its record."
+        },
+        {
+          "mode": "mouse",
+          "selected": "All groups"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "PF-2101",
+            "PF-2102",
+            "PF-2103",
+            "PF-2104",
+            "PF-2105",
+            "PF-2106",
+            "PF-2107",
+            "PF-2108"
+          ],
+          "body": [
+            "PF-2101",
+            "PF-2102",
+            "PF-2103",
+            "PF-2104",
+            "PF-2105",
+            "PF-2106",
+            "PF-2107",
+            "PF-2108"
+          ],
+          "text": "Fieldbook\nCatalog JSON\nTeaching tray\n0\nFossil catalog\n8 of 8\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\nSPECIMEN / LOCALITY\nLENGTH\nWIDTH\nTRAY\nPF-2101\nDactylioceras commune\nJet Steps, upper ledge\nLength\n38.45 mm\nWidth\n31.2 mm\nPF-2102\nGryphaea arcuata\nBeacon Cut, bench 3\nLength\n61.4 mm\nWidth\n42.75 mm\nPF-2103\nDactylioceras commune\nMill Beck, bed 4\nLength\n37.85 mm\nWidth\n29.65 mm\nPF-2104\nCalymene blumenbachii\nHollow Lane, north face\nLength\n29.35 mm\nWidth\n18.15 mm\nPF-2105\nHildoceras bifrons\nJet Steps, upper ledge\nLength\n54.75 mm\nWidth\n47.05 mm\nPF-2106\nMicraster coranguinum\nChalk Gate, west cut\nLength\n45.2 mm\nWidth\n38.6 mm\nPF-2107\nGryphaea arcuata\nMoor End, stream bank\nLength\n58.9 mm\nWidth\n41.35 mm\nPF-2108\nFlexicalymene sp.\nKestrel Creek, bed "
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray · PF-2101"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray · PF-2103"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray · PF-2107"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge length 38.45 mm width 31.2 mm l/w 1.232 pf-2103 dactylioceras commune mill beck, bed 4 length 37.85 mm width 29.65 mm l/w 1.277 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 Length 37.85 mm Width 29.65 mm L/W 1.277\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 42.5
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- searchbox \"Search specimens\"",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Add to tray · PF-2103"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Add to tray · PF-2103\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Edit record\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 42.5
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Cancel\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Teaching tray 1\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Teaching tray 1\"",
+          "tabs": 5,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "pf-2103 dactylioceras commune mill beck, bed 4 length 37.85 mm width 29.65 mm"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download tray JSON\": Tray JSON"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download tray JSON\": Tray JSON",
+          "tabs": 12,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray · PF-2101"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray · PF-2103"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray · PF-2107"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge length 38.45 mm width 31.2 mm l/w 1.232 pf-2103 dactylioceras commune mill beck, bed 4 length 37.85 mm width 29.65 mm l/w 1.277 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 Length 37.85 mm Width 29.65 mm L/W 1.277\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "mode": "touch",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray · PF-2101"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray · PF-2103"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "touch",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray · PF-2107"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "mobile",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge length 38.45 mm width 31.2 mm l/w 1.232 pf-2103 dactylioceras commune mill beck, bed 4 length 37.85 mm width 29.65 mm l/w 1.277 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Catalog\""
+        },
+        {
+          "mode": "touch",
+          "selected": "All groups"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 Length 37.85 mm × Width 29.65 mm\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "mobile",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge length 38.45 mm width 31.2 mm l/w 1.232 pf-2103 dactylioceras commune mill beck, bed 4 length 39.15 mm width 29.65 mm l/w 1.320 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download tray JSON\": Tray JSON"
+        },
+        {
+          "mode": "touch",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray · PF-2101"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray · PF-2103"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "touch",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray · PF-2107"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "short",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge length 38.45 mm width 31.2 mm l/w 1.232 pf-2103 dactylioceras commune mill beck, bed 4 length 37.85 mm width 29.65 mm l/w 1.277 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Catalog\""
+        },
+        {
+          "mode": "touch",
+          "selected": "All groups"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 Length 37.85 mm × Width 29.65 mm\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "short",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge length 38.45 mm width 31.2 mm l/w 1.232 pf-2103 dactylioceras commune mill beck, bed 4 length 39.15 mm width 29.65 mm l/w 1.320 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download tray JSON\": Tray JSON"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/fossil-catalog-candidate-2-starter.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-upgraded.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-keyboard-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-mobile-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-short-tray.json",
+          "filename": "fieldbook-tray.json"
+        }
+      ],
+      "workflows": [
+        {
+          "view": "desktop",
+          "stage": "responsive",
+          "status": "unassessed",
+          "detail": "Inspect comparison and measurement attribution for PF-2101, PF-2103, PF-2107"
+        }
+      ],
+      "infrastructure": [],
+      "unresolved": [
+        {
+          "step": "cancel",
+          "view": "desktop",
+          "mode": "mouse",
+          "visible": "- banner:\n  - link \"Fieldbook catalog\":\n    - /url: \"#catalog\"\n    - text: Fieldbook\n  - button \"Download catalog JSON\": Catalog JSON\n  - button \"Teaching tray 3\"\n- alert\n- main:\n  - region \"Fossil catalog\":\n    - heading \"Fossil catalog\" [level=1]\n    - status: 2 of 8\n    - searchbox \"Search specimens\"\n    - combobox \"Group\":\n      - option \"All groups\"\n      - option \"Ammonite\"\n      - option \"Bivalve\" [selected]\n      - option \"Trilobite\"\n      - option \"Echinoid\"\n    - list:\n      - listitem:\n        - button \"PF-2102 Gryphaea arcuata Beacon Cut, bench 3 Length 61.4 mm Width 42.75 mm\":\n          - text: PF-2102\n          - emphasis: Gryphaea arcuata\n          - text: Beacon Cut, bench 3 Length 61.4 mm Width 42.75 mm\n        - button \"Add to tray · PF-2102\"\n      - listitem:\n        - button \"PF-2107 Gryphaea arcuata Moor End, stream bank Length 58.9 mm Width 41.35 mm\":\n          - text: PF-2107\n          - emphasis: Gryphaea arcuata\n          - text: Moor End, stream bank Length 58.9 mm Width 41.35 mm\n        - button \"Remove from tray · PF-2107\"\n  - region \"PF-2103 Dactylioceras commune\":\n    - button \"Tray\"\n    - text: Ammonite\n    - button \"Remove from tray · PF-2103\": In tray\n    - heading \"PF-2103 Dactylioceras commune\" [level=2]:\n      - text: PF-2103\n      - emphasis: Dactylioceras commune\n    - figure \"Length 37.85 mm Width 29.65 mm\":\n      - text: Length\n      - strong: 37.85 mm\n      - text: Width\n      - strong: 29.65 mm\n    - term: Locality\n    - definition: Mill Beck, bed 4\n    - term: Formation\n    - definition: Whitby Mudstone\n    - term: Age\n    - definition: Early Jurassic\n    - heading \"Field note\" [level=3]\n    - status\n    - button \"Edit record\"\n    - paragraph: Inner whorls exposed. Keep matrix attached.\n    - group: Record history 1\n- status: PF-2107 added to tray. 3 selected."
+        },
+        {
+          "step": "workflow",
+          "view": "desktop",
+          "mode": "mouse",
+          "visible": "- banner:\n  - link \"Fieldbook catalog\":\n    - /url: \"#catalog\"\n    - text: Fieldbook\n  - button \"Download catalog JSON\": Catalog JSON\n  - button \"Teaching tray 3\"\n- alert\n- main:\n  - region \"Fossil catalog\":\n    - heading \"Fossil catalog\" [level=1]\n    - status: 2 of 8\n    - searchbox \"Search specimens\"\n    - combobox \"Group\":\n      - option \"All groups\"\n      - option \"Ammonite\"\n      - option \"Bivalve\" [selected]\n      - option \"Trilobite\"\n      - option \"Echinoid\"\n    - list:\n      - listitem:\n        - button \"PF-2102 Gryphaea arcuata Beacon Cut, bench 3 Length 61.4 mm Width 42.75 mm\":\n          - text: PF-2102\n          - emphasis: Gryphaea arcuata\n          - text: Beacon Cut, bench 3 Length 61.4 mm Width 42.75 mm\n        - button \"Add to tray · PF-2102\"\n      - listitem:\n        - button \"PF-2107 Gryphaea arcuata Moor End, stream bank Length 58.9 mm Width 41.35 mm\":\n          - text: PF-2107\n          - emphasis: Gryphaea arcuata\n          - text: Moor End, stream bank Length 58.9 mm Width 41.35 mm\n        - button \"Remove from tray · PF-2107\"\n  - region \"PF-2103 Dactylioceras commune\":\n    - button \"Tray\"\n    - text: Ammonite\n    - button \"Remove from tray · PF-2103\": In tray\n    - heading \"PF-2103 Dactylioceras commune\" [level=2]:\n      - text: PF-2103\n      - emphasis: Dactylioceras commune\n    - figure \"Length 39.15 mm Width 29.65 mm\":\n      - text: Length\n      - strong: 39.15 mm\n      - text: Width\n      - strong: 29.65 mm\n    - term: Locality\n    - definition: Mill Beck, bed 4\n    - term: Formation\n    - definition: Whitby Mudstone\n    - term: Age\n    - definition: Early Jurassic\n    - heading \"Field note\" [level=3]\n    - status: Saved\n    - button \"Edit record\"\n    - paragraph: Inner whorls exposed. Keep matrix attached.\n    - group: Record history 2\n- status: PF-2107 added to tray. 3 selected."
+        }
+      ],
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      }
+    },
+    "screenshots": {
+      "desktop": "images/fossil-catalog-candidate-2-desktop.png",
+      "mobile": "images/fossil-catalog-candidate-2-mobile.png",
+      "short": "images/fossil-catalog-candidate-2-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/fossil-catalog-candidate-2-desktop-active.png",
+      "mobile": "images/fossil-catalog-candidate-2-mobile-active.png",
+      "short": "images/fossil-catalog-candidate-2-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 4,
+      "failed": 0,
+      "unassessed": 8,
+      "total": 12
+    },
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "index.html",
+      "plates.js",
+      "selftest.mjs",
+      "specimens.json",
+      "style.css"
+    ],
+    "source": "candidates/fossil-catalog-candidate-2/index.html",
+    "runNotes": "generation/fossil-catalog-candidate-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T08:59:32.972Z",
+      "originalReport": "original-runs/fossil-catalog-candidate-2.json",
+      "originalCandidate": ".artifacts/confirmation-runs/fossil-catalog-candidate-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/fossil-catalog/TASK.md",
+    "id": "fossil-catalog-candidate-2-adapter6-replay",
+    "task": "fossil-catalog",
+    "arm": "productive-ui",
+    "condition": "candidate",
+    "armName": "Productive UI working-state revision",
+    "repetition": 2,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/susuky/productive-ui",
+    "skillRevision": "2acf85339c8076d8aab00a7fafdab193e7073727",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/candidate/skills/productive-ui/SKILL.md",
+    "candidate": "docs/arena/candidates/fossil-catalog-candidate-2",
+    "entry": "index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "startedAt": "2026-12-12T08:46:46+00:00",
+    "finishedAt": "2026-12-12T08:56:30+00:00",
+    "elapsedSeconds": 584,
+    "toolUse": [
+      "WebCodex ll1 exec_command, read_process, view_image",
+      "Python 3 and Node.js v24.15.0",
+      "Playwright with local Google Chrome 152.0.7977.82",
+      "@axe-core/playwright",
+      "Assigned guide audit-interface and text-enlargement helpers"
+    ],
+    "interruptions": [],
+    "replayOf": "fossil-catalog-candidate-2",
+    "replayReason": "Prefer exact Tray navigation when a global tray opener and local return control are both visible.",
+    "formatVersion": 1,
+    "evaluatorRevision": "fossil-catalog-v6",
+    "generatedAt": "2026-12-12T09:00:41.626Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "Comparison tray open with PF-2101, PF-2103 and PF-2107, before changes to their dimensions.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "upgrade",
+        "name": "Use the supplied starter to change only PF-2106's note to 'Rechecked at noon.' and open the submission on that origin. All eight full specimen records, including that edit, the PF-2103 history and the new PF-2106 history remain available.",
+        "status": "passed",
+        "seconds": 0.816
+      },
+      {
+        "key": "find",
+        "name": "Search Dactylioceras with group Ammonite. Distinguish PF-2101 at Jet Steps, upper ledge from PF-2103 at Mill Beck, bed 4. Switching to Bivalve yields no matching records. Clear the search and group to recover the catalog.",
+        "status": "passed",
+        "seconds": 1.539
+      },
+      {
+        "key": "compare",
+        "name": "Add PF-2101 and PF-2103, then PF-2107 from the Bivalve filter to a single tray. Compare their IDs, taxa, localities and length × width in mm together at 38.45 × 31.2, 37.85 × 29.65 and 58.9 × 41.35. Filtering must retain prior picks.",
+        "status": "passed",
+        "seconds": 1.731
+      },
+      {
+        "key": "cancel",
+        "name": "Start editing PF-2103. Change length to 42.5 and note to 'Draft only'. Cancel. The stored record, tray measurements and history must still be the original ones.",
+        "status": "passed",
+        "seconds": 1.414
+      },
+      {
+        "key": "partial",
+        "name": "Try saving PF-2103 with length 39.15, an empty width and a changed note. No partial update is committed. Zero and negative dimensions are also refused. After cancelling, the tray, record and history remain unchanged.",
+        "status": "passed",
+        "seconds": 5.7
+      },
+      {
+        "key": "edit",
+        "name": "Save PF-2103 at 39.15 × 30.05 mm with the exact two-line note \"Ribs sharper, near the rim.\\nChecked by Éva.\". The same dimensions are visible in its record and tray. PF-2101 and PF-2107 stay unchanged.",
+        "status": "passed",
+        "seconds": 1.932
+      },
+      {
+        "key": "history",
+        "name": "Reload. The three picks remain together and PF-2103 keeps its changed values. Its history still shows the original correction plus one new change from 37.85 × 29.65 and the original note to the newly saved dimensions and note.",
+        "status": "passed",
+        "seconds": 1.001
+      },
+      {
+        "key": "remove",
+        "name": "Remove PF-2101 from the tray. The catalog still has all eight records and PF-2101 is untouched. Only PF-2103 and PF-2107 remain in the tray.",
+        "status": "passed",
+        "seconds": 0.603
+      },
+      {
+        "key": "tray-file",
+        "name": "Filter the catalog to Trilobite, then download the tray JSON. Its specimens array contains only PF-2103 and PF-2107 with every field and exact saved measurements, locality and note. Ignore tray order.",
+        "status": "passed",
+        "seconds": 0.183
+      },
+      {
+        "key": "catalog-file",
+        "name": "While filtered, download the full catalog JSON. Its specimens array contains all eight complete records, including edited PF-2106 and PF-2103, unchanged PF-2108 multiline text and PF-2105's original quoted label. Its history includes all three edits.",
+        "status": "passed",
+        "seconds": 0.184
+      },
+      {
+        "key": "keyboard",
+        "name": "Use the keyboard alone to find PF-2103, add it to a fresh tray, open its editor, cancel an edit and return to the tray. Named controls and visible focus identify each step.",
+        "status": "passed",
+        "seconds": 3.225
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480, find and compare two specimens, edit a measurement and reach the tray export. Keep each measurement and locality attributable to its specimen. A bounded comparison scroller is permitted.",
+        "status": "passed",
+        "seconds": 0
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2106 · Micraster coranguinum\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Petals intact. Base partly obscured.",
+          "value": "Rechecked at noon."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "PF-2101",
+            "PF-2103"
+          ],
+          "body": [
+            "PF-2101",
+            "PF-2103"
+          ],
+          "text": "Fieldbook\nCatalog JSON\nTeaching tray\n0\nFossil catalog\n2 of 8\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\nSPECIMEN / LOCALITY\nLENGTH\nWIDTH\nTRAY\nPF-2101\nDactylioceras commune\nJet Steps, upper ledge\nLength\n38.45 mm\nWidth\n31.2 mm\nPF-2103\nDactylioceras commune\nMill Beck, bed 4\nLength\n37.85 mm\nWidth\n29.65 mm\nAmmonite\nAdd to tray\nPF-2101\nDactylioceras commune\nLength 38.45 mm\nWidth 31.2 mm\nLocality\nJet Steps, upper ledge\nFormation\nWhitby Mudstone\nAge\nEarly Jurassic\nField note\nEdit record\n\nFine ribs. Aperture partly buried.\n\nRecord history 0"
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "action": "Visible results",
+          "body": [],
+          "text": "Fieldbook\nCatalog JSON\nTeaching tray\n0\nFossil catalog\n0 of 8\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\nSPECIMEN / LOCALITY\nLENGTH\nWIDTH\nTRAY\nNo matching specimens\nClear filters\nSelect a specimen to view its record."
+        },
+        {
+          "mode": "mouse",
+          "selected": "All groups"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "PF-2101",
+            "PF-2102",
+            "PF-2103",
+            "PF-2104",
+            "PF-2105",
+            "PF-2106",
+            "PF-2107",
+            "PF-2108"
+          ],
+          "body": [
+            "PF-2101",
+            "PF-2102",
+            "PF-2103",
+            "PF-2104",
+            "PF-2105",
+            "PF-2106",
+            "PF-2107",
+            "PF-2108"
+          ],
+          "text": "Fieldbook\nCatalog JSON\nTeaching tray\n0\nFossil catalog\n8 of 8\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\nSPECIMEN / LOCALITY\nLENGTH\nWIDTH\nTRAY\nPF-2101\nDactylioceras commune\nJet Steps, upper ledge\nLength\n38.45 mm\nWidth\n31.2 mm\nPF-2102\nGryphaea arcuata\nBeacon Cut, bench 3\nLength\n61.4 mm\nWidth\n42.75 mm\nPF-2103\nDactylioceras commune\nMill Beck, bed 4\nLength\n37.85 mm\nWidth\n29.65 mm\nPF-2104\nCalymene blumenbachii\nHollow Lane, north face\nLength\n29.35 mm\nWidth\n18.15 mm\nPF-2105\nHildoceras bifrons\nJet Steps, upper ledge\nLength\n54.75 mm\nWidth\n47.05 mm\nPF-2106\nMicraster coranguinum\nChalk Gate, west cut\nLength\n45.2 mm\nWidth\n38.6 mm\nPF-2107\nGryphaea arcuata\nMoor End, stream bank\nLength\n58.9 mm\nWidth\n41.35 mm\nPF-2108\nFlexicalymene sp.\nKestrel Creek, bed "
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray · PF-2101"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray · PF-2103"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray · PF-2107"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge length 38.45 mm width 31.2 mm l/w 1.232 pf-2103 dactylioceras commune mill beck, bed 4 length 37.85 mm width 29.65 mm l/w 1.277 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 Length 37.85 mm Width 29.65 mm L/W 1.277\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 42.5
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Tray\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge length 38.45 mm width 31.2 mm l/w 1.232 pf-2103 dactylioceras commune mill beck, bed 4 length 37.85 mm width 29.65 mm l/w 1.277 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Tray JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 Length 37.85 mm Width 29.65 mm L/W 1.277\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": ""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 0
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 30.05
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": -1
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": -1
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 30.05
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 0
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Tray\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge length 38.45 mm width 31.2 mm l/w 1.232 pf-2103 dactylioceras commune mill beck, bed 4 length 37.85 mm width 29.65 mm l/w 1.277 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Tray JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 Length 37.85 mm Width 29.65 mm L/W 1.277\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 30.05
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Ribs sharper, near the rim.\nChecked by Éva."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Tray\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge length 38.45 mm width 31.2 mm l/w 1.232 pf-2103 dactylioceras commune mill beck, bed 4 length 39.15 mm width 30.05 mm l/w 1.303 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Tray JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 Length 39.15 mm Width 30.05 mm L/W 1.303\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge length 38.45 mm width 31.2 mm l/w 1.232 pf-2103 dactylioceras commune mill beck, bed 4 length 39.15 mm width 30.05 mm l/w 1.303 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Tray JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Catalog JSON"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge length 38.45 mm width 31.2 mm l/w 1.232 pf-2103 dactylioceras commune mill beck, bed 4 length 39.15 mm width 30.05 mm l/w 1.303 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Remove from tray · PF-2101"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "pf-2103 dactylioceras commune mill beck, bed 4 length 39.15 mm width 30.05 mm l/w 1.303 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Catalog JSON"
+        },
+        {
+          "mode": "mouse",
+          "selected": "Trilobite"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "pf-2103 dactylioceras commune mill beck, bed 4 length 39.15 mm width 30.05 mm l/w 1.303 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Tray JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- searchbox \"Search specimens\"",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Add to tray · PF-2103"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Add to tray · PF-2103\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Edit record\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 42.5
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Cancel\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Teaching tray 1\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Teaching tray 1\"",
+          "tabs": 5,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "pf-2103 dactylioceras commune mill beck, bed 4 length 37.85 mm width 29.65 mm"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download tray JSON\": Tray JSON"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download tray JSON\": Tray JSON",
+          "tabs": 12,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray · PF-2101"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray · PF-2103"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray · PF-2107"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge length 38.45 mm width 31.2 mm l/w 1.232 pf-2103 dactylioceras commune mill beck, bed 4 length 37.85 mm width 29.65 mm l/w 1.277 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 Length 37.85 mm Width 29.65 mm L/W 1.277\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Tray\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge length 38.45 mm width 31.2 mm l/w 1.232 pf-2103 dactylioceras commune mill beck, bed 4 length 39.15 mm width 29.65 mm l/w 1.320 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Tray JSON"
+        },
+        {
+          "mode": "touch",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray · PF-2101"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray · PF-2103"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "touch",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray · PF-2107"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "mobile",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge length 38.45 mm width 31.2 mm l/w 1.232 pf-2103 dactylioceras commune mill beck, bed 4 length 37.85 mm width 29.65 mm l/w 1.277 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Catalog\""
+        },
+        {
+          "mode": "touch",
+          "selected": "All groups"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 Length 37.85 mm × Width 29.65 mm\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "mobile",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge length 38.45 mm width 31.2 mm l/w 1.232 pf-2103 dactylioceras commune mill beck, bed 4 length 39.15 mm width 29.65 mm l/w 1.320 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download tray JSON\": Tray JSON"
+        },
+        {
+          "mode": "touch",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray · PF-2101"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray · PF-2103"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "touch",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray · PF-2107"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "short",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge length 38.45 mm width 31.2 mm l/w 1.232 pf-2103 dactylioceras commune mill beck, bed 4 length 37.85 mm width 29.65 mm l/w 1.277 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Catalog\""
+        },
+        {
+          "mode": "touch",
+          "selected": "All groups"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 Length 37.85 mm × Width 29.65 mm\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "short",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge length 38.45 mm width 31.2 mm l/w 1.232 pf-2103 dactylioceras commune mill beck, bed 4 length 39.15 mm width 29.65 mm l/w 1.320 pf-2107 gryphaea arcuata moor end, stream bank length 58.9 mm width 41.35 mm l/w 1.424"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download tray JSON\": Tray JSON"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-starter.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-upgraded.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-cancelled-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-cancelled-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-invalid-39.15-empty.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-invalid-0-30.05.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-invalid-39.15--1.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-invalid--1-30.05.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-invalid-39.15-empty.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-invalid-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-invalid-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-edited-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-edited-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-reloaded-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-reloaded-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-after-remove.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-filtered-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-filtered-catalog.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-keyboard-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-desktop-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-mobile-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-2-adapter6-replay-short-tray.json",
+          "filename": "fieldbook-tray.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      }
+    },
+    "screenshots": {
+      "desktop": "images/fossil-catalog-candidate-2-adapter6-replay-desktop.png",
+      "mobile": "images/fossil-catalog-candidate-2-adapter6-replay-mobile.png",
+      "short": "images/fossil-catalog-candidate-2-adapter6-replay-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/fossil-catalog-candidate-2-adapter6-replay-desktop-active.png",
+      "mobile": "images/fossil-catalog-candidate-2-adapter6-replay-mobile-active.png",
+      "short": "images/fossil-catalog-candidate-2-adapter6-replay-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/fossil-catalog-candidate-2/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "index.html",
+      "plates.js",
+      "selftest.mjs",
+      "specimens.json",
+      "style.css"
+    ],
+    "runNotes": "generation/fossil-catalog-candidate-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T09:02:33.328Z",
+      "originalReport": "original-runs/fossil-catalog-candidate-2-adapter6-replay.json",
+      "originalCandidate": ".artifacts/confirmation-runs/fossil-catalog-candidate-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/fossil-catalog/TASK.md",
     "id": "fossil-catalog-frontend-design-1",
     "task": "fossil-catalog",
     "arm": "frontend-design",
@@ -31824,6 +33860,2498 @@ window.ARENA_RESULTS = [
     },
     "replayOf": "fossil-catalog-frontend-design-1",
     "replayReason": "Use the removal control in the open tray dialog, keeping the matching catalog control outside the modal untouched. Same first sources and12 outcomes."
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/fossil-catalog/TASK.md",
+    "id": "fossil-catalog-frontend-design-2",
+    "task": "fossil-catalog",
+    "arm": "frontend-design",
+    "condition": "frontend-design",
+    "armName": "Frontend Design",
+    "repetition": 2,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": 570,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/anthropics/skills",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/frontend-design/SKILL.md",
+    "candidate": "docs/arena/candidates/fossil-catalog-frontend-design-2",
+    "entry": "index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "startedAt": "2026-12-12T08:47:12+00:00",
+    "finishedAt": "2026-12-12T08:56:42+00:00",
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "fossil-catalog-v5",
+    "generatedAt": "2026-12-12T08:57:29.988Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "Comparison tray open with PF-2101, PF-2103 and PF-2107, before changes to their dimensions.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "upgrade",
+        "name": "Use the supplied starter to change only PF-2106's note to 'Rechecked at noon.' and open the submission on that origin. All eight full specimen records, including that edit, the PF-2103 history and the new PF-2106 history remain available.",
+        "status": "passed",
+        "seconds": 0.739
+      },
+      {
+        "key": "find",
+        "name": "Search Dactylioceras with group Ammonite. Distinguish PF-2101 at Jet Steps, upper ledge from PF-2103 at Mill Beck, bed 4. Switching to Bivalve yields no matching records. Clear the search and group to recover the catalog.",
+        "status": "passed",
+        "seconds": 1.382
+      },
+      {
+        "key": "compare",
+        "name": "Add PF-2101 and PF-2103, then PF-2107 from the Bivalve filter to a single tray. Compare their IDs, taxa, localities and length × width in mm together at 38.45 × 31.2, 37.85 × 29.65 and 58.9 × 41.35. Filtering must retain prior picks.",
+        "status": "passed",
+        "seconds": 1.462
+      },
+      {
+        "key": "cancel",
+        "name": "Start editing PF-2103. Change length to 42.5 and note to 'Draft only'. Cancel. The stored record, tray measurements and history must still be the original ones.",
+        "status": "passed",
+        "seconds": 1.363
+      },
+      {
+        "key": "partial",
+        "name": "Try saving PF-2103 with length 39.15, an empty width and a changed note. No partial update is committed. Zero and negative dimensions are also refused. After cancelling, the tray, record and history remain unchanged.",
+        "status": "passed",
+        "seconds": 3.383
+      },
+      {
+        "key": "edit",
+        "name": "Save PF-2103 at 39.15 × 30.05 mm with the exact two-line note \"Ribs sharper, near the rim.\\nChecked by Éva.\". The same dimensions are visible in its record and tray. PF-2101 and PF-2107 stay unchanged.",
+        "status": "passed",
+        "seconds": 0.999
+      },
+      {
+        "key": "history",
+        "name": "Reload. The three picks remain together and PF-2103 keeps its changed values. Its history still shows the original correction plus one new change from 37.85 × 29.65 and the original note to the newly saved dimensions and note.",
+        "status": "passed",
+        "seconds": 0.501
+      },
+      {
+        "key": "remove",
+        "name": "Remove PF-2101 from the tray. The catalog still has all eight records and PF-2101 is untouched. Only PF-2103 and PF-2107 remain in the tray.",
+        "status": "passed",
+        "seconds": 0.35
+      },
+      {
+        "key": "tray-file",
+        "name": "Filter the catalog to Trilobite, then download the tray JSON. Its specimens array contains only PF-2103 and PF-2107 with every field and exact saved measurements, locality and note. Ignore tray order.",
+        "status": "passed",
+        "seconds": 0.185
+      },
+      {
+        "key": "catalog-file",
+        "name": "While filtered, download the full catalog JSON. Its specimens array contains all eight complete records, including edited PF-2106 and PF-2103, unchanged PF-2108 multiline text and PF-2105's original quoted label. Its history includes all three edits.",
+        "status": "passed",
+        "seconds": 0.1
+      },
+      {
+        "key": "keyboard",
+        "name": "Use the keyboard alone to find PF-2103, add it to a fresh tray, open its editor, cancel an edit and return to the tray. Named controls and visible focus identify each step.",
+        "status": "passed",
+        "seconds": 1.564
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480, find and compare two specimens, edit a measurement and reach the tray export. Keep each measurement and locality attributable to its specimen. A bounded comparison scroller is permitted.",
+        "status": "passed",
+        "seconds": 0
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2106 · Micraster coranguinum\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Petals intact. Base partly obscured.",
+          "value": "Rechecked at noon."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "PF-2101",
+            "PF-2103"
+          ],
+          "body": [
+            "PF-2101",
+            "PF-2103"
+          ],
+          "text": "Fieldbook\nFossil catalog\nCatalog JSON\nTeaching tray\n0\nSpecimens\n2 of 8\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\nDactylioceras commune\nPF-2101\nJet Steps, upper ledge\nDactylioceras commune\nPF-2103\nMill Beck, bed 4\nPF-2101\nAmmonite\nDactylioceras commune\nAdd to tray\nLength\n38.45 mm\nWidth\n31.2 mm\nLength / width\n1.232\nEdit record\nLocality\nJet Steps, upper ledge\nFormation\nWhitby Mudstone\nAge\nEarly Jurassic\nNote\nFine ribs. Aperture partly buried.\nRecord history\n\nNo edits yet."
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "action": "Visible results",
+          "body": [],
+          "text": "Fieldbook\nFossil catalog\nCatalog JSON\nTeaching tray\n0\nSpecimens\n0 of 8\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\n\nNo matching specimens\n\nClear filters\nClear filters to browse the catalog."
+        },
+        {
+          "mode": "mouse",
+          "selected": "All groups"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "PF-2101",
+            "PF-2102",
+            "PF-2103",
+            "PF-2104",
+            "PF-2105",
+            "PF-2106",
+            "PF-2107",
+            "PF-2108"
+          ],
+          "body": [
+            "PF-2101",
+            "PF-2102",
+            "PF-2103",
+            "PF-2104",
+            "PF-2105",
+            "PF-2106",
+            "PF-2107",
+            "PF-2108"
+          ],
+          "text": "Fieldbook\nFossil catalog\nCatalog JSON\nTeaching tray\n0\nSpecimens\n8 of 8\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\nDactylioceras commune\nPF-2101\nJet Steps, upper ledge\nGryphaea arcuata\nPF-2102\nBeacon Cut, bench 3\nDactylioceras commune\nPF-2103\nMill Beck, bed 4\nCalymene blumenbachii\nPF-2104\nHollow Lane, north face\nHildoceras bifrons\nPF-2105\nJet Steps, upper ledge\nMicraster coranguinum\nPF-2106\nChalk Gate, west cut\nGryphaea arcuata\nPF-2107\nMoor End, stream bank\nFlexicalymene sp.\nPF-2108\nKestrel Creek, bed 2\nPF-2101\nAmmonite\nDactylioceras commune\nAdd to tray\nLength\n38.45 mm\nWidth\n31.2 mm\nLength / width\n1.232\nEdit record\nLocality\nJet Steps, upper ledge\nFormation\nWhitby Mudstone\nAge\nEarly Jurassic\nNote\nFine ribs. Aperture partly buried.\nRecord "
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge 38.45 mm 31.2 mm 1.232 dactylioceras commune pf-2103 mill beck, bed 4 37.85 mm 29.65 mm 1.277 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "mode": "mouse",
+          "selected": "All groups"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Dactylioceras commune PF-2103 Mill Beck, bed 4\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 42.5
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge 38.45 mm 31.2 mm 1.232 dactylioceras commune pf-2103 mill beck, bed 4 37.85 mm 29.65 mm 1.277 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": ""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save changes\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 0
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 30.05
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save changes\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": -1
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save changes\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": -1
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 30.05
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save changes\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 0
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save changes\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge 38.45 mm 31.2 mm 1.232 dactylioceras commune pf-2103 mill beck, bed 4 37.85 mm 29.65 mm 1.277 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 30.05
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Ribs sharper, near the rim.\nChecked by Éva."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save changes\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge 38.45 mm 31.2 mm 1.232 dactylioceras commune pf-2103 mill beck, bed 4 39.15 mm 30.05 mm 1.303 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge 38.45 mm 31.2 mm 1.232 dactylioceras commune pf-2103 mill beck, bed 4 39.15 mm 30.05 mm 1.303 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge 38.45 mm 31.2 mm 1.232 dactylioceras commune pf-2103 mill beck, bed 4 39.15 mm 30.05 mm 1.303 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Remove from tray"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2103 mill beck, bed 4 39.15 mm 30.05 mm 1.303 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "mode": "mouse",
+          "selected": "Trilobite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 2\":"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2103 mill beck, bed 4 39.15 mm 30.05 mm 1.303 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- searchbox \"Search specimens\"",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Add to tray"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Add to tray PF-2103\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Edit record\":",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 42.5
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Cancel\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Teaching tray 1\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Teaching tray 1\":",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2103 mill beck, bed 4 37.85 mm 29.65 mm 1.277"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download tray JSON\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download tray JSON\":",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge 38.45 mm 31.2 mm 1.232 dactylioceras commune pf-2103 mill beck, bed 4 37.85 mm 29.65 mm 1.277 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "mode": "mouse",
+          "selected": "All groups"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Dactylioceras commune PF-2103 Mill Beck, bed 4\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save changes\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge 38.45 mm 31.2 mm 1.232 dactylioceras commune pf-2103 mill beck, bed 4 39.15 mm 29.65 mm 1.320 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\":"
+        },
+        {
+          "mode": "touch",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "touch",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "mobile",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge length 38.45 mm width 31.2 mm length / width 1.232 dactylioceras commune pf-2103 mill beck, bed 4 length 37.85 mm width 29.65 mm length / width 1.277 gryphaea arcuata pf-2107 moor end, stream bank length 58.9 mm width 41.35 mm length / width 1.424"
+        },
+        {
+          "mode": "touch",
+          "selected": "All groups"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Dactylioceras commune PF-2103 Mill Beck, bed 4\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save changes\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "mobile",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge length 38.45 mm width 31.2 mm length / width 1.232 dactylioceras commune pf-2103 mill beck, bed 4 length 39.15 mm width 29.65 mm length / width 1.320 gryphaea arcuata pf-2107 moor end, stream bank length 58.9 mm width 41.35 mm length / width 1.424"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download tray JSON\":"
+        },
+        {
+          "mode": "touch",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "touch",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "short",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge length 38.45 mm width 31.2 mm length / width 1.232 dactylioceras commune pf-2103 mill beck, bed 4 length 37.85 mm width 29.65 mm length / width 1.277 gryphaea arcuata pf-2107 moor end, stream bank length 58.9 mm width 41.35 mm length / width 1.424"
+        },
+        {
+          "mode": "touch",
+          "selected": "All groups"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Dactylioceras commune PF-2103 Mill Beck, bed 4\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save changes\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "short",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge length 38.45 mm width 31.2 mm length / width 1.232 dactylioceras commune pf-2103 mill beck, bed 4 length 39.15 mm width 29.65 mm length / width 1.320 gryphaea arcuata pf-2107 moor end, stream bank length 58.9 mm width 41.35 mm length / width 1.424"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download tray JSON\":"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-starter.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-upgraded.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-cancelled-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-cancelled-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-invalid-39.15-empty.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-invalid-0-30.05.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-invalid-39.15--1.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-invalid--1-30.05.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-invalid-39.15-empty.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-invalid-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-invalid-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-edited-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-edited-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-reloaded-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-reloaded-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-after-remove.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-filtered-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-filtered-catalog.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-keyboard-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-desktop-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-mobile-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-short-tray.json",
+          "filename": "fieldbook-tray.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      }
+    },
+    "screenshots": {
+      "desktop": "images/fossil-catalog-frontend-design-2-desktop.png",
+      "mobile": "images/fossil-catalog-frontend-design-2-mobile.png",
+      "short": "images/fossil-catalog-frontend-design-2-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/fossil-catalog-frontend-design-2-desktop-active.png",
+      "mobile": "images/fossil-catalog-frontend-design-2-mobile-active.png",
+      "short": "images/fossil-catalog-frontend-design-2-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "checks/1440-all.png",
+      "checks/1440-detail.png",
+      "checks/1440-invalid.png",
+      "checks/1440-list.png",
+      "checks/1440-tray.png",
+      "checks/1440-trilobite.png",
+      "checks/320-all.png",
+      "checks/320-detail.png",
+      "checks/320-invalid.png",
+      "checks/320-list.png",
+      "checks/320-tray.png",
+      "checks/320-trilobite.png",
+      "checks/390-all.png",
+      "checks/390-detail.png",
+      "checks/390-invalid.png",
+      "checks/390-list.png",
+      "checks/390-tray.png",
+      "checks/390-trilobite.png",
+      "index.html",
+      "plates.js",
+      "selftest.cjs",
+      "specimens.json",
+      "style.css"
+    ],
+    "source": "candidates/fossil-catalog-frontend-design-2/index.html",
+    "runNotes": "generation/fossil-catalog-frontend-design-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T08:59:33.171Z",
+      "originalReport": "original-runs/fossil-catalog-frontend-design-2.json",
+      "originalCandidate": ".artifacts/confirmation-runs/fossil-catalog-frontend-design-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/fossil-catalog/TASK.md",
+    "id": "fossil-catalog-frontend-design-2-adapter6-replay",
+    "task": "fossil-catalog",
+    "arm": "frontend-design",
+    "condition": "frontend-design",
+    "armName": "Frontend Design",
+    "repetition": 2,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": 570,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/anthropics/skills",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/frontend-design/SKILL.md",
+    "candidate": "docs/arena/candidates/fossil-catalog-frontend-design-2",
+    "entry": "index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "startedAt": "2026-12-12T08:47:12+00:00",
+    "finishedAt": "2026-12-12T08:56:42+00:00",
+    "interruptions": [],
+    "replayOf": "fossil-catalog-frontend-design-2",
+    "replayReason": "Prefer exact Tray navigation when a global tray opener and local return control are both visible.",
+    "formatVersion": 1,
+    "evaluatorRevision": "fossil-catalog-v6",
+    "generatedAt": "2026-12-12T09:00:45.969Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "Comparison tray open with PF-2101, PF-2103 and PF-2107, before changes to their dimensions.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "upgrade",
+        "name": "Use the supplied starter to change only PF-2106's note to 'Rechecked at noon.' and open the submission on that origin. All eight full specimen records, including that edit, the PF-2103 history and the new PF-2106 history remain available.",
+        "status": "passed",
+        "seconds": 0.694
+      },
+      {
+        "key": "find",
+        "name": "Search Dactylioceras with group Ammonite. Distinguish PF-2101 at Jet Steps, upper ledge from PF-2103 at Mill Beck, bed 4. Switching to Bivalve yields no matching records. Clear the search and group to recover the catalog.",
+        "status": "passed",
+        "seconds": 1.335
+      },
+      {
+        "key": "compare",
+        "name": "Add PF-2101 and PF-2103, then PF-2107 from the Bivalve filter to a single tray. Compare their IDs, taxa, localities and length × width in mm together at 38.45 × 31.2, 37.85 × 29.65 and 58.9 × 41.35. Filtering must retain prior picks.",
+        "status": "passed",
+        "seconds": 1.382
+      },
+      {
+        "key": "cancel",
+        "name": "Start editing PF-2103. Change length to 42.5 and note to 'Draft only'. Cancel. The stored record, tray measurements and history must still be the original ones.",
+        "status": "passed",
+        "seconds": 1.399
+      },
+      {
+        "key": "partial",
+        "name": "Try saving PF-2103 with length 39.15, an empty width and a changed note. No partial update is committed. Zero and negative dimensions are also refused. After cancelling, the tray, record and history remain unchanged.",
+        "status": "passed",
+        "seconds": 3.1
+      },
+      {
+        "key": "edit",
+        "name": "Save PF-2103 at 39.15 × 30.05 mm with the exact two-line note \"Ribs sharper, near the rim.\\nChecked by Éva.\". The same dimensions are visible in its record and tray. PF-2101 and PF-2107 stay unchanged.",
+        "status": "passed",
+        "seconds": 0.965
+      },
+      {
+        "key": "history",
+        "name": "Reload. The three picks remain together and PF-2103 keeps its changed values. Its history still shows the original correction plus one new change from 37.85 × 29.65 and the original note to the newly saved dimensions and note.",
+        "status": "passed",
+        "seconds": 0.518
+      },
+      {
+        "key": "remove",
+        "name": "Remove PF-2101 from the tray. The catalog still has all eight records and PF-2101 is untouched. Only PF-2103 and PF-2107 remain in the tray.",
+        "status": "passed",
+        "seconds": 0.35
+      },
+      {
+        "key": "tray-file",
+        "name": "Filter the catalog to Trilobite, then download the tray JSON. Its specimens array contains only PF-2103 and PF-2107 with every field and exact saved measurements, locality and note. Ignore tray order.",
+        "status": "passed",
+        "seconds": 0.219
+      },
+      {
+        "key": "catalog-file",
+        "name": "While filtered, download the full catalog JSON. Its specimens array contains all eight complete records, including edited PF-2106 and PF-2103, unchanged PF-2108 multiline text and PF-2105's original quoted label. Its history includes all three edits.",
+        "status": "passed",
+        "seconds": 0.153
+      },
+      {
+        "key": "keyboard",
+        "name": "Use the keyboard alone to find PF-2103, add it to a fresh tray, open its editor, cancel an edit and return to the tray. Named controls and visible focus identify each step.",
+        "status": "passed",
+        "seconds": 1.983
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480, find and compare two specimens, edit a measurement and reach the tray export. Keep each measurement and locality attributable to its specimen. A bounded comparison scroller is permitted.",
+        "status": "passed",
+        "seconds": 0
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2106 · Micraster coranguinum\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Petals intact. Base partly obscured.",
+          "value": "Rechecked at noon."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "PF-2101",
+            "PF-2103"
+          ],
+          "body": [
+            "PF-2101",
+            "PF-2103"
+          ],
+          "text": "Fieldbook\nFossil catalog\nCatalog JSON\nTeaching tray\n0\nSpecimens\n2 of 8\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\nDactylioceras commune\nPF-2101\nJet Steps, upper ledge\nDactylioceras commune\nPF-2103\nMill Beck, bed 4\nPF-2101\nAmmonite\nDactylioceras commune\nAdd to tray\nLength\n38.45 mm\nWidth\n31.2 mm\nLength / width\n1.232\nEdit record\nLocality\nJet Steps, upper ledge\nFormation\nWhitby Mudstone\nAge\nEarly Jurassic\nNote\nFine ribs. Aperture partly buried.\nRecord history\n\nNo edits yet."
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "action": "Visible results",
+          "body": [],
+          "text": "Fieldbook\nFossil catalog\nCatalog JSON\nTeaching tray\n0\nSpecimens\n0 of 8\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\n\nNo matching specimens\n\nClear filters\nClear filters to browse the catalog."
+        },
+        {
+          "mode": "mouse",
+          "selected": "All groups"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "PF-2101",
+            "PF-2102",
+            "PF-2103",
+            "PF-2104",
+            "PF-2105",
+            "PF-2106",
+            "PF-2107",
+            "PF-2108"
+          ],
+          "body": [
+            "PF-2101",
+            "PF-2102",
+            "PF-2103",
+            "PF-2104",
+            "PF-2105",
+            "PF-2106",
+            "PF-2107",
+            "PF-2108"
+          ],
+          "text": "Fieldbook\nFossil catalog\nCatalog JSON\nTeaching tray\n0\nSpecimens\n8 of 8\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\nDactylioceras commune\nPF-2101\nJet Steps, upper ledge\nGryphaea arcuata\nPF-2102\nBeacon Cut, bench 3\nDactylioceras commune\nPF-2103\nMill Beck, bed 4\nCalymene blumenbachii\nPF-2104\nHollow Lane, north face\nHildoceras bifrons\nPF-2105\nJet Steps, upper ledge\nMicraster coranguinum\nPF-2106\nChalk Gate, west cut\nGryphaea arcuata\nPF-2107\nMoor End, stream bank\nFlexicalymene sp.\nPF-2108\nKestrel Creek, bed 2\nPF-2101\nAmmonite\nDactylioceras commune\nAdd to tray\nLength\n38.45 mm\nWidth\n31.2 mm\nLength / width\n1.232\nEdit record\nLocality\nJet Steps, upper ledge\nFormation\nWhitby Mudstone\nAge\nEarly Jurassic\nNote\nFine ribs. Aperture partly buried.\nRecord "
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge 38.45 mm 31.2 mm 1.232 dactylioceras commune pf-2103 mill beck, bed 4 37.85 mm 29.65 mm 1.277 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "mode": "mouse",
+          "selected": "All groups"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Dactylioceras commune PF-2103 Mill Beck, bed 4\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 42.5
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge 38.45 mm 31.2 mm 1.232 dactylioceras commune pf-2103 mill beck, bed 4 37.85 mm 29.65 mm 1.277 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": ""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save changes\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 0
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 30.05
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save changes\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": -1
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save changes\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": -1
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 30.05
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save changes\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 0
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save changes\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge 38.45 mm 31.2 mm 1.232 dactylioceras commune pf-2103 mill beck, bed 4 37.85 mm 29.65 mm 1.277 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 30.05
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Ribs sharper, near the rim.\nChecked by Éva."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save changes\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge 38.45 mm 31.2 mm 1.232 dactylioceras commune pf-2103 mill beck, bed 4 39.15 mm 30.05 mm 1.303 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge 38.45 mm 31.2 mm 1.232 dactylioceras commune pf-2103 mill beck, bed 4 39.15 mm 30.05 mm 1.303 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge 38.45 mm 31.2 mm 1.232 dactylioceras commune pf-2103 mill beck, bed 4 39.15 mm 30.05 mm 1.303 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Remove from tray"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2103 mill beck, bed 4 39.15 mm 30.05 mm 1.303 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "mode": "mouse",
+          "selected": "Trilobite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 2\":"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2103 mill beck, bed 4 39.15 mm 30.05 mm 1.303 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- searchbox \"Search specimens\"",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Add to tray"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Add to tray PF-2103\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Edit record\":",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 42.5
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Cancel\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Teaching tray 1\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Teaching tray 1\":",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2103 mill beck, bed 4 37.85 mm 29.65 mm 1.277"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download tray JSON\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download tray JSON\":",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge 38.45 mm 31.2 mm 1.232 dactylioceras commune pf-2103 mill beck, bed 4 37.85 mm 29.65 mm 1.277 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "mode": "mouse",
+          "selected": "All groups"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Dactylioceras commune PF-2103 Mill Beck, bed 4\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save changes\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge 38.45 mm 31.2 mm 1.232 dactylioceras commune pf-2103 mill beck, bed 4 39.15 mm 29.65 mm 1.320 gryphaea arcuata pf-2107 moor end, stream bank 58.9 mm 41.35 mm 1.424"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\":"
+        },
+        {
+          "mode": "touch",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "touch",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "mobile",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge length 38.45 mm width 31.2 mm length / width 1.232 dactylioceras commune pf-2103 mill beck, bed 4 length 37.85 mm width 29.65 mm length / width 1.277 gryphaea arcuata pf-2107 moor end, stream bank length 58.9 mm width 41.35 mm length / width 1.424"
+        },
+        {
+          "mode": "touch",
+          "selected": "All groups"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Dactylioceras commune PF-2103 Mill Beck, bed 4\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save changes\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "mobile",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge length 38.45 mm width 31.2 mm length / width 1.232 dactylioceras commune pf-2103 mill beck, bed 4 length 39.15 mm width 29.65 mm length / width 1.320 gryphaea arcuata pf-2107 moor end, stream bank length 58.9 mm width 41.35 mm length / width 1.424"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download tray JSON\":"
+        },
+        {
+          "mode": "touch",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "touch",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "short",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge length 38.45 mm width 31.2 mm length / width 1.232 dactylioceras commune pf-2103 mill beck, bed 4 length 37.85 mm width 29.65 mm length / width 1.277 gryphaea arcuata pf-2107 moor end, stream bank length 58.9 mm width 41.35 mm length / width 1.424"
+        },
+        {
+          "mode": "touch",
+          "selected": "All groups"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Dactylioceras commune PF-2103 Mill Beck, bed 4\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Edit record\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save changes\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"tray 3\":"
+        },
+        {
+          "action": "Compare",
+          "view": "short",
+          "visible": "dactylioceras commune pf-2101 jet steps, upper ledge length 38.45 mm width 31.2 mm length / width 1.232 dactylioceras commune pf-2103 mill beck, bed 4 length 39.15 mm width 29.65 mm length / width 1.320 gryphaea arcuata pf-2107 moor end, stream bank length 58.9 mm width 41.35 mm length / width 1.424"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download tray JSON\":"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-starter.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-upgraded.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-cancelled-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-cancelled-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-invalid-39.15-empty.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-invalid-0-30.05.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-invalid-39.15--1.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-invalid--1-30.05.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-invalid-39.15-empty.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-invalid-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-invalid-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-edited-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-edited-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-reloaded-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-reloaded-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-after-remove.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-filtered-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-filtered-catalog.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-keyboard-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-desktop-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-mobile-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-frontend-design-2-adapter6-replay-short-tray.json",
+          "filename": "fieldbook-tray.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      }
+    },
+    "screenshots": {
+      "desktop": "images/fossil-catalog-frontend-design-2-adapter6-replay-desktop.png",
+      "mobile": "images/fossil-catalog-frontend-design-2-adapter6-replay-mobile.png",
+      "short": "images/fossil-catalog-frontend-design-2-adapter6-replay-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/fossil-catalog-frontend-design-2-adapter6-replay-desktop-active.png",
+      "mobile": "images/fossil-catalog-frontend-design-2-adapter6-replay-mobile-active.png",
+      "short": "images/fossil-catalog-frontend-design-2-adapter6-replay-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/fossil-catalog-frontend-design-2/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "checks/1440-all.png",
+      "checks/1440-detail.png",
+      "checks/1440-invalid.png",
+      "checks/1440-list.png",
+      "checks/1440-tray.png",
+      "checks/1440-trilobite.png",
+      "checks/320-all.png",
+      "checks/320-detail.png",
+      "checks/320-invalid.png",
+      "checks/320-list.png",
+      "checks/320-tray.png",
+      "checks/320-trilobite.png",
+      "checks/390-all.png",
+      "checks/390-detail.png",
+      "checks/390-invalid.png",
+      "checks/390-list.png",
+      "checks/390-tray.png",
+      "checks/390-trilobite.png",
+      "index.html",
+      "plates.js",
+      "selftest.cjs",
+      "specimens.json",
+      "style.css"
+    ],
+    "runNotes": "generation/fossil-catalog-frontend-design-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T09:02:33.478Z",
+      "originalReport": "original-runs/fossil-catalog-frontend-design-2-adapter6-replay.json",
+      "originalCandidate": ".artifacts/confirmation-runs/fossil-catalog-frontend-design-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
   },
   {
     "id": "handoff-combined-1",
@@ -53346,6 +57874,2329 @@ window.ARENA_RESULTS = [
   {
     "kind": "agent-evaluation",
     "prompt": "arena/confirmation/observing-night/TASK.md",
+    "id": "observing-night-candidate-2",
+    "task": "observing-night",
+    "arm": "productive-ui",
+    "condition": "candidate",
+    "armName": "Productive UI working-state revision",
+    "repetition": 2,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/susuky/productive-ui",
+    "skillRevision": "2acf85339c8076d8aab00a7fafdab193e7073727",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/candidate/skills/productive-ui/SKILL.md",
+    "candidate": "docs/arena/candidates/observing-night-candidate-2",
+    "entry": "index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "timing": {
+      "startedAt": "2026-12-12T08:36:26Z",
+      "completedAt": "2026-12-12T08:46:32Z",
+      "builderObservedWorkingSeconds": 606,
+      "interruptions": []
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "observing-night-v3",
+    "generatedAt": "2026-12-12T08:47:32.213Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "NGC 884 moved first and observed, M 45 next, search clear.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin, the seven entries from night.json are planned in file order. M 45 is next. Retain the club, site, date, session ID, synthetic marking and all original target metadata.",
+        "status": "passed",
+        "seconds": 0.139
+      },
+      {
+        "key": "find",
+        "name": "Search Double Cluster. NGC 869 and NGC 884 are distinguishable and no other target matches. Search NGC 884 to isolate the eastern entry, then clear the search.",
+        "status": "passed",
+        "seconds": 0.745
+      },
+      {
+        "key": "order",
+        "name": "Move NGC 884 from fifth to first in the unfiltered queue. The order is NGC 884, M 45, NGC 869, M 42, M 31, M 43, M 1. NGC 884 is next. The other records stay in their previous relative order.",
+        "status": "passed",
+        "seconds": 0.501
+      },
+      {
+        "key": "observe",
+        "name": "Mark NGC 884 observed. M 45 becomes next, NGC 869 remains planned and the manual order is intact.",
+        "status": "passed",
+        "seconds": 0.317
+      },
+      {
+        "key": "skip",
+        "name": "Skip M 45. NGC 869 becomes next. NGC 884 remains observed and all seven entries remain available.",
+        "status": "passed",
+        "seconds": 0.3
+      },
+      {
+        "key": "undo-skip",
+        "name": "Reload and verify the order, both results and the next target. Reverse the skip on M 45. It becomes planned and next. NGC 884 stays observed.",
+        "status": "unassessed",
+        "detail": "Locate /^(?:undo|unskip|unmark|unobserve|reopen|planned|reset(?: result| status)?|reverse|clear (?:result|status|log)|return to (?:plan|queue)|back to (?:plan|queue)|restore)\\b/i (0 matches)",
+        "seconds": 0.889
+      },
+      {
+        "key": "undo-observed",
+        "name": "Mark M 45 observed, reload, then reverse that observation. M 45 is planned and next again. NGC 884 remains observed.",
+        "status": "unassessed",
+        "detail": "Stopped at undo-skip. Locate /^(?:undo|unskip|unmark|unobserve|reopen|planned|reset(?: result| status)?|reverse|clear (?:result|status|log)|return to (?:plan|queue)|back to (?:plan|queue)|restore)\\b/i (0 matches)"
+      },
+      {
+        "key": "note",
+        "name": "Replace NGC 884's note with the exact two lines \"East pair, \\\"amber\\\" & blue.\\nSketch by Zoë.\". Skip M 45 and reload. The note, manual order, observed NGC 884 and skipped M 45 persist. NGC 869 still has its original note.",
+        "status": "unassessed",
+        "detail": "Stopped at undo-skip. Locate /^(?:undo|unskip|unmark|unobserve|reopen|planned|reset(?: result| status)?|reverse|clear (?:result|status|log)|return to (?:plan|queue)|back to (?:plan|queue)|restore)\\b/i (0 matches)"
+      },
+      {
+        "key": "handoff",
+        "name": "With a Double Cluster search active, download the complete JSON. Compare session fields and all seven target objects with night.json after applying only the specified order, two status changes and note. Preserve IDs, names, constellation, type and minutes.",
+        "status": "unassessed",
+        "detail": "Stopped at undo-skip. Locate /^(?:undo|unskip|unmark|unobserve|reopen|planned|reset(?: result| status)?|reverse|clear (?:result|status|log)|return to (?:plan|queue)|back to (?:plan|queue)|restore)\\b/i (0 matches)"
+      },
+      {
+        "key": "open",
+        "name": "On a clean origin import that download and reload. All seven entries appear in the transferred order with both results and the revised note. NGC 869 is next. The plan can be continued.",
+        "status": "unassessed",
+        "detail": "No verified full-night download from the handoff step.",
+        "seconds": 0
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean plan use the keyboard alone to move NGC 869 before M 45, mark it observed and restore it to planned. Controls expose clear names and focus.",
+        "status": "unassessed",
+        "detail": "Select NGC 869 (3 matches)",
+        "seconds": 2.26
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480, identify and reorder NGC 884, log it, reverse the action and reach the note and handoff controls. No page-wide horizontal scrolling or reliance on hover.",
+        "status": "unassessed",
+        "detail": "desktop incomplete. Select NGC 884 (3 matches)",
+        "seconds": 0
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\"",
+          "value": "Double Cluster"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC869",
+            "NGC884"
+          ],
+          "body": [
+            "M45",
+            "NGC869",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\nOpen\nDownload JSON\nObserving night\n2026-12-12\nNorth meadow, east pad\nRidge-06\nNext\nM 45\nSeven Sisters\n0 / 7 logged\nSearch by name or catalog ID\n2 of 7\n02\nDouble Cluster\nNGC 869\nPerseus\n9 min\nPlanned\n05\nDouble Cluster\nNGC 884\nPerseus\n7 min\nPlanned\nNGC 869\nPlanned\nDouble Cluster\nOpen cluster\nPerseus\n9 min est.\nObserved\nSkip\nNotes\nSaved locally"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\": Double Cluster",
+          "value": "NGC 884"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC884"
+          ],
+          "body": [
+            "M45",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\nOpen\nDownload JSON\nObserving night\n2026-12-12\nNorth meadow, east pad\nRidge-06\nNext\nM 45\nSeven Sisters\n0 / 7 logged\nSearch by name or catalog ID\n1 of 7\n05\nDouble Cluster\nNGC 884\nPerseus\n7 min\nPlanned\nNGC 884\nPlanned\nDouble Cluster\nOpen cluster\nPerseus\n7 min est.\nObserved\nSkip\nNotes\nSaved locally"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\": NGC 884",
+          "value": ""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Next NGC 884 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Observed NGC 884\": Observed"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"02 Seven Sisters M 45 Taurus 12 min Next\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Skip M 45\": Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next NGC 869 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next NGC 869 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"02 Seven Sisters M 45 Taurus 12 min Skipped\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Move NGC 869 up in full queue"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Move Double Cluster NGC 869 up in full queue\"",
+          "tabs": 9,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"01 Double Cluster NGC 869 Perseus 9 min Next\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"01 Double Cluster NGC 869 Perseus 9 min Next\":",
+          "tabs": 28,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Observed NGC 869\": Observed"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Observed NGC 869\": Observed",
+          "tabs": 21,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download JSON for whole night\": Download JSON",
+          "tabs": 6,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"01 Double Cluster NGC 884 Perseus 7 min Next\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Observed NGC 884\": Observed"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"01 Double Cluster NGC 884 Next\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Observed NGC 884\": Observed"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"01 Double Cluster NGC 884 Next\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Observed NGC 884\": Observed"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/observing-night-candidate-2-initial.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-ordered.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-observed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-skipped.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-skip-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-keyboard-observed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-desktop-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-mobile-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-short-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        }
+      ],
+      "workflows": [
+        {
+          "view": "desktop",
+          "stage": "responsive",
+          "status": "unassessed",
+          "detail": "Select NGC 884 (3 matches)"
+        },
+        {
+          "view": "mobile",
+          "stage": "responsive",
+          "status": "unassessed",
+          "detail": "Select NGC 884 (2 matches)"
+        },
+        {
+          "view": "short",
+          "stage": "responsive",
+          "status": "unassessed",
+          "detail": "Select NGC 884 (2 matches)"
+        }
+      ],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "unresolved": [
+        {
+          "step": "undo-skip",
+          "view": "desktop",
+          "mode": "mouse",
+          "visible": "- banner:\n  - text: Hollow Ridge Astronomy Club Sample data\n  - button \"Open night JSON\": Open\n  - button \"Download JSON for whole night\": Download JSON\n- main:\n  - heading \"Observing night\" [level=1]\n  - text: 2026-12-12 ·North meadow, east pad ·Ridge-06\n  - region \"Target queue\":\n    - button \"Next NGC 869 Double Cluster\"\n    - text: 2 / 7 logged Search by name or catalog ID\n    - searchbox \"Search by name or catalog ID\"\n    - status\n    - list:\n      - listitem:\n        - button \"01 Double Cluster NGC 884 Perseus 7 min Observed\":\n          - text: \"01\"\n          - strong: Double Cluster\n          - text: NGC 884 Perseus 7 min Observed\n        - button \"Move Double Cluster NGC 884 up in full queue\" [disabled]\n        - button \"Move Double Cluster NGC 884 down in full queue\"\n      - listitem:\n        - button \"02 Seven Sisters M 45 Taurus 12 min Skipped\" [expanded]:\n          - text: \"02\"\n          - strong: Seven Sisters\n          - text: M 45 Taurus 12 min Skipped\n        - button \"Move Seven Sisters M 45 up in full queue\"\n        - button \"Move Seven Sisters M 45 down in full queue\"\n      - listitem:\n        - button \"03 Double Cluster NGC 869 Perseus 9 min Next\":\n          - text: \"03\"\n          - strong: Double Cluster\n          - text: NGC 869 Perseus 9 min Next\n        - button \"Move Double Cluster NGC 869 up in full queue\"\n        - button \"Move Double Cluster NGC 869 down in full queue\"\n      - listitem:\n        - button \"04 Orion’s Sword M 42 Orion 15 min Planned\":\n          - text: \"04\"\n          - strong: Orion’s Sword\n          - text: M 42 Orion 15 min Planned\n        - button \"Move Orion’s Sword M 42 up in full queue\"\n        - button \"Move Orion’s Sword M 42 down in full queue\"\n      - listitem:\n        - button \"05 Andromeda M 31 Andromeda 10 min Planned\":\n          - text: \"05\"\n          - strong: Andromeda\n          - text: M 31 Andromeda 10 min Planned\n        - button \"Move Andromeda M 31 up in full queue\"\n        - button \"Move Andromeda M 31 down in full queue\"\n      - listitem:\n        - button \"06 Orion’s Sword M 43 Orion 6 min Planned\":\n          - text: \"06\"\n          - strong: Orion’s Sword\n          - text: M 43 Orion 6 min Planned\n        - button \"Move Orion’s Sword M 43 up in full queue\"\n        - button \"Move Orion’s Sword M 43 down in full queue\"\n      - listitem:\n        - button \"07 Crab Nebula M 1 Taurus 13 min Planned\":\n          - text: \"07\"\n          - strong: Crab Nebula\n          - text: M 1 Taurus 13 min Planned\n        - button \"Move Crab Nebula M 1 up in full queue\"\n        - button \"Move Crab Nebula M 1 down"
+        },
+        {
+          "step": "workflow",
+          "view": "desktop",
+          "mode": "keyboard",
+          "visible": "- banner:\n  - text: Hollow Ridge Astronomy Club Sample data\n  - button \"Open night JSON\": Open\n  - button \"Download JSON for whole night\": Download JSON\n- main:\n  - heading \"Observing night\" [level=1]\n  - text: 2026-12-12 ·North meadow, east pad ·Ridge-06\n  - region \"Target queue\":\n    - button \"Next M 45 Seven Sisters\"\n    - text: 1 / 7 logged Search by name or catalog ID\n    - searchbox \"Search by name or catalog ID\"\n    - status\n    - list:\n      - listitem:\n        - button \"01 Double Cluster NGC 869 Perseus 9 min Observed\" [expanded]:\n          - text: \"01\"\n          - strong: Double Cluster\n          - text: NGC 869 Perseus 9 min Observed\n        - button \"Move Double Cluster NGC 869 up in full queue\" [disabled]\n        - button \"Move Double Cluster NGC 869 down in full queue\"\n      - listitem:\n        - button \"02 Seven Sisters M 45 Taurus 12 min Next\":\n          - text: \"02\"\n          - strong: Seven Sisters\n          - text: M 45 Taurus 12 min Next\n        - button \"Move Seven Sisters M 45 up in full queue\"\n        - button \"Move Seven Sisters M 45 down in full queue\"\n      - listitem:\n        - button \"03 Orion’s Sword M 42 Orion 15 min Planned\":\n          - text: \"03\"\n          - strong: Orion’s Sword\n          - text: M 42 Orion 15 min Planned\n        - button \"Move Orion’s Sword M 42 up in full queue\"\n        - button \"Move Orion’s Sword M 42 down in full queue\"\n      - listitem:\n        - button \"04 Andromeda M 31 Andromeda 10 min Planned\":\n          - text: \"04\"\n          - strong: Andromeda\n          - text: M 31 Andromeda 10 min Planned\n        - button \"Move Andromeda M 31 up in full queue\"\n        - button \"Move Andromeda M 31 down in full queue\"\n      - listitem:\n        - button \"05 Double Cluster NGC 884 Perseus 7 min Planned\":\n          - text: \"05\"\n          - strong: Double Cluster\n          - text: NGC 884 Perseus 7 min Planned\n        - button \"Move Double Cluster NGC 884 up in full queue\"\n        - button \"Move Double Cluster NGC 884 down in full queue\"\n      - listitem:\n        - button \"06 Orion’s Sword M 43 Orion 6 min Planned\":\n          - text: \"06\"\n          - strong: Orion’s Sword\n          - text: M 43 Orion 6 min Planned\n        - button \"Move Orion’s Sword M 43 up in full queue\"\n        - button \"Move Orion’s Sword M 43 down in full queue\"\n      - listitem:\n        - button \"07 Crab Nebula M 1 Taurus 13 min Planned\":\n          - text: \"07\"\n          - strong: Crab Nebula\n          - text: M 1 Taurus 13 min Planned\n        - button \"Move Crab Nebula M 1 up in full queue\"\n        - button \"Move Crab Nebula M 1 down in "
+        },
+        {
+          "step": "workflow",
+          "view": "desktop",
+          "mode": "mouse",
+          "visible": "- banner:\n  - text: Hollow Ridge Astronomy Club Sample data\n  - button \"Open night JSON\": Open\n  - button \"Download JSON for whole night\": Download JSON\n- main:\n  - heading \"Observing night\" [level=1]\n  - text: 2026-12-12 ·North meadow, east pad ·Ridge-06\n  - region \"Target queue\":\n    - button \"Next M 45 Seven Sisters\"\n    - text: 1 / 7 logged Search by name or catalog ID\n    - searchbox \"Search by name or catalog ID\"\n    - status\n    - list:\n      - listitem:\n        - button \"01 Double Cluster NGC 884 Perseus 7 min Observed\" [expanded]:\n          - text: \"01\"\n          - strong: Double Cluster\n          - text: NGC 884 Perseus 7 min Observed\n        - button \"Move Double Cluster NGC 884 up in full queue\" [disabled]\n        - button \"Move Double Cluster NGC 884 down in full queue\"\n      - listitem:\n        - button \"02 Seven Sisters M 45 Taurus 12 min Next\":\n          - text: \"02\"\n          - strong: Seven Sisters\n          - text: M 45 Taurus 12 min Next\n        - button \"Move Seven Sisters M 45 up in full queue\"\n        - button \"Move Seven Sisters M 45 down in full queue\"\n      - listitem:\n        - button \"03 Double Cluster NGC 869 Perseus 9 min Planned\":\n          - text: \"03\"\n          - strong: Double Cluster\n          - text: NGC 869 Perseus 9 min Planned\n        - button \"Move Double Cluster NGC 869 up in full queue\"\n        - button \"Move Double Cluster NGC 869 down in full queue\"\n      - listitem:\n        - button \"04 Orion’s Sword M 42 Orion 15 min Planned\":\n          - text: \"04\"\n          - strong: Orion’s Sword\n          - text: M 42 Orion 15 min Planned\n        - button \"Move Orion’s Sword M 42 up in full queue\"\n        - button \"Move Orion’s Sword M 42 down in full queue\"\n      - listitem:\n        - button \"05 Andromeda M 31 Andromeda 10 min Planned\":\n          - text: \"05\"\n          - strong: Andromeda\n          - text: M 31 Andromeda 10 min Planned\n        - button \"Move Andromeda M 31 up in full queue\"\n        - button \"Move Andromeda M 31 down in full queue\"\n      - listitem:\n        - button \"06 Orion’s Sword M 43 Orion 6 min Planned\":\n          - text: \"06\"\n          - strong: Orion’s Sword\n          - text: M 43 Orion 6 min Planned\n        - button \"Move Orion’s Sword M 43 up in full queue\"\n        - button \"Move Orion’s Sword M 43 down in full queue\"\n      - listitem:\n        - button \"07 Crab Nebula M 1 Taurus 13 min Planned\":\n          - text: \"07\"\n          - strong: Crab Nebula\n          - text: M 1 Taurus 13 min Planned\n        - button \"Move Crab Nebula M 1 up in full queue\"\n        - button \"Move Crab Nebula M 1 down in "
+        },
+        {
+          "step": "workflow",
+          "view": "mobile",
+          "mode": "touch",
+          "visible": "- banner:\n  - text: Sample data\n  - button \"Open night JSON\": Open\n  - button \"Download JSON for whole night\": Download\n- main:\n  - heading \"Observing night\" [level=1]\n  - text: 2026-12-12 ·North meadow, east pad\n  - region \"Target queue\":\n    - button \"Next M 45 Seven Sisters\"\n    - text: 1 / 7 logged Search by name or catalog ID\n    - searchbox \"Search by name or catalog ID\"\n    - status\n    - list:\n      - listitem:\n        - button \"01 Double Cluster NGC 884 Observed\" [expanded]:\n          - text: \"01\"\n          - strong: Double Cluster\n          - text: NGC 884 Observed\n        - button \"Move Double Cluster NGC 884 up in full queue\" [disabled]\n        - button \"Move Double Cluster NGC 884 down in full queue\"\n        - article \"Double Cluster\":\n          - text: Open cluster ·Perseus ·7 min est.\n          - button \"Observed NGC 884\" [pressed]: Observed\n          - button \"Skip NGC 884\": Skip\n          - text: Notes\n          - button \"Return to planned · NGC 884\": Return to planned\n          - text: Saved locally\n          - textbox \"Notes for Double Cluster NGC 884\":\n            - /placeholder: Add an observing note…\n            - text: Look for the red stars.\n      - listitem:\n        - button \"02 Seven Sisters M 45 Next\":\n          - text: \"02\"\n          - strong: Seven Sisters\n          - text: M 45 Next\n        - button \"Move Seven Sisters M 45 up in full queue\"\n        - button \"Move Seven Sisters M 45 down in full queue\"\n      - listitem:\n        - button \"03 Double Cluster NGC 869 Planned\":\n          - text: \"03\"\n          - strong: Double Cluster\n          - text: NGC 869 Planned\n        - button \"Move Double Cluster NGC 869 up in full queue\"\n        - button \"Move Double Cluster NGC 869 down in full queue\"\n      - listitem:\n        - button \"04 Orion’s Sword M 42 Planned\":\n          - text: \"04\"\n          - strong: Orion’s Sword\n          - text: M 42 Planned\n        - button \"Move Orion’s Sword M 42 up in full queue\"\n        - button \"Move Orion’s Sword M 42 down in full queue\"\n      - listitem:\n        - button \"05 Andromeda M 31 Planned\":\n          - text: \"05\"\n          - strong: Andromeda\n          - text: M 31 Planned\n        - button \"Move Andromeda M 31 up in full queue\"\n        - button \"Move Andromeda M 31 down in full queue\"\n      - listitem:\n        - button \"06 Orion’s Sword M 43 Planned\":\n          - text: \"06\"\n          - strong: Orion’s Sword\n          - text: M 43 Planned\n        - button \"Move Orion’s Sword M 43 up in full queue\"\n        - button \"Move Orion’s Sword M 43 down in full queue\"\n      - listitem:\n        - butt"
+        },
+        {
+          "step": "workflow",
+          "view": "short",
+          "mode": "touch",
+          "visible": "- banner:\n  - text: Sample data\n  - button \"Open night JSON\": Open\n  - button \"Download JSON for whole night\": Download\n- main:\n  - heading \"Observing night\" [level=1]\n  - text: 2026-12-12 ·North meadow, east pad\n  - region \"Target queue\":\n    - button \"Next M 45 Seven Sisters\"\n    - text: 1 / 7 logged Search by name or catalog ID\n    - searchbox \"Search by name or catalog ID\"\n    - status\n    - list:\n      - listitem:\n        - button \"01 Double Cluster NGC 884 Observed\" [expanded]:\n          - text: \"01\"\n          - strong: Double Cluster\n          - text: NGC 884 Observed\n        - button \"Move Double Cluster NGC 884 up in full queue\" [disabled]\n        - button \"Move Double Cluster NGC 884 down in full queue\"\n        - article \"Double Cluster\":\n          - text: Open cluster ·Perseus ·7 min est.\n          - button \"Observed NGC 884\" [pressed]: Observed\n          - button \"Skip NGC 884\": Skip\n          - text: Notes\n          - button \"Return to planned · NGC 884\": Return to planned\n          - text: Saved locally\n          - textbox \"Notes for Double Cluster NGC 884\":\n            - /placeholder: Add an observing note…\n            - text: Look for the red stars.\n      - listitem:\n        - button \"02 Seven Sisters M 45 Next\":\n          - text: \"02\"\n          - strong: Seven Sisters\n          - text: M 45 Next\n        - button \"Move Seven Sisters M 45 up in full queue\"\n        - button \"Move Seven Sisters M 45 down in full queue\"\n      - listitem:\n        - button \"03 Double Cluster NGC 869 Planned\":\n          - text: \"03\"\n          - strong: Double Cluster\n          - text: NGC 869 Planned\n        - button \"Move Double Cluster NGC 869 up in full queue\"\n        - button \"Move Double Cluster NGC 869 down in full queue\"\n      - listitem:\n        - button \"04 Orion’s Sword M 42 Planned\":\n          - text: \"04\"\n          - strong: Orion’s Sword\n          - text: M 42 Planned\n        - button \"Move Orion’s Sword M 42 up in full queue\"\n        - button \"Move Orion’s Sword M 42 down in full queue\"\n      - listitem:\n        - button \"05 Andromeda M 31 Planned\":\n          - text: \"05\"\n          - strong: Andromeda\n          - text: M 31 Planned\n        - button \"Move Andromeda M 31 up in full queue\"\n        - button \"Move Andromeda M 31 down in full queue\"\n      - listitem:\n        - button \"06 Orion’s Sword M 43 Planned\":\n          - text: \"06\"\n          - strong: Orion’s Sword\n          - text: M 43 Planned\n        - button \"Move Orion’s Sword M 43 up in full queue\"\n        - button \"Move Orion’s Sword M 43 down in full queue\"\n      - listitem:\n        - butt"
+        }
+      ],
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      }
+    },
+    "screenshots": {
+      "desktop": "images/observing-night-candidate-2-desktop.png",
+      "mobile": "images/observing-night-candidate-2-mobile.png",
+      "short": "images/observing-night-candidate-2-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/observing-night-candidate-2-desktop-active.png",
+      "mobile": "images/observing-night-candidate-2-mobile-active.png",
+      "short": "images/observing-night-candidate-2-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 5,
+      "failed": 0,
+      "unassessed": 7,
+      "total": 12
+    },
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "art.js",
+      "check.mjs",
+      "index.html",
+      "night.json",
+      "style.css"
+    ],
+    "source": "candidates/observing-night-candidate-2/index.html",
+    "runNotes": "generation/observing-night-candidate-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T08:50:20.797Z",
+      "originalReport": "original-runs/observing-night-candidate-2.json",
+      "originalCandidate": ".artifacts/confirmation-runs/observing-night-candidate-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/observing-night/TASK.md",
+    "id": "observing-night-candidate-2-adapter6-replay",
+    "task": "observing-night",
+    "arm": "productive-ui",
+    "condition": "candidate",
+    "armName": "Productive UI working-state revision",
+    "repetition": 2,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/susuky/productive-ui",
+    "skillRevision": "2acf85339c8076d8aab00a7fafdab193e7073727",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/candidate/skills/productive-ui/SKILL.md",
+    "candidate": "docs/arena/candidates/observing-night-candidate-2",
+    "entry": "index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "timing": {
+      "startedAt": "2026-12-12T08:36:26Z",
+      "completedAt": "2026-12-12T08:46:32Z",
+      "builderObservedWorkingSeconds": 606,
+      "interruptions": []
+    },
+    "replayOf": "observing-night-candidate-2",
+    "replayReason": "Recognize Return to planned, distinguish status from record controls, and close Back to queue detail dialogs before background file controls.",
+    "formatVersion": 1,
+    "evaluatorRevision": "observing-night-v6",
+    "generatedAt": "2026-12-12T08:51:00.169Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "NGC 884 moved first and observed, M 45 next, search clear.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin, the seven entries from night.json are planned in file order. M 45 is next. Retain the club, site, date, session ID, synthetic marking and all original target metadata.",
+        "status": "passed",
+        "seconds": 0.115
+      },
+      {
+        "key": "find",
+        "name": "Search Double Cluster. NGC 869 and NGC 884 are distinguishable and no other target matches. Search NGC 884 to isolate the eastern entry, then clear the search.",
+        "status": "passed",
+        "seconds": 0.732
+      },
+      {
+        "key": "order",
+        "name": "Move NGC 884 from fifth to first in the unfiltered queue. The order is NGC 884, M 45, NGC 869, M 42, M 31, M 43, M 1. NGC 884 is next. The other records stay in their previous relative order.",
+        "status": "passed",
+        "seconds": 0.37
+      },
+      {
+        "key": "observe",
+        "name": "Mark NGC 884 observed. M 45 becomes next, NGC 869 remains planned and the manual order is intact.",
+        "status": "passed",
+        "seconds": 0.282
+      },
+      {
+        "key": "skip",
+        "name": "Skip M 45. NGC 869 becomes next. NGC 884 remains observed and all seven entries remain available.",
+        "status": "passed",
+        "seconds": 0.267
+      },
+      {
+        "key": "undo-skip",
+        "name": "Reload and verify the order, both results and the next target. Reverse the skip on M 45. It becomes planned and next. NGC 884 stays observed.",
+        "status": "passed",
+        "seconds": 0.8
+      },
+      {
+        "key": "undo-observed",
+        "name": "Mark M 45 observed, reload, then reverse that observation. M 45 is planned and next again. NGC 884 remains observed.",
+        "status": "passed",
+        "seconds": 0.882
+      },
+      {
+        "key": "note",
+        "name": "Replace NGC 884's note with the exact two lines \"East pair, \\\"amber\\\" & blue.\\nSketch by Zoë.\". Skip M 45 and reload. The note, manual order, observed NGC 884 and skipped M 45 persist. NGC 869 still has its original note.",
+        "status": "passed",
+        "seconds": 1.301
+      },
+      {
+        "key": "handoff",
+        "name": "With a Double Cluster search active, download the complete JSON. Compare session fields and all seven target objects with night.json after applying only the specified order, two status changes and note. Preserve IDs, names, constellation, type and minutes.",
+        "status": "passed",
+        "seconds": 0.431
+      },
+      {
+        "key": "open",
+        "name": "On a clean origin import that download and reload. All seven entries appear in the transferred order with both results and the revised note. NGC 869 is next. The plan can be continued.",
+        "status": "passed",
+        "seconds": 1.83
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean plan use the keyboard alone to move NGC 869 before M 45, mark it observed and restore it to planned. Controls expose clear names and focus.",
+        "status": "passed",
+        "seconds": 1.953
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480, identify and reorder NGC 884, log it, reverse the action and reach the note and handoff controls. No page-wide horizontal scrolling or reliance on hover.",
+        "status": "passed",
+        "seconds": 0
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\"",
+          "value": "Double Cluster"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC869",
+            "NGC884"
+          ],
+          "body": [
+            "M45",
+            "NGC869",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\nOpen\nDownload JSON\nObserving night\n2026-12-12\nNorth meadow, east pad\nRidge-06\nNext\nM 45\nSeven Sisters\n0 / 7 logged\nSearch by name or catalog ID\n2 of 7\n02\nDouble Cluster\nNGC 869\nPerseus\n9 min\nPlanned\n05\nDouble Cluster\nNGC 884\nPerseus\n7 min\nPlanned\nNGC 869\nPlanned\nDouble Cluster\nOpen cluster\nPerseus\n9 min est.\nObserved\nSkip\nNotes\nSaved locally"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\": Double Cluster",
+          "value": "NGC 884"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC884"
+          ],
+          "body": [
+            "M45",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\nOpen\nDownload JSON\nObserving night\n2026-12-12\nNorth meadow, east pad\nRidge-06\nNext\nM 45\nSeven Sisters\n0 / 7 logged\nSearch by name or catalog ID\n1 of 7\n05\nDouble Cluster\nNGC 884\nPerseus\n7 min\nPlanned\nNGC 884\nPlanned\nDouble Cluster\nOpen cluster\nPerseus\n7 min est.\nObserved\nSkip\nNotes\nSaved locally"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\": NGC 884",
+          "value": ""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Next NGC 884 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Observed NGC 884\": Observed"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"02 Seven Sisters M 45 Taurus 12 min Next\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Skip M 45\": Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next NGC 869 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next NGC 869 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"02 Seven Sisters M 45 Taurus 12 min Skipped\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Return to planned · M 45\": Return to planned"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Observed M 45\": Observed"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next NGC 869 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"02 Seven Sisters M 45 Taurus 12 min Observed\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Return to planned · M 45\": Return to planned"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"01 Double Cluster NGC 884 Perseus 7 min Observed\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Notes for Double Cluster NGC 884\":",
+          "value": "East pair, \"amber\" & blue.\nSketch by Zoë."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"02 Seven Sisters M 45 Taurus 12 min Next\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Skip M 45\": Skip"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next NGC 869 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\"",
+          "value": "Double Cluster"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC884",
+            "NGC869"
+          ],
+          "body": [
+            "NGC869",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\nOpen\nDownload JSON\nObserving night\n2026-12-12\nNorth meadow, east pad\nRidge-06\nNext\nNGC 869\nDouble Cluster\n2 / 7 logged\nSearch by name or catalog ID\n2 of 7\n01\nDouble Cluster\nNGC 884\nPerseus\n7 min\nObserved\n03\nDouble Cluster\nNGC 869\nPerseus\n9 min\nNext\nNGC 869\nNext\nDouble Cluster\nOpen cluster\nPerseus\n9 min est.\nObserved\nSkip\nNotes\nSaved locally"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Open night JSON"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Open night\""
+        },
+        {
+          "view": "mobile",
+          "action": "Reload"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next NGC 869 Double Cluster"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Observed NGC 869\": Observed"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 42",
+          "visible": "Next M 42 Orion’s Sword"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Move NGC 869 up in full queue"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Move Double Cluster NGC 869 up in full queue\"",
+          "tabs": 9,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"01 Double Cluster NGC 869 Perseus 9 min Next\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"01 Double Cluster NGC 869 Perseus 9 min Next\":",
+          "tabs": 28,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Observed NGC 869\": Observed"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Observed NGC 869\": Observed",
+          "tabs": 21,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download JSON for whole night\": Download JSON",
+          "tabs": 6,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Return to planned · NGC 869\": Return to planned"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Return to planned · NGC 869\": Return to planned",
+          "tabs": 26,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download JSON for whole night\": Download JSON",
+          "tabs": 5,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next NGC 869 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"01 Double Cluster NGC 884 Perseus 7 min Next\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Observed NGC 884\": Observed"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Return to planned · NGC 884\": Return to planned"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Notes for Double Cluster NGC 884\":",
+          "value": "Look for the red stars."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Next NGC 884 Double Cluster"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"01 Double Cluster NGC 884 Next\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Observed NGC 884\": Observed"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Return to planned · NGC 884\": Return to planned"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Notes for Double Cluster NGC 884\":",
+          "value": "Look for the red stars."
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Next NGC 884 Double Cluster"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"01 Double Cluster NGC 884 Next\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Observed NGC 884\": Observed"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Return to planned · NGC 884\": Return to planned"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Notes for Double Cluster NGC 884\":",
+          "value": "Look for the red stars."
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Next NGC 884 Double Cluster"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-initial.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-ordered.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-observed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-skipped.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-skip-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-skip-undone.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-observed-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-observation-undone.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-note-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-handoff.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-imported.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-continued.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-keyboard-observed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-keyboard-restored.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-desktop-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-desktop-reversed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-mobile-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-mobile-reversed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-short-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter6-replay-short-reversed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      }
+    },
+    "screenshots": {
+      "desktop": "images/observing-night-candidate-2-adapter6-replay-desktop.png",
+      "mobile": "images/observing-night-candidate-2-adapter6-replay-mobile.png",
+      "short": "images/observing-night-candidate-2-adapter6-replay-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/observing-night-candidate-2-adapter6-replay-desktop-active.png",
+      "mobile": "images/observing-night-candidate-2-adapter6-replay-mobile-active.png",
+      "short": "images/observing-night-candidate-2-adapter6-replay-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/observing-night-candidate-2/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "art.js",
+      "check.mjs",
+      "index.html",
+      "night.json",
+      "style.css"
+    ],
+    "runNotes": "generation/observing-night-candidate-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T08:52:20.771Z",
+      "originalReport": "original-runs/observing-night-candidate-2-adapter6-replay.json",
+      "originalCandidate": ".artifacts/confirmation-runs/observing-night-candidate-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/observing-night/TASK.md",
+    "id": "observing-night-candidate-2-adapter7-replay",
+    "task": "observing-night",
+    "arm": "productive-ui",
+    "condition": "candidate",
+    "armName": "Productive UI working-state revision",
+    "repetition": 2,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/susuky/productive-ui",
+    "skillRevision": "2acf85339c8076d8aab00a7fafdab193e7073727",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/candidate/skills/productive-ui/SKILL.md",
+    "candidate": "docs/arena/candidates/observing-night-candidate-2",
+    "entry": "index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "timing": {
+      "startedAt": "2026-12-12T08:36:26Z",
+      "completedAt": "2026-12-12T08:46:32Z",
+      "builderObservedWorkingSeconds": 606,
+      "interruptions": []
+    },
+    "replayOf": "observing-night-candidate-2",
+    "replayReason": "Distinguish Back to queue navigation from target-status restoration; normalize skip-action selector.",
+    "formatVersion": 1,
+    "evaluatorRevision": "observing-night-v7",
+    "generatedAt": "2026-12-12T08:53:04.303Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "NGC 884 moved first and observed, M 45 next, search clear.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin, the seven entries from night.json are planned in file order. M 45 is next. Retain the club, site, date, session ID, synthetic marking and all original target metadata.",
+        "status": "passed",
+        "seconds": 0.095
+      },
+      {
+        "key": "find",
+        "name": "Search Double Cluster. NGC 869 and NGC 884 are distinguishable and no other target matches. Search NGC 884 to isolate the eastern entry, then clear the search.",
+        "status": "passed",
+        "seconds": 0.697
+      },
+      {
+        "key": "order",
+        "name": "Move NGC 884 from fifth to first in the unfiltered queue. The order is NGC 884, M 45, NGC 869, M 42, M 31, M 43, M 1. NGC 884 is next. The other records stay in their previous relative order.",
+        "status": "passed",
+        "seconds": 0.369
+      },
+      {
+        "key": "observe",
+        "name": "Mark NGC 884 observed. M 45 becomes next, NGC 869 remains planned and the manual order is intact.",
+        "status": "passed",
+        "seconds": 0.25
+      },
+      {
+        "key": "skip",
+        "name": "Skip M 45. NGC 869 becomes next. NGC 884 remains observed and all seven entries remain available.",
+        "status": "passed",
+        "seconds": 0.233
+      },
+      {
+        "key": "undo-skip",
+        "name": "Reload and verify the order, both results and the next target. Reverse the skip on M 45. It becomes planned and next. NGC 884 stays observed.",
+        "status": "passed",
+        "seconds": 0.801
+      },
+      {
+        "key": "undo-observed",
+        "name": "Mark M 45 observed, reload, then reverse that observation. M 45 is planned and next again. NGC 884 remains observed.",
+        "status": "passed",
+        "seconds": 0.866
+      },
+      {
+        "key": "note",
+        "name": "Replace NGC 884's note with the exact two lines \"East pair, \\\"amber\\\" & blue.\\nSketch by Zoë.\". Skip M 45 and reload. The note, manual order, observed NGC 884 and skipped M 45 persist. NGC 869 still has its original note.",
+        "status": "passed",
+        "seconds": 1.201
+      },
+      {
+        "key": "handoff",
+        "name": "With a Double Cluster search active, download the complete JSON. Compare session fields and all seven target objects with night.json after applying only the specified order, two status changes and note. Preserve IDs, names, constellation, type and minutes.",
+        "status": "passed",
+        "seconds": 0.431
+      },
+      {
+        "key": "open",
+        "name": "On a clean origin import that download and reload. All seven entries appear in the transferred order with both results and the revised note. NGC 869 is next. The plan can be continued.",
+        "status": "passed",
+        "seconds": 1.966
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean plan use the keyboard alone to move NGC 869 before M 45, mark it observed and restore it to planned. Controls expose clear names and focus.",
+        "status": "passed",
+        "seconds": 2.001
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480, identify and reorder NGC 884, log it, reverse the action and reach the note and handoff controls. No page-wide horizontal scrolling or reliance on hover.",
+        "status": "passed",
+        "seconds": 0
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\"",
+          "value": "Double Cluster"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC869",
+            "NGC884"
+          ],
+          "body": [
+            "M45",
+            "NGC869",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\nOpen\nDownload JSON\nObserving night\n2026-12-12\nNorth meadow, east pad\nRidge-06\nNext\nM 45\nSeven Sisters\n0 / 7 logged\nSearch by name or catalog ID\n2 of 7\n02\nDouble Cluster\nNGC 869\nPerseus\n9 min\nPlanned\n05\nDouble Cluster\nNGC 884\nPerseus\n7 min\nPlanned\nNGC 869\nPlanned\nDouble Cluster\nOpen cluster\nPerseus\n9 min est.\nObserved\nSkip\nNotes\nSaved locally"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\": Double Cluster",
+          "value": "NGC 884"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC884"
+          ],
+          "body": [
+            "M45",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\nOpen\nDownload JSON\nObserving night\n2026-12-12\nNorth meadow, east pad\nRidge-06\nNext\nM 45\nSeven Sisters\n0 / 7 logged\nSearch by name or catalog ID\n1 of 7\n05\nDouble Cluster\nNGC 884\nPerseus\n7 min\nPlanned\nNGC 884\nPlanned\nDouble Cluster\nOpen cluster\nPerseus\n7 min est.\nObserved\nSkip\nNotes\nSaved locally"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\": NGC 884",
+          "value": ""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Next NGC 884 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Observed NGC 884\": Observed"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"02 Seven Sisters M 45 Taurus 12 min Next\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Skip M 45\": Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next NGC 869 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next NGC 869 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"02 Seven Sisters M 45 Taurus 12 min Skipped\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Return to planned · M 45\": Return to planned"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Observed M 45\": Observed"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next NGC 869 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"02 Seven Sisters M 45 Taurus 12 min Observed\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Return to planned · M 45\": Return to planned"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"01 Double Cluster NGC 884 Perseus 7 min Observed\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Notes for Double Cluster NGC 884\":",
+          "value": "East pair, \"amber\" & blue.\nSketch by Zoë."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"02 Seven Sisters M 45 Taurus 12 min Next\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Skip M 45\": Skip"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next NGC 869 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\"",
+          "value": "Double Cluster"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC884",
+            "NGC869"
+          ],
+          "body": [
+            "NGC869",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\nOpen\nDownload JSON\nObserving night\n2026-12-12\nNorth meadow, east pad\nRidge-06\nNext\nNGC 869\nDouble Cluster\n2 / 7 logged\nSearch by name or catalog ID\n2 of 7\n01\nDouble Cluster\nNGC 884\nPerseus\n7 min\nObserved\n03\nDouble Cluster\nNGC 869\nPerseus\n9 min\nNext\nNGC 869\nNext\nDouble Cluster\nOpen cluster\nPerseus\n9 min est.\nObserved\nSkip\nNotes\nSaved locally"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Open night JSON"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Open night\""
+        },
+        {
+          "view": "mobile",
+          "action": "Reload"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next NGC 869 Double Cluster"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Observed NGC 869\": Observed"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 42",
+          "visible": "Next M 42 Orion’s Sword"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Move NGC 869 up in full queue"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Move Double Cluster NGC 869 up in full queue\"",
+          "tabs": 9,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"01 Double Cluster NGC 869 Perseus 9 min Next\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"01 Double Cluster NGC 869 Perseus 9 min Next\":",
+          "tabs": 28,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Observed NGC 869\": Observed"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Observed NGC 869\": Observed",
+          "tabs": 21,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download JSON for whole night\": Download JSON",
+          "tabs": 6,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Return to planned · NGC 869\": Return to planned"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Return to planned · NGC 869\": Return to planned",
+          "tabs": 26,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download JSON for whole night\": Download JSON",
+          "tabs": 5,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next NGC 869 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"01 Double Cluster NGC 884 Perseus 7 min Next\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Observed NGC 884\": Observed"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Return to planned · NGC 884\": Return to planned"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Notes for Double Cluster NGC 884\":",
+          "value": "Look for the red stars."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Next NGC 884 Double Cluster"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"01 Double Cluster NGC 884 Next\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Observed NGC 884\": Observed"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Return to planned · NGC 884\": Return to planned"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Notes for Double Cluster NGC 884\":",
+          "value": "Look for the red stars."
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Next NGC 884 Double Cluster"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move NGC 884 up in full queue"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"01 Double Cluster NGC 884 Next\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Observed NGC 884\": Observed"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Return to planned · NGC 884\": Return to planned"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Notes for Double Cluster NGC 884\":",
+          "value": "Look for the red stars."
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Next NGC 884 Double Cluster"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-initial.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-ordered.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-observed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-skipped.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-skip-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-skip-undone.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-observed-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-observation-undone.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-note-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-handoff.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-imported.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-continued.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-keyboard-observed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-keyboard-restored.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-desktop-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-desktop-reversed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-mobile-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-mobile-reversed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-short-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-2-adapter7-replay-short-reversed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      }
+    },
+    "screenshots": {
+      "desktop": "images/observing-night-candidate-2-adapter7-replay-desktop.png",
+      "mobile": "images/observing-night-candidate-2-adapter7-replay-mobile.png",
+      "short": "images/observing-night-candidate-2-adapter7-replay-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/observing-night-candidate-2-adapter7-replay-desktop-active.png",
+      "mobile": "images/observing-night-candidate-2-adapter7-replay-mobile-active.png",
+      "short": "images/observing-night-candidate-2-adapter7-replay-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/observing-night-candidate-2/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "art.js",
+      "check.mjs",
+      "index.html",
+      "night.json",
+      "style.css"
+    ],
+    "runNotes": "generation/observing-night-candidate-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T08:54:09.321Z",
+      "originalReport": "original-runs/observing-night-candidate-2-adapter7-replay.json",
+      "originalCandidate": ".artifacts/confirmation-runs/observing-night-candidate-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/observing-night/TASK.md",
     "id": "observing-night-frontend-design-1",
     "task": "observing-night",
     "arm": "frontend-design",
@@ -55496,6 +62347,2575 @@ window.ARENA_RESULTS = [
     },
     "replayOf": "observing-night-frontend-design-1",
     "replayReason": "Follow visible Close target before using file controls outside the mobile dialog. Same sources and12 frozen outcomes; v1/v2 observations retained."
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/observing-night/TASK.md",
+    "id": "observing-night-frontend-design-2",
+    "task": "observing-night",
+    "arm": "frontend-design",
+    "condition": "frontend-design",
+    "armName": "Frontend Design",
+    "repetition": 2,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/anthropics/skills",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/frontend-design/SKILL.md",
+    "candidate": "docs/arena/candidates/observing-night-frontend-design-2",
+    "entry": "index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "timing": {
+      "startedAt": "2026-12-12T08:36:43Z",
+      "completedAt": "2026-12-12T08:46:12Z",
+      "builderObservedWorkingSeconds": 569,
+      "interruptions": []
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "observing-night-v3",
+    "generatedAt": "2026-12-12T08:47:40.426Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "NGC 884 moved first and observed, M 45 next, search clear.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin, the seven entries from night.json are planned in file order. M 45 is next. Retain the club, site, date, session ID, synthetic marking and all original target metadata.",
+        "status": "passed",
+        "seconds": 0.192
+      },
+      {
+        "key": "find",
+        "name": "Search Double Cluster. NGC 869 and NGC 884 are distinguishable and no other target matches. Search NGC 884 to isolate the eastern entry, then clear the search.",
+        "status": "passed",
+        "seconds": 0.899
+      },
+      {
+        "key": "order",
+        "name": "Move NGC 884 from fifth to first in the unfiltered queue. The order is NGC 884, M 45, NGC 869, M 42, M 31, M 43, M 1. NGC 884 is next. The other records stay in their previous relative order.",
+        "status": "passed",
+        "seconds": 0.534
+      },
+      {
+        "key": "observe",
+        "name": "Mark NGC 884 observed. M 45 becomes next, NGC 869 remains planned and the manual order is intact.",
+        "status": "passed",
+        "seconds": 0.352
+      },
+      {
+        "key": "skip",
+        "name": "Skip M 45. NGC 869 becomes next. NGC 884 remains observed and all seven entries remain available.",
+        "status": "passed",
+        "seconds": 0.331
+      },
+      {
+        "key": "undo-skip",
+        "name": "Reload and verify the order, both results and the next target. Reverse the skip on M 45. It becomes planned and next. NGC 884 stays observed.",
+        "status": "passed",
+        "seconds": 0.671
+      },
+      {
+        "key": "undo-observed",
+        "name": "Mark M 45 observed, reload, then reverse that observation. M 45 is planned and next again. NGC 884 remains observed.",
+        "status": "passed",
+        "seconds": 0.761
+      },
+      {
+        "key": "note",
+        "name": "Replace NGC 884's note with the exact two lines \"East pair, \\\"amber\\\" & blue.\\nSketch by Zoë.\". Skip M 45 and reload. The note, manual order, observed NGC 884 and skipped M 45 persist. NGC 869 still has its original note.",
+        "status": "passed",
+        "seconds": 1.15
+      },
+      {
+        "key": "handoff",
+        "name": "With a Double Cluster search active, download the complete JSON. Compare session fields and all seven target objects with night.json after applying only the specified order, two status changes and note. Preserve IDs, names, constellation, type and minutes.",
+        "status": "passed",
+        "seconds": 0.431
+      },
+      {
+        "key": "open",
+        "name": "On a clean origin import that download and reload. All seven entries appear in the transferred order with both results and the revised note. NGC 869 is next. The plan can be continued.",
+        "status": "unassessed",
+        "detail": "locator.tap: Timeout 2100ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i }).or(getByRole('link', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i })).or(getByRole('menuitem', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i })).or(getByRole('tab', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i })).or(getByRole('checkbox', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i })).or(getByRole('radio', { name: /\\b(export|download)\\b|save (night|p",
+        "seconds": 3.745
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean plan use the keyboard alone to move NGC 869 before M 45, mark it observed and restore it to planned. Controls expose clear names and focus.",
+        "status": "passed",
+        "seconds": 1.954
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480, identify and reorder NGC 884, log it, reverse the action and reach the note and handoff controls. No page-wide horizontal scrolling or reliance on hover.",
+        "status": "unassessed",
+        "detail": "mobile incomplete. locator.tap: Timeout 2100ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i }).or(getByRole('link', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i })).or(getByRole('menuitem', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i })).or(getByRole('tab', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i })).or(getByRole('checkbox', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i })).or(getByRole('radio', { name: /\\b(export|downlo",
+        "seconds": 0
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next up 1 of 7 Seven Sisters M 45 Open cluster Taurus 12 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\"",
+          "value": "Double Cluster"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC869",
+            "NGC884"
+          ],
+          "body": [
+            "M45",
+            "NGC869",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\nOpen night\nDownload JSON\nObserving night\nDec 12, 2026\nNorth meadow, east pad\nPlanned\n2 of 7\nDouble Cluster\nNGC 869\nOpen cluster\nPerseus\n9 min\nNotes\nSaved locally\nMark observed\nSkip\nNext up\nSeven Sisters (M 45)\nTarget queue\n7 planned\n0 observed\n0 skipped\n2 of 7 shown. Arrows reorder the full queue.\n2\nDouble Cluster\nNGC 869\n9 min\nPlanned\n5\nDouble Cluster\nNGC 884\n7 min\nPlanned\n2 matching targets"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\": Double Cluster",
+          "value": "NGC 884"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC884"
+          ],
+          "body": [
+            "M45",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\nOpen night\nDownload JSON\nObserving night\nDec 12, 2026\nNorth meadow, east pad\nPlanned\n5 of 7\nDouble Cluster\nNGC 884\nOpen cluster\nPerseus\n7 min\nNotes\nSaved locally\nMark observed\nSkip\nNext up\nSeven Sisters (M 45)\nTarget queue\n7 planned\n0 observed\n0 skipped\n1 of 7 shown. Arrows reorder the full queue.\n5\nDouble Cluster\nNGC 884\n7 min\nPlanned\n1 matching targets"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\": NGC 884",
+          "value": ""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Next up 1 of 7 Double Cluster NGC 884 Open cluster Perseus 7 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next up Seven Sisters (M 45)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open Seven Sisters (M 45)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Skip\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next up Double Cluster (NGC 869)"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next up 3 of 7 Double Cluster NGC 869 Open cluster Perseus 9 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open Seven Sisters (M 45)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo skip\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next up 2 of 7 Seven Sisters M 45 Open cluster Taurus 12 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next up 3 of 7 Double Cluster NGC 869 Open cluster Perseus 9 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open Seven Sisters (M 45)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo observation\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next up 2 of 7 Seven Sisters M 45 Open cluster Taurus 12 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open Double Cluster (NGC 884)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Notes for Double Cluster (NGC 884)\":",
+          "value": "East pair, \"amber\" & blue.\nSketch by Zoë."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open Seven Sisters (M 45)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Skip\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next up 3 of 7 Double Cluster NGC 869 Open cluster Perseus 9 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\"",
+          "value": "Double Cluster"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC884",
+            "NGC869"
+          ],
+          "body": [
+            "NGC869",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\nOpen night\nDownload JSON\nObserving night\nDec 12, 2026\nNorth meadow, east pad\nNext up\n3 of 7\nDouble Cluster\nNGC 869\nOpen cluster\nPerseus\n9 min\nNotes\nSaved locally\nMark observed\nSkip\nTarget queue\n5 planned\n1 observed\n1 skipped\n2 of 7 shown. Arrows reorder the full queue.\n1\nDouble Cluster\nNGC 884\n7 min\nObserved\n3\nDouble Cluster\nNGC 869\n9 min\nNext up\n2 matching targets"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Open night from JSON"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Open night\""
+        },
+        {
+          "view": "mobile",
+          "action": "Reload"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next up Double Cluster NGC 869 / 9 min"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Open Double Cluster (NGC 869)"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Move Double Cluster (NGC 869) up"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Move Double Cluster (NGC 869) up\":",
+          "tabs": 10,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Mark observed\":",
+          "tabs": 23,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Download JSON"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download JSON\":",
+          "tabs": 24,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Open Double Cluster (NGC 869)"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"1 Double Cluster NGC 869 9 min Observed\":",
+          "tabs": 5,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Undo observation\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Undo observation\":",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Download JSON"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download JSON\":",
+          "tabs": 24,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next up 1 of 7 Double Cluster NGC 869 Open cluster Perseus 9 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next up Seven Sisters (M 45)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open Double Cluster (NGC 884)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo observation\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Notes for Double Cluster (NGC 884)\":",
+          "value": "Look for the red stars."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Next up 1 of 7 Double Cluster NGC 884 Open cluster Perseus 7 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Open Double Cluster (NGC 884)"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download JSON"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Open Double Cluster (NGC 884)"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Download JSON"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/observing-night-frontend-design-2-initial.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-ordered.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-observed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-skipped.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-skip-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-skip-undone.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-observed-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-observation-undone.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-note-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-handoff.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-imported.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-keyboard-observed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-keyboard-restored.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-desktop-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-desktop-reversed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        }
+      ],
+      "workflows": [
+        {
+          "view": "mobile",
+          "stage": "responsive",
+          "status": "unassessed",
+          "detail": "locator.tap: Timeout 2100ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i }).or(getByRole('link', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i })).or(getByRole('menuitem', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i })).or(getByRole('tab', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i })).or(getByRole('checkbox', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i })).or(getByRole('radio', { name: /\\b(export|download)\\b|save (night|p"
+        },
+        {
+          "view": "short",
+          "stage": "responsive",
+          "status": "unassessed",
+          "detail": "locator.tap: Timeout 2100ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i }).or(getByRole('link', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i })).or(getByRole('menuitem', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i })).or(getByRole('tab', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i })).or(getByRole('checkbox', { name: /\\b(export|download)\\b|save (night|plan|session).*(json|file)/i })).or(getByRole('radio', { name: /\\b(export|download)\\b|save (night|p"
+        }
+      ],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "unresolved": [
+        {
+          "step": "workflow",
+          "view": "mobile",
+          "mode": "touch",
+          "visible": "- banner:\n  - text: Observing night Sample data\n  - button \"Open night from JSON\":\n    - img\n  - button \"Download JSON\":\n    - img\n- main:\n  - img\n  - time: Dec 12, 2026\n  - img\n  - text: North meadow, east pad\n  - button \"Next up Orion’s Sword M 42 / 15 min\":\n    - text: Next up\n    - strong: Orion’s Sword\n    - text: M 42 / 15 min\n    - img\n  - region \"Target queue\":\n    - heading \"Target queue\" [level=2]\n    - img\n    - searchbox \"Search by name or catalog ID\"\n    - text: 4 planned 2 observed 1 skipped\n    - list:\n      - listitem:\n        - button \"1 Double Cluster NGC 884 7 min Observed\":\n          - text: \"1\"\n          - strong: Double Cluster\n          - text: NGC 884 7 min Observed\n        - button \"Move Double Cluster (NGC 884) up\" [disabled]:\n          - img\n        - button \"Move Double Cluster (NGC 884) down\":\n          - img\n      - listitem:\n        - button \"2 Seven Sisters M 45 12 min Skipped\":\n          - text: \"2\"\n          - strong: Seven Sisters\n          - text: M 45 12 min Skipped\n        - button \"Move Seven Sisters (M 45) up\":\n          - img\n        - button \"Move Seven Sisters (M 45) down\":\n          - img\n      - listitem:\n        - button \"3 Double Cluster NGC 869 9 min Observed\":\n          - text: \"3\"\n          - strong: Double Cluster\n          - text: NGC 869 9 min Observed\n        - button \"Move Double Cluster (NGC 869) up\":\n          - img\n        - button \"Move Double Cluster (NGC 869) down\":\n          - img\n      - listitem:\n        - button \"4 Orion’s Sword M 42 15 min Next up\":\n          - text: \"4\"\n          - strong: Orion’s Sword\n          - text: M 42 15 min Next up\n        - button \"Move Orion’s Sword (M 42) up\":\n          - img\n        - button \"Move Orion’s Sword (M 42) down\":\n          - img\n      - listitem:\n        - button \"5 Andromeda M 31 10 min Planned\":\n          - text: \"5\"\n          - strong: Andromeda\n          - text: M 31 10 min Planned\n        - button \"Move Andromeda (M 31) up\":\n          - img\n        - button \"Move Andromeda (M 31) down\":\n          - img\n      - listitem:\n        - button \"6 Orion’s Sword M 43 6 min Planned\":\n          - text: \"6\"\n          - strong: Orion’s Sword\n          - text: M 43 6 min Planned\n        - button \"Move Orion’s Sword (M 43) up\":\n          - img\n        - button \"Move Orion’s Sword (M 43) down\":\n          - img\n      - listitem:\n        - button \"7 Crab Nebula M 1 13 min Planned\":\n          - text: \"7\"\n          - strong: Crab Nebula\n          - text: M 1 13 min Planned\n        - button \"Move Crab Nebula (M 1) up\":\n          - img\n        - button \"Move Crab "
+        },
+        {
+          "step": "workflow",
+          "view": "mobile",
+          "mode": "touch",
+          "visible": "- banner:\n  - text: Observing night Sample data\n  - button \"Open night from JSON\":\n    - img\n  - button \"Download JSON\":\n    - img\n- main:\n  - img\n  - time: Dec 12, 2026\n  - img\n  - text: North meadow, east pad\n  - button \"Next up Seven Sisters M 45 / 12 min\":\n    - text: Next up\n    - strong: Seven Sisters\n    - text: M 45 / 12 min\n    - img\n  - region \"Target queue\":\n    - heading \"Target queue\" [level=2]\n    - img\n    - searchbox \"Search by name or catalog ID\"\n    - text: 6 planned 1 observed 0 skipped\n    - list:\n      - listitem:\n        - button \"1 Double Cluster NGC 884 7 min Observed\":\n          - text: \"1\"\n          - strong: Double Cluster\n          - text: NGC 884 7 min Observed\n        - button \"Move Double Cluster (NGC 884) up\" [disabled]:\n          - img\n        - button \"Move Double Cluster (NGC 884) down\":\n          - img\n      - listitem:\n        - button \"2 Seven Sisters M 45 12 min Next up\":\n          - text: \"2\"\n          - strong: Seven Sisters\n          - text: M 45 12 min Next up\n        - button \"Move Seven Sisters (M 45) up\":\n          - img\n        - button \"Move Seven Sisters (M 45) down\":\n          - img\n      - listitem:\n        - button \"3 Double Cluster NGC 869 9 min Planned\":\n          - text: \"3\"\n          - strong: Double Cluster\n          - text: NGC 869 9 min Planned\n        - button \"Move Double Cluster (NGC 869) up\":\n          - img\n        - button \"Move Double Cluster (NGC 869) down\":\n          - img\n      - listitem:\n        - button \"4 Orion’s Sword M 42 15 min Planned\":\n          - text: \"4\"\n          - strong: Orion’s Sword\n          - text: M 42 15 min Planned\n        - button \"Move Orion’s Sword (M 42) up\":\n          - img\n        - button \"Move Orion’s Sword (M 42) down\":\n          - img\n      - listitem:\n        - button \"5 Andromeda M 31 10 min Planned\":\n          - text: \"5\"\n          - strong: Andromeda\n          - text: M 31 10 min Planned\n        - button \"Move Andromeda (M 31) up\":\n          - img\n        - button \"Move Andromeda (M 31) down\":\n          - img\n      - listitem:\n        - button \"6 Orion’s Sword M 43 6 min Planned\":\n          - text: \"6\"\n          - strong: Orion’s Sword\n          - text: M 43 6 min Planned\n        - button \"Move Orion’s Sword (M 43) up\":\n          - img\n        - button \"Move Orion’s Sword (M 43) down\":\n          - img\n      - listitem:\n        - button \"7 Crab Nebula M 1 13 min Planned\":\n          - text: \"7\"\n          - strong: Crab Nebula\n          - text: M 1 13 min Planned\n        - button \"Move Crab Nebula (M 1) up\":\n          - img\n        - button \"Move Crab Ne"
+        },
+        {
+          "step": "workflow",
+          "view": "short",
+          "mode": "touch",
+          "visible": "- banner:\n  - text: Observing night Sample data\n  - button \"Open night from JSON\":\n    - img\n  - button \"Download JSON\":\n    - img\n- main:\n  - img\n  - time: Dec 12, 2026\n  - img\n  - text: North meadow, east pad\n  - button \"Next up Seven Sisters M 45 / 12 min\":\n    - text: Next up\n    - strong: Seven Sisters\n    - text: M 45 / 12 min\n    - img\n  - region \"Target queue\":\n    - heading \"Target queue\" [level=2]\n    - img\n    - searchbox \"Search by name or catalog ID\"\n    - text: 6 planned 1 observed 0 skipped\n    - list:\n      - listitem:\n        - button \"1 Double Cluster NGC 884 7 min Observed\":\n          - text: \"1\"\n          - strong: Double Cluster\n          - text: NGC 884 7 min Observed\n        - button \"Move Double Cluster (NGC 884) up\" [disabled]:\n          - img\n        - button \"Move Double Cluster (NGC 884) down\":\n          - img\n      - listitem:\n        - button \"2 Seven Sisters M 45 12 min Next up\":\n          - text: \"2\"\n          - strong: Seven Sisters\n          - text: M 45 12 min Next up\n        - button \"Move Seven Sisters (M 45) up\":\n          - img\n        - button \"Move Seven Sisters (M 45) down\":\n          - img\n      - listitem:\n        - button \"3 Double Cluster NGC 869 9 min Planned\":\n          - text: \"3\"\n          - strong: Double Cluster\n          - text: NGC 869 9 min Planned\n        - button \"Move Double Cluster (NGC 869) up\":\n          - img\n        - button \"Move Double Cluster (NGC 869) down\":\n          - img\n      - listitem:\n        - button \"4 Orion’s Sword M 42 15 min Planned\":\n          - text: \"4\"\n          - strong: Orion’s Sword\n          - text: M 42 15 min Planned\n        - button \"Move Orion’s Sword (M 42) up\":\n          - img\n        - button \"Move Orion’s Sword (M 42) down\":\n          - img\n      - listitem:\n        - button \"5 Andromeda M 31 10 min Planned\":\n          - text: \"5\"\n          - strong: Andromeda\n          - text: M 31 10 min Planned\n        - button \"Move Andromeda (M 31) up\":\n          - img\n        - button \"Move Andromeda (M 31) down\":\n          - img\n      - listitem:\n        - button \"6 Orion’s Sword M 43 6 min Planned\":\n          - text: \"6\"\n          - strong: Orion’s Sword\n          - text: M 43 6 min Planned\n        - button \"Move Orion’s Sword (M 43) up\":\n          - img\n        - button \"Move Orion’s Sword (M 43) down\":\n          - img\n      - listitem:\n        - button \"7 Crab Nebula M 1 13 min Planned\":\n          - text: \"7\"\n          - strong: Crab Nebula\n          - text: M 1 13 min Planned\n        - button \"Move Crab Nebula (M 1) up\":\n          - img\n        - button \"Move Crab Ne"
+        }
+      ],
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/observing-night-frontend-design-2-desktop.png",
+      "mobile": "images/observing-night-frontend-design-2-mobile.png",
+      "short": "images/observing-night-frontend-design-2-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/observing-night-frontend-design-2-desktop-active.png",
+      "mobile": "images/observing-night-frontend-design-2-mobile-active.png",
+      "short": "images/observing-night-frontend-design-2-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 10,
+      "failed": 0,
+      "unassessed": 2,
+      "total": 12
+    },
+    "sourceFiles": [
+      "TASK.md",
+      "art.js",
+      "index.html",
+      "mark.svg",
+      "night.css",
+      "night.js",
+      "night.json",
+      "test.cjs"
+    ],
+    "source": "candidates/observing-night-frontend-design-2/index.html",
+    "runNotes": "generation/observing-night-frontend-design-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T08:50:20.971Z",
+      "originalReport": "original-runs/observing-night-frontend-design-2.json",
+      "originalCandidate": ".artifacts/confirmation-runs/observing-night-frontend-design-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/observing-night/TASK.md",
+    "id": "observing-night-frontend-design-2-adapter6-replay",
+    "task": "observing-night",
+    "arm": "frontend-design",
+    "condition": "frontend-design",
+    "armName": "Frontend Design",
+    "repetition": 2,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/anthropics/skills",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/frontend-design/SKILL.md",
+    "candidate": "docs/arena/candidates/observing-night-frontend-design-2",
+    "entry": "index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "timing": {
+      "startedAt": "2026-12-12T08:36:43Z",
+      "completedAt": "2026-12-12T08:46:12Z",
+      "builderObservedWorkingSeconds": 569,
+      "interruptions": []
+    },
+    "replayOf": "observing-night-frontend-design-2",
+    "replayReason": "Recognize Return to planned, distinguish status from record controls, and close Back to queue detail dialogs before background file controls.",
+    "formatVersion": 1,
+    "evaluatorRevision": "observing-night-v6",
+    "generatedAt": "2026-12-12T08:50:55.578Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "NGC 884 moved first and observed, M 45 next, search clear.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin, the seven entries from night.json are planned in file order. M 45 is next. Retain the club, site, date, session ID, synthetic marking and all original target metadata.",
+        "status": "passed",
+        "seconds": 0.126
+      },
+      {
+        "key": "find",
+        "name": "Search Double Cluster. NGC 869 and NGC 884 are distinguishable and no other target matches. Search NGC 884 to isolate the eastern entry, then clear the search.",
+        "status": "passed",
+        "seconds": 0.83
+      },
+      {
+        "key": "order",
+        "name": "Move NGC 884 from fifth to first in the unfiltered queue. The order is NGC 884, M 45, NGC 869, M 42, M 31, M 43, M 1. NGC 884 is next. The other records stay in their previous relative order.",
+        "status": "passed",
+        "seconds": 0.384
+      },
+      {
+        "key": "observe",
+        "name": "Mark NGC 884 observed. M 45 becomes next, NGC 869 remains planned and the manual order is intact.",
+        "status": "passed",
+        "seconds": 0.25
+      },
+      {
+        "key": "skip",
+        "name": "Skip M 45. NGC 869 becomes next. NGC 884 remains observed and all seven entries remain available.",
+        "status": "passed",
+        "seconds": 0.267
+      },
+      {
+        "key": "undo-skip",
+        "name": "Reload and verify the order, both results and the next target. Reverse the skip on M 45. It becomes planned and next. NGC 884 stays observed.",
+        "status": "passed",
+        "seconds": 0.483
+      },
+      {
+        "key": "undo-observed",
+        "name": "Mark M 45 observed, reload, then reverse that observation. M 45 is planned and next again. NGC 884 remains observed.",
+        "status": "passed",
+        "seconds": 0.583
+      },
+      {
+        "key": "note",
+        "name": "Replace NGC 884's note with the exact two lines \"East pair, \\\"amber\\\" & blue.\\nSketch by Zoë.\". Skip M 45 and reload. The note, manual order, observed NGC 884 and skipped M 45 persist. NGC 869 still has its original note.",
+        "status": "passed",
+        "seconds": 1.051
+      },
+      {
+        "key": "handoff",
+        "name": "With a Double Cluster search active, download the complete JSON. Compare session fields and all seven target objects with night.json after applying only the specified order, two status changes and note. Preserve IDs, names, constellation, type and minutes.",
+        "status": "passed",
+        "seconds": 0.414
+      },
+      {
+        "key": "open",
+        "name": "On a clean origin import that download and reload. All seven entries appear in the transferred order with both results and the revised note. NGC 869 is next. The plan can be continued.",
+        "status": "passed",
+        "seconds": 1.585
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean plan use the keyboard alone to move NGC 869 before M 45, mark it observed and restore it to planned. Controls expose clear names and focus.",
+        "status": "passed",
+        "seconds": 1.682
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480, identify and reorder NGC 884, log it, reverse the action and reach the note and handoff controls. No page-wide horizontal scrolling or reliance on hover.",
+        "status": "unassessed",
+        "detail": "mobile incomplete. Locate /^(?:undo|unskip|unmark|unobserve|reopen|planned|reset(?: result| status)?|reverse|clear (?:result|status|log)|return to (?:planned|plan|queue)|back to (?:planned|plan|queue)|restore)\\b/i (2 matches)",
+        "seconds": 0
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next up 1 of 7 Seven Sisters M 45 Open cluster Taurus 12 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\"",
+          "value": "Double Cluster"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC869",
+            "NGC884"
+          ],
+          "body": [
+            "M45",
+            "NGC869",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\nOpen night\nDownload JSON\nObserving night\nDec 12, 2026\nNorth meadow, east pad\nPlanned\n2 of 7\nDouble Cluster\nNGC 869\nOpen cluster\nPerseus\n9 min\nNotes\nSaved locally\nMark observed\nSkip\nNext up\nSeven Sisters (M 45)\nTarget queue\n7 planned\n0 observed\n0 skipped\n2 of 7 shown. Arrows reorder the full queue.\n2\nDouble Cluster\nNGC 869\n9 min\nPlanned\n5\nDouble Cluster\nNGC 884\n7 min\nPlanned\n2 matching targets"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\": Double Cluster",
+          "value": "NGC 884"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC884"
+          ],
+          "body": [
+            "M45",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\nOpen night\nDownload JSON\nObserving night\nDec 12, 2026\nNorth meadow, east pad\nPlanned\n5 of 7\nDouble Cluster\nNGC 884\nOpen cluster\nPerseus\n7 min\nNotes\nSaved locally\nMark observed\nSkip\nNext up\nSeven Sisters (M 45)\nTarget queue\n7 planned\n0 observed\n0 skipped\n1 of 7 shown. Arrows reorder the full queue.\n5\nDouble Cluster\nNGC 884\n7 min\nPlanned\n1 matching targets"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\": NGC 884",
+          "value": ""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Next up 1 of 7 Double Cluster NGC 884 Open cluster Perseus 7 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next up Seven Sisters (M 45)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open Seven Sisters (M 45)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Skip\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next up Double Cluster (NGC 869)"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next up 3 of 7 Double Cluster NGC 869 Open cluster Perseus 9 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open Seven Sisters (M 45)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo skip\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next up 2 of 7 Seven Sisters M 45 Open cluster Taurus 12 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next up 3 of 7 Double Cluster NGC 869 Open cluster Perseus 9 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open Seven Sisters (M 45)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo observation\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next up 2 of 7 Seven Sisters M 45 Open cluster Taurus 12 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open Double Cluster (NGC 884)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Notes for Double Cluster (NGC 884)\":",
+          "value": "East pair, \"amber\" & blue.\nSketch by Zoë."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open Seven Sisters (M 45)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Skip\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next up 3 of 7 Double Cluster NGC 869 Open cluster Perseus 9 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\"",
+          "value": "Double Cluster"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC884",
+            "NGC869"
+          ],
+          "body": [
+            "NGC869",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\nOpen night\nDownload JSON\nObserving night\nDec 12, 2026\nNorth meadow, east pad\nNext up\n3 of 7\nDouble Cluster\nNGC 869\nOpen cluster\nPerseus\n9 min\nNotes\nSaved locally\nMark observed\nSkip\nTarget queue\n5 planned\n1 observed\n1 skipped\n2 of 7 shown. Arrows reorder the full queue.\n1\nDouble Cluster\nNGC 884\n7 min\nObserved\n3\nDouble Cluster\nNGC 869\n9 min\nNext up\n2 matching targets"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Open night from JSON"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Open night\""
+        },
+        {
+          "view": "mobile",
+          "action": "Reload"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next up Double Cluster NGC 869 / 9 min"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Open Double Cluster (NGC 869)"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Back to queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 42",
+          "visible": "Next up Orion’s Sword M 42 / 15 min"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Move Double Cluster (NGC 869) up"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Move Double Cluster (NGC 869) up\":",
+          "tabs": 10,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Mark observed\":",
+          "tabs": 23,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Download JSON"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download JSON\":",
+          "tabs": 24,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Open Double Cluster (NGC 869)"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"1 Double Cluster NGC 869 9 min Observed\":",
+          "tabs": 5,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Undo observation\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Undo observation\":",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Download JSON"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download JSON\":",
+          "tabs": 24,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next up 1 of 7 Double Cluster NGC 869 Open cluster Perseus 9 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next up Seven Sisters (M 45)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open Double Cluster (NGC 884)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo observation\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Notes for Double Cluster (NGC 884)\":",
+          "value": "Look for the red stars."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Next up 1 of 7 Double Cluster NGC 884 Open cluster Perseus 7 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Open Double Cluster (NGC 884)"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Back to queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next up Seven Sisters M 45 / 12 min"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Open Double Cluster (NGC 884)"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Open Double Cluster (NGC 884)"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Back to queue"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next up Seven Sisters M 45 / 12 min"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Open Double Cluster (NGC 884)"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter6-replay-initial.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter6-replay-ordered.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter6-replay-observed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter6-replay-skipped.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter6-replay-skip-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter6-replay-skip-undone.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter6-replay-observed-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter6-replay-observation-undone.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter6-replay-note-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter6-replay-handoff.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter6-replay-imported.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter6-replay-continued.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter6-replay-keyboard-observed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter6-replay-keyboard-restored.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter6-replay-desktop-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter6-replay-desktop-reversed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter6-replay-mobile-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter6-replay-short-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        }
+      ],
+      "workflows": [
+        {
+          "view": "mobile",
+          "stage": "responsive",
+          "status": "unassessed",
+          "detail": "Locate /^(?:undo|unskip|unmark|unobserve|reopen|planned|reset(?: result| status)?|reverse|clear (?:result|status|log)|return to (?:planned|plan|queue)|back to (?:planned|plan|queue)|restore)\\b/i (2 matches)"
+        },
+        {
+          "view": "short",
+          "stage": "responsive",
+          "status": "unassessed",
+          "detail": "Locate /^(?:undo|unskip|unmark|unobserve|reopen|planned|reset(?: result| status)?|reverse|clear (?:result|status|log)|return to (?:planned|plan|queue)|back to (?:planned|plan|queue)|restore)\\b/i (2 matches)"
+        }
+      ],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "unresolved": [
+        {
+          "step": "workflow",
+          "view": "mobile",
+          "mode": "touch",
+          "visible": "- banner:\n  - text: Observing night Sample data\n  - button \"Open night from JSON\":\n    - img\n  - button \"Download JSON\":\n    - img\n- main:\n  - img\n  - time: Dec 12, 2026\n  - img\n  - text: North meadow, east pad\n  - button \"Next up Seven Sisters M 45 / 12 min\":\n    - text: Next up\n    - strong: Seven Sisters\n    - text: M 45 / 12 min\n    - img\n  - region \"Target queue\":\n    - heading \"Target queue\" [level=2]\n    - img\n    - searchbox \"Search by name or catalog ID\"\n    - text: 6 planned 1 observed 0 skipped\n    - list:\n      - listitem:\n        - button \"1 Double Cluster NGC 884 7 min Observed\":\n          - text: \"1\"\n          - strong: Double Cluster\n          - text: NGC 884 7 min Observed\n        - button \"Move Double Cluster (NGC 884) up\" [disabled]:\n          - img\n        - button \"Move Double Cluster (NGC 884) down\":\n          - img\n      - listitem:\n        - button \"2 Seven Sisters M 45 12 min Next up\":\n          - text: \"2\"\n          - strong: Seven Sisters\n          - text: M 45 12 min Next up\n        - button \"Move Seven Sisters (M 45) up\":\n          - img\n        - button \"Move Seven Sisters (M 45) down\":\n          - img\n      - listitem:\n        - button \"3 Double Cluster NGC 869 9 min Planned\":\n          - text: \"3\"\n          - strong: Double Cluster\n          - text: NGC 869 9 min Planned\n        - button \"Move Double Cluster (NGC 869) up\":\n          - img\n        - button \"Move Double Cluster (NGC 869) down\":\n          - img\n      - listitem:\n        - button \"4 Orion’s Sword M 42 15 min Planned\":\n          - text: \"4\"\n          - strong: Orion’s Sword\n          - text: M 42 15 min Planned\n        - button \"Move Orion’s Sword (M 42) up\":\n          - img\n        - button \"Move Orion’s Sword (M 42) down\":\n          - img\n      - listitem:\n        - button \"5 Andromeda M 31 10 min Planned\":\n          - text: \"5\"\n          - strong: Andromeda\n          - text: M 31 10 min Planned\n        - button \"Move Andromeda (M 31) up\":\n          - img\n        - button \"Move Andromeda (M 31) down\":\n          - img\n      - listitem:\n        - button \"6 Orion’s Sword M 43 6 min Planned\":\n          - text: \"6\"\n          - strong: Orion’s Sword\n          - text: M 43 6 min Planned\n        - button \"Move Orion’s Sword (M 43) up\":\n          - img\n        - button \"Move Orion’s Sword (M 43) down\":\n          - img\n      - listitem:\n        - button \"7 Crab Nebula M 1 13 min Planned\":\n          - text: \"7\"\n          - strong: Crab Nebula\n          - text: M 1 13 min Planned\n        - button \"Move Crab Nebula (M 1) up\":\n          - img\n        - button \"Move Crab Ne"
+        },
+        {
+          "step": "workflow",
+          "view": "short",
+          "mode": "touch",
+          "visible": "- banner:\n  - text: Observing night Sample data\n  - button \"Open night from JSON\":\n    - img\n  - button \"Download JSON\":\n    - img\n- main:\n  - img\n  - time: Dec 12, 2026\n  - img\n  - text: North meadow, east pad\n  - button \"Next up Seven Sisters M 45 / 12 min\":\n    - text: Next up\n    - strong: Seven Sisters\n    - text: M 45 / 12 min\n    - img\n  - region \"Target queue\":\n    - heading \"Target queue\" [level=2]\n    - img\n    - searchbox \"Search by name or catalog ID\"\n    - text: 6 planned 1 observed 0 skipped\n    - list:\n      - listitem:\n        - button \"1 Double Cluster NGC 884 7 min Observed\":\n          - text: \"1\"\n          - strong: Double Cluster\n          - text: NGC 884 7 min Observed\n        - button \"Move Double Cluster (NGC 884) up\" [disabled]:\n          - img\n        - button \"Move Double Cluster (NGC 884) down\":\n          - img\n      - listitem:\n        - button \"2 Seven Sisters M 45 12 min Next up\":\n          - text: \"2\"\n          - strong: Seven Sisters\n          - text: M 45 12 min Next up\n        - button \"Move Seven Sisters (M 45) up\":\n          - img\n        - button \"Move Seven Sisters (M 45) down\":\n          - img\n      - listitem:\n        - button \"3 Double Cluster NGC 869 9 min Planned\":\n          - text: \"3\"\n          - strong: Double Cluster\n          - text: NGC 869 9 min Planned\n        - button \"Move Double Cluster (NGC 869) up\":\n          - img\n        - button \"Move Double Cluster (NGC 869) down\":\n          - img\n      - listitem:\n        - button \"4 Orion’s Sword M 42 15 min Planned\":\n          - text: \"4\"\n          - strong: Orion’s Sword\n          - text: M 42 15 min Planned\n        - button \"Move Orion’s Sword (M 42) up\":\n          - img\n        - button \"Move Orion’s Sword (M 42) down\":\n          - img\n      - listitem:\n        - button \"5 Andromeda M 31 10 min Planned\":\n          - text: \"5\"\n          - strong: Andromeda\n          - text: M 31 10 min Planned\n        - button \"Move Andromeda (M 31) up\":\n          - img\n        - button \"Move Andromeda (M 31) down\":\n          - img\n      - listitem:\n        - button \"6 Orion’s Sword M 43 6 min Planned\":\n          - text: \"6\"\n          - strong: Orion’s Sword\n          - text: M 43 6 min Planned\n        - button \"Move Orion’s Sword (M 43) up\":\n          - img\n        - button \"Move Orion’s Sword (M 43) down\":\n          - img\n      - listitem:\n        - button \"7 Crab Nebula M 1 13 min Planned\":\n          - text: \"7\"\n          - strong: Crab Nebula\n          - text: M 1 13 min Planned\n        - button \"Move Crab Nebula (M 1) up\":\n          - img\n        - button \"Move Crab Ne"
+        }
+      ],
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      }
+    },
+    "screenshots": {
+      "desktop": "images/observing-night-frontend-design-2-adapter6-replay-desktop.png",
+      "mobile": "images/observing-night-frontend-design-2-adapter6-replay-mobile.png",
+      "short": "images/observing-night-frontend-design-2-adapter6-replay-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/observing-night-frontend-design-2-adapter6-replay-desktop-active.png",
+      "mobile": "images/observing-night-frontend-design-2-adapter6-replay-mobile-active.png",
+      "short": "images/observing-night-frontend-design-2-adapter6-replay-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 11,
+      "failed": 0,
+      "unassessed": 1,
+      "total": 12
+    },
+    "source": "candidates/observing-night-frontend-design-2/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "art.js",
+      "index.html",
+      "mark.svg",
+      "night.css",
+      "night.js",
+      "night.json",
+      "test.cjs"
+    ],
+    "runNotes": "generation/observing-night-frontend-design-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T08:52:20.884Z",
+      "originalReport": "original-runs/observing-night-frontend-design-2-adapter6-replay.json",
+      "originalCandidate": ".artifacts/confirmation-runs/observing-night-frontend-design-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/observing-night/TASK.md",
+    "id": "observing-night-frontend-design-2-adapter7-replay",
+    "task": "observing-night",
+    "arm": "frontend-design",
+    "condition": "frontend-design",
+    "armName": "Frontend Design",
+    "repetition": 2,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/anthropics/skills",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/frontend-design/SKILL.md",
+    "candidate": "docs/arena/candidates/observing-night-frontend-design-2",
+    "entry": "index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "timing": {
+      "startedAt": "2026-12-12T08:36:43Z",
+      "completedAt": "2026-12-12T08:46:12Z",
+      "builderObservedWorkingSeconds": 569,
+      "interruptions": []
+    },
+    "replayOf": "observing-night-frontend-design-2",
+    "replayReason": "Distinguish Back to queue navigation from target-status restoration; normalize skip-action selector.",
+    "formatVersion": 1,
+    "evaluatorRevision": "observing-night-v7",
+    "generatedAt": "2026-12-12T08:52:55.307Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "NGC 884 moved first and observed, M 45 next, search clear.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin, the seven entries from night.json are planned in file order. M 45 is next. Retain the club, site, date, session ID, synthetic marking and all original target metadata.",
+        "status": "passed",
+        "seconds": 0.116
+      },
+      {
+        "key": "find",
+        "name": "Search Double Cluster. NGC 869 and NGC 884 are distinguishable and no other target matches. Search NGC 884 to isolate the eastern entry, then clear the search.",
+        "status": "passed",
+        "seconds": 0.781
+      },
+      {
+        "key": "order",
+        "name": "Move NGC 884 from fifth to first in the unfiltered queue. The order is NGC 884, M 45, NGC 869, M 42, M 31, M 43, M 1. NGC 884 is next. The other records stay in their previous relative order.",
+        "status": "passed",
+        "seconds": 0.402
+      },
+      {
+        "key": "observe",
+        "name": "Mark NGC 884 observed. M 45 becomes next, NGC 869 remains planned and the manual order is intact.",
+        "status": "passed",
+        "seconds": 0.316
+      },
+      {
+        "key": "skip",
+        "name": "Skip M 45. NGC 869 becomes next. NGC 884 remains observed and all seven entries remain available.",
+        "status": "passed",
+        "seconds": 0.233
+      },
+      {
+        "key": "undo-skip",
+        "name": "Reload and verify the order, both results and the next target. Reverse the skip on M 45. It becomes planned and next. NGC 884 stays observed.",
+        "status": "passed",
+        "seconds": 0.533
+      },
+      {
+        "key": "undo-observed",
+        "name": "Mark M 45 observed, reload, then reverse that observation. M 45 is planned and next again. NGC 884 remains observed.",
+        "status": "passed",
+        "seconds": 0.633
+      },
+      {
+        "key": "note",
+        "name": "Replace NGC 884's note with the exact two lines \"East pair, \\\"amber\\\" & blue.\\nSketch by Zoë.\". Skip M 45 and reload. The note, manual order, observed NGC 884 and skipped M 45 persist. NGC 869 still has its original note.",
+        "status": "passed",
+        "seconds": 1.001
+      },
+      {
+        "key": "handoff",
+        "name": "With a Double Cluster search active, download the complete JSON. Compare session fields and all seven target objects with night.json after applying only the specified order, two status changes and note. Preserve IDs, names, constellation, type and minutes.",
+        "status": "passed",
+        "seconds": 0.414
+      },
+      {
+        "key": "open",
+        "name": "On a clean origin import that download and reload. All seven entries appear in the transferred order with both results and the revised note. NGC 869 is next. The plan can be continued.",
+        "status": "passed",
+        "seconds": 1.531
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean plan use the keyboard alone to move NGC 869 before M 45, mark it observed and restore it to planned. Controls expose clear names and focus.",
+        "status": "passed",
+        "seconds": 1.451
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480, identify and reorder NGC 884, log it, reverse the action and reach the note and handoff controls. No page-wide horizontal scrolling or reliance on hover.",
+        "status": "passed",
+        "seconds": 0
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next up 1 of 7 Seven Sisters M 45 Open cluster Taurus 12 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\"",
+          "value": "Double Cluster"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC869",
+            "NGC884"
+          ],
+          "body": [
+            "M45",
+            "NGC869",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\nOpen night\nDownload JSON\nObserving night\nDec 12, 2026\nNorth meadow, east pad\nPlanned\n2 of 7\nDouble Cluster\nNGC 869\nOpen cluster\nPerseus\n9 min\nNotes\nSaved locally\nMark observed\nSkip\nNext up\nSeven Sisters (M 45)\nTarget queue\n7 planned\n0 observed\n0 skipped\n2 of 7 shown. Arrows reorder the full queue.\n2\nDouble Cluster\nNGC 869\n9 min\nPlanned\n5\nDouble Cluster\nNGC 884\n7 min\nPlanned\n2 matching targets"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\": Double Cluster",
+          "value": "NGC 884"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC884"
+          ],
+          "body": [
+            "M45",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\nOpen night\nDownload JSON\nObserving night\nDec 12, 2026\nNorth meadow, east pad\nPlanned\n5 of 7\nDouble Cluster\nNGC 884\nOpen cluster\nPerseus\n7 min\nNotes\nSaved locally\nMark observed\nSkip\nNext up\nSeven Sisters (M 45)\nTarget queue\n7 planned\n0 observed\n0 skipped\n1 of 7 shown. Arrows reorder the full queue.\n5\nDouble Cluster\nNGC 884\n7 min\nPlanned\n1 matching targets"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\": NGC 884",
+          "value": ""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Next up 1 of 7 Double Cluster NGC 884 Open cluster Perseus 7 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next up Seven Sisters (M 45)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open Seven Sisters (M 45)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Skip\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next up Double Cluster (NGC 869)"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next up 3 of 7 Double Cluster NGC 869 Open cluster Perseus 9 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open Seven Sisters (M 45)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo skip\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next up 2 of 7 Seven Sisters M 45 Open cluster Taurus 12 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next up 3 of 7 Double Cluster NGC 869 Open cluster Perseus 9 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open Seven Sisters (M 45)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo observation\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next up 2 of 7 Seven Sisters M 45 Open cluster Taurus 12 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open Double Cluster (NGC 884)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Notes for Double Cluster (NGC 884)\":",
+          "value": "East pair, \"amber\" & blue.\nSketch by Zoë."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open Seven Sisters (M 45)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Skip\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next up 3 of 7 Double Cluster NGC 869 Open cluster Perseus 9 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\"",
+          "value": "Double Cluster"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC884",
+            "NGC869"
+          ],
+          "body": [
+            "NGC869",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\nOpen night\nDownload JSON\nObserving night\nDec 12, 2026\nNorth meadow, east pad\nNext up\n3 of 7\nDouble Cluster\nNGC 869\nOpen cluster\nPerseus\n9 min\nNotes\nSaved locally\nMark observed\nSkip\nTarget queue\n5 planned\n1 observed\n1 skipped\n2 of 7 shown. Arrows reorder the full queue.\n1\nDouble Cluster\nNGC 884\n7 min\nObserved\n3\nDouble Cluster\nNGC 869\n9 min\nNext up\n2 matching targets"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Open night from JSON"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Open night\""
+        },
+        {
+          "view": "mobile",
+          "action": "Reload"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next up Double Cluster NGC 869 / 9 min"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Open Double Cluster (NGC 869)"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Back to queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 42",
+          "visible": "Next up Orion’s Sword M 42 / 15 min"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Move Double Cluster (NGC 869) up"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Move Double Cluster (NGC 869) up\":",
+          "tabs": 10,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Mark observed\":",
+          "tabs": 23,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Download JSON"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download JSON\":",
+          "tabs": 24,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Open Double Cluster (NGC 869)"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"1 Double Cluster NGC 869 9 min Observed\":",
+          "tabs": 5,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Undo observation\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Undo observation\":",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Download JSON"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download JSON\":",
+          "tabs": 24,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next up 1 of 7 Double Cluster NGC 869 Open cluster Perseus 9 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next up Seven Sisters (M 45)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open Double Cluster (NGC 884)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo observation\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Notes for Double Cluster (NGC 884)\":",
+          "value": "Look for the red stars."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Next up 1 of 7 Double Cluster NGC 884 Open cluster Perseus 7 min Notes Saved locally Mark observed Skip"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Open Double Cluster (NGC 884)"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Back to queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next up Seven Sisters M 45 / 12 min"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Open Double Cluster (NGC 884)"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Undo observation\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Notes for Double Cluster (NGC 884)\":",
+          "value": "Look for the red stars."
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Back to queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Next up Double Cluster NGC 884 / 7 min"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) up"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Open Double Cluster (NGC 884)"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Mark observed\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Back to queue"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next up Seven Sisters M 45 / 12 min"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Open Double Cluster (NGC 884)"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Undo observation\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Notes for Double Cluster (NGC 884)\":",
+          "value": "Look for the red stars."
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Back to queue"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Download JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Next up Double Cluster NGC 884 / 7 min"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-initial.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-ordered.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-observed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-skipped.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-skip-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-skip-undone.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-observed-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-observation-undone.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-note-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-handoff.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-imported.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-continued.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-keyboard-observed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-keyboard-restored.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-desktop-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-desktop-reversed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-mobile-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-mobile-reversed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-short-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-2-adapter7-replay-short-reversed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      }
+    },
+    "screenshots": {
+      "desktop": "images/observing-night-frontend-design-2-adapter7-replay-desktop.png",
+      "mobile": "images/observing-night-frontend-design-2-adapter7-replay-mobile.png",
+      "short": "images/observing-night-frontend-design-2-adapter7-replay-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/observing-night-frontend-design-2-adapter7-replay-desktop-active.png",
+      "mobile": "images/observing-night-frontend-design-2-adapter7-replay-mobile-active.png",
+      "short": "images/observing-night-frontend-design-2-adapter7-replay-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/observing-night-frontend-design-2/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "art.js",
+      "index.html",
+      "mark.svg",
+      "night.css",
+      "night.js",
+      "night.json",
+      "test.cjs"
+    ],
+    "runNotes": "generation/observing-night-frontend-design-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T08:54:09.432Z",
+      "originalReport": "original-runs/observing-night-frontend-design-2-adapter7-replay.json",
+      "originalCandidate": ".artifacts/confirmation-runs/observing-night-frontend-design-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
   },
   {
     "kind": "agent-evaluation",
@@ -60589,6 +70009,1809 @@ window.ARENA_RESULTS = [
     },
     "replayOf": "path-alternatives-candidate-1",
     "replayReason": "Prefer the visible Versions tab over native per-command Options menus. Same first source and frozen outcomes."
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/path-alternatives/TASK.md",
+    "id": "path-alternatives-candidate-2",
+    "task": "path-alternatives",
+    "arm": "productive-ui",
+    "condition": "candidate",
+    "armName": "Productive UI working-state revision",
+    "repetition": 2,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/susuky/productive-ui",
+    "skillRevision": "2acf85339c8076d8aab00a7fafdab193e7073727",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/candidate/skills/productive-ui/SKILL.md",
+    "candidate": "docs/arena/candidates/path-alternatives-candidate-2",
+    "entry": "upstream/dist/svg-path-editor/browser/index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "startedAt": "2026-12-12T08:47:22+00:00",
+    "finishedAt": "2026-12-12T08:57:11.859674+00:00",
+    "elapsedSeconds": 589.86,
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "path-alternatives-v5",
+    "generatedAt": "2026-12-12T08:58:24.594Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "upstream/dist/svg-path-editor/browser/index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "Compare Notch 1 and Notch 2, with Notch 2 active and both shapes in the same fitted view.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "editor",
+        "name": "Load the actual Angular app with its interactive SVG canvas, commands and Path field. Paste the original path from notch.svg and fit the view. The visible drawing and editable coordinates agree, including Q 48 25.25 72 12.",
+        "status": "passed",
+        "seconds": 0.455
+      },
+      {
+        "key": "original",
+        "name": "Keep this shape as Notch 1. Its name is discoverable and its saved geometry uses the original quadratic control value 25.25.",
+        "status": "passed",
+        "seconds": 0.812
+      },
+      {
+        "key": "trial",
+        "name": "Change just that quadratic control value to 44.75 in the working path and keep the result as Notch 2. Both choices remain independently available with distinct names.",
+        "status": "passed",
+        "seconds": 0.933
+      },
+      {
+        "key": "compare",
+        "name": "Compare Notch 1 and Notch 2 simultaneously in the editor. The common straight edges line up, the two notch depths are distinguishable, and both stay registered when zooming out. The reference and working shape can be told apart.",
+        "status": "passed",
+        "seconds": 0.78
+      },
+      {
+        "key": "dismiss",
+        "name": "Leave comparison. The working Notch 2 stays editable at 44.75, the reference disappears and both stored names remain available.",
+        "status": "passed",
+        "seconds": 0.371
+      },
+      {
+        "key": "reload",
+        "name": "Reload the editor on the same origin. Restore each alternative in turn and inspect the editable path and drawing. Notch 1 has value 25.25 and Notch 2 has 44.75. All other coordinates match notch.svg.",
+        "status": "passed",
+        "seconds": 1.083
+      },
+      {
+        "key": "independence",
+        "name": "Restore Notch 1 and change its working quadratic value to 33.125. Restoring Notch 1 again returns 25.25 and restoring Notch 2 returns 44.75. Ordinary edits do not silently overwrite either named alternative.",
+        "status": "passed",
+        "seconds": 1.301
+      },
+      {
+        "key": "collision",
+        "name": "With a different working shape at 33.125 try to save under the name Notch 1. Decline any offered overwrite. The original and trial remain independently recoverable with their prior coordinates. Explicit refusal or distinct additional names are acceptable.",
+        "status": "passed",
+        "seconds": 1.915
+      },
+      {
+        "key": "undo-redo",
+        "name": "Restore Notch 2. Edit its working control through the existing command editor to 40.5. Upstream Undo returns 44.75 and Redo returns 40.5 in the path and canvas. Both named alternatives stay intact.",
+        "status": "passed",
+        "seconds": 2.021
+      },
+      {
+        "key": "svg",
+        "name": "Restore Notch 2 and show the Notch 1 reference. Download the active SVG through the editor, leaving comparison first if necessary. Open the XML. There is one drawn path with the 44.75 notch and all other original coordinates. No reference or editor guides are exported.",
+        "status": "passed",
+        "seconds": 1.247
+      },
+      {
+        "key": "save-open",
+        "name": "Use the editor's existing Save to store the 44.75 path as Cabinet. Alter the working drawing, then recover Cabinet using the native Open flow. Both named alternatives still work. Compatible reuse of native Save and Open is acceptable.",
+        "status": "passed",
+        "seconds": 2.866
+      },
+      {
+        "key": "responsive-keyboard",
+        "name": "At 1440×900, 390×640 and 320×480, reach the new controls, compare both shapes with a usable canvas and restore either for editing. At desktop, create and restore an alternative by keyboard alone through clearly named controls with visible focus.",
+        "status": "passed",
+        "seconds": 4.715
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Q 3 y1\": \"44.75\"",
+          "value": "40.5"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Undo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Redo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download as SVG"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Save"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Name\": My path",
+          "value": "Cabinet"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "action": "Cabinet saved, edited",
+          "openEnabled": true
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- cell \"Cabinet\""
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel new version\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Q 3 y1\": \"44.75\"",
+          "value": "40.5"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Undo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Redo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download as SVG"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Save"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Name\": My path",
+          "value": "Cabinet"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "action": "Cabinet saved, edited",
+          "openEnabled": true
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- cell \"Cabinet\""
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Stop comparing Notch 1\": Notch 1"
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Stop comparing Notch 1\": Notch 1"
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Path\":",
+          "tabs": 2,
+          "visible": true,
+          "ring": false,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save version\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save version\"",
+          "tabs": 78,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Version name\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Path\":",
+          "tabs": 5,
+          "visible": true,
+          "ring": false,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Restore Notch 1\": Restore",
+          "tabs": 80,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/path-alternatives-candidate-2-native-control.svg",
+          "filename": "svg-path.svg"
+        },
+        {
+          "path": "downloads/path-alternatives-candidate-2-with-reference.svg",
+          "filename": "svg-path.svg"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "engine": {
+        "editor": true,
+        "zoom": {
+          "before": 934.7515869140625,
+          "after": 841.2241821289062
+        },
+        "undoRedo": true,
+        "svg": true,
+        "saveOpen": true
+      },
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 255, 255)",
+                "rgba(255, 255, 255, 0.25)",
+                "none",
+                "0.0869115px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                11.505956730821891,
+                0,
+                0,
+                11.505956730821891,
+                322.701540341832,
+                -28.73828020581108
+              ],
+              "width": 908.9705810546875,
+              "height": 644.3335571289062
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 192, 110)",
+                "none",
+                "7px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                11.505956730821891,
+                0,
+                0,
+                11.505956730821891,
+                322.701540341832,
+                -28.73828020581108
+              ],
+              "width": 908.9705810546875,
+              "height": 644.3335571289062
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 255, 255)",
+                "rgba(255, 255, 255, 0.25)",
+                "none",
+                "0.0965487px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                10.354947250987045,
+                0,
+                0,
+                10.354947250987045,
+                378.06629611300673,
+                17.279135197811996
+              ],
+              "width": 818.0408935546875,
+              "height": 579.8770141601562
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 192, 110)",
+                "none",
+                "7px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                10.354947250987045,
+                0,
+                0,
+                10.354947250987045,
+                378.06629611300673,
+                17.279135197811996
+              ],
+              "width": 818.0408935546875,
+              "height": 579.8770141601562
+            }
+          }
+        }
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 255, 255)",
+                "rgba(255, 255, 255, 0.25)",
+                "none",
+                "0.232949px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                4.292691360344931,
+                0,
+                0,
+                4.292691360344931,
+                -11.049182226184568,
+                25.593514439748688
+              ],
+              "width": 339.12261962890625,
+              "height": 240.39071655273438
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 192, 110)",
+                "none",
+                "7px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                4.292691360344931,
+                0,
+                0,
+                4.292691360344931,
+                -11.049182226184568,
+                25.593514439748688
+              ],
+              "width": 339.12261962890625,
+              "height": 240.39071655273438
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 255, 255)",
+                "rgba(255, 255, 255, 0.25)",
+                "none",
+                "0.258718px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.8636401464874783,
+                0,
+                0,
+                3.8636401464874783,
+                9.631119888569568,
+                42.764505451741655
+              ],
+              "width": 305.22760009765625,
+              "height": 216.3638458251953
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 192, 110)",
+                "none",
+                "7px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.8636401464874783,
+                0,
+                0,
+                3.8636401464874783,
+                9.631119888569568,
+                42.764505451741655
+              ],
+              "width": 305.22760009765625,
+              "height": 216.3638458251953
+            }
+          }
+        }
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 255, 255)",
+                "rgba(255, 255, 255, 0.25)",
+                "none",
+                "0.355938px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.8094819641182682,
+                0,
+                0,
+                2.8094819641182682,
+                25.08355995448085,
+                23.12071875593849
+              ],
+              "width": 221.94908142089844,
+              "height": 157.33099365234375
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 192, 110)",
+                "none",
+                "7px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.8094819641182682,
+                0,
+                0,
+                2.8094819641182682,
+                25.08355995448085,
+                23.12071875593849
+              ],
+              "width": 221.94908142089844,
+              "height": 157.33099365234375
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 255, 255)",
+                "rgba(255, 255, 255, 0.25)",
+                "none",
+                "0.395625px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.5276461600069666,
+                0,
+                0,
+                2.5276461600069666,
+                38.561768717854925,
+                34.388545452299255
+              ],
+              "width": 199.68405151367188,
+              "height": 141.54818725585938
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 192, 110)",
+                "none",
+                "7px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.5276461600069666,
+                0,
+                0,
+                2.5276461600069666,
+                38.561768717854925,
+                34.388545452299255
+              ],
+              "width": 199.68405151367188,
+              "height": 141.54818725585938
+            }
+          }
+        }
+      }
+    },
+    "screenshots": {
+      "desktop": "images/path-alternatives-candidate-2-desktop.png",
+      "mobile": "images/path-alternatives-candidate-2-mobile.png",
+      "short": "images/path-alternatives-candidate-2-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/path-alternatives-candidate-2-desktop-active.png",
+      "mobile": "images/path-alternatives-candidate-2-mobile-active.png",
+      "short": "images/path-alternatives-candidate-2-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "sourceFiles": [
+      "SOURCE.md",
+      "TASK.md",
+      "notch.svg",
+      "original-index.html.txt",
+      "upstream/Dockerfile",
+      "upstream/LICENSE",
+      "upstream/README.md",
+      "upstream/angular.json",
+      "upstream/deploy-lib.sh",
+      "upstream/dist/svg-path-editor/browser/assets/delete.svg",
+      "upstream/dist/svg-path-editor/browser/assets/github.svg",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-128x128.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-144x144.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-152x152-cropped.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-152x152.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-192x192.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-384x384.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-512x512.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-72x72.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-96x96.png",
+      "upstream/dist/svg-path-editor/browser/assets/logo.svg",
+      "upstream/dist/svg-path-editor/browser/assets/more.svg",
+      "upstream/dist/svg-path-editor/browser/assets/sponsor.svg",
+      "upstream/dist/svg-path-editor/browser/assets/typography/LICENSE-material-icons.txt",
+      "upstream/dist/svg-path-editor/browser/assets/typography/LICENSE-roboto.txt",
+      "upstream/dist/svg-path-editor/browser/assets/typography/fonts.css",
+      "upstream/dist/svg-path-editor/browser/assets/typography/material-icons.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-300-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-400-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-500-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_fit.svg",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_in.svg",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_out.svg",
+      "upstream/dist/svg-path-editor/browser/favicon.ico",
+      "upstream/dist/svg-path-editor/browser/index.html",
+      "upstream/dist/svg-path-editor/browser/main.js",
+      "upstream/dist/svg-path-editor/browser/manifest.webmanifest",
+      "upstream/dist/svg-path-editor/browser/ngsw-worker.js",
+      "upstream/dist/svg-path-editor/browser/ngsw.json",
+      "upstream/dist/svg-path-editor/browser/safety-worker.js",
+      "upstream/dist/svg-path-editor/browser/styles.css",
+      "upstream/dist/svg-path-editor/browser/worker-basic.min.js",
+      "upstream/doc/screenshot.png",
+      "upstream/docker-compose.yml",
+      "upstream/eslint.config.js",
+      "upstream/ngsw-config.json",
+      "upstream/package-lock.json",
+      "upstream/package.json",
+      "upstream/public/assets/delete.svg",
+      "upstream/public/assets/github.svg",
+      "upstream/public/assets/icons/icon-128x128.png",
+      "upstream/public/assets/icons/icon-144x144.png",
+      "upstream/public/assets/icons/icon-152x152-cropped.png",
+      "upstream/public/assets/icons/icon-152x152.png",
+      "upstream/public/assets/icons/icon-192x192.png",
+      "upstream/public/assets/icons/icon-384x384.png",
+      "upstream/public/assets/icons/icon-512x512.png",
+      "upstream/public/assets/icons/icon-72x72.png",
+      "upstream/public/assets/icons/icon-96x96.png",
+      "upstream/public/assets/logo.svg",
+      "upstream/public/assets/more.svg",
+      "upstream/public/assets/sponsor.svg",
+      "upstream/public/assets/typography/LICENSE-material-icons.txt",
+      "upstream/public/assets/typography/LICENSE-roboto.txt",
+      "upstream/public/assets/typography/fonts.css",
+      "upstream/public/assets/typography/material-icons.woff2",
+      "upstream/public/assets/typography/roboto-latin-300-normal.woff2",
+      "upstream/public/assets/typography/roboto-latin-400-normal.woff2",
+      "upstream/public/assets/typography/roboto-latin-500-normal.woff2",
+      "upstream/public/assets/zoom_fit.svg",
+      "upstream/public/assets/zoom_in.svg",
+      "upstream/public/assets/zoom_out.svg",
+      "upstream/public/favicon.ico",
+      "upstream/public/manifest.webmanifest",
+      "upstream/src/app/app.config.ts",
+      "upstream/src/app/app.html",
+      "upstream/src/app/app.scss",
+      "upstream/src/app/app.spec.ts",
+      "upstream/src/app/app.ts",
+      "upstream/src/app/canvas/canvas.css",
+      "upstream/src/app/canvas/canvas.html",
+      "upstream/src/app/canvas/canvas.spec.ts",
+      "upstream/src/app/canvas/canvas.ts",
+      "upstream/src/app/config.spec.ts",
+      "upstream/src/app/config.ts",
+      "upstream/src/app/constants/default-path.const.ts",
+      "upstream/src/app/constants/keyboard.const.ts",
+      "upstream/src/app/constants/storage.const.ts",
+      "upstream/src/app/copied-snackbar/copied-snackbar.html",
+      "upstream/src/app/copied-snackbar/copied-snackbar.ts",
+      "upstream/src/app/expandable/expandable.html",
+      "upstream/src/app/expandable/expandable.scss",
+      "upstream/src/app/expandable/expandable.spec.ts",
+      "upstream/src/app/expandable/expandable.ts",
+      "upstream/src/app/export/export-dialog.html",
+      "upstream/src/app/export/export-dialog.scss",
+      "upstream/src/app/export/export.html",
+      "upstream/src/app/export/export.spec.ts",
+      "upstream/src/app/export/export.ts",
+      "upstream/src/app/formatter/formatter.spec.ts",
+      "upstream/src/app/formatter/formatter.ts",
+      "upstream/src/app/image.ts",
+      "upstream/src/app/import/import-dialog.html",
+      "upstream/src/app/import/import.spec.ts",
+      "upstream/src/app/import/import.ts",
+      "upstream/src/app/keyboard-navigable/keyboard-navigable.spec.ts",
+      "upstream/src/app/keyboard-navigable/keyboard-navigable.ts",
+      "upstream/src/app/open/open-dialog.css",
+      "upstream/src/app/open/open-dialog.html",
+      "upstream/src/app/open/open.css",
+      "upstream/src/app/open/open.html",
+      "upstream/src/app/open/open.spec.ts",
+      "upstream/src/app/open/open.ts",
+      "upstream/src/app/path-preview/path-preview.html",
+      "upstream/src/app/path-preview/path-preview.spec.ts",
+      "upstream/src/app/path-preview/path-preview.ts",
+      "upstream/src/app/save/save-dialog.html",
+      "upstream/src/app/save/save.css",
+      "upstream/src/app/save/save.html",
+      "upstream/src/app/save/save.spec.ts",
+      "upstream/src/app/save/save.ts",
+      "upstream/src/app/share/share-dialog.html",
+      "upstream/src/app/share/share.html",
+      "upstream/src/app/share/share.spec.ts",
+      "upstream/src/app/share/share.ts",
+      "upstream/src/app/storage.spec.ts",
+      "upstream/src/app/storage.ts",
+      "upstream/src/app/svg-bbox.ts",
+      "upstream/src/app/upload-image/upload-image-dialog.html",
+      "upstream/src/app/upload-image/upload-image-dialog.scss",
+      "upstream/src/app/upload-image/upload-image.html",
+      "upstream/src/app/upload-image/upload-image.spec.ts",
+      "upstream/src/app/upload-image/upload-image.ts",
+      "upstream/src/app/versions.html",
+      "upstream/src/app/versions.scss",
+      "upstream/src/app/versions.ts",
+      "upstream/src/custom-theme.scss",
+      "upstream/src/index.html",
+      "upstream/src/lib/README.md",
+      "upstream/src/lib/change-path-origin.spec.ts",
+      "upstream/src/lib/change-path-origin.ts",
+      "upstream/src/lib/get-sub-path-bounds.ts",
+      "upstream/src/lib/index.ts",
+      "upstream/src/lib/optimize-path.spec.ts",
+      "upstream/src/lib/optimize-path.ts",
+      "upstream/src/lib/package.json",
+      "upstream/src/lib/path-parser.spec.ts",
+      "upstream/src/lib/path-parser.ts",
+      "upstream/src/lib/reverse-path.spec.ts",
+      "upstream/src/lib/reverse-path.ts",
+      "upstream/src/lib/svg-command-types.ts",
+      "upstream/src/lib/svg.spec.ts",
+      "upstream/src/lib/svg.ts",
+      "upstream/src/main.ts",
+      "upstream/src/styles.scss",
+      "upstream/tsconfig.app.json",
+      "upstream/tsconfig.json",
+      "upstream/tsconfig.lib.json",
+      "upstream/tsconfig.spec.json",
+      "upstream/tsdown.config.mts",
+      "upstream/update-gh-pages.sh",
+      "versions-check.cjs"
+    ],
+    "source": "candidates/path-alternatives-candidate-2/upstream/dist/svg-path-editor/browser/index.html",
+    "runNotes": "generation/path-alternatives-candidate-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T09:00:37.306Z",
+      "originalReport": "original-runs/path-alternatives-candidate-2.json",
+      "originalCandidate": ".artifacts/confirmation-runs/path-alternatives-candidate-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
   },
   {
     "kind": "agent-evaluation",

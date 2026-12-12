@@ -18,6 +18,11 @@ Choose a task with `--task`. Each one has a different starting point and its own
 | [seed-library](tasks/seed-library/TASK.md) | Six seed lots, no app | Give packets from the correct variety, undo after reload and export all stock |
 | [studio-ledger](tasks/studio-ledger/TASK.md) | A working eight-invoice register | Preserve cents and currencies through partial payment, client edit and undo |
 | [audio-regions](tasks/audio-regions/TASK.md) | The pinned AudioMass editor | Add named passages while retaining audio playback, editing and export |
+| [observing-night](confirmation/observing-night/TASK.md) | A seven-target observing plan | Reorder, record a result, correct it after reload and transfer the complete night |
+| [fossil-catalog](confirmation/fossil-catalog/TASK.md) | A working specimen catalog | Preserve prior edits, compare picks across filters and export corrected records |
+| [path-alternatives](confirmation/path-alternatives/TASK.md) | The pinned Angular SvgPathEditor | Save named outlines, compare them in the real canvas and restore either for editing |
+
+The [confirmation setup](confirmation/README.md) explains the SVG editor build and the two-arm, three-repetition study. For a published task, new CLI preparations are labeled public practice.
 
 From the repository root with Node.js and Playwright installed
 
@@ -33,7 +38,7 @@ After the agent finishes, record its actual elapsed time, status, interruptions 
 node scripts/arena-run.mjs evaluate --metadata .artifacts/arena/oil-ui-queue-1/run.json
 ```
 
-Unpublished evaluations stay under `.artifacts/arena/evaluations/`. The evaluator starts and closes its own local server. The default is installed Chrome. The December 12 domain observations used Chrome 152.0.7977.82. Use that browser for a matched replay. Set `BROWSER_CHANNEL=chromium` for a separate Playwright Chromium observation and retain its actual browser version.
+Unpublished evaluations stay under `.artifacts/arena/evaluations/`. The evaluator starts and closes its own local server. The default is installed Chrome. The December 12 domain observations used Chrome 152.0.7977.82. Use that browser for a matched replay. The first domain evaluator supports `BROWSER_CHANNEL=chromium` for a separate browser observation; retain its actual version. The confirmation evaluator requires its frozen Chrome version.
 
 To publish an existing observation and its frozen submission, without rerunning generation or evaluation:
 
@@ -43,7 +48,7 @@ node scripts/render-arena-directory.mjs
 node scripts/render-arena-index.mjs
 ```
 
-**For Seed Library, Studio Ledger and AudioMass regions, evaluate privately first.** Run `node scripts/arena-run.mjs evaluate --metadata` with the domain run metadata. Keep `builder-report.md` next to the candidate directory. Then run `node scripts/publish-arena-run.mjs --report` on the saved observation before rebuilding the directory and index. The publisher retains the exact observed JSON under `original-runs/`, copies the submitted source tree and builder notes, and keeps screenshots and downloads. It skips dotfiles and `node_modules`.
+**For all six unfamiliar-domain tasks, evaluate privately first.** Run `node scripts/arena-run.mjs evaluate --metadata` with the domain run metadata. Keep `builder-report.md` next to the candidate directory. Then run `node scripts/publish-arena-run.mjs --report` on the saved observation before rebuilding the directory and index. The publisher retains the exact observed JSON under `original-runs/`, copies the submitted source tree and builder notes, and keeps screenshots and downloads. It skips dotfiles and `node_modules`.
 
 For a new run, `evaluate --publish --publish-source` can write a preview directly to the public directory. The domain evaluator copies only selected file types in this mode. It omits files such as `TASK.md` and `REGIONS.md` and does not create a separate raw report or copy the builder notes.
 

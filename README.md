@@ -50,13 +50,13 @@ In the inbox comparison recorded on December 5, 2026 at 1440 × 900, the number 
 - Preserves original records, drafts, history and working actions while improving existing software.
 - Operates the real journey, checks desktop and phone layouts, and uses independent review for substantial work.
 
-The [shipping skill](skills/productive-ui/SKILL.md) routes into focused references for typography, layout, interaction, frontend engineering, charts, diagrams, components and platform work. Ordinary design decisions belong to the agent.
+The [skill package](skills/productive-ui/SKILL.md) routes into focused references for typography, layout, interaction, frontend engineering, charts, diagrams, components and platform work. Ordinary design decisions belong to the agent.
 
 ## Compare UI/UX skills in Arena
 
 [Arena](https://susuky.github.io/productive-ui/arena/) combines a source-backed skills directory with dated trial results and blind comparisons. Inspect each task, exact skill revision, model/tool conditions, functional outcomes, failures and screenshots.
 
-The [unfamiliar-domain study](https://susuky.github.io/productive-ui/arena/domain-study.html) follows fresh agents building a seed library, improving an invoice register and extending AudioMass. Inspect original submissions, operated task checks and anonymous design judgments under the same model and tool conditions.
+The [unfamiliar-domain study](https://susuky.github.io/productive-ui/arena/domain-study.html) follows fresh agents building a seed library, improving an invoice register and extending AudioMass. Inspect original submissions, operated task checks and anonymous design judgments under the same model and tool conditions. A separate [confirmation](https://susuky.github.io/productive-ui/arena/confirmation-study.html) covers an observing plan, a specimen catalog and the real SvgPathEditor after the working-state guidance revision.
 
 Try [building a workshop check-in list](https://susuky.github.io/productive-ui/arena/?view=results&run=checkin-productive-ui-1) or [adding a group handoff to a working queue](https://susuky.github.io/productive-ui/arena/?view=results&run=handoff-productive-ui-1). [Compare the four approaches](docs/arena/review.md) across three attempts per task, including the unaided agent and both skills together.
 
