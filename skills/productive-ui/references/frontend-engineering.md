@@ -24,6 +24,19 @@ Compute filtered lists, totals, and selected records from their source. Keep a s
 
 Keep a component boundary around a meaningful behavior: a form owns its draft and field errors; a record pane owns selection-dependent content; a reusable control owns focus behavior. When different sibling roles render the same record, key each by role and record identity, such as `title:${id}` and `tags:${id}`; keep those keys stable through ordinary updates. See [React's sibling-key rules](https://react.dev/learn/rendering-lists#rules-of-keys). Extract repeated behavior or independently changing regions. Keep a one-off arrangement local.
 
+## Check scope and precision at the boundary
+
+Pick the smallest example that can expose a wrong result. Write down the expected outcome from the original data before using the interface.
+
+| Boundary | Exercise | Inspect |
+|---|---|---|
+| A view and the data behind it | Narrow the view, change records with different prior values, then reverse the change | Which IDs changed, their individual restored values, the untouched records and any later independent edit |
+| A calculated document | Use a fractional quantity whose subtotal lands exactly halfway between two display units | Apply the product's rounding rule at the agreed stage using exact units or the existing decimal library. Compare line items, total, saved document and recipient output |
+| A control available before startup finishes | Delay the script or initial response. Type into the visible field and let initialization complete | The user's latest input, matching results, focus and URL survive. Keep one usable copy of the control in the accessibility tree |
+| Two clients or tabs | Make distinct edits from the same starting state. Return to the first and continue | Both independent changes remain. A conflict on the same value follows the product's explicit resolution rule |
+
+For a group action, show the affected count close to the action while it is available. Decide what happens when the view changes with a selection. Keep hidden selections discoverable or clear them when leaving their scope. Restore the affected values by identity so a correction cannot rewind unrelated work.
+
 ## Make async work follow current intent
 
 Prefer the framework's loader or existing query client; use its request keys, cancellation, and mutation handling. React's [data-fetching guidance](https://react.dev/learn/synchronizing-with-effects#fetching-data) explains cleanup and framework integration.
