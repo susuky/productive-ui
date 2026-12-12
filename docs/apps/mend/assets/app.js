@@ -29,8 +29,8 @@ function render(){
   $('#coverage').innerHTML='<strong>'+covered+'/6</strong> covered';
   $('#coverage').classList.toggle('understaffed',covered<6);
   updateSaveStatus();
-  $('#summary').textContent=storageError?'Could not save. Your draft is kept.':sessions.filter(s=>!s.volunteers.length).length+' unstaffed · '+count+' '+(count===1?'overlap':'overlaps')+(draftIds().size?'':' · All changes saved');
-  if(!storageError&&lastChange)$('#summary').textContent=lastChange.message+' · Undo available';
+  $('#summary').textContent=storageError||draftStorageError?'Could not save. Your draft is kept.':sessions.filter(s=>!s.volunteers.length).length+' unstaffed · '+count+' '+(count===1?'overlap':'overlaps')+(draftIds().size?'':' · All changes saved');
+  if(!storageError&&!draftStorageError&&lastChange)$('#summary').textContent=lastChange.message+' · Undo available';
   $('#undo').disabled=!history.length;
   $('#day-time').textContent=clockText([...sessions].map(s=>s.start).sort()[0])+'–'+clockText([...sessions].map(s=>s.end).sort().at(-1));
   const filter=$('#filter').value;
@@ -125,8 +125,9 @@ function changedFields(draft,saved){
   return changes;
 }
 function readDrafts(){
-  const edits=JSON.parse(localStorage.getItem(DRAFT_KEY)||'[]');
-  const notes=JSON.parse(localStorage.getItem(NOTE_DRAFT_KEY)||'[]');
+  setDrafts(JSON.parse(localStorage.getItem(DRAFT_KEY)||'[]'),JSON.parse(localStorage.getItem(NOTE_DRAFT_KEY)||'[]'));
+}
+function setDrafts(edits,notes){
   sessionDrafts.clear();noteDrafts.clear();
   for(const [id,draft] of edits){
     const saved=sessions.find(s=>s.id===id);if(!saved)continue;
@@ -136,7 +137,7 @@ function readDrafts(){
     const saved=sessions.find(s=>s.id===id);if(saved&&note!==saved.notes)noteDrafts.set(id,note);
   }
 }
-try{
+function migrateDrafts(){
   // Each old tab contributes its own unfinished records when it upgrades.
   for(const key of [DRAFT_KEY,NOTE_DRAFT_KEY]){
     const previous=sessionStorage.getItem(key);if(previous===null)continue;
@@ -145,15 +146,54 @@ try{
     localStorage.setItem(key,JSON.stringify([...current]));sessionStorage.removeItem(key);
   }
   readDrafts();
-}catch{}
+}
+// A tab can unload between asking for the lock and receiving it. Hand off
+// only the commands still in flight, so a reload or another tab can finish them.
+const pending=new Set(),pendingPrefix=KEY+'-pending-';
+addEventListener('pagehide',()=>{
+  if(!pending.size)return;
+  localStorage.setItem(pendingPrefix+crypto.randomUUID(),JSON.stringify([...pending]));
+  pending.clear();
+});
+function finishPending(key){
+  const commands=JSON.parse(localStorage.getItem(key)||'[]');
+  for(const command of commands)applyChange(command);
+  localStorage.removeItem(key);
+}
+// Read the current schedule and drafts inside the same lock as the write.
+function withWorkspace(work){
+  function run(){
+    readSaved();
+    try{readDrafts()}catch{}
+    work();
+  }
+  return navigator.locks?navigator.locks.request(KEY,run):run();
+}
+function changeWorkspace(command,done){
+  pending.add(command);
+  withWorkspace(()=>{
+    if(!pending.delete(command))return;
+    const result=applyChange(command);
+    if(done)done(result);
+  });
+}
+function onSave(selector,submit){
+  const form=$(selector);
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(event.isComposing)return;
+    readSaved();refreshOpenEditors(sessions);
+    submit(form);
+  });
+}
 function draftIds(){return new Set([...sessionDrafts.keys(),...noteDrafts.keys()])}
 function updateSaveStatus(){
-  const count=sessionDrafts.size+noteDrafts.size,status=$('#save-status');
+  const count=sessionDrafts.size+noteDrafts.size,status=$('#save-status'),failed=storageError||draftStorageError;
   const full=document.createElement('span'),short=document.createElement('span');
   full.className='save-full';short.className='save-short';
-  full.textContent=storageError?'Changes not saved':count?count+' '+(count===1?'draft':'drafts')+' to finish':'Saved on this device';
-  short.textContent=storageError?'Not saved':count?count+' '+(count===1?'draft':'drafts'):'Saved';
-  if(count&&!storageError){
+  full.textContent=failed?'Changes not saved':count?count+' '+(count===1?'draft':'drafts')+' to finish':'Saved on this device';
+  short.textContent=failed?'Not saved':count?count+' '+(count===1?'draft':'drafts'):'Saved';
+  if(count&&!failed){
     const resume=document.createElement('button');
     resume.type='button';
     resume.id='resume-draft';
@@ -166,19 +206,62 @@ function updateSaveStatus(){
     };
     status.replaceChildren(resume);
   }else status.replaceChildren(full,short);
-  status.dataset.short=storageError?'Not saved':count?count+' '+(count===1?'draft':'drafts'):'Saved';
-  status.dataset.state=storageError?'error':count?'draft':'saved';
+  status.dataset.short=failed?'Not saved':count?count+' '+(count===1?'draft':'drafts'):'Saved';
+  status.dataset.state=failed?'error':count?'draft':'saved';
 }
-function storeSessionDrafts(id,replace=false,keys=[DRAFT_KEY,NOTE_DRAFT_KEY]){
+function storeDrafts(){
+  // Keep only unfinished fields in both editors, including when a remote save matches a draft.
+  setDrafts([...sessionDrafts],[...noteDrafts]);
   try{
-    for(const [key,drafts] of [[DRAFT_KEY,sessionDrafts],[NOTE_DRAFT_KEY,noteDrafts]]){
-      if(!keys.includes(key))continue;
-      const current=replace?new Map(drafts):new Map(JSON.parse(localStorage.getItem(key)||'[]'));
-      if(!replace){if(drafts.has(id))current.set(id,drafts.get(id));else current.delete(id)}
-      localStorage.setItem(key,JSON.stringify([...current]));
-    }
-    readDrafts();draftStorageError=false;updateSaveStatus();return true;
+    localStorage.setItem(DRAFT_KEY,JSON.stringify([...sessionDrafts]));
+    localStorage.setItem(NOTE_DRAFT_KEY,JSON.stringify([...noteDrafts]));
+    draftStorageError=false;updateSaveStatus();return true;
   }catch{draftStorageError=true;updateSaveStatus();return false}
+}
+function applyChange(command){
+  const {type,id,value}=command;
+  const current=sessions.find(s=>s.id===id);
+  if(type==='sessionDraft'||type==='noteDraft'){
+    const drafts=type==='sessionDraft'?sessionDrafts:noteDrafts;
+    if(value===undefined)drafts.delete(id);
+    else drafts.set(id,value);
+    return storeDrafts();
+  }
+  const before=sessions,beforeHistory=history;
+  if(type==='open'){
+    sessions=value.sessions;history=value.history;
+  }else if(type==='undo'){
+    if(!history.length)return;
+    sessions=history.at(-1);history=history.slice(0,-1);
+  }else{
+    const updated={...current,...value};
+    if(type==='assign'){
+      const {person,cover}=command;
+      if(!current.volunteers.includes(person))return;
+      updated.volunteers=current.volunteers.filter(v=>v!==person);
+      if(cover&&!updated.volunteers.length)updated.volunteers.push(cover);
+    }
+    if(type==='session'){
+      const issue=timeIssue(updated);if(issue)return issue;
+      const draft=sessionDrafts.get(id);
+      for(const name of ['title','station'])if(name in value){
+        if(draft?.[name]===value[name])delete draft[name];
+        updated[name]=value[name].trim();
+      }
+    }
+    if(!Object.keys(changedFields(updated,current)).length){storeDrafts();return}
+    sessions=sessions.map(s=>s.id===id?updated:s);
+    history=[...history,before].slice(-20);
+  }
+  if(!save()){sessions=before;history=beforeHistory;return false}
+  if(type==='open')setDrafts(value.sessionDrafts,value.noteDrafts);
+  storeDrafts();
+  return true;
+}
+function rememberDraft(type,id,value,message){
+  changeWorkspace({type,id,value},stored=>{
+    if(!stored)$(message).textContent='Draft kept here. This device could not store it for a reload.';
+  });
 }
 function refreshOpenEditors(incoming){
   if($('#editor').open&&editorBase){
@@ -205,7 +288,11 @@ function refreshOpenEditors(incoming){
   }
 }
 addEventListener('storage',event=>{
-  if(event.storageArea!==localStorage||![KEY,DRAFT_KEY,NOTE_DRAFT_KEY].includes(event.key))return;
+  if(event.storageArea!==localStorage)return;
+  if(event.key?.startsWith(pendingPrefix)&&event.newValue){
+    withWorkspace(()=>{finishPending(event.key);refreshOpenEditors(sessions);render()});return;
+  }
+  if(![KEY,DRAFT_KEY,NOTE_DRAFT_KEY].includes(event.key))return;
   try{if(event.key===KEY){readSaved();const update=JSON.parse(event.newValue||'null');refreshOpenEditors(update?.sessions||sessions);lastChange=null}readDrafts();updateSaveStatus();if(!$('#editor').open&&!$('#note-editor').open)render()}catch{}
 });
 function rememberEditorDraft(){
@@ -213,9 +300,8 @@ function rememberEditorDraft(){
   const draft=Object.fromEntries(EDIT_FIELDS.map(name=>[name,$('#'+name).value]));
   draft.volunteers=[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value);
   const changes=changedFields(draft,editorBase||sessions.find(s=>s.id===selected));
-  Object.keys(changes).length?sessionDrafts.set(selected,changes):sessionDrafts.delete(selected);
   $('#editor-heading').textContent=draft.title||sessions.find(s=>s.id===selected).title;
-  if(!storeSessionDrafts(selected,false,[DRAFT_KEY]))$('#form-message').textContent='Draft kept here. This device could not store it for a reload.';
+  rememberDraft('sessionDraft',selected,Object.keys(changes).length?changes:undefined,'#form-message');
 }
 function openEditor(id,resume=false){
   readSaved();try{readDrafts()}catch{}
@@ -251,7 +337,7 @@ function focusSessionAction(id){
   const target=document.querySelector('[data-edit="'+id+'"]')||document.querySelector('#sessions [data-edit]')||(!$('#empty').hidden?$('#clear-filter'):$('#filter'));
   target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});
 }
-function closeEditor(keepDraft=true){if(keepDraft)rememberEditorDraft();render();$('#editor').close();focusSessionAction(selected)}
+function closeEditor(){render();$('#editor').close();focusSessionAction(selected)}
 $('#filter').insertAdjacentHTML('beforeend',PEOPLE.map(p=>`<option value="${p.id}">${p.name}</option>`).join(''));if(PEOPLE.some(p=>p.id===viewParams.get('volunteer')))$('#filter').value=viewParams.get('volunteer');
 $('#filter').addEventListener('change',()=>{rememberView();render()});
 $('#conflict-filter').onclick=()=>{overlapsOnly=!overlapsOnly;rememberView();render()};
@@ -271,32 +357,30 @@ $('#sessions').addEventListener('click',e=>{
   }
   const b=e.target.closest('[data-edit]');
   if(b){const id=b.dataset.edit;openEditor(id,sessionDrafts.has(id))}
-});$('#close-editor').onclick=()=>closeEditor();$('#cancel-edit').onclick=()=>{sessionDrafts.delete(selected);storeSessionDrafts(selected,false,[DRAFT_KEY]);closeEditor(false)};$('#editor').addEventListener('cancel',()=>{rememberEditorDraft();render();setTimeout(()=>focusSessionAction(selected),0)});for(const input of [$('#start'),$('#end')])input.addEventListener('input',choices);
-$('#session-form').addEventListener('submit',e=>{
-  e.preventDefault();if(e.isComposing)return;
-  readSaved();refreshOpenEditors(sessions);
-  const data=Object.fromEntries(new FormData(e.target));
+});
+$('#close-editor').onclick=()=>withWorkspace(closeEditor);
+$('#cancel-edit').onclick=()=>changeWorkspace({type:'sessionDraft',id:selected},closeEditor);
+$('#editor').addEventListener('cancel',e=>{e.preventDefault();withWorkspace(closeEditor)});
+for(const input of [$('#start'),$('#end')])input.addEventListener('input',choices);
+onSave('#session-form',element=>{
+  const data=Object.fromEntries(new FormData(element));
   const form={...Object.fromEntries(EDIT_FIELDS.map(k=>[k,data[k]])),volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};
   const changes=changedFields(form,editorBase||sessions.find(s=>s.id===selected));
-  for(const name of ['title','station'])if(name in changes)changes[name]=changes[name].trim();
-  readSaved();
-  const updated={...sessions.find(s=>s.id===selected),...changes};
-  const issue=showTimeState(updated);if(issue){$('#'+issue.fields[0]).focus();return}
-  const before=structuredClone(sessions),beforeHistory=structuredClone(history);
-  sessions=sessions.map(s=>s.id===selected?updated:s);history=[...history,before].slice(-20);
-  if(!save()){sessions=before;history=beforeHistory;$('#form-message').textContent='Could not save.';$('#session-form button[type=submit]').textContent='Retry';return}
-  try{readDrafts()}catch{}
-  sessionDrafts.delete(selected);storeSessionDrafts(selected);
-  lastChange={ids:[selected],message:'Saved '+updated.title};render();closeEditor(false);
+  changeWorkspace({type:'session',id:selected,value:changes},result=>{
+    if(result===false){$('#form-message').textContent='Could not save.';$('#session-form button[type=submit]').textContent='Retry';return}
+    if(result?.fields){showTimeState({...sessions.find(s=>s.id===selected),...changes});$('#'+result.fields[0]).focus();return}
+    if(result)lastChange={ids:[selected],message:'Saved '+sessions.find(s=>s.id===selected).title};
+    closeEditor();
+  });
 });
 $('#undo').onclick=()=>{
-  readSaved();if(!history.length)return;
-  const current=structuredClone(sessions),previous=history.pop();
-  sessions=previous;
-  if(!save()){sessions=current;history.push(previous);render();return}
-  lastChange=null;render();
-  $('#summary').textContent='Last change undone';
-  if($('#undo').disabled){const restored=previous.find(item=>JSON.stringify(item)!==JSON.stringify(current.find(old=>old.id===item.id)));focusSessionAction(restored?.id||selected)}
+  const current=sessions;
+  changeWorkspace({type:'undo'},saved=>{
+    lastChange=null;render();
+    if(!saved)return;
+    $('#summary').textContent='Last change undone';
+    if($('#undo').disabled){const restored=sessions.find(item=>JSON.stringify(item)!==JSON.stringify(current.find(old=>old.id===item.id)));focusSessionAction(restored?.id||selected)}
+  });
 };
 function download(content,type,name){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('.export').open=false}
 $('#export-csv').onclick=()=>{readSaved();const cell=s=>'"'+String(s).replaceAll('"','""')+'"';const rows=[['Date','Start','End','Session','Workbench','Volunteers','Notes','Overlaps'],...[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>['2026-12-05',s.start,s.end,s.title,s.station,s.volunteers.map(id=>PEOPLE.find(p=>p.id===id).name).join('; '),s.notes,conflicts(s).map(c=>c.person.name+' / '+c.session.title).join('; ')])];download('﻿'+rows.map(r=>r.map(cell).join(',')).join(String.fromCharCode(13,10)),'text/csv;charset=utf-8','mend-saturday-rota.csv')};
@@ -323,31 +407,25 @@ function focusNoteSource(){
   const source=candidates.find(el=>el&&el.getClientRects().length);
   source?.focus({preventScroll:true});
 }
-function closeNoteEditor(discard=false){
-  if(discard)noteDrafts.delete(noteSelected);
-  storeSessionDrafts(noteSelected,false,[NOTE_DRAFT_KEY]);render();$('#note-editor').close();
-  focusNoteSource();
+function closeNoteEditor(){
+  render();$('#note-editor').close();focusNoteSource();
 }
-$('#note-text').addEventListener('input',()=>{const value=$('#note-text').value,saved=sessions.find(s=>s.id===noteSelected);value===saved.notes?noteDrafts.delete(noteSelected):noteDrafts.set(noteSelected,value);if(!storeSessionDrafts(noteSelected,false,[NOTE_DRAFT_KEY]))$('#note-message').textContent='Draft kept here. This device could not store it for a reload.'});
-$('#close-note').onclick=()=>closeNoteEditor();
-$('#cancel-note').onclick=()=>closeNoteEditor(true);
-$('#note-editor').addEventListener('cancel',()=>{render();setTimeout(focusNoteSource,0)});
-$('#note-form').addEventListener('submit',e=>{
-  e.preventDefault();if(e.isComposing)return;
-  readSaved();refreshOpenEditors(sessions);
+$('#note-text').addEventListener('input',()=>{
   const value=$('#note-text').value;
-  try{readDrafts()}catch{}const current=sessions.find(s=>s.id===noteSelected);
-  if(value===current.notes){noteDrafts.delete(noteSelected);storeSessionDrafts(noteSelected);closeNoteEditor();return;}
-  const before=structuredClone(sessions),beforeHistory=structuredClone(history);
-  sessions=sessions.map(s=>s.id===noteSelected?{...s,notes:value}:s);
-  history=[...history,before].slice(-20);
-  if(!save()){
-    sessions=before;history=beforeHistory;
-    $('#note-message').textContent='Could not save.';$('#note-form button[type=submit]').textContent='Retry';
-    return;
-  }
-  try{readDrafts()}catch{}
-  noteDrafts.delete(noteSelected);storeSessionDrafts(noteSelected);lastChange={ids:[noteSelected],message:'Saved note for '+current.title};render();closeNoteEditor();
+  rememberDraft('noteDraft',noteSelected,value===noteBase?undefined:value,'#note-message');
+});
+$('#close-note').onclick=()=>withWorkspace(closeNoteEditor);
+$('#cancel-note').onclick=()=>changeWorkspace({type:'noteDraft',id:noteSelected},closeNoteEditor);
+$('#note-editor').addEventListener('cancel',e=>{e.preventDefault();withWorkspace(closeNoteEditor)});
+onSave('#note-form',()=>{
+  const value=$('#note-text').value;
+  changeWorkspace({type:'note',id:noteSelected,value:value===noteBase?{}:{notes:value}},saved=>{
+    if(saved===false){
+      $('#note-message').textContent='Could not save.';$('#note-form button[type=submit]').textContent='Retry';return;
+    }
+    if(saved)lastChange={ids:[noteSelected],message:'Saved note for '+sessions.find(s=>s.id===noteSelected).title};
+    closeNoteEditor();
+  });
 });
 $('#note-form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.isComposing)e.preventDefault()});
 document.addEventListener('click',e=>{if(!e.target.closest('.export'))$('.export').open=false});
@@ -445,32 +523,39 @@ $('#overlap-choices').addEventListener('change',e => {
 $('#close-overlap').onclick=()=>closeOverlap();
 $('#overlap-editor').addEventListener('cancel',()=>setTimeout(focusOverlapSource,0));
 $('#overlap-cancel').onclick=()=>closeOverlap();
-$('#overlap-form').addEventListener('submit',e=>{
-  e.preventDefault();
-  if(e.isComposing)return;
+onSave('#overlap-form',()=>{
   const keep=overlapKeepId(),released=overlapPair.find(id=>id!==keep);
-  readSaved();const before={sessions:structuredClone(sessions),history:structuredClone(history)};
-  const cover = overlapCover.get(released);
-  sessions=sessions.map(s=>s.id===released?{...s,volunteers:[...s.volunteers.filter(id=>id!==overlapPerson.id),...(cover && s.volunteers.length===1 ? [cover] : [])]}:s);
-  history=[...history,before.sessions].slice(-20);
-  if(!save()){
-    sessions=before.sessions;history=before.history;
-    $('#overlap-message').className='';
-    $('#overlap-message').textContent='Could not save on this device. Your choice is still here. Try '+$('#overlap-apply').textContent+' again.';
-    return;
-  }
-  lastChange={ids:[released],message:overlapPerson.name.split(' ')[0]+' assigned to '+sessions.find(s=>s.id===keep).title+(cover?' · '+PEOPLE.find(p=>p.id===cover).name.split(' ')[0]+' covering '+sessions.find(s=>s.id===released).title:'')};
-  render();closeOverlap(released);
+  const cover=overlapCover.get(released);
+  changeWorkspace({type:'assign',id:released,person:overlapPerson.id,cover},saved=>{
+    if(saved===false){
+      $('#overlap-message').className='';
+      $('#overlap-message').textContent='Could not save on this device. Your choice is still here. Try '+$('#overlap-apply').textContent+' again.';
+      return;
+    }
+    if(saved)lastChange={ids:[released],message:overlapPerson.name.split(' ')[0]+' assigned to '+sessions.find(s=>s.id===keep).title+(cover?' · '+PEOPLE.find(p=>p.id===cover).name.split(' ')[0]+' covering '+sessions.find(s=>s.id===released).title:'')};
+    render();closeOverlap(released);
+  });
 });
 
-if(!loadedSaved)save();render();
-
+withWorkspace(()=>{
+  try{
+    migrateDrafts();
+    for(const key of Object.keys(localStorage))if(key.startsWith(pendingPrefix))finishPending(key);
+  }catch{}
+  if(!loadedSaved)save();
+  render();
+});
 
 // Carry the editable schedule, drafts and undo history to another device.
+function currentView(){return {volunteer:$('#filter').value,overlapsOnly,openNotes:[...openNotes]}}
+function restoreView(view){
+  $('#filter').value=PEOPLE.some(p=>p.id===view.volunteer)?view.volunteer:'all';overlapsOnly=Boolean(view.overlapsOnly);
+  openNotes.clear();for(const id of view.openNotes||[])if(sessions.some(s=>s.id===id))openNotes.add(id);
+  rememberView();
+}
 function workspaceDocument(){
- readSaved();try{readDrafts()}catch{}
- return {format:'mend-workspace',version:1,sessions,history,sessionDrafts:[...sessionDrafts],noteDrafts:[...noteDrafts],
-  view:{volunteer:$('#filter').value,overlapsOnly,openNotes:[...openNotes]}};
+  readSaved();try{readDrafts()}catch{}
+  return {format:'mend-workspace',version:1,sessions,history,sessionDrafts:[...sessionDrafts],noteDrafts:[...noteDrafts],view:currentView()};
 }
 $('#export-workspace').onclick=()=>download(JSON.stringify(workspaceDocument(),null,2)+'\n','application/json','mend-workspace.json');
 $('#open-workspace').onclick=()=>{$('.export').open=false;$('#workspace-file').click()};
@@ -503,19 +588,16 @@ $('#workspace-file').onchange=async()=>{
 };
 $('#workspace-cancel').onclick=()=>{$('#workspace-dialog').close();$('.export summary').focus()};
 $('#workspace-open').onclick=()=>{
- if(!incomingWorkspace)return;
- const before={sessions,history};
- sessions=structuredClone(incomingWorkspace.sessions);history=structuredClone(incomingWorkspace.history);
- if(!save()){sessions=before.sessions;history=before.history;$('#workspace-message').textContent='Could not save on this device. Try opening the workspace again.';return;}
- sessionDrafts.clear();for(const [id,draft] of incomingWorkspace.sessionDrafts)sessionDrafts.set(id,structuredClone(draft));
- noteDrafts.clear();for(const [id,note] of incomingWorkspace.noteDrafts)noteDrafts.set(id,note);
- storeSessionDrafts(null,true);lastChange=null;
- const view=incomingWorkspace.view||{};
- $('#filter').value=PEOPLE.some(p=>p.id===view.volunteer)?view.volunteer:'all';overlapsOnly=Boolean(view.overlapsOnly);
- openNotes.clear();for(const id of view.openNotes||[])if(sessions.some(s=>s.id===id))openNotes.add(id);
- rememberView();render();$('#workspace-dialog').close();$('#summary').textContent='Workspace opened'+(draftIds().size?' · Tap the draft count to resume':'');incomingWorkspace=null;$('.export summary').focus();
+  if(!incomingWorkspace)return;
+  // The imported view belongs to this tab, even if another tab finishes the write.
+  const before=currentView();
+  restoreView(incomingWorkspace.view||{});
+  changeWorkspace({type:'open',value:incomingWorkspace},saved=>{
+    if(!saved){restoreView(before);$('#workspace-message').textContent='Could not save on this device. Try opening the workspace again.';return}
+    lastChange=null;
+    render();$('#workspace-dialog').close();$('#summary').textContent='Workspace opened'+(draftIds().size?' · Tap the draft count to resume':'');incomingWorkspace=null;$('.export summary').focus();
+  });
 };
-
 $('#workspace-dialog').addEventListener('close',()=>$('.export summary').focus());
 
 // Reach the same file menu from the worked example.
