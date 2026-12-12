@@ -37,7 +37,7 @@ export async function evaluateDomain(run,{root,out,published=false,publishSource
   const views=Object.fromEntries(names.map((name,i)=>[name,protocol.visual.viewports[i]]));
   const obs={actions:[],downloads:[],workflows:[],infrastructure:[]};
   const report={kind:'agent-evaluation',prompt:'arena/third-cohort/'+task+'/TASK.md',...run,entry,
-    formatVersion:1,evaluatorRevision:task+'-'+({'seating-plan':'v3','night-rail':'v2'}[task]||'v1'),generatedAt:new Date().toISOString(),published,
+    formatVersion:1,evaluatorRevision:task+'-'+({'seating-plan':'v5','night-rail':'v2','contrast-palette':'v2'}[task]),generatedAt:new Date().toISOString(),published,
     environment:{channel:'chrome',browser:null,deviceScaleFactor:1,reducedMotion:'reduce'},
     method:{...views,entry,protocol:'arena/third-cohort/protocol.json',states:protocol.visual.states,
       initial:protocol.visual.initial,active:protocol.visual.active[task],
@@ -354,7 +354,7 @@ async function seating(fixture){
       if(target&&await target.isEnabled())await act(ui,target);
       const description=target?await label(target):scope===ui.p?'':await scope.ariaSnapshot();
       const reason=target&&await target.isEnabled()?await visible(ui):description;
-      if(!/needs (?:an )?aisle|off aisle|occupied|unavailable|cannot|choose (?:a |an )?(?:free|empty|open)|already seated/i.test(reason))
+      if(!/needs (?:an )?aisle|not an aisle|off aisle|occupied|unavailable|cannot|choose (?:a |an )?(?:free|empty|open)|already seated/i.test(reason))
         unknown('Inspect refused move to '+destination);
       ui.obs.actions.push({view:ui.view,refused:destination,reason:clean(reason).slice(0,480)});
       await optional(ui,/^(?:cancel(?: selection)?|clear selection|deselect|close)$/i,scope);
@@ -437,7 +437,10 @@ async function seating(fixture){
           const [chooser]=await Promise.all([other.p.waitForEvent('filechooser'),act(other,await fileControl(other,receive))]);
           await chooser.setFiles(join(ui.out,'downloads',ui.id+'-supper.json'));
           await settle(other.p);
-          await optional(other,/^(?:replace|import plan|confirm import|load plan)$/i);
+          // A confirmation dialog can share the toolbar's Open plan name.
+          const confirm=other.p.getByRole('dialog').filter({visible:true});
+          if(await exists(confirm))await optional(other,/^(?:open plan|replace|import plan|confirm import|load plan)$/i,confirm);
+          else await optional(other,/^(?:replace|import plan|confirm import|load plan)$/i);
           await reopen(other);
           await verify(other,final,'opened');
           await move(other,'P11','G4');
@@ -659,7 +662,8 @@ async function palette(fixture){
   }
   async function matrix(ui){
     if(!(/muted/i.test(await visible(ui))&&/notice/i.test(await visible(ui))))
-      await optional(ui,/palette|all pairs|all combinations|matrix|kestrel/i);
+      if(!await optional(ui,/^(?:palette|all pairs|all combinations|matrix|kestrel)$/i))
+        await optional(ui,/^(?!.*(?:download|export)).*(?:palette|all pairs|all combinations|matrix|kestrel)/i);
     await requireNames(ui,/Body/i,/Muted/i,/Link/i,/Page/i,/Inset/i,/Notice/i);
   }
   async function edit(ui,name,value,invalid=false){
@@ -673,7 +677,7 @@ async function palette(fixture){
     };
     let box=await field();
     if(!box){
-      const btn=await nearest(controls(ui.p,/edit|change|modify/i),re)||await one(controls(ui.p,re),'Edit '+name);
+      const btn=await nearest(controls(ui.p,/^(?!undo).*(?:edit|change|modify)/i),re)||await one(controls(ui.p,re),'Edit '+name);
       await act(ui,btn);
       box=await field()||await one(ui.p.getByRole('textbox',{name:/hex|color value/i}),'Hex color field');
     }

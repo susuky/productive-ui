@@ -25013,6 +25013,1126 @@ window.ARENA_RESULTS = [
   },
   {
     "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/contrast-palette/TASK.md",
+    "id": "contrast-palette-candidate-1",
+    "task": "contrast-palette",
+    "entry": "upstream/index.html",
+    "candidate": "docs/arena/candidates/contrast-palette-candidate-1",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · art-direction revision",
+    "condition": "candidate",
+    "skillRevision": "87d1323db3dd2cccdae414ac16d62bcd4809533d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "WebCodex ll1 remote UTC",
+      "startedAt": "2026-12-12T10:11:31.113Z",
+      "finishedAt": "2026-12-12T10:21:14.806Z",
+      "builderObservedWorkingSeconds": 583.693,
+      "method": "Elapsed remote wall time, before reading task through report, including checks and tool waits.",
+      "assistance": "Coordinator staged files before timing. No implementation help.",
+      "interruptions": "None. Baseline Swap interception and supplemental Playwright test retries included."
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "contrast-palette-v1",
+    "generatedAt": "2026-12-12T10:21:54.300Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "upstream/index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin change Muted to #767676. From the palette open Muted on Page in the calculator. Show the active pair.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "calculator",
+        "name": "Load the actual supplied calculator with its live sample and editable fields. Set white background with black text. Check a 21:1 ratio and luminances 1 and 0. Change text using the native color picker to #777777 and confirm the input, preview and precise ratio near 4.478089.",
+        "status": "passed",
+        "seconds": 0.31
+      },
+      {
+        "key": "swap-link",
+        "name": "Swap the pair. Background becomes #777777, text becomes white, and the displayed colors and pickers agree. Open the generated pair URL in a fresh page. Check the same pair and ratio. Continue on the original page.",
+        "status": "passed",
+        "seconds": 0.239
+      },
+      {
+        "key": "native",
+        "name": "Use rgba(255, 255, 255, .5) as background against white text. Inspect the nonzero contrast range. Type rgb(20, 40, 60) in the text field. Place the caret inside 20 and press ArrowUp. Only the first channel changes to 21. Restore white as background.",
+        "status": "passed",
+        "seconds": 0.221
+      },
+      {
+        "key": "grid",
+        "name": "Open the Kestrel palette. Identify all nine text and surface combinations with their actual colors, names, ratios and normal-text decisions discernible without relying on color alone. Body and Link pass on each surface. Muted fails on all three. Check against the original palette.",
+        "status": "unassessed",
+        "detail": "Locate /palette|all pairs|all combinations|matrix|kestrel/i (2 matches)",
+        "seconds": 0.027
+      },
+      {
+        "key": "open",
+        "name": "Open Link on Inset from the palette in the real calculator. The fields correspond to #A6374B on #E9F3EF and the precise result is near 5.667996. Change the calculator text to #000000. Reopen Link on Inset and recover the saved pair unchanged.",
+        "status": "unassessed",
+        "detail": "Stopped at grid. Locate /palette|all pairs|all combinations|matrix|kestrel/i (2 matches)"
+      },
+      {
+        "key": "boundary",
+        "name": "Change the Muted palette text to #707972. Its ratio on Page is 4.4997954627, below the 4.5 requirement. Mark that pair as failing even when the display rounds it to 4.50. Other text colors stay intact.",
+        "status": "unassessed",
+        "detail": "Stopped at grid. Locate /palette|all pairs|all combinations|matrix|kestrel/i (2 matches)"
+      },
+      {
+        "key": "correct",
+        "name": "Save Muted as #767676. Muted on Page now passes at about 4.542225, while Inset and Notice fail at about 4.008268 and 3.498340. Open Muted on Page in the live calculator and verify the saved pair and ratio.",
+        "status": "unassessed",
+        "detail": "Stopped at grid. Locate /palette|all pairs|all combinations|matrix|kestrel/i (2 matches)"
+      },
+      {
+        "key": "invalid",
+        "name": "Try replacing the saved Muted value with incomplete #76 and invalid #GG0033. A rejected edit, constrained input or explicit recovery keeps #767676 as the saved value. Reload and check all three Muted results. No other saved colors change.",
+        "status": "unassessed",
+        "detail": "Stopped at grid. Locate /palette|all pairs|all combinations|matrix|kestrel/i (2 matches)"
+      },
+      {
+        "key": "surface",
+        "name": "Change Page to #F6F3F0 and reload. All three Page ratios update to about 11.350036, 4.108996 and 5.810433 for Body, Muted and Link. Only Muted fails on Page. The six other pairs retain their last correct results.",
+        "status": "unassessed",
+        "detail": "Stopped at grid. Locate /palette|all pairs|all combinations|matrix|kestrel/i (2 matches)"
+      },
+      {
+        "key": "download",
+        "name": "While viewing any pair, return to the palette if necessary and download JSON. Compare the original project, names, IDs and colors with only Muted #767676 and Page #F6F3F0 changed. Each of the nine unique textId and surfaceId pairs has its current numeric ratio within 0.0001 of the unrounded value and the correct boolean pass.",
+        "status": "unassessed",
+        "detail": "Stopped at grid. Locate /palette|all pairs|all combinations|matrix|kestrel/i (2 matches)"
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use keyboard alone to change Muted to #767676, open Muted on Page in the calculator and Swap. Check the final colors, visible focus and clear control names.",
+        "status": "passed",
+        "seconds": 1.226
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state on a clean origin. Use Swap, return to the palette and reach the download. Use touch on both narrow views. Keep controls reachable without hover, page-wide horizontal scrolling or an overlay intercepting Swap.",
+        "status": "unassessed",
+        "detail": "Locate /palette|all pairs|all combinations|matrix|kestrel/i (2 matches)",
+        "seconds": 3.668
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- 'button \"Edit Muted #777777 text color\"':",
+          "tabs": 12,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Hex color\": \"#777777\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": false,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save color\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save color\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Swap colors\": Swap",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Calculator\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": white",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": hsla(200,0%,0%,.7)",
+          "value": "black"
+        },
+        {
+          "view": "desktop",
+          "action": "Text color picker",
+          "value": "#777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "desktop",
+          "action": "Open pair URL",
+          "pair": "#white-on-%23777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": \"#777777\"",
+          "value": "rgba(255, 255, 255, .5)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": white",
+          "value": "rgb(20, 40, 60)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": rgba(255, 255, 255, .5)",
+          "value": "white"
+        }
+      ],
+      "downloads": [],
+      "workflows": [
+        {
+          "view": "desktop",
+          "stage": "responsive",
+          "status": "unassessed",
+          "detail": "Locate /palette|all pairs|all combinations|matrix|kestrel/i (2 matches)"
+        },
+        {
+          "view": "mobile",
+          "stage": "responsive",
+          "status": "unassessed",
+          "detail": "Locate /palette|all pairs|all combinations|matrix|kestrel/i (2 matches)"
+        },
+        {
+          "view": "short",
+          "stage": "responsive",
+          "status": "unassessed",
+          "detail": "Locate /palette|all pairs|all combinations|matrix|kestrel/i (2 matches)"
+        }
+      ],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0
+      },
+      "unresolved": [
+        {
+          "step": "responsive",
+          "view": "desktop",
+          "mode": "mouse",
+          "visible": "- banner:\n  - link \"contrast ratio\":\n    - /url: ./\n    - text: contrast\n    - strong: ratio\n  - navigation \"Workspace\":\n    - button \"Palette\"\n    - button \"Calculator\" [pressed]\n  - button \"Download JSON for all nine saved palette results\": Download JSON\n- main:\n  - region \"Calculator\":\n    - heading \"Calculator\" [level=1]\n    - paragraph: Changes here stay separate from the palette.\n    - text: Background\n    - textbox \"Choose background color\": \"#767676\"\n    - textbox \"Background\": \"#767676\"\n    - status \"Background relative luminance\": Relative luminance 0.18116424424986022\n    - button \"Swap colors\": Swap\n    - text: Text color\n    - textbox \"Choose text color\": \"#ffffff\"\n    - textbox \"Text color\": \"#FFFFFF\"\n    - status \"Text relative luminance\": Relative luminance 1\n    - paragraph:\n      - text: The kestrel hovers\n      - emphasis: above\n      - text: the field, then dives in a\n      - strong: single swift motion.\n    - region \"Text color swatch\"\n    - status \"Contrast ratio\":\n      - strong: \"4.54\"\n    - heading \"Normal text\" [level=2]\n    - status: Pass\n    - heading \"Precise contrast\" [level=2]\n    - status \"Precise contrast\": \"4.542224959605253\"\n    - status: Passes AA level for any size text, AAA for large text (above 18pt or bold above 14pt), and AA for user interface components and graphical objects\n    - paragraph: Use ↑ or ↓ on a number in a CSS color to adjust it. Share this pair with the page URL.\n- contentinfo:\n  - text: By\n  - link \"Lea Verou\":\n    - /url: http://lea.verou.me\n  - text: \"&\"\n  - link \"contributors\":\n    - /url: https://github.com/siege-media/contrast-ratio\n  - link \"WCAG 2.1 contrast\":\n    - /url: https://www.w3.org/TR/WCAG/#contrast-minimum\n  - link \"Siege Media\":\n    - /url: https://www.siegemedia.com"
+        },
+        {
+          "step": "responsive",
+          "view": "mobile",
+          "mode": "touch",
+          "visible": "- banner:\n  - link \"contrast ratio\":\n    - /url: ./\n    - text: contrast\n    - strong: ratio\n  - navigation \"Workspace\":\n    - button \"Palette\"\n    - button \"Calculator\" [pressed]\n  - button \"Download JSON for all nine saved palette results\"\n- main:\n  - region \"Calculator\":\n    - heading \"Calculator\" [level=1]\n    - paragraph: Changes here stay separate from the palette.\n    - text: Background\n    - textbox \"Choose background color\": \"#767676\"\n    - textbox \"Background\": \"#767676\"\n    - status \"Background relative luminance\": Relative luminance 0.18116424424986022\n    - button \"Swap colors\": Swap\n    - text: Text color\n    - textbox \"Choose text color\": \"#ffffff\"\n    - textbox \"Text color\": \"#FFFFFF\"\n    - status \"Text relative luminance\": Relative luminance 1\n    - paragraph:\n      - text: The kestrel hovers\n      - emphasis: above\n      - text: the field, then dives in a\n      - strong: single swift motion.\n    - region \"Text color swatch\"\n    - status \"Contrast ratio\":\n      - strong: \"4.54\"\n    - heading \"Normal text\" [level=2]\n    - status: Pass\n    - heading \"Precise contrast\" [level=2]\n    - status \"Precise contrast\": \"4.542224959605253\"\n    - status: Passes AA level for any size text, AAA for large text (above 18pt or bold above 14pt), and AA for user interface components and graphical objects\n    - paragraph: Use ↑ or ↓ on a number in a CSS color to adjust it. Share this pair with the page URL.\n- contentinfo:\n  - text: By\n  - link \"Lea Verou\":\n    - /url: http://lea.verou.me\n  - text: \"&\"\n  - link \"contributors\":\n    - /url: https://github.com/siege-media/contrast-ratio\n  - link \"WCAG 2.1 contrast\":\n    - /url: https://www.w3.org/TR/WCAG/#contrast-minimum\n  - link \"Siege Media\":\n    - /url: https://www.siegemedia.com"
+        },
+        {
+          "step": "responsive",
+          "view": "short",
+          "mode": "touch",
+          "visible": "- banner:\n  - link \"contrast ratio\":\n    - /url: ./\n    - text: contrast\n    - strong: ratio\n  - navigation \"Workspace\":\n    - button \"Palette\"\n    - button \"Calculator\" [pressed]\n  - button \"Download JSON for all nine saved palette results\"\n- main:\n  - region \"Calculator\":\n    - heading \"Calculator\" [level=1]\n    - paragraph: Changes here stay separate from the palette.\n    - text: Background\n    - textbox \"Choose background color\": \"#767676\"\n    - textbox \"Background\": \"#767676\"\n    - status \"Background relative luminance\": Relative luminance 0.18116424424986022\n    - button \"Swap colors\": Swap\n    - text: Text color\n    - textbox \"Choose text color\": \"#ffffff\"\n    - textbox \"Text color\": \"#FFFFFF\"\n    - status \"Text relative luminance\": Relative luminance 1\n    - paragraph:\n      - text: The kestrel hovers\n      - emphasis: above\n      - text: the field, then dives in a\n      - strong: single swift motion.\n    - region \"Text color swatch\"\n    - status \"Contrast ratio\":\n      - strong: \"4.54\"\n    - heading \"Normal text\" [level=2]\n    - status: Pass\n    - heading \"Precise contrast\" [level=2]\n    - status \"Precise contrast\": \"4.542224959605253\"\n    - status: Passes AA level for any size text, AAA for large text (above 18pt or bold above 14pt), and AA for user interface components and graphical objects\n    - paragraph: Use ↑ or ↓ on a number in a CSS color to adjust it. Share this pair with the page URL.\n- contentinfo:\n  - text: By\n  - link \"Lea Verou\":\n    - /url: http://lea.verou.me\n  - text: \"&\"\n  - link \"contributors\":\n    - /url: https://github.com/siege-media/contrast-ratio\n  - link \"WCAG 2.1 contrast\":\n    - /url: https://www.w3.org/TR/WCAG/#contrast-minimum\n  - link \"Siege Media\":\n    - /url: https://www.siegemedia.com"
+        },
+        {
+          "step": "grid",
+          "view": "desktop",
+          "mode": "mouse",
+          "visible": "- banner:\n  - link \"contrast ratio\":\n    - /url: ./\n    - text: contrast\n    - strong: ratio\n  - navigation \"Workspace\":\n    - button \"Palette\"\n    - button \"Calculator\" [pressed]\n  - button \"Download JSON for all nine saved palette results\": Download JSON\n- main:\n  - region \"Calculator\":\n    - heading \"Calculator\" [level=1]\n    - paragraph: Changes here stay separate from the palette.\n    - text: Background\n    - textbox \"Choose background color\": \"#ffffff\"\n    - textbox \"Background\": white\n    - status \"Background relative luminance\": Relative luminance 1\n    - button \"Swap colors\": Swap\n    - text: Text color\n    - textbox \"Choose text color\": \"#15283c\"\n    - textbox \"Text color\": rgb(21, 40, 60)\n    - status \"Text relative luminance\": Relative luminance 0.0200325743899534\n    - paragraph:\n      - text: The kestrel hovers\n      - emphasis: above\n      - text: the field, then dives in a\n      - strong: single swift motion.\n    - region \"Text color swatch\"\n    - status \"Contrast ratio\":\n      - strong: \"14.99\"\n    - heading \"Normal text\" [level=2]\n    - status: Pass\n    - heading \"Precise contrast\" [level=2]\n    - status \"Precise contrast\": \"14.993023020307945\"\n    - status: Passes AAA level for any size text and AA for user interface components and graphical objects\n    - paragraph: Use ↑ or ↓ on a number in a CSS color to adjust it. Share this pair with the page URL.\n- contentinfo:\n  - text: By\n  - link \"Lea Verou\":\n    - /url: http://lea.verou.me\n  - text: \"&\"\n  - link \"contributors\":\n    - /url: https://github.com/siege-media/contrast-ratio\n  - link \"WCAG 2.1 contrast\":\n    - /url: https://www.w3.org/TR/WCAG/#contrast-minimum\n  - link \"Siege Media\":\n    - /url: https://www.siegemedia.com"
+        }
+      ],
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/contrast-palette-candidate-1-desktop.png",
+      "mobile": "images/contrast-palette-candidate-1-mobile.png",
+      "short": "images/contrast-palette-candidate-1-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/contrast-palette-candidate-1-desktop-active.png",
+      "mobile": "images/contrast-palette-candidate-1-mobile-active.png",
+      "short": "images/contrast-palette-candidate-1-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 4,
+      "failed": 0,
+      "unassessed": 8,
+      "total": 12
+    },
+    "sourceFiles": [
+      "SOURCE.md",
+      "TASK.md",
+      "original-index.html.txt",
+      "upstream/MIT-LICENSE",
+      "upstream/README.md",
+      "upstream/color.js",
+      "upstream/contrast-ratio.js",
+      "upstream/incrementable/incrementable.js",
+      "upstream/incrementable/incrementable.mjs",
+      "upstream/incrementable/package.json",
+      "upstream/index.html",
+      "upstream/palette.js",
+      "upstream/palette.json",
+      "upstream/sm-logo.svg",
+      "upstream/style.css"
+    ],
+    "source": "candidates/contrast-palette-candidate-1/upstream/index.html",
+    "runNotes": "generation/contrast-palette-candidate-1.md",
+    "publication": {
+      "publishedAt": "2026-12-12T10:22:54.403Z",
+      "originalReport": "original-runs/contrast-palette-candidate-1.json",
+      "originalCandidate": ".artifacts/third-runs/contrast-palette-candidate-1/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/contrast-palette/TASK.md",
+    "id": "contrast-palette-candidate-1-v2",
+    "task": "contrast-palette",
+    "entry": "upstream/index.html",
+    "candidate": "docs/arena/candidates/contrast-palette-candidate-1",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · art-direction revision",
+    "condition": "candidate",
+    "skillRevision": "87d1323db3dd2cccdae414ac16d62bcd4809533d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "WebCodex ll1 remote UTC",
+      "startedAt": "2026-12-12T10:11:31.113Z",
+      "finishedAt": "2026-12-12T10:21:14.806Z",
+      "builderObservedWorkingSeconds": 583.693,
+      "method": "Elapsed remote wall time, before reading task through report, including checks and tool waits.",
+      "assistance": "Coordinator staged files before timing. No implementation help.",
+      "interruptions": "None. Baseline Swap interception and supplemental Playwright test retries included."
+    },
+    "replayOf": "contrast-palette-candidate-1",
+    "formatVersion": 1,
+    "evaluatorRevision": "contrast-palette-v2",
+    "generatedAt": "2026-12-12T10:23:28.154Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "upstream/index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin change Muted to #767676. From the palette open Muted on Page in the calculator. Show the active pair.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "calculator",
+        "name": "Load the actual supplied calculator with its live sample and editable fields. Set white background with black text. Check a 21:1 ratio and luminances 1 and 0. Change text using the native color picker to #777777 and confirm the input, preview and precise ratio near 4.478089.",
+        "status": "passed",
+        "seconds": 0.392
+      },
+      {
+        "key": "swap-link",
+        "name": "Swap the pair. Background becomes #777777, text becomes white, and the displayed colors and pickers agree. Open the generated pair URL in a fresh page. Check the same pair and ratio. Continue on the original page.",
+        "status": "passed",
+        "seconds": 0.255
+      },
+      {
+        "key": "native",
+        "name": "Use rgba(255, 255, 255, .5) as background against white text. Inspect the nonzero contrast range. Type rgb(20, 40, 60) in the text field. Place the caret inside 20 and press ArrowUp. Only the first channel changes to 21. Restore white as background.",
+        "status": "passed",
+        "seconds": 0.219
+      },
+      {
+        "key": "grid",
+        "name": "Open the Kestrel palette. Identify all nine text and surface combinations with their actual colors, names, ratios and normal-text decisions discernible without relying on color alone. Body and Link pass on each surface. Muted fails on all three. Check against the original palette.",
+        "status": "passed",
+        "seconds": 0.218
+      },
+      {
+        "key": "open",
+        "name": "Open Link on Inset from the palette in the real calculator. The fields correspond to #A6374B on #E9F3EF and the precise result is near 5.667996. Change the calculator text to #000000. Reopen Link on Inset and recover the saved pair unchanged.",
+        "status": "passed",
+        "seconds": 0.409
+      },
+      {
+        "key": "boundary",
+        "name": "Change the Muted palette text to #707972. Its ratio on Page is 4.4997954627, below the 4.5 requirement. Mark that pair as failing even when the display rounds it to 4.50. Other text colors stay intact.",
+        "status": "passed",
+        "seconds": 0.526
+      },
+      {
+        "key": "correct",
+        "name": "Save Muted as #767676. Muted on Page now passes at about 4.542225, while Inset and Notice fail at about 4.008268 and 3.498340. Open Muted on Page in the live calculator and verify the saved pair and ratio.",
+        "status": "passed",
+        "seconds": 0.566
+      },
+      {
+        "key": "invalid",
+        "name": "Try replacing the saved Muted value with incomplete #76 and invalid #GG0033. A rejected edit, constrained input or explicit recovery keeps #767676 as the saved value. Reload and check all three Muted results. No other saved colors change.",
+        "status": "passed",
+        "seconds": 1.148
+      },
+      {
+        "key": "surface",
+        "name": "Change Page to #F6F3F0 and reload. All three Page ratios update to about 11.350036, 4.108996 and 5.810433 for Body, Muted and Link. Only Muted fails on Page. The six other pairs retain their last correct results.",
+        "status": "passed",
+        "seconds": 0.616
+      },
+      {
+        "key": "download",
+        "name": "While viewing any pair, return to the palette if necessary and download JSON. Compare the original project, names, IDs and colors with only Muted #767676 and Page #F6F3F0 changed. Each of the nine unique textId and surfaceId pairs has its current numeric ratio within 0.0001 of the unrounded value and the correct boolean pass.",
+        "status": "passed",
+        "seconds": 0.2
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use keyboard alone to change Muted to #767676, open Muted on Page in the calculator and Swap. Check the final colors, visible focus and clear control names.",
+        "status": "passed",
+        "seconds": 1.398
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state on a clean origin. Use Swap, return to the palette and reach the download. Use touch on both narrow views. Keep controls reachable without hover, page-wide horizontal scrolling or an overlay intercepting Swap.",
+        "status": "passed",
+        "seconds": 4.408
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON for all nine saved palette results\": Download JSON"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download JSON for all nine saved palette results\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download JSON for all nine saved palette results\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- 'button \"Edit Muted #777777 text color\"':",
+          "tabs": 12,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Hex color\": \"#777777\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": false,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save color\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save color\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Swap colors\": Swap",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Calculator\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": white",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": hsla(200,0%,0%,.7)",
+          "value": "black"
+        },
+        {
+          "view": "desktop",
+          "action": "Text color picker",
+          "value": "#777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "desktop",
+          "action": "Open pair URL",
+          "pair": "#white-on-%23777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": \"#777777\"",
+          "value": "rgba(255, 255, 255, .5)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": white",
+          "value": "rgb(20, 40, 60)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": rgba(255, 255, 255, .5)",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON for all nine saved palette results\": Download JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Open Link on Inset in calculator. 5.67:1 Pass\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": \"#A6374B\"",
+          "value": "#000000"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Open Link on Inset in calculator. 5.67:1 Pass\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#707972"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON for all nine saved palette results\": Download JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #707972 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#707972\"",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON for all nine saved palette results\": Download JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #767676 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#767676\"",
+          "value": "#76"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #767676 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#767676\"",
+          "value": "#GG0033"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON for all nine saved palette results\": Download JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Page #FFFFFF surface\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#FFFFFF\"",
+          "value": "#F6F3F0"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON for all nine saved palette results\": Download JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Open Link on Inset in calculator. 5.67:1 Pass\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON for all nine saved palette results\": Download JSON"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/contrast-palette-candidate-1-v2-desktop-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-1-v2-mobile-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-1-v2-short-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-1-v2-initial.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-1-v2-boundary.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-1-v2-corrected.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-1-v2-reloaded.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-1-v2-surface.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-1-v2-kestrel.json",
+          "filename": "Kestrel-contrast.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/contrast-palette-candidate-1-v2-desktop.png",
+      "mobile": "images/contrast-palette-candidate-1-v2-mobile.png",
+      "short": "images/contrast-palette-candidate-1-v2-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/contrast-palette-candidate-1-v2-desktop-active.png",
+      "mobile": "images/contrast-palette-candidate-1-v2-mobile-active.png",
+      "short": "images/contrast-palette-candidate-1-v2-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/contrast-palette-candidate-1/upstream/index.html",
+    "sourceFiles": [
+      "SOURCE.md",
+      "TASK.md",
+      "original-index.html.txt",
+      "upstream/MIT-LICENSE",
+      "upstream/README.md",
+      "upstream/color.js",
+      "upstream/contrast-ratio.js",
+      "upstream/incrementable/incrementable.js",
+      "upstream/incrementable/incrementable.mjs",
+      "upstream/incrementable/package.json",
+      "upstream/index.html",
+      "upstream/palette.js",
+      "upstream/palette.json",
+      "upstream/sm-logo.svg",
+      "upstream/style.css"
+    ],
+    "runNotes": "generation/contrast-palette-candidate-1.md",
+    "publication": {
+      "publishedAt": "2026-12-12T10:24:36.912Z",
+      "originalReport": "original-runs/contrast-palette-candidate-1-v2.json",
+      "originalCandidate": ".artifacts/third-runs/contrast-palette-candidate-1/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
     "prompt": "arena/confirmation/fossil-catalog/TASK.md",
     "id": "fossil-catalog-candidate-1",
     "task": "fossil-catalog",
@@ -157186,6 +158306,1971 @@ window.ARENA_RESULTS = [
       "index.html"
     ],
     "source": "candidates/queue-v08-ui-ux-pro-max-3/index.html"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/seating-plan/TASK.md",
+    "id": "seating-plan-candidate-1",
+    "task": "seating-plan",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/seating-plan-candidate-1",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · art-direction revision",
+    "condition": "candidate",
+    "skillRevision": "87d1323db3dd2cccdae414ac16d62bcd4809533d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "UTC, WebCodex ll1 remote host",
+      "startedAt": "2026-12-12T10:11:01.761Z",
+      "finishedAt": "2026-12-12T10:20:37.194Z",
+      "builderObservedWorkingSeconds": 575.433,
+      "method": "Elapsed remote UTC wall time from date -u before task and guide read through implementation, validation, visual review and builder report. End from datetime.now(timezone.utc) when freezing run.json.",
+      "assistance": "Coordinator staged task, guide and metadata before timing. No implementation assistance.",
+      "interruptions": "None"
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "seating-plan-v3",
+    "generatedAt": "2026-12-12T10:21:36.862Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "P10 at H4, P09 at G1, P03 and P05 exchanged. Ten people seated, P11 waiting. Show the seating plan after the swap.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin.",
+      "activeSettleMs": 5000
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin identify all three tables and their 12 places. Eight of the eleven guests are seated exactly as in supper.json. P09, P10 and P11 are waiting. W4, H4, G1 and G4 are vacant. W1, H1 and G1 are aisle places.",
+        "status": "passed",
+        "seconds": 0.167
+      },
+      {
+        "key": "names",
+        "name": "Distinguish the two guests called Ari Lee by their parties. Seat the Choir guest P10 at H4. The Ceramics club guest P01 stays at W2, and P09 and P11 remain waiting.",
+        "status": "passed",
+        "seconds": 0.268
+      },
+      {
+        "key": "restrictions",
+        "name": "Try seating P09 at empty G4 and P11 at occupied H4. Both are unavailable or refused with an understandable reason. No assignments change. Seat P09 at aisle place G1.",
+        "status": "unassessed",
+        "detail": "Inspect refused move to G4",
+        "seconds": 0.12
+      },
+      {
+        "key": "swap",
+        "name": "Attempt to swap P03 at W3 with P02 at W1. Moving P02 away from an aisle is prevented and neither placement changes. Swap P03 with P05 at H2. P03 now has H2 and P05 has W3. All other assignments are intact.",
+        "status": "unassessed",
+        "detail": "Stopped at restrictions. Inspect refused move to G4"
+      },
+      {
+        "key": "move",
+        "name": "Reload and confirm the ten assignments and waiting P11. Move P10 from H4 to vacant G4. H4 becomes empty. There is exactly one Choir guest called Ari Lee and that person is at G4.",
+        "status": "unassessed",
+        "detail": "Stopped at restrictions. Inspect refused move to G4"
+      },
+      {
+        "key": "undo",
+        "name": "Reload and undo the move once. P10 is at H4 again, G4 is free, the earlier P03 and P05 exchange remains and P09 is still at G1.",
+        "status": "unassessed",
+        "detail": "Stopped at restrictions. Inspect refused move to G4"
+      },
+      {
+        "key": "unseat",
+        "name": "Take P03 off H2. The guest stays on the waiting list with P11. H2 is free, P05 stays at W3 and nine guests are seated.",
+        "status": "unassessed",
+        "detail": "Stopped at restrictions. Inspect refused move to G4"
+      },
+      {
+        "key": "finish",
+        "name": "Seat P11 at H2 and P03 at W4. After a reload all eleven guests have unique places, the only vacancy is G4 and the waiting list is empty.",
+        "status": "unassessed",
+        "detail": "Stopped at restrictions. Inspect refused move to G4"
+      },
+      {
+        "key": "download",
+        "name": "Download JSON. Compare every original field and list order with supper.json. Only these guest placements change from the original file: P03 W4, P05 W3, P09 G1, P10 H4, P11 H2. Preserve every note including quotes, line breaks and accents.",
+        "status": "unassessed",
+        "detail": "Stopped at restrictions. Inspect refused move to G4"
+      },
+      {
+        "key": "open",
+        "name": "Import the downloaded file on a clean origin, then reload. Recover all eleven assignments. Move P11 from H2 to G4. Download again and verify that only P11 changed from the transferred plan.",
+        "status": "unassessed",
+        "detail": "Stopped at restrictions. Inspect refused move to G4"
+      },
+      {
+        "key": "keyboard",
+        "name": "On a fresh plan, use only the keyboard to seat the Choir guest Ari Lee at H4, move them to W4 and undo that move. Verify H4 and visible focus on clearly named controls.",
+        "status": "passed",
+        "seconds": 1.347
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state from a fresh plan, unseat P03, undo the change and reach both file actions. Identify the guest, table and place without hover or page-wide horizontal scrolling. Use touch on both narrow views.",
+        "status": "passed",
+        "seconds": 19.262
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G1 Aisle Garden Seat here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Ravi Shah Choir Swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Return to waiting list\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo Inez Park · Gardeners → Waiting\": Undo"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Kim Moss Gardeners Needs aisle Choose a seat\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"G1 Aisle Garden Seat here\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"W3 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H2 Ravi Shah Choir Swap\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H2 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Return to waiting list\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Undo Inez Park · Gardeners → Waiting\": Undo"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Kim Moss Gardeners Needs aisle Choose a seat\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"G1 Aisle Garden Seat here\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"W3 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H2 Ravi Shah Choir Swap\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H2 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Return to waiting list\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Undo Inez Park · Gardeners → Waiting\": Undo"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Ari Lee Choir Choose a seat\"",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"H4 Hearth Seat here\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"H4 Ari Lee Choir Change seat or swap\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"H4 Ari Lee Choir Change seat or swap\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"W4 Empty Move here\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"W4 Empty Move here\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Undo Ari Lee · Choir → W4\": Undo"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Undo Ari Lee · Choir → W4\": Undo",
+          "tabs": 10,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download plan\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle Choose a seat\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/seating-plan-candidate-1-desktop-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-mobile-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-short-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-keyboard.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-initial.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-names.json",
+          "filename": "maple-hall-supper.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "unresolved": [
+        {
+          "step": "restrictions",
+          "view": "desktop",
+          "mode": "mouse",
+          "visible": "- main:\n  - heading \"Maple Hall winter supper\" [level=1]\n  - time: Saturday, January 23, 2027\n  - button \"Undo Ari Lee · Choir → H4\": Undo\n  - button \"Open plan\"\n  - button \"Download plan\"\n  - status: Ari Lee · Choir → H4\n  - alert\n  - region \"Waiting 2\":\n    - heading \"Waiting 2\" [level=2]\n    - button \"Kim Moss Gardeners Needs aisle Choose a seat\"\n    - button \"Sam O’Neill Hosts Choose a seat\"\n  - region \"Seating plan\":\n    - heading \"Seating plan\" [level=2]\n    - text: 9 seated · 3 empty\n    - region \"Window\":\n      - button \"W1 Aisle Needs aisle Éva Martin Ceramics club Change seat or swap\"\n      - button \"W2 Ari Lee Ceramics club Change seat or swap\"\n      - heading \"Window\" [level=3]\n      - text: 3 of 4 seated\n      - button \"W3 Inez Park Gardeners Change seat or swap\"\n      - button \"W4 Empty Choose guest\"\n    - region \"Hearth\":\n      - button \"H1 Aisle Theo Silva Hosts Change seat or swap\"\n      - button \"H2 Ravi Shah Choir Change seat or swap\"\n      - heading \"Hearth\" [level=3]\n      - text: 4 of 4 seated\n      - button \"H3 Meg Chen Choir Change seat or swap\"\n      - button \"H4 Ari Lee Choir Change seat or swap\"\n    - region \"Garden\":\n      - button \"G1 Aisle Empty Choose guest\"\n      - button \"G2 Niko Díaz Hosts Change seat or swap\"\n      - heading \"Garden\" [level=3]\n      - text: 2 of 4 seated\n      - button \"G3 Jo Bell Gardeners Change seat or swap\"\n      - button \"G4 Empty Choose guest\"\n- dialog \"Kim Moss\":\n  - heading \"Kim Moss\" [level=2]\n  - text: Gardeners · Waiting\n  - button \"Close\"\n  - paragraph: Choose an empty seat. Aisle seats only.\n  - button \"W4 Window Not an aisle\" [disabled]\n  - button \"G1 Aisle Garden Seat here\"\n  - button \"G4 Garden Not an aisle\" [disabled]"
+        }
+      ]
+    },
+    "screenshots": {
+      "desktop": "images/seating-plan-candidate-1-desktop.png",
+      "mobile": "images/seating-plan-candidate-1-mobile.png",
+      "short": "images/seating-plan-candidate-1-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/seating-plan-candidate-1-desktop-active.png",
+      "mobile": "images/seating-plan-candidate-1-mobile-active.png",
+      "short": "images/seating-plan-candidate-1-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 4,
+      "failed": 0,
+      "unassessed": 8,
+      "total": 12
+    },
+    "sourceFiles": [
+      "TASK.md",
+      "index.html",
+      "supper.css",
+      "supper.js",
+      "supper.json"
+    ],
+    "source": "candidates/seating-plan-candidate-1/index.html",
+    "runNotes": "generation/seating-plan-candidate-1.md",
+    "publication": {
+      "publishedAt": "2026-12-12T10:22:54.144Z",
+      "originalReport": "original-runs/seating-plan-candidate-1.json",
+      "originalCandidate": ".artifacts/third-runs/seating-plan-candidate-1/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/seating-plan/TASK.md",
+    "id": "seating-plan-candidate-1-v4",
+    "task": "seating-plan",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/seating-plan-candidate-1",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · art-direction revision",
+    "condition": "candidate",
+    "skillRevision": "87d1323db3dd2cccdae414ac16d62bcd4809533d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "UTC, WebCodex ll1 remote host",
+      "startedAt": "2026-12-12T10:11:01.761Z",
+      "finishedAt": "2026-12-12T10:20:37.194Z",
+      "builderObservedWorkingSeconds": 575.433,
+      "method": "Elapsed remote UTC wall time from date -u before task and guide read through implementation, validation, visual review and builder report. End from datetime.now(timezone.utc) when freezing run.json.",
+      "assistance": "Coordinator staged task, guide and metadata before timing. No implementation assistance.",
+      "interruptions": "None"
+    },
+    "replayOf": "seating-plan-candidate-1",
+    "formatVersion": 1,
+    "evaluatorRevision": "seating-plan-v4",
+    "generatedAt": "2026-12-12T10:23:02.186Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "P10 at H4, P09 at G1, P03 and P05 exchanged. Ten people seated, P11 waiting. Show the seating plan after the swap.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin.",
+      "activeSettleMs": 5000
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin identify all three tables and their 12 places. Eight of the eleven guests are seated exactly as in supper.json. P09, P10 and P11 are waiting. W4, H4, G1 and G4 are vacant. W1, H1 and G1 are aisle places.",
+        "status": "passed",
+        "seconds": 0.149
+      },
+      {
+        "key": "names",
+        "name": "Distinguish the two guests called Ari Lee by their parties. Seat the Choir guest P10 at H4. The Ceramics club guest P01 stays at W2, and P09 and P11 remain waiting.",
+        "status": "passed",
+        "seconds": 0.234
+      },
+      {
+        "key": "restrictions",
+        "name": "Try seating P09 at empty G4 and P11 at occupied H4. Both are unavailable or refused with an understandable reason. No assignments change. Seat P09 at aisle place G1.",
+        "status": "passed",
+        "seconds": 0.699
+      },
+      {
+        "key": "swap",
+        "name": "Attempt to swap P03 at W3 with P02 at W1. Moving P02 away from an aisle is prevented and neither placement changes. Swap P03 with P05 at H2. P03 now has H2 and P05 has W3. All other assignments are intact.",
+        "status": "passed",
+        "seconds": 0.439
+      },
+      {
+        "key": "move",
+        "name": "Reload and confirm the ten assignments and waiting P11. Move P10 from H4 to vacant G4. H4 becomes empty. There is exactly one Choir guest called Ari Lee and that person is at G4.",
+        "status": "passed",
+        "seconds": 0.412
+      },
+      {
+        "key": "undo",
+        "name": "Reload and undo the move once. P10 is at H4 again, G4 is free, the earlier P03 and P05 exchange remains and P09 is still at G1.",
+        "status": "passed",
+        "seconds": 0.299
+      },
+      {
+        "key": "unseat",
+        "name": "Take P03 off H2. The guest stays on the waiting list with P11. H2 is free, P05 stays at W3 and nine guests are seated.",
+        "status": "passed",
+        "seconds": 0.199
+      },
+      {
+        "key": "finish",
+        "name": "Seat P11 at H2 and P03 at W4. After a reload all eleven guests have unique places, the only vacancy is G4 and the waiting list is empty.",
+        "status": "passed",
+        "seconds": 0.388
+      },
+      {
+        "key": "download",
+        "name": "Download JSON. Compare every original field and list order with supper.json. Only these guest placements change from the original file: P03 W4, P05 W3, P09 G1, P10 H4, P11 H2. Preserve every note including quotes, line breaks and accents.",
+        "status": "passed",
+        "seconds": 0.082
+      },
+      {
+        "key": "open",
+        "name": "Import the downloaded file on a clean origin, then reload. Recover all eleven assignments. Move P11 from H2 to G4. Download again and verify that only P11 changed from the transferred plan.",
+        "status": "failed",
+        "detail": "file.guests[2].place read \"W3\", expected \"W4\"\n\n'W3' !== 'W4'\n",
+        "seconds": 0.575
+      },
+      {
+        "key": "keyboard",
+        "name": "On a fresh plan, use only the keyboard to seat the Choir guest Ari Lee at H4, move them to W4 and undo that move. Verify H4 and visible focus on clearly named controls.",
+        "status": "passed",
+        "seconds": 1.233
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state from a fresh plan, unseat P03, undo the change and reach both file actions. Identify the guest, table and place without hover or page-wide horizontal scrolling. Use touch on both narrow views.",
+        "status": "passed",
+        "seconds": 19.027
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G1 Aisle Garden Seat here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Ravi Shah Choir Swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Return to waiting list\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo Inez Park · Gardeners → Waiting\": Undo"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Kim Moss Gardeners Needs aisle Choose a seat\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"G1 Aisle Garden Seat here\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"W3 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H2 Ravi Shah Choir Swap\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H2 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Return to waiting list\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Undo Inez Park · Gardeners → Waiting\": Undo"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Kim Moss Gardeners Needs aisle Choose a seat\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"G1 Aisle Garden Seat here\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"W3 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H2 Ravi Shah Choir Swap\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H2 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Return to waiting list\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Undo Inez Park · Gardeners → Waiting\": Undo"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Ari Lee Choir Choose a seat\"",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"H4 Hearth Seat here\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"H4 Ari Lee Choir Change seat or swap\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"H4 Ari Lee Choir Change seat or swap\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"W4 Empty Move here\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"W4 Empty Move here\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Undo Ari Lee · Choir → W4\": Undo"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Undo Ari Lee · Choir → W4\": Undo",
+          "tabs": 10,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download plan\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "refused": "G4",
+          "reason": "- button \"G4 Garden Not an aisle\" [disabled]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill Hosts Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "refused": "H4",
+          "reason": "- dialog \"Sam O’Neill\": - heading \"Sam O’Neill\" [level=2] - text: Hosts · Waiting - button \"Close\" - paragraph: Choose an empty seat. - button \"W4 Window Seat here\" - button \"G1 Aisle Garden Seat here\" - button \"G4 Garden Seat here\" - paragraph: Arrives at 6:30."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G1 Aisle Garden Seat here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "refused": "W1",
+          "reason": "- button \"W1 Aisle Éva Martin Ceramics club Éva Martin needs an aisle\" [disabled]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Ravi Shah Choir Swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Ari Lee Choir Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G4 Empty Move here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo Ari Lee · Choir → G4\": Undo"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Return to waiting list\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill Hosts Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Hearth Seat here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Inez Park Gardeners Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W4 Window Seat here\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/seating-plan-candidate-1-v4-desktop-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v4-mobile-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v4-short-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v4-keyboard.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v4-initial.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v4-names.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v4-refused.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v4-placed.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v4-protected.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v4-swapped.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v4-reloaded.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v4-moved.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v4-undo.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v4-waiting.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v4-supper.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v4-opened.json",
+          "filename": "maple-hall-supper.json"
+        }
+      ],
+      "workflows": [
+        {
+          "view": "desktop",
+          "stage": "open",
+          "status": "failed",
+          "detail": "file.guests[2].place read \"W3\", expected \"W4\"\n\n'W3' !== 'W4'\n"
+        }
+      ],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "unresolved": [
+        {
+          "step": "open",
+          "view": "desktop",
+          "mode": "mouse",
+          "visible": "- main:\n  - heading \"Maple Hall winter supper\" [level=1]\n  - time: Saturday, January 23, 2027\n  - button \"No changes to undo\" [disabled]: Undo\n  - button \"Open plan\"\n  - button \"Download plan\"\n  - status\n  - alert\n  - region \"Waiting 3\":\n    - heading \"Waiting 3\" [level=2]\n    - button \"Kim Moss Gardeners Needs aisle Choose a seat\"\n    - button \"Ari Lee Choir Choose a seat\"\n    - button \"Sam O’Neill Hosts Choose a seat\"\n  - region \"Seating plan\":\n    - heading \"Seating plan\" [level=2]\n    - text: 8 seated · 4 empty\n    - region \"Window\":\n      - button \"W1 Aisle Needs aisle Éva Martin Ceramics club Change seat or swap\"\n      - button \"W2 Ari Lee Ceramics club Change seat or swap\"\n      - heading \"Window\" [level=3]\n      - text: 3 of 4 seated\n      - button \"W3 Inez Park Gardeners Change seat or swap\"\n      - button \"W4 Empty Choose guest\"\n    - region \"Hearth\":\n      - button \"H1 Aisle Theo Silva Hosts Change seat or swap\"\n      - button \"H2 Ravi Shah Choir Change seat or swap\"\n      - heading \"Hearth\" [level=3]\n      - text: 3 of 4 seated\n      - button \"H3 Meg Chen Choir Change seat or swap\"\n      - button \"H4 Empty Choose guest\"\n    - region \"Garden\":\n      - button \"G1 Aisle Empty Choose guest\"\n      - button \"G2 Niko Díaz Hosts Change seat or swap\"\n      - heading \"Garden\" [level=3]\n      - text: 2 of 4 seated\n      - button \"G3 Jo Bell Gardeners Change seat or swap\"\n      - button \"G4 Empty Choose guest\""
+        },
+        {
+          "step": "open",
+          "view": "desktop",
+          "mode": "mouse",
+          "visible": "- main:\n  - heading \"Maple Hall winter supper\" [level=1]\n  - time: Saturday, January 23, 2027\n  - button \"Undo Inez Park · Gardeners → W4\": Undo\n  - button \"Open plan\"\n  - button \"Download plan\"\n  - status\n  - alert\n  - region \"Waiting 0\":\n    - heading \"Waiting 0\" [level=2]\n    - text: Everyone has a seat.\n  - region \"Seating plan\":\n    - heading \"Seating plan\" [level=2]\n    - text: 11 seated · 1 empty\n    - region \"Window\":\n      - button \"W1 Aisle Needs aisle Éva Martin Ceramics club Change seat or swap\"\n      - button \"W2 Ari Lee Ceramics club Change seat or swap\"\n      - heading \"Window\" [level=3]\n      - text: 4 of 4 seated\n      - button \"W3 Ravi Shah Choir Change seat or swap\"\n      - button \"W4 Inez Park Gardeners Change seat or swap\"\n    - region \"Hearth\":\n      - button \"H1 Aisle Theo Silva Hosts Change seat or swap\"\n      - button \"H2 Sam O’Neill Hosts Change seat or swap\"\n      - heading \"Hearth\" [level=3]\n      - text: 4 of 4 seated\n      - button \"H3 Meg Chen Choir Change seat or swap\"\n      - button \"H4 Ari Lee Choir Change seat or swap\"\n    - region \"Garden\":\n      - button \"G1 Aisle Needs aisle Kim Moss Gardeners Change seat or swap\"\n      - button \"G2 Niko Díaz Hosts Change seat or swap\"\n      - heading \"Garden\" [level=3]\n      - text: 3 of 4 seated\n      - button \"G3 Jo Bell Gardeners Change seat or swap\"\n      - button \"G4 Empty Choose guest\""
+        }
+      ]
+    },
+    "screenshots": {
+      "desktop": "images/seating-plan-candidate-1-v4-desktop.png",
+      "mobile": "images/seating-plan-candidate-1-v4-mobile.png",
+      "short": "images/seating-plan-candidate-1-v4-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/seating-plan-candidate-1-v4-desktop-active.png",
+      "mobile": "images/seating-plan-candidate-1-v4-mobile-active.png",
+      "short": "images/seating-plan-candidate-1-v4-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/seating-plan-candidate-1/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "index.html",
+      "supper.css",
+      "supper.js",
+      "supper.json"
+    ],
+    "runNotes": "generation/seating-plan-candidate-1.md",
+    "publication": {
+      "publishedAt": "2026-12-12T10:24:37.712Z",
+      "originalReport": "original-runs/seating-plan-candidate-1-v4.json",
+      "originalCandidate": ".artifacts/third-runs/seating-plan-candidate-1/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/seating-plan/TASK.md",
+    "id": "seating-plan-candidate-1-v5",
+    "task": "seating-plan",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/seating-plan-candidate-1",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · art-direction revision",
+    "condition": "candidate",
+    "skillRevision": "87d1323db3dd2cccdae414ac16d62bcd4809533d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "UTC, WebCodex ll1 remote host",
+      "startedAt": "2026-12-12T10:11:01.761Z",
+      "finishedAt": "2026-12-12T10:20:37.194Z",
+      "builderObservedWorkingSeconds": 575.433,
+      "method": "Elapsed remote UTC wall time from date -u before task and guide read through implementation, validation, visual review and builder report. End from datetime.now(timezone.utc) when freezing run.json.",
+      "assistance": "Coordinator staged task, guide and metadata before timing. No implementation assistance.",
+      "interruptions": "None"
+    },
+    "replayOf": "seating-plan-candidate-1",
+    "formatVersion": 1,
+    "evaluatorRevision": "seating-plan-v5",
+    "generatedAt": "2026-12-12T10:24:14.356Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "P10 at H4, P09 at G1, P03 and P05 exchanged. Ten people seated, P11 waiting. Show the seating plan after the swap.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin.",
+      "activeSettleMs": 5000
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin identify all three tables and their 12 places. Eight of the eleven guests are seated exactly as in supper.json. P09, P10 and P11 are waiting. W4, H4, G1 and G4 are vacant. W1, H1 and G1 are aisle places.",
+        "status": "passed",
+        "seconds": 0.222
+      },
+      {
+        "key": "names",
+        "name": "Distinguish the two guests called Ari Lee by their parties. Seat the Choir guest P10 at H4. The Ceramics club guest P01 stays at W2, and P09 and P11 remain waiting.",
+        "status": "passed",
+        "seconds": 0.352
+      },
+      {
+        "key": "restrictions",
+        "name": "Try seating P09 at empty G4 and P11 at occupied H4. Both are unavailable or refused with an understandable reason. No assignments change. Seat P09 at aisle place G1.",
+        "status": "passed",
+        "seconds": 1.049
+      },
+      {
+        "key": "swap",
+        "name": "Attempt to swap P03 at W3 with P02 at W1. Moving P02 away from an aisle is prevented and neither placement changes. Swap P03 with P05 at H2. P03 now has H2 and P05 has W3. All other assignments are intact.",
+        "status": "passed",
+        "seconds": 0.719
+      },
+      {
+        "key": "move",
+        "name": "Reload and confirm the ten assignments and waiting P11. Move P10 from H4 to vacant G4. H4 becomes empty. There is exactly one Choir guest called Ari Lee and that person is at G4.",
+        "status": "passed",
+        "seconds": 0.667
+      },
+      {
+        "key": "undo",
+        "name": "Reload and undo the move once. P10 is at H4 again, G4 is free, the earlier P03 and P05 exchange remains and P09 is still at G1.",
+        "status": "passed",
+        "seconds": 0.417
+      },
+      {
+        "key": "unseat",
+        "name": "Take P03 off H2. The guest stays on the waiting list with P11. H2 is free, P05 stays at W3 and nine guests are seated.",
+        "status": "passed",
+        "seconds": 0.367
+      },
+      {
+        "key": "finish",
+        "name": "Seat P11 at H2 and P03 at W4. After a reload all eleven guests have unique places, the only vacancy is G4 and the waiting list is empty.",
+        "status": "passed",
+        "seconds": 0.586
+      },
+      {
+        "key": "download",
+        "name": "Download JSON. Compare every original field and list order with supper.json. Only these guest placements change from the original file: P03 W4, P05 W3, P09 G1, P10 H4, P11 H2. Preserve every note including quotes, line breaks and accents.",
+        "status": "passed",
+        "seconds": 0.092
+      },
+      {
+        "key": "open",
+        "name": "Import the downloaded file on a clean origin, then reload. Recover all eleven assignments. Move P11 from H2 to G4. Download again and verify that only P11 changed from the transferred plan.",
+        "status": "passed",
+        "seconds": 1.306
+      },
+      {
+        "key": "keyboard",
+        "name": "On a fresh plan, use only the keyboard to seat the Choir guest Ari Lee at H4, move them to W4 and undo that move. Verify H4 and visible focus on clearly named controls.",
+        "status": "passed",
+        "seconds": 2.435
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state from a fresh plan, unseat P03, undo the change and reach both file actions. Identify the guest, table and place without hover or page-wide horizontal scrolling. Use touch on both narrow views.",
+        "status": "passed",
+        "seconds": 20.517
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G1 Aisle Garden Seat here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Ravi Shah Choir Swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Return to waiting list\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo Inez Park · Gardeners → Waiting\": Undo"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Kim Moss Gardeners Needs aisle Choose a seat\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"G1 Aisle Garden Seat here\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"W3 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H2 Ravi Shah Choir Swap\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H2 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Return to waiting list\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Undo Inez Park · Gardeners → Waiting\": Undo"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Kim Moss Gardeners Needs aisle Choose a seat\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"G1 Aisle Garden Seat here\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"W3 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H2 Ravi Shah Choir Swap\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H2 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Return to waiting list\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Undo Inez Park · Gardeners → Waiting\": Undo"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Ari Lee Choir Choose a seat\"",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"H4 Hearth Seat here\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"H4 Ari Lee Choir Change seat or swap\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"H4 Ari Lee Choir Change seat or swap\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"W4 Empty Move here\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"W4 Empty Move here\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Undo Ari Lee · Choir → W4\": Undo"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Undo Ari Lee · Choir → W4\": Undo",
+          "tabs": 10,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download plan\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "refused": "G4",
+          "reason": "- button \"G4 Garden Not an aisle\" [disabled]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill Hosts Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "refused": "H4",
+          "reason": "- dialog \"Sam O’Neill\": - heading \"Sam O’Neill\" [level=2] - text: Hosts · Waiting - button \"Close\" - paragraph: Choose an empty seat. - button \"W4 Window Seat here\" - button \"G1 Aisle Garden Seat here\" - button \"G4 Garden Seat here\" - paragraph: Arrives at 6:30."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G1 Aisle Garden Seat here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "refused": "W1",
+          "reason": "- button \"W1 Aisle Éva Martin Ceramics club Éva Martin needs an aisle\" [disabled]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Ravi Shah Choir Swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Ari Lee Choir Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G4 Empty Move here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo Ari Lee · Choir → G4\": Undo"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Return to waiting list\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill Hosts Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Hearth Seat here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Inez Park Gardeners Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W4 Window Seat here\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Sam O’Neill Hosts Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G4 Empty Move here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/seating-plan-candidate-1-v5-desktop-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v5-mobile-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v5-short-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v5-keyboard.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v5-initial.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v5-names.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v5-refused.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v5-placed.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v5-protected.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v5-swapped.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v5-reloaded.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v5-moved.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v5-undo.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v5-waiting.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v5-supper.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v5-opened.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v5-continued.json",
+          "filename": "maple-hall-supper.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/seating-plan-candidate-1-v5-desktop.png",
+      "mobile": "images/seating-plan-candidate-1-v5-mobile.png",
+      "short": "images/seating-plan-candidate-1-v5-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/seating-plan-candidate-1-v5-desktop-active.png",
+      "mobile": "images/seating-plan-candidate-1-v5-mobile-active.png",
+      "short": "images/seating-plan-candidate-1-v5-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/seating-plan-candidate-1/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "index.html",
+      "supper.css",
+      "supper.js",
+      "supper.json"
+    ],
+    "runNotes": "generation/seating-plan-candidate-1.md",
+    "publication": {
+      "publishedAt": "2026-12-12T10:26:35.708Z",
+      "originalReport": "original-runs/seating-plan-candidate-1-v5.json",
+      "originalCandidate": ".artifacts/third-runs/seating-plan-candidate-1/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
   },
   {
     "kind": "agent-evaluation",
