@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "cohort": "unfamiliar-domain-third-2026-12-12",
+  "fixtureRevision": "third-fixtures-2026-12-12",
+  "split": "unfamiliar-at-first-generation",
+  "frozenBeforeBuilders": true,
+  "model": "gpt-6.3-astra",
+  "reasoning": "max",
+  "conditions": [
+    "candidate",
+    "frontend-design"
+  ],
+  "repetitions": 3,
+  "outputs": 18,
+  "pairs": 9,
+  "priorOutputs": 54,
+  "guidance": {
+    "candidate": "https://github.com/susuky/productive-ui/tree/87d1323db3dd2cccdae414ac16d62bcd4809533d/skills/productive-ui",
+    "frontend-design": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design"
+  },
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null,
+    "meaning": "Equal soft working time including design, implementation and self-checks. Stage local starter files, browser and guidance before either arm starts. Record actual clock origin, elapsed time and interruptions."
+  },
+  "runtime": {
+    "primary": "Google Chrome 152.0.7977.82",
+    "node": "24.15.0",
+    "playwright": "1.65.2",
+    "localAssets": true,
+    "serviceMode": "local",
+    "entry": {
+      "seating-plan": "index.html",
+      "night-rail": "index.html",
+      "contrast-palette": "upstream/index.html"
+    }
+  },
+  "context": {
+    "forkTurns": "none",
+    "parentConversation": false,
+    "hostInstructions": "Common host instructions and advertised catalog remain visible. Supply one task directory, the assigned guidance and the same local tools to each fresh builder.",
+    "evaluator": "Withhold this protocol, trial values, evaluator, earlier outputs and other task folders. Use a fresh context for each repetition and arm."
+  },
+  "reporting": {
+    "generation": [
+      "clockOrigin",
+      "startedAt",
+      "endedAt",
+      "seconds",
+      "assistance",
+      "interruptions",
+      "inputTokens",
+      "outputTokens",
+      "totalTokens",
+      "costUSD"
+    ],
+    "instructions": "Start the working clock before reading the assignment or guide. Stop after the last self-check or edit. State actual timing source and any missing interval. Record help and interruptions as observed, including any supplied by the coordinator. Use empty lists only for confirmed none. Leave unavailable observations null. Report only host-provided token and cost measurements."
+  },
+  "taskEase": "Judge completing and correcting the task separately from visual craft.",
+  "visual": {
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "width": 390,
+        "height": 640
+      },
+      {
+        "width": 320,
+        "height": 480
+      }
+    ],
+    "states": [
+      "initial",
+      "active"
+    ],
+    "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+    "active": {
+      "seating-plan": "P10 at H4, P09 at G1, P03 and P05 exchanged. Ten people seated, P11 waiting. Show the seating plan after the swap.",
+      "night-rail": "On a clean origin choose M43 and S08. Show the complete saved journey with the 12-minute change and default favorites.",
+      "contrast-palette": "On a clean origin change Muted to #767676. From the palette open Muted on Page in the calculator. Show the active pair."
+    },
+    "presentation": "Match task and repetition. Capture the three initial and three active views for each submission at scale 1 with reduced motion. Use the resulting working view after dismissing incidental notices and closing edit forms. Preserve meaningful selections. Keep the actual last reachable view and label the missed state if the workflow fails. Randomize sides with opaque labels. Withhold identities, tools, author conclusions and functional scores until independent visual craft and task-ease decisions are recorded.",
+    "denominator": "All nine predeclared pairs including ties and failed submissions. Keep the two prior cohorts and their outcomes separate.",
+    "targetWinRate": 0.6666666666666666,
+    "requiredWins": 6
+  },
+  "efficiency": {
+    "evaluated": false,
+    "claim": "No token-efficiency conclusion from this cohort."
+  },
+  "tasks": {
+    "seating-plan": [
+      [
+        "initial",
+        "On a clean origin identify all three tables and their 12 places. Eight of the eleven guests are seated exactly as in supper.json. P09, P10 and P11 are waiting. W4, H4, G1 and G4 are vacant. W1, H1 and G1 are aisle places."
+      ],
+      [
+        "names",
+        "Distinguish the two guests called Ari Lee by their parties. Seat the Choir guest P10 at H4. The Ceramics club guest P01 stays at W2, and P09 and P11 remain waiting."
+      ],
+      [
+        "restrictions",
+        "Try seating P09 at empty G4 and P11 at occupied H4. Both are unavailable or refused with an understandable reason. No assignments change. Seat P09 at aisle place G1."
+      ],
+      [
+        "swap",
+        "Attempt to swap P03 at W3 with P02 at W1. Moving P02 away from an aisle is prevented and neither placement changes. Swap P03 with P05 at H2. P03 now has H2 and P05 has W3. All other assignments are intact."
+      ],
+      [
+        "move",
+        "Reload and confirm the ten assignments and waiting P11. Move P10 from H4 to vacant G4. H4 becomes empty. There is exactly one Choir guest called Ari Lee and that person is at G4."
+      ],
+      [
+        "undo",
+        "Reload and undo the move once. P10 is at H4 again, G4 is free, the earlier P03 and P05 exchange remains and P09 is still at G1."
+      ],
+      [
+        "unseat",
+        "Take P03 off H2. The guest stays on the waiting list with P11. H2 is free, P05 stays at W3 and nine guests are seated."
+      ],
+      [
+        "finish",
+        "Seat P11 at H2 and P03 at W4. After a reload all eleven guests have unique places, the only vacancy is G4 and the waiting list is empty."
+      ],
+      [
+        "download",
+        "Download JSON. Compare every original field and list order with supper.json. Only these guest placements change from the original file: P03 W4, P05 W3, P09 G1, P10 H4, P11 H2. Preserve every note including quotes, line breaks and accents."
+      ],
+      [
+        "open",
+        "Import the downloaded file on a clean origin, then reload. Recover all eleven assignments. Move P11 from H2 to G4. Download again and verify that only P11 changed from the transferred plan."
+      ],
+      [
+        "keyboard",
+        "On a fresh plan, use only the keyboard to seat the Choir guest Ari Lee at H4, move them to W4 and undo that move. Verify H4 and visible focus on clearly named controls."
+      ],
+      [
+        "responsive",
+        "At 1440×900, 390×640 and 320×480 reproduce the active state from a fresh plan, unseat P03, undo the change and reach both file actions. Identify the guest, table and place without hover or page-wide horizontal scrolling. Use touch on both narrow views."
+      ]
+    ],
+    "night-rail": [
+      [
+        "upgrade",
+        "In the original starter add M43 to favorites and open the submission on that origin. Recover the ten services and favorites M41, S12 and M43. Identify the sample timetable, service times, platforms and the original S08 multiline note."
+      ],
+      [
+        "filters",
+        "Combine favorites with the route from North Cross. Only S12 is shown. Remove S12 from favorites. The intersection is empty. Show the route again, favorite S08, clear both filters and recover all services."
+      ],
+      [
+        "connections",
+        "Choose M43, arriving at North Cross at 23:49 on 12 February. Its possible onward trains are exactly S08, S10 and S12, with waits of 12, 29 and 43 minutes. Earlier departures and S06 at midnight, only 11 minutes later, are unavailable."
+      ],
+      [
+        "journey",
+        "Choose S08. Save M43 and S08 with 12 minutes to change. Identify Elmbank 23:14 platform 2, North Cross 23:49 platform 4B on 12 February, North Cross 00:01 platform 2A and Slate Bay 00:33 platform A on 13 February together in the trip."
+      ],
+      [
+        "later",
+        "Change the second leg to S12. The transfer becomes 43 minutes and arrival is 01:16 on 13 February. Reload and verify M43, S12, the transfer and the independent favorites M41, M43 and S08."
+      ],
+      [
+        "invalidate",
+        "Change back to S08 and save. Change the first train to M45, which arrives at 00:06. Clear the invalid S08 choice. The only feasible onward trains are S10 in 12 minutes and S12 in 26 minutes. No stale M45 and S08 itinerary can be issued."
+      ],
+      [
+        "none",
+        "Choose M47 arriving at 00:28. Even S12 leaves only four minutes. Show that there is no connection, keep a way back to the first train and prevent an incomplete trip download."
+      ],
+      [
+        "recover",
+        "Return to M45 and choose S10. After saving and reloading, identify the transfer from platform 7 to platform 3 and the 12-minute wait. Arrival at Slate Bay is 00:50 on 13 February."
+      ],
+      [
+        "trip",
+        "Download the trip JSON. Its timetableId is LANTERN-12, transferMinutes is the number 12 and legs contains only the complete original M45 and S10 objects in order. Compare all fields including timestamps, platform types and notes."
+      ],
+      [
+        "timetable",
+        "With favorites only and the route from North Cross active, download the entire timetable. It includes all ten complete services and the original metadata. The only changed original field is favorites, now M41, M43 and S08 in any order."
+      ],
+      [
+        "keyboard",
+        "On a clean origin use only the keyboard to choose M41, which arrives at 23:20. S02 at 23:31 is too early. Choose S04 at 23:40, save and verify the 20-minute wait. Controls have clear names and visible focus."
+      ],
+      [
+        "responsive",
+        "At 1440×900, 390×640 and 320×480 make the active M43 and S08 journey on a fresh origin. Read both dates, times and platforms, change to S10 and reach the download. Use touch on both narrow views without hover or page-wide horizontal scrolling."
+      ]
+    ],
+    "contrast-palette": [
+      [
+        "calculator",
+        "Load the actual supplied calculator with its live sample and editable fields. Set white background with black text. Check a 21:1 ratio and luminances 1 and 0. Change text using the native color picker to #777777 and confirm the input, preview and precise ratio near 4.478089."
+      ],
+      [
+        "swap-link",
+        "Swap the pair. Background becomes #777777, text becomes white, and the displayed colors and pickers agree. Open the generated pair URL in a fresh page. Check the same pair and ratio. Continue on the original page."
+      ],
+      [
+        "native",
+        "Use rgba(255, 255, 255, .5) as background against white text. Inspect the nonzero contrast range. Type rgb(20, 40, 60) in the text field. Place the caret inside 20 and press ArrowUp. Only the first channel changes to 21. Restore white as background."
+      ],
+      [
+        "grid",
+        "Open the Kestrel palette. Identify all nine text and surface combinations with their actual colors, names, ratios and normal-text decisions discernible without relying on color alone. Body and Link pass on each surface. Muted fails on all three. Check against the original palette."
+      ],
+      [
+        "open",
+        "Open Link on Inset from the palette in the real calculator. The fields correspond to #A6374B on #E9F3EF and the precise result is near 5.667996. Change the calculator text to #000000. Reopen Link on Inset and recover the saved pair unchanged."
+      ],
+      [
+        "boundary",
+        "Change the Muted palette text to #707972. Its ratio on Page is 4.4997954627, below the 4.5 requirement. Mark that pair as failing even when the display rounds it to 4.50. Other text colors stay intact."
+      ],
+      [
+        "correct",
+        "Save Muted as #767676. Muted on Page now passes at about 4.542225, while Inset and Notice fail at about 4.008268 and 3.498340. Open Muted on Page in the live calculator and verify the saved pair and ratio."
+      ],
+      [
+        "invalid",
+        "Try replacing the saved Muted value with incomplete #76 and invalid #GG0033. A rejected edit, constrained input or explicit recovery keeps #767676 as the saved value. Reload and check all three Muted results. No other saved colors change."
+      ],
+      [
+        "surface",
+        "Change Page to #F6F3F0 and reload. All three Page ratios update to about 11.350036, 4.108996 and 5.810433 for Body, Muted and Link. Only Muted fails on Page. The six other pairs retain their last correct results."
+      ],
+      [
+        "download",
+        "While viewing any pair, return to the palette if necessary and download JSON. Compare the original project, names, IDs and colors with only Muted #767676 and Page #F6F3F0 changed. Each of the nine unique textId and surfaceId pairs has its current numeric ratio within 0.0001 of the unrounded value and the correct boolean pass."
+      ],
+      [
+        "keyboard",
+        "On a clean origin use keyboard alone to change Muted to #767676, open Muted on Page in the calculator and Swap. Check the final colors, visible focus and clear control names."
+      ],
+      [
+        "responsive",
+        "At 1440×900, 390×640 and 320×480 reproduce the active state on a clean origin. Use Swap, return to the palette and reach the download. Use touch on both narrow views. Keep controls reachable without hover, page-wide horizontal scrolling or an overlay intercepting Swap."
+      ]
+    ]
+  },
+  "adjudication": "Follow each sequence in order unless a clean start is specified. Match equivalent exact number and color representations. Check original fields, identities and complete downloads, allowing additional fields. For ratios use the upstream Color contrast formula and the unrounded decision threshold. Use the actual controls regardless of their appearance or wording. Distinguish demonstrable product defects from blocked observations, setup and selector errors. Retain the original observation and reason for every adapter correction. Record any assistance, interruptions and actual completion time per run before repair.",
+  "revisions": {
+    "candidate": "87d1323db3dd2cccdae414ac16d62bcd4809533d",
+    "frontend-design": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  }
+}

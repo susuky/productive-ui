@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lantern Rail</title>
+  <style>
+    body { max-width: 72rem; margin: 1.5rem auto; padding: 0 1rem; font: 1rem/1.5 system-ui, sans-serif; color: #202630; }
+    h1 { margin: 0; font-size: 1.6rem; }
+    form { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+    button, select { min-height: 2.5rem; font: inherit; }
+    section { overflow: auto; margin-top: 1rem; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: .65rem; border-bottom: 1px solid #ccd2da; vertical-align: top; }
+    thead { background: #eef1f6; }
+    time { white-space: nowrap; }
+    td:last-child { min-width: 12rem; white-space: pre-line; }
+    [aria-pressed=true] { color: #fff; background: #274879; }
+  </style>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <h1>Lantern Rail</h1>
+  <p>Sample timetable · 12–13 February 2027 · All times local</p>
+  <form>
+    <label>Route
+      <select id="route">
+        <option value="">Both routes</option>
+        <option value="Elmbank">Elmbank → North Cross</option>
+        <option value="North Cross">North Cross → Slate Bay</option>
+      </select>
+    </label>
+    <label><input id="favorites" type="checkbox"> Favorites only</label>
+    <button type="button" id="download">Download timetable</button>
+  </form>
+  <section aria-label="Train times" tabindex="0">
+    <table>
+      <thead><tr><th>Train</th><th>Depart</th><th>Arrive</th><th>Favorite</th><th>Notes</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p role="status"></p>
+  </section>
+</body>
+</html>
