@@ -1,0 +1,150 @@
+/* Modified 2026-12-12 for path versions, comparison and responsive editing. */
+:host {
+  background-color: #eff6fa;
+  user-select: none;
+}
+
+path {
+  stroke:#0956ad; stroke-width:2; vector-effect:non-scaling-stroke;
+  fill: none;
+}
+
+path.filled {
+  fill: rgba(26, 124, 212, .16);
+}
+
+path.hovered {
+  stroke:#007982;
+  fill: none;
+}
+
+path.dragged {
+  stroke: rgb(0, 174, 255);
+  fill: none;
+}
+
+rect.grid {
+  fill: #dae8ef;
+  stroke: none;
+}
+
+rect.grid.tick {
+  fill: #b3cbda;
+  stroke: none;
+}
+
+line.control {
+  stroke:#5583a2;
+}
+
+line.hovered {
+  stroke:#007982;
+}
+
+circle {
+  cursor: pointer;
+  stroke: transparent;
+}
+
+circle.control {
+  fill:#587794;
+}
+
+circle.target {
+  fill:#0751a2;
+}
+
+circle.hovered {
+  fill:#007982;
+}
+
+circle.dragged {
+  fill: rgb(0, 174, 255);
+}
+
+:host.preview {
+  background-color: white;
+}
+
+:host.preview path {
+  stroke: black;
+}
+
+:host.preview path.filled {
+  fill: black;
+  stroke: none;
+}
+
+:host.preview path.hovered {
+  stroke:#007982;
+  fill: none;
+}
+
+:host.preview circle,
+:host.preview line,
+:host.preview rect {
+  display: none;
+}
+
+text.tick {
+  fill: #595959;
+  text-anchor: end;
+  /* Prevent accidental selection of axis markers on drag */
+  cursor: default;
+  user-select: none;
+}
+
+/* images */
+image {
+  pointer-events: none;
+}
+
+rect.image-control {
+  fill: rgba(0, 0, 0, 0);
+  stroke: none;
+}
+
+line.image-control {
+  stroke:#5583a2;
+}
+
+circle.image-control {
+  fill:#587794;
+}
+
+.focused-image line.image-control {
+  stroke: rgb(0, 174, 255);
+}
+
+.focused-image circle.image-control {
+  fill: rgb(0, 174, 255);
+}
+
+.image-control.horizontal {
+  cursor: ns-resize;
+}
+
+.image-control.vertical {
+  cursor: ew-resize;
+}
+
+.image-control.down {
+  cursor: nwse-resize;
+}
+
+.image-control.up {
+  cursor: nesw-resize;
+}
+
+.image-control.move {
+  cursor: move;
+}
+
+path.comparison {
+  fill:none;
+  stroke:#c0175e;
+  stroke-width:2.5;
+  stroke-dasharray:7 4;
+  pointer-events:none;
+}
+circle.target,circle.control {filter:drop-shadow(0 0 1px white)}

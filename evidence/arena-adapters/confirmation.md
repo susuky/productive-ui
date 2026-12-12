@@ -18,3 +18,13 @@ Night v6 recognizes the existing Return to planned action and excludes status ac
 Night v7 distinguishes Back to queue navigation from restoring a target status. It also normalizes the skip-action selector. The v6 candidate passes 12/12; the comparator is 11/12 with one ambiguous mobile control, retained unchanged.
 
 Fossil v6 uses the exact Tray navigation control when both a global Teaching tray button and the local return-to-tray control are visible. This reopens the existing comparison after cancelling an edit. The first candidate observation stays 4/12 with eight unassessed; the comparator first observation is 12/12. Criteria and both sources are unchanged.
+
+Path v6 recognizes the actual Toggle comparison with <name> button as the existing pressed comparison control. The first Frontend Design repetition-two result remains 11/12 with one unassessed mobile step. This label adapter does not change the first sources, visual states or semantic assertions. All four existing path first submissions are replayed.
+
+Path v7 excludes the comparison-only legend from restore actions, and opens the actual Versions panel when no restore or saved-choice control is visible. The v6 action trace clicked the legend twice instead of Restore; that failed observation remains published. This replay keeps the frozen drawing and restore assertions unchanged.
+
+Path v8 resolves named choices by their accessible action names. The generic title fallback in v7 still matched a comparison-only button whose title was Notch 1; its aria-label was Toggle comparison with Notch 1. That v7 trace is retained. The accessible-name selector now opens Versions and uses Restore; no source or assertion changes.
+
+Fossil v7 recognizes the existing Fossil catalog <count> navigation button when returning from the teaching tray. The candidate repetition-three first report remains 10/12 with two unassessed filtered exports. The replay uses the same source, records, history and frozen download expectations.
+
+Fossil v8 follows the existing Catalog back button from a mobile specimen record when the tray navigation is on the parent screen. v7 reached the catalog-origin editor, whose back destination is Catalog rather than Tray; its 11/12 observation remains available. The same-source replay still checks every exact measurement, history entry and downloaded record.

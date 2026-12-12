@@ -70,14 +70,19 @@ function renderSetup(run){
  const tools=run.tools?.length?run.tools.join(', '):historicalIds.has(run.id)?'Shared WebCodex/browser setup in frozen protocol':'Not recorded';
  const budget=run.budget?.seconds==null?'Not supplied':run.budget.seconds+' seconds; '+(run.budget.enforced?'enforced limit':'requested target, not enforced');
  const fields=[['Cohort',run.cohort||(historicalIds.has(run.id)?'Frozen queue · 4 Dec 2026':'Legacy run')],['Task split',run.split||(run.task==='queue'?'Public practice fixture':'Not recorded')],['Skill revision',run.skillRevision??'None recorded'],['Fixture revision',run.fixtureRevision??'Not supplied'],['Evaluator',run.recheck?.evaluatorRevision??run.evaluatorRevision??'No evaluation'],['Tools',tools],['Model settings',run.modelSettings||(historicalIds.has(run.id)?'Host defaults; no override':'Not supplied')],['Service mode',run.serviceMode||(run.dependency?'Service required; unavailable':historicalIds.has(run.id)?'Local generation and browser checks':'Not supplied')],['Services',run.services?.length?run.services.map(s=>typeof s==='string'?s:JSON.stringify(s)).join('; '):run.dependency?'See observed dependency outcome':'None recorded'],['Implementation budget',budget],['Token budget',number(run.budget?.tokens)]];
- if(run.timing||run.builderObservedWorkingSeconds!=null){
-  const t=run.timing||run,seconds=t.builderObservedWorkingSeconds??t.observedSeconds;
+ if(run.timing||run.builderObservedWorkingSeconds!=null||(confirmation(run.task)&&(run.elapsedSeconds!=null||(run.startedAt&&run.finishedAt)))){
+  const t=run.timing||run;
+  let seconds=t.builderObservedWorkingSeconds??t.observedSeconds;
+  if(confirmation(run.task)&&seconds==null){
+   seconds=run.elapsedSeconds??(run.startedAt&&run.finishedAt?(Date.parse(run.finishedAt)-Date.parse(run.startedAt))/1000:null);
+  }
   let interval='No reported duration.';
   if(seconds!=null)interval=seconds+' seconds.';
   else if(t.parentObservedUpperBoundSeconds!=null)interval='Upper bound of '+t.parentObservedUpperBoundSeconds+' seconds.';
   else if(t.builderFirstReadUtc&&t.builderLastCheckUtc)interval='First read to last check, '+t.builderFirstReadUtc+'–'+t.builderLastCheckUtc+' UTC.';
-  fields.push(['Observed work interval',[interval,t.method||t.measurementMethod].filter(Boolean).join(' ')]);
+  fields.push(['Observed work interval',[interval,t.method||t.measurementMethod||t.scope].filter(Boolean).join(' ')]);
  }
+ if(run.metadataNote)fields.push(['Metadata correction',run.metadataNote]);
  if(domain(run.task)&&run.generation?.totalTokens==null)fields.push(['Tokens used','Not supplied']);
  if(run.generation?.totalTokens)fields.push(['Tokens used',run.generation.totalTokens.toLocaleString('en-US')]);
  panel.innerHTML='<summary>Run conditions and provenance</summary><dl>'+fields.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(typeof v==='object'?JSON.stringify(v):v)+'</dd>').join('')+'</dl>'+(run.notes?'<p>'+esc(run.notes)+'</p>':'')+(run.runNotes?'<a href="'+esc(run.runNotes)+'">Generation notes</a>':'')+(run.skillSource?' <a href="'+esc(run.skillSource)+'">Skill input</a>':'');

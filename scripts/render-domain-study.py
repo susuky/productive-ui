@@ -1,6 +1,7 @@
 """Render the frozen unfamiliar-domain study from published observation files."""
 from pathlib import Path
 import json,statistics,html,argparse
+from datetime import datetime
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--confirmation',action='store_true')
 args=parser.parse_args(); confirmation=args.confirmation
@@ -25,6 +26,16 @@ for r in sorted(records,key=lambda x:x.get('generatedAt','')):
  latest[r.get('replayOf',r['id'])]=r
 esc=lambda x:html.escape(str(x),quote=True)
 def link(r,text):return '<a href="./?view=results&amp;run='+esc(r['id'])+'">'+esc(text)+'</a>'
+def reported_work_seconds(r):
+ t=r.get('timing') or r
+ seconds=t.get('builderObservedWorkingSeconds',t.get('observedSeconds'))
+ if isinstance(seconds,(int,float)):return seconds
+ if confirmation:
+  seconds=r.get('elapsedSeconds')
+  if isinstance(seconds,(int,float)):return seconds
+  if r.get('startedAt') and r.get('finishedAt'):
+   return (datetime.fromisoformat(r['finishedAt'].replace('Z','+00:00'))-datetime.fromisoformat(r['startedAt'].replace('Z','+00:00'))).total_seconds()
+ return None
 rows=[]; sections=[]
 for task,title in tasks.items():
  body=[]
@@ -33,7 +44,7 @@ for task,title in tasks.items():
   scored=[latest[r['id']] for r in group]
   original={k:sum(r.get('summary',{}).get(k,0) for r in group) for k in ['passed','failed','unassessed','total']}
   observed={k:sum(r.get('summary',{}).get(k,0) for r in scored) for k in ['passed','failed','unassessed','total']}
-  times=[v for r in group if isinstance(v:=r.get('timing',r).get('builderObservedWorkingSeconds',r.get('timing',r).get('observedSeconds')),(int,float))]
+  times=[v for r in group if isinstance(v:=reported_work_seconds(r),(int,float))]
   tokens=[r['generation']['totalTokens'] for r in group if isinstance(r.get('generation',{}).get('totalTokens'),(int,float))]
   data={'task':task,'condition':condition,'submitted':len(group),'expected':3,'originalChecks':original,'latestChecks':observed,'reportedWorkSecondsMedian':statistics.median(times) if times else None,'actualHostTokensMedian':statistics.median(tokens) if len(tokens)==len(group) and group else None,'submissions':[r['id'] for r in group]}
   data['reportedWorkSecondsCount']=len(times)
