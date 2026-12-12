@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Thursday bisque load</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="page">
+    <div class="title">
+      <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+        <path fill="#a04729" d="M10 3h16v3l-2 2v3c0 3 9 6 9 12 0 5-4 8-9 10H12C7 31 3 28 3 23c0-6 9-9 9-12V8l-2-2Z"/>
+        <path fill="none" stroke="#fff6ed" stroke-width="1.6" d="M10 9h16M4 18q14 6 28 0M2 22q16 6 32 0"/>
+      </svg>
+      <h1>Thursday bisque load</h1>
+    </div>
+    <div class="toolbar">
+      <span id="saveState" role="status"></span>
+      <button id="undo" aria-label="Undo move" title="Undo move (Ctrl+Z)" disabled>
+        <svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10a6 6 0 0 1 6 6v3"/></svg>Undo
+      </button>
+      <button id="open" aria-label="Open load" title="Open a JSON load">
+        <svg viewBox="0 0 24 24"><path d="M2 19V5a1 1 0 0 1 1-1h6l3 3h8v3M2 19l4-9h16l-4 10H2Z"/></svg>Open<span class="wide"> load</span>
+      </button>
+      <input id="import" type="file" accept=".json,application/json" hidden>
+      <button id="download" aria-label="Export load" title="Export JSON">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></svg>Export<span class="wide"> load</span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <p id="notice" role="alert"></p>
+  <section id="shelves" aria-label="Shelves"></section>
+  <form id="position" novalidate>
+    <label class="which">Piece <span id="actionHint">· drag or select</span><select aria-label="Piece" id="piece"></select></label>
+    <label class="destination">Shelf<select id="destination"></select></label>
+    <label>X <span><span class="direction">from left </span>(mm)</span><input title="Left edge from shelf origin" type="number" inputmode="decimal" step="any" id="x" required></label>
+    <label>Y <span><span class="direction">from top </span>(mm)</span><input title="Top edge from shelf origin" type="number" inputmode="decimal" step="any" id="y" required></label>
+    <button class="primary">Move piece</button>
+    <p id="reason" role="alert"></p>
+  </form>
+  <div class="section-heading">
+    <h2>Pieces <span id="count"></span></h2>
+    <span>Width × depth × height (mm)</span>
+  </div>
+  <section id="pieces" aria-label="Pieces"></section>
+  <p id="loadNote"></p>
+</main>
+<dialog id="note" aria-labelledby="note-title">
+  <form method="dialog">
+    <h2 id="note-title">Piece note</h2>
+    <label>Note<textarea name="note" autofocus></textarea></label>
+    <div><button value="cancel">Cancel</button><button value="save" class="primary">Save note</button></div>
+  </form>
+</dialog>
+<div id="announcement" class="sr" role="status"></div>
+<script src="seed.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

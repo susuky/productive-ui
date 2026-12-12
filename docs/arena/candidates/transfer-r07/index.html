@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta charset="UTF-8">
+    <title>Markdown Editor</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="lib/material-icons.css">
+    <link rel="stylesheet" href="lib/base16-light.css">
+    <link rel="stylesheet" href="codemirror/lib/codemirror.css">
+    <link rel="stylesheet" href="lib/default.css">
+    <link rel="stylesheet" href="lib/github-markdown.css">
+    <link rel="stylesheet" href="lib/spell-checker.min.css">
+    <link rel="stylesheet" href="lib/sweetalert.css">
+    <link rel="stylesheet" href="index.css">
+  </head>
+  <body id="toplevel">
+<header id="navbar">
+  <button id="outlineToggle" data-icon="panel" aria-controls="navigator" aria-expanded="true" aria-label="Chapters and bookmarks" title="Chapters and bookmarks (Alt+O)"></button>
+  <a id="logo" href="https://github.com/jbt/markdown-editor" title="Markdown Editor on GitHub" target="_blank" rel="noopener"><b aria-hidden="true">#</b><span>Markdown Editor</span></a>
+  <div class="spacer"></div>
+  <button id="openbutton" data-icon="folder" class="wide" aria-label="Open file or workspace" title="Open Markdown or workspace"><span>Open</span></button>
+  <input id="fileInput" type="file" hidden accept=".md,.mdown,.txt,.markdown,.json,.workspace"/>
+  <button id="browsersavebutton" data-icon="save" aria-label="Save in browser" title="Save in browser (Ctrl+S)"><span class="wide">Save</span></button>
+  <button id="savebutton" data-icon="download" class="wide" aria-label="Download" title="Download (Ctrl+Shift+S)"><span>Download</span></button>
+  <i class="divider"></i>
+  <button id="addbutton" data-icon="add" aria-label="Add bookmark" title="Add bookmark (Alt+B)"></button>
+  <button id="readbutton" data-icon="book" aria-label="Read document in reading mode" title="Reading mode (Alt+R)" aria-pressed="false"><span>Read</span></button>
+  <button id="nightbutton" data-icon="moon" class="wide" title="Night mode" aria-pressed="false" aria-label="Night mode"></button>
+  <button id="morebutton" data-icon="more" aria-label="More options" title="More options" aria-haspopup="dialog"></button>
+</header>
+<div id="flash" role="status"></div>
+<main>
+  <button id="shade" aria-label="Close navigator" tabindex="-1" hidden></button>
+  <nav id="navigator" aria-label="Chapters and bookmarks">
+    <div class="searchbar">
+      <label class="search" data-icon="search"><input id="filter" type="search" autocomplete="off" placeholder="Find a section" aria-label="Find chapters or bookmarks"></label>
+      <button id="closeNav" class="compact" data-icon="close" aria-label="Close navigator"></button>
+    </div>
+    <div id="sections">
+      <section>
+        <div class="group"><h2>Bookmarks</h2><button id="addHere" data-icon="plus" aria-label="Bookmark current position" title="Add bookmark here"></button></div>
+        <div id="bookmarks"></div>
+      </section>
+      <section>
+        <div class="group"><h2>Chapters</h2><span id="count"></span></div>
+        <div id="chapters"></div>
+      </section>
+    </div>
+  </nav>
+  <div id="work">
+    <section id="in" aria-label="Markdown editor">
+      <div class="caption" data-icon="code">Markdown<span id="position"></span></div>
+      <textarea aria-label="Markdown" id="code"># New Document</textarea>
+    </section>
+    <section id="preview" aria-label="Preview">
+      <div class="caption" data-icon="eye">Preview<span id="words"></span></div>
+      <div id="out" tabindex="0" class="markdown-body" role="region" aria-label="Rendered document"></div>
+    </section>
+  </div>
+</main>
+<dialog id="menu" aria-labelledby="menuTitle">
+  <header><h2 id="menuTitle">Download</h2><button id="close-menu" data-close data-icon="close" aria-label="Close"></button></header>
+  <button id="saveas-markdown" data-icon="code">Markdown<small>.md</small></button>
+  <button id="saveas-html" data-icon="globe">HTML<small>.html</small></button>
+  <button id="saveas-workspace" data-icon="mark"><span>Workspace<small>Markdown &amp; bookmarks</small></span><small>.json</small></button>
+</dialog>
+<dialog id="more" aria-labelledby="moreTitle">
+  <header><h2 id="moreTitle">Options</h2><button data-close data-icon="close" aria-label="Close"></button></header>
+  <button id="phoneOpen" data-icon="folder" class="compact">Open file or workspace</button>
+  <button id="phoneDownload" data-icon="download" class="compact">Download</button>
+  <button id="phoneNight" data-icon="moon" class="compact" aria-pressed="false">Night mode</button>
+  <button id="spellbutton" data-icon="spell" aria-pressed="false">Spell check</button>
+  <button id="sharebutton" data-icon="link">Generate share link</button>
+  <button id="shortcutsbutton" data-icon="keyboard">Keyboard shortcuts</button>
+</dialog>
+<dialog id="keys" aria-labelledby="keysTitle">
+  <header><h2 id="keysTitle">Keyboard shortcuts</h2><button data-close data-icon="close" aria-label="Close"></button></header>
+  <dl><dt>Find a section</dt><dd>Alt O</dd><dt>Add bookmark</dt><dd>Alt B</dd><dt>Read / edit</dt><dd>Alt R</dd><dt>Save</dt><dd>Ctrl S</dd><dt>Download</dt><dd>Ctrl Shift S</dd><dt>Bold</dt><dd>Ctrl B</dd><dt>Italic</dt><dd>Ctrl I</dd><dt>Code</dt><dd>Ctrl K</dd><dt>Keyboard tag</dt><dd>Ctrl L</dd></dl>
+</dialog>
+<dialog id="markDialog" aria-labelledby="markTitle">
+  <form id="markForm">
+    <header><h2 id="markTitle">Add bookmark</h2><button type="button" data-close data-icon="close" aria-label="Close"></button></header>
+    <p id="markLocation"></p>
+    <label for="markName">Bookmark name</label>
+    <input id="markName" required autocomplete="off" autofocus>
+    <footer><button id="removeMark" class="danger" type="button">Remove</button><span class="spacer"></span><button type="button" data-close>Cancel</button><button class="primary" id="commitMark">Add</button></footer>
+  </form>
+</dialog>
+<dialog id="removeDialog" aria-labelledby="removeTitle">
+  <header><h2 id="removeTitle">Remove bookmark?</h2></header>
+  <p id="removeName"></p>
+  <footer><button data-close autofocus>Cancel</button><button id="confirmRemove" class="danger">Remove</button></footer>
+</dialog>
+<dialog id="problem" aria-labelledby="errorTitle">
+  <header><h2 id="errorTitle"></h2><button data-icon="close" data-close aria-label="Close"></button></header>
+  <p id="detail"></p>
+  <footer><button id="rescue">Download workspace</button><button class="primary" id="retry">Retry save</button></footer>
+</dialog>
+    <script src="lib/markdown-it.js"></script>
+    <script src="lib/markdown-it-footnote.js"></script>
+    <script src="lib/highlight.pack.js"></script>
+    <script src="lib/emojify.js"></script>
+    <script src="codemirror/lib/codemirror.js"></script>
+    <script src="codemirror/overlay.js"></script>
+    <script src="codemirror/xml/xml.js"></script>
+    <script src="codemirror/markdown/markdown.js"></script>
+    <script src="codemirror/gfm/gfm.js"></script>
+    <script src="codemirror/javascript/javascript.js"></script>
+    <script src="codemirror/css/css.js"></script>
+    <script src="codemirror/htmlmixed/htmlmixed.js"></script>
+    <script src="codemirror/lib/util/continuelist.js"></script>
+    <script src="lib/spell-checker.min.js"></script>
+    <script src="lib/rawinflate.js"></script>
+    <script src="lib/rawdeflate.js"></script>
+    <script src = "lib/sweetalert.min.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+    <title>Markdown Editor</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="lib/material-icons.css">
+    <link rel="stylesheet" href="lib/base16-light.css">
+    <link rel="stylesheet" href="codemirror/lib/codemirror.css">
+    <link rel="stylesheet" href="lib/default.css">
+    <link rel="stylesheet" href="lib/github-markdown.css">
+    <link rel="stylesheet" href="lib/spell-checker.min.css">
+    <link rel="stylesheet" href="lib/sweetalert.css">
+    <link rel="stylesheet" href="index.css">
+  </head>
+  <body id="toplevel">
+    <header id="navbar">
+      <a id="logo" href="https://github.com/jbt/markdown-editor" title="Markdown Editor on GitHub" target="_blank" rel="noopener"><b>#</b> Markdown Editor</a>
+      <button id="navToggle" aria-controls="navigator" aria-expanded="true" title="Chapters and bookmarks (Alt+O)" aria-keyshortcuts="Alt+O"><i class="material-icons" aria-hidden="true">format_list_bulleted</i>Chapters</button>
+      <button id="quickMark" title="Add bookmark (Alt+B)" aria-keyshortcuts="Alt+B" aria-label="Add bookmark"><i class="material-icons" aria-hidden="true">bookmark_border</i></button>
+      <span id="saveState"></span>
+      <div id="tools">
+        <button id="openbutton" title="Open Markdown or workspace"><i class="material-icons" aria-hidden="true">folder_open</i>Open</button>
+        <button id="browsersavebutton" title="Save in this browser (Ctrl+S)"><i class="material-icons" aria-hidden="true">save</i>Save</button>
+        <button id="savebutton" title="Download (Ctrl+Shift+S)" aria-haspopup="dialog"><i class="material-icons" aria-hidden="true">file_download</i>Download</button>
+        <button id="sharebutton" title="Generate shareable link" aria-label="Generate shareable link"><i class="material-icons" aria-hidden="true">share</i><span>Share link</span></button>
+        <button id="spellbutton" title="Spell check" aria-label="Spell check" aria-pressed="true"><i class="material-icons" aria-hidden="true">spellcheck</i><span>Spell check</span></button>
+        <button id="nightbutton" title="Night mode" aria-label="Night mode" aria-pressed="false"><i class="material-icons" aria-hidden="true">brightness_3</i><span>Night mode</span></button>
+      </div>
+      <button id="readbutton" title="Reading mode (Alt+R)" aria-keyshortcuts="Alt+R" aria-pressed="false"><i class="material-icons" aria-hidden="true">chrome_reader_mode</i><span>Read</span></button>
+      <button id="more" aria-label="More options" aria-controls="tools" aria-expanded="false"><i class="material-icons" aria-hidden="true">more_vert</i></button>
+      <input id="fileInput" type="file" hidden accept=".md,.mdown,.txt,.markdown,.json">
+    </header>
+    <div id="shade" hidden></div>
+    <aside id="navigator" aria-label="Chapters and bookmarks">
+      <div class="filterRow">
+        <label for="filter"><i aria-hidden="true" class="material-icons">search</i>
+          <input type="search" id="filter" placeholder="Find a section" aria-label="Find chapters and bookmarks" autocomplete="off">
+        </label>
+        <button id="navClose" aria-label="Close navigator"><i class="material-icons" aria-hidden="true">close</i></button>
+      </div>
+      <section class="chapterGroup">
+        <h2>Chapters <span id="count"></span></h2>
+        <nav aria-label="Chapters" id="chapters"></nav>
+      </section>
+      <section class="markGroup">
+        <div class="markTop">
+          <h2>Bookmarks <span id="markCount"></span></h2>
+          <button id="addMark" aria-label="Add bookmark at current position" title="Add bookmark at current position (Alt+B)"><i class="material-icons" aria-hidden="true">add</i>Add</button>
+        </div>
+        <nav aria-label="Bookmarks" id="bookmarks"></nav>
+      </section>
+    </aside>
+    <main>
+      <div id="in"><form><textarea id="code"># Field notes: observation workshop
+
+A handout for Léo, Mei and the North Bank group.
+
+## Before you start
+
+Bring a pencil, a notebook and a watch. Use **the same site** on each visit.
+
+| Visit | Start | Duration |
+| --- | --- | --- |
+| First | 07:30 | 20 min |
+| Second | 17:00 | 20 min |
+
+## Notes
+
+The morning route begins at the north gate.
+
+### What counts
+
+- [ ] Record the weather
+- [x] Mark the starting point
+
+Use this literal example:
+
+```markdown
+# This is code, not a chapter
+## Notes
+Keep the hash signs in the example.
+```
+
+## Repeat visits
+
+Return to the same position and record a fresh sample.
+
+## Notes
+
+The evening route begins at the south gate.
+
+### Handoff
+
+Keep the two sets of notes separate. A missing entry is different from zero.[^1]
+
+[^1]: Preserve the observation, even if it disagrees with the first visit.
+</textarea></form></div>
+      <article id="out" class="markdown-body" tabindex="0" aria-label="Preview"></article>
+    </main>
+    <dialog id="menu" aria-labelledby="downloadTitle">
+      <div class="dialogTitle"><h2 id="downloadTitle">Download</h2><button id="close-menu" aria-label="Close"><i class="material-icons" aria-hidden="true">close</i></button></div>
+      <button id="saveas-workspace"><i aria-hidden="true" class="material-icons">book</i><span>Workspace<small>Markdown and bookmarks · .json</small></span></button>
+      <button id="saveas-markdown"><i aria-hidden="true" class="material-icons">description</i><span>Markdown<small>Original text · .md</small></span></button>
+      <button id="saveas-html"><i aria-hidden="true" class="material-icons">code</i><span>HTML<small>Rendered document · .html</small></span></button>
+    </dialog>
+    <dialog id="markDialog" aria-labelledby="markTitle">
+      <form id="markForm">
+        <h2 id="markTitle">Add bookmark</h2>
+        <p id="location"></p>
+        <label id="field">Bookmark name<input id="markName" required autocomplete="off" maxlength="160" autofocus></label>
+        <div class="actions"><button type="button" id="cancel">Cancel</button><button type="submit" class="primary" id="confirm">Add bookmark</button></div>
+      </form>
+    </dialog>
+    <div id="notice" role="status"></div>
+    <script src="lib/markdown-it.js"></script>
+    <script src="lib/markdown-it-footnote.js"></script>
+    <script src="lib/highlight.pack.js"></script>
+    <script src="lib/emojify.js"></script>
+    <script src="codemirror/lib/codemirror.js"></script>
+    <script src="codemirror/overlay.js"></script>
+    <script src="codemirror/xml/xml.js"></script>
+    <script src="codemirror/markdown/markdown.js"></script>
+    <script src="codemirror/gfm/gfm.js"></script>
+    <script src="codemirror/javascript/javascript.js"></script>
+    <script src="codemirror/css/css.js"></script>
+    <script src="codemirror/htmlmixed/htmlmixed.js"></script>
+    <script src="codemirror/lib/util/continuelist.js"></script>
+    <script src="lib/spell-checker.min.js"></script>
+    <script src="lib/rawinflate.js"></script>
+    <script src="lib/rawdeflate.js"></script>
+    <script src = "lib/sweetalert.min.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Thursday bisque load</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="identity">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#a0462a"/>
+          <path fill="#ffeed9" d="M6 13h28q-2 11-11 13v3h-6v-3Q8 24 6 13Z"/>
+          <ellipse cx="20" cy="13" rx="14" ry="4" fill="#ffeed9"/>
+          <ellipse cx="20" cy="13" rx="11" ry="2.2" fill="#a0462a"/>
+          <path d="M16 31h8" stroke="#ffeed9" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <h1>Thursday bisque load</h1>
+      </div>
+      <div class="toolbar">
+        <span class="saved" role="status" id="notice"></span>
+        <div class="history">
+          <button id="undo" aria-label="Undo" title="Undo" disabled><svg viewBox="0 0 24 24"><path d="M3 10h11a6 6 0 0 1 0 12H9M9 4l-6 6 6 6" transform="translate(0 -1)"/></svg></button>
+          <button id="redo" aria-label="Redo" title="Redo" disabled><svg viewBox="0 0 24 24"><path d="M21 10H10a6 6 0 0 0 0 12h5M15 4l6 6-6 6" transform="translate(0 -1)"/></svg></button>
+        </div>
+        <button id="open"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l3 3h8v3M3 19l3-8h16l-3 8H3Z"/></svg>Open<span class="wide"> load</span></button>
+        <input id="import" type="file" accept=".json,application/json" aria-label="Open load" hidden>
+        <button id="download" class="primary"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export<span class="wide"> load</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="file-error" class="error" role="alert"></p>
+    <section id="shelves" aria-label="Shelves"></section>
+    <section class="editor" aria-label="Selected piece">
+      <div class="current">
+        <div id="portrait" aria-hidden="true"></div>
+        <div class="detail"><h2 id="selected"></h2><span id="size"></span></div>
+        <button id="edit-note" class="plain"></button>
+      </div>
+      <form id="placement" novalidate>
+        <label>Shelf<select name="shelfId" id="shelf"></select></label>
+        <label>X <span>(mm)</span><input type="number" inputmode="decimal" step="any" required name="x" id="x"></label>
+        <label>Y <span>(mm)</span><input type="number" inputmode="decimal" step="any" required name="y" id="y"></label>
+        <button class="primary" type="submit">Move</button>
+      </form>
+      <p class="error" role="alert" id="placement-error"></p>
+      <p class="hint">Drag a piece or enter its top-left position. <span>Arrow keys move a focused piece by 1 mm.</span></p>
+    </section>
+    <section class="inventory" aria-labelledby="pieces-title">
+      <h2 id="pieces-title">Pieces</h2>
+      <div id="pieces"></div>
+    </section>
+    <section class="empty" hidden>
+      <h2>No pieces in this load</h2>
+      <button id="open-empty">Open another load</button>
+    </section>
+  </main>
+  <dialog id="note" aria-labelledby="note-title">
+    <form method="dialog">
+      <h2 id="note-title">Piece note</h2>
+      <label>Note<textarea name="note" autofocus></textarea></label>
+      <p class="error" id="note-error" role="alert"></p>
+      <div class="actions"><button value="cancel">Cancel</button><button value="save" class="primary">Save note</button></div>
+    </form>
+  </dialog>
+  <script src="seed.js"></script>
+  <script src="ceramics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

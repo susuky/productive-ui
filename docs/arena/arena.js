@@ -18,13 +18,17 @@ const prompts={queue:'Find a blocked release, assign its owner, save, and return
  'seating-plan':'Seat the right guest, correct a swap and transfer the complete supper plan.',
  'night-rail':'Connect two trains across midnight and keep a usable saved journey.',
  'contrast-palette':'Compare shared colors across surfaces and export corrected results.',
+ 'dilution-desk':'Calculate a workshop, correct a shortage and transfer the exact recipes.',
+ 'ceramic-shelves':'Place ceramic pieces, correct collisions and retain the complete kiln load.',
+ 'markdown-workbench':'Navigate real chapters and bookmarks while preserving the original editor and exports.',
  'court-score':'Score a complete match, correct a point and hand over its history.',
  'bakery-pickup':'Record partial pickups and keep the whole day preparation counts.',
  'trail-signs':'Edit four signs and hand over a printable sheet with working QR codes.'};
 const confirmation=task=>['observing-night','fossil-catalog','path-alternatives'].includes(task);
 const third=task=>['seating-plan','night-rail','contrast-palette'].includes(task);
 const fourth=task=>['court-score','bakery-pickup','trail-signs'].includes(task);
-const domain=task=>fourth(task)||third(task)||confirmation(task)||['seed-library','studio-ledger','audio-regions'].includes(task);
+const transfer=task=>['dilution-desk','ceramic-shelves','markdown-workbench'].includes(task);
+const domain=task=>transfer(task)||fourth(task)||third(task)||confirmation(task)||['seed-library','studio-ledger','audio-regions'].includes(task);
 const taskLink=task=>'task-'+(Object.hasOwn(prompts,task)?task:'queue')+'.html';
 function label(run){
  if(run.arm==='fixture-baseline')return 'Original fixture';
@@ -33,7 +37,7 @@ function label(run){
 }
 const number=value=>value===null||value===undefined?'Not supplied':String(value);
 const same=(a,b)=>{
- const revisions=domain(a.task)&&a.arm==='productive-ui'&&[a.condition,b.condition].sort().join('/')==='baseline/candidate'&&a.skillRevision!==b.skillRevision;
+ const revisions=domain(a.task)&&a.arm==='productive-ui'&&['baseline/candidate','candidate/release'].includes([a.condition,b.condition].sort().join('/'))&&a.skillRevision!==b.skillRevision;
  if(domain(a.task)&&a.repetition!==b.repetition)return false;
  if((a.arm===b.arm&&!revisions)||!a.model||!a.fixtureRevision||a.evaluatorRevision!==b.evaluatorRevision||a.task!==b.task||a.model!==b.model||a.fixtureRevision!==b.fixtureRevision||JSON.stringify(a.budget)!==JSON.stringify(b.budget))return false;
  if(a.cohort||b.cohort)return !!(a.cohort&&a.cohort===b.cohort&&a.modelSettings&&JSON.stringify(a.modelSettings)===JSON.stringify(b.modelSettings)&&a.tools?.length&&b.tools?.length&&JSON.stringify([...a.tools].sort())===JSON.stringify([...b.tools].sort())&&a.serviceMode&&a.serviceMode===b.serviceMode&&JSON.stringify(a.services||[])===JSON.stringify(b.services||[])&&a.split&&a.split===b.split);
@@ -66,7 +70,7 @@ function render(run){
  const checks=(run.recheck?.checks||run.checks||[]).map(c=>'<tr><td class="'+(c.status==='passed'?'status-pass':c.status==='failed'?'status-fail':'')+'">'+esc(c.status)+'</td><td>'+esc(c.name)+(c.detail?'<small>'+esc(c.detail)+'</small>':'')+'</td></tr>').join('');
  const state=run.status==='dependency-unavailable'?'Service unavailable':'Generation failed';
  const verdict=outcome?.failed?'Needs repair':outcome?.unassessed?'Partial review':'Passed';
- const method=fourth(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/fourth-cohort/protocol.json':third(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/third-cohort/protocol.json':confirmation(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/confirmation/protocol.json':domain(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/domain-protocol.json':historicalIds.has(run.id)?'v08/protocol.md':'protocol.md';
+ const method=transfer(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/transfer-cohort/REVIEW.md':fourth(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/fourth-cohort/protocol.json':third(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/third-cohort/protocol.json':confirmation(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/confirmation/protocol.json':domain(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/domain-protocol.json':historicalIds.has(run.id)?'v08/protocol.md':'protocol.md';
  const extra=domain(run.task)?['desktop','mobile','short'].map(k=>[k==='short'&&run.screenshots?.[k]?'<a href="'+esc(run.screenshots[k])+'">320 × 480</a>':'',run.activeScreenshots?.[k]?'<a href="'+esc(run.activeScreenshots[k])+'">'+({desktop:'Desktop',mobile:'Phone',short:'Short phone'})[k]+' after action</a>':''].join('')).join(''):'';
  const reviewLinks=(run.visualVotes||[]).filter(v=>v.evidence).map(v=>'<a href="'+esc(v.evidence)+'">Anonymous review</a>').join('');
  const score=outcome?'<strong>'+outcome.passed+' / '+outcome.total+'</strong><p>task checks'+(outcome.unassessed?' · '+outcome.unassessed+' unassessed':'')+'</p><span class="badge '+(outcome.failed?'failed':outcome.unassessed?'neutral':'')+'">'+verdict+'</span>':'<strong class="attempt-state">'+state+'</strong><p>No task score</p>';
@@ -148,7 +152,7 @@ function prepareCommand(update=true){
  const arm=$('#prepare-arm').value,task=$('#prepare-task').value,id=arm+'-'+task+'-1';
  $('#prepare-prompt').href=taskLink(task);
  $('#prepare-command').textContent='node scripts/arena-run.mjs prepare --task '+task+' --arm '+arm+' --id '+id+' --cohort '+task+'-local';
- $('#evaluate-command').textContent='node scripts/arena-run.mjs evaluate --metadata .artifacts/arena/'+id+'/run.json';
+ $('#evaluate-command').textContent=transfer(task)?'cat arena/transfer-cohort/REVIEW.md':'node scripts/arena-run.mjs evaluate --metadata .artifacts/arena/'+id+'/run.json';
  $('#copy-status').textContent='';
  if(update){const url=new URL(location.href);url.searchParams.set('arm',arm);url.searchParams.set('task',task);history.replaceState(null,'',url)}
 }

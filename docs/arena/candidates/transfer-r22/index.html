@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thursday bisque load</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="heading">
+    <svg class="mark" aria-hidden="true" viewBox="0 0 48 48">
+      <path d="M2 21Q24 27 46 21C45 31 35 40 24 40S4 32 2 21M15 41H33V44H15Z"/>
+      <path d="M23 20C10 16 26 10 19 3C32 8 18 14 23 20M30 20C22 16 35 11 29 6C41 14 30 14 30 20" />
+    </svg>
+    <h1></h1>
+  </div>
+  <div class="toolbar">
+    <span id="saved" role="status"></span>
+    <button id="undo" type="button" data-icon="undo" aria-keyshortcuts="Control+Z Meta+Z">Undo</button>
+    <button id="redo" type="button" data-icon="redo" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z">Redo</button>
+    <button id="open" type="button" data-icon="folder">Open<span class="wide"> load</span></button>
+    <input id="import" type="file" accept=".json,application/json" hidden>
+    <button id="download" type="button" data-icon="download">Export<span class="wide"> load</span></button>
+  </div>
+  <div id="file-error" role="alert"></div>
+</header>
+<main>
+  <div id="work">
+    <form id="position" aria-label="Position piece" novalidate>
+      <div class="selection">
+        <div id="profile" aria-hidden="true"></div>
+        <div class="identity">
+          <select id="choice" aria-label="Selected piece"></select>
+          <div id="size"></div>
+        </div>
+        <button type="button" id="edit" data-icon="pencil">Note</button>
+      </div>
+      <div id="readout"></div>
+      <div class="inputs">
+        <label class="destination">Shelf<select id="destination"></select></label>
+        <label>X <span>(mm)</span><input id="x" type="number" step="any" inputmode="decimal" required></label>
+        <label>Y <span>(mm)</span><input id="y" type="number" step="any" inputmode="decimal" required></label>
+        <button id="move" type="submit" class="primary">Move<span class="wide"> piece</span></button>
+      </div>
+      <div class="feedback"><div id="notice" role="status"></div><button hidden type="button" id="reset">Reset</button></div>
+    </form>
+    <div id="empty" hidden><h2>No pieces in this load</h2><button type="button">Open another load</button></div>
+    <section id="shelves" aria-label="Shelves"></section>
+  </div>
+  <section id="inventory" aria-labelledby="inventory-title">
+    <h2 id="inventory-title">Pieces <span id="count"></span></h2>
+    <div class="line labels" aria-hidden="true">
+      <span>Piece</span><span>W × D × H (mm)</span><span>Shelf</span><span>X, Y (mm)</span><span>Note</span>
+    </div>
+    <div id="pieces"></div>
+  </section>
+</main>
+<dialog id="note" aria-labelledby="note-title">
+  <form method="dialog">
+    <h2 id="note-title">Piece note</h2>
+    <label>Note<textarea name="note" autofocus></textarea></label>
+    <p id="note-error" role="alert"></p>
+    <div><button value="cancel">Cancel</button><button value="save" class="primary">Save note</button></div>
+  </form>
+</dialog>
+<script src="seed.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

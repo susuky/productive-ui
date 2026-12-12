@@ -32,7 +32,7 @@ const server = createServer(async (req, res) => {
 });
 const browser = await chromium.launch({channel:process.env.BROWSER_CHANNEL || 'chrome'});
 await new Promise(done => server.listen(0, '127.0.0.1', done));
-const url = 'http://127.0.0.1:' + server.address().port + '/';
+const url = (process.env.CONTINUITY_ORIGIN || 'http://127.0.0.1:' + server.address().port).replace(/\/$/, '') + '/';
 const errors = [];
 const viewports = [[1440,900],[390,640],[320,480]];
 let p, width;

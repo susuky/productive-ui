@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thursday bisque load</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 17h30q-2 12-15 12T3 17M11 32h14" stroke="currentColor" fill="currentColor" stroke-width="2"/><path d="M10 13c-5-5 3-6 0-10m8 10c-5-5 3-6 0-10m8 10c-5-5 3-6 0-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="title"></span></h1>
+  <div id="status" role="status"></div>
+  <div class="toolbar">
+    <button id="undo" title="Undo last move (Ctrl or ⌘ Z)" disabled><svg viewBox="0 0 24 24"><path d="m9 5-6 6 6 6M4 11h10a7 7 0 0 1 7 7"/></svg>Undo<span> move</span></button>
+    <button id="open"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8z"/></svg>Open load</button>
+    <input hidden type="file" accept=".json,application/json" id="import" aria-label="Open load">
+    <button id="download"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export load</button>
+  </div>
+</header>
+<main>
+  <div id="notice" role="alert"></div>
+  <section id="shelves" aria-label="Shelves"></section>
+  <form id="position" novalidate>
+    <label>Piece<select id="piece" name="piece"></select></label>
+    <label>Shelf<select id="shelf" name="shelf"></select></label>
+    <label>X (mm)<input type="number" id="x" name="x" required step="any" inputmode="decimal"></label>
+    <label>Y (mm)<input type="number" id="y" name="y" required step="any" inputmode="decimal"></label>
+    <button class="primary" type="submit" id="move">Move</button>
+    <div id="error" role="alert"></div>
+    <div class="help"><span id="dimensions"></span><span>Drag a piece or enter its top-left coordinates.</span></div>
+  </form>
+  <h2 class="list-title">Pieces <span id="count"></span></h2>
+  <section id="pieces" aria-label="Pieces"></section>
+  <p id="load-note"></p>
+</main>
+<dialog id="note" aria-labelledby="note-title">
+ <form method="dialog">
+   <h2 id="note-title">Piece note</h2>
+   <label>Note<textarea name="note" autofocus></textarea></label>
+   <div><button value="cancel">Cancel</button><button value="save" class="primary">Save note</button></div>
+ </form>
+</dialog>
+<script src="seed.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

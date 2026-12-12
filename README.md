@@ -30,7 +30,7 @@ In the inbox comparison recorded on December 5, 2026 at 1440 × 900, the number 
 
 | Product | What you can do | Entry |
 | --- | --- | --- |
-| Subtitle Studio | Synchronize a local video and captions, adjust timing with keys or touch and export WebVTT. | [Open editor](https://susuky.github.io/productive-ui/apps/subtitle-studio/) · [Example and source](docs/apps/subtitle-studio/) |
+| Subtitle Studio | Import SRT or WebVTT, synchronize a local video, adjust timing with keys or touch and export captions. | [Open editor](https://susuky.github.io/productive-ui/apps/subtitle-studio/) · [Example and source](docs/apps/subtitle-studio/) |
 | Fairshare | Allocate individual dishes and shared costs, apply discounts and export an exact itemized split. | [Split a receipt](https://susuky.github.io/productive-ui/apps/fairshare/) · [Example and source](docs/apps/fairshare/) |
 | Area Studio | Cut and rearrange geometric shapes, preserve area and print separate questions and solutions. | [Explore area](https://susuky.github.io/productive-ui/apps/area-studio/) · [Example and source](docs/apps/area-studio/) |
 | Court Score | Score table tennis, see service and deciding points, undo rallies and hand off the complete match | [Use Court Score](https://susuky.github.io/productive-ui/apps/court-score/) |
@@ -39,7 +39,8 @@ In the inbox comparison recorded on December 5, 2026 at 1440 × 900, the number 
 | Recall | Study offline, reimport corrected cards without duplicates and retain the review schedule. | [Open app](https://susuky.github.io/productive-ui/apps/recall/) · [Brief and source](docs/apps/recall/) |
 | Stillwork | Switch between writing and client conversations with the draft and selection retained | [Open workspace](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) |
 | Release queue | Assign selected releases in one step, export the filtered queue and undo the handoff | [Open app](https://susuky.github.io/productive-ui/apps/release-queue/) · [Original task](arena/tasks/queue/TASK.md) · [Inspect the run](https://susuky.github.io/productive-ui/arena/?view=results&run=queue-v08-productive-ui-1) |
-| MEND | Organize a repair café's sessions and volunteers | [Open app](https://susuky.github.io/productive-ui/apps/mend/) |
+| MEND | Hand over repair café sessions, unfinished notes, filters and undo history in one workspace | [Open app](https://susuky.github.io/productive-ui/apps/mend/) |
+| Frame Studio | Prepare itemized framing quotes with original artwork, then transfer the workshop’s cases and drafts. | [Open studio](https://susuky.github.io/productive-ui/studies/frame-studio/) · [Quote check](research/work-continuity/frame-quote/) |
 | Cue Desk | Plan and operate a show's running order | [Open app](https://susuky.github.io/productive-ui/apps/cue-desk/) |
 | Folio / Silver Room | Run the complete local examples with their original working data | [Run locally](examples/README.md) |
 | Kanso / Training Atlas | Inspect existing-product refinements, matched views, source and native-work evidence | [Design cases](https://susuky.github.io/productive-ui/cases/) |
@@ -61,6 +62,8 @@ The [skill package](skills/productive-ui/SKILL.md) routes into focused reference
 ## Compare UI/UX skills in Arena
 
 [Arena](https://susuky.github.io/productive-ui/arena/) combines a source-backed skills directory with dated trial results and blind comparisons. Inspect each task, exact skill revision, model/tool conditions, functional outcomes, failures and screenshots.
+
+The [36-build skill transfer study](https://susuky.github.io/productive-ui/arena/transfer-study.html) compared the released skill, a candidate, Oil UI and no skill on dilution planning, ceramic inventory and a Markdown editor extension. The candidate won **6/9 visual comparisons against Oil UI**, **1/9 against the release** and **4/9 against no skill**. It was **not adopted**. Candidate and release each passed 101/102 fixed checks; first submissions and export failures remain available. [Recompute the original judgments](arena/transfer-cohort/).
 
 The [three-domain comparison](https://susuky.github.io/productive-ui/arena/fourth-study.html) covers a table-tennis scoreboard, bakery pickups and an extension of Nayuki’s QR generator. With gpt-6.3-astra/max and matched conditions, three fresh agent reviewers preferred Productive UI in **7 of 9 visual comparisons** and **8 of 9 task-ease comparisons** against Anthropic Frontend Design. Inspect all eighteen first submissions, original checks, saved anonymous judgments and earlier cohorts in the study.
 

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thursday bisque load</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg width="40" height="42" viewBox="0 0 40 42" role="img" aria-label="Ceramics" fill="currentColor">
+        <path d="M7 3h26c-1 7-6 10-13 10S8 10 7 3M2 12q18 11 36 0c0 8-7 14-18 14S2 20 2 12M1 23q19 14 38 0c-1 8-8 13-13 13v3H14v-3C9 36 2 31 1 23"/>
+      </svg>
+      <h1>Thursday bisque load</h1>
+    </div>
+    <nav aria-label="Load actions">
+      <span id="saved" role="status"></span>
+      <button id="undo" title="Undo" disabled><i data-icon="undo"></i>Undo</button>
+      <button id="redo" title="Redo" aria-label="Redo" disabled><i data-icon="redo"></i></button>
+      <span class="divide"></span>
+      <label class="button" for="import"><i data-icon="open"></i>Open<span class="long"> load</span><input id="import" type="file" accept=".json,application/json" aria-label="Open load"></label>
+      <button class="primary" id="download"><i data-icon="export"></i>Export<span class="long"> load</span></button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div id="files" role="alert"></div>
+  <div id="workspace">
+    <section id="shelves" aria-label="Shelves"></section>
+    <aside id="desktop">
+      <form id="position" novalidate>
+        <div class="headline"><h2>Position</h2><button type="button" id="dismiss" aria-label="Close"><i data-icon="close"></i></button></div>
+        <div id="selected"></div>
+        <label>Shelf<select id="shelf" name="shelfId"></select></label>
+        <div class="coords">
+          <label>X <span>· mm</span><input type="number" id="x" name="x" step="any" inputmode="decimal" required></label>
+          <label>Y <span>· mm</span><input type="number" id="y" name="y" step="any" inputmode="decimal" required></label>
+        </div>
+        <p class="micro"><i data-icon="origin"></i>Measured from the top left</p>
+        <div role="alert" class="error" id="invalid"></div>
+        <button class="primary" id="apply" type="submit">Apply position</button>
+      </form>
+    </aside>
+    <p id="hint"><i data-icon="move"></i><span>Drag a piece, or select it and tap an empty spot to place its center.</span></p>
+  </div>
+  <p id="notice" role="status"></p>
+  <section aria-labelledby="inventory">
+    <h2 id="inventory">Pieces <span id="count"></span></h2>
+    <div id="pieces"></div>
+  </section>
+  <p id="notes"></p>
+</main>
+<button id="mobileEdit" aria-haspopup="dialog"></button>
+<dialog id="sheet" aria-label="Position"></dialog>
+<dialog id="note" aria-labelledby="note-title">
+  <form method="dialog">
+    <h2 id="note-title">Piece note</h2>
+    <label>Note<textarea name="note" autofocus></textarea></label>
+    <div><button value="cancel">Cancel</button><button class="primary" value="save">Save note</button></div>
+  </form>
+</dialog>
+<script src="seed.js"></script>
+<script src="ceramics.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

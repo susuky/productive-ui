@@ -1,0 +1,594 @@
+'use strict';
+
+const get = id => document.getElementById(id);
+const out = get('out');
+const nav = get('navigator');
+const entries = get('entries');
+const field = get('filter');
+const compact = matchMedia('(max-width: 920px)');
+const narrow = matchMedia('(max-width: 760px)');
+const origin = {line: 0, ch: 0};
+let headings = [], blocks = [], marks = [];
+let position = origin, reading = false, tab = 'chapters';
+let loading = false, moving = false, expectedPreview = 0, expectedEditor = 0;
+let noticeTimer, saveTimer, dirty = false;
+let original = '', normalized = '', lineEnd = '\n';
+
+function notify(text) {
+    clearTimeout(noticeTimer);
+    get('notice').hidden = false;
+    get('notice').textContent = text;
+    noticeTimer = setTimeout(() => { get('notice').hidden = true; }, 2800);
+}
+
+function cleanPos(pos) {
+    const line = Math.max(0, Math.min(editor.lastLine(), pos.line));
+    return {line, ch: Math.max(0, Math.min(editor.getLine(line).length, pos.ch || 0))};
+}
+
+function indexDocument(container, tokens) {
+    blocks = [];
+    headings = [];
+    const hierarchy = [];
+    for (const element of container.querySelectorAll('[data-location]')) {
+        const token = tokens[element.dataset.location];
+        if (!token) continue;
+        const [line, end] = token.map;
+        const node = token.type === 'fence' ? element.parentElement : element;
+        blocks.push({line, end, node});
+        if (token.type !== 'heading_open') continue;
+        const name = element.textContent.trim() || element.querySelector('img')?.alt || 'Untitled heading';
+        const level = Number(token.tag[1]);
+        while (hierarchy.length && hierarchy.at(-1).level >= level) hierarchy.pop();
+        const heading = {line, ch: 0, level, name, node, parent: hierarchy.at(-1)?.name};
+        headings.push(heading);
+        hierarchy.push(heading);
+    }
+    blocks.sort((a, b) => a.line - b.line);
+    position = cleanPos(position);
+    drawEntries();
+}
+
+function atOrBefore(items, line) {
+    let lo = 0, hi = items.length;
+    while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (items[mid].line <= line) lo = mid + 1;
+        else hi = mid;
+    }
+    return items[lo - 1];
+}
+
+function blockTop(node) {
+    return node.getBoundingClientRect().top - out.getBoundingClientRect().top + out.scrollTop;
+}
+
+function alignPreview(flash = false) {
+    if (!out.clientHeight) return;
+    const block = atOrBefore(blocks, position.line);
+    let top = 0;
+    if (block) {
+        const {line, end, node} = block;
+        const fraction = Math.min(end - line - 1, position.line - line) / Math.max(1, end - line);
+        top = blockTop(node) + fraction * node.offsetHeight - 24;
+        if (flash) {
+            out.querySelector('.landed')?.classList.remove('landed');
+            const target = node.matches('pre') ? node.querySelector('[data-location]') : node;
+            target?.classList.add('landed');
+        }
+    }
+    out.scrollTop = Math.max(0, top);
+    expectedPreview = out.scrollTop;
+}
+
+function highlightPosition(reveal = false) {
+    const chapter = atOrBefore(headings, position.line);
+    const active = tab === 'chapters' ? chapter :
+        marks.find(m => m.line === position.line && m.ch === position.ch);
+    const previous = entries.querySelector('[aria-current]');
+    const next = active?.button;
+    if (previous && previous !== next) {
+        previous.removeAttribute('aria-current');
+        previous.parentElement.classList.remove('current');
+    }
+    if (next && next.isConnected) {
+        next.setAttribute('aria-current', 'location');
+        next.parentElement.classList.add('current');
+        if (reveal && !nav.hidden && !nav.contains(document.activeElement)) {
+            next.scrollIntoView({block: 'nearest'});
+        }
+    }
+}
+
+function goTo(pos, focus = true, flash = true) {
+    moving = true;
+    position = cleanPos(pos);
+    if (!reading) {
+        editor.setCursor(position);
+        if (focus) editor.focus();
+        editor.scrollTo(null, Math.max(0, editor.charCoords(position, 'local').top - 26));
+        expectedEditor = editor.getScrollInfo().top;
+    } else if (focus) {
+        out.focus({preventScroll: true});
+    }
+    alignPreview(flash);
+    highlightPosition(true);
+    moving = false;
+}
+
+function toggleReadMode() {
+    const target = position;
+    reading = !reading;
+    get('readbutton').setAttribute('aria-pressed', reading);
+    get('readbutton').querySelector('span').textContent = reading ? 'Edit' : 'Read';
+    get('readbutton').querySelector('i').textContent = reading ? 'edit' : 'chrome_reader_mode';
+    get('readbutton').title = reading ? 'Return to editor (Alt+R)' : 'Reading mode (Alt+R)';
+    get('in').classList.toggle('hidden', reading);
+    out.classList.toggle('focused', reading);
+    if (!reading) editor.refresh();
+    goTo(target);
+    queueSave();
+}
+
+// Ignore scroll events generated by our own jumps, including clamped jumps
+// near the document end. Manual reading scrolls establish a new return point.
+out.addEventListener('scroll', () => {
+    if (moving || loading || !out.clientHeight || Math.abs(out.scrollTop - expectedPreview) < 1) return;
+    expectedPreview = out.scrollTop;
+    let lo = 0, hi = blocks.length;
+    while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (blockTop(blocks[mid].node) < out.scrollTop + 30) lo = mid + 1;
+        else hi = mid;
+    }
+    const block = blocks[lo - 1];
+    let line = 0;
+    if (block && out.scrollTop > 0) {
+        const offset = Math.max(0, out.scrollTop + 24 - blockTop(block.node));
+        line = block.line + Math.min(block.end - block.line - 1,
+            Math.floor(offset * (block.end - block.line) / Math.max(1, block.node.offsetHeight)));
+    }
+    position = cleanPos({line, ch: 0});
+    highlightPosition(true);
+    queueSave();
+});
+
+editor.on('scroll', () => {
+    if (moving || loading || reading) return;
+    const info = editor.getScrollInfo();
+    if (Math.abs(info.top - expectedEditor) < 1) return;
+    expectedEditor = info.top;
+    const cursor = editor.charCoords(editor.getCursor(), 'local');
+    if (cursor.top >= info.top && cursor.top <= info.top + info.clientHeight) return;
+    position = {line: editor.lineAtHeight(info.top + 28, 'local'), ch: 0};
+    highlightPosition(true);
+    alignPreview();
+    queueSave();
+});
+
+editor.on('cursorActivity', () => {
+    if (loading || moving || reading) return;
+    position = cleanPos(editor.getCursor());
+    highlightPosition(true);
+    const node = atOrBefore(blocks, position.line)?.node;
+    if (node && out.clientHeight) {
+        const top = blockTop(node) - out.scrollTop;
+        if (top < 0 || top > out.clientHeight - 48) alignPreview();
+    }
+    queueSave();
+});
+
+function documentFocus() {
+    if (reading) out.focus({preventScroll:true});
+    else editor.focus();
+}
+
+function setNavigation(open, focus = false) {
+    const changed = open === nav.hidden;
+    nav.hidden = !open;
+    const drawer = open && compact.matches;
+    get('shade').hidden = !drawer;
+    get('navbar').inert = drawer;
+    get('panes').inert = drawer;
+    get('navtoggle').setAttribute('aria-expanded', open);
+    if (!compact.matches && !reading && changed) editor.refresh();
+    if (focus) {
+        if (open) { field.focus(); field.select(); }
+        else documentFocus();
+    }
+    if (!compact.matches) alignPreview();
+    if (open) highlightPosition(true);
+}
+
+function selectTab(which, focus = false) {
+    tab = which;
+    get('chapters').setAttribute('aria-pressed', tab === 'chapters');
+    get('bookmarks').setAttribute('aria-pressed', tab === 'bookmarks');
+    get('newmark').hidden = tab !== 'bookmarks';
+    field.value = '';
+    field.placeholder = tab === 'chapters' ? 'Find a chapter' : 'Find a bookmark';
+    field.setAttribute('aria-label', field.placeholder);
+    drawEntries();
+    entries.scrollTop = 0;
+    setNavigation(true, focus);
+}
+
+function part(parent, tag, cls, text) {
+    const node = document.createElement(tag);
+    node.className = cls;
+    node.textContent = text;
+    parent.append(node);
+    return node;
+}
+
+function drawEntries() {
+    const oldScroll = entries.scrollTop;
+    const query = field.value.toLocaleLowerCase().trim();
+    entries.replaceChildren();
+    const list = tab === 'chapters' ? headings : marks;
+    const fragment = document.createDocumentFragment();
+    for (const item of list) {
+        item.button = null;
+        if (!item.name.toLocaleLowerCase().includes(query)) continue;
+        const row = part(fragment, 'div', 'entry', '');
+        const jump = item.button = part(row, 'button', 'jump', '');
+        const context = item.parent && query ? ' · ' + item.parent : '';
+        const label = item.name + context + ', line ' + (item.line + 1);
+        jump.setAttribute('aria-label', label);
+        jump.title = label;
+        if (item.level) {
+            row.style.setProperty('--indent', (item.level - 1) * 9 + 'px');
+            part(jump, 'span', 'level', 'H' + item.level);
+        } else {
+            part(jump, 'i', 'material-icons', 'bookmark').setAttribute('aria-hidden', true);
+        }
+        const title = part(jump, item.level === 1 ? 'strong' : 'span', 'name', item.name);
+        if (context) part(title, 'small', 'parent', item.parent);
+        part(jump, 'span', 'line', item.line + 1);
+        jump.onclick = () => {
+            if (compact.matches) setNavigation(false);
+            goTo(item);
+            queueSave();
+        };
+        if (!item.level) {
+            for (const [verb, icon] of [['Rename','edit'],['Remove','delete']]) {
+                const action = part(row, 'button', 'modify', '');
+                action.title = verb + ' bookmark';
+                action.setAttribute('aria-label', verb + ' bookmark ' + label);
+                part(action, 'i', 'material-icons', icon).setAttribute('aria-hidden', true);
+                action.onclick = () => editMark(verb, item);
+            }
+        }
+    }
+    if (!fragment.childElementCount) {
+        const msg = query ? 'No matching ' + tab + '.' : tab === 'chapters' ?
+            'Headings in your document will appear here.' : 'No bookmarks yet.';
+        const empty = part(fragment, 'div', 'empty', msg);
+        if (!query && tab === 'bookmarks') {
+            part(empty, 'br', '', '');
+            part(empty, 'button', '', 'Add bookmark').onclick = () => editMark('Add');
+        }
+    }
+    entries.append(fragment);
+    entries.scrollTop = oldScroll;
+    highlightPosition();
+}
+
+function addMark(name, pos) {
+    const point = cleanPos(pos);
+    const mark = {name, ...point, marker: editor.setBookmark(point, {insertLeft:true})};
+    marks.push(mark);
+    return mark;
+}
+
+function editMark(verb, item) {
+    const dialog = get('markdialog');
+    const name = get('markname');
+    const remove = verb === 'Remove';
+    const target = item || {...position};
+    const chapter = atOrBefore(headings, target.line);
+    const title = verb + ' bookmark';
+    get('marktitle').textContent = title + (remove ? '?' : '');
+    get('place').textContent = (remove ? '“' + item.name + '” · ' : '') +
+        'Line ' + (target.line + 1) + (chapter ? ' · ' + chapter.name : '');
+    name.value = item?.name || chapter?.name || '';
+    name.setCustomValidity('');
+    name.disabled = remove;
+    name.oninput = () => name.setCustomValidity(name.value.trim() ? '' : 'Enter a bookmark name.');
+    get('marklabel').hidden = remove;
+    get('confirmmark').textContent = remove ? 'Remove' : title;
+    get('confirmmark').classList.toggle('danger', remove);
+    get('markform').onsubmit = event => {
+        event.preventDefault();
+        if (remove) {
+            item.marker.clear();
+            marks.splice(marks.indexOf(item), 1);
+        } else if (item) item.name = name.value.trim();
+        else item = addMark(name.value.trim(), target);
+        dialog.close();
+        selectTab('bookmarks');
+        const next = remove ? get('newmark') : item.button;
+        next.focus();
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+        saveInBrowser(false);
+    };
+    dialog.showModal();
+    if (remove) get('cancelmark').focus();
+    else { name.focus(); name.select(); }
+}
+
+get('cancelmark').onclick = get('cancel-x').onclick = () => get('markdialog').close();
+get('navtoggle').onclick = () => {
+    setNavigation(nav.hidden, !compact.matches);
+    if (compact.matches && !nav.hidden) get(tab).focus();
+};
+get('close-nav').onclick = get('shade').onclick = () => setNavigation(false, true);
+get('chapters').onclick = () => selectTab('chapters');
+get('bookmarks').onclick = () => selectTab('bookmarks');
+get('addbookmark').onclick = get('newmark').onclick = () => editMark('Add');
+field.oninput = () => { drawEntries(); entries.scrollTop = 0; };
+nav.addEventListener('keydown', event => {
+    const jumps = Array.from(entries.querySelectorAll('.jump'));
+    const index = jumps.indexOf(event.target);
+    if (event.isComposing) return;
+    if (event.key === 'Enter' && event.target === field) {
+        event.preventDefault();
+        jumps[0]?.click();
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const next = index + (event.key === 'ArrowDown' ? 1 : -1);
+        if (next < 0) field.focus();
+        else jumps[Math.min(next, jumps.length - 1)]?.focus();
+    } else if (event.key === 'Escape' && field.value) {
+        event.preventDefault();
+        event.stopPropagation();
+        field.value = '';
+        drawEntries();
+        field.focus();
+    } else if (compact.matches && event.key === 'Tab') {
+        const buttons = Array.from(nav.querySelectorAll('button:not([hidden]),input'));
+        if (event.shiftKey && event.target === buttons[0]) {
+            event.preventDefault();
+            buttons.at(-1).focus();
+        } else if (!event.shiftKey && event.target === buttons.at(-1)) {
+            event.preventDefault();
+            buttons[0].focus();
+        }
+    }
+});
+
+// Keep the original UTF-8 text for an unchanged file, including its line
+// endings. CodeMirror exposes a normalized LF buffer for positions and edits.
+function markdownSource() {
+    const value = editor.getValue();
+    return value === normalized ? original : editor.getValue(lineEnd);
+}
+
+function workspaceState() {
+    return {
+        type: 'markdown-editor-workspace',
+        version: 1,
+        markdown: markdownSource(),
+        bookmarks: marks.map(({name, line, ch}) => ({name, line, ch})),
+        cursor: {...position}
+    };
+}
+
+const storageKey = 'markdown-editor.workspace';
+function saveInBrowser(announce = true) {
+    clearTimeout(saveTimer);
+    const state = workspaceState();
+    try {
+        localStorage.setItem('content', state.markdown);
+        localStorage.setItem(storageKey, JSON.stringify(state));
+        dirty = false;
+        get('saveState').textContent = 'Saved';
+        if (announce) notify('Document and bookmarks saved in this browser.');
+    } catch {
+        dirty = true;
+        get('saveState').textContent = 'Unsaved';
+        notify('Browser save failed. Download a workspace to keep your changes.');
+    }
+}
+
+function queueSave() {
+    if (loading || location.hash && !dirty) return;
+    dirty = true;
+    get('saveState').textContent = 'Saving…';
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => saveInBrowser(false), 400);
+}
+
+function validWorkspace(data) {
+    if (!data || data.type !== 'markdown-editor-workspace' || data.version !== 1 ||
+        typeof data.markdown !== 'string' || !Array.isArray(data.bookmarks)) return false;
+    const lines = data.markdown.split(/\r\n?|\n/);
+    const validPoint = p => p && Number.isInteger(p.line) && p.line >= 0 && p.line < lines.length &&
+        Number.isInteger(p.ch) && p.ch >= 0 && p.ch <= lines[p.line].length;
+    return validPoint(data.cursor) && data.bookmarks.every(m =>
+        validPoint(m) && typeof m.name === 'string' && m.name.trim());
+}
+
+function loadDocument(text, bookmarks = [], cursor = origin) {
+    loading = true;
+    marks.forEach(m => m.marker.clear());
+    marks = [];
+    original = text;
+    lineEnd = text.match(/\r\n?|\n/)?.[0] || '\n';
+    editor.setValue(text);
+    normalized = editor.getValue();
+    editor.clearHistory();
+    editor.operation(() => bookmarks.forEach(m => addMark(m.name, m)));
+    field.value = '';
+    update(editor);
+    goTo(cursor, !compact.matches, false);
+    entries.scrollTop = 0;
+    highlightPosition(true);
+    loading = false;
+}
+
+editor.on('change', (cm, change) => {
+    if (loading) return;
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    for (const mark of marks) {
+        let pos = mark.marker.find();
+        if (!pos) {
+            // A replacement consumed the point. Keep the named bookmark
+            // at the start of that edit, then resume native marker tracking.
+            pos = cleanPos(change.from);
+            mark.marker.clear();
+            mark.marker = cm.setBookmark(pos, {insertLeft:true});
+        }
+        mark.line = pos.line;
+        mark.ch = pos.ch;
+    }
+    update(cm);
+    queueSave();
+});
+
+async function openFile(file) {
+    if (!file) return;
+    let text, data;
+    try {
+        text = new TextDecoder('utf-8', {ignoreBOM:true}).decode(await file.arrayBuffer());
+        if (/\.(?:workspace|json)$/i.test(file.name)) {
+            data = JSON.parse(text);
+            if (!validWorkspace(data)) throw new Error();
+        }
+    } catch {
+        notify('Could not open this file. Choose Markdown or a saved workspace.');
+        return;
+    }
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    if (data) loadDocument(data.markdown, data.bookmarks, data.cursor);
+    else loadDocument(text);
+    saveInBrowser(false);
+}
+
+get('fileInput').onchange = event => {
+    openFile(event.target.files[0]);
+    event.target.value = '';
+};
+document.addEventListener('dragover', event => {
+    if (event.dataTransfer.types.includes('Files')) event.preventDefault();
+});
+document.addEventListener('drop', event => {
+    if (!event.dataTransfer.files.length) return;
+    event.preventDefault();
+    event.stopPropagation();
+    openFile(event.dataTransfer.files[0]);
+}, true);
+
+function downloadWorkspace() {
+    save(JSON.stringify(workspaceState(), null, 2), downloadName('.workspace.json'));
+}
+
+get('saveas-markdown').onclick = () => { saveAsMarkdown(); hideMenu(); };
+get('saveas-html').onclick = () => { saveAsHtml(); hideMenu(); };
+get('saveas-workspace').onclick = () => { downloadWorkspace(); hideMenu(); };
+get('close-menu').onclick = hideMenu;
+get('menu').onclose = () => {
+    if (!compact.matches || nav.hidden) documentFocus();
+};
+get('openbutton').onclick = () => get('fileInput').click();
+get('savebutton').onclick = showMenu;
+get('browsersavebutton').onclick = () => saveInBrowser();
+get('readbutton').onclick = toggleReadMode;
+get('nightbutton').onclick = event => {
+    toggleNightMode(event.currentTarget);
+    event.currentTarget.setAttribute('aria-pressed', document.body.classList.contains('nightmode'));
+};
+get('spellbutton').onclick = event => toggleSpellCheck(event.currentTarget);
+get('sharebutton').onclick = () => { updateHash(); notify('Copy the link from the address bar.'); };
+get('keys').onclick = () => get('shortcuts').showModal();
+get('shortcuts').querySelector('button').onclick = () => get('shortcuts').close();
+
+const more = get('more'), popup = get('moretools');
+function setTools(open) {
+    popup.hidden = !open;
+    more.setAttribute('aria-expanded', open);
+    if (open) popup.querySelector('button').focus();
+}
+more.onclick = () => setTools(popup.hidden);
+document.addEventListener('click', event => {
+    if (!more.contains(event.target) && !popup.hidden) setTools(false);
+});
+document.addEventListener('focusin', event => {
+    if (!popup.hidden && !popup.contains(event.target) && event.target !== more) setTools(false);
+});
+function arrangeTools() {
+    if (narrow.matches) popup.prepend(get('openbutton'), get('browsersavebutton'), get('savebutton'));
+    else get('tools').append(get('openbutton'), get('browsersavebutton'), get('savebutton'));
+    if (narrow.matches) get('spellbutton').before(get('nightbutton'));
+    else more.before(get('nightbutton'));
+    setTools(false);
+}
+
+document.addEventListener('keydown', event => {
+    if (event.isComposing || document.querySelector('dialog[open]')) return;
+    if (event.key === 'Escape') {
+        if (!popup.hidden) { setTools(false); more.focus(); }
+        else if (!nav.hidden && (compact.matches || nav.contains(event.target))) {
+            if (compact.matches) setNavigation(false);
+            documentFocus();
+        }
+        return;
+    }
+    if ((event.ctrlKey || event.metaKey) && event.code === 'KeyS') {
+        event.preventDefault();
+        if (event.shiftKey) showMenu();
+        else saveInBrowser();
+        return;
+    }
+    if (!event.altKey || event.ctrlKey || event.metaKey) return;
+    if (!['KeyO', 'KeyB', 'KeyM', 'KeyR'].includes(event.code)) return;
+    event.stopPropagation();
+    switch (event.code) {
+        case 'KeyO': selectTab('chapters', true); break;
+        case 'KeyB': selectTab('bookmarks', true); break;
+        case 'KeyM': editMark('Add'); break;
+        case 'KeyR':
+            if (compact.matches) setNavigation(false);
+            toggleReadMode();
+            break;
+        default: return;
+    }
+    event.preventDefault();
+}, true);
+
+compact.onchange = () => setNavigation(!compact.matches);
+narrow.onchange = arrangeTools;
+window.addEventListener('resize', () => {
+    if (!reading) editor.refresh();
+    alignPreview();
+});
+window.addEventListener('pagehide', () => { if (dirty) saveInBrowser(false); });
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden && dirty) saveInBrowser(false);
+});
+
+function start() {
+    arrangeTools();
+    setNavigation(!compact.matches);
+    let text = editor.getValue(), saved, shared = false;
+    try {
+        const legacy = localStorage.getItem('content');
+        if (legacy !== null) text = legacy;
+        const data = JSON.parse(localStorage.getItem(storageKey));
+        if (validWorkspace(data) && data.markdown === text) saved = data;
+        if (legacy !== null) get('saveState').textContent = 'Saved';
+    } catch { /* Browser storage may be disabled. */ }
+    if (location.hash) {
+        try {
+            const link = location.hash.slice(1).replace(/^view:/, '');
+            text = decodeURIComponent(escape(RawDeflate.inflate(atob(link))));
+            if (text !== saved?.markdown) saved = undefined;
+            shared = true;
+        } catch { notify('Could not open the shared document.'); }
+    }
+    const params = new URLSearchParams(location.search);
+    loadDocument(text, saved?.bookmarks, saved?.cursor);
+    if (params.get('dark') === 'true') get('nightbutton').click();
+    if (params.get('reading') === 'true' || shared && params.get('reading') !== 'false') toggleReadMode();
+}
+start();

@@ -147,7 +147,8 @@ for origin in all_files:
         suffix in raster or suffix in records
     )
     retained = origin in protected_files or bool(protected_trees.intersection(origin.parents))
-    if suffix == ".zip" or (candidate and not retained):
+    historical_preview = origin.is_relative_to(source / "arena/images") and not origin.is_relative_to(source / "arena/images/transfer") and suffix in raster
+    if suffix == ".zip" or historical_preview or (candidate and not retained):
         archives[origin] = origin
     elif candidate:
         retained_runtime.append(origin)
@@ -428,6 +429,13 @@ for origin in all_files:
             content = scope_preview_storage_events(content, origin)
         content = apply_indexing_policy(content, origin)
         target.write_text(content)
+    elif origin.parent == source / "arena/runs" and suffix == ".json":
+        # Arena record image paths are relative to the Arena page, not runs/.
+        record = json.loads(origin.read_text())
+        for field in ("screenshots", "activeScreenshots"):
+            for name, value in record.get(field, {}).items():
+                record[field][name] = archive_url(value, source / "arena/data.js")
+        target.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n")
     elif origin in runtime_files and suffix in {".js", ".mjs", ".css"}:
         content = origin.read_text()
         target.write_text((rewrite_css if suffix == ".css" else rewrite_script)(content, origin))

@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dilution desk</title>
+<style>
+:root{--ink:#152947;--sub:#536781;--blue:#174ecb;--line:#dbe3ed;--pale:#edf4ff;--red:#ad291b;--radius:16px;--control:9px;font:15px/1.4 "Inter","Segoe UI",Arial,sans-serif;color:var(--ink);background:#f6f8fc;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{padding-bottom:36px}
+button,input,textarea{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:0;border-radius:var(--control);font-size:14px;font-weight:600;padding:0 13px;min-height:40px;cursor:pointer;white-space:nowrap}
+button:hover{background:#e4ecfb}button:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--blue);color:white;box-shadow:0 2px 4px #193c7b15}
+button.primary:hover{background:#103cab}
+:focus-visible{outline:3px solid #4085ef;outline-offset:2px}
+button.icon{width:40px;min-width:40px;padding:0;color:var(--sub)}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85;flex-shrink:0}
+[hidden]{display:none!important}
+.wrap{width:min(1112px,94%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header section,.tools,.brand,.project,.sectionTitle,.stocktitle,.stockline,.status,.stockfields,.who,.duo,.actions,.preview{display:flex;align-items:center}
+header section{justify-content:space-between;min-height:70px}
+.brand{gap:10px;font-weight:700;font-size:21px;letter-spacing:-.75px}
+.tools{gap:5px;position:relative}
+.tools button{color:#304560}
+#save{display:flex;align-items:center;gap:7px;color:var(--sub);font-size:13px;margin-right:17px}
+#save:before{content:"";height:7px;width:7px;border-radius:100%;background:#178959}
+#save.bad:before{background:var(--red)}
+#export{background:white;border:1px solid #cad6e5;margin-left:4px}
+#export:hover{background:#f6f9ff}
+#menu{position:absolute;top:calc(100% + 6px);right:0;z-index:4;background:white;box-shadow:0 8px 32px #12294f26;border:1px solid var(--line);padding:5px;border-radius:12px}
+#menu button{display:flex;width:100%;justify-content:flex-start}
+h1{min-width:0;overflow-wrap:anywhere}.project{justify-content:space-between;padding:28px 0 22px;gap:16px}
+#projectName{font-size:clamp(24px,2.7vw,32px);font-weight:700;letter-spacing:-1.1px;line-height:1.2;white-space:normal;text-align:left;padding:0;min-width:0;overflow-wrap:anywhere;gap:12px}
+#projectName svg,.stocktitle svg,.who svg.ico{color:#6a7e9a;width:16px}
+#projectName:hover,.stocktitle:hover,.who:hover{background:transparent;color:var(--blue)}
+#notes{color:var(--sub);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.stock{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;background:linear-gradient(101deg,#e3efff,#eef5ff);border-radius:var(--radius);padding:23px 32px 23px 18px;gap:4%}
+.stockline{gap:18px;min-width:0}
+#bottle{flex:0 0 96px;width:96px;height:134px}
+.spec{flex:1;min-width:0}
+.stocktitle{justify-content:flex-start;font-size:19px;letter-spacing:-.4px;padding:0;min-height:32px;margin-bottom:12px;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.stockfields{gap:14px;align-items:flex-start}.stockfields>.field{flex:1;max-width:186px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.caption,.dialogLabel{font-size:13px;line-height:1.4;font-weight:400;color:#435977}
+.box{display:flex;align-items:center;border-radius:var(--control);border:1px solid #c5d2e3;background:white;padding-right:12px;gap:5px;min-height:42px}
+.box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #2861da1c}
+.box input{border:0;outline:none;font-size:16px;min-width:0;width:100%;border-radius:inherit;padding:9px 0 9px 12px;font-weight:400;background:transparent;font-variant-numeric:tabular-nums}
+.unit{font-size:14px;color:var(--sub);font-weight:400}
+.box:has([aria-invalid=true]){border-color:var(--red)}
+.error,#save.bad{font-size:13px;color:var(--red);line-height:1.4;overflow-wrap:anywhere}
+.error:empty{display:none}
+.balance{border-left:1px solid #cbdcf1;padding-left:9%;min-width:0}
+.status{justify-content:space-between;gap:8px;font-weight:600;color:#3f5473}
+#left{display:block;font-size:36px;font-weight:700;letter-spacing:-1.2px;line-height:1.15;color:#1043b4;overflow-wrap:anywhere;margin-top:4px}
+#left small{font-size:20px;letter-spacing:0}
+#bar{height:10px;overflow:hidden;border-radius:6px;background:#cddff9;margin:14px 0 8px}
+#level{height:100%;background:#215ad6;border-radius:6px;transition:width .18s ease}
+#needed{font-size:14px;color:#405779;overflow-wrap:anywhere}
+.balance.danger #left,.danger .status,.danger #needed{color:var(--red)}
+.danger #level{background:var(--red)}
+#alert{position:sticky;top:0;z-index:2;background:#fff0eb;border-bottom:1px solid #f0b5ac;padding:11px 16px;display:flex;align-items:center;justify-content:center;gap:8px;color:#9a2717;font-weight:600;font-size:14px;text-align:left;overflow-wrap:anywhere}
+.sectionTitle{justify-content:space-between;margin:28px 0 14px}
+h2{font-size:22px;letter-spacing:-.6px}
+#count{font-size:16px;color:var(--sub);font-weight:500;margin-left:7px}
+.ledger{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 5px #20344c04}
+.row{display:grid;grid-template-columns:minmax(155px,1.7fr) minmax(120px,1fr) minmax(112px,1fr) minmax(100px,.94fr) minmax(100px,.94fr) 40px;align-items:center;gap:clamp(14px,2.25vw,34px);padding:15px 22px}
+.head,.total{background:#f0f4fa}
+.head{border-radius:var(--radius) var(--radius) 0 0;padding-block:13px;line-height:1.3;font-size:13px;font-weight:400;color:#415673}
+.head span{display:flex;align-items:center;gap:6px}
+.head span:nth-child(n+4){justify-content:flex-end}
+.head svg.ico{width:15px}
+.item{border-top:1px solid #e5ebf3}
+.who{gap:13px;text-align:left;justify-content:flex-start;white-space:normal;min-width:0;padding:0;font-size:16px;letter-spacing:-.2px}
+.who .glass{flex-shrink:0;width:38px;height:48px}
+.who span{text-align:left;overflow-wrap:anywhere;min-width:0}
+.who small{display:block;color:var(--sub);font-weight:400;font-size:14px;letter-spacing:0;white-space:pre-wrap;margin-top:2px}
+.who svg.ico{width:14px;opacity:0}
+.who:hover svg.ico,.who:focus svg.ico{opacity:1}
+.item .caption,.amount .caption{display:none}.field input{scroll-margin-top:86px}#projectName,.stocktitle{max-width:100%}
+.amount{text-align:right;font-size:18px;font-weight:600;letter-spacing:-.3px;min-width:0;overflow-wrap:anywhere}
+.amount small{font-size:13px;font-weight:400;color:var(--sub);letter-spacing:0}
+.stockamount,.head .stockamount{color:#184ebf}
+button.delete:hover{background:#ffefef;color:var(--red)}
+.total{border-radius:0 0 var(--radius) var(--radius);font-weight:600;border-top:1px solid var(--line);padding-block:18px}
+.total strong{grid-column:span 2;font-size:16px}
+.total .final{text-align:left;padding-left:12px}
+#empty{text-align:center;padding:42px 12px}
+#empty p{color:var(--sub);margin-top:6px}
+dialog{width:min(440px,94vw);padding:25px;border:0;border-radius:18px;color:var(--ink);box-shadow:0 15px 60px #1727472b;max-height:94dvh}
+dialog::backdrop{background:#15294759}
+.dialogLabel{display:block;margin:18px 0 6px}
+input.text,textarea{width:100%;font-size:16px;border:1px solid #bfcde0;border-radius:var(--control);padding:10px 12px}
+textarea{resize:vertical;min-height:74px}
+.duo{gap:12px;margin-top:14px;align-items:flex-start}
+.duo .field{flex:1}
+.preview{justify-content:space-between;flex-wrap:wrap;margin:16px 0;background:var(--pale);padding:12px;border-radius:10px;gap:6px;overflow-wrap:anywhere;font-size:14px}
+.actions{justify-content:flex-end;margin-top:19px;gap:8px}
+#notice{position:fixed;z-index:5;bottom:16px;left:50%;transform:translateX(-50%);padding:12px 18px;background:var(--ink);color:white;border-radius:12px;box-shadow:0 4px 18px #13366c24;width:max-content;max-width:95vw;font-size:14px;overflow-wrap:anywhere}
+#notice.problem{background:#96231b}
+@media(max-width:980px){
+.row{padding-inline:14px;gap:13px}.who{gap:8px}.stock{gap:3%;padding-inline:15px 24px}.balance{padding-left:7%}.stockline{gap:8px}.stockfields{gap:8px}.stocktitle{font-size:18px}
+#bottle{width:74px;flex-basis:74px}.head{font-size:13px}.head span{gap:4px}
+}
+@media(max-width:815px){
+.wrap{width:min(94%,680px)}
+#save{margin-right:3px}.tools{gap:0}.tools button{padding:0 10px}
+.stock{display:block;padding:16px 20px}.stockline{gap:18px}#bottle{flex-basis:82px;width:82px;height:116px}.stockfields>.field{max-width:none}
+.balance{margin-top:14px;border:0;border-top:1px solid #cbdcf1;padding:13px 0 0;display:grid;grid-template-columns:auto auto;align-items:baseline;gap:4px 10px}
+#left{font-size:25px;justify-self:end;margin:0}#left small{font-size:16px}#bar,#needed{grid-column:1/-1}#bar{margin:5px 0 2px;height:8px}
+.project{display:block;padding:18px 0 15px}#notes{margin-top:4px}.sectionTitle{margin:19px 0 12px}
+.ledger{border:0;overflow:hidden;box-shadow:none}.row.head{display:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding:14px 17px 16px;background:white;border:none;border-radius:0;margin:0}.row.item+.item{border-top:1px solid var(--line)}
+.who{grid-column:1/-1;grid-row:1;padding-right:48px;gap:11px}.who svg.ico{opacity:1}
+.delete{grid-column:2;grid-row:1;justify-self:end;z-index:1}
+.item .caption,.amount .caption{display:block}.amount{text-align:left;padding:2px 0}
+.amount .caption{margin-bottom:3px;font-weight:400;letter-spacing:0}
+.total{background:#e6effe}.total .final{text-align:right;padding:0;background:none}.total strong{grid-column:span 1}
+}
+@media(max-width:630px){
+.wrap{width:calc(100% - 28px)}header section{min-height:60px}
+.brand{font-size:18px;gap:7px}.brand>svg{width:26px}
+#save{font-size:12px;justify-content:center;margin:0}.tools .word{display:none}
+.tools button{min-width:40px;padding:0}.tools #export{font-size:13px;padding:0 9px;gap:4px}#export svg:first-child{display:none}
+#menu button{padding:0 15px}
+#save{display:none}#save.bad{display:block;position:absolute;background:#fff2ed;right:0;top:100%;white-space:nowrap;padding:3px 8px;z-index:2}
+#projectName{font-size:24px;min-height:32px}
+#notes{font-size:13px}
+.stock{padding:13px 14px 14px}.stockline{gap:10px}.stocktitle{font-size:17px;margin-bottom:7px}#bottle{width:60px;flex-basis:60px;height:97px}
+.stockfields>.field{flex:auto;width:50%}.stockfields .caption{font-size:12px}
+.box{padding-right:8px}.box input{padding-left:9px}.unit{font-size:13px}
+.sectionTitle h2{font-size:20px}.tools button,#add,.delete{min-height:43px}
+dialog{padding:20px}.row{gap:12px}.status{font-size:14px}
+}
+@media(max-width:375px){
+.brand{font-size:16px;gap:4px}.brand>svg{width:21px}.wrap{width:calc(100% - 20px)}
+#bottle{display:none}.row{padding:12px;gap:10px}.caption{font-size:12px}.amount{padding:2px 0}
+.tools #export{padding-inline:6px}.tools button{min-width:37px}.stock{padding:12px}.project{padding:13px 0}.tools #export svg{width:14px}
+}
+@media(prefers-reduced-motion:reduce){#level{transition:none}}
+</style>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="edit" viewBox="0 0 24 24"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m8 4-5 5 5 5M3 9h11a6 6 0 0 1 0 12H9"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="load" viewBox="0 0 24 24"><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4m-8 0V3m-5 5 5-5 5 5"/></symbol>
+<symbol id="savefile" viewBox="0 0 24 24"><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M12 3v12m-5-5 5 5 5-5"/></symbol>
+<symbol id="remove" viewBox="0 0 24 24"><path d="M3 6h18M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14m-4-1V3H9v3m1 4v7m4-7v7"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="droplet" viewBox="0 0 24 24"><path d="M12 2C9 7 5 10 5 14a7 7 0 0 0 14 0c0-4-4-7-7-12Z"/></symbol>
+<symbol id="warning" viewBox="0 0 24 24"><path d="M10 4a2.3 2.3 0 0 1 4 0L23 20H1ZM12 10v4m0 3h.01"/></symbol>
+<linearGradient id="ink"><stop stop-color="#113eb9"/><stop offset=".22" stop-color="#216afa"/><stop offset=".62" stop-color="#174ed3"/><stop offset="1" stop-color="#0e308e"/></linearGradient>
+<linearGradient id="shine"><stop stop-color="#00235a" stop-opacity=".2"/><stop offset=".15" stop-color="white" stop-opacity=".4"/><stop offset=".4" stop-color="white" stop-opacity=".09"/><stop offset=".83" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="#092478" stop-opacity=".24"/></linearGradient>
+</defs></svg>
+<header><section class="wrap">
+<div class="brand"><svg aria-hidden="true" width="32" height="36" viewBox="0 0 32 36"><path fill="#1655df" d="M16 0C12 6 2 16 2 22a14 14 0 0 0 28 0C30 15 21 7 16 0Z"/><path d="M2 22q5-6 14-2t14 0q1 11-10 15Q4 38 2 22" fill="#103998"/><path d="M7 22q1 7 8 8" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>Dilution desk</div>
+<div class="tools">
+<span id="save" role="status">Saved locally</span>
+<button id="undo" title="Undo (Ctrl or ⌘ Z)" aria-label="Undo"><svg class="ico"><use href="#back"/></svg><span class="word">Undo</span></button>
+<button id="import" title="Import JSON" aria-label="Import JSON"><svg class="ico"><use href="#load"/></svg><span class="word">Import JSON</span></button>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<button id="export" aria-expanded="false" aria-controls="menu"><svg class="ico"><use href="#savefile"/></svg>Export<svg class="ico"><use href="#down"/></svg></button>
+<div id="menu" hidden><button id="json">Export JSON</button><button id="csv">Itemized CSV</button></div>
+</div>
+</section></header>
+<div id="alert" role="alert" hidden><svg class="ico"><use href="#warning"/></svg><span></span></div>
+<main class="wrap">
+<div class="project">
+<h1><button id="projectName" title="Edit workshop title and notes"><span></span><svg class="ico"><use href="#edit"/></svg></button></h1>
+<p id="notes"></p>
+</div>
+<section class="stock" aria-label="Stock solution">
+<div class="stockline">
+<svg id="bottle" aria-hidden="true" viewBox="0 0 100 144">
+<ellipse cx="51" cy="132" rx="41" ry="6" fill="#628cc9" opacity=".17"/>
+<path d="M33 22h34v12q0 4 7 8 14 7 14 22v55q0 13-13 13H25q-13 0-13-13V64q0-15 14-22 7-4 7-8Z" fill="#f7fcff" stroke="#91b4e3" stroke-width="2"/>
+<path d="M16 64q20-5 34 0t34 0v54q0 10-10 10H26q-10 0-10-10Z" fill="url(#ink)"/>
+<ellipse cx="50" cy="64" rx="34" ry="3.5" fill="#4987ff"/>
+<path d="M33 24h34v10q0 4 7 8 14 7 14 22v55q0 13-13 13H25q-13 0-13-13V64q0-15 14-22 7-4 7-8Z" fill="url(#shine)"/>
+<path d="M25 81V62q0-8 7-12" stroke="#fff" opacity=".68" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="29" y="7" width="42" height="21" rx="5" fill="#17346d"/><path d="M33 11h34" stroke="#5773a4" stroke-width="2"/>
+<path d="M33 16h34" stroke="#40629b" stroke-width="8" stroke-dasharray="2 3"/>
+<path d="M29 34h42" stroke="#6f9bd5" stroke-width="3" stroke-linecap="round"/>
+<rect x="30" y="76" width="40" height="40" rx="5" fill="#eff6ff"/>
+<path d="M50 83Q40 95 40 100a10 10 0 0 0 20 0q0-5-10-17" fill="url(#ink)"/>
+<path d="M44 100q0 4 4 5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>
+<div class="spec">
+<button class="stocktitle" title="Edit stock name"><span></span><svg class="ico"><use href="#edit"/></svg></button>
+<div id="stockFields" class="stockfields"></div></div>
+</div>
+<div class="balance" aria-live="polite">
+<div class="status">Stock left</div><span id="left"></span>
+<div id="bar" aria-hidden="true"><div id="level"></div></div>
+<p id="needed"></p>
+</div>
+</section>
+<section aria-label="Mixtures">
+<div class="sectionTitle"><h2>Mixtures<span id="count"></span></h2><button class="primary" id="add"><svg class="ico"><use href="#plus"/></svg>Add mixture</button></div>
+<div class="ledger">
+<div class="head row" aria-hidden="true"><span>Mixture</span><span>Concentration</span><span>Final volume</span><span class="stockamount"><svg class="ico" style="fill:currentColor"><use href="#droplet"/></svg>Stock</span><span><svg class="ico"><use href="#droplet"/></svg>Water</span></div>
+<div id="rows"></div>
+<div id="empty" hidden><h2>No mixtures yet</h2><p>Add a mixture to start measuring.</p></div>
+<div class="row total"><strong>Totals</strong><div class="amount final"></div><div class="amount stockamount"></div><div class="amount water"></div></div>
+</div>
+</section>
+</main>
+<dialog aria-labelledby="heading"><form id="form" novalidate>
+<h2 id="heading"></h2>
+<label class="dialogLabel" id="nameLabel" for="name">Mixture name</label>
+<input class="text" id="name" autocomplete="off">
+<div id="formNumbers" class="duo"></div>
+<div id="preview" class="preview"></div>
+<div id="noteGroup"><label class="dialogLabel" id="noteLabel" for="note">Note</label><textarea rows="3" id="note"></textarea></div>
+<p class="error" role="alert" id="formError"></p>
+<div class="actions"><button type="button" id="cancel">Cancel</button><button type="submit" class="primary" id="apply">Save</button></div>
+</form></dialog>
+<div id="notice" role="status" hidden></div>
+<script id="source" type="application/json">{
+  "schemaVersion": 1,
+  "id": "COLOUR-4",
+  "title": "Blue dye workshop",
+  "stock": {
+    "name": "Blue food colour",
+    "concentration": 12.5,
+    "available": 120
+  },
+  "notes": "Four tables — Léo & Mei\nKeep the two Blue wash labels.",
+  "mixtures": [
+    {
+      "id": "M-01",
+      "name": "Blue wash",
+      "concentration": 2.5,
+      "volume": 150,
+      "note": "Table 1"
+    },
+    {
+      "id": "M-02",
+      "name": "Deep blue",
+      "concentration": 8,
+      "volume": 75,
+      "note": "Table 2"
+    },
+    {
+      "id": "M-03",
+      "name": "Blue wash",
+      "concentration": 0.5,
+      "volume": 240,
+      "note": "Table 3"
+    },
+    {
+      "id": "M-04",
+      "name": "Middle blue",
+      "concentration": 6.25,
+      "volume": 25,
+      "note": "Teacher's sample"
+    }
+  ]
+}</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const key='dilution-desk/workshop-v1';
+const source=JSON.parse($('#source').textContent);
+let plan=source, historyStack=[], draftInvalid=false, noticeTimer;
+try{
+  const local=JSON.parse(localStorage.getItem(key));
+  if(local){plan=local.plan;historyStack=local.historyStack}
+}catch{}
+function save(){
+  const status=$('#save');
+  try{
+    localStorage.setItem(key,JSON.stringify({plan,historyStack}));
+    status.classList.remove('bad');status.textContent='Saved locally';
+  }catch{
+    status.classList.add('bad');status.textContent='Unsaved · export JSON';
+  }
+  $('#undo').disabled=!historyStack.length && !draftInvalid;
+}
+function notice(message,problem=false){
+  const n=$('#notice');
+  clearTimeout(noticeTimer);
+  n.textContent=message;n.classList.toggle('problem',problem);n.hidden=false;
+  noticeTimer=setTimeout(()=>n.hidden=true,problem?6000:2600);
+}
+function change(next,group=false){
+  if(!group){historyStack.push(plan);if(historyStack.length>100)historyStack.shift()}
+  plan=next;save();
+}
+function undo(){
+  closeMenu();
+  if(draftInvalid){render();notice('Unfinished edit discarded');return}
+  if(!historyStack.length)return;
+  plan=historyStack.pop();save();render();notice('Change undone');
+}
+function validate(p){
+  const text=v=>typeof v==='string';
+  const id=v=>text(v)&&v.trim();
+  if(!p||p.schemaVersion!==1||!id(p.id)||!text(p.title)||!text(p.notes)||!p.stock||!text(p.stock.name)||!Array.isArray(p.mixtures))return 'Choose a version 1 workshop JSON with stock and mixtures.';
+  const s=p.stock;
+  if(!Number.isFinite(s.concentration)||s.concentration<=0)return 'Stock concentration must be positive.';
+  if(!Number.isFinite(s.available)||s.available<0)return 'Available stock must be zero or more.';
+  const seen=new Set();
+  for(const [i,m] of p.mixtures.entries()){
+    const label='Mixture '+(i+1);
+    if(!m||!id(m.id)||seen.has(m.id))return label+' needs a unique ID.';
+    seen.add(m.id);
+    if(!text(m.name)||!text(m.note))return label+' needs a name and a note field.';
+    if(!Number.isFinite(m.volume)||m.volume<=0)return label+' needs a positive final volume.';
+    if(!Number.isFinite(m.concentration)||m.concentration<0||m.concentration>s.concentration)return label+' must be between 0 and '+s.concentration+'%.';
+  }
+  return '';
+}
+// Use a common decimal scale. Each row and the totals are rounded only for display.
+function parts(n){
+  const [base,exponent=0]=String(n).split('e');
+  return [BigInt(base.replace('.','')),(base.split('.')[1]||'').length-Number(exponent)];
+}
+function two(a,b=1n){
+  const cents=(a*200n+b)/(2n*b);
+  return (cents/100n)+'.'+String(cents%100n).padStart(2,'0');
+}
+function format(n){
+  const [v,places]=parts(n);
+  return places<0?two(v*10n**BigInt(-places)):two(v,10n**BigInt(places));
+}
+function measures(p){
+  const nums=[p.stock.concentration,p.stock.available,...p.mixtures.flatMap(m=>[m.concentration,m.volume])];
+  const places=nums.reduce((d,n)=>Math.max(d,parts(n)[1]),0);
+  const scale=10n**BigInt(places);
+  function units(n){const [v,d]=parts(n);return v*10n**BigInt(places-d)}
+  const strength=units(p.stock.concentration), denom=strength*scale;
+  const available=units(p.stock.available)*strength;
+  let stock=0n,final=0n;
+  const rows=p.mixtures.map(m=>{
+    const volume=units(m.volume), required=volume*units(m.concentration), total=volume*strength;
+    stock+=required;final+=total;
+    return {stock:two(required,denom), water:two(total-required,denom), fraction:Number(units(m.concentration)*10000n/strength)/10000};
+  });
+  const short=stock>available, delta=short?stock-available:available-stock;
+  return {rows,short,remaining:two(delta,denom),stock:two(stock,denom),water:two(final-stock,denom),volume:two(final,denom),
+    used:short?100:available?Number(stock*10000n/available)/100:0};
+}
+function number(raw){
+  const value=raw.trim();
+  return /^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(value)&&Number.isFinite(Number(value))?Number(value):NaN;
+}
+function field(id,label,unit,value,context=''){
+  const group=document.createElement('label');
+  group.className='field';
+  group.innerHTML='<span class="caption"></span><span class="box"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit"></span></span><span class="error"></span>';
+  group.querySelector('.caption').textContent=label;
+  group.querySelector('.unit').textContent=unit;
+  const input=group.querySelector('input');
+  const error=group.querySelector('.error');
+  input.id=id;error.id=id+'-error';input.setAttribute('aria-describedby',error.id);
+  input.setAttribute('aria-label',label+' ('+unit+')'+(context?' · '+context:''));
+  input.dataset.raw=value??'';
+  input.value=value==null?'':format(value);
+  input.addEventListener('focus',()=>{
+    input.value=input.dataset.raw;input.select();input.grouped=false;
+  });
+  input.addEventListener('input',()=>{
+    input.dataset.raw=input.value;
+    if(input.closest('dialog'))preview();
+    else update(input);
+  });
+  input.addEventListener('blur',()=>{
+    const n=number(input.dataset.raw);
+    if(Number.isFinite(n)&&input.getAttribute('aria-invalid')!=='true')input.value=format(n);
+    input.grouped=false;
+  });
+  input.addEventListener('keydown',event=>{
+    if(input.closest('dialog'))return;
+    if(event.key==='Enter'){event.preventDefault();input.blur()}
+    if(event.key==='Escape'){event.preventDefault();render();document.getElementById(id)?.focus()}
+  });
+  return group;
+}
+function read(id,message,valid){
+  const input=document.getElementById(id),v=number(input.dataset.raw);
+  const ok=Number.isFinite(v)&&valid(v);
+  input.setAttribute('aria-invalid',String(!ok));
+  document.getElementById(id+'-error').textContent=ok?'':message;
+  return v;
+}
+function measureText(value,label){
+  return '<span class="caption">'+label+'</span>'+(value??'—')+(value!=null?' <small>mL</small>':'');
+}
+function showBalance(stats){
+  const problem=!stats||stats.short;
+  $('.balance').classList.toggle('danger',problem);
+  $('.status').textContent=!stats?'Check values':stats.short?'Stock shortage':'Stock left';
+  const amount=stats&&stats.short&&stats.remaining==='0.00'?'&lt;0.01':stats?.remaining;
+  $('#left').innerHTML=stats?amount+' <small>mL</small>':'—';
+  $('#level').style.width=(stats?.used||0)+'%';
+  $('#needed').textContent=stats?stats.stock+' mL needed of '+format(plan.stock.available)+' mL available':'Correct the highlighted fields.';
+  $('#alert').hidden=!problem;
+  $('#alert span').textContent=!stats?'Check the highlighted values. Changes paused.':stats.short?
+    'Stock shortage. Add '+(stats.remaining==='0.00'?'less than 0.01':stats.remaining)+' mL of stock or reduce the mixtures.':'';
+  $('.total .final').innerHTML=measureText(stats?.volume,'Final volume');
+  $('.total .stockamount').innerHTML=measureText(stats?.stock,'Stock');
+  $('.total .water').innerHTML=measureText(stats?.water,'Water');
+  $$('.item').forEach((el,i)=>{
+    const r=stats?.rows[i];
+    el.querySelector('.stockamount').innerHTML=measureText(r?.stock,'Stock');
+    el.querySelector('.water').innerHTML=measureText(r?.water,'Water');
+    const tint=r?'hsl(217, 91%, '+(97-62*Math.sqrt(r.fraction))+'%)':'#e0e5eb';
+    el.querySelector('.glass').style.color=tint;
+  });
+}
+function update(target){
+  const concentration=read('strength','Use more than 0%.',n=>n>0);
+  const available=read('available','Use 0 mL or more.',n=>n>=0);
+  const mixtures=plan.mixtures.map((m,i)=>({
+    ...m,concentration:read('c'+i,concentration>0?'Use 0 to '+concentration+'%.':'Use 0% or more.',n=>n>=0&&(!(concentration>0)||n<=concentration)),
+    volume:read('v'+i,'Use more than 0 mL.',n=>n>0)
+  }));
+  const next={...plan,stock:{...plan.stock,concentration,available},mixtures};
+  draftInvalid=!!validate(next);
+  if(concentration>0&&mixtures.some(m=>m.concentration>concentration)){
+    $('#strength-error').textContent='Below a mixture concentration.';
+    $('#strength').setAttribute('aria-invalid','true');
+  }
+  toggleActions();
+  if(draftInvalid){showBalance(null);return}
+  if(JSON.stringify(next)!==JSON.stringify(plan)){
+    change(next,target.grouped);target.grouped=true;
+  }
+  showBalance(measures(plan));
+}
+function toggleActions(){
+  $('#undo').disabled=!historyStack.length&&!draftInvalid;
+  $$('#add,#projectName,.stocktitle,#export,.who,.delete').forEach(b=>b.disabled=draftInvalid);
+}
+function row(m,i){
+  const el=document.createElement('div');
+  el.className='row item';
+  el.setAttribute('role','group');el.setAttribute('aria-label','Mixture '+(i+1)+' · '+m.name+' · '+m.note);
+  const name=m.name||'Untitled mixture',context=(i+1)+' · '+name+' · '+m.note;
+  el.innerHTML=`
+    <button class="who">
+      <svg class="glass" aria-hidden="true" viewBox="0 0 40 48">
+        <path fill="#f6fbff" stroke="#89a1bd" stroke-width="1.5" d="M3 5h34l-3 5v29q0 5-5 5H10q-5 0-5-5V10Z"/>
+        <path fill="currentColor" d="M7 16q6-2 13 0t12 0v22q0 4-4 4H11q-4 0-4-4Z"/>
+        <path fill="url(#shine)" d="M7 8h25v30q0 4-4 4H11q-4 0-4-4Z"/>
+        <path d="M10 12v25" stroke="white" opacity=".7" stroke-width="2" stroke-linecap="round"/>
+        <path d="M30 12h-7m7 6h-4m4 6h-7m7 6h-4m4 6h-7" stroke="#19396e" stroke-width="1.1"/>
+      </svg><span><b></b><small></small></span><svg class="ico"><use href="#edit"/></svg>
+    </button>
+    <div class="amount stockamount"></div><div class="amount water"></div>
+    <button class="icon delete"><svg class="ico"><use href="#remove"/></svg></button>`;
+  const who=el.querySelector('.who'),del=el.querySelector('.delete');
+  who.querySelector('b').textContent=name;
+  who.querySelector('small').textContent=m.note;
+  who.setAttribute('aria-label','Edit mixture '+context);who.title='Edit mixture and note';
+  who.onclick=()=>edit('mix',i);
+  who.after(field('c'+i,'Concentration','%',m.concentration,context),field('v'+i,'Final volume','mL',m.volume,context));
+  del.setAttribute('aria-label','Remove mixture '+context);del.title='Remove '+name;
+  del.onclick=()=>{
+    change({...plan,mixtures:plan.mixtures.filter((_,j)=>j!==i)});
+    render();notice(name+' removed');
+    const next=$$('.delete');
+    (next[Math.min(i,next.length-1)]||$('#add')).focus({preventScroll:true});
+  };
+  return el;
+}
+function render(){
+  draftInvalid=false;
+  $('#projectName span').textContent=plan.title||'Untitled workshop';
+  $('#notes').textContent=plan.notes;
+  $('.stocktitle span').textContent=plan.stock.name||'Stock solution';
+  $('#stockFields').replaceChildren(field('strength','Concentration','%',plan.stock.concentration,'Stock'),field('available','Available','mL',plan.stock.available,'Stock'));
+  $('#rows').replaceChildren(...plan.mixtures.map(row));
+  $('#count').textContent=plan.mixtures.length;
+  $('#empty').hidden=!!plan.mixtures.length;
+  toggleActions();showBalance(measures(plan));
+}
+
+const dialog=$('dialog');
+let mode,index;
+function nextId(){
+  let i=1;
+  const ids=new Set(plan.mixtures.map(m=>m.id));
+  while(ids.has('M-'+String(i).padStart(2,'0')))i++;
+  return 'M-'+String(i).padStart(2,'0');
+}
+function edit(kind,i=-1){
+  mode=kind;index=i;
+  const mix=kind==='mix', adding=mix&&i<0, workshop=kind==='workshop';
+  const original=mix?plan.mixtures[i]:workshop?plan:plan.stock;
+  $('#heading').textContent=mix?(adding?'Add mixture':'Edit mixture'):workshop?'Edit workshop':'Edit stock';
+  $('#nameLabel').textContent=mix?'Mixture name':workshop?'Workshop title':'Stock name';
+  $('#noteLabel').textContent=workshop?'Workshop notes':'Note';
+  $('#name').value=workshop?plan.title:original?.name??'';
+  $('#note').value=workshop?plan.notes:original?.note??'';
+  $('#noteGroup').hidden=kind==='stock';
+  $('#formNumbers').hidden=$('#preview').hidden=!mix;
+  $('#formError').textContent='';
+  $('#apply').textContent=adding?'Add mixture':'Save';
+  $('#formNumbers').replaceChildren();
+  if(mix){
+    $('#formNumbers').append(field('mixC','Concentration','%',original?.concentration),field('mixV','Final volume','mL',original?.volume));
+    preview();
+  }
+  dialog.showModal();$('#name').focus();$('#name').select();
+}
+function preview(check=false){
+  const c=$('#mixC'),v=$('#mixV');
+  const limit=plan.stock.concentration;
+  const concentration=check||c.dataset.raw?read('mixC','Use 0 to '+limit+'%.',n=>n>=0&&n<=limit):NaN;
+  const volume=check||v.dataset.raw?read('mixV','Use more than 0 mL.',n=>n>0):NaN;
+  if(!check)for(const input of [c,v]){
+    if(!input.dataset.raw){input.removeAttribute('aria-invalid');document.getElementById(input.id+'-error').textContent=''}
+  }
+  const ok=concentration>=0&&concentration<=limit&&volume>0;
+  const box=$('#preview');
+  if(!ok){box.textContent='Stock concentration '+format(limit)+'%';return null}
+  const mixtures=plan.mixtures.slice();
+  const idx=index<0?mixtures.length:index;
+  mixtures[idx]={...(mixtures[idx]||{id:nextId()}),name:$('#name').value,note:$('#note').value,concentration,volume};
+  const updated={...plan,mixtures}, stats=measures(updated),r=stats.rows[idx];
+  box.innerHTML='<span>Stock <b>'+r.stock+' mL</b></span><span>Water <b>'+r.water+' mL</b></span>';
+  if(stats.short)box.innerHTML+='<strong class="error">Stock shortage · '+(stats.remaining==='0.00'?'&lt;0.01':stats.remaining)+' mL</strong>';
+  return updated;
+}
+$('#form').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('#name').value, note=$('#note').value;
+  if(!name.trim()){$('#formError').textContent='Enter a '+(mode==='workshop'?'title.':'name.');$('#name').focus();return}
+  $('#formError').textContent='';
+  const next=mode==='workshop'?{...plan,title:name,notes:note}:mode==='stock'?{...plan,stock:{...plan.stock,name}}:preview(true);
+  if(!next){$('#form [aria-invalid=true]')?.focus();return}
+  if(JSON.stringify(next)!==JSON.stringify(plan))change(next);
+  dialog.close();render();
+  if(mode==='mix'){
+    const el=$$('.who').at(index);
+    el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});
+  }else $(mode==='stock'?'.stocktitle':'#projectName').focus();
+};
+$('#name').oninput=()=>$('#formError').textContent='';
+$('#cancel').onclick=()=>dialog.close();
+$('#projectName').onclick=()=>edit('workshop');
+$('.stocktitle').onclick=()=>edit('stock');
+$('#add').onclick=()=>edit('mix');
+$('#undo').onclick=undo;
+function closeMenu(){
+  $('#menu').hidden=true;
+  $('#export').setAttribute('aria-expanded','false');
+}
+$('#export').onclick=()=>{
+  if(!$('#menu').hidden)return closeMenu();
+  $('#menu').hidden=false;$('#export').setAttribute('aria-expanded','true');$('#json').focus();
+};
+document.addEventListener('click',e=>{if(!e.target.closest('#menu,#export'))closeMenu()});
+document.addEventListener('focusin',e=>{if(!e.target.closest('#menu,#export'))closeMenu()});
+document.addEventListener('keydown',e=>{
+  if(dialog.open)return;
+  if(e.key==='Escape'&&!$('#menu').hidden){closeMenu();$('#export').focus()}
+  if(e.key.toLowerCase()==='z'&&(e.ctrlKey||e.metaKey)&&!e.shiftKey){e.preventDefault();undo()}
+});
+function download(content,ext,type){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));
+  a.download=plan.id.replace(/[^a-z0-9_-]/gi,'_')+'.'+ext;
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  closeMenu();$('#export').focus();
+}
+$('#json').onclick=()=>download(JSON.stringify(plan,null,2)+'\n','json','application/json');
+$('#csv').onclick=()=>{
+  const stats=measures(plan);
+  const headings=['Mixture ID','Name','Note','Concentration (%)','Final volume (mL)','Stock (mL)','Water (mL)','Stock name','Stock concentration (%)','Available (mL)','Total stock needed (mL)','Stock left (mL)','Shortage (mL)','Workshop','Workshop notes'];
+  const rows=plan.mixtures.map((m,i)=>[m.id,m.name,m.note,format(m.concentration),format(m.volume),stats.rows[i].stock,stats.rows[i].water,
+    plan.stock.name,format(plan.stock.concentration),format(plan.stock.available),stats.stock,stats.short?'0.00':stats.remaining,
+    stats.short?(stats.remaining==='0.00'?'<0.01':stats.remaining):'0.00',plan.title,plan.notes]);
+  const csv=[headings,...rows].map(row=>row.map(value=>'"'+String(value).replaceAll('"','""')+'"').join(',')).join('\r\n');
+  download('\uFEFF'+csv+'\r\n','csv','text/csv');
+};
+$('#import').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  e.target.value='';
+  let parsed;
+  try{parsed=JSON.parse(await file.text())}
+  catch{notice('Import failed. Choose a valid JSON file.',true);return}
+  const message=validate(parsed);
+  if(message){notice('Import failed. '+message,true);return}
+  draftInvalid=false;change(parsed);render();window.scrollTo(0,0);
+  notice('Workshop imported. Undo restores your previous plan.');
+};
+render();save();
+</script>
+</body>
+</html>

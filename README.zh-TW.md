@@ -30,7 +30,7 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 | 產品 | 可以做什麼 | 入口 |
 | --- | --- | --- |
-| Subtitle Studio | 對照本機影片修正字幕時間，用鍵盤或觸控操作並匯出 WebVTT | [開啟編輯器](https://susuky.github.io/productive-ui/apps/subtitle-studio/) · [範例與程式碼](docs/apps/subtitle-studio/) |
+| Subtitle Studio | 匯入 SRT 或 WebVTT，對照本機影片修正字幕，用鍵盤或觸控操作並匯出 | [開啟編輯器](https://susuky.github.io/productive-ui/apps/subtitle-studio/) · [範例與程式碼](docs/apps/subtitle-studio/) |
 | Fairshare | 分配各自餐點、共同費用與折扣，匯出每一分錢都對得上的明細 | [開始分帳](https://susuky.github.io/productive-ui/apps/fairshare/) · [範例與程式碼](docs/apps/fairshare/) |
 | Area Studio | 分割及重組幾何圖形、檢查面積守恆，分別列印題目與解答 | [探索面積](https://susuky.github.io/productive-ui/apps/area-studio/) · [範例與程式碼](docs/apps/area-studio/) |
 | Court Score | 桌球記分、發球順序、局點與賽末點，復原每一球並跨手機交接 | [使用 Court Score](https://susuky.github.io/productive-ui/apps/court-score/) |
@@ -39,7 +39,8 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 | Recall | 離線複習、重新匯入修正字卡，保留排程並避免重複 | [開始複習](https://susuky.github.io/productive-ui/apps/recall/) · [原始需求與程式碼](docs/apps/recall/) |
 | Stillwork | 在撰寫與客戶對話間切換，保留草稿與原始位置 | [開啟工作區](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) |
 | Release queue | 批次交接選取的發版、匯出篩選結果，選錯人可復原 | [開啟工具](https://susuky.github.io/productive-ui/apps/release-queue/) · [原始任務](arena/tasks/queue/TASK.md) · [查看實測](https://susuky.github.io/productive-ui/arena/?view=results&run=queue-v08-productive-ui-1) |
-| MEND | 安排維修咖啡館的場次與志工 | [開啟工具](https://susuky.github.io/productive-ui/apps/mend/) |
+| MEND | 一次交接維修場次、未完成筆記、篩選與復原歷史 | [開啟工具](https://susuky.github.io/productive-ui/apps/mend/) |
+| 留白 Frame Studio | 製作含原圖的逐項裱框報價，移轉工作室案件與草稿 | [開啟工作室](https://susuky.github.io/productive-ui/studies/frame-studio/) · [報價實測](research/work-continuity/frame-quote/) |
 | Cue Desk | 編排與執行演出流程 | [開啟工具](https://susuky.github.io/productive-ui/apps/cue-desk/) |
 | Folio／銀鹽 Silver Room | 用原始工作資料啟動完整本機範例 | [啟動說明](examples/README.md) |
 | Kanso／Training Atlas | 查看既有產品改造、同條件畫面、來源與原生操作證據 | [設計案例](https://susuky.github.io/productive-ui/cases/) |
@@ -61,6 +62,8 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 ## Arena：看各種 UI/UX skill 適合什麼
 
 [Arena](https://susuky.github.io/productive-ui/arena/)提供有來源的 skill 比較、標明日期的實測與盲評入口。每個試驗保留任務、skill 版本、模型及工具條件、實際功能結果、失敗與畫面。
+
+[36 份首次成品的 Skill 遷移研究](https://susuky.github.io/productive-ui/arena/transfer-study.html)比較正式版、候選版、Oil UI 與未安裝 Skill，任務涵蓋稀釋配方、陶作庫存及 Markdown 編輯器擴充。候選版對 Oil UI 的視覺偏好為 **6/9**，對正式版為 **1/9**，對未安裝 Skill 為 **4/9**；**本輪候選未採用**。候選與正式版各通過 101/102 個原訂功能檢查，全部首次成品與匯出失敗均保留。[重算原始判決](arena/transfer-cohort/)。
 
 [三個領域的同條件比較](https://susuky.github.io/productive-ui/arena/fourth-study.html)涵蓋桌球計分器、麵包店取貨，以及 Nayuki QR 產生器的擴充。使用 gpt-6.3-astra/max 與相同試驗條件，三位全新 agent reviewer 匿名評比 Productive UI 與 Anthropic Frontend Design；Productive UI 在 **9 組視覺比較中獲選 7 組**，在 **9 組操作便利性比較中獲選 8 組**。研究保留全部 18 份首次提交、原始檢查、揭露身分前儲存的判決與先前各輪結果。
 

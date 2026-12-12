@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dilution desk</title>
+<style>
+:root{--ink:#13253e;--dim:#586b83;--blue:#1656df;--line:#dfe6f0;--paper:#fff;--bg:#f3f6fb;--red:#ab301b;--radius:16px;--gap:24px;--shadow:0 2px 4px #18365a06,0 10px 32px #1c385508;font-family:"Inter","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,p,form{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:0;border-radius:9px;min-height:40px;min-width:40px;padding:0 14px;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
+button:hover{background:#eff4fa}
+button:disabled{cursor:default;color:#abb7c7;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #77adff;outline-offset:2px}
+button:active:not(:disabled){transform:translateY(1px)}
+svg{display:block;flex:none}
+.ico{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.icon{padding:0;color:var(--dim)}
+.primary{background:var(--blue);color:#fff;min-height:44px;padding:0 18px;box-shadow:0 2px 3px #0c3b991a}
+.primary:hover{background:#0b46c4}
+.outline{box-shadow:inset 0 0 0 1px #d2dce9;background:var(--paper)}
+[hidden]{display:none!important}
+.wrap{width:min(1192px,92%);margin:auto}
+.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.toolbar,.brand,.actions,.history,.intro,.save,.panel-title,.key,.supply,.noteTitle,.dialogTitle,.buttons{display:flex;align-items:center}
+.toolbar{min-height:74px;gap:14px}
+.brand{gap:10px;font-size:21px;font-weight:700;letter-spacing:-.7px}
+.brand svg{width:35px;height:40px}
+.save{margin-left:auto;font-size:13px;gap:6px;color:var(--dim)}
+.save svg{width:17px;height:17px}
+.save.bad{color:var(--red)}
+.history{border-left:1px solid var(--line);padding-left:10px;gap:0}
+.actions{gap:10px;position:relative}
+.actions svg:last-child:not(:first-child){width:15px}
+#exports{position:absolute;right:0;top:calc(100% + 8px);background:white;border:1px solid var(--line);padding:6px;box-shadow:0 10px 30px #14305122;z-index:4;border-radius:12px;width:175px}
+#exports button{width:100%;justify-content:start}
+.intro{margin:38px auto 25px;gap:12px;justify-content:space-between}
+h1{font-size:clamp(28px,3.1vw,36px);line-height:1.18;letter-spacing:-1.35px;overflow-wrap:anywhere;max-width:100%;font-weight:700}
+#rename{padding:0;margin-left:5px;min-width:32px;min-height:32px;vertical-align:middle}
+#rename svg{width:17px}
+#add{flex:none}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 316px;grid-template-areas:"work side" "notes side";gap:var(--gap);align-items:start;padding-bottom:60px}
+.paper{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow),0 0 0 1px #dce4ee}
+.sheet{grid-area:work}
+.side{grid-area:side;position:sticky;top:16px;overflow-wrap:anywhere;min-width:0}
+.notes{grid-area:notes;display:flex;align-items:start;gap:16px;padding:3px 6px 0;min-width:0}
+.noteTitle{font-size:14px;gap:7px;padding-top:6px;flex:none;font-weight:600}
+.noteTitle svg{color:var(--dim);width:17px}
+.line{display:grid;grid-template-columns:minmax(135px,1.6fr) minmax(110px,1.04fr) minmax(114px,1.04fr) minmax(85px,.86fr) minmax(83px,.86fr) 38px;gap:clamp(12px,1.3vw,22px);align-items:center;padding:0 20px 0 26px}
+.heading{color:#415675;font-size:14px;font-weight:400;min-height:57px;border-bottom:1px solid var(--line)}
+.heading span:nth-child(2),.heading span:nth-child(3){text-align:center}
+.heading .key{justify-content:flex-end;gap:6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#1656df;flex:none}
+.water .dot{background:#7fcef6}
+.row{min-height:92px;border-bottom:1px solid #e8edf4;padding-top:14px;padding-bottom:14px;position:relative}
+.row:focus-within{background:#fafcff}
+.who{display:flex;align-items:center;gap:13px;min-width:0}
+.swatch{width:32px;height:43px;flex-shrink:0}
+.ident{min-width:0;flex:1}
+textarea,input{border:0;min-width:0;background:transparent;padding:0;width:100%}
+textarea{display:block;resize:none;overflow:hidden;line-height:1.38;white-space:pre-wrap;overflow-wrap:anywhere}
+.plain{border-radius:5px;padding:2px 4px;margin-left:-4px;color:var(--dim);font-size:14px}
+.plain:hover{background:#eaf1fb}
+.plain:focus{background:white}
+.name{font-weight:600;color:var(--ink);font-size:16px;letter-spacing:-.2px}
+.name::placeholder,.plain::placeholder{color:#65788e;font-weight:400}
+.field{position:relative;min-width:0}
+.box{display:flex;align-items:center;gap:6px;border:1px solid #d3dce9;background:#fbfcfe;border-radius:8px;min-height:42px;padding:0 11px;transition:border-color .15s}
+.box:focus-within{outline:3px solid #dfeaff;border-color:#3877f0;background:white}
+.box input{outline:0;padding:10px 0;font-variant-numeric:tabular-nums;text-align:right;font-size:16px}
+.box em{white-space:nowrap;flex:none;color:var(--dim);font-size:13px;font-style:normal}
+.field:has([aria-invalid=true]) .box{border-color:var(--red);background:#fff5f2}
+.err{display:block;color:var(--red);font-size:13px;line-height:1.25;margin-top:5px;overflow-wrap:anywhere}
+.err:empty{display:none}
+.amount{text-align:right;font-weight:600;font-size:18px;letter-spacing:-.25px;overflow-wrap:anywhere}
+.stock{color:#114fcf}
+.mobile{display:none}
+.remove{color:#667992}
+.remove:hover,.remove:focus-visible{background:#fff0ec;color:var(--red)}
+.total{background:#f6f9ff;min-height:72px;font-weight:600;border-radius:0 0 var(--radius) var(--radius);border-top:1px solid var(--line)}
+.total .full{text-align:center;font-size:16px;overflow-wrap:anywhere}
+.full small{font-size:13px;color:var(--dim);font-weight:400}
+.total .amount{font-size:19px}
+#empty{text-align:center;padding:48px 16px;color:var(--dim)}
+#empty h2{margin:0 0 10px;color:var(--ink)}
+#empty button{color:var(--blue)}
+.summary{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:20px 19px 20px 24px;min-height:174px;background:linear-gradient(118deg,#154bc8,#2263eb);color:white;border-radius:var(--radius) var(--radius) 0 0}
+.summary.low{background:linear-gradient(118deg,#9b2d16,#bd411c)}
+.summary.invalid{background:#43566e}
+.summary p{font-size:15px;font-weight:400;line-height:1.35}
+.balance{font-size:42px;font-weight:600;letter-spacing:-1.65px;margin:7px 0 10px;line-height:1.15}
+.balance small{font-size:19px;letter-spacing:-.35px;font-weight:400}
+.summary .used{color:#ecf5ff;font-size:14px}
+.gauge{width:82px;height:112px;overflow:visible}
+.ready #liquid{transition:transform .32s ease}
+.controls{padding:24px}
+h2{font-size:18px;letter-spacing:-.4px}
+.panel-title{justify-content:space-between;margin-bottom:18px}
+.group{display:block;margin-bottom:16px;font-size:14px;color:#465b75}
+.group:last-child{margin-bottom:0}
+.group .box,.group .block{margin-top:7px;color:var(--ink)}
+.group .box input{text-align:left}
+.block{display:block;padding:10px 12px;min-height:42px;border-radius:8px;background:#fbfcfe;border:1px solid #d3dce9;font-size:16px}
+textarea.block{resize:vertical;overflow:auto}
+#notes{font-size:15px;padding:4px 7px;line-height:1.5}
+#editStock{display:none}
+#problem,#failure{border-radius:9px;margin-bottom:18px;background:#fff0ea;color:#8a291a;padding:12px 16px;font-size:15px;line-height:1.4}
+#toast{position:fixed;z-index:8;left:50%;bottom:22px;transform:translateX(-50%);font-size:14px;background:#182a44;color:white;padding:12px 18px;border-radius:10px;box-shadow:var(--shadow);max-width:calc(100% - 20px);width:max-content;overflow-wrap:anywhere}
+dialog{color:var(--ink);width:min(430px,94vw);padding:24px;border-radius:18px;border:0;box-shadow:0 18px 80px #10254d26;max-height:92dvh}
+dialog::backdrop{background:#11244355}
+.dialogTitle,.buttons{justify-content:space-between;gap:8px}
+.dialogTitle{margin-bottom:14px}
+.dialogTitle h2{font-size:22px}
+.buttons{justify-content:flex-end;margin-top:22px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair .group{margin-bottom:13px}
+@media(max-width:1190px){
+.wrap{width:95%}.workspace{grid-template-columns:minmax(0,1fr) 282px;--gap:18px}
+.line{padding-left:18px;padding-right:12px;gap:11px;grid-template-columns:minmax(125px,1.4fr) 1fr 1fr .85fr .85fr 38px}
+.who{gap:8px}.swatch{width:28px}.summary,.controls{padding:20px}.gauge{width:67px}.balance{font-size:37px}
+}
+@media(max-width:1020px){
+.wrap{width:94%}.workspace{display:flex;flex-direction:column;align-items:stretch}
+.side{order:-1;position:static;display:grid;grid-template-columns:265px 1fr}
+.summary{border-radius:var(--radius) 0 0 var(--radius);min-height:136px;padding:17px}.gauge{height:92px;width:64px}.balance{font-size:33px;margin:2px 0 5px}
+.controls{padding:15px 19px;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px;align-items:end}
+.controls .panel-title{grid-column:1/-1;margin:0}.controls .group{margin:0}
+.intro{margin:24px auto 18px}
+}
+@media(max-width:780px){
+.toolbar{gap:7px;min-height:62px}.brand{font-size:18px;gap:6px}.brand svg{width:29px}.save{font-size:0;gap:0}.save.bad{color:var(--red)}
+.actions{gap:5px}.history{border:0;padding:0}.actions button{padding:0 10px}
+.side{display:block}.summary{border-radius:var(--radius) var(--radius) 0 0;min-height:116px;padding:14px 20px;justify-content:start;gap:18px}.gauge{width:60px;height:84px;order:-1}
+.summary .balance{font-size:31px}.summary p{font-size:14px}
+#editStock{display:flex;color:white;margin-left:auto;box-shadow:0 0 0 1px #ffffff70;padding:0 12px;font-size:14px;flex:none}
+#editStock:hover{background:#ffffff20}
+.controls{grid-template-columns:1fr 1fr;padding:18px;gap:14px}.controls .group:nth-child(2){grid-column:1/-1}
+.side.fold .controls{display:none}.side.fold .summary{border-radius:var(--radius)}
+.line{grid-template-columns:1fr 1fr;gap:13px 15px;padding:17px 20px}
+.heading{display:none}.row .who{grid-column:1/-1;padding-right:44px;gap:10px}
+.remove{position:absolute;top:16px;right:12px}
+.swatch{width:29px}
+.mobile{display:block;font-weight:400;font-size:13px;letter-spacing:0;color:#526780;margin-bottom:6px}
+.key.mobile{display:flex;gap:6px;margin:0}
+.amount{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:17px;flex-wrap:wrap}
+.amount .mobile{font-size:13px}
+.box input{text-align:left}.total{gap:15px}.total .full{text-align:right}.total .amount{font-size:18px}
+.total>span:nth-child(2),.total>span:last-child{display:none}
+.notes{display:block;padding:4px 8px}.noteTitle{margin-bottom:4px}
+.plain,#notes{font-size:16px}
+}
+@media(max-width:580px){
+.wrap{width:calc(100% - 28px)}.toolbar{gap:1px}.brand{font-size:17px;letter-spacing:-.55px}.brand svg{width:25px;height:31px}
+.actions>button{padding:0;background:transparent;box-shadow:none}.actions{gap:0}
+.actions>button span,.actions button svg:nth-child(3){display:none}
+.intro{margin:21px auto 17px;gap:8px}h1{font-size:24px;letter-spacing:-.7px}
+#rename{min-width:24px;min-height:24px;margin-left:2px}
+#add{padding:0 12px;gap:4px}
+.workspace{--gap:14px}.row{padding:16px;gap:13px}
+.summary{gap:12px;padding:12px 16px;min-height:108px}
+.gauge{height:78px;width:52px}.summary .used{font-size:13px}.summary .balance{font-size:30px}
+#editStock{padding:0 9px;gap:4px}#editStock svg{width:16px}
+.total{padding:17px 16px;gap:13px}
+dialog{padding:17px}
+}
+@media(max-width:410px){
+#add .extra,.save:not(.bad){display:none}.history{margin-left:auto}
+#editStock span{display:none}#editStock{padding:0}
+.line{gap:12px}.amount{align-items:start;flex-direction:column;gap:5px}.summary{gap:9px}
+}
+@media(max-width:338px){
+.wrap{width:calc(100% - 20px)}.brand{font-size:15px;gap:3px}.brand svg{width:20px}
+.toolbar button{min-width:37px}.gauge{width:41px}.summary{padding:12px}
+.group{font-size:13px}.box{padding:0 8px}.controls{gap:11px;padding:14px}
+}
+#problem{position:sticky;top:5px;z-index:3}
+h1{display:flex;align-items:center;min-width:0}
+#rename{flex:none}
+@media(max-width:365px){h1{font-size:21px}.intro{gap:3px}#add{padding:0 8px}.save.bad{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+  <symbol viewBox="0 0 24 24" id="check"><path d="M4 4h16v12H4zM8 20h8M12 16v4M9 10l2 2 4-4"/></symbol>
+  <symbol viewBox="0 0 24 24" id="back"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 1 1 0 12h-1"/></symbol>
+  <symbol viewBox="0 0 24 24" id="next"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 1 0 0 12h1"/></symbol>
+  <symbol viewBox="0 0 24 24" id="upload"><path d="M4 15v5h16v-5M12 15V3M7 8l5-5 5 5"/></symbol>
+  <symbol viewBox="0 0 24 24" id="download"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></symbol>
+  <symbol viewBox="0 0 24 24" id="chevron"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol viewBox="0 0 24 24" id="pencil"><path d="m4 16-1 5 5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0ZM14 6l4 4"/></symbol>
+  <symbol viewBox="0 0 24 24" id="plus"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol viewBox="0 0 24 24" id="cross"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol viewBox="0 0 24 24" id="bin"><path d="M4 6h16M9 5V3h6v2M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+  <symbol viewBox="0 0 24 24" id="note"><path d="M4 3h16v12l-6 6H4zM14 21v-6h6M8 8h8M8 12h4"/></symbol>
+  <symbol viewBox="0 0 24 24" id="sliders"><path d="M4 7h3m4 0h9M4 17h9m4 0h3"/><circle cx="9" cy="7" r="2.3"/><circle cx="15" cy="17" r="2.3"/></symbol>
+</svg>
+<header class="top">
+ <div class="wrap toolbar">
+  <div class="brand">
+   <svg aria-hidden="true" viewBox="0 0 40 42">
+    <path fill="#1a5be4" d="M15 1C10 10 1 19 1 27a14 14 0 0 0 28 0C29 19 20 10 15 1Z"/>
+    <path fill="#79c9ff" d="M30 2c-2 5-8 10-8 15a8.5 8.5 0 1 0 17 0C39 12 33 7 30 2Z"/>
+    <path fill="#1536b2" d="M23 13c-4 6 0 11 6 12q-1-5-6-12"/>
+    <path stroke="#fff" stroke-linecap="round" stroke-width="3" fill="none" d="M7 27q.4 6 7 8"/>
+   </svg>
+   Dilution desk
+  </div>
+  <span class="save" id="save"><svg class="ico"><use href="#check"/></svg><span id="saved">Saved locally</span></span>
+  <div class="history">
+   <button class="icon" id="undo" aria-label="Undo" title="Undo (Ctrl/⌘ Z)" aria-keyshortcuts="Control+z Meta+z"><svg class="ico"><use href="#back"/></svg></button>
+   <button class="icon" id="redo" aria-label="Redo" title="Redo (Ctrl/⌘ Shift Z)" aria-keyshortcuts="Control+Shift+z Meta+Shift+z"><svg class="ico"><use href="#next"/></svg></button>
+  </div>
+  <div class="actions">
+   <input type="file" id="file" accept=".json,application/json" hidden>
+   <button class="outline" id="import" title="Import JSON" aria-label="Import JSON"><svg class="ico"><use href="#upload"/></svg><span>Import</span></button>
+   <button class="outline" id="export" aria-expanded="false" aria-controls="exports" aria-label="Export" title="Export"><svg class="ico"><use href="#download"/></svg><span>Export</span><svg class="ico"><use href="#chevron"/></svg></button>
+   <div id="exports" hidden>
+    <button id="json">Export JSON</button>
+    <button id="csv">Itemized CSV</button>
+   </div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="intro">
+   <h1><span id="title"></span><button id="rename" class="icon" title="Rename workshop" aria-label="Rename workshop"><svg class="ico"><use href="#pencil"/></svg></button></h1>
+   <button class="primary" id="add" aria-label="Add mixture"><svg class="ico"><use href="#plus"/></svg><span>Add<span class="extra"> mixture</span></span></button>
+ </div>
+ <div id="failure" role="alert" hidden></div>
+ <div id="problem" role="alert" hidden></div>
+ <div class="workspace">
+  <aside class="side paper fold" id="side" aria-label="Stock solution">
+   <div class="summary" id="summary">
+    <div role="status">
+     <p id="left">Stock left</p>
+     <div class="balance"><span id="remaining"></span><small> mL</small></div>
+     <p class="used" id="used"></p>
+    </div>
+    <svg class="gauge" aria-hidden="true" viewBox="0 0 94 120">
+     <defs>
+      <linearGradient id="glass"><stop stop-color="#fff" stop-opacity=".23"/><stop offset=".38" stop-color="#fff" stop-opacity=".04"/><stop offset=".83" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+      <linearGradient id="waterline" x1="0" x2=".6" y1="0" y2="1"><stop stop-color="#ddf8ff"/><stop offset="1" stop-color="#7cd6ff"/></linearGradient>
+      <clipPath id="vessel"><path d="M15 12h68v89c0 14-68 14-68 0Z"/></clipPath>
+     </defs>
+     <path d="M15 19 5 10Q4 7 14 7c20-5 67-2 69 4v90c0 14-68 14-68 0Z" fill="url(#glass)"/>
+     <g clip-path="url(#vessel)">
+      <g id="liquid">
+       <path d="M14 16q32-13 70 0v108H14Z" fill="url(#waterline)"/>
+       <ellipse cx="49" cy="16" rx="35" ry="7" fill="#e5faff"/>
+      </g>
+      <path d="M22 21v78m54-76v75" stroke="white" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/>
+     </g>
+     <g stroke="#eef9ff" stroke-linecap="round" stroke-width="2.2" fill="none">
+      <path d="M15 19 5 10Q4 7 14 7c20-5 67-2 69 4v90c0 14-68 14-68 0ZM15 19q67 6 68-8"/>
+      <path d="M15 32h14m-14 10h8m-8 10h14m-14 10h8m-8 10h14m-14 10h8m-8 10h14"/>
+     </g>
+    </svg>
+    <button id="editStock" aria-label="Edit stock" aria-expanded="false" aria-controls="controls"><svg class="ico"><use href="#sliders"/></svg><span>Edit stock</span></button>
+   </div>
+   <div class="controls" id="controls">
+    <div class="panel-title"><h2>Stock solution</h2></div>
+    <label class="group">Stock name<input class="block" id="stockName" data-path="stock.name"></label>
+    <label class="group field">Concentration<span class="box"><input inputmode="decimal" id="stockC" aria-label="Stock concentration (%)" data-path="stock.concentration" aria-describedby="err-stockC"><em>%</em></span><span id="err-stockC" class="err"></span></label>
+    <label class="group field">Available stock<span class="box"><input inputmode="decimal" id="stockV" aria-label="Available stock (mL)" data-path="stock.available" aria-describedby="err-stockV"><em>mL</em></span><span id="err-stockV" class="err"></span></label>
+   </div>
+  </aside>
+  <section class="sheet paper" aria-label="Mixtures">
+   <div class="line heading" aria-hidden="true">
+    <span>Mixture</span><span>Concentration</span><span>Final volume</span><span class="key"><i class="dot"></i>Stock (mL)</span><span class="key water"><i class="dot"></i>Water (mL)</span>
+   </div>
+   <div id="rows"></div>
+   <div id="empty" hidden><h2>No mixtures yet</h2><button id="first"><svg class="ico"><use href="#plus"/></svg>Add your first mixture</button></div>
+   <div class="line total">
+    <span>Total</span><span></span><span class="full"><span id="totalV"></span> <small>mL</small></span>
+    <span class="amount stock"><span class="key mobile"><i class="dot"></i>Stock (mL)</span><span id="totalS" aria-label="Total stock required"></span></span>
+    <span class="amount water"><span class="key mobile"><i class="dot"></i>Water (mL)</span><span id="totalW" aria-label="Total water required"></span></span>
+    <span></span>
+   </div>
+  </section>
+  <div class="notes">
+   <label for="notes" class="noteTitle"><svg class="ico"><use href="#note"/></svg>Workshop notes</label>
+   <textarea class="plain" data-path="notes" id="notes" placeholder="Add a note…" rows="1"></textarea>
+  </div>
+ </div>
+</main>
+<dialog id="new" aria-labelledby="newTitle">
+ <form id="newForm" novalidate>
+  <div class="dialogTitle"><h2 id="newTitle">Add mixture</h2><button type="button" class="icon cancel" aria-label="Close"><svg class="ico"><use href="#cross"/></svg></button></div>
+  <label class="group">Mixture name<input class="block" id="newName" autofocus></label>
+  <div class="pair">
+   <label class="group field">Concentration<span class="box"><input id="newC" inputmode="decimal" aria-label="New concentration (%)" aria-describedby="err-newC"><em>%</em></span><span class="err" id="err-newC"></span></label>
+   <label class="group field">Final volume<span class="box"><input id="newV" inputmode="decimal" aria-label="New final volume (mL)" aria-describedby="err-newV"><em>mL</em></span><span class="err" id="err-newV"></span></label>
+  </div>
+  <label class="group">Note<textarea id="newNote" class="block" rows="2" placeholder="Table or sample"></textarea></label>
+  <div class="buttons"><button type="button" class="cancel">Cancel</button><button type="submit" class="primary">Add mixture</button></div>
+ </form>
+</dialog>
+<dialog id="titleDialog" aria-labelledby="renameTitle">
+ <form id="titleForm">
+  <div class="dialogTitle"><h2 id="renameTitle">Rename workshop</h2><button type="button" class="icon cancel" aria-label="Close"><svg class="ico"><use href="#cross"/></svg></button></div>
+  <label class="group">Workshop title<input id="workshop" class="block" autofocus></label>
+  <div class="buttons"><button type="button" class="cancel">Cancel</button><button type="submit" class="primary">Save</button></div>
+ </form>
+</dialog>
+<div role="status" id="toast" hidden></div>
+<script id="seed" type="application/json">
+{
+  "schemaVersion": 1,
+  "id": "COLOUR-4",
+  "title": "Blue dye workshop",
+  "stock": {
+    "name": "Blue food colour",
+    "concentration": 12.5,
+    "available": 120
+  },
+  "notes": "Four tables — Léo & Mei\nKeep the two Blue wash labels.",
+  "mixtures": [
+    {
+      "id": "M-01",
+      "name": "Blue wash",
+      "concentration": 2.5,
+      "volume": 150,
+      "note": "Table 1"
+    },
+    {
+      "id": "M-02",
+      "name": "Deep blue",
+      "concentration": 8,
+      "volume": 75,
+      "note": "Table 2"
+    },
+    {
+      "id": "M-03",
+      "name": "Blue wash",
+      "concentration": 0.5,
+      "volume": 240,
+      "note": "Table 3"
+    },
+    {
+      "id": "M-04",
+      "name": "Middle blue",
+      "concentration": 6.25,
+      "volume": 25,
+      "note": "Teacher's sample"
+    }
+  ]
+}
+
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const key = 'dilution-desk:' + JSON.parse($('seed').textContent).id;
+const copy = value => structuredClone(value);
+const initial = JSON.parse($('seed').textContent);
+const numeric = value => typeof value === 'number' && Number.isFinite(value);
+const amount = raw => {
+ const value = raw.trim().replace(',', '.');
+ return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(value) && Number.isFinite(Number(value)) ? Number(value) : NaN;
+};
+const labelNumber = new Intl.NumberFormat('en',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
+function fixed(n) { return labelNumber.format(n === 0 ? 0 : n); }
+function constraint(key, n, stock) {
+ if (!numeric(n)) return 'Enter a number.';
+ if (key === 'stockC' || key === 'volume') return n > 0 ? '' : 'Must be above 0.';
+ if (n < 0) return 'Use 0 or more.';
+ if (key === 'concentration' && stock > 0 && n > stock) return 'Max ' + stock + '%.';
+ return '';
+}
+function checkPlan(p) {
+ const str = s => typeof s === 'string';
+ if (!p || p.schemaVersion !== 1 || !str(p.id) || !str(p.title) || !str(p.notes) ||
+     !str(p.stock?.name) || !Array.isArray(p.mixtures)) throw Error('Choose a version 1 workshop JSON file.');
+ if (constraint('stockC',p.stock.concentration) || constraint('available',p.stock.available))
+   throw Error('Check the stock concentration and available volume.');
+ const ids = new Set();
+ for (const [i,m] of p.mixtures.entries()) {
+   if (!str(m?.id) || !m.id || ids.has(m.id) || !str(m.name) || !str(m.note) ||
+       constraint('concentration',m.concentration,p.stock.concentration) || constraint('volume',m.volume))
+     throw Error('Check the ID, name, note and measurements of mixture ' + (i+1) + '.');
+   ids.add(m.id);
+ }
+ return p;
+}
+
+// Scale the decimal measurements to integers so tiny remainders and exact
+// stock matches are decided before rounding any individual pour.
+function calculate(p) {
+ const input = [p.stock.available,p.stock.concentration];
+ for (const m of p.mixtures) input.push(m.volume,m.concentration);
+ let places = 0;
+ const parts = input.map(n => {
+   const [mantissa,exponent='0'] = String(n).split('e');
+   const [whole,fraction=''] = mantissa.split('.');
+   const decimals = fraction.length - Number(exponent);
+   places = Math.max(places,decimals);
+   return [BigInt(whole+fraction), decimals];
+ });
+ const vals = parts.map(([n,d]) => n * 10n ** BigInt(places-d));
+ const [available,strength] = vals;
+ const denominator = 10n ** BigInt(places) * strength;
+ function ml(n) {
+   const cents = (n*200n + denominator)/(2n*denominator);
+   return (cents/100n) + '.' + String(cents%100n).padStart(2,'0');
+ }
+ let used = 0n, volume = 0n;
+ const items = p.mixtures.map((m,i) => {
+   const v = vals[2+i*2], c = vals[3+i*2];
+   const stock = v*c;
+   used += stock;
+   volume += v*strength;
+   return {stock:ml(stock), water:ml(v*strength-stock)};
+ });
+ const capacity = available*strength;
+ const rest = capacity-used;
+ const fill = rest > 0n ? Number(rest*10000n/capacity)/10000 : 0;
+ return {items, used:ml(used), water:ml(volume-used), total:ml(volume),
+         low:rest<0n, remaining:ml(rest<0n?-rest:rest), fill};
+}
+let historyState = {present:initial, past:[], future:[]};
+let canStore = true;
+try {
+ const stored = localStorage.getItem(key);
+ if (stored) {
+   const s = JSON.parse(stored);
+   checkPlan(s.present);
+   s.past.forEach(checkPlan);
+   s.future.forEach(checkPlan);
+   historyState = s;
+ }
+} catch {
+ canStore = false;
+}
+let draft = copy(historyState.present);
+let invalid = false, editing = null, toastTimer;
+function announce(message) {
+ clearTimeout(toastTimer);
+ $('toast').textContent = message;
+ $('toast').hidden = false;
+ toastTimer = setTimeout(()=> $('toast').hidden=true, 2900);
+}
+function controls() {
+ $('undo').disabled = !historyState.past.length && !invalid;
+ $('redo').disabled = !historyState.future.length || invalid;
+ $('export').disabled = invalid;
+ $('saved').textContent = invalid ? 'Unsaved edits' : canStore ? 'Saved locally' : 'Not saved';
+ $('save').classList.toggle('bad',invalid || !canStore);
+ $('failure').hidden = canStore;
+ if (!canStore) $('failure').textContent = 'Local saving is unavailable. Export JSON to keep this workshop.';
+}
+function save() {
+ try {
+   localStorage.setItem(key,JSON.stringify(historyState));
+   canStore = true;
+ } catch {
+   canStore = false;
+ }
+ controls();
+}
+function commit(coalesce=false) {
+ if (JSON.stringify(historyState.present) === JSON.stringify(draft)) return;
+ if (coalesce && JSON.stringify(historyState.past.at(-1)) === JSON.stringify(draft)) {
+   historyState.present = historyState.past.pop();
+   if (editing) editing.wrote = false;
+   save();
+   return;
+ }
+ if (!coalesce) {
+   historyState.past.push(historyState.present);
+   if (historyState.past.length > 80) historyState.past.shift();
+ }
+ historyState.future = [];
+ historyState.present = copy(draft);
+ save();
+}
+function move(redo) {
+ if (invalid) {
+   if (redo) return;
+   draft = copy(historyState.present);
+   render();
+   announce('Unsaved changes discarded');
+   return;
+ }
+ const from = redo ? historyState.future : historyState.past;
+ const to = redo ? historyState.past : historyState.future;
+ if (!from.length) return;
+ to.push(historyState.present);
+ historyState.present = from.pop();
+ draft = copy(historyState.present);
+ save();
+ render();
+ announce(redo ? 'Change redone' : 'Change undone');
+}
+$('undo').onclick = () => move(false);
+$('redo').onclick = () => move(true);
+
+function rowHTML(i) {
+ const idx = i + 1;
+ return `<div class="row line" role="group" aria-label="Mixture ${idx}" id="r${i}">
+   <div class="who">
+    <svg class="swatch" viewBox="0 0 36 45" aria-hidden="true">
+     <defs>
+       <linearGradient id="dye${i}" x1="0" y1="0" x2=".6" y2="1">
+        <stop class="tint" stop-color="#8bbfff"/>
+        <stop offset="1" class="shade" stop-color="#185ee4"/>
+       </linearGradient>
+     </defs>
+     <path d="M18 2C14 10 3 21 3 29a15 15 0 1 0 30 0C33 21 22 10 18 2Z" fill="url(#dye${i})"/>
+     <path d="M9 28q-1 6 6 9" fill="none" stroke="#ffffffbd" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div class="ident">
+     <textarea rows="1" class="plain name" data-path="mixtures.${i}.name" aria-label="Mixture ${idx} name" placeholder="Mixture ${idx}"></textarea>
+     <textarea rows="1" class="plain" data-path="mixtures.${i}.note" aria-label="Mixture ${idx} note" placeholder="Add note…"></textarea>
+    </div>
+   </div>
+   <label class="field">
+    <span class="mobile">Concentration</span>
+    <span class="box"><input inputmode="decimal" data-path="mixtures.${i}.concentration" id="c${i}" aria-label="Mixture ${idx} final concentration (%)" aria-describedby="err-c${i}"><em>%</em></span>
+    <span class="err" id="err-c${i}"></span>
+   </label>
+   <label class="field">
+    <span class="mobile">Final volume</span>
+    <span class="box"><input inputmode="decimal" data-path="mixtures.${i}.volume" id="v${i}" aria-label="Mixture ${idx} final volume (mL)" aria-describedby="err-v${i}"><em>mL</em></span>
+    <span class="err" id="err-v${i}"></span>
+   </label>
+   <span class="amount stock"><span class="key mobile"><i class="dot"></i>Stock (mL)</span><span id="s${i}"></span></span>
+   <span class="amount water"><span class="key mobile"><i class="dot"></i>Water (mL)</span><span id="w${i}"></span></span>
+   <button class="icon remove" aria-label="Remove mixture ${idx}" title="Remove mixture" data-remove="${i}"><svg class="ico"><use href="#bin"/></svg></button>
+  </div>`;
+}
+function pathOf(el) {
+ const keys = el.dataset.path.split('.');
+ const key = keys.pop();
+ return {obj:keys.reduce((obj,k) => obj[k],draft), key};
+}
+function resizeText(el) {
+ el.style.height = 'auto';
+ el.style.height = el.scrollHeight + 'px';
+}
+function setError(id,msg) {
+ $(id).setAttribute('aria-invalid',msg?'true':'false');
+ $('err-'+id).textContent = msg;
+ return !!msg;
+}
+function refresh() {
+ const {concentration:c,available:a} = draft.stock;
+ const stockBad = setError('stockC',constraint('stockC',c));
+ const availableBad = setError('stockV',constraint('available',a));
+ invalid = stockBad || availableBad;
+ draft.mixtures.forEach((m,i) => {
+   const badC = setError('c'+i,constraint('concentration',m.concentration,c));
+   const badV = setError('v'+i,constraint('volume',m.volume));
+   if (badC || badV) invalid = true;
+   const fraction = (stockBad || badC) ? 0 : Math.sqrt(m.concentration/c);
+   const icon = $('r'+i);
+   icon.querySelector('.tint').setAttribute('stop-color','hsl(207 100% '+(94-36*fraction)+'%)');
+   icon.querySelector('.shade').setAttribute('stop-color','hsl(221 88% '+(84-50*fraction)+'%)');
+ });
+ const result = invalid ? null : calculate(draft);
+ const low = !!result?.low;
+ for (const [i,m] of draft.mixtures.entries()) {
+   const item = result?.items[i];
+   $('s'+i).textContent = item?.stock ?? '—';
+   $('w'+i).textContent = item?.water ?? '—';
+ }
+ $('totalV').textContent = result?.total ?? '—';
+ $('totalS').textContent = result?.used ?? '—';
+ $('totalW').textContent = result?.water ?? '—';
+ $('left').textContent = invalid ? 'Check your inputs' : low ? 'Stock shortage' : 'Stock left';
+ const rest = low && result.remaining==='0.00' ? '<0.01' : result?.remaining ?? '—';
+ $('remaining').textContent = rest;
+ $('used').textContent = invalid ? 'Plan incomplete' : result.used + ' mL required';
+ $('summary').classList.toggle('low',low);
+ $('summary').classList.toggle('invalid',invalid);
+ $('liquid').style.transform = 'translateY(' + (96 - (result?.fill || 0)*93) + 'px)';
+ $('liquid').style.visibility = result?.fill ? 'visible' : 'hidden';
+ $('problem').hidden = !low && !invalid;
+ $('problem').textContent = low ? 'Stock shortage. You need ' + rest + ' mL more stock.' : invalid ? 'Edits not saved. Correct the highlighted measurements or undo.' : '';
+ controls();
+}
+function render() {
+ editing = null;
+ $('title').textContent = draft.title || 'Untitled workshop';
+ document.title = $('title').textContent + ' · Dilution desk';
+ $('rows').innerHTML = draft.mixtures.map((_,i)=>rowHTML(i)).join('');
+ $('empty').hidden = draft.mixtures.length!==0;
+ all('[data-path]').forEach(el => {
+   const {obj,key} = pathOf(el);
+   el.value = el.inputMode === 'decimal' ? fixed(obj[key]) : obj[key];
+   if (el.tagName==='TEXTAREA') resizeText(el);
+ });
+ refresh();
+}
+window.addEventListener('resize',()=>all('textarea[data-path]').forEach(resizeText));
+
+document.addEventListener('focusin',e=>{
+ const el = e.target;
+ if (!el.dataset.path) return;
+ const {obj,key} = pathOf(el);
+ editing = {el, previous:obj[key], wrote:false};
+ if (el.inputMode==='decimal') {
+   if (numeric(obj[key])) el.value = obj[key];
+   el.select();
+ }
+});
+document.addEventListener('focusout',e=>{
+ const el = e.target;
+ if (!el.dataset.path) return;
+ const {obj,key} = pathOf(el);
+ if (obj && el.inputMode==='decimal' && numeric(obj[key]) && el.getAttribute('aria-invalid')!=='true') el.value = fixed(obj[key]);
+ editing = null;
+});
+document.addEventListener('input',e=>{
+ const el = e.target;
+ if (!el.dataset.path) return;
+ const {obj,key} = pathOf(el);
+ obj[key] = el.inputMode==='decimal' ? amount(el.value) : el.value;
+ if (el.tagName==='TEXTAREA') resizeText(el);
+ refresh();
+ if (!invalid) {
+   commit(!!editing?.wrote);
+   if (editing) editing.wrote = editing.previous !== obj[key];
+ }
+});
+function closeExport() {
+ $('exports').hidden = true;
+ $('export').setAttribute('aria-expanded','false');
+}
+document.addEventListener('keydown',e=>{
+ if (document.querySelector('dialog[open]')) return;
+ const key = e.key.toLowerCase();
+ if ((e.ctrlKey || e.metaKey) && !e.altKey && (key==='z'||key==='y')) {
+   e.preventDefault();
+   move(e.shiftKey || key==='y');
+ } else if (key==='escape' && !$('exports').hidden) {
+   closeExport();
+   $('export').focus();
+ } else if (editing && (key==='escape' || (key==='enter' && e.target.tagName!=='TEXTAREA'))) {
+   e.preventDefault();
+   if (key==='escape') {
+     const {el,previous,wrote} = editing;
+     const {obj,key:field} = pathOf(el);
+     obj[field] = previous;
+     el.value = previous;
+     if (el.tagName==='TEXTAREA') resizeText(el);
+     refresh();
+     if (wrote && !invalid) commit(true);
+   }
+   e.target.blur();
+ }
+});
+$('editStock').onclick = () => {
+ const folded = $('side').classList.toggle('fold');
+ $('editStock').setAttribute('aria-expanded',String(!folded));
+ $('editStock').querySelector('span').textContent = folded ? 'Edit stock' : 'Done';
+};
+function ready() {
+ if (!invalid) return true;
+ $('side').classList.remove('fold');
+ $('editStock').setAttribute('aria-expanded','true');
+ $('editStock').querySelector('span').textContent = 'Done';
+ document.querySelector('main [aria-invalid=true]')?.focus();
+ return false;
+}
+$('rows').onclick = e => {
+ const remove = e.target.closest('[data-remove]');
+ if (!remove) return;
+ const i = Number(remove.dataset.remove);
+ if (invalid) {
+   const removed = draft.mixtures.splice(i,1)[0];
+   try { checkPlan(draft); }
+   catch { draft.mixtures.splice(i,0,removed); ready(); return; }
+   draft.mixtures.splice(i,0,removed);
+ }
+ const [m] = draft.mixtures.splice(i,1);
+ commit();
+ render();
+ const next = all('[data-remove]');
+ (next[Math.min(i,next.length-1)] || $('first')).focus({preventScroll:true});
+ announce((m.name || 'Mixture') + ' removed');
+};
+all('.cancel').forEach(button=>button.onclick=()=>button.closest('dialog').close());
+$('rename').onclick = () => {
+ if (!ready()) return;
+ $('workshop').value = draft.title;
+ $('titleDialog').showModal();
+ $('workshop').select();
+};
+$('titleForm').onsubmit = e => {
+ e.preventDefault();
+ draft.title = $('workshop').value;
+ $('titleDialog').close();
+ commit(); render();
+};
+$('first').onclick = $('add').onclick = () => {
+ if (!ready()) return;
+ $('newForm').reset();
+ setError('newC',''); setError('newV','');
+ $('new').showModal();
+};
+function validateNew(id) {
+ return setError(id,constraint(id==='newC'?'concentration':'volume',amount($(id).value),draft.stock.concentration));
+}
+for (const id of ['newC','newV']) $(id).oninput = ()=>validateNew(id);
+$('newForm').onsubmit = e => {
+ e.preventDefault();
+ const badC = validateNew('newC'), badV = validateNew('newV');
+ if (badC || badV) {
+   $(badC?'newC':'newV').focus(); return;
+ }
+ let n = draft.mixtures.length+1, id;
+ do { id = 'M-' + String(n++).padStart(2,'0'); } while (draft.mixtures.some(m=>m.id===id));
+ const name = $('newName').value || 'Mixture ' + (draft.mixtures.length+1);
+ draft.mixtures.push({id,name,concentration:amount($('newC').value),volume:amount($('newV').value),note:$('newNote').value});
+ $('new').close(); commit(); render();
+ $('r'+(draft.mixtures.length-1)).scrollIntoView({block:'nearest'});
+ announce(name + ' added');
+};
+$('import').onclick = () => $('file').click();
+$('file').onchange = async () => {
+ const file = $('file').files[0];
+ if (!file) return;
+ $('file').value = '';
+ try {
+   const next = checkPlan(JSON.parse((await file.text()).replace(/^\uFEFF/,'')));
+   draft = next;
+   commit(); render();
+   announce('Workshop imported');
+ } catch (err) {
+   announce(err instanceof SyntaxError ? 'Import failed. Choose valid JSON.' : 'Import failed. '+err.message);
+ }
+};
+$('export').onclick = () => {
+ const open = $('exports').hidden;
+ $('exports').hidden = !open;
+ $('export').setAttribute('aria-expanded',String(open));
+ if (open) $('json').focus();
+};
+document.addEventListener('click',e=>{if (!e.target.closest('.actions')) closeExport();});
+document.addEventListener('focusin',e=>{if (!e.target.closest('.actions')) closeExport();});
+function download(content,type,ext) {
+ closeExport();
+ const a = document.createElement('a');
+ const url = URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));
+ a.href = url;
+ a.download = (draft.id || 'workshop') + '.' + ext;
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+ $('export').focus();
+}
+$('json').onclick = ()=>download(JSON.stringify(draft,null,2)+'\n','application/json','json');
+$('csv').onclick = ()=>{
+ const result = calculate(draft);
+ const rows = [['Mixture ID','Name','Note','Final concentration (%)','Final volume (mL)','Stock (mL)','Water (mL)','Stock name','Stock concentration (%)','Available stock (mL)','Workshop','Workshop notes']];
+ draft.mixtures.forEach((m,i)=>rows.push([m.id,m.name,m.note,m.concentration,m.volume,result.items[i].stock,result.items[i].water,draft.stock.name,draft.stock.concentration,draft.stock.available,draft.title,draft.notes]));
+ const csv = rows.map(row=>row.map(field=>'"'+String(field).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ download(csv+'\r\n','text/csv','csv');
+};
+render();
+requestAnimationFrame(()=>document.body.classList.add("ready"));
+if (canStore) save();
+</script>
+</body>
+</html>

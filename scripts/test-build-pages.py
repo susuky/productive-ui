@@ -68,6 +68,12 @@ const evidence='../../../evidence/sample/';</script>
     for run in ("a", "b"):
         put("docs/arena/candidates/" + run + "/index.html", preview)
         put("docs/arena/candidates/" + run + "/storage-api.js", storage_fixture.read_bytes())
+    put("docs/arena/images/prior/desktop.png", b"historical screenshot")
+    put("docs/arena/images/transfer/current.webp", b"current screenshot")
+    put("docs/arena/index.html", '<img src="images/prior/desktop.png"><img src="images/transfer/current.webp"><script src="data.js"></script>')
+    put("docs/arena/data.js", 'window.ARENA_RESULTS=[{screenshots:{desktop:"images/prior/desktop.png",mobile:"images/transfer/current.webp"}}];')
+    original_run = {"id":"prior","screenshots":{"desktop":"images/prior/desktop.png"},"activeScreenshots":{"mobile":"images/transfer/current.webp"},"summary":{"passed":7,"total":9}}
+    put("docs/arena/runs/prior.json", json.dumps(original_run))
     out = root / "published"
     process = subprocess.run([sys.executable, str(root / "scripts/build-pages.py"), "--destination", str(out), "--revision", "fixture-revision-318"], text=True, capture_output=True)
     assert process.returncode == 0, process.stderr
@@ -116,6 +122,18 @@ const evidence='../../../evidence/sample/';</script>
         browser = subprocess.run(["node", str(browser_verifier.resolve()), str(out)], text=True, capture_output=True)
         assert browser.returncode == 0, browser.stderr + browser.stdout
         checks.extend(json.loads(browser.stdout)["checks"])
+    historical_url = raw + "docs/arena/images/prior/desktop.png"
+    assert not (out / "arena/images/prior/desktop.png").exists()
+    assert (docs / "arena/images/prior/desktop.png").read_bytes() == b"historical screenshot"
+    assert (out / "arena/images/transfer/current.webp").read_bytes() == b"current screenshot"
+    assert historical_url in (out / "arena/index.html").read_text()
+    assert historical_url in (out / "arena/data.js").read_text()
+    public_run = json.loads((out / "arena/runs/prior.json").read_text())
+    assert public_run["screenshots"]["desktop"] == historical_url
+    assert public_run["activeScreenshots"]["mobile"] == "images/transfer/current.webp"
+    assert public_run["summary"] == original_run["summary"]
+    assert json.loads((docs / "arena/runs/prior.json").read_text()) == original_run
+    checks.append("historical Arena images stay in Git; HTML, runtime data and downloadable records point to their fixed revision while current previews stay local")
     actual = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
     assert actual == report["publishedBytes"]
     checks.append("reported publishedBytes equals actual emitted files")

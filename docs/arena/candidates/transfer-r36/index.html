@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7fa">
+<title>Dilution desk</title>
+<link rel="stylesheet" href="desk.css">
+<script id="starter" type="application/json">{
+  "schemaVersion": 1,
+  "id": "COLOUR-4",
+  "title": "Blue dye workshop",
+  "stock": {
+    "name": "Blue food colour",
+    "concentration": 12.5,
+    "available": 120
+  },
+  "notes": "Four tables — Léo & Mei\nKeep the two Blue wash labels.",
+  "mixtures": [
+    {
+      "id": "M-01",
+      "name": "Blue wash",
+      "concentration": 2.5,
+      "volume": 150,
+      "note": "Table 1"
+    },
+    {
+      "id": "M-02",
+      "name": "Deep blue",
+      "concentration": 8,
+      "volume": 75,
+      "note": "Table 2"
+    },
+    {
+      "id": "M-03",
+      "name": "Blue wash",
+      "concentration": 0.5,
+      "volume": 240,
+      "note": "Table 3"
+    },
+    {
+      "id": "M-04",
+      "name": "Middle blue",
+      "concentration": 6.25,
+      "volume": 25,
+      "note": "Teacher's sample"
+    }
+  ]
+}</script>
+<script defer src="desk.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+ <symbol id="undoIcon" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10a6 6 0 0 1 0 12h-3" transform="translate(0 -1)"/></symbol>
+ <symbol id="upIcon" viewBox="0 0 24 24"><path d="m6 9 6-6 6 6M12 3v12M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
+ <symbol id="downIcon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6M12 3v12M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
+ <symbol id="editIcon" viewBox="0 0 24 24"><path d="M14 6l4 4M4 15 16 3q1-1 2 0l3 3q1 1 0 2L9 20l-6 1Z"/></symbol>
+ <symbol id="trashIcon" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-8 5v5m4-5v5"/></symbol>
+ <symbol id="plusIcon" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="closeIcon" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="noteIcon" viewBox="0 0 24 24"><path d="M4 4h16v12l-5 5H4zM15 20v-5h5M8 9h8M8 13h3"/></symbol>
+ <symbol id="dropIcon" viewBox="0 0 24 24"><path d="M12 1C10 5 4 10 4 15a8 8 0 0 0 16 0C20 10 14 5 12 1Z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+<header>
+ <div class="wrap tools">
+  <div class="brand">
+   <svg width="35" height="36" viewBox="0 0 36 36" aria-hidden="true">
+    <path fill="#335be8" d="M14 1C11 8 2 16 2 22a12 12 0 0 0 24 0C26 16 17 8 14 1"/>
+    <path fill="#58c8d6" d="M26 11C24 16 18 21 18 25a8 8 0 0 0 16 0C34 21 28 16 26 11"/>
+    <path fill="#15389d" d="M24.5 14C21.9 18.4 18 21.8 18 25q0 4.8 4 7a12 12 0 0 0 4-10q0-3-1.5-8"/>
+   </svg>
+   <span>Dilution desk</span>
+  </div>
+  <span id="save" role="status"></span>
+  <nav aria-label="Plan actions">
+   <button id="undo" class="bare" aria-label="Undo" title="Undo (Ctrl + Z)" disabled><svg class="i"><use href="#undoIcon"/></svg><span>Undo</span></button>
+   <button id="redo" class="bare" aria-label="Redo" title="Redo (Ctrl + Shift + Z)" disabled><svg class="i mirror"><use href="#undoIcon"/></svg></button>
+   <div class="divider"></div>
+   <button id="import" class="bare" aria-label="Import JSON" title="Import JSON"><svg class="i"><use href="#upIcon"/></svg><span>Import JSON</span></button>
+   <input hidden type="file" id="file" accept=".json,application/json" aria-label="Import plan from JSON">
+   <div class="exports">
+    <button id="export" aria-label="Export" aria-controls="menu" aria-expanded="false"><svg class="i"><use href="#downIcon"/></svg><span>Export</span><svg class="chevron i"><path d="m3 5 4 4 4-4"/></svg></button>
+    <div id="menu" hidden>
+     <button id="json">Export JSON</button>
+     <button id="csv">Itemized CSV</button>
+    </div>
+   </div>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <div id="notice" role="alert" hidden><span></span><button class="bare" aria-label="Dismiss message"><svg class="i"><use href="#closeIcon"/></svg></button></div>
+ <section class="heading">
+  <div class="name"><h1 id="title"></h1><button class="bare" id="details" aria-label="Edit workshop details" title="Edit workshop details"><svg class="i"><use href="#editIcon"/></svg></button></div>
+  <div class="notes"><svg class="i"><use href="#noteIcon"/></svg><span id="notes"></span></div>
+ </section>
+ <section class="stock panel" aria-label="Stock solution">
+  <div class="source">
+   <svg class="bottle" viewBox="0 0 60 78" aria-hidden="true">
+    <rect x="20" y="4" width="20" height="12" rx="3" fill="#182b58"/>
+    <path d="M24 6v8m4-8v8m4-8v8m4-8v8" stroke="#5b6d97"/>
+    <path d="M21 17h18v8q0 4 6 6t6 10v24q0 7-7 7H16q-7 0-7-7V41q0-8 6-10t6-6Z" fill="#f8fbff" stroke="#a9bde8" stroke-width="2"/>
+    <path d="M12 40q8-5 18-1t18-1v27q0 4-4 4H16q-4 0-4-4Z" fill="#335be8"/>
+    <path d="M37 48h11m-7 7h7m-11 7h11" stroke="white" stroke-width="2"/>
+    <path d="M17 38v23" stroke="#fff" opacity=".35" stroke-linecap="round" stroke-width="3"/>
+   </svg>
+   <div><div class="eyebrow">Stock solution</div><h2 id="stockName"></h2></div>
+  </div>
+  <div id="strength"></div><div id="supply"></div>
+  <div id="balance" role="status" aria-live="polite">
+   <div id="left"></div>
+   <div class="track"><div id="level"></div></div>
+   <div id="needed"></div>
+  </div>
+ </section>
+ <section aria-labelledby="mixtureHeading">
+  <div class="sectionHead">
+   <h2 id="mixtureHeading">Mixtures <span id="count"></span></h2>
+   <button id="add" class="primary"><svg class="i"><use href="#plusIcon"/></svg>Add mixture</button>
+  </div>
+  <div class="sheet panel">
+   <div class="grid labels" aria-hidden="true">
+    <span>Mixture</span><span>Final conc.</span><span>Final volume</span>
+    <span class="dose stockInk"><svg class="i"><use href="#dropIcon"/></svg>Stock</span>
+    <span class="dose"><svg class="i waterInk"><use href="#dropIcon"/></svg>Water</span>
+   </div>
+   <div id="rows"></div>
+   <div id="empty" hidden><h3>No mixtures yet</h3><p>Add a mixture or import a JSON plan.</p></div>
+   <div class="grid totals" id="totals">
+    <strong>Totals</strong>
+    <div id="totalVol"></div><div id="totalStock" class="dose stockInk"></div><div id="totalWater" class="dose"></div>
+   </div>
+  </div>
+ </section>
+</main>
+<dialog id="editor" aria-labelledby="editHeading">
+ <form id="editForm" novalidate>
+  <div class="sectionHead"><h2 id="editHeading"></h2><button type="button" class="bare cancel" aria-label="Close"><svg class="i"><use href="#closeIcon"/></svg></button></div>
+  <div id="editFields"></div>
+  <div id="preview"></div><div id="editError" role="alert"></div>
+  <div class="buttons"><button type="button" class="cancel">Cancel</button><button class="primary" id="apply"></button></div>
+ </form>
+</dialog>
+</body>
+</html>
+

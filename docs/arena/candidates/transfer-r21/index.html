@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+    <title>Markdown Editor</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="lib/material-icons.css">
+    <link rel="stylesheet" href="lib/base16-light.css">
+    <link rel="stylesheet" href="codemirror/lib/codemirror.css">
+    <link rel="stylesheet" href="lib/default.css">
+    <link rel="stylesheet" href="lib/github-markdown.css">
+    <link rel="stylesheet" href="lib/spell-checker.min.css">
+    <link rel="stylesheet" href="lib/sweetalert.css">
+    <link rel="stylesheet" href="index.css">
+  </head>
+  <body id="toplevel">
+    <header id="navbar">
+      <button id="navtoggle" aria-label="Navigate chapters and bookmarks" aria-controls="navigator" aria-expanded="true" title="Chapters and bookmarks (Alt+O)"><i class="material-icons" aria-hidden="true">toc</i><span class="compact">Navigate</span></button>
+      <a id="logo" href="https://github.com/jbt/markdown-editor" title="Markdown Editor on GitHub" target="_blank"><span>#</span> Markdown Editor</a>
+      <div id="tools">
+        <button id="openbutton" title="Open Markdown or workspace"><i class="material-icons" aria-hidden="true">folder_open</i>Open</button>
+        <button id="browsersavebutton" title="Save in browser (Ctrl+S)"><i class="material-icons" aria-hidden="true">save</i>Save</button>
+        <button id="savebutton" title="Download (Ctrl+Shift+S)"><i class="material-icons" aria-hidden="true">file_download</i>Download</button>
+      </div>
+      <input id="fileInput" type="file" hidden accept=".md,.mdown,.txt,.markdown,.json,.workspace">
+      <span id="saveState" role="status"></span>
+      <button id="addbookmark" aria-label="Add bookmark" title="Add bookmark (Alt+M)">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4H5v17l7-4 7 4V11M15 6h7m-3.5-3.5v7"/></svg><span>Bookmark</span>
+      </button>
+      <button id="readbutton" aria-pressed="false" title="Reading mode (Alt+R)"><i aria-hidden="true" class="material-icons">chrome_reader_mode</i><span>Read</span></button>
+      <button id="nightbutton" aria-label="Night mode" aria-pressed="false" title="Night mode"><i class="material-icons" aria-hidden="true">brightness_3</i></button>
+      <button id="more" aria-expanded="false" aria-controls="moretools" title="More options" aria-label="More options"><i class="material-icons" aria-hidden="true">more_vert</i></button>
+      <div id="moretools" class="popover" hidden>
+        <button id="spellbutton" aria-pressed="false"><i class="material-icons" aria-hidden="true">spellcheck</i>Spell check</button>
+        <button id="sharebutton"><i class="material-icons" aria-hidden="true">link</i>Share link</button>
+        <button id="keys"><i class="material-icons" aria-hidden="true">keyboard</i>Keyboard shortcuts</button>
+      </div>
+    </header>
+    <div id="workspace">
+      <div id="shade" hidden></div>
+      <nav id="navigator" aria-label="Document navigation">
+        <div class="tabs">
+          <button id="chapters" aria-pressed="true">Chapters</button>
+          <button id="bookmarks" aria-pressed="false">Bookmarks</button>
+          <button id="close-nav" aria-label="Close navigation"><i class="material-icons" aria-hidden="true">close</i></button>
+        </div>
+        <div class="searchbar">
+          <label><i class="material-icons" aria-hidden="true">search</i><input type="search" id="filter" placeholder="Find a chapter" aria-label="Find a chapter"></label>
+          <button id="newmark" title="Add bookmark (Alt+M)" aria-label="Add bookmark" hidden><i class="material-icons" aria-hidden="true">add</i></button>
+        </div>
+        <div id="entries"></div>
+      </nav>
+      <main id="panes">
+        <div id="in"><form><textarea id="code"># New Document</textarea></form></div>
+        <article id="out" aria-label="Preview" tabindex="0" class="markdown-body"></article>
+      </main>
+    </div>
+    <dialog id="menu" aria-labelledby="download-title">
+      <div class="dialog-top"><h2 id="download-title">Download</h2><button id="close-menu" aria-label="Close"><i class="material-icons" aria-hidden="true">close</i></button></div>
+      <button id="saveas-workspace" class="format"><i class="material-icons" aria-hidden="true">book</i><span>Workspace<small>Markdown, bookmarks and position</small></span><code>.json</code></button>
+      <button id="saveas-markdown" class="format"><i class="material-icons" aria-hidden="true">description</i><span>Markdown<small>Original source text</small></span><code>.md</code></button>
+      <button id="saveas-html" class="format"><i class="material-icons" aria-hidden="true">code</i><span>HTML<small>Rendered document</small></span><code>.html</code></button>
+    </dialog>
+    <dialog id="markdialog" aria-labelledby="marktitle">
+      <form id="markform">
+        <div class="dialog-top"><h2 id="marktitle">Add bookmark</h2><button type="button" id="cancel-x" aria-label="Close"><i class="material-icons" aria-hidden="true">close</i></button></div>
+        <p id="place"></p>
+        <label id="marklabel">Bookmark name<input id="markname" autocomplete="off" required></label>
+        <div class="actions"><button id="cancelmark" type="button">Cancel</button><button class="primary" id="confirmmark">Add bookmark</button></div>
+      </form>
+    </dialog>
+    <dialog id="shortcuts" aria-labelledby="keytitle">
+      <div class="dialog-top"><h2 id="keytitle">Keyboard shortcuts</h2><button aria-label="Close"><i class="material-icons" aria-hidden="true">close</i></button></div>
+      <dl>
+        <dt>Chapters</dt><dd>Alt O</dd>
+        <dt>Bookmarks</dt><dd>Alt B</dd>
+        <dt>Add bookmark</dt><dd>Alt M</dd>
+        <dt>Reading mode</dt><dd>Alt R</dd>
+        <dt>Move through results</dt><dd>↑ ↓</dd>
+        <dt>Jump</dt><dd>Enter</dd>
+        <dt>Back to document</dt><dd>Esc</dd>
+        <dt>Save in browser</dt><dd>Ctrl S</dd>
+        <dt>Download</dt><dd>Ctrl Shift S</dd>
+        <dt>Bold / Italic</dt><dd>Ctrl B / I</dd>
+        <dt>Code / Key</dt><dd>Ctrl K / L</dd>
+      </dl>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+    <script src="lib/markdown-it.js"></script>
+    <script src="lib/markdown-it-footnote.js"></script>
+    <script src="lib/highlight.pack.js"></script>
+    <script src="lib/emojify.js"></script>
+    <script src="codemirror/lib/codemirror.js"></script>
+    <script src="codemirror/overlay.js"></script>
+    <script src="codemirror/xml/xml.js"></script>
+    <script src="codemirror/markdown/markdown.js"></script>
+    <script src="codemirror/gfm/gfm.js"></script>
+    <script src="codemirror/javascript/javascript.js"></script>
+    <script src="codemirror/css/css.js"></script>
+    <script src="codemirror/htmlmixed/htmlmixed.js"></script>
+    <script src="codemirror/lib/util/continuelist.js"></script>
+    <script src="lib/spell-checker.min.js"></script>
+    <script src="lib/rawinflate.js"></script>
+    <script src="lib/rawdeflate.js"></script>
+    <script src = "lib/sweetalert.min.js"></script>
+    <script src="index.js"></script>
+    <script src="navigation.js"></script>
+  </body>
+</html>

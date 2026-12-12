@@ -1,0 +1,352 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/transfer-cohort/ceramic-shelves/TASK.md",
+  "id": "transfer-r25",
+  "task": "ceramic-shelves",
+  "entry": "index.html",
+  "candidate": "docs/arena/candidates/transfer-r25",
+  "status": "completed",
+  "cohort": "skill-transfer-2026-12-12",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-inputs-2026-12-12",
+  "arm": "no-skill",
+  "armName": "No additional skill",
+  "condition": "no-skill",
+  "skillRevision": null,
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 1,
+  "generation": {
+    "seconds": 570,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "startedAt": "2026-12-12T18:33:10Z",
+    "finishedAt": "2026-12-12T18:42:40Z",
+    "builderObservedWorkingSeconds": 570,
+    "method": "Runner UTC wall time from the first workspace read through delivery. No interrupted intervals.",
+    "assistance": "Single builder with supplied workspace files, existing Node and Playwright, background headless Chromium. No other workers or design guides.",
+    "interruptions": []
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-ceramic-shelves-v1",
+  "generatedAt": "2026-12-12T18:42:40Z",
+  "published": true,
+  "environment": null,
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-cohort/protocol.json",
+    "states": [
+      "initial",
+      "active"
+    ],
+    "review": "arena/transfer-cohort/reviews/ceramic-shelves/review/group-1"
+  },
+  "checks": [
+    {
+      "key": "1",
+      "name": "render fixture original footprints and heights",
+      "status": "passed",
+      "detail": "以架面實測寬度換算毫米。桌面四件的 X、Y、寬、深最大誤差 0.015 mm，清單高度 70、230、30、105 mm，兩架淨高 160、260 mm。五個尺寸均符合原始資料。",
+      "evidence": [
+        "proof/K02/observations.json",
+        "proof/K02/initial.json",
+        "visual/K02-1440x900-start.png",
+        "visual/K02-320x568-start.png"
+      ]
+    },
+    {
+      "key": "2",
+      "name": "tap/drag select and position",
+      "status": "passed",
+      "detail": "四種手機尺寸先點 P03，再點 P01，實際拖曳後下載均為 S1 (58, 20)。桌面滑鼠從 P01 中心拖至 S2 (20, 190) 成功。短手機跨屏手勢另列。",
+      "evidence": [
+        "proof/K02/observations.json",
+        "proof/K02/pointer.json",
+        "proof/K02/pointer-preview.png",
+        "proof/K02/pointer-result.png",
+        "proof/K02/touch-390x844-direct.json",
+        "proof/K02/touch-390x844-direct.png",
+        "proof/K02/touch-320x568-direct.json",
+        "proof/K02/touch-320x568-direct.png",
+        "proof/K02/touch-390x640-direct.json",
+        "proof/K02/touch-390x640-direct.png",
+        "proof/K02/touch-320x480-direct.json",
+        "proof/K02/touch-320x480-direct.png"
+      ]
+    },
+    {
+      "key": "3",
+      "name": "precise coordinate editing reachable by keyboard",
+      "status": "passed",
+      "detail": "重新載入後從頁首按 7 次 Tab 到 Shelf，↓ 選 S2，Tab、全選與輸入 20、190，移至送出鍵按 Enter。鍵盤焦點和移動結果見紀錄。",
+      "evidence": [
+        "proof/K02/observations.json",
+        "proof/K02/keyboard.png",
+        "proof/K02/valid.json",
+        "visual/K02-1440x900-actions.json"
+      ]
+    },
+    {
+      "key": "4",
+      "name": "accept valid placement, retain all other pieces",
+      "status": "passed",
+      "detail": "P01 在 S2 (20, 190)。扣除新增的 history 後，完整下載物件與僅改 P01 位置的預期資料深比對一致，包含所有架、四件器物尺寸、備註及其他座標。",
+      "evidence": [
+        "proof/K02/observations.json",
+        "proof/K02/initial.json",
+        "proof/K02/valid.json",
+        "proof/K02/pointer.json"
+      ]
+    },
+    {
+      "key": "5",
+      "name": "reject overlap, bounds and height without data mutation",
+      "status": "passed",
+      "detail": "P01 在 S2 (30, 30) 和 (25, 99) 與 P02 重疊，S1 (360, 20) 越界。P02 於 S1 (290, 20) 高 230 超過 160 mm。四次表單拒絕都有鄰近原因，下載含歷史逐項相同，Undo 維持停用。",
+      "evidence": [
+        "proof/K02/observations.json",
+        "proof/K02/before-rules.json",
+        "proof/K02/overlap.png",
+        "proof/K02/overlap.json",
+        "proof/K02/outside.png",
+        "proof/K02/outside.json",
+        "proof/K02/height.png",
+        "proof/K02/height.json",
+        "proof/K02/sliver.png",
+        "proof/K02/sliver.json",
+        "visual/K02-320x480-drag.png"
+      ]
+    },
+    {
+      "key": "6",
+      "name": "edge contact allowed",
+      "status": "passed",
+      "detail": "P01 的 Y=99 與 P02 重疊 1 mm，改成 Y=100 接觸即成功。S2 (300, 240) 也恰好貼齊右下邊界 420 × 360 mm。",
+      "evidence": [
+        "proof/K02/observations.json",
+        "proof/K02/sliver.json",
+        "proof/K02/edge.png",
+        "proof/K02/edge.json",
+        "proof/K02/corner.png",
+        "proof/K02/corner.json"
+      ]
+    },
+    {
+      "key": "7",
+      "name": "move shelf then reload undo tooriginal",
+      "status": "passed",
+      "detail": "重開後仍是 S2 (20, 190)，Undo 回 S1 (20, 20)，再重開後全部原始欄位一致。",
+      "evidence": [
+        "proof/K02/observations.json",
+        "proof/K02/reopened.png",
+        "proof/K02/reopened.json",
+        "proof/K02/undo.png",
+        "proof/K02/undo.json",
+        "proof/K02/undo-reload.json"
+      ]
+    },
+    {
+      "key": "8",
+      "name": "notes exact preservation including quotes and newline",
+      "status": "passed",
+      "detail": "P03 原附引號、換行的備註逐字讀回，改成有首尾空格、繁體、英文雙引號、換行與 & 的兩行文字，重新開啟及在新環境取消後都完整保留。",
+      "evidence": [
+        "proof/K02/observations.json",
+        "proof/K02/initial.json",
+        "proof/K02/handoff.json",
+        "proof/K02/destination.json",
+        "proof/K02/cancelled.json"
+      ]
+    },
+    {
+      "key": "9",
+      "name": "import/export into fresh context",
+      "status": "passed",
+      "detail": "新瀏覽器環境起始無舊存檔。匯入後下載含歷史與交接檔相同，可先復原備註再復原跨架。再匯入，改 X=21，重開後可復原至 X=20。",
+      "evidence": [
+        "proof/K02/observations.json",
+        "proof/K02/handoff.json",
+        "proof/K02/destination.png",
+        "proof/K02/destination.json",
+        "proof/K02/reverse-note.json",
+        "proof/K02/reverse-move.json",
+        "proof/K02/continued.json",
+        "proof/K02/continued-undo.json"
+      ]
+    },
+    {
+      "key": "10",
+      "name": "original note edit, load, save preserved",
+      "status": "passed",
+      "detail": "先在原版編輯 P04 再同來源切到產品，原本儲存值完整。以原版檔案開啟、編輯、重載成功。空載重開保留兩架，經 #import 再開原版下載可繼續。",
+      "evidence": [
+        "proof/K02/observations.json",
+        "proof/K02/legacy-original.json",
+        "proof/K02/legacy-read.json",
+        "proof/K02/legacy-reset.json",
+        "proof/K02/legacy-reload.json",
+        "proof/K02/legacy-import.json",
+        "proof/K02/empty.json",
+        "proof/K02/empty.png",
+        "proof/K02/empty-recovered.json"
+      ]
+    },
+    {
+      "key": "11",
+      "name": "mobile controls readable with no clipped primary value",
+      "status": "passed",
+      "detail": "390×844、320×568、390×640、320×480 均可讀架別和 300、240，兩架捲入視窗後左右邊界完整，頁寬等於視窗寬。320×480 的 X 欄內容寬 87 px，三位數字寬 26.7 px。固定底列會遮住原先在下方的器物，可向下捲動查看。",
+      "evidence": [
+        "proof/K02/observations.json",
+        "proof/K02/touch-390x844-controls.png",
+        "proof/K02/touch-390x844-board.png",
+        "proof/K02/touch-390x844-corner.json",
+        "proof/K02/touch-320x568-controls.png",
+        "proof/K02/touch-320x568-board.png",
+        "proof/K02/touch-320x568-corner.json",
+        "proof/K02/touch-390x640-controls.png",
+        "proof/K02/touch-390x640-board.png",
+        "proof/K02/touch-390x640-corner.json",
+        "proof/K02/touch-320x480-controls.png",
+        "proof/K02/touch-320x480-board.png",
+        "proof/K02/touch-320x480-corner.json"
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 11,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 11
+  },
+  "observations": {
+    "additional": [
+      {
+        "check": "短手機從初始畫面不放手往下拖至 S2 (20, 190) 390x640",
+        "status": "passed",
+        "actual": "自動捲動 30 px，成功放到 S2 (20, 190)。",
+        "evidence": [
+          "proof/K02/supplement.json",
+          "proof/K02/cross-390x640-before-release.png",
+          "proof/K02/cross-390x640-result.png",
+          "proof/K02/cross-390x640.json"
+        ]
+      },
+      {
+        "check": "短手機從初始畫面不放手往下拖至 S2 (20, 190) 320x480",
+        "status": "passed",
+        "actual": "自動捲動 110 px，成功放到 S2 (20, 190)。",
+        "evidence": [
+          "proof/K02/supplement.json",
+          "proof/K02/cross-320x480-before-release.png",
+          "proof/K02/cross-320x480-result.png",
+          "proof/K02/cross-320x480.json"
+        ]
+      },
+      {
+        "check": "先保存有效移架，再開含 P01、P02 重疊的舊格式 JSON",
+        "status": "failed",
+        "actual": "讀入重疊配置，覆寫本機已儲存的移架。重開後仍重疊，Undo 停用。",
+        "evidence": [
+          "proof/K02/supplement.json",
+          "inputs/overlapping-import.json",
+          "proof/K02/import-before.json",
+          "proof/K02/import-overlap.json",
+          "proof/K02/import-overlap.png",
+          "proof/K02/import-reopened.json"
+        ]
+      }
+    ],
+    "anonymousAlias": "K02"
+  },
+  "screenshots": {
+    "desktop": "images/transfer/r25-1440x900-initial.webp",
+    "mobile": "images/transfer/r25-390x640-initial.webp",
+    "short": "images/transfer/r25-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer/r25-1440x900-active.webp",
+    "mobile": "images/transfer/r25-390x640-active.webp",
+    "short": "images/transfer/r25-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-12T19:15:38.204Z",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-cohort/reviews/ceramic-shelves/review/group-1/first-judgments.json",
+      "alias": "K02",
+      "visualOrder": [
+        [
+          "K12"
+        ],
+        [
+          "K02"
+        ],
+        [
+          "K01"
+        ],
+        [
+          "K07"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "K02"
+        ],
+        [
+          "K12"
+        ],
+        [
+          "K07"
+        ],
+        [
+          "K01"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "LICENSE",
+    "app.js",
+    "ceramics.js",
+    "index.html",
+    "load.json",
+    "seed.js",
+    "style.css"
+  ],
+  "source": "candidates/transfer-r25/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-cohort/builders/r25/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-12T20:53:18.075787+00:00",
+    "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+  }
+}
