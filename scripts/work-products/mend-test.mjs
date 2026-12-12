@@ -115,6 +115,36 @@ try{
   r.formalMultitab.push({caseName,bothSaved:true,historyPreserved:true,undoAcrossTabs:true});await shared.close();
  }
  r.checks.push('Two pre-opened editors save different records without losing either change; mixed and same-kind edits retain both history entries, and Undo from different tabs restores one change at a time');
+ if(width===320){
+  const title='Chairs, stools & small fixes',hold='HOLD / 保留獨立便箋';r.draftChoices=[];
+  const note=async p=>{const expand=p.getByRole('button',{name:'Notes for '+title,exact:true});if(await expand.isVisible())await press(p,'Notes for '+title);await press(p,'Edit notes for '+title)};
+  for(const mode of ['discard-shift','close-then-discard-note','save-shift']){
+   const c=await browser.newContext({viewport:{width,height},hasTouch:true}),a=await c.newPage(),b=await c.newPage();for(const page of [a,b]){page.setDefaultTimeout(7000);await page.goto(url)}
+   await press(a,'Edit '+title);await note(b);await a.getByLabel('Starts',{exact:true}).fill('12:38');await b.getByLabel('Handover notes',{exact:true}).fill(hold);
+   const slot=await a.locator('#use-slot').boundingBox(),ends=await a.locator('label[for=end]').boundingBox(),startBox=await a.locator('#start').boundingBox(),endBox=await a.locator('#end').boundingBox();assert(slot.x+slot.width<=ends.x);assert(Math.abs(startBox.y-endBox.y)<1);
+   await press(a,'Close editor and keep draft');await b.keyboard.press('Escape');
+   const v=await c.newPage();v.setDefaultTimeout(7000);await v.goto(url);await v.getByRole('button',{name:'Resume 2 drafts',exact:true}).waitFor();
+   const get=async suffix=>JSON.parse(await readFile(await download(v,'Save workspace (.json)',mode+'-'+suffix+'.json'),'utf8'));
+   const both=await get('both');assert.deepEqual(both.noteDrafts,[['s4',hold]]);assert.deepEqual(both.sessionDrafts,[['s4',{start:'12:38'}]]);assert.deepEqual(both.sessions,original.sessions);
+   await press(v,'Resume draft for '+title);
+   if(mode==='discard-shift'){
+    await press(v,'Discard');const d=await get('discarded');assert.deepEqual(d.noteDrafts,both.noteDrafts);assert.deepEqual(d.sessionDrafts,[]);assert.deepEqual(d.sessions,original.sessions);assert.deepEqual(d.history,original.history);
+   }else if(mode==='close-then-discard-note'){
+    await v.keyboard.press('Escape');const kept=await get('closed');assert.deepEqual(kept.noteDrafts,both.noteDrafts);assert.deepEqual(kept.sessionDrafts,both.sessionDrafts);
+    await note(v);await press(v,'Discard');await press(v,'Resume draft for '+title);await press(v,'Save');const d=await get('saved');const expected=structuredClone(original.sessions);expected.find(s=>s.id==='s4').start='12:38';assert.deepEqual(d.sessions,expected);assert.deepEqual(d.noteDrafts,[]);assert.deepEqual(d.sessionDrafts,[]);
+   }else{
+    await press(v,'Save');const d=await get('saved');assert.deepEqual(d.noteDrafts,both.noteDrafts);assert.deepEqual(d.sessionDrafts,[]);assert.equal(d.sessions.find(s=>s.id==='s4').notes,original.sessions.find(s=>s.id==='s4').notes);
+    await press(v,'Resume draft for '+title);assert.equal(await v.getByLabel('Handover notes',{exact:true}).inputValue(),hold);await press(v,'Save note');await press(v,'Undo last change');await press(v,'Undo last change');const restored=await get('restored');assert.deepEqual(restored.sessions,original.sessions);assert.deepEqual(restored.history,original.history);
+   }
+   r.draftChoices.push({mode,passed:true});await c.close();
+  }
+  const c=await browser.newContext({viewport:{width,height},hasTouch:true}),a=await c.newPage(),b=await c.newPage();for(const page of [a,b]){page.setDefaultTimeout(7000);await page.goto(url)}
+  const padded='  取件說明\n請保留\n';await note(a);await a.getByLabel('Handover notes',{exact:true}).fill(padded);await press(a,'Save note');
+  await press(b,'Edit '+title);await b.getByLabel('Starts',{exact:true}).fill('12:38');await note(a);await a.getByLabel('Handover notes',{exact:true}).fill('最新取件說明');await press(a,'Save note');await press(b,'Save');
+  const saved=JSON.parse(await readFile(await download(a,'Save workspace (.json)','padded-latest.json'),'utf8'));assert.equal(saved.sessions.find(s=>s.id==='s4').notes,'最新取件說明');assert.equal(saved.sessions.find(s=>s.id==='s4').start,'12:38');assert.equal(saved.history.length,original.history.length+3);
+  await press(a,'Undo last change');await press(b,'Undo last change');const restored=JSON.parse(await readFile(await download(a,'Save workspace (.json)','padded-restored.json'),'utf8'));assert.equal(restored.sessions.find(s=>s.id==='s4').notes,padded);
+  await press(a,'Undo last change');const baseline=JSON.parse(await readFile(await download(b,'Save workspace (.json)','padded-baseline.json'),'utf8'));assert.deepEqual(baseline.sessions,original.sessions);assert.deepEqual(baseline.history,original.history);r.paddedNotePreserved=true;await c.close();
+ }
  results.push(r);console.log(width,'passed');await fresh.close();await context.close();
  }
 }finally{await writeFile(out+'/results.json',JSON.stringify(results,null,2)+'\n');await browser.close();await new Promise(r=>server.close(r));}

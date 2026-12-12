@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {writeFile,readFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
-import {work,origin,browser,done} from './helpers.mjs'
+import {work,productOrigin,browser,done} from './helpers.mjs'
 const results=[]
 async function download(page,selector,name){
  const [file]=await Promise.all([page.waitForEvent('download'),page.locator(selector).click()])
@@ -14,7 +14,7 @@ try{
   p.setDefaultTimeout(5000)
   const result={width,height,browser:browser.version()}
   try{
-   await p.goto(origin+'/studies/frame-studio/',{waitUntil:'domcontentloaded'})
+   await p.goto(productOrigin+'/studies/frame-studio/',{waitUntil:'domcontentloaded'})
    await p.locator('[data-id="sample-101"]').waitFor({state:'attached'})
    if(await p.locator('[data-id="sample-101"]').isVisible())await p.locator('[data-id="sample-101"]').click()
    const name='frame-quote-'+width+'.html'

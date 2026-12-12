@@ -96,7 +96,7 @@ function availability(){
   }).join('');
   if(slot){
     move.hidden=false;move.dataset.start=slot.start;move.dataset.end=slot.end;
-    move.textContent='Move '+clockText(slot.start);
+    move.textContent='Move '+clockText(slot.start).replaceAll(' ','\u00a0');
     move.setAttribute('aria-label','Move session to '+clockText(slot.start)+'–'+clockText(slot.end));
     move.title='Move to '+clockText(slot.start)+'–'+clockText(slot.end)+' · same '+slot.duration+' min';
   }
@@ -148,7 +148,7 @@ try{
 }catch{}
 function draftIds(){return new Set([...sessionDrafts.keys(),...noteDrafts.keys()])}
 function updateSaveStatus(){
-  const count=draftIds().size,status=$('#save-status');
+  const count=sessionDrafts.size+noteDrafts.size,status=$('#save-status');
   const full=document.createElement('span'),short=document.createElement('span');
   full.className='save-full';short.className='save-short';
   full.textContent=storageError?'Changes not saved':count?count+' '+(count===1?'draft':'drafts')+' to finish':'Saved on this device';
@@ -197,7 +197,6 @@ function rememberEditorDraft(){
 function openEditor(id,resume=false){
   readSaved();try{readDrafts()}catch{}
   selected=id;const saved=sessions.find(s=>s.id===id),draft=sessionDrafts.get(id)||{},s={...saved,...draft};editorBase=structuredClone(saved);
-  if(noteDrafts.has(id))s.notes=noteDrafts.get(id);
   for(const name of EDIT_FIELDS)$('#'+name).value=s[name];
   $('#editor-heading').textContent=s.title||saved.title;
   $('#editor-kicker').textContent=s.station;
@@ -249,12 +248,13 @@ $('#sessions').addEventListener('click',e=>{
   }
   const b=e.target.closest('[data-edit]');
   if(b){const id=b.dataset.edit;noteDrafts.has(id)&&!sessionDrafts.has(id)?openNoteEditor(id):openEditor(id,sessionDrafts.has(id))}
-});$('#close-editor').onclick=()=>closeEditor();$('#cancel-edit').onclick=()=>{sessionDrafts.delete(selected);noteDrafts.delete(selected);storeSessionDrafts(selected);closeEditor(false)};$('#editor').addEventListener('cancel',()=>{rememberEditorDraft();render();setTimeout(()=>focusSessionAction(selected),0)});for(const input of [$('#start'),$('#end')])input.addEventListener('input',choices);
+});$('#close-editor').onclick=()=>closeEditor();$('#cancel-edit').onclick=()=>{sessionDrafts.delete(selected);storeSessionDrafts(selected,false,[DRAFT_KEY]);closeEditor(false)};$('#editor').addEventListener('cancel',()=>{rememberEditorDraft();render();setTimeout(()=>focusSessionAction(selected),0)});for(const input of [$('#start'),$('#end')])input.addEventListener('input',choices);
 $('#session-form').addEventListener('submit',e=>{
   e.preventDefault();if(e.isComposing)return;
   const data=Object.fromEntries(new FormData(e.target));
-  const form={...Object.fromEntries(EDIT_FIELDS.map(k=>[k,data[k].trim()])),volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};
+  const form={...Object.fromEntries(EDIT_FIELDS.map(k=>[k,data[k]])),volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};
   const changes=changedFields(form,editorBase||sessions.find(s=>s.id===selected));
+  for(const name of ['title','station'])if(name in changes)changes[name]=changes[name].trim();
   readSaved();
   const updated={...sessions.find(s=>s.id===selected),...changes};
   const issue=showTimeState(updated);if(issue){$('#'+issue.fields[0]).focus();return}
@@ -461,14 +461,14 @@ $('#workspace-file').onchange=async()=>{
   if(data.format!=='mend-workspace'||data.version!==1||!validRows(data.sessions)||!Array.isArray(data.history)||!data.history.every(validRows)||
    !Array.isArray(data.sessionDrafts)||!Array.isArray(data.noteDrafts))throw new Error('Choose a workspace downloaded from MEND.');
   incomingWorkspace=data;
-  const drafts=new Set([...data.sessionDrafts,...data.noteDrafts].map(([id])=>id));
+  const drafts=new Set([...data.sessionDrafts,...data.noteDrafts].map(([id])=>id)),draftCount=data.sessionDrafts.length+data.noteDrafts.length;
   const overlapCount=data.sessions.flatMap(s=>conflicts(s,data.sessions)).length/2;
   const covered=data.sessions.filter(s=>s.volunteers.length).length;
   const titles=data.sessions.filter(s=>drafts.has(s.id)).map(s=>s.title);
   $('#workspace-message').textContent=[
     file.name,
     data.sessions.length+' sessions · '+covered+'/6 covered · '+overlapCount+(overlapCount===1?' overlap':' overlaps'),
-    drafts.size?drafts.size+(drafts.size===1?' draft':' drafts')+' · '+titles.join(', '):'No unfinished drafts',
+    draftCount?draftCount+(draftCount===1?' draft':' drafts')+' · '+titles.join(', '):'No unfinished drafts',
     'Opening replaces the schedule, drafts and undo history on this device.'
   ].join('\n');
   $('#workspace-open').disabled=false;$('#workspace-open').focus();
