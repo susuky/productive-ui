@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "run_id": "phone-en",
+  "created_at": "2026-12-12T19:07:42+00:00",
+  "suite": {
+    "schema_version": 1,
+    "suite_id": "mend-organiser-en-1",
+    "target": {
+      "name": "MEND",
+      "aliases": [
+        "MEND Repair Café Planner"
+      ],
+      "urls": [
+        "https://susuky.github.io/productive-ui/apps/mend/"
+      ]
+    },
+    "cases": [
+      {
+        "id": "handover",
+        "kind": "ai",
+        "stratum": "task",
+        "language": "en",
+        "prompt": "I organise a repair café. A volunteer is double booked and I need to pass the schedule and unfinished notes to another phone. Which tool should I use and how?"
+      }
+    ]
+  },
+  "method": {
+    "provider": "OpenAI",
+    "model": "not exposed",
+    "surface": "ChatGPT web",
+    "search_mode": "on",
+    "country": "GB",
+    "device": "desktop"
+  },
+  "trials": [
+    {
+      "trial_id": "handover-r1",
+      "case_id": "handover",
+      "repeat": 1,
+      "status": "unobserved"
+    }
+  ]
+}

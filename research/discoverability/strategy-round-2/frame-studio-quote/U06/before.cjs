@@ -1,0 +1,24 @@
+const {chromium}=require('playwright'),fs=require('fs');
+(async()=>{
+ const browser=await chromium.launch({headless:true,args:['--disable-gpu']});
+ const p=await browser.newPage({viewport:{width:1280,height:800}});p.setDefaultTimeout(3000);
+ const url='http://127.0.0.1:36104/productive-ui/studies/frame-studio/';
+ await p.goto(url);await p.locator('#total').waitFor();await p.screenshot({path:'evidence/before.png'});
+ const detail=async()=>p.locator('#detail-pane').innerText();
+ const r={initial:await detail()};
+ await p.click('[data-material="wood:low"]');
+ r.selected=await detail();
+ const download=async(id,name)=>{const [d]=await Promise.all([p.waitForEvent('download'),p.click(id)]);await d.saveAs('evidence/'+name)};
+ await download('#quote-download','before.html');
+ await p.click('#data-open');
+ r.actions=await p.locator('#data-dialog').innerText();
+ await download('#export-workspace','before.json');
+ const a=JSON.parse(fs.readFileSync('evidence/before.json'));
+ r.others=a.records.map(t=>t.code);r.settings=a.settings;
+ const q=await browser.newPage();await q.goto('file://'+process.cwd()+'/evidence/before.html');
+ r.quote=await q.locator('body').innerText();r.img=await q.locator('img').evaluate(i=>i.naturalWidth);
+ const phone=await browser.newPage({viewport:{width:360,height:640}});await phone.goto(url);await phone.locator('.record').first().waitFor();await phone.screenshot({path:'evidence/before-mobile.png'});
+ r.mobile=await phone.locator('body').innerText();
+ fs.writeFileSync('evidence/baseline.json',JSON.stringify(r,null,2));console.log(r);
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

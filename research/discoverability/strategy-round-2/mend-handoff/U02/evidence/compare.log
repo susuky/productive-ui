@@ -1,0 +1,110 @@
+public [ 200, 'https://susuky.github.io/productive-ui/apps/mend/' ]
+public Export
+Shareable schedule (.html)
+Spreadsheet (.csv)
+Print schedule
+shopto [ 200, 'https://shopto.tw/tools/appointment-check/' ]
+public Overlaps 1
+maris [ 200, 'https://marisstella.app/volunteer-shift-scheduler/' ]
+shopto [
+  [ 's1', '09:30', '10:45', 'Priya' ],
+  [ 's2', '10:00', '11:30', 'Priya' ],
+  [ 's4', '12:30', '13:45', 'Elliot' ],
+  [ 's5', '13:30', '14:45', 'Elliot' ]
+]
+maris {
+  volunteers: 'Priya Shah: Sat; max 3\n' +
+    'Tom Bennett: Sat; max 2\n' +
+    'Marta Silva: Sat; max 2\n' +
+    'Elliot Green: Sat; max 3',
+  shifts: '2026-12-05, A, Toasters, 1\n' +
+    '2026-12-05, B, Clothes, 2\n' +
+    '2026-12-05, C, Bikes, 1\n' +
+    '2026-12-05, D, Chairs, 1\n' +
+    '2026-12-05, E, Lamps, 2\n' +
+    '2026-12-05, F, Last fixes, 3',
+  slots: 'A=9:30am-10:45am, B=10am-11:30am, C=11am-12:30pm, D=12:30pm-1:45pm, E=1:30pm-2:45pm, F=2:45pm-4pm'
+}
+maris  and the page assigns people to shifts, flags any place it could not fill, and lets you download a CSV, calendar files and reminder messages.
+
+How does it decide who gets which shift?
+
+It fills the hardest shifts first, meaning the ones with the fewest available people for each place. For every place it picks the available person who has the fewest shifts so far. If a place is still empty it tries moving one of a candidate's shifts to someone else, and a final pass moves shifts from the busiest people to those with at least two fewer. There is no randomness, so the same input always gives the same roster.
+
+Will it ever double-book a volunteer?
+
+No. Nobody is put on two shifts in the same slot on the same day, or on two slots whose times overlap if you gave them times. A separate checker re-reads the finished roster and confirms nobody is double-booked, over their maximum, or on a shift they said they could not do.
+
+What happens when there are not enough volunteers?
+
+The places it cannot fill are listed with the reason, such as nobody available or everyone available already at their m
+maris Date,Weekday,Slot,Start,End,Role,Volunteer,Status
+2026-12-05,Sat,A,09:30,10:45,Toasters,Tom Bennett,Assigned
+2026-12-05,Sat,B,10:00,11:30,Clothes,Priya Shah,Assigned
+2026-12-05,Sat,B,10:00,11:30,Clothes,Elliot Green,Assigned
+2026-12-05,Sat,C,11:00,12:30,Bikes,Tom Bennett,Assigned
+2026-12-05,Sat,D,12:30,13:45,Chairs,Elliot Green,Assigned
+2026-12-05,Sat,E,13:30,14:45,Lamps,Priya Shah,Assigned
+2026-12-05,Sat,E,13:30,14:45,Lamps,Marta Silva,Assigned
+2026-12-05,Sat,F,14:45,16:00,Last fixes,Priya Shah,Assigned
+2026-12-05,Sat,F,14:45,16:00,Last fixes,Marta Silva,Assigned
+2026-12-05,Sat,F,14:45,16:00,Last fixes,Elliot Green,Assigned
+
+shopto 
+載入範例
+本次結果
+
+檢查 4 筆預約，找到 2 組撞期，影響 4 筆預約。同日期且資源代碼完全相同才比對，結束剛好接下一筆開始不算重疊。資源代碼應對應一位人員或一個獨占空間；多人容量、清潔緩衝與跨午夜須先整理，不會自動更改或通知客人。
+
+日期	獨占資源	預約 A	預約 B	重疊分鐘	待辦
+2026-12-05	Priya	s1	s2	45	協調時段、資源或預留清潔準備時間
+2026-12-05	Elliot	s4	s5	15	協調時段、資源或預留清潔準備時間
+下載 CSV
+複製結果
+
+此結果依本次輸入計算，請核對原始單據；修改輸入後需重新計算。
+
+把這次的工作接著完成
+排班人力缺口核對表 →
+接單產能與交期檢查 →
+需要代做或開店服務
+分享給同行
+許願一個工具
+
+這個工具由 Shopto 製作　·　看全部 131 個老闆工具
+
+台灣第一個 SEO＋AEO 雙引擎開店平台
+廣告費貴？讓 Google 與 AI 主動幫你賣
+
+04-2254-5886
+台中市市政北七路 186 號
+週一至週五 09:00–18:00
+shopto.service.tw@gmail.com
+騏璣資訊科技股
+tool [ 200, 'https://toolsorcerer.com/repair_cafe_intake_planner' ]
+tool 
+Full details
+Compare scenarios
+INTAKE BOARD
+2 of 3 tickets scheduled
+75 bench minutes planned.
+Scheduled · 2
+R1 · Lamp
+Electrical · 45 min
+R2 · Jacket
+Sewing · 30 min
+Assessment prerequisites missing · 1
+R3 · Radio
+Electrical · 90 min
+Assumptions
+Bench minutes available per skill
+
+Results update as you type. Example figures are illustrative.
+
+Your working  data
+
+Edit cells directly or import a CSV. Download “Input CSV” for the required column names. Up to
+tool [
+  'repair_cafe_intake_planner.json',
+  [ 'version', 'tool', 'state', 'scenarios' ]
+]

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#233e32"><title>Picture Framing Cost Calculator &amp; Quotes | 留白 Frame Studio</title><link rel="icon" href="assets/icon.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css?v=quote1">
+<meta name="description" content="Estimate picture framing in NT$ by size, frame and glass. Try a 30 × 40 cm print, download an itemized quote and share one editable job with its artwork.">
+<link rel="canonical" href="https://susuky.github.io/productive-ui/studies/frame-studio/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Productive UI">
+<meta property="og:title" content="Picture Framing Cost Calculator &amp; Quotes | 留白 Frame Studio">
+<meta property="og:description" content="Estimate picture framing in NT$ by size, frame and glass. Try a 30 × 40 cm print, download an itemized quote and share one editable job with its artwork.">
+<meta property="og:url" content="https://susuky.github.io/productive-ui/studies/frame-studio/">
+<meta property="og:image" content="https://susuky.github.io/productive-ui/work/assets/frame207.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Picture Framing Cost Calculator &amp; Quotes | 留白 Frame Studio">
+<meta name="twitter:description" content="Estimate picture framing in NT$ by size, frame and glass. Try a 30 × 40 cm print, download an itemized quote and share one editable job with its artwork.">
+<meta name="twitter:image" content="https://susuky.github.io/productive-ui/work/assets/frame207.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://susuky.github.io/productive-ui/studies/frame-studio/#app",
+  "name": "留白 Frame Studio",
+  "url": "https://susuky.github.io/productive-ui/studies/frame-studio/",
+  "description": "Estimate picture framing in NT$ by size, frame and glass. Try a 30 × 40 cm print, download an itemized quote and share one editable job with its artwork.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web browser",
+  "inLanguage": [
+    "en",
+    "zh-Hant"
+  ],
+  "screenshot": "https://susuky.github.io/productive-ui/work/assets/frame207.png",
+  "isBasedOn": {
+    "@type": "SoftwareSourceCode",
+    "@id": "https://susuky.github.io/productive-ui/#software",
+    "name": "Productive UI",
+    "codeRepository": "https://github.com/susuky/productive-ui"
+  },
+  "license": "https://github.com/susuky/productive-ui/blob/main/LICENSE",
+  "alternateName": "留白 裱框工作台",
+  "author": {
+    "@type": "Person",
+    "name": "susuky",
+    "url": "https://github.com/susuky"
+  },
+  "featureList": [
+    "Picture framing estimates in NT dollars",
+    "Printable HTML quotes",
+    "Editable JSON job export and import"
+  ]
+}</script>
+</head>
+<body class="estimating">
+<header class="app-header">
+  <a class="brand" inert href="#list" aria-label="Frame Studio · Jobs" data-zh-aria-label="留白 裱框工作台，返回案件"><span class="brand-mark" aria-hidden="true"></span><strong>留白</strong><span class="brand-sub" data-zh="裱框工作台">Frame Studio</span></a>
+  <div class="header-actions"><button id="language" type="button" lang="zh-Hant" data-zh="English" disabled>繁中</button><button id="change-view" disabled data-zh="案件">Jobs</button><span id="connection" class="connection" role="status" data-zh="本機工作台">Local workspace</span><button id="data-open" disabled class="icon-button" aria-label="Data and settings" data-zh-aria-label="資料與設定" title="Data and settings" data-zh-title="資料與設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM8 7V4h8v3M8 11h8M8 15h5"/></svg><span data-zh="資料">Data</span></button><button id="new-job" disabled class="primary"><span aria-hidden="true">＋</span> <span data-zh="新接一件">New job</span></button></div>
+</header>
+<main id="calculator">
+  <section class="pitch">
+    <h1 data-zh="裱框價格試算">Picture framing cost calculator</h1>
+    <p data-zh="用作品本身的公分尺寸，試算照片、版畫或海報的單件價格。工作室可附上原圖、開立報價單，並追蹤製作到取件。">Measure the artwork itself in centimeters. Price a print, photo or poster, attach the original, and track the job through pickup.</p>
+  </section>
+  <form id="quick">
+    <fieldset disabled id="quick-fields">
+      <legend class="sr-only" data-zh="作品尺寸與材料">Artwork size and materials</legend>
+      <div class="quick-grid">
+        <label><span data-zh="作品寬（cm）">Width (cm)</span><input id="quick-w" type="number" min="0.01" step="any" inputmode="decimal" value="30" required></label>
+        <label><span data-zh="作品高（cm）">Height (cm)</span><input id="quick-h" type="number" min="0.01" step="any" inputmode="decimal" value="40" required></label>
+        <label><span data-zh="框材">Frame</span><select id="quick-frame"><option value="wood" data-zh="木框">Wood</option><option value="aluminum" data-zh="鋁框">Aluminum</option></select></label>
+        <label><span data-zh="玻璃">Glass</span><select id="quick-glass"><option value="standard" data-zh="一般玻璃">Standard</option><option value="low" data-zh="低反光玻璃">Low reflection</option></select></label>
+      </div>
+      <dl class="costs">
+        <dt><span data-zh="框料">Frame</span> <span id="quick-length">1.4 m × 420</span></dt><dd id="quick-frame-cost">588</dd>
+        <dt><span data-zh="玻璃">Glass</span> <span id="quick-area">0.12 m² × 800</span></dt><dd id="quick-glass-cost">96</dd>
+        <dt data-zh="單件裝裱工資">Labor for one piece</dt><dd>450</dd>
+      </dl>
+      <div class="quick-total"><span data-zh="含稅總價">Total including tax</span><output id="quick-total" aria-live="polite">NT$ 1,134</output></div>
+      <button class="primary" id="create-estimate" data-zh="帶入新案件並報價">Create job for this quote</button>
+    </fieldset>
+    <p class="small muted" data-zh="框料按周長、玻璃按面積。內建費率未計卡紙與運費，總額四捨五入到元。">Frame by perimeter, glass by area. Fixed rates exclude matting and shipping. Round the total to the nearest NT dollar.</p>
+    <noscript>Enable JavaScript to edit the estimate or import a job. Both sample files are available below.</noscript>
+  </form>
+  <section class="specimen">
+    <img width="144" height="180" src="assets/mountain.svg" alt="Mountain print from job F-0101" data-zh-alt="示範案件 F-0101 山霧之間">
+    <div>
+      <h2 data-zh="範例 · 30 × 40 cm">Example · 30 × 40 cm</h2>
+      <p data-zh="木框搭配一般玻璃為 NT$ 1,134。換成低反光玻璃多 NT$ 96，合計 NT$ 1,230。">Wood and standard glass cost NT$ 1,134. Low-reflection glass adds NT$ 96 for a total of NT$ 1,230.</p>
+      <div class="file-links"><a href="examples/mountain-quote.html" data-zh="查看範例報價">View sample quote</a><a href="examples/mountain-job.json" download data-zh="可編輯案件 JSON">Editable job JSON</a></div>
+      <small class="muted" data-zh="示範案件 F-0101 · 2026-12-13">Sample F-0101 · 13 Dec 2026</small>
+    </div>
+  </section>
+  <section class="handoff">
+    <div><h2 data-zh="給客戶的報價單">Quote for a customer</h2><p data-zh="填入作品名稱、客人與交件日後選「下載報價」。HTML 內含原圖、聯絡方式及備註，開啟後可列印或存成 PDF。">Enter the title, customer and due date. Select “Download quote” for an HTML file with the original, contact details and notes. Open it to print or save as PDF.</p></div>
+    <div><h2 data-zh="交給同事接手">Editable job for a colleague</h2><p data-zh="選「匯出單件」分享該件 JSON 與原圖。在另一台裝置選「資料與設定 → 匯入案件」繼續編輯。整批匯出另含其他客戶、草稿和設定。">Select “Export job” for one editable JSON file with the original. On another device, choose Data → Import jobs to resume. A full backup also includes other customers, drafts and settings.</p></div>
+  </section>
+  <footer><span data-zh="案件保存在本機瀏覽器，首次載入完成後可離線使用。">Jobs stay in this browser. Work offline after the first complete load.</span><a href="https://github.com/susuky/productive-ui/tree/main/docs/studies/frame-studio">susuky / Productive UI ↗</a></footer>
+</main>
+<main id="app" class="workspace">
+  <section id="list-pane" class="list-pane" aria-label="Jobs" data-zh-aria-label="案件清單">
+    <div class="list-heading"><h1><span class="list-title" data-zh="未取件作品">Jobs</span> <span id="open-count"></span></h1><span class="list-meta"><span id="sample-label" class="small muted"></span><span id="list-notice" class="inline-notice" role="status" hidden></span></span></div>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="search" disabled type="search" aria-label="Search artwork, customer or ID" data-zh-aria-label="搜尋作品、客人或編號" placeholder="Search artwork, customer or ID" data-zh-placeholder="搜尋作品、客人或編號" autocomplete="off"></label>
+    <nav id="filters" class="filters" aria-label="Job status" data-zh-aria-label="案件狀態"></nav>
+    <div id="records" class="records"></div>
+  </section>
+  <section id="detail-pane" class="detail-pane" tabindex="-1" aria-label="Job details" data-zh-aria-label="案件內容"></section>
+</main>
+<dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-title">
+  <div class="dialog-bar"><strong id="photo-title" data-zh="原始作品">Original artwork</strong><div class="toolbar"><button id="photo-fit" data-zh="適合畫面">Fit</button><button id="photo-actual">100%</button><button id="photo-download" aria-label="Download original" data-zh-aria-label="下載原圖" data-zh="下載原圖">Download original</button><button class="icon-button" data-close="photo-dialog" aria-label="Close artwork" data-zh-aria-label="關閉原圖">✕</button></div></div>
+  <div id="photo-stage" class="photo-stage"><img id="photo-full" alt="Original artwork" data-zh-alt="原始作品完整圖片"></div>
+  <div id="photo-info" class="photo-info"></div>
+</dialog>
+<dialog id="data-dialog" class="data-dialog" aria-labelledby="data-title">
+  <div class="dialog-bar"><h2 id="data-title" data-zh="資料與設定">Data and settings</h2><button class="icon-button" data-close="data-dialog" aria-label="Close settings" data-zh-aria-label="關閉資料與設定">✕</button></div>
+  <form id="shop-form"><label><span data-zh="報價上的工作室名稱">Studio name on quotes</span><input id="shop-name" required></label><button type="submit" data-zh="儲存名稱">Save name</button></form>
+  <div class="data-actions"><button id="export-workspace"><span data-zh="匯出全部案件與草稿">Export all jobs and drafts</span> <span>JSON</span></button><button id="import-open"><span data-zh="匯入案件檔案">Import jobs</span> <span>JSON</span></button><input id="import-file" type="file" accept=".json,application/json" hidden><button id="remove-samples" data-zh="移除未修改的示範案件">Remove untouched samples</button></div>
+  <p class="small muted" data-zh="資料保存在此瀏覽器；匯出檔案可帶到另一台裝置。">Jobs stay in this browser. Import an exported file to continue on another device.</p><div id="data-notice" role="status" class="inline-notice"></div>
+</dialog>
+<dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title"><h2 id="confirm-title"></h2><p id="confirm-description"></p><div class="dialog-actions"><button data-close="confirm-dialog" data-zh="取消">Cancel</button><button id="confirm-action" class="primary" data-zh="確認">Confirm</button></div><p id="confirm-error" role="alert" class="error" hidden></p></dialog>
+
+<script type="module" src="app.js"></script>
+</body></html>

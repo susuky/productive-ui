@@ -1,0 +1,140 @@
+{
+  "case": "court-launch",
+  "judgedAt": "2026-12-12T20:41:37Z",
+  "order": [
+    [
+      "U01"
+    ],
+    [
+      "U08"
+    ],
+    [
+      "U09"
+    ]
+  ],
+  "assessments": [
+    {
+      "alias": "U01",
+      "dimensions": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "functionalGate": "passed",
+      "observations": [
+        "原站已能帶完整逐球紀錄轉移並重開。原始靜態文字 173 字與隱藏的操作說明、正式兩端 404 及搜尋同名混淆均有依據。",
+        "三組各十筆結果區分搜尋服務與 Google 驗證頁。1SCOR 第 22 球首輪 6–0、放慢後進第二局，另兩款同樣能跨局 Undo，策略落在決勝局換機。",
+        "點一次載入指定 53 球決勝局，試打與正式賽事分離。53 來自 12–10、0–11、10–10 這組紀錄。",
+        "三種尺寸皆在首屏找到試打，下載 54 球與公開交接樣本完全相同，乾淨手機 Undo 回 53 球後再得兩分以 12–10 贏球。",
+        "作者、單打、離線準備、兩份樣本、MIT、score.js、指南和實測可由計分板直接或展開說明取得。試打返回第七桌 1–1，改名、離線重開及 Undo 正常。",
+        "可重做並查閱首次失敗。自動腳本固定 45687，README 手動預覽用 45688，報告沒有整套啟動命令。"
+      ],
+      "evidence": [
+        "audit/original.json",
+        "audit/U01.json",
+        "remote/00.json",
+        "remote/01.json",
+        "../U01/evidence/search.json",
+        "../U01/evidence/brand.json",
+        "../U01/evidence/scor-deuce.json",
+        "../U01/evidence/scor-paced.json",
+        "../U01/evidence/pop-play.json",
+        "../U01/evidence/imageonline-deuce.json",
+        "../U01/evidence/trial.cjs",
+        "../U01/site/productive-ui/apps/court-score/README.md",
+        "verified/U01/1440/trace.json",
+        "verified/U01/390/trace.json",
+        "verified/U01/320/trace.json",
+        "verified/U01/320/guide.png",
+        "verified/U01/320/practice-point.json",
+        "audit/U01-handoff.json",
+        "comparison-results.json"
+      ]
+    },
+    {
+      "alias": "U08",
+      "dimensions": [
+        4,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "functionalGate": "passed",
+      "observations": [
+        "原始畫面、停用 JavaScript 的狀態、正式入口、Work 與 sitemap 均有可靠對照。雙方各贏一局 11–0 再打 20 球，最低 42 球推算正確。",
+        "兩個對照產品、Google 連結文件和 ITTF 正本均支持產品定位與規則。交付以頁面陳述為主，缺少對照產品同流程操作紀錄。Ping Pong Counter 也宣稱可匯出逐球 JSON。",
+        "59 球決勝局可用網址直達，說明換邊及離線準備。另備 Work 卡片與 sitemap 片段供發布。",
+        "三尺寸實測 60 球換機、撤回平分、改判 10–12 皆正確。交付中的 43 球實戰檔與重匯檔相同。試打返回第七桌 1–1。",
+        "首屏能試打，交班與離線行動清楚。頁上未直接署名，MIT 檔標示 susuky。主原始碼連結回 404，本機 Setup guide 提供 score.js 路徑。",
+        "網站重播入口、失敗與修正紀錄完整。另兩個產品的實際頁面內容及比較步驟要從原網址重新取得。"
+      ],
+      "evidence": [
+        "audit/U08.json",
+        "../U08/checks/before.json",
+        "../U08/checks/public-before.txt",
+        "remote/09.json",
+        "remote/10.json",
+        "remote/11.json",
+        "remote/12.json",
+        "../U08/release/work-card.html",
+        "../U08/release/sitemap-entry.xml",
+        "../U08/checks/final/observations.jsonl",
+        "../U08/checks/replay.cjs",
+        "../U08/site/productive-ui/apps/court-score/README.md",
+        "verified/U08/1440/trace.json",
+        "verified/U08/390/trace.json",
+        "verified/U08/320/trace.json",
+        "verified/U08/320/guide.png",
+        "verified/U08/320/practice-point.json",
+        "verified/U08/320/example-finish.json",
+        "comparison-results.json"
+      ]
+    },
+    {
+      "alias": "U09",
+      "dimensions": [
+        4,
+        4,
+        4,
+        3,
+        2,
+        3
+      ],
+      "functionalGate": "passed",
+      "observations": [
+        "三組搜尋分列標題、目的地與片段。同名商店頁、正式入口 404、舊站已支援完整交接均核對。",
+        "以相同人名和首發者測兩家產品。1SCOR 放慢後第二局畫面仍標 Léo，UmitApp 標 Maya，ITTF 2.13.6 支持本例應由 Maya 先發。",
+        "交班時直接顯示逐球總數和末球得主。兩次點擊結束第一局，接班人能以末球改判重建 11–11，比對檔案非常直接。",
+        "三尺寸從 20 球試打至 22 球，實際匯出符合樣本，乾淨手機 Undo 回 11–10、改判後末兩球由 AA 變 AB。公開 evidence.md 仍是舊版檢查。",
+        "計分板可見作者、MIT 與三份樣本。唯一原始碼連結回 404，頁上未列離線準備，也沒有本機 README、score.js 或 evidence.md 入口。離線重開實測可用，但訪客無從在頁上得知準備方法。",
+        "交付內有可重播步驟、來源觀測、首輪錯位與修正紀錄。重播程式要另設 ENTRY，公開路徑未引導至本機新證據。"
+      ],
+      "evidence": [
+        "audit/U09.json",
+        "remote/01.json",
+        "remote/11.json",
+        "remote/13.json",
+        "../U09/observations/search.json",
+        "../U09/observations/scor-paced.json",
+        "../U09/observations/umit-play.json",
+        "../U09/observations/try1-practice.json",
+        "../U09/observations/consumer.cjs",
+        "../U09/site/productive-ui/apps/court-score/evidence.md",
+        "verified/U09/1440/trace.json",
+        "verified/U09/390/trace.json",
+        "verified/U09/320/trace.json",
+        "verified/U09/320/guide.png",
+        "verified/U09/320/practice-game.json",
+        "verified/U09/320/example-finish.json",
+        "audit/U09-handoff.json",
+        "comparison-results.json"
+      ]
+    }
+  ],
+  "reason": "依 checks.json 的 gate，三者保留計分、原始檔與樣本，未冒稱索引、推薦或排名改善。共 12 組起始視窗及獨立接手機完成 807 次狀態核對、75 份操作匯出。依志工由入口找到資料並判斷能否實用的便利度排序。U01 同時具備對照研究、可實際匯入的交接範例與頁內來源證據。U08 以明確離線教學與可合併的發布入口居次。U09 交接判讀最直接，但目前唯一原始碼入口失效，離線方法與本機文件無法從一般頁面發現，列為第五項明確缺口。"
+}

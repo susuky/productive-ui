@@ -1,0 +1,105 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const root='site/productive-ui/studies/frame-studio/';
+const failures=[];
+const verify=(condition,description)=>{assert.ok(condition,description);console.log('PASS',description)};
+const download=async(p,sel,name)=>{
+ const event=p.waitForEvent('download');
+ await p.click(sel);
+ const d=await event;
+ const file='evidence/'+name;
+ await d.saveAs(file);
+ return file;
+};
+const openJob=async(p,file)=>{
+ await p.setInputFiles('#import-file',file);await p.click('#confirm-action');await p.waitForSelector('#confirm-dialog',{state:'hidden'});
+};
+const checkWidth=async(p,name)=>verify(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' fits width');
+require('./preview.cjs')(async(browser,url)=>{
+ console.log('RUN',new Date().toISOString(),'Chromium',browser.version());
+ async function fresh(w=1440,h=1000){
+   const c=await browser.newContext({viewport:{width:w,height:h}}),p=await c.newPage();p.setDefaultTimeout(5000);
+   p.on('pageerror',e=>{console.error('pageerror',e); failures.push(e.message)});
+   p.on('response',r=>{if(r.status()>=400)failures.push([r.url(),r.status()])});return p
+ }
+ const p=await fresh();
+ await p.goto(url);await p.waitForSelector('#total');
+ await p.waitForFunction(()=>navigator.serviceWorker.controller);
+ await p.screenshot({path:'evidence/desktop.png'});
+ verify(await p.locator('.record').count()===6,'six original samples');
+ verify((await p.locator('#connection').textContent()).includes('Offline ready'),'SW controlling page');
+ await p.click('a[href="#try-print"]');
+ await p.waitForFunction(()=>document.querySelector('#title')?.value==='Mountain print');
+ verify((await p.textContent('#total'))==='1,134','fresh 30 × 40 cm trial = 1134');
+ await p.fill('#width','-1');
+ verify(await p.isDisabled('#quote-download')&&await p.isDisabled('#export-job')&&await p.textContent('#total')==='—','invalid measurements disable exports');
+ await p.fill('#width','45.5');await p.fill('#height','60');
+ await p.click('[data-material="aluminum:low"]');
+ await p.click('.identity summary');await p.fill('#title','Gallery print & frame');await p.fill('#customer','Example Gallery');await p.fill('#notes','Keep border visible.');
+ await p.setInputFiles('#photo-file',root+'assets/abstract.svg');
+ await p.waitForFunction(()=>document.querySelector('#photo-label')?.textContent==='abstract.svg');
+ await p.click('.breakdown summary');
+ const calc=Math.round(2*105.5/100*360+45.5*60/10000*1600+450).toLocaleString('en');
+ console.log('custom total',calc,await p.textContent('#estimate-lines'));
+ verify(await p.textContent('#total')===calc,'custom size and low-reflection aluminum');
+ await p.screenshot({path:'evidence/custom.png'});
+ const quote=await download(p,'#quote-download','client.html');
+ const file=await download(p,'#export-job','editable.json');
+ const archive=JSON.parse(fs.readFileSync(file));
+ verify(!archive.settings&&archive.records.length===1&&!archive.drafts.length&&archive.records[0].photo.name==='abstract.svg','single record, updated original, no other clients, drafts or settings');
+ const q=await fresh(390,844);await q.goto(pathToFileURL(path.resolve(quote)).href);
+ const quoteText=await q.locator('body').innerText();
+ verify(['Gallery print & frame','Example Gallery',calc,'Keep border visible.','Aluminum','Low-reflection glass','45.5 × 60 cm'].every(part=>quoteText.includes(part)),'standalone HTML shows correct item, price, notes, materials, size and client');
+ verify(await q.evaluate(()=>document.images[0].naturalWidth>0),'embedded artwork renders offline');
+ await checkWidth(q,'phone quote');
+ await download(q,'.original-download','original.svg');
+ await q.evaluate(()=>{window.print=()=>{window.didPrint=true}});await q.click('button');verify(await q.evaluate(()=>window.didPrint),'Print button invokes browser printing');
+ await q.pdf({path:'evidence/client.pdf',format:'A4'});
+ verify(fs.statSync('evidence/client.pdf').size>1000,'actual Chromium PDF');
+ const b=await fresh(375,812); await b.goto(url);await b.waitForSelector('#new-job:enabled');await checkWidth(b,'phone index');
+ await b.screenshot({path:'evidence/mobile.png'});
+ await b.click('#data-open');await b.fill('#shop-name','Studio B');await b.click('#shop-form button');
+ await b.waitForFunction(()=>document.querySelector('#data-notice').textContent.includes('saved'));
+ await openJob(b,file);
+ verify(await b.inputValue('#title')==='Gallery print & frame' && await b.textContent('#total')===calc && await b.inputValue('#notes')==='Keep border visible.' && await b.textContent('#photo-label')==='abstract.svg','clean second profile imports full job');
+ await checkWidth(b,'phone editor');await b.screenshot({path:'evidence/imported.png',fullPage:true});
+ await b.fill('#height','70');const revised=Math.round(2*115.5/100*360+45.5*70/10000*1600+450).toLocaleString('en');
+ const edited=await download(b,'#quote-download','revised.html');
+ verify(fs.readFileSync(edited,'utf8').includes('Studio B')&&fs.readFileSync(edited,'utf8').includes('NT$ '+revised),'kept receiving studio name and repriced to '+revised);
+ await b.click('#next-stage');await b.waitForFunction(()=>document.querySelector('#status').value==='making');
+ await b.waitForFunction(()=>navigator.serviceWorker.controller);
+ await b.context().setOffline(true);await b.reload();await b.waitForSelector('#height');
+ verify(await b.inputValue('#height')==='70'&&await b.inputValue('#status')==='making','offline reload keeps edits and production stage');
+ await b.goto(url+'zh-Hant.html');await b.waitForSelector('#new-job:enabled');
+ verify((await b.textContent('#new-job')).includes('新接一件') && (await b.textContent('#export-job')).includes('交接案件'),'Traditional Chinese controls and shared local jobs offline');
+ await b.click('[data-id="'+archive.records[0].id+'"]');const zh=await download(b,'#quote-download','quote-zh.html');
+ verify(fs.readFileSync(zh,'utf8').includes('裱框報價單'),'Traditional Chinese printable quote');
+ const g=await fresh(375,812);
+ await g.goto(url);await g.waitForSelector('#new-job:enabled');await g.click('a[href="quote/"]');
+ await checkWidth(g,'phone guide');await g.screenshot({path:'evidence/guide.png',fullPage:true});
+ const json=await download(g,'a[download]','sample.json');
+ await g.click('a[href="../#import"]');await g.waitForSelector('#data-dialog[open]');
+ await openJob(g,json);await g.fill('#height','50');
+ verify(await g.textContent('#total')==='1,242','public sample imported and edited to 30 × 50 cm = 1242');
+ const guide=await fresh(1280,900);await guide.goto(url+'quote/');
+ const rows=await guide.locator('tbody tr').evaluateAll(rs=>rs.map(tr=>[tr.querySelector('a').href,...Array.from(tr.querySelectorAll('td'),c=>c.textContent)]));
+ for(const [href,...prices] of rows){
+  await guide.goto(href);await guide.waitForFunction(()=>document.querySelector('#title')?.value.match(/Mountain print|A2 botanical illustration|City poster/) && location.hash.startsWith('#job='));
+  const actual=await guide.locator('.material-choice strong').allTextContents();
+  console.log(href.split('#')[1],actual);assert.deepEqual(actual,prices.map(v=>'NT$ '+v));
+  await guide.goto(url+'quote/');
+ }
+ verify(rows.length===3,'three example links and all twelve displayed prices agree');
+ await guide.click('a[href="../examples/print.html"]');
+ verify(await guide.textContent('.total')==='NT$ 1,134','public HTML sample opens with expected price');
+ const z=await fresh(320,720);await z.goto(url+'#try-poster');await z.waitForSelector('#title:visible');await checkWidth(z,'320px job');
+ await z.click('#back-list');await z.click('#new-job');
+ await z.fill('#title','Persisting draft');await z.waitForFunction(()=>document.querySelector('#save-feedback').textContent.includes('Draft saved'));
+ await z.reload();await z.waitForSelector('#title');
+ verify(await z.inputValue('#title')==='Persisting draft','new draft survives reload');
+ await z.click('#back-list');await z.click('#data-open');
+ const backup=JSON.parse(fs.readFileSync(await download(z,'#export-workspace','backup.json')));
+ verify(backup.records.length===6&&backup.drafts.length===2&&backup.settings.initialized,'full backup still captures six originals, both drafts and settings');
+ console.log('ERRORS',failures);assert.deepEqual(failures,[]);
+ console.log('END',new Date().toISOString());
+})

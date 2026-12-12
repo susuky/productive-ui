@@ -1,0 +1,96 @@
+U03 [['data-open', '資料與設定'], ['new-job', '＋ 新接一件'], ['', '全部 6'], ['', '等待確認 2'], ['', '製作中 2'], ['', '可取件 1'], ['', '已取件 1'], ['', '城市散步黃啟文NT$ 1,874可取'], ['', '野花與午後陳婉庭NT$ 1,701製'], ['', '山霧之間林以安NT$ 1,134等待'], ['', '光的練習許書維NT$ 1,482等待'], ['', '海岸遠行洪佩珊NT$ 2,010製作'], ['', '給春天的信葉淑芬NT$ 1,134已']]
+ - button "給春天的信 葉淑芬 NT$ 1,134 已取件 12/08 · 已交件":
+      - heading "給春天的信" [level=2]
+      - paragraph: 葉淑芬
+      - text: NT$ 1,134 已取件 12/08 · 已交件
+- dialog "資料與設定":
+  - heading "資料與設定" [level=2]
+  - button "關閉資料與設定": ✕
+  - text: 報價上的工作室名稱
+  - textbox "報價上的工作室名稱": Frame Studio
+  - button "儲存名稱"
+  - button "匯出全部案件與草稿 JSON"
+  - button "匯入案件檔案 JSON"
+  - button "移除未修改的示範案件"
+  - paragraph: 資料保存在此瀏覽器；匯出檔案可帶到另一台裝置。
+  - status
+- banner:
+  - link "留白 裱框工作台，返回案件":
+    - /url: "#list"
+    - strong: 留白
+  - button "English"
+  - button "案件"
+  - button "資料與設定": 資料
+- main:
+  - heading "裱框價格試算" [level=1]
+  - paragraph: 用作品本身的公分尺寸，試算照片、版畫或海報的單件價格。工作室可附上原圖、開立報價單，並追蹤製作到取件。
+  - group "作品尺寸與材料":
+    - text: 作品尺寸與材料 作品寬（cm）
+    - spinbutton "作品寬（cm）": "30"
+    - text: 作品高（cm）
+    - spinbutton "作品高（cm）": "40"
+    - text: 框材
+    - combobox "框材":
+      - option "木框" [selected]
+      - option "鋁框"
+    - text: 玻璃
+    - combobox "玻璃":
+      - option "一般玻璃" [selected]
+      - option "低反光玻璃"
+    - term: 框料 1.4 m × 420
+    - definition: "588"
+    - term: 玻璃 0.12 m² × 800
+    - definition: "96"
+    - term: 單件裝裱工資
+    - definition: "450"
+    - text: 含稅總價
+    - status: NT$ 1,134
+    - button "帶入新案件並報價"
+  - paragraph: 框料按周長、玻璃按面積。內建費率未計卡紙與運費，總額四捨五入到元。
+  - img "示範案件 F-0101 山霧之間"
+  - heading "範例 · 30 × 40 cm" [level=2]
+  - paragraph: 木框搭配一般玻璃為 NT$ 1,134。換成低反光玻璃多 NT$ 96，合計 NT$ 1,230。
+  - link "查看範例報價":
+    - /url: examples/mountain-quote.html
+  - link "可編輯案件 JSON":
+    - /url: examples/mountain-job.json
+  - text: 示範案件 F-0101 · 2026-12-13
+  - heading "給客戶的報價單" [level=2]
+  - paragraph: 填入作品名稱、客人與交件日後選「下載報價」。HTML 內含原圖、聯絡方式及備註，開啟後可列印或存成 PDF。
+  - heading "交給同事接手" [level=2]
+  - paragraph: 選「匯出單件」分享該件 JSON 與原圖。在另一台裝置選「資料與設定 → 匯入案件」繼續編輯。整批匯出另含其他客戶、草稿和設定。
+  - text: 案件保存在本機瀏覽器，首次載入完成後可離線使用。
+  - link "susuky / Productive UI ↗":
+    - /url: https://github.com/susuky/productive-ui/tree/main/docs/studies/frame-studio
+[['quick-w', '', '30', 'INPUT', ''], ['quick-h', '', '40', 'INPUT', ''], ['quick-frame', '', 'wood', 'SELECT', ['wood', 'aluminum']], ['quick-glass', '', 'standard', 'SELECT', ['standard', 'low']], ['search', '', '', 'INPUT', ''], ['customer', 'customer', '林以安', 'INPUT', ''], ['due', 'due', '2026-12-15', 'INPUT', ''], ['phone', 'phone', '', 'INPUT', ''], ['status', 'status', 'waiting', 'SELECT', ['waiting', 'making', 'ready', 'collected']], ['photo-file', '', '', 'INPUT', ''], ['width', 'width', '30', 'INPUT', ''], ['height', 'height', '40', 'INPUT', ''], ['frame', 'frame', 'wood', 'INPUT', ''], ['glass', 'glass', 'standard', 'INPUT', ''], ['shop-name', '', '', 'INPUT', ''], ['import-file', '', '', 'INPUT', '']]
+U04 [['language', 'English'], ['change-view', '案件'], ['data-open', '資料與設定'], ['create-estimate', '帶入新案件並報價']]
+在本機瀏覽器，首次載入完成後可離線使用。
+  - link "susuky / Productive UI ↗":
+    - /url: https://github.com/susuky/productive-ui/tree/main/docs/studies/frame-studio
+- dialog "資料與設定":
+  - heading "資料與設定" [level=2]
+  - button "關閉資料與設定": ✕
+  - text: 報價上的工作室名稱
+  - textbox "報價上的工作室名稱": Frame Studio
+  - button "儲存名稱"
+  - button "匯出全部案件與草稿 JSON"
+  - button "匯入案件檔案 JSON"
+  - button "移除未修改的示範案件"
+  - paragraph: 資料保存在此瀏覽器；匯出檔案可帶到另一台裝置。
+  - status
+U06 [['data-open', '資料與設定'], ['new-job', '＋ 新接一件'], ['', '全部 6'], ['', '等待確認 2'], ['', '製作中 2'], ['', '可取件 1'], ['', '已取件 1'], ['', '城市散步黃啟文NT$ 1,874可取'], ['', '野花與午後陳婉庭NT$ 1,701製'], ['', '山霧之間林以安NT$ 1,134等待'], ['', '光的練習許書維NT$ 1,482等待'], ['', '海岸遠行洪佩珊NT$ 2,010製作'], ['', '給春天的信葉淑芬NT$ 1,134已']]
+ - button "給春天的信 葉淑芬 NT$ 1,134 已取件 12/08 · 已交件":
+      - heading "給春天的信" [level=2]
+      - paragraph: 葉淑芬
+      - text: NT$ 1,134 已取件 12/08 · 已交件
+- dialog "資料與設定":
+  - heading "資料與設定" [level=2]
+  - button "關閉資料與設定": ✕
+  - text: 報價上的工作室名稱
+  - textbox "報價上的工作室名稱": Frame Studio
+  - button "儲存名稱"
+  - button "匯出全部案件與草稿 JSON"
+  - button "匯入案件檔案 JSON"
+  - button "移除未修改的示範案件"
+  - paragraph: 資料保存在此瀏覽器；匯出檔案可帶到另一台裝置。
+  - status

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#214f3a">
+  <title>Repair café volunteer rota guide — fix overlaps and hand over in MEND</title>
+  <meta name="description" content="Resolve two double bookings without moving a repair, keep all six sessions staffed and finish a handover note on another phone. Includes editable and printable examples.">
+  <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/mend/volunteer-rota/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Repair café volunteer rota guide — fix overlaps and hand over in MEND">
+  <meta property="og:description" content="Two volunteers are double-booked. Keep all six sessions covered and move the editable rota to another phone.">
+  <meta property="og:url" content="https://susuky.github.io/productive-ui/apps/mend/volunteer-rota/">
+  <meta property="og:image" content="https://susuky.github.io/productive-ui/apps/mend/volunteer-rota/mend.png">
+  <meta property="og:image:alt" content="MEND showing Priya assigned to two repair benches at once">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    *{box-sizing:border-box}
+    :root{--green:#214f3a;--paper:#f3f1e9;--ink:#243b32;--rule:#b9c5b9;--rust:#8a3c1b}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 Arial,Helvetica,sans-serif}
+    a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.18em}
+    a:hover{text-decoration-thickness:2px}
+    a:focus-visible{outline:3px solid #bd6c27;outline-offset:4px}
+    header{background:var(--green);color:#fffef8}
+    nav,main,footer{max-width:1100px;margin:auto;padding-inline:clamp(18px,5vw,56px)}
+    nav{display:flex;align-items:center;gap:clamp(14px,3vw,34px);font-size:14px}
+    nav a{color:inherit;display:inline-flex;align-items:center;min-height:60px}
+    .brand{font-weight:700;font-size:19px;text-decoration:none;letter-spacing:2px;margin-right:auto}
+    h1,h2{font:normal 2rem/1.12 Georgia,serif;letter-spacing:-.02em;text-wrap:balance;margin:0 0 16px}
+    h1{font-size:clamp(2.25rem,5vw,3.5rem);line-height:1.04}
+    .intro{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding-block:clamp(28px,5vw,60px)}
+    p{margin:0 0 14px}
+    .intro p{font-size:1.06rem}
+    .cta{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:white;padding:11px 18px;border-radius:5px;text-decoration:none;font-weight:bold;margin-top:4px}
+    .cta:hover{background:#316347}
+    figure{margin:0;padding:20px 24px;background:#fffef8;border:1px solid var(--rule);border-radius:7px}
+    figcaption{color:var(--rust);font-weight:bold;font-size:14px}
+    figure p{padding-top:14px;margin-bottom:6px;font-size:15px!important}
+    .track{display:flex;align-items:center;min-height:36px;position:relative;background:#e5ede1;border-left:3px solid var(--green);border-radius:3px;font-size:14px;padding-inline:9px;font-variant-numeric:tabular-nums}
+    .first{margin-right:37.5%;background:linear-gradient(to right,#e5ede1 40%,#fae7d8 40%)}
+    .second{margin:4px 0 0 25%;background:linear-gradient(to right,#fae7d8 50%,#e5ede1 50%);border-color:var(--rust)}
+    .track span:last-child{margin-left:auto}
+    .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+    section{border-top:1px solid var(--rule);padding-block:24px;scroll-margin-block:16px}
+    h2{font-size:1.78rem}
+    ol{padding-left:1.4em;margin:0 0 18px}
+    li{padding-left:4px;margin-bottom:12px}
+    li::marker{color:var(--rust);font-weight:700}
+    .result{background:#e2ebdb;border-left:3px solid var(--green);padding:10px 14px}
+    details{border-top:1px solid var(--rule)}
+    summary{font-weight:bold;cursor:pointer;padding-block:11px}
+    summary:focus-visible{outline:3px solid #bd6c27}
+    .samples{display:flex;flex-wrap:wrap;column-gap:24px;margin-bottom:8px}
+    .samples a{min-height:42px;display:inline-flex;align-items:center;font-weight:600}
+    .fine,footer{font-size:14px;color:#4e6254}
+    footer{padding-block:22px 38px;border-top:1px solid var(--rule)}
+    @media(max-width:780px){
+      .intro,.grid{grid-template-columns:1fr;gap:0}
+      figure{padding:14px 16px;margin-top:22px}
+      .intro p{font-size:1rem}
+      nav{font-size:13px}
+      .brand{font-size:16px}
+      h2{font-size:1.6rem}
+    }
+    @media(max-width:350px){nav{gap:10px}.brand{font-size:14px}figure{padding:12px}.track{padding-inline:6px;font-size:13px}}
+    @media print{body{background:white;font-size:11pt}header,.cta{display:none}.intro{padding-block:12px}.grid,.intro{gap:20px}h1{font-size:26pt}h2{font-size:17pt}section{padding-block:12px}}
+    .fine{margin-bottom:18px}
+    .grid details p{margin-top:0}
+  </style>
+</head>
+<body>
+<header><nav aria-label="Guide"><a class="brand" href="../">MEND</a><a href="#overlaps">Overlaps</a><a href="#handover">Handover</a><a href="#examples">Files</a></nav></header>
+<main>
+  <div class="intro">
+    <div>
+      <h1>Repair café volunteer rota</h1>
+      <p>All six sessions have a volunteer, but two people are double-booked. Use MEND to keep every bench staffed, then pass the schedule and unfinished notes to the next organiser.</p>
+      <a class="cta" href="../?overlaps=1">Review overlaps in MEND →</a>
+    </div>
+    <figure>
+      <figcaption>Priya Shah · 45 minutes on two benches</figcaption>
+      <p>Toasters &amp; kettles</p>
+      <div class="track first"><span>09:30</span><span>10:45</span></div>
+      <p>Clothes worth keeping</p>
+      <div class="track second"><span>10:00</span><span>11:30</span></div>
+      <p>From <strong>10:00 to 10:45</strong>, Marta can run the sewing corner while Priya stays on appliances.</p>
+    </figure>
+  </div>
+  <div class="grid">
+    <section id="overlaps">
+      <h2>Fix a double booking</h2>
+      <p>The <strong>Overlaps</strong> view shows four affected sessions in the starting rota. Tap an overlap with an arrow to compare both assignments.</p>
+      <ol>
+        <li><strong>Priya Shah, 10:00–10:45.</strong> Keep Priya on <strong>Toasters &amp; kettles</strong>. Marta Silva stays on clothes. Choose <strong>Save assignment</strong>.</li>
+        <li><strong>Elliot Green, 13:30–13:45.</strong> Keep Elliot on <strong>Chairs, stools &amp; small fixes</strong>. Priya covers lamps. Save again.</li>
+      </ol>
+      <p class="result"><strong>6/6 covered · 0 overlaps.</strong> All start times stay the same. Choose <strong>Show all sessions</strong> to see the full rota.</p>
+      <details><summary>If a bench loses its only volunteer</summary>
+        <p>For example, keeping Elliot on lamps leaves chairs empty. Pick someone under <strong>Available cover</strong>, check their repair skills and choose <strong>Save assignments</strong>. The list checks availability for the whole session. If you leave it empty, choose <strong>Assign</strong> on that bench later.</p>
+      </details>
+      <details><summary>If both volunteers must stay</summary>
+        <p>Before changing Priya’s assignment, choose <strong>Edit</strong> on clothes, then <strong>Move 10:45</strong> and <strong>Save</strong>. The full 90 minutes shift to 10:45–12:15. Agree the new slot with the team first. Times follow your device’s clock format.</p>
+      </details>
+    </section>
+    <section id="handover">
+      <h2>Continue on another phone</h2>
+      <p><strong>Send the workspace JSON file to the next organiser.</strong> The schedule saves in this browser. The page link carries view settings only.</p>
+      <ol>
+        <li>On the chairs session, tap <strong>Notes</strong>, then the note itself. On desktop, click the visible note. Write “Elliot will meet the owner at Workbench 2 at 13:15.” Choose <strong>Save note</strong>.</li>
+        <li>Start a note on <strong>Last fixes &amp; a second look</strong>. Close with <strong>×</strong> to keep the draft. <strong>Cancel</strong> discards it.</li>
+        <li>Choose <strong>Files → Download workspace (.json)</strong>. Send <strong>mend-workspace.json</strong> as a file to the other phone. Include the <a href="../">MEND link</a> so the recipient can open the planner.</li>
+        <li>On the second phone, save the file. In MEND choose <strong>Files → Open workspace…</strong>. Check the filename, six sessions and one draft, then select <strong>Open workspace</strong>. This replaces that browser’s rota and drafts.</li>
+        <li>Tap <strong>Resume</strong> on Last fixes, finish the note and select <strong>Save note</strong>. To send changes back, download a fresh workspace. The two copies update independently.</li>
+      </ol>
+    </section>
+  </div>
+  <section id="examples">
+    <h2>Try a handover or print the rota</h2>
+    <p>Already edited your rota? Download your workspace first. To practise, open either JSON example through <strong>Files → Open workspace…</strong>. The starting file has both conflicts. The handover opens on Elliot’s sessions, with the chairs note saved and the Last fixes note ready to resume. Choose <strong>Everyone</strong> to see all six.</p>
+    <div class="samples">
+      <a href="../sample.json" download>Starting rota (.json)</a>
+      <a href="handover.json" download>Handover with one draft (.json)</a>
+      <a href="rota.html">Read or print the finished schedule</a>
+      <a href="rota.csv" download>Spreadsheet (.csv)</a>
+    </div>
+    <p>For volunteers, use <strong>Files → Shareable schedule (.html)</strong> or <strong>Print schedule</strong>. CSV lists the sessions and saved notes. The workspace also contains drafts, undo history, filters and expanded notes.</p>
+    <p class="fine">This free, single-day planner uses four fixed volunteers at Oakfield Community Hall on 5 December 2026. Edit session names, times, workbenches, assignments and notes. For a different team, adapt the spreadsheet. No sign-in required.</p>
+    <details><summary>Planning your own café?</summary>
+      <p><a href="https://sites.google.com/salisburyrepaircafe.org/src-manual/03-operations/Pre-Cafe-Admin">Salisbury Repair Café</a> checks which volunteers are available before opening repair slots. Collect names and availability with a <a href="https://www.volunteersignup.org/">volunteer signup sheet</a>. Check who can run each bench, then use the worked rota to practise resolving clashes and handing over.</p>
+    </details>
+  </section>
+</main>
+<footer><a href="../">Open the MEND volunteer scheduler</a> · <a href="https://github.com/susuky/productive-ui/tree/main/docs/apps/mend">Source and instructions</a> · <a href="https://github.com/susuky/productive-ui/blob/main/LICENSE">MIT licence</a></footer>
+</body>
+</html>

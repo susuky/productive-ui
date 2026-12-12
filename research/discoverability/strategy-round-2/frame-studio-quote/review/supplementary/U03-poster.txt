@@ -1,0 +1,43 @@
+- main:
+  - region "Job details":
+    - button "Back to jobs"
+    - text: Artwork title
+    - textbox "Artwork title": City poster
+    - button "Start framing"
+    - button "Delete this job"
+    - group: Sample client Pending 12/20 due
+    - button "View original artwork":
+      - img "City poster"
+      - text: Original
+    - text: city.svg
+    - button "Replace image": Replace
+    - region "Dimensions and price":
+      - text: Width (cm)
+      - spinbutton "Width (cm)": "50"
+      - text: Height (cm)
+      - spinbutton "Height (cm)": "70"
+      - group "Frame and glass":
+        - text: Frame and glass
+        - button "Wood · Standard glass NT$ 1,738":
+          - text: Wood · Standard glass
+          - strong: NT$ 1,738
+        - button "Wood · Low reflection NT$ 2,018":
+          - text: Wood · Low reflection
+          - strong: NT$ 2,018
+        - button "Aluminum · Standard glass NT$ 1,594":
+          - text: Aluminum · Standard glass
+          - strong: NT$ 1,594
+        - button "Aluminum · Low reflection NT$ 1,874" [pressed]:
+          - text: Aluminum · Low reflection
+          - strong: NT$ 1,874
+      - group: ＋ Price breakdown
+      - text: Total with tax
+      - strong: NT$1,874
+    - group:
+      - text: − Client notes Client notes on the quote
+      - textbox "Client notes on the quote":
+        - /placeholder: For example, keep the white border visible.
+    - status: Draft saved
+    - button "Export job JSON"
+    - button "Download quote"
+    - button "Save job"

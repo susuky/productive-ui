@@ -1,0 +1,58 @@
+- main:
+  - region "案件內容":
+    - button "回案件清單"
+    - text: 作品名稱
+    - textbox "作品名稱":
+      - /placeholder: 例如：山霧之間
+      - text: Pine Ridge
+    - button "確認並製作"
+    - button "刪除此案件"
+    - group:
+      - text: Avery Lin 等待確認 03/14 交件 客人姓名
+      - textbox "客人姓名": Avery Lin
+      - text: 交件日期
+      - textbox "交件日期": 2027-03-14
+      - text: 聯絡方式
+      - textbox "聯絡方式":
+        - /placeholder: 手機或 LINE
+      - text: 進度
+      - combobox "進度":
+        - option "等待確認" [selected]
+        - option "製作中"
+        - option "可取件"
+        - option "已取件"
+    - button "查看原始作品圖片":
+      - img "Pine Ridge"
+      - text: 原圖
+    - text: mountain.svg
+    - button "更換照片": 更換
+    - region "尺寸與估價":
+      - text: 作品寬（cm）
+      - spinbutton "作品寬（cm）": "30"
+      - text: 作品高（cm）
+      - spinbutton "作品高（cm）": "40"
+      - group "框材與玻璃":
+        - text: 框材與玻璃
+        - button "木框 · 一般玻璃 NT$ 1,134" [pressed]:
+          - text: 木框 · 一般玻璃
+          - strong: NT$ 1,134
+        - button "木框 · 低反光 NT$ 1,230":
+          - text: 木框 · 低反光
+          - strong: NT$ 1,230
+        - button "鋁框 · 一般玻璃 NT$ 1,050":
+          - text: 鋁框 · 一般玻璃
+          - strong: NT$ 1,050
+        - button "鋁框 · 低反光 NT$ 1,146":
+          - text: 鋁框 · 低反光
+          - strong: NT$ 1,146
+      - group: ＋ 計價明細
+      - text: 含稅總價
+      - strong: NT$1,134
+    - group:
+      - text: − 客戶備註 客戶備註，會列入報價
+      - textbox "客戶備註，會列入報價":
+        - /placeholder: 例如：保留畫作四周白邊，完成後以 LINE 通知。
+        - text: Keep the signed lower edge visible.
+    - button "交接 JSON"
+    - button "下載報價"
+    - button "儲存案件"

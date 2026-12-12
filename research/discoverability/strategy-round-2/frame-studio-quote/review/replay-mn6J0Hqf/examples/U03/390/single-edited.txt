@@ -1,0 +1,59 @@
+- main:
+  - region "Job details":
+    - button "Back to jobs"
+    - text: Artwork title
+    - textbox "Artwork title": 海風試件
+    - button "Start framing"
+    - button "Delete this job"
+    - group:
+      - text: 測試客陳心 Pending 01/18 due Client name
+      - textbox "Client name": 測試客陳心
+      - text: Due date
+      - textbox "Due date": 2027-01-18
+      - text: Contact
+      - textbox "Contact":
+        - /placeholder: Phone or LINE
+        - text: LINE test-307
+      - text: Status
+      - combobox "Status":
+        - option "Pending" [selected]
+        - option "Framing"
+        - option "Ready"
+        - option "Collected"
+    - button "View original artwork":
+      - img "海風試件"
+      - text: Original
+    - text: abstract.svg
+    - button "Replace image": Replace
+    - region "Dimensions and price":
+      - text: Width (cm)
+      - spinbutton "Width (cm)": "25"
+      - text: Height (cm)
+      - spinbutton "Height (cm)": "30"
+      - group "Frame and glass":
+        - text: Frame and glass
+        - button "Wood · Standard glass NT$ 972":
+          - text: Wood · Standard glass
+          - strong: NT$ 972
+        - button "Wood · Low reflection NT$ 1,032":
+          - text: Wood · Low reflection
+          - strong: NT$ 1,032
+        - button "Aluminum · Standard glass NT$ 906":
+          - text: Aluminum · Standard glass
+          - strong: NT$ 906
+        - button "Aluminum · Low reflection NT$ 966" [pressed]:
+          - text: Aluminum · Low reflection
+          - strong: NT$ 966
+      - group: ＋ Price breakdown
+      - text: Total with tax
+      - strong: NT$966
+      - text: Saved quote NT$ 906 → + NT$ 60
+    - group:
+      - text: − Client notes Client notes on the quote
+      - textbox "Client notes on the quote":
+        - /placeholder: For example, keep the white border visible.
+        - text: 米白卡紙四周 3 cm，請保留原稿。
+    - status: Saving draft…
+    - button "Export job JSON"
+    - button "Download quote"
+    - button "Save job"

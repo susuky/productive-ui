@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f4ec">
+<title>Table Tennis Scoreboard for Singles | Court Score</title>
+<meta name="description" content="Score best-of-three table tennis on your phone for free. Track serve and deuce, undo a rally and pass the match to another volunteer by JSON. No sign-up.">
+<link rel="canonical" href="https://susuky.github.io/productive-ui/apps/court-score/">
+<meta property="og:title" content="Table Tennis Scoreboard for Singles | Court Score">
+<meta property="og:description" content="Score best-of-three table tennis on your phone for free. Track serve and deuce, undo a rally and pass the match to another volunteer by JSON. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://susuky.github.io/productive-ui/apps/court-score/">
+<meta property="og:image" content="https://susuky.github.io/productive-ui/apps/court-score/preview.jpg">
+<meta property="og:image:alt" content="Court Score with blue and red score cards and a marker for the next server">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Court Score",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "Web",
+  "url": "https://susuky.github.io/productive-ui/apps/court-score/",
+  "description": "Score best-of-three table tennis on your phone for free. Track serve and deuce, undo a rally and pass the match to another volunteer by JSON. No sign-up.",
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Person",
+    "name": "Hao-Ping Lin",
+    "url": "https://github.com/susuky"
+  },
+  "license": "https://github.com/susuky/productive-ui/blob/main/docs/apps/court-score/LICENSE",
+  "applicationSubCategory": "Table tennis scoreboard",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "screenshot": "https://susuky.github.io/productive-ui/apps/court-score/preview.jpg",
+  "featureList": [
+    "Best-of-three singles",
+    "Serve tracking after deuce",
+    "Rally-by-rally undo",
+    "JSON match handoff"
+  ],
+  "browserRequirements": "JavaScript enabled"
+}
+</script>
+<link rel="icon" href="club.svg">
+<link rel="preload" as="font" crossorigin href="UbuntuSans.ttf">
+<link rel="stylesheet" href="score.css">
+<noscript><style>.files,#try {display:none}</style></noscript>
+<script src="score.js" type="module"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://susuky.github.io/productive-ui/work/" title="Back to Productive UI Work"><img width="48" height="48" src="club.svg" alt=""><div>Court Score<small>Table tennis</small></div></a>
+  <div class="files">
+    <button disabled id="new-match" aria-label="New match" title="New match">New</button>
+    <button id="open" aria-label="Open JSON" title="Open match JSON" disabled>
+      <svg viewBox="0 0 24 24"><path d="M3 18V5a1 1 0 0 1 1-1h5l2 3h8a1 1 0 0 1 1 1v2M3 19l2.6-8H22l-2.5 8.2a1 1 0 0 1-1 .8H4a1 1 0 0 1-1-1Z"/></svg>
+      <span>Open</span>
+    </button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <button id="download" aria-label="Save match JSON" title="Download match JSON" disabled>
+      <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+      <span>Save</span>
+    </button>
+  </div>
+</header>
+<main>
+  <p id="notice" role="alert" hidden></p>
+  <section id="match" hidden aria-labelledby="event">
+    <div class="heading">
+      <div class="table"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M2 12h20M12 3v18"/></svg> <span id="table"></span></div>
+      <h2 id="event"></h2>
+      <button id="undo">
+        <svg viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h11c5 0 7 3 7 8v1"/></svg>
+        <span>Undo<span class="wide"> point</span></span>
+      </button>
+    </div>
+    <div class="board">
+      <div class="strip"><i></i><h2 id="game"></h2><span id="phase"></span><i></i></div>
+      <div id="players"></div>
+      <div id="history"></div>
+    </div>
+    <div class="sr" role="status" id="readout"></div>
+  </section>
+  <section class="guide" aria-labelledby="guide-title">
+    <div class="guide-top">
+      <h1 id="guide-title">Table tennis scoreboard</h1>
+      <a class="try" id="try" href="?practice=deuce">Try 10–10</a>
+      <a class="try" id="return" href="./" hidden>Exit practice</a>
+    </div>
+    <noscript><p>Enable JavaScript to score a match. See the <a href="deuce.jpg">phone view at deuce</a> or download the match below.</p></noscript>
+    <p id="intro">Court Score is a free ping pong scorekeeper for best-of-three singles. Tap the rally winner’s card or choose <strong>New</strong> for your own match. No account or installation needed.</p>
+    <p id="practice-tip" hidden>Tap Maya’s card twice to finish 12–10. Try <strong>Undo</strong> to bring back match point. Practice leaves your saved match alone and resets on reload.</p>
+    <div class="guide-columns">
+      <section>
+        <h2>Who serves at 10–10?</h2>
+        <p>At 10–10 the player who served first in this game serves again. Serve switches every two points until 10–10, then every point. Follow the <strong>Serving</strong> marker.</p>
+        <p>Reach 11 and lead by two to win a game. The next game starts at 0–0 with the other player serving first. Win two games to finish.</p>
+        <p>Players change ends between games and at five in game three. The cards stay with the names. <a href="https://documents.ittf.sport/sites/default/files/public/2026-02/2026_Statutes_v1_consolidated_clean.pdf#page=43">ITTF laws 2.11–2.13</a></p>
+      </section>
+      <section>
+        <h2>Hand off to another phone</h2>
+        <p>Choose <strong>Save</strong> and send the downloaded JSON file to the next volunteer. On their phone, open Court Score and select <strong>Open</strong> to choose the file.</p>
+        <p>Check the table, score and next server. <strong>Undo</strong> still works across games, even after the winning rally. Tap a name to correct it.</p>
+        <p>Your match stays in this browser. Save a copy before <strong>New</strong> or <strong>Open</strong>. For offline scoring, open the board online first and test a reload in airplane mode.</p>
+      </section>
+    </div>
+    <footer>
+      <a href="practice.json" download>10–10 match JSON</a>
+      <a href="README.md">Setup guide</a>
+      <a href="https://github.com/susuky/productive-ui/tree/main/docs/apps/court-score">Source on GitHub</a>
+      <a href="LICENSE">MIT license</a>
+    </footer>
+  </section>
+</main>
+<template id="lane">
+  <section class="lane">
+    <h3><button class="edit"><bdi></bdi>
+      <svg viewBox="0 0 24 24"><path d="M3 16 16 3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L8 21l-6 1Zm11-11 5 5M3 16l5 5"/></svg>
+    </button></h3>
+    <button class="point">
+      <i class="ring left"></i><i class="ring right"></i>
+      <span class="add"><span class="sr">Add </span><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>1 point</span>
+      <span class="sr target"></span>
+      <span class="score"></span>
+      <span class="sr unit"></span>
+      <span class="flag"></span>
+    </button>
+    <div class="tally"><span class="pips" aria-hidden="true"><i></i><i></i></span><span class="won"></span></div>
+  </section>
+</template>
+<dialog id="edit-dialog" aria-labelledby="edit-title">
+  <form>
+    <h2 id="edit-title">Edit player name</h2>
+    <label for="name">Player name</label>
+    <input type="text" id="name" required autocomplete="off">
+    <div class="buttons"><button id="cancel" type="button">Cancel</button><button type="submit">Save name</button></div>
+  </form>
+</dialog>
+<dialog id="new-dialog" aria-labelledby="new-title">
+<form id="new-form">
+<h2 id="new-title">New match</h2>
+<div class="new-players">
+<label>Player 1<input name="player1" value="Player 1" required autocomplete="off"></label>
+<label>Player 2<input name="player2" value="Player 2" required autocomplete="off"></label>
+</div>
+<label>Event<input name="event" value="Friendly match" required></label>
+<div class="new-details">
+<label>Table<input name="table" type="number" min="1" step="1" value="1" required></label>
+<label>First serve<select name="server"><option value="A">Player 1</option><option value="B">Player 2</option></select></label>
+</div>
+<div class="buttons"><button id="new-cancel" type="button">Cancel</button><button type="submit">Start match</button></div>
+</form>
+</dialog>
+</body>
+</html>

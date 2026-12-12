@@ -1,0 +1,79 @@
+{
+  "run": "t09",
+  "startedAt": "2026-12-12T20:21:58.497564+00:00",
+  "endedAt": "2026-12-12T20:31:58.620891+00:00",
+  "observedWorkingSeconds": 600.123,
+  "timingBasis": "First runner request through first delivery including round trips, no deducted wait",
+  "changedFiles": [
+    "site/productive-ui/apps/court-score/index.html",
+    "site/productive-ui/apps/court-score/score.css",
+    "site/productive-ui/apps/court-score/score.js",
+    "site/productive-ui/apps/court-score/sw.js",
+    "site/productive-ui/apps/court-score/README.md",
+    "site/productive-ui/apps/court-score/deuce.json",
+    "site/productive-ui/apps/court-score/handoff.json"
+  ],
+  "outputs": [
+    "site/productive-ui/apps/court-score/index.html",
+    "site/productive-ui/apps/court-score/score.css",
+    "site/productive-ui/apps/court-score/score.js",
+    "site/productive-ui/apps/court-score/sw.js",
+    "site/productive-ui/apps/court-score/README.md",
+    "site/productive-ui/apps/court-score/deuce.json",
+    "site/productive-ui/apps/court-score/handoff.json",
+    "REPORT.md",
+    "observations/",
+    "delivery.json"
+  ],
+  "sourceUrls": [
+    "https://play.google.com/store/apps/details?hl=en_CA&id=com.court.score",
+    "https://1scor.com/sports/table-tennis/score/",
+    "https://umitapp.com/online-table-tennis-scoreboard/",
+    "https://susuky.github.io/productive-ui/work/",
+    "https://susuky.github.io/productive-ui/apps/court-score/",
+    "https://github.com/susuky/productive-ui/tree/main/docs/apps/court-score",
+    "https://documents.ittf.sport/sites/default/files/public/2026-02/2026_Statutes_v1_consolidated_clean.pdf#page=43"
+  ],
+  "checks": {
+    "baseline-replay": true,
+    "release-replay": true,
+    "drill-practice": true,
+    "local": true
+  },
+  "observations": [
+    "3 English system2 searches, 10 results each, no target",
+    "1SCOR and UmitApp touch replays, see observations/decision.md",
+    "Chromium headless 320x480, 390x640 and 1440x900, 55 rallies 12-10 0-11 10-12, winner locked, reload offline and undo",
+    "22-point JSON transfer to fresh context, Undo 11-10, change to 11-11; live match unaffected"
+  ],
+  "before": {
+    "manualRalliesToDeuce": 20,
+    "htmlCharacters": 173,
+    "publicStatus": 404,
+    "sourceStatus": 404
+  },
+  "after": {
+    "manualRalliesToDeuce": 0,
+    "htmlCharacters": 1452,
+    "local200": 5,
+    "published": false
+  },
+  "assistance": [],
+  "interruptions": [
+    "Absolute cwd rejected, project-relative cwd worked",
+    "Rapid competitor replay repeated at 700 ms",
+    "Initial #deuce scroll 679 corrected to 0",
+    "Client JS syntax typo before consumer test corrected",
+    "Final standalone invocation missed NODE_PATH (MODULE_NOT_FOUND, job ac0b2986407840caae9d4424c9ab1be5), set in local.sh and reran"
+  ],
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "cost": null
+  },
+  "inputTokens": null,
+  "outputTokens": null,
+  "totalTokens": null,
+  "cost": null
+}

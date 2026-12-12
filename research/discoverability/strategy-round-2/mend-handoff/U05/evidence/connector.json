@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "run_id": "connector",
+  "created_at": "2026-12-12T19:09:19+00:00",
+  "suite": {
+    "schema_version": 1,
+    "suite_id": "mend-organiser-en-1",
+    "target": {
+      "name": "MEND",
+      "aliases": [
+        "MEND Repair Café Planner"
+      ],
+      "urls": [
+        "https://susuky.github.io/productive-ui/apps/mend/"
+      ]
+    },
+    "cases": [
+      {
+        "id": "brand",
+        "kind": "search",
+        "stratum": "branded",
+        "language": "en",
+        "prompt": "MEND repair café volunteer scheduler"
+      },
+      {
+        "id": "category",
+        "kind": "search",
+        "stratum": "category",
+        "language": "en",
+        "prompt": "repair cafe volunteer shift scheduling software conflict double booking volunteer shifts"
+      },
+      {
+        "id": "phone",
+        "kind": "search",
+        "stratum": "task",
+        "language": "en",
+        "prompt": "how to fix volunteer shift overlaps and hand over a repair cafe rota to another phone"
+      }
+    ]
+  },
+  "method": {
+    "provider": "Search connector",
+    "model": "not exposed",
+    "surface": "system2_search_query",
+    "search_mode": "on",
+    "country": "not exposed",
+    "device": "not exposed"
+  },
+  "trials": [
+    {
+      "trial_id": "brand-r1",
+      "case_id": "brand",
+      "repeat": 1,
+      "status": "observed",
+      "prompt": "MEND repair café volunteer scheduler",
+      "observed_at": "2026-12-12T19:08:37Z",
+      "response_url": null,
+      "raw_response": "MyImpactPage - PeCAN (https://app.betterimpact.com/PublicOrganization/8af42971-1401-4f5c-8a73-069f94170702/Activity/006ea062-058f-40a5-9016-38c2d8b52961/1)\nVolunteer Opportunities – Repair Café Silicon Valley (https://repaircafesv.org/volunteer-opportunities/)\nBecome a volunteer - Repaircafe (https://www.repaircafe.org/en/join/become-a-volunteer/)\nMend-It Cafe — SpokaneZeroWaste.Org (https://www.spokanezerowaste.org/mend-it-cafe)\n<visual_element id=\"e1\"> (https://static1.squarespace.com/static/62dd5bcd9f06ba751f75b385/t/64e7f793a2c24358dbae1da4/1692923801341/Volunteer-Descriptions-PAMPHLET-Feb-4-2016.pdf#page=7)",
+      "capture_complete": true,
+      "notes": "All five first title/URL pairs as returned by system2_search_query, short, one query per call. Locale, country, device and search results URL not exposed. Only the top five were collected.",
+      "results": [
+        {
+          "rank": 1,
+          "title": "MyImpactPage - PeCAN",
+          "url": "https://app.betterimpact.com/PublicOrganization/8af42971-1401-4f5c-8a73-069f94170702/Activity/006ea062-058f-40a5-9016-38c2d8b52961/1"
+        },
+        {
+          "rank": 2,
+          "title": "Volunteer Opportunities – Repair Café Silicon Valley",
+          "url": "https://repaircafesv.org/volunteer-opportunities/"
+        },
+        {
+          "rank": 3,
+          "title": "Become a volunteer - Repaircafe",
+          "url": "https://www.repaircafe.org/en/join/become-a-volunteer/"
+        },
+        {
+          "rank": 4,
+          "title": "Mend-It Cafe — SpokaneZeroWaste.Org",
+          "url": "https://www.spokanezerowaste.org/mend-it-cafe"
+        },
+        {
+          "rank": 5,
+          "title": "<visual_element id=\"e1\">",
+          "url": "https://static1.squarespace.com/static/62dd5bcd9f06ba751f75b385/t/64e7f793a2c24358dbae1da4/1692923801341/Volunteer-Descriptions-PAMPHLET-Feb-4-2016.pdf#page=7"
+        }
+      ],
+      "results_exhausted": false
+    },
+    {
+      "trial_id": "category-r1",
+      "case_id": "category",
+      "repeat": 1,
+      "status": "observed",
+      "prompt": "repair cafe volunteer shift scheduling software conflict double booking volunteer shifts",
+      "observed_at": "2026-12-12T19:08:38Z",
+      "response_url": null,
+      "raw_response": "Managing scheduling conflicts | Timecounts Help Center (https://help.timecounts.app/en/articles/15628755-managing-scheduling-conflicts)\nCreating and Managing Shifts | Volunteero Help Center (https://intercom.help/volunteero/en/articles/6039904-creating-and-managing-shifts)\nVolunteer Shift Scheduler — free volunteer schedule maker, no sign-up (https://marisstella.app/volunteer-shift-scheduler/)\nRepair Café Management Software | Siddharth Sudhir (https://siddharthsudhir.com/projects/repair-cafe/)\nVolunteer scheduling software & shift management | Vome (https://www.vomevolunteer.com/volunteer-scheduling-software)",
+      "capture_complete": true,
+      "notes": "All five first title/URL pairs as returned by system2_search_query, short, one query per call. Locale, country, device and search results URL not exposed. Only the top five were collected.",
+      "results": [
+        {
+          "rank": 1,
+          "title": "Managing scheduling conflicts | Timecounts Help Center",
+          "url": "https://help.timecounts.app/en/articles/15628755-managing-scheduling-conflicts"
+        },
+        {
+          "rank": 2,
+          "title": "Creating and Managing Shifts | Volunteero Help Center",
+          "url": "https://intercom.help/volunteero/en/articles/6039904-creating-and-managing-shifts"
+        },
+        {
+          "rank": 3,
+          "title": "Volunteer Shift Scheduler — free volunteer schedule maker, no sign-up",
+          "url": "https://marisstella.app/volunteer-shift-scheduler/"
+        },
+        {
+          "rank": 4,
+          "title": "Repair Café Management Software | Siddharth Sudhir",
+          "url": "https://siddharthsudhir.com/projects/repair-cafe/"
+        },
+        {
+          "rank": 5,
+          "title": "Volunteer scheduling software & shift management | Vome",
+          "url": "https://www.vomevolunteer.com/volunteer-scheduling-software"
+        }
+      ],
+      "results_exhausted": false
+    },
+    {
+      "trial_id": "phone-r1",
+      "case_id": "phone",
+      "repeat": 1,
+      "status": "observed",
+      "prompt": "how to fix volunteer shift overlaps and hand over a repair cafe rota to another phone",
+      "observed_at": "2026-12-12T19:08:38Z",
+      "response_url": null,
+      "raw_response": "Creating and Managing Shifts | Volunteero Help Center (https://intercom.help/volunteero/en/articles/6039904-creating-and-managing-shifts)\nHandling scheduling conflicts in Utsav Volunteers (https://mymahotsav.com/knowledgebase/docs/mm-guides/utsav-volunteers/availability/handling-scheduling-conflicts/)\nAPP USER GUIDE (https://www.reachoutuk.org/wp-content/uploads/2025/08/Copy-of-General-Volunteero-App-Guide-2025.pdf#page=3)\nRota (Legacy) – Assemble Support (https://support.goassemble.com/hc/en-gb/articles/360004858731-Rota-Legacy)\nComprehensive Guide to Scheduling | Better Impact Help Center (https://support.betterimpact.com/en/articles/18325829-comprehensive-guide-to-scheduling)",
+      "capture_complete": true,
+      "notes": "All five first title/URL pairs as returned by system2_search_query, short, one query per call. Locale, country, device and search results URL not exposed. Only the top five were collected.",
+      "results": [
+        {
+          "rank": 1,
+          "title": "Creating and Managing Shifts | Volunteero Help Center",
+          "url": "https://intercom.help/volunteero/en/articles/6039904-creating-and-managing-shifts"
+        },
+        {
+          "rank": 2,
+          "title": "Handling scheduling conflicts in Utsav Volunteers",
+          "url": "https://mymahotsav.com/knowledgebase/docs/mm-guides/utsav-volunteers/availability/handling-scheduling-conflicts/"
+        },
+        {
+          "rank": 3,
+          "title": "APP USER GUIDE",
+          "url": "https://www.reachoutuk.org/wp-content/uploads/2025/08/Copy-of-General-Volunteero-App-Guide-2025.pdf#page=3"
+        },
+        {
+          "rank": 4,
+          "title": "Rota (Legacy) – Assemble Support",
+          "url": "https://support.goassemble.com/hc/en-gb/articles/360004858731-Rota-Legacy"
+        },
+        {
+          "rank": 5,
+          "title": "Comprehensive Guide to Scheduling | Better Impact Help Center",
+          "url": "https://support.betterimpact.com/en/articles/18325829-comprehensive-guide-to-scheduling"
+        }
+      ],
+      "results_exhausted": false
+    }
+  ]
+}

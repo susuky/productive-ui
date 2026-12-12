@@ -1,0 +1,12 @@
+const {run} = require('./harness.cjs')
+run(async({p,snap,base,save,alias})=>{
+ const entry=await snap(p,'home')
+ if(alias!=='original')console.log(base,entry.accessibility)
+ const btn=name=>p.getByRole('button',{name,exact:true})
+ await p.locator('summary').filter({hasText:/Files/}).first().click()
+ console.log((await snap(p,'files')).accessibility.split('- main:')[0])
+ await p.locator('summary').filter({hasText:/Files/}).first().click()
+ await btn("Edit Toasters & kettles").click()
+ let edit=await snap(p,'edit')
+ console.log(edit.accessibility.slice(-1700),edit.controls.filter(x=>['INPUT','TEXTAREA'].includes(x.tag)&&x.box[2]>0))
+})

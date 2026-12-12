@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#214f3a">
+  <title>MEND — Repair Café Volunteer Scheduler | Productive UI</title>
+  <link rel="stylesheet" href="assets/style.css?v=handover">
+
+<meta name="description" content="Fix double-booked volunteers across six repair café sessions. Move a shift or arrange cover, then transfer the editable rota and handover notes to another phone.">
+<link rel="canonical" href="https://susuky.github.io/productive-ui/apps/mend/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Productive UI">
+<meta property="og:title" content="MEND — Repair Café Volunteer Scheduler | Productive UI">
+<meta property="og:description" content="Fix double-booked volunteers across six repair café sessions. Move a shift or arrange cover, then transfer the editable rota and handover notes to another phone.">
+<meta property="og:url" content="https://susuky.github.io/productive-ui/apps/mend/">
+<meta property="og:image" content="https://susuky.github.io/productive-ui/reviews/v08/release-checks/refinement-5/current-entries/mend-1440.png">
+<meta property="og:image:alt" content="MEND — Repair Café Volunteer Scheduler | Productive UI working interface">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MEND — Repair Café Volunteer Scheduler | Productive UI">
+<meta name="twitter:description" content="Fix double-booked volunteers across six repair café sessions. Move a shift or arrange cover, then transfer the editable rota and handover notes to another phone.">
+<meta name="twitter:image" content="https://susuky.github.io/productive-ui/reviews/v08/release-checks/refinement-5/current-entries/mend-1440.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://susuky.github.io/productive-ui/apps/mend/#page",
+  "name": "MEND — Repair Café Volunteer Scheduler | Productive UI",
+  "description": "Fix double-booked volunteers across six repair café sessions. Move a shift or arrange cover, then transfer the editable rota and handover notes to another phone.",
+  "url": "https://susuky.github.io/productive-ui/apps/mend/",
+  "inLanguage": "en",
+  "about": {
+    "@id": "https://susuky.github.io/productive-ui/#software",
+    "@type": "SoftwareSourceCode",
+    "name": "Productive UI",
+    "url": "https://susuky.github.io/productive-ui/"
+  },
+  "mainEntity": {
+    "@type": "WebApplication",
+    "@id": "https://susuky.github.io/productive-ui/apps/mend/#app",
+    "name": "MEND",
+    "alternateName": "MEND Repair Café Planner",
+    "url": "https://susuky.github.io/productive-ui/apps/mend/",
+    "description": "Fix double-booked volunteers across six repair café sessions. Move a shift or arrange cover, then transfer the editable rota and handover notes to another phone.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web browser",
+    "author": {
+      "@type": "Person",
+      "name": "susuky",
+      "url": "https://github.com/susuky"
+    },
+    "isPartOf": {
+      "@id": "https://susuky.github.io/productive-ui/#software",
+      "@type": "SoftwareSourceCode",
+      "name": "Productive UI",
+      "url": "https://susuky.github.io/productive-ui/"
+    },
+    "featureList": [
+      "Volunteer overlap checks",
+      "Cover assignments",
+      "Editable JSON workspace with drafts and undo history",
+      "HTML and CSV schedules"
+    ]
+  }
+}</script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <h1 class="identity"><a class="brand" href="./" aria-label="MEND repair café volunteer scheduler"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 29V17a6 6 0 0 1 12 0v12M19 17a6 6 0 0 1 12 0v12"/><path class="repair-stitch" d="m27 7 6 6m-2-8-6 10m8 10-6 6"/></svg></span><span class="brand-name">MEND<span class="brand-sub">Repair café volunteer scheduler</span></span></a></h1>
+      <div class="event-heading"><p class="eyebrow"><span class="weekday-full">SATURDAY</span><span class="weekday-short">SAT</span> · 2026</p><div class="event-date"><time datetime="2026-12-05"><span class="date-full">5 December</span><span class="date-short">5 Dec</span></time></div></div>
+      <div class="header-actions">
+        <span id="save-status" role="status" data-short="Saved">Saved on this device</span>
+        <button id="undo" disabled aria-label="Undo last change" title="Undo last change"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M3 10h10a7 7 0 0 1 7 7"/></svg><span class="action-label">Undo</span></button>
+        <details class="export"><summary aria-label="Schedule files" title="Schedule files"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M5 12v8h14v-8"/></svg><span class="action-label">Files</span></summary>
+          <div class="export-menu"><button id="export-workspace" aria-label="Workspace (.json)" aria-describedby="workspace-tip">Workspace (.json)<small id="workspace-tip">Edit on another phone with drafts and Undo</small></button><button id="open-workspace">Open workspace…</button><button id="export-html" aria-label="Shareable schedule (.html)" aria-describedby="reader-tip">Shareable schedule (.html)<small id="reader-tip">Read the saved rota and notes</small></button><button id="export-csv">Spreadsheet (.csv)</button><button id="print">Print schedule</button></div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main>
+    <noscript>
+      <style>.header-actions,.filters,.table-head,footer{display:none}.workspace-bar{display:block}</style>
+      <p>Enable JavaScript to edit the rota. Open the guide for the two fixes and downloadable workspaces.</p>
+    </noscript>
+    <section class="context-strip" aria-label="Event details"><p>Oakfield Community Hall <span class="dot">·</span> <span id="day-time">09:30–16:00</span></p><div class="overview"><span><strong>6</strong> sessions</span><span><strong>4</strong> volunteers</span><span id="coverage"></span></div></section>
+    <section class="workspace" aria-label="Repair sessions">
+      <div class="workspace-bar"><details id="rota-guide">
+          <summary><span><span class="guide-full">Volunteer rota </span>guide</span></summary>
+          <div class="guide-body">
+            <section>
+              <h2>Fix a double booking</h2>
+              <p>In MEND’s starting rota, four volunteers cover six repair café sessions. Two volunteers have overlapping shifts. Select <b>Overlaps</b> to see the four affected sessions.</p>
+              <ol>
+                <li>Priya has a 45-minute clash. <b>Edit</b> Clothes worth keeping, choose <b>Move 10:45</b> and <b>Save</b>. Both volunteers can now stay for all 90 minutes.</li>
+                <li>Tap Elliot’s 15-minute overlap. Keep him on <b>Chairs, stools &amp; small fixes</b> and choose <b>Save assignment</b>. Priya covers Lamps &amp; little electronics. If a session would be empty, pick <b>Available cover</b>.</li>
+              </ol>
+              <p>Choose <b>Show all sessions</b>. Check for six staffed sessions and zero overlaps.</p>
+            </section>
+            <section>
+              <h2>Hand over to another phone</h2>
+              <ol>
+                <li>Tap the note under <b>Bikes back on the road</b> (expand <b>Notes</b> on a phone). Type a handover reminder. Choose <b>Save note</b> for readers, or <b>×</b> to keep a draft.</li>
+                <li>Select <b>Files → Workspace (.json)</b>. Send the downloaded file privately to the next organiser. Use the file for edits and drafts. A page link carries just the view.</li>
+                <li>On the next phone open MEND and use <b>Files → Open workspace…</b>. Select the file and check the counts before replacing this device’s schedule. Tap <b>Resume</b> or the draft count at the top to continue. The file includes your undo history.</li>
+              </ol>
+              <p>Share HTML for reading or CSV for a spreadsheet. After further edits, send a fresh workspace.</p>
+            </section>
+          </div>
+          <p class="guide-example"><b>5 December example</b> · <a href="sample.json" download>Starting workspace</a> · <a href="handover.json" download>6 staffed, 0 overlaps, 1 Bikes draft</a> · <a href="https://github.com/susuky/productive-ui/tree/main/docs/apps/mend">Source by susuky</a> · Tested 12 Dec 2026</p>
+        </details><div class="filters"><label for="filter" class="sr-only">Filter by volunteer</label><select id="filter"><option value="all">Everyone</option></select><button id="conflict-filter" aria-pressed="false">Overlaps <span id="conflict-count">0</span></button></div></div>
+      <div class="table-head" aria-hidden="true"><span>TIME</span><span>REPAIR SESSION</span><span>VOLUNTEERS</span><span></span></div>
+      <div id="sessions"></div>
+      <div id="empty" hidden><h3>A clear workbench.</h3><p>No sessions match this view.</p><button id="clear-filter">Show all sessions</button></div>
+    </section>
+    <footer><span id="summary" role="status"></span><span>Made to mend. Together.</span></footer>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-heading">
+    <form id="session-form">
+      <div class="editor-scroll">
+      <div class="dialog-head"><div><p class="eyebrow" id="editor-kicker">REPAIR SESSION</p><div class="editor-title-row"><h2 id="editor-heading" tabindex="-1">Edit session</h2><button type="button" id="edit-session-name" class="title-edit" aria-label="Edit session name"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L20 8a2.8 2.8 0 0 0-4-4L5 15 4 20Z"/></svg></button></div></div><button type="button" id="close-editor" class="icon-button" aria-label="Close editor and keep draft">×</button></div>
+      <div class="form-body">
+        <div class="time-fields"><div class="form-row"><div class="time-field"><div class="time-label"><label for="start">Starts</label><button type="button" id="use-slot" hidden></button></div><input id="start" name="start" type="time" min="08:00" max="20:00" aria-describedby="time-message" required></div><div class="time-field"><div class="time-label"><label for="end">Ends</label></div><input id="end" name="end" type="time" min="08:00" max="20:00" aria-describedby="time-message" required></div></div><p id="time-message" role="status"></p></div>
+        <fieldset><legend>Volunteers</legend><div id="volunteer-options"></div></fieldset>
+        <section id="availability" aria-live="polite" aria-atomic="true"></section>
+        <details id="session-details"><summary>Session details &amp; notes</summary><div class="details-fields"><label>Session name<textarea id="title" name="title" rows="2" required></textarea></label><label>Workbench<input id="station" name="station" required maxlength="70"></label><label>Session notes<textarea id="notes" name="notes" rows="3" placeholder="Parts to bring, handover details…"></textarea></label></div></details>
+      </div>
+      </div>
+      <div class="dialog-foot"><p id="form-message" role="status"></p><div><button type="button" id="cancel-edit">Close</button><button type="submit" class="primary">Save</button></div></div>
+    </form>
+  </dialog>
+  <dialog id="note-editor" aria-labelledby="note-heading">
+    <form id="note-form">
+      <div class="dialog-head"><div><p id="note-context" class="note-context"></p><h2 id="note-heading" tabindex="-1"></h2></div><button type="button" id="close-note" class="icon-button" aria-label="Close notes">×</button></div>
+      <div class="note-body"><label for="note-text">Handover notes</label><textarea id="note-text" name="note" rows="6" placeholder="Parts to bring, handover details…"></textarea></div>
+      <div class="dialog-foot"><p id="note-message" role="status"></p><div><button type="button" id="cancel-note">Cancel</button><button type="submit" class="primary">Save note</button></div></div>
+    </form>
+  </dialog>
+  <dialog id="overlap-editor" aria-labelledby="overlap-heading">
+    <form id="overlap-form">
+      <div class="dialog-head">
+        <div><p id="overlap-context" class="overlap-context"></p><h2 id="overlap-heading" tabindex="-1"></h2></div>
+        <button type="button" id="close-overlap" class="icon-button" aria-label="Close overlap">×</button>
+      </div>
+      <div class="overlap-body">
+        <fieldset id="overlap-choices"></fieldset>
+        <p id="overlap-note"></p>
+      </div>
+      <div class="dialog-foot">
+        <p id="overlap-message" role="status"></p>
+        <div><button type="button" id="overlap-cancel">Cancel</button><button type="submit" id="overlap-apply" class="primary">Save assignment</button></div>
+      </div>
+    </form>
+  </dialog>
+  <input id="workspace-file" type="file" accept=".json,application/json" hidden>
+  <dialog id="workspace-dialog" aria-labelledby="workspace-title"><div class="dialog-head"><h2 id="workspace-title">Open workspace</h2></div><div class="note-body"><p id="workspace-message" role="status"></p></div><div class="dialog-foot"><div><button id="workspace-cancel" type="button">Cancel</button><button id="workspace-open" type="button" class="primary" disabled>Open workspace</button></div></div></dialog>
+  <script src="assets/app.js?v=handover"></script>
+
+</body>
+</html>

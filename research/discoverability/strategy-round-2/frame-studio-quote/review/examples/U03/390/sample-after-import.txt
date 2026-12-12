@@ -1,0 +1,55 @@
+- main:
+  - region "Job details":
+    - button "Back to jobs"
+    - text: Artwork title
+    - textbox "Artwork title": Mountain print
+    - button "Start framing"
+    - button "Delete this job"
+    - group:
+      - text: Sample client Pending 12/20 due Client name
+      - textbox "Client name": Sample client
+      - text: Due date
+      - textbox "Due date": 2026-12-20
+      - text: Contact
+      - textbox "Contact":
+        - /placeholder: Phone or LINE
+      - text: Status
+      - combobox "Status":
+        - option "Pending" [selected]
+        - option "Framing"
+        - option "Ready"
+        - option "Collected"
+    - button "View original artwork":
+      - img "Mountain print"
+      - text: Original
+    - text: mountain.svg
+    - button "Replace image": Replace
+    - region "Dimensions and price":
+      - text: Width (cm)
+      - spinbutton "Width (cm)": "30"
+      - text: Height (cm)
+      - spinbutton "Height (cm)": "40"
+      - group "Frame and glass":
+        - text: Frame and glass
+        - button "Wood · Standard glass NT$ 1,134" [pressed]:
+          - text: Wood · Standard glass
+          - strong: NT$ 1,134
+        - button "Wood · Low reflection NT$ 1,230":
+          - text: Wood · Low reflection
+          - strong: NT$ 1,230
+        - button "Aluminum · Standard glass NT$ 1,050":
+          - text: Aluminum · Standard glass
+          - strong: NT$ 1,050
+        - button "Aluminum · Low reflection NT$ 1,146":
+          - text: Aluminum · Low reflection
+          - strong: NT$ 1,146
+      - group: ＋ Price breakdown
+      - text: Total with tax
+      - strong: NT$1,134
+    - group:
+      - text: − Client notes Client notes on the quote
+      - textbox "Client notes on the quote":
+        - /placeholder: For example, keep the white border visible.
+    - button "Export job JSON"
+    - button "Download quote"
+    - button "Save job"

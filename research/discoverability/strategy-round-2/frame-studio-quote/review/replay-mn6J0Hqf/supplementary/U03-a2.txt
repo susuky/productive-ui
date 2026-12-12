@@ -1,0 +1,43 @@
+- main:
+  - region "Job details":
+    - button "Back to jobs"
+    - text: Artwork title
+    - textbox "Artwork title": A2 botanical illustration
+    - button "Start framing"
+    - button "Delete this job"
+    - group: Sample client Pending 12/20 due
+    - button "View original artwork":
+      - img "A2 botanical illustration"
+      - text: Original
+    - text: botanical.svg
+    - button "Replace image": Replace
+    - region "Dimensions and price":
+      - text: Width (cm)
+      - spinbutton "Width (cm)": "42"
+      - text: Height (cm)
+      - spinbutton "Height (cm)": "59.4"
+      - group "Frame and glass":
+        - text: Frame and glass
+        - button "Wood · Standard glass NT$ 1,501":
+          - text: Wood · Standard glass
+          - strong: NT$ 1,501
+        - button "Wood · Low reflection NT$ 1,701" [pressed]:
+          - text: Wood · Low reflection
+          - strong: NT$ 1,701
+        - button "Aluminum · Standard glass NT$ 1,380":
+          - text: Aluminum · Standard glass
+          - strong: NT$ 1,380
+        - button "Aluminum · Low reflection NT$ 1,579":
+          - text: Aluminum · Low reflection
+          - strong: NT$ 1,579
+      - group: ＋ Price breakdown
+      - text: Total with tax
+      - strong: NT$1,701
+    - group:
+      - text: − Client notes Client notes on the quote
+      - textbox "Client notes on the quote":
+        - /placeholder: For example, keep the white border visible.
+    - status: Draft saved
+    - button "Export job JSON"
+    - button "Download quote"
+    - button "Save job"

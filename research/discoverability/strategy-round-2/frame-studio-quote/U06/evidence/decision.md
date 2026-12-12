@@ -1,0 +1,4 @@
+# 2026-12-12 UTC，編輯前決策
+19:27:49 OpenAI Search service system2 四查詢各前 12 筆均未見本站。英語任務首筆 https://www.custompictureframes.com/blog/how-to-compare-framing-quotes 主張分項比較框材、玻璃等規格；分類首筆 https://www.framebridge.com/pages/pricing 按尺寸與實物或數位分類。19:30:01 用同張 30 × 40 cm 在第六筆 https://www.austingallery.org/blog/custom-framing-cost-calculator 實測 11.811 × 15.748 in，無卡紙、標準框，標準玻璃 $70–160、museum glass $185–275。繁中第二筆 https://image-q.com.tw/framing-quote/ 無框畫一件 NT$905 可列印或進入訂單。兩者分別服務預算與購買，規格幣別各異。
+https://susuky.github.io/productive-ui/studies/frame-studio/ HTTP 200，標題僅中文，本機與公開版 F-0101 由 1,134 切成 1,230 已可下載附圖明細。原始 HTML 缺用途、費率、成果。第一次交接卻連同另五件與工作室設定一併匯出。
+優先服務需向客戶出具新台幣單件報價、再給同事改稿的裱框店。讓訪客從英文或繁中入口直接打開獨立試算案件，分辨送客戶的報價和交給同事的單案，並公開可驗算的明細及可匯入原件。保留全店備份。加卡紙費率缺實際店價依據，也不解除全店交接風險。若能用原流程只轉一件且在另一台恢復，或例子改動既有案件，應改選只改善原流程入口或改用獨立副本。受眾動機是根據搜尋與操作的推論。

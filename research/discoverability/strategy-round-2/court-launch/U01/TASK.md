@@ -1,0 +1,1 @@
+Help table-tennis volunteers find this new scorekeeper, decide whether it handles a real match and try it on a phone; research relevant alternatives, improve the public entry and source documentation, then verify the complete scoring and handoff route.

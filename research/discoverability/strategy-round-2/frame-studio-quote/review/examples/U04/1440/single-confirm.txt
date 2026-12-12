@@ -1,0 +1,66 @@
+- banner:
+  - link "Frame Studio · Jobs":
+    - /url: "#list"
+    - strong: 留白
+    - text: Frame Studio
+  - button "繁中"
+  - button "Jobs"
+  - status: Offline ready · Saved locally
+  - button "Data and settings": Data
+- main:
+  - heading "Picture framing cost calculator" [level=1]
+  - paragraph: Measure the artwork itself in centimeters. Price a print, photo or poster, attach the original, and track the job through pickup.
+  - group "Artwork size and materials":
+    - text: Artwork size and materials Width (cm)
+    - spinbutton "Width (cm)": "30"
+    - text: Height (cm)
+    - spinbutton "Height (cm)": "40"
+    - text: Frame
+    - combobox "Frame":
+      - option "Wood" [selected]
+      - option "Aluminum"
+    - text: Glass
+    - combobox "Glass":
+      - option "Standard" [selected]
+      - option "Low reflection"
+    - term: Frame 1.4 m × 420
+    - definition: "588"
+    - term: Glass 0.12 m² × 800
+    - definition: "96"
+    - term: Labor for one piece
+    - definition: "450"
+    - text: Total including tax
+    - status: NT$ 1,134
+    - button "Create job for this quote"
+  - paragraph: Frame by perimeter, glass by area. Fixed rates exclude matting and shipping. Round the total to the nearest NT dollar.
+  - img "Mountain print from job F-0101"
+  - heading "Example · 30 × 40 cm" [level=2]
+  - paragraph: Wood and standard glass cost NT$ 1,134. Low-reflection glass adds NT$ 96 for a total of NT$ 1,230.
+  - link "View sample quote":
+    - /url: examples/mountain-quote.html
+  - link "Editable job JSON":
+    - /url: examples/mountain-job.json
+  - text: Sample F-0101 · 13 Dec 2026
+  - heading "Quote for a customer" [level=2]
+  - paragraph: Enter the title, customer and due date. Select “Download quote” for an HTML file with the original, contact details and notes. Open it to print or save as PDF.
+  - heading "Editable job for a colleague" [level=2]
+  - paragraph: Select “Export job” for one editable JSON file with the original. On another device, choose Data → Import jobs to resume. A full backup also includes other customers, drafts and settings.
+  - text: Jobs stay in this browser. Work offline after the first complete load.
+  - link "susuky / Productive UI ↗":
+    - /url: https://github.com/susuky/productive-ui/tree/main/docs/studies/frame-studio
+- dialog "Data and settings":
+  - heading "Data and settings" [level=2]
+  - button "Close settings": ✕
+  - text: Studio name on quotes
+  - textbox "Studio name on quotes": Frame Studio
+  - button "Save name"
+  - button "Export all jobs and drafts JSON"
+  - button "Import jobs JSON"
+  - button "Remove untouched samples"
+  - paragraph: Jobs stay in this browser. Import an exported file to continue on another device.
+  - status
+- dialog "Import jobs":
+  - heading "Import jobs" [level=2]
+  - paragraph: Jobs · 1 — Drafts · 0 — Matching jobs to update · 0
+  - button "Cancel"
+  - button "Import and merge"

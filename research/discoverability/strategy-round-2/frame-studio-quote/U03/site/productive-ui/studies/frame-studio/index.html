@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#233e32">
+<title>Picture Framing Quote Calculator in NT$ | 留白 Frame Studio</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=215">
+<meta name="description" content="Enter artwork size in cm to compare wood and aluminum frames and two glass options. Print an itemized quote or export one editable JSON job with its artwork.">
+<link rel="canonical" href="https://susuky.github.io/productive-ui/studies/frame-studio/">
+<link rel="alternate" hreflang="en" href="https://susuky.github.io/productive-ui/studies/frame-studio/">
+<link rel="alternate" hreflang="zh-Hant" href="https://susuky.github.io/productive-ui/studies/frame-studio/zh-Hant.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="留白 Frame Studio">
+<meta property="og:title" content="Picture Framing Quote Calculator in NT$ | 留白 Frame Studio">
+<meta property="og:description" content="Enter artwork size in cm to compare wood and aluminum frames and two glass options. Print an itemized quote or export one editable JSON job with its artwork.">
+<meta property="og:url" content="https://susuky.github.io/productive-ui/studies/frame-studio/">
+<meta property="og:image" content="https://susuky.github.io/productive-ui/studies/frame-studio/studio.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Picture Framing Quote Calculator in NT$ | 留白 Frame Studio">
+<meta name="twitter:description" content="Enter artwork size in cm to compare wood and aluminum frames and two glass options. Print an itemized quote or export one editable JSON job with its artwork.">
+<meta name="twitter:image" content="https://susuky.github.io/productive-ui/studies/frame-studio/studio.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://susuky.github.io/productive-ui/studies/frame-studio/#app", "name": "留白 Frame Studio", "url": "https://susuky.github.io/productive-ui/studies/frame-studio/", "description": "Enter artwork size in cm to compare wood and aluminum frames and two glass options. Print an itemized quote or export one editable JSON job with its artwork.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser", "inLanguage": ["en", "zh-Hant"], "featureList": ["Picture framing estimates in TWD", "Printable HTML quotes", "Editable JSON jobs", "Offline local storage"], "screenshot": "https://susuky.github.io/productive-ui/studies/frame-studio/studio.png", "isBasedOn": {"@type": "SoftwareSourceCode", "name": "Productive UI", "codeRepository": "https://github.com/susuky/productive-ui"}, "license": "https://github.com/susuky/productive-ui/blob/main/LICENSE"}</script>
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" inert href="#list" aria-label="留白 Frame Studio, back to jobs"><span class="brand-mark" aria-hidden="true"></span><strong>留白</strong><span class="brand-sub">Frame Studio</span></a>
+  <div class="header-actions"><span id="connection" class="connection" role="status">Local storage</span><a class="lang" href="zh-Hant.html" hreflang="zh-Hant" lang="zh-Hant">繁中</a><button id="data-open" disabled class="icon-button" aria-label="Import &amp; data" title="Import &amp; data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM8 7V4h8v3M8 11h8M8 15h5"/></svg><span>Import &amp; data</span></button><button id="new-job" disabled class="primary"><span aria-hidden="true">＋</span> New job</button></div>
+</header>
+<main id="app" class="workspace">
+  <section id="list-pane" class="list-pane" aria-label="Jobs">
+    <section class="intro">
+      <h1>Picture framing quote calculator</h1>
+      <p>Enter a photo, print or poster size in cm. Compare wood and aluminum frames, print a quote or export an editable job. <a href="quote/">Prices &amp; sample files</a></p>
+      <div class="try"><a href="#try-print">Try a 30 × 40 cm print <strong>NT$1,134 ↗</strong></a></div>
+    </section>
+    <div class="list-heading"><h2><span class="list-title">Studio jobs</span> <span id="open-count"></span></h2><span class="list-meta"><span id="sample-label" class="small muted"></span><span id="list-notice" class="inline-notice" role="status" hidden></span></span></div>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="search" disabled type="search" aria-label="Find artwork, client or job number" placeholder="Find artwork, client or job number" autocomplete="off"></label>
+    <nav id="filters" class="filters" aria-label="Job status"></nav>
+    <div id="records" class="records"></div>
+  </section>
+  <section id="detail-pane" class="detail-pane" tabindex="-1" aria-label="Job details"></section>
+</main>
+<dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-title">
+  <div class="dialog-bar"><strong id="photo-title">Original artwork</strong><div class="toolbar"><button id="photo-fit">Fit</button><button id="photo-actual">100%</button><button id="photo-download" aria-label="Download original">Download original</button><button class="icon-button" data-close="photo-dialog" aria-label="Close artwork">✕</button></div></div>
+  <div id="photo-stage" class="photo-stage"><img id="photo-full" alt="Full artwork"></div>
+  <div id="photo-info" class="photo-info"></div>
+</dialog>
+<dialog id="data-dialog" class="data-dialog" aria-labelledby="data-title">
+  <div class="dialog-bar"><h2 id="data-title">Import &amp; data</h2><button class="icon-button" data-close="data-dialog" aria-label="Close settings">✕</button></div>
+  <form id="shop-form"><label>Studio name on quotes<input id="shop-name" required></label><button type="submit">Save name</button></form>
+  <div class="data-actions"><button id="export-workspace">Back up all jobs and drafts <span>JSON</span></button><button id="import-open">Import job or backup <span>JSON</span></button><input id="import-file" type="file" accept=".json,application/json" hidden><button id="remove-samples">Remove untouched sample jobs</button></div>
+  <p class="small muted">To pass on a single job, choose Export job JSON in the editor. Backups include all clients and studio settings.</p><div id="data-notice" role="status" class="inline-notice"></div>
+</dialog>
+<dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title"><h2 id="confirm-title"></h2><p id="confirm-description"></p><div class="dialog-actions"><button data-close="confirm-dialog">Cancel</button><button id="confirm-action" class="primary">Confirm</button></div><p id="confirm-error" role="alert" class="error" hidden></p></dialog>
+<noscript><a href="quote/">See example quotes and editable jobs</a> · 請啟用 JavaScript 以使用Frame Studio。</noscript>
+<script type="module" src="app.js"></script>
+</body></html>

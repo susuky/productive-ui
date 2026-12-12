@@ -1,0 +1,60 @@
+- main:
+  - region "Job details":
+    - button "Back to jobs"
+    - text: Artwork title
+    - textbox "Artwork title":
+      - /placeholder: e.g. Morning mist
+      - text: Pine Ridge
+    - button "Start work"
+    - button "Delete this job"
+    - group:
+      - text: Avery Lin Pending 03/14 due Customer
+      - textbox "Customer": Avery Lin
+      - text: Due date
+      - textbox "Due date": 2027-03-14
+      - text: Contact
+      - textbox "Contact":
+        - /placeholder: Phone or LINE
+      - text: Status
+      - combobox "Status":
+        - option "Pending" [selected]
+        - option "In progress"
+        - option "Ready"
+        - option "Collected"
+    - button "View original artwork":
+      - img "Pine Ridge"
+      - text: Original
+    - text: mountain.svg
+    - button "Replace image": Replace
+    - region "Dimensions and pricing":
+      - text: Width (cm)
+      - spinbutton "Width (cm)": "30"
+      - text: Height (cm)
+      - spinbutton "Height (cm)": "50"
+      - group "Frame and glazing":
+        - text: Frame and glazing
+        - button "Wood · Standard glass NT$ 1,242" [pressed]:
+          - text: Wood · Standard glass
+          - strong: NT$ 1,242
+        - button "Wood · Low reflection NT$ 1,362":
+          - text: Wood · Low reflection
+          - strong: NT$ 1,362
+        - button "Aluminum · Standard glass NT$ 1,146":
+          - text: Aluminum · Standard glass
+          - strong: NT$ 1,146
+        - button "Aluminum · Low reflection NT$ 1,266":
+          - text: Aluminum · Low reflection
+          - strong: NT$ 1,266
+      - group: ＋ Price breakdown
+      - text: Total incl. tax
+      - strong: NT$1,242
+      - text: Saved NT$ 1,134 → Plus NT$ 108
+    - group:
+      - text: − Customer notes Customer notes included in quote
+      - textbox "Customer notes included in quote":
+        - /placeholder: e.g. Keep the margins visible. Message on LINE when ready.
+        - text: Keep the signed lower edge visible.
+    - status: Saving draft…
+    - button "Job JSON"
+    - button "Download quote"
+    - button "Save job"

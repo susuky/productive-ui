@@ -1,0 +1,111 @@
+const {chromium}=require('playwright')
+const fs=require('node:fs'),assert=require('node:assert/strict')
+const url='http://127.0.0.1:45687/productive-ui/apps/court-score/'
+const fixture=require('../site/productive-ui/apps/court-score/deuce.json')
+const prefix='evidence/'+process.argv[2]+'-'
+const audit={date:new Date().toISOString(),url,branches:[],faults:[]}
+;(async()=>{
+const browser=await chromium.launch({headless:true,args:['--disable-gpu']})
+try{
+const start=async(width,height,js=true)=>{
+ const page=await browser.newPage({javaScriptEnabled:js,locale:'en-US',viewport:{width,height},isMobile:width<700,hasTouch:width<700})
+ page.setDefaultTimeout(4800)
+ page.on('pageerror',e=>audit.faults.push(e.message))
+ const resp=await page.goto(url)
+ assert.equal(resp.status(),200)
+ if(js)await page.locator('#match:visible').waitFor()
+ await page.evaluate(()=>document.fonts.ready)
+ return page
+}
+const check=async(p,which)=>{
+ const r=await p.evaluate(()=>({
+  layout:[innerWidth,document.documentElement.scrollWidth,innerHeight],event:document.querySelector('#event').innerText,readout:document.querySelector('#readout').textContent,
+  history:[...document.querySelectorAll('.result')].map(e=>e.getAttribute('aria-label')),practice:document.querySelector('#practice').innerText,
+  trialY:document.querySelector('#practice').getBoundingClientRect().bottom,overflow:[...document.querySelectorAll('#guide *,#players button,#players .score')].filter(e=>e.offsetWidth>1&&e.scrollWidth>e.clientWidth+2).map(e=>e.tagName+'.'+e.className)
+ }))
+ audit.branches.push({which,...r})
+ console.log(which,r.layout,r.event,r.readout,r.trialY,r.overflow)
+ assert.equal(r.layout[0],r.layout[1])
+ return r
+}
+const save=async(p,name)=>{
+ const pending=p.waitForEvent('download')
+ await p.locator('#download').tap()
+ const d=await pending
+ await d.saveAs(prefix+name+'.json')
+ return JSON.parse(fs.readFileSync(prefix+name+'.json'))
+}
+const p=await start(390,640)
+await p.locator('.point').nth(1).tap()
+const old=await save(p,'initial')
+await p.locator('#practice').tap()
+await p.getByText('Deuce',{exact:true}).waitFor()
+const trial=await check(p,'trial on live match')
+assert.equal(trial.event,'Practice')
+assert.ok(trial.readout.includes('Léo Martins serves next.'))
+assert.equal(trial.history.length,2)
+assert.deepEqual(await save(p,'practice'),fixture)
+await p.screenshot({path:prefix+'trial.jpg',type:'jpeg'})
+await p.locator('.point').first().tap()
+const handoff=await save(p,'handoff')
+assert.deepEqual(handoff,{...fixture,points:[...fixture.points,'A']})
+await check(p,'trial match point')
+await p.getByRole('button',{name:'Back to match',exact:true}).tap()
+assert.deepEqual(await save(p,'restored'),old)
+await check(p,'first phone restored')
+const receiver=await start(320,480)
+const picker=receiver.waitForEvent('filechooser')
+await receiver.locator('#open').tap()
+await (await picker).setFiles(prefix+'handoff.json')
+await receiver.getByText('Match point',{exact:true}).waitFor()
+assert.deepEqual(await save(receiver,'imported'),handoff)
+await check(receiver,'handoff')
+await receiver.locator('#undo').tap()
+assert.deepEqual(await save(receiver,'rewound'),fixture)
+await check(receiver,'receiver undo')
+await receiver.locator('.point').first().tap()
+await receiver.locator('.point').first().tap()
+const won=await check(receiver,'receiver win')
+assert.ok(won.readout.includes('Maya Chen wins'))
+assert.equal(won.history.length,3)
+await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
+await p.context().setOffline(true)
+await p.reload()
+await p.locator('#practice').tap()
+await p.getByText('Deuce',{exact:true}).waitFor()
+await check(p,'practice offline')
+await p.locator('.point').last().tap()
+await p.reload()
+await p.locator('#match:visible').waitFor()
+assert.deepEqual(await save(p,'after-reload'),old)
+await check(p,'reload exits practice')
+for(const [w,h] of [[320,480],[390,640],[1440,900]]){
+ const q=await start(w,h)
+ await check(q,'start')
+ await q.locator('#replay summary').click()
+ await q.screenshot({path:prefix+'guide-'+w+'.jpg',type:'jpeg',fullPage:true,quality:85})
+ const down=q.waitForEvent('download')
+ await q.locator('a[href="deuce.json"]').click()
+ await (await down).saveAs(prefix+'example-'+w+'.json')
+ assert.deepEqual(JSON.parse(fs.readFileSync(prefix+'example-'+w+'.json')),fixture)
+ await q.locator('#practice').click()
+ await q.getByText('Deuce',{exact:true}).waitFor()
+ await check(q,'practice')
+ await q.evaluate(()=>document.documentElement.style.fontSize='125%')
+ await check(q,'125%')
+ await q.evaluate(()=>document.documentElement.style.fontSize='150%')
+ await check(q,'150%')
+ await q.context().close()
+}
+const raw=await start(390,640,false)
+await raw.locator('#replay summary').tap()
+audit.nojs=await raw.locator('body').innerText()
+assert.match(audit.nojs,/every point from 10–10/)
+assert.match(audit.nojs,/send the JSON file/)
+assert.match(audit.nojs,/all 54 rallies/)
+await raw.screenshot({path:prefix+'nojs.jpg',type:'jpeg',fullPage:true})
+audit.links=await raw.locator('a').evaluateAll(els=>els.map(e=>[e.innerText,e.href]))
+assert.deepEqual(audit.faults,[])
+audit.passed=true
+}catch(e){audit.error=e.stack;console.error(e);process.exitCode=1}finally{await browser.close();fs.writeFileSync(prefix+'trial.json',JSON.stringify(audit,null,2))}
+})()
