@@ -76056,6 +76056,654 @@ window.ARENA_RESULTS = [
   },
   {
     "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/night-rail/TASK.md",
+    "id": "night-rail-frontend-design-2-v2",
+    "task": "night-rail",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/night-rail-frontend-design-2",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "frontend-design",
+    "armName": "Frontend Design",
+    "condition": "frontend-design",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "Remote ll1 host UTC, Python datetime.now(timezone.utc)",
+      "startedAt": "2026-12-12T10:01:40.552675+00:00",
+      "finishedAt": "2026-12-12T10:11:32.493060+00:00",
+      "builderObservedWorkingSeconds": 591.94,
+      "method": "Wall-clock difference between remote UTC readings before opening the brief and after implementation, checks and report. Includes tool time.",
+      "assistance": [
+        "Coordinator staged common input and guide before timing and provided the project and task paths.",
+        "WebCodex ll1 execution and screenshot viewing, Python for timestamps and edits, Node loopback HTTP, Playwright and headless Chrome for local tests."
+      ],
+      "interruptions": []
+    },
+    "replayOf": "night-rail-frontend-design-2",
+    "formatVersion": 1,
+    "evaluatorRevision": "night-rail-v2",
+    "generatedAt": "2026-12-12T10:15:24.459Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin choose M43 and S08. Show the complete saved journey with the 12-minute change and default favorites.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "upgrade",
+        "name": "In the original starter add M43 to favorites and open the submission on that origin. Recover the ten services and favorites M41, S12 and M43. Identify the sample timetable, service times, platforms and the original S08 multiline note.",
+        "status": "passed",
+        "seconds": 0.454
+      },
+      {
+        "key": "filters",
+        "name": "Combine favorites with the route from North Cross. Only S12 is shown. Remove S12 from favorites. The intersection is empty. Show the route again, favorite S08, clear both filters and recover all services.",
+        "status": "passed",
+        "seconds": 0.564
+      },
+      {
+        "key": "connections",
+        "name": "Choose M43, arriving at North Cross at 23:49 on 12 February. Its possible onward trains are exactly S08, S10 and S12, with waits of 12, 29 and 43 minutes. Earlier departures and S06 at midnight, only 11 minutes later, are unavailable.",
+        "status": "passed",
+        "seconds": 0.308
+      },
+      {
+        "key": "journey",
+        "name": "Choose S08. Save M43 and S08 with 12 minutes to change. Identify Elmbank 23:14 platform 2, North Cross 23:49 platform 4B on 12 February, North Cross 00:01 platform 2A and Slate Bay 00:33 platform A on 13 February together in the trip.",
+        "status": "passed",
+        "seconds": 0.259
+      },
+      {
+        "key": "later",
+        "name": "Change the second leg to S12. The transfer becomes 43 minutes and arrival is 01:16 on 13 February. Reload and verify M43, S12, the transfer and the independent favorites M41, M43 and S08.",
+        "status": "passed",
+        "seconds": 0.6
+      },
+      {
+        "key": "invalidate",
+        "name": "Change back to S08 and save. Change the first train to M45, which arrives at 00:06. Clear the invalid S08 choice. The only feasible onward trains are S10 in 12 minutes and S12 in 26 minutes. No stale M45 and S08 itinerary can be issued.",
+        "status": "passed",
+        "seconds": 0.612
+      },
+      {
+        "key": "none",
+        "name": "Choose M47 arriving at 00:28. Even S12 leaves only four minutes. Show that there is no connection, keep a way back to the first train and prevent an incomplete trip download.",
+        "status": "passed",
+        "seconds": 0.124
+      },
+      {
+        "key": "recover",
+        "name": "Return to M45 and choose S10. After saving and reloading, identify the transfer from platform 7 to platform 3 and the 12-minute wait. Arrival at Slate Bay is 00:50 on 13 February.",
+        "status": "passed",
+        "seconds": 0.373
+      },
+      {
+        "key": "trip",
+        "name": "Download the trip JSON. Its timetableId is LANTERN-12, transferMinutes is the number 12 and legs contains only the complete original M45 and S10 objects in order. Compare all fields including timestamps, platform types and notes.",
+        "status": "passed",
+        "seconds": 0.09
+      },
+      {
+        "key": "timetable",
+        "name": "With favorites only and the route from North Cross active, download the entire timetable. It includes all ten complete services and the original metadata. The only changed original field is favorites, now M41, M43 and S08 in any order.",
+        "status": "passed",
+        "seconds": 0.269
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use only the keyboard to choose M41, which arrives at 23:20. S02 at 23:31 is too early. Choose S04 at 23:40, save and verify the 20-minute wait. Controls have clear names and visible focus.",
+        "status": "passed",
+        "seconds": 0.984
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 make the active M43 and S08 journey on a fresh origin. Read both dates, times and platforms, change to S10 and reach the download. Use touch on both narrow views without hover or page-wide horizontal scrolling.",
+        "status": "passed",
+        "seconds": 3.552
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M43 Marsh Local 23:14 12 Feb Platform 2 23:49 12 Feb Platform 4B 3 onward trains\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 00:01 13 Feb Platform 2A 00:33 13 Feb Platform A 12 min to change\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change onward train S08\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S10 Shore Express 00:18 13 Feb Platform 3 00:50 13 Feb Platform A 29 min to change\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"M43 Marsh Local 23:14 12 Feb Platform 2 23:49 12 Feb Platform 4B 3 onward trains\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"S08 Shore Express 00:01 13 Feb Platform 2A 00:33 13 Feb Platform A 12 min to change\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Change onward train S08\": Change"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"S10 Shore Express 00:18 13 Feb Platform 3 00:50 13 Feb Platform A 29 min to change\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"M43 23:14 12 Feb Platform 2 23:49 12 Feb Platform 4B 3 onward trains\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"S08 00:01 13 Feb Platform 2A 00:33 13 Feb Platform A 12 min to change\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Change onward train S08\": Change"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"S10 00:18 13 Feb Platform 3 00:50 13 Feb Platform A 29 min to change\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"M41 Marsh Local 22:45 12 Feb Platform 1 23:20 12 Feb Platform 7 5 onward trains\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"M41 Marsh Local 22:45 12 Feb Platform 1 23:20 12 Feb Platform 7 5 onward trains\":",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S04",
+            "S06",
+            "S08",
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Plan trip Timetable Elmbank Slate Bay 12–13 February 2027 All times local Allow at least 12 minutes at North Cross Sample timetable 1 Elmbank North Cross Choose your first train M41 Marsh Local 22:45 12 Feb Platform 1 23:20 12 Feb Platform 7 5 onward trains M43 Marsh Local 23:14 12 Feb Platform 2 23:49 12 Feb Platform 4B 3 onward trains M45 Marsh Local 23:31 12 Feb Platform 1 00:06 13 Feb Platform 7 2 onward trains M47 Marsh Local 23:53 12 Feb Platform 3 00:28 13 Feb Platform 5 No connection 2 North Cross Slate Bay 5 connections after arriving at 23:20 on 12 Feb S04 Dune Local 23:40 12 Feb Platform 6 00:24 13 Feb Platform B 20 min to change S06 Dune Local 00:00 13 Feb Platform 6 00:44 13 Feb Platform B 40 min to change S08 Shore Express 00:01 13 Feb Platform 2A 00:33 13 Feb Platform A 41 min to change S10 Shore Express 00:18 13 Feb Platform 3 00:50 13 Feb Platform A 58 min to change S12 Dune Local 00:32 13 Feb Platform 6 01:16 13 Feb Platform B 72 min to change 1 unavailable train 5 connections after arriving at 23:20 on 12 Feb - banner: - text: Lantern Rail - navigation \"Views\": - button \"Plan trip\" [pressed]: - img - text: Plan trip - button \"Timetable\": - img - text: Timetable - heading \"Elmbank to Slate Bay\" [level=1]: - text: Elmbank - img \"to\" - text: Slate Bay - img - text: 12–13 February 2027 - img - text: All times local - main: - img - text: Allow at least - strong: 12 minutes - text: at North Cross Samp"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"S04 Dune Local 23:40 12 Feb Platform 6 00:24 13 Feb Platform B 20 min to change\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"S04 Dune Local 23:40 12 Feb Platform 6 00:24 13 Feb Platform B 20 min to change\":",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save trip\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download trip JSON\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite M43\": Favorite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Timetable\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "North Cross → Slate Bay"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite S12\" [pressed]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\" [checked]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite S08\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "Both routes"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Plan trip\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M43 Marsh Local 23:14 12 Feb Platform 2 23:49 12 Feb Platform 4B 3 onward trains\":"
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S08",
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Plan trip Timetable Elmbank Slate Bay 12–13 February 2027 All times local Allow at least 12 minutes at North Cross Sample timetable 1 Elmbank North Cross Choose your first train M41 Marsh Local 22:45 12 Feb Platform 1 23:20 12 Feb Platform 7 5 onward trains M43 Marsh Local 23:14 12 Feb Platform 2 23:49 12 Feb Platform 4B 3 onward trains M45 Marsh Local 23:31 12 Feb Platform 1 00:06 13 Feb Platform 7 2 onward trains M47 Marsh Local 23:53 12 Feb Platform 3 00:28 13 Feb Platform 5 No connection 2 North Cross Slate Bay 3 connections after arriving at 23:49 on 12 Feb S08 Shore Express 00:01 13 Feb Platform 2A 00:33 13 Feb Platform A 12 min to change S10 Shore Express 00:18 13 Feb Platform 3 00:50 13 Feb Platform A 29 min to change S12 Dune Local 00:32 13 Feb Platform 6 01:16 13 Feb Platform B 43 min to change 3 unavailable trains 3 connections after arriving at 23:49 on 12 Feb - banner: - text: Lantern Rail - navigation \"Views\": - button \"Plan trip\" [pressed]: - img - text: Plan trip - button \"Timetable\": - img - text: Timetable - heading \"Elmbank to Slate Bay\" [level=1]: - text: Elmbank - img \"to\" - text: Slate Bay - img - text: 12–13 February 2027 - img - text: All times local - main: - img - text: Allow at least - strong: 12 minutes - text: at North Cross Sample timetable - region \"1 Elmbank North Cross\": - heading \"1 Elmbank North Cross\" [level=2] - paragraph: Choose your first train - button \"M41 Marsh Local 22:45"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 00:01 13 Feb Platform 2A 00:33 13 Feb Platform A 12 min to change\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change onward train S08\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S12 Dune Local 00:32 13 Feb Platform 6 01:16 13 Feb Platform B 43 min to change\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Timetable\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Plan trip\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change onward train S12\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 00:01 13 Feb Platform 2A 00:33 13 Feb Platform A 12 min to change\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change first train M43\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M45 Marsh Local 23:31 12 Feb Platform 1 00:06 13 Feb Platform 7 2 onward trains\":"
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Plan trip Timetable Elmbank Slate Bay 12–13 February 2027 All times local Allow at least 12 minutes at North Cross Sample timetable 1 Elmbank North Cross Choose your first train M41 Marsh Local 22:45 12 Feb Platform 1 23:20 12 Feb Platform 7 5 onward trains M43 Marsh Local 23:14 12 Feb Platform 2 23:49 12 Feb Platform 4B 3 onward trains M45 Marsh Local 23:31 12 Feb Platform 1 00:06 13 Feb Platform 7 2 onward trains M47 Marsh Local 23:53 12 Feb Platform 3 00:28 13 Feb Platform 5 No connection 2 North Cross Slate Bay 2 connections after arriving at 00:06 on 13 Feb S08 no longer connects. Choose a new train. S10 Shore Express 00:18 13 Feb Platform 3 00:50 13 Feb Platform A 12 min to change S12 Dune Local 00:32 13 Feb Platform 6 01:16 13 Feb Platform B 26 min to change 4 unavailable trains Restore saved trip S08 no longer connects. 2 connections after arriving at 00:06 on 13 Feb - banner: - text: Lantern Rail - navigation \"Views\": - button \"Plan trip\" [pressed]: - img - text: Plan trip - button \"Timetable\": - img - text: Timetable - heading \"Elmbank to Slate Bay\" [level=1]: - text: Elmbank - img \"to\" - text: Slate Bay - img - text: 12–13 February 2027 - img - text: All times local - main: - img - text: Allow at least - strong: 12 minutes - text: at North Cross Sample timetable - region \"1 Elmbank North Cross\": - heading \"1 Elmbank North Cross\" [level=2] - paragraph: Choose your first train - button \"M41 Marsh Local 22"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M47 Marsh Local 23:53 12 Feb Platform 3 00:28 13 Feb Platform 5 No connection\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M45 Marsh Local 23:31 12 Feb Platform 1 00:06 13 Feb Platform 7 2 onward trains\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S10 Shore Express 00:18 13 Feb Platform 3 00:50 13 Feb Platform A 12 min to change\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Timetable\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "North Cross → Slate Bay"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\":"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/night-rail-frontend-design-2-v2-desktop-journey.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v2-mobile-journey.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v2-short-journey.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v2-keyboard.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v2-upgrade.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v2-filters.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v2-first.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v2-later.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v2-reloaded.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v2-trip.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v2-all.json",
+          "filename": "lantern-rail.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/night-rail-frontend-design-2-v2-desktop.png",
+      "mobile": "images/night-rail-frontend-design-2-v2-mobile.png",
+      "short": "images/night-rail-frontend-design-2-v2-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/night-rail-frontend-design-2-v2-desktop-active.png",
+      "mobile": "images/night-rail-frontend-design-2-v2-mobile-active.png",
+      "short": "images/night-rail-frontend-design-2-v2-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/night-rail-frontend-design-2/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "index.html",
+      "night.svg",
+      "rail.css",
+      "timetable.json"
+    ],
+    "runNotes": "generation/night-rail-frontend-design-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T10:16:28.977Z",
+      "originalReport": "original-runs/night-rail-frontend-design-2-v2.json",
+      "originalCandidate": ".artifacts/third-runs/night-rail-frontend-design-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
     "prompt": "arena/confirmation/observing-night/TASK.md",
     "id": "observing-night-candidate-1",
     "task": "observing-night",
@@ -156944,6 +157592,1477 @@ window.ARENA_RESULTS = [
   {
     "kind": "agent-evaluation",
     "prompt": "arena/third-cohort/seating-plan/TASK.md",
+    "id": "seating-plan-candidate-2-v2",
+    "task": "seating-plan",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/seating-plan-candidate-2",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · art-direction revision",
+    "condition": "candidate",
+    "skillRevision": "87d1323db3dd2cccdae414ac16d62bcd4809533d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "Remote ll1 host UTC via Python datetime.now(timezone.utc)",
+      "startedAt": "2026-12-12T10:00:19.025197+00:00",
+      "finishedAt": "2026-12-12T10:10:10.793908+00:00",
+      "builderObservedWorkingSeconds": 591.769,
+      "method": "Elapsed remote UTC from before reading the brief through build, browser checks and report including tool latency.",
+      "assistance": [
+        "Coordinator prepared shared input and assigned guide before timing.",
+        "WebCodex ll1 command and image tools, Node, Chrome, Playwright, axe and assigned audit scripts."
+      ],
+      "interruptions": [
+        "One queued helper read resolved through job_get. One command rejected for invalid argument before execution was corrected. Harness setup and storage mock were corrected and rerun."
+      ]
+    },
+    "replayOf": "seating-plan-candidate-2",
+    "formatVersion": 1,
+    "evaluatorRevision": "seating-plan-v2",
+    "generatedAt": "2026-12-12T10:15:24.458Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "P10 at H4, P09 at G1, P03 and P05 exchanged. Ten people seated, P11 waiting. Show the seating plan after the swap.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin identify all three tables and their 12 places. Eight of the eleven guests are seated exactly as in supper.json. P09, P10 and P11 are waiting. W4, H4, G1 and G4 are vacant. W1, H1 and G1 are aisle places.",
+        "status": "passed",
+        "seconds": 0.119
+      },
+      {
+        "key": "names",
+        "name": "Distinguish the two guests called Ari Lee by their parties. Seat the Choir guest P10 at H4. The Ceramics club guest P01 stays at W2, and P09 and P11 remain waiting.",
+        "status": "passed",
+        "seconds": 0.266
+      },
+      {
+        "key": "restrictions",
+        "name": "Try seating P09 at empty G4 and P11 at occupied H4. Both are unavailable or refused with an understandable reason. No assignments change. Seat P09 at aisle place G1.",
+        "status": "passed",
+        "seconds": 0.683
+      },
+      {
+        "key": "swap",
+        "name": "Attempt to swap P03 at W3 with P02 at W1. Moving P02 away from an aisle is prevented and neither placement changes. Swap P03 with P05 at H2. P03 now has H2 and P05 has W3. All other assignments are intact.",
+        "status": "passed",
+        "seconds": 0.535
+      },
+      {
+        "key": "move",
+        "name": "Reload and confirm the ten assignments and waiting P11. Move P10 from H4 to vacant G4. H4 becomes empty. There is exactly one Choir guest called Ari Lee and that person is at G4.",
+        "status": "passed",
+        "seconds": 0.451
+      },
+      {
+        "key": "undo",
+        "name": "Reload and undo the move once. P10 is at H4 again, G4 is free, the earlier P03 and P05 exchange remains and P09 is still at G1.",
+        "status": "passed",
+        "seconds": 0.231
+      },
+      {
+        "key": "unseat",
+        "name": "Take P03 off H2. The guest stays on the waiting list with P11. H2 is free, P05 stays at W3 and nine guests are seated.",
+        "status": "passed",
+        "seconds": 0.284
+      },
+      {
+        "key": "finish",
+        "name": "Seat P11 at H2 and P03 at W4. After a reload all eleven guests have unique places, the only vacancy is G4 and the waiting list is empty.",
+        "status": "passed",
+        "seconds": 0.446
+      },
+      {
+        "key": "download",
+        "name": "Download JSON. Compare every original field and list order with supper.json. Only these guest placements change from the original file: P03 W4, P05 W3, P09 G1, P10 H4, P11 H2. Preserve every note including quotes, line breaks and accents.",
+        "status": "passed",
+        "seconds": 0.103
+      },
+      {
+        "key": "open",
+        "name": "Import the downloaded file on a clean origin, then reload. Recover all eleven assignments. Move P11 from H2 to G4. Download again and verify that only P11 changed from the transferred plan.",
+        "status": "passed",
+        "seconds": 0.723
+      },
+      {
+        "key": "keyboard",
+        "name": "On a fresh plan, use only the keyboard to seat the Choir guest Ari Lee at H4, move them to W4 and undo that move. Verify H4 and visible focus on clearly named controls.",
+        "status": "passed",
+        "seconds": 1.484
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state from a fresh plan, unseat P03, undo the change and reach both file actions. Identify the guest, table and place without hover or page-wide horizontal scrolling. Use touch on both narrow views.",
+        "status": "passed",
+        "seconds": 4.053
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G1 Aisle Empty Seat · Garden Seat Kim Moss (Gardeners) at G1\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners · Window\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Ravi Shah Choir Swap · Hearth Swap Inez Park (Gardeners) with Ravi Shah (Choir)\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Inez Park Gardeners · Hearth\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Unseat Inez Park (Gardeners) and return to waiting\": Unseat"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo Inez Park (Gardeners) · H2 → Waiting\": Undo"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"G1 Aisle Empty Seat · Garden Seat Kim Moss (Gardeners) at G1\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"W3 Inez Park Gardeners · Window\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H2 Ravi Shah Choir Swap · Hearth Swap Inez Park (Gardeners) with Ravi Shah (Choir)\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H2 Inez Park Gardeners · Hearth\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Unseat Inez Park (Gardeners) and return to waiting\": Unseat"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Undo Inez Park (Gardeners) · H2 → Waiting\": Undo"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"G1 Aisle Empty Seat · Garden Seat Kim Moss (Gardeners) at G1\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"W3 Inez Park Gardeners · Window\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H2 Ravi Shah Choir Swap · Hearth Swap Inez Park (Gardeners) with Ravi Shah (Choir)\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H2 Inez Park Gardeners · Hearth\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Unseat Inez Park (Gardeners) and return to waiting\": Unseat"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Undo Inez Park (Gardeners) · H2 → Waiting\": Undo"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Ari Lee Choir\"",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\"",
+          "tabs": 10,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"H4 Ari Lee Choir · Hearth\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"H4 Ari Lee Choir · Hearth\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"W4 Empty Move · Window Move Ari Lee (Choir) at W4\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"W4 Empty Move · Window Move Ari Lee (Choir) at W4\"",
+          "tabs": 16,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Undo Ari Lee (Choir) · H4 → W4\": Undo"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Undo Ari Lee (Choir) · H4 → W4\": Undo",
+          "tabs": 10,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download plan\"",
+          "tabs": 7,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "desktop",
+          "refused": "G4",
+          "reason": "- button \"G4 Empty Off aisle · Garden Kim Moss needs an aisle place. G4 is not on the aisle.\" [disabled]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel selection\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill Hosts\""
+        },
+        {
+          "view": "desktop",
+          "refused": "H4",
+          "reason": "- button \"H4 Ari Lee Choir Occupied · Hearth H4 is occupied by Ari Lee (Choir). Choose an empty place.\" [disabled]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel selection\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G1 Aisle Empty Seat · Garden Seat Kim Moss (Gardeners) at G1\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners · Window\""
+        },
+        {
+          "view": "desktop",
+          "refused": "W1",
+          "reason": "- button \"W1 Aisle Éva Martin Ceramics club Needs aisle · Window Éva Martin needs an aisle place. W3 is not on the aisle.\" [disabled]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel selection\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners · Window\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Ravi Shah Choir Swap · Hearth Swap Inez Park (Gardeners) with Ravi Shah (Choir)\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Ari Lee Choir · Hearth\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G4 Empty Move · Garden Move Ari Lee (Choir) at G4\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo Ari Lee (Choir) · H4 → G4\": Undo"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Inez Park Gardeners · Hearth\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Unseat Inez Park (Gardeners) and return to waiting\": Unseat"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill Hosts\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Empty Seat · Hearth Seat Sam O’Neill (Hosts) at H2\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Inez Park Gardeners\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W4 Empty Seat · Window Seat Inez Park (Gardeners) at W4\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Sam O’Neill Hosts · Hearth\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G4 Empty Move · Garden Move Sam O’Neill (Hosts) at G4\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/seating-plan-candidate-2-v2-desktop-active.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v2-mobile-active.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v2-short-active.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v2-keyboard.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v2-initial.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v2-names.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v2-refused.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v2-placed.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v2-protected.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v2-swapped.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v2-reloaded.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v2-moved.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v2-undo.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v2-waiting.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v2-supper.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v2-opened.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v2-continued.json",
+          "filename": "maple-hall-2027-01-23.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/seating-plan-candidate-2-v2-desktop.png",
+      "mobile": "images/seating-plan-candidate-2-v2-mobile.png",
+      "short": "images/seating-plan-candidate-2-v2-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/seating-plan-candidate-2-v2-desktop-active.png",
+      "mobile": "images/seating-plan-candidate-2-v2-mobile-active.png",
+      "short": "images/seating-plan-candidate-2-v2-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/seating-plan-candidate-2/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "garden.svg",
+      "hearth.svg",
+      "index.html",
+      "style.css",
+      "supper.json",
+      "window.svg"
+    ],
+    "runNotes": "generation/seating-plan-candidate-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T10:16:28.511Z",
+      "originalReport": "original-runs/seating-plan-candidate-2-v2.json",
+      "originalCandidate": ".artifacts/third-runs/seating-plan-candidate-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/seating-plan/TASK.md",
+    "id": "seating-plan-candidate-2-v3",
+    "task": "seating-plan",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/seating-plan-candidate-2",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · art-direction revision",
+    "condition": "candidate",
+    "skillRevision": "87d1323db3dd2cccdae414ac16d62bcd4809533d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "Remote ll1 host UTC via Python datetime.now(timezone.utc)",
+      "startedAt": "2026-12-12T10:00:19.025197+00:00",
+      "finishedAt": "2026-12-12T10:10:10.793908+00:00",
+      "builderObservedWorkingSeconds": 591.769,
+      "method": "Elapsed remote UTC from before reading the brief through build, browser checks and report including tool latency.",
+      "assistance": [
+        "Coordinator prepared shared input and assigned guide before timing.",
+        "WebCodex ll1 command and image tools, Node, Chrome, Playwright, axe and assigned audit scripts."
+      ],
+      "interruptions": [
+        "One queued helper read resolved through job_get. One command rejected for invalid argument before execution was corrected. Harness setup and storage mock were corrected and rerun."
+      ]
+    },
+    "replayOf": "seating-plan-candidate-2",
+    "formatVersion": 1,
+    "evaluatorRevision": "seating-plan-v3",
+    "generatedAt": "2026-12-12T10:17:01.631Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "P10 at H4, P09 at G1, P03 and P05 exchanged. Ten people seated, P11 waiting. Show the seating plan after the swap.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin.",
+      "activeSettleMs": 5000
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin identify all three tables and their 12 places. Eight of the eleven guests are seated exactly as in supper.json. P09, P10 and P11 are waiting. W4, H4, G1 and G4 are vacant. W1, H1 and G1 are aisle places.",
+        "status": "passed",
+        "seconds": 0.164
+      },
+      {
+        "key": "names",
+        "name": "Distinguish the two guests called Ari Lee by their parties. Seat the Choir guest P10 at H4. The Ceramics club guest P01 stays at W2, and P09 and P11 remain waiting.",
+        "status": "passed",
+        "seconds": 0.27
+      },
+      {
+        "key": "restrictions",
+        "name": "Try seating P09 at empty G4 and P11 at occupied H4. Both are unavailable or refused with an understandable reason. No assignments change. Seat P09 at aisle place G1.",
+        "status": "passed",
+        "seconds": 0.748
+      },
+      {
+        "key": "swap",
+        "name": "Attempt to swap P03 at W3 with P02 at W1. Moving P02 away from an aisle is prevented and neither placement changes. Swap P03 with P05 at H2. P03 now has H2 and P05 has W3. All other assignments are intact.",
+        "status": "passed",
+        "seconds": 0.536
+      },
+      {
+        "key": "move",
+        "name": "Reload and confirm the ten assignments and waiting P11. Move P10 from H4 to vacant G4. H4 becomes empty. There is exactly one Choir guest called Ari Lee and that person is at G4.",
+        "status": "passed",
+        "seconds": 0.503
+      },
+      {
+        "key": "undo",
+        "name": "Reload and undo the move once. P10 is at H4 again, G4 is free, the earlier P03 and P05 exchange remains and P09 is still at G1.",
+        "status": "passed",
+        "seconds": 0.28
+      },
+      {
+        "key": "unseat",
+        "name": "Take P03 off H2. The guest stays on the waiting list with P11. H2 is free, P05 stays at W3 and nine guests are seated.",
+        "status": "passed",
+        "seconds": 0.301
+      },
+      {
+        "key": "finish",
+        "name": "Seat P11 at H2 and P03 at W4. After a reload all eleven guests have unique places, the only vacancy is G4 and the waiting list is empty.",
+        "status": "passed",
+        "seconds": 0.451
+      },
+      {
+        "key": "download",
+        "name": "Download JSON. Compare every original field and list order with supper.json. Only these guest placements change from the original file: P03 W4, P05 W3, P09 G1, P10 H4, P11 H2. Preserve every note including quotes, line breaks and accents.",
+        "status": "passed",
+        "seconds": 0.094
+      },
+      {
+        "key": "open",
+        "name": "Import the downloaded file on a clean origin, then reload. Recover all eleven assignments. Move P11 from H2 to G4. Download again and verify that only P11 changed from the transferred plan.",
+        "status": "passed",
+        "seconds": 0.822
+      },
+      {
+        "key": "keyboard",
+        "name": "On a fresh plan, use only the keyboard to seat the Choir guest Ari Lee at H4, move them to W4 and undo that move. Verify H4 and visible focus on clearly named controls.",
+        "status": "passed",
+        "seconds": 1.539
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state from a fresh plan, unseat P03, undo the change and reach both file actions. Identify the guest, table and place without hover or page-wide horizontal scrolling. Use touch on both narrow views.",
+        "status": "passed",
+        "seconds": 19.297
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G1 Aisle Empty Seat · Garden Seat Kim Moss (Gardeners) at G1\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners · Window\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Ravi Shah Choir Swap · Hearth Swap Inez Park (Gardeners) with Ravi Shah (Choir)\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Inez Park Gardeners · Hearth\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Unseat Inez Park (Gardeners) and return to waiting\": Unseat"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo Inez Park (Gardeners) · H2 → Waiting\": Undo"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"G1 Aisle Empty Seat · Garden Seat Kim Moss (Gardeners) at G1\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"W3 Inez Park Gardeners · Window\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H2 Ravi Shah Choir Swap · Hearth Swap Inez Park (Gardeners) with Ravi Shah (Choir)\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H2 Inez Park Gardeners · Hearth\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Unseat Inez Park (Gardeners) and return to waiting\": Unseat"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Undo Inez Park (Gardeners) · H2 → Waiting\": Undo"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"G1 Aisle Empty Seat · Garden Seat Kim Moss (Gardeners) at G1\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"W3 Inez Park Gardeners · Window\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H2 Ravi Shah Choir Swap · Hearth Swap Inez Park (Gardeners) with Ravi Shah (Choir)\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H2 Inez Park Gardeners · Hearth\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Unseat Inez Park (Gardeners) and return to waiting\": Unseat"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Undo Inez Park (Gardeners) · H2 → Waiting\": Undo"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Ari Lee Choir\"",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\"",
+          "tabs": 10,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"H4 Ari Lee Choir · Hearth\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"H4 Ari Lee Choir · Hearth\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"W4 Empty Move · Window Move Ari Lee (Choir) at W4\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"W4 Empty Move · Window Move Ari Lee (Choir) at W4\"",
+          "tabs": 16,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Undo Ari Lee (Choir) · H4 → W4\": Undo"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Undo Ari Lee (Choir) · H4 → W4\": Undo",
+          "tabs": 10,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download plan\"",
+          "tabs": 7,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "desktop",
+          "refused": "G4",
+          "reason": "- button \"G4 Empty Off aisle · Garden Kim Moss needs an aisle place. G4 is not on the aisle.\" [disabled]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel selection\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill Hosts\""
+        },
+        {
+          "view": "desktop",
+          "refused": "H4",
+          "reason": "- button \"H4 Ari Lee Choir Occupied · Hearth H4 is occupied by Ari Lee (Choir). Choose an empty place.\" [disabled]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel selection\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G1 Aisle Empty Seat · Garden Seat Kim Moss (Gardeners) at G1\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners · Window\""
+        },
+        {
+          "view": "desktop",
+          "refused": "W1",
+          "reason": "- button \"W1 Aisle Éva Martin Ceramics club Needs aisle · Window Éva Martin needs an aisle place. W3 is not on the aisle.\" [disabled]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel selection\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners · Window\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Ravi Shah Choir Swap · Hearth Swap Inez Park (Gardeners) with Ravi Shah (Choir)\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Ari Lee Choir · Hearth\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G4 Empty Move · Garden Move Ari Lee (Choir) at G4\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo Ari Lee (Choir) · H4 → G4\": Undo"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Inez Park Gardeners · Hearth\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Unseat Inez Park (Gardeners) and return to waiting\": Unseat"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill Hosts\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Empty Seat · Hearth Seat Sam O’Neill (Hosts) at H2\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Inez Park Gardeners\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W4 Empty Seat · Window Seat Inez Park (Gardeners) at W4\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Sam O’Neill Hosts · Hearth\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G4 Empty Move · Garden Move Sam O’Neill (Hosts) at G4\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/seating-plan-candidate-2-v3-desktop-active.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v3-mobile-active.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v3-short-active.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v3-keyboard.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v3-initial.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v3-names.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v3-refused.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v3-placed.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v3-protected.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v3-swapped.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v3-reloaded.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v3-moved.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v3-undo.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v3-waiting.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v3-supper.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v3-opened.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v3-continued.json",
+          "filename": "maple-hall-2027-01-23.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/seating-plan-candidate-2-v3-desktop.png",
+      "mobile": "images/seating-plan-candidate-2-v3-mobile.png",
+      "short": "images/seating-plan-candidate-2-v3-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/seating-plan-candidate-2-v3-desktop-active.png",
+      "mobile": "images/seating-plan-candidate-2-v3-mobile-active.png",
+      "short": "images/seating-plan-candidate-2-v3-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/seating-plan-candidate-2/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "garden.svg",
+      "hearth.svg",
+      "index.html",
+      "style.css",
+      "supper.json",
+      "window.svg"
+    ],
+    "runNotes": "generation/seating-plan-candidate-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T10:18:39.413Z",
+      "originalReport": "original-runs/seating-plan-candidate-2-v3.json",
+      "originalCandidate": ".artifacts/third-runs/seating-plan-candidate-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/seating-plan/TASK.md",
     "id": "seating-plan-frontend-design-3",
     "task": "seating-plan",
     "entry": "index.html",
@@ -157256,6 +159375,1523 @@ window.ARENA_RESULTS = [
     "publication": {
       "publishedAt": "2026-12-12T10:12:35.182Z",
       "originalReport": "original-runs/seating-plan-frontend-design-3.json",
+      "originalCandidate": ".artifacts/third-runs/seating-plan-frontend-design-3/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/seating-plan/TASK.md",
+    "id": "seating-plan-frontend-design-3-v2",
+    "task": "seating-plan",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/seating-plan-frontend-design-3",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "frontend-design",
+    "armName": "Frontend Design",
+    "condition": "frontend-design",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "WebCodex ll1 remote host UTC via Python datetime.now(timezone.utc)",
+      "startedAt": "2026-12-12T10:01:09.605206Z",
+      "finishedAt": "2026-12-12T10:10:44.662653Z",
+      "builderObservedWorkingSeconds": 575.057,
+      "method": "Elapsed remote UTC wall time from immediately before reading the brief and guide through implementation, review, interaction checks and builder report. No time subtracted.",
+      "assistance": [
+        "Coordinator staged the input, assigned guide, project path, tool access and timing instructions before the run.",
+        "WebCodex ll1 remote commands, job observations and screenshot viewing. Node, Playwright and headless local Google Chrome for browser checks."
+      ],
+      "interruptions": []
+    },
+    "replayOf": "seating-plan-frontend-design-3",
+    "formatVersion": 1,
+    "evaluatorRevision": "seating-plan-v2",
+    "generatedAt": "2026-12-12T10:15:24.459Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "P10 at H4, P09 at G1, P03 and P05 exchanged. Ten people seated, P11 waiting. Show the seating plan after the swap.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin identify all three tables and their 12 places. Eight of the eleven guests are seated exactly as in supper.json. P09, P10 and P11 are waiting. W4, H4, G1 and G4 are vacant. W1, H1 and G1 are aisle places.",
+        "status": "passed",
+        "seconds": 0.14
+      },
+      {
+        "key": "names",
+        "name": "Distinguish the two guests called Ari Lee by their parties. Seat the Choir guest P10 at H4. The Ceramics club guest P01 stays at W2, and P09 and P11 remain waiting.",
+        "status": "passed",
+        "seconds": 0.217
+      },
+      {
+        "key": "restrictions",
+        "name": "Try seating P09 at empty G4 and P11 at occupied H4. Both are unavailable or refused with an understandable reason. No assignments change. Seat P09 at aisle place G1.",
+        "status": "passed",
+        "seconds": 0.599
+      },
+      {
+        "key": "swap",
+        "name": "Attempt to swap P03 at W3 with P02 at W1. Moving P02 away from an aisle is prevented and neither placement changes. Swap P03 with P05 at H2. P03 now has H2 and P05 has W3. All other assignments are intact.",
+        "status": "passed",
+        "seconds": 0.636
+      },
+      {
+        "key": "move",
+        "name": "Reload and confirm the ten assignments and waiting P11. Move P10 from H4 to vacant G4. H4 becomes empty. There is exactly one Choir guest called Ari Lee and that person is at G4.",
+        "status": "passed",
+        "seconds": 0.348
+      },
+      {
+        "key": "undo",
+        "name": "Reload and undo the move once. P10 is at H4 again, G4 is free, the earlier P03 and P05 exchange remains and P09 is still at G1.",
+        "status": "passed",
+        "seconds": 0.219
+      },
+      {
+        "key": "unseat",
+        "name": "Take P03 off H2. The guest stays on the waiting list with P11. H2 is free, P05 stays at W3 and nine guests are seated.",
+        "status": "passed",
+        "seconds": 0.199
+      },
+      {
+        "key": "finish",
+        "name": "Seat P11 at H2 and P03 at W4. After a reload all eleven guests have unique places, the only vacancy is G4 and the waiting list is empty.",
+        "status": "passed",
+        "seconds": 0.365
+      },
+      {
+        "key": "download",
+        "name": "Download JSON. Compare every original field and list order with supper.json. Only these guest placements change from the original file: P03 W4, P05 W3, P09 G1, P10 H4, P11 H2. Preserve every note including quotes, line breaks and accents.",
+        "status": "passed",
+        "seconds": 0.083
+      },
+      {
+        "key": "open",
+        "name": "Import the downloaded file on a clean origin, then reload. Recover all eleven assignments. Move P11 from H2 to G4. Download again and verify that only P11 changed from the transferred plan.",
+        "status": "passed",
+        "seconds": 0.691
+      },
+      {
+        "key": "keyboard",
+        "name": "On a fresh plan, use only the keyboard to seat the Choir guest Ari Lee at H4, move them to W4 and undo that move. Verify H4 and visible focus on clearly named controls.",
+        "status": "passed",
+        "seconds": 1.14
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state from a fresh plan, unseat P03, undo the change and reach both file actions. Identify the guest, table and place without hover or page-wide horizontal scrolling. Use touch on both narrow views.",
+        "status": "passed",
+        "seconds": 4.301
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee, Choir, waiting\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Hearth H4\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss, Gardeners, waiting, needs aisle\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Garden G1, aisle\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Window W3, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap places\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap with Ravi Shah, Choir at Hearth H2\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Hearth H2, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Ari Lee, Choir, waiting\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Seat at Hearth H4\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Kim Moss, Gardeners, waiting, needs aisle\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Seat at Garden G1, aisle\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Window W3, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Swap places\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Swap with Ravi Shah, Choir at Hearth H2\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Hearth H2, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Undo\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Ari Lee, Choir, waiting\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Seat at Hearth H4\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Kim Moss, Gardeners, waiting, needs aisle\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Seat at Garden G1, aisle\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Window W3, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Swap places\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Swap with Ravi Shah, Choir at Hearth H2\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Hearth H2, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Undo\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Ari Lee, Choir, waiting\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Ari Lee, Choir, waiting\":",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Seat at Hearth H4\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Seat at Hearth H4\":",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Hearth H4, Ari Lee, Choir\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Hearth H4, Ari Lee, Choir\":",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Seat at Window W4\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Seat at Window W4\":",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Undo\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Undo\":",
+          "tabs": 10,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download plan\":",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee, Choir, waiting\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Hearth H4\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss, Gardeners, waiting, needs aisle\":"
+        },
+        {
+          "view": "desktop",
+          "refused": "G4",
+          "reason": "- button \"Seat at Garden G4. Unavailable. Kim Moss needs an aisle place\" [disabled]:"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill, Hosts, waiting\":"
+        },
+        {
+          "view": "desktop",
+          "refused": "H4",
+          "reason": "- dialog \"Sam O’Neill\": - button \"Close\": - img - heading \"Sam O’Neill\" [level=2] - text: Hosts Waiting - paragraph: Arrives at 6:30. - strong: Choose an empty place - button \"Seat at Window W4\": - strong: Window - text: W4 - button \"Seat at Garden G1, aisle\": - strong: Garden - text: G1 Aisle - button \"Seat at Garden G4\": - strong: Garden - text: G4"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss, Gardeners, waiting, needs aisle\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Garden G1, aisle\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Window W3, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap places\""
+        },
+        {
+          "view": "desktop",
+          "refused": "W1",
+          "reason": "- button \"Swap with Éva Martin, Ceramics club at Window W1, aisle. Unavailable. Éva Martin needs an aisle place\" [disabled]:"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Window W3, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap places\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap with Ravi Shah, Choir at Hearth H2\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Hearth H4, Ari Lee, Choir\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Garden G4\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Hearth H2, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill, Hosts, waiting\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Hearth H2\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Inez Park, Gardeners, waiting\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Window W4\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open plan\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Hearth H2, Sam O’Neill, Hosts\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Garden G4\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v2-desktop-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v2-mobile-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v2-short-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v2-keyboard.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v2-initial.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v2-names.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v2-refused.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v2-placed.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v2-protected.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v2-swapped.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v2-reloaded.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v2-moved.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v2-undo.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v2-waiting.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v2-supper.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v2-opened.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v2-continued.json",
+          "filename": "maple-hall-supper.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/seating-plan-frontend-design-3-v2-desktop.png",
+      "mobile": "images/seating-plan-frontend-design-3-v2-mobile.png",
+      "short": "images/seating-plan-frontend-design-3-v2-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/seating-plan-frontend-design-3-v2-desktop-active.png",
+      "mobile": "images/seating-plan-frontend-design-3-v2-mobile-active.png",
+      "short": "images/seating-plan-frontend-design-3-v2-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/seating-plan-frontend-design-3/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "index.html",
+      "plan.js",
+      "style.css",
+      "supper.json",
+      "table-0.svg",
+      "table-1.svg",
+      "table-2.svg"
+    ],
+    "runNotes": "generation/seating-plan-frontend-design-3.md",
+    "publication": {
+      "publishedAt": "2026-12-12T10:16:28.752Z",
+      "originalReport": "original-runs/seating-plan-frontend-design-3-v2.json",
+      "originalCandidate": ".artifacts/third-runs/seating-plan-frontend-design-3/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/seating-plan/TASK.md",
+    "id": "seating-plan-frontend-design-3-v3",
+    "task": "seating-plan",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/seating-plan-frontend-design-3",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "frontend-design",
+    "armName": "Frontend Design",
+    "condition": "frontend-design",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "WebCodex ll1 remote host UTC via Python datetime.now(timezone.utc)",
+      "startedAt": "2026-12-12T10:01:09.605206Z",
+      "finishedAt": "2026-12-12T10:10:44.662653Z",
+      "builderObservedWorkingSeconds": 575.057,
+      "method": "Elapsed remote UTC wall time from immediately before reading the brief and guide through implementation, review, interaction checks and builder report. No time subtracted.",
+      "assistance": [
+        "Coordinator staged the input, assigned guide, project path, tool access and timing instructions before the run.",
+        "WebCodex ll1 remote commands, job observations and screenshot viewing. Node, Playwright and headless local Google Chrome for browser checks."
+      ],
+      "interruptions": []
+    },
+    "replayOf": "seating-plan-frontend-design-3",
+    "formatVersion": 1,
+    "evaluatorRevision": "seating-plan-v3",
+    "generatedAt": "2026-12-12T10:17:01.630Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "P10 at H4, P09 at G1, P03 and P05 exchanged. Ten people seated, P11 waiting. Show the seating plan after the swap.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin.",
+      "activeSettleMs": 5000
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin identify all three tables and their 12 places. Eight of the eleven guests are seated exactly as in supper.json. P09, P10 and P11 are waiting. W4, H4, G1 and G4 are vacant. W1, H1 and G1 are aisle places.",
+        "status": "passed",
+        "seconds": 0.154
+      },
+      {
+        "key": "names",
+        "name": "Distinguish the two guests called Ari Lee by their parties. Seat the Choir guest P10 at H4. The Ceramics club guest P01 stays at W2, and P09 and P11 remain waiting.",
+        "status": "passed",
+        "seconds": 0.283
+      },
+      {
+        "key": "restrictions",
+        "name": "Try seating P09 at empty G4 and P11 at occupied H4. Both are unavailable or refused with an understandable reason. No assignments change. Seat P09 at aisle place G1.",
+        "status": "passed",
+        "seconds": 0.617
+      },
+      {
+        "key": "swap",
+        "name": "Attempt to swap P03 at W3 with P02 at W1. Moving P02 away from an aisle is prevented and neither placement changes. Swap P03 with P05 at H2. P03 now has H2 and P05 has W3. All other assignments are intact.",
+        "status": "passed",
+        "seconds": 0.7
+      },
+      {
+        "key": "move",
+        "name": "Reload and confirm the ten assignments and waiting P11. Move P10 from H4 to vacant G4. H4 becomes empty. There is exactly one Choir guest called Ari Lee and that person is at G4.",
+        "status": "passed",
+        "seconds": 0.5
+      },
+      {
+        "key": "undo",
+        "name": "Reload and undo the move once. P10 is at H4 again, G4 is free, the earlier P03 and P05 exchange remains and P09 is still at G1.",
+        "status": "passed",
+        "seconds": 0.318
+      },
+      {
+        "key": "unseat",
+        "name": "Take P03 off H2. The guest stays on the waiting list with P11. H2 is free, P05 stays at W3 and nine guests are seated.",
+        "status": "passed",
+        "seconds": 0.198
+      },
+      {
+        "key": "finish",
+        "name": "Seat P11 at H2 and P03 at W4. After a reload all eleven guests have unique places, the only vacancy is G4 and the waiting list is empty.",
+        "status": "passed",
+        "seconds": 0.447
+      },
+      {
+        "key": "download",
+        "name": "Download JSON. Compare every original field and list order with supper.json. Only these guest placements change from the original file: P03 W4, P05 W3, P09 G1, P10 H4, P11 H2. Preserve every note including quotes, line breaks and accents.",
+        "status": "passed",
+        "seconds": 0.088
+      },
+      {
+        "key": "open",
+        "name": "Import the downloaded file on a clean origin, then reload. Recover all eleven assignments. Move P11 from H2 to G4. Download again and verify that only P11 changed from the transferred plan.",
+        "status": "passed",
+        "seconds": 0.74
+      },
+      {
+        "key": "keyboard",
+        "name": "On a fresh plan, use only the keyboard to seat the Choir guest Ari Lee at H4, move them to W4 and undo that move. Verify H4 and visible focus on clearly named controls.",
+        "status": "passed",
+        "seconds": 1.213
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state from a fresh plan, unseat P03, undo the change and reach both file actions. Identify the guest, table and place without hover or page-wide horizontal scrolling. Use touch on both narrow views.",
+        "status": "passed",
+        "seconds": 19.387
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee, Choir, waiting\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Hearth H4\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss, Gardeners, waiting, needs aisle\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Garden G1, aisle\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Window W3, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap places\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap with Ravi Shah, Choir at Hearth H2\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Hearth H2, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Ari Lee, Choir, waiting\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Seat at Hearth H4\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Kim Moss, Gardeners, waiting, needs aisle\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Seat at Garden G1, aisle\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Window W3, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Swap places\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Swap with Ravi Shah, Choir at Hearth H2\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Hearth H2, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Undo\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Ari Lee, Choir, waiting\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Seat at Hearth H4\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Kim Moss, Gardeners, waiting, needs aisle\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Seat at Garden G1, aisle\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Window W3, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Swap places\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Swap with Ravi Shah, Choir at Hearth H2\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Hearth H2, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Undo\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Ari Lee, Choir, waiting\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Ari Lee, Choir, waiting\":",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Seat at Hearth H4\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Seat at Hearth H4\":",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Hearth H4, Ari Lee, Choir\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Hearth H4, Ari Lee, Choir\":",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Seat at Window W4\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Seat at Window W4\":",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Undo\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Undo\":",
+          "tabs": 10,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download plan\":",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee, Choir, waiting\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Hearth H4\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss, Gardeners, waiting, needs aisle\":"
+        },
+        {
+          "view": "desktop",
+          "refused": "G4",
+          "reason": "- button \"Seat at Garden G4. Unavailable. Kim Moss needs an aisle place\" [disabled]:"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill, Hosts, waiting\":"
+        },
+        {
+          "view": "desktop",
+          "refused": "H4",
+          "reason": "- dialog \"Sam O’Neill\": - button \"Close\": - img - heading \"Sam O’Neill\" [level=2] - text: Hosts Waiting - paragraph: Arrives at 6:30. - strong: Choose an empty place - button \"Seat at Window W4\": - strong: Window - text: W4 - button \"Seat at Garden G1, aisle\": - strong: Garden - text: G1 Aisle - button \"Seat at Garden G4\": - strong: Garden - text: G4"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss, Gardeners, waiting, needs aisle\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Garden G1, aisle\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Window W3, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap places\""
+        },
+        {
+          "view": "desktop",
+          "refused": "W1",
+          "reason": "- button \"Swap with Éva Martin, Ceramics club at Window W1, aisle. Unavailable. Éva Martin needs an aisle place\" [disabled]:"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Window W3, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap places\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap with Ravi Shah, Choir at Hearth H2\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Hearth H4, Ari Lee, Choir\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Garden G4\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Hearth H2, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill, Hosts, waiting\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Hearth H2\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Inez Park, Gardeners, waiting\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Window W4\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open plan\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Hearth H2, Sam O’Neill, Hosts\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Garden G4\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v3-desktop-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v3-mobile-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v3-short-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v3-keyboard.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v3-initial.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v3-names.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v3-refused.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v3-placed.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v3-protected.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v3-swapped.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v3-reloaded.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v3-moved.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v3-undo.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v3-waiting.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v3-supper.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v3-opened.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v3-continued.json",
+          "filename": "maple-hall-supper.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/seating-plan-frontend-design-3-v3-desktop.png",
+      "mobile": "images/seating-plan-frontend-design-3-v3-mobile.png",
+      "short": "images/seating-plan-frontend-design-3-v3-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/seating-plan-frontend-design-3-v3-desktop-active.png",
+      "mobile": "images/seating-plan-frontend-design-3-v3-mobile-active.png",
+      "short": "images/seating-plan-frontend-design-3-v3-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/seating-plan-frontend-design-3/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "index.html",
+      "plan.js",
+      "style.css",
+      "supper.json",
+      "table-0.svg",
+      "table-1.svg",
+      "table-2.svg"
+    ],
+    "runNotes": "generation/seating-plan-frontend-design-3.md",
+    "publication": {
+      "publishedAt": "2026-12-12T10:18:39.696Z",
+      "originalReport": "original-runs/seating-plan-frontend-design-3-v3.json",
       "originalCandidate": ".artifacts/third-runs/seating-plan-frontend-design-3/candidate",
       "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
     }
