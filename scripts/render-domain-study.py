@@ -6,7 +6,8 @@ parser=argparse.ArgumentParser(description=__doc__)
 choice=parser.add_mutually_exclusive_group()
 choice.add_argument('--confirmation',action='store_true')
 choice.add_argument('--third',action='store_true')
-args=parser.parse_args(); confirmation=args.confirmation; third=args.third
+choice.add_argument('--fourth',action='store_true')
+args=parser.parse_args(); confirmation=args.confirmation; third=args.third; fourth=args.fourth
 root=Path.cwd(); base=root/'docs/arena'
 cohort='unfamiliar-domain-confirmation-2026-12-12' if confirmation else 'unfamiliar-domains-2026-12-12'
 study_name='confirmation-study' if confirmation else 'domain-study'
@@ -31,6 +32,17 @@ if third:
  description='Compare two design skills on a seating plan, midnight rail transfer and an existing contrast calculator. Frozen inputs, first outputs and anonymous judgments.'
  protocol_path='arena/third-cohort/protocol.json';conditions_path='arena/third-cohort/README.md'
 
+if fourth:
+ cohort='unfamiliar-domain-fourth-2026-12-12'
+ study_name='fourth-study';review_name='fourth-review';expected=18
+ tasks={'court-score':'Court Score','bakery-pickup':'Crumb pickups','trail-signs':'Heron Marsh signs'}
+ conditions={'candidate':'Productive UI · result composition','frontend-design':'Frontend Design'}
+ headline='Compose the useful result'
+ lead='Three new tasks, two frozen guides and three independent first submissions each.'
+ page_title='Fourth study · UI design skill comparison'
+ description='Compare two design skills on a match scorekeeper, partial bakery pickups and a mature QR generator. Frozen first outputs, original failures and anonymous judgments.'
+ protocol_path='arena/fourth-cohort/protocol.json';conditions_path='arena/fourth-cohort/README.md'
+
 records=[json.loads(p.read_text()) for p in (base/'runs').glob('*.json')]
 records=[r for r in records if r.get('cohort')==cohort]
 first=[r for r in records if not r.get('replayOf')]
@@ -43,7 +55,7 @@ def reported_work_seconds(r):
  t=r.get('timing') or r
  seconds=t.get('builderObservedWorkingSeconds',t.get('observedSeconds'))
  if isinstance(seconds,(int,float)):return seconds
- if confirmation or third:
+ if confirmation or third or fourth:
   seconds=r.get('elapsedSeconds')
   if isinstance(seconds,(int,float)):return seconds
   if r.get('startedAt') and r.get('finishedAt'):
@@ -96,12 +108,19 @@ if third:
  summary['tokenEfficiencyGate']={'evaluated':False,'actualHostUsageAvailable':False,'claim':None}
  summary['priorStudies']=['domain-study.json','confirmation-study.json']
  summary['candidateRevision']='87d1323db3dd2cccdae414ac16d62bcd4809533d'
+if fourth:
+ summary.pop('additionalBrowserEvidence',None)
+ summary['tokenEfficiencyGate']={'evaluated':False,'actualHostUsageAvailable':False,'claim':None}
+ summary['priorStudies']=['domain-study.json','confirmation-study.json','third-study.json']
+ summary['candidateRevision']='958a1dc0cb468653099e964623c32ff7425d69c3'
 (base/(study_name+'.json')).write_text(json.dumps(summary,indent=2)+'\n')
 evidence_text='<p>The <a href="domain-study.html">first study</a> remains available with all 36 original submissions and its three visual wins out of nine. This confirmation uses three new domains after the working-state guidance revision. Tasks, outcomes, viewports, repetitions and the same six-of-nine visual target were fixed before these builders began.</p><p>Trial links open the latest observation of each unchanged first source. Original observations, label-adapter corrections and downloadable files remain linked from each result. The two named alternatives extend the actual pinned Angular SvgPathEditor.</p><p>Recorded durations include inspection, implementation, checks and tool waits. Host token fields remain null. Token efficiency was not evaluated in this confirmation.</p>' if confirmation else '<p>The matched checks use Chrome 152.0.7977.82. Original AudioMass zero-crossing selection snaps one endpoint a sample later in Chromium 159. The saved region preserves that selected endpoint. <a href="https://github.com/susuky/productive-ui/blob/main/evidence/final-delivery-review/README.md#audiomass">Independent browser observations</a> retain the first failure and the same inputs with snapping disabled.</p><p>Trial links open the observation counted in the table. Each replay links to the original result, including selector failures and interrupted checks. Replays use the same first submission.</p><p>Work medians use the durations builders reported, including tool waits. Three Seed Library medians use only trials 2 and 3. The first baseline trial has an upper bound and an estimate. The first Frontend Design and no-skill trials have timestamps only through the last browser check. All trials count toward task results. Actual model-token fields remain null, so the 20% token-efficiency target is unresolved.</p>\n'
-if not confirmation and not third:
+if not confirmation and not third and not fourth:
  evidence_text+='<p>A separate <a href="confirmation-study.html">confirmation study</a> tests the revised working-state guidance on three new tasks. Its submissions and judgments stay separate from this first cohort.</p>'
 if third:
  evidence_text='<p>The <a href="domain-study.html">first study</a> and <a href="confirmation-study.html">second study</a> each recorded three visual wins out of nine. Their first submissions, failures and judgments remain available. This third cohort evaluates a new art-direction revision on tasks prepared independently before these builders began.</p><p>Trial links open the latest observation of each frozen first source. First outcomes, corrections and actual downloads remain linked. The palette task extends the pinned MIT-licensed Contrast Ratio calculator.</p><p>All trials use the same 600-second soft working target and fresh gpt-6.3-astra/max contexts. Working intervals include inspection, implementation, checks and tool waits; each trial records its clock, assistance and interruptions. Exposed host tokens, cost and inference-only time stay separate and null when unavailable.</p>'
+if fourth:
+ evidence_text='<p>The <a href="domain-study.html">first</a>, <a href="confirmation-study.html">second</a> and <a href="third-study.html">third</a> cohorts each recorded three candidate visual wins out of nine. Their complete first submissions and judgments remain available. This adaptive development trial tests a changed composition method on three domains selected before any fourth output.</p><p>The same 600-second soft working target covers reading, design, implementation, checks, waits and reporting. Fresh gpt-6.3-astra/max builders receive one ordinary request and the assigned guide. All eighteen first outputs and nine judgments count, including incomplete or tied results. Timing and assistance remain visible per run. Actual host token usage remains unavailable.</p><p>The bakery trial preserves a real edit made in its working starter. The sign sheet extends the pinned MIT-licensed Project Nayuki generator, retaining its expert controls. An independent decoder reads actual rendered and downloaded QR symbols, including the offline printed sheet.</p>'
 text=f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{page_title} · Productive UI Arena</title>

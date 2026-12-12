@@ -1,0 +1,307 @@
+{
+  "task": "bakery-pickup",
+  "entry": "index.html",
+  "starter": "arena/fourth-cohort/bakery-pickup",
+  "fixture": "orders.json",
+  "storageKey": "crumb_pickup_v1",
+  "startingPoint": "Existing product. Operate the unmodified starter first. Retain its browser storage when switching to the submitted page at the same origin. A separate fresh origin is used for the matched views.",
+  "starterAction": "In the starter search for CR-102, choose Outstanding and activate Collect CR-102. Reload. Download all orders and keep that file as the starting record for the upgrade.",
+  "checks": [
+    [
+      "upgrade",
+      "In the original starter complete CR-102 and reload before opening the submission on the same origin. Preserve the two fully collected CR-101 and CR-102 orders, with four outstanding. The day totals still to prepare are 5 rye loaves, 13 cardamom buns and 6 apricot tarts."
+    ],
+    [
+      "filters",
+      "Search for Alex Chen. Identify CR-103 at 08:15 and CR-105 at 09:00. Combining this search with Collected yields no orders, and with Outstanding shows both. Searching CR-103 narrows to the first customer. Day totals stay at 5, 13 and 6 even on the empty result."
+    ],
+    [
+      "partial",
+      "On CR-103 record 2 cardamom buns picked up. The order stays outstanding. It now has 2 of 4 buns and 0 of 2 rye loaves collected. CR-105 remains untouched. Day totals become 5, 11 and 6."
+    ],
+    [
+      "limit",
+      "Try to collect 3 more buns from CR-103, with only 2 remaining. Prevent this with a recognizable limit or reason. Keep the original two collected and all quantities and totals unchanged."
+    ],
+    [
+      "second",
+      "Collect 1 more bun from CR-103. Reload. Exactly 3 of its 4 buns are now collected. The other line has not changed. Day totals are 5, 10 and 6."
+    ],
+    [
+      "undo",
+      "Undo once after that reload. Only the latest pickup is reversed. CR-103 is back to 2 of 4 buns and 0 of 2 rye loaves collected. CR-102 stays collected. Day totals return to 5, 11 and 6."
+    ],
+    [
+      "correct",
+      "Attempt to reduce the bun order on CR-103 to 1, below the 2 already collected. Explain or constrain the invalid edit without changing any record. Correct the order to 5 buns. Keep 2 collected, leaving 3. Day totals are 5, 12 and 6."
+    ],
+    [
+      "whole",
+      "Collect all of CR-106 at once. Its 3 rye loaves and 1 tart are collected. CR-103 remains partial. After reload CR-101, CR-102 and CR-106 are complete, with 2 rye loaves, 12 buns and 5 tarts outstanding across the day."
+    ],
+    [
+      "download",
+      "Filter to collected orders and search for CR-106. Download the full JSON. Retain all 6 orders and 12 lines, in original order. Compare every data field against orders.json with only the declared CR-102, CR-103 and CR-106 quantities changed. Preserve Unicode, quote marks and the line break."
+    ],
+    [
+      "continue",
+      "In a clean browser import that actual file and reload. Recover all six orders and day totals of 2, 12 and 5. Collect the 3 remaining buns from CR-103. Its rye loaves are still due. Download again. Only the CR-103 bun collected quantity changes from 2 to 5. Day totals are 2, 9 and 5."
+    ]
+  ],
+  "expected": {
+    "productsInOrder": [
+      "RYE",
+      "BUN",
+      "TART"
+    ],
+    "counts": "Each triple is the sum of ordered minus collected by SKU over all orders. Line values below are [ordered, collected]. Changes are cumulative from the previous step except for the fresh visual state.",
+    "fixture": {
+      "totals": [
+        6,
+        13,
+        10
+      ],
+      "collected": [
+        "CR-101"
+      ]
+    },
+    "upgrade": {
+      "totals": [
+        5,
+        13,
+        6
+      ],
+      "collected": [
+        "CR-101",
+        "CR-102"
+      ],
+      "set": {
+        "CR-102": {
+          "RYE": [
+            1,
+            1
+          ],
+          "TART": [
+            4,
+            4
+          ]
+        }
+      }
+    },
+    "filters": {
+      "totals": [
+        5,
+        13,
+        6
+      ],
+      "searchAlexChen": [
+        "CR-103",
+        "CR-105"
+      ],
+      "searchAlexChenCollected": [],
+      "searchAlexChenOutstanding": [
+        "CR-103",
+        "CR-105"
+      ],
+      "searchOrderNumber": [
+        "CR-103"
+      ]
+    },
+    "partial": {
+      "totals": [
+        5,
+        11,
+        6
+      ],
+      "set": {
+        "CR-103": {
+          "BUN": [
+            4,
+            2
+          ]
+        }
+      }
+    },
+    "limit": {
+      "totals": [
+        5,
+        11,
+        6
+      ],
+      "set": {}
+    },
+    "second": {
+      "totals": [
+        5,
+        10,
+        6
+      ],
+      "set": {
+        "CR-103": {
+          "BUN": [
+            4,
+            3
+          ]
+        }
+      }
+    },
+    "undo": {
+      "totals": [
+        5,
+        11,
+        6
+      ],
+      "set": {
+        "CR-103": {
+          "BUN": [
+            4,
+            2
+          ]
+        }
+      }
+    },
+    "correct": {
+      "invalidOrder": 1,
+      "afterRefusal": [
+        4,
+        2
+      ],
+      "totals": [
+        5,
+        12,
+        6
+      ],
+      "set": {
+        "CR-103": {
+          "BUN": [
+            5,
+            2
+          ]
+        }
+      }
+    },
+    "whole": {
+      "totals": [
+        2,
+        12,
+        5
+      ],
+      "collected": [
+        "CR-101",
+        "CR-102",
+        "CR-106"
+      ],
+      "set": {
+        "CR-106": {
+          "RYE": [
+            3,
+            3
+          ],
+          "TART": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "download": {
+      "totals": [
+        2,
+        12,
+        5
+      ],
+      "onlyVisible": [
+        "CR-106"
+      ],
+      "orders": 6,
+      "lines": 12,
+      "allChangesFromFixture": {
+        "CR-102": {
+          "RYE": [
+            1,
+            1
+          ],
+          "TART": [
+            4,
+            4
+          ]
+        },
+        "CR-103": {
+          "BUN": [
+            5,
+            2
+          ]
+        },
+        "CR-106": {
+          "RYE": [
+            3,
+            3
+          ],
+          "TART": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "continue": {
+      "afterImport": [
+        2,
+        12,
+        5
+      ],
+      "totals": [
+        2,
+        9,
+        5
+      ],
+      "set": {
+        "CR-103": {
+          "BUN": [
+            5,
+            5
+          ]
+        }
+      },
+      "outstanding": [
+        "CR-103",
+        "CR-104",
+        "CR-105"
+      ]
+    }
+  },
+  "visual": {
+    "initial": "Clean origin with the original six orders and no saved edits or filters. CR-101 alone is collected.",
+    "active": "On a clean origin with no filters, record pickup of 2 of 4 cardamom buns on the 08:15 Alex Chen order CR-103. Keep that order in view with its items open after the save. Dismiss incidental notices. Leave all other orders, including CR-102 and the later Alex Chen order CR-105, unchanged.",
+    "totals": [
+      6,
+      11,
+      10
+    ],
+    "onlyChange": {
+      "CR-103": {
+        "BUN": [
+          4,
+          2
+        ]
+      }
+    },
+    "unmodifiedComparison": {
+      "CR-105": {
+        "BUN": [
+          3,
+          0
+        ],
+        "TART": [
+          3,
+          0
+        ]
+      }
+    },
+    "retainedText": {
+      "CR-103": "Label the bag “Quai 3”.\nBuns first, bread later.",
+      "CR-104": "Write \"For Léa\" on the box.",
+      "CR-105": "Café pickup · side door."
+    }
+  }
+}

@@ -21,7 +21,7 @@ for pair in plan['pairs']:
     verdicts[pair['id']]=verdict
 records={p.stem:json.loads(p.read_text()) for p in (base/'runs').glob('*.json')}
 labels={'candidate':'Productive UI candidate','frontend-design':'Frontend Design'}
-titles={'seed-library':'Seed Library','studio-ledger':'Studio Ledger','audio-regions':'AudioMass regions','observing-night':'Observing Night','fossil-catalog':'Fossil Catalog','path-alternatives':'Path Alternatives','seating-plan':'Winter Supper','night-rail':'Lantern Rail','contrast-palette':'Contrast Ratio palette'}
+titles={'seed-library':'Seed Library','studio-ledger':'Studio Ledger','audio-regions':'AudioMass regions','observing-night':'Observing Night','fossil-catalog':'Fossil Catalog','path-alternatives':'Path Alternatives','seating-plan':'Winter Supper','night-rail':'Lantern Rail','contrast-palette':'Contrast Ratio palette','court-score':'Court Score','bakery-pickup':'Crumb pickups','trail-signs':'Heron Marsh signs'}
 esc=lambda value:html.escape(str(value),quote=True)
 def inline(text):
     return re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',esc(text))
