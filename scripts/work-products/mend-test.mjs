@@ -162,6 +162,35 @@ try{
    }
    r.nestedNotes.push({mode,passed:true});await c.close();
   }
+  r.liveEditors=[];
+  for(const mode of ['session-save','session-change','session-close','session-escape','note-save','different-note']){
+   const c=await browser.newContext({viewport:{width,height},hasTouch:true}),a=await c.newPage(),b=await c.newPage(),z=await c.newPage();for(const page of [a,b,z]){page.setDefaultTimeout(7000);await page.goto(url)}
+   const sessionNote=async(page,text)=>{await press(page,'Edit '+title);await page.locator('#session-details summary').tap();await page.getByLabel('Session notes',{exact:true}).fill(text);await press(page,'Save')};
+   const saveNote=async(page,text)=>{await note(page);await page.getByLabel('Handover notes',{exact:true}).fill(text);await press(page,'Save note')};
+   if(mode.startsWith('session')){
+    await press(a,'Edit '+title);await a.getByLabel('Starts',{exact:true}).fill('12:38');await a.locator('#session-details summary').tap();await a.getByLabel('Session notes',{exact:true}).fill(hold);
+    await saveNote(b,hold);await saveNote(b,'FINAL / 最新便箋');assert.equal(await a.getByLabel('Session notes',{exact:true}).inputValue(),'FINAL / 最新便箋');
+    if(mode==='session-change')await a.getByLabel('Starts',{exact:true}).fill('12:39');
+    if(mode==='session-close'||mode==='session-escape'){
+     if(mode==='session-close')await press(a,'Close editor and keep draft');else await a.keyboard.press('Escape');
+     const pending=JSON.parse(await readFile(await download(z,'Save workspace (.json)',mode+'-pending.json'),'utf8'));assert.deepEqual(pending.sessionDrafts,[['s4',{start:'12:38'}]]);assert.deepEqual(pending.noteDrafts,[]);await press(a,'Resume draft for '+title);
+    }
+    await press(a,'Save');
+   }else{
+    await note(a);await a.getByLabel('Handover notes',{exact:true}).fill(hold);
+    if(mode==='note-save'){
+     await sessionNote(b,hold);await sessionNote(b,'FINAL / 最新便箋');assert.equal(await a.getByLabel('Handover notes',{exact:true}).inputValue(),'FINAL / 最新便箋');await press(a,'Save note');
+    }else{
+     await sessionNote(b,'OTHER / 另一份');assert.equal(await a.getByLabel('Handover notes',{exact:true}).inputValue(),hold);await press(a,'Close notes');
+     const pending=JSON.parse(await readFile(await download(z,'Save workspace (.json)',mode+'-pending.json'),'utf8'));assert.deepEqual(pending.noteDrafts,[['s4',hold]]);await note(a);await press(a,'Save note');
+    }
+   }
+   const saved=[];for(const [i,page] of [a,b,z].entries())saved.push(JSON.parse(await readFile(await download(page,'Save workspace (.json)',mode+'-saved-'+i+'.json'),'utf8')));
+   for(const [i,data] of saved.entries()){for(const key of ['format','version','sessions','history','sessionDrafts','noteDrafts'])assert.deepEqual(data[key],saved[0][key]);assert.deepEqual(data.view,{volunteer:'all',overlapsOnly:false,openNotes:mode.startsWith('session')?(i===1?['s4']:[]):(i===0?['s4']:[])});assert.equal(data.sessions.find(s=>s.id==='s4').notes,mode==='different-note'?hold:'FINAL / 最新便箋');assert.equal(data.sessions.find(s=>s.id==='s4').start,mode==='session-change'?'12:39':mode.startsWith('session')?'12:38':'12:30');assert.deepEqual(data.sessionDrafts,[]);assert.deepEqual(data.noteDrafts,[])}
+   for(let i=original.history.length;i<saved[0].history.length;i++)await press(i%2?a:b,'Undo last change');
+   const restored=JSON.parse(await readFile(await download(z,'Save workspace (.json)',mode+'-restored.json'),'utf8'));assert.deepEqual(restored.sessions,original.sessions);assert.deepEqual(restored.history,original.history);
+   r.liveEditors.push({mode,passed:true});await c.close();
+  }
   const c=await browser.newContext({viewport:{width,height},hasTouch:true}),a=await c.newPage(),b=await c.newPage();for(const page of [a,b]){page.setDefaultTimeout(7000);await page.goto(url)}
   const padded='  取件說明\n請保留\n';await note(a);await a.getByLabel('Handover notes',{exact:true}).fill(padded);await press(a,'Save note');
   await press(b,'Edit '+title);await b.getByLabel('Starts',{exact:true}).fill('12:38');await note(a);await a.getByLabel('Handover notes',{exact:true}).fill('最新取件說明');await press(a,'Save note');await press(b,'Save');
