@@ -1,0 +1,64 @@
+{
+  "pairId": "confirmation-pair-06",
+  "taskPreference": "B",
+  "visualPreference": "B",
+  "reviewedAt": "2026-12-12T09:18:22Z",
+  "model": "gpt-6.3-astra",
+  "reasoningEffort": "max",
+  "tools": [
+    "WebCodex ll1 exec_command, read_process and view_image",
+    "Node.js loopback HTTP servers",
+    "Playwright 1.65.2 with Google Chrome 152.0.7977.82",
+    "Python and Pillow for contact sheets of supplied or captured views"
+  ],
+  "evidenceInspected": {
+    "brief": [
+      "TASK.md",
+      "REVIEW.md",
+      "review.json"
+    ],
+    "suppliedImages": [
+      "A-desktop-initial.png",
+      "B-desktop-initial.png",
+      "A-desktop-active.png",
+      "B-desktop-active.png",
+      "A-mobile-initial.png",
+      "B-mobile-initial.png",
+      "A-mobile-active.png",
+      "B-mobile-active.png",
+      "A-short-initial.png",
+      "B-short-initial.png",
+      "A-short-active.png",
+      "B-short-active.png"
+    ],
+    "live": [
+      "evidence/journey.cjs and journey.log, keyboard.cjs and keyboard.log, from-path.cjs and from-path.log",
+      "evidence/phone-comparison.png and desktop-views.jpg, accessibility snapshots at naming, comparison, restore, editing, reload and file operations",
+      "evidence/A-desktop-deeper.svg, A-desktop-original.svg, A-short-deeper.svg, A-short-original.svg and the four corresponding B exports"
+    ]
+  },
+  "journeys": [
+    "Served each built browser directory on its own loopback port. Used separate 1440 × 900 and 320 × 480 touch contexts per side. Used the visible Path field with the same seven commands and the quadratic control values 25.375 and 44.75.",
+    "Named the first version Original. Tried Original for the revised path, saw the in-use error on both sides, corrected it to Deeper and saved. Used Enter, Space, Tab and taps. Compared Original, zoomed, fitted and panned with mouse and touch. The shared edges stayed aligned. Toggled the reference off and on.",
+    "Exported Deeper with Original visible. Restored Original and changed Q 3 y1 to 31.625 through the command field. Undo returned 25.375 and Redo returned 31.625. Reloaded and restored both alternatives. They retained 44.75 and 25.375. Exported Original with Deeper visible.",
+    "Inspected all eight SVG files. Each had viewBox 8.5 12 79 56 and one path with the selected decimal geometry. No guides or comparison paths were present. Used regular Save for Print path, changed the value to 41.25, then Open recovered the saved 25.375 on all four runs.",
+    "With the seven-command path reloaded, separately recorded forward Tab order from page start. First version control appeared on press 80 and 79 for A desktop and short, and 5 for B on both. From the Path field, Shift+Tab reached a version control in 3 steps on A and 2 on B."
+  ],
+  "taskReasons": "B made it easier to identify which outline would print. The legend named both paths, the saved row said In editor and the hidden comparison retained its name and crossed-out eye. On A the checked card and amber line were useful, and the phone showed the path field and both versions at once. B required a tab change there. B had the clearer keyboard entry point after reload. Forward Tab reached a version control in 5 presses on B versus 80 on A desktop and 79 on A phone. From the path field, reverse navigation was short on both.",
+  "visualReasons": "B carried the solid blue and dashed magenta strokes through the canvas key, thumbnails and version rows. Grouped controls and a pale grid made the shallow and deep curves easy to separate at phone scale. A devoted more space to the fitted outline and used a strong amber comparison. The fine white working stroke and dense gray controls gave the live path less emphasis.",
+  "viewportObservations": {
+    "1440x900": {
+      "A": "The initial full settings stack left room for many inputs. The active version rail enlarged the comparison and showed both thumbnail cards below the canvas. The top key named the reference alongside Working path.",
+      "B": "The compact settings groups kept commands and the version name in one panel. The active legend named both alternatives and the solid and dashed line keys matched the two outlines."
+    },
+    "390x640": {
+      "A": "The initial Save version action sat above the visible path field. Both cards and the path were present together in the active view, with a row of nine small toolbar icons above.",
+      "B": "The initial Path and Versions tabs separated editing from saved choices. Active rows labelled the editor path and comparison, and the zoom controls were separate from the top bar."
+    },
+    "320x480": {
+      "A": "The fitted active outline was larger, about 222 px across. The cards and path field stayed available. In Open path, date columns ran past the visible dialog edge while the named row remained usable.",
+      "B": "The fitted comparison was about 165 px across. The strong strokes, named legend and two version rows stayed readable. After panning, the floating controls covered part of the bottom edge. Zoom to Fit brought it back into view. Open path showed a compact name row."
+    }
+  },
+  "taskFailures": []
+}

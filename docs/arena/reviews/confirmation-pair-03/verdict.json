@@ -1,0 +1,70 @@
+{
+  "pairId": "confirmation-pair-03",
+  "model": "gpt-6.3-astra",
+  "reasoning": "max",
+  "tools": [
+    "WebCodex ll1 exec_command, read_process and view_image",
+    "Node.js local static HTTP server rooted at each entry directory",
+    "Playwright for Node.js with Google Chrome 152.0.7977.82, fresh desktop and touch contexts"
+  ],
+  "evidenceInspected": [
+    "TASK.md",
+    "REVIEW.md",
+    "review.json",
+    "A-desktop-initial.png",
+    "B-desktop-initial.png",
+    "A-desktop-active.png",
+    "B-desktop-active.png",
+    "A-mobile-initial.png",
+    "B-mobile-initial.png",
+    "A-mobile-active.png",
+    "B-mobile-active.png",
+    "A-short-initial.png",
+    "B-short-initial.png",
+    "A-short-active.png",
+    "B-short-active.png"
+  ],
+  "liveViewports": [
+    "1440×900 desktop",
+    "320×480 touch"
+  ],
+  "taskPreference": "tie",
+  "visualPreference": "B",
+  "taskReasons": [
+    "Both completed the whole editing and printing journey on desktop and phone. The two saved curves survived reload and subsequent edits. Both downloads contained the one chosen outline with the correct decimal control point.",
+    "A automatically showed the original as a dashed reference after the first save and let me keep editing a larger phone drawing. B required Compare, then gave me a dedicated Commands tab, larger phone inputs and both names in the canvas legend. Each saved effort at a different step."
+  ],
+  "visualReasons": [
+    "B’s solid mint outline, amber dashed reference and paired names make it easy to read which version is which from the canvas alone. The command panel, top actions, tabs and matching thumbnails use a consistent hierarchy.",
+    "A’s thin outline and amber reference are distinct, and its larger fitted drawing matters at 320 px. The gray desktop sidebar crowds the decimal commands below the expanded settings. In the narrow Open dialog, date text is visibly cut off."
+  ],
+  "viewportObservations": {
+    "1440x900": "A leaves more canvas and shows In editor beside the saved shape. B fits all seven notch commands, both version previews and a labeled export with the legend above the work.",
+    "390x640": "A keeps Save version available beside the Path and Versions tabs. B’s four tabs separate commands from configuration, and all of the supplied initial path text is readable without scrolling the field.",
+    "320x480": "For my fitted label, A showed roughly 263 px of outline width versus 198 px for B. B kept both names above the outline and had taller command inputs. A’s existing Open dialog clipped the date columns, though tapping Print label reopened it correctly. B displayed a compact name row."
+  },
+  "journeys": [
+    "On separate fresh desktop and touch contexts loaded from the nested build roots, entered a label outline with Q 48 25.125 72 12 and saved Outer. Changed the control ordinate to 44.75. Reusing Outer prompted for another name on both. Saved Deeper and switched comparison off and on using keyboard or taps.",
+    "Reloaded the two versions with the same reference enabled, restored each and swapped the reference. Both kept aligned corners and separate notches during zoom and desktop panning. The settled state after swapping is visible in the two swap-opposite images.",
+    "After restoring Outer, changed its working ordinate to 33.625. Undo returned 25.125, redo returned 33.625 and restoring Outer again returned 25.125. Deeper remained 44.75. Tab and Space exposed visible keyboard focus, and named Restore controls accepted Enter.",
+    "Edited Q 3 y1 directly from 25.125 to 44.75. Both Path fields updated. Used the separate Save path action to save Print label, changed the working curve, opened Print label and recovered 44.75 in both editors.",
+    "Downloaded each choice while the other was referenced. Each SVG contained one path, viewBox 8.5 12 79 56 and the selected 44.75 or 25.125 coordinate. Both excluded the comparison, grid and handles."
+  ],
+  "failures": [],
+  "liveEvidence": [
+    "evidence/run.cjs",
+    "evidence/notch.cjs",
+    "evidence/notch.txt",
+    "evidence/existing.cjs",
+    "evidence/existing.txt",
+    "evidence/swap.cjs",
+    "evidence/swap.txt",
+    "evidence/{A,B}-short-notch-{duplicate,printing}.png",
+    "evidence/{A,B}-short-existing-{open,command,in}.png",
+    "evidence/{A,B}-desktop-existing-moved.png",
+    "evidence/{A,B}-short-swap-{restored,opposite}.png",
+    "evidence/{A,B}-{desktop,short}-notch-chosen.svg",
+    "evidence/{A,B}-{desktop,short}-swap-outer.svg"
+  ],
+  "reviewedAt": "2026-12-12T09:06:02.320Z"
+}

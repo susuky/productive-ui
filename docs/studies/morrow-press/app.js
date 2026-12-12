@@ -105,6 +105,31 @@ function details(){
  $('#details-dialog').showModal();
 }
 function download(){const blob=new Blob([JSON.stringify(state,null,2)+'\n'],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='MorrowPress-workspace.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#workspace-menu').open=false;$('#connection').textContent='Workspace exported';}
+function importWorkspace(value){
+ const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+ if(!record(value)||value.format!=='morrow-press'||!Array.isArray(value.jobs)||!record(value.drafts)||!record(value.artworks))
+  throw new Error('Choose a complete Morrow Press workspace JSON file.');
+ if(Object.values(value.artworks).some(art=>typeof art!=='string'))
+  throw new Error('This workspace contains unreadable artwork.');
+ const checkJob=(job,label,pending=false)=>{
+  if(!record(job)||['id','title','client','contact','email','art','due','status','notes'].some(key=>typeof job[key]!=='string')||!job.id.trim())
+   throw new Error(label+' has incomplete job details.');
+  if(!Object.hasOwn(paper,job.paper))throw new Error(label+' is missing a valid paper selection.');
+  if(!Array.isArray(job.inks)||job.inks.length!==2||job.inks.some(ink=>!Object.hasOwn(inks,ink)))
+   throw new Error(label+' is missing its two production inks.');
+  if(!['A4','A5'].includes(job.format)||![1,2].includes(job.sides)||typeof job.trim!=='boolean'||!['Draft','Ready'].includes(job.status))
+   throw new Error(label+' has incomplete print settings.');
+  if(!Number.isFinite(job.quantity))throw new Error(label+' is missing its copy quantity.');
+  if(!pending&&(!Number.isInteger(job.quantity)||job.quantity<25||job.quantity>2000||job.inks[0]===job.inks[1]||!/^\d{4}-\d{2}-\d{2}$/.test(job.due)))
+   throw new Error(label+' has invalid saved print settings.');
+ };
+ const ids=new Set();
+ value.jobs.forEach((job,index)=>{checkJob(job,'Job '+(index+1));if(ids.has(job.id))throw new Error('This file repeats a saved job.');ids.add(job.id);});
+ for(const [id,job] of Object.entries(value.drafts)){checkJob(job,'Pending edit '+id,true);if(job.id!==id)throw new Error('A pending edit does not match its job.');}
+ // Missing originals stay selectable in Details so existing recovery remains available.
+ return value;
+}
+
 function compareQuantities(){
  if(!$('#quantity').reportValidity())return;
  const j=readFields(),q=j.quantity,quantities=[...new Set([Math.max(25,Math.round(q*.8)),q,Math.min(2000,Math.round(q*1.4))])];
@@ -176,8 +201,22 @@ function wire(){
  $('#home').onclick=()=>{document.body.classList.add('list-mode');$('#search').focus();};
  $('#new').onclick=()=>{const id='MP-'+(Math.max(1042,...records().map(j=>Number(j.id.split('-')[1])||0))+1);const j={id,title:'Untitled print job',client:'New client',contact:'',email:'',art:'seed',quantity:100,format:'A5',paper:'oat100',inks:['Cobalt','Orange'],sides:1,trim:false,due:'2026-12-18',status:'Draft',notes:''};const next=clone(state);next.drafts[id]=j;persist(next);state=next;query='';filter='all';$('#search').value='';$('#filter').value='all';selectJob(id);details();};
  $('#export').onclick=download;
- $('#import').onclick=()=>$('#import-file').click();
- $('#import-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;$('#workspace-menu').open=false;try{const value=JSON.parse(await file.text());if(value.format!=='morrow-press'||!Array.isArray(value.jobs)||!value.drafts||!value.artworks)throw new Error('Choose a Morrow Press workspace JSON file.');incoming=value;$('#import-description').textContent=value.jobs.length+' saved jobs and '+Object.keys(value.drafts).length+' pending edits from '+file.name;$('#import-error').textContent='';$('#confirm-import').hidden=false;}catch(error){incoming=null;$('#import-description').textContent='This file could not be opened.';$('#import-error').textContent=error.message;$('#confirm-import').hidden=true;}$('#import-dialog').showModal();e.target.value='';};
+ $('#import').onclick=()=>{incoming=null;$('#confirm-import').hidden=true;$('#import-file').click();};
+ $('#import-file').onchange=async e=>{
+  const input=e.target,file=input.files[0];incoming=null;$('#confirm-import').hidden=true;if(!file)return;
+  $('#workspace-menu').open=false;
+  try{
+   const text=await file.text();if(input.files[0]!==file)return;
+   const value=importWorkspace(JSON.parse(text));
+   incoming=value;$('#import-description').textContent=value.jobs.length+' saved jobs and '+Object.keys(value.drafts).length+' pending edits from '+file.name;
+   $('#import-error').textContent='';$('#confirm-import').hidden=false;
+  }catch(error){
+   if(input.files[0]!==file)return;
+   incoming=null;$('#import-description').textContent='This file could not be opened.';$('#import-error').textContent=error.message;
+  }
+  $('#import-dialog').showModal();input.value='';
+ };
+ $('#import-dialog').addEventListener('close',()=>{incoming=null;$('#confirm-import').hidden=true;});
  $('#confirm-import').onclick=()=>{if(incoming&&persist(incoming)){state=incoming;incoming=null;lastSaved=null;saveFeedback='';selected=state.jobs[0]?.id||Object.keys(state.drafts)[0];query='';filter='all';$('#search').value='';$('#filter').value='all';render();$('#import-dialog').close();$('#quantity').focus();}else $('#import-error').textContent=writeError;};
  document.addEventListener('click',e=>{if(!e.target.closest('#workspace-menu'))$('#workspace-menu').open=false;});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#workspace-menu').open){$('#workspace-menu').open=false;$('#workspace-menu summary').focus();}if((e.ctrlKey||e.metaKey)&&e.key==='s'&&!e.isComposing){e.preventDefault();if(current())save();}});

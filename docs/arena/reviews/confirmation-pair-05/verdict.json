@@ -1,0 +1,63 @@
+{
+  "pairId": "confirmation-pair-05",
+  "taskPreference": "A",
+  "visualPreference": "B",
+  "reviewedAt": "2026-12-12T09:16:49Z",
+  "model": "gpt-6.3-astra",
+  "reasoningEffort": "max",
+  "tools": [
+    "WebCodex ll1 exec_command, read_process and view_image",
+    "Node.js loopback HTTP servers",
+    "Playwright 1.65.2 with Google Chrome 152.0.7977.82",
+    "Python and Pillow for contact sheets of supplied or captured views"
+  ],
+  "evidenceInspected": {
+    "brief": [
+      "TASK.md",
+      "REVIEW.md",
+      "review.json"
+    ],
+    "suppliedImages": [
+      "A-desktop-initial.png",
+      "B-desktop-initial.png",
+      "A-desktop-active.png",
+      "B-desktop-active.png",
+      "A-mobile-initial.png",
+      "B-mobile-initial.png",
+      "A-mobile-active.png",
+      "B-mobile-active.png",
+      "A-short-initial.png",
+      "B-short-initial.png",
+      "A-short-active.png",
+      "B-short-active.png"
+    ],
+    "live": [
+      "evidence/journey.cjs and journey.log, existing.cjs and existing.log",
+      "evidence/phone-comparison.png, saved accessibility snapshots, per-side desktop and short screenshots",
+      "evidence/*-before.json, *-cancelled.json, *-catalog.json, *-catalog-reloaded.json, *-existing.json, *-tray3.json, *-tray-edited.json and *-tray-final.json"
+    ]
+  },
+  "journeys": [
+    "Used separate A and B desktop and short phone contexts. Used Tab, Enter and Space on desktop, taps and native selects on touch. Selected PF-2101 by taxon, PF-2103 via Mill Beck and PF-2107 in Bivalve. Downloaded the three records, reloaded, removed PF-2107 and found it in the catalog.",
+    "Edited PF-2103 with a zero width and altered note. Both flagged width and reported the positive measurement rule. Cancelled and compared the exported full catalog including history with its initial state. They matched on both devices for A and B.",
+    "Saved 42.25 by 28.5 mm with a two-line note for PF-2103. Read prior and current values in history. Under the PF-2107 filter, downloaded the full catalog and the separate teaching tray. All eight complete specimens and two edits remained in each catalog, and only the two ammonites appeared in each tray with the updated dimensions and note. Repeated after reload.",
+    "Seeded a fresh context per side and size with the exported specimens and history under fieldbook-fossils-v1 and downloaded again. All four retained the revised catalog and history. Selected PF-2103 from a tray of the two matching taxa and reached Edit record in each case."
+  ],
+  "taskReasons": "A let me judge the two Dactylioceras specimens by locality and both measurements while deciding what to pick. The numbers remained on the phone list, and I could change the desktop selection while looking at the tray. B displayed more specimens per phone screen and gave me a particularly good comparison table once I opened the tray. Its list required opening a record or assembling the tray to see the sizes. B also kept the validation message and Save changes in view at 320 px, where A needed a scroll.",
+  "visualReasons": "B paired crisp specimen illustrations on a dark grid with restrained list dividers and highly legible measurement figures. Its desktop tray aligned all three specimens under one set of headings. The small-screen tray retained distinct rows of measurements and fixed actions. A used an appealing field-guide palette and prominent catalog IDs. Its tray repeated small headings and vertical dividers per record, which made the numbers less prominent.",
+  "viewportObservations": {
+    "1440x900": {
+      "A": "Eight illustrated rows with aligned length and width were visible alongside detail. Opening the tray replaced detail and preserved the filtered list and selection buttons.",
+      "B": "The large gridded detail illustration balanced the compact list. The active tray used an aligned five-column comparison over a dimmed catalog."
+    },
+    "390x640": {
+      "A": "The catalog fitted four complete rows with sizes and square pick buttons. The active three-record tray showed all ratios with the download at the top.",
+      "B": "The compact catalog showed six complete rows, with site and ID below the name. All three tray records fitted above the fixed action bar."
+    },
+    "320x480": {
+      "A": "Both lookalike ammonites and the intervening record fitted initially. The third tray record continued below the screen. On a zero width the message began below the note and continued below the fold.",
+      "B": "Four complete compact list entries fitted. Two comparison rows and part of the third were visible above the footer. The zero-width message fitted between measurements and note with both form actions in view."
+    }
+  },
+  "taskFailures": []
+}

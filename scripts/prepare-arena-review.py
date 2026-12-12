@@ -56,6 +56,11 @@ for row in plan['pairs']:
     versions=[arms[x][0]['evaluatorRevision'] for x in ['A','B']]
     if len(set(versions))!=1:
         print(row['id'],'waiting for matching evaluator versions',versions);continue
+    missing=[{'side':side,'state':state,'viewport':view} for side,(data,report) in arms.items()
+             for state,key in [('initial','screenshots'),('active','activeScreenshots')]
+             for view in ['desktop','mobile','short'] if not data.get(key,{}).get(view)]
+    if missing:
+        print(row['id'],'waiting for all supplied screenshot states');continue
     dest.mkdir()
     (dest/'TASK.md').write_text((root/args.task_root/row['task']/'TASK.md').read_text())
     (dest/'REVIEW.md').write_text(instructions)
