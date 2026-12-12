@@ -1,0 +1,344 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/transfer-cohort/dilution-desk/TASK.md",
+  "id": "transfer-r11",
+  "task": "dilution-desk",
+  "entry": "index.html",
+  "candidate": "docs/arena/candidates/transfer-r11",
+  "status": "completed",
+  "cohort": "skill-transfer-2026-12-12",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-inputs-2026-12-12",
+  "arm": "productive-ui",
+  "armName": "Productive UI · candidate",
+  "condition": "candidate",
+  "skillRevision": "transfer-guide-candidate",
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 2,
+  "generation": {
+    "seconds": 574,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "startedAt": "2026-12-12T16:59:20Z",
+    "finishedAt": "2026-12-12T17:08:54Z",
+    "builderObservedWorkingSeconds": 574,
+    "method": "Elapsed UTC from the first run workspace observation through delivery, including authoring and browser checks. Inference timing was not reported.",
+    "assistance": [
+      "Independent implementation using the assigned guide/SKILL.md and supplied files. No external workers or subagents.",
+      "Observed the worked dilution documentation in Chemistry LibreTexts, Western Oregon University, 8.8 Dilutions, for the stock and added water relationship. Original SVG artwork."
+    ],
+    "interruptions": []
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-dilution-desk-v1",
+  "generatedAt": "2026-12-12T17:08:54Z",
+  "published": true,
+  "environment": {
+    "browser": "159.0.8154.6",
+    "playwright": "1.65.2",
+    "node": "v24.15.0",
+    "startedAt": "2026-12-12T18:54:27.728Z",
+    "protocol": "file:",
+    "offline": true
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-cohort/protocol.json",
+    "states": [
+      "initial",
+      "active"
+    ],
+    "review": "arena/transfer-cohort/reviews/dilution-desk/review/group-2"
+  },
+  "checks": [
+    {
+      "key": "1",
+      "name": "load original 4 mixtures and duplicate labels independently",
+      "status": "passed",
+      "detail": "原始開啟和主動匯入皆有 4 桌。編輯第三桌同名配方後第一桌保留原始名稱、桌號與用量。",
+      "evidence": [
+        "runs/D02/baseline/initial.json",
+        "runs/D02/baseline/imported.json",
+        "runs/D02/text/precise.json",
+        "runs/D02/text/precise.png"
+      ]
+    },
+    {
+      "key": "2",
+      "name": "display complete amounts and units",
+      "status": "passed",
+      "detail": "四桌原液與水（mL）依序為 30.00/120.00、48.00/27.00、9.60/230.40、12.50/12.50。原液合計 100.10 mL，水 389.90 mL，剩餘 19.90 mL。",
+      "evidence": [
+        "runs/D02/baseline/initial.ui.json",
+        "runs/D02/baseline/initial.png",
+        "reference.json"
+      ]
+    },
+    {
+      "key": "3",
+      "name": "change M02 to125, highlight shortage, undo to75",
+      "status": "passed",
+      "detail": "第二桌 125 mL 時用量 80.00 / 45.00 mL，需求 132.10 mL、短缺 12.10 mL，復原後 75 mL。",
+      "evidence": [
+        "runs/D02/baseline/changed.png",
+        "runs/D02/baseline/changed.ui.json",
+        "runs/D02/baseline/changed.json",
+        "runs/D02/baseline/undo.png",
+        "runs/D02/baseline/undo.json"
+      ]
+    },
+    {
+      "key": "4",
+      "name": "retain Unicode, quotes and newline in notes through JSON fresh context",
+      "status": "passed",
+      "detail": "工作坊、第三桌備註含中文、重音、表情、逗號、雙引號及換行。下載後在新瀏覽器環境匯入，再重新載入，逐欄比對。",
+      "evidence": [
+        "runs/D02/text/precise.json",
+        "runs/D02/transfer/log.json",
+        "runs/D02/transfer/received.png",
+        "runs/D02/transfer/reopened.json",
+        "runs/D02/transfer/reopened.png"
+      ]
+    },
+    {
+      "key": "5",
+      "name": "reload then undo substantive mutation",
+      "status": "passed",
+      "detail": "重新載入後 125 mL，復原至 75 mL。另將濃度改到上限，關閉唯一分頁再開為 12.5%，復原至 8%。",
+      "evidence": [
+        "runs/D02/baseline/reopened.json",
+        "runs/D02/baseline/reverted.json",
+        "runs/D02/baseline/reverted.png",
+        "runs/D02/closed-12.5/log.json",
+        "runs/D02/closed-12.5/reopened.json",
+        "runs/D02/closed-12.5/undone.json"
+      ]
+    },
+    {
+      "key": "6",
+      "name": "export CSV parse independently, all IDs and rows preserved",
+      "status": "passed",
+      "detail": "獨立解析六份 CSV。每檔列數為 4、4、4、4、4、5。比對 ID、名稱、備註、輸入值至顯示精度，以及兩位小數原液、水用量。",
+      "evidence": [
+        "runs/D02/baseline/initial.csv",
+        "runs/D02/baseline/changed.csv",
+        "runs/D02/text/precise.csv",
+        "runs/D02/transfer/reopened.csv",
+        "runs/D02/zero/pureWater.csv",
+        "runs/D02/add/added.csv",
+        "runs/D02/parsed-csv.json"
+      ]
+    },
+    {
+      "key": "7",
+      "name": "add and remove mixture",
+      "status": "passed",
+      "detail": "加入第三筆名為 Blue wash 的配方，產生 M-05。移除後重載，逐欄比對原始四桌。",
+      "evidence": [
+        "runs/D02/add/added.json",
+        "runs/D02/add/added.png",
+        "runs/D02/add/removed.json",
+        "runs/D02/add/removed.png"
+      ]
+    },
+    {
+      "key": "8",
+      "name": "zero concentration gives water-only; >stock concentration blocked without changing saved data",
+      "status": "passed",
+      "detail": "第二桌 0% 得原液 0.00 mL、水 75.00 mL。初值 8%，逐字輸入 13% 報錯後重載為 8%，一次插入 13% 後為 8%，逐字輸入後關閉分頁重開為 8%。",
+      "evidence": [
+        "runs/D02/zero/pureWater.png",
+        "runs/D02/zero/pureWater.json",
+        "runs/D02/high-type/before.json",
+        "runs/D02/high-type/invalid.png",
+        "runs/D02/high-type/reopened.png",
+        "runs/D02/high-type/reopened.json",
+        "runs/D02/high-paste/invalid.png",
+        "runs/D02/high-paste/reopened.json",
+        "runs/D02/closed-13/reopened.json",
+        "runs/D02/closed-13/log.json"
+      ]
+    },
+    {
+      "key": "9",
+      "name": "empty create workflow",
+      "status": "passed",
+      "detail": "依序移除四桌，重新開啟空白工作區，新增 24 mL、6.25% 的第一桌，原液和水各 12.00 mL。",
+      "evidence": [
+        "runs/D02/empty/empty.json",
+        "runs/D02/empty/empty.png",
+        "runs/D02/empty/first.png",
+        "runs/D02/empty/first.json"
+      ]
+    },
+    {
+      "key": "10",
+      "name": "keyboard and touch operation",
+      "status": "passed",
+      "detail": "桌面 12 次 Tab 抵達第二桌體積入口。四種手機尺寸點選變更、復原及新增，320×480 另完成匯入空表、新增、匯出、重載與復原。",
+      "evidence": [
+        "first/D02/1440x900-steps.json",
+        "first/D02/390x844-steps.json",
+        "first/D02/320x568-steps.json",
+        "first/D02/390x640-steps.json",
+        "first/D02/320x480-steps.json",
+        "runs/D02/touch/log.json",
+        "runs/D02/touch/first.png",
+        "runs/D02/touch/first.json",
+        "runs/D02/touch/undone.json"
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 10
+  },
+  "observations": {
+    "additional": [
+      {
+        "check": "精度與追加修改",
+        "status": "passed",
+        "actual": "輸入 0.7234% 與 240.1278 mL，回讀後再改成 1.23456%。比對完整 JSON 與畫面四捨五入值。",
+        "evidence": [
+          "runs/D02/text/precise.json",
+          "runs/D02/text/precise.png",
+          "runs/D02/text/adjusted.json",
+          "runs/D02/text/adjusted.png"
+        ],
+        "observations": {
+          "adjusted": {
+            "id": "M-03",
+            "name": "Blue wash",
+            "concentration": 1.23456,
+            "volume": 240.1278,
+            "note": "第三桌, “海” \"Azure\" 🫧\nLéo 與 Mei"
+          },
+          "row": {
+            "text": "Edit\nBlue wash\n第三桌, “海” \"Azure\" 🫧\nLéo 與 Mei\n%\nmL\nStock\n23.72 mL\nWater\n216.41 mL",
+            "inputs": [
+              "1.23",
+              "240.13"
+            ]
+          }
+        }
+      },
+      {
+        "check": "原液濃度與終體積必須為正數",
+        "status": "passed",
+        "actual": "分別在介面及匯入檔將原液濃度或第二桌體積設為 0，重開後逐欄比對原始資料。",
+        "evidence": [
+          "runs/D02/nonpositive/stock-restored.json",
+          "runs/D02/nonpositive/volume-restored.json",
+          "runs/D02/nonpositive/invalidStock.json",
+          "runs/D02/nonpositive/invalidVolume.json",
+          "runs/D02/nonpositive/zero-volume.png",
+          "runs/D02/nonpositive/zero-stock.png",
+          "runs/D02/nonpositive/invalidStock.png",
+          "runs/D02/nonpositive/invalidVolume.png"
+        ]
+      },
+      {
+        "check": "低於 0.01 mL 的缺額",
+        "status": "passed",
+        "actual": "庫存 100.099 mL，需求 100.10 mL，缺額 0.001 mL。畫面顯示 Stock shortage 與 <0.01 mL。",
+        "evidence": [
+          "input/shortByTiny.json",
+          "runs/D02/tiny/shortage.json",
+          "runs/D02/tiny/shortage.png",
+          "runs/D02/tiny/shortage.ui.json"
+        ]
+      }
+    ],
+    "anonymousAlias": "D02"
+  },
+  "screenshots": {
+    "desktop": "images/transfer/r11-1440x900-initial.webp",
+    "mobile": "images/transfer/r11-390x640-initial.webp",
+    "short": "images/transfer/r11-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer/r11-1440x900-active.webp",
+    "mobile": "images/transfer/r11-390x640-active.webp",
+    "short": "images/transfer/r11-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-12T19:09:57.792Z",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-cohort/reviews/dilution-desk/review/group-2/fresh-visual/first-judgments.json",
+      "alias": "D02",
+      "visualOrder": [
+        [
+          "D09"
+        ],
+        [
+          "D02"
+        ],
+        [
+          "D06"
+        ],
+        [
+          "D05"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "D02"
+        ],
+        [
+          "D06"
+        ],
+        [
+          "D05"
+        ],
+        [
+          "D09"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "LICENSE",
+    "index.html",
+    "mixtures.json"
+  ],
+  "source": "candidates/transfer-r11/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-cohort/builders/r11/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-12T20:53:18.075787+00:00",
+    "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+  },
+  "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-cohort/guide-candidate.md"
+}

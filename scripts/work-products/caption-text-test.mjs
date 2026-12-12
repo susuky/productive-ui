@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {readFile,writeFile} from 'node:fs/promises'
-import {work,open,origin,done,browser,download} from './helpers.mjs'
+import {work,open,productOrigin,done,browser,download} from './helpers.mjs'
 
 const text='麵 & 茶 < $5。\nType &lt; and &amp; literally.'
 const raw='<v Alice><i>麵 &amp; 茶</i></v>\nA &lt; B &amp; C'
@@ -16,7 +16,7 @@ const results=[]
 async function playback(file,expected,w,h){
  const ctx=await browser.newContext({viewport:{width:w,height:h},hasTouch:w<600})
  const p=await ctx.newPage()
- await p.goto(origin+'/apps/subtitle-studio/playback.html')
+ await p.goto(productOrigin+'/apps/subtitle-studio/playback.html')
  await p.setInputFiles('#file',work+'/'+file)
  await p.waitForFunction(()=>[...document.querySelector('video').textTracks].some(t=>t.mode==='showing'&&t.cues?.length))
  const actual=await p.evaluate(async()=>{

@@ -50,3 +50,5 @@ node .artifacts/replays/work-first/run.cjs initial scope recall fieldwork releas
 - [字幕首次選檔與獨立播放器重播](subtitle-player/README.md)
 
 - [曝光研究整合與產品重驗](strategy-integration/README.md)
+
+- [Frame Studio 匯出報價的手機原圖下載修正](frame-quote/README.md)

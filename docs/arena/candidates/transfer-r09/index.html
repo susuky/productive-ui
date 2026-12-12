@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Thursday bisque load</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg hidden xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 0 12" transform="translate(0 -2)"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 19V5h6l2 3h9v3M3 19l3-8h16l-3 8Z"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5L9 20l-6 1Zm9-9 5 5"/></symbol>
+    <symbol id="i-height" viewBox="0 0 24 24"><path d="M5 2h14M5 22h14M12 5v14m-4-10 4-4 4 4m-8 6 4 4 4-4"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 64 64"><ellipse cx="32" cy="20" rx="27" ry="7"/><path d="M5 20C7 41 19 48 32 48s25-7 27-28M22 47v4q10 4 20 0v-4M8 31q24 11 48 0"/></symbol>
+    <symbol id="i-vase" viewBox="0 0 64 64"><ellipse cx="32" cy="6" rx="10" ry="2.3"/><path d="M22 6c6 13 0 15-6 23-7 10-2 22 6 29q10 4 20 0c8-7 13-19 6-29-6-8-12-10-6-23M20 24q12 4 24 0M14 34q18 6 36 0M14 40q18 6 36 0"/></symbol>
+    <symbol id="i-plate" viewBox="0 0 64 64"><ellipse cx="32" cy="30" rx="29" ry="13"/><ellipse cx="32" cy="30" rx="21" ry="8"/><path d="M3 30c0 10 12 18 29 18s29-8 29-18"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 64 64"><ellipse cx="26" cy="14" rx="20" ry="6"/><path d="M6 14 10 48q16 9 32 0l4-34M45 22c22-7 20 18-2 18M8 34q18 7 36 0M9 40q17 7 34 0"/></symbol>
+    <symbol id="i-piece" viewBox="0 0 64 64"><path d="M6 18 32 5l26 13v29L32 60 6 47ZM6 18l26 13 26-13M32 31v29"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="mark" aria-hidden="true"><svg><use href="#i-vase"/></svg></div>
+      <h1>Thursday bisque load</h1>
+      <span id="saved">Saved locally</span>
+      <div class="toolbar">
+        <button id="undo" aria-label="Undo" title="Undo (Ctrl or ⌘ Z)" disabled><svg><use href="#i-undo"/></svg><span>Undo</span></button>
+        <button id="open" aria-label="Open load" title="Open load"><svg><use href="#i-open"/></svg><span>Open load</span></button>
+        <input id="import" type="file" accept=".json,application/json" hidden>
+        <button id="download" class="dark" aria-label="Export load" title="Export load"><svg><use href="#i-export"/></svg><span>Export load</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="notice" role="status"></p>
+    <div class="workbench">
+      <section id="shelves" aria-label="Shelves"></section>
+      <aside id="editor" aria-label="Position editor">
+        <div class="identity">
+          <div id="portrait"></div>
+          <div class="info">
+            <h2 id="selection"></h2>
+            <div id="size"></div>
+          </div>
+          <button id="editNote" title="Edit note" aria-label="Edit selected note"><svg><use href="#i-edit"/></svg></button>
+        </div>
+        <form id="position" novalidate>
+          <label class="shelf-field">Shelf<select id="shelf" name="shelfId"></select></label>
+          <label>X (mm)<input id="x" name="x" type="number" inputmode="decimal" required step="any"></label>
+          <label>Y (mm)<input id="y" name="y" type="number" inputmode="decimal" required step="any"></label>
+          <button class="primary" type="submit">Move<span>&nbsp;piece</span></button>
+          <p id="position-error" role="alert"></p>
+        </form>
+        <p class="tip">X and Y start at the top-left corner.</p>
+        <div class="memo"><h3>Piece note</h3><p id="selected-note"></p></div>
+      </aside>
+    </div>
+    <section class="catalog" aria-labelledby="pieces-title">
+      <div class="sectionHead">
+        <h2 id="pieces-title">Pieces <span id="count"></span></h2>
+        <span id="hint">Drag between shelves or select a piece to move it.</span>
+      </div>
+      <div class="piece legend"><span>Piece</span><span>W × D × H (mm)</span><span>Shelf</span><span>X, Y (mm)</span><span>Note</span></div>
+      <div id="pieces"></div>
+    </section>
+  </main>
+  <dialog id="note" aria-labelledby="note-title">
+    <form method="dialog">
+      <h2 id="note-title">Piece note</h2>
+      <label>Note<textarea name="note" rows="5" autofocus></textarea></label>
+      <div class="actions"><button value="cancel">Cancel</button><button class="primary" value="save">Save note</button></div>
+    </form>
+  </dialog>
+  <script src="seed.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

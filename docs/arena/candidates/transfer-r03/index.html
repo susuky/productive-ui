@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"><title>Markdown Editor</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="lib/material-icons.css">
+    <link rel="stylesheet" href="lib/base16-light.css">
+    <link rel="stylesheet" href="codemirror/lib/codemirror.css">
+    <link rel="stylesheet" href="lib/default.css">
+    <link rel="stylesheet" href="lib/github-markdown.css">
+    <link rel="stylesheet" href="lib/spell-checker.min.css">
+    <link rel="stylesheet" href="lib/sweetalert.css">
+    <link rel="stylesheet" href="index.css">
+  </head>
+  <body id="toplevel">
+    <header id="navbar">
+      <a id="logo" href="https://github.com/jbt/markdown-editor" title="Markdown Editor on GitHub"><b>#</b> Markdown Editor</a>
+      <button id="navToggle" aria-controls="navigator" aria-expanded="true" aria-label="Chapters and bookmarks" title="Chapters and bookmarks (Alt+O)"><i>toc</i><span>Chapters</span></button>
+      <button id="quickAdd" aria-label="Add bookmark" title="Add bookmark (Alt+B)"><i>bookmark_border</i></button>
+      <div class="space"></div>
+      <button id="openbutton" title="Open Markdown or workspace" aria-label="Open file"><i>folder_open</i><span>Open</span></button>
+      <input id="fileInput" type="file" hidden accept=".md,.mdown,.txt,.markdown,.json"/>
+      <button id="browsersavebutton" title="Save in this browser (Ctrl+S)" aria-label="Save in browser"><i>save</i><span>Save</span></button>
+      <button id="savebutton" title="Download (Ctrl+Shift+S)" aria-label="Download"><i>file_download</i></button>
+      <button id="readbutton" aria-pressed="false" title="Reading mode (Alt+R)"><i>chrome_reader_mode</i><span>Read</span></button>
+      <button id="more" aria-label="More options" title="More options"><i>more_vert</i></button>
+    </header>
+    <div id="shade" hidden></div>
+    <main>
+      <nav id="navigator" aria-label="Document navigation">
+        <div class="navhead"><h2>Bookmarks</h2><button id="add" title="Add bookmark (Alt+B)" aria-label="Add bookmark here"><i>add</i> Add</button></div>
+        <div id="marks"></div>
+        <div class="navhead"><h2>Chapters</h2><span id="count"></span></div>
+        <div id="chapters"></div>
+      </nav>
+      <section id="in" aria-label="Markdown source"><form><textarea id="code"># New Document</textarea></form></section>
+      <article id="out" class="markdown-body" aria-label="Rendered Markdown" tabindex="0"></article>
+    </main>
+    <dialog id="menu" aria-label="Download">
+      <div class="navhead"><h2>Download</h2><button id="close-menu" aria-label="Close"><i>close</i></button></div>
+      <button id="workspace"><i>book</i>Workspace <small>.json · text &amp; bookmarks</small></button>
+      <button id="saveas-markdown"><i>description</i>Markdown <small>.md</small></button>
+      <button id="saveas-html"><i>code</i>HTML <small>.html</small></button>
+    </dialog>
+    <dialog id="options" aria-label="More options">
+      <div class="navhead"><h2>Options</h2><button aria-label="Close" onclick="this.closest('dialog').close()"><i>close</i></button></div>
+      <button id="nightbutton" aria-pressed="false"><i>brightness_4</i>Night mode</button>
+      <button id="spellbutton" aria-pressed="true"><i>spellcheck</i>Spell check</button>
+      <button id="sharebutton"><i>share</i>Generate shareable link</button>
+    </dialog>
+    <dialog id="naming" aria-labelledby="actionTitle"><form id="markForm">
+      <h2 id="actionTitle"></h2>
+      <p id="location"></p>
+      <label for="name">Bookmark name</label>
+      <input id="name" autocomplete="off" required autofocus>
+      <div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary" id="apply">Save bookmark</button></div>
+    </form></dialog>
+    <div id="message" role="status" hidden><span></span><button hidden></button></div>
+    <script src="lib/markdown-it.js"></script>
+    <script src="lib/markdown-it-footnote.js"></script>
+    <script src="lib/highlight.pack.js"></script>
+    <script src="lib/emojify.js"></script>
+    <script src="codemirror/lib/codemirror.js"></script>
+    <script src="codemirror/overlay.js"></script>
+    <script src="codemirror/xml/xml.js"></script>
+    <script src="codemirror/markdown/markdown.js"></script>
+    <script src="codemirror/gfm/gfm.js"></script>
+    <script src="codemirror/javascript/javascript.js"></script>
+    <script src="codemirror/css/css.js"></script>
+    <script src="codemirror/htmlmixed/htmlmixed.js"></script>
+    <script src="codemirror/lib/util/continuelist.js"></script>
+
+    <script src="lib/rawinflate.js"></script>
+    <script src="lib/rawdeflate.js"></script>
+
+    <script src="index.js"></script>
+  </body>
+</html>

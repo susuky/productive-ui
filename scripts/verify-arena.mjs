@@ -134,7 +134,7 @@ try{
    await context.grantPermissions(['clipboard-read','clipboard-write']);
    await page.goto(base+'/arena/');
    assert.ok(await page.locator('#skills').isVisible());
-   assert.equal(await page.locator('[data-skill]').count(),18);
+   assert.equal(await page.locator('[data-skill]').count(),20);
    for(const name of ['Workshop check-in','Shift handoff']){
     await page.locator('#skill-search').fill(name);
     assert.ok(await page.locator('#skill-productive-ui').isVisible());
@@ -160,9 +160,9 @@ try{
    await page.locator('#skill-search').fill('no-such-skill-xyz');
    assert.ok(await page.locator('#skill-empty').isVisible());
    await page.locator('#clear-skills').click();
-   assert.equal(await page.locator('[data-skill]:visible').count(),18);
+   assert.equal(await page.locator('[data-skill]:visible').count(),20);
    await page.locator('#skill-coverage').selectOption('not-evaluated');
-   assert.equal(await page.locator('[data-skill]:visible').count(),7);
+   assert.equal(await page.locator('[data-skill]:visible').count(),9);
    await page.locator('#skill-coverage').selectOption('dependency-unavailable');
    assert.equal(await page.locator('[data-skill]:visible').count(),1);
    await page.locator('#skill-stitch-skills [data-attempt]').click();
@@ -226,7 +226,7 @@ try{
   const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:640}});
   try{
    const page=await context.newPage();await page.goto(base+'/arena/');
-   assert.equal(await page.locator('[data-skill]').count(),18);
+   assert.equal(await page.locator('[data-skill]').count(),20);
    assert.ok(await page.locator('#conditions').isVisible());
    assert.equal(await page.locator('#batch-results .batch-table tbody tr').count(),11);
    assert.ok((await page.locator('#batch-results .batch-table [data-run]').first().getAttribute('href')).startsWith('runs/'));

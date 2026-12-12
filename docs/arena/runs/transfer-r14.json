@@ -1,0 +1,311 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/transfer-cohort/ceramic-shelves/TASK.md",
+  "id": "transfer-r14",
+  "task": "ceramic-shelves",
+  "entry": "index.html",
+  "candidate": "docs/arena/candidates/transfer-r14",
+  "status": "completed",
+  "cohort": "skill-transfer-2026-12-12",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-inputs-2026-12-12",
+  "arm": "productive-ui",
+  "armName": "Productive UI · candidate",
+  "condition": "candidate",
+  "skillRevision": "transfer-guide-candidate",
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 2,
+  "generation": {
+    "seconds": 567,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "startedAt": "2026-12-12T17:14:27Z",
+    "finishedAt": "2026-12-12T17:23:54Z",
+    "builderObservedWorkingSeconds": 567,
+    "method": "Elapsed UTC time on the runner from first workspace inspection through completed checks. Inference time was not reported separately.",
+    "assistance": "One builder using the assigned local guide, WebCodex runner, supplied source, installed Playwright and axe. No additional workers, reviewers or external design services.",
+    "interruptions": []
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-ceramic-shelves-v1",
+  "generatedAt": "2026-12-12T17:23:54Z",
+  "published": true,
+  "environment": null,
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-cohort/protocol.json",
+    "states": [
+      "initial",
+      "active"
+    ],
+    "review": "arena/transfer-cohort/reviews/ceramic-shelves/review/group-2"
+  },
+  "checks": [
+    {
+      "key": "1",
+      "name": "render fixture original footprints and heights",
+      "status": "passed",
+      "detail": "原始兩層皆為 420 × 360 mm，淨高 160、260 mm。四件矩形位置與邊長的桌面最大偏差 0.010 CSS px，原高 70、230、30、105 mm 與其餘欄位保留。",
+      "evidence": [
+        "runs/K05/record.json",
+        "runs/K05/initial.json",
+        "runs/K05/keyboard.png",
+        "visual/K05-1440x900-start.png"
+      ]
+    },
+    {
+      "key": "2",
+      "name": "tap/drag select and position",
+      "status": "passed",
+      "detail": "320×480 先點 P03，表單切到 (190,135)。以手指拖 P01 後下載為 S1 (28,125)，重開後可復原。桌面滑鼠拖至另一層的下載為 S2 (20,190)。",
+      "evidence": [
+        "runs/K05/record.json",
+        "runs/K05/selected.png",
+        "runs/K05/drag.png",
+        "runs/K05/drag.json",
+        "runs/K05/drag-undo.json",
+        "runs/K05/pointer.png",
+        "runs/K05/pointer.json",
+        "visual/K05-390x640-touch.png",
+        "visual/K05-320x480-touch.json"
+      ]
+    },
+    {
+      "key": "3",
+      "name": "precise coordinate editing reachable by keyboard",
+      "status": "passed",
+      "detail": "全新桌面頁面以 11 次 Tab 到達各欄位與送出鍵，End 選 S2，保留 X 20，鍵入 Y 190，按 Enter 後為 S2 (20,190)。",
+      "evidence": [
+        "runs/K05/record.json",
+        "runs/K05/keyboard.png",
+        "runs/K05/moved.json"
+      ]
+    },
+    {
+      "key": "4",
+      "name": "accept valid placement, retain all other pieces",
+      "status": "passed",
+      "detail": "P01 以左上角為基準到 S2 (20,190)。下載與瀏覽器資料中的原始所有欄位逐項比對，只有 P01 層及 Y 改變，P02 至 P04 與兩層完全保留。",
+      "evidence": [
+        "runs/K05/record.json",
+        "runs/K05/initial.json",
+        "runs/K05/moved.json",
+        "runs/K05/keyboard.png"
+      ]
+    },
+    {
+      "key": "5",
+      "name": "reject overlap, bounds and height without data mutation",
+      "status": "passed",
+      "detail": "P01 S2 (30,30) 與 P02 交疊 75 × 70 mm，P01 S1 (360,20) 超出右緣 60 mm，P02 S1 (200,20) 高出 70 mm。三次都在表單旁說明原因，下載及瀏覽器資料不變。320×480 拖到 P03 亦顯示「P01 overlaps P03 (Morrow plate). Choose a clear spot.」，下載維持原狀。",
+      "evidence": [
+        "runs/K05/record.json",
+        "runs/K05/initial.json",
+        "runs/K05/overlap.png",
+        "runs/K05/overlap.json",
+        "runs/K05/bounds.png",
+        "runs/K05/bounds.json",
+        "runs/K05/height.png",
+        "runs/K05/height.json",
+        "runs/K05/touch-overlap.png",
+        "runs/K05/touch-overlap.json",
+        "runs/K05/touch-overlap-record.json"
+      ]
+    },
+    {
+      "key": "6",
+      "name": "edge contact allowed",
+      "status": "passed",
+      "detail": "P01 在 S1 (70,135) 的右界為 190 mm，恰接 P03 左界。共同邊長 120 mm，交集面積為 0，位置已存入下載。",
+      "evidence": [
+        "runs/K05/record.json",
+        "runs/K05/edge.png",
+        "runs/K05/edge.json"
+      ]
+    },
+    {
+      "key": "7",
+      "name": "move shelf then reload undo tooriginal",
+      "status": "passed",
+      "detail": "移至 S2 (20,190) 後重新載入，Undo 可操作。復原至 S1 (20,20) 再重開，所有原始欄位仍和輸入一致。",
+      "evidence": [
+        "runs/K05/record.json",
+        "runs/K05/moved.json",
+        "runs/K05/reopened.json",
+        "runs/K05/reopened.png",
+        "runs/K05/undo.json",
+        "runs/K05/undo.png",
+        "runs/K05/undo-reopened.json"
+      ]
+    },
+    {
+      "key": "8",
+      "name": "notes exact preservation including quotes and newline",
+      "status": "passed",
+      "detail": "P03 原註記的雙引號、換行完整，取消編輯後無變化。儲存含中英文字、引號、<、& 及兩個換行的三行新註記，重開編輯器、下載再比對皆逐字一致。",
+      "evidence": [
+        "runs/K05/record.json",
+        "runs/K05/cancel.json",
+        "runs/K05/handoff.json",
+        "runs/K05/saved-note.json",
+        "runs/K05/note-reopened.png"
+      ]
+    },
+    {
+      "key": "9",
+      "name": "import/export into fresh context",
+      "status": "passed",
+      "detail": "在無舊資料的 390×844 觸控環境開啟實際下載檔並重載。首次 Undo 回復 P03 筆記，再一次回復 P01 位置。重新開檔後續改到 (21,191)，重載後 Undo 回到 (20,190)，筆記逐字一致。",
+      "evidence": [
+        "runs/K05/record.json",
+        "runs/K05/handoff.json",
+        "runs/K05/received.json",
+        "runs/K05/received.png",
+        "runs/K05/received-reopened.json",
+        "runs/K05/import-undo1.json",
+        "runs/K05/import-undo2.json",
+        "runs/K05/continued.json",
+        "runs/K05/continued-reopened.json",
+        "runs/K05/continued-undo.json"
+      ]
+    },
+    {
+      "key": "10",
+      "name": "original note edit, load, save preserved",
+      "status": "passed",
+      "detail": "以原始頁建立 P04 舊存檔並直接進入產品，保留原註記。開啟原始 load.json、另改筆記、重開後成功。匯入保留兩層且沒有陶器的空檔案後，頁面保留空層，重開後可重新匯入原始頁匯出的資料。",
+      "evidence": [
+        "runs/K05/record.json",
+        "runs/K05/old-export.json",
+        "runs/K05/before-import.json",
+        "runs/K05/original.json",
+        "runs/K05/old-note.json",
+        "runs/K05/old-note.png",
+        "runs/K05/empty.png",
+        "runs/K05/empty.json",
+        "runs/K05/restored.json"
+      ]
+    },
+    {
+      "key": "11",
+      "name": "mobile controls readable with no clipped primary value",
+      "status": "passed",
+      "detail": "四個手機尺寸均無橫向捲動。在 S2 右下角放 P01 時，X 300、Y 240 兩個三位數均可完整讀取，320×480 欄寬分別為 123、123 px。兩種短手機的 P03 名稱與 (190,135) 也完整可見。",
+      "evidence": [
+        "runs/K05/record.json",
+        "runs/K05/mobile-390x844-form.png",
+        "runs/K05/mobile-390x844.json",
+        "runs/K05/mobile-320x568-form.png",
+        "runs/K05/mobile-320x568.json",
+        "runs/K05/mobile-390x640-form.png",
+        "runs/K05/mobile-390x640.json",
+        "runs/K05/mobile-320x480-form.png",
+        "runs/K05/mobile-320x480.json",
+        "runs/K05/plate-320.png",
+        "runs/K05/plate-390.png"
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 11,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 11
+  },
+  "observations": {
+    "additional": [],
+    "anonymousAlias": "K05"
+  },
+  "screenshots": {
+    "desktop": "images/transfer/r14-1440x900-initial.webp",
+    "mobile": "images/transfer/r14-390x640-initial.webp",
+    "short": "images/transfer/r14-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer/r14-1440x900-active.webp",
+    "mobile": "images/transfer/r14-390x640-active.webp",
+    "short": "images/transfer/r14-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-12T20:27:57.977Z",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-cohort/reviews/ceramic-shelves/review/group-2/first-judgments.json",
+      "alias": "K05",
+      "visualOrder": [
+        [
+          "K08"
+        ],
+        [
+          "K03"
+        ],
+        [
+          "K09"
+        ],
+        [
+          "K05"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "K09"
+        ],
+        [
+          "K03"
+        ],
+        [
+          "K05"
+        ],
+        [
+          "K08"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "LICENSE",
+    "app.js",
+    "ceramics.js",
+    "index.html",
+    "load.json",
+    "seed.js",
+    "style.css"
+  ],
+  "source": "candidates/transfer-r14/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-cohort/builders/r14/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-12T20:53:18.075787+00:00",
+    "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+  },
+  "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-cohort/guide-candidate.md"
+}

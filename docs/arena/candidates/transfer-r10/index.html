@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Markdown Editor</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="lib/material-icons.css">
+    <link rel="stylesheet" href="lib/base16-light.css">
+    <link rel="stylesheet" href="codemirror/lib/codemirror.css">
+    <link rel="stylesheet" href="lib/default.css">
+    <link rel="stylesheet" href="lib/github-markdown.css">
+    <link rel="stylesheet" href="lib/spell-checker.min.css">
+    <link rel="stylesheet" href="lib/sweetalert.css">
+    <link rel="stylesheet" href="index.css">
+  </head>
+  <body id="toplevel">
+    <header id="navbar">
+      <a id="logo" href="https://github.com/jbt/markdown-editor" target="_blank" rel="noopener" aria-label="Markdown Editor on GitHub">
+        <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#12776c"/><path fill="#fff" d="M7 26V10h4l5 7 5-7h4v16h-4V16l-5 7-5-7v10z"/><path fill="#a3ecce" d="M25 0h6v14l-3-2.4-3 2.4z"/></svg>
+        <span>Markdown Editor</span>
+      </a>
+      <button id="navToggle" data-icon="side" aria-label="Chapters and bookmarks" aria-controls="navigator" aria-expanded="true" title="Chapters and bookmarks (Alt+N)"></button>
+      <span id="filename"></span><span id="saveState"></span>
+      <span class="spacer"></span>
+      <button id="openbutton" title="Open Markdown or workspace" data-icon="open"><span>Open</span></button>
+      <input id="fileInput" type="file" hidden accept=".md,.mdown,.txt,.markdown,.json,.workspace">
+      <button id="browsersavebutton" data-icon="save" title="Save in browser (Ctrl+S)"><span>Save</span></button>
+      <button id="savebutton" data-icon="download" aria-haspopup="dialog" title="Download (Ctrl+Shift+S)"><span>Download</span></button>
+      <button id="quickMark" data-icon="addmark" title="Add bookmark (Alt+B)" aria-label="Add bookmark"></button>
+      <button id="nightbutton" data-icon="moon" title="Night mode" aria-label="Night mode" aria-pressed="false"></button>
+      <button id="more" data-icon="more" aria-label="More options" aria-expanded="false" aria-controls="options"></button>
+      <button id="readbutton" class="primary" data-icon="book" title="Reading mode (Alt+R)" aria-pressed="false"><span>Read</span></button>
+    </header>
+    <div id="options" popover>
+      <button id="newbutton" data-icon="new">New document</button>
+      <button class="smallTools" data-icon="open" data-action="openbutton">Open file</button>
+      <button class="smallTools" data-icon="save" data-action="browsersavebutton">Save in browser</button>
+      <button class="smallTools" data-icon="download" data-action="savebutton">Download</button>
+      <button class="smallTools" data-icon="moon" data-action="nightbutton">Night mode</button>
+      <button id="sharebutton" data-icon="link">Generate share link</button>
+      <button id="spellbutton" data-icon="spell" aria-pressed="false" title="Uses the online English dictionary">Spell check</button>
+      <button id="shortcuts" data-icon="keys">Keyboard shortcuts</button>
+    </div>
+    <main>
+      <div id="veil" hidden></div>
+      <nav id="navigator" aria-label="Document navigation">
+        <div class="bar">
+          <strong>Navigator</strong>
+          <button id="searchToggle" data-icon="search" title="Find chapter or bookmark (Alt+N)" aria-label="Find chapter or bookmark" aria-expanded="false"></button>
+          <button id="closePanel" data-icon="x" aria-label="Close navigator" title="Close navigator"></button>
+        </div>
+        <input id="find" type="search" placeholder="Find chapter or bookmark" aria-label="Find chapter or bookmark" hidden>
+        <section id="chapterPane">
+          <h2>Chapters <span id="chapterCount"></span></h2>
+          <div id="chapters"></div>
+        </section>
+        <section id="bookmarkPane">
+          <h2>Bookmarks <span id="markCount"></span><button id="plus" title="Add bookmark (Alt+B)" data-icon="plus" aria-label="Add bookmark"></button></h2>
+          <div id="marks"></div>
+          <button id="emptyAdd" data-icon="addmark">Add bookmark</button>
+        </section>
+        <div id="stats"></div>
+      </nav>
+      <section id="source">
+        <div class="bar">
+          <strong data-icon="pen">Markdown</strong>
+          <button data-key="B" aria-label="Bold" title="Bold (Ctrl+B)" data-icon="bold"></button>
+          <button data-key="I" aria-label="Italic" title="Italic (Ctrl+I)" data-icon="italic"></button>
+          <button data-key="K" aria-label="Inline code" title="Inline code (Ctrl+K)" data-icon="code"></button>
+          <button data-key="L" aria-label="Keyboard key" title="Keyboard key (Ctrl+L)" data-icon="keys"></button>
+          <span id="position"></span>
+        </div>
+        <div id="in"><form><textarea id="code"># Field notes: observation workshop
+
+A handout for Léo, Mei and the North Bank group.
+
+## Before you start
+
+Bring a pencil, a notebook and a watch. Use **the same site** on each visit.
+
+| Visit | Start | Duration |
+| --- | --- | --- |
+| First | 07:30 | 20 min |
+| Second | 17:00 | 20 min |
+
+## Notes
+
+The morning route begins at the north gate.
+
+### What counts
+
+- [ ] Record the weather
+- [x] Mark the starting point
+
+Use this literal example:
+
+```markdown
+# This is code, not a chapter
+## Notes
+Keep the hash signs in the example.
+```
+
+## Repeat visits
+
+Return to the same position and record a fresh sample.
+
+## Notes
+
+The evening route begins at the south gate.
+
+### Handoff
+
+Keep the two sets of notes separate. A missing entry is different from zero.[^1]
+
+[^1]: Preserve the observation, even if it disagrees with the first visit.
+</textarea></form></div>
+      </section>
+      <section id="preview">
+        <div class="bar">
+          <strong data-icon="eye">Preview</strong><span class="live">Live</span>
+          <span class="spacer"></span>
+          <button id="previous" data-icon="up" title="Previous chapter (Alt+↑)" aria-label="Previous chapter"></button>
+          <button id="next" data-icon="down" title="Next chapter (Alt+↓)" aria-label="Next chapter"></button>
+        </div>
+        <article id="out" class="markdown-body" tabindex="0" aria-label="Rendered Markdown"></article>
+      </section>
+    </main>
+    <dialog id="menu" aria-labelledby="downloadTitle">
+      <div class="dialogHead"><h2 id="downloadTitle">Download</h2><button id="close-menu" data-close data-icon="x" aria-label="Close"></button></div>
+      <button id="saveas-workspace" data-icon="side"><span>Workspace <small>Markdown, bookmarks and position · .json</small></span></button>
+      <button id="saveas-markdown" data-icon="pen"><span>Markdown <small>Full source text · .md</small></span></button>
+      <button id="saveas-html" data-icon="code"><span>HTML <small>Rendered document · .html</small></span></button>
+    </dialog>
+    <dialog id="bookmarkDialog" aria-labelledby="dialogTitle">
+      <form id="markForm">
+        <div class="dialogHead"><h2 id="dialogTitle">Add bookmark</h2><button type="button" data-close data-icon="x" aria-label="Close"></button></div>
+        <p id="target"></p>
+        <label for="name">Bookmark name</label>
+        <input autocomplete="off" id="name" required>
+        <div class="actions"><button type="button" data-close>Cancel</button><button class="primary" id="confirmMark">Add bookmark</button></div>
+      </form>
+    </dialog>
+    <dialog id="keys" aria-labelledby="keysTitle">
+      <div class="dialogHead"><h2 id="keysTitle">Keyboard shortcuts</h2><button data-close data-icon="x" aria-label="Close"></button></div>
+      <p>Find chapter or bookmark <kbd>Alt N</kbd></p><p>Add bookmark <kbd>Alt B</kbd></p>
+      <p>Previous / next chapter <kbd>Alt ↑ / ↓</kbd></p><p>Read / edit <kbd>Alt R</kbd></p>
+      <p>Save in browser <kbd>Ctrl S</kbd></p><p>Download <kbd>Ctrl Shift S</kbd></p>
+      <p>Bold / italic <kbd>Ctrl B / I</kbd></p><p>Code / keyboard key <kbd>Ctrl K / L</kbd></p>
+      <p>Close or return to text <kbd>Esc</kbd></p>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+    <script src="lib/markdown-it.js"></script>
+    <script src="lib/markdown-it-footnote.js"></script>
+    <script src="lib/highlight.pack.js"></script>
+    <script src="lib/emojify.js"></script>
+    <script src="codemirror/lib/codemirror.js"></script>
+    <script src="codemirror/overlay.js"></script>
+    <script src="codemirror/xml/xml.js"></script>
+    <script src="codemirror/markdown/markdown.js"></script>
+    <script src="codemirror/gfm/gfm.js"></script>
+    <script src="codemirror/javascript/javascript.js"></script>
+    <script src="codemirror/css/css.js"></script>
+    <script src="codemirror/htmlmixed/htmlmixed.js"></script>
+    <script src="codemirror/lib/util/continuelist.js"></script>
+    <script src="lib/spell-checker.min.js"></script>
+    <script src="lib/rawinflate.js"></script>
+    <script src="lib/rawdeflate.js"></script>
+    <script src = "lib/sweetalert.min.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>

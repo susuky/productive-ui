@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thursday bisque load</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Thursday bisque load</h1>
+    <div class="toolbar">
+      <button id="undo" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M4 10h10q7 0 7 6v3"/></svg><span>Undo</span></button>
+      <button id="redo" title="Redo" aria-label="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4 6 6-6 6m5-6H10q-7 0-7 6v3"/></svg></button>
+      <button id="open">Open load</button><input type="file" accept=".json,application/json" id="import" hidden>
+      <button id="download">Export load</button>
+    </div>
+    <p id="file-status" role="status"></p>
+  </header>
+  <main>
+    <div id="work">
+      <form id="editor" novalidate>
+        <div class="controls">
+          <label>Piece<select id="pick"></select></label>
+          <label>Shelf<select id="destination"></select></label>
+          <div class="coords">
+            <label><span>X<span> (mm)</span></span><input id="x" type="number" step="any" inputmode="decimal" required></label>
+            <label><span>Y<span> (mm)</span></span><input id="y" type="number" step="any" inputmode="decimal" required></label>
+            <button class="primary" type="submit">Move</button>
+          </div>
+        </div>
+        <p id="notice" role="status"></p>
+        <div class="selection"><strong id="size"></strong><p id="memo"></p><button id="edit" type="button">Edit note</button></div>
+      </form>
+      <section id="shelves" aria-label="Shelves"></section>
+    </div>
+    <h2 id="count">Pieces</h2>
+    <section id="pieces" aria-labelledby="count"></section>
+    <p id="load-note"></p>
+  </main>
+  <dialog id="note" aria-labelledby="note-title">
+    <form method="dialog">
+      <h2 id="note-title">Piece note</h2>
+      <label>Note<textarea name="note" autofocus></textarea></label>
+      <p id="note-error" role="alert"></p>
+      <div class="toolbar"><button value="cancel" type="button" id="cancel">Cancel</button><button class="primary" value="save">Save note</button></div>
+    </form>
+  </dialog>
+  <script src="seed.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

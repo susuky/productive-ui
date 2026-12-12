@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Thursday bisque load</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="open" viewBox="0 0 24 24"><path d="M3 19V5a1 1 0 0 1 1-1h6l2 3h7a1 1 0 0 1 1 1v3M3 19l3-8h16l-3 9H3z"/></symbol>
+  <symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="return" viewBox="0 0 24 24"><path d="M9 5 3 10l6 5M4 10h10a6 6 0 0 1 6 6v3"/></symbol>
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4zM14 6l4 4"/></symbol>
+  <symbol id="locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+  <symbol id="clearance" viewBox="0 0 24 24"><path d="M4 2h16M4 22h16M12 5v14m-4-10 4-4 4 4m-8 6 4 4 4-4"/></symbol>
+</svg>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 44 44" width="44" height="44" class="kiln">
+      <path d="M14 4h16l-2 7c1 4 12 5 12 15a17 17 0 0 1-9 14H13a17 17 0 0 1-9-14c0-10 11-11 12-15Z" fill="currentColor" stroke="none"/>
+      <path d="M5 24q17 12 34 0M6 30q16 11 32 0M16 11h12" stroke="var(--paper)"/>
+    </svg>
+    <div><h1>Thursday bisque load</h1><div id="status" role="status"></div></div>
+  </div>
+  <nav aria-label="Load actions">
+    <button id="undo" disabled aria-label="Undo"><svg><use href="#return"/></svg>Undo</button>
+    <button id="redo" disabled aria-label="Redo"><svg><use href="#return"/></svg><span>Redo</span></button>
+    <button id="open-load" aria-label="Open load"><svg><use href="#open"/></svg>Open <span>load</span></button>
+    <input hidden id="import" type="file" accept=".json,application/json">
+    <button id="download" aria-label="Export load" class="primary"><svg><use href="#export"/></svg>Export <span>load</span></button>
+  </nav>
+  <p id="notice" class="error" role="alert"></p>
+</header>
+<main>
+  <div class="workspace">
+    <section id="shelves" aria-label="Shelves"></section>
+    <section id="inspector" aria-labelledby="name">
+      <div class="heading">
+        <span class="tag" id="pid"></span>
+        <h2 id="name"></h2>
+        <button type="button" id="find" aria-label="Locate piece on shelf" title="Locate piece on shelf"><svg><use href="#locate"/></svg></button>
+      </div>
+      <p id="size"></p>
+      <p id="current"></p>
+      <form id="position" novalidate>
+        <label>Shelf<select name="shelfId" id="shelf"></select></label>
+        <div class="coords">
+          <label>X (mm)<input name="x" id="x" type="number" inputmode="decimal" step="any" required></label>
+          <label>Y (mm)<input name="y" id="y" type="number" inputmode="decimal" step="any" required></label>
+        </div>
+        <div class="origin"><i></i>From the top-left corner</div>
+        <p id="problem" class="error" role="alert"></p>
+        <div class="buttons"><button class="primary" id="move">Apply position</button><button type="reset" id="reset">Reset</button></div>
+      </form>
+      <div class="heading"><h3>Piece note</h3><button id="edit" type="button"><svg><use href="#pencil"/></svg>Edit</button></div>
+      <p id="memo"></p>
+    </section>
+  </div>
+  <section id="inventory" aria-labelledby="list-title">
+    <div class="heading"><h2 id="list-title">Pieces</h2><span id="count"></span><span id="unit">Width × depth × height in mm</span></div>
+    <div id="pieces"></div>
+  </section>
+  <p id="load-note"></p>
+</main>
+<dialog id="note" aria-labelledby="note-title">
+  <form method="dialog">
+    <h2 id="note-title">Piece note</h2>
+    <label>Note<textarea name="note" autofocus></textarea></label>
+    <p id="note-error" class="error" role="alert"></p>
+    <div class="buttons"><button value="cancel">Cancel</button><button class="primary" value="save">Save note</button></div>
+  </form>
+</dialog>
+<script src="seed.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

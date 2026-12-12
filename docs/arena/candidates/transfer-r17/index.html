@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thursday bisque load</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="openIcon" viewBox="0 0 24 24"><path d="M3 18V5h7l2 3h8v3M3 19l3-8h16l-3 8Z"/></symbol>
+    <symbol id="exportIcon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="undoIcon" viewBox="0 0 24 24"><path d="M4 11h10a6 6 0 0 1 6 6v2M9 6l-5 5 5 5"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="m4 16 12-12q1-1 2 0l2 2q1 1 0 2L8 20l-5 1ZM14 6l4 4"/></symbol>
+    <symbol id="heightIcon" viewBox="0 0 24 24"><path d="M3 2h18M3 22h18M12 6v12m-3-9 3-3 3 3m-6 6 3 3 3-3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap top">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#ab492b" d="M3 20q1 14 16 18v4h10v-4q15-4 16-18Z"/>
+          <ellipse cx="24" cy="20" rx="21" ry="5.5" fill="#ab492b"/>
+          <ellipse cx="24" cy="19.5" rx="17" ry="2.6" fill="#fff5e4"/>
+          <path fill="none" stroke="#fff5e4" stroke-width="1.7" d="M6 26q16 7 36 0M8 30q16 7 32 0"/>
+          <path fill="none" stroke="#ab492b" stroke-linecap="round" stroke-width="2.7" d="M19 12q-3-2 0-5m6 4q-3-3 1-8m5 9q-2-2 1-5"/>
+        </svg>
+        <h1>Thursday bisque load</h1>
+      </div>
+      <div class="tools">
+        <span id="saved" role="status"></span>
+        <div class="history">
+          <button id="undo" aria-label="Undo" disabled><svg class="icon" aria-hidden="true"><use href="#undoIcon"/></svg><span>Undo</span></button>
+          <button id="redo" aria-label="Redo" disabled><svg class="icon flip" aria-hidden="true"><use href="#undoIcon"/></svg></button>
+        </div>
+        <button id="open" aria-label="Open load"><svg class="icon" aria-hidden="true"><use href="#openIcon"/></svg>Open<span> load</span></button>
+        <input id="import" type="file" accept=".json,application/json" aria-label="Open load" hidden>
+        <button id="download" class="dark" aria-label="Export load"><svg class="icon" aria-hidden="true"><use href="#exportIcon"/></svg>Export<span> load</span></button>
+      </div>
+    </div>
+    <p id="notice" role="alert" class="wrap"></p>
+  </header>
+  <main class="wrap">
+    <section id="shelves" aria-label="Shelves"></section>
+    <form id="position" aria-label="Position piece" novalidate>
+      <div class="choice">
+        <div id="portrait" aria-hidden="true"></div>
+        <div class="pick">
+          <label class="visually-hidden" for="pick">Piece</label>
+          <div class="piece-name"><span id="picked" aria-hidden="true"></span><select id="pick"></select></div>
+          <div id="size"></div>
+        </div>
+      </div>
+      <div class="coords">
+        <label>Shelf<select id="shelf" name="shelfId"></select></label>
+        <label>X <span>(mm)</span><input type="number" inputmode="decimal" step="any" id="x" name="x" required></label>
+        <label>Y <span>(mm)</span><input type="number" inputmode="decimal" step="any" id="y" name="y" required></label>
+        <button id="move" class="primary">Move</button>
+      </div>
+      <div id="feedback" role="status"></div>
+    </form>
+    <section id="inventory" aria-labelledby="piece-heading">
+      <div class="section-line"><h2 id="piece-heading">Pieces</h2><span id="instructions">Drag a piece to place it or enter its top-left coordinates.</span></div>
+      <div id="pieces"></div>
+    </section>
+    <section id="empty" hidden><h2>No pieces in this load</h2><button id="load-empty">Open load</button></section>
+  </main>
+  <dialog id="note" aria-labelledby="note-title">
+    <form method="dialog">
+      <h2 id="note-title">Piece note</h2>
+      <label>Note<textarea name="note" autofocus></textarea></label>
+      <p id="note-error" role="alert"></p>
+      <div><button value="cancel">Cancel</button><button value="save" class="primary">Save note</button></div>
+    </form>
+  </dialog>
+  <script src="seed.js"></script>
+  <script src="ceramics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

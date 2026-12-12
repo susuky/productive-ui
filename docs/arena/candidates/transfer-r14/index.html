@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thursday bisque load</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="title">
+      <svg class="mark" width="45" height="45" viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="currentColor" d="M2 37V23a22 22 0 1 1 44 0v14a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7Z"/>
+        <path stroke="#ffefda" fill="none" stroke-width="2.4" stroke-linecap="round" d="M9 36h30M10 24h28M17 18h14"/>
+        <path fill="#ffefda" d="M12 27h24a12 10 0 0 1-24 0zm11-11C15 14 26 8 24 5c4 3 7 9 2 11 1-2 0-3-1-4 0 2-3 2-2 4z"/>
+      </svg>
+      <div><h1></h1><span id="summary"></span></div>
+    </div>
+    <div class="files">
+      <button id="open" type="button" title="Open a JSON load"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8Z"/></svg>Open load</button>
+      <input id="import" type="file" aria-label="Open load JSON" accept=".json,application/json" hidden>
+      <button id="download" type="button" title="Export load as JSON"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></svg>Export load</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <p id="file-error" role="alert"></p>
+  <div class="tools">
+    <div class="history">
+      <button id="undo" type="button" aria-keyshortcuts="Control+z Meta+z"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 3 10l5 5M3 10h11a6 6 0 0 1 6 6v2"/></svg>Undo</button>
+      <button id="redo" type="button" aria-keyshortcuts="Control+Shift+z Meta+Shift+z"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 5 5 5-5 5m5-5H10a6 6 0 0 0-6 6v2"/></svg>Redo</button>
+    </div>
+    <span id="tip">Drag a piece to place it, or select one to set its position.</span>
+    <span id="notice" role="status"></span>
+  </div>
+  <p id="history-error" role="alert"></p>
+  <div id="workspace">
+    <section id="shelves" aria-label="Shelves"></section>
+    <section id="editor" aria-labelledby="edit-title">
+      <div class="piece-head"><span id="portrait"></span><div><span id="chosen"></span><h2 id="edit-title"></h2></div></div>
+      <div class="measure"><div>Footprint<strong id="size"></strong></div><div>Height<strong id="height"></strong></div></div>
+      <form id="position" novalidate>
+        <label class="target">Shelf<select id="shelf" name="shelf"></select></label>
+        <div class="coordinates">
+          <label>X (mm)<input id="x" name="x" type="number" inputmode="decimal" required step="any"></label>
+          <label>Y (mm)<input id="y" name="y" type="number" inputmode="decimal" required step="any"></label>
+        </div>
+        <div class="origin"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16V4h12m-3-3 3 3-3 3M1 13l3 3 3-3"/></svg>From the top-left corner</div>
+        <p id="move-error" role="alert"></p>
+        <div class="actions"><button id="reset" type="button" hidden>Reset</button><button id="move" type="submit">Move piece</button></div>
+      </form>
+      <div class="memo"><button id="edit-note" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L21 7l-4-4L4 16Zm10-14 4 4M3 21h17"/></svg>Edit note</button><p id="memo"></p></div>
+    </section>
+    <section id="empty" hidden><h2>No pieces in this load</h2><p>Open a JSON load to arrange its pieces.</p><button id="another">Open load</button></section>
+  </div>
+  <section id="inventory" aria-labelledby="piece-heading">
+    <h2 id="piece-heading">Pieces</h2>
+    <div id="pieces"></div>
+  </section>
+</main>
+<dialog id="note" aria-labelledby="note-title">
+<form method="dialog">
+  <h2 id="note-title">Piece note</h2>
+  <label>Note<textarea name="note" rows="5" autofocus></textarea></label>
+  <p id="note-error" role="alert"></p>
+  <div class="actions"><button value="cancel">Cancel</button><button class="primary" value="save">Save note</button></div>
+</form>
+</dialog>
+<script src="seed.js"></script>
+<script src="ceramics.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thursday bisque load</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12h-3" transform="translate(0 -1)"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 19V5a1 1 0 0 1 1-1h5l3 3h7a1 1 0 0 1 1 1v3M3 20l3-9h16l-3 9Z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5L9 20l-6 1Zm9-9 5 5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-height" viewBox="0 0 24 24"><path d="M4 2h16M4 22h16M12 6v12m-4-9 4-4 4 4m-8 6 4 4 4-4"/></symbol>
+</svg>
+<header><div class="wrap mast">
+  <div class="identity">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#a84d30"/><g fill="none" stroke="#fff5e5" stroke-width="2" stroke-linecap="round"><path d="M7 17h26c-1 7-6 12-13 12S8 24 7 17ZM15 32h10M15 12c0-3 3-3 3-6m3 6c0-3 3-3 3-6"/></g></svg>
+    <h1>Thursday bisque load</h1>
+  </div>
+  <span id="save-state" role="status"></span>
+  <nav aria-label="Load controls">
+    <button id="undo" title="Undo (Ctrl or ⌘ Z)" disabled><svg><use href="#i-undo"/></svg>Undo</button>
+    <button id="redo" aria-label="Redo" title="Redo (Ctrl or ⌘ Shift Z)" disabled><svg class="flip"><use href="#i-undo"/></svg></button>
+    <button id="open" aria-label="Open load"><svg><use href="#i-open"/></svg>Open<span class="long"> load</span></button>
+    <input id="import" hidden aria-label="Open JSON load" type="file" accept=".json,application/json">
+    <button id="download" class="primary" aria-label="Export load"><svg><use href="#i-down"/></svg>Export<span class="long"> load</span></button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <p id="notice" role="status"></p>
+  <div class="layout">
+    <section id="shelves" aria-label="Shelf layouts"></section>
+    <form id="position" class="panel" novalidate>
+      <h2>Position</h2>
+      <label class="choose">Piece<select id="selected" name="piece"></select></label>
+      <div id="dimensions"></div>
+      <label class="destination">Shelf<select id="shelf" name="shelf"></select></label>
+      <label class="axis">X <span>(mm)</span><input id="x" type="number" name="x" step="any" inputmode="decimal" required></label>
+      <label class="axis">Y <span>(mm)</span><input id="y" type="number" name="y" step="any" inputmode="decimal" required></label>
+      <button type="submit" id="apply" class="primary" aria-label="Apply position">Apply<span class="full-apply"> position</span></button>
+      <p id="feedback" role="status" aria-live="polite"></p>
+      <p class="hint">Measure from the top left. Drag a piece or use the arrow keys to move 1 mm.</p>
+    </form>
+  </div>
+  <section id="inventory" aria-labelledby="piece-title">
+    <h2 id="piece-title">Pieces <span id="count"></span></h2>
+    <div id="pieces" class="panel"></div>
+  </section>
+</main>
+<dialog id="note">
+  <form method="dialog">
+    <h2 id="note-title">Piece note</h2>
+    <label>Note<textarea name="note"></textarea></label>
+    <div><button value="cancel">Cancel</button><button value="save" class="primary">Save note</button></div>
+  </form>
+</dialog>
+<script src="seed.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

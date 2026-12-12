@@ -1,0 +1,186 @@
+:root {
+  font-family: "Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size: 14px;
+  color-scheme: light;
+}
+body {
+  --paper:#fff; --rail:#f6f7fa; --ink:#242935; --muted:#636c7d; --line:#dfe3ea;
+  --accent:#3656c5; --fill:#e3eaff; --hover:#e9ecf3; --mark:#ad6310;
+  --source:#fcfcfe; --comment:#965126; --focus:#2364ef;
+  --toolbar:60px;
+  margin:0; background:var(--paper); color:var(--ink); height:100vh; height:100dvh;
+  overflow:hidden; display:flex; flex-direction:column;
+}
+body.nightmode {
+  color-scheme:dark;
+  --paper:#191c23; --rail:#171920; --ink:#e6e9f2; --muted:#a4adbf; --line:#333844;
+  --accent:#abbcff; --fill:#2b385e; --hover:#282d39; --mark:#fabf6c;
+  --source:#1d2028; --comment:#ecaa89; --focus:#91b0ff;
+}
+[hidden] { display:none!important }
+button,input {font:inherit; color:inherit}
+button,a,input { -webkit-tap-highlight-color:transparent }
+button,#logo,.bar,#rail h2,.searchbar,.searchbar label,#navbar,#actions,.formActions,.bookmark {
+  display:flex; align-items:center; gap:8px;
+}
+button {
+  justify-content:center; background:transparent; border:none; border-radius:7px;
+  min-height:36px; min-width:36px; padding:0 10px; cursor:pointer; font-weight:500;
+  flex-shrink:0;
+}
+button:hover {background:var(--hover)}
+button:active {background:var(--fill)}
+:focus-visible, .searchbar label:focus-within { outline:2px solid var(--focus); outline-offset:-2px }
+svg {width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round;flex:none}
+#navbar {min-height:var(--toolbar); padding:0 18px; border-bottom:1px solid var(--line); gap:14px}
+#navigator, #nightbutton, .quick, #close {padding:0}
+#navigator[aria-expanded=true] {color:var(--accent);background:var(--fill)}
+#navigator svg {width:21px;height:21px}
+#logo {font-weight:700; letter-spacing:-.5px; font-size:16px; text-decoration:none; color:inherit;white-space:nowrap}
+#logo b {background:#3957c7; color:white; border-radius:6px; padding:5px 6px; font:bold 15px/18px monospace;letter-spacing:-1px}
+#filename {color:var(--muted);font-size:13px; border-left:1px solid var(--line); padding-left:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#actions {margin-left:auto;gap:4px}
+#nightbutton {margin:0 5px}
+body:not(.nightmode) #nightbutton svg+svg,.nightmode #nightbutton svg:first-child {display:none}
+.primary {background:#3858c9; color:white; padding:0 16px; font-weight:600}
+.primary:hover {background:#2846ad}
+main {display:flex; flex:1; min-height:0}
+#rail {display:flex;flex-direction:column;width:clamp(244px,20vw,312px);min-width:0; background:var(--rail);border-right:1px solid var(--line); flex-shrink:0}
+.searchbar {padding:17px 14px 4px}
+.searchbar label,#name {background:var(--paper); border:1px solid var(--line); border-radius:7px;min-width:0;flex:1; padding:0 10px;height:36px}
+.searchbar svg {color:var(--muted);width:16px}
+#find {font-size:13px;min-width:0;width:100%;height:100%;background:none;border:none;outline:none;padding:0}
+#find::placeholder {color:var(--muted)}
+#close {display:none}
+#chapterGroup,#bookmarkGroup {display:flex; flex-direction:column; min-height:0; padding:4px 0 12px}
+#chapterGroup {flex:1}
+#bookmarkGroup {border-top:1px solid var(--line); max-height:42%; padding-bottom:16px}
+#rail h2, dialog h2 {font-size:12px; letter-spacing:.08em; color:var(--muted); margin:0; text-transform:uppercase;min-height:46px; padding:0 18px}
+#rail h2 span {font-size:11px;letter-spacing:0; font-weight:600; background:var(--hover);border-radius:6px; padding:2px 6px}
+#add {margin-left:auto; color:var(--accent); padding:0 6px; margin-right:-6px; gap:3px; font-size:13px;font-weight:600}
+#add svg {width:16px}
+.items {overflow:auto;overscroll-behavior:contain;padding:0 9px;scrollbar-width:thin}
+.items p {font-size:13px;color:var(--muted); padding:2px 10px; margin:0;line-height:1.6}
+.jump {text-align:left;width:100%;min-width:0;justify-content:flex-start; min-height:39px;padding:8px 9px;gap:9px;line-height:1.4; font-size:13.5px; margin:1px 0}
+.jump span {overflow-wrap:anywhere;flex:1;min-width:0}
+.jump small,#position,.jump em {font:12px/1.5 ui-monospace,monospace;color:var(--muted); flex-shrink:0;white-space:nowrap}
+.jump em {font-size:11px; font-weight:600}
+.jump[aria-current] {background:var(--fill); color:var(--accent);font-weight:650}
+.jump[aria-current] small, .jump[aria-current] em {color:inherit}
+#chapters .jump {padding-left:calc(10px + 10px * var(--depth))}
+#chapters .jump[style*="depth: 0"] {font-weight:650}
+.bookmark {gap:0}
+.bookmark .jump {flex:1;gap:5px}
+.bookmark .jump svg {width:14px; color:var(--mark);fill:currentColor}
+.bookmark button:not(.jump) {color:var(--muted); min-width:32px; padding:0}
+.bookmark button:not(.jump) svg {width:16px}
+.bookmark button:last-child:hover {color:#d33d40}
+#source,#preview {display:flex; flex-direction:column;min-width:0;flex:1}
+#source {border-right:1px solid var(--line); background:var(--source)}
+.bar {color:var(--muted);font-size:13px;font-weight:600;padding:0 20px;height:43px;border-bottom:1px solid var(--line);flex-shrink:0}
+.bar>svg {width:17px}
+#position, #current {margin-left:auto}
+#current {font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.quick {margin-right:-8px}
+.quick.marked svg {fill:var(--mark);color:var(--mark)}
+#preview .quick, .reading #source {display:none}
+.reading #preview .quick {display:flex}
+#in,#out {flex:1; min-height:0;position:relative}
+#in form,.CodeMirror {height:100%}
+.cm-s-base16-light.CodeMirror {font:14px/1.68 "SFMono-Regular",Consolas,"Liberation Mono",monospace; background:var(--source); color:var(--ink)}
+.CodeMirror-lines {padding:25px 0 34vh}
+.CodeMirror pre {padding:0 16px}
+.cm-s-base16-light .CodeMirror-gutters {background:var(--source)}
+.cm-s-base16-light .CodeMirror-linenumber {color:var(--muted); font-size:12px; padding-left:12px}
+.cm-s-base16-light .CodeMirror-cursor {border-color:var(--ink)!important}
+.cm-s-base16-light div.CodeMirror-selected {background:var(--fill)!important}
+.cm-s-base16-light span.cm-header,.cm-s-base16-light span.cm-link,.cm-s-base16-light span.cm-variable-2 {color:var(--accent)}
+.cm-s-base16-light span.cm-quote,.cm-s-base16-light span.cm-comment,.cm-s-base16-light span.cm-string {color:var(--comment)}
+span.cm-error {background:none!important}
+.CodeMirror .here {background:color-mix(in srgb,var(--fill) 65%,transparent)}
+#out {overflow:auto;overflow-anchor:none; padding:26px clamp(22px,2.6vw,54px) 38vh; color:var(--ink);outline-offset:-3px; overflow-wrap:anywhere; font-size:16px;line-height:1.65}
+.reading #out {padding-inline:max(5%,(100% - 760px) / 2);font-size:18px}
+#out :is(h1,h2,h3,h4,h5,h6) {display:block;letter-spacing:-.025em; text-transform:none; color:inherit;min-height:0;padding:0; margin:1.25em 0 .5em;border:none;line-height:1.26;font-weight:680}
+#out h1 {font-size:1.85em;letter-spacing:-.045em}
+#out h2 {font-size:1.36em}
+#out h3 {font-size:1.15em}
+#out > :first-child {margin-top:0}
+#out :is(pre,code) {background:var(--rail);color:inherit;border-radius:5px}
+#out pre {border:1px solid var(--line);line-height:1.6}
+#out table {display:block; overflow:auto;width:max-content; max-width:100%;font-size:.94em}
+#out table :is(th,td,tr) {border-color:var(--line);background:var(--paper)}
+#out table th {background:var(--rail); text-align:left}
+#out a {color:var(--accent)}
+#out blockquote {border-color:var(--line);color:var(--muted)}
+#out .located {box-shadow:-3px 0 var(--accent); padding-left:8px}
+.emoji {width:1em;height:1em;vertical-align:baseline}
+#menu,dialog {background:var(--paper); color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 42px #13192a26; border-radius:13px}
+#menu {padding:6px; margin:0; inset:calc(var(--toolbar) - 3px) 154px auto auto;width:min(270px,calc(100vw - 30px))}
+#menu button {width:100%; justify-content:flex-start; padding:12px; min-height:45px;text-align:left; gap:12px}
+#menu button:first-child {color:var(--accent)}
+#menu small {display:block;color:var(--muted);margin-top:3px;font-weight:400}
+#menu code {color:var(--muted);font-size:12px; margin-left:auto}
+dialog {padding:24px;width:min(354px,calc(100vw - 78px)); max-height:80dvh}
+dialog::backdrop,#shade {background:#1017275c}
+dialog h2 {font-size:20px;color:inherit;padding:0;text-transform:none;letter-spacing:-.5px;min-height:0}
+dialog p {color:var(--muted); font-size:13px; overflow-wrap:anywhere; margin:6px 0 20px}
+dialog label {font-size:13px;font-weight:600}
+#name {box-sizing:border-box; width:100%;margin:6px 0 20px; font-size:16px; height:42px}
+.formActions {justify-content:flex-end}
+#notice {position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:11px 18px; border-radius:8px;box-shadow:0 4px 15px #13192a25;max-width:85vw;width:max-content;z-index:30}
+#notice button {display:inline-flex;color:inherit;text-decoration:underline; min-height:28px}
+#notice button:hover {background:#ffffff22}
+@media(max-width:1100px){
+ #filename {display:none}
+ #rail {width:242px}
+ #find {font-size:12px}
+}
+@media(max-width:960px){
+ #rail {position:fixed;inset:0 auto 0 0;width:min(360px,calc(100vw - 27px));z-index:20;box-shadow:8px 0 24px #10172a14}
+ #shade {position:fixed;inset:0;z-index:19}
+ #close {display:flex}
+ #find {font-size:16px}
+ .searchbar {padding:10px 8px 6px 12px}
+ .searchbar label {height:40px}
+ .jump {min-height:44px;font-size:14px}
+ .bookmark button:not(.jump) {min-width:40px;min-height:44px}
+ #navbar {padding:0 12px;gap:8px}
+ #actions button:not(#readbutton) span {display:none}
+}
+@media(max-width:740px){
+ body {--toolbar:52px}
+ body:not(.reading) #preview,#logo {display:none}
+ #source {border:0}
+ #navbar {padding:0 7px;gap:0}
+ #actions {gap:1px}
+ #actions button, #navigator, #close,.quick {min-height:42px;min-width:42px;padding:0 7px}
+ #nightbutton {margin:0 3px}
+ #readbutton {gap:5px;font-size:14px}
+ #menu {right:9px}
+ .bar {height:40px;padding:0 14px}
+ .CodeMirror-lines {padding-top:18px}
+ .CodeMirror pre {padding:0 10px}
+ .cm-s-base16-light .CodeMirror-linenumber {padding-left:4px}
+ .cm-s-base16-light.CodeMirror {font-size:15px}
+ .reading #out {padding:20px 18px 45vh;font-size:16px}
+ #out h1 {font-size:1.7em}
+}
+@media(max-width:360px){
+ #nightbutton {margin:0}
+ #actions {margin-left:auto;gap:0}
+ #actions button {padding:0 5px}
+ #readbutton svg {display:none}
+ #actions #readbutton {padding-inline:9px}
+ #find {font-size:14px}
+ .searchbar label {padding:0 6px;gap:5px}
+}
+@media print {
+ #navbar,#source,#rail,.bar,#notice {display:none!important}
+ body,main,#preview,#out {display:block!important; overflow:visible!important; height:auto; padding:0!important}
+ #out .located {box-shadow:none;padding:0}
+}
+#notice {pointer-events:none}
+#notice button {pointer-events:auto}
+@media(max-width:960px){
+ body:has(#rail:not([hidden])) #notice:has(button) {bottom: auto; top:67px}
+}

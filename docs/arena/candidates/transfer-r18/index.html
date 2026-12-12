@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dilution desk</title>
+<style>
+:root{color-scheme:light;--ink:#14223a;--muted:#566580;--blue:#234fd6;--mist:#edf3ff;--line:#dce3ee;--red:#ae2519;--radius:8px;--gap:clamp(12px,2.6vw,36px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;font-variant-numeric:tabular-nums;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border-radius:var(--radius);border:0;padding:0 12px;background:none;cursor:pointer;font-size:14px;font-weight:600}
+button:hover:not(:disabled),.text:hover{background:var(--mist)}
+button:disabled{cursor:default;color:#8d99ac}
+button:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #5488f8;outline-offset:2px}
+.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.layout{width:min(1120px,91%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+header .layout,.brand,nav,.sectionHead,.inline,.tools,.line,.summaryHead{display:flex;align-items:center}
+header .layout,.sectionHead,.line,.summaryHead{justify-content:space-between}
+header .layout{min-height:68px;gap:12px}
+.brand{font-weight:700;font-size:20px;letter-spacing:-.75px;gap:9px;white-space:nowrap}
+.brand svg{width:29px;height:34px}
+nav{gap:6px}
+.tools{margin-right:8px;padding-right:12px;border-right:1px solid var(--line)}
+.square{width:40px;padding:0;flex:none}
+#saved{font-size:13px;color:var(--muted);margin-right:12px;display:flex;align-items:center;gap:5px}
+#saved .icon{color:#247260;width:16px}
+#saved.failed{color:var(--red);font-weight:600}
+.file{border:1px solid #ccd6e5}
+#csv{background:#eef3ff;color:#204bbb;border-color:transparent}
+#csv:disabled{opacity:.55}
+main{padding:24px 0 32px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.3px;line-height:1.15;overflow-wrap:anywhere}
+h2{font-size:23px;letter-spacing:-.65px}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-bottom:20px}
+.intro .inline{gap:7px}
+#edit,.remove{color:var(--muted)}
+#notes{font-size:14px;line-height:1.5;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;max-width:45%}
+.stock{background:var(--mist);border-radius:16px;display:grid;grid-template-columns:minmax(196px,1.22fr) minmax(125px,.78fr) minmax(125px,.78fr) minmax(220px,1.56fr);align-items:center;gap:var(--gap);padding:21px 30px}
+.solution{gap:16px}
+#vessel{width:65px;height:92px;flex:none}
+.eyebrow,.field,.thead,.mini{font-size:14px;font-weight:400;line-height:1.35;color:#455672}
+.solution .eyebrow{margin-bottom:5px}
+#stockName{font-weight:650;font-size:18px;line-height:1.22;letter-spacing:-.4px;overflow-wrap:anywhere}
+.field{display:block}
+.entry{display:flex;align-items:center;background:#f7f9fc;border:1px solid #d4ddeb;border-radius:var(--radius);padding:0 12px 0 0;gap:4px;color:var(--muted);font-size:14px;font-weight:500;line-height:1.25}
+.entry input{background:transparent;border:0;min-height:41px;padding:0 0 0 12px;color:var(--ink);font-size:16px;width:100%;font-weight:500;appearance:textfield}
+.entry input::-webkit-inner-spin-button,.entry input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.entry:hover{border-color:#94addd}
+.entry:focus-within{background:white;border-color:var(--blue);box-shadow:0 0 0 3px #285be01f}
+.entry input:focus{outline:none}
+.entry:has([aria-invalid=true]){background:#fff2ef;border-color:var(--red)}
+.error{display:block;font-size:13px;color:var(--red);font-weight:500;overflow-wrap:anywhere}
+.error:not(:empty){margin-top:5px}
+.stock .entry{margin-top:8px;background:white;border-color:#cbdaf1}
+.stock .entry:has([aria-invalid=true]){border-color:var(--red)}
+.summary{border-left:1px solid #cbd8f1;padding-left:var(--gap);color:#204da9}
+.summaryHead{font-size:15px;font-weight:500;gap:10px;flex-wrap:wrap}
+.balance{font-size:30px;letter-spacing:-1.1px;line-height:1.12;font-weight:700;overflow-wrap:anywhere}
+.balance small{font-size:16px;letter-spacing:-.2px}
+.meter{height:9px;background:#cedcf7;border-radius:10px;margin:12px 0 8px;overflow:hidden}
+#fill{height:100%;background:var(--blue);transition:width .18s ease}
+#needed{font-size:14px;color:#3f577c}
+#needed b{color:var(--ink)}
+.stock.low .summary,.stock.low #needed,.stock.low #needed b{color:var(--red)}
+.low #fill{background:var(--red);transition:none}
+.stock:has([aria-invalid=true]) #fill,main:has(.mix [aria-invalid=true]) #fill{transition:none}
+html:has(#issue:not([hidden])){scroll-padding-top:80px}
+#issue,#message{color:var(--red);font-weight:600;padding:12px 16px;border-radius:8px;background:#fff0ed;overflow-wrap:anywhere;margin:10px 0}
+#issue{position:sticky;z-index:3;top:5px}
+#message{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#message.ok{color:#185747;background:#edf8f5}
+.sectionHead{margin:24px 0 10px}
+#count{font-size:15px;font-weight:500;color:var(--muted);padding-left:4px}
+.primary{background:var(--blue);color:white;padding:0 16px;min-height:42px}
+.primary:hover:not(:disabled){background:#173eb4}
+.primary:disabled{opacity:.55;color:white}
+.grid{display:grid;grid-template-columns:minmax(180px,1.82fr) minmax(115px,1fr) minmax(120px,1fr) minmax(100px,.93fr) minmax(100px,.93fr) 40px;gap:var(--gap);align-items:center;padding:12px 10px 12px 6px}
+.thead{padding-top:6px;padding-bottom:10px}
+.thead>div:first-child{padding-left:4px}
+.mix{border-top:1px solid var(--line);margin:0}
+.mix:focus-within{background:#fbfcff}
+.identity{gap:15px}
+.identity>div{width:100%}
+.cup{width:43px;height:48px;flex:none}
+.text{width:100%;margin:0 0 0 -4px;display:block;font-size:16px;font-weight:650;line-height:1.3;border:0;background:none;padding:3px 4px;border-radius:5px;resize:none;overflow:hidden}
+.text.note{font-size:14px;color:var(--muted);font-weight:400}
+.text:focus{background:white}
+.amount,.right{text-align:right}
+.amount{font-size:19px;font-weight:500;letter-spacing:-.3px;overflow-wrap:anywhere}
+.amount small{font-size:13px;font-weight:400;letter-spacing:0;color:var(--muted)}
+.stockAmount,.stockAmount small{color:#1e4bc5}
+.remove:hover:not(:disabled){background:#fff0ed;color:var(--red)}
+.mini{display:none}
+.totals{border-top:1.5px solid #cbd5e5;font-size:16px;font-weight:650;padding-top:15px}
+.totals .amount{font-weight:650}
+.totals>strong{grid-column:span 2;padding-left:5px}
+#empty{text-align:center;padding:40px 10px;border-block:1px solid var(--line);color:var(--muted)}
+#empty strong{display:block;font-size:20px;margin-bottom:4px;color:var(--ink)}
+dialog{border:none;border-radius:16px;width:min(94vw,460px);padding:24px;color:var(--ink);max-height:94dvh}
+dialog::backdrop{background:#15264a70}
+dialog label{display:block;margin-top:15px;font-size:14px;font-weight:600}
+dialog :is(input,textarea){display:block;width:100%;color:var(--ink);padding:10px;margin-top:6px;border-radius:8px;font-size:16px;font-weight:400;border:1px solid #bdcbe1;resize:vertical}
+.actions{display:flex;justify-content:flex-end;margin-top:22px;gap:12px}
+@media(max-width:1000px){
+ .layout{width:94%}
+ :root{--gap:16px}
+ .stock{padding:20px;grid-template-columns:1.2fr .85fr .85fr 1.5fr}
+ .solution{gap:10px}
+ #vessel{width:46px;height:75px}
+ .optional{display:none}
+ .thead{font-size:13px}
+ .grid{grid-template-columns:minmax(160px,1.7fr) 1.1fr 1.1fr 1fr 1fr 36px;padding-inline:2px}
+ .identity{gap:8px}
+ .cup{width:35px}
+ .amount{font-size:17px}
+ .summaryHead{font-size:14px;gap:4px}
+ .balance{font-size:25px}
+ .entry{padding-right:8px}
+ .entry input{padding-left:9px}
+}
+@media(max-width:780px){
+ .layout{width:calc(100% - 32px)}
+ header .layout{gap:2px;min-height:56px}
+ .brand{font-size:17px;gap:6px}
+ .brand svg{width:23px;height:28px}
+ nav{gap:1px}
+ #saved:not(.failed),header:has([disabled]#export) #saved{display:none}
+ #saved.failed{position:absolute;top:59px;left:16px;font-size:12px}
+ header:has(.failed):has(#export:enabled){margin-bottom:16px}
+ .file,.tools button{min-width:38px;padding:0 6px;border:0}
+ .file span{display:none}
+ .tools{margin:0;padding:0 4px 0 0}
+ #csv{margin-left:4px;padding-inline:7px;font-size:13px}
+ #csv span{display:inline}
+ #csv .icon{display:none}
+ main{padding-top:20px}
+ .stock .eyebrow{font-size:13px}
+ .intro{display:block;margin-bottom:16px}
+ .intro .inline{justify-content:space-between;gap:0}
+ #notes{font-size:13px;max-width:none}
+ .stock{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:16px;gap:15px}
+ #vessel{width:40px;height:67px}
+ #stockName{font-size:16px}
+ .summary{grid-column:2;grid-row:1;padding:0;border:none}
+ .summaryHead{display:block;font-size:13px}
+ .balance{display:block;font-size:23px;margin-top:2px}
+ .meter{margin:7px 0 4px;height:6px}
+ #needed{font-size:12px}
+ .stock .entry{margin-top:5px}
+ .stock .field{font-size:13px}
+ .sectionHead{margin:23px 0 12px}
+ h2{font-size:21px}
+ .primary{padding:0 12px;min-height:44px}
+ .thead{display:none}
+ .mix,.totals{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:13px;padding:17px 0}
+ .identity{grid-column:1/-1;grid-row:1;margin-right:46px;gap:11px}
+ .remove{grid-column:2;grid-row:1;justify-self:end;min-height:44px;width:44px}
+ .cup{width:43px}
+ .text.note{font-size:16px}
+ .mini{display:block;margin-bottom:4px;font-size:13px}
+ .amount{text-align:left;font-size:20px}
+ .amount .mini{letter-spacing:0}
+ .totals>strong{padding:0;grid-column:1;align-self:center}
+ .totals{border-top:2px solid var(--line)}
+ .totals .totalVol{text-align:right;font-size:17px}
+ .totals .totalVol .mini{display:inline;margin-right:8px}
+ .entry input{min-height:44px}
+}
+@media(max-width:376px){
+ .layout{width:calc(100% - 24px)}
+ .brand{font-size:15px;letter-spacing:-.55px}
+ .brand svg{width:19px}
+ .file,.tools button{min-width:33px;width:33px}
+ .tools{padding:0;border:0}
+ #csv{margin:0;width:39px;font-size:12px}
+ .stock{padding:12px;gap:12px}
+ #vessel{display:none}
+ .solution .eyebrow,.field{font-size:12px}
+ .sectionHead .primary{font-size:13px}
+ .intro h1{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){#fill{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="layout">
+<div class="brand"><svg viewBox="0 0 32 38" fill="none" aria-hidden="true"><path d="M16 1C13 6 2 15 2 23a14 14 0 0 0 28 0C30 15 19 6 16 1" fill="#2152de"/><path d="M2.4 20C11 14 20 30 29.4 19.8Q28 14 16 1Q4 13 2.4 20" fill="#82c4ff"/><path d="M8 24q0 5 6 7" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/></svg>Dilution desk</div>
+<nav aria-label="Plan actions">
+<div id="saved" role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><span>Saved locally</span></div>
+<div class="tools">
+<button id="undo" title="Undo (Ctrl Z)" aria-label="Undo" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 3 11l6 6M3 11h11a7 7 0 0 1 7 7"/></svg><span class="optional">Undo</span></button>
+<button class="square" id="redo" title="Redo (Ctrl Shift Z)" aria-label="Redo" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 6 6-6 6m6-6H10a7 7 0 0 0-7 7"/></svg></button>
+</div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<button id="import" class="file" title="Import JSON" aria-label="Import JSON"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><span>Import JSON</span></button>
+<button id="export" class="file" title="Export JSON" aria-label="Export JSON"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Export JSON</span></button>
+<button id="csv" class="file" title="Download CSV" aria-label="Download CSV"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18m-11 0v10m-7-5h18"/></svg><span>CSV</span></button>
+</nav></div></header>
+<main class="layout">
+<div id="message" role="status" hidden><span></span><button class="square" aria-label="Dismiss message">×</button></div>
+<div class="intro"><div class="inline"><h1 id="title"></h1><button id="edit" class="square" title="Edit workshop, stock name and notes" aria-label="Edit workshop details"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m4 16-1 5 5-1L21 7l-4-4L4 16ZM14 6l4 4"/></svg></button></div><p id="notes"></p></div>
+<section class="stock" aria-label="Stock solution">
+<div class="solution inline">
+<svg id="vessel" viewBox="0 0 72 100" aria-hidden="true">
+<path fill="#fff" stroke="#7794cc" stroke-width="2" d="M23 15h26v13q0 4 7 7 11 5 11 17v35q0 9-9 9H14Q5 96 5 87V52q0-12 11-17 7-3 7-7z"/>
+<rect x="18" y="4" width="36" height="14" rx="4" fill="#173e9e"/>
+<path d="M25 7v8m7-8v8m7-8v8m7-8v8" stroke="#678cec" stroke-width="2"/>
+<path fill="#285de8" d="M9 52c19-9 34 9 54 0v35q0 5-5 5H14q-5 0-5-5z"/>
+<path fill="#133fcc" d="M9 60c18 7 37-8 54-2v29q0 5-5 5H14q-5 0-5-5z"/>
+<path d="M18 43q-5 3-5 9v29" stroke="#adceff" stroke-width="3" stroke-linecap="round"/>
+<path stroke="#fff" stroke-width="2" d="M48 64h11m-6 6h6m-11 6h11m-6 6h6"/>
+</svg><div><div class="eyebrow">Stock solution</div><div id="stockName"></div></div></div>
+<label class="field">Concentration<span class="entry"><input id="concentration" aria-label="Stock concentration (%)" aria-describedby="cError" type="number" min="0" step="any" inputmode="decimal">%</span><span class="error" id="cError"></span></label>
+<label class="field">Available stock<span class="entry"><input id="available" aria-label="Available stock (mL)" aria-describedby="aError" type="number" min="0" step="any" inputmode="decimal">mL</span><span class="error" id="aError"></span></label>
+<div class="summary" aria-live="polite" aria-atomic="true">
+<div class="summaryHead"><span id="left">Stock left</span><span class="balance"><span id="remaining"></span> <small>mL</small></span></div>
+<div class="meter" aria-hidden="true"><div id="fill"></div></div>
+<div id="needed"><b id="required"></b> mL of stock needed</div>
+</div></section>
+<div id="issue" role="alert" hidden></div>
+<section aria-labelledby="mixtures">
+<div class="sectionHead"><h2 id="mixtures">Mixtures <span id="count"></span></h2>
+<button id="add" class="primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>Add mixture</button></div>
+<div class="grid thead" aria-hidden="true"><div>Mixture</div><div>Final concentration</div><div>Final volume</div><div class="right stockAmount">Stock</div><div class="right">Water</div></div>
+<div id="rows"></div>
+<div id="empty" hidden><strong>No mixtures yet</strong>Add a mixture to start measuring.</div>
+<div class="grid totals"><strong>Totals</strong><div class="amount totalVol"><span class="mini">Final</span><span id="tv"></span> <small>mL</small></div><div class="amount stockAmount"><span class="mini">Stock</span><span id="ts"></span> <small>mL</small></div><div class="amount"><span class="mini">Water</span><span id="tw"></span> <small>mL</small></div></div>
+</section>
+</main>
+<template id="row">
+<div class="mix grid" role="group">
+<div class="identity inline">
+<svg class="cup" viewBox="0 0 48 52" aria-hidden="true">
+<path d="M3 5h40v37q0 5-5 5H13q-5 0-5-5V11L3 6z" fill="#f6faff" stroke="#8097b9" stroke-width="1.6" stroke-linejoin="round"/>
+<path class="dye" d="M11 20q8-4 15 0t14 0v22q0 2-3 2H14q-3 0-3-2z"/>
+<path d="M15 13v25" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity=".66"/>
+<path d="M32 14h7m-4 6h4m-7 6h7m-4 6h4m-7 6h7" stroke="#475a7c" stroke-width="1.5"/>
+</svg>
+<div><textarea rows="1" class="text name" data-key="name" placeholder="Mixture name"></textarea><textarea rows="1" class="text note" data-key="note" placeholder="Add note"></textarea></div></div>
+<label class="field"><span class="mini">Final concentration</span><span class="entry"><input type="number" step="any" min="0" inputmode="decimal" data-key="concentration">%</span><span class="error"></span></label>
+<label class="field"><span class="mini">Final volume</span><span class="entry"><input type="number" step="any" min="0" inputmode="decimal" data-key="volume">mL</span><span class="error"></span></label>
+<div class="amount stockAmount"><span class="mini">Stock</span><output class="use"></output> <small>mL</small></div>
+<div class="amount"><span class="mini">Water</span><output class="water"></output> <small>mL</small></div>
+<button class="remove square"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>
+</div>
+</template>
+<dialog id="details" aria-labelledby="detailsTitle">
+<form id="metadata">
+<h2 id="detailsTitle">Workshop details</h2>
+<label>Workshop name<input name="title" required></label>
+<label>Stock name<input name="stockName" required></label>
+<label>Workshop notes<textarea name="notes" rows="4"></textarea></label>
+<div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary">Save details</button></div>
+</form></dialog>
+<script type="application/json" id="seed">
+{
+  "schemaVersion": 1,
+  "id": "COLOUR-4",
+  "title": "Blue dye workshop",
+  "stock": {
+    "name": "Blue food colour",
+    "concentration": 12.5,
+    "available": 120
+  },
+  "notes": "Four tables — Léo & Mei\nKeep the two Blue wash labels.",
+  "mixtures": [
+    {
+      "id": "M-01",
+      "name": "Blue wash",
+      "concentration": 2.5,
+      "volume": 150,
+      "note": "Table 1"
+    },
+    {
+      "id": "M-02",
+      "name": "Deep blue",
+      "concentration": 8,
+      "volume": 75,
+      "note": "Table 2"
+    },
+    {
+      "id": "M-03",
+      "name": "Blue wash",
+      "concentration": 0.5,
+      "volume": 240,
+      "note": "Table 3"
+    },
+    {
+      "id": "M-04",
+      "name": "Middle blue",
+      "concentration": 6.25,
+      "volume": 25,
+      "note": "Teacher's sample"
+    }
+  ]
+}
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const storageKey = 'dilution-desk:' + location.pathname;
+const copy = value => structuredClone(value);
+const numeric = value => typeof value === 'number' && Number.isFinite(value);
+const text = value => typeof value === 'string';
+const decimal = new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
+const display = n => numeric(n) ? decimal.format(n) : '—';
+
+function readPlan(data) {
+  if (data?.schemaVersion !== 1 || !text(data.id) || !data.id.trim() || !text(data.title) ||
+      !text(data.notes) || !text(data.stock?.name) || !Array.isArray(data.mixtures)) {
+    throw Error('Choose a version 1 workshop JSON with stock, notes and mixtures.');
+  }
+  const {concentration, available} = data.stock;
+  if (!numeric(concentration) || concentration <= 0 || !numeric(available) || available < 0)
+    throw Error('Stock needs a positive concentration and a non-negative available volume.');
+  const ids = new Set();
+  data.mixtures.forEach((m,i) => {
+    const label = 'Mixture ' + (i+1);
+    if (!text(m?.id) || !m.id.trim() || ids.has(m.id)) throw Error(label + ' needs a unique ID.');
+    ids.add(m.id);
+    if (!text(m.name) || !text(m.note)) throw Error(label + ' needs a name and note in text form.');
+    if (!numeric(m.volume) || m.volume <= 0) throw Error(label + ' needs a positive final volume.');
+    if (!numeric(m.concentration) || m.concentration < 0 || m.concentration > concentration)
+      throw Error(label + ' concentration must be between 0% and ' + concentration + '%.');
+  });
+  return data;
+}
+
+// Use a shared decimal scale so an exact fit stays exact, even with fractional inputs.
+// Each calculated volume keeps its numerator until the final two-place display.
+function calculate({stock,mixtures}) {
+  const values = [stock.concentration,stock.available,...mixtures.flatMap(m => [m.volume,m.concentration])];
+  const parts = values.map(n => {
+    const [mantissa, exponent = '0'] = String(n).split('e');
+    const places = (mantissa.split('.')[1] || '').length - Number(exponent);
+    return {digits:BigInt(mantissa.replace('.','')),places};
+  });
+  const places = parts.reduce((p,v) => Math.max(p,v.places),0);
+  const scale = 10n ** BigInt(places);
+  const [strength,available,...inputs] = parts.map(v => v.digits * 10n ** BigInt(places-v.places));
+  const denominator = strength * scale;
+  function fmt(n) {
+    const cents = (100n * n + denominator/2n) / denominator;
+    return (cents/100n) + '.' + String(cents%100n).padStart(2,'0');
+  }
+  let total = 0n, used = 0n;
+  const rows = mixtures.map((m,i) => {
+    const volume = inputs[2*i] * strength;
+    const stockUsed = inputs[2*i] * inputs[2*i+1];
+    total += volume;
+    used += stockUsed;
+    return {stock:fmt(stockUsed),water:fmt(volume-stockUsed)};
+  });
+  const supply = available * strength;
+  const shortage = used > supply;
+  const remaining = fmt(shortage ? used-supply : supply-used);
+  const fraction = shortage ? 100 : supply ? Number(10000n*used/supply)/100 : 0;
+  return {rows,shortage,fraction,remaining,stock:fmt(used),water:fmt(total-used),volume:fmt(total)};
+}
+
+let state = {plan:JSON.parse($('seed').textContent), undo:[], redo:[]};
+let draft, activeEdit, measurements, saved, invalid;
+function message(content,ok=false) {
+  $('message').classList.toggle('ok',ok);
+  $('message').querySelector('span').textContent = content;
+  $('message').hidden = false;
+}
+$('message').querySelector('button').onclick = () => $('message').hidden=true;
+function updateActions() {
+  $('undo').disabled = !invalid && state.undo.length === 0;
+  $('redo').disabled = invalid || !state.redo.length;
+  for (const id of ['export','csv','add','edit']) $(id).disabled = invalid;
+  document.querySelectorAll('.remove').forEach(b => b.disabled = invalid);
+  $('saved').classList.toggle('failed',!saved || invalid);
+  $('saved').querySelector('svg').style.display = saved && !invalid ? '' : 'none';
+  $('saved').querySelector('span').textContent = invalid ? 'Unsaved changes' : saved ? 'Saved locally' : 'Not saved · export JSON';
+}
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+    saved = true;
+  } catch { saved = false; }
+  updateActions();
+}
+function commit(plan, field = null) {
+  if (!field || activeEdit !== field) {
+    state.undo.push(state.plan);
+    if (state.undo.length > 100) state.undo.shift();
+  }
+  state.redo = [];
+  state.plan = copy(plan);
+  activeEdit = field;
+  save();
+}
+function historyStep(direction) {
+  const from = state[direction];
+  if (!invalid && from.length) {
+    state[direction === 'undo' ? 'redo' : 'undo'].push(state.plan);
+    state.plan = from.pop();
+  }
+  render();
+  save();
+}
+$('undo').onclick = () => historyStep('undo');
+$('redo').onclick = () => historyStep('redo');
+function sizeNote(field) {
+  field.style.height = 'auto';
+  field.style.height = field.scrollHeight+'px';
+}
+function fitText() {
+  document.querySelectorAll('.text').forEach(sizeNote);
+}
+function errorFor(field,msg) {
+  field.setAttribute('aria-invalid',String(Boolean(msg)));
+  $(field.getAttribute('aria-describedby')).textContent = msg;
+}
+function entryValue(input) {
+  const row = input.closest('.mix');
+  return row ? draft.mixtures[row.dataset.index] : draft.stock;
+}
+function adjust() {
+  const {concentration:c, available:a} = draft.stock;
+  const validC = numeric(c) && c>0;
+  const validA = numeric(a) && a>=0;
+  errorFor($('concentration'),validC ? '' : 'Enter more than 0%.');
+  errorFor($('available'),validA ? '' : 'Enter 0 mL or more.');
+  invalid = !validC || !validA;
+  const rows = [...$('rows').children];
+  rows.forEach((row,i) => {
+    const m = draft.mixtures[i];
+    const vError = !numeric(m.volume) || m.volume<=0;
+    const cError = !numeric(m.concentration) || m.concentration<0 || (validC && m.concentration>c);
+    const [conc,vol] = row.querySelectorAll('input');
+    if(validC) conc.max=c;
+    else conc.removeAttribute('max');
+    errorFor(conc, cError ? validC ? 'Enter 0% to '+c+'%.' : 'Enter 0% or more.' : '');
+    errorFor(vol, vError ? 'Enter more than 0 mL.' : '');
+    invalid ||= vError || cError;
+    const strength = validC && !cError ? m.concentration/c : 0;
+    row.querySelector('.dye').setAttribute('fill','hsl(219 90% '+(96-63*Math.sqrt(strength))+'%)');
+    const tag = (i+1) + ' · ' + (m.name || 'Untitled');
+    row.setAttribute('aria-label','Mixture '+tag);
+    row.querySelector('.remove').setAttribute('aria-label','Remove mixture '+tag);
+    row.querySelector('.remove').title = 'Remove mixture '+tag;
+  });
+  measurements = invalid ? null : calculate(draft);
+  const result = measurements;
+  rows.forEach((row,i) => {
+    row.querySelector('.use').textContent = result?.rows[i].stock ?? '—';
+    row.querySelector('.water').textContent = result?.rows[i].water ?? '—';
+  });
+  const low = Boolean(result?.shortage);
+  document.querySelector('.stock').classList.toggle('low',low);
+  $('left').textContent = low ? 'Stock shortage' : 'Stock left';
+  const amount = low && result.remaining === '0.00' ? '<0.01' : result?.remaining ?? '—';
+  $('remaining').textContent = amount;
+  $('required').textContent = $('ts').textContent = result?.stock ?? '—';
+  $('tv').textContent = result?.volume ?? '—';
+  $('tw').textContent = result?.water ?? '—';
+  $('fill').style.width = (result?.fraction ?? 0)+'%';
+  $('issue').hidden = !low && !invalid;
+  $('issue').textContent = invalid
+    ? 'Correct the highlighted values or undo the edit.'
+    : low ? 'Short by '+amount+' mL of stock. Add stock or reduce the batch.' : '';
+  updateActions();
+}
+function render() {
+  draft = copy(state.plan);
+  activeEdit = null;
+  $('message').hidden = true;
+  $('title').textContent = draft.title;
+  $('notes').textContent = draft.notes;
+  $('notes').hidden = !draft.notes;
+  $('stockName').textContent = draft.stock.name;
+  $('concentration').value = display(draft.stock.concentration);
+  $('available').value = display(draft.stock.available);
+  $('count').textContent = draft.mixtures.length;
+  $('empty').hidden = draft.mixtures.length>0;
+  $('rows').replaceChildren();
+  const fragment = document.createDocumentFragment();
+  draft.mixtures.forEach((m,i) => {
+    const row = $('row').content.firstElementChild.cloneNode(true);
+    row.dataset.index = i;
+    const labels = ['Mixture name','Mixture note','Final concentration (%)','Final volume (mL)'];
+    row.querySelectorAll('[data-key]').forEach((field,k) => {
+      const key = field.dataset.key;
+      field.value = field.type === 'number' ? display(m[key]) : m[key];
+      field.setAttribute('aria-label',labels[k]+' '+(i+1));
+      if (field.type === 'number') {
+        const errId = key+'Error'+i;
+        field.setAttribute('aria-describedby',errId);
+        field.closest('label').querySelector('.error').id = errId;
+      }
+    });
+    for (const name of ['Stock','Water'])
+      row.querySelector(name==='Stock' ? '.use' : '.water').setAttribute('aria-label',name+' volume (mL) '+(i+1));
+    row.querySelector('.remove').onclick = () => {
+      draft.mixtures.splice(i,1);
+      commit(draft);
+      render();
+      const next = $('rows').children[Math.min(i,draft.mixtures.length-1)];
+      (next?.querySelector('.remove') || $('add')).focus();
+    };
+    fragment.append(row);
+  });
+  $('rows').append(fragment);
+  fitText();
+  adjust();
+}
+window.addEventListener('resize',fitText);
+const main = document.querySelector('main');
+main.addEventListener('focusin',({target:field}) => {
+  if (field.type !== 'number') return;
+  const n = entryValue(field)[field.dataset.key || field.id];
+  if(numeric(n)) {
+    field.value = String(n);
+    field.select();
+  }
+});
+main.addEventListener('focusout',({target:field}) => {
+  activeEdit = null;
+  if (field.type !== 'number' || field.getAttribute('aria-invalid')==='true') return;
+  const n = entryValue(field)[field.dataset.key || field.id];
+  if(numeric(n)) field.value = display(n);
+});
+main.addEventListener('input',({target:field}) => {
+  const number = field.type === 'number';
+  const key = field.dataset.key || field.id;
+  entryValue(field)[key] = number ? field.valueAsNumber : field.value;
+  if (!number) sizeNote(field);
+  $('message').hidden = true;
+  adjust();
+  // A partial number can be valid while the completed input is not.
+  // Keep the plan from before this focus session until that error is fixed.
+  if (invalid && activeEdit === field) {
+    state.plan = state.undo.pop();
+    activeEdit = null;
+    save();
+  }
+  if (!invalid && JSON.stringify(draft)!==JSON.stringify(state.plan)) commit(draft,field);
+});
+document.addEventListener('keydown',event => {
+  if ($('details').open) return;
+  const key = event.key.toLowerCase();
+  if ((event.ctrlKey || event.metaKey) && (key==='z'||key==='y')) {
+    event.preventDefault();
+    const direction = key==='y' || event.shiftKey ? 'redo':'undo';
+    if ($(direction).disabled) return;
+    const row = event.target.closest('.mix');
+    const field = event.target.dataset.key;
+    const id = row && draft.mixtures[row.dataset.index].id;
+    historyStep(direction);
+    if (row && field) {
+      const i = draft.mixtures.findIndex(m => m.id === id);
+      const target = $('rows').children[i]?.querySelector('[data-key='+field+']');
+      (target || $('add')).focus();
+    } else if (event.target.type === 'number') {
+      event.target.value = draft.stock[event.target.id];
+      event.target.select();
+    }
+  } else if (key==='enter' && event.target.matches('main input, .name')) {
+    event.preventDefault();
+    event.target.blur();
+  } else if (key==='escape' && invalid) {
+    historyStep('undo');
+  }
+});
+$('add').onclick = () => {
+  let number = draft.mixtures.length+1;
+  const id = () => 'M-'+String(number).padStart(2,'0');
+  while (draft.mixtures.some(m=>m.id===id())) number++;
+  draft.mixtures.push({id:id(),name:'Mixture '+number,concentration:0,volume:100,note:''});
+  commit(draft);
+  render();
+  const row = $('rows').lastElementChild;
+  row.scrollIntoView({block:'nearest'});
+  const field = row.querySelector('.name');
+  field.focus();
+  field.select();
+};
+$('edit').onclick = () => {
+  const form = $('metadata').elements;
+  form.title.value = draft.title;
+  form.stockName.value = draft.stock.name;
+  form.notes.value = draft.notes;
+  $('details').showModal();
+};
+$('cancel').onclick = () => $('details').close();
+$('metadata').onsubmit = event => {
+  event.preventDefault();
+  const form = event.currentTarget.elements;
+  draft.title = form.title.value;
+  draft.stock.name = form.stockName.value;
+  draft.notes = form.notes.value;
+  $('details').close();
+  if (JSON.stringify(draft)!==JSON.stringify(state.plan)) commit(draft);
+  render();
+};
+$('import').onclick = () => $('file').click();
+$('file').onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  event.target.value = '';
+  try {
+    const imported = readPlan(JSON.parse((await file.text()).replace(/^\uFEFF/,'')));
+    commit(imported);
+    render();
+    message('Imported '+imported.title+'. Undo restores the previous workshop.',true);
+  } catch (e) {
+    message('Import failed. '+(e instanceof SyntaxError ? 'Choose a valid JSON file.' : e.message));
+  }
+};
+function download(content, type, extension) {
+  const url = URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = draft.id+'.'+extension;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+$('export').onclick = () => download(JSON.stringify(state.plan,null,2)+'\n','application/json','json');
+$('csv').onclick = () => {
+  const {stock,mixtures} = state.plan;
+  const rows = [['Mixture ID','Name','Note','Final concentration (%)','Final volume (mL)','Stock (mL)','Water (mL)','Stock name','Stock concentration (%)']];
+  mixtures.forEach((m,i) => rows.push([m.id,m.name,m.note,m.concentration,display(m.volume),
+    measurements.rows[i].stock,measurements.rows[i].water,stock.name,stock.concentration]));
+  const quote = field => '"'+String(field).replaceAll('"','""')+'"';
+  download('\uFEFF'+rows.map(row => row.map(quote).join(',')).join('\r\n')+'\r\n','text/csv','csv');
+};
+
+let loadError = false;
+try {
+  const stored = localStorage.getItem(storageKey);
+  if (stored) {
+    const previous = JSON.parse(stored);
+    readPlan(previous.plan);
+    state = previous;
+  }
+} catch { loadError = true; }
+render();
+if (!loadError) save();
+else message('Local data could not be opened. Export JSON to keep this workshop.');
+</script>
+</body></html>

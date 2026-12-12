@@ -1,0 +1,308 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/transfer-cohort/dilution-desk/TASK.md",
+  "id": "transfer-r19",
+  "task": "dilution-desk",
+  "entry": "index.html",
+  "candidate": "docs/arena/candidates/transfer-r19",
+  "status": "completed",
+  "cohort": "skill-transfer-2026-12-12",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-inputs-2026-12-12",
+  "arm": "productive-ui",
+  "armName": "Productive UI · candidate",
+  "condition": "candidate",
+  "skillRevision": "transfer-guide-candidate",
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 3,
+  "generation": {
+    "seconds": 586,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "startedAt": "2026-12-12T17:43:57Z",
+    "finishedAt": "2026-12-12T17:53:43Z",
+    "builderObservedWorkingSeconds": 586,
+    "method": "Elapsed UTC wall time from first workspace inspection through local checks and delivery. No separate inference timing was supplied.",
+    "assistance": [
+      "Assigned Productive UI guide with relevant references, built-in rendered audit and text enlargement scripts",
+      "Installed Playwright Chromium and @axe-core/playwright",
+      "Observed InDesign mixed ink groups in Adobe documentation at https://helpx.adobe.com/indesign/using/mixing-inks.html for stock and individual swatch relationships. Consulted MDN color-mix documentation. No external reviewer or workers."
+    ],
+    "interruptions": []
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-dilution-desk-v1",
+  "generatedAt": "2026-12-12T17:53:43Z",
+  "published": true,
+  "environment": null,
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-cohort/protocol.json",
+    "states": [
+      "initial",
+      "active"
+    ],
+    "review": "arena/transfer-cohort/reviews/dilution-desk/review/group-3"
+  },
+  "checks": [
+    {
+      "key": "1",
+      "name": "load original 4 mixtures and duplicate labels independently",
+      "status": "passed",
+      "detail": "原始 4 列。M-01、M-03 均為 Blue wash，備註分別為 Table 1、Table 3。只改 M-03 後，完整 JSON 比對結果為 True。",
+      "evidence": [
+        "test/D11/source.json",
+        "test/D11/initial.json",
+        "test/D11/initial.state.json",
+        "test/D11/with-note.json",
+        "test/D11/reference.json"
+      ]
+    },
+    {
+      "key": "2",
+      "name": "display complete amounts and units",
+      "status": "passed",
+      "detail": "四列原液／水為 30.00／120.00、48.00／27.00、9.60／230.40、12.50／12.50 mL。需 100.10，餘 19.90 mL。mL 隨量取值顯示。",
+      "evidence": [
+        "test/D11/initial.png",
+        "test/D11/initial.state.json",
+        "test/D11/reference.json"
+      ]
+    },
+    {
+      "key": "3",
+      "name": "change M02 to125, highlight shortage, undo to75",
+      "status": "passed",
+      "detail": "逐鍵 ['1', '12', '125']，匯出 125 mL。整欄填入後為 125 mL，原液、水 80.00、45.00 mL。顯示用量 132.10 mL，缺 12.10 mL。當次 Undo 回到 75 mL。",
+      "evidence": [
+        "test/D11/typed-log.json",
+        "test/D11/typed.json",
+        "test/D11/typed.png",
+        "test/D11/filled.png",
+        "test/D11/filled.json",
+        "test/D11/filled-undo.json",
+        "test/D11/filled-undo.png",
+        "test/D11/reference.json"
+      ]
+    },
+    {
+      "key": "4",
+      "name": "retain Unicode, quotes and newline in notes through JSON fresh context",
+      "status": "passed",
+      "detail": "將 M-03 的兩行註記、中文、雙引號、逗號及 🟦 寫入桌面下載，轉入全新 390×844 情境後重開，再次匯出與完整預期內容相符為 True。",
+      "evidence": [
+        "test/D11/inputs.json",
+        "test/D11/with-note.json",
+        "test/D11/transfer-log.json",
+        "test/D11/phone-reopened.json",
+        "test/D11/phone-reopened.png",
+        "test/D11/reference.json"
+      ]
+    },
+    {
+      "key": "5",
+      "name": "reload then undo substantive mutation",
+      "status": "passed",
+      "detail": "逐鍵輸入後重開 125 mL，按一次 Undo 得 75 mL，與原檔逐欄相符為 True。",
+      "evidence": [
+        "test/D11/reopened.json",
+        "test/D11/reopened.png",
+        "test/D11/typed-undo.json",
+        "test/D11/typed-undo.png",
+        "test/D11/typed-log.json",
+        "test/D11/reference.json"
+      ]
+    },
+    {
+      "key": "6",
+      "name": "export CSV parse independently, all IDs and rows preserved",
+      "status": "passed",
+      "detail": "Python csv 解析原始、改註記、手機重開三檔，每份 13 欄，資料行數 [4, 4, 4]。逐項比對識別碼、名稱、換行、濃度、體積及兩項量取值。",
+      "evidence": [
+        "test/D11/initial.csv",
+        "test/D11/with-note.csv",
+        "test/D11/phone-reopened.csv",
+        "test/D11/reference.json"
+      ]
+    },
+    {
+      "key": "7",
+      "name": "add and remove mixture",
+      "status": "passed",
+      "detail": "加入同名 Blue wash，1.25%、42.5 mL。共 5 筆，新增識別碼 M-05，4.25 mL 原液、38.25 mL 水。移除後逐欄回復原檔為 True。",
+      "evidence": [
+        "test/D11/added.json",
+        "test/D11/added.png",
+        "test/D11/removed.json",
+        "test/D11/removed.png",
+        "test/D11/reference.json"
+      ]
+    },
+    {
+      "key": "8",
+      "name": "zero concentration gives water-only; >stock concentration blocked without changing saved data",
+      "status": "passed",
+      "detail": "M-02 改 0% 時原液、水為 0.00、75.00 mL。上限為 12.5%，另從 8% 操作，填 12.51% 提示「Use 0% to 12.5%.」，重開為 8%。逐鍵輸入同值提示「Use 0% to 12.5%.」，重開為 8%。兩條路徑完整保留原始資料。",
+      "evidence": [
+        "test/D11/water.json",
+        "test/D11/water.png",
+        "test/D11/invalid.png",
+        "test/D11/invalid-reopened.json",
+        "test/D11/invalid-keys-log.json",
+        "test/D11/invalid-keys.png",
+        "test/D11/invalid-keys-reopened.json",
+        "test/D11/invalid-keys-reopened.png",
+        "test/D11/reference.json"
+      ]
+    },
+    {
+      "key": "9",
+      "name": "empty create workflow",
+      "status": "passed",
+      "detail": "匯入空陣列，重開後可見 0 列，原液餘 120.00 mL。直接新增第一筆並匯出 M-01。",
+      "evidence": [
+        "test/D11/empty-in.json",
+        "test/D11/empty.json",
+        "test/D11/empty-reopened.png",
+        "test/D11/created.json",
+        "test/D11/created.png",
+        "test/D11/reference.json"
+      ]
+    },
+    {
+      "key": "10",
+      "name": "keyboard and touch operation",
+      "status": "passed",
+      "detail": "桌面從 Tab 進入，逐鍵鍵入後依介面 Tab 或 Enter。四個手機尺寸均點按欄位或鉛筆，填入後點旁邊或確認。5/5 組可達目標值且頁面無橫向溢位。短機提示位置另列於 review.md。",
+      "evidence": [
+        "visual/D11/1440x900-route.json",
+        "visual/D11/1440x900-after.png",
+        "visual/D11/1440x900-modified.png",
+        "visual/D11/390x844-route.json",
+        "visual/D11/390x844-after.png",
+        "visual/D11/390x844-modified.png",
+        "visual/D11/320x568-route.json",
+        "visual/D11/320x568-after.png",
+        "visual/D11/320x568-modified.png",
+        "visual/D11/390x640-route.json",
+        "visual/D11/390x640-after.png",
+        "visual/D11/390x640-modified.png",
+        "visual/D11/320x480-route.json",
+        "visual/D11/320x480-after.png",
+        "visual/D11/320x480-modified.png",
+        "test/D11/reference.json"
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 10
+  },
+  "observations": {
+    "additional": [
+      {
+        "number": 11,
+        "check": "保留六位小數，重開後以原精度計算並以兩位顯示量取值",
+        "status": "passed",
+        "actual": "重開並下載 M-02 為 8.123456%、125.654321 mL。量取值為 81.66、43.99 mL，獨立計算需原液 133.76 mL，缺 13.76 mL。",
+        "evidence": [
+          "test/D11/precision.json",
+          "test/D11/precision.png",
+          "test/D11/precision.state.json",
+          "test/D11/reference.json"
+        ]
+      }
+    ],
+    "anonymousAlias": "D11"
+  },
+  "screenshots": {
+    "desktop": "images/transfer/r19-1440x900-initial.webp",
+    "mobile": "images/transfer/r19-390x640-initial.webp",
+    "short": "images/transfer/r19-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer/r19-1440x900-active.webp",
+    "mobile": "images/transfer/r19-390x640-active.webp",
+    "short": "images/transfer/r19-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-12T20:38:03.991535+00:00",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-cohort/reviews/dilution-desk/review/group-3/first-judgments.json",
+      "alias": "D11",
+      "visualOrder": [
+        [
+          "D10"
+        ],
+        [
+          "D11"
+        ],
+        [
+          "D12"
+        ],
+        [
+          "D03"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "D11"
+        ],
+        [
+          "D12"
+        ],
+        [
+          "D03"
+        ],
+        [
+          "D10"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "LICENSE",
+    "index.html",
+    "mixtures.json"
+  ],
+  "source": "candidates/transfer-r19/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-cohort/builders/r19/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-12T20:53:18.075787+00:00",
+    "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+  },
+  "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-cohort/guide-candidate.md"
+}
