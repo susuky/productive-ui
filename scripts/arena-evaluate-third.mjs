@@ -37,7 +37,7 @@ export async function evaluateDomain(run,{root,out,published=false,publishSource
   const views=Object.fromEntries(names.map((name,i)=>[name,protocol.visual.viewports[i]]));
   const obs={actions:[],downloads:[],workflows:[],infrastructure:[]};
   const report={kind:'agent-evaluation',prompt:'arena/third-cohort/'+task+'/TASK.md',...run,entry,
-    formatVersion:1,evaluatorRevision:task+'-'+({'seating-plan':'v5','night-rail':'v2','contrast-palette':'v2'}[task]),generatedAt:new Date().toISOString(),published,
+    formatVersion:1,evaluatorRevision:task+'-'+({'seating-plan':'v8','night-rail':'v4','contrast-palette':'v2'}[task]),generatedAt:new Date().toISOString(),published,
     environment:{channel:'chrome',browser:null,deviceScaleFactor:1,reducedMotion:'reduce'},
     method:{...views,entry,protocol:'arena/third-cohort/protocol.json',states:protocol.visual.states,
       initial:protocol.visual.initial,active:protocol.visual.active[task],
@@ -307,8 +307,12 @@ async function seating(fixture){
   const placed={P10:'H4',P09:'G1'}, exchanged={...placed,P03:'H2',P05:'W3'};
   const final={...exchanged,P03:'W4',P11:'H2'};
   const send=/download|export|save.*(?:json|file)/i;
-  const receive=/\b(?:import|open.*(?:plan|file|json)|load.*(?:plan|file|json))/i;
-  const undo=ui=>press(ui,/\bundo\b/i);
+  const receive=/^open$|\b(?:import|open.*(?:plan|file|json)|load.*(?:plan|file|json))/i;
+  const undo=async ui=>{
+    const navigation=ui.p.getByRole('navigation').getByRole('button',{name:/^undo\b/i}).filter({visible:true});
+    if(await navigation.count()===1)return act(ui,navigation);
+    return press(ui,/\bundo\b/i);
+  };
   async function fileControl(ui,re){
     if(!await exists(controls(ui.p,re)))await optional(ui,/file|more|menu|share|transfer/i);
     return named(ui.p,re);
@@ -354,10 +358,11 @@ async function seating(fixture){
       if(target&&await target.isEnabled())await act(ui,target);
       const description=target?await label(target):scope===ui.p?'':await scope.ariaSnapshot();
       const reason=target&&await target.isEnabled()?await visible(ui):description;
-      if(!/needs (?:an )?aisle|not an aisle|off aisle|occupied|unavailable|cannot|choose (?:a |an )?(?:free|empty|open)|already seated/i.test(reason))
+      if(!/needs (?:an )?aisle|not an aisle|off aisle|occupied|unavailable|cannot|need(?:s)? an empty (?:place|seat)|choose (?:a |an )?(?:free|empty|open)|already seated/i.test(reason))
         unknown('Inspect refused move to '+destination);
       ui.obs.actions.push({view:ui.view,refused:destination,reason:clean(reason).slice(0,480)});
-      await optional(ui,/^(?:cancel(?: selection)?|clear selection|deselect|close)$/i,scope);
+      if(!await optional(ui,/^cancel(?: selection)?$/i,scope))
+        await optional(ui,/^(?:clear selection|deselect|close)$/i,scope);
       return;
     }
     if(!target)target=await one(words(scope,token(destination)),'Locate place '+destination);
@@ -461,11 +466,12 @@ async function rail(fixture){
   const starRe=/favou?rite|star|pin |unpin|heart|bookmark/i;
   // The list of services and the trip planner can be separate views.
   async function timetable(ui){
-    if(!await exists(controls(ui.p,timetableRe)))await optional(ui,/^timetable$/i);
+    if(!await exists(controls(ui.p,timetableRe)))await optional(ui,/^(?:full )?timetable$/i);
   }
   async function planner(ui){
-    const tab=controls(ui.p,/^plan trip$/i);
-    if(await tab.count()===1&&await tab.getAttribute('aria-pressed')==='false')await act(ui,tab);
+    const tab=controls(ui.p,/^(?:plan trip|trip planner)$/i);
+    const tableView=ui.p.getByRole('heading',{name:/^(?:full )?timetable$/i}).filter({visible:true});
+    if(await tab.count()===1&&(await tab.getAttribute('aria-pressed')==='false'||await exists(tableView)))await act(ui,tab);
   }
   async function service(ui,id,action){
     const direct=ui.p.getByRole('button',{name:new RegExp('^'+id+'\\b','i')}).filter({visible:true});

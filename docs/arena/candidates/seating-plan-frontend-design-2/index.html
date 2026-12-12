@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Maple Hall winter supper | Seating plan</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="hall.svg">
+  <script defer src="plan.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m8 4-5 5 5 5M3 9h11a5.5 5.5 0 0 1 0 11H9"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M2 18V6q0-2 2-2h5l3 3h6q2 0 2 2v2M2 19l3-8h17l-3 9H3q-1 0-1-1Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14"/></symbol>
+    <symbol id="i-aisle" viewBox="0 0 24 24"><path d="M3 21V3m18 0v18M12 21V3m-4 5 4-5 4 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="i-chair" viewBox="0 0 24 24"><path d="M5 21v-7h14v7M6 14V6q0-3 3-3h6q3 0 3 3v8M6 9h12M5 17h14"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M7 3v4m10-4v4"/></symbol>
+    <symbol id="table-W" viewBox="0 0 60 52">
+      <path d="M13 45V20a17 17 0 0 1 34 0v25m-30 0V20a13 13 0 0 1 26 0v25M30 7v38M17 21h26M10 45h40v4H10ZM20 11l10 10L40 11M23 26v8m-4-4h8m-7-3 6 6m0-6-6 6M37 35v6m-3-3h6"/>
+      <path d="M9 37Q1 32 3 26q6 3 6 11zm42 1q8-5 7-12-7 4-7 12M9 42q-5-6-8-3 2 4 8 3Zm42 0q5-6 8-3-1 4-8 3Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="table-H" viewBox="0 0 60 52">
+      <path d="M7 13h46v5H7zm3 5v26h7V32a13 12 0 0 1 26 0v12h7V18M6 44h48v5H6zm4-20h7m-7 6h6m-6 7h7m26 0h7m-6-7h6m-7-6h7M23 41h14"/>
+      <path d="M29 38q-8-1-5-11l3 4q4-4 2-10 6 3 5 10l3-3q2 9-5 10l-1-6Z" fill="currentColor"/>
+      <path d="M23 13 19 5l9 5 2-8 3 8 8-5-4 8M6 7h6M9 4v6m40-3h6m-3-3v6"/>
+    </symbol>
+    <symbol id="table-G" viewBox="0 0 60 52">
+      <path d="M2 47q28-6 56 0M30 45V12M10 46V29m40 17V29"/>
+      <path d="M30 3 20 20l6-2-9 11 6-1-9 12 16-5 16 5-9-12 6 1-9-11 6 2Zm-20 15L3 31l4-2-6 11 9-4 5 1-3-7 4 1Zm40 0-6 13 4-1-3 7 5-1 9 4-6-11 4 2Z" fill="currentColor"/>
+      <path d="M12 4v9M8 8h8m-7-3 6 6m-6 0 6-6M46 4v8m-4-4h8" />
+    </symbol>
+  </svg>
+  <main>
+    <header>
+      <img class="hall" src="hall.svg" alt="">
+      <div class="heading">
+        <h1 id="event">Maple Hall winter supper</h1>
+        <div class="meta"><svg class="icon" aria-hidden="true"><use href="#i-date"/></svg><time id="day"></time><span id="save"></span></div>
+      </div>
+      <div class="tools">
+        <button id="undo" disabled><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>Undo</button>
+        <button id="open" disabled><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg>Open<span class="extra"> plan</span></button>
+        <button id="download" class="primary" disabled><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download<span class="extra"> plan</span></button>
+        <input type="file" hidden id="file" accept=".json,application/json" aria-label="Open plan file">
+      </div>
+    </header>
+    <div id="error" role="alert" hidden></div>
+    <section aria-labelledby="waiting-title">
+      <div class="line"><h2 id="waiting-title">Waiting <span id="count"></span></h2><span class="hint">Select a guest or an empty place to get started.</span></div>
+      <div id="waiting"></div>
+    </section>
+    <section aria-labelledby="tables-title">
+      <div class="line"><h2 id="tables-title">Tables</h2><div id="totals"></div></div>
+      <div id="tables"></div>
+    </section>
+  </main>
+  <dialog id="dialog" aria-labelledby="title">
+    <div class="dialog-top"><div id="intro"></div><button aria-label="Close" id="close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="choices" id="choices"></div>
+    <div id="actions"></div>
+  </dialog>
+  <div role="status" aria-live="polite" id="status"></div>
+</body>
+</html>

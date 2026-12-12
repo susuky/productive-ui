@@ -1,0 +1,329 @@
+* { box-sizing: border-box }
+:root {
+  --ink:#201e4a;
+  --quiet:#5c607b;
+  --line:#dcddea;
+  --violet:#5146b6;
+  --mist:#f4f5fb;
+  --lilac:#efedff;
+  --mint:#e3f4f1;
+  --green:#146357;
+  font: 16px/1.4 "Avenir Next", "Segoe UI", "Liberation Sans", sans-serif;
+  font-variant-numeric: tabular-nums;
+  color:var(--ink);
+  background:var(--mist);
+}
+body, h1, h2, p {margin:0}
+[hidden] {display:none !important}
+button, select {font:inherit; color:inherit; cursor:pointer}
+button {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  border:0; padding:0; background:none; font-weight:600;
+  min-height:44px; touch-action:manipulation;
+}
+button:disabled {cursor:default}
+:focus-visible {outline:3px solid #df6d2d; outline-offset:3px; border-radius:5px}
+svg {display:inline-block; width:1.25em; height:1.25em; fill:none; stroke:currentColor; stroke-width:1.8;
+  stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; vertical-align:middle}
+.symbols {position:absolute; width:0; height:0}
+.sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.width {width:min(1160px, 91%); margin:auto}
+header {
+  background:var(--ink) url('bay.svg') no-repeat right bottom / auto 100%;
+  color:white;
+}
+header .width {height:250px}
+.top, .brand, .when, h1, .context, .context span, .heading, .name,
+.line, .ticket-title, .filters, .check, .pair, .wait, .transfer, .ticket-title span, .track span {
+  display:flex; align-items:center;
+}
+.top {height:83px; gap:18px}
+.brand {font-weight:750; font-size:23px; letter-spacing:-.75px; gap:8px}
+.brand svg {width:39px; height:39px; stroke:none}
+.sample {font-size:14px; border-left:1px solid #ffffff56; padding-left:18px; color:#dbd8f6}
+#switch {
+  margin-left:auto; padding:0 16px; color:white; font-size:15px;
+  border:1px solid #ffffff70; border-radius:10px; background:#201e4a80;
+}
+#switch:hover {background:#464088}
+h1 {margin:33px 0 12px; gap:.34em; font-size:clamp(38px,4vw,58px); letter-spacing:-.045em; line-height:1.08}
+h1 svg {width:1em; height:1em; color:#ffd397; stroke-width:1.5}
+.when {gap:9px; font-size:17px; color:#efedff}
+.when span {margin-left:8px; padding-left:17px; border-left:1px solid #ffffff60}
+main.width {margin:38px auto 66px}
+#planner {display:grid; grid-template-columns:minmax(0,1fr) 35%; gap:clamp(28px,3.7vw,60px); align-items:start}
+.heading, .line, .context, .ticket-title {justify-content:space-between; gap:10px}
+.heading {min-height:40px}
+h2 {font-weight:700; line-height:1.18; letter-spacing:-.035em; font-size:29px; scroll-margin:16px}
+.context {font-size:16px; color:var(--quiet); margin:8px 0 22px; flex-wrap:wrap}
+.context span, .pair, .wait {gap:8px}
+.context span:first-child {font-weight:600; color:#424268}
+.minimum {font-size:14px}
+.minimum svg {color:var(--violet)}
+.rows, #ticket, .empty {
+  background:white; border:1px solid var(--line); border-radius:18px;
+}
+.train-row {position:relative}
+.train-row + .train-row {border-top:1px solid var(--line)}
+.train-row:first-child, .train-row:first-child .train {border-radius:17px 17px 0 0}
+.train-row:last-child, .train-row:last-child .train {border-bottom-left-radius:17px; border-bottom-right-radius:17px}
+.train {
+  display:grid; width:100%; align-items:center; justify-content:stretch;
+  grid-template-columns:minmax(165px,1fr) 112px 84px 112px 20px;
+  grid-template-rows:auto auto; gap:5px 12px;
+  padding:20px 22px 20px 64px; min-height:111px;
+  text-align:left; font-weight:400;
+}
+.train > svg {grid-column:5; grid-row:1/3; color:var(--violet); stroke-width:2.4}
+.name {font-weight:650; letter-spacing:-.015em; gap:9px; align-self:end}
+.name b {
+  color:#453c9c; background:var(--lilac); font-size:14px;
+  padding:3px 7px; border-radius:6px; line-height:1.3; letter-spacing:0;
+}
+.train .name {grid-column:1; grid-row:1}
+.note {white-space:pre-line; font-size:14px; color:var(--quiet); align-self:start; grid-row:2; grid-column:1}
+.point {
+  display:grid; grid-template-columns:auto 1fr; align-items:baseline;
+  grid-row:1/3; gap:3px 6px; line-height:1.2;
+}
+time {white-space:nowrap}
+.point time {font-weight:700; font-size:26px; letter-spacing:-.03em}
+.date, .platform {white-space:nowrap; color:var(--quiet)}
+.date {font-size:13px}
+.platform {font-size:14px; grid-column:1/3}
+.duration {
+  grid-row:1/3; grid-column:3; text-align:center;
+  color:var(--quiet); font-size:13px; align-self:center; margin-top:-13px;
+}
+.duration span {display:block; width:100%; height:1.5px; background:#a2a3bc; margin-top:6px; position:relative}
+.duration span:after, .duration span:before {position:absolute; content:""}
+.duration span:after {right:0; top:-3px; width:6px; height:6px; border:solid #8687a3; border-width:1.5px 1.5px 0 0; transform:rotate(45deg)}
+.duration span:before {left:0; width:6px; height:6px; top:-2.5px; background:white; border:1px solid #8585a2; border-radius:50%}
+.favorite {position:absolute; width:44px; left:11px; top:50%; transform:translateY(-50%); color:#81849d; border-radius:50%}
+.favorite svg {width:22px; height:22px}
+.favorite[aria-pressed=true] svg {stroke:#b4730f; fill:#ffc354}
+.favorite:hover {color:#93610d; background:#fff4db}
+button.train:hover {background:#f8f7ff}
+.train[aria-pressed=true] {background:#eeedff; box-shadow:inset 0 0 0 2px var(--violet)}
+.train[aria-pressed=true] .name b {color:white; background:var(--violet)}
+button.train:focus-visible {outline-offset:-3px}
+.wait {grid-column:1; grid-row:2; font-weight:600; color:var(--green); font-size:15px; align-self:start}
+.onward .note {display:none}
+#ticket {
+  box-shadow:0 8px 24px #3426560c; --pad:26px;
+  position:sticky; top:20px; scroll-margin:16px;
+}
+.ticket-title {
+  color:white; background:#373377; padding:17px var(--pad);
+  border-radius:17px 17px 0 0;
+}
+.ticket-title h2 {font-size:23px}
+.ticket-title > svg {font-size:19px; color:#dbd5ff}
+.ticket-title span {gap:6px; font-size:15px}
+.leg + .transfer + .track {margin-block:24px}
+.track {margin:32px var(--pad); display:grid; gap:0; position:relative; padding-left:34px}
+.track:before {content:""; position:absolute; top:10px; bottom:10px; left:7px; border-left:2px dashed #b5b1d9}
+.track strong {display:flex; position:relative; align-items:center; font-size:18px}
+.track strong:before, .stop strong:before {
+  content:""; position:absolute; left:-34px; width:10px; height:10px;
+  background:white; border:3px solid #7468c9; border-radius:50%;
+}
+.track span {margin:21px 0; gap:9px; color:var(--quiet); font-size:15px}
+.track span svg {color:#766f9d}
+.track strong:last-child:before {border-color:#373377}
+.leg {padding:15px var(--pad) 19px}
+.line {margin-bottom:8px}
+.line .name {align-self:center}
+.line button, .cancel, #reset, .recap {color:var(--violet); font-size:15px}
+.line button:hover, .cancel:hover, #reset:hover, .recap:hover {text-decoration:underline}
+.stop {display:grid; grid-template-columns:76px 1fr auto; gap:10px; align-items:center; position:relative}
+.stop + .stop {margin-top:12px}
+.stop > span {display:grid; line-height:1.2; font-size:14px; color:var(--quiet)}
+.stop time {font-size:20px; font-weight:700; color:var(--ink)}
+.stop small {font-size:13px}
+.stop strong {font-size:16px; position:relative; display:flex; align-items:center}
+.stop strong:before {width:8px; height:8px; border-width:2px; left:-23px}
+.stop + .stop:before {content:""; position:absolute; left:68px; bottom:50%; height:52px; background:#7468c9; width:2px}
+.stop strong:before {z-index:1}
+.transfer {gap:8px; padding:11px var(--pad); color:var(--green); font-size:15px;
+  font-weight:600; background:var(--mint)}
+.stub {
+  display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:22px var(--pad); position:relative;
+  border-top:2px dashed var(--line);
+}
+.stub:after, .stub:before {
+  content:""; position:absolute; top:-12px; width:12px; height:22px; background:var(--mist); border:1px solid var(--line);
+}
+.stub:before {left:-1px; border-radius:0 13px 13px 0; border-left:0}
+.stub:after {right:-1px; border-radius:13px 0 0 13px; border-right:0}
+.primary, .download, #download {
+  border-radius:10px; font-size:15px; line-height:1.2; min-height:46px;
+  padding:0 10px; border:1px solid #aaa7d1; color:var(--violet);
+}
+.primary {color:white; background:var(--violet); border-color:var(--violet)}
+.primary:hover:enabled {background:#3b338f}
+.download:hover:enabled, #download:hover {background:#eae8ff}
+.stub button:disabled {color:#6a6e87; background:#f0f1f7; border-color:#e2e4f1}
+.stub .saved:disabled {background:var(--mint); color:var(--green); border-color:var(--mint)}
+.recap {display:none}
+.empty {padding:27px; color:#41425c}
+.empty p {max-width:53ch}
+.empty b {white-space:nowrap}
+.empty .primary {padding:0 16px; margin-top:16px}
+.filters {margin:17px 0; gap:12px; flex-wrap:wrap}
+select {max-width:100%; min-height:44px; background:white; border:1px solid #b3b5cb; border-radius:8px; padding:0 12px}
+.check {min-height:44px; gap:9px; cursor:pointer; margin-left:12px}
+input {width:18px; height:18px; accent-color:var(--violet); margin:0}
+#count {margin-left:auto; color:var(--quiet)}
+.full .train {grid-template-columns:minmax(216px,1fr) 110px 100px 110px minmax(190px,1fr); gap:6px 24px}
+.full .note {grid-column:5; grid-row:1/3; align-self:center; padding-left:18px}
+.pair {grid-row:2; grid-column:1; font-size:15px; align-self:start}
+@media(max-width:1210px) {
+  #ticket {--pad:18px}
+  .train {grid-template-columns:minmax(146px,1fr) 112px 58px 112px 18px; gap:6px 9px; padding:17px 16px 17px 52px}
+  .favorite {left:5px}
+  .stub {gap:8px}
+  .stub button {font-size:14px; padding:0 4px; gap:6px}
+  .full .train {gap:6px 12px}
+  header {background-position:right -75px bottom}
+}
+@media(max-width:1030px) {
+  .width {width:94%}
+  #planner {grid-template-columns:minmax(0,1fr) 330px; gap:20px}
+  header {background-position:right -95px bottom; background-size:auto 90%}
+  .train {grid-template-columns:minmax(140px,1fr) 82px 48px 82px 16px; gap:6px 7px; padding-right:12px}
+  .point {display:flex; flex-direction:column; gap:2px}
+  .point time {font-size:24px}
+  .name {font-size:15px; gap:6px}
+  .point .date {font-size:14px}
+  .full .train {grid-template-columns:minmax(185px,1fr) 88px 64px 88px minmax(175px,1fr)}
+  .full .note {padding-left:0}
+  .context, .minimum {font-size:14px}
+  .stop {grid-template-columns:70px 1fr auto}
+  .stop + .stop:before {left:62px}
+}
+@media(max-width:850px) {
+  header .width {height:203px}
+  header {background-position:right -94px bottom; background-size:auto 95%}
+  .width {width:min(92%,700px)}
+  .top {height:65px}
+  h1 {font-size:36px; margin:34px 0 10px}
+  .when {font-size:15px}
+  main.width {margin-top:24px}
+  #planner {display:block}
+  #planner:not(.review) #ticket, .review #choices {display:none}
+  #ticket {position:relative; margin:auto; max-width:475px; top:auto; --pad:23px}
+  .recap {display:flex; width:100%; justify-content:start; font-weight:400; margin-bottom:8px; gap:5px}
+  .recap strong {margin-left:auto}
+  .train {grid-template-columns:minmax(145px,1fr) 88px 12% 88px 18px}
+  .full .train {grid-template-columns:minmax(194px,1fr) 85px 12% 85px; grid-template-rows:auto auto auto}
+  .full .note {grid-column:1/-1; grid-row:3; font-size:14px}
+  .check {margin:0}
+  .filters {gap:9px}
+  .sample {padding-left:12px}
+  .top {gap:12px}
+}
+@media(max-width:680px) {
+  header .width {height:170px; position:relative}
+  header {
+    background-image:linear-gradient(90deg, #201e4a 3%, #201e4aef 43%, #201e4aaf 60%, #201e4a00 80%),url('bay.svg');
+    background-position:center,right -120px bottom; background-size:cover,auto 83%;
+  }
+  .width {width:calc(100% - 32px)}
+  .brand {font-size:19px; gap:5px}
+  .brand svg {width:31px; height:32px}
+  .top {height:61px}
+  .sample {position:absolute; left:0; bottom:13px; padding:0; border:0; font-size:12px}
+  #switch {font-size:14px; min-height:40px; padding:0 10px; border-radius:8px}
+  h1 {font-size:clamp(23px,6.8vw,32px); margin:14px 0 8px; gap:.24em}
+  .when {font-size:13px; gap:6px}
+  .when span {margin-left:3px; padding-left:9px}
+  h2 {font-size:23px}
+  main.width {margin:18px auto 36px}
+  .heading {min-height:30px}
+  .context {margin:5px 0 15px; gap:5px}
+  .context span {gap:5px}
+  .context .minimum {font-size:13px}
+  .context span:first-child {font-size:14px}
+  .train, .full .train {
+    grid-template-columns:106px minmax(42px,1fr) 106px; grid-template-rows:auto auto;
+    min-height:0; padding:13px 48px 14px 15px; column-gap:10px; row-gap:8px;
+  }
+  .train .name, .pair, .wait, .full .note {grid-column:1/-1}
+  .train .name {grid-row:1; align-self:center; font-size:15px}
+  .train .name b {font-size:13px}
+  .point {display:grid; grid-row:2; gap:2px 5px}
+  .point time {font-size:23px}
+  .point .date {font-size:13px}
+  .duration {grid-row:2; grid-column:2; margin:0 5px 14px; font-size:12px}
+  .train > svg {position:absolute; right:15px; bottom:28px}
+  .train .note {display:none}
+  .favorite {left:auto; top:4px; right:3px; transform:none}
+  .favorite svg {width:20px; height:20px}
+  .wait {grid-row:1; font-size:13px; justify-self:end; align-self:center; gap:4px}
+  .full .train {grid-template-rows:repeat(4,auto); padding-right:16px}
+  .pair {grid-row:2; font-size:14px}
+  .full .point, .full .duration {grid-row:3}
+  .full .note {display:block; grid-row:4; font-size:14px}
+  #all h2 {font-size:21px}
+  #download {font-size:14px; padding:0 9px; min-height:42px}
+  .filters {margin:12px 0 10px; font-size:15px; gap:3px 10px}
+  select {flex-grow:1}
+  .check {margin-right:auto}
+  .recap {font-size:14px; margin:-8px 0 4px}
+  #ticket {--pad:16px}
+  .ticket-title {padding-block:12px}
+  .ticket-title h2 {font-size:21px}
+  .leg {padding-block:5px 12px}
+  .line {margin-bottom:4px}
+  .stop + .stop {margin-top:7px}
+  .stop + .stop:before {height:45px}
+  .transfer {font-size:14px; padding-block:8px}
+  .stub {padding-block:16px}
+  .cancel {font-size:14px; min-height:40px}
+}
+@media(max-width:410px) {
+  header {background-position:center,right -133px bottom; background-size:cover,auto 78%}
+  .train {grid-template-columns:103px 1fr 103px; padding-right:40px; gap:8px}
+  .duration {margin-inline:0}
+  .train > svg {right:11px}
+  .wait {font-size:12px; margin-right:7px}
+  .wait svg {display:none}
+  .heading {flex-wrap:wrap; gap:4px}
+}
+@media(max-width:370px) {
+  .width {width:calc(100% - 22px)}
+  header .width {height:148px}
+  header {background-position:center,right -135px bottom; background-size:cover,auto 80%}
+  .top {height:54px}
+  #switch {font-size:13px; gap:5px; padding:0 8px}
+  .brand {font-size:17px}
+  h1 {margin:9px 0 7px}
+  .when {font-size:12px}
+  .sample {bottom:9px}
+  .train, .full .train {padding:12px 33px 12px 10px; grid-template-columns:93px 1fr 93px}
+  .train .name {font-size:14px}
+  .train .name b {font-size:12px; padding:3px 5px}
+  .point {gap:2px 4px}
+  .point time {font-size:21px}
+  .point .date {font-size:12px}
+  .duration {font-size:11px}
+  .train > svg {right:7px; width:17px; bottom:22px}
+  .wait {margin-right:13px}
+  .stub {padding-block:12px}
+  .leg {padding-bottom:10px}
+  .onward .train .name {font-size:13px}
+  h2 {font-size:21px}
+  #all h2 {font-size:19px}
+  #download {font-size:13px; gap:5px; padding-inline:6px}
+  #ticket {--pad:12px}
+  .stub button {font-size:13px; gap:5px}
+  .stop strong {font-size:15px}
+  .stop > span {font-size:13px}
+  .recap, .line button, .cancel {font-size:13px}
+  .empty {padding:17px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #ticket .transfer {animation:mark .4s ease-out}
+  @keyframes mark {from {background:#a9e3d5} to {background:var(--mint)}}
+}
