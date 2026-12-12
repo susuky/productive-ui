@@ -1,0 +1,118 @@
+2026-12-12T11:16:19.044Z B 320 [320,320]
+first ["H2","Choose an onward train","rgb(20, 45, 75) none 3px","none",[10,18,213,24]]
+- button "Plan trip" [pressed]
+- button "Timetable"
+- button "Change first train": Change
+- button "Favorite S08"
+- button "S08 Shore Express 12 min change Depart North Cross 00:01 13 Feb Plat. 2A Arrive Slate Bay 00:33 13 Feb Plat. A":
+- button "Favorite S10"
+- button "S10 Shore Express 29 min change Depart North Cross 00:18 13 Feb Plat. 3 Arrive Slate Bay 00:50 13 Feb Plat. A":
+- button "Favorite S12" [pressed]
+- button "S12 Dune Local 43 min change Depart North Cross 00:32 13 Feb Plat. 6 Arrive Slate Bay 01:16 13 Feb Plat. B":
+second ["H2","Your trip","rgb(255, 255, 255) none 3px","none",[22,44,89,28]]
+- button "Plan trip" [pressed]
+- button "Timetable"
+- button "Change first train": Change
+- button "Change onward train": Change
+- button "Download trip JSON"
+Lantern Rail
+Plan trip
+Timetable
+Elmbank
+Slate Bay
+
+Change at North Cross
+12 min minimum
+
+Sample timetable
+12–13 Feb 2027
+Local times
+
+Your trip
+Saved on device
+M43 Marsh Local
+Change
+23:14
+12 Feb
+Elmbank
+Plat. 2
+23:49
+12 Feb
+North Cross
+Plat. 4B
+12 min to change
+S08 Shore Express
+Change
+00:01
+13 Feb
+North Cross
+Plat. 2A
+00:33
+13 Feb
+Slate Bay
+Plat. A
+Download trip JSON
+Trip saved. M43 to S08, 12 minutes to change.
+time - banner:
+  - text: Lantern Rail
+  - navigation "Main":
+    - button "Plan trip"
+    - button "Timetable" [pressed]
+  - heading "Elmbank to Slate Bay" [level=1]:
+    - text: Elmbank
+    - img "to"
+    - text: Slate Bay
+  - paragraph: Change at North Cross 12 min minimum
+  - paragraph: Sample timetable 12–13 Feb 2027 Local times
+- main:
+  - region "Timetable":
+    - heading "Timetable" [level=2]
+    - button "Download timetable"
+    - text: Route
+    - combobox "Route":
+      - option "Both routes" [selected]
+      - option "Elmbank → North Cross"
+      - option "North Cross → Slate Bay"
+    - checkbox "Favorites only"
+    - text: Favorites only
+    - article:
+      - button "Favorite M41" [pressed]
+      - heading "M41 Marsh Local" [level=3]:
+        - strong: M41
+        - text: Marsh Local
+      - text: Elmbank
+      - time: 22:45
+      - text: 12 Feb Plat. 1 North Cross
+      - time: 23:20
+      - text: 12 Feb Plat. 7
+      - paragraph: Front two coaches for bicycles.
+    - article:
+      - button "Favorite M43"
+      - heading "M43 Marsh Local" [level=3]:
+        - strong: M43
+        - text: Marsh Local
+      - text: Elmbank
+      - time: 23:14
+      - text: 12 Feb Plat. 2 North Cross
+      - time: 23:49
+      - text: 12 Feb Plat. 4B
+      - paragraph: Calls at Côte Park.
+    - article:
+      - button "Favorite S02"
+      - heading "S02 Shore Express" [level=3]:
+        - strong: S02
+        - text: Shore Express
+      - text: North Cross
+      - time: 23:31
+      - text: 12 Feb Plat. 3 Slate Bay
+      - time: 00:03
+      - text: 13 Feb Plat. A
+      - paragraph: Quiet coach at rear.
+    - article:
+      - button "Favorite M45"
+      - heading "M45 Marsh Local" [level=3]:
+        - strong: M45
+        - text: Marsh Local
+      - text: Elmbank
+      - time: 23:31
+  

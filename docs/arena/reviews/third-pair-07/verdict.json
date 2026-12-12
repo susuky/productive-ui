@@ -1,0 +1,50 @@
+{
+  "pairId": "third-pair-07",
+  "taskPreference": "A",
+  "visualPreference": "B",
+  "reviewedAt": "2026-12-12T11:16:51.037Z",
+  "model": "gpt-6.3-astra/max (configured reviewer, not independently observed in the browser)",
+  "tools": [
+    "WebCodex ll1 exec_command, read_process and view_image",
+    "Node.js with Playwright and temporary loopback HTTP server",
+    "Headless Google Chrome 152.0.7977.82 in isolated contexts, keyboard, mouse, emulated touch, rendered accessibility snapshots, screenshots and browser downloads"
+  ],
+  "evidenceInspected": [
+    "TASK.md",
+    "REVIEW.md",
+    "review.json",
+    "A-desktop-initial.png",
+    "B-desktop-initial.png",
+    "A-desktop-active.png",
+    "B-desktop-active.png",
+    "A-mobile-initial.png",
+    "B-mobile-initial.png",
+    "A-mobile-active.png",
+    "B-mobile-active.png",
+    "A-short-initial.png",
+    "B-short-initial.png",
+    "A-short-active.png",
+    "B-short-active.png",
+    "before.txt",
+    "options.txt",
+    "journey.txt (B and initial A, including a test selector collision with the descriptive Undo label)",
+    "journey-aimed.txt (A rerun with the seat selected explicitly)",
+    "no-aisle.txt",
+    "Browser downloads A-desktop-plan.json, A-short-plan.json, B-desktop-plan.json and B-short-plan.json",
+    "Observed A/B short aisle focus, swaps, Undo and handoff screens plus both desktop swap screens"
+  ],
+  "journeysPerformed": [
+    "A and B, desktop and 320×480. Opened Kim with keyboard on desktop and touch on phone, tabbed to G1, seated Kim, picked H4 and chose Choir Ari Lee while Ceramics Ari Lee stayed at W2.",
+    "Checked that Inez at W3 could not exchange with Éva or Kim because they needed aisle places. Swapped W3 with Ravi at H2, moved Ravi from W3 to W4, sent him to waiting, reloaded and undid the change. Both returned him to W4.",
+    "Downloaded HALL-17 plans with all three tables, aisle places, eleven guest records and notes including Sam at null. Opened each download in a second fresh context, seated Sam at W3 and reloaded to 11 seated and 1 empty.",
+    "On both short phones, gave G1 to Sam. Checked Kim's no-aisle explanation and disabled choices, pressed Escape, undid Sam's placement and found G1 available again."
+  ],
+  "taskFailures": [],
+  "taskReasons": "Both completed the handoff and recovery. A puts the one valid choice first, identifies all three places to free if blocked, shows Move and Swap together by table and names the restored guest and place after Undo. B separates moves and swaps cleanly, but requires a mode change to exchange guests. Its Undo message leaves the user at the top with the restored seat below the fold.",
+  "visualReasons": "B's gingham edges and tinted tablecloths visibly enclose each table's four seats. The winter window, fireplace and garden illustrations match the bold heading typography, with white guest cards and transparent vacancies easy to distinguish. A's understated navy, rust and green table signs and spare phone layout scan well, but the uniform neutral cards rely more on spacing to group seats.",
+  "viewportObservations": {
+    "1440x900": "Both show all three tables and update the two changed seats and counts without displacing the board. A's swap dialog presents all tables together. B's desktop grouping is particularly distinct.",
+    "390x640": "A's initial view reaches Hearth after the entire Window table. B's labeled actions and waiting rows leave the bottom Window seats below the fold. In the active view B frames the complete Hearth group, while A shows Window and most of Hearth.",
+    "320x480": "Initial scroll heights were 1151 px for A and 1531 px for B, both 320 px wide. A exposes all four Window seat labels immediately. B reaches only the first two at the bottom. Active A fits the full Hearth group and Garden heading, active B shows part of Window and part of Hearth."
+  }
+}

@@ -1,0 +1,41 @@
+Pair 5 B short 152.0.7977.82 viewport {"width":320,"height":480}
+width/scrollWidth/y/height [320,320,0,681]
+opening     - button "Plan trip" [pressed]
+    - button "Timetable"
+  - heading "Elmbank to Slate Bay" [level=1]:
+    - heading "1 Elmbank North Cross" [level=2]
+    - paragraph: Choose your first train
+    - button "M41 22:45 12 Feb Platform 1 23:20 12 Feb Platform 7 5 onward trains":
+    - button "M43 23:14 12 Feb Platform 2 23:49 12 Feb Platform 4B 3 onward trains":
+    - button "M45 23:31 12 Feb Platform 1 00:06 13 Feb Platform 7 2 onward trains":
+    - button "M47 23:53 12 Feb Platform 3 00:28 13 Feb Platform 5 No connection":
+  - status
+M47     - button "Plan trip" [pressed]
+    - button "Timetable"
+  - heading "Elmbank to Slate Bay" [level=1]:
+    - button "Change first train M47": M47 23:53 00:28 Change
+    - heading "2 North Cross Slate Bay" [level=2]
+    - paragraph: No connection from this train.
+    - paragraph: M47 arrives at 00:28 on 13 Feb. The last train, S12, leaves at 00:32.
+    - button "Choose an earlier train"
+  - status: No connection from this train.
+timetable     - button "Plan trip"
+    - button "Timetable" [pressed]
+  - heading "Elmbank to Slate Bay" [level=1]:
+    - combobox "Route":
+      - option "Both routes" [selected]
+      - option "Elmbank → North Cross"
+      - option "North Cross → Slate Bay"
+    - checkbox "Favorites only"
+    - button "Download timetable":
+      - button "Favorite M41" [pressed]
+      - button "Favorite M43"
+      - button "Favorite S02"
+      - button "Favorite M45"
+      - button "Favorite S04"
+      - button "Favorite M47"
+      - button "Favorite S06"
+      - button "Favorite S08"
+      - button "Favorite S10"
+      - button "Favorite S12" [pressed]
+  - status: 10 trains

@@ -76,7 +76,7 @@ for pair in plan['pairs']:
         relative=path.relative_to(folder)
         if relative.parts[0] in ['A','B']:continue
         if relative.as_posix() in ['verdict.json','review.json']:continue
-        if path.suffix in ['.cjs','.mjs','.py','.txt','.json','.svg','.csv'] or (path.name in cited_names and relative.as_posix() not in provided):
+        if path.suffix in ['.cjs','.mjs','.py','.txt','.json','.svg','.csv'] or (path.suffix.lower() in ['.png','.jpg','.jpeg','.webp'] and relative.as_posix() not in provided):
             target=dest/relative;target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(path,target);retained.append(relative.as_posix())
     input_links={}

@@ -1,0 +1,50 @@
+{
+  "pairId": "third-pair-08",
+  "taskPreference": "B",
+  "visualPreference": "A",
+  "reviewedAt": "2026-12-12T11:21:45.067Z",
+  "model": "gpt-6.3-astra/max (configured reviewer, not independently observed in the browser)",
+  "tools": [
+    "WebCodex ll1 exec_command, read_process and view_image",
+    "Node.js with Playwright and temporary loopback HTTP server",
+    "Headless Google Chrome 152.0.7977.82 in isolated contexts, keyboard, mouse, emulated touch, rendered accessibility snapshots, screenshots and browser downloads"
+  ],
+  "evidenceInspected": [
+    "TASK.md",
+    "REVIEW.md",
+    "review.json",
+    "A-desktop-initial.png",
+    "B-desktop-initial.png",
+    "A-desktop-active.png",
+    "B-desktop-active.png",
+    "A-mobile-initial.png",
+    "B-mobile-initial.png",
+    "A-mobile-active.png",
+    "B-mobile-active.png",
+    "A-short-initial.png",
+    "B-short-initial.png",
+    "A-short-active.png",
+    "B-short-active.png",
+    "before.txt",
+    "steps.txt",
+    "no-train.txt and mobile-views.txt (the full timetable in A is a separate view, reached via its own button)",
+    "journey.txt",
+    "direct.txt",
+    "A and B desktop and short trip and timetable JSON downloads",
+    "Observed both desktop keyboard focus screens and both short screens for onward choices, saved trips after reload, an alternate train and the M47 warning"
+  ],
+  "journeysPerformed": [
+    "On desktop and 320×480 for each side, selected M43, compared S08 (12 minutes), S10 (29) and S12 (43), saved M43 to S08 using keyboard and touch and reloaded. Both trip exports had LANTERN-12, complete ordered service objects with dates, notes and platforms, plus numeric transferMinutes 12.",
+    "Switched to S10, reverted to S08 and changed first train to M45. S08 cleared and download was unavailable. Picked S10 at the 12-minute boundary. Chose M47, confirmed no valid download and returned via earlier first train to M43 and S08.",
+    "Removed M41 from favorites, added M43 and S08, selected the onward route and Favorites only. The two visible rows were S08 and S12. Both full downloads still held ten services and favorites S12, M43, S08. Rechecked favorite edits after reload.",
+    "Retested the direct keyboard path without detours. Tried S12 after saving S08, then used B's Restore saved trip action or reloaded A. Both showed M43 and S08 again."
+  ],
+  "taskFailures": [],
+  "taskReasons": "B makes the midnight decision easier to check. It highlights 13 Feb, keeps the incoming 4B platform and the onward notes visible during selection, and explains the excluded S06 as 11 min too short for the 12-minute rule. Its Restore saved trip control worked in one action after a change. A takes fewer tabs, gives a particularly clear M47 explanation and separates timetable tools from booking, but its phone connections view omits the incoming platform and notes.",
+  "visualReasons": "A's indigo sky and bridge, time columns, colored transfer band and ticket edge details carry through the entire trip. The desktop itinerary and active phone ticket have a clear reading order down the stops. B's bold date accents and compact horizontal leg layout are useful, though its repeated tables, filters and change controls compete with the saved result.",
+  "viewportObservations": {
+    "1440x900": "A fits all four departures beside a persistent ticket, then swaps the list for connections. B shows both legs side by side, with additional departures extending below the viewport. Both draw distinct orange focus outlines.",
+    "390x640": "A's saved ticket fills the view with a vertical itinerary and overall duration. B fits the saved trip, filter row and part of the departures below, while still emphasizing the date rollover.",
+    "320x480": "Both fit all four times and platforms, transfer and download in one active screen. Both also fit all three eligible choices on selection. B adds arrival platform, notes and orange date cues there. A's M47 screen specifies 00:28 versus the last 00:32 departure and a direct earlier-train action."
+  }
+}
