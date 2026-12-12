@@ -84,18 +84,50 @@ function renderHeader(){
   $('#main-menu-trigger').setAttribute('aria-label',t('more'));$('#main-menu-trigger').innerHTML=moreIcon;
   $('#main-menu-items').innerHTML=button(t('newProposal'),'new')+button(t('duplicate'),'duplicate','',current()?'':'disabled')+'<hr>'+button(t('import'),'import')+button(t('export'),'export')+'<hr>'+button(t('deleteProposal'),'delete-proposal','danger',current()?'':'disabled')+'<hr><a href="https://github.com/susuky/productive-ui/tree/main/docs/apps/scope">'+t('guide')+'</a><a href="https://github.com/susuky/productive-ui/blob/main/LICENSE">'+t('license')+'</a><a href="../../work/">Productive UI</a>';
 }
+const versionLabel=p=>p.revision?t('revision')+' '+p.revision.number:t('baseVersion');
+const hasVersions=p=>p.revision||state.proposals.some(q=>q.revision?.family===p.id);
+function updateComparison(p,total){
+  const prev=state.proposals.find(q=>q.id===p.revision?.parent);
+  const next=state.proposals.findLast(q=>q.revision?.parent===p.id);
+  const box=$('.comparison'),mobile=$('.mobile-total');
+  if(!prev&&!next)return;
+  const other=prev||next;
+  const amounts=M.totals(other),same=p.currency===other.currency;
+  const diff=prev?total.total-amounts.total:amounts.total-total.total;
+  const signed=n=>(n>0?'+':n<0?'−':'')+format(Math.abs(n),p.currency);
+  const delta=same?signed(diff):t('differentCurrency');
+  const changeList=prev?M.changes(prev,p):[];
+  const lineChanges=new Map(changeList.map(line=>[line.id,line]));
+  const link=button(versionLabel(other)+'<span>'+format(amounts.total,other.currency,true)+'</span>','open-version','version-link','data-id="'+esc(other.id)+'"');
+  const summary='<div class="change-total"><span>'+t('difference')+'</span><strong>'+delta+'</strong></div>';
+  box.innerHTML=link+summary+changeList.map(({id,before,after,delta})=>{
+    const label=esc((after||before).name||t('noItem'));
+    const amount=same?'<strong>'+signed(delta)+'</strong>':'';
+    return after?button('<span>'+label+'</span>'+amount,'jump-line','jump-line','data-item="'+esc(id)+'"'):'<div class="removed-line"><span>'+t('removed')+' · '+label+'</span>'+amount+'</div>';
+  }).join('');
+  mobile.innerHTML='<button type="button" data-action="show-comparison"><span>'+versionLabel(other)+' · '+format(amounts.total,other.currency,!same)+'</span><b>'+delta+' ↗</b></button><div><span>'+versionLabel(p)+'</span><strong>'+format(total.total,p.currency,true)+'</strong></div>';
+  $$('.deliverable').forEach(row=>{
+    const line=lineChanges.get(row.dataset.iid);
+    row.classList.toggle('changed',Boolean(line));
+    const el=$('.line-delta',row);
+    if(!line){el.textContent='';return;}
+    const {before,after,delta}=line;
+    const was=!before?t('added'):before.mode!==after.mode?t('was')+t(before.mode):t('modified');
+    el.textContent=was+(same?' · '+signed(delta):'');
+  });
+}
 function toolbar(){
   return '<div class="workspace-toolbar"><div class="view-switch" role="group" aria-label="'+t('preview')+'">'+
     button(t('edit'),'edit',view==='edit'?'active':'','aria-pressed="'+(view==='edit')+'"')+
     button(t('preview'),'preview',view==='preview'?'active':'','aria-pressed="'+(view==='preview')+'"')+
-    '</div><span class="save-status"></span>'+button(icon('print')+'<span>'+t('print')+'</span>','print','primary')+'</div>';
+    '</div>'+button(t('revise'),'revise','revise')+'<span class="save-status"></span>'+button(icon('print')+'<span>'+t('print')+'</span>','print','primary')+'</div>';
 }
 function renderRow(item,group,index){
   return '<div class="deliverable '+(item.mode==='optional'?'optional-row':'')+'" data-iid="'+esc(item.id)+'" data-gid="'+esc(group.id)+'">'+
     '<div class="item-copy"><label class="sr-only" for="name-'+esc(item.id)+'">'+t('name')+'</label><textarea rows="1" id="name-'+esc(item.id)+'" class="item-name" data-item-field="name" placeholder="'+t('name')+'">'+esc(item.name)+'</textarea>'+
     '<label class="sr-only" for="desc-'+esc(item.id)+'">'+t('description')+'</label><textarea rows="1" id="desc-'+esc(item.id)+'" class="item-description" data-item-field="description" placeholder="'+t('description')+'">'+esc(item.description)+'</textarea>'+
     '<label class="sr-only" for="mode-'+esc(item.id)+'">'+t('itemType')+'</label><select class="mode-select" data-item-field="mode" id="mode-'+esc(item.id)+'">'+
-    ['included','optional','selected'].map(mode=>'<option value="'+mode+'"'+(item.mode===mode?' selected':'')+'>'+t(mode)+'</option>').join('')+'</select></div>'+
+    ['included','optional','selected'].map(mode=>'<option value="'+mode+'"'+(item.mode===mode?' selected':'')+'>'+t(mode)+'</option>').join('')+'</select><span class="line-delta"></span></div>'+
     '<div class="item-pricing"><label class="number-field qty-field"><span>'+t('quantity')+'</span><input type="number" min="0" step="any" inputmode="decimal" data-item-field="quantity" aria-label="'+t('quantity')+'" value="'+item.quantity+'"></label>'+
     '<label class="number-field rate-field"><span>'+t('unitPrice')+'</span><input type="number" min="0" step="0.01" inputmode="decimal" data-item-field="unitPrice" aria-label="'+t('unitPrice')+'" value="'+item.unitPrice+'"></label>'+
     '<div class="line-amount"><span class="mobile-label">'+t('amount')+'</span><output data-line-amount>'+format(M.amount(item),current().currency)+'</output></div></div>'+
@@ -140,8 +172,8 @@ function render(resetScroll=false){
       '<div id="groups">'+(p.groups.length?p.groups.map(renderGroup).join(''):'<div class="no-groups"><h2>'+t('noGroups')+'</h2><p>'+t('noGroupsText')+'</p></div>')+'</div>'+
       button(icon('plus')+t('addGroup'),'add-group','add-group')+
       '<section class="exclusions-section"><label for="exclusions">'+t('exclusions')+'</label><textarea id="exclusions" rows="3" data-p-field="exclusions" placeholder="'+t('exclusionsPlaceholder')+'">'+esc(p.exclusions)+'</textarea></section></div>'+
-      '<aside class="estimate"><div class="estimate-main"><div class="estimate-heading"><h2>'+t('total')+'</h2><label class="sr-only" for="currency">'+t('currency')+'</label><select id="currency" data-p-field="currency"><option value="USD"'+(p.currency==='USD'?' selected':'')+'>USD</option><option value="TWD"'+(p.currency==='TWD'?' selected':'')+'>TWD</option></select></div><div class="grand-total" data-total="total" data-code="true"></div></div>'+
-      '<dl class="cost-breakdown"><div><dt>'+t('base')+'</dt><dd data-total="included"></dd></div><div><dt>'+t('chosen')+'</dt><dd data-total="selected"></dd></div><div class="available-options"><dt>'+t('available')+'</dt><dd data-total="optional"></dd></div></dl>'+
+      '<aside class="estimate"><div class="estimate-main"><div class="estimate-heading"><h2>'+(hasVersions(p)?versionLabel(p):t('total'))+'</h2><label class="sr-only" for="currency">'+t('currency')+'</label><select id="currency" data-p-field="currency"><option value="USD"'+(p.currency==='USD'?' selected':'')+'>USD</option><option value="TWD"'+(p.currency==='TWD'?' selected':'')+'>TWD</option></select></div><div class="grand-total" data-total="total" data-code="true"></div></div>'+
+      '<div class="comparison" aria-live="polite"></div><dl class="cost-breakdown"><div><dt>'+t('base')+'</dt><dd data-total="included"></dd></div><div><dt>'+t('chosen')+'</dt><dd data-total="selected"></dd></div><div class="available-options"><dt>'+t('available')+'</dt><dd data-total="optional"></dd></div></dl>'+
       '<label class="terms-label" for="terms">'+t('notes')+'</label><textarea id="terms" rows="4" data-p-field="notes" placeholder="'+t('notesPlaceholder')+'">'+esc(p.notes)+'</textarea></aside>'+
       '<div class="mobile-total"><span>'+t('total')+'</span><strong data-total="total" data-code="true"></strong></div></div>';
     updateTotals();
@@ -162,6 +194,7 @@ function updateTotals(){
       $('[data-line-amount]',row).textContent=format(M.amount(i),p.currency);row.classList.toggle('optional-row',i.mode==='optional');
     });
   });
+  updateComparison(p,total);
 }
 function renderUndo(){
   const box=$('#undo-notice'),d=state.lastDeleted;box.hidden=!d;
@@ -211,7 +244,7 @@ function closeDialog(){$('#dialog').close();}
 $('#dialog').addEventListener('close',()=>{if(lastOpener?.isConnected)lastOpener.focus();});
 function library(){
   openDialog(t('proposals'),'<div class="library-top">'+button(icon('plus')+t('newProposal'),'new','primary')+'</div>'+
-    (state.proposals.length?'<div class="proposal-list">'+state.proposals.map(p=>'<button class="proposal-list-item'+(p.id===state.selectedId?' selected':'')+'" data-action="select" data-id="'+esc(p.id)+'"><span><strong>'+esc(p.title||t('noTitle'))+'</strong><small>'+esc(p.clientName||t('noClient'))+'</small></span><span class="proposal-list-amount">'+format(M.totals(p).total,p.currency,true)+'</span></button>').join('')+'</div>':'<p>'+t('emptyIntro')+'</p>'));
+    (state.proposals.length?'<div class="proposal-list">'+state.proposals.map(p=>'<button class="proposal-list-item'+(p.id===state.selectedId?' selected':'')+'" data-action="select" data-id="'+esc(p.id)+'"><span><strong>'+esc(p.title||t('noTitle'))+'</strong><small>'+(hasVersions(p)?versionLabel(p)+' · ':'')+esc(p.clientName||t('noClient'))+'</small></span><span class="proposal-list-amount">'+format(M.totals(p).total,p.currency,true)+'</span></button>').join('')+'</div>':'<p>'+t('emptyIntro')+'</p>'));
 }
 function details(){
   const p=current();
@@ -225,8 +258,15 @@ function addProposal(example=false){
   if($('#dialog').open)closeDialog();persist();render(true);
   $('#proposal-title').focus();if(!example)$('#proposal-title').select();
 }
+function revise(){
+  const p=M.revision(current(),state.proposals);
+  state.proposals.push(p);state.selectedId=p.id;view='edit';
+  persist();render(true);
+  $('#proposal-title').focus({preventScroll:true});
+}
 function duplicate(){
   const p=structuredClone(current());p.id=M.uid();p.title=(p.title||t('noTitle'))+' — '+t('copy');
+  delete p.revision;
   p.clientName='';p.clientContact='';
   p.groups.forEach(g=>{g.id=M.uid();g.items.forEach(i=>i.id=M.uid());});
   p.createdAt=new Date().toISOString();p.updatedAt=p.createdAt;
@@ -245,7 +285,7 @@ function remove(kind,el){
   if(kind==='item'){
     const index=group.items.indexOf(item);state.lastDeleted={kind,index,proposalId:p.id,groupId:group.id,record:structuredClone(item)};group.items.splice(index,1);
   }
-  persist(true);render();$('[data-action="undo"]')?.focus();
+  persist(kind!=='proposal');render();$('[data-action="undo"]')?.focus();
 }
 function restore(){
   const d=state.lastDeleted;if(!d)return;
@@ -256,7 +296,7 @@ function restore(){
     const array=d.kind==='group'?p?.groups:p?.groups.find(g=>g.id===d.groupId)?.items;
     if(!array)return;if(!array.some(v=>v.id===d.record.id))array.splice(d.index,0,d.record);state.selectedId=p.id;
   }
-  state.lastDeleted=null;view='edit';persist(true);render();notify(t('restored'));
+  state.lastDeleted=null;view='edit';persist(d.kind!=='proposal');render();notify(t('restored'));
 }
 function reorder(kind,direction,el){
   const {p,group,item}=context(el),array=kind==='group'?p.groups:group.items,value=kind==='group'?group:item;
@@ -281,7 +321,7 @@ function renderPrint(){
   }
   const total=M.totals(p);
   const paragraphs=text=>esc(text).replace(/\n/g,'<br>');
-  $('#client-proposal').innerHTML='<header class="paper-heading"><div class="paper-top"><span>'+t('printScope')+'</span><span>'+esc(p.authorName)+'</span></div><h1>'+esc(p.title||t('noTitle'))+'</h1>'+(p.summary?'<p class="paper-summary">'+paragraphs(p.summary)+'</p>':'')+'</header>'+
+  $('#client-proposal').innerHTML='<header class="paper-heading"><div class="paper-top"><span>'+t('printScope')+(hasVersions(p)?' · '+versionLabel(p):'')+'</span><span>'+esc(p.authorName)+'</span></div><h1>'+esc(p.title||t('noTitle'))+'</h1>'+(p.summary?'<p class="paper-summary">'+paragraphs(p.summary)+'</p>':'')+'</header>'+
     '<div class="paper-parties"><div><span>'+t('client')+'</span><strong>'+esc(p.clientName||'—')+'</strong><p>'+esc(p.clientContact)+'</p></div><div><span>'+t('author')+'</span><strong>'+esc(p.authorName||'—')+'</strong><p>'+esc(p.authorContact)+'</p></div><div><span>'+t('issueDate')+'</span><strong>'+dateText(p.issueDate)+'</strong><span>'+t('validUntil')+'</span><strong>'+dateText(p.validUntil)+'</strong></div></div>'+
     p.groups.map(g=>'<section class="paper-group"><h2>'+esc(g.name||t('noGroup'))+'</h2><table><thead><tr><th>'+t('deliverables')+'</th><th>'+t('quantity')+'</th><th>'+t('unitPrice')+'</th><th>'+t('amount')+' ('+p.currency+')</th></tr></thead><tbody>'+
       g.items.map(i=>'<tr class="'+(i.mode==='optional'?'paper-optional':'')+'"><td><strong>'+esc(i.name||t('noItem'))+'</strong>'+(i.description?'<p>'+paragraphs(i.description)+'</p>':'')+(i.mode!=='included'?'<span class="paper-option">'+t(i.mode==='optional'?'optionalNote':'selectedNote')+'</span>':'')+'</td><td>'+i.quantity+'</td><td>'+format(Math.round(i.unitPrice*100),p.currency)+'</td><td>'+format(M.amount(i),p.currency)+'</td></tr>').join('')+'</tbody></table></section>').join('')+
@@ -350,7 +390,15 @@ document.addEventListener('click',event=>{
     if(action==='new')addProposal();
     if(action==='sample')addProposal(true);
     if(action==='duplicate'&&p)duplicate();
-    if(action==='select'){state.selectedId=el.dataset.id;view='edit';persist();closeDialog();render(true);}
+    if(action==='revise'&&p)revise();
+    if(action==='show-comparison')openDialog(versionLabel(p)+' · '+format(M.totals(p).total,p.currency,true),'<div class="comparison">'+$('.estimate .comparison').innerHTML+'</div>');
+    if(action==='jump-line'){
+      if($('#dialog').open)closeDialog();
+      const row=$('.deliverable[data-iid="'+CSS.escape(el.dataset.item)+'"]');
+      $('.mode-select',row).focus({preventScroll:true});row.scrollIntoView({block:'center'});
+      lastOpener=null;
+    }
+    if(action==='select'||action==='open-version'){state.selectedId=el.dataset.id;view='edit';persist();closeDialog();render(true);$('#proposal-title').focus({preventScroll:true});}
     if(action==='edit'||action==='preview'){if(!validVisible())return;view=action==='edit'?'edit':'preview';render(true);$('[data-action="'+action+'"]').focus();}
     if(action==='print'&&p){if(!validVisible())return;renderPrint();window.print();}
     if(action==='details')details();

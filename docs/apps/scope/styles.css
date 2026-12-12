@@ -259,6 +259,40 @@ dialog::backdrop{background:#142d254d}
 #app{padding-left:14px;padding-right:14px}.workspace-toolbar{gap:5px}.view-switch .button{padding:8px;font-size:12px}.workspace-toolbar>.primary{font-size:12px;padding:9px 8px}
 .proposal-title{font-size:28px}.group-total{max-width:34%}.paper{padding:24px 15px;margin-left:8px;margin-right:8px}
 }
+.workspace-toolbar .revise{color:var(--accent);background:transparent;border-color:#a5b8a9}
+.comparison:not(:empty){font-variant-numeric:tabular-nums;border-block:1px solid #b9cdbf;padding:4px 0 6px;margin-bottom:12px}
+.comparison .button,.change-total,.removed-line{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;overflow-wrap:anywhere;width:100%;padding:9px 3px;border:0;background:transparent;text-align:left}
+.comparison .button:hover{background:#e4eee4}
+.comparison .button{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.comparison .button span:last-child,.comparison strong{margin-left:auto;text-align:right;min-width:0}
+.comparison .jump-line{border-top:1px solid #d1ddd1}
+.comparison .jump-line strong{color:var(--ink)}
+.change-total{font-size:14px;padding-top:2px}
+.change-total strong{font-size:18px;color:var(--accent)}
+.removed-line{color:#82512c}
+.deliverable.changed{background:#e8f2e9;box-shadow:-8px 0 #e8f2e9,-11px 0 var(--accent),8px 0 #e8f2e9}
+.changed .mode-select{display:inline-block;vertical-align:middle}
+.line-delta:not(:empty){display:inline-block;font-size:13px;font-weight:700;color:var(--accent);vertical-align:middle;margin:5px 0 0 8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:960px){
+.mode-select,.item-tools .icon-button{min-height:42px}
+.mobile-total:has(button){gap:4px;padding-block:6px max(6px,env(safe-area-inset-bottom));font-variant-numeric:tabular-nums}
+.mobile-total button,.mobile-total div{min-width:0;font-size:12px;text-align:left;overflow-wrap:anywhere}
+.mobile-total button{color:var(--accent);border:0;background:transparent;padding:3px 0;min-height:46px}
+.mobile-total button b{display:block;font-size:14px}
+.mobile-total div{text-align:right}
+.mobile-total div strong{display:block;font-size:clamp(16px,5vw,21px);letter-spacing:-.03em}
+.editor{padding-bottom:92px}
+:root{scroll-padding-bottom:84px}
+}
+@media(max-width:700px){
+.workspace-toolbar .revise{font-size:13px;min-height:43px;padding:8px}
+.view-switch .button{min-height:38px}
+.line-delta:not(:empty){margin-left:9px}
+}
+@media(max-width:360px){
+.workspace-toolbar .revise{font-size:12px;padding-inline:6px}
+.workspace-toolbar>.primary{padding-inline:6px}
+}
 @media(prefers-reduced-motion:no-preference){.button,input,textarea,select{transition:background-color 100ms,border-color 100ms}}
 @media print{
 @page{size:A4;margin:15mm 14mm}

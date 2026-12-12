@@ -481,8 +481,50 @@ async function pickFile(input) {
   }
 }
 
+function previewCSV(plan, label) {
+  const { additions, identical, conflicts } = plan;
+  const count = (n, en, zh) => '<span><b>' + n + '</b> ' + t(en, zh) + '</span>';
+  const summary = count(additions.length, 'new', '新增') + count(identical.length, 'identical', '相同') +
+    count(conflicts.length, conflicts.length === 1 ? 'conflict' : 'conflicts', '衝突');
+  const choice = (name, value, checked, source, answer) =>
+    `<label><input type="radio" name="${name}" value="${value}" ${checked ? 'checked' : ''}>
+      <span><small>${source}</small><bdi>${escape(answer)}</bdi></span></label>`;
+  const questions = conflicts.map(({ front, prior, answers }, n) => {
+    const name = 'answer-' + n;
+    const target = prior.length < 2 ? '' : `<label class="target">${t('Card to update', '選擇要修改的卡片')}
+      <select name="target-${n}">${prior.map(({ index, back }) => `<option value="${index}">#${index + 1} · ${escape(back)}</option>`).join('')}</select></label>`;
+    const keep = !prior.length ? '' : choice(name, -1, true, t('Keep current', '保留原答案'), prior.length === 1 ? prior[0].back : t('All answers', '所有答案'));
+    return `<fieldset class="answer-conflict"><legend><bdi>${escape(front)}</bdi></legend>${target}<div>${keep}
+      ${answers.map((answer, i) => choice(name, i, !prior.length && !i, t('Use CSV', '採用 CSV'), answer)).join('')}</div></fieldset>`;
+  }).join('');
+  const list = (rows, title) => rows.length ? `<details ${conflicts.length ? '' : 'open'}><summary>${title} · ${cardCount(rows.length)}</summary>
+    ${rows.map(([front, back]) => `<p><bdi>${escape(front)}</bdi><bdi>${escape(back)}</bdi></p>`).join('')}</details>` : '';
+  $('.preview').innerHTML = `<div class="merge-counts" role="status">${summary}</div>${questions}
+    ${list(additions, t('Add', '加入'))}${list(identical, t('Skip identical', '略過相同卡片'))}`;
+  $('#panel-title').innerHTML = label;
+}
+
+function applyCSV(d, plan, fields) {
+  const rows = [...plan.additions];
+  let updated = 0;
+  plan.conflicts.forEach(({ front, prior, answers }, n) => {
+    const choice = Number(fields.get('answer-' + n));
+    if (choice < 0) return;
+    if (!prior.length) rows.push([front, answers[choice]]);
+    else {
+      const index = prior.length === 1 ? prior[0].index : Number(fields.get('target-' + n));
+      d.cards[index].back = answers[choice];
+      updated++;
+    }
+  });
+  add(d, rows);
+  return t(`${rows.length} added, ${updated} updated, ${plan.identical.length} identical skipped.`,
+    `新增 ${rows.length} 張，修改 ${updated} 張，略過 ${plan.identical.length} 張相同卡片。`);
+}
+
 function openCSV(f) {
   openDialog(panel, t('Import CSV', '匯入 CSV'), `<form method="dialog" novalidate>
+    <div class="csv-input">
     ${current() && f.name === undefined ? '' : `<label for="csv-name">${t('Deck name', '牌組名稱')}</label><input id="csv-name" required autofocus>`}
     <div class="line csv-files">${filePicker('csv-file', 'csv', t('Choose CSV', '選擇 CSV'))}
       <a href="french.csv" download>${t('Example CSV', 'CSV 範例')}</a></div>
@@ -490,8 +532,8 @@ function openCSV(f) {
     <textarea name="source" id="csv-source" rows="5" required spellcheck="false" placeholder="le ciel,${t('the sky', '天空')}"></textarea>
     <label class="checkbox" for="header"><input type="checkbox" name="header" id="header">${t('First row is a header', '第一列是欄位名稱')}</label>
     <div role="alert" id="error"></div><div role="alert" id="draft-notice" hidden></div>
-    <div class="preview" role="status"></div>
-    <div class="actions">${button('close', t('Cancel', '取消'))}<button type="submit" class="primary">${t('Preview', '預覽')}</button></div>
+    </div><div class="preview"></div>
+    <div class="actions"><button type="button" id="edit-csv" hidden>${t('Edit CSV', '編輯 CSV')}</button>${button('close', t('Cancel', '取消'))}<button type="submit" class="primary">${t('Preview', '預覽')}</button></div>
   </form>`);
   const source = $('#csv-source'), header = $('#header'), picker = $('#csv-file');
   const name = $('#csv-name');
@@ -500,12 +542,22 @@ function openCSV(f) {
     name.oninput = () => changed(false);
   }
   const submit = panel.querySelector('[type="submit"]');
-  let rows = null;
+  const edit = $('#edit-csv'), cancel = panel.querySelector('form [data-action="close"]');
+  let plan = null;
+  edit.onclick = () => {
+    plan = null;
+    $('.preview').replaceChildren();
+    $('#panel-title').textContent = t('Import CSV', '匯入 CSV');
+    $('.csv-input').hidden = cancel.hidden = false;
+    edit.hidden = true;
+    submit.textContent = t('Preview', '預覽');
+    source.focus();
+  };
   source.value = f.source;
   header.checked = f.header;
   function changed(detectHeader) {
     clearError();
-    rows = null;
+    plan = null;
     $('.preview').replaceChildren();
     submit.textContent = t('Preview', '預覽');
     if (detectHeader) header.checked = /^\s*"?(front|question|題目|正面)"?,\s*"?(back|answer|答案|背面)"?\s*(\n|$)/i.test(source.value);
@@ -532,24 +584,26 @@ function openCSV(f) {
   panel.querySelector('form').onsubmit = event => {
     event.preventDefault();
     if (name && !name.value.trim()) return fieldError(name, t('Name your deck.', '請填寫牌組名稱。'));
-    if (rows) {
+    if (plan) {
       if (name) state.selected = state.decks.push(deck(name.value.trim(), state.decks.length % 5)) - 1;
-      add(current(), rows);
+      const result = applyCSV(current(), plan, new FormData(event.currentTarget));
       state.draft = null;
       panel.close();
       update();
-      $('#announce').textContent = t(`Imported ${cardCount(rows.length)}.`, `已匯入 ${cardCount(rows.length)}。`);
+      $('#announce').textContent = result;
       return;
     }
     try {
       const parsed = parseCSV(source.value);
       if (header.checked) parsed.shift();
       if (!parsed.length) return fieldError(source, t('Add a question and answer separated by a comma.', '請用半形逗號分隔題目和答案。'));
-      rows = parsed;
-      $('.preview').innerHTML = `<strong>${name ? escape(name.value.trim()) : deckLabel(state.selected)} · ${cardCount(rows.length)}</strong>` +
-        rows.slice(0, 3).map(([front, back]) => `<p><bdi>${escape(front)}</bdi><bdi>${escape(back)}</bdi></p>`).join('');
-      submit.textContent = t('Import', '匯入');
-      submit.scrollIntoView({ block: 'nearest' });
+      plan = Recall.compareCSV(name ? { cards: [] } : current(), parsed);
+      previewCSV(plan, name ? escape(name.value.trim()) : deckLabel(state.selected));
+      $('.csv-input').hidden = cancel.hidden = true;
+      edit.hidden = false;
+      submit.textContent = plan.conflicts.length ? t('Apply', '套用') : plan.additions.length ? t('Import', '匯入') : t('Done', '完成');
+      panel.scrollTop = 0;
+      (panel.querySelector('.answer-conflict input:checked') || submit).focus({ preventScroll: true });
     } catch (error) {
       fieldError(source, t(`Line ${error.message} needs two fields. Check commas, quotes and blank answers.`, `第 ${error.message} 行需要兩欄。請檢查逗號、雙引號和空白欄位。`));
     }

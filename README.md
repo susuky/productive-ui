@@ -30,17 +30,23 @@ In the inbox comparison recorded on December 5, 2026 at 1440 × 900, the number 
 
 | Product | What you can do | Entry |
 | --- | --- | --- |
-| Scope | Create, price, duplicate and print a client proposal. Transfer it as JSON. | [Open app](https://susuky.github.io/productive-ui/apps/scope/) · [Original brief and source](docs/apps/scope/) · [Preview](docs/apps/scope/preview.jpg) |
+| Subtitle Studio | Synchronize a local video and captions, adjust timing with keys or touch and export WebVTT. | [Open editor](https://susuky.github.io/productive-ui/apps/subtitle-studio/) · [Example and source](docs/apps/subtitle-studio/) |
+| Fairshare | Allocate individual dishes and shared costs, apply discounts and export an exact itemized split. | [Split a receipt](https://susuky.github.io/productive-ui/apps/fairshare/) · [Example and source](docs/apps/fairshare/) |
+| Area Studio | Cut and rearrange geometric shapes, preserve area and print separate questions and solutions. | [Explore area](https://susuky.github.io/productive-ui/apps/area-studio/) · [Example and source](docs/apps/area-studio/) |
+| Court Score | Score table tennis, see service and deciding points, undo rallies and hand off the complete match | [Use Court Score](https://susuky.github.io/productive-ui/apps/court-score/) |
+| Scope | Keep original and revised quotes, compare the price change, print each version and transfer them as JSON. | [Open app](https://susuky.github.io/productive-ui/apps/scope/) · [Original brief and source](docs/apps/scope/) · [Preview](docs/apps/scope/preview.jpg) |
 | Loomlet | Draw a bracelet repeat, count beads by color and keep your row on a phone. | [Open app](https://susuky.github.io/productive-ui/apps/fieldwork/) · [Brief and source](docs/apps/fieldwork/) |
-| Recall | Bring a CSV deck, practise offline, correct an answer and transfer your progress. | [Open app](https://susuky.github.io/productive-ui/apps/recall/) · [Brief and source](docs/apps/recall/) |
-| Stillwork | Work through an inbox, writing and analytics workspace | [Open workspace](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) |
-| Release queue | Assign work, manage blockers, archive and undo | [Open app](https://susuky.github.io/productive-ui/apps/release-queue/) · [Original task](arena/tasks/queue/TASK.md) · [Inspect the run](https://susuky.github.io/productive-ui/arena/?view=results&run=queue-v08-productive-ui-1) |
+| Recall | Study offline, reimport corrected cards without duplicates and retain the review schedule. | [Open app](https://susuky.github.io/productive-ui/apps/recall/) · [Brief and source](docs/apps/recall/) |
+| Stillwork | Switch between writing and client conversations with the draft and selection retained | [Open workspace](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) |
+| Release queue | Assign selected releases in one step, export the filtered queue and undo the handoff | [Open app](https://susuky.github.io/productive-ui/apps/release-queue/) · [Original task](arena/tasks/queue/TASK.md) · [Inspect the run](https://susuky.github.io/productive-ui/arena/?view=results&run=queue-v08-productive-ui-1) |
 | MEND | Organize a repair café's sessions and volunteers | [Open app](https://susuky.github.io/productive-ui/apps/mend/) |
 | Cue Desk | Plan and operate a show's running order | [Open app](https://susuky.github.io/productive-ui/apps/cue-desk/) |
 | Folio / Silver Room | Run the complete local examples with their original working data | [Run locally](examples/README.md) |
 | Kanso / Training Atlas | Inspect existing-product refinements, matched views, source and native-work evidence | [Design cases](https://susuky.github.io/productive-ui/cases/) |
 
-[Explore all work](https://susuky.github.io/productive-ui/work/) includes shops, creative studios, learning, repair and media tools. Browser demos, local apps and design cases have explicit entry modes. Their useful outputs stay available as products.
+[Explore all work](https://susuky.github.io/productive-ui/work/) by task or interface type. Each product’s **Files** menu leads to its brief, available sample, source, checks and license. Browser demos, local apps and design cases have explicit entry modes. Their useful outputs stay available as products.
+
+Independent reviewers operated eight products at desktop, 390 px and 320 px. [Replay the saved files, exports, original failures and repairs](research/work-continuity/).
 
 ## What the skill does
 

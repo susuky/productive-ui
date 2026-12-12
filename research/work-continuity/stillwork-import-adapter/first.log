@@ -1,0 +1,52 @@
+
+> productive-ui@0.8.0 test:work
+> node scripts/verify-work-continuity.mjs && node scripts/work-products/film-test.mjs && node scripts/work-products/player-test.mjs && node scripts/work-products/fair-test.mjs && python3 scripts/work-products/check-bill.py && node scripts/work-products/geom-test.mjs && node scripts/work-products/court-test.mjs && node scripts/work-products/mend-test.mjs
+
+Chrome 159.0.8154.6
+Scope 1440 4,500 → 4,950 (+450), independent print, transfer, re-edit, currency, clean copy
+Scope 390 4,500 → 4,950 (+450), independent print, transfer, re-edit, currency, clean copy
+Scope 320 4,500 → 4,950 (+450), independent print, transfer, re-edit, currency, clean copy
+Recall 1440 2 cards, exact schedule and queue, current/CSV choice, transfer, undo, mixed 1 new + 2 identical + 1 conflict
+Recall 390 2 cards, exact schedule and queue, current/CSV choice, transfer, undo, mixed 1 new + 2 identical + 1 conflict
+Recall 320 2 cards, exact schedule and queue, current/CSV choice, transfer, undo, mixed 1 new + 2 identical + 1 conflict
+Loomlet 1440 54 → 34, EAAAFBFAAAE / 627, offline, transfer and undo → 54 / 407, single steps, first and last rows
+Loomlet 390 54 → 34, EAAAFBFAAAE / 627, offline, transfer and undo → 54 / 407, single steps, first and last rows
+Loomlet 320 54 → 34, EAAAFBFAAAE / 627, offline, transfer and undo → 54 / 407, single steps, first and last rows
+Release Queue 1440 2 selected, 8 total/3 filtered, cancel, reload, undo, hidden rows excluded, archive and restore
+Release Queue 390 2 selected, 8 total/3 filtered, cancel, reload, undo, hidden rows excluded, archive and restore
+Release Queue 320 2 selected, 8 total/3 filtered, cancel, reload, undo, hidden rows excluded, archive and restore
+Stillwork workspace 1440 836 5
+demo 1440 locator.waitFor: Timeout 8000ms exceeded.
+Call log:
+[2m  - waiting for locator('#notes-import-dialog') to be hidden[22m
+[2m    20 × locator resolved to visible <dialog open="" id="notes-import-dialog" aria-labelledby="notes-import-title">…</dialog>[22m
+
+    at fixture (/home/nvidia/ping/productive-ui/scripts/verify-work-continuity.mjs:392:43)
+    at async stillwork (/home/nvidia/ping/productive-ui/scripts/verify-work-continuity.mjs:462:3)
+    at async file:///home/nvidia/ping/productive-ui/scripts/verify-work-continuity.mjs:483:9 {
+  log: [
+    "  - waiting for locator('#notes-import-dialog') to be hidden",
+    '    20 × locator resolved to visible <dialog open="" id="notes-import-dialog" aria-labelledby="notes-import-title">…</dialog>'
+  ],
+  name: 'TimeoutError'
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 8000ms exceeded.
+Call log:
+[2m  - waiting for locator('#notes-import-dialog') to be hidden[22m
+[2m    20 × locator resolved to visible <dialog open="" id="notes-import-dialog" aria-labelledby="notes-import-title">…</dialog>[22m
+
+    at fixture (/home/nvidia/ping/productive-ui/scripts/verify-work-continuity.mjs:392:43)
+    at async stillwork (/home/nvidia/ping/productive-ui/scripts/verify-work-continuity.mjs:462:3)
+    at async file:///home/nvidia/ping/productive-ui/scripts/verify-work-continuity.mjs:483:9 {
+  log: [
+    "  - waiting for locator('#notes-import-dialog') to be hidden",
+    '    20 × locator resolved to visible <dialog open="" id="notes-import-dialog" aria-labelledby="notes-import-title">…</dialog>'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.15.0

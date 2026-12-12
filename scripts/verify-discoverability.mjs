@@ -86,8 +86,8 @@ try{
    const wc=await browser.newContext({viewport:{width,height}});const wp=await wc.newPage();
    await wp.goto(origin+'/work/',{waitUntil:'networkidle'});
    check(await visibleCards(wp)===catalog.length,'Work '+width+': all catalog entries');
-   check(await wp.locator('.work-details a').count()===catalog.length,'Work '+width+': source for every entry');
-   const filter=async value=>{if(width>600){await wp.locator('.work-filters button[value="'+value+'"]').click();}else{await wp.locator('#project-type').selectOption(value);}};
+   check(await wp.locator('.work-details a[aria-label^="Source for "]').count()===catalog.length,'Work '+width+': source for every entry');
+   const filter=async value=>{await wp.locator('#project-type').selectOption(value);};
    await filter('browser');check(await visibleCards(wp)===catalog.filter(p=>p.access==='browser').length,'Work '+width+': usable filter');
    await filter('case');check(await visibleCards(wp)===catalog.filter(p=>p.access==='case').length,'Work '+width+': case filter');
    await wp.goBack();check(new URL(wp.url()).searchParams.get('type')==='browser','Work '+width+': previous filter URL');
@@ -107,7 +107,16 @@ try{
    await wp.locator('#project-search').fill('no-such-product-000');check(await wp.locator('#work-empty').isVisible(),'Work '+width+': empty recovery visible');
    await wp.locator('#reset-projects').click();check(await visibleCards(wp)===catalog.length,'Work '+width+': reset restores entries');
    check(await wp.evaluate(()=>document.activeElement.id==='project-search'),'Work '+width+': reset returns keyboard focus');
-   check(await wp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Work '+width+': no overflow');
+   await wp.locator('#project-job').selectOption('learn');await wp.locator('#project-format').selectOption('cards');
+    check((await wp.locator('.work-card:visible h2').allTextContents()).join()==='Recall','Work '+width+': combine task and interface type');
+    await wp.locator('#project-job').selectOption('all');await wp.locator('#project-format').selectOption('all');
+    const files=wp.locator('#stillwork .work-files');await files.locator('summary').click();
+    const getting=wp.waitForEvent('download');await files.locator('a[download]').click();
+    const example=JSON.parse(await readFile(await (await getting).path(),'utf8'));
+    const original=JSON.parse(await readFile('scripts/fixtures/stillwork-workspace.json','utf8'));
+    check(JSON.stringify(example)===JSON.stringify(original),'Work '+width+': download the complete original workspace');
+    await wp.keyboard.press('Escape');check(!(await files.getAttribute('open')),'Work '+width+': Escape closes Files');
+    check(await wp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Work '+width+': no overflow');
    await wp.screenshot({path:resolve(out,'work-'+width+'.jpg'),type:'jpeg',quality:85});
    if(width===1440){for(const item of catalog){const url=new URL(item.href,origin+'/work/').href;const response=await wc.request.get(url);check(response.status()===200,'Work entry: '+item.name);const img=await wc.request.get(new URL(item.image,origin+'/work/').href);check(img.status()===200,'Work image: '+item.name);}}
    for(const path of ['/ui-design-skill/','/evidence/','/compare/']){

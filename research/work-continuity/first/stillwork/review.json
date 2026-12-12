@@ -1,0 +1,165 @@
+{
+  "name": "Stillwork",
+  "purpose": "對話草稿與封存",
+  "functional": "從空白工作區的 Transfer 匯入 scripts/fixtures/stillwork-workspace.json。Leo Martin #1041 填草稿，切到 Documents 後回 Conversations，保留原對話和完整草稿。保存回覆、封存、Undo、重載與跨環境匯入後，回覆一筆，草稿清空。",
+  "interactionRecovery": "手機以工作區選單切換，回復時捲到輸入處。桌面 Ctrl+Enter，手機 Save reply。首次啟動需另備範例檔，見問題 2。",
+  "codeDocs": "demo.js 的空白狀態與移轉入口可實際操作。首輪入口欠缺可重現示例，後續另行驗收。",
+  "issues": [
+    {
+      "id": 2,
+      "app": "stillwork",
+      "severity": "低",
+      "title": "首輪公開入口缺少重現 #1041 的示例",
+      "reproduce": "以全新瀏覽器進 Work，查看 Stillwork Files，再進入應用與 Transfer。首輪為 New conversation，Work 只有 Brief、Source、License，Transfer 提供匯入匯出。",
+      "impact": "訪客需自行取得範例工作區才能重現 #1041。空白工作區可正常建立新對話。",
+      "accept": "Work 或 Transfer 可取得可匯入的範例工作區。作者其後新增了入口，修正驗收交下一輪。",
+      "evidence": [
+        "work/1440-controls.txt",
+        "stillwork/320-start.png",
+        "stillwork/1440-start.png"
+      ]
+    }
+  ],
+  "results": {
+    "1440": {
+      "name": "stillwork",
+      "w": 1440,
+      "browser": "152.0.7977.82",
+      "steps": [
+        [
+          "return",
+          [
+            true,
+            "The CSV contains only the current view. I will prepare a separate archive export."
+          ]
+        ],
+        [
+          "undo",
+          ".com\nWaiting\n#1041\nJust now\nHi Alex,\n\nI am putting together our monthly report. Does the CSV export include archived records, or just the items in the current view?\n\nI need both for the finance team.\n\nThanks,\nLeo\nSaved reply\nJust now\nDownload\n\nThe CSV contains only the current view. I will prepare a separate archive export.\n\nReply to Leo\nCtrl / ⌘ + Enter\nSave reply\nConversation restored."
+        ],
+        [
+          "exported",
+          {
+            "id": 1041,
+            "name": "Leo Martin",
+            "email": "leo@example.com",
+            "time": "12m",
+            "subject": "A quick question about exports",
+            "preview": "Does the CSV include archived records too?",
+            "body": "Hi Alex,\n\nI am putting together our monthly report. Does the CSV export include archived records, or just the items in the current view?\n\nI need both for the finance team.\n\nThanks,\nLeo",
+            "status": "waiting",
+            "color": "orange",
+            "replies": [
+              "The CSV contains only the current view. I will prepare a separate archive export."
+            ],
+            "draft": ""
+          }
+        ]
+      ],
+      "completed": true,
+      "errors": [],
+      "dialogs": []
+    },
+    "390": {
+      "name": "stillwork",
+      "w": 390,
+      "browser": "152.0.7977.82",
+      "steps": [
+        [
+          "return",
+          [
+            true,
+            "The CSV contains only the current view. I will prepare a separate archive export."
+          ]
+        ],
+        [
+          "undo",
+          "artin\nleo@example.com\nWaiting\n#1041\nJust now\nHi Alex,\n\nI am putting together our monthly report. Does the CSV export include archived records, or just the items in the current view?\n\nI need both for the finance team.\n\nThanks,\nLeo\nSaved reply\nJust now\nDownload\n\nThe CSV contains only the current view. I will prepare a separate archive export.\n\nReply to Leo\nSave reply\nConversation restored."
+        ],
+        [
+          "exported",
+          {
+            "id": 1041,
+            "name": "Leo Martin",
+            "email": "leo@example.com",
+            "time": "12m",
+            "subject": "A quick question about exports",
+            "preview": "Does the CSV include archived records too?",
+            "body": "Hi Alex,\n\nI am putting together our monthly report. Does the CSV export include archived records, or just the items in the current view?\n\nI need both for the finance team.\n\nThanks,\nLeo",
+            "status": "waiting",
+            "color": "orange",
+            "replies": [
+              "The CSV contains only the current view. I will prepare a separate archive export."
+            ],
+            "draft": ""
+          }
+        ]
+      ],
+      "completed": true,
+      "errors": [],
+      "dialogs": []
+    },
+    "320": {
+      "name": "stillwork",
+      "w": 320,
+      "browser": "152.0.7977.82",
+      "steps": [
+        [
+          "return",
+          [
+            true,
+            "The CSV contains only the current view. I will prepare a separate archive export."
+          ]
+        ],
+        [
+          "undo",
+          "artin\nleo@example.com\nWaiting\n#1041\nJust now\nHi Alex,\n\nI am putting together our monthly report. Does the CSV export include archived records, or just the items in the current view?\n\nI need both for the finance team.\n\nThanks,\nLeo\nSaved reply\nJust now\nDownload\n\nThe CSV contains only the current view. I will prepare a separate archive export.\n\nReply to Leo\nSave reply\nConversation restored."
+        ],
+        [
+          "exported",
+          {
+            "id": 1041,
+            "name": "Leo Martin",
+            "email": "leo@example.com",
+            "time": "12m",
+            "subject": "A quick question about exports",
+            "preview": "Does the CSV include archived records too?",
+            "body": "Hi Alex,\n\nI am putting together our monthly report. Does the CSV export include archived records, or just the items in the current view?\n\nI need both for the finance team.\n\nThanks,\nLeo",
+            "status": "waiting",
+            "color": "orange",
+            "replies": [
+              "The CSV contains only the current view. I will prepare a separate archive export."
+            ],
+            "draft": ""
+          }
+        ]
+      ],
+      "completed": true,
+      "errors": [],
+      "dialogs": []
+    }
+  },
+  "evidence": [
+    "stillwork/1440-start.png",
+    "stillwork/1440-resumed.png",
+    "stillwork/1440-reply.png",
+    "stillwork/1440-archived.png",
+    "stillwork/1440-undo.png",
+    "stillwork/1440-workspace.json",
+    "stillwork/1440-transfer.png",
+    "stillwork/390-start.png",
+    "stillwork/390-resumed.png",
+    "stillwork/390-reply.png",
+    "stillwork/390-archived.png",
+    "stillwork/390-undo.png",
+    "stillwork/390-workspace.json",
+    "stillwork/390-transfer.png",
+    "stillwork/320-start.png",
+    "stillwork/320-resumed.png",
+    "stillwork/320-reply.png",
+    "stillwork/320-archived.png",
+    "stillwork/320-undo.png",
+    "stillwork/320-workspace.json",
+    "stillwork/320-transfer.png"
+  ]
+}

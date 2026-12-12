@@ -1,0 +1,112 @@
+
+> productive-ui@0.8.0 test:work
+> node scripts/verify-work-continuity.mjs && node scripts/work-products/film-test.mjs && node scripts/work-products/player-test.mjs && node scripts/work-products/fair-test.mjs && python3 scripts/work-products/check-bill.py && node scripts/work-products/geom-test.mjs && node scripts/work-products/court-test.mjs && node scripts/work-products/mend-test.mjs
+
+Chrome 159.0.8154.6
+Scope 1440 4,500 → 4,950 (+450), independent print, transfer, re-edit, currency, clean copy
+Scope 390 4,500 → 4,950 (+450), independent print, transfer, re-edit, currency, clean copy
+Scope 320 4,500 → 4,950 (+450), independent print, transfer, re-edit, currency, clean copy
+Recall 1440 2 cards, exact schedule and queue, current/CSV choice, transfer, undo, mixed 1 new + 2 identical + 1 conflict
+Recall 390 2 cards, exact schedule and queue, current/CSV choice, transfer, undo, mixed 1 new + 2 identical + 1 conflict
+Recall 320 2 cards, exact schedule and queue, current/CSV choice, transfer, undo, mixed 1 new + 2 identical + 1 conflict
+Loomlet 1440 54 → 34, EAAAFBFAAAE / 627, offline, transfer and undo → 54 / 407, single steps, first and last rows
+Loomlet 390 54 → 34, EAAAFBFAAAE / 627, offline, transfer and undo → 54 / 407, single steps, first and last rows
+Loomlet 320 54 → 34, EAAAFBFAAAE / 627, offline, transfer and undo → 54 / 407, single steps, first and last rows
+Release Queue 1440 2 selected, 8 total/3 filtered, cancel, reload, undo, hidden rows excluded, archive and restore
+Release Queue 390 2 selected, 8 total/3 filtered, cancel, reload, undo, hidden rows excluded, archive and restore
+Release Queue 320 2 selected, 8 total/3 filtered, cancel, reload, undo, hidden rows excluded, archive and restore
+Stillwork workspace 1440 836 5
+Stillwork 1440 #1041, draft and selection on return, save, text download, archive/undo, transfer
+Stillwork workspace 390 579 4
+Stillwork 390 #1041, draft and selection on return, save, text download, archive/undo, transfer
+Stillwork workspace 320 419 2
+Stillwork 320 #1041, draft and selection on return, save, text download, archive/undo, transfer
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: film-1440-900 accessibility findings
++ actual - expected
+
++ [
++   {
++     description: 'Ensure that elements labelled through their content must have their visible text as part of their accessible name',
++     help: 'Elements must have their visible text as part of their accessible name',
++     helpUrl: 'https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright',
++     id: 'label-content-name-mismatch',
++     impact: 'serious',
++     nodes: [
++       {
++         all: [],
++         any: [
++           {
++             data: null,
++             id: 'label-content-name-mismatch',
++             impact: 'serious',
++             message: 'Text inside the element is not included in the accessible name',
++             relatedNodes: []
++           }
++         ],
++         failureSummary: 'Fix any of the following:\n' +
++           '  Text inside the element is not included in the accessible name',
++         html: '<a href="https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio" aria-label="Source code by susuky on GitHub">susuky<span> / Source</span></a>',
++         impact: 'serious',
++         none: [],
++         target: [
++           'nav > a:nth-child(1)'
++         ]
++       }
++     ],
++     tags: [
++       'cat.semantics',
++       'wcag21a',
++       'wcag253',
++       'EN-301-549',
++       'EN-9.2.5.3',
++       'RGAAv4',
++       'RGAA-6.1.5'
++     ]
++   }
++ ]
+- []
+
+    at audit (file:///home/nvidia/ping/productive-ui/scripts/work-products/helpers.mjs:59:9)
+    at async file:///home/nvidia/ping/productive-ui/scripts/work-products/film-test.mjs:13:2 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [
+    {
+      id: 'label-content-name-mismatch',
+      impact: 'serious',
+      tags: [
+        'cat.semantics',
+        'wcag21a',
+        'wcag253',
+        'EN-301-549',
+        'EN-9.2.5.3',
+        'RGAAv4',
+        'RGAA-6.1.5'
+      ],
+      description: 'Ensure that elements labelled through their content must have their visible text as part of their accessible name',
+      help: 'Elements must have their visible text as part of their accessible name',
+      helpUrl: 'https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright',
+      nodes: [
+        {
+          any: [ [Object] ],
+          all: [],
+          none: [],
+          impact: 'serious',
+          html: '<a href="https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio" aria-label="Source code by susuky on GitHub">susuky<span> / Source</span></a>',
+          target: [ 'nav > a:nth-child(1)' ],
+          failureSummary: 'Fix any of the following:\n' +
+            '  Text inside the element is not included in the accessible name'
+        }
+      ]
+    }
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

@@ -40,7 +40,7 @@ function render(){
     return '<article class="session '+(cf.length?'overlap':'')+(changed?' is-updated':'')+((s.notes||'').length>160?' has-long-note':'')+'" data-id="'+s.id+'">'+
       '<div class="time"><span class="start">'+clockMarkup(s.start)+'</span><span class="end"><span class="end-prefix">until </span>'+clockMarkup(s.end)+'</span></div>'+
       '<div class="session-info"><h3>'+esc(s.title)+(changed?'<span class="saved-mark" role="img" aria-label="Saved">✓</span>':'')+'</h3>'+
-      '<p class="meta"><span class="category cat-'+s.category.toLowerCase()+'"></span><span class="station">'+esc(s.station)+'</span>'+
+      '<p class="meta"><span class="category cat-'+esc(s.category.toLowerCase())+'"></span><span class="station">'+esc(s.station)+'</span>'+
       '<button type="button" class="note-toggle" data-notes="'+s.id+'" aria-label="Notes for '+esc(s.title)+'" aria-expanded="'+expanded+'" aria-controls="notes-'+s.id+'">Notes <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button></p></div>'+
       '<div class="assignment">'+(cf.length?overlapButtons(s,cf):'<div class="people">'+peopleHTML(s.volunteers)+'</div>')+'</div>'+
       '<button class="edit '+(pending?'resume-draft':s.volunteers.length?'':'assign')+'" data-edit="'+s.id+'" aria-label="'+(pending?'Resume draft for ':s.volunteers.length?'Edit ':'Assign ')+esc(s.title)+'">'+(pending?'Resume':s.volunteers.length?'Edit':'Assign')+'</button>'+
@@ -386,3 +386,46 @@ $('#overlap-form').addEventListener('submit',e=>{
 });
 
 if(!loadedSaved)save();render();
+
+
+// Carry the editable schedule, drafts and undo history to another device.
+function workspaceDocument(){
+ return {format:'mend-workspace',version:1,sessions,history,sessionDrafts:[...sessionDrafts],noteDrafts:[...noteDrafts],
+  view:{volunteer:$('#filter').value,overlapsOnly,openNotes:[...openNotes]}};
+}
+$('#export-workspace').onclick=()=>download(JSON.stringify(workspaceDocument(),null,2)+'\n','application/json','mend-workspace.json');
+$('#open-workspace').onclick=()=>{$('.export').open=false;$('#workspace-file').click()};
+let incomingWorkspace=null;
+$('#workspace-file').onchange=async()=>{
+ const file=$('#workspace-file').files[0];if(!file)return;
+ incomingWorkspace=null;$('#workspace-open').disabled=true;$('#workspace-message').textContent='';$('#workspace-dialog').showModal();
+ try{
+  const data=JSON.parse(await file.text());
+  const validRows=rows=>Array.isArray(rows)&&rows.length===6&&new Set(rows.map(s=>s.id)).size===6&&rows.every(s=>
+   SEED.some(item=>item.id===s.id)&&['title','station','category','notes','start','end'].every(k=>typeof s[k]==='string')&&
+   /^\d{2}:\d{2}$/.test(s.start)&&/^\d{2}:\d{2}$/.test(s.end)&&s.end>s.start&&
+   Array.isArray(s.volunteers)&&s.volunteers.every(id=>PEOPLE.some(person=>person.id===id)));
+  if(data.format!=='mend-workspace'||data.version!==1||!validRows(data.sessions)||!Array.isArray(data.history)||!data.history.every(validRows)||
+   !Array.isArray(data.sessionDrafts)||!Array.isArray(data.noteDrafts))throw new Error('Choose a workspace downloaded from MEND.');
+  incomingWorkspace=data;
+  $('#workspace-message').textContent='Open '+data.sessions.length+' sessions and '+new Set([...data.sessionDrafts,...data.noteDrafts].map(([id])=>id)).size+' drafts. This replaces the schedule on this device.';
+  $('#workspace-open').disabled=false;$('#workspace-open').focus();
+ }catch(e){$('#workspace-message').textContent=e instanceof SyntaxError?'Choose a workspace downloaded from MEND.':e.message;}
+ $('#workspace-file').value='';
+};
+$('#workspace-cancel').onclick=()=>{$('#workspace-dialog').close();$('.export summary').focus()};
+$('#workspace-open').onclick=()=>{
+ if(!incomingWorkspace)return;
+ const before={sessions,history};
+ sessions=structuredClone(incomingWorkspace.sessions);history=structuredClone(incomingWorkspace.history);
+ if(!save()){sessions=before.sessions;history=before.history;$('#workspace-message').textContent='Could not save on this device. Try opening the workspace again.';return;}
+ sessionDrafts.clear();for(const [id,draft] of incomingWorkspace.sessionDrafts)sessionDrafts.set(id,structuredClone(draft));
+ noteDrafts.clear();for(const [id,note] of incomingWorkspace.noteDrafts)noteDrafts.set(id,note);
+ storeSessionDrafts();lastChange=null;
+ const view=incomingWorkspace.view||{};
+ $('#filter').value=PEOPLE.some(p=>p.id===view.volunteer)?view.volunteer:'all';overlapsOnly=Boolean(view.overlapsOnly);
+ openNotes.clear();for(const id of view.openNotes||[])if(sessions.some(s=>s.id===id))openNotes.add(id);
+ rememberView();render();$('#workspace-dialog').close();$('#summary').textContent='Workspace opened · '+draftIds().size+' drafts to finish';incomingWorkspace=null;$('.export summary').focus();
+};
+
+$('#workspace-dialog').addEventListener('close',()=>$('.export summary').focus());

@@ -12,7 +12,8 @@
     "test:audit": "node scripts/verify-audit-cli.mjs && node skills/productive-ui/scripts/text-enlargement.test.mjs && node scripts/verify-independent-audit.mjs",
     "test:export": "python3 scripts/export-design-system.test.py",
     "test:diagram": "python3 scripts/read-diagram.test.py -v && python3 scripts/read-editorial-diagram.test.py -v",
-    "check:local": "bash scripts/check-local.sh"
+    "check:local": "bash scripts/check-local.sh",
+    "test:work": "node scripts/verify-work-continuity.mjs && node scripts/work-products/film-test.mjs && node scripts/work-products/player-test.mjs && node scripts/work-products/fair-test.mjs && python3 scripts/work-products/check-bill.py && node scripts/work-products/geom-test.mjs && node scripts/work-products/court-test.mjs && node scripts/work-products/mend-test.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

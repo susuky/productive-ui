@@ -1,0 +1,42 @@
+const {run,fixture,fs,assert,D,path}=require('./browser.cjs');
+run(async({page,base,press,snap,upload,download,w})=>{
+const sample='[aria-label="Sample for Stillwork"]',trans='summary[aria-label="Transfer"]',scene=async name=>{if(w<500)await press('.scene-picker summary');await press('button[data-scene="'+name+'"]:visible')};
+await page.goto(base+'work/');
+await press('[aria-label="Files for Stillwork"]');
+await snap('work-files');
+const link=await page.locator(sample).getAttribute('href'); console.log('Work link',w,link);
+const events=[];page.on('download',d=>events.push(d));
+await press(sample);
+await page.waitForTimeout(600);
+if(events.length){await events[0].saveAs(path.join(D,w+'-work-download.json'));console.log('work download',w,events[0].suggestedFilename());}
+else{await snap('work-raw');console.log('work response',w,page.url(),await page.evaluate(()=>document.contentType));const content=await page.locator('pre').first().textContent();fs.writeFileSync(path.join(D,w+'-work-raw.json'),content);assert.deepEqual(JSON.parse(content),JSON.parse(fs.readFileSync(fixture)));await page.goBack()}
+await press('[aria-label="Stillwork Open app"]');
+await page.waitForTimeout(450);
+await snap('inbox');
+await press(trans);await snap('transfer');
+const file=await download('.demo-options a[download]','transfer-download.json');
+assert.deepEqual(JSON.parse(fs.readFileSync(file)),JSON.parse(fs.readFileSync(fixture)));
+if(!await page.locator('#import-workspace').isVisible())await press(trans);
+await upload('#import-workspace',file);
+await snap('import-confirm'); await press(page.getByRole('button',{name:'Import workspace',exact:true}).last());
+const opened=await snap('imported');console.log('imported',w,opened.text.slice(0,240));
+const leo=page.getByText('Leo Martin',{exact:true}).first();
+await press(leo);
+const thread=await snap('leo');if(w===320)console.log(thread.aria.slice(-2100));
+const content='Leo 測試工作區 '+w+' Please check the archive filter.';
+await page.locator('#reply-text').fill(content);await snap('draft');
+await scene('editor'); await snap('documents');await scene('inbox');
+assert.equal(await page.locator('#reply-text').inputValue(),content);
+await snap('draft-returned');await page.reload();await page.waitForTimeout(250);
+await snap('draft-reload');
+assert.equal(await page.locator('#reply-text').inputValue(),content);
+if(!await page.locator('#reply-text').isVisible())await press(page.getByText('Leo Martin',{exact:true}).first());
+await press('#send-reply');await snap('replied');
+assert.equal(await page.locator('#reply-text').inputValue(),'');
+if(!await page.locator('#archive-ticket').isVisible())await press(page.locator('details').filter({has:page.locator('#archive-ticket')}).locator('summary'));
+await press('#archive-ticket');await snap('archived');
+await press(page.getByRole('button',{name:'Undo',exact:true}));await snap('undo');
+await press(trans);const out=await download('#export-workspace','restored-workspace.json'); const item=JSON.parse(fs.readFileSync(out)).workspace.tickets.find(t=>t.id===1041);
+console.log(w,item);
+assert.ok(item.status!=='archived');assert.deepEqual(item.replies,[content]);assert.equal(item.draft,'');
+});

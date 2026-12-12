@@ -1,0 +1,519 @@
+{
+  "name": "Area Studio",
+  "purpose": "動手切割與列印教材",
+  "functional": "空白平行四邊形由 (4,2) 至 (4,7) 實切，復原後匯入 sample.json。B 向右八格拼合。由 SVG 頂點獨立以鞋帶公式驗得 27.5 加 7.5 等於 35，外框 7 乘 5。答案 35 核對、重載、移轉和分開列印均成功。題目頁留白，解答頁有步驟與算式。",
+  "interactionRecovery": "桌面聚焦畫布後 Enter、方向鍵及 Enter 切割，手機兩點觸控。未填答就公開等式，見問題 1。",
+  "codeDocs": "原版 app.js 完成拼合時在結果區直接顯示算式，早於 Check。首輪證據保留修改前畫面。",
+  "issues": [
+    {
+      "id": 1,
+      "app": "area-studio",
+      "severity": "中",
+      "title": "答題前先顯示答案",
+      "reproduce": "匯入 sample.json，讓 B 向右八格，保留空白答案。畫面先顯示 Rectangle complete · 7 × 5 = 35 square units，再詢問原面積。",
+      "impact": "學生可以照抄結果，削弱數格與推導面積的練習。",
+      "accept": "拼合時只提示完成，答對後再顯示算式。",
+      "evidence": [
+        "area-studio/1440-before-guess.png",
+        "area-studio/390-before-guess.png",
+        "area-studio/320-before-guess.png"
+      ]
+    }
+  ],
+  "results": {
+    "1440": {
+      "name": "area-studio",
+      "w": 1440,
+      "browser": "152.0.7977.82",
+      "steps": [
+        [
+          "initial",
+          [
+            [
+              [
+                4,
+                2
+              ],
+              [
+                11,
+                2
+              ],
+              [
+                8,
+                7
+              ],
+              [
+                1,
+                7
+              ]
+            ]
+          ]
+        ],
+        [
+          "cut",
+          [
+            [
+              [
+                4,
+                2
+              ],
+              [
+                11,
+                2
+              ],
+              [
+                8,
+                7
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            [
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                1,
+                7
+              ]
+            ]
+          ]
+        ],
+        [
+          "loaded",
+          [
+            [
+              [
+                4,
+                2
+              ],
+              [
+                11,
+                2
+              ],
+              [
+                8,
+                7
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                7
+              ],
+              [
+                0,
+                7
+              ]
+            ]
+          ]
+        ],
+        [
+          "reassembled",
+          [
+            [
+              [
+                4,
+                2
+              ],
+              [
+                11,
+                2
+              ],
+              [
+                8,
+                7
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            [
+              [
+                11,
+                2
+              ],
+              [
+                11,
+                7
+              ],
+              [
+                8,
+                7
+              ]
+            ]
+          ]
+        ],
+        [
+          "verdict",
+          "gle.\n\n←\n↑\n↓\n→\nMy pieces\nReset\nA\n27.5\nB\n7.5\nRectangle complete · 7 × 5 = 35 square units\nWhat is the original area?\nsquare units\nCheck\n\nCorrect! The same pieces fill the rectangle.\n\nHow do you know?\nMy steps (4)\n\nSaved locally"
+        ],
+        [
+          "pdf question",
+          "  12\n                0\n                1\n                2\n                3\n                4\n                                              A\n                5\n                6\n                7\n                8\n                9\n\n\n\nArea __________ square units\nExplain your reasoning.\n\f"
+        ],
+        [
+          "pdf solution",
+          "ets the other sloping edge.\n\n7 × 5 = 35 square units\nThe base stays 7 units long. The perpendicular height is 5 units. The sloping side is longer\nthan the height.\nThe pieces cover the entire rectangle. Every part appears once, with no overlap or gap. The\noriginal shape has the same area.\n\f"
+        ]
+      ],
+      "completed": true,
+      "errors": [],
+      "dialogs": []
+    },
+    "390": {
+      "name": "area-studio",
+      "w": 390,
+      "browser": "152.0.7977.82",
+      "steps": [
+        [
+          "initial",
+          [
+            [
+              [
+                4,
+                2
+              ],
+              [
+                11,
+                2
+              ],
+              [
+                8,
+                7
+              ],
+              [
+                1,
+                7
+              ]
+            ]
+          ]
+        ],
+        [
+          "cut",
+          [
+            [
+              [
+                4,
+                2
+              ],
+              [
+                11,
+                2
+              ],
+              [
+                8,
+                7
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            [
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                1,
+                7
+              ]
+            ]
+          ]
+        ],
+        [
+          "loaded",
+          [
+            [
+              [
+                4,
+                2
+              ],
+              [
+                11,
+                2
+              ],
+              [
+                8,
+                7
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                7
+              ],
+              [
+                0,
+                7
+              ]
+            ]
+          ]
+        ],
+        [
+          "reassembled",
+          [
+            [
+              [
+                4,
+                2
+              ],
+              [
+                11,
+                2
+              ],
+              [
+                8,
+                7
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            [
+              [
+                11,
+                2
+              ],
+              [
+                11,
+                7
+              ],
+              [
+                8,
+                7
+              ]
+            ]
+          ]
+        ],
+        [
+          "verdict",
+          "gle.\n\n←\n↑\n↓\n→\nMy pieces\nReset\nA\n27.5\nB\n7.5\nRectangle complete · 7 × 5 = 35 square units\nWhat is the original area?\nsquare units\nCheck\n\nCorrect! The same pieces fill the rectangle.\n\nHow do you know?\nMy steps (4)\n\nSaved locally"
+        ],
+        [
+          "pdf question",
+          "  12\n                0\n                1\n                2\n                3\n                4\n                                              A\n                5\n                6\n                7\n                8\n                9\n\n\n\nArea __________ square units\nExplain your reasoning.\n\f"
+        ],
+        [
+          "pdf solution",
+          "ets the other sloping edge.\n\n7 × 5 = 35 square units\nThe base stays 7 units long. The perpendicular height is 5 units. The sloping side is longer\nthan the height.\nThe pieces cover the entire rectangle. Every part appears once, with no overlap or gap. The\noriginal shape has the same area.\n\f"
+        ]
+      ],
+      "completed": true,
+      "errors": [],
+      "dialogs": []
+    },
+    "320": {
+      "name": "area-studio",
+      "w": 320,
+      "browser": "152.0.7977.82",
+      "steps": [
+        [
+          "initial",
+          [
+            [
+              [
+                4,
+                2
+              ],
+              [
+                11,
+                2
+              ],
+              [
+                8,
+                7
+              ],
+              [
+                1,
+                7
+              ]
+            ]
+          ]
+        ],
+        [
+          "cut",
+          [
+            [
+              [
+                4,
+                2
+              ],
+              [
+                11,
+                2
+              ],
+              [
+                8,
+                7
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            [
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                1,
+                7
+              ]
+            ]
+          ]
+        ],
+        [
+          "loaded",
+          [
+            [
+              [
+                4,
+                2
+              ],
+              [
+                11,
+                2
+              ],
+              [
+                8,
+                7
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                7
+              ],
+              [
+                0,
+                7
+              ]
+            ]
+          ]
+        ],
+        [
+          "reassembled",
+          [
+            [
+              [
+                4,
+                2
+              ],
+              [
+                11,
+                2
+              ],
+              [
+                8,
+                7
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            [
+              [
+                11,
+                2
+              ],
+              [
+                11,
+                7
+              ],
+              [
+                8,
+                7
+              ]
+            ]
+          ]
+        ],
+        [
+          "verdict",
+          "gle.\n\n←\n↑\n↓\n→\nMy pieces\nReset\nA\n27.5\nB\n7.5\nRectangle complete · 7 × 5 = 35 square units\nWhat is the original area?\nsquare units\nCheck\n\nCorrect! The same pieces fill the rectangle.\n\nHow do you know?\nMy steps (4)\n\nSaved locally"
+        ],
+        [
+          "pdf question",
+          "  12\n                0\n                1\n                2\n                3\n                4\n                                              A\n                5\n                6\n                7\n                8\n                9\n\n\n\nArea __________ square units\nExplain your reasoning.\n\f"
+        ],
+        [
+          "pdf solution",
+          "ets the other sloping edge.\n\n7 × 5 = 35 square units\nThe base stays 7 units long. The perpendicular height is 5 units. The sloping side is longer\nthan the height.\nThe pieces cover the entire rectangle. Every part appears once, with no overlap or gap. The\noriginal shape has the same area.\n\f"
+        ]
+      ],
+      "completed": true,
+      "errors": [],
+      "dialogs": []
+    }
+  },
+  "evidence": [
+    "area-studio/1440-cut.png",
+    "area-studio/1440-undone.png",
+    "area-studio/1440-sample.png",
+    "area-studio/1440-before-guess.png",
+    "area-studio/1440-solved.png",
+    "area-studio/1440-solved.json",
+    "area-studio/1440-question.pdf",
+    "area-studio/1440-solution.pdf",
+    "area-studio/390-cut.png",
+    "area-studio/390-undone.png",
+    "area-studio/390-sample.png",
+    "area-studio/390-before-guess.png",
+    "area-studio/390-solved.png",
+    "area-studio/390-solved.json",
+    "area-studio/390-question.pdf",
+    "area-studio/390-solution.pdf",
+    "area-studio/320-cut.png",
+    "area-studio/320-undone.png",
+    "area-studio/320-sample.png",
+    "area-studio/320-before-guess.png",
+    "area-studio/320-solved.png",
+    "area-studio/320-solved.json",
+    "area-studio/320-question.pdf",
+    "area-studio/320-solution.pdf"
+  ]
+}

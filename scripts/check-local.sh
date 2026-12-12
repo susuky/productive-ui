@@ -31,3 +31,7 @@ node scripts/verify-scope.mjs
 node scripts/verify-fieldwork.mjs
 node scripts/verify-recall.mjs
 node scripts/verify-discoverability.mjs
+
+export CONTINUITY_OUTPUT_DIR="$output/continuity"
+export WORK_PRODUCTS_OUTPUT_DIR="$output/work-products"
+npm run test:work

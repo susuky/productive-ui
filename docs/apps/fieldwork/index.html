@@ -78,7 +78,7 @@
       <section id="weaving" hidden>
         <div class="progress line">
           <h2 id="current" tabindex="-1"></h2>
-          <span id="repeat"></span>
+          <div><span id="repeat"></span><span id="mobileCount"></span></div>
         </div>
         <progress id="meter" aria-label="Rows woven"></progress>
         <div id="thread" aria-hidden="true"></div>
@@ -92,6 +92,12 @@
         <div class="line">
           <h2>Full bracelet</h2>
           <button id="dimensions"></button>
+          <form id="seek" hidden>
+            <label for="rowNumber">Next row</label>
+            <input id="rowNumber" required type="number" inputmode="numeric" min="1">
+            <button type="submit">Go</button>
+            <button type="button" id="undoJump" hidden>Undo jump</button>
+          </form>
         </div>
         <div id="strip"></div>
       </section>

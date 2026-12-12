@@ -1,0 +1,324 @@
+{
+  "name": "Release Queue",
+  "purpose": "批次改派與交付",
+  "functional": "空搜尋後切到 Blocked，只選 REL-107、105，批次改為 Mina。Undo 還原 Alex、Nora，103 一直是 Mina，篩選仍是 Blocked。實際 CSV 是復原後三筆。再次改派後重載仍為三個 Mina。",
+  "interactionRecovery": "兩筆已選與未選第三筆有可見 Saved 差異。以 Enter、Space 和觸控操作。手機 320 寬仍保留 Undo、CSV 及篩選。",
+  "codeDocs": "app.js 依目前視圖決定 CSV 內容，負責人與視圖分別保存。此產品以實際下載 CSV 驗證交付。",
+  "issues": [],
+  "results": {
+    "1440": {
+      "name": "release-queue",
+      "w": 1440,
+      "browser": "152.0.7977.82",
+      "steps": [
+        [
+          "original",
+          [
+            [
+              "REL-107",
+              "Alex"
+            ],
+            [
+              "REL-105",
+              "Nora"
+            ],
+            [
+              "REL-103",
+              "Mina"
+            ]
+          ]
+        ],
+        [
+          "assigned",
+          [
+            [
+              "REL-107",
+              "Mina"
+            ],
+            [
+              "REL-105",
+              "Mina"
+            ],
+            [
+              "REL-103",
+              "Mina"
+            ]
+          ]
+        ],
+        [
+          "undo",
+          [
+            [
+              "REL-107",
+              "Alex"
+            ],
+            [
+              "REL-105",
+              "Nora"
+            ],
+            [
+              "REL-103",
+              "Mina"
+            ]
+          ]
+        ],
+        [
+          "download",
+          "id,title,service,owner,status,notes\n\"REL-107\",\"Billing worker retry\",\"Billing\",\"Alex\",\"blocked\",\"Retry queue stalls after an expired lease.\"\n\"REL-105\",\"Image cache eviction\",\"Media\",\"Nora\",\"blocked\",\"Old image variants remain in the cache.\"\n\"REL-103\",\"Warehouse reconciliation\",\"Inventory\",\"Mina\",\"blocked\",\"Reconcile returned orders and available stock.\""
+        ],
+        [
+          "reloaded",
+          [
+            [
+              "REL-107",
+              "Alex"
+            ],
+            [
+              "REL-105",
+              "Nora"
+            ],
+            [
+              "REL-103",
+              "Mina"
+            ]
+          ]
+        ],
+        [
+          "saved",
+          [
+            [
+              "REL-107",
+              "Mina"
+            ],
+            [
+              "REL-105",
+              "Mina"
+            ],
+            [
+              "REL-103",
+              "Mina"
+            ]
+          ]
+        ]
+      ],
+      "completed": true,
+      "errors": [],
+      "dialogs": []
+    },
+    "390": {
+      "name": "release-queue",
+      "w": 390,
+      "browser": "152.0.7977.82",
+      "steps": [
+        [
+          "original",
+          [
+            [
+              "REL-107",
+              "Alex"
+            ],
+            [
+              "REL-105",
+              "Nora"
+            ],
+            [
+              "REL-103",
+              "Mina"
+            ]
+          ]
+        ],
+        [
+          "assigned",
+          [
+            [
+              "REL-107",
+              "Mina"
+            ],
+            [
+              "REL-105",
+              "Mina"
+            ],
+            [
+              "REL-103",
+              "Mina"
+            ]
+          ]
+        ],
+        [
+          "undo",
+          [
+            [
+              "REL-107",
+              "Alex"
+            ],
+            [
+              "REL-105",
+              "Nora"
+            ],
+            [
+              "REL-103",
+              "Mina"
+            ]
+          ]
+        ],
+        [
+          "download",
+          "id,title,service,owner,status,notes\n\"REL-107\",\"Billing worker retry\",\"Billing\",\"Alex\",\"blocked\",\"Retry queue stalls after an expired lease.\"\n\"REL-105\",\"Image cache eviction\",\"Media\",\"Nora\",\"blocked\",\"Old image variants remain in the cache.\"\n\"REL-103\",\"Warehouse reconciliation\",\"Inventory\",\"Mina\",\"blocked\",\"Reconcile returned orders and available stock.\""
+        ],
+        [
+          "reloaded",
+          [
+            [
+              "REL-107",
+              "Alex"
+            ],
+            [
+              "REL-105",
+              "Nora"
+            ],
+            [
+              "REL-103",
+              "Mina"
+            ]
+          ]
+        ],
+        [
+          "saved",
+          [
+            [
+              "REL-107",
+              "Mina"
+            ],
+            [
+              "REL-105",
+              "Mina"
+            ],
+            [
+              "REL-103",
+              "Mina"
+            ]
+          ]
+        ]
+      ],
+      "completed": true,
+      "errors": [],
+      "dialogs": []
+    },
+    "320": {
+      "name": "release-queue",
+      "w": 320,
+      "browser": "152.0.7977.82",
+      "steps": [
+        [
+          "original",
+          [
+            [
+              "REL-107",
+              "Alex"
+            ],
+            [
+              "REL-105",
+              "Nora"
+            ],
+            [
+              "REL-103",
+              "Mina"
+            ]
+          ]
+        ],
+        [
+          "assigned",
+          [
+            [
+              "REL-107",
+              "Mina"
+            ],
+            [
+              "REL-105",
+              "Mina"
+            ],
+            [
+              "REL-103",
+              "Mina"
+            ]
+          ]
+        ],
+        [
+          "undo",
+          [
+            [
+              "REL-107",
+              "Alex"
+            ],
+            [
+              "REL-105",
+              "Nora"
+            ],
+            [
+              "REL-103",
+              "Mina"
+            ]
+          ]
+        ],
+        [
+          "download",
+          "id,title,service,owner,status,notes\n\"REL-107\",\"Billing worker retry\",\"Billing\",\"Alex\",\"blocked\",\"Retry queue stalls after an expired lease.\"\n\"REL-105\",\"Image cache eviction\",\"Media\",\"Nora\",\"blocked\",\"Old image variants remain in the cache.\"\n\"REL-103\",\"Warehouse reconciliation\",\"Inventory\",\"Mina\",\"blocked\",\"Reconcile returned orders and available stock.\""
+        ],
+        [
+          "reloaded",
+          [
+            [
+              "REL-107",
+              "Alex"
+            ],
+            [
+              "REL-105",
+              "Nora"
+            ],
+            [
+              "REL-103",
+              "Mina"
+            ]
+          ]
+        ],
+        [
+          "saved",
+          [
+            [
+              "REL-107",
+              "Mina"
+            ],
+            [
+              "REL-105",
+              "Mina"
+            ],
+            [
+              "REL-103",
+              "Mina"
+            ]
+          ]
+        ]
+      ],
+      "completed": true,
+      "errors": [],
+      "dialogs": []
+    }
+  },
+  "evidence": [
+    "release-queue/1440-empty.png",
+    "release-queue/1440-assigned.png",
+    "release-queue/1440-undo.png",
+    "release-queue/1440-releases.csv",
+    "release-queue/1440-saved.png",
+    "release-queue/390-empty.png",
+    "release-queue/390-assigned.png",
+    "release-queue/390-undo.png",
+    "release-queue/390-releases.csv",
+    "release-queue/390-saved.png",
+    "release-queue/320-empty.png",
+    "release-queue/320-assigned.png",
+    "release-queue/320-undo.png",
+    "release-queue/320-releases.csv",
+    "release-queue/320-saved.png"
+  ]
+}

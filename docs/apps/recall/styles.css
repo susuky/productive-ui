@@ -256,7 +256,7 @@ dialog .line { gap: .5rem; }
 dialog > :not(:first-child), .field + .field { margin-block-start: 1rem; }
 dialog .actions { justify-content: end; margin-block-start: 1.3rem; }
 label { font-weight: 700; display: block; }
-input:not([type="checkbox"], [type="file"]), textarea {
+input:not([type="checkbox"], [type="file"], [type="radio"]), textarea {
   background: white;
   border: 1px solid #777362;
   border-radius: var(--radius);
@@ -387,3 +387,26 @@ dialog [aria-current] { color: white; }
     white-space: nowrap;
   }
 }
+
+/* CSV review replaces the input step, keeping the answer and its source together. */
+#panel button[hidden] { display: none; }
+#panel:has(.merge-counts) form { margin-block-start: .45rem; }
+#panel:has(.merge-counts) .actions { margin-block-start: .5rem; }
+#panel:has(.merge-counts) .actions button:first-child { margin-inline-end: auto; }
+#panel:has(.merge-counts) .preview { margin-block-start: 0; min-inline-size: 0; overflow-wrap: anywhere; }
+.merge-counts { display: flex; justify-content: space-between; flex-wrap: wrap; font-size: .9rem; gap: .4rem; color: #35445e; padding-block: .4rem .7rem; border-bottom: 1px solid #c5bba9; }
+.merge-counts b { color: var(--ink); font-size: 1.12em; }
+.answer-conflict { border: 0; min-inline-size: 0; margin: 0; padding: .3rem 0; }
+.answer-conflict legend { font-weight: 800; padding: 0; font-size: 1.1rem; }
+.answer-conflict > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.25rem), 1fr)); gap: .45rem; }
+.answer-conflict label { box-sizing: border-box; display: flex; gap: .35rem; border: 1px solid #958d7d; background: #fffefa; color: var(--ink); padding: .65rem .45rem; border-radius: .7rem; cursor: pointer; align-items: start; min-block-size: 48px; }
+.answer-conflict label:has(:checked) { background: var(--paper); border-color: #254263; box-shadow: inset 0 0 0 1px #254263; }
+.answer-conflict input[type="radio"] { accent-color: var(--ink); inline-size: 1.5rem; block-size: 1.5rem; margin: .1rem 0 0; flex: none; }
+.answer-conflict small { font-weight: 600; font-size: .805rem; color: #374b65; }
+.answer-conflict bdi { white-space: pre-wrap; }
+.answer-conflict .target { display: grid; font-size: .85rem; margin-block-end: .5rem; }
+.answer-conflict select { max-inline-size: 100%; min-inline-size: 0; }
+.preview details { border-top: 1px solid #c5bba9; }
+.preview summary { box-sizing: border-box; cursor: pointer; min-block-size: 44px; padding-block: .6rem; font-size: .92rem; font-weight: 700; }
+.preview details p { display: flex; justify-content: space-between; gap: .75em; padding-block: .45rem; }
+.preview details bdi:last-child { text-align: end; }

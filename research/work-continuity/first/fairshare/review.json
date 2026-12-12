@@ -1,0 +1,216 @@
+{
+  "name": "Fairshare",
+  "purpose": "個人、共同餐點與折扣",
+  "functional": "新建空帳單後另匯入 sample.json。CSV 由獨立 Python Decimal 檢查 7 列各自加總，以及四個金額欄的小計、折扣和合計。鴨肉按 2 比 1 分為 12.63 與 6.32。共享蛋糕 2.27、2.26、2.27。43.50 減 3.00，三人應付 13.87、12.88、13.75，共 40.50。",
+  "interactionRecovery": "鍵盤和觸控調整折扣至 4.01，畫面指出少 1.01 並停用 CSV。Undo 復原。改菜名後重載、JSON 轉移再匯出的 CSV 僅變更菜名。",
+  "codeDocs": "model.js 採整數分及餘數分配。verify_cents.py 獨立從下載 CSV 驗算，不讀產品函式。",
+  "issues": [],
+  "results": {
+    "1440": {
+      "name": "fairshare",
+      "w": 1440,
+      "browser": "152.0.7977.82",
+      "steps": [
+        [
+          "decimal",
+          {
+            "Crispy duck": [
+              "18.95",
+              "12.63",
+              "6.32",
+              "0.00"
+            ],
+            "Tea eggs": [
+              "5.25",
+              "0.00",
+              "5.25",
+              "0.00"
+            ],
+            "Chilli noodles": [
+              "12.50",
+              "0.00",
+              "0.00",
+              "12.50"
+            ],
+            "Sesame cake": [
+              "6.80",
+              "2.27",
+              "2.26",
+              "2.27"
+            ],
+            "Subtotal": [
+              "43.50",
+              "14.90",
+              "13.83",
+              "14.77"
+            ],
+            "Discount": [
+              "-3.00",
+              "-1.03",
+              "-0.95",
+              "-1.02"
+            ],
+            "Total": [
+              "40.50",
+              "13.87",
+              "12.88",
+              "13.75"
+            ]
+          }
+        ],
+        [
+          "restored",
+          "Crispy duck platter"
+        ]
+      ],
+      "completed": true,
+      "errors": [],
+      "dialogs": []
+    },
+    "390": {
+      "name": "fairshare",
+      "w": 390,
+      "browser": "152.0.7977.82",
+      "steps": [
+        [
+          "decimal",
+          {
+            "Crispy duck": [
+              "18.95",
+              "12.63",
+              "6.32",
+              "0.00"
+            ],
+            "Tea eggs": [
+              "5.25",
+              "0.00",
+              "5.25",
+              "0.00"
+            ],
+            "Chilli noodles": [
+              "12.50",
+              "0.00",
+              "0.00",
+              "12.50"
+            ],
+            "Sesame cake": [
+              "6.80",
+              "2.27",
+              "2.26",
+              "2.27"
+            ],
+            "Subtotal": [
+              "43.50",
+              "14.90",
+              "13.83",
+              "14.77"
+            ],
+            "Discount": [
+              "-3.00",
+              "-1.03",
+              "-0.95",
+              "-1.02"
+            ],
+            "Total": [
+              "40.50",
+              "13.87",
+              "12.88",
+              "13.75"
+            ]
+          }
+        ],
+        [
+          "restored",
+          "Crispy duck platter"
+        ]
+      ],
+      "completed": true,
+      "errors": [],
+      "dialogs": []
+    },
+    "320": {
+      "name": "fairshare",
+      "w": 320,
+      "browser": "152.0.7977.82",
+      "steps": [
+        [
+          "decimal",
+          {
+            "Crispy duck": [
+              "18.95",
+              "12.63",
+              "6.32",
+              "0.00"
+            ],
+            "Tea eggs": [
+              "5.25",
+              "0.00",
+              "5.25",
+              "0.00"
+            ],
+            "Chilli noodles": [
+              "12.50",
+              "0.00",
+              "0.00",
+              "12.50"
+            ],
+            "Sesame cake": [
+              "6.80",
+              "2.27",
+              "2.26",
+              "2.27"
+            ],
+            "Subtotal": [
+              "43.50",
+              "14.90",
+              "13.83",
+              "14.77"
+            ],
+            "Discount": [
+              "-3.00",
+              "-1.03",
+              "-0.95",
+              "-1.02"
+            ],
+            "Total": [
+              "40.50",
+              "13.87",
+              "12.88",
+              "13.75"
+            ]
+          }
+        ],
+        [
+          "restored",
+          "Crispy duck platter"
+        ]
+      ],
+      "completed": true,
+      "errors": [],
+      "dialogs": []
+    }
+  },
+  "evidence": [
+    "fairshare/1440-empty.png",
+    "fairshare/1440-imported.png",
+    "fairshare/1440-noodles.csv",
+    "fairshare/1440-decimal.json",
+    "fairshare/1440-difference.png",
+    "fairshare/1440-receipt.json",
+    "fairshare/1440-transferred.csv",
+    "fairshare/390-empty.png",
+    "fairshare/390-imported.png",
+    "fairshare/390-noodles.csv",
+    "fairshare/390-decimal.json",
+    "fairshare/390-difference.png",
+    "fairshare/390-receipt.json",
+    "fairshare/390-transferred.csv",
+    "fairshare/320-empty.png",
+    "fairshare/320-imported.png",
+    "fairshare/320-noodles.csv",
+    "fairshare/320-decimal.json",
+    "fairshare/320-difference.png",
+    "fairshare/320-receipt.json",
+    "fairshare/320-transferred.csv"
+  ]
+}

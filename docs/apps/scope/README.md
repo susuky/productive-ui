@@ -6,6 +6,10 @@ Build and print a client proposal offline. Compare optional work before committi
 
 On an empty workspace, select **Seasonal landing page** in the Morrow Coffee example. The price rises from USD 4,500 to USD 4,950. **Try an example** opens the editable proposal with your selection. You can compare those prices with JavaScript off.
 
+For an existing quote, leave that option off and open the example. Select **Revise**, then change **Seasonal landing page** to **Selected option**. The line shows +450.00 beside your edit. The original stays at USD 4,500 and Revision 1 totals USD 4,950. The comparison links to the changed work. On a phone, tap the previous amount in the bottom bar.
+
+**Proposals** opens either version for editing or printing. Each revision keeps the client and compares against the current saved prices of the version it came from. Changing currency shows both currencies and omits the difference. **Copy for a new client** starts a separate proposal with blank recipient fields.
+
 ## Original brief
 
 > 我接案時常要把功能、交付項目、費用與排除項目整理給客戶。做一個我可以直接打開使用的工具，調整項目與數量/單價、分組、標記可選項，清楚看到總額、編輯客戶與有效期限、儲存不同提案、複製提案、列印成乾淨提案，匯出及匯入JSON以便換電腦接續。繁中與英文使用者都能用，不需登入或付費服務，手機可操作。
@@ -48,6 +52,7 @@ Workspace
 
 Proposal
   id, title, summary
+  revision? { family, parent, number }
   clientName, clientContact, authorName, authorContact
   issueDate, validUntil: YYYY-MM-DD | ""
   currency: "TWD" | "USD"

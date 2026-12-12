@@ -1,0 +1,231 @@
+{
+  "name": "Subtitle Studio",
+  "purpose": "校時與播放器互通",
+  "functional": "先載入 sundown.webm 再載入 sundown.vtt。將第一段改為 0.700 至 2.900 秒及新文案。重載和 JSON 移轉後重新指定影片，匯出結果一致。另一個全新空白頁只用原生 video 和 track 讀取下載檔，解析四段。0.65 秒無字幕，1.2 和 2.85 秒顯示新第一段，3.3 秒顯示第二段。",
+  "interactionRecovery": "鍵盤 ] 平移 100 ms、Ctrl+Z 復原、觸控 +100 ms。Shift+] 僅調起點至 0.610 秒。窄螢幕時間、文案與影片可連續操作。",
+  "codeDocs": "model.js 以整數毫秒讀寫，README 的精調步幅與實際鍵盤操作一致。獨立播放器未調用產品解析程式。",
+  "issues": [],
+  "results": {
+    "1440": {
+      "name": "subtitle-studio",
+      "w": 1440,
+      "browser": "152.0.7977.82",
+      "steps": [
+        [
+          "times",
+          [
+            "00:00.700",
+            "00:02.900"
+          ]
+        ],
+        [
+          "native cues",
+          [
+            [
+              0.7,
+              2.9,
+              "A bell rings across the lake."
+            ],
+            [
+              3.1,
+              5.6,
+              "A higher note follows."
+            ],
+            [
+              6,
+              8.3,
+              "The third rings an octave above the first."
+            ],
+            [
+              8.8,
+              11.7,
+              "Two last notes, then quiet."
+            ]
+          ]
+        ],
+        [
+          "native 0.65",
+          []
+        ],
+        [
+          "native 1.2",
+          [
+            "A bell rings across the lake."
+          ]
+        ],
+        [
+          "native 2.85",
+          [
+            "A bell rings across the lake."
+          ]
+        ],
+        [
+          "native 3.3",
+          [
+            "A higher note follows."
+          ]
+        ]
+      ],
+      "completed": true,
+      "errors": [],
+      "dialogs": []
+    },
+    "390": {
+      "name": "subtitle-studio",
+      "w": 390,
+      "browser": "152.0.7977.82",
+      "steps": [
+        [
+          "times",
+          [
+            "00:00.700",
+            "00:02.900"
+          ]
+        ],
+        [
+          "native cues",
+          [
+            [
+              0.7,
+              2.9,
+              "A bell rings across the lake."
+            ],
+            [
+              3.1,
+              5.6,
+              "A higher note follows."
+            ],
+            [
+              6,
+              8.3,
+              "The third rings an octave above the first."
+            ],
+            [
+              8.8,
+              11.7,
+              "Two last notes, then quiet."
+            ]
+          ]
+        ],
+        [
+          "native 0.65",
+          []
+        ],
+        [
+          "native 1.2",
+          [
+            "A bell rings across the lake."
+          ]
+        ],
+        [
+          "native 2.85",
+          [
+            "A bell rings across the lake."
+          ]
+        ],
+        [
+          "native 3.3",
+          [
+            "A higher note follows."
+          ]
+        ]
+      ],
+      "completed": true,
+      "errors": [],
+      "dialogs": []
+    },
+    "320": {
+      "name": "subtitle-studio",
+      "w": 320,
+      "browser": "152.0.7977.82",
+      "steps": [
+        [
+          "times",
+          [
+            "00:00.700",
+            "00:02.900"
+          ]
+        ],
+        [
+          "native cues",
+          [
+            [
+              0.7,
+              2.9,
+              "A bell rings across the lake."
+            ],
+            [
+              3.1,
+              5.6,
+              "A higher note follows."
+            ],
+            [
+              6,
+              8.3,
+              "The third rings an octave above the first."
+            ],
+            [
+              8.8,
+              11.7,
+              "Two last notes, then quiet."
+            ]
+          ]
+        ],
+        [
+          "native 0.65",
+          []
+        ],
+        [
+          "native 1.2",
+          [
+            "A bell rings across the lake."
+          ]
+        ],
+        [
+          "native 2.85",
+          [
+            "A bell rings across the lake."
+          ]
+        ],
+        [
+          "native 3.3",
+          [
+            "A higher note follows."
+          ]
+        ]
+      ],
+      "completed": true,
+      "errors": [],
+      "dialogs": []
+    }
+  },
+  "evidence": [
+    "subtitle-studio/1440-empty.png",
+    "subtitle-studio/1440-corrected.png",
+    "subtitle-studio/1440-changed.vtt",
+    "subtitle-studio/1440-project.json",
+    "subtitle-studio/1440-restored.vtt",
+    "subtitle-studio/1440-native-0.65.png",
+    "subtitle-studio/1440-native-1.2.png",
+    "subtitle-studio/1440-native-2.85.png",
+    "subtitle-studio/1440-native-3.3.png",
+    "subtitle-studio/390-empty.png",
+    "subtitle-studio/390-corrected.png",
+    "subtitle-studio/390-changed.vtt",
+    "subtitle-studio/390-project.json",
+    "subtitle-studio/390-restored.vtt",
+    "subtitle-studio/390-native-0.65.png",
+    "subtitle-studio/390-native-1.2.png",
+    "subtitle-studio/390-native-2.85.png",
+    "subtitle-studio/390-native-3.3.png",
+    "subtitle-studio/320-empty.png",
+    "subtitle-studio/320-corrected.png",
+    "subtitle-studio/320-changed.vtt",
+    "subtitle-studio/320-project.json",
+    "subtitle-studio/320-restored.vtt",
+    "subtitle-studio/320-native-0.65.png",
+    "subtitle-studio/320-native-1.2.png",
+    "subtitle-studio/320-native-2.85.png",
+    "subtitle-studio/320-native-3.3.png"
+  ]
+}

@@ -1,5 +1,6 @@
 window.ScopeWords = {
 en: {
+revise:'Revise',revision:'Revision',baseVersion:'Original',difference:'Price change',differentCurrency:'Currencies differ',added:'Added',removed:'Removed',was:'Was ',modified:'Revised',
 proposals:'Proposals',newProposal:'New proposal',duplicate:'Copy for a new client',deleteProposal:'Delete proposal',import:'Import JSON',export:'Export all proposals',more:'More actions',
 emptyTitle:'Price a client proposal',emptyIntro:'Group your deliverables, price optional work and print a PDF. Your proposals stay in this browser.',guide:'Guide & source',license:'MIT license',create:'Create a proposal',sample:'Try an example',
 edit:'Edit',preview:'Client preview',print:'Print / PDF',saved:'Saved on this device',failed:'Changes not saved',storageError:'Your changes are still here. Storage is unavailable. Retry saving or export your proposals.',readError:'Stored data could not be opened. Download the original file to keep it, then retry.',retry:'Retry',original:'Download original',
@@ -18,6 +19,7 @@ printScope:'Project proposal',optionalNote:'Optional — not included in total',
 noGroups:'Start with the work.',noGroupsText:'Add a group, then its deliverables and prices.',appName:'Proposal editor'
 },
 'zh-Hant': {
+revise:'新增修訂',revision:'修訂版',baseVersion:'原版',difference:'報價差額',differentCurrency:'幣別不同',added:'新增',removed:'已移除',was:'原為',modified:'已修訂',
 proposals:'提案',newProposal:'新增提案',duplicate:'複製給新客戶',deleteProposal:'刪除提案',import:'匯入 JSON',export:'匯出全部提案',more:'更多操作',
 emptyTitle:'為客戶製作報價提案',emptyIntro:'將交付項目分組、試算加購費用，再列印成 PDF。提案會儲存在這個瀏覽器。',guide:'使用說明與原始碼',license:'MIT 授權',create:'建立提案',sample:'試用範例',
 edit:'編輯',preview:'客戶預覽',print:'列印 / PDF',saved:'已儲存在此裝置',failed:'變更尚未儲存',storageError:'變更仍保留在畫面中。儲存空間目前無法使用，請重試或匯出提案。',readError:'儲存資料無法開啟。請下載原始檔案保留資料，再重試。',retry:'重試',original:'下載原始資料',
