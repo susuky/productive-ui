@@ -21,6 +21,12 @@ Choose a task with `--task`. Each one has a different starting point and its own
 | [observing-night](confirmation/observing-night/TASK.md) | A seven-target observing plan | Reorder, record a result, correct it after reload and transfer the complete night |
 | [fossil-catalog](confirmation/fossil-catalog/TASK.md) | A working specimen catalog | Preserve prior edits, compare picks across filters and export corrected records |
 | [path-alternatives](confirmation/path-alternatives/TASK.md) | The pinned Angular SvgPathEditor | Save named outlines, compare them in the real canvas and restore either for editing |
+| [seating-plan](third-cohort/seating-plan/TASK.md) | A community seating plan | Place, swap and return guests while preserving seat restrictions and names |
+| [night-rail](third-cohort/night-rail/TASK.md) | A working train timetable | Compare departures, retain favorites and transfer a corrected journey |
+| [contrast-palette](third-cohort/contrast-palette/TASK.md) | A mature color tool | Compare and save named color pairs without losing precise color controls |
+| [court-score](fourth-cohort/court-score/TASK.md) | Table-tennis match data, no app | Score deuce and match wins, undo across games and resume the full history elsewhere |
+| [bakery-pickup](fourth-cohort/bakery-pickup/TASK.md) | A working pickup list | Record partial collection, correct quantities and transfer every order and note |
+| [trail-signs](fourth-cohort/trail-signs/TASK.md) | The pinned Nayuki QR generator | Edit four signs, download an offline A4 sheet and retain the expert generator |
 
 The [confirmation setup](confirmation/README.md) explains the SVG editor build and the two-arm, three-repetition study. For a published task, new CLI preparations are labeled public practice.
 
@@ -48,7 +54,7 @@ node scripts/render-arena-directory.mjs
 node scripts/render-arena-index.mjs
 ```
 
-**For all six unfamiliar-domain tasks, evaluate privately first.** Run `node scripts/arena-run.mjs evaluate --metadata` with the domain run metadata. Keep `builder-report.md` next to the candidate directory. Then run `node scripts/publish-arena-run.mjs --report` on the saved observation before rebuilding the directory and index. The publisher retains the exact observed JSON under `original-runs/`, copies the submitted source tree and builder notes, and keeps screenshots and downloads. It skips dotfiles and `node_modules`.
+**For unfamiliar-domain tasks, evaluate privately first.** Run `node scripts/arena-run.mjs evaluate --metadata` with the domain run metadata. Keep `builder-report.md` or `builder.md` next to the candidate directory. Then run `node scripts/publish-arena-run.mjs --report` on the saved observation before rebuilding the directory and index. The publisher retains the exact observed JSON under `original-runs/`, copies the submitted source tree and builder notes, and keeps screenshots and downloads. It skips dotfiles and `node_modules`.
 
 For a new run, `evaluate --publish --publish-source` can write a preview directly to the public directory. The domain evaluator copies only selected file types in this mode. It omits files such as `TASK.md` and `REGIONS.md` and does not create a separate raw report or copy the builder notes.
 
@@ -127,3 +133,26 @@ node scripts/verify-published-domain-cohort.mjs .artifacts/publication-check/sit
 ```
 
 This runner operates all frozen unfamiliar-domain submissions in fresh browser contexts, with the published storage namespace. It records checks, actions and any errors. Failed-stage artifacts remain; successful duplicate screenshots and exports are removed. These are development-validation records and do not count as new model generations, anonymous votes or additional repetitions.
+
+## Later unfamiliar-domain cohorts
+
+The [third protocol](third-cohort/protocol.json) and [fourth protocol](fourth-cohort/protocol.json) each freeze three different starting points, two installed guides and three fresh repetitions per guide. Open their [third](../docs/arena/third-study.html) and [fourth](../docs/arena/fourth-study.html) study views for the exact source revisions, original attempts and evaluator replays. Keep each guide revision and cohort separate when interpreting the result.
+
+The fourth evaluator checks table-tennis service and match history, exact bakery quantities across an upgrade and transfer, and independently decoded on-screen, offline and printed QR symbols. It uses the same Chrome, Node and Playwright versions named in the protocol. The print check also uses the installed Poppler commands `pdfinfo`, `pdftotext` and `pdftoppm`; the independently licensed jsQR decoder is retained with the fixture controls.
+
+Prepare the fourth anonymous inputs only from the recorded submitted sources and observations:
+
+```bash
+python3 scripts/prepare-arena-review.py --output .artifacts/fourth-blind --protocol arena/fourth-cohort/protocol.json --task-root arena/fourth-cohort --pair-prefix fourth-pair
+```
+
+Keep the reserved assignment private until all nine verdicts and their operated observations have been saved. This cohort requires all 18 first outputs before judging. Replaying a selector adaptation retains the first source and does not add a repetition.
+
+To check the actual Pages build for the fourth cohort:
+
+```bash
+python3 scripts/build-pages.py --destination .artifacts/fourth-pages-stage
+node evidence/arena-publication/replay-fourth-published.mjs .artifacts/fourth-pages-stage .artifacts/fourth-publication-check
+```
+
+The controller first completes CR-102 in the original bakery, using the same storage namespace as its published upgrade. It then runs the frozen outcomes against each built submission. It retains actual downloaded files and full observations; duplicate passing screenshots are discarded. The output is a publication check, with model usage left null.
