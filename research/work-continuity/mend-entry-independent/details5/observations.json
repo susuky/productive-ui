@@ -1,0 +1,229 @@
+{
+  "cases": {
+    "base": "pass",
+    "view-only": "pass",
+    "edit-details": "issue",
+    "edit-restore": "issue"
+  },
+  "issues": [
+    "edit-details expected per README line 19 note Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     's4',\n-     'HOLD\\n先留一張便箋。\\n還在等下一位。'\n-   ]\n- ]\n",
+    "edit-restore expected per README line 19 note Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     's4',\n-     'HOLD\\n先留一張便箋。\\n還在等下一位。'\n-   ]\n- ]\n"
+  ],
+  "downloads": [
+    {
+      "name": "base",
+      "suggested": "mend-workspace.json"
+    },
+    {
+      "name": "view-only-before",
+      "suggested": "mend-workspace.json"
+    },
+    {
+      "name": "view-only-after",
+      "suggested": "mend-workspace.json"
+    },
+    {
+      "name": "edit-details-before",
+      "suggested": "mend-workspace.json"
+    },
+    {
+      "name": "edit-details-after",
+      "suggested": "mend-workspace.json"
+    },
+    {
+      "name": "edit-restore-before",
+      "suggested": "mend-workspace.json"
+    },
+    {
+      "name": "edit-restore-after",
+      "suggested": "mend-workspace.json"
+    }
+  ],
+  "actions": [
+    [
+      "START",
+      "base"
+    ],
+    [
+      "file",
+      "base",
+      [
+        1,
+        "12:30",
+        "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection.",
+        [],
+        []
+      ]
+    ],
+    [
+      "END",
+      "base",
+      "pass"
+    ],
+    [
+      "START",
+      "view-only"
+    ],
+    [
+      "file",
+      "view-only-before",
+      [
+        1,
+        "12:30",
+        "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection.",
+        [
+          [
+            "s4",
+            {
+              "start": "12:38"
+            }
+          ]
+        ],
+        [
+          [
+            "s4",
+            "HOLD\n先留一張便箋。\n還在等下一位。"
+          ]
+        ]
+      ]
+    ],
+    [
+      "file",
+      "view-only-after",
+      [
+        1,
+        "12:30",
+        "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection.",
+        [],
+        [
+          [
+            "s4",
+            "HOLD\n先留一張便箋。\n還在等下一位。"
+          ]
+        ]
+      ]
+    ],
+    [
+      "view-only",
+      "reopen note",
+      "HOLD\n先留一張便箋。\n還在等下一位。"
+    ],
+    [
+      "END",
+      "view-only",
+      "pass"
+    ],
+    [
+      "START",
+      "edit-details"
+    ],
+    [
+      "file",
+      "edit-details-before",
+      [
+        1,
+        "12:30",
+        "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection.",
+        [
+          [
+            "s4",
+            {
+              "start": "12:38"
+            }
+          ]
+        ],
+        [
+          [
+            "s4",
+            "HOLD\n先留一張便箋。\n還在等下一位。"
+          ]
+        ]
+      ]
+    ],
+    [
+      "file",
+      "edit-details-after",
+      [
+        1,
+        "12:30",
+        "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection.",
+        [],
+        []
+      ]
+    ],
+    [
+      "ISSUE",
+      "edit-details expected per README line 19 note Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     's4',\n-     'HOLD\\n先留一張便箋。\\n還在等下一位。'\n-   ]\n- ]\n"
+    ],
+    [
+      "edit-details",
+      "reopen note",
+      "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection."
+    ],
+    [
+      "END",
+      "edit-details",
+      "issue"
+    ],
+    [
+      "START",
+      "edit-restore"
+    ],
+    [
+      "file",
+      "edit-restore-before",
+      [
+        1,
+        "12:30",
+        "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection.",
+        [
+          [
+            "s4",
+            {
+              "start": "12:38"
+            }
+          ]
+        ],
+        [
+          [
+            "s4",
+            "HOLD\n先留一張便箋。\n還在等下一位。"
+          ]
+        ]
+      ]
+    ],
+    [
+      "file",
+      "edit-restore-after",
+      [
+        1,
+        "12:30",
+        "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection.",
+        [],
+        []
+      ]
+    ],
+    [
+      "ISSUE",
+      "edit-restore expected per README line 19 note Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     's4',\n-     'HOLD\\n先留一張便箋。\\n還在等下一位。'\n-   ]\n- ]\n"
+    ],
+    [
+      "edit-restore",
+      "reopen note",
+      "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection."
+    ],
+    [
+      "END",
+      "edit-restore",
+      "issue"
+    ],
+    [
+      "review-end",
+      [
+        "edit-details expected per README line 19 note Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     's4',\n-     'HOLD\\n先留一張便箋。\\n還在等下一位。'\n-   ]\n- ]\n",
+        "edit-restore expected per README line 19 note Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     's4',\n-     'HOLD\\n先留一張便箋。\\n還在等下一位。'\n-   ]\n- ]\n"
+      ]
+    ]
+  ],
+  "errors": []
+}

@@ -1,0 +1,229 @@
+{
+  "cases": {
+    "base": "error",
+    "view-only": "pass",
+    "edit-details": "pass",
+    "edit-restore": "pass"
+  },
+  "issues": [
+    "base Error: ENOENT: no such file or directory, open 'site/docs/apps/mend/sample.json'\n    at Object.openSync (node:fs:561:18)\n    at Object.readFileSync (node:fs:445:35)\n    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mend-nested-repair/independent-replay/details5.cjs:33:97\n    at async job (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mend-nested-repair/independent-replay/details5.cjs:28:6)\n    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mend-nested-repair/independent-replay/details5.cjs:33:2\n    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mend-nested-repair/independent-replay/runner.cjs:22:2)"
+  ],
+  "downloads": [
+    {
+      "name": "base",
+      "suggested": "mend-workspace.json"
+    },
+    {
+      "name": "view-only-before",
+      "suggested": "mend-workspace.json"
+    },
+    {
+      "name": "view-only-after",
+      "suggested": "mend-workspace.json"
+    },
+    {
+      "name": "edit-details-before",
+      "suggested": "mend-workspace.json"
+    },
+    {
+      "name": "edit-details-after",
+      "suggested": "mend-workspace.json"
+    },
+    {
+      "name": "edit-restore-before",
+      "suggested": "mend-workspace.json"
+    },
+    {
+      "name": "edit-restore-after",
+      "suggested": "mend-workspace.json"
+    }
+  ],
+  "actions": [
+    [
+      "START",
+      "base"
+    ],
+    [
+      "file",
+      "base",
+      [
+        1,
+        "12:30",
+        "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection.",
+        [],
+        []
+      ]
+    ],
+    [
+      "END",
+      "base",
+      "error"
+    ],
+    [
+      "START",
+      "view-only"
+    ],
+    [
+      "file",
+      "view-only-before",
+      [
+        1,
+        "12:30",
+        "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection.",
+        [
+          [
+            "s4",
+            {
+              "start": "12:38"
+            }
+          ]
+        ],
+        [
+          [
+            "s4",
+            "HOLD\n先留一張便箋。\n還在等下一位。"
+          ]
+        ]
+      ]
+    ],
+    [
+      "file",
+      "view-only-after",
+      [
+        1,
+        "12:30",
+        "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection.",
+        [],
+        [
+          [
+            "s4",
+            "HOLD\n先留一張便箋。\n還在等下一位。"
+          ]
+        ]
+      ]
+    ],
+    [
+      "view-only",
+      "reopen note",
+      "HOLD\n先留一張便箋。\n還在等下一位。"
+    ],
+    [
+      "END",
+      "view-only",
+      "pass"
+    ],
+    [
+      "START",
+      "edit-details"
+    ],
+    [
+      "file",
+      "edit-details-before",
+      [
+        1,
+        "12:30",
+        "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection.",
+        [
+          [
+            "s4",
+            {
+              "start": "12:38"
+            }
+          ]
+        ],
+        [
+          [
+            "s4",
+            "HOLD\n先留一張便箋。\n還在等下一位。"
+          ]
+        ]
+      ]
+    ],
+    [
+      "file",
+      "edit-details-after",
+      [
+        1,
+        "12:30",
+        "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection.",
+        [],
+        [
+          [
+            "s4",
+            "HOLD\n先留一張便箋。\n還在等下一位。"
+          ]
+        ]
+      ]
+    ],
+    [
+      "edit-details",
+      "reopen note",
+      "HOLD\n先留一張便箋。\n還在等下一位。"
+    ],
+    [
+      "END",
+      "edit-details",
+      "pass"
+    ],
+    [
+      "START",
+      "edit-restore"
+    ],
+    [
+      "file",
+      "edit-restore-before",
+      [
+        1,
+        "12:30",
+        "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection.",
+        [
+          [
+            "s4",
+            {
+              "start": "12:38"
+            }
+          ]
+        ],
+        [
+          [
+            "s4",
+            "HOLD\n先留一張便箋。\n還在等下一位。"
+          ]
+        ]
+      ]
+    ],
+    [
+      "file",
+      "edit-restore-after",
+      [
+        1,
+        "12:30",
+        "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection.",
+        [],
+        [
+          [
+            "s4",
+            "HOLD\n先留一張便箋。\n還在等下一位。"
+          ]
+        ]
+      ]
+    ],
+    [
+      "edit-restore",
+      "reopen note",
+      "HOLD\n先留一張便箋。\n還在等下一位。"
+    ],
+    [
+      "END",
+      "edit-restore",
+      "pass"
+    ],
+    [
+      "review-end",
+      [
+        "base Error: ENOENT: no such file or directory, open 'site/docs/apps/mend/sample.json'\n    at Object.openSync (node:fs:561:18)\n    at Object.readFileSync (node:fs:445:35)\n    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mend-nested-repair/independent-replay/details5.cjs:33:97\n    at async job (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mend-nested-repair/independent-replay/details5.cjs:28:6)\n    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mend-nested-repair/independent-replay/details5.cjs:33:2\n    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mend-nested-repair/independent-replay/runner.cjs:22:2)"
+      ]
+    ]
+  ],
+  "errors": []
+}

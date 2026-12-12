@@ -1,0 +1,41 @@
+{
+  "version": "5a3e36d2ee80b1709a9a47adc52450563df13b9f",
+  "decision": "NEEDS_FIX",
+  "firstJudgment": "first-judgment.json",
+  "specifiedCases": "PASS",
+  "review": "review.md",
+  "issue": {
+    "title": "只有獨立便箋草稿時，班次編輯入口被 Resume 取代",
+    "classification": "原功能／入口／操作流程",
+    "impact": "排班者要保留當前便箋草稿並開始調整同班次時間，單頁流程受阻。",
+    "steps": [
+      "開啟乾淨工作區，點第四筆 Chairs 便箋",
+      "輸入 HOLD 及多行繁中後按 Escape",
+      "按該列 Resume，關閉後再試頁首 Resume、鉛筆與重疊連結"
+    ],
+    "observed": "前三者開 Handover notes，重疊連結只能調志工。",
+    "acceptance": "保留便箋草稿時能從同列直接編輯時間，改為 12:38 後按 ×，重開頁面應可續寫兩份草稿。",
+    "evidence": [
+      "entry1.jsonl",
+      "shots/entry1-noteFirst-A-only-note.png",
+      "shots/entry1-noteFirst-A-row-resume.png",
+      "downloads/entry1-noteFirst-A-note-only.json",
+      "downloads/entry1-noteFirst-A-after.json"
+    ],
+    "locations": [
+      "site/docs/apps/mend/assets/app.js 49–50, 163–165, 249–251"
+    ]
+  },
+  "dimensions": {
+    "用途": "PASS",
+    "原功能資料": "資料通過，先建便箋的班次編輯入口須修正",
+    "視覺互動": "PASS",
+    "首次直覺": "NEEDS_FIX",
+    "尺寸": "PASS",
+    "鍵盤觸控": "PASS",
+    "修改復原": "PASS",
+    "入口": "NEEDS_FIX",
+    "證據": "PASS",
+    "程式文件": "PASS"
+  }
+}
