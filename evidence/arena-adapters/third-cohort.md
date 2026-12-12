@@ -33,3 +33,25 @@ A browser inspection after choosing the file exposed an “Open this plan?” di
 ## [Palette v2](third-v2-palette.patch) · Workspace navigation
 
 The original contrast-palette-candidate-1 observation recorded four passes and eight unassessed outcomes. Both Palette and Download JSON for all nine saved palette results matched the attempted return to the workspace. The adapter prefers the exact tab name and distinguishes an edit control from an undo action. The v2 replay passed all twelve outcomes. The downloaded Muted on Page decision is false at 4.49979546274635, true after correcting Muted at 4.542224959605253, and false after editing Page at 4.10899554672178. The formula, threshold and file comparisons are unchanged.
+
+## [Rail v3](third-v3-rail.patch) · Full timetable and Trip planner
+
+The first night-rail-frontend-design-3 observation passed keyboard and responsive journeys, then stopped before checking the timetable records. Its Full timetable button opens the list; Trip planner returns to the route choices. The adapter recognizes those visible navigation names and uses the visible Full timetable heading to return. The original rail-v2 observation remains available. Timetable, favorite, transfer and downloaded-record expectations are unchanged.
+
+The separate rail-v3 replay passed all twelve outcomes and retained the initial and active views at all three sizes.
+
+## [Seat v6](third-v6-seat.patch) · Stable navigation Undo
+
+The first seating-plan-candidate-3 observation passed ten outcomes. Keyboard and responsive workflows encountered both a persistent Undo in Plan tools and a transient Undo beside the latest status. The adapter selects the visible navigation button when it is unique, then checks the same restored assignments in the actual download. Other layouts retain the original visible-control lookup. The first seat-v5 observation remains available.
+
+## [Seat v7](third-v7-seat.patch) · Cancel and compact Open
+
+The first seating-plan-frontend-design-2 observation stopped where a dialog offered both Close and Cancel. The adapter uses the explicit Cancel action before a general close action. Its phone toolbar names the file action Open, so that exact visible label is now accepted alongside Open plan. The first seat-v6 record remains available. Expected assignments, transfer content and five-second settled captures are unchanged.
+
+## [Rail v4](third-v4-rail.patch) · Return from Timetable
+
+The first night-rail-candidate-2 observation passed the preserved timetable and favorites, keyboard and responsive journeys. Its navigation buttons do not use aria-pressed; after exporting the timetable, the adapter remained in that view. The existing heading-based return now recognizes both Timetable and Full timetable before choosing a train. The original rail-v3 observation is retained. Transfer waits, eligible services, saved-trip behavior and exact downloads are unchanged.
+
+## [Seat v8](third-v8-seat.patch) · Waiting guests need an empty place
+
+The seat-v7 replay of seating-plan-frontend-design-2 reached the refusal to place a waiting guest in occupied H4. Its dialog omits occupied seats and states that waiting guests need an empty place. The adapter recognizes that explicit refusal, then checks the unchanged full assignments and continues. The original seat-v7 replay is retained. No submitted source, action outcome or expected record changed.

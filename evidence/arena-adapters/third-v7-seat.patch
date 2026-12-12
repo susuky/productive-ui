@@ -1,0 +1,213 @@
+diff --git a/scripts/arena-evaluate-third.mjs b/scripts/arena-evaluate-third.mjs
+index 97845a515..188239676 100644
+--- a/scripts/arena-evaluate-third.mjs
++++ b/scripts/arena-evaluate-third.mjs
+@@ -37,7 +37,7 @@ export async function evaluateDomain(run,{root,out,published=false,publishSource
+   const views=Object.fromEntries(names.map((name,i)=>[name,protocol.visual.viewports[i]]));
+   const obs={actions:[],downloads:[],workflows:[],infrastructure:[]};
+   const report={kind:'agent-evaluation',prompt:'arena/third-cohort/'+task+'/TASK.md',...run,entry,
+-    formatVersion:1,evaluatorRevision:task+'-v1',generatedAt:new Date().toISOString(),published,
++    formatVersion:1,evaluatorRevision:task+'-'+({'seating-plan':'v7','night-rail':'v3','contrast-palette':'v2'}[task]),generatedAt:new Date().toISOString(),published,
+     environment:{channel:'chrome',browser:null,deviceScaleFactor:1,reducedMotion:'reduce'},
+     method:{...views,entry,protocol:'arena/third-cohort/protocol.json',states:protocol.visual.states,
+       initial:protocol.visual.initial,active:protocol.visual.active[task],
+@@ -142,6 +142,11 @@ async function reopen(ui){
+ const overflow=p=>p.evaluate(()=>Math.max(0,document.documentElement.scrollWidth-innerWidth));
+ async function shot({p,out,id,view,obs,report},active){
+   const path='images/'+id+'-'+view+(active?'-active':'')+'.png';
++  // Both supper confirmations had cleared at the fifth one-second observation.
++  if(active&&report.task==='seating-plan'){
++    report.method.activeSettleMs=5000;
++    await p.waitForTimeout(report.method.activeSettleMs);
++  }
+   await settle(p);
+   await p.screenshot({path:join(out,path),animations:'disabled'});
+   (active?report.activeScreenshots:report.screenshots)[view]=path;
+@@ -302,8 +307,12 @@ async function seating(fixture){
+   const placed={P10:'H4',P09:'G1'}, exchanged={...placed,P03:'H2',P05:'W3'};
+   const final={...exchanged,P03:'W4',P11:'H2'};
+   const send=/download|export|save.*(?:json|file)/i;
+-  const receive=/import|open.*(?:plan|file|json)|load.*(?:plan|file|json)/i;
+-  const undo=ui=>press(ui,/\bundo\b/i);
++  const receive=/^open$|\b(?:import|open.*(?:plan|file|json)|load.*(?:plan|file|json))/i;
++  const undo=async ui=>{
++    const navigation=ui.p.getByRole('navigation').getByRole('button',{name:/^undo\b/i}).filter({visible:true});
++    if(await navigation.count()===1)return act(ui,navigation);
++    return press(ui,/\bundo\b/i);
++  };
+   async function fileControl(ui,re){
+     if(!await exists(controls(ui.p,re)))await optional(ui,/file|more|menu|share|transfer/i);
+     return named(ui.p,re);
+@@ -316,6 +325,9 @@ async function seating(fixture){
+     const g=guest(id),name=new RegExp(g.name,'i'),party=new RegExp(g.party,'i');
+     const byId=controls(ui.p,token(id));
+     if(await byId.count()===1)return byId.first();
++    // A named undo action may also contain both the guest name and party.
++    const guestButton=ui.p.getByRole('button',{name:new RegExp('^(?!undo)(?=.*'+g.name+')(?=.*'+g.party+')','i')}).filter({visible:true});
++    if(await guestButton.count()===1)return guestButton.first();
+     const byName=controls(ui.p,name);
+     const listed=await nearest(byName,name,party);
+     if(listed)return listed;
+@@ -325,23 +337,36 @@ async function seating(fixture){
+     if(row)return row;
+     return one(byText,'Select '+g.name+' of '+g.party);
+   }
+-  async function seat(ui,id){
+-    const byId=controls(ui.p,token(id));
+-    if(await byId.count()===1)return byId.first();
++  async function seat(ui,id,scope){
+     const table=original.tables.find(t=>t.id===id[0]);
+-    const byName=controls(ui.p,new RegExp(table.name+'(?:\\D+?)'+id[1]+'\\b','i'));
++    const direct=scope.getByRole('button',{name:new RegExp('^(?:'+table.name+'\\s+)?'+id+'\\b','i')}).filter({visible:true});
++    if(await direct.count()===1)return direct.first();
++    const byId=controls(scope,token(id));
++    if(await byId.count()===1)return byId.first();
++    const byName=controls(scope,new RegExp(table.name+'(?:\\D+?)'+id[1]+'\\b','i'));
+     if(await byName.count()===1)return byName.first();
+-    return one(words(ui.p,token(id)),'Locate place '+id);
++    return null;
+   }
+   async function move(ui,id,destination,blocked=false){
+     await act(ui,await person(ui,id));
+-    const target=await seat(ui,destination);
+-    if(!blocked||await target.isEnabled())await act(ui,target);
++    const popup=ui.p.getByRole('dialog').filter({visible:true});
++    const scope=await exists(popup)?popup:ui.p;
++    let target=await seat(ui,destination,scope);
++    if(!target&&await optional(ui,/^swap places$/i,scope))target=await seat(ui,destination,scope);
+     if(blocked){
+-      await requireNames(ui,/aisle|occupied|only|unavailable|cannot|choose (?:a |an )?(?:free|empty|open)|already seated/i);
+-      await optional(ui,/^(?:cancel|clear selection|deselect|close)$/i);
++      // Some choosers list only empty seats. A restricted place may be described as plain text.
++      if(target&&await target.isEnabled())await act(ui,target);
++      const description=target?await label(target):scope===ui.p?'':await scope.ariaSnapshot();
++      const reason=target&&await target.isEnabled()?await visible(ui):description;
++      if(!/needs (?:an )?aisle|not an aisle|off aisle|occupied|unavailable|cannot|choose (?:a |an )?(?:free|empty|open)|already seated/i.test(reason))
++        unknown('Inspect refused move to '+destination);
++      ui.obs.actions.push({view:ui.view,refused:destination,reason:clean(reason).slice(0,480)});
++      if(!await optional(ui,/^cancel(?: selection)?$/i,scope))
++        await optional(ui,/^(?:clear selection|deselect|close)$/i,scope);
+       return;
+     }
++    if(!target)target=await one(words(scope,token(destination)),'Locate place '+destination);
++    await act(ui,target);
+     await optional(ui,/^(?:confirm(?: swap| move)?|swap(?: guests| seats)?|move here|seat here)$/i);
+   }
+   async function unseat(ui,id){
+@@ -417,7 +442,10 @@ async function seating(fixture){
+           const [chooser]=await Promise.all([other.p.waitForEvent('filechooser'),act(other,await fileControl(other,receive))]);
+           await chooser.setFiles(join(ui.out,'downloads',ui.id+'-supper.json'));
+           await settle(other.p);
+-          await optional(other,/^(?:replace|import plan|confirm import|load plan)$/i);
++          // A confirmation dialog can share the toolbar's Open plan name.
++          const confirm=other.p.getByRole('dialog').filter({visible:true});
++          if(await exists(confirm))await optional(other,/^(?:open plan|replace|import plan|confirm import|load plan)$/i,confirm);
++          else await optional(other,/^(?:replace|import plan|confirm import|load plan)$/i);
+           await reopen(other);
+           await verify(other,final,'opened');
+           await move(other,'P11','G4');
+@@ -434,9 +462,20 @@ async function rail(fixture){
+   const original=await readJSON(join(fixture,'timetable.json'));
+   const leg=id=>original.services.find(s=>s.id===id);
+   const timetableRe=/(?:download|export|save).*(?:timetable|all services|all trains|schedule|all data|full file)|(?:timetable|all services|schedule).*json/i;
+-  const tripRe=/(?:download|export|save).*(?:journey|itinerary|trip|connection|my trains)|(?:journey|itinerary|trip).*json/i;
++  const tripRe=/(?:download|export|save\b).*(?:journey|itinerary|trip|connection|my trains)|(?:journey|itinerary|trip).*json/i;
+   const starRe=/favou?rite|star|pin |unpin|heart|bookmark/i;
++  // The list of services and the trip planner can be separate views.
++  async function timetable(ui){
++    if(!await exists(controls(ui.p,timetableRe)))await optional(ui,/^(?:full )?timetable$/i);
++  }
++  async function planner(ui){
++    const tab=controls(ui.p,/^(?:plan trip|trip planner)$/i);
++    const full=ui.p.getByRole('heading',{name:/^full timetable$/i}).filter({visible:true});
++    if(await tab.count()===1&&(await tab.getAttribute('aria-pressed')==='false'||await exists(full)))await act(ui,tab);
++  }
+   async function service(ui,id,action){
++    const direct=ui.p.getByRole('button',{name:new RegExp('^'+id+'\\b','i')}).filter({visible:true});
++    if(action!==starRe&&await direct.count()===1)return direct.first();
+     const row=await nearest(controls(ui.p,action),token(id));
+     if(row)return row;
+     if(action===starRe)unknown('Favorite control for '+id);
+@@ -448,6 +487,7 @@ async function rail(fixture){
+   }
+   async function star(ui,id){await act(ui,await service(ui,id,starRe))}
+   async function favoriteView(ui){
++    await timetable(ui);
+     await press(ui,/^(?:show |view |only )?(?:my )?(?:saved trains|favou?rites|starred|bookmarks)(?: only|\b)/i);
+   }
+   async function route(ui,fromCross){
+@@ -461,12 +501,15 @@ async function rail(fixture){
+     return named(ui.p,re);
+   }
+   async function verifyAll(ui,expected,tag){
++    await timetable(ui);
+     const file=await download(ui,await exportButton(ui,timetableRe),tag);
+     assert.ok(Array.isArray(file.favorites),'Missing favorites array');
+     assert.deepEqual([...file.favorites].sort(),[...expected].sort());
+     same({...file,favorites:original.favorites},original);
+   }
+   async function choose(ui,id){
++    await planner(ui);
++    if(!await exists(controls(ui.p,token(id))))await optional(ui,id.startsWith('M')?/^change first train/i:/^change onward train/i);
+     const selectBox=ui.p.locator('select:visible').filter({has:ui.p.locator('option',{hasText:token(id)})});
+     if(await selectBox.count()===1)return select(ui,selectBox,token(id));
+     const action=await service(ui,id,/\b(?:choose|select|take|connect|pick|book|use|plan|start here|continue|first train|second train|change train)\b/i);
+@@ -496,6 +539,20 @@ async function rail(fixture){
+       const option=await service(ui,id,/\b(?:choose|select|take|connect|pick|book|use|plan|continue)\b/i);
+       if(!await option.isEnabled())unknown('Inspect connection '+id+' at '+minutes+' minutes');
+     }
++    const trains=ui.p.getByRole('button',{name:/^S\d+\b/i}).filter({visible:true});
++    if(await trains.count()){
++      const found=[];
++      for(const button of await trains.all()){
++        const text=await label(button);
++        const code=text.match(/\bS\d+\b/i)?.[0];
++        if(!await button.isEnabled())continue;
++        found.push(code);
++        if(choices[code])assert.match(text,new RegExp('\\b'+choices[code]+'\\s*(?:m|minute)','i'),code+' wait');
++      }
++      if(Object.keys(choices).length>1)assert.deepEqual(found.sort(),Object.keys(choices).sort(),'Available onward trains');
++      else assert.ok(!found.includes('S02'),'S02 gives only 11 minutes');
++      ui.obs.actions.push({check:'Selectable connections',trains:found});
++    }
+     ui.obs.actions.push({check:'Connections',display:shown.slice(0,1450)});
+   }
+   async function journey(ui){
+@@ -524,14 +581,17 @@ async function rail(fixture){
+       await sequence(ui,check,{
+         upgrade:async()=>{
+           await press(ui,/^Favorite M43$/);
+-          await ui.p.goto(ui.url);await ready(ui);
++          await ui.p.goto(ui.url);await ready(ui);await timetable(ui);
+           await requireNames(ui,/sample|fictional|demo/i,/M43/,/S08/);
++          await requireNames(ui,/Use the "Bay" exit\.\s*Lift beside coach 3\./i);
+           await verifyAll(ui,['M41','S12','M43'],'upgrade');
+         },
+         filters:async()=>{
+           await favoriteView(ui);
+           await route(ui,true);
+           await requireNames(ui,/\bS12\b/);
++          const shown=controls(ui.p,/^favou?rite [MS]\d+/i);
++          if(await exists(shown))assert.equal(await shown.count(),1,'Favorites on the route from North Cross');
+           await star(ui,'S12');
+           await requireNames(ui,/no (?:trains|services|favou?rites|matches|saved)|nothing|empty|0 (?:trains|services|results)/i);
+           await favoriteView(ui);
+@@ -608,7 +668,8 @@ async function palette(fixture){
+   }
+   async function matrix(ui){
+     if(!(/muted/i.test(await visible(ui))&&/notice/i.test(await visible(ui))))
+-      await optional(ui,/palette|all pairs|all combinations|matrix|kestrel/i);
++      if(!await optional(ui,/^(?:palette|all pairs|all combinations|matrix|kestrel)$/i))
++        await optional(ui,/^(?!.*(?:download|export)).*(?:palette|all pairs|all combinations|matrix|kestrel)/i);
+     await requireNames(ui,/Body/i,/Muted/i,/Link/i,/Page/i,/Inset/i,/Notice/i);
+   }
+   async function edit(ui,name,value,invalid=false){
+@@ -622,7 +683,7 @@ async function palette(fixture){
+     };
+     let box=await field();
+     if(!box){
+-      const btn=await nearest(controls(ui.p,/edit|change|modify/i),re)||await one(controls(ui.p,re),'Edit '+name);
++      const btn=await nearest(controls(ui.p,/^(?!undo).*(?:edit|change|modify)/i),re)||await one(controls(ui.p,re),'Edit '+name);
+       await act(ui,btn);
+       box=await field()||await one(ui.p.getByRole('textbox',{name:/hex|color value/i}),'Hex color field');
+     }

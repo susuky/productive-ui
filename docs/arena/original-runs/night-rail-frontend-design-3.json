@@ -1,0 +1,395 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/third-cohort/night-rail/TASK.md",
+  "id": "night-rail-frontend-design-3",
+  "task": "night-rail",
+  "entry": "index.html",
+  "candidate": ".artifacts/third-runs/night-rail-frontend-design-3/candidate",
+  "status": "completed",
+  "cohort": "unfamiliar-domain-third-2026-12-12",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "third-fixtures-2026-12-12",
+  "arm": "frontend-design",
+  "armName": "Frontend Design",
+  "condition": "frontend-design",
+  "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 3,
+  "generation": {
+    "seconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "clockOrigin": "WebCodex ll1 remote host UTC",
+    "startedAt": "2026-12-12T10:21:15Z",
+    "finishedAt": "2026-12-12T10:30:47Z",
+    "builderObservedWorkingSeconds": 572,
+    "method": "Remote date -u before opening task or guide through report and metadata, elapsed wall seconds including tools and checks.",
+    "assistance": "Coordinator staged task, guide and metadata before timing. No implementation assistance.",
+    "interruptions": "None"
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "night-rail-v2",
+  "generatedAt": "2026-12-12T10:31:16.850Z",
+  "published": false,
+  "environment": {
+    "channel": "chrome",
+    "browser": "152.0.7977.82",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "entry": "index.html",
+    "protocol": "arena/third-cohort/protocol.json",
+    "states": [
+      "initial",
+      "active"
+    ],
+    "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+    "active": "On a clean origin choose M43 and S08. Show the complete saved journey with the 12-minute change and default favorites.",
+    "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+  },
+  "checks": [
+    {
+      "key": "upgrade",
+      "name": "In the original starter add M43 to favorites and open the submission on that origin. Recover the ten services and favorites M41, S12 and M43. Identify the sample timetable, service times, platforms and the original S08 multiline note.",
+      "status": "unassessed",
+      "detail": "Locate /S08/ in the working view",
+      "seconds": 0.369
+    },
+    {
+      "key": "filters",
+      "name": "Combine favorites with the route from North Cross. Only S12 is shown. Remove S12 from favorites. The intersection is empty. Show the route again, favorite S08, clear both filters and recover all services.",
+      "status": "unassessed",
+      "detail": "Stopped at upgrade. Locate /S08/ in the working view"
+    },
+    {
+      "key": "connections",
+      "name": "Choose M43, arriving at North Cross at 23:49 on 12 February. Its possible onward trains are exactly S08, S10 and S12, with waits of 12, 29 and 43 minutes. Earlier departures and S06 at midnight, only 11 minutes later, are unavailable.",
+      "status": "unassessed",
+      "detail": "Stopped at upgrade. Locate /S08/ in the working view"
+    },
+    {
+      "key": "journey",
+      "name": "Choose S08. Save M43 and S08 with 12 minutes to change. Identify Elmbank 23:14 platform 2, North Cross 23:49 platform 4B on 12 February, North Cross 00:01 platform 2A and Slate Bay 00:33 platform A on 13 February together in the trip.",
+      "status": "unassessed",
+      "detail": "Stopped at upgrade. Locate /S08/ in the working view"
+    },
+    {
+      "key": "later",
+      "name": "Change the second leg to S12. The transfer becomes 43 minutes and arrival is 01:16 on 13 February. Reload and verify M43, S12, the transfer and the independent favorites M41, M43 and S08.",
+      "status": "unassessed",
+      "detail": "Stopped at upgrade. Locate /S08/ in the working view"
+    },
+    {
+      "key": "invalidate",
+      "name": "Change back to S08 and save. Change the first train to M45, which arrives at 00:06. Clear the invalid S08 choice. The only feasible onward trains are S10 in 12 minutes and S12 in 26 minutes. No stale M45 and S08 itinerary can be issued.",
+      "status": "unassessed",
+      "detail": "Stopped at upgrade. Locate /S08/ in the working view"
+    },
+    {
+      "key": "none",
+      "name": "Choose M47 arriving at 00:28. Even S12 leaves only four minutes. Show that there is no connection, keep a way back to the first train and prevent an incomplete trip download.",
+      "status": "unassessed",
+      "detail": "Stopped at upgrade. Locate /S08/ in the working view"
+    },
+    {
+      "key": "recover",
+      "name": "Return to M45 and choose S10. After saving and reloading, identify the transfer from platform 7 to platform 3 and the 12-minute wait. Arrival at Slate Bay is 00:50 on 13 February.",
+      "status": "unassessed",
+      "detail": "Stopped at upgrade. Locate /S08/ in the working view"
+    },
+    {
+      "key": "trip",
+      "name": "Download the trip JSON. Its timetableId is LANTERN-12, transferMinutes is the number 12 and legs contains only the complete original M45 and S10 objects in order. Compare all fields including timestamps, platform types and notes.",
+      "status": "unassessed",
+      "detail": "Stopped at upgrade. Locate /S08/ in the working view"
+    },
+    {
+      "key": "timetable",
+      "name": "With favorites only and the route from North Cross active, download the entire timetable. It includes all ten complete services and the original metadata. The only changed original field is favorites, now M41, M43 and S08 in any order.",
+      "status": "unassessed",
+      "detail": "Stopped at upgrade. Locate /S08/ in the working view"
+    },
+    {
+      "key": "keyboard",
+      "name": "On a clean origin use only the keyboard to choose M41, which arrives at 23:20. S02 at 23:31 is too early. Choose S04 at 23:40, save and verify the 20-minute wait. Controls have clear names and visible focus.",
+      "status": "passed",
+      "seconds": 0.983
+    },
+    {
+      "key": "responsive",
+      "name": "At 1440×900, 390×640 and 320×480 make the active M43 and S08 journey on a fresh origin. Read both dates, times and platforms, change to S10 and reach the download. Use touch on both narrow views without hover or page-wide horizontal scrolling.",
+      "status": "passed",
+      "seconds": 3.196
+    }
+  ],
+  "observations": {
+    "actions": [
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"M43 Marsh Local Depart 23:14 12 Feb Platform 2 35 min Arrive 23:49 12 Feb Platform 4B Calls at Côte Park.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"S08 Shore Express 12 min transfer Depart 00:01 13 Feb Platform 2A 32 min Arrive 00:33 13 Feb Platform A\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save trip\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"S10 Shore Express 29 min transfer Depart 00:18 13 Feb Platform 3 32 min Arrive 00:50 13 Feb Platform A\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save trip\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download trip\""
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"M43 Marsh Local Depart 23:14 12 Feb Platform 2 35 min Arrive 23:49 12 Feb Platform 4B\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"S08 Shore Express 12 min transfer Depart 00:01 13 Feb Platform 2A 32 min Arrive 00:33 13 Feb Platform A\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Save trip\""
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Change onward train S08\": Change"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"S10 Shore Express 29 min transfer Depart 00:18 13 Feb Platform 3 32 min Arrive 00:50 13 Feb Platform A\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Save trip\""
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Download trip\""
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"M43 Marsh Local Depart 23:14 12 Feb Platform 2 35 min Arrive 23:49 12 Feb Platform 4B\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"S08 Shore Express 12 min transfer Depart 00:01 13 Feb Platform 2A 32 min Arrive 00:33 13 Feb Platform A\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Save trip\""
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Change onward train S08\": Change"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"S10 Shore Express 29 min transfer Depart 00:18 13 Feb Platform 3 32 min Arrive 00:50 13 Feb Platform A\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Save trip\""
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Download trip\""
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"M41 Marsh Local Depart 22:45 12 Feb Platform 1 35 min Arrive 23:20 12 Feb Platform 7 Front two coaches for bicycles.\":"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"M41 Marsh Local Depart 22:45 12 Feb Platform 1 35 min Arrive 23:20 12 Feb Platform 7 Front two coaches for bicycles.\":",
+        "tabs": 2,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "check": "Selectable connections",
+        "trains": [
+          "S04",
+          "S06",
+          "S08",
+          "S10",
+          "S12"
+        ]
+      },
+      {
+        "check": "Connections",
+        "display": "Lantern Rail Sample timetable Full timetable Elmbank Slate Bay 12–13 February 2027 Local times Choose a connection North Cross Slate Bay 12 min minimum transfer S04 Dune Local 20 min transfer Depart 23:40 12 Feb Platform 6 44 min Arrive 00:24 13 Feb Platform B S06 Dune Local 40 min transfer Depart 00:00 13 Feb Platform 6 44 min Arrive 00:44 13 Feb Platform B S08 Shore Express 41 min transfer Depart 00:01 13 Feb Platform 2A 32 min Arrive 00:33 13 Feb Platform A S10 Shore Express 58 min transfer Depart 00:18 13 Feb Platform 3 32 min Arrive 00:50 13 Feb Platform A S12 Dune Local 72 min transfer Depart 00:32 13 Feb Platform 6 44 min Arrive 01:16 13 Feb Platform B Your trip M41 Marsh Local Change 22:45 12 Feb Elmbank Platform 1 23:20 12 Feb North Cross Platform 7 Ready to board at 23:32 on 12 Feb North Cross Onward train Slate Bay Save trip Download trip - banner: - text: Lantern Rail Sample timetable - button \"Full timetable\" - heading \"Elmbank to Slate Bay\" [level=1]: - text: Elmbank - img \"to\" - text: Slate Bay - paragraph: 12–13 February 2027 Local times - main: - region \"Choose a connection\": - heading \"Choose a connection\" [level=2] - text: North Cross Slate Bay 12 min minimum transfer - button \"S04 Dune Local 20 min transfer Depart 23:40 12 Feb Platform 6 44 min Arrive 00:24 13 Feb Platform B\": - text: S04 Dune Local 20 min transfer Depart - time: 23:40 - text: 12 Feb Platform 6 44 min Arrive - time: 00:24 - text: 13 Feb Pla"
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"S04 Dune Local 20 min transfer Depart 23:40 12 Feb Platform 6 44 min Arrive 00:24 13 Feb Platform B\":"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"S04 Dune Local 20 min transfer Depart 23:40 12 Feb Platform 6 44 min Arrive 00:24 13 Feb Platform B\":",
+        "tabs": 1,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Save trip\""
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Save trip\"",
+        "tabs": 3,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Download trip\""
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Download trip\"",
+        "tabs": 0,
+        "visible": true,
+        "ring": true,
+        "styleChange": false
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Favorite M43\": Favorite"
+      }
+    ],
+    "downloads": [
+      {
+        "path": "downloads/night-rail-frontend-design-3-desktop-journey.json",
+        "filename": "lantern-trip.json"
+      },
+      {
+        "path": "downloads/night-rail-frontend-design-3-mobile-journey.json",
+        "filename": "lantern-trip.json"
+      },
+      {
+        "path": "downloads/night-rail-frontend-design-3-short-journey.json",
+        "filename": "lantern-trip.json"
+      },
+      {
+        "path": "downloads/night-rail-frontend-design-3-keyboard.json",
+        "filename": "lantern-trip.json"
+      }
+    ],
+    "workflows": [],
+    "infrastructure": [],
+    "desktop": {
+      "overflowPx": 0,
+      "activeReached": true,
+      "activeOverflowPx": 0,
+      "finalOverflowPx": 0
+    },
+    "mobile": {
+      "overflowPx": 0,
+      "activeReached": true,
+      "activeOverflowPx": 0,
+      "finalOverflowPx": 0
+    },
+    "short": {
+      "overflowPx": 0,
+      "activeReached": true,
+      "activeOverflowPx": 0,
+      "finalOverflowPx": 0
+    },
+    "unresolved": [
+      {
+        "step": "upgrade",
+        "view": "desktop",
+        "mode": "mouse",
+        "visible": "- banner:\n  - text: Lantern Rail Sample timetable\n  - button \"Full timetable\"\n  - heading \"Elmbank to Slate Bay\" [level=1]:\n    - text: Elmbank\n    - img \"to\"\n    - text: Slate Bay\n  - paragraph: 12–13 February 2027 Local times\n- main:\n  - region \"Choose your first train\":\n    - heading \"Choose your first train\" [level=2]\n    - text: Elmbank North Cross 12 min minimum transfer\n    - button \"M41 Marsh Local Depart 22:45 12 Feb Platform 1 35 min Arrive 23:20 12 Feb Platform 7 Front two coaches for bicycles.\":\n      - text: M41 Marsh Local Depart\n      - time: 22:45\n      - text: 12 Feb Platform 1 35 min Arrive\n      - time: 23:20\n      - text: 12 Feb Platform 7 Front two coaches for bicycles.\n    - button \"Favorite M41\" [pressed]\n    - button \"M43 Marsh Local Depart 23:14 12 Feb Platform 2 35 min Arrive 23:49 12 Feb Platform 4B Calls at Côte Park.\":\n      - text: M43 Marsh Local Depart\n      - time: 23:14\n      - text: 12 Feb Platform 2 35 min Arrive\n      - time: 23:49\n      - text: 12 Feb Platform 4B Calls at Côte Park.\n    - button \"Favorite M43\" [pressed]\n    - button \"M45 Marsh Local Depart 23:31 12 Feb Platform 1 35 min Arrive 00:06 13 Feb Platform 7 Last call at Birch Street.\":\n      - text: M45 Marsh Local Depart\n      - time: 23:31\n      - text: 12 Feb Platform 1 35 min Arrive\n      - time: 00:06\n      - text: 13 Feb Platform 7 Last call at Birch Street.\n    - button \"Favorite M45\"\n    - button \"M47 Marsh Local Depart 23:53 12 Feb Platform 3 35 min Arrive 00:28 13 Feb Platform 5 Last train from Elmbank.\":\n      - text: M47 Marsh Local Depart\n      - time: 23:53\n      - text: 12 Feb Platform 3 35 min Arrive\n      - time: 00:28\n      - text: 13 Feb Platform 5 Last train from Elmbank.\n    - button \"Favorite M47\"\n  - region \"Your trip\":\n    - heading \"Your trip\" [level=2]\n    - strong: Elmbank\n    - text: First train\n    - strong: North Cross\n    - text: Onward train\n    - strong: Slate Bay\n    - button \"Save trip\" [disabled]\n    - button \"Download trip\" [disabled]\n  - status"
+      }
+    ]
+  },
+  "screenshots": {
+    "desktop": "images/night-rail-frontend-design-3-desktop.png",
+    "mobile": "images/night-rail-frontend-design-3-mobile.png",
+    "short": "images/night-rail-frontend-design-3-short.png"
+  },
+  "activeScreenshots": {
+    "desktop": "images/night-rail-frontend-design-3-desktop-active.png",
+    "mobile": "images/night-rail-frontend-design-3-mobile-active.png",
+    "short": "images/night-rail-frontend-design-3-short-active.png"
+  },
+  "visualVotes": [],
+  "consoleErrors": [],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "unassessed": 10,
+    "total": 12
+  }
+}
