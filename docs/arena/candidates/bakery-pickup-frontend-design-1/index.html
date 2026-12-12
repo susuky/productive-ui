@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Crumb pickups</title>
+  <link rel="stylesheet" href="counter.css">
+  <link rel="icon" href="data:,">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h12a5.5 5.5 0 0 1 0 11H9"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 17V6q0-2 2-2h4l3 3h6q2 0 2 2v1M2 19l3-9h17l-3 10H2z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zM14 5l5 5M4 15l5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  </svg>
+  <main>
+    <header>
+      <div class="identity">
+        <div class="mark">Crumb<svg viewBox="0 0 28 30" aria-hidden="true"><path d="M2 15Q0 1 5 2Q13 1 6 15ZM10 16Q17-1 22 7Q25 11 12 19ZM14 23Q27 17 26 24Q26 30 14 27Z"/></svg></div>
+        <div>
+          <h1>Saturday pickups</h1>
+          <p><time id="date"></time><span id="sample" hidden>Sample</span></p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="undo" disabled aria-label="Undo last pickup"><svg><use href="#i-undo"/></svg>Undo<span class="long"> last pickup</span></button>
+        <button id="open" aria-label="Open orders file"><svg><use href="#i-open"/></svg>Open<span class="long"> file</span></button>
+        <input type="file" accept=".json,application/json" id="file" aria-label="Import orders JSON" hidden>
+        <button id="download" aria-label="Download all orders" disabled><svg><use href="#i-download"/></svg>Download<span class="long"> all</span></button>
+      </div>
+    </header>
+    <p id="error" role="alert"></p>
+    <section class="paper" aria-labelledby="daily">
+      <div class="summary"><h2 id="daily">Left to collect</h2><p id="dayCount"></p></div>
+      <ul id="totals"></ul>
+    </section>
+    <form role="search">
+      <label class="find"><svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="query" placeholder="Search customer or order number" aria-label="Search orders by customer or order number">
+      </label>
+      <div id="tabs" role="group" aria-label="Filter by status"></div>
+      <select id="filter" aria-label="Status">
+        <option value="all">All orders</option>
+        <option value="outstanding">Outstanding</option>
+        <option value="collected">Collected</option>
+      </select>
+    </form>
+    <div class="columns" aria-hidden="true"><span>Pickup</span><span>Customer</span><span>Product</span><span>Collected</span><span>Left</span></div>
+    <section id="orders" aria-label="Pickup orders"></section>
+    <p role="status" class="notice"></p>
+  </main>
+  <dialog aria-labelledby="action" aria-describedby="context current">
+    <form id="change" novalidate>
+      <button class="close" aria-label="Close" type="button"><svg><use href="#i-close"/></svg></button>
+      <p id="context"></p>
+      <h2 id="action"></h2>
+      <p id="current"></p>
+      <div id="entry">
+        <label for="quantity">Quantity to collect</label>
+        <div class="stepper">
+          <button type="button" id="less" aria-label="Decrease quantity"><svg><use href="#i-minus"/></svg></button>
+          <input inputmode="numeric" id="quantity" autocomplete="off" aria-describedby="rule refusal" autofocus>
+          <button type="button" id="more" aria-label="Increase quantity"><svg><use href="#i-plus"/></svg></button>
+        </div>
+        <p id="rule"></p>
+      </div>
+      <p role="alert" id="refusal"></p>
+      <footer><button type="button" id="cancel">Cancel</button><button class="primary" id="confirm">Record pickup</button></footer>
+    </form>
+  </dialog>
+  <script type="application/json" id="starter">{"batchId":"CRUMB-20270417","bakery":"Crumb","date":"2027-04-17","sample":true,"products":[{"sku":"RYE","name":"Rye loaf"},{"sku":"BUN","name":"Cardamom bun"},{"sku":"TART","name":"Apricot tart"}],"orders":[{"id":"CR-101","customer":"Lou Park","time":"07:30","note":"Two small bags.","lines":[{"sku":"RYE","ordered":2,"collected":2},{"sku":"BUN","ordered":2,"collected":2}]},{"id":"CR-102","customer":"Kim Rowan","time":"08:00","note":"Tarts in a flat box.","lines":[{"sku":"RYE","ordered":1,"collected":0},{"sku":"TART","ordered":4,"collected":0}]},{"id":"CR-103","customer":"Alex Chen","time":"08:15","note":"Label the bag “Quai 3”.\nBuns first, bread later.","lines":[{"sku":"BUN","ordered":4,"collected":0},{"sku":"RYE","ordered":2,"collected":0}]},{"id":"CR-104","customer":"Zoë Huang","time":"08:30","note":"Write \"For Léa\" on the box.","lines":[{"sku":"BUN","ordered":6,"collected":0},{"sku":"TART","ordered":2,"collected":0}]},{"id":"CR-105","customer":"Alex Chen","time":"09:00","note":"Café pickup · side door.","lines":[{"sku":"BUN","ordered":3,"collected":0},{"sku":"TART","ordered":3,"collected":0}]},{"id":"CR-106","customer":"Noah Díaz","time":"09:15","note":"No slicing, please.","lines":[{"sku":"RYE","ordered":3,"collected":0},{"sku":"TART","ordered":1,"collected":0}]}]}</script>
+</body>
+</html>

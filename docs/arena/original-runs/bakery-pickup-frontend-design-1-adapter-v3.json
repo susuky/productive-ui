@@ -1,0 +1,1022 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/fourth-cohort/bakery-pickup/TASK.md",
+  "id": "bakery-pickup-frontend-design-1-adapter-v3",
+  "task": "bakery-pickup",
+  "entry": "index.html",
+  "candidate": ".artifacts/fourth-runs/bakery-pickup-frontend-design-1/candidate",
+  "status": "completed",
+  "cohort": "unfamiliar-domain-fourth-2026-12-12",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "fourth-fixtures-2026-12-12",
+  "arm": "frontend-design",
+  "armName": "Frontend Design",
+  "condition": "frontend-design",
+  "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 1,
+  "generation": {
+    "seconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "clockOrigin": "Remote WebCodex ll1 host UTC (Node Date)",
+    "startedAt": "2026-12-12T11:46:24.584Z",
+    "finishedAt": "2026-12-12T11:56:01.513Z",
+    "builderObservedWorkingSeconds": 576.929,
+    "method": "Elapsed UTC wall time from before reading TASK.md and the installed guide through design, coding, browser checks, tool waits and builder report.",
+    "assistance": "Coordinator staged the original task, installed guide and metadata before timing. No other assistance.",
+    "interruptions": "None"
+  },
+  "guideInstallation": "evidence/arena-publication/fourth-installed-inputs.json",
+  "replayOf": "bakery-pickup-frontend-design-1",
+  "formatVersion": 1,
+  "evaluatorRevision": "bakery-pickup-v3",
+  "generatedAt": "2026-12-12T12:02:55.620Z",
+  "published": false,
+  "environment": {
+    "channel": "chrome",
+    "browser": "152.0.7977.82",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "entry": "index.html",
+    "protocol": "arena/fourth-cohort/protocol.json",
+    "states": [
+      "initial",
+      "active"
+    ],
+    "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+    "active": "On a clean origin with no filters, record pickup of 2 of 4 cardamom buns on the 08:15 Alex Chen order CR-103. Keep that order in view with its items open after the save. Dismiss incidental notices. Leave all other orders, including CR-102 and the later Alex Chen order CR-105, unchanged.",
+    "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real order collection precedes the bakery upgrade on the same origin."
+  },
+  "checks": [
+    {
+      "key": "upgrade",
+      "name": "In the original starter complete CR-102 and reload before opening the submission on the same origin. Preserve the two fully collected CR-101 and CR-102 orders, with four outstanding. The day totals still to prepare are 5 rye loaves, 13 cardamom buns and 6 apricot tarts.",
+      "status": "passed",
+      "seconds": 0.952
+    },
+    {
+      "key": "filters",
+      "name": "Search for Alex Chen. Identify CR-103 at 08:15 and CR-105 at 09:00. Combining this search with Collected yields no orders, and with Outstanding shows both. Searching CR-103 narrows to the first customer. Day totals stay at 5, 13 and 6 even on the empty result.",
+      "status": "passed",
+      "seconds": 0.814
+    },
+    {
+      "key": "partial",
+      "name": "On CR-103 record 2 cardamom buns picked up. The order stays outstanding. It now has 2 of 4 buns and 0 of 2 rye loaves collected. CR-105 remains untouched. Day totals become 5, 11 and 6.",
+      "status": "passed",
+      "seconds": 1.116
+    },
+    {
+      "key": "limit",
+      "name": "Try to collect 3 more buns from CR-103, with only 2 remaining. Prevent this with a recognizable limit or reason. Keep the original two collected and all quantities and totals unchanged.",
+      "status": "passed",
+      "seconds": 0.714
+    },
+    {
+      "key": "second",
+      "name": "Collect 1 more bun from CR-103. Reload. Exactly 3 of its 4 buns are now collected. The other line has not changed. Day totals are 5, 10 and 6.",
+      "status": "passed",
+      "seconds": 0.867
+    },
+    {
+      "key": "undo",
+      "name": "Undo once after that reload. Only the latest pickup is reversed. CR-103 is back to 2 of 4 buns and 0 of 2 rye loaves collected. CR-102 stays collected. Day totals return to 5, 11 and 6.",
+      "status": "passed",
+      "seconds": 0.248
+    },
+    {
+      "key": "correct",
+      "name": "Attempt to reduce the bun order on CR-103 to 1, below the 2 already collected. Explain or constrain the invalid edit without changing any record. Correct the order to 5 buns. Keep 2 collected, leaving 3. Day totals are 5, 12 and 6.",
+      "status": "passed",
+      "seconds": 1.43
+    },
+    {
+      "key": "whole",
+      "name": "Collect all of CR-106 at once. Its 3 rye loaves and 1 tart are collected. CR-103 remains partial. After reload CR-101, CR-102 and CR-106 are complete, with 2 rye loaves, 12 buns and 5 tarts outstanding across the day.",
+      "status": "passed",
+      "seconds": 0.681
+    },
+    {
+      "key": "download",
+      "name": "Filter to collected orders and search for CR-106. Download the full JSON. Retain all 6 orders and 12 lines, in original order. Compare every data field against orders.json with only the declared CR-102, CR-103 and CR-106 quantities changed. Preserve Unicode, quote marks and the line break.",
+      "status": "passed",
+      "seconds": 0.23
+    },
+    {
+      "key": "continue",
+      "name": "In a clean browser import that actual file and reload. Recover all six orders and day totals of 2, 12 and 5. Collect the 3 remaining buns from CR-103. Its rye loaves are still due. Download again. Only the CR-103 bun collected quantity changes from 2 to 5. Day totals are 2, 9 and 5.",
+      "status": "passed",
+      "seconds": 1.651
+    },
+    {
+      "key": "keyboard",
+      "name": "On a clean origin use only keyboard to find CR-103, record two of its four buns collected, correct its ordered buns to five and download. Verify all six orders and untouched neighbor notes. All controls have clear names and visible focus.",
+      "status": "passed",
+      "seconds": 2.609
+    },
+    {
+      "key": "responsive",
+      "name": "At 1440 × 900, 390 × 640 and 320 × 480 reproduce the clean CR-103 active state. Use touch on phones to correct its ordered quantity, save, reload and download all orders. Read identity, current quantities and day totals without page-wide horizontal scrolling.",
+      "status": "passed",
+      "seconds": 6.287
+    }
+  ],
+  "observations": {
+    "actions": [
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Pick up Cardamom bun, CR-103, Alex Chen, 08:15\": Pick up"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Quantity to collect\": \"1\"",
+        "value": 2
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Record pickup\""
+      },
+      {
+        "view": "desktop",
+        "check": "Active order",
+        "detail": "CR-103, Alex Chen, 08:15, Outstanding 08:15 CR-103 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 2 / 4 2 Pick up Rye loaf 0 / 2 2 Pick up Collect rest"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Edit ordered quantity for Cardamom bun, CR-103, Alex Chen, 08:15\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Quantity ordered\": \"4\"",
+        "value": 5
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save quantity\""
+      },
+      {
+        "view": "desktop",
+        "action": "Reload"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "desktop",
+        "check": "desktop-corrected",
+        "day": "Rye loaf 6 Cardamom bun 12 Apricot tart 10",
+        "counts": [
+          6,
+          12,
+          10
+        ]
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Pick up Cardamom bun, CR-103, Alex Chen, 08:15\": Pick up"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- textbox \"Quantity to collect\": \"1\"",
+        "value": 2
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Record pickup\""
+      },
+      {
+        "view": "mobile",
+        "check": "Active order",
+        "detail": "CR-103, Alex Chen, 08:15, Outstanding 08:15 CR-103 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 2 / 4 collected 2 left Pick up Rye loaf 0 / 2 collected 2 left Pick up Collect rest"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Edit ordered quantity for Cardamom bun, CR-103, Alex Chen, 08:15\""
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- textbox \"Quantity ordered\": \"4\"",
+        "value": 5
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Save quantity\""
+      },
+      {
+        "view": "mobile",
+        "action": "Reload"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "mobile",
+        "check": "mobile-corrected",
+        "day": "Rye loaf 6 Cardamom bun 12 Apricot tart 10",
+        "counts": [
+          6,
+          12,
+          10
+        ]
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Pick up Cardamom bun, CR-103, Alex Chen, 08:15\": Pick up"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- textbox \"Quantity to collect\": \"1\"",
+        "value": 2
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Record pickup\""
+      },
+      {
+        "view": "short",
+        "check": "Active order",
+        "detail": "CR-103, Alex Chen, 08:15, Outstanding 08:15 CR-103 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 2 / 4 collected 2 left Pick up Rye loaf 0 / 2 collected 2 left Pick up Collect rest"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Edit ordered quantity for Cardamom bun, CR-103, Alex Chen, 08:15\""
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- textbox \"Quantity ordered\": \"4\"",
+        "value": 5
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Save quantity\""
+      },
+      {
+        "view": "short",
+        "action": "Reload"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "short",
+        "check": "short-corrected",
+        "day": "Rye loaf 6 Cardamom bun 12 Apricot tart 10",
+        "counts": [
+          6,
+          12,
+          10
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Pick up Cardamom bun, CR-103, Alex Chen, 08:15\": Pick up"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Pick up Cardamom bun, CR-103, Alex Chen, 08:15\": Pick up",
+        "tabs": 15,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- textbox \"Quantity to collect\": \"1\"",
+        "value": 2
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- textbox \"Quantity to collect\": \"1\"",
+        "tabs": 0,
+        "visible": true,
+        "ring": true,
+        "styleChange": false
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Record pickup\""
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Record pickup\"",
+        "tabs": 3,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Edit ordered quantity for Cardamom bun, CR-103, Alex Chen, 08:15\""
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Edit ordered quantity for Cardamom bun, CR-103, Alex Chen, 08:15\"",
+        "tabs": 1,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- textbox \"Quantity ordered\": \"4\"",
+        "value": 5
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- textbox \"Quantity ordered\": \"4\"",
+        "tabs": 0,
+        "visible": true,
+        "ring": true,
+        "styleChange": false
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Save quantity\""
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Save quantity\"",
+        "tabs": 3,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Download all orders\":",
+        "tabs": 24,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search orders\"",
+        "value": "CR-102"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "select": "- combobox \"Status\":",
+        "option": "Outstanding"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Collect CR-102\""
+      },
+      {
+        "view": "desktop",
+        "action": "Reload"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download all orders\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "desktop",
+        "check": "upgrade",
+        "day": "Rye loaf 5 Cardamom bun 13 Apricot tart 6",
+        "counts": [
+          5,
+          13,
+          6
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"All orders 6\" [pressed]"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search orders by customer or order number\"",
+        "value": "Alex Chen"
+      },
+      {
+        "check": "Visible order numbers",
+        "ids": [
+          "CR-103",
+          "CR-105"
+        ]
+      },
+      {
+        "view": "desktop",
+        "check": "name",
+        "day": "Rye loaf 5 Cardamom bun 13 Apricot tart 6",
+        "counts": [
+          5,
+          13,
+          6
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Collected 0\""
+      },
+      {
+        "check": "Visible order numbers",
+        "ids": []
+      },
+      {
+        "view": "desktop",
+        "check": "empty",
+        "day": "Rye loaf 5 Cardamom bun 13 Apricot tart 6",
+        "counts": [
+          5,
+          13,
+          6
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Outstanding 2\""
+      },
+      {
+        "check": "Visible order numbers",
+        "ids": [
+          "CR-103",
+          "CR-105"
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search orders by customer or order number\": Alex Chen",
+        "value": "CR-103"
+      },
+      {
+        "check": "Visible order numbers",
+        "ids": [
+          "CR-103"
+        ]
+      },
+      {
+        "view": "desktop",
+        "check": "number",
+        "day": "Rye loaf 5 Cardamom bun 13 Apricot tart 6",
+        "counts": [
+          5,
+          13,
+          6
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search orders by customer or order number\": CR-103",
+        "value": ""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"All orders 6\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Pick up Cardamom bun, CR-103, Alex Chen, 08:15\": Pick up"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Quantity to collect\": \"1\"",
+        "value": 2
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Record pickup\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "desktop",
+        "check": "partial",
+        "day": "Rye loaf 5 Cardamom bun 11 Apricot tart 6",
+        "counts": [
+          5,
+          11,
+          6
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Outstanding 4\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search orders by customer or order number\"",
+        "value": "CR-103"
+      },
+      {
+        "check": "Visible order numbers",
+        "ids": [
+          "CR-103"
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search orders by customer or order number\": CR-103",
+        "value": ""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"All orders 6\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Pick up Cardamom bun, CR-103, Alex Chen, 08:15\": Pick up"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Quantity to collect\": \"1\"",
+        "value": 3
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Record pickup\""
+      },
+      {
+        "check": "Refused pickup",
+        "quantity": 3,
+        "reason": "Only 2 left. Enter 2 or less."
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Cancel\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "desktop",
+        "check": "limit",
+        "day": "Rye loaf 5 Cardamom bun 11 Apricot tart 6",
+        "counts": [
+          5,
+          11,
+          6
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Pick up Cardamom bun, CR-103, Alex Chen, 08:15\": Pick up"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Quantity to collect\": \"1\"",
+        "value": 1
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Record pickup\""
+      },
+      {
+        "view": "desktop",
+        "action": "Reload"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "desktop",
+        "check": "second",
+        "day": "Rye loaf 5 Cardamom bun 10 Apricot tart 6",
+        "counts": [
+          5,
+          10,
+          6
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Undo last pickup for CR-103\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "desktop",
+        "check": "undo",
+        "day": "Rye loaf 5 Cardamom bun 11 Apricot tart 6",
+        "counts": [
+          5,
+          11,
+          6
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Edit ordered quantity for Cardamom bun, CR-103, Alex Chen, 08:15\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Quantity ordered\": \"4\"",
+        "value": 1
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save quantity\""
+      },
+      {
+        "check": "Refused ordered",
+        "quantity": 1,
+        "reason": "Minimum 2 already collected. Already collected 2. Enter 2 or more."
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Cancel\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "desktop",
+        "check": "refused",
+        "day": "Rye loaf 5 Cardamom bun 11 Apricot tart 6",
+        "counts": [
+          5,
+          11,
+          6
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Edit ordered quantity for Cardamom bun, CR-103, Alex Chen, 08:15\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Quantity ordered\": \"4\"",
+        "value": 5
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save quantity\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "desktop",
+        "check": "corrected",
+        "day": "Rye loaf 5 Cardamom bun 12 Apricot tart 6",
+        "counts": [
+          5,
+          12,
+          6
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Collect all for CR-106, Noah Díaz, 09:15\": Collect all"
+      },
+      {
+        "view": "desktop",
+        "action": "Reload"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "desktop",
+        "check": "complete",
+        "day": "Rye loaf 2 Cardamom bun 12 Apricot tart 5",
+        "counts": [
+          2,
+          12,
+          5
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Collected 3\""
+      },
+      {
+        "check": "Visible order numbers",
+        "ids": [
+          "CR-101",
+          "CR-102",
+          "CR-106"
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search orders by customer or order number\"",
+        "value": "CR-106"
+      },
+      {
+        "check": "Visible order numbers",
+        "ids": [
+          "CR-106"
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Open orders file\":"
+      },
+      {
+        "view": "desktop",
+        "action": "Reload"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "desktop",
+        "check": "opened",
+        "day": "Rye loaf 2 Cardamom bun 12 Apricot tart 5",
+        "counts": [
+          2,
+          12,
+          5
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Pick up Cardamom bun, CR-103, Alex Chen, 08:15\": Pick up"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Quantity to collect\": \"1\"",
+        "value": 3
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Record pickup\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "desktop",
+        "check": "continued",
+        "day": "Rye loaf 2 Cardamom bun 9 Apricot tart 5",
+        "counts": [
+          2,
+          9,
+          5
+        ]
+      }
+    ],
+    "downloads": [
+      {
+        "path": "downloads/bakery-pickup-frontend-design-1-adapter-v3-desktop-partial.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-frontend-design-1-adapter-v3-desktop-corrected.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-frontend-design-1-adapter-v3-mobile-partial.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-frontend-design-1-adapter-v3-mobile-corrected.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-frontend-design-1-adapter-v3-short-partial.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-frontend-design-1-adapter-v3-short-corrected.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-frontend-design-1-adapter-v3-keyboard.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-frontend-design-1-adapter-v3-starter.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-frontend-design-1-adapter-v3-upgrade.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-frontend-design-1-adapter-v3-partial.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-frontend-design-1-adapter-v3-limit.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-frontend-design-1-adapter-v3-second.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-frontend-design-1-adapter-v3-undo.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-frontend-design-1-adapter-v3-refused.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-frontend-design-1-adapter-v3-corrected.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-frontend-design-1-adapter-v3-complete.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-frontend-design-1-adapter-v3-orders.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-frontend-design-1-adapter-v3-opened.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-frontend-design-1-adapter-v3-continued.json",
+        "filename": "CRUMB-20270417.json"
+      }
+    ],
+    "workflows": [],
+    "infrastructure": [],
+    "desktop": {
+      "overflowPx": 0,
+      "activeReached": true,
+      "activeOverflowPx": 0,
+      "finalOverflowPx": 0
+    },
+    "mobile": {
+      "overflowPx": 0,
+      "activeReached": true,
+      "activeOverflowPx": 0,
+      "finalOverflowPx": 0
+    },
+    "short": {
+      "overflowPx": 0,
+      "activeReached": true,
+      "activeOverflowPx": 0,
+      "finalOverflowPx": 0
+    }
+  },
+  "screenshots": {
+    "desktop": "images/bakery-pickup-frontend-design-1-adapter-v3-desktop.png",
+    "mobile": "images/bakery-pickup-frontend-design-1-adapter-v3-mobile.png",
+    "short": "images/bakery-pickup-frontend-design-1-adapter-v3-short.png"
+  },
+  "activeScreenshots": {
+    "desktop": "images/bakery-pickup-frontend-design-1-adapter-v3-desktop-active.png",
+    "mobile": "images/bakery-pickup-frontend-design-1-adapter-v3-mobile-active.png",
+    "short": "images/bakery-pickup-frontend-design-1-adapter-v3-short-active.png"
+  },
+  "visualVotes": [],
+  "consoleErrors": [],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  }
+}
