@@ -1,0 +1,121 @@
+{
+  "revision": "1b0055f1dd81199885d01ebc66526004ba8fe4cd",
+  "phase": "固定版本黑箱首判。已觀看畫面，未閱讀實作、作者報告、其他審查、任務卡或工作樹變更。",
+  "scope": "git archive docs/apps/mend 及 docs/assets/fonts，獨立本機 HTTP。Chromium 159.0.8154.6、Playwright 1.65.2。",
+  "verdict": "不通過",
+  "severity": "P0",
+  "findings": [
+    {
+      "severity": "P0",
+      "issue": "不同紀錄跨分頁先後正式儲存會靜默覆蓋第一筆，Undo 歷史也遺失一層。",
+      "cases": [
+        "note-shift",
+        "shift-note",
+        "note-note",
+        "shift-shift"
+      ],
+      "evidence": [
+        "raw/note-shift-A-saved.json",
+        "raw/note-shift-fresh-final.json",
+        "raw/note-shift-undo.json",
+        "raw/note-shift-saved-download.json",
+        "screens/07-A-saved.png",
+        "screens/08-after-two-saves.png"
+      ]
+    },
+    {
+      "severity": "P1",
+      "issue": "舊分頁匯出的 JSON 漏掉另一頁最新正式儲存、已存草稿與其歷史，轉移後沒有這筆修改。",
+      "evidence": [
+        "raw/older-download-saved.json",
+        "raw/older-download-saved-native.json"
+      ]
+    },
+    {
+      "severity": "P1",
+      "issue": "便箋只有 Cancel，按下立即刪除既有草稿。× 與 Esc 則保留。",
+      "evidence": [
+        "screens/discard-note-before.png",
+        "raw/discard-note-result.json",
+        "raw/discard-note-reload.json"
+      ]
+    }
+  ],
+  "passed": [
+    "兩頁先打開不同編輯器，便箋與班次正反順序、兩便箋、兩班次，依序寫 A、B、A 後兩份草稿及六筆正式資料和歷史完整。",
+    "兩舊頁各一便箋和一班次，以 UI 產生的原始陣列字串還原，兩次相反順序升級，關閉重開可續寫四筆。",
+    "兩編輯器開啟中退出持久 Chromium 再重啟，兩筆草稿正確。",
+    "Discard、便箋 Cancel 皆僅清所選，保留另外三份及正式資料。跨頁 Discard 保留另一頁草稿。",
+    "單頁真實 JSON 下載與乾淨環境匯入後能續寫、正式儲存、連續復原至原六筆與歷史。",
+    "1440×900 鍵盤，390×844、320×640、320×480 模擬觸控。"
+  ],
+  "visualInspection": [
+    "01-home",
+    "04-typing-note",
+    "05-typing-shift",
+    "07-A-saved",
+    "08-after-two-saves",
+    "discard-note-before",
+    "mobile-390x844-home",
+    "mobile-320x480-home",
+    "touch-320x480-new-note",
+    "touch-320x480-new-shift",
+    "touch-320x480-resumed-shift",
+    "touch-320x480-import",
+    "touch-320x480-imported",
+    "touch-320x640-both",
+    "touch-390x844-new-shift"
+  ],
+  "dimensions": [
+    [
+      "實際使用價值",
+      "P0",
+      "分頁先後存檔可能丟掉前一筆。"
+    ],
+    [
+      "原始功能與資料保存",
+      "P0",
+      "草稿與原始資料皆保留，跨頁正式儲存覆蓋新變更。"
+    ],
+    [
+      "視覺及互動品質",
+      "P1",
+      "儲存成功的綠色勾號出現後資料仍被另一頁抹除。"
+    ],
+    [
+      "首次使用的直覺程度",
+      "P1",
+      "兩編輯器棄稿用詞不同，便箋 Cancel 將刪掉既有草稿。"
+    ],
+    [
+      "不同螢幕尺寸的可讀性",
+      "通過",
+      "短螢幕表單可捲動，下方操作鍵可見。"
+    ],
+    [
+      "鍵盤與觸控操作",
+      "通過",
+      "桌面鍵盤與三個行動尺寸模擬觸控完成操作。"
+    ],
+    [
+      "修改、復原及錯誤恢復",
+      "P0",
+      "單頁 Undo 可復原，跨頁後第一筆已從歷史消失。"
+    ],
+    [
+      "公開安裝與產品入口",
+      "部分覆核",
+      "固定版本入口可直接開啟，公開部署與安裝未覆核。"
+    ],
+    [
+      "實驗及證據的真實性與可重現性",
+      "通過",
+      "保留可重播腳本、畫面、逐步儲存與 ARIA、原始下載與早期定位錯誤。"
+    ],
+    [
+      "程式碼、文件及交付品質",
+      "未覆核",
+      "首判完成前未閱讀實作與文件。"
+    ]
+  ]
+}

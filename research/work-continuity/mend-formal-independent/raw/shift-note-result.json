@@ -1,0 +1,82 @@
+{
+  "name": "shift-note",
+  "browser": "159.0.8154.6",
+  "checks": [
+    {
+      "label": "Baseline: six sessions and existing undo history",
+      "pass": true,
+      "details": {
+        "history": 1
+      }
+    },
+    {
+      "label": "First draft persists alone",
+      "pass": true
+    },
+    {
+      "label": "Second draft coexists with first, original plan/history retained",
+      "pass": true
+    },
+    {
+      "label": "Editing A again preserves B",
+      "pass": true
+    },
+    {
+      "label": "Fresh page shows both Resume actions",
+      "pass": true
+    },
+    {
+      "label": "A saves while B stays a draft",
+      "pass": true,
+      "details": {
+        "history": 2
+      }
+    },
+    {
+      "label": "A and B both survive two official saves and reopen",
+      "pass": false,
+      "details": {
+        "A": "Courtyard",
+        "B": "週六 09:10，帶備用電池。A"
+      }
+    },
+    {
+      "label": "History contains both commits and the preexisting snapshot",
+      "pass": false,
+      "details": {
+        "actual": 2,
+        "expected": 3
+      }
+    },
+    {
+      "label": "One Undo reverts only B and retains A",
+      "pass": false,
+      "details": {
+        "A": "Courtyard",
+        "B": "Bring the multimeter and spare fuses."
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "s3",
+      "name": "Bikes back on the road",
+      "type": "shift",
+      "value": "Courtyard gate B"
+    },
+    {
+      "id": "s1",
+      "name": "Toasters & kettles",
+      "type": "note",
+      "value": "週六 09:10，帶備用電池。A"
+    },
+    {
+      "id": "s3",
+      "name": "Bikes back on the road",
+      "type": "shift",
+      "value": "Courtyard gate B!"
+    }
+  ],
+  "errors": [],
+  "pass": false
+}

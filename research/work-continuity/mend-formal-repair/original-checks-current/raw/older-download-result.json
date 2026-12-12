@@ -1,0 +1,56 @@
+{
+  "name": "older-download",
+  "browser": "159.0.8154.6",
+  "checks": [
+    {
+      "label": "Older tab exports both drafts",
+      "pass": true,
+      "details": {
+        "notes": [
+          [
+            "s1",
+            "週六 09:10，帶備用電池。A"
+          ]
+        ],
+        "shifts": [
+          [
+            "s3",
+            {
+              "station": "Courtyard gate B"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Older tab exports other tab’s saved change + history",
+      "pass": true,
+      "details": {
+        "download": "Courtyard gate B",
+        "saved": "Courtyard gate B",
+        "downloadHistory": 2,
+        "savedHistory": 2
+      }
+    },
+    {
+      "label": "Older tab exports only remaining draft",
+      "pass": true
+    }
+  ],
+  "inputs": [
+    {
+      "id": "s1",
+      "name": "Toasters & kettles",
+      "type": "note",
+      "value": "週六 09:10，帶備用電池。A"
+    },
+    {
+      "id": "s3",
+      "name": "Bikes back on the road",
+      "type": "shift",
+      "value": "Courtyard gate B"
+    }
+  ],
+  "errors": [],
+  "pass": true
+}
