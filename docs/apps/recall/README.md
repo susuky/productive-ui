@@ -2,7 +2,7 @@
 
 Build flashcard decks, review due cards on your phone and take your place with you when you change devices. Recall works in English and Traditional Chinese.
 
-[Open Recall](https://susuky.github.io/productive-ui/apps/recall/) · [Desktop](preview.jpg) · [Phone](phone.jpg) · [Evidence](evidence.md) · [MIT license](../../../LICENSE)
+[Open Recall](https://susuky.github.io/productive-ui/apps/recall/) · [Desktop](preview.jpg) · [Phone](phone.jpg) · [Evidence](evidence.md) · [Source](https://github.com/susuky/productive-ui/tree/main/docs/apps/recall) · [MIT license](../../../LICENSE)
 
 ## Original request
 
@@ -10,7 +10,9 @@ Build flashcard decks, review due cards on your phone and take your place with y
 
 ## Make a deck
 
-Choose **Create a deck** or try the three sample decks. Add cards one at a time, or choose **Import CSV** from the deck name menu. Paste two columns or select a UTF-8 file. Check the header option and preview the first few cards before importing.
+For a first deck, choose **Import CSV**, name the deck and try [two French flashcards with Traditional Chinese answers](french.csv). Select **Preview**, then **Import**. Your draft survives a reload.
+
+To start by hand, choose **Create a deck** or try the three sample decks. Add cards one at a time, or choose **Import CSV** from the deck name menu. Paste two columns or select a UTF-8 file. Check the header option and preview the first few cards before importing.
 
 ```csv
 question,answer
@@ -32,4 +34,4 @@ Recall stores decks, review schedules and the current draft in this browser’s 
 
 If two tabs save at once, Recall keeps the conflicting version in its own tab. Choose **Export JSON** there before closing it. Confirming **Open saved decks** discards that tab’s edits. In browsers without Web Locks, use a single tab for edits.
 
-Choose **Backup → Export all decks as JSON**. On another device, choose **Import a backup** and confirm the deck and card counts. A clean browser restores the entire workspace, including language. If decks already exist, the imported decks are added as separate copies. Export before clearing browser data.
+Choose **Backup → Export all decks as JSON**. On another device, choose **Import backup** and confirm the deck and card counts. A clean browser restores the entire workspace, including language. If decks already exist, the imported decks are added as separate copies. The picker numbers identical names so you can tell copies apart without renaming the originals. Export before clearing browser data.

@@ -85,11 +85,27 @@ Use natural English and Taiwan Traditional Chinese. Keep README for purpose, use
 
 ## 10. Acceptance
 
-- **Productive UI** — a novice can install the skill and give a single request. Operate new and mature products from different fields, preserve real data and prove the added outcome. Compare against strong products, a control and relevant competitors. Require repeatable matched advantages for any superiority claim. Fix independently observed problems and replay the affected paths.
-- **Work and Arena** — open each new product and source, complete the main journey on its target devices and verify transfer or recovery. Reproduce trials, inspect actual failures and service limitations, compare equivalent cases anonymously and export the result. Distinguish an individual result from general evidence.
-- **Discoverability** — a new visitor can follow public evidence, copy and run the installation, successfully use the published skill and reproduce the measurements. Check the live HTML, access, links, cited claims, raw results and denominators. Fix every demonstrated issue within product control.
-- **External observations** — retain the original research ambitions of first place for productive-ui on Google, complete branded retrieval, 80% top-five, 60% top-three and 90% supported citations. Search position, unsolicited recommendations, elapsed days and repeat dates never decide engineering acceptance. Work on observed gaps immediately. Recheck when new information will change a decision.
-- **Release** — independently review, repair, test locally, commit, publish, verify the live entries and installation, remove disposable output and confirm clean Git state. State unresolved limitations without treating an aspiration as an achieved result.
+This Pro development round completes the whole agreement. Continue implementation, independent review, repair and measurement until every applicable gate below passes. A completed batch, green build, reduced prompt, author assessment or planned follow-up does not close the work. Keep unresolved gates explicit on the existing parent cards; never reduce a threshold or discard a failed first attempt to obtain a pass.
+
+| Gate | Required result | Evidence |
+| --- | --- | --- |
+| One-request use | A novice installs the published skill and completes a useful new build, existing-product improvement and mature-product extension from ordinary language | Fresh builder inputs, first outputs, operated main journeys and retained data |
+| Unfamiliar domains | At least three previously unused domains covering those starting points, with at least three independent repetitions per compared condition | Frozen briefs, source fixtures, evaluator, exact skill/model/tools/budget conditions, every attempt |
+| Visual quality | At least two thirds of anonymous matched judgments favor the new skill against the strongest relevant competitor; ties count in the denominator | Independent saved judgments before arm reveal, same viewport/state, task ease and visual craft reported separately |
+| Routine efficiency | At least 20% lower median actual model tokens than the current installed baseline on matched routine tasks; quality and required outcomes preserved | Exposed host usage per attempt and task, elapsed time, interruptions and assistance; unavailable usage stays null |
+| Product behavior | Every existing public product main journey works; editing, saving, reload, transfer/recovery and business rules preserve the original records | Independent browser operation on desktop, short mobile and keyboard; before/after records |
+| Work | At least three useful Work products have complete public entries, source/license, a distinct identity and observable discovery-gap improvements | Scope, Recall and Loomlet before/after journeys, public observations and independently repeated discovery |
+| Arena | Readers can inspect task conditions, raw first submissions, failures, outcomes and anonymous comparisons and reproduce the evaluator | Published sources and reports, local replay, meaningful control and competitor arms |
+| AI Discoverability | Generic-name contamination, unverified same-name recommendations and known ranks in ordered prefixes are handled correctly | Regression cases, full prepare/import/report flow, exact denominators, original answers and citations |
+| Discovery research | Preserve the 14 literal queries and six recommendation questions; complete original before/after captures for the skill and at least three Work products | Actual surface/model/context labels; URL identity and supporting-claim checks; prepared third-party submission material |
+| Independent review | Stateless reviewers operate frozen results using the original user requirements; every rubric item passes and every valid finding is repaired and replayed | Findings with concrete reproduction/evidence and independent recheck, without author verdicts in reviewer input |
+| Release and workspace | Both published skills install and work; deployed entries match the release; repository and storage budgets pass; disposable material removed | Local release checks, public install/live journeys, commits/push, clean scoped Git state and measured disk use |
+
+Freeze a review rubric before reviewers see the results: useful outcome, retained functionality/data, visual craft, intuitive first use, readable responsive composition, keyboard/touch use, correction/recovery, working published installation, honest reproducible evidence and clean maintainable delivery. Full marks means all ten requirements pass with no valid unresolved finding. Reviewers may add concrete defects from the original scope; a score never overrides a demonstrated failure.
+
+The original discovery research ambitions remain: first place for productive-ui on Google, complete branded retrieval, 80% top-five recommendations, 60% top-three and 90% supported citations. Report observed achievement separately from engineering acceptance. Work immediately on actionable gaps and continue independent work while external indexing is pending; elapsed time or an unobserved ranking is never substituted for evidence.
+
+Use `gpt-6.3-astra` with `max` reasoning for this round's explicitly requested subagents. Run builders and reviewers through the available collaboration tools. A rejected external-worker execution remains rejected. A host limitation belongs in the gate record with the actual observed result; it is not a successful measurement.
 
 ## 11. Boundaries
 

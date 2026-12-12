@@ -116,10 +116,11 @@ const Recall = (() => {
     const validDraft = f => {
       if (f === null) return true;
       if (f.kind === 'new') return string(f.name);
+      if (f.kind === 'csv') return string(f.source) && typeof f.header === 'boolean'
+        && (f.name === undefined ? data.decks.length > 0 : string(f.name));
       const d = data.decks[data.selected];
       if (!d) return false;
       if (f.kind === 'rename') return string(f.name);
-      if (f.kind === 'csv') return string(f.source) && typeof f.header === 'boolean';
       return f.kind === 'card' && (f.index === null || index(f.index, d.cards)) && string(f.front) && string(f.back);
     };
     if (data.app !== 'Recall' || data.version !== 1 || !['en', 'zh-Hant'].includes(data.locale)

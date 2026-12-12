@@ -13,9 +13,10 @@ const evidence = process.env.RECALL_EVIDENCE_DIR;
 if (evidence) await mkdir(evidence, { recursive: true });
 await mkdir('.artifacts', { recursive: true });
 const temp = await mkdtemp(path.resolve('.artifacts/recall-check-'));
-const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.csv': 'text/csv; charset=utf-8' };
 const server = createServer(async (req, res) => {
-  const target = req.url === '/apps/recall/' ? '/apps/recall/index.html' : req.url;
+  const { pathname } = new URL(req.url, 'http://localhost');
+  const target = pathname === '/apps/recall/' ? '/apps/recall/index.html' : pathname;
   if (!/^\/(apps\/recall\/[\w.-]+|assets\/fonts\/manrope-latin.woff2)$/.test(target)) return res.writeHead(404).end();
   const file = await readFile('docs' + target).catch(() => null);
   if (!file) return res.writeHead(404).end();
@@ -81,6 +82,29 @@ async function newDeck(name) {
 }
 
 try {
+  const plain = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 480 } });
+  await plain.goto(url);
+  const [exampleFile] = await Promise.all([plain.waitForEvent('download'), plain.locator('a[download]').click()]);
+  const template = path.join(temp, 'french.csv');
+  await exampleFile.saveAs(template);
+  await plain.close();
+  await open(320, 480);
+  await click('csv');
+  await page.fill('#csv-name', 'Forest walk');
+  await page.setInputFiles('#csv-file', template);
+  await page.waitForFunction(() => document.querySelector('#header').checked);
+  await page.reload();
+  assert.equal(await page.inputValue('#csv-name'), 'Forest walk');
+  await submit();
+  await submit();
+  assert.deepEqual((await deck()).cards.map(c => [c.front, c.back]), [['le sentier','小徑'], ['la clairière','林間空地']]);
+  await page.keyboard.press('Space');
+  await page.keyboard.press('1');
+  await page.keyboard.press('Space');
+  assert.equal(await page.textContent('.meaning'), '林間空地');
+  await page.context().close();
+  console.log('PASS static CSV download, first deck from a restored CSV draft and keyboard review');
+
   await open(390, 844, 'zh-TW');
   await audit('body', 'empty');
   await newDeck('海邊的鳥');
@@ -211,6 +235,7 @@ try {
   await page.setInputFiles('#backup-file', first.savedPath);
   await click('import');
   assert.deepEqual((await saved()).decks, [...second.data.decks, ...first.data.decks]);
+  assert.match(await page.textContent('#toolbar bdi'), /2\/2$/);
   await click('settings');
   await click('deleteDeck');
   await page.keyboard.press('Escape');
@@ -358,7 +383,7 @@ try {
   persistent = await chromium.launchPersistentContext(profile, options);
   await persistent.setOffline(true);
   page = persistent.pages()[0];
-  await page.goto(url);
+  await page.goto(url + '?from=work');
   assert.deepEqual(await saved(), offline);
   await click('undo');
   await page.reload();

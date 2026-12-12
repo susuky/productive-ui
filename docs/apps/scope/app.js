@@ -4,8 +4,16 @@ const M=window.ScopeModel, words=window.ScopeWords;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state=M.empty(navigator.language.toLowerCase().startsWith('zh')?'zh-Hant':'en');
-let bootBlocked=false, failedSave=false, originalRaw=null, view='edit', lastOpener=null, pendingImport=null, toastTimer;
-try{originalRaw=localStorage.getItem(M.KEY);if(originalRaw!==null)state=M.parse(originalRaw);}
+let pending=false, conflict=false, bootBlocked=false, failedSave=false, originalRaw=null, view='edit', lastOpener=null, pendingImport=null, toastTimer;
+try{
+  const interrupted=sessionStorage.getItem(M.KEY);
+  if(interrupted){
+    ({state,originalRaw}=JSON.parse(interrupted));pending=true;
+  }else{
+    originalRaw=localStorage.getItem(M.KEY);
+    if(originalRaw!==null)state=M.parse(originalRaw);
+  }
+}
 catch{bootBlocked=true;failedSave=true;}
 const t=k=>words[state.locale][k]||k;
 const current=()=>state.proposals.find(p=>p.id===state.selectedId);
@@ -23,16 +31,48 @@ function notify(text){
   clearTimeout(toastTimer);$('#toast').textContent=text;$('#toast').hidden=false;
   toastTimer=setTimeout(()=>{$('#toast').hidden=true;},4500);
 }
+// Keep writes in order across tabs, including a reload during an edit.
 function persist(touch=false){
   if(touch&&current())current().updatedAt=new Date().toISOString();
-  try{if(bootBlocked)throw Error('Read failed');localStorage.setItem(M.KEY,JSON.stringify(state));failedSave=false;}
-  catch{failedSave=true;}
-  renderStorage();return !failedSave;
+  if(pending)return;
+  pending=true;
+  if(navigator.locks)navigator.locks.request(M.KEY,write);
+  else write();
 }
+function write(){
+  pending=false;
+  try{
+    if(bootBlocked)throw Error('Read failed');
+    conflict=localStorage.getItem(M.KEY)!==originalRaw;
+    if(!conflict){
+      const next=JSON.stringify(state);
+      localStorage.setItem(M.KEY,next);
+      originalRaw=next;
+      sessionStorage.removeItem(M.KEY);
+    }
+    failedSave=conflict;
+  }catch{failedSave=true;}
+  renderStorage();
+}
+window.addEventListener('pagehide',()=>{
+  if(pending||conflict)sessionStorage.setItem(M.KEY,JSON.stringify({state,originalRaw}));
+});
+window.addEventListener('storage',event=>{
+  if(event.key!==M.KEY||!event.newValue||pending||failedSave||$('#dialog').open||
+      document.activeElement.matches('input,textarea,select')||$('#app input:invalid')||$('details.menu[open]'))return;
+  const incoming=M.parse(event.newValue);
+  if(incoming.proposals.some(p=>p.id===state.selectedId))incoming.selectedId=state.selectedId;
+  originalRaw=event.newValue;
+  state=incoming;
+  render();
+});
 function renderStorage(){
-  $$('.save-status').forEach(el=>{el.textContent=t(failedSave?'failed':'saved');el.classList.toggle('failed',failedSave);});
+  const correction=Boolean($('#app input:invalid'));
+  $$('.save-status').forEach(el=>{el.textContent=t(failedSave?'failed':correction?'correction':'saved');el.classList.toggle('failed',failedSave||correction);});
   const box=$('#storage-error');box.hidden=!failedSave;
-  if(failedSave)box.innerHTML='<span>'+t(bootBlocked?'readError':'storageError')+'</span><div>'+button(t('retry'),'retry','small')+button(t(bootBlocked?'original':'export'),bootBlocked?'download-original':'export','small')+'</div>';
+  if(conflict){
+    box.innerHTML='<span>'+t('conflict')+'</span><div>'+button(t('export'),'export','small')+button(t('openSaved'),'open-saved','small')+'</div>';
+  }else if(failedSave)box.innerHTML='<span>'+t(bootBlocked?'readError':'storageError')+'</span><div>'+button(t('retry'),'retry','small')+button(t(bootBlocked?'original':'export'),bootBlocked?'download-original':'export','small')+'</div>';
 }
 function grow(el){if(el.tagName==='TEXTAREA'){el.style.height='auto';if(!CSS.supports('field-sizing','content'))el.style.height=el.scrollHeight+'px';}}
 function renderHeader(){
@@ -42,7 +82,7 @@ function renderHeader(){
   $('#library-button').setAttribute('aria-label',t('proposals')+' '+state.proposals.length);
   $('#library-button').innerHTML=icon('folder')+'<span>'+t('proposals')+'</span> <span class="count">'+state.proposals.length+'</span>';
   $('#main-menu-trigger').setAttribute('aria-label',t('more'));$('#main-menu-trigger').innerHTML=moreIcon;
-  $('#main-menu-items').innerHTML=button(t('newProposal'),'new')+button(t('duplicate'),'duplicate','',current()?'':'disabled')+'<hr>'+button(t('import'),'import')+button(t('export'),'export')+'<hr>'+button(t('deleteProposal'),'delete-proposal','danger',current()?'':'disabled')+'<a href="../../work/">Productive UI</a>';
+  $('#main-menu-items').innerHTML=button(t('newProposal'),'new')+button(t('duplicate'),'duplicate','',current()?'':'disabled')+'<hr>'+button(t('import'),'import')+button(t('export'),'export')+'<hr>'+button(t('deleteProposal'),'delete-proposal','danger',current()?'':'disabled')+'<hr><a href="https://github.com/susuky/productive-ui/tree/main/docs/apps/scope">'+t('guide')+'</a><a href="https://github.com/susuky/productive-ui/blob/main/LICENSE">'+t('license')+'</a><a href="../../work/">Productive UI</a>';
 }
 function toolbar(){
   return '<div class="workspace-toolbar"><div class="view-switch" role="group" aria-label="'+t('preview')+'">'+
@@ -70,16 +110,33 @@ function renderGroup(group,index){
     (group.items.length?group.items.map((i,n)=>renderRow(i,group,n)).join(''):'<p class="empty-group">'+t('emptyGroup')+'</p>')+
     button(icon('plus')+t('addItem'),'add-item','text-button')+'</section>';
 }
+const start=$('#start');
+function renderStart(){
+  $('#app').replaceChildren(start);
+  $$('[data-label]',start).forEach(el=>{el.textContent=t(el.dataset.label);});
+  const sample=M.sample(state.locale),[design,build]=sample.groups;
+  const [website,extra]=build.items,prices=M.totals(sample);
+  const price=(amount,code=false)=>format(amount,sample.currency,code);
+  $('#example-client').textContent=sample.clientName;
+  $('#example-design').textContent=design.name;
+  $('#design-cost').textContent=price(prices.total-M.amount(website));
+  $('#example-build').textContent=website.name;
+  $('#build-cost').textContent=price(M.amount(website));
+  $('#example-extra').textContent=extra.name;
+  $('#extra-cost').textContent=price(prices.optional);
+  $('#example-base').textContent=price(prices.total,true);
+  $('#example-full').textContent=price(prices.total+prices.optional,true);
+}
 function render(resetScroll=false){
   const scroll=resetScroll?0:window.scrollY;renderHeader();
   const p=current(),app=$('#app');
   if(!p){
-    view='edit';app.innerHTML='<section class="empty-state"><span class="empty-mark" aria-hidden="true">'+icon('plus')+'</span><h1>'+t('emptyTitle')+'</h1><p>'+t('emptyIntro')+'</p><div>'+button(t('create'),'new','primary')+button(t('sample'),'sample','quiet')+'</div><p class="local-note">'+t('localOnly')+'</p></section>';
+    view='edit';renderStart();
   }else{
     app.innerHTML=toolbar()+'<div id="editor" class="editor"'+(view==='preview'?' hidden':'')+'>'+
       '<div class="working-document"><h1 class="sr-only">'+t('appName')+'</h1><div class="proposal-heading"><label class="sr-only" for="proposal-title">'+t('title')+'</label><textarea id="proposal-title" rows="1" class="proposal-title" data-p-field="title" placeholder="'+t('title')+'">'+esc(p.title)+'</textarea>'+
       '<label class="sr-only" for="proposal-summary">'+t('summary')+'</label><textarea id="proposal-summary" rows="1" class="proposal-summary" data-p-field="summary" placeholder="'+t('summary')+'">'+esc(p.summary)+'</textarea></div>'+
-      '<div class="proposal-meta">'+field(t('client'),'clientName',p.clientName,'text','placeholder="'+t('clientPlaceholder')+'"')+field(t('validUntil'),'validUntil',p.validUntil,'date')+button(t('details'),'details','quiet small')+'</div>'+
+      '<div class="proposal-meta"><div class="client-fields">'+field(t('client'),'clientName',p.clientName,'text','placeholder="'+t('clientPlaceholder')+'"')+field(t('clientContact'),'clientContact',p.clientContact,'text','placeholder="'+t('clientContact')+'"')+'</div>'+field(t('validUntil'),'validUntil',p.validUntil,'date')+button(t('details'),'details','quiet small')+'</div>'+
       '<div id="groups">'+(p.groups.length?p.groups.map(renderGroup).join(''):'<div class="no-groups"><h2>'+t('noGroups')+'</h2><p>'+t('noGroupsText')+'</p></div>')+'</div>'+
       button(icon('plus')+t('addGroup'),'add-group','add-group')+
       '<section class="exclusions-section"><label for="exclusions">'+t('exclusions')+'</label><textarea id="exclusions" rows="3" data-p-field="exclusions" placeholder="'+t('exclusionsPlaceholder')+'">'+esc(p.exclusions)+'</textarea></section></div>'+
@@ -115,6 +172,10 @@ function context(el){
   const group=p?.groups.find(g=>g.id===gid),item=group?.items.find(i=>i.id===iid);
   return{p,group,item};
 }
+function renderRowError(row){
+  const invalid=$('input:invalid',row),error=$('.field-error',row);
+  error.hidden=!invalid;error.textContent=invalid?.validationMessage||'';
+}
 function changeField(el){
   const {p,group,item}=context(el);if(!p)return;let changed=false;
   if(el.dataset.pField){
@@ -128,9 +189,13 @@ function changeField(el){
     if(typeof value==='number'){
       const old=item[key];item[key]=value;
       const okay=Number.isFinite(value)&&value>=0&&el.validity.valid&&Object.values(M.totals(p)).every(Number.isSafeInteger);
-      item[key]=old;const error=$('.field-error',el.closest('.deliverable'));error.hidden=okay;
-      if(!okay){el.setCustomValidity(t('invalidNumber'));el.setAttribute('aria-invalid','true');error.textContent=t('invalidNumber');return;}
-      el.removeAttribute('aria-invalid');
+      item[key]=old;
+      if(!okay){
+        const message=t(key==='unitPrice'&&el.validity.stepMismatch?'pricePrecision':'invalidNumber');
+        el.setCustomValidity(message);el.setAttribute('aria-invalid','true');
+        renderRowError(el.closest('.deliverable'));renderStorage();return;
+      }
+      el.removeAttribute('aria-invalid');renderRowError(el.closest('.deliverable'));renderStorage();
     }
     if(item[key]!==value){item[key]=value;changed=true;}
   }
@@ -154,6 +219,7 @@ function details(){
 }
 function addProposal(example=false){
   const p=example?M.sample(state.locale):M.proposal(state.locale);
+  if(example&&$('#example-option').checked)p.groups[1].items[1].mode='selected';
   if(!example)p.groups.push({id:M.uid(),name:t('scope'),items:[]});
   state.proposals.push(p);state.selectedId=p.id;view='edit';
   if($('#dialog').open)closeDialog();persist();render(true);
@@ -161,9 +227,11 @@ function addProposal(example=false){
 }
 function duplicate(){
   const p=structuredClone(current());p.id=M.uid();p.title=(p.title||t('noTitle'))+' — '+t('copy');
+  p.clientName='';p.clientContact='';
   p.groups.forEach(g=>{g.id=M.uid();g.items.forEach(i=>i.id=M.uid());});
   p.createdAt=new Date().toISOString();p.updatedAt=p.createdAt;
-  state.proposals.push(p);state.selectedId=p.id;view='edit';persist();render(true);notify(t('copied'));
+  state.proposals.push(p);state.selectedId=p.id;view='edit';persist();render(true);
+  requestAnimationFrame(()=>$('.proposal-meta [data-p-field="clientName"]').focus());
 }
 function remove(kind,el){
   const {p,group,item}=context(el);if(!p)return;
@@ -204,7 +272,14 @@ function validVisible(){
   const invalid=$('#app input:invalid');if(invalid){invalid.reportValidity();invalid.focus();return false;}return true;
 }
 function renderPrint(){
-  const p=current();if(!p){$('#client-proposal').innerHTML='';return;}const total=M.totals(p);
+  const p=current();if(!p){$('#client-proposal').innerHTML='';return;}
+  const invalid=$('#app input:invalid');
+  if(invalid){
+    const itemName=invalid.closest('.deliverable')?.querySelector('[data-item-field="name"]')?.value||'';
+    $('#client-proposal').innerHTML='<section class="paper-heading"><h1>'+t('correction')+'</h1><p>'+esc(itemName)+'</p><p>'+esc(invalid.getAttribute('aria-label')||'')+': '+esc(invalid.value)+'</p><p>'+esc(invalid.validationMessage)+'</p><p>'+t('printCorrection')+'</p></section>';
+    return;
+  }
+  const total=M.totals(p);
   const paragraphs=text=>esc(text).replace(/\n/g,'<br>');
   $('#client-proposal').innerHTML='<header class="paper-heading"><div class="paper-top"><span>'+t('printScope')+'</span><span>'+esc(p.authorName)+'</span></div><h1>'+esc(p.title||t('noTitle'))+'</h1>'+(p.summary?'<p class="paper-summary">'+paragraphs(p.summary)+'</p>':'')+'</header>'+
     '<div class="paper-parties"><div><span>'+t('client')+'</span><strong>'+esc(p.clientName||'—')+'</strong><p>'+esc(p.clientContact)+'</p></div><div><span>'+t('author')+'</span><strong>'+esc(p.authorName||'—')+'</strong><p>'+esc(p.authorContact)+'</p></div><div><span>'+t('issueDate')+'</span><strong>'+dateText(p.issueDate)+'</strong><span>'+t('validUntil')+'</span><strong>'+dateText(p.validUntil)+'</strong></div></div>'+
@@ -236,6 +311,14 @@ function confirmImport(){
   incoming.proposals.forEach(p=>{const index=next.proposals.findIndex(old=>old.id===p.id);if(index===-1)next.proposals.push(p);else next.proposals[index]=p;});
   if(incoming.selectedId)next.selectedId=incoming.selectedId;
   if(wasEmpty){next.locale=incoming.locale;next.lastDeleted=incoming.lastDeleted;}
+  // A backup can restore a deleted item, possibly in another group.
+  const d=next.lastDeleted;
+  if(d){
+    const proposal=next.proposals.find(p=>p.id===d.proposalId);
+    if(d.kind==='proposal'&&next.proposals.some(p=>p.id===d.record.id)
+      ||d.kind==='group'&&proposal?.groups.some(g=>g.id===d.record.id)
+      ||d.kind==='item'&&(!proposal?.groups.some(g=>g.id===d.groupId)||proposal.groups.some(g=>g.items.some(i=>i.id===d.record.id))))next.lastDeleted=null;
+  }
   M.validate(next);state=next;pendingImport=null;view='edit';persist();closeDialog();render(true);notify(t('imported'));
 }
 function retrySave(){
@@ -243,7 +326,7 @@ function retrySave(){
     try{
       const raw=localStorage.getItem(M.KEY),stored=raw===null?M.empty(state.locale):M.parse(raw);
       state.proposals.forEach(p=>{if(!stored.proposals.some(v=>v.id===p.id))stored.proposals.push(p);});
-      if(state.selectedId)stored.selectedId=state.selectedId;state=stored;bootBlocked=false;
+      if(state.selectedId)stored.selectedId=state.selectedId;state=stored;originalRaw=raw;bootBlocked=false;
     }catch{renderStorage();return;}
   }
   persist();render();
@@ -252,8 +335,8 @@ document.addEventListener('input',event=>{if(event.target.matches('[data-p-field
 document.addEventListener('change',event=>{
   const el=event.target;
   if(el.matches('[data-p-field],[data-item-field]')){changeField(el);if(el.dataset.pField==='currency')notify(t('currencyChanged'));}
-  if(el.id==='locale'){state.locale=el.value;persist();render();}
-  if(el.id==='import-file'&&el.files[0]){importFile(el.files[0]);el.value='';}
+  if(el.id==='locale'){if(!validVisible()){el.value=state.locale;return;}state.locale=el.value;persist();render();}
+  if(el.id==='import-file'&&el.files[0]){if(validVisible())importFile(el.files[0]);el.value='';}
 });
 document.addEventListener('focusout',event=>{
   const el=event.target;if(el.matches('input[type=number][data-item-field]')&&el.value===''&&!el.validationMessage)el.value='0';
@@ -263,6 +346,7 @@ document.addEventListener('click',event=>{
   if(el&&!el.disabled){
     const action=el.dataset.action,{p,group}=context(el);
     $$('details.menu[open]').forEach(d=>d.open=false);
+    if(action!=='close-dialog'&&!validVisible())return;
     if(action==='new')addProposal();
     if(action==='sample')addProposal(true);
     if(action==='duplicate'&&p)duplicate();
@@ -297,6 +381,10 @@ document.addEventListener('click',event=>{
     if(action==='import')$('#import-file').click();
     if(action==='confirm-import')confirmImport();
     if(action==='retry')retrySave();
+    if(action==='open-saved')openDialog(t('openSaved'),'<p>'+t('discard')+'</p>',button(t('cancel'),'close-dialog','quiet','autofocus')+button(t('openSaved'),'discard-tab','danger'));
+    if(action==='discard-tab'){
+      conflict=false;sessionStorage.removeItem(M.KEY);location.reload();
+    }
     if(action==='download-original'&&originalRaw!==null)download('scope-original.json',originalRaw);
   }
   if(!event.target.closest('details.menu'))$$('details.menu[open]').forEach(d=>d.open=false);
@@ -305,8 +393,20 @@ document.addEventListener('keydown',event=>{
   if(event.key==='Escape'&&!$('#dialog').open){const open=$('details.menu[open]');if(open){open.open=false;$('summary',open).focus();event.preventDefault();}}
 });
 document.addEventListener('toggle',event=>{if(event.target.matches?.('details.menu')&&event.target.open)$$('details.menu[open]').forEach(d=>{if(d!==event.target)d.open=false;});},true);
-$('#library-button').addEventListener('click',library);
+$('#library-button').addEventListener('click',()=>{if(validVisible())library();});
+document.addEventListener('focusin',event=>{
+  const el=event.target;
+  if(!el.closest('#editor'))return;
+  requestAnimationFrame(()=>{
+    const bar=$('.mobile-total');
+    if(!bar||!bar.getClientRects().length)return;
+    const rect=el.getBoundingClientRect(),bottom=bar.getBoundingClientRect().top-12;
+    if(rect.height<=bottom-12&&rect.bottom>bottom)window.scrollBy({top:rect.bottom-bottom,behavior:'instant'});
+    else if(rect.top<12)window.scrollBy({top:rect.top-12,behavior:'instant'});
+  });
+});
 window.addEventListener('beforeprint',renderPrint);
 render();
+if(pending){pending=false;persist();}
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 })();

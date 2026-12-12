@@ -6,7 +6,7 @@
 
 ## Install
 
-With Node.js 22.20 or later, run the following in your project. The Skills CLI installs directly from [susuky/productive-ui](https://github.com/susuky/productive-ui/tree/skill).
+Open a terminal in your project folder. With Node.js 22.20 or later, paste the following command. The Skills CLI installs directly from [susuky/productive-ui](https://github.com/susuky/productive-ui/tree/skill).
 
 ```bash
 npx skills add "susuky/productive-ui#skill" --skill productive-ui
@@ -14,7 +14,7 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 Choose your agent in the installer. The lightweight `skill` branch contains the [complete package](skills/productive-ui/). The examples and benchmark live on `main`. [Installation guide](https://susuky.github.io/productive-ui/install/).
 
-Start with the work you need to finish.
+Open the project in your coding agent. In its chat, describe the work you need to finish.
 
 > Use productive-ui to build a proposal tool for my freelance projects. I need to edit the scope and prices, keep separate proposals, and send a clear printable version to a client. Make it work on my phone too.
 
@@ -23,6 +23,8 @@ For an existing product, a short description of the problem is enough.
 > Use productive-ui. At the end of my shift I hand several releases to one teammate. I want to do that in one go and undo it if I pick the wrong person. Keep my current filters.
 
 ## Try the work
+
+Open the [Release queue](https://susuky.github.io/productive-ui/apps/release-queue/), find **REL-107 — Billing worker retry**, and assign it to **Mina**. Reload to check the saved owner. Archive it, then use **Undo** to bring it back. The [original task](arena/tasks/queue/TASK.md) and [same-task comparison](https://susuky.github.io/productive-ui/arena/?view=results&run=queue-v08-productive-ui-1) let you inspect the brief, first attempts and measured outcomes.
 
 In the inbox comparison recorded on December 5, 2026 at 1440 × 900, the number of fully visible conversations rose from **3 to 7**. Compare the [original inbox](docs/reviews/v08/release-checks/home-23/measurement/inbox-before.jpg) with the [redesign](docs/reviews/v08/release-checks/home-23/measurement/inbox-after.jpg) or inspect the [measurements](docs/reviews/v08/release-checks/home-23/measurement/measurements.json).
 

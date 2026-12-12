@@ -31,7 +31,7 @@ async function createPage(){
   const c=await browser.newContext({locale:'en-US',viewport:{width:1440,height:1000}});contexts.push(c);
   const p=await c.newPage();p.setDefaultTimeout(12000);await p.goto(url);return p;
 }
-const saved=p=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+const saved=p=>p.evaluate(k=>navigator.locks.request(k,()=>JSON.parse(localStorage.getItem(k))),key);
 async function menuAction(p,action){
   if((await p.locator('#main-menu').getAttribute('open'))===null)await p.locator('#main-menu-trigger').click();
   await p.locator('#main-menu-items [data-action="'+action+'"]').click();
@@ -95,6 +95,23 @@ try{
   await row.locator('[data-item-field="unitPrice"]').fill('-1');
   assert(await row.locator('.field-error').isVisible());
   assert.deepEqual(await saved(page),beforeBad);
+  await row.locator('[data-item-field="unitPrice"]').fill('123.456');
+  assert.match(await row.locator('.field-error').textContent(),/two decimal places/);
+  assert.equal(await page.locator('.save-status').textContent(),'Price or quantity needs correction');
+  const itemCount=await page.locator('.deliverable').count();
+  await page.locator('.scope-group').last().locator('[data-action="add-item"]').click();
+  assert.equal(await page.locator('.deliverable').count(),itemCount);
+  assert.equal(await row.locator('[data-item-field="unitPrice"]').inputValue(),'123.456');
+  assert(await row.locator('.field-error').isVisible());
+  assert.deepEqual(await saved(page),beforeBad);
+  await row.locator('[data-item-field="quantity"]').fill('2');
+  assert.match(await row.locator('.field-error').textContent(),/two decimal places/);
+  assert(await row.locator('.field-error').isVisible());
+  await page.pdf({format:'A4',printBackground:true,path:evidence?path.join(evidence,'invalid-price-print.pdf'):undefined});
+  assert.match(await page.locator('#client-proposal').textContent(),/Correct the highlighted value/);
+  assert.equal(await page.locator('.paper-totals').count(),0);
+  assert.equal(await row.locator('[data-item-field="unitPrice"]').inputValue(),'123.456');
+  await row.locator('[data-item-field="quantity"]').fill('1');
   await row.locator('[data-item-field="unitPrice"]').fill('410');
   assert.equal(await page.locator('.grand-total').textContent(),'USD 469.85');
   await row.locator('summary').click();await row.locator('[data-action="move-item"]').click();
@@ -112,6 +129,16 @@ try{
   await menuAction(page,'duplicate');
   const duplicated=await saved(page);assert.equal(duplicated.proposals.length,2);
   const originalId=duplicated.proposals[0].id,copyId=duplicated.selectedId;
+  const copy=duplicated.proposals.find(p=>p.id===copyId);
+  assert.equal(copy.clientName,'');assert.equal(copy.clientContact,'');
+  assert.equal(duplicated.proposals[0].clientContact,'Alex · alex@example.test');
+  await page.locator('.proposal-meta [data-p-field="clientName"]').fill('Summit Gym');
+  await page.locator('.proposal-meta [data-p-field="clientContact"]').fill('Mina · mina@summit.example');
+  await page.locator('[data-action="preview"]').click();
+  assert.match(await page.locator('.paper-parties').innerText(),/Summit Gym/);
+  assert.match(await page.locator('.paper-parties').innerText(),/mina@summit.example/);
+  assert(!(await page.locator('.paper-parties').innerText()).includes('alex@example.test'));
+  await page.locator('[data-action="edit"]').click();
   await page.locator('.deliverable').first().locator('[data-item-field="unitPrice"]').fill('420');
   let data=await saved(page);
   assert.equal(data.proposals[0].groups[0].items[0].unitPrice,410);
@@ -161,6 +188,7 @@ try{
   const beforeFailure=await saved(recipient2);
   await recipient2.evaluate(()=>{window.originalSetItem=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw new DOMException('Storage full','QuotaExceededError');};});
   await recipient2.locator('#proposal-title').fill('Changes retained during a failed save');
+  await recipient2.locator('#storage-error').waitFor({state:'visible'});
   assert(await recipient2.locator('#storage-error').isVisible());
   assert.deepEqual(await saved(recipient2),beforeFailure);
   const failedExport=await exportFile(recipient2,'retained-draft.json');
@@ -188,6 +216,46 @@ try{
   await recipient2.locator('[data-action="edit"]').click();
   done('Native print action, real A4 PDF output, complete client preview and return to editing');
 
+  const staticView=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:480}});
+  await staticView.goto(url);
+  assert.equal(await staticView.locator('output').innerText(),'USD 4,500.00');
+  await staticView.check('#example-option');
+  assert.equal(await staticView.locator('output').innerText(),'USD 4,950.00');
+  await staticView.close();
+  const example=await browser.newContext({locale:'en-US',timezoneId:'Pacific/Auckland'});contexts.push(example);
+  const a=await example.newPage(),b=await example.newPage();
+  await a.goto(url);await a.locator('#example-option').press('Space');
+  await a.getByRole('button',{name:'Try an example'}).click();
+  assert.equal(await a.locator('.grand-total').textContent(),'USD 4,950.00');
+  const prior=await exportFile(a,'priced.json'),priced=prior.data.proposals[0];
+  assert.equal(Date.parse(priced.validUntil)-Date.parse(priced.issueDate),30*86400000);
+  await a.locator('.deliverable summary').first().click();await a.locator('[data-action="delete-item"]:visible').click();
+  await importFile(a,prior.file);
+  assert.deepEqual(await saved(a),prior.data);
+  assert(await a.locator('#undo-notice').isHidden());
+  done('Keyboard and static price preview, selected option in the editor, 30 local days and reimport after deletion');
+
+  await b.goto(url);
+  await menuAction(a,'duplicate');await a.fill('#proposal-title','Launch correction');
+  await b.waitForFunction(()=>JSON.parse(localStorage.getItem('scope.workspace.v1')).proposals.length===2);
+  await b.locator('.proposal-meta [data-p-field="clientName"]').fill('New client');
+  const both=await saved(b);
+  assert.equal(both.proposals[0].clientName,'New client');
+  assert.equal(both.proposals[1].title,'Launch correction');
+  await b.reload();await b.focus('#terms');
+  await a.reload();await a.fill('#proposal-title','Saved from tab A');
+  const committed=await saved(a);
+  await b.fill('#terms','Terms from tab B');
+  await b.locator('[data-action="open-saved"]').waitFor();
+  await b.reload();await b.locator('[data-action="open-saved"]').waitFor();
+  const draft=await exportFile(b,'tab-b.json');
+  assert.equal(draft.data.proposals.find(p=>p.id===draft.data.selectedId).notes,'Terms from tab B');
+  assert.deepEqual(await saved(b),committed);
+  await b.click('[data-action="open-saved"]');
+  await b.click('[data-action="discard-tab"]');
+  await b.waitForFunction(()=>document.querySelector('#proposal-title')?.value==='Saved from tab A');
+  done('Two tabs retain independent edits and an interrupted draft remains exportable after reload');
+
   const visual=await createPage();await visual.getByRole('button',{name:'Try an example',exact:true}).click();
   await visual.locator('.brand').click();
   for(const [width,height] of [[1440,1000],[1151,900],[1150,900],[961,900],[960,900],[701,844],[700,844],[390,844],[361,640],[360,640],[320,640],[390,480]]){
@@ -213,6 +281,23 @@ try{
   }
   done('Desktop, media-query boundaries, 390px, 320px and short-phone editing, details, keyboard Escape and rendered/axe checks');
 
+  for(const [width,height] of [[320,480],[390,640]]){
+    await visual.setViewportSize({width,height});
+    await visual.locator('#proposal-title').focus();
+    for(let index=0;index<28;index++){
+      await visual.keyboard.press('Tab');
+      await visual.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      const focus=await visual.evaluate(()=>{
+        const el=document.activeElement,bar=document.querySelector('.mobile-total');
+        if(!el.closest('#editor')||!bar.getClientRects().length)return null;
+        const r=el.getBoundingClientRect();
+        return {tag:el.tagName,label:el.getAttribute('aria-label')||el.getAttribute('data-item-field'),top:r.top,bottom:r.bottom,height:r.height,limit:bar.getBoundingClientRect().top};
+      });
+      if(focus&&focus.height<height-100)assert(focus.bottom<=focus.limit-10&&focus.top>=0,JSON.stringify({width,height,index,...focus}));
+    }
+  }
+  done('Tab traversal keeps editor controls above the fixed total on both short-phone viewports');
+
   await visual.setViewportSize({width:390,height:844});await visual.evaluate(()=>window.scrollTo(0,0));
   for(const [name,options] of [['with-root',2],['fixed-root',{factor:2,includeRoot:false}]]){
     const enlarged=await visual.evaluate(enlargeText,options);
@@ -237,7 +322,7 @@ try{
   await offlinePage.waitForFunction(()=>navigator.serviceWorker.controller);
   await persistent.close();persistent=null;
   persistent=await chromium.launchPersistentContext(profile,{headless:true,locale:'en-US',viewport:{width:390,height:844}});
-  await persistent.setOffline(true);offlinePage=persistent.pages()[0];await offlinePage.goto(url);
+  await persistent.setOffline(true);offlinePage=persistent.pages()[0];await offlinePage.goto(url+'?from=work');
   assert.equal(await value(offlinePage,'#proposal-title'),'Offline proposal');
   await offlinePage.locator('#proposal-title').fill('Continued after a cold offline return');
   await offlinePage.reload();assert.equal(await value(offlinePage,'#proposal-title'),'Continued after a cold offline return');
@@ -247,6 +332,15 @@ try{
   done('Whole-browser restart with connectivity already disabled, followed by edit, reload and JSON export');
 
   const final=await createPage();await final.getByRole('button',{name:'Try an example',exact:true}).click();
+  await final.locator('[data-action="preview"]').click();
+  await final.emulateMedia({media:'print'});
+  assert.equal(await final.evaluate(()=>getComputedStyle(document.documentElement).backgroundColor),'rgb(255, 255, 255)');
+  assert.equal(await final.locator('.paper-option').first().evaluate(el=>getComputedStyle(el).display),'block');
+  const samplePdf=await final.pdf({format:'A4',printBackground:true,path:evidence?path.join(evidence,'sample-one-page.pdf'):undefined});
+  assert.equal((samplePdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,1,'The four-item sample should fit on one readable A4 page.');
+  await final.emulateMedia({media:'screen'});
+  await final.locator('[data-action="edit"]').click();
+  done('Sample PDF has a white page background, separated option labels and one complete A4 page');
   await final.locator('.brand').click();await final.evaluate(()=>document.fonts.ready);
   if(process.env.SCOPE_CAPTURE==='1')await final.screenshot({path:'docs/apps/scope/preview.jpg',type:'jpeg',quality:78,fullPage:true});
   assert.deepEqual(errors,[]);

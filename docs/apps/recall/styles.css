@@ -200,8 +200,8 @@ progress::-moz-progress-bar { background: var(--ink); border-radius: 1rem; }
 .phrase { font-size: clamp(1.65rem, 1rem + 3cqi, 4rem); line-height: 1.3; letter-spacing: -.015em; }
 .meaning {
   font-size: clamp(1.25rem, .75rem + 3cqi, 3rem);
-  margin-block-start: clamp(1.25rem, 5dvh, 3rem);
-  padding-block-start: clamp(1rem, 4dvh, 2rem);
+  margin-block-start: clamp(1.25rem, 4dvh, 2rem);
+  padding-block-start: clamp(1rem, 3dvh, 1.5rem);
   border-block-start: 1px solid;
 }
 .ratings { display: flex; gap: 1rem; margin-block-start: 1.1rem; }
@@ -220,6 +220,21 @@ small { font-size: max(.875rem, .75em); font-weight: 500; display: block; }
 .welcome > svg { inline-size: 4.5rem; block-size: 4.5rem; }
 .welcome :is(h1, h2) { font: 700 clamp(2.25rem, 1.5rem + 4cqi, 5rem)/1.12 var(--heading); }
 .welcome p { color: #3c3d47; }
+.first-deck p { text-wrap: balance; max-inline-size: 36ch; }
+.first-deck .secondary { font-size: .95rem; gap: .4rem 1rem; }
+a { text-underline-offset: .2em; color: inherit; }
+.links a, .csv-files a { display: inline-flex; align-items: center; min-block-size: 44px; }
+.csv-files { flex-wrap: wrap; gap: 0 .75rem; }
+@media (max-width: 24rem) {
+  .csv-files { font-size: .9rem; }
+}
+@media (max-height: 35rem) {
+  #panel:has(#csv-source) { padding-block: .5rem; }
+  #panel:has(#csv-source) form, #panel:has(#csv-source) .actions { margin-block-start: .4rem; }
+  #csv-source { block-size: calc(4.5em + 1.5rem); }
+  .csv-files .file, .csv-files a { min-block-size: 40px; }
+  .preview:empty { margin: 0; }
+}
 .inline { text-decoration: underline; text-underline-offset: .2em; padding: 0 .25em; color: var(--ink); }
 
 dialog {
@@ -342,13 +357,21 @@ dialog [aria-current] { color: white; }
   .progress { gap: .5rem; }
   .term:not(.phrase) { font-size: clamp(2rem, 1rem + 8cqi, 4rem); }
   .welcome { gap: .8rem; }
+  .first-deck { padding-inline: .75rem; }
+  .first-deck > svg { inline-size: 3rem; block-size: 3rem; }
+  .first-deck .start { gap: .35rem; }
+  .first-deck .secondary { font-size: .875rem; }
+  .first-deck button { padding-inline: .55rem; }
+  .first-deck .inline { padding-inline: 0; }
+  .first-deck .secondary { gap: .75rem; }
+  .first-deck button svg { display: none; }
 }
 @media (max-height: 39rem) {
   #desk { padding-block: .6rem 1rem; gap: .7rem; }
   .sheet { min-block-size: 10rem; padding-block: .45rem; }
   .ratings button { min-block-size: 3.5rem; padding-block: .45rem; }
-  #answer, .question { padding-block: .25rem 1rem; }
-  .meaning { margin-block-start: .75rem; padding-block-start: .6rem; }
+  #answer, .question { padding-block: .25rem .5rem; }
+  .meaning { margin-block-start: .6rem; padding-block-start: .5rem; }
 }
 @media (max-width: 33rem) {
   dialog .actions { gap: .4rem; }

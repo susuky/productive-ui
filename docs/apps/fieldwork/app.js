@@ -183,6 +183,7 @@ function refresh() {
   const width = work.rows[0].length;
   const length = total(work);
   const cells = work.rows.flat();
+  document.title = `${work.name} · ${weaving ? "Weave" : "Design"} · Loomlet`;
   $("name").textContent = work.name;
   $("settings").setAttribute("aria-label", `Edit ${work.name}`);
   $("chart").classList.toggle("symbols", symbols);
@@ -426,7 +427,6 @@ function mode() {
   $("dimensions").disabled = weaving;
   $("settings").disabled = weaving;
   for (const button of $all(".color button")) button.disabled = weaving;
-  document.title = `${work.name} · ${weaving ? "Weave" : "Design"} · Loomlet`;
   if (weaving) rowGuide();
 }
 
@@ -632,6 +632,22 @@ function fromFile(data) {
     || typeof weaving !== "boolean" || typeof symbols !== "boolean") throw Error("Invalid pattern");
   return { ...project({name, rows, repeats, palette}), done, weaving, symbols, selected };
 }
+$("starter").open = false;
+$("starter").ontoggle = () => {
+  if ($("starter").open) $("starter").scrollIntoView({ block: "nearest" });
+};
+$("tryCheck").hidden = location.protocol === "file:";
+$("tryCheck").onclick = async () => {
+  try {
+    const response = await fetch($("checkFile").href);
+    const pattern = fromFile(await response.json());
+    if (!$("catalog").open) return;
+    patterns.unshift(pattern);
+    choose(0);
+  } catch {
+    $("importError").textContent = "Couldn’t load the sample. Reopen Patterns when connected.";
+  }
+};
 $("openEmpty").onclick = $("import").onclick = () => $("file").click();
 $("file").onchange = async () => {
   const file = $("file").files[0];
