@@ -11,17 +11,16 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px Arial,sans-seri
 body:after{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.064;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E")}
 main{width:min(920px,90%);margin:0 auto;padding:44px 0}
 header{display:flex;flex-wrap:wrap;row-gap:.55em;align-items:center;justify-content:space-between}
-h1{margin:0 -.42em 0 0;font:900 clamp(48px,6vw,80px)/.94 "DejaVu Sans",Arial,sans-serif;letter-spacing:-.078em;transform:scaleX(.93);transform-origin:left}
+h1{max-width:100%;overflow-wrap:anywhere;margin:0 -.42em 0 0;font:900 clamp(48px,6vw,80px)/.94 "DejaVu Sans",Arial,sans-serif;letter-spacing:-.078em;transform:scaleX(.93);transform-origin:left}
 .art{width:49%;margin:-2% 0 -4% auto;overflow:visible}
 .controls{position:sticky;top:0;z-index:2;padding:23px 0 13px;background:linear-gradient(transparent 48px,var(--paper) 48px)} .count{width:fit-content;max-width:100%;background:var(--paper)} .controls.pinned{background:var(--paper)}
-.count{display:flex;align-items:center;gap:16px;margin-bottom:27px;font-size:18px;font-weight:600;letter-spacing:-.45px}
-#total{white-space:nowrap}
+.count{display:flex;align-items:center;flex-wrap:wrap;gap:5px 16px;margin-bottom:27px;font-size:18px;font-weight:600;letter-spacing:-.45px}
 #marks{display:flex;min-width:0;gap:5px}
 #marks i{width:20px;height:9px;background:#dadad1;border-radius:2px;transform:skew(-11deg)}
 #marks .full{background:var(--blue)}
 .toolbar,.search,button,.code,.status{display:flex;align-items:center}
-.toolbar{gap:14px}
-.search{flex:1;position:relative;color:var(--muted);min-width:0}
+.toolbar{gap:14px;flex-wrap:wrap}
+.search{flex:1 0 min(100%,10em);position:relative;color:var(--muted);min-width:0}
 .search>svg{position:absolute;left:17px;pointer-events:none;width:22px;height:22px}
 button,input{font:inherit;color:inherit;border-radius:9px}
 input{width:100%;min-height:54px;border:1.5px solid #777973;background:#fffefa;padding:0 45px 0 52px;font-size:17px;color:var(--ink);appearance:none}
@@ -63,10 +62,10 @@ main{padding-top:28px}
 h1{font-size:7.75vw}
 .art{width:47%}
 .controls{padding:18px 0 6px}
-.count{font-size:16px;gap:12px;margin-bottom:18px}
+.count{font-size:16px;gap:5px 12px;margin-bottom:18px}
 #marks{gap:4px}
 #marks i{width:15px;height:8px}
-li{display:flex;flex-wrap:wrap;gap:10px;min-height:74px;scroll-margin-top:130px}
+li{display:flex;flex-wrap:wrap;gap:10px;min-height:71px;scroll-margin-top:130px}
 .person{flex:1}
 .name{font-size:18px}
 .code{font-size:14px;gap:6px}
@@ -87,19 +86,31 @@ main{width:calc(100% - 36px);padding-top:24px}
 h1{font-size:7.65vw;line-height:.99}
 .art{width:45%;margin-block:0 -3%}
 .toolbar{gap:8px}
+.search{flex-basis:min(100%,9em)}
+#export{padding:3px 9px;gap:5px}
 .search>svg{width:18px;left:11px}
 input{padding:0 46px 0 36px}
 #clear{right:2px}
-.count{font-size:15px;margin-bottom:16px}
-#export span{display:none}
-#export{width:48px}
-#export .icon{width:20px}
+.count{font-size:15px;margin-bottom:12px}
+#export .icon{width:18px}
 }
 @media(max-width:370px){
 .name{font-size:16px}
 .print,.in .status{width:33px;height:33px}
 #marks{gap:2px}
 }
+@media(max-width:540px) and (max-height:590px){
+main{padding-block:12px}
+.art{width:39%}
+.controls{padding-block:12px 4px}
+.count{margin-bottom:8px}
+li{min-height:64px;padding-block:7px}
+}
+.export{display:grid}
+#export,#scope{grid-area:1/1}
+#export{padding-bottom:1.2em;gap:5px}
+#scope{align-self:end;margin-bottom:.4em;text-align:center;font-size:14px;color:var(--muted);pointer-events:none}
+@media(max-width:720px){#scope{font-size:13px}}
 </style>
 </head>
 <body>
@@ -114,6 +125,7 @@ input{padding:0 46px 0 36px}
 <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  7 0 0 0 -1.65"/>
 <feComposite in="SourceGraphic" operator="in"/>
 </filter>
+<path id="download" d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
 <path id="plus" d="M12 5v14M5 12h14"/>
 <path id="undo" d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12" transform="translate(0 -1.5)"/>
 <path id="petal" d="M23 23Q11 -1 24 1Q34 1 25 23Z"/>
@@ -131,7 +143,7 @@ input{padding:0 46px 0 36px}
 </svg>
 <main>
 <header>
-<h1>Printmaking<br>Workshop</h1>
+<h1>Print<wbr>making<br>Workshop</h1>
 <svg class="art" viewBox="0 0 470 209" fill="var(--ink)" aria-hidden="true">
 <g filter="url(#cut)">
 <g transform="translate(44 6) scale(1.9)" fill="var(--orange)"><use href="#sun"/></g>
@@ -161,7 +173,12 @@ input{padding:0 46px 0 36px}
 <input type="search" aria-label="Search attendees" placeholder="Name or ticket" autocomplete="off" spellcheck="false">
 <button hidden id="clear" aria-label="Clear search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
 </div>
-<button id="export" aria-label="Export CSV"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Export CSV</span></button>
+<div class="export">
+<button id="export" aria-label="Export CSV" aria-describedby="scope">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#download"/></svg>Export CSV
+</button>
+<span id="scope"></span>
+</div>
 </div>
 </div>
 <ul aria-label="Attendees"></ul>
@@ -216,6 +233,7 @@ for(const [name,ticket,print,color] of people){
   list.append(row);
 }
 updateTotal();
+document.querySelector('#scope').textContent = 'All ' + people.length + ' attendees';
 function filter(){
   const query = search.value.trim().toLowerCase();
   people.forEach(([name,ticket],i)=>{
