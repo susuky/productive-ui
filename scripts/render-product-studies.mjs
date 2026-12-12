@@ -45,7 +45,7 @@ export async function renderProductStudies() {
       '<meta name="twitter:description" content="' + escape(study.description) + '"><meta name="twitter:image" content="' + imageURL + '">\n' +
       '<script type="application/ld+json">' + JSON.stringify(schema).replaceAll('<', '\\u003c') + '</script>\n' +
       '</head><body class="product-study"><a class="skip" href="#main">Skip to content</a>\n' +
-      '<header class="site-header wrap"><a class="brand" href="../../" aria-label="Productive UI home"><img src="../../assets/mark.svg" width="28" height="28" alt="">productive<span>ui</span></a>' +
+      '<header class="site-header wrap"><a class="brand" href="../../" aria-label="Productive UI home"><img src="../../assets/mark.svg" width="28" height="28" alt="">productive <span>ui</span></a>' +
       '<nav aria-label="Main navigation"><a href="../">Cases</a><a href="../../install/">Install</a><a href="https://github.com/susuky/productive-ui">GitHub ↗</a></nav></header>\n' +
       '<main id="main" class="wrap"><article><header class="study-intro"><p class="study-kicker">' + escape(product.title) + ' / Productive UI</p>' +
       '<h1>' + escape(study.headline) + '</h1><p class="study-lead">' + escape(study.description) + '</p>' +
