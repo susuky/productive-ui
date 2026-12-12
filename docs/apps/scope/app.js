@@ -223,7 +223,7 @@ function addProposal(example=false){
   if(!example)p.groups.push({id:M.uid(),name:t('scope'),items:[]});
   state.proposals.push(p);state.selectedId=p.id;view='edit';
   if($('#dialog').open)closeDialog();persist();render(true);
-  requestAnimationFrame(()=>{$('#proposal-title').focus();if(!example)$('#proposal-title').select();});
+  $('#proposal-title').focus();if(!example)$('#proposal-title').select();
 }
 function duplicate(){
   const p=structuredClone(current());p.id=M.uid();p.title=(p.title||t('noTitle'))+' — '+t('copy');
@@ -231,7 +231,7 @@ function duplicate(){
   p.groups.forEach(g=>{g.id=M.uid();g.items.forEach(i=>i.id=M.uid());});
   p.createdAt=new Date().toISOString();p.updatedAt=p.createdAt;
   state.proposals.push(p);state.selectedId=p.id;view='edit';persist();render(true);
-  requestAnimationFrame(()=>$('.proposal-meta [data-p-field="clientName"]').focus());
+  $('.proposal-meta [data-p-field="clientName"]').focus();
 }
 function remove(kind,el){
   const {p,group,item}=context(el);if(!p)return;
@@ -357,11 +357,11 @@ document.addEventListener('click',event=>{
     if(action==='close-dialog')closeDialog();
     if(action==='add-group'&&p){
       const g={id:M.uid(),name:t('scope'),items:[]};p.groups.push(g);persist(true);render();
-      requestAnimationFrame(()=>{$('#group-'+CSS.escape(g.id)).focus();$('#group-'+CSS.escape(g.id)).select();});
+      $('#group-'+CSS.escape(g.id)).focus();$('#group-'+CSS.escape(g.id)).select();
     }
     if(action==='add-item'&&group){
       const item={id:M.uid(),name:'',description:'',quantity:1,unitPrice:0,mode:'included'};group.items.push(item);persist(true);render();
-      requestAnimationFrame(()=>$('#name-'+CSS.escape(item.id)).focus());
+      $('#name-'+CSS.escape(item.id)).focus();
     }
     if(action==='delete-proposal')remove('proposal',el);
     if(action==='delete-group')remove('group',el);

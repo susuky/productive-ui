@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101930">
+  <title>Observing night</title>
+  <link rel="stylesheet" href="night.css">
+  <link rel="icon" href="data:,">
+  <script src="night.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="open" viewBox="0 0 24 24"><path d="M3 18V5q0-1 1-1h6l2 3h8q1 0 1 1v2M3 19l3-8h16l-3 8H3Z"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="top" viewBox="0 0 24 24"><path d="M4 4h16M6 14l6-6 6 6M12 9v12"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="skip" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7ZM19 5v14"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M4 10h10a6 6 0 0 1 0 12h-3M10 4l-6 6 6 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 0C13 10 14 11 24 12 14 13 13 14 12 24 11 14 10 13 0 12 10 11 11 10 12 0" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="planned" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/></symbol>
+    <symbol id="observed" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="skipped" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap">
+      <div class="masthead">
+        <div class="brand">
+          <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M1 31 13 13l4 6M10 31 24 8l15 23H10Zm9 0 8-13 8 13" stroke-width="1.6"/><use href="#star" x="1" y="0" width="11" height="11"/></svg>
+          <span id="club"></span>
+        </div>
+        <nav aria-label="Night files">
+          <button id="openFile" title="Open JSON" aria-label="Open JSON"><svg><use href="#open"/></svg>Open<span> JSON</span></button>
+          <input type="file" hidden id="file" accept=".json,application/json">
+          <button id="downloadFile" title="Download JSON" aria-label="Download JSON"><svg><use href="#download"/></svg>Download<span> JSON</span></button>
+        </nav>
+      </div>
+      <h1>Observing night</h1>
+      <div class="session">
+        <time id="date"></time><span id="place"></span><span id="session"></span><strong id="sample">Sample data</strong>
+      </div>
+    </div>
+  </header>
+  <div class="wrap" id="error" role="alert" hidden></div>
+  <main class="wrap" hidden>
+    <section class="queue" aria-labelledby="queueTitle">
+      <div class="tools">
+        <h2 id="queueTitle">Target queue</h2>
+        <label class="search">
+          <svg><use href="#search"/></svg>
+          <input type="search" id="query" placeholder="Search name or catalog ID" aria-label="Search name or catalog ID" autocomplete="off">
+        </label>
+      </div>
+      <p class="totals" id="totals"></p>
+      <ol id="targets"></ol>
+      <div id="empty" hidden>No matching targets. <button id="clear">Clear search</button></div>
+    </section>
+    <aside id="inspection" aria-label="At the telescope">
+      <div id="nextSlot"></div>
+      <div id="widePanel"></div>
+    </aside>
+  </main>
+  <dialog id="sheet" aria-labelledby="targetName">
+    <div class="sheetHead">
+      <div id="smallNext"></div>
+      <button id="closeSheet" aria-label="Close target"><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="smallPanel"></div>
+  </dialog>
+  <template id="detail">
+    <article>
+      <div class="detailHead"><b id="catalog"></b><span id="outcome"></span></div>
+      <h2 id="targetName" tabindex="-1"></h2>
+      <p class="facts"><span id="type"></span> in <span id="constellation"></span></p>
+      <div class="estimate"><svg><use href="#clock"/></svg><span id="duration"></span></div>
+      <div class="actions">
+        <button data-result="observed"><svg><use href="#tick"/></svg>Mark observed</button>
+        <button data-result="skipped"><svg><use href="#skip"/></svg>Skip</button>
+        <button data-result="planned"><svg><use href="#undo"/></svg>Return to planned</button>
+      </div>
+      <div class="noteHeading"><label for="note">Notes</label><span id="saveStatus" role="status"></span></div>
+      <textarea id="note" rows="4" placeholder="Add a note for this target"></textarea>
+      <div class="detailFoot"><span id="position"></span><button id="promote"><svg><use href="#top"/></svg>Make next</button></div>
+    </article>
+  </template>
+  <dialog id="confirm" aria-labelledby="confirmHeading">
+    <h2 id="confirmHeading">Open this night?</h2>
+    <p id="fileSummary"></p>
+    <p>This will replace the night saved in this browser.</p>
+    <form method="dialog">
+      <button value="cancel" autofocus>Cancel</button>
+      <button value="open">Open night</button>
+    </form>
+  </dialog>
+  <div id="announcement" class="sr" role="status"></div>
+</body>
+</html>

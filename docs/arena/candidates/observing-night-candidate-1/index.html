@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b101b">
+<title>Observing night · Hollow Ridge</title>
+<link rel="stylesheet" href="style.css">
+<header>
+ <div class="wrap bar">
+  <svg class="mark" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><circle cx="19" cy="21" r="13"/><ellipse cx="19" cy="21" rx="21" ry="5" transform="rotate(-34 19 21)"/><path fill="currentColor" stroke="none" d="M30 0 Q30 7 38 8 Q30 8 30 16 Q29 8 22 8 Q29 7 30 0"/></svg>
+  <strong id="club">Observing night</strong><span id="sample">Sample data</span>
+  <button id="open" title="Open JSON file" aria-label="Open file (JSON)"><i data-icon="folder"></i><span>Open file</span></button>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <button id="download" title="Download whole night as JSON" aria-label="Download JSON for the whole night"><i data-icon="download"></i><span>Download JSON</span></button>
+ </div>
+</header>
+<main class="wrap">
+ <div id="error" role="alert" hidden></div>
+ <div class="summary">
+  <div><h1>Observing night</h1><div class="meta"><i data-icon="calendar"></i><time></time><i data-icon="pin"></i><span id="site"></span></div></div>
+  <div class="progress"><div id="segments" aria-hidden="true"></div><div id="counts"></div></div>
+ </div>
+ <div class="workspace">
+  <section class="queue" aria-label="Observing queue">
+   <div class="tools">
+    <button id="next" title="Go to next planned target"></button>
+    <label class="search"><i data-icon="search"></i><input type="search" id="query" aria-label="Search by name or catalog ID" placeholder="Name or ID" autocomplete="off" spellcheck="false"></label>
+   </div>
+   <ol id="targets" aria-label="Targets in plan order"></ol>
+   <div id="empty" hidden>No matching targets. <button id="clear">Clear search</button></div>
+  </section>
+  <article id="detail" aria-label="Selected target" hidden>
+   <div class="portrait"><div id="art" aria-hidden="true"></div><div class="title"><div id="identity"></div><h2></h2><div id="facts"></div></div></div>
+   <div class="pad">
+    <div class="result"><h3>Result</h3><div id="state"></div></div>
+    <div class="actions">
+     <button id="observed"><i data-icon="check"></i><span>Observed</span></button>
+     <button id="skipped"><i data-icon="skip"></i><span>Skipped</span></button>
+    </div>
+    <div class="notes"><span id="objectType"></span>
+     <label for="note"><i data-icon="notes"></i>Notes</label>
+     <button id="showNote" aria-expanded="false" aria-controls="note"><i data-icon="notes"></i><span></span><i data-icon="edit"></i></button>
+     <textarea id="note" rows="4" placeholder="Add an observation…"></textarea>
+    </div>
+    <div id="saved" role="status"></div>
+   </div>
+  </article>
+ </div>
+ <div id="announce" role="status" class="sr"></div>
+</main>
+<dialog aria-labelledby="confirm">
+ <form method="dialog">
+  <h2 id="confirm">Open this night?</h2>
+  <p id="preview"></p><p>This replaces the night saved in this browser.</p>
+  <div class="actions"><button value="cancel" autofocus>Cancel</button><button id="replace" value="open">Open night</button></div>
+ </form>
+</dialog>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</html>
