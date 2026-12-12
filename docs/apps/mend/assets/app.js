@@ -6,7 +6,8 @@ const PEOPLE=[{id:'p1',name:'Priya Shah',initials:'PS',skill:'Electronics & smal
 const SEED=[{"id":"s1","title":"Toasters & kettles","category":"Electrical","station":"Workbench 1","start":"09:30","end":"10:45","volunteers":["p1"],"notes":"Bring the multimeter and spare fuses."},{"id":"s2","title":"Clothes worth keeping","category":"Textiles","station":"Sewing corner","start":"10:00","end":"11:30","volunteers":["p3","p1"],"notes":"Two sewing machines ready. Hand-sewing kits on the shelf."},{"id":"s3","title":"Bikes back on the road","category":"Cycles","station":"Courtyard","start":"11:00","end":"12:30","volunteers":["p2"],"notes":"Punctures, brakes and gear checks."},{"id":"s4","title":"Chairs, stools & small fixes","category":"Woodwork","station":"Workbench 2","start":"12:30","end":"13:45","volunteers":["p4"],"notes":"Elliot will bring two clamps. Keep the oak stool for the 13:15 collection."},{"id":"s5","title":"Lamps & little electronics","category":"Electrical","station":"Workbench 1","start":"13:30","end":"14:45","volunteers":["p1","p4"],"notes":"Replacement plugs are in the green parts box."},{"id":"s6","title":"Last fixes & a second look","category":"Mixed repairs","station":"Main table","start":"14:45","end":"16:00","volunteers":["p2","p3","p4"],"notes":"Finish open repairs and leave a handover note for next month."}];
 const INITIAL_HISTORY=[[{"id":"s1","title":"Toasters & kettles","category":"Electrical","station":"Workbench 1","start":"09:30","end":"10:45","volunteers":["p1"],"notes":"Bring the multimeter and spare fuses."},{"id":"s2","title":"Clothes worth keeping","category":"Textiles","station":"Sewing corner","start":"10:00","end":"11:30","volunteers":["p3","p1"],"notes":"Two sewing machines ready. Hand-sewing kits on the shelf."},{"id":"s3","title":"Bikes back on the road","category":"Cycles","station":"Courtyard","start":"11:00","end":"12:30","volunteers":["p2"],"notes":"Punctures, brakes and gear checks."},{"id":"s4","title":"Chairs, stools & small fixes","category":"Woodwork","station":"Workbench 2","start":"12:30","end":"13:45","volunteers":[],"notes":"Wood glue, clamps and a selection of screws."},{"id":"s5","title":"Lamps & little electronics","category":"Electrical","station":"Workbench 1","start":"13:30","end":"14:45","volunteers":["p1","p4"],"notes":"Replacement plugs are in the green parts box."},{"id":"s6","title":"Last fixes & a second look","category":"Mixed repairs","station":"Main table","start":"14:45","end":"16:00","volunteers":["p2","p3","p4"],"notes":"Finish open repairs and leave a handover note for next month."}]];
 const KEY='mend-saturday-plan-v1';let sessions=structuredClone(SEED),history=structuredClone(INITIAL_HISTORY),selected=null,overlapsOnly=new URLSearchParams(location.search).get('overlaps')==='1',storageError=false,loadedSaved=false,lastChange=null;const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved?.sessions?.length===6){sessions=saved.sessions;history=saved.history||[];loadedSaved=true}}catch(e){storageError=true}
+function readSaved(){try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved?.sessions?.length===6){sessions=saved.sessions;history=saved.history||[];loadedSaved=true}}catch(e){storageError=true}}
+readSaved();
 const viewParams=new URLSearchParams(location.search);
 const openNotes=new Set((viewParams.get('notes')||'').split(',').filter(id=>sessions.some(s=>s.id===id)));
 function rememberView(){
@@ -116,7 +117,7 @@ function choices(){
 const DRAFT_KEY='mend-session-drafts-v1',NOTE_DRAFT_KEY='mend-note-drafts-v1';
 const EDIT_FIELDS=['title','station','start','end','notes'];
 const sessionDrafts=new Map(),noteDrafts=new Map();
-let draftStorageError=false;
+let draftStorageError=false,editorBase=null;
 function changedFields(draft,saved){
   const changes={};
   for(const name of EDIT_FIELDS)if(name in draft&&draft[name]!==saved[name])changes[name]=draft[name];
@@ -168,9 +169,10 @@ function updateSaveStatus(){
   status.dataset.short=storageError?'Not saved':count?count+' '+(count===1?'draft':'drafts'):'Saved';
   status.dataset.state=storageError?'error':count?'draft':'saved';
 }
-function storeSessionDrafts(id,replace=false){
+function storeSessionDrafts(id,replace=false,keys=[DRAFT_KEY,NOTE_DRAFT_KEY]){
   try{
     for(const [key,drafts] of [[DRAFT_KEY,sessionDrafts],[NOTE_DRAFT_KEY,noteDrafts]]){
+      if(!keys.includes(key))continue;
       const current=replace?new Map(drafts):new Map(JSON.parse(localStorage.getItem(key)||'[]'));
       if(!replace){if(drafts.has(id))current.set(id,drafts.get(id));else current.delete(id)}
       localStorage.setItem(key,JSON.stringify([...current]));
@@ -179,22 +181,22 @@ function storeSessionDrafts(id,replace=false){
   }catch{draftStorageError=true;updateSaveStatus();return false}
 }
 addEventListener('storage',event=>{
-  if(event.storageArea!==localStorage||![DRAFT_KEY,NOTE_DRAFT_KEY].includes(event.key))return;
-  try{readDrafts();updateSaveStatus();if(!$('#editor').open&&!$('#note-editor').open)render()}catch{}
+  if(event.storageArea!==localStorage||![KEY,DRAFT_KEY,NOTE_DRAFT_KEY].includes(event.key))return;
+  try{if(event.key===KEY){readSaved();lastChange=null}readDrafts();updateSaveStatus();if(!$('#editor').open&&!$('#note-editor').open)render()}catch{}
 });
 function rememberEditorDraft(){
   if(!selected)return;
   const draft=Object.fromEntries(EDIT_FIELDS.map(name=>[name,$('#'+name).value]));
   draft.volunteers=[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value);
-  const changes=changedFields(draft,sessions.find(s=>s.id===selected));
+  const changes=changedFields(draft,editorBase||sessions.find(s=>s.id===selected));
   Object.keys(changes).length?sessionDrafts.set(selected,changes):sessionDrafts.delete(selected);
-  noteDrafts.delete(selected);
+  if('notes' in changes)noteDrafts.delete(selected);
   $('#editor-heading').textContent=draft.title||sessions.find(s=>s.id===selected).title;
-  if(!storeSessionDrafts(selected))$('#form-message').textContent='Draft kept here. This device could not store it for a reload.';
+  if(!storeSessionDrafts(selected,false,'notes' in changes?[DRAFT_KEY,NOTE_DRAFT_KEY]:[DRAFT_KEY]))$('#form-message').textContent='Draft kept here. This device could not store it for a reload.';
 }
 function openEditor(id,resume=false){
-  try{readDrafts()}catch{}
-  selected=id;const saved=sessions.find(s=>s.id===id),draft=sessionDrafts.get(id)||{},s={...saved,...draft};
+  readSaved();try{readDrafts()}catch{}
+  selected=id;const saved=sessions.find(s=>s.id===id),draft=sessionDrafts.get(id)||{},s={...saved,...draft};editorBase=structuredClone(saved);
   if(noteDrafts.has(id))s.notes=noteDrafts.get(id);
   for(const name of EDIT_FIELDS)$('#'+name).value=s[name];
   $('#editor-heading').textContent=s.title||saved.title;
@@ -248,9 +250,23 @@ $('#sessions').addEventListener('click',e=>{
   const b=e.target.closest('[data-edit]');
   if(b){const id=b.dataset.edit;noteDrafts.has(id)&&!sessionDrafts.has(id)?openNoteEditor(id):openEditor(id,sessionDrafts.has(id))}
 });$('#close-editor').onclick=()=>closeEditor();$('#cancel-edit').onclick=()=>{sessionDrafts.delete(selected);noteDrafts.delete(selected);storeSessionDrafts(selected);closeEditor(false)};$('#editor').addEventListener('cancel',()=>{rememberEditorDraft();render();setTimeout(()=>focusSessionAction(selected),0)});for(const input of [$('#start'),$('#end')])input.addEventListener('input',choices);
-$('#session-form').addEventListener('submit',e=>{e.preventDefault();if(e.isComposing)return;const data=Object.fromEntries(new FormData(e.target));const issue=showTimeState(editorDraft());if(issue){$('#'+issue.fields[0]).focus();return}const before=structuredClone(sessions),beforeHistory=structuredClone(history);const updated={...sessions.find(s=>s.id===selected),...Object.fromEntries(['title','start','end','station','notes'].map(k=>[k,data[k].trim()])),volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};sessions=sessions.map(s=>s.id===selected?updated:s);history.push(before);if(history.length>20)history.shift();if(!save()){sessions=before;history=beforeHistory;$('#form-message').textContent='Could not save.';$('#session-form button[type=submit]').textContent='Retry';return}noteDrafts.delete(selected);sessionDrafts.delete(selected);storeSessionDrafts(selected);lastChange={ids:[selected],message:'Saved '+updated.title};render();closeEditor(false)});
+$('#session-form').addEventListener('submit',e=>{
+  e.preventDefault();if(e.isComposing)return;
+  const data=Object.fromEntries(new FormData(e.target));
+  const form={...Object.fromEntries(EDIT_FIELDS.map(k=>[k,data[k].trim()])),volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};
+  const changes=changedFields(form,editorBase||sessions.find(s=>s.id===selected));
+  readSaved();
+  const updated={...sessions.find(s=>s.id===selected),...changes};
+  const issue=showTimeState(updated);if(issue){$('#'+issue.fields[0]).focus();return}
+  const before=structuredClone(sessions),beforeHistory=structuredClone(history);
+  sessions=sessions.map(s=>s.id===selected?updated:s);history=[...history,before].slice(-20);
+  if(!save()){sessions=before;history=beforeHistory;$('#form-message').textContent='Could not save.';$('#session-form button[type=submit]').textContent='Retry';return}
+  sessionDrafts.delete(selected);if('notes' in changes)noteDrafts.delete(selected);
+  storeSessionDrafts(selected,false,'notes' in changes?[DRAFT_KEY,NOTE_DRAFT_KEY]:[DRAFT_KEY]);
+  lastChange={ids:[selected],message:'Saved '+updated.title};render();closeEditor(false);
+});
 $('#undo').onclick=()=>{
-  if(!history.length)return;
+  readSaved();if(!history.length)return;
   const current=structuredClone(sessions),previous=history.pop();
   sessions=previous;
   if(!save()){sessions=current;history.push(previous);render();return}
@@ -259,15 +275,15 @@ $('#undo').onclick=()=>{
   if($('#undo').disabled){const restored=previous.find(item=>JSON.stringify(item)!==JSON.stringify(current.find(old=>old.id===item.id)));focusSessionAction(restored?.id||selected)}
 };
 function download(content,type,name){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('.export').open=false}
-$('#export-csv').onclick=()=>{const cell=s=>'"'+String(s).replaceAll('"','""')+'"';const rows=[['Date','Start','End','Session','Workbench','Volunteers','Notes','Overlaps'],...[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>['2026-12-05',s.start,s.end,s.title,s.station,s.volunteers.map(id=>PEOPLE.find(p=>p.id===id).name).join('; '),s.notes,conflicts(s).map(c=>c.person.name+' / '+c.session.title).join('; ')])];download('﻿'+rows.map(r=>r.map(cell).join(',')).join(String.fromCharCode(13,10)),'text/csv;charset=utf-8','mend-saturday-rota.csv')};
-$('#export-html').onclick=()=>{const rows=[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>`<article><time>${clockText(s.start)}–${clockText(s.end)}</time><div><h2>${esc(s.title)}</h2><p>${esc(s.station)}</p><strong>${s.volunteers.map(id=>esc(PEOPLE.find(p=>p.id===id).name)).join(' · ')||'Needs a volunteer'}</strong><p>${esc(s.notes)}</p>${conflicts(s).length?`<p class="warning">Overlap: ${conflicts(s).map(c=>esc(c.person.name)+' also on '+esc(c.session.title)).join('; ')}</p>`:''}</div></article>`).join('');download(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mend — Saturday rota</title><style>body{max-width:850px;margin:30px auto;padding:0 20px;background:#f3f1e9;color:#243b32;font:16px/1.5 Arial,sans-serif}h1{font:42px/1.15 Georgia,serif;margin:10px 0}h1 span{font:20px Arial,sans-serif;color:#627065}header>p:first-child{font-size:12px;letter-spacing:1.2px}article{display:grid;grid-template-columns:130px 1fr;gap:20px;border-top:1px solid #b9c5b9;padding:24px 0;break-inside:avoid}h2{font-size:20px;margin:0}p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}time{font-weight:bold}.warning{color:#8a3c1b}@media(max-width:500px){article{grid-template-columns:1fr;gap:7px}h1{font-size:30px}h1 span{font-size:17px}body{margin:20px auto}article{padding:20px 0}}</style><header><p>MEND · SATURDAY ROTA</p><h1>5 December <span>2026</span></h1><p>Oakfield Community Hall · ${esc($('#day-time').textContent)}</p></header>${rows}<footer>Shared from Mend · ${new Date().toLocaleDateString('en-GB')}</footer></html>`,'text/html;charset=utf-8','mend-saturday-rota.html')};$('#print').onclick=()=>{$('.export').open=false;window.print()};
+$('#export-csv').onclick=()=>{readSaved();const cell=s=>'"'+String(s).replaceAll('"','""')+'"';const rows=[['Date','Start','End','Session','Workbench','Volunteers','Notes','Overlaps'],...[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>['2026-12-05',s.start,s.end,s.title,s.station,s.volunteers.map(id=>PEOPLE.find(p=>p.id===id).name).join('; '),s.notes,conflicts(s).map(c=>c.person.name+' / '+c.session.title).join('; ')])];download('﻿'+rows.map(r=>r.map(cell).join(',')).join(String.fromCharCode(13,10)),'text/csv;charset=utf-8','mend-saturday-rota.csv')};
+$('#export-html').onclick=()=>{readSaved();const rows=[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>`<article><time>${clockText(s.start)}–${clockText(s.end)}</time><div><h2>${esc(s.title)}</h2><p>${esc(s.station)}</p><strong>${s.volunteers.map(id=>esc(PEOPLE.find(p=>p.id===id).name)).join(' · ')||'Needs a volunteer'}</strong><p>${esc(s.notes)}</p>${conflicts(s).length?`<p class="warning">Overlap: ${conflicts(s).map(c=>esc(c.person.name)+' also on '+esc(c.session.title)).join('; ')}</p>`:''}</div></article>`).join('');download(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mend — Saturday rota</title><style>body{max-width:850px;margin:30px auto;padding:0 20px;background:#f3f1e9;color:#243b32;font:16px/1.5 Arial,sans-serif}h1{font:42px/1.15 Georgia,serif;margin:10px 0}h1 span{font:20px Arial,sans-serif;color:#627065}header>p:first-child{font-size:12px;letter-spacing:1.2px}article{display:grid;grid-template-columns:130px 1fr;gap:20px;border-top:1px solid #b9c5b9;padding:24px 0;break-inside:avoid}h2{font-size:20px;margin:0}p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}time{font-weight:bold}.warning{color:#8a3c1b}@media(max-width:500px){article{grid-template-columns:1fr;gap:7px}h1{font-size:30px}h1 span{font-size:17px}body{margin:20px auto}article{padding:20px 0}}</style><header><p>MEND · SATURDAY ROTA</p><h1>5 December <span>2026</span></h1><p>Oakfield Community Hall · ${esc($('#day-time').textContent)}</p></header>${rows}<footer>Shared from Mend · ${new Date().toLocaleDateString('en-GB')}</footer></html>`,'text/html;charset=utf-8','mend-saturday-rota.html')};$('#print').onclick=()=>{$('.export').open=false;window.print()};
 
 $('#session-form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.isComposing)e.preventDefault()});
 
 /* The list remains the reading surface; this editor is the direct handover path. */
 let noteSelected=null;
 function openNoteEditor(id){
-  try{readDrafts()}catch{}
+  readSaved();try{readDrafts()}catch{}
   noteSelected=id;
   const s=sessions.find(x=>x.id===id);
   $('#note-heading').textContent=s.title;
@@ -285,17 +301,17 @@ function focusNoteSource(){
 }
 function closeNoteEditor(discard=false){
   if(discard)noteDrafts.delete(noteSelected);
-  storeSessionDrafts(noteSelected);render();$('#note-editor').close();
+  storeSessionDrafts(noteSelected,false,[NOTE_DRAFT_KEY]);render();$('#note-editor').close();
   focusNoteSource();
 }
-$('#note-text').addEventListener('input',()=>{const value=$('#note-text').value,saved=sessions.find(s=>s.id===noteSelected);value===saved.notes?noteDrafts.delete(noteSelected):noteDrafts.set(noteSelected,value);if(!storeSessionDrafts(noteSelected))$('#note-message').textContent='Draft kept here. This device could not store it for a reload.'});
+$('#note-text').addEventListener('input',()=>{const value=$('#note-text').value,saved=sessions.find(s=>s.id===noteSelected);value===saved.notes?noteDrafts.delete(noteSelected):noteDrafts.set(noteSelected,value);if(!storeSessionDrafts(noteSelected,false,[NOTE_DRAFT_KEY]))$('#note-message').textContent='Draft kept here. This device could not store it for a reload.'});
 $('#close-note').onclick=()=>closeNoteEditor();
 $('#cancel-note').onclick=()=>closeNoteEditor(true);
 $('#note-editor').addEventListener('cancel',()=>{render();setTimeout(focusNoteSource,0)});
 $('#note-form').addEventListener('submit',e=>{
   e.preventDefault();if(e.isComposing)return;
   const value=$('#note-text').value;
-  const current=sessions.find(s=>s.id===noteSelected);
+  readSaved();try{readDrafts()}catch{}const current=sessions.find(s=>s.id===noteSelected);
   if(value===current.notes){closeNoteEditor(true);return;}
   const before=structuredClone(sessions),beforeHistory=structuredClone(history);
   sessions=sessions.map(s=>s.id===noteSelected?{...s,notes:value}:s);
@@ -362,7 +378,7 @@ function overlapCards() {
   overlapFeedback();
 }
 function openOverlap(source, other, person) {
-  overlapCover.clear();
+  readSaved();overlapCover.clear();
   overlapPair = [source, other].sort((a,b)=>sessions.find(s=>s.id===a).start.localeCompare(sessions.find(s=>s.id===b).start));
   overlapPerson = PEOPLE.find(p=>p.id===person); overlapSource = source;
   const pair = overlapPair.map(id=>sessions.find(s=>s.id===id));
@@ -407,7 +423,7 @@ $('#overlap-form').addEventListener('submit',e=>{
   e.preventDefault();
   if(e.isComposing)return;
   const keep=overlapKeepId(),released=overlapPair.find(id=>id!==keep);
-  const before={sessions:structuredClone(sessions),history:structuredClone(history)};
+  readSaved();const before={sessions:structuredClone(sessions),history:structuredClone(history)};
   const cover = overlapCover.get(released);
   sessions=sessions.map(s=>s.id===released?{...s,volunteers:[...s.volunteers.filter(id=>id!==overlapPerson.id),...(cover && s.volunteers.length===1 ? [cover] : [])]}:s);
   history=[...history,before.sessions].slice(-20);
@@ -426,7 +442,7 @@ if(!loadedSaved)save();render();
 
 // Carry the editable schedule, drafts and undo history to another device.
 function workspaceDocument(){
- try{readDrafts()}catch{}
+ readSaved();try{readDrafts()}catch{}
  return {format:'mend-workspace',version:1,sessions,history,sessionDrafts:[...sessionDrafts],noteDrafts:[...noteDrafts],
   view:{volunteer:$('#filter').value,overlapsOnly,openNotes:[...openNotes]}};
 }
