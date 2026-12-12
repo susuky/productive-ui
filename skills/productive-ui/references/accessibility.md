@@ -24,6 +24,8 @@ For a modal dialog, move focus inside, contain the Tab sequence, make the backgr
 
 Check selected and hovered surfaces as well as the default state. Keep target hit areas distinct. Measure the full clickable region.
 
+On a phone, tap the label and both inner edges of the primary action. If part of a painted control is inert, sample a 5 × 5 grid of inset points with `document.elementFromPoint()`. Check which element receives each tap. Keep decoration out of the hit path, preserve the artwork and replay the missed tap through the resulting state change.
+
 Open a disclosure, menu or editor through its normal visible control before measuring actions inside it. Keep its closed and opened states explicit in the record. For text enlargement, record the actual computed title, body and control font sizes after the page settles and after a rerender. Use the browser or platform setting when available; when a temporary CSS test is needed, preserve native control appearance and verify that the intended text actually reached 200%. Keep ordinary zoom, viewport changes and text-only enlargement as separate observations.
 
 Use [text-enlargement.mjs](../scripts/text-enlargement.mjs) for controlled browser measurements. It captures every HTMLElement, including HTML and HEAD, and records original/requested/actual font size, numeric line height and native appearance. Nonnumeric line heights remain explicit. Its constructed stylesheet avoids turning a measurement into authored formatting in rich-text editors.
