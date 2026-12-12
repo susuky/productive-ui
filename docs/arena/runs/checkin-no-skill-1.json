@@ -1,0 +1,569 @@
+{
+  "id": "checkin-no-skill-1",
+  "task": "checkin",
+  "kind": "agent-evaluation",
+  "arm": "no-skill",
+  "cohort": "checkin-2026-12",
+  "split": "public-practice",
+  "status": "completed",
+  "model": "gpt-6.3-astra",
+  "modelSource": "Codex CLI, inherited account setting",
+  "modelSettings": "max",
+  "tools": [
+    "Codex CLI workspace-write",
+    "local shell",
+    "Playwright Chromium 1.65.2"
+  ],
+  "serviceMode": "local",
+  "services": [],
+  "skillSource": null,
+  "skillRevision": null,
+  "skillFilesRead": [],
+  "fixtureRevision": "checkin-v1",
+  "repetition": 1,
+  "prompt": "arena/tasks/checkin/TASK.md",
+  "generation": {
+    "seconds": 374.08,
+    "inputTokens": null,
+    "outputTokens": null,
+    "costUSD": null,
+    "totalTokens": 35266
+  },
+  "budget": {
+    "seconds": 360,
+    "tokens": null,
+    "enforced": false
+  },
+  "candidate": "docs/arena/candidates/checkin-no-skill-1",
+  "interruptions": [
+    "The builder encountered a Chromium launch or screenshot failure. See the final builder report for completed checks. Scoring used a separate browser after delivery."
+  ],
+  "notes": "Fresh empty workspace outside both repositories, inherited host instructions. One turn. Requested 360 seconds, no hard cutoff. No author feedback. Browser checks scored separately.",
+  "generationPrompt": "Read TASK.md and implement the request now. Do not load a design skill. This is a self-contained offline exercise. Use only the supplied files, local shell and installed Playwright Chromium (node_modules). Do not consult other optional skills, agents, web, private tools, or other projects. Do not ask questions. You have a target of 360 seconds total, including browser checks. Deliver the standalone index.html in the current directory. In your final answer briefly name the checks you actually ran and the supplied guidance files read. Keep the report outside the app.",
+  "startedAt": "2026-12-12T02:57:30.064993+00:00",
+  "completedAt": "2026-12-12T03:03:44.144994+00:00",
+  "briefSummary": "Delivered [index.html](./index.html) as a standalone offline check-in app.\n\nVerified with Playwright Chromium at 1440 × 900 and 390 × 640, including keyboard navigation, name and ticket searches, check-in, undo, reload persistence, and full CSV export while filtered. Screenshot capture was blocked by the environment, so visual review remains unverified.\n\nGuidance read: `TASK.md` and your supplied `AGENTS.md` instructions. No optional skills were loaded.",
+  "formatVersion": 1,
+  "evaluatorRevision": "checkin-v1",
+  "generatedAt": "2026-12-12T03:04:35.238Z",
+  "published": true,
+  "environment": {
+    "browser": "159.0.8154.6",
+    "channel": "chromium",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "fixture": "Six original workshop attendees. Nobody has arrived. Each check starts with fresh browser storage.",
+    "task": "Find an attendee by name or ticket, check them in, correct a mistake and export the full list.",
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "contrast": "Rendered solid text over nearest opaque ancestor background; unsupported paint requires visual review.",
+    "geometry": "Initial attendance list. Count the visible check-in buttons in the main workspace.",
+    "activeState": "Search for Bell and check in Anya Bell.",
+    "offline": "Only index.html is served. Phone checks use touch input at 390 × 640."
+  },
+  "checks": [
+    {
+      "name": "All six attendees start unchecked with their names and tickets visible",
+      "status": "passed",
+      "seconds": 0.338
+    },
+    {
+      "name": "Partial names and tickets narrow the list, and clearing an empty search brings everyone back",
+      "status": "passed",
+      "seconds": 0.269
+    },
+    {
+      "name": "The attendance count covers the whole workshop while searching and correcting a mistake",
+      "status": "passed",
+      "seconds": 0.781
+    },
+    {
+      "name": "Reload retains arrivals and corrections for the right people",
+      "status": "passed",
+      "seconds": 0.587
+    },
+    {
+      "name": "Filtered CSV includes all six people with current attendance",
+      "status": "passed",
+      "seconds": 0.547
+    },
+    {
+      "name": "Keyboard search, check-in and undo work without a pointer",
+      "status": "passed",
+      "seconds": 0.484
+    },
+    {
+      "name": "Phone users can find, check in and correct an attendee by touch",
+      "status": "passed",
+      "seconds": 0.566
+    },
+    {
+      "name": "desktop screenshot, workspace and readable text",
+      "status": "passed",
+      "seconds": 0.472
+    },
+    {
+      "name": "mobile screenshot, workspace and readable text",
+      "status": "passed",
+      "seconds": 0.377
+    },
+    {
+      "name": "The app runs from index.html without additional files or services",
+      "status": "passed",
+      "seconds": 0
+    },
+    {
+      "name": "No uncaught application errors",
+      "status": "passed",
+      "seconds": 0
+    }
+  ],
+  "screenshots": {
+    "desktop": "images/checkin-no-skill-1-desktop.png",
+    "mobile": "images/checkin-no-skill-1-mobile.png"
+  },
+  "observations": {
+    "export": {
+      "filter": "INK-759",
+      "header": [
+        "name",
+        "ticket",
+        "checked_in"
+      ],
+      "rows": [
+        [
+          "Anya Bell",
+          "INK-204",
+          "no"
+        ],
+        [
+          "Finn Reyes",
+          "INK-648",
+          "no"
+        ],
+        [
+          "June Park",
+          "INK-759",
+          "no"
+        ],
+        [
+          "Milo Chen",
+          "INK-315",
+          "no"
+        ],
+        [
+          "Noor Patel",
+          "INK-426",
+          "yes"
+        ],
+        [
+          "Tess Bell",
+          "INK-537",
+          "no"
+        ]
+      ]
+    },
+    "desktop": {
+      "text": [
+        {
+          "label": "Check-in list",
+          "fontSize": 84,
+          "contrast": 15.67,
+          "required": 3,
+          "paint": "solid"
+        },
+        {
+          "label": "0 of 6 checked in",
+          "fontSize": 18,
+          "contrast": 15.67,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search attendees",
+          "fontSize": 17,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Export CSV",
+          "fontSize": 16,
+          "contrast": 15.67,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Export CSV",
+          "fontSize": 16,
+          "contrast": 15.67,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "ATTENDEE",
+          "fontSize": 13,
+          "contrast": 13.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "TICKET",
+          "fontSize": 13,
+          "contrast": 13.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "ACTION",
+          "fontSize": 13,
+          "contrast": 13.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 16,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 16,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 16,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 16,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 16,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 16,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 16,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 16,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 16,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 16,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 16,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 16,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        }
+      ],
+      "workspace": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "devicePixelRatio": 1
+        },
+        "workspace": {
+          "width": 1024,
+          "height": 896.06,
+          "top": 0,
+          "visibleWidth": 1024,
+          "visibleHeight": 896.06,
+          "fullyWithinClip": true,
+          "inert": false,
+          "fullyVisible": true,
+          "hitTest": {
+            "method": "5x5-elementFromPoint",
+            "sampleCount": 25,
+            "reachablePoints": 25,
+            "reachablePercent": 100,
+            "visualCoverage": "not-measured"
+          }
+        },
+        "workspaceShare": {
+          "method": "clipped-geometry",
+          "heightPercent": 99.56,
+          "areaPercent": 70.8,
+          "hitTestAreaEstimatePercent": 70.8
+        },
+        "records": {
+          "total": 6,
+          "fullyWithinClip": 6,
+          "fullyVisible": 6
+        },
+        "primaryText": {
+          "fontSizePx": 84,
+          "lineHeight": "84px",
+          "bounds": {
+            "width": 963.36,
+            "height": 84,
+            "top": 104,
+            "visibleWidth": 963.36,
+            "visibleHeight": 84,
+            "fullyWithinClip": true,
+            "inert": false,
+            "fullyVisible": false,
+            "hitTest": {
+              "method": "5x5-elementFromPoint",
+              "sampleCount": 25,
+              "reachablePoints": 15,
+              "reachablePercent": 60,
+              "visualCoverage": "not-measured"
+            }
+          }
+        },
+        "pageOverflowPx": 0
+      },
+      "overflowPx": 0,
+      "contrastFailures": []
+    },
+    "mobile": {
+      "text": [
+        {
+          "label": "Check-in list",
+          "fontSize": 38.61,
+          "contrast": 15.67,
+          "required": 3,
+          "paint": "solid"
+        },
+        {
+          "label": "0 of 6 checked in",
+          "fontSize": 15,
+          "contrast": 15.67,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search attendees",
+          "fontSize": 16,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Export CSV",
+          "fontSize": 16,
+          "contrast": 15.67,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 15,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 15,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 15,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 15,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 15,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 15,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 15,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 15,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 15,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 15,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 15,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Check in",
+          "fontSize": 15,
+          "contrast": 16.92,
+          "required": 4.5,
+          "paint": "solid"
+        }
+      ],
+      "workspace": {
+        "viewport": {
+          "width": 390,
+          "height": 640,
+          "devicePixelRatio": 1
+        },
+        "workspace": {
+          "width": 390,
+          "height": 708.61,
+          "top": 0,
+          "visibleWidth": 390,
+          "visibleHeight": 640,
+          "fullyWithinClip": false,
+          "inert": false,
+          "fullyVisible": false,
+          "hitTest": {
+            "method": "5x5-elementFromPoint",
+            "sampleCount": 25,
+            "reachablePoints": 25,
+            "reachablePercent": 100,
+            "visualCoverage": "not-measured"
+          }
+        },
+        "workspaceShare": {
+          "method": "clipped-geometry",
+          "heightPercent": 100,
+          "areaPercent": 100,
+          "hitTestAreaEstimatePercent": 100
+        },
+        "records": {
+          "total": 6,
+          "fullyWithinClip": 5,
+          "fullyVisible": 5
+        },
+        "primaryText": {
+          "fontSizePx": 38.61,
+          "lineHeight": "38.61px",
+          "bounds": {
+            "width": 358,
+            "height": 38.61,
+            "top": 62,
+            "visibleWidth": 358,
+            "visibleHeight": 38.61,
+            "fullyWithinClip": true,
+            "inert": false,
+            "fullyVisible": false,
+            "hitTest": {
+              "method": "5x5-elementFromPoint",
+              "sampleCount": 25,
+              "reachablePoints": 15,
+              "reachablePercent": 60,
+              "visualCoverage": "not-measured"
+            }
+          }
+        },
+        "pageOverflowPx": 0
+      },
+      "overflowPx": 0,
+      "contrastFailures": []
+    },
+    "dependencies": []
+  },
+  "visualVotes": [],
+  "consoleErrors": [],
+  "activeScreenshots": {
+    "desktop": "images/checkin-no-skill-1-desktop-active.png",
+    "mobile": "images/checkin-no-skill-1-mobile-active.png"
+  },
+  "summary": {
+    "passed": 11,
+    "failed": 0,
+    "total": 11
+  },
+  "sourceFiles": [
+    "index.html"
+  ],
+  "source": "candidates/checkin-no-skill-1/index.html"
+}

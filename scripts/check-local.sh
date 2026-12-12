@@ -28,4 +28,6 @@ npm run test:diagram
 
 node scripts/verify-arena-run.mjs
 node scripts/verify-scope.mjs
+node scripts/verify-fieldwork.mjs
+node scripts/verify-recall.mjs
 node scripts/verify-discoverability.mjs

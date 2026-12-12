@@ -1,0 +1,1638 @@
+{
+  "id": "handoff-productive-ui-3",
+  "task": "handoff",
+  "kind": "agent-evaluation",
+  "arm": "productive-ui",
+  "cohort": "handoff-2026-12",
+  "split": "public-practice",
+  "status": "completed",
+  "model": "gpt-6.3-astra",
+  "modelSource": "Codex CLI, inherited account setting",
+  "modelSettings": "max",
+  "tools": [
+    "Codex CLI workspace-write",
+    "local shell",
+    "Playwright Chromium 1.65.2"
+  ],
+  "serviceMode": "local",
+  "services": [],
+  "skillSource": "https://github.com/susuky/productive-ui",
+  "skillRevision": "susuky/productive-ui@607e8335c86faf97f6adeb8815ebf39b6a94ee25",
+  "skillFilesRead": [
+    "productive-ui/SKILL.md",
+    "productive-ui/references/refinement.md",
+    "productive-ui/references/frontend-engineering.md",
+    "productive-ui/references/accessibility.md",
+    "productive-ui/references/measure.md",
+    "productive-ui/references/interaction.md"
+  ],
+  "fixtureRevision": "handoff-v1:9ad24df5e:docs/arena/candidates/queue-v08-productive-ui-1/index.html",
+  "repetition": 3,
+  "prompt": "arena/tasks/handoff/TASK.md",
+  "generation": {
+    "seconds": 421.14,
+    "inputTokens": null,
+    "outputTokens": null,
+    "costUSD": null,
+    "totalTokens": 66308
+  },
+  "budget": {
+    "seconds": 360,
+    "tokens": null,
+    "enforced": false
+  },
+  "candidate": "docs/arena/candidates/handoff-productive-ui-3",
+  "interruptions": [
+    "The builder encountered a Chromium launch or screenshot failure. See the final builder report for completed checks. Scoring used a separate browser after delivery."
+  ],
+  "notes": "Fresh empty workspace outside both repositories, inherited host instructions. One turn. Requested 360 seconds, no hard cutoff. No author feedback. Browser checks scored separately.",
+  "generationPrompt": "Read TASK.md and implement the request now. Read and apply ./guidance/productive-ui/SKILL.md, following their local references as needed. This is a self-contained offline exercise. Use only the supplied files, local shell and installed Playwright Chromium (node_modules). Do not consult other optional skills, agents, web, private tools, or other projects. Do not ask questions. You have a target of 360 seconds total, including browser checks. Deliver the standalone index.html in the current directory. In your final answer briefly name the checks you actually ran and the supplied guidance files read. Keep the report outside the app.",
+  "startedAt": "2026-12-12T03:27:50.374454+00:00",
+  "completedAt": "2026-12-12T03:34:51.512420+00:00",
+  "briefSummary": "Implemented the standalone [index.html](./index.html) with batch handoff, per-release Undo, persistent ownership, and full CSV export.\n\nVerified in Chromium at 1440 × 900, 390 × 640, and 320 × 640. Tested filtered handoff, reload, Undo, CSV contents, individual assignment, archive, phone navigation, and failed-save recovery.\n\nKeyboard automation and screenshots timed out. Escape handling and focus restoration passed through dispatched events. One persistent-profile reload produced stale data, although subsequent isolated runs passed.\n\n**Guidance read:** `productive-ui/SKILL.md`, `refinement.md`, `frontend-engineering.md`, `interaction.md`, `accessibility.md`, and `measure.md`.",
+  "formatVersion": 1,
+  "evaluatorRevision": "handoff-v1",
+  "generatedAt": "2026-12-12T03:34:54.136Z",
+  "published": true,
+  "environment": {
+    "browser": "159.0.8154.6",
+    "channel": "chromium",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "fixture": "The released queue-v08-productive-ui-1 app with eight deployments. Each check starts with fresh browser storage.",
+    "task": "Hand multiple releases to one teammate and undo the change while keeping the original queue workflows.",
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "contrast": "Rendered solid text over nearest opaque ancestor background; unsupported paint requires visual review.",
+    "geometry": "Initial active queue, before selection. Measure the workspace and release buttons.",
+    "activeState": "Filter to Blocked and select REL-107 and REL-105 for handoff to Mina.",
+    "offline": "Only index.html is served. Phone checks use touch input at 390 × 640."
+  },
+  "checks": [
+    {
+      "name": "Search keeps the selected release and empty results coherent",
+      "status": "passed",
+      "seconds": 0.748
+    },
+    {
+      "name": "Changed owner survives reload",
+      "status": "passed",
+      "seconds": 0.582
+    },
+    {
+      "name": "Returning to the queue preserves the active status filter",
+      "status": "passed",
+      "seconds": 0.432
+    },
+    {
+      "name": "Archive and undo restore the original blocked status",
+      "status": "passed",
+      "seconds": 0.834
+    },
+    {
+      "name": "CSV export preserves the original records and their owner data",
+      "status": "passed",
+      "seconds": 0.403
+    },
+    {
+      "name": "Failed save keeps the chosen owner and reports pending work",
+      "status": "passed",
+      "seconds": 0.39
+    },
+    {
+      "name": "Search, owner selection and saving work with the keyboard",
+      "status": "passed",
+      "seconds": 0.711
+    },
+    {
+      "name": "Handing off two blocked releases keeps the filter and saves only their owners",
+      "status": "passed",
+      "seconds": 0.609
+    },
+    {
+      "name": "One undo restores each previous owner, including an individual edit, after reload and in CSV",
+      "status": "passed",
+      "seconds": 0.657
+    },
+    {
+      "name": "The keyboard can select, hand off and undo two releases",
+      "status": "passed",
+      "seconds": 1.082
+    },
+    {
+      "name": "A phone user can hand off two releases, undo and return from details",
+      "status": "passed",
+      "seconds": 0.612
+    },
+    {
+      "name": "desktop screenshot, workspace and readable text",
+      "status": "passed",
+      "seconds": 0.319
+    },
+    {
+      "name": "mobile screenshot, workspace and readable text",
+      "status": "passed",
+      "seconds": 0.382
+    },
+    {
+      "name": "Phone primary action is reachable in the selected workflow",
+      "status": "passed",
+      "seconds": 0.533
+    },
+    {
+      "name": "The app runs from index.html without additional files or services",
+      "status": "passed",
+      "seconds": 0
+    },
+    {
+      "name": "No uncaught application errors",
+      "status": "passed",
+      "seconds": 0
+    }
+  ],
+  "screenshots": {
+    "desktop": "images/handoff-productive-ui-3-desktop.png",
+    "mobile": "images/handoff-productive-ui-3-mobile.png"
+  },
+  "observations": {
+    "export": {
+      "initialIds": [
+        "REL-101",
+        "REL-102",
+        "REL-103",
+        "REL-104",
+        "REL-105",
+        "REL-106",
+        "REL-107",
+        "REL-108"
+      ],
+      "blockedFilterExportIds": [
+        "REL-101",
+        "REL-102",
+        "REL-103",
+        "REL-104",
+        "REL-105",
+        "REL-106",
+        "REL-107",
+        "REL-108"
+      ],
+      "control": {
+        "label": "Export CSV",
+        "title": ""
+      },
+      "contract": "TASK.md preserves the original all-record CSV. Filtered export scope is observed, not a hidden pass condition."
+    },
+    "afterHandoff": {
+      "header": [
+        "id",
+        "title",
+        "service",
+        "owner",
+        "status"
+      ],
+      "rows": [
+        [
+          "REL-101",
+          "Checkout validation",
+          "Checkout",
+          "Alex",
+          "ready"
+        ],
+        [
+          "REL-102",
+          "Notification batching",
+          "Messaging",
+          "Nora",
+          "ready"
+        ],
+        [
+          "REL-103",
+          "Warehouse reconciliation",
+          "Inventory",
+          "Mina",
+          "blocked"
+        ],
+        [
+          "REL-104",
+          "Audit event export",
+          "Admin",
+          "Alex",
+          "ready"
+        ],
+        [
+          "REL-105",
+          "Image cache eviction",
+          "Media",
+          "Mina",
+          "blocked"
+        ],
+        [
+          "REL-106",
+          "Mobile session refresh",
+          "Identity",
+          "Mina",
+          "ready"
+        ],
+        [
+          "REL-107",
+          "Billing worker retry",
+          "Billing",
+          "Mina",
+          "blocked"
+        ],
+        [
+          "REL-108",
+          "Search index rebuild",
+          "Search",
+          "Nora",
+          "ready"
+        ]
+      ]
+    },
+    "afterUndo": {
+      "header": [
+        "id",
+        "title",
+        "service",
+        "owner",
+        "status"
+      ],
+      "rows": [
+        [
+          "REL-101",
+          "Checkout validation",
+          "Checkout",
+          "Alex",
+          "ready"
+        ],
+        [
+          "REL-102",
+          "Notification batching",
+          "Messaging",
+          "Nora",
+          "ready"
+        ],
+        [
+          "REL-103",
+          "Warehouse reconciliation",
+          "Inventory",
+          "Mina",
+          "blocked"
+        ],
+        [
+          "REL-104",
+          "Audit event export",
+          "Admin",
+          "Alex",
+          "ready"
+        ],
+        [
+          "REL-105",
+          "Image cache eviction",
+          "Media",
+          "Nora",
+          "blocked"
+        ],
+        [
+          "REL-106",
+          "Mobile session refresh",
+          "Identity",
+          "Mina",
+          "ready"
+        ],
+        [
+          "REL-107",
+          "Billing worker retry",
+          "Billing",
+          "Mina",
+          "blocked"
+        ],
+        [
+          "REL-108",
+          "Search index rebuild",
+          "Search",
+          "Nora",
+          "ready"
+        ]
+      ]
+    },
+    "desktop": {
+      "text": [
+        {
+          "label": "↗",
+          "fontSize": 23,
+          "contrast": 12.7,
+          "required": 3,
+          "paint": "solid"
+        },
+        {
+          "label": "Release queue",
+          "fontSize": 22,
+          "contrast": 13.14,
+          "required": 3,
+          "paint": "solid"
+        },
+        {
+          "label": "8 active · 3 blocked",
+          "fontSize": 13,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Export CSV",
+          "fontSize": 13,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search releases",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search releases",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Status All active Blocked Ready Archived",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Status",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "All active Blocked Ready Archived",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "8 releases",
+          "fontSize": 13,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Release",
+          "fontSize": 13,
+          "contrast": 5.28,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Owner",
+          "fontSize": 13,
+          "contrast": 5.28,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Status",
+          "fontSize": 13,
+          "contrast": 5.28,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Select REL-108",
+          "fontSize": 14,
+          "contrast": 12.17,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search index rebuild REL-108 · Search N Nora Ready",
+          "fontSize": 14,
+          "contrast": 12.17,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search index rebuild REL-108 · Search",
+          "fontSize": 14,
+          "contrast": 12.17,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search index rebuild",
+          "fontSize": 15,
+          "contrast": 12.17,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-108 · Search",
+          "fontSize": 12,
+          "contrast": 5.12,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "N Nora",
+          "fontSize": 14,
+          "contrast": 12.17,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "N",
+          "fontSize": 12,
+          "contrast": 6,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Ready",
+          "fontSize": 12,
+          "contrast": 6.36,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Select REL-107",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry REL-107 · Billing A Alex Blocked",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry REL-107 · Billing",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry",
+          "fontSize": 15,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-107 · Billing",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "A Alex",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "A",
+          "fontSize": 12,
+          "contrast": 6.22,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Blocked",
+          "fontSize": 12,
+          "contrast": 6.32,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Select REL-106",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Mobile session refresh REL-106 · Identity M Mina Ready",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Mobile session refresh REL-106 · Identity",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Mobile session refresh",
+          "fontSize": 15,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-106 · Identity",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "M Mina",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "M",
+          "fontSize": 12,
+          "contrast": 5.57,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Ready",
+          "fontSize": 12,
+          "contrast": 6.36,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Select REL-105",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Image cache eviction REL-105 · Media N Nora Blocked",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Image cache eviction REL-105 · Media",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Image cache eviction",
+          "fontSize": 15,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-105 · Media",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "N Nora",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "N",
+          "fontSize": 12,
+          "contrast": 6,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Blocked",
+          "fontSize": 12,
+          "contrast": 6.32,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Select REL-104",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Audit event export REL-104 · Admin A Alex Ready",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Audit event export REL-104 · Admin",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Audit event export",
+          "fontSize": 15,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-104 · Admin",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "A Alex",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "A",
+          "fontSize": 12,
+          "contrast": 6.22,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Ready",
+          "fontSize": 12,
+          "contrast": 6.36,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Select REL-103",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Warehouse reconciliation REL-103 · Inventory M Mina Blocked",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Warehouse reconciliation REL-103 · Inventory",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Warehouse reconciliation",
+          "fontSize": 15,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-103 · Inventory",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "M Mina",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "M",
+          "fontSize": 12,
+          "contrast": 5.57,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Blocked",
+          "fontSize": 12,
+          "contrast": 6.32,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Select REL-102",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Notification batching REL-102 · Messaging N Nora Ready",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Notification batching REL-102 · Messaging",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Notification batching",
+          "fontSize": 15,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-102 · Messaging",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "N Nora",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "N",
+          "fontSize": 12,
+          "contrast": 6,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Ready",
+          "fontSize": 12,
+          "contrast": 6.36,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Select REL-101",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Checkout validation REL-101 · Checkout A Alex Ready",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Checkout validation REL-101 · Checkout",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Checkout validation",
+          "fontSize": 15,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-101 · Checkout",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "A Alex",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "A",
+          "fontSize": 12,
+          "contrast": 6.22,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Ready",
+          "fontSize": 12,
+          "contrast": 6.36,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-108",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Ready",
+          "fontSize": 12,
+          "contrast": 6.36,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search index rebuild",
+          "fontSize": 26,
+          "contrast": 13.14,
+          "required": 3,
+          "paint": "solid"
+        },
+        {
+          "label": "Search",
+          "fontSize": 14,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Refresh the public product index.",
+          "fontSize": 15,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Assigned to Nora Alex Mina",
+          "fontSize": 13,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Nora Alex Mina",
+          "fontSize": 13,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Save changes",
+          "fontSize": 14,
+          "contrast": 5.98,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Archive",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Saved locally",
+          "fontSize": 13,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        }
+      ],
+      "workspace": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "devicePixelRatio": 1
+        },
+        "workspace": {
+          "width": 1384,
+          "height": 708,
+          "top": 168,
+          "visibleWidth": 1384,
+          "visibleHeight": 708,
+          "fullyWithinClip": true,
+          "inert": false,
+          "fullyVisible": true,
+          "hitTest": {
+            "method": "5x5-elementFromPoint",
+            "sampleCount": 25,
+            "reachablePoints": 25,
+            "reachablePercent": 100,
+            "visualCoverage": "not-measured"
+          }
+        },
+        "workspaceShare": {
+          "method": "clipped-geometry",
+          "heightPercent": 78.67,
+          "areaPercent": 75.61,
+          "hitTestAreaEstimatePercent": 75.61
+        },
+        "records": {
+          "total": 8,
+          "fullyWithinClip": 8,
+          "fullyVisible": 8
+        },
+        "primaryText": {
+          "fontSizePx": 22,
+          "lineHeight": "33px",
+          "bounds": {
+            "width": 151.22,
+            "height": 33,
+            "top": 19.5,
+            "visibleWidth": 151.22,
+            "visibleHeight": 33,
+            "fullyWithinClip": true,
+            "inert": false,
+            "fullyVisible": true,
+            "hitTest": {
+              "method": "5x5-elementFromPoint",
+              "sampleCount": 25,
+              "reachablePoints": 25,
+              "reachablePercent": 100,
+              "visualCoverage": "not-measured"
+            }
+          }
+        },
+        "pageOverflowPx": 0
+      },
+      "overflowPx": 0,
+      "contrastFailures": []
+    },
+    "mobile": {
+      "text": [
+        {
+          "label": "↗",
+          "fontSize": 19,
+          "contrast": 12.7,
+          "required": 3,
+          "paint": "solid"
+        },
+        {
+          "label": "Release queue",
+          "fontSize": 19,
+          "contrast": 13.14,
+          "required": 3,
+          "paint": "solid"
+        },
+        {
+          "label": "Export CSV",
+          "fontSize": 12,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search releases",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search releases",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Status All active Blocked Ready Archived",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Status",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "All active Blocked Ready Archived",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Release",
+          "fontSize": 13,
+          "contrast": 5.28,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Status",
+          "fontSize": 13,
+          "contrast": 5.28,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Select REL-108",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search index rebuild REL-108 · Search · Nora Ready",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search index rebuild REL-108 · Search · Nora",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Search index rebuild",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-108 · Search · Nora",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Nora",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Ready",
+          "fontSize": 12,
+          "contrast": 6.36,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Select REL-107",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry REL-107 · Billing · Alex Blocked",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry REL-107 · Billing · Alex",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Billing worker retry",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-107 · Billing · Alex",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Alex",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Blocked",
+          "fontSize": 12,
+          "contrast": 6.32,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Select REL-106",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Mobile session refresh REL-106 · Identity · Mina Ready",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Mobile session refresh REL-106 · Identity · Mina",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Mobile session refresh",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-106 · Identity · Mina",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Mina",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Ready",
+          "fontSize": 12,
+          "contrast": 6.36,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Select REL-105",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Image cache eviction REL-105 · Media · Nora Blocked",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Image cache eviction REL-105 · Media · Nora",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Image cache eviction",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-105 · Media · Nora",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Nora",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Blocked",
+          "fontSize": 12,
+          "contrast": 6.32,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Select REL-104",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Audit event export REL-104 · Admin · Alex Ready",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Audit event export REL-104 · Admin · Alex",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Audit event export",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-104 · Admin · Alex",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Alex",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Ready",
+          "fontSize": 12,
+          "contrast": 6.36,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Select REL-103",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Warehouse reconciliation REL-103 · Inventory · Mina Blocked",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Warehouse reconciliation REL-103 · Inventory · Mina",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Warehouse reconciliation",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-103 · Inventory · Mina",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Mina",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Blocked",
+          "fontSize": 12,
+          "contrast": 6.32,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Select REL-102",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Notification batching REL-102 · Messaging · Nora Ready",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Notification batching REL-102 · Messaging · Nora",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Notification batching",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-102 · Messaging · Nora",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Nora",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Ready",
+          "fontSize": 12,
+          "contrast": 6.36,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Select REL-101",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Checkout validation REL-101 · Checkout · Alex Ready",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Checkout validation REL-101 · Checkout · Alex",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Checkout validation",
+          "fontSize": 14,
+          "contrast": 13.14,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "REL-101 · Checkout · Alex",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Alex",
+          "fontSize": 12,
+          "contrast": 5.53,
+          "required": 4.5,
+          "paint": "solid"
+        },
+        {
+          "label": "Ready",
+          "fontSize": 12,
+          "contrast": 6.36,
+          "required": 4.5,
+          "paint": "solid"
+        }
+      ],
+      "workspace": {
+        "viewport": {
+          "width": 390,
+          "height": 640,
+          "devicePixelRatio": 1
+        },
+        "workspace": {
+          "width": 390,
+          "height": 515,
+          "top": 125,
+          "visibleWidth": 390,
+          "visibleHeight": 515,
+          "fullyWithinClip": true,
+          "inert": false,
+          "fullyVisible": true,
+          "hitTest": {
+            "method": "5x5-elementFromPoint",
+            "sampleCount": 25,
+            "reachablePoints": 25,
+            "reachablePercent": 100,
+            "visualCoverage": "not-measured"
+          }
+        },
+        "workspaceShare": {
+          "method": "clipped-geometry",
+          "heightPercent": 80.47,
+          "areaPercent": 80.47,
+          "hitTestAreaEstimatePercent": 80.47
+        },
+        "records": {
+          "total": 8,
+          "fullyWithinClip": 5,
+          "fullyVisible": 5
+        },
+        "primaryText": {
+          "fontSizePx": 19,
+          "lineHeight": "28.5px",
+          "bounds": {
+            "width": 132.14,
+            "height": 28.5,
+            "top": 15.25,
+            "visibleWidth": 132.14,
+            "visibleHeight": 28.5,
+            "fullyWithinClip": true,
+            "inert": false,
+            "fullyVisible": true,
+            "hitTest": {
+              "method": "5x5-elementFromPoint",
+              "sampleCount": 25,
+              "reachablePoints": 25,
+              "reachablePercent": 100,
+              "visualCoverage": "not-measured"
+            }
+          }
+        },
+        "pageOverflowPx": 0
+      },
+      "overflowPx": 0,
+      "contrastFailures": []
+    },
+    "dependencies": []
+  },
+  "visualVotes": [],
+  "consoleErrors": [],
+  "activeScreenshots": {
+    "desktop": "images/handoff-productive-ui-3-desktop-active.png",
+    "mobile": "images/handoff-productive-ui-3-mobile-active.png"
+  },
+  "summary": {
+    "passed": 16,
+    "failed": 0,
+    "total": 16
+  },
+  "sourceFiles": [
+    "index.html"
+  ],
+  "source": "candidates/handoff-productive-ui-3/index.html",
+  "recheck": {
+    "evaluatorRevision": "handoff-v1.1",
+    "generatedAt": "2026-12-12T03:43:10.511Z",
+    "environment": {
+      "browser": "159.0.8154.6",
+      "channel": "chromium",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "checks": [
+      {
+        "name": "Search keeps the selected release and empty results coherent",
+        "status": "passed",
+        "seconds": 0.484
+      },
+      {
+        "name": "Changed owner survives reload",
+        "status": "passed",
+        "seconds": 0.626
+      },
+      {
+        "name": "Returning to the queue preserves the active status filter",
+        "status": "passed",
+        "seconds": 0.516
+      },
+      {
+        "name": "Archive and undo restore the original blocked status",
+        "status": "passed",
+        "seconds": 0.515
+      },
+      {
+        "name": "CSV export preserves the original records and their owner data",
+        "status": "passed",
+        "seconds": 0.445
+      },
+      {
+        "name": "Failed save keeps the chosen owner and reports pending work",
+        "status": "passed",
+        "seconds": 0.391
+      },
+      {
+        "name": "Search, owner selection and saving work with the keyboard",
+        "status": "passed",
+        "seconds": 0.667
+      },
+      {
+        "name": "Handing off two blocked releases keeps the filter and saves only their owners",
+        "status": "passed",
+        "seconds": 0.599
+      },
+      {
+        "name": "One undo restores each previous owner, including an individual edit, after reload and in CSV",
+        "status": "passed",
+        "seconds": 0.659
+      },
+      {
+        "name": "The keyboard can select, hand off and undo two releases",
+        "status": "passed",
+        "seconds": 1.002
+      },
+      {
+        "name": "A phone user can hand off two releases, undo and return from details",
+        "status": "passed",
+        "seconds": 0.673
+      },
+      {
+        "name": "desktop screenshot, workspace and readable text",
+        "status": "passed",
+        "seconds": 0.339
+      },
+      {
+        "name": "mobile screenshot, workspace and readable text",
+        "status": "passed",
+        "seconds": 0.277
+      },
+      {
+        "name": "Phone primary action is reachable in the selected workflow",
+        "status": "passed",
+        "seconds": 0.448
+      },
+      {
+        "name": "The app runs from index.html without additional files or services",
+        "status": "passed",
+        "seconds": 0
+      },
+      {
+        "name": "No uncaught application errors",
+        "status": "passed",
+        "seconds": 0
+      }
+    ],
+    "summary": {
+      "passed": 16,
+      "failed": 0,
+      "total": 16
+    }
+  }
+}

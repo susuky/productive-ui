@@ -17,7 +17,7 @@ if(!/^[a-z0-9][a-z0-9._-]*$/i.test(id))throw new Error('Use a simple run ID.');
 const channel=process.env.BROWSER_CHANNEL||'chrome';
 const metadata=option('metadata',null)?JSON.parse(await readFile(resolve(root,option('metadata')), 'utf8')):{};
 const task=metadata.task??'queue';
-const revisions={queue:'queue-v1.4.6',checkin:'checkin-v1',handoff:'handoff-v1'};
+const revisions={queue:'queue-v1.4.6',checkin:'checkin-v1',handoff:'handoff-v1.1'};
 if(!Object.hasOwn(revisions,task))throw new Error('No evaluator for '+task);
 const out=resolve(root,process.env.ARENA_OUTPUT_DIR||'docs/arena');
 await mkdir(join(out,'runs'),{recursive:true});

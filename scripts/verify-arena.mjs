@@ -134,7 +134,12 @@ try{
    await context.grantPermissions(['clipboard-read','clipboard-write']);
    await page.goto(base+'/arena/');
    assert.ok(await page.locator('#skills').isVisible());
-   assert.equal(await page.locator('[data-skill]').count(),15);
+   assert.equal(await page.locator('[data-skill]').count(),18);
+   for(const name of ['Workshop check-in','Shift handoff']){
+    await page.locator('#skill-search').fill(name);
+    assert.ok(await page.locator('#skill-productive-ui').isVisible());
+    assert.ok(await page.locator('#skill-frontend-design').isVisible());
+   }
    await page.locator('#skill-search').fill('all');
    const count=await page.locator('[data-skill]:visible').count();
    await page.reload();
@@ -155,9 +160,9 @@ try{
    await page.locator('#skill-search').fill('no-such-skill-xyz');
    assert.ok(await page.locator('#skill-empty').isVisible());
    await page.locator('#clear-skills').click();
-   assert.equal(await page.locator('[data-skill]:visible').count(),15);
+   assert.equal(await page.locator('[data-skill]:visible').count(),18);
    await page.locator('#skill-coverage').selectOption('not-evaluated');
-   assert.equal(await page.locator('[data-skill]:visible').count(),5);
+   assert.equal(await page.locator('[data-skill]:visible').count(),7);
    await page.locator('#skill-coverage').selectOption('dependency-unavailable');
    assert.equal(await page.locator('[data-skill]:visible').count(),1);
    await page.locator('#skill-stitch-skills [data-attempt]').click();
@@ -175,14 +180,56 @@ try{
    assert.ok(await page.locator('#skills').isVisible());
   }finally{await context.close()}
  });
+ await check('New tasks preserve the brief, candidate, preview state and reproduction command',async()=>{
+  const {page,context}=await pageAt({width:390,height:640});
+  try{
+   await page.goto(base+'/arena/?view=results');
+   for(const task of ['checkin','handoff']){
+    const group=page.locator('[data-cohort="'+task+'-2026-12"]');
+    const matching=reports.filter(r=>r.cohort===task+'-2026-12');
+    assert.ok(matching.length>0);
+    assert.equal(await group.locator('[data-run]').count(),matching.length);
+    const first=group.locator('[data-run]').first(),id=await first.getAttribute('data-run');
+    await first.click();
+    assert.equal(new URL(page.url()).searchParams.get('run'),id);
+    const brief=await page.getByRole('link',{name:'Task prompt'}).getAttribute('href');
+    const prompt=await context.newPage();
+    await prompt.goto(base+'/arena/'+brief);
+    assert.equal('# '+await prompt.locator('.task-brief h1').textContent()+'\n\n'+await prompt.locator('.task-brief pre').textContent(),await readFile('arena/tasks/'+task+'/TASK.md','utf8'));
+    assert.ok(await prompt.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await prompt.close();
+    assert.equal(await page.getByRole('link',{name:'Open candidate'}).getAttribute('href'),'candidates/'+id+'/index.html');
+    await page.locator('#conditions-tab').click();
+    assert.equal(await page.locator('#prepare-arm').inputValue(),matching.find(r=>r.id===id).arm);
+    assert.match(await page.locator('#prepare-command').innerText(),new RegExp('--task '+task+' --arm'));
+    await page.locator('#blind-tab').click();
+    assert.equal(await page.locator('#blind-task').inputValue(),task);
+    await page.locator('#blind-state').selectOption('active');
+    await page.locator('#blind-viewport').selectOption('mobile');
+    await page.waitForFunction(()=>[...document.querySelectorAll('#pair img')].every(i=>i.complete&&i.naturalWidth));
+    const imgs=await page.locator('#pair img').evaluateAll(nodes=>nodes.map(i=>i.getAttribute('src')));
+    assert.equal(imgs.length,2);
+    assert.ok(imgs.every(src=>src.startsWith('images/'+task+'-')&&src.endsWith('-mobile-active.png')));
+    assert.match(await page.locator('#blind-status').innerText(),task==='checkin'?/attendee/:/teammate/);
+    await page.locator('#runs-tab').click();
+   }
+   await page.locator('#blind-tab').click();
+   await page.locator('#blind-task').selectOption('checkin');
+   await page.reload();
+   assert.equal(await page.locator('#blind-task').inputValue(),'checkin');
+   await page.locator('#conditions-tab').click();
+   await page.locator('#prepare-task').selectOption('handoff');
+   assert.match(await page.locator('#evaluate-command').innerText(),/-handoff-1\/run.json/);
+  }finally{await context.close()}
+ });
  await check('Static directory and original result links remain usable without JavaScript',async()=>{
   const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:640}});
   try{
    const page=await context.newPage();await page.goto(base+'/arena/');
-   assert.equal(await page.locator('[data-skill]').count(),15);
+   assert.equal(await page.locator('[data-skill]').count(),18);
    assert.ok(await page.locator('#conditions').isVisible());
-   assert.equal(await page.locator('.batch-table tbody tr').count(),11);
-   assert.ok((await page.locator('.batch-table [data-run]').first().getAttribute('href')).startsWith('runs/'));
+   assert.equal(await page.locator('#batch-results .batch-table tbody tr').count(),11);
+   assert.ok((await page.locator('#batch-results .batch-table [data-run]').first().getAttribute('href')).startsWith('runs/'));
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }finally{await context.close()}
  });

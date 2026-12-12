@@ -47,6 +47,7 @@ preview.addEventListener('load',()=>updatePreview());
 updatePreview(false);
 
 const productStages = {
+ recall:{image:'apps/recall/preview.jpg',mobileImage:'apps/recall/phone.jpg',width:1487,height:1058,mobileWidth:320,mobileHeight:480,href:'apps/recall/',title:'Study offline with Recall',type:'Recall',alt:'A French flashcard and its answer in Recall',label:'Open Recall flashcards',native:true},
 "atlas":{"image":"cases/products/training-atlas/v08/iteration-522/after-today-1440.png","mobileImage":"cases/products/training-atlas/v08/iteration-522/after-today-390.png","width":1440,"height":900,"mobileWidth":390,"mobileHeight":844,"href":"cases/training-atlas/","title":"Your next set, in focus.","type":"TRAINING ATLAS","alt":"Training Atlas — The complete original Today entry from the final source.","label":"Inspect the Training Atlas case study","native":true,"sourceRelease":"atlas-journal-522","desktopView":"atlas522-today-1440","phoneView":"atlas522-today-390"},
 "kanso":{"image":"cases/products/kanso/v08/iteration-512/after-writing-1440.png","mobileImage":"cases/products/kanso/v08/iteration-512/after-writing-390.png","width":1440,"height":900,"mobileWidth":390,"mobileHeight":844,"href":"cases/kanso/","title":"Stay with the writing.","type":"KANSO · WRITING","alt":"Kanso — The complete original writing note on the frozen current source.","label":"Inspect Kanso writing and native continuation","native":true,"sourceRelease":"kanso-wrap-512","desktopView":"kanso512-writing-1440","phoneView":"kanso512-writing-390"},
 "kanso-overview":{"image":"cases/products/kanso/v08/iteration-512/after-overview-1440.png","mobileImage":"cases/products/kanso/v08/iteration-512/after-overview-390.png","width":1440,"height":900,"mobileWidth":390,"mobileHeight":844,"href":"cases/kanso/","title":"Find the note you need.","type":"KANSO · COLLECTION","alt":"Kanso — The unchanged original collection on the frozen current source.","label":"Inspect the complete Kanso collection","native":true,"sourceRelease":"kanso-wrap-512","desktopView":"kanso512-overview-1440","phoneView":"kanso512-overview-390"},
@@ -71,13 +72,13 @@ function showProduct(name, remember = false) {
  document.querySelectorAll('.product-tabs [data-product]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.product===name)));
  if(remember){
   const url=new URL(location.href);
-  if(name==='atlas')url.searchParams.delete('work');else url.searchParams.set('work',name);
+  if(name==='recall')url.searchParams.delete('work');else url.searchParams.set('work',name);
   history.replaceState(history.state,'',url);
  }
 }
 function showProductFromUrl(){
  const name=new URL(location.href).searchParams.get('work');
- showProduct(Object.hasOwn(productStages,name)?name:'atlas');
+ showProduct(Object.hasOwn(productStages,name)?name:'recall');
 }
 document.querySelectorAll('.product-tabs [data-product]').forEach(button=>button.addEventListener('click',()=>showProduct(button.dataset.product,true)));
 productPhone.addEventListener('change',()=>showProduct(document.querySelector('.product-stage').dataset.product));

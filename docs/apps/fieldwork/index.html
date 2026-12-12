@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loomlet · Bead loom patterns</title>
+  <meta name="description" content="Draw a bracelet repeat, count beads by color and weave one row at a time. Save your pattern and place on this device.">
+  <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/fieldwork/">
+  <meta property="og:url" content="https://susuky.github.io/productive-ui/apps/fieldwork/">
+  <meta property="og:title" content="Loomlet · Bead loom patterns">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://susuky.github.io/productive-ui/apps/fieldwork/preview.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
+    <symbol id="flower" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M12 0h8v8h-8zM4 8h8v8H4zm16 0h8v8h-8zM4 16h8v8H4zm16 0h8v8h-8zm-8 8h8v8h-8z"/>
+      <path fill="#dc5431" d="M12 12h8v8h-8z"/>
+    </symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5L9 20l-6 1zM13 6l5 5"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10a6 6 0 0 1 6 6v3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 5a1 1 0 0 1 1-1h7l2 3h9a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM3 10h18"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v12m-5-5 5 5 5-5M3 14v6h18v-6"/></symbol>
+    <symbol id="go" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="add" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+  </svg>
+  <header>
+    <div class="line wrap">
+      <div class="brand"><svg aria-hidden="true"><use href="#flower"/></svg>Loomlet</div>
+      <button id="library"><svg aria-hidden="true"><use href="#folder"/></svg>Patterns</button>
+      <button id="new"><svg aria-hidden="true"><use href="#add"/></svg>New</button>
+      <button id="export"><svg aria-hidden="true"><use href="#download"/></svg>Export</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="problem" role="alert" hidden>
+      <span id="message"></span>
+      <button id="retry">Retry</button>
+    </div>
+    <section id="empty" hidden>
+      <h1>No patterns</h1>
+      <button class="primary" id="start">New pattern</button>
+      <button id="openEmpty">Import pattern</button>
+    </section>
+    <div id="editor">
+    <div class="heading line">
+      <h1><button id="settings"><span id="name"></span><svg aria-hidden="true"><use href="#edit"/></svg></button></h1>
+      <button id="mode" class="primary">Weave <svg aria-hidden="true"><use href="#go"/></svg></button>
+    </div>
+    <div class="desk">
+      <aside>
+        <div class="line">
+          <h2>Bead colors</h2>
+          <button id="activeColor"></button>
+          <span id="count"></span>
+        </div>
+        <div id="colors"></div>
+      </aside>
+      <section class="tile">
+        <div class="tools line">
+          <h2>One repeat</h2>
+          <button id="letters" aria-pressed="false">Symbols</button>
+          <button id="undo" aria-label="Undo" title="Undo"><svg aria-hidden="true"><use href="#back"/></svg></button>
+          <button id="redo" aria-label="Redo" title="Redo"><svg aria-hidden="true"><use href="#back"/></svg></button>
+        </div>
+        <div class="loom">
+          <div id="chart" role="group" aria-label="Paint beads in one repeat"></div>
+        </div>
+      </section>
+      <section id="weaving" hidden>
+        <div class="progress line">
+          <h2 id="current" tabindex="-1"></h2>
+          <span id="repeat"></span>
+        </div>
+        <progress id="meter" aria-label="Rows woven"></progress>
+        <div id="thread" aria-hidden="true"></div>
+        <div class="actions line">
+          <button id="previous">Back one row</button>
+          <button id="next" class="primary"></button>
+        </div>
+        <div id="recipe"></div>
+      </section>
+      <section class="bracelet">
+        <div class="line">
+          <h2>Full bracelet</h2>
+          <button id="dimensions"></button>
+        </div>
+        <div id="strip"></div>
+      </section>
+    </div>
+    </div>
+    <span class="sr-only" role="status" id="notice"></span>
+  </main>
+  <section id="paper" hidden></section>
+  <dialog id="catalog" aria-labelledby="catalogTitle">
+    <div class="line"><h1 id="catalogTitle">Patterns</h1>
+      <button id="import">Import</button>
+    </div>
+    <div id="patterns"></div>
+    <p id="importError" role="alert"></p>
+    <form method="dialog"><button autofocus>Close</button></form>
+  </dialog>
+  <input type="file" accept=".json,application/json" id="file" hidden>
+  <dialog id="setup" aria-labelledby="setupTitle">
+    <h1 id="setupTitle">New pattern</h1>
+    <form method="dialog" id="patternForm">
+      <label for="title">Pattern name</label>
+      <input id="title" name="title" maxlength="50" required pattern=".*\S.*" autofocus>
+      <label for="width">Beads across (1–15)</label>
+      <input id="width" name="width" type="number" inputmode="numeric" min="1" max="15" required>
+      <label for="rows">Rows per repeat (1–32)</label>
+      <input id="rows" name="rows" type="number" inputmode="numeric" min="1" max="32" required>
+      <label for="times">Repeats (1–40)</label>
+      <input id="times" name="times" type="number" inputmode="numeric" min="1" max="40" required>
+      <p id="sizeNote"></p>
+      <div class="line">
+        <button type="button" data-dismiss>Cancel</button>
+        <button type="submit" id="apply" class="primary">Create</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="tint" aria-labelledby="tintTitle">
+    <h1 id="tintTitle">Edit color</h1>
+    <form method="dialog" id="colorForm">
+      <label for="shade">Color name or bead code</label>
+      <input id="shade" name="shade" maxlength="28" required pattern=".*\S.*" autofocus>
+      <label for="hue">Swatch</label>
+      <input id="hue" name="hue" type="color">
+      <p id="tintNote"></p>
+      <div class="line">
+        <button type="button" data-dismiss>Cancel</button>
+        <button type="submit" class="primary">Save color</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="transfer" aria-labelledby="transferTitle">
+    <h1 id="transferTitle">Export pattern</h1>
+    <form method="dialog">
+      <button id="downloadFile" class="primary" autofocus>Download pattern (.json)</button>
+      <p>Includes your colors and weaving progress.</p>
+      <button id="print">Print chart</button>
+      <button>Close</button>
+    </form>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirmTitle" aria-describedby="consequence">
+    <h1 id="confirmTitle"></h1>
+    <p id="consequence"></p>
+    <form class="line" method="dialog">
+      <button autofocus>Cancel</button>
+      <button id="accept" class="primary"></button>
+    </form>
+  </dialog>
+</body>
+</html>

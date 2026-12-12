@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Printmaking Workshop · Attendee check-in</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#20211e;--blue:#2648bc;--paper:#f8f6ee;--line:#d3d1c8;--green:#196047}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+main{width:min(840px,90%);margin:clamp(32px,7vh,78px) auto 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font:700 clamp(36px,4.5vw,56px)/1.02 Georgia,'Times New Roman',serif;letter-spacing:-.05em;margin:13px 0 22px;overflow-wrap:anywhere}
+.intro{min-width:0}
+.eyebrow{overflow-wrap:anywhere;display:flex;align-items:center;gap:10px;text-transform:uppercase;font:700 13px/1.2 'Courier New',monospace;letter-spacing:.12em;color:var(--blue)}
+.eyebrow svg{width:21px;flex:none}
+.print{width:27%;flex:none;overflow:visible}
+.summary{overflow-wrap:anywhere;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:17px}
+#meter{display:flex;gap:4px}
+#meter i{width:20px;height:9px;border-radius:1px;background:#d8d6ce}
+#meter .filled{background:var(--green)}
+.tools{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:33px 0 22px}
+button,input{color:inherit;font:inherit}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:15px;font-weight:600;line-height:1.2;padding:10px 18px;border-radius:8px;background:transparent;border:1px solid #888982;min-height:42px}
+button:hover{background:#eae8e0}
+button:active{transform:translateY(1px)}
+button:focus-visible,.search:focus-within{outline:3px solid var(--blue);outline-offset:3px}
+.icon{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.search{border:1px solid #9b9c95;border-radius:8px;display:flex;align-items:center;padding:0 6px 0 16px;background:#fffefa;flex:1 1 190px;min-width:0;color:#63645e}
+.search>svg{width:21px;height:21px}
+input{border:0;outline:0;background:none;padding:14px 12px;font-size:16px;line-height:1.25;flex:1;min-width:0;width:100%;color:var(--ink)}
+input::placeholder{color:#6b6c65}
+input::-webkit-search-cancel-button{display:none}
+#clear{padding:0;min-width:38px;min-height:38px;border:0}
+ul{list-style:none;margin:0;padding:0;border-block:2px solid var(--ink)}
+li{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:17px 3px;min-height:84px}
+li:not([hidden])~li{border-top:1px solid var(--line)}
+li:first-child{border-top:none}
+.person{display:flex;gap:20px;align-items:center;flex:1 1 180px;min-width:0}
+.stamp{width:48px;height:48px;flex:none;filter:url(#carved)}
+.details{display:flex;align-items:center;flex:1;flex-wrap:wrap;gap:5px 18px;min-width:0}
+.name{font-size:20px;letter-spacing:-.02em;font-weight:600;flex-basis:min(22vw,300px);overflow-wrap:anywhere}
+.ticket{overflow-wrap:anywhere;color:#585b56;font:500 15px/1.2 'Courier New',monospace;display:inline-flex;gap:9px;align-items:center;letter-spacing:.025em}
+.ticket svg{stroke-width:1.6}
+.action{background:var(--blue);border-color:transparent;color:#fff;min-width:128px}
+.action:hover{background:#173495}
+.arrived .action{background:none;border:1px solid #878980;color:#373934}
+.arrived .action:hover{background:#e8e7df}
+.done{display:flex;align-items:center;gap:5px;font-weight:bold;color:var(--green);font-size:15px}
+.action .undo,.arrived .action .check,li:not(.arrived) .done,[hidden]{display:none}
+.arrived .action .undo{display:block}
+.failure{flex-basis:100%;color:#9f311e;margin:0}
+#empty{text-align:center;margin:0;padding:48px 0;border-bottom:1px solid var(--line)}
+@media(max-width:760px){
+main{margin-top:28px}
+.details{flex-direction:column;align-items:flex-start;gap:4px}
+.ticket svg{display:none}
+.person{gap:12px;flex-basis:130px}
+.name{font-size:18px;flex-basis:auto}
+h1{margin:10px 0 16px}
+.summary{gap:10px;font-size:16px}
+#meter i{width:14px}
+.tools{margin:24px 0 16px}
+}
+@media(max-width:560px){
+main{width:calc(100% - 36px);margin:23px auto 12px}
+header{position:relative}
+.print{position:absolute;right:1%;top:8px;width:31%}
+h1{font-size:clamp(30px,9vw,40px);max-width:66%;line-height:.98}
+.eyebrow{font-size:12px;gap:6px;letter-spacing:.08em;max-width:68%}
+.eyebrow svg{width:17px}
+.tools{gap:9px;margin:19px 0 12px;flex-wrap:wrap}
+.search{flex-basis:190px;padding-left:11px}
+input{padding:12px 7px;font-size:16px}
+#export{padding:9px;gap:6px;font-size:14px}
+#export svg{width:17px}
+li{min-height:65px;padding:9px 0;gap:6px}
+.stamp{width:37px;height:37px}
+.person{gap:10px;flex-basis:142px}
+.ticket{font-size:14px}
+.action{min-width:106px;gap:6px;font-size:14px;padding:10px;min-height:44px;margin-left:auto}
+.done{font-size:14px}
+.done .icon{width:17px}
+.arrived .ticket{display:flex}
+.arrived .done{display:none}
+
+.arrived .stamp{display:none}
+.arrived .person .seal{display:grid;place-items:center;border:2px solid;border-radius:50%;color:var(--green);width:37px;height:37px;flex:none}
+.seal .icon{width:24px;height:24px;stroke-width:2.8}
+}
+.seal{display:none}
+@media(max-width:359px){
+#export span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#export{min-width:45px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <filter id="carved" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency=".43" numOctaves="3" result="noise"/>
+  <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+  <feColorMatrix in="noise" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -1" />
+  <feComposite in="shape" operator="in"/>
+ </filter>
+ <symbol id="check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+ <symbol id="undo" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10a6 6 0 0 1 6 6v2"/></symbol>
+ <symbol id="ticket" viewBox="0 0 24 24"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM15 5v2m0 4v2m0 4v2"/></symbol>
+ <symbol id="sun" viewBox="0 0 48 48"><path fill="#d35330" d="M23 0l4 12 8-10-2 13 12-6-8 11 11-1-10 7 10 5-13 1 8 10-12-6 2 12-8-11-5 11-1-13L8 45l5-13L0 36l11-10L0 23l12-3L3 9l13 6-4-13 9 10z"/><circle fill="#f8f6ee" cx="24" cy="24" r="7"/><circle fill="#d35330" cx="24" cy="24" r="5"/></symbol>
+ <symbol id="waves" viewBox="0 0 48 48"><g stroke="#2e57ab" fill="none" stroke-width="5"><path id="wave" d="M2 13Q11 3 23 11T46 9"/><use href="#wave" y="9"/><use href="#wave" y="18"/><use href="#wave" y="27"/></g></symbol>
+ <symbol id="bloom" viewBox="0 0 48 48"><g fill="#d49116"><ellipse id="petal" cx="24" cy="12" rx="6" ry="11"/><use href="#petal" transform="rotate(45 24 24)"/><use href="#petal" transform="rotate(90 24 24)"/><use href="#petal" transform="rotate(135 24 24)"/><use href="#petal" transform="rotate(180 24 24)"/><use href="#petal" transform="rotate(225 24 24)"/><use href="#petal" transform="rotate(270 24 24)"/><use href="#petal" transform="rotate(315 24 24)"/></g><circle cx="24" cy="24" r="6" fill="#f8f6ee"/></symbol>
+ <symbol id="leaf" viewBox="0 0 48 48"><path fill="#337359" d="M7 47 19 30Q3 26 8 8q15 9 12 21l6-9Q17 10 26 0q6 11 2 17Q34 4 46 5 40 18 29 19l-6 9q10-9 23-3-14 12-24 5l-6 8q10-6 19 2-14 9-21 0l-4 7z"/></symbol>
+ <symbol id="arch" viewBox="0 0 48 48"><path d="M4 43V24a20 20 0 0 1 40 0v19M12 43V24a12 12 0 0 1 24 0v19M20 43V24a4 4 0 0 1 8 0v19" fill="none" stroke="#96629e" stroke-width="5"/></symbol>
+ <symbol id="star" viewBox="0 0 48 48"><path fill="#cf4933" d="M20 3Q23 24 39 26 22 28 20 48 17 31 1 27 17 23 20 3M38 0Q39 10 47 11 40 12 38 22 37 13 29 11 37 9 38 0M38 31Q39 37 45 39 39 39 38 46 37 40 32 39 37 37 38 31"/></symbol>
+</defs>
+</svg>
+<main>
+<header>
+ <div class="intro">
+  <div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="12" cy="12" r="8"/><path d="M0 12h24M12 0v24"/></svg>Attendee check-in</div>
+  <h1>Printmaking Workshop</h1>
+  <div class="summary">
+   <div role="status" aria-atomic="true"><b id="count">0 of 6</b> checked in</div>
+   <div id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+ </div>
+ <svg class="print" viewBox="0 0 245 158" aria-hidden="true">
+  <g filter="url(#carved)">
+   <path d="M8 114 114 72l96 29-103 53-7-3-4 1-48-17 33 9-53-18 3-1-20-5 7-2z" fill="#2a4cc1"/>
+   <g fill="#f8f6ee"><path d="m20 123 68-30-61 30zm30 11 54-23-52 24zm54 18 63-34-59 34zm-24-9 20-9-15 9z"/></g>
+   <g transform="matrix(.94 .32 -.76 .68 141 -29)" fill="#1e211f">
+    <path d="M96 79 96 58C84 57 95 35 94 16 93-8 121-8 121 16c0 22 9 42-1 42v21z" stroke="#f8f6ee" stroke-width="3"/>
+    <path fill="#f8f6ee" d="M100 49q-1-46 7-42-4 6-7 42m-2 7h19v3H98z"/>
+    <circle cx="108" cy="13" r="4" fill="#f8f6ee"/>
+    <path d="M42 121V73h132v48h-10V83H52v38z" stroke="#f8f6ee" stroke-width="3"/>
+   </g>
+   <path fill="#20211e" stroke="#f8f6ee" stroke-width="3" d="M89 50q8-10 20-6l102 33q15 6 4 29-10 19-23 15L89 86Q75 78 89 50Z"/>
+   <path fill="#f8f6ee" d="M86 69q4-24 19-21l72 25-77-20q-7 3-14 16m6 10 80 28-75-22z"/>
+   <ellipse cx="203" cy="99" rx="13" ry="21" fill="#20211e" stroke="#f8f6ee" stroke-width="3" transform="rotate(23 203 99)"/>
+   <path d="m204 99 29-27-6-3-28 24z" fill="#1e211f" stroke="#f8f6ee" stroke-width="1.7"/>
+   <circle cx="202" cy="98" r="5" fill="#1e211f" stroke="#f8f6ee" stroke-width="2"/>
+  </g>
+ </svg>
+</header>
+<div class="tools">
+ <div class="search">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+  <input type="search" id="search" aria-label="Search attendees" placeholder="Name or ticket code" autocomplete="off" spellcheck="false">
+  <button id="clear" aria-label="Clear search" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+ </div>
+ <button id="export" aria-label="Export CSV"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg><span>Export CSV</span></button>
+</div>
+<ul id="list" aria-label="Attendees"></ul>
+<p id="empty" role="status" hidden>No matching attendees</p>
+</main>
+<template id="row">
+ <li>
+  <div class="person">
+   <svg class="stamp" aria-hidden="true"><use/></svg>
+   <span class="seal"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span>
+   <div class="details"><span class="name"></span><span class="ticket"><svg class="icon" aria-hidden="true"><use href="#ticket"/></svg></span></div>
+  </div>
+  <span class="done"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Checked in</span>
+  <button class="action"><svg class="icon check" aria-hidden="true"><use href="#check"/></svg><svg class="icon undo" aria-hidden="true"><use href="#undo"/></svg><span></span></button>
+  <p class="failure" role="alert" hidden></p>
+ </li>
+</template>
+<script>
+const attendees = [
+  ['Anya Bell','INK-204','sun'],
+  ['Milo Chen','INK-315','waves'],
+  ['Noor Patel','INK-426','bloom'],
+  ['Tess Bell','INK-537','leaf'],
+  ['Finn Reyes','INK-648','arch'],
+  ['June Park','INK-759','star']
+];
+const list = document.querySelector('#list');
+const search = document.querySelector('#search');
+const clearButton = document.querySelector('#clear');
+const empty = document.querySelector('#empty');
+const count = document.querySelector('#count');
+const marks = document.querySelectorAll('#meter i');
+const key = 'printmaking-workshop:arrivals';
+let arrivals = new Set();
+try {
+  arrivals = new Set(JSON.parse(localStorage.getItem(key)));
+} catch {
+  const notice = document.createElement("p");
+  notice.setAttribute("role","alert");
+  notice.textContent = "Couldn’t load attendance. Allow local storage and reload.";
+  list.before(notice);
+  document.querySelector("#export").disabled = true;
+}
+const rows = attendees.map(([name,ticket,stamp]) => {
+  const item = document.querySelector('#row').content.firstElementChild.cloneNode(true);
+  item.querySelector('.name').textContent = name;
+  item.querySelector('.ticket').append(ticket);
+  item.querySelector('.stamp use').setAttribute('href','#'+stamp);
+  const button = item.querySelector('button');
+  const error = item.querySelector('.failure');
+  button.addEventListener('click', () => {
+    const next = new Set(arrivals);
+    if (next.has(ticket)) next.delete(ticket);
+    else next.add(ticket);
+    try {
+      localStorage.setItem(key,JSON.stringify([...next]));
+    } catch {
+      error.textContent = 'Couldn’t save this change. Try again.';
+      error.hidden = false;
+      return;
+    }
+    error.hidden = true;
+    arrivals = next;
+    update();
+  });
+  list.append(item);
+  return {item,button,name,ticket};
+});
+function update() {
+  count.textContent = arrivals.size+' of '+rows.length;
+  marks.forEach((mark,i)=>mark.classList.toggle('filled',i<arrivals.size));
+  for (const {item,button,name,ticket} of rows) {
+    const checked = arrivals.has(ticket);
+    item.classList.toggle('arrived',checked);
+    button.setAttribute('aria-label',(checked?'Undo check-in for ':'Check in ')+name);
+    button.querySelector('span').textContent = checked?'Undo':'Check in';
+  }
+}
+function filter() {
+  const q = search.value.trim().toLowerCase();
+  clearButton.hidden = !search.value;
+  for (const {item,name,ticket} of rows) {
+    item.hidden = !name.toLowerCase().includes(q) && !ticket.toLowerCase().includes(q);
+  }
+  empty.hidden = rows.some(row=>!row.item.hidden);
+}
+search.addEventListener('input',filter);
+clearButton.addEventListener('click',()=>{
+  search.value = '';
+  filter();
+  search.focus();
+});
+document.querySelector('#export').addEventListener('click',()=>{
+  const csv = ['name,ticket,checked_in',...rows.map(({name,ticket})=>
+    [name,ticket,arrivals.has(ticket)?'yes':'no'].join(',')
+  )].join('\r\n');
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  link.download = 'printmaking-workshop.csv';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+});
+update();
+filter();
+</script>
+</body>
+</html>

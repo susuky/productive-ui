@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Release queue</title>
+<style>
+:root{font:14px/1.5 system-ui,sans-serif;color:#1b2a43;background:#f5f7fb;--muted:#596a81;--line:#dfe5ee;--blue:#315bd7;--check:58px;--cols:minmax(0,1fr) 21% 106px 28px}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button,input[type=search],select{min-height:42px;background:white;border:1px solid #cbd5e3;border-radius:8px;padding:9px 14px}
+button,select,input[type=checkbox]{cursor:pointer}
+button{font-weight:600;display:inline-flex;justify-content:center;align-items:center;gap:8px}
+button:hover{background:#f4f7fc}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,.toolbar,.detail-top,.actions,#notification,#handoff{display:flex;align-items:center;gap:12px}
+header{padding:15px 32px;background:white;border-bottom:1px solid var(--line)}
+.brand{width:38px;height:38px;display:grid;place-items:center;background:var(--blue);color:white;border-radius:10px}
+.brand svg{width:25px;height:25px}
+h1{font-size:22px;letter-spacing:-.65px;margin:0}
+#summary,#result-count,.status{font-size:13px;color:var(--muted)}
+#summary{padding-left:18px;margin-left:6px;border-left:1px solid var(--line)}
+#export,#result-count{margin-left:auto}
+#export{font-size:13px}
+.toolbar{padding:18px 32px}
+.search{position:relative;max-width:395px;flex:1;min-width:0}
+.search svg{position:absolute;left:13px;top:12px;color:var(--muted);pointer-events:none}
+input[type=search]{width:100%;padding-left:40px}
+input::placeholder{color:var(--muted)}
+select{padding-right:34px;appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23506078' stroke-width='1.8'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center/16px}
+#status-filter{min-width:145px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(355px,1fr);flex:1;min-height:0;gap:20px;margin:0 32px 24px}
+.queue-pane,.detail{min-height:0;min-width:0;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 5px #21304806;overflow:hidden}
+.queue-pane{display:flex;flex-direction:column}
+.column-head,.queue li:not(.empty){display:flex;align-items:stretch}
+.column-head{font-size:12px;font-weight:600;color:var(--muted);background:#f9fafc;border-bottom:1px solid var(--line);min-height:44px}
+.columns,.record{flex:1;min-width:0;display:grid;grid-template-columns:var(--cols);align-items:center;gap:10px;padding-right:12px}
+.pick{display:grid;place-items:center;flex:none;width:var(--check);cursor:pointer}
+input[type=checkbox]{margin:0;appearance:none;display:grid;place-items:center;width:18px;height:18px;background:white;border:1.5px solid #94a4bb;border-radius:5px}
+.pick:hover input{border-color:var(--blue)}
+input[type=checkbox]:is(:checked,:indeterminate){background:var(--blue);border-color:var(--blue)}
+input:checked:after{content:"";width:8px;height:4px;border:solid white;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+input:indeterminate:after{content:"";width:9px;height:2px;background:white}
+.queue{padding:0;margin:0;list-style:none;overflow:auto;flex:1;min-height:0}
+.queue li{border-bottom:1px solid #e7ebf2}
+.queue li:hover{background:#f8fafc}
+.queue li:has([aria-pressed=true]){box-shadow:inset 3px 0 var(--blue);background:#f2f6ff}
+.queue li:has(:checked){background:#eaf1ff}
+.record{border:0;border-radius:0;padding:14px 12px 14px 0;min-height:82px;text-align:left;background:transparent;font-weight:400}
+.record:focus-visible{outline-offset:-3px}
+.record strong{font-size:15px;font-weight:620;letter-spacing:-.15px;display:block}
+.meta{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.person{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:500}
+.avatar{display:grid;place-items:center;font-size:12px;width:28px;height:28px;border-radius:50%;background:#e5e1ff;color:#5944a7;font-weight:650}
+.Alex{background:#d9eeff;color:#215b95}
+.Mina{background:#fbe2ec;color:#963961}
+.badge{justify-self:start;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:20px;padding:4px 10px}
+.ready{background:#e2f6ed;color:#126448;--dot:#189769}
+.blocked{background:#fff0df;color:#954208;--dot:#e47b21}
+.archived{background:#edf0f4;color:#536176}
+.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dot,currentColor)}
+.chevron{color:#8997ad;width:16px;justify-self:center}
+.record[aria-pressed=true] .chevron{color:var(--blue)}
+.detail{padding:28px;overflow:auto}
+.detail-top{justify-content:space-between;margin-bottom:22px}
+.release-id{font:600 13px ui-monospace,monospace;color:var(--muted)}
+.detail h2{font-size:25px;line-height:1.25;letter-spacing:-.6px;margin:0 0 6px}
+.service{color:var(--muted);margin:0 0 26px}
+.note{font-size:15px;line-height:1.65;margin:0 0 28px}
+.detail form{border-top:1px solid var(--line);padding-top:24px;display:grid;gap:18px}
+.owner-label{display:grid;gap:8px;font-size:13px;font-weight:600}
+.owner-label select{font-weight:400;font-size:14px;width:100%}
+.actions{flex-wrap:wrap}
+.primary{background:var(--blue);border-color:var(--blue);color:white}
+.primary:hover{background:#244bc8}
+.primary:disabled{background:#64779b;border-color:transparent;cursor:default}
+.status{margin:0}
+.error{color:#a32720;font-size:13px}
+.back{display:none}
+.empty{padding:32px 20px;color:var(--muted)}
+.empty button{margin-top:14px}
+#notification{margin:0 32px 16px;padding:9px 14px;background:#eaf1ff;border:1px solid #ccdafa;border-radius:8px}
+#notification span{flex:1}
+#notification button,#clear-picks{min-height:34px;padding:5px 10px}
+#dismiss,#clear-picks{border:0;background:transparent;font-size:20px;font-weight:400;line-height:1}
+#handoff{background:#f1f5ff;border-top:1px solid #c6d5fa;padding:13px 18px;flex-wrap:wrap;gap:8px}
+#pick-count{font-weight:600;color:#2348ac}
+#target{margin-left:auto}
+#handoff-error{flex-basis:100%}
+@media(max-width:1050px){
+:root{--cols:minmax(0,1fr) 75px 92px 14px;--check:44px}
+.workspace{margin:0 16px 16px;gap:12px;grid-template-columns:minmax(0,1fr) 310px}
+header,.toolbar{padding-inline:16px}
+.detail{padding:22px}
+.avatar{display:none}
+.columns,.record{gap:5px}
+#handoff{padding:10px;gap:4px}
+}
+@media(max-width:850px){
+:root{--cols:minmax(0,1fr) 94px}
+.person,.chevron,.owner-head{display:none}
+.meta .small-owner{display:inline}
+#handoff{font-size:13px}
+#target{padding-left:10px}
+}
+@media(min-width:851px){.small-owner{display:none}}
+@media(max-width:700px){
+header{padding:12px 16px;gap:9px}
+.brand{width:30px;height:30px;border-radius:8px}
+.brand svg{width:21px;height:21px}
+h1{font-size:19px;letter-spacing:-.45px}
+#summary,#result-count{display:none}
+#export{padding:7px 10px;min-height:38px;font-size:12px;gap:6px}
+#export svg{width:15px}
+.toolbar{padding:12px 14px;gap:8px}
+input[type=search]{font-size:16px;padding-left:34px}
+.search svg{left:10px;top:14px}
+#status-filter{min-width:0;width:117px;padding-left:10px}
+.workspace{display:block;margin:0;overflow:hidden}
+.queue-pane,.detail{height:100%;border-radius:0;border:0;border-top:1px solid var(--line)}
+.column-head{min-height:38px}
+.record{min-height:84px}
+.record strong{font-size:14px;line-height:1.35}
+.meta{font-size:12px}
+.detail{display:none;padding:16px 20px 24px}
+.detail-top{margin-top:18px;margin-bottom:16px}
+.back{display:inline-flex;border:0;padding:5px 0;color:var(--blue);min-height:36px}
+.show-detail .queue-pane,.show-detail .toolbar,.show-detail #notification{display:none}
+.show-detail .detail{display:block}
+.detail .owner-label select{min-height:46px;font-size:16px}
+.actions button,#handoff .primary,#target{min-height:44px}
+.detail form{gap:14px;padding-top:18px}
+#notification{margin:0 10px 10px;font-size:13px;gap:6px;padding:6px 10px}
+#handoff{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+#clear-picks{padding:4px 6px}
+#target{font-size:14px}
+#handoff .primary{padding-inline:12px}
+.queue li:has([aria-pressed=true]){box-shadow:none;background:white}
+.queue li:has(:checked){background:#eaf1ff}
+}
+@media(max-width:365px){
+#export svg{display:none}
+#target{margin:0;flex:1}
+#clear-picks{margin-right:45%}
+}
+</style>
+</head>
+<body>
+<header>
+<span class="brand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></span>
+<h1>Release queue</h1><span id="summary"></span>
+<button id="export"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Export CSV</button>
+</header>
+<div class="toolbar">
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></svg><input id="search" type="search" autocomplete="off" aria-label="Search releases" placeholder="Search releases"></label>
+<select id="status-filter" aria-label="Status"><option value="active">All active</option><option value="blocked">Blocked</option><option value="ready">Ready</option><option value="archived">Archived</option></select>
+<span id="result-count" role="status"></span>
+</div>
+<div id="notification" role="status" hidden><span></span><button id="undo">Undo</button><button id="dismiss" aria-label="Dismiss notification">×</button></div>
+<main class="workspace">
+<section class="queue-pane" aria-label="Release queue">
+<div class="column-head">
+<label class="pick"><input type="checkbox" id="all" aria-label="Select all visible releases"></label>
+<div class="columns"><span>Release<span class="small-owner"> / owner</span></span><span class="owner-head">Owner</span><span>Status</span></div>
+</div>
+<ul class="queue" id="queue" aria-label="Releases"></ul>
+<form id="handoff" hidden>
+<span id="pick-count" role="status"></span><button type="button" id="clear-picks" aria-label="Clear selection">×</button>
+<select id="target" aria-label="Hand off to" required></select>
+<button class="primary" type="submit" disabled>Hand off</button>
+<span id="handoff-error" class="error" role="alert" hidden></span>
+</form>
+</section>
+<section class="detail" id="detail" aria-label="Release details"></section>
+</main>
+<script>
+const original=[
+{id:'REL-108',title:'Search index rebuild',service:'Search',owner:'Nora',status:'ready',note:'Refresh the public product index.'},
+{id:'REL-107',title:'Billing worker retry',service:'Billing',owner:'Alex',status:'blocked',note:'Retry queue stalls after an expired lease.'},
+{id:'REL-106',title:'Mobile session refresh',service:'Identity',owner:'Mina',status:'ready',note:'Refresh credentials before the next request.'},
+{id:'REL-105',title:'Image cache eviction',service:'Media',owner:'Nora',status:'blocked',note:'Old image variants remain in the cache.'},
+{id:'REL-104',title:'Audit event export',service:'Admin',owner:'Alex',status:'ready',note:'Export the selected reporting period.'},
+{id:'REL-103',title:'Warehouse reconciliation',service:'Inventory',owner:'Mina',status:'blocked',note:'Reconcile returned orders and available stock.'},
+{id:'REL-102',title:'Notification batching',service:'Messaging',owner:'Nora',status:'ready',note:'Batch repeated delivery updates.'},
+{id:'REL-101',title:'Checkout validation',service:'Checkout',owner:'Alex',status:'ready',note:'Keep field errors close to each input.'}];
+
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const queue=$('#queue'), all=$('#all'), target=$('#target'), bar=$('#handoff');
+const teammates=['Nora','Alex','Mina'];
+const options=owner=>teammates.map(n=>'<option'+(n===owner?' selected':'')+'>'+n+'</option>').join('');
+target.innerHTML='<option value="">Hand off to</option>'+options();
+let items;
+try{items=JSON.parse(localStorage.getItem('release-queue'))||structuredClone(original)}catch{items=structuredClone(original)}
+const view={selected:items[0]?.id,query:'',filter:'active',scroll:0,open:false,undo:null};
+try{Object.assign(view,JSON.parse(sessionStorage.getItem('release-queue-view'))||{})}catch{}
+const picked=new Set(),drafts={};
+function keep(){try{sessionStorage.setItem('release-queue-view',JSON.stringify(view))}catch{}}
+function store(next){
+  try{localStorage.setItem('release-queue',JSON.stringify(next))}catch{return false}
+  items=next;
+  return true;
+}
+function visible(){
+  return items.filter(x=>(view.filter==='active'?x.status!=='archived':x.status===view.filter)&&
+    [x.id,x.title,x.service,x.owner].join(' ').toLowerCase().includes(view.query.toLowerCase()));
+}
+function notify(message){
+  $('#notification span').textContent=message;
+  $('#notification').hidden=false;
+  $('#undo').hidden=!view.undo;
+}
+function badge(status){
+  return '<span class="badge '+status+'">'+status[0].toUpperCase()+status.slice(1)+'</span>';
+}
+function selection(){
+  const count=picked.size;
+  all.disabled=!queue.querySelector('.record');
+  all.checked=count>0 && count===queue.querySelectorAll('.record').length;
+  all.indeterminate=count>0&&!all.checked;
+  bar.hidden=!count;
+  if(!count)target.value='';
+  $('#pick-count').textContent=count+' selected';
+  $('#handoff-error').hidden=true;
+  $('#handoff .primary').disabled=!target.value||!count;
+}
+function list(){
+  const rows=visible(),scroll=queue.scrollTop;
+  if(!rows.some(x=>x.id===view.selected))view.selected=rows[0]?.id;
+  for(const id of picked)if(!rows.some(x=>x.id===id))picked.delete(id);
+  queue.innerHTML=rows.length?rows.map(x=>`
+    <li>
+      <label class="pick"><input type="checkbox" value="${x.id}" aria-label="Select ${x.id}" ${picked.has(x.id)?'checked':''}></label>
+      <button class="record" data-id="${x.id}" aria-pressed="${x.id===view.selected}">
+        <span><strong>${esc(x.title)}</strong><span class="meta">${x.id} · ${esc(x.service)}<span class="small-owner"> · ${esc(x.owner)}</span></span></span>
+        <span class="person"><span aria-hidden="true" class="avatar ${esc(x.owner)}">${esc(x.owner[0])}</span>${esc(x.owner)}</span>
+        ${badge(x.status)}
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </li>`).join(''):'<li class="empty">No matching releases.<br><button id="clear">Clear search and filters</button></li>';
+  $('#result-count').textContent=rows.length+(rows.length===1?' release':' releases');
+  $('#summary').textContent=items.filter(x=>x.status!=='archived').length+' active · '+items.filter(x=>x.status==='blocked').length+' blocked';
+  selection();
+  queue.scrollTop=scroll;
+  $('#clear')?.addEventListener('click',()=>{view.query='';view.filter='active';syncControls();filterChanged();$('#search').focus()});
+}
+queue.onchange=({target:box})=>{
+  if(box.checked)picked.add(box.value);else picked.delete(box.value);
+  selection();
+  box.scrollIntoView({block:'nearest'});
+};
+function toggleAll(checked){
+  picked.clear();
+  for(const box of queue.querySelectorAll('input')){
+    box.checked=checked;
+    if(checked)picked.add(box.value);
+  }
+  selection();
+}
+all.onchange=()=>toggleAll(all.checked);
+$('#clear-picks').onclick=()=>{toggleAll(false);all.focus()};
+target.onchange=selection;
+function finish(undo){
+  view.undo=undo;
+  view.open=false;
+  document.body.classList.remove('show-detail');
+  history.replaceState({},'',location.pathname);
+  list();detail();keep();
+  notify(undo.message);
+  $('#undo').focus();
+}
+bar.onsubmit=e=>{
+  e.preventDefault();
+  const owner=target.value;
+  if(!owner||!picked.size)return;
+  const before=items.filter(x=>picked.has(x.id)).map(x=>({id:x.id,owner:x.owner}));
+  if(!store(items.map(x=>picked.has(x.id)?{...x,owner}:x))){
+    $('#handoff-error').textContent='Could not save the handoff. Try again.';
+    $('#handoff-error').hidden=false;
+    return;
+  }
+  for(const id of picked)delete drafts[id];
+  picked.clear();
+  finish({before,message:before.length+(before.length===1?' release':' releases')+' handed off to '+owner});
+};
+function focusRow(){
+  (document.querySelector('[data-id="'+view.selected+'"]')||$('#clear')).focus();
+}
+$('#dismiss').onclick=()=>{
+  view.undo=null;keep();$('#notification').hidden=true;focusRow();
+};
+$('#undo').onclick=()=>{
+  if(!view.undo)return;
+  const {before}=view.undo;
+  const next=items.map(x=>{
+    const changes=before.find(y=>x.id===y.id);
+    if(!changes)return x;
+    const restored={...x,...changes};
+    if(restored.archivedFrom===null)delete restored.archivedFrom;
+    return restored;
+  });
+  if(!store(next)){notify('Could not undo. Try again.');return}
+  const handoff='owner' in before[0];
+  if(handoff){for(const x of before)delete drafts[x.id]}
+  else view.selected=before[0].id;
+  view.undo=null;
+  list();detail();keep();
+  notify(handoff?'Handoff undone.':'Release status restored.');
+  focusRow();
+};
+function openRecord(id){
+  view.scroll=queue.scrollTop;view.selected=id;view.open=true;keep();
+  history.pushState({release:id},'',location.pathname+'#'+id);
+  for(const row of queue.querySelectorAll('.record'))row.setAttribute('aria-pressed',row.dataset.id===id);
+  detail();document.body.classList.add('show-detail');
+  if(matchMedia('(max-width:700px)').matches)$('#detail-title').focus();
+}
+queue.onclick=e=>{
+  const row=e.target.closest('.record');
+  if(row)openRecord(row.dataset.id);
+};
+function returnQueue(){
+  view.open=false;keep();document.body.classList.remove('show-detail');
+  history.replaceState({},'',location.pathname);
+  queue.scrollTop=view.scroll;focusRow();
+}
+function detail(){
+  const x=items.find(y=>y.id===view.selected);
+  $('#detail').innerHTML=x?`
+    <button class="back" id="back">← Back to queue</button>
+    <div class="detail-top"><span class="release-id">${x.id}</span>${badge(x.status)}</div>
+    <h2 id="detail-title" tabindex="-1">${esc(x.title)}</h2>
+    <p class="service">${esc(x.service)}</p><p class="note">${esc(x.note)}</p>
+    <form id="edit">
+      <label class="owner-label">Assigned to<select id="owner">${options(drafts[x.id]||x.owner)}</select></label>
+      <div class="actions"><button class="primary" type="submit">Save changes</button>
+      <button id="archive" type="button">${x.status==='archived'?'Restore':'Archive'}</button></div>
+      <p class="status" id="save-state" role="status">${drafts[x.id]&&drafts[x.id]!==x.owner?'Unsaved changes':'Saved locally'}</p>
+    </form>`:'<p class="empty">Select a release to inspect its details.</p>';
+  if(!x)return;
+  $('#back').onclick=returnQueue;
+  const state=$('#save-state');
+  $('#owner').onchange=e=>{
+    drafts[x.id]=e.target.value;
+    state.className='status';
+    state.textContent=drafts[x.id]!==x.owner?'Unsaved changes':'Saved locally';
+  };
+  $('#edit').onsubmit=e=>{
+    e.preventDefault();
+    const owner=$('#owner').value;
+    if(!store(items.map(y=>y.id===x.id?{...y,owner}:y))){
+      state.className='status error';state.textContent='Could not save. Your change is kept here. Try Save changes again.';return;
+    }
+    if(owner!==x.owner&&view.undo?.before.some(y=>y.id===x.id&&'owner' in y)){
+      view.undo=null;$('#notification').hidden=true;
+    }
+    delete drafts[x.id];x.owner=owner;
+    list();keep();
+    if(view.selected!==x.id){returnQueue();detail();return}
+    state.className='status';state.textContent='Saved locally · Assigned to '+owner;
+  };
+  $('#archive').onclick=()=>{
+    const restore=x.status==='archived';
+    const before=[{id:x.id,status:x.status,archivedFrom:x.archivedFrom||null}];
+    if(!store(items.map(y=>y.id===x.id?{...y,status:restore?(y.archivedFrom||'ready'):'archived',archivedFrom:restore?undefined:y.status}:y))){
+      state.className='status error';state.textContent='Could not update release. Try again.';return;
+    }
+    finish({before,message:x.title+(restore?' restored':' archived')});
+  };
+}
+function filterChanged(){
+  view.scroll=0;view.open=false;
+  document.body.classList.remove('show-detail');
+  list();detail();queue.scrollTop=0;keep();
+}
+function syncControls(){$('#search').value=view.query;$('#status-filter').value=view.filter}
+$('#search').oninput=e=>{view.query=e.target.value;filterChanged()};
+$('#status-filter').onchange=e=>{view.filter=e.target.value;filterChanged()};
+queue.onscroll=()=>{if(queue.clientHeight){view.scroll=queue.scrollTop;keep()}};
+$('#export').onclick=()=>{
+  const cell=v=>'"'+String(v??'').replaceAll('"','""')+'"';
+  const csv='id,title,service,owner,status\n'+items.map(x=>[x.id,x.title,x.service,x.owner,x.status].map(cell).join(',')).join('\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='releases.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+window.addEventListener('popstate',()=>{
+  if(!location.hash){returnQueue();return}
+  view.open=true;view.selected=location.hash.slice(1);list();detail();document.body.classList.add('show-detail');keep();
+});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&view.open)returnQueue()});
+syncControls();list();detail();
+if(view.undo)notify(view.undo.message);
+queue.scrollTop=view.scroll;document.body.classList.toggle('show-detail',view.open);
+</script>
+</body>
+</html>

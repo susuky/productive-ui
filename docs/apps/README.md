@@ -1,9 +1,12 @@
 # Runnable examples
 
-The [public work gallery](https://susuky.github.io/productive-ui/work/) is the maintained showcase. These five standalone apps have stable public entry points:
+The [public work gallery](https://susuky.github.io/productive-ui/work/) is the maintained showcase. Each of these apps has a stable public entry and source.
 
 | App | Live app | Maintained source |
 |---|---|---|
+| Loomlet bracelet patterns | [Open](https://susuky.github.io/productive-ui/apps/fieldwork/) | [fieldwork](fieldwork/) |
+| Recall flashcards | [Open](https://susuky.github.io/productive-ui/apps/recall/) | [recall](recall/) |
+| Scope proposals | [Open](https://susuky.github.io/productive-ui/apps/scope/) | [scope](scope/) |
 | Coffee Notes | [Open](https://susuky.github.io/productive-ui/apps/coffee-notes/) | [coffee-notes](coffee-notes/) |
 | Release queue | [Open](https://susuky.github.io/productive-ui/apps/release-queue/) | [release-queue](release-queue/) |
 | MEND repair café | [Open](https://susuky.github.io/productive-ui/apps/mend/) | [mend](mend/) |

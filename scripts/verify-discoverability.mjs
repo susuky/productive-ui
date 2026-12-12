@@ -29,6 +29,19 @@ try{
   check(item.clipboard===expected,'Home '+width+': exact install clipboard');
   if(phase!=='before'){check(!item.overflow,'Home '+width+': document overflow');check(item.commandEndVisible,'Home '+width+': complete single-line command can be read');check(item.tokens.length===6&&item.tokens.every(t=>t.rects===1),'Home '+width+': unbroken command tokens');check(item.mend==='apps/mend/','Home '+width+': latest completed MEND link');}
   check(await page.locator('header a[href="work/"]').isVisible(),'Home '+width+': product collection visible in navigation');
+  if(width===320){
+   const install=page.locator('.header-install'),before=await install.boundingBox();
+   await install.click();
+   await install.filter({hasText:'Copied'}).waitFor();
+   check((await install.boundingBox()).y===before.y,'Home: mobile install feedback keeps the header on one line');
+  }
+  for(const [key,href] of [['atlas','cases/training-atlas/'],['kanso','cases/kanso/'],['kanso-overview','cases/kanso/'],['recall','apps/recall/']]){
+   await page.locator('.product-tabs [data-product="'+key+'"]').click();
+   await page.locator('#stage-image').evaluate(img=>img.decode());
+   check(await page.locator('#stage-link').getAttribute('href')===href,'Home '+width+': '+key+' destination');
+   await page.reload({waitUntil:'load'});
+   check(await page.locator('.product-tabs [aria-pressed="true"]').getAttribute('data-product')===key,'Home '+width+': '+key+' preserved');
+  }
   await page.locator('header a[href="work/"]').click();await page.getByRole('link',{name:'Open app: Scope',exact:true}).click();check(new URL(page.url()).pathname==='/apps/scope/','Home '+width+': navigate through Work to usable Scope');
   result.home.push(item);await context.close();
  }
@@ -74,6 +87,12 @@ try{
     await wp.locator('#project-search').fill(query);
     check((await wp.locator('.work-card:visible h2').allTextContents()).join()==='Scope','Work '+width+': '+query);
    }
+   for(const query of ['flashcards','間隔複習']){
+    await wp.locator('#project-search').fill(query);
+    check((await wp.locator('.work-card:visible h2').allTextContents()).join()==='Recall','Work '+width+': '+query);
+   }
+   await wp.locator('#project-search').fill('珠織');
+   check((await wp.locator('.work-card:visible h2').allTextContents()).join()==='Loomlet','Work '+width+': bead loom');
    await wp.locator('#project-search').fill('no-such-product-000');check(await wp.locator('#work-empty').isVisible(),'Work '+width+': empty recovery visible');
    await wp.locator('#reset-projects').click();check(await visibleCards(wp)===catalog.length,'Work '+width+': reset restores entries');
    check(await wp.evaluate(()=>document.activeElement.id==='project-search'),'Work '+width+': reset returns keyboard focus');

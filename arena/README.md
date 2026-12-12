@@ -8,10 +8,18 @@ Find a skill for the work, inspect the original attempts, or run a comparison wi
 
 ## Run an arm
 
-From the repository root, using the installed Node.js and Playwright dependencies:
+Choose a task with `--task`. Each one has a different starting point and its own checks.
+
+| Task | Starting point | What to try |
+| --- | --- | --- |
+| [checkin](tasks/checkin/TASK.md) | Six names and tickets, no app | Check in the right Bell, correct the choice and inspect the full CSV |
+| [queue](tasks/queue/TASK.md) (default) | A queue with eight records | Repair selection, assignment, archive, undo and navigation |
+| [handoff](tasks/handoff/TASK.md) | A [working queue](../docs/arena/candidates/queue-v08-productive-ui-1/index.html) | Reassign a selection, restore different prior owners and verify both exports |
+
+From the repository root with Node.js and Playwright installed
 
 ```bash
-node scripts/arena-run.mjs prepare --arm oil-ui --id oil-ui-queue-1 --cohort queue-2026-12
+node scripts/arena-run.mjs prepare --task queue --arm oil-ui --id oil-ui-queue-1 --cohort queue-2026-12
 ```
 
 This copies the public queue fixture into an isolated candidate directory and creates `.artifacts/arena/oil-ui-queue-1/run.json`. Fill the actual model, model settings, tools, skill revision, fixture revision and budget before generation. Give a fresh agent only its candidate TASK.md, candidate files and selected skill. Keep evaluators and other candidates outside that context.
@@ -52,7 +60,7 @@ The public queue is a practice fixture with eleven task checks. The frozen Decem
 
 Repeat each arm at least three times under the same model, tools, starting code and total budget. Record all attempts, including failed generation and missing services. A combination uses the same total budget and lists every skill.
 
-For a claim about another domain, add its task, fixture and outcome evaluator and rerun each arm in fresh contexts. Mark held-out tasks as holdout only when builders have not seen their answers or evaluator. No cross-domain or holdout result is currently published by this queue batch.
+For a claim about another domain, add its task, fixture and outcome evaluator and rerun each arm in fresh contexts. Mark held-out tasks as holdout only when builders have not seen their answers or evaluator. The [workshop and handoff comparison](../docs/arena/review.md) covers two additional public practice tasks. Read each result with its own starting point, evaluator and observed times.
 
 ## Verify the report
 

@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printmaking Workshop • Check-in</title>
+<style>
+  :root {
+    --paper: #faf9f4;
+    --ink: #21211e;
+    --secondary: #595953;
+    --blue: #244bcc;
+    --rule: #d7d6cc;
+    --green: #1b694b;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  * { box-sizing: border-box }
+  body, h1, p, ul { margin: 0 }
+  button, input { font: inherit; color: inherit; border: 0; background: none }
+  button { cursor: pointer; padding: 0; font-weight: 600 }
+  svg { display: block; flex: none }
+  [hidden] { display: none !important }
+  .definitions { position: absolute; width: 0; height: 0; overflow: hidden }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  main { width: min(928px, 88%); margin: auto; padding: clamp(38px, 7vh, 88px) 0 32px }
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "title title" "count count" "search export";
+    align-items: center;
+    column-gap: 16px;
+    position: relative;
+    padding-top: 22px;
+  }
+  h1 {
+    grid-area: title;
+    font-size: min(5.5vw, 3.625rem);
+    line-height: 1.06;
+    letter-spacing: -.045em;
+    -webkit-text-stroke: .013em;
+    max-width: 70%;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .press { position: absolute; width: 30%; right: 0; top: -12px; pointer-events: none }
+  .attendance {
+    grid-area: count;
+    display: flex; align-items: center; flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 1.1875rem;
+    margin: 21px 0 42px;
+    font-weight: 500;
+    letter-spacing: -.025em;
+    font-variant-numeric: tabular-nums;
+  }
+  .tally { display: flex; gap: 5px; transform: skew(-10deg) }
+  .tally i { width: 25px; height: 12px; background: #deded4; border-radius: 2px }
+  .tally .filled { background: var(--blue) }
+  .search, #export {
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #98998f;
+    border-radius: 10px;
+  }
+  .search { grid-area: search; min-width: 0; padding: 0 6px 0 17px; background: #fff; color: var(--secondary) }
+  .icon { width: 21px; height: 21px; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; fill: none }
+  .search .icon { width: 23px; height: 23px }
+  input { width: 100%; min-width: 0; padding: 12px; font-size: 1.0625rem; outline: none; color: var(--ink) }
+  input::-webkit-search-cancel-button { display: none }
+  input::placeholder { color: #696962; opacity: 1 }
+  #clear { flex: none; display: grid; place-items: center; height: 40px; width: 40px; border-radius: 6px }
+  #export { grid-area: export; padding: 10px 21px; justify-content: center; gap: 10px; border-color: #83837a }
+  button:focus-visible, .search:focus-within { outline: 3px solid #163cb4; outline-offset: 3px }
+  button:active { transform: translateY(1px) }
+  ul { list-style: none; padding: 0; margin-top: 28px; border-top: 1px solid var(--rule) }
+  li {
+    display: grid;
+    grid-template-columns: 66px 1.1fr 1fr 130px;
+    grid-template-areas: "stamp name ticket action";
+    padding: 14px 4px;
+    min-height: clamp(80px, 9.8vh, 94px);
+    align-items: center;
+    border-bottom: 1px solid var(--rule);
+    gap: 0 4px;
+  }
+  .stamp { grid-area: stamp; width: 48px; height: 48px }
+  .name { grid-area: name; font-size: 1.25rem; font-weight: 700; letter-spacing: -.03em; overflow-wrap: anywhere }
+  .ticket { grid-area: ticket; display: flex; align-items: center; gap: 9px; color: var(--secondary); font-size: 1.03125rem; letter-spacing: .015em; font-variant-numeric: tabular-nums }
+  .ticket svg { stroke-width: 1.65; color: #696961 }
+  .action { grid-area: action; justify-self: end; width: max-content; display: flex; align-items: center; gap: 18px; justify-content: end; min-width: 0 }
+  .state { display: none; align-items: center; color: var(--green); font-weight: 600; gap: 6px }
+  .toggle {
+    background: var(--blue); color: white;
+    min-height: 44px; min-width: 130px; padding: 10px 16px;
+    border: 1px solid transparent; border-radius: 9px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    letter-spacing: -.015em;
+  }
+  .toggle .icon { width: 19px; height: 19px; stroke-width: 2.4 }
+  .present .state { display: flex }
+  .present .toggle { border-color: #929488; color: var(--ink); background: transparent }
+  .present .toggle .icon { stroke-width: 2 }
+  @media (hover:hover) {
+    .toggle:hover { background: #183ba9 }
+    .present .toggle:hover, #export:hover, #clear:hover { background: #eaeae1 }
+  }
+  #empty { text-align: center; padding: 54px 0; color: var(--secondary); font-size: 1.065rem }
+  #empty strong { color: var(--ink); display: block; font-size: 1.25rem; margin-bottom: 9px }
+  #warning { margin: 16px 0 0; color: #973111; line-height: 1.4 }
+  @media (max-width: 860px) {
+    main { width: 91% }
+    li { grid-template-columns: 60px 1fr auto; grid-template-areas: "stamp name action" "stamp ticket action"; row-gap: 4px }
+    .name { align-self: end }
+    .ticket { align-self: start; font-size: .9375rem }
+    .ticket svg { display: none }
+    .press { top: 0 }
+    .attendance { margin: 16px 0 32px }
+  }
+  @media (max-width: 640px) {
+    main { padding: 20px 0 12px; width: auto; margin-inline: 5% }
+    header { padding: 0; grid-template-areas: "title title" "count export" "search search"; gap: 10px 6px }
+    h1 { font-size: min(8.5vw, 2.6rem); max-width: 58%; line-height: 1 }
+    .press { width: 40%; top: 0 }
+    .attendance { margin: 0; gap: 6px 11px; font-size: .9375rem; line-height: 1.3 }
+    .tally { gap: 3px }
+    .tally i { width: clamp(8px, 2.9vw, 17px); height: 9px; border-radius: 1px }
+    #export { font-size: .875rem; padding: 8px 0 8px 6px; min-height: 40px; gap: 6px; border: 0; justify-self: end }
+    #export .icon { width: 17px; height: 17px }
+    .search { min-height: 46px; padding-left: 12px; border-radius: 8px }
+    .search .icon { width: 20px; height: 20px }
+    input { padding: 10px; font-size: 1rem }
+    ul { margin-top: 14px }
+    li { padding: 10px 0; min-height: 71px; grid-template-columns: 48px minmax(0,1fr) auto; row-gap: 3px }
+    .stamp { width: 39px; height: 39px }
+    .name { font-size: 1.0625rem }
+    .ticket { font-size: .875rem }
+    .action { gap: 8px }
+    .state span { display: none }
+    .state .icon { width: 23px; height: 23px }
+    .toggle { padding: 9px 12px; min-width: 106px; gap: 6px; font-size: .9375rem; border-radius: 8px }
+    .present .toggle { min-width: 76px; padding-inline: 8px }
+    .toggle .icon { width: 17px; height: 17px }
+  }
+  @media (max-width: 365px) {
+    li { grid-template-columns: 39px minmax(0,1fr) auto }
+    .stamp { width: 33px; height: 33px }
+    .tally i { width: 7px; height: 7px }
+    .toggle { min-width: 94px; padding-inline: 8px }
+  }
+</style>
+</head>
+<body>
+<svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <filter id="print" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence baseFrequency=".38" numOctaves="3" type="fractalNoise" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.5" xChannelSelector="R" yChannelSelector="B" result="rough"/>
+      <feColorMatrix in="grain" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 7 0 -1.7"/>
+      <feComposite in="rough" operator="in"/>
+    </filter>
+    <path id="check" d="m4 12 5.2 5.2L20 6.5"/>
+    <path id="back" d="M9 5 3.5 10.5 9 16M4 10.5h9c5 0 7.5 2.6 7.5 7.5v1"/>
+    <path id="stub" d="M2 5h20v4.4a2.6 2.6 0 0 0 0 5.2V19H2v-4.4a2.6 2.6 0 1 0 0-5.2ZM15 5v2m0 4v2m0 4v2"/>
+    <g id="daisy" fill="#234aca" fill-rule="evenodd">
+      <path d="M26 19C20 0 36 -4 34 17 43 0 52 12 40 23 60 16 61 31 41 31 61 38 50 50 37 38 45 59 28 63 29 42 21 61 8 54 20 37 2 50 -4 33 16 30 -5 28 1 12 19 22 5 7 22 -1 26 19ZM33 27Q31 22 26 24T24 32Q29 37 33 32L34 29Z"/>
+    </g>
+    <g id="waves" fill="#e35226" transform="rotate(-11 28 28)">
+      <path id="wave" d="M3 14Q14 3 28 12T54 9L53 19Q41 29 28 21T3 24Z"/>
+      <use href="#wave" y="13"/><use href="#wave" y="26"/>
+    </g>
+    <g id="sprig" fill="#297551" fill-rule="evenodd">
+      <path d="M9 52Q20 42 24 33C12 35 2 25 6 8Q23 11 25 31C28 27 29 24 29 23Q26 4 49 2 49 19 32 24C28 32 26 34 24 38Q35 24 53 31 48 49 22 42L12 55ZM11 16 18 27 16 21ZM34 18 42 8 36 13ZM29 39 44 33 35 35Z"/>
+    </g>
+    <g id="spark" fill="#8655af">
+      <path d="M24 2Q26 26 48 29 26 30 21 55 18 33 1 30 20 24 24 2M45 2Q46 11 55 13 46 15 44 23 42 14 34 12 43 10 45 2M44 37Q45 43 52 45 44 46 43 53 42 46 35 44 42 43 44 37"/>
+    </g>
+    <g id="sun" fill="#de900c" fill-rule="evenodd">
+      <path d="M28 1 32 14 41 4 39 17 52 13 43 24 56 28 43 32 52 43 39 39 41 52 32 42 28 55 24 42 15 52 17 39 4 43 13 32 0 28 13 24 4 13 17 17 15 4 24 14ZM38 27Q39 37 28 39 18 38 17 28 17 19 27 17 37 17 38 27ZM35 28Q35 35 28 36 20 35 20 28 19 21 28 20 35 20 35 28Z"/>
+    </g>
+    <g id="tulip" fill="#d34053" transform="rotate(12 28 28)">
+      <path d="M26 32Q6 31 9 6L20 14 27 1 35 14 46 5Q50 30 30 32L30 46Q36 34 51 32 44 51 30 51V55H26V50Q10 50 4 30 19 32 26 45Z"/>
+      <path d="M15 16Q14 24 23 26Z" fill="#faf9f4"/>
+    </g>
+  </defs>
+</svg>
+<main>
+  <header>
+    <h1>Printmaking Workshop</h1>
+    <svg class="press" viewBox="0 0 340 190" aria-hidden="true">
+      <g filter="url(#print)">
+        <g transform="translate(151 83) rotate(-21)">
+          <g fill="#254aca">
+            <path d="M4 -53 -121 -52 -117 -50 -138 -50 -134 -48 -145 -45 -126 -44 -142 -42 -139 -37 -133 -36 -147 -32 -146 -24 -136 -24 -146 -21 -141 -16 -147 -15 -145 3 -136 4 -146 6 -144 14 -150 17 -140 19 -146 20 -145 31 -137 32 -145 35 -139 38 -142 46 -121 46 -136 49 -116 51 -132 53 4 54Z"/>
+            <path d="M-130 -57 -32 -58 -62 -55 -136 -55ZM-137 56 -19 56 -72 59 -112 58ZM-152 -11 -149 -31 -149 3ZM-153 12 -149 7 -154 33Z"/>
+            <circle cx="-156" cy="-39" r="2.4"/><circle cx="-117" cy="65" r="2.8"/><circle cx="-91" cy="-67" r="3"/>
+          </g>
+          <g fill="#faf9f4">
+            <path d="M-151 -32 -67 -34 -109 -31ZM-150 33 -75 31 -104 34ZM-147 40 -93 41 -121 43ZM-146 -11 -112 -12 -135 -9ZM-135 -24 -97 -26 -116 -24ZM-141 14 -83 12 -128 15Z"/>
+          </g>
+          <g fill="#1f201d" stroke="#1f201d" stroke-linejoin="round" stroke-width="2">
+            <path d="M-5 -58V-69Q-4 -74 1 -74L44 -72Q53 -72 55 -61L67 -7 81 -7V7H67L57 66Q55 76 43 77L0 78Q-6 77 -6 71V60H4V69L43 67Q47 67 48 63L58 2V-3L46 -58Q45 -63 42 -63L4 -65V-58Z"/>
+            <path d="M-32 -53C-29 -69 29 -70 32 -53L33 53C31 73 -29 70 -32 54Z"/>
+            <path d="M75 -11 90 -12Q102 -7 121 -12C158 -21 183 -20 184 0S158 21 123 13Q105 9 91 13L76 12Z"/>
+          </g>
+          <path fill="#f25926" d="M93 -8Q107 -4 127 -10 180 -23 180 0 180 19 125 8 105 5 94 9Z"/>
+          <ellipse cx="166" cy="-1" rx="5" ry="5.5" fill="#20201d"/>
+          <circle cx="167" cy="-1" r="2.8" fill="#faf9f4"/>
+          <g fill="#faf9f4">
+            <path d="M-28 51C-25 36 25 35 29 50 16 41 -16 41 -28 51ZM-25 53C-18 65 18 65 28 55 21 68 -21 69 -25 53ZM-28 -52Q-16 -68 20 -58 -12 -62 -28 -52Z"/>
+            <path d="M-24 -49 -22 36 -25 18 -26 -36ZM-19 -41 -17 17 -20 -17ZM-12 -53 -11 -16 -14 -48ZM21 -40 24 36 21 29ZM26 -34 28 31 25 8ZM-2 -71 38 -69 18 -68ZM49 -59 58 -18 50 -43ZM50 61 61 9 54 56ZM6 72 41 71 19 74ZM80 -8 83 -9 82 8 80 8ZM87 -10 89 -7 89 6 87 1ZM112 -5Q132 -11 159 -12L135 -8Z"/>
+          </g>
+          <path fill="#20201d" d="M111 4Q157 10 169 7 163 14 111 4M-13 52Q-12 45 2 46T15 53Q12 59 -1 59T-13 52"/>
+          <ellipse cy="52" rx="8" ry="3.6" fill="#faf9f4"/><ellipse cy="52" rx="4.5" ry="2.4" fill="#1f201d"/>
+        </g>
+        <path fill="#21211e" d="M79 40 60 19 54 24 76 43ZM89 32 87 8 80 8 85 33ZM68 55 44 47 43 53 67 59Z"/>
+        <g fill="#254aca"><circle cx="17" cy="77" r="4.5"/><circle cx="7" cy="87" r="2.3"/><circle cx="243" cy="137" r="4.3"/><circle cx="255" cy="131" r="2.8"/><circle cx="250" cy="150" r="2"/></g>
+      </g>
+    </svg>
+    <div class="attendance">
+      <p role="status" aria-atomic="true"><strong id="count">0 of 6</strong> checked in</p>
+      <div class="tally" aria-hidden="true"></div>
+    </div>
+    <div class="search">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+      <input id="query" type="search" aria-label="Search attendees" placeholder="Search by name or ticket" autocomplete="off" spellcheck="false">
+      <button id="clear" aria-label="Clear search" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <button id="export"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export CSV</button>
+  </header>
+  <p id="warning" role="alert" hidden>Browser storage is unavailable. Export the CSV before closing or reloading.</p>
+  <ul aria-label="Attendees"></ul>
+  <p id="empty" hidden><strong>No matching attendees</strong>Try a different name or ticket code.</p>
+  <p class="sr-only" role="status" id="result"></p>
+  <template id="person">
+    <li>
+      <svg class="stamp" viewBox="0 0 56 56" aria-hidden="true"><use filter="url(#print)"/></svg>
+      <span class="name"></span>
+      <span class="ticket"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#stub"/></svg></span>
+      <div class="action">
+        <span class="state"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg><span>Checked in</span></span>
+        <button class="toggle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use/></svg><span></span></button>
+      </div>
+    </li>
+  </template>
+</main>
+<script>
+  const attendees = [
+    { name: 'Anya Bell', ticket: 'INK-204', stamp: 'daisy' },
+    { name: 'Milo Chen', ticket: 'INK-315', stamp: 'waves' },
+    { name: 'Noor Patel', ticket: 'INK-426', stamp: 'sprig' },
+    { name: 'Tess Bell', ticket: 'INK-537', stamp: 'spark' },
+    { name: 'Finn Reyes', ticket: 'INK-648', stamp: 'sun' },
+    { name: 'June Park', ticket: 'INK-759', stamp: 'tulip' }
+  ];
+  const key = 'printmaking-workshop:arrivals';
+  const warning = document.querySelector('#warning');
+  const search = document.querySelector('#query');
+  const clear = document.querySelector('#clear');
+  const tally = document.querySelector('.tally');
+  const list = document.querySelector('ul');
+  const template = document.querySelector('#person');
+  const checked = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || '[]');
+    for (const {ticket} of attendees) if (saved.includes(ticket)) checked.add(ticket);
+  } catch {
+    warning.hidden = false;
+  }
+
+  for (const person of attendees) {
+    const { name, ticket, stamp } = person;
+    const row = template.content.firstElementChild.cloneNode(true);
+    person.row = row;
+    row.querySelector('.name').textContent = name;
+    row.querySelector('.ticket').append(ticket);
+    row.querySelector('.stamp use').setAttribute('href', '#' + stamp);
+    row.querySelector('button').addEventListener('click', () => {
+      if (checked.has(ticket)) checked.delete(ticket);
+      else checked.add(ticket);
+      try {
+        localStorage.setItem(key, JSON.stringify([...checked]));
+        warning.hidden = true;
+      } catch {
+        warning.hidden = false;
+      }
+      update();
+    });
+    list.append(row);
+    tally.append(document.createElement('i'));
+  }
+
+  function update() {
+    document.querySelector('#count').textContent = checked.size + ' of ' + attendees.length;
+    attendees.forEach(({ name, ticket, row }, index) => {
+      tally.children[index].classList.toggle('filled', index < checked.size);
+      const present = checked.has(ticket);
+      row.classList.toggle('present', present);
+      const button = row.querySelector('button');
+      button.setAttribute('aria-label', (present ? 'Undo check-in for ' : 'Check in ') + name);
+      button.querySelector('use').setAttribute('href', present ? '#back' : '#check');
+      button.querySelector('span').textContent = present ? 'Undo' : 'Check in';
+    });
+  }
+
+  function filter() {
+    const term = search.value.trim().toLowerCase();
+    let matches = 0;
+    for (const { name, ticket, row } of attendees) {
+      row.hidden = !name.toLowerCase().includes(term) && !ticket.toLowerCase().includes(term);
+      if (!row.hidden) matches++;
+    }
+    clear.hidden = !search.value;
+    document.querySelector('#empty').hidden = matches !== 0;
+    document.querySelector('#result').textContent = matches + (matches === 1 ? ' attendee' : ' attendees');
+  }
+
+  search.addEventListener('input', filter);
+  clear.addEventListener('click', () => {
+    search.value = '';
+    filter();
+    search.focus();
+  });
+  document.querySelector('#export').addEventListener('click', () => {
+    const rows = attendees.map(({name, ticket}) => [name, ticket, checked.has(ticket) ? 'yes' : 'no'].join(','));
+    const csv = ['name,ticket,checked_in', ...rows].join('\r\n') + '\r\n';
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    link.download = 'printmaking-workshop.csv';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+  update();
+  filter();
+</script>
+</body>
+</html>

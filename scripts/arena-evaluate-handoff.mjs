@@ -25,7 +25,16 @@ const undo = page => page.getByRole('button', { name: 'Undo', exact: true });
 async function owners(page, expected) {
   for (const [id, person] of Object.entries(expected)) {
     const release = page.getByRole('button', { name: new RegExp(id) });
-    assert.match(await release.innerText(), new RegExp('\\b' + person + '\\b', 'i'), 'Expected ' + id + ' to show ' + person);
+    const name = new RegExp('\\b' + person + '\\b', 'i');
+    if (name.test(await release.innerText())) continue;
+    // innerText omits the mobile owner label when it is painted by CSS.
+    const generated = await release.evaluate(row => [...row.querySelectorAll('*')]
+      .filter(el => el.checkVisibility({visibilityProperty: true, opacityProperty: true}))
+      .flatMap(el => ['::before', '::after'].map(pseudo => getComputedStyle(el, pseudo)))
+      .filter(style => style.display !== 'none' && style.visibility === 'visible' && style.opacity !== '0')
+      .map(style => style.content).join(' '));
+    assert.match(generated, name, 'Expected ' + id + ' to show ' + person);
+    assert.equal(await release.and(page.getByRole('button', {name})).count(), 1, 'Expected the accessible owner to match');
   }
 }
 
