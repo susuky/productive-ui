@@ -72,9 +72,49 @@ try{
   await press(next,'Resume draft for Bikes back on the road');await press(next,'Discard');await next.reload();
   const discarded=JSON.parse(await readFile(await download(next,'Save workspace (.json)','discard-'+reverse+'.json'),'utf8'));
   assert.deepEqual(discarded.sessions,original.sessions);assert.deepEqual(discarded.history,original.history);assert.deepEqual(discarded.noteDrafts,both.noteDrafts);assert.deepEqual(discarded.sessionDrafts,[]);
-  r.multitab.push({reverse,bothDraftsPreserved:true,discardOnlySelected:true});await shared.close();
+  await press(next,'Resume 1 draft');await press(next,'Discard');await next.reload();
+  const noDrafts=JSON.parse(await readFile(await download(next,'Save workspace (.json)','discard-note-'+reverse+'.json'),'utf8'));
+  assert.deepEqual(noDrafts.sessions,original.sessions);assert.deepEqual(noDrafts.history,original.history);assert.deepEqual(noDrafts.noteDrafts,[]);assert.deepEqual(noDrafts.sessionDrafts,[]);
+  r.multitab.push({reverse,bothDraftsPreserved:true,discardOnlySelected:true,explicitNoteDiscard:true});await shared.close();
  }
  r.checks.push('Two original tabs preserve different drafts in both writing orders; Discard removes only the selected session draft and keeps the other note, original records and history');
+ r.formalMultitab=[];
+ for(const [caseName,edits] of [
+  ['note-shift',[['note','s1','Keep both saved changes. 便箋'],['shift','s3','12:23']]],
+  ['shift-note',[['shift','s3','12:23'],['note','s1','Keep both saved changes. 便箋']]],
+  ['two-notes',[['note','s1','First saved handover'],['note','s4','Second saved handover']]],
+  ['two-shifts',[['shift','s3','12:23'],['shift','s5','14:37']]],
+  ['one-record-note-shift',[['note','s3','Keep the blue pump. 新便箋'],['shift','s3','12:23']]],
+  ['one-record-shift-note',[['shift','s3','12:23'],['note','s3','Keep the blue pump. 新便箋']]]
+ ]){
+  const shared=await browser.newContext({viewport:{width,height},hasTouch:width<600}),tabs=[await shared.newPage(),await shared.newPage()];
+  for(const tab of tabs){tab.setDefaultTimeout(7000);await tab.goto(url)}
+  for(const [i,[kind,id,value]] of edits.entries()){
+   const tab=tabs[i],title=original.sessions.find(s=>s.id===id).title;
+   if(kind==='note'){
+    const expand=tab.getByRole('button',{name:'Notes for '+title,exact:true});if(await expand.isVisible())await press(tab,'Notes for '+title);
+    await press(tab,'Edit notes for '+title);
+   }else await press(tab,'Edit '+title);
+  }
+  for(const [i,[kind,id,value]] of edits.entries())await tabs[i].getByLabel(kind==='note'?'Handover notes':'Ends',{exact:true}).fill(value);
+  // Both editors predate both writes. Save the first tab, then the second.
+  for(const [i,[kind]] of edits.entries())await press(tabs[i],kind==='note'?'Save note':'Save');
+  const third=await shared.newPage();third.setDefaultTimeout(7000);await third.goto(url);
+  const saved=JSON.parse(await readFile(await download(third,'Save workspace (.json)',caseName+'-saved.json'),'utf8'));
+  const expected=structuredClone(original.sessions);for(const [kind,id,value] of edits)expected.find(s=>s.id===id)[kind==='note'?'notes':'end']=value;
+  assert.deepEqual(saved.sessions,expected);assert.equal(saved.history.length,original.history.length+2);assert.deepEqual(saved.history.slice(0,original.history.length),original.history);
+  assert.deepEqual(saved.sessionDrafts,[]);assert.deepEqual(saved.noteDrafts,[]);
+  const older=JSON.parse(await readFile(await download(tabs[0],'Save workspace (.json)',caseName+'-older-tab.json'),'utf8'));assert.deepEqual(older.sessions,saved.sessions);assert.deepEqual(older.history,saved.history);
+  await press(third,'Undo last change');
+  const once=JSON.parse(await readFile(await download(third,'Save workspace (.json)',caseName+'-undo-one.json'),'utf8'));
+  const first=structuredClone(original.sessions),[firstKind,firstId,firstValue]=edits[0];first.find(s=>s.id===firstId)[firstKind==='note'?'notes':'end']=firstValue;
+  assert.deepEqual(once.sessions,first);assert.equal(once.history.length,original.history.length+1);
+  await press(tabs[0],'Undo last change');
+  const twice=JSON.parse(await readFile(await download(tabs[1],'Save workspace (.json)',caseName+'-undo-two.json'),'utf8'));
+  assert.deepEqual(twice.sessions,original.sessions);assert.deepEqual(twice.history,original.history);
+  r.formalMultitab.push({caseName,bothSaved:true,historyPreserved:true,undoAcrossTabs:true});await shared.close();
+ }
+ r.checks.push('Two pre-opened editors save different records without losing either change; mixed and same-kind edits retain both history entries, and Undo from different tabs restores one change at a time');
  results.push(r);console.log(width,'passed');await fresh.close();await context.close();
  }
 }finally{await writeFile(out+'/results.json',JSON.stringify(results,null,2)+'\n');await browser.close();await new Promise(r=>server.close(r));}
