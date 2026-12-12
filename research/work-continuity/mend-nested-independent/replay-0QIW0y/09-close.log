@@ -1,0 +1,29 @@
+TC12-immediate-close PASS 2
+TC13-live-same AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    format: 'mend-workspace',
+    history: [
+      [
+        {
+...
+        id: 's4',
++       notes: 'HOLD\n先留一張便箋。\n還在等下一位。',
+-       notes: '  FINAL\n先留空白。\n  等下一位。  \n',
+        start: '12:38',
+        station: 'Workbench 2',
+        title: 'Chairs, stools & small fixes',
+        volunteers: [
+          'p4'
+
+    at three (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mend-nested-independent/replay-0QIW0y/09-close.cjs:39:57)
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mend-nested-independent/replay-0QIW0y/09-close.cjs:51:87
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mend-nested-independent/replay-0QIW0y/09-close.cjs:19:6)
+    at async module.exports (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mend-nested-independent/replay-0QIW0y/09-close.cjs:47:1)
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mend-nested-independent/replay-0QIW0y/runner.cjs:20:70
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mend-nested-independent/replay-0QIW0y/runner.cjs:20:2
+TC13-live-same FAIL 5
+TC14-carryover PASS 6
+TC15-import-after-history PASS 6

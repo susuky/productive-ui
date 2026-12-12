@@ -1,0 +1,103 @@
+{
+  "version": "e2a92379ca20ae3b036f284161929e346ef81929",
+  "reviewer": "Independent stateless reviewer",
+  "firstJudgment": "first-judgment.json",
+  "review": "TC-review.md",
+  "testCases": "TC-review.json",
+  "timestamp": "2026-12-12T23:14:54.644Z",
+  "verdict": "FAIL",
+  "blocking": true,
+  "priority": "P1",
+  "pass": 29,
+  "total": 34,
+  "fail": [
+    "TC13-live-same",
+    "TC16-save",
+    "TC16-escape",
+    "TC16-change-time",
+    "TC17-reverse-live"
+  ],
+  "rootCause": "已開啟的表單沒有隨另一頁的正式資料更新重設已完成欄位。班次依舊 editorBase 重新建立草稿並覆寫正式資料，便箋依舊輸入框值覆寫正式資料。",
+  "impact": "另一頁儲存新便箋後，開啟中的編輯器可能覆寫新資料或復活已完成草稿。",
+  "source": "extracted/docs/apps/mend/assets/app.js",
+  "lines": [
+    [
+      127,
+      137
+    ],
+    [
+      183,
+      199
+    ],
+    [
+      230,
+      230
+    ],
+    [
+      250,
+      258
+    ],
+    [
+      284,
+      291
+    ],
+    [
+      310,
+      317
+    ]
+  ],
+  "downloads": {
+    "caseSteps": 181,
+    "baselines": 5
+  },
+  "screenshots": 77,
+  "coordinateTaps": 74,
+  "locatorCorrections": [],
+  "testFailuresPreserved": true,
+  "replay": {
+    "command": "bash replay.sh blockers",
+    "full": "bash replay.sh",
+    "folder": "replay-0QIW0y",
+    "exitCode": 1,
+    "results": [
+      {
+        "id": "TC12-immediate-close",
+        "verdict": "PASS"
+      },
+      {
+        "id": "TC13-live-same",
+        "verdict": "FAIL"
+      },
+      {
+        "id": "TC14-carryover",
+        "verdict": "PASS"
+      },
+      {
+        "id": "TC15-import-after-history",
+        "verdict": "PASS"
+      },
+      {
+        "id": "TC16-save",
+        "verdict": "FAIL"
+      },
+      {
+        "id": "TC16-escape",
+        "verdict": "FAIL"
+      },
+      {
+        "id": "TC16-change-time",
+        "verdict": "FAIL"
+      },
+      {
+        "id": "TC16-close-tab",
+        "verdict": "PASS"
+      },
+      {
+        "id": "TC17-reverse-live",
+        "verdict": "FAIL"
+      }
+    ]
+  },
+  "actualTokens": null,
+  "costUSD": null
+}

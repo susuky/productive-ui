@@ -1,0 +1,437 @@
+{
+  "timestamp": "2026-12-12T23:11:48.424Z",
+  "role": "Independent stateless reviewer",
+  "version": "e2a92379ca20ae3b036f284161929e346ef81929",
+  "stage": "Observed Chromium UI and actual downloaded workspaces before reading any product source, documentation or other review.",
+  "overall": "FAIL",
+  "blocking": true,
+  "priority": "P1",
+  "observed": "A live editor retains an identical HOLD after it has already been committed in B. B then saves FINAL. Save in A overwrites FINAL with HOLD. Escape in A instead restores a HOLD draft. Changing only the time to 12:39 also resurrects HOLD. A live note editor in the reverse direction can overwrite FINAL as well.",
+  "expected": "Only unfinished edits remain. After equal content is committed and FINAL is saved, a time edit in the still-open editor leaves FINAL intact. No extra text draft, no duplicate formal write.",
+  "negativeControl": "Closing the old tab directly and reopening retains only the time draft. Different TEMP and HOLD are independent. A stale editor with untouched notes preserves FINAL.",
+  "pass": 29,
+  "fail": [
+    "TC13-live-same",
+    "TC16-save",
+    "TC16-escape",
+    "TC16-change-time",
+    "TC17-reverse-live"
+  ],
+  "total": 34,
+  "checkedDownloads": 181,
+  "touches": 74,
+  "locatorCorrections": [],
+  "productErrorsSuppressed": 0,
+  "results": [
+    {
+      "id": "TC01",
+      "outcome": "PASS",
+      "log": "05-flows-results.json",
+      "evidence": "05-flows-evidence/TC01-",
+      "downloads": 5,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC02",
+      "outcome": "PASS",
+      "log": "05-flows-results.json",
+      "evidence": "05-flows-evidence/TC02-",
+      "downloads": 2,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC03-session-save",
+      "outcome": "PASS",
+      "log": "05-flows-results.json",
+      "evidence": "05-flows-evidence/TC03-session-save-",
+      "downloads": 7,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC03-note-save",
+      "outcome": "PASS",
+      "log": "05-flows-results.json",
+      "evidence": "05-flows-evidence/TC03-note-save-",
+      "downloads": 7,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC03-session-discard",
+      "outcome": "PASS",
+      "log": "05-flows-results.json",
+      "evidence": "05-flows-evidence/TC03-session-discard-",
+      "downloads": 5,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC03-note-discard",
+      "outcome": "PASS",
+      "log": "05-flows-results.json",
+      "evidence": "05-flows-evidence/TC03-note-discard-",
+      "downloads": 5,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC04-session-save",
+      "outcome": "PASS",
+      "log": "05-flows-results.json",
+      "evidence": "05-flows-evidence/TC04-session-save-",
+      "downloads": 7,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC04-note-save",
+      "outcome": "PASS",
+      "log": "05-flows-results.json",
+      "evidence": "05-flows-evidence/TC04-note-save-",
+      "downloads": 7,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC04-session-discard",
+      "outcome": "PASS",
+      "log": "05-flows-results.json",
+      "evidence": "05-flows-evidence/TC04-session-discard-",
+      "downloads": 5,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC04-note-discard",
+      "outcome": "PASS",
+      "log": "05-flows-results.json",
+      "evidence": "05-flows-evidence/TC04-note-discard-",
+      "downloads": 5,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC05-same-session",
+      "outcome": "PASS",
+      "log": "05-flows-results.json",
+      "evidence": "05-flows-evidence/TC05-same-session-",
+      "downloads": 3,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC05-same-note",
+      "outcome": "PASS",
+      "log": "05-flows-results.json",
+      "evidence": "05-flows-evidence/TC05-same-note-",
+      "downloads": 4,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC06-session-before",
+      "outcome": "PASS",
+      "log": "06-tabs-results.json",
+      "evidence": "06-tabs-evidence/TC06-session-before-",
+      "downloads": 9,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC06-session-after",
+      "outcome": "PASS",
+      "log": "06-tabs-results.json",
+      "evidence": "06-tabs-evidence/TC06-session-after-",
+      "downloads": 9,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC06-note-before",
+      "outcome": "PASS",
+      "log": "06-tabs-results.json",
+      "evidence": "06-tabs-evidence/TC06-note-before-",
+      "downloads": 9,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC06-note-after",
+      "outcome": "PASS",
+      "log": "06-tabs-results.json",
+      "evidence": "06-tabs-evidence/TC06-note-after-",
+      "downloads": 9,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC07-session",
+      "outcome": "PASS",
+      "log": "06-tabs-results.json",
+      "evidence": "06-tabs-evidence/TC07-session-",
+      "downloads": 12,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC07-note",
+      "outcome": "PASS",
+      "log": "06-tabs-results.json",
+      "evidence": "06-tabs-evidence/TC07-note-",
+      "downloads": 12,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC08-spaces",
+      "outcome": "PASS",
+      "log": "06-tabs-results.json",
+      "evidence": "06-tabs-evidence/TC08-spaces-",
+      "downloads": 6,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC09-keyboard",
+      "outcome": "PASS",
+      "log": "08-controls-results.json",
+      "evidence": "08-controls-evidence/TC09-keyboard-",
+      "downloads": 4,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC10-390",
+      "outcome": "PASS",
+      "log": "08-controls-results.json",
+      "evidence": "08-controls-evidence/TC10-390-",
+      "downloads": 0,
+      "viewport": [
+        390,
+        844
+      ],
+      "touches": 25
+    },
+    {
+      "id": "TC10-320",
+      "outcome": "PASS",
+      "log": "08-controls-results.json",
+      "evidence": "08-controls-evidence/TC10-320-",
+      "downloads": 0,
+      "viewport": [
+        320,
+        480
+      ],
+      "touches": 25
+    },
+    {
+      "id": "TC11-1440",
+      "outcome": "PASS",
+      "log": "08-controls-results.json",
+      "evidence": "08-controls-evidence/TC11-1440-",
+      "downloads": 0,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC11-390",
+      "outcome": "PASS",
+      "log": "08-controls-results.json",
+      "evidence": "08-controls-evidence/TC11-390-",
+      "downloads": 0,
+      "viewport": [
+        390,
+        844
+      ],
+      "touches": 12
+    },
+    {
+      "id": "TC11-320",
+      "outcome": "PASS",
+      "log": "08-controls-results.json",
+      "evidence": "08-controls-evidence/TC11-320-",
+      "downloads": 0,
+      "viewport": [
+        320,
+        480
+      ],
+      "touches": 12
+    },
+    {
+      "id": "TC12-immediate-close",
+      "outcome": "PASS",
+      "log": "09-close-results.json",
+      "evidence": "09-close-evidence/TC12-immediate-close-",
+      "downloads": 2,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC13-live-same",
+      "outcome": "FAIL",
+      "log": "09-close-results.json",
+      "evidence": "09-close-evidence/TC13-live-same-",
+      "downloads": 5,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC14-carryover",
+      "outcome": "PASS",
+      "log": "09-close-results.json",
+      "evidence": "09-close-evidence/TC14-carryover-",
+      "downloads": 6,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC15-import-after-history",
+      "outcome": "PASS",
+      "log": "09-close-results.json",
+      "evidence": "09-close-evidence/TC15-import-after-history-",
+      "downloads": 6,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC16-save",
+      "outcome": "FAIL",
+      "log": "10-repro-results.json",
+      "evidence": "10-repro-evidence/TC16-save-",
+      "downloads": 6,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC16-escape",
+      "outcome": "FAIL",
+      "log": "10-repro-results.json",
+      "evidence": "10-repro-evidence/TC16-escape-",
+      "downloads": 6,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC16-change-time",
+      "outcome": "FAIL",
+      "log": "10-repro-results.json",
+      "evidence": "10-repro-evidence/TC16-change-time-",
+      "downloads": 7,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC16-close-tab",
+      "outcome": "PASS",
+      "log": "10-repro-results.json",
+      "evidence": "10-repro-evidence/TC16-close-tab-",
+      "downloads": 6,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    },
+    {
+      "id": "TC17-reverse-live",
+      "outcome": "FAIL",
+      "log": "10-repro-results.json",
+      "evidence": "10-repro-evidence/TC17-reverse-live-",
+      "downloads": 5,
+      "viewport": [
+        1440,
+        900
+      ],
+      "touches": 0
+    }
+  ],
+  "actualTokens": null,
+  "costUSD": null
+}
