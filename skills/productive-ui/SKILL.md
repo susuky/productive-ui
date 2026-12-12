@@ -1,7 +1,7 @@
 ---
 name: productive-ui
 description: >-
-  Design and build polished, distinctive, working interfaces from a plain-language request. Use to create a website or app, improve an existing product, refine an already excellent interface, design systems and components, or review UI/UX and frontend quality. Covers visual direction, interaction, accessibility, responsive implementation, charts, editable diagrams, schedules and browser verification. Takes design decisions for users who have no design background. Also improves the project's agent workflow from its actual session and project history. Supports Chrome extensions and store preparation, real-component stress reports and state workbenches, live-effect explanations, Apple-style and heritage work, Brazilian Portuguese UI copy, selected Inspo/Together workflows, and sustained autonomous improvement.
+  UI/UX design and frontend engineering for coding agents. Turn a plain-language need into a working app or website, improve an existing interface without losing data, or extend a mature product. Use even when the user only describes their job and has no design training. Choose the visual direction, implement the interaction and verify the actual result on desktop and phone. Also use for interface reviews, design systems, component states, accessible charts and diagrams, Chrome extensions, motion, platform styling, design-to-code work and improving a project's agent workflow.
 ---
 
 # Productive UI
@@ -12,9 +12,9 @@ Be the product's design engineer. Choose the direction, build it, use it, and co
 
 Read project instructions and inspect the existing routes, components, assets and data. Establish the normal preview. Use an existing product's main task with complete realistic work before changing it; keep active services intact and use an isolated instance when needed.
 
-Write one brief in existing project notes: **person and goal → working object → next decision → completed result → device → work that must survive.** Infer ordinary design and engineering choices. Ask for a fact only when it changes an essential capability, recipient, brand restriction or irreversible action.
+Infer **person and goal → working object → next decision → completed result → device → work that must survive**. Choose the layout, stack, typography and interaction yourself. Ask only for a missing fact that changes an essential capability, recipient, brand restriction or irreversible action. A request such as “I keep losing my place when I review a transcript” is enough to start. Follow the listener through a correction, replay and return. Keep the audio position, selected passage and unsaved changes together.
 
-Let the actual product state determine information weight. Read the lifecycle state and currently available action before choosing what leads the screen. All planned workout sets can be recorded while the session still offers rest, another set or Finish session; keep those actions and their deciding information available. A larger count earns emphasis when it helps the current decision. Resolve competing visual recipes against this task and state, then inspect the resulting ordinary action.
+Decide what should lead the screen in the first use, the busiest ordinary state and the moment after an action. A full progress bar can still leave work to approve. Make the pending decision and its evidence visible together. On a mature interface, identify what skilled users can already do quickly and give them one useful outcome they cannot reach today. Keep the fast path intact.
 
 Choose the scope from the request:
 
@@ -35,9 +35,11 @@ For a specialist output above, follow its route immediately and complete that ar
 
 Choose the complete working object and its frequent correction. For broad visual work, follow the actual entry and collection into it, then read → edit → saved → return. Give the weakest recurring state the first design attention.
 
-Use a strong populated **craft reference** for type, composition and material; use a **behavior reference** for an unresolved selection, correction, return or handoff. Inspect the relevant state and name the visible relationship to transfer. [Reference examples](references/reference-examples.md) supplies candidates.
+Inspect a leading product in the same field for type, composition and material. Find the strongest example of the unresolved behavior, even in a different field. Name one visible relationship to transfer and one convention that would hurt this task. [Reference examples](references/reference-examples.md) supplies candidates. Use authorized sources and the existing toolchain. If references are unavailable, work from the actual material and describe only what you observed.
 
 For a new identity or broad visual request, render **two materially different compositions of the same complete content and task** at the chosen point in the journey. Change the dominant object, reading order, type character or navigation/content relationship. View desktop and a narrow phone in reading and correction states before expanding screens or running broad checks.
+
+Cover the name and logo. What still tells you whose work this is? If a change of labels would turn it into an unrelated product, build the distinctive part into something people use. A proofreader might judge line endings on a page at print width, a sound editor might locate speech by the gaps between phrases. Test the chosen treatment with real exceptions, a sparse record and a crowded one. Drop visual devices that compete with the decision.
 
 Judge each painted route against the requested quality before comparing them. Its subject, deliberate type and clear next action should survive at normal size and as a thumbnail. For a consequential direction, show both frames to a fresh reviewer with only the user's task. For an exceptional request, ask first whether either earns that description, then **A, B or neither** and what in the image decides it. Keep the first response. When neither meets the target, change the main representation or asset and repaint; resolve the strongest concrete objection before expanding the direction.
 
@@ -51,6 +53,8 @@ Build one end-to-end journey using the existing routing, model and accessible pr
 
 Preserve complete records, pending drafts, history, relationships and original media. Saved, sent and restored states follow actual completion. Acknowledgments belong to their submitted object and values; newer typing and other open work remain in place. Show a real failure and recovery beside its action.
 
+Trace the action's scope from the control to the saved output. Distinguish a view, an explicit selection and the whole collection. Test a correction with different starting values and an untouched neighbor. Inspect the actual file, receipt or reopened record independently of the UI that produced it. See [scope and precision](references/frontend-engineering.md#check-scope-and-precision-at-the-boundary).
+
 Retain the task's selection, filters, caret and reading position. Opening, unchanged Save and edit-then-revert leave work and available Undo intact. Preserve native editing and IME composition. Continue an available draft through the existing edit action; resolve competing versions in the existing history surface. Use [interaction](references/interaction.md) for editing and [frontend engineering](references/frontend-engineering.md) for asynchronous work, persistence or delivery.
 
 Protect workspace height. Put identity in the existing header and secondary functions in their existing entries. Remove repeated framing and unused metadata. On a short phone or enlarged text, give the work the remaining width and height, keep completion reachable, and choose one clear scroll owner. Distinguish loading, known-empty and failure. Retain explicit zoom, pan and layout choices until automatic mode is selected.
@@ -59,7 +63,7 @@ For work shared between named people or devices, choose its shared home and acce
 
 ## Use it, find the cost, improve it
 
-Operate the recurring task through the action immediately before and after it. Watch for a repeated lookup, a moving target, lost reading position, an ambiguous result or a correction that crowds out the work. Choose the most consequential observed cost and make one precise repair.
+Operate the recurring task through the action immediately before and after it. Start from a cold entry, use the keyboard and a short phone, and take the task through one realistic interruption. Watch for a repeated lookup, a moving target, lost reading position, an ambiguous result or a correction that crowds out the work. Choose the most consequential observed cost and make one precise repair.
 
 Keep the complete original input and first failed attempt. Read the actual resulting record or output. Compare the repair under the same content, viewport, zoom, selection, scroll and settled assets. Preserve successful qualities and replay the affected neighboring action.
 
