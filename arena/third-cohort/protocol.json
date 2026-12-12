@@ -44,18 +44,22 @@
   },
   "reporting": {
     "generation": [
-      "clockOrigin",
-      "startedAt",
-      "endedAt",
       "seconds",
-      "assistance",
-      "interruptions",
       "inputTokens",
       "outputTokens",
       "totalTokens",
       "costUSD"
     ],
-    "instructions": "Start the working clock before reading the assignment or guide. Stop after the last self-check or edit. State actual timing source and any missing interval. Record help and interruptions as observed, including any supplied by the coordinator. Use empty lists only for confirmed none. Leave unavailable observations null. Report only host-provided token and cost measurements."
+    "instructions": "Start the working clock before reading the assignment or guide. Stop after the last self-check or edit. State actual timing source and any missing interval. Record help and interruptions as observed, including any supplied by the coordinator. Use empty lists only for confirmed none. Leave unavailable observations null. Report only host-provided token and cost measurements. Working duration is recorded under timing. generation.seconds is only exposed inference duration and otherwise remains null.",
+    "timing": [
+      "clockOrigin",
+      "startedAt",
+      "finishedAt",
+      "builderObservedWorkingSeconds",
+      "method",
+      "assistance",
+      "interruptions"
+    ]
   },
   "taskEase": "Judge completing and correcting the task separately from visual craft.",
   "visual": {
