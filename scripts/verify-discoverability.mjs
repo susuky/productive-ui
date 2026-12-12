@@ -55,6 +55,17 @@ try{
    const entry=await page.evaluate(()=>({title:document.title,description:document.querySelector('meta[name=description]')?.content,canonical:document.querySelector('link[rel=canonical]')?.getAttribute('href'),og:document.querySelector('meta[property="og:url"]')?.content,schemas:[...document.querySelectorAll('script[type="application/ld+json"]')].map(s=>JSON.parse(s.textContent)),textLength:document.body.innerText.length,overflow:document.documentElement.scrollWidth>innerWidth,links:[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))}));entry.path=path;entry.status=response.status();
    check(entry.status===200,path+': HTTP200');check(entry.canonical==='https://susuky.github.io/productive-ui'+path,path+': canonical URL');check(Boolean(entry.description),path+': description');check(entry.og===entry.canonical,path+': social canonical');
    if(['/about/','/install/','/evidence/','/compare/','/work/','/ui-design-skill/','/studies/current-input/','/studies/editable-diagram/','/studies/figma-handoff/','/studies/plain-brief-native/'].includes(path)){check(entry.textLength>500,path+': server-readable content');check(!entry.overflow,path+': mobile overflow');await page.screenshot({path:resolve(out,path.split('/').filter(Boolean).join('-')+'-390.jpg'),type:'jpeg',quality:85,fullPage:true});}
+   if(path==='/apps/recall/'){
+    await page.locator('details summary').last().click();
+    check(await page.locator('details[open]').innerText().then(text=>text.includes('林間空地')),'Recall: reveal a translation without JavaScript');
+   }
+   if(path==='/apps/cue-desk/'){
+    check(await page.locator('button:visible,input:visible').count()===0,'Cue Desk: hide unavailable editing controls');
+    const pending=page.waitForEvent('download');
+    await page.locator('[download]').click();
+    const template=await readFile(await (await pending).path(),'utf8');
+    check(template.includes('負責人')&&template.includes('下一步'),'Cue Desk: download a usable handoff without JavaScript');
+   }
    result.pages.push(entry);await page.close();
   }await context.close();
 
