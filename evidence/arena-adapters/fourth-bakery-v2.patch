@@ -1,0 +1,38 @@
+diff --git a/scripts/arena-evaluate-fourth.mjs b/scripts/arena-evaluate-fourth.mjs
+index c7c3c59dd..ceca55c52 100644
+--- a/scripts/arena-evaluate-fourth.mjs
++++ b/scripts/arena-evaluate-fourth.mjs
+@@ -40,7 +40,7 @@ export async function evaluateDomain(run,{root,out,published=false,publishSource
+   const views=Object.fromEntries(names.map((name,i)=>[name,protocol.visual.viewports[i]]));
+   const obs={actions:[],downloads:[],workflows:[],infrastructure:[]};
+   const report={kind:'agent-evaluation',prompt:'arena/fourth-cohort/'+task+'/TASK.md',...run,entry,
+-    formatVersion:1,evaluatorRevision:task+'-'+({'court-score':'v1','bakery-pickup':'v1','trail-signs':'v1'}[task]),generatedAt:new Date().toISOString(),published,
++    formatVersion:1,evaluatorRevision:task+'-'+({'court-score':'v1','bakery-pickup':'v2','trail-signs':'v1'}[task]),generatedAt:new Date().toISOString(),published,
+     environment:{channel:'chrome',browser:null,deviceScaleFactor:1,reducedMotion:'reduce'},
+     method:{...views,entry,protocol:'arena/fourth-cohort/protocol.json',states:protocol.visual.states,
+       initial:protocol.visual.initial,active:protocol.visual.active[task],
+diff --git a/scripts/arena-fourth-bakery.mjs b/scripts/arena-fourth-bakery.mjs
+index f84a14a68..e65cd0c27 100644
+--- a/scripts/arena-fourth-bakery.mjs
++++ b/scripts/arena-fourth-bakery.mjs
+@@ -79,7 +79,10 @@ export async function bakeryPickup(fixture,h){
+       outstanding:/^(?:outstanding|open|remaining|pending|uncollected)\b/i}[which];
+     const box=ui.p.locator('select:visible').filter({has:ui.p.locator('option',{hasText:re})});
+     if(await box.count()===1)return select(ui,box,re);
+-    await press(ui,re);
++    const groups=ui.p.getByRole('group',{name:/filter.*status|status.*filter/i}).filter({visible:true});
++    const scope=await groups.count()===1?groups:ui.p;
++    const choices=controls(scope,re).and(controls(scope,/^(?!.*\b(?:file|import|export|download|json)\b).+/i));
++    await act(ui,await one(choices,'Select '+which+' orders'));
+   }
+   async function results(ui,expected){
+     const shown=clean(await ui.p.locator('body').innerText());
+@@ -146,7 +149,7 @@ export async function bakeryPickup(fixture,h){
+     let input=await lineControl(ui,kind);
+     if(input)return input;
+     const edit=kind==='ordered'?/^(?:edit|adjust|correct|change)\b/i:
+-      /^(?:partial|split|record (?:a )?pickup|pick up items|collect some|add pickup)\b/i;
++      /^(?:partial|split|record (?:a )?pickup|pick up(?: items)?|collect some|add pickup)\b/i;
+     let button=await bunLine(controls(ui.p,edit))||await orderAction(ui,first,edit);
+     if(!button){
+       await openOrder(ui,first);

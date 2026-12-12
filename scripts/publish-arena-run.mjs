@@ -33,8 +33,10 @@ if(run.replayOf){
  run.candidate=relative(root,destination);
  run.source='candidates/'+run.id+'/'+(run.entry||'index.html');
  await access(join(out,run.source));
- const notes=join(dirname(source),'builder-report.md');
- try{await access(notes);run.runNotes='generation/'+run.id+'.md';await copy(notes,join(out,run.runNotes))}catch(e){if(e.code!=='ENOENT')throw e}
+ for(const name of ['builder-report.md','builder.md']){
+  const notes=join(dirname(source),name);
+  try{await access(notes);run.runNotes='generation/'+run.id+'.md';await copy(notes,join(out,run.runNotes));break}catch(e){if(e.code!=='ENOENT')throw e}
+ }
 }
 run.published=true;
 run.publication={publishedAt:new Date().toISOString(),originalReport:'original-runs/'+run.id+'.json',originalCandidate,method:'Copied the frozen first observation and source. No evaluation or generation was repeated during publication.'};
@@ -43,5 +45,5 @@ await writeFile(target,JSON.stringify(run,null,2)+'\n');
 const all=[];
 for(const file of await readdir(join(out,'runs'))){if(file.endsWith('.json')){const r=JSON.parse(await readFile(join(out,'runs',file),'utf8'));if(r.published)all.push(r)}}
 all.sort((a,b)=>a.id.localeCompare(b.id));
-await writeFile(join(out,'data.js'),'window.ARENA_RESULTS = '+JSON.stringify(all,null,2).replace(/<\/script/gi,'<\\/script')+';\n');
+await writeFile(join(out,'data.js'),'window.ARENA_RESULTS = '+JSON.stringify(all).replace(/<\/script/gi,'<\\/script')+';\n');
 console.log(JSON.stringify({id:run.id,summary:run.summary,sourceFiles:run.sourceFiles.length,originalReport:run.publication.originalReport}));

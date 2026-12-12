@@ -79,7 +79,10 @@ export async function bakeryPickup(fixture,h){
       outstanding:/^(?:outstanding|open|remaining|pending|uncollected)\b/i}[which];
     const box=ui.p.locator('select:visible').filter({has:ui.p.locator('option',{hasText:re})});
     if(await box.count()===1)return select(ui,box,re);
-    await press(ui,re);
+    const groups=ui.p.getByRole('group',{name:/filter.*status|status.*filter/i}).filter({visible:true});
+    const scope=await groups.count()===1?groups:ui.p;
+    const choices=controls(scope,re).and(controls(scope,/^(?!.*\b(?:file|import|export|download|json)\b).+/i));
+    await act(ui,await one(choices,'Select '+which+' orders'));
   }
   async function results(ui,expected){
     const shown=clean(await ui.p.locator('body').innerText());
@@ -146,7 +149,7 @@ export async function bakeryPickup(fixture,h){
     let input=await lineControl(ui,kind);
     if(input)return input;
     const edit=kind==='ordered'?/^(?:edit|adjust|correct|change)\b/i:
-      /^(?:partial|split|record (?:a )?pickup|pick up items|collect some|add pickup)\b/i;
+      /^(?:partial|split|record (?:a )?pickup|pick up(?: items)?|collect some|add pickup)\b/i;
     let button=await bunLine(controls(ui.p,edit))||await orderAction(ui,first,edit);
     if(!button){
       await openOrder(ui,first);
@@ -235,11 +238,12 @@ export async function bakeryPickup(fixture,h){
     await verifyDay(ui,buns(final,5,5),'continued');
   }
   async function showPartial(ui){
-    const line=await nearest(words(ui.p,bun),token(first));
+    const orders=['article','row','group','region'].map(role=>ui.p.getByRole(role,{name:token(first)})).reduce((a,b)=>a.or(b)).filter({visible:true});
+    let line=await orders.count()===1?orders:await bunLine(words(ui.p,bun));
     if(!line)await openOrder(ui,first);
     await requireNames(ui,token(first),/Alex Chen/i,/\b0?8:15\b/,bun);
     await optional(ui,/^dismiss (?:message|notification|notice)$/i);
-    const item=await nearest(words(ui.p,bun),token(first));
+    const item=await orders.count()===1?orders:await bunLine(words(ui.p,bun));
     if(!item)unknown('Identify the CR-103 bun line after pickup');
     await item.scrollIntoViewIfNeeded();
     const detail=await item.evaluate(el=>{

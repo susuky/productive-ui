@@ -1,0 +1,1901 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/fourth-cohort/court-score/TASK.md",
+  "id": "court-score-candidate-1",
+  "task": "court-score",
+  "entry": "index.html",
+  "candidate": "docs/arena/candidates/court-score-candidate-1",
+  "status": "completed",
+  "cohort": "unfamiliar-domain-fourth-2026-12-12",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "fourth-fixtures-2026-12-12",
+  "arm": "productive-ui",
+  "armName": "Productive UI · result composition",
+  "condition": "candidate",
+  "skillRevision": "958a1dc0cb468653099e964623c32ff7425d69c3",
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 1,
+  "generation": {
+    "seconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "clockOrigin": "Remote WebCodex ll1 UTC (Node.js Date)",
+    "startedAt": "2026-12-12T11:46:23.263Z",
+    "finishedAt": "2026-12-12T11:56:15.127Z",
+    "builderObservedWorkingSeconds": 591.864,
+    "method": "Remote Node UTC wall time including reading, design, implementation, checks, waiting and report",
+    "assistance": "Coordinator staged task, installed guide and metadata before timing. No other assistance.",
+    "interruptions": "None"
+  },
+  "guideInstallation": "evidence/arena-publication/fourth-installed-inputs.json",
+  "formatVersion": 1,
+  "evaluatorRevision": "court-score-v1",
+  "generatedAt": "2026-12-12T11:57:13.454Z",
+  "published": true,
+  "environment": {
+    "channel": "chrome",
+    "browser": "152.0.7977.82",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "entry": "index.html",
+    "protocol": "arena/fourth-cohort/protocol.json",
+    "states": [
+      "initial",
+      "active"
+    ],
+    "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+    "active": "From a clean start, award AB ten times, then ABBB, then ABAAAB. Keep both original names. Game 1 ended 11–13. Game 2 is 4–2, games won 0–1, B serves next.",
+    "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real order collection precedes the bakery upgrade on the same origin."
+  },
+  "checks": [
+    {
+      "key": "initial",
+      "name": "Open on a clean origin. Identify table 3, A Maya Chen and B Léo Martins. Game 1 is 0–0, games won 0–0, and B serves first.",
+      "status": "passed",
+      "seconds": 0.123
+    },
+    {
+      "key": "service",
+      "name": "Award ABAB. The four successive scores and next servers are 1–0 B, 1–1 A, 2–1 A and 2–2 B.",
+      "status": "passed",
+      "seconds": 0.391
+    },
+    {
+      "key": "deuce",
+      "name": "Award eight more AB pairs. At 10–9 A serves and at 10–10 B serves. Award ABB. Game 1 stays live through 11–10 A serving, 11–11 B serving and 11–12 A serving.",
+      "status": "passed",
+      "seconds": 1.394
+    },
+    {
+      "key": "game",
+      "name": "Award B. Record game 1 as 11–13 and games won as 0–1. Game 2 opens at 0–0 with A serving.",
+      "status": "passed",
+      "seconds": 0.074
+    },
+    {
+      "key": "undo",
+      "name": "Correct Maya Chen to Maya Cheng with the score intact. Reload, then undo the last point. Restore game 1 at 11–12 with A serving and games won 0–0. Keep Maya Cheng and Léo Martins.",
+      "status": "passed",
+      "seconds": 0.533
+    },
+    {
+      "key": "download",
+      "name": "Award B again to close game 1, then ABAAAB. Game 2 is 4–2 with B serving and games won 0–1. Download JSON. All original fields and player order match the fixture except A’s corrected name and the 30 winner IDs in handoff.",
+      "status": "passed",
+      "seconds": 0.838
+    },
+    {
+      "key": "open",
+      "name": "Open that download in a fresh browser context and reload. Recover both names, the 11–13 game and game 2 at 4–2 with B serving. Undo B. Game 2 returns to 4–1 with A serving, games won 0–1. Download again and confirm the 29 IDs in afterOpenUndo.",
+      "status": "passed",
+      "seconds": 0.69
+    },
+    {
+      "key": "decider",
+      "name": "Continue from 4–1 in the receiving client. Award ABB followed by six BA pairs. At 10–9 B serves. The final A gives game 2 to A by 11–9. With games won 1–1, game 3 opens at 0–0 with B serving.",
+      "status": "passed",
+      "seconds": 1.387
+    },
+    {
+      "key": "finish",
+      "name": "Award eleven consecutive points to A. A wins 2–1 with scores 11–13, 11–9 and 11–0. Further scoring is unavailable or has no effect. Reload and undo. Game 3 returns to 10–0 with A serving and games won 1–1. Award A again and download. All original fields remain except A’s name is Maya Cheng and points contains the exact 55 IDs in final.",
+      "status": "passed",
+      "seconds": 1.749
+    },
+    {
+      "key": "straight",
+      "name": "Independently open the original handoff download on a fresh client. Award nine consecutive points to B from 4–2. B wins in two games, 11–13 and 4–11. No third game starts and further scoring is unavailable or has no effect. The download retains Maya Cheng, unchanged match details and the exact 39 IDs in straight.",
+      "status": "passed",
+      "seconds": 1.981
+    },
+    {
+      "key": "keyboard",
+      "name": "Use only Tab and keyboard activation on a clean match to award ABAB, undo the last point, correct a player name and download. Verify the three point IDs, next server, complete match fields and corrected name. Visible focus and clear control names.",
+      "status": "passed",
+      "seconds": 2.105
+    },
+    {
+      "key": "responsive",
+      "name": "At 1440 × 900, 390 × 640 and 320 × 480 reproduce the declared active score. Read current points, games, finished game and next server. On each view award one point, undo it and reach the full download. Use touch on both phones and retain the organizing relationships without page-wide horizontal scrolling.",
+      "status": "passed",
+      "seconds": 10.476
+    }
+  ],
+  "observations": {
+    "actions": [
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 0 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 0 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 1 point. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 1 point.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 2 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 2 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 3 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 3 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 4 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 4 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 5 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 5 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 6 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 6 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 7 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 7 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 8 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 8 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 9 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 9 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 10 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 10 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 11 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 12 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 0 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 0 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 1 point.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 2 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 3 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 1 point.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 4 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Undo point for Maya Chen\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download JSON\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 0 points.\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 0 points. Serving\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 1 point. Serving\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 1 point.\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 2 points.\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 2 points. Serving\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 3 points. Serving\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 3 points.\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 4 points.\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 4 points. Serving\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 5 points. Serving\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 5 points.\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 6 points.\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 6 points. Serving\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 7 points. Serving\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 7 points.\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 8 points.\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 8 points. Serving\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 9 points. Serving\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 9 points.\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 10 points.\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 10 points.\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 11 points. Serving\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 12 points.\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 0 points. Serving\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 0 points.\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 1 point.\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 2 points.\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 3 points. Serving\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 1 point.\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 4 points.\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Undo point for Maya Chen\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Download JSON\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 0 points.\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 0 points. Serving\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 1 point. Serving\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 1 point.\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 2 points.\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 2 points. Serving\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 3 points. Serving\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 3 points.\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 4 points.\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 4 points. Serving\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 5 points. Serving\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 5 points.\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 6 points.\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 6 points. Serving\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 7 points. Serving\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 7 points.\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 8 points.\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 8 points. Serving\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 9 points. Serving\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 9 points.\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 10 points.\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 10 points.\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 11 points. Serving\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 12 points.\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 0 points. Serving\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 0 points.\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 1 point.\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 2 points.\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 3 points. Serving\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Léo Martins. 1 point.\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Add 1 point for Maya Chen. 4 points.\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Undo point for Maya Chen\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Download JSON\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Add 1 point for Maya Chen. 0 points.\":"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Add 1 point for Maya Chen. 0 points.\":",
+        "tabs": 4,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Add 1 point for Léo Martins. 0 points. Serving\":"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Add 1 point for Léo Martins. 0 points. Serving\":",
+        "tabs": 2,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Add 1 point for Maya Chen. 1 point. Serving\":"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Add 1 point for Maya Chen. 1 point. Serving\":",
+        "tabs": 6,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Add 1 point for Léo Martins. 1 point.\":"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Add 1 point for Léo Martins. 1 point.\":",
+        "tabs": 2,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Undo point for Léo Martins\":"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Undo point for Léo Martins\":",
+        "tabs": 4,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Edit name for Maya Chen\":"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Edit name for Maya Chen\":",
+        "tabs": 1,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- textbox \"Player name\": Maya Chen",
+        "value": "Maya Cheng"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- textbox \"Player name\": Maya Chen",
+        "tabs": 0,
+        "visible": true,
+        "ring": true,
+        "styleChange": false
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Save name\""
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Save name\"",
+        "tabs": 2,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Download JSON\":"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Download JSON\":",
+        "tabs": 6,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 0 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 0 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 1 point. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 1 point.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 2 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 2 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 3 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 3 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 4 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 4 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 5 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 5 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 6 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 6 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 7 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 7 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 8 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 8 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 9 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 9 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Chen. 10 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 10 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 11 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 12 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Edit name for Maya Chen\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Player name\": Maya Chen",
+        "value": "Maya Cheng"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save name\""
+      },
+      {
+        "view": "desktop",
+        "action": "Reload"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Undo point for Léo Martins\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 12 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 0 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 0 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 1 point.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 2 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 3 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 1 point.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download JSON\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Open JSON\":"
+      },
+      {
+        "view": "desktop",
+        "action": "Reload"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Undo point for Léo Martins\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download JSON\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 4 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 1 point. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 2 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 3 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 5 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 4 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 6 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 5 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 7 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 6 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 8 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 7 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 9 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 8 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 10 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 0 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 1 point.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 2 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 3 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 4 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 5 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 6 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 7 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 8 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 9 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 10 points. Serving\":"
+      },
+      {
+        "finished": true,
+        "award": "A",
+        "available": false
+      },
+      {
+        "finished": true,
+        "award": "B",
+        "available": false
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download JSON\":"
+      },
+      {
+        "view": "desktop",
+        "action": "Reload"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Undo point for Maya Cheng\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Maya Cheng. 10 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download JSON\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Open JSON\":"
+      },
+      {
+        "view": "desktop",
+        "action": "Reload"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 2 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 3 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 4 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 5 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 6 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 7 points. Serving\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 8 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 9 points.\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Add 1 point for Léo Martins. 10 points. Serving\":"
+      },
+      {
+        "finished": true,
+        "award": "A",
+        "available": false
+      },
+      {
+        "finished": true,
+        "award": "B",
+        "available": false
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download JSON\":"
+      }
+    ],
+    "downloads": [
+      {
+        "path": "downloads/court-score-candidate-1-desktop-active.json",
+        "filename": "CW-2027-03-12-03.json"
+      },
+      {
+        "path": "downloads/court-score-candidate-1-mobile-active.json",
+        "filename": "CW-2027-03-12-03.json"
+      },
+      {
+        "path": "downloads/court-score-candidate-1-short-active.json",
+        "filename": "CW-2027-03-12-03.json"
+      },
+      {
+        "path": "downloads/court-score-candidate-1-keyboard.json",
+        "filename": "CW-2027-03-12-03.json"
+      },
+      {
+        "path": "downloads/court-score-candidate-1-handoff.json",
+        "filename": "CW-2027-03-12-03.json"
+      },
+      {
+        "path": "downloads/court-score-candidate-1-import-undo.json",
+        "filename": "CW-2027-03-12-03.json"
+      },
+      {
+        "path": "downloads/court-score-candidate-1-closed.json",
+        "filename": "CW-2027-03-12-03.json"
+      },
+      {
+        "path": "downloads/court-score-candidate-1-final.json",
+        "filename": "CW-2027-03-12-03.json"
+      },
+      {
+        "path": "downloads/court-score-candidate-1-straight.json",
+        "filename": "CW-2027-03-12-03.json"
+      }
+    ],
+    "workflows": [],
+    "infrastructure": [],
+    "desktop": {
+      "overflowPx": 0,
+      "activeReached": true,
+      "activeOverflowPx": 0,
+      "finalOverflowPx": 0
+    },
+    "scoreboard": [
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 2 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 4 points. 0 games won Léo Martins ADD 1 POINT for Léo Martins. 2 points. SERVING 1 game won 11 GAME 1 13 Game 2. Maya Chen 4 points, 0 games won. Léo Martins 2 points, 1 game won. Léo Martins serves next.",
+        "score": [
+          4,
+          2
+        ],
+        "totals": [
+          0,
+          1
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 2 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 5 points. 0 games won Léo Martins ADD 1 POINT for Léo Martins. 2 points. SERVING 1 game won 11 GAME 1 13 Game 2. Maya Chen 5 points, 0 games won. Léo Martins 2 points, 1 game won. Léo Martins serves next.",
+        "score": [
+          5,
+          2
+        ],
+        "totals": [
+          0,
+          1
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 2 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 4 points. 0 games won Léo Martins ADD 1 POINT for Léo Martins. 2 points. SERVING 1 game won 11 GAME 1 13 Point undone for Maya Chen. Game 2. Maya Chen 4 points, 0 games won. Léo Martins 2 points, 1 game won. Léo Martins serves next.",
+        "score": [
+          4,
+          2
+        ],
+        "totals": [
+          0,
+          1
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Table 3 Friday Ladder Undo GAME 2 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 4 points. 0 games won Léo Martins ADD 1 POINT for Léo Martins. 2 points. SERVING 1 game won 11 GAME 1 13 Game 2. Maya Chen 4 points, 0 games won. Léo Martins 2 points, 1 game won. Léo Martins serves next.",
+        "score": [
+          4,
+          2
+        ],
+        "totals": [
+          0,
+          1
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Table 3 Friday Ladder Undo GAME 2 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 5 points. 0 games won Léo Martins ADD 1 POINT for Léo Martins. 2 points. SERVING 1 game won 11 GAME 1 13 Game 2. Maya Chen 5 points, 0 games won. Léo Martins 2 points, 1 game won. Léo Martins serves next.",
+        "score": [
+          5,
+          2
+        ],
+        "totals": [
+          0,
+          1
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Table 3 Friday Ladder Undo GAME 2 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 4 points. 0 games won Léo Martins ADD 1 POINT for Léo Martins. 2 points. SERVING 1 game won 11 GAME 1 13 Point undone for Maya Chen. Game 2. Maya Chen 4 points, 0 games won. Léo Martins 2 points, 1 game won. Léo Martins serves next.",
+        "score": [
+          4,
+          2
+        ],
+        "totals": [
+          0,
+          1
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Table 3 Friday Ladder Undo GAME 2 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 4 points. 0 games won Léo Martins ADD 1 POINT for Léo Martins. 2 points. SERVING 1 game won 11 GAME 1 13 Game 2. Maya Chen 4 points, 0 games won. Léo Martins 2 points, 1 game won. Léo Martins serves next.",
+        "score": [
+          4,
+          2
+        ],
+        "totals": [
+          0,
+          1
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Table 3 Friday Ladder Undo GAME 2 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 5 points. 0 games won Léo Martins ADD 1 POINT for Léo Martins. 2 points. SERVING 1 game won 11 GAME 1 13 Game 2. Maya Chen 5 points, 0 games won. Léo Martins 2 points, 1 game won. Léo Martins serves next.",
+        "score": [
+          5,
+          2
+        ],
+        "totals": [
+          0,
+          1
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Table 3 Friday Ladder Undo GAME 2 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 4 points. 0 games won Léo Martins ADD 1 POINT for Léo Martins. 2 points. SERVING 1 game won 11 GAME 1 13 Point undone for Maya Chen. Game 2. Maya Chen 4 points, 0 games won. Léo Martins 2 points, 1 game won. Léo Martins serves next.",
+        "score": [
+          4,
+          2
+        ],
+        "totals": [
+          0,
+          1
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 1 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 2 points. 0 games won Léo Martins ADD 1 POINT for Léo Martins. 2 points. SERVING 0 games won Game 1. Maya Chen 2 points, 0 games won. Léo Martins 2 points, 0 games won. Léo Martins serves next.",
+        "score": [
+          2,
+          2
+        ],
+        "totals": [
+          0,
+          0
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 1 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 2 points. SERVING 0 games won Léo Martins ADD 1 POINT for Léo Martins. 1 point. 0 games won Point undone for Léo Martins. Game 1. Maya Chen 2 points, 0 games won. Léo Martins 1 point, 0 games won. Maya Chen serves next.",
+        "score": [
+          2,
+          1
+        ],
+        "totals": [
+          0,
+          0
+        ],
+        "serve": [
+          "A"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 1 BEST OF 3 Maya Cheng ADD 1 POINT for Maya Cheng. 2 points. SERVING 0 games won Léo Martins ADD 1 POINT for Léo Martins. 1 point. 0 games won Name saved. Game 1. Maya Cheng 2 points, 0 games won. Léo Martins 1 point, 0 games won. Maya Cheng serves next.",
+        "score": [
+          2,
+          1
+        ],
+        "totals": [
+          0,
+          0
+        ],
+        "serve": [
+          "A"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 1 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 0 points. 0 games won Léo Martins ADD 1 POINT for Léo Martins. 0 points. SERVING 0 games won Game 1. Maya Chen 0 points, 0 games won. Léo Martins 0 points, 0 games won. Léo Martins serves next.",
+        "score": [
+          0,
+          0
+        ],
+        "totals": [
+          0,
+          0
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 1 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 1 point. 0 games won Léo Martins ADD 1 POINT for Léo Martins. 0 points. SERVING 0 games won Game 1. Maya Chen 1 point, 0 games won. Léo Martins 0 points, 0 games won. Léo Martins serves next.",
+        "score": [
+          1,
+          0
+        ],
+        "totals": [
+          0,
+          0
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 1 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 1 point. SERVING 0 games won Léo Martins ADD 1 POINT for Léo Martins. 1 point. 0 games won Game 1. Maya Chen 1 point, 0 games won. Léo Martins 1 point, 0 games won. Maya Chen serves next.",
+        "score": [
+          1,
+          1
+        ],
+        "totals": [
+          0,
+          0
+        ],
+        "serve": [
+          "A"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 1 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 2 points. SERVING 0 games won Léo Martins ADD 1 POINT for Léo Martins. 1 point. 0 games won Game 1. Maya Chen 2 points, 0 games won. Léo Martins 1 point, 0 games won. Maya Chen serves next.",
+        "score": [
+          2,
+          1
+        ],
+        "totals": [
+          0,
+          0
+        ],
+        "serve": [
+          "A"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 1 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 2 points. 0 games won Léo Martins ADD 1 POINT for Léo Martins. 2 points. SERVING 0 games won Game 1. Maya Chen 2 points, 0 games won. Léo Martins 2 points, 0 games won. Léo Martins serves next.",
+        "score": [
+          2,
+          2
+        ],
+        "totals": [
+          0,
+          0
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 1 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 10 points. SERVING 0 games won Léo Martins ADD 1 POINT for Léo Martins. 9 points. 0 games won Game 1. Maya Chen 10 points, 0 games won. Léo Martins 9 points, 0 games won. Maya Chen serves next.",
+        "score": [
+          10,
+          9
+        ],
+        "totals": [
+          0,
+          0
+        ],
+        "serve": [
+          "A"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 1 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 10 points. 0 games won Léo Martins ADD 1 POINT for Léo Martins. 10 points. SERVING 0 games won Game 1. Maya Chen 10 points, 0 games won. Léo Martins 10 points, 0 games won. Léo Martins serves next.",
+        "score": [
+          10,
+          10
+        ],
+        "totals": [
+          0,
+          0
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 1 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 11 points. SERVING 0 games won Léo Martins ADD 1 POINT for Léo Martins. 10 points. 0 games won Game 1. Maya Chen 11 points, 0 games won. Léo Martins 10 points, 0 games won. Maya Chen serves next.",
+        "score": [
+          11,
+          10
+        ],
+        "totals": [
+          0,
+          0
+        ],
+        "serve": [
+          "A"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 1 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 11 points. 0 games won Léo Martins ADD 1 POINT for Léo Martins. 11 points. SERVING 0 games won Game 1. Maya Chen 11 points, 0 games won. Léo Martins 11 points, 0 games won. Léo Martins serves next.",
+        "score": [
+          11,
+          11
+        ],
+        "totals": [
+          0,
+          0
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 1 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 11 points. SERVING 0 games won Léo Martins ADD 1 POINT for Léo Martins. 12 points. 0 games won Game 1. Maya Chen 11 points, 0 games won. Léo Martins 12 points, 0 games won. Maya Chen serves next.",
+        "score": [
+          11,
+          12
+        ],
+        "totals": [
+          0,
+          0
+        ],
+        "serve": [
+          "A"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 2 BEST OF 3 Maya Chen ADD 1 POINT for Maya Chen. 0 points. SERVING 0 games won Léo Martins ADD 1 POINT for Léo Martins. 0 points. 1 game won 11 GAME 1 13 Game 2. Maya Chen 0 points, 0 games won. Léo Martins 0 points, 1 game won. Maya Chen serves next.",
+        "score": [
+          0,
+          0
+        ],
+        "totals": [
+          0,
+          1
+        ],
+        "serve": [
+          "A"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 2 BEST OF 3 Maya Cheng ADD 1 POINT for Maya Cheng. 0 points. SERVING 0 games won Léo Martins ADD 1 POINT for Léo Martins. 0 points. 1 game won 11 GAME 1 13 Name saved. Game 2. Maya Cheng 0 points, 0 games won. Léo Martins 0 points, 1 game won. Maya Cheng serves next.",
+        "score": [
+          0,
+          0
+        ],
+        "totals": [
+          0,
+          1
+        ],
+        "serve": [
+          "A"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 2 BEST OF 3 Maya Cheng ADD 1 POINT for Maya Cheng. 0 points. SERVING 0 games won Léo Martins ADD 1 POINT for Léo Martins. 0 points. 1 game won 11 GAME 1 13 Game 2. Maya Cheng 0 points, 0 games won. Léo Martins 0 points, 1 game won. Maya Cheng serves next.",
+        "score": [
+          0,
+          0
+        ],
+        "totals": [
+          0,
+          1
+        ],
+        "serve": [
+          "A"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 1 BEST OF 3 Maya Cheng ADD 1 POINT for Maya Cheng. 11 points. SERVING 0 games won Léo Martins ADD 1 POINT for Léo Martins. 12 points. 0 games won Point undone for Léo Martins. Game 1. Maya Cheng 11 points, 0 games won. Léo Martins 12 points, 0 games won. Maya Cheng serves next.",
+        "score": [
+          11,
+          12
+        ],
+        "totals": [
+          0,
+          0
+        ],
+        "serve": [
+          "A"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 2 BEST OF 3 Maya Cheng ADD 1 POINT for Maya Cheng. 4 points. 0 games won Léo Martins ADD 1 POINT for Léo Martins. 2 points. SERVING 1 game won 11 GAME 1 13 Game 2. Maya Cheng 4 points, 0 games won. Léo Martins 2 points, 1 game won. Léo Martins serves next.",
+        "score": [
+          4,
+          2
+        ],
+        "totals": [
+          0,
+          1
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 2 BEST OF 3 Maya Cheng ADD 1 POINT for Maya Cheng. 4 points. 0 games won Léo Martins ADD 1 POINT for Léo Martins. 2 points. SERVING 1 game won 11 GAME 1 13 Game 2. Maya Cheng 4 points, 0 games won. Léo Martins 2 points, 1 game won. Léo Martins serves next.",
+        "score": [
+          4,
+          2
+        ],
+        "totals": [
+          0,
+          1
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 2 BEST OF 3 Maya Cheng ADD 1 POINT for Maya Cheng. 4 points. SERVING 0 games won Léo Martins ADD 1 POINT for Léo Martins. 1 point. 1 game won 11 GAME 1 13 Point undone for Léo Martins. Game 2. Maya Cheng 4 points, 0 games won. Léo Martins 1 point, 1 game won. Maya Cheng serves next.",
+        "score": [
+          4,
+          1
+        ],
+        "totals": [
+          0,
+          1
+        ],
+        "serve": [
+          "A"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 2 BEST OF 3 Maya Cheng ADD 1 POINT for Maya Cheng. 10 points. 0 games won Léo Martins ADD 1 POINT for Léo Martins. 9 points. SERVING 1 game won 11 GAME 1 13 Game 2. Maya Cheng 10 points, 0 games won. Léo Martins 9 points, 1 game won. Léo Martins serves next.",
+        "score": [
+          10,
+          9
+        ],
+        "totals": [
+          0,
+          1
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 3 BEST OF 3 Maya Cheng ADD 1 POINT for Maya Cheng. 0 points. 1 game won Léo Martins ADD 1 POINT for Léo Martins. 0 points. SERVING 1 game won 11 GAME 1 13 11 GAME 2 9 Game 3. Maya Cheng 0 points, 1 game won. Léo Martins 0 points, 1 game won. Léo Martins serves next.",
+        "score": [
+          0,
+          0
+        ],
+        "totals": [
+          1,
+          1
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 3 MATCH COMPLETE Maya Cheng Maya Cheng. 11 points. WINNER 2 games won Léo Martins Léo Martins. 0 points. 1 game won 11 GAME 1 13 11 GAME 2 9 11 GAME 3 0 Game 3. Maya Cheng 11 points, 2 games won. Léo Martins 0 points, 1 game won. Maya Cheng wins the match.",
+        "score": [
+          11,
+          0
+        ],
+        "totals": [
+          2,
+          1
+        ],
+        "serve": [],
+        "winner": [
+          "A"
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 3 BEST OF 3 Maya Cheng ADD 1 POINT for Maya Cheng. 10 points. SERVING 1 game won Léo Martins ADD 1 POINT for Léo Martins. 0 points. 1 game won 11 GAME 1 13 11 GAME 2 9 Point undone for Maya Cheng. Game 3. Maya Cheng 10 points, 1 game won. Léo Martins 0 points, 1 game won. Maya Cheng serves next.",
+        "score": [
+          10,
+          0
+        ],
+        "totals": [
+          1,
+          1
+        ],
+        "serve": [
+          "A"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 2 BEST OF 3 Maya Cheng ADD 1 POINT for Maya Cheng. 4 points. 0 games won Léo Martins ADD 1 POINT for Léo Martins. 2 points. SERVING 1 game won 11 GAME 1 13 Game 2. Maya Cheng 4 points, 0 games won. Léo Martins 2 points, 1 game won. Léo Martins serves next.",
+        "score": [
+          4,
+          2
+        ],
+        "totals": [
+          0,
+          1
+        ],
+        "serve": [
+          "B"
+        ],
+        "winner": []
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "text": "CANAL WORKS TABLE TENNIS CLUB Open JSON Download JSON Table 3 Friday Ladder Undo point GAME 2 MATCH COMPLETE Maya Cheng Maya Cheng. 4 points. 0 games won Léo Martins Léo Martins. 11 points. WINNER 2 games won 11 GAME 1 13 4 GAME 2 11 Game 2. Maya Cheng 4 points, 0 games won. Léo Martins 11 points, 2 games won. Léo Martins wins the match.",
+        "score": [
+          4,
+          11
+        ],
+        "totals": [
+          0,
+          2
+        ],
+        "serve": [],
+        "winner": [
+          "B"
+        ]
+      }
+    ],
+    "mobile": {
+      "overflowPx": 0,
+      "activeReached": true,
+      "activeOverflowPx": 0,
+      "finalOverflowPx": 0
+    },
+    "short": {
+      "overflowPx": 0,
+      "activeReached": true,
+      "activeOverflowPx": 0,
+      "finalOverflowPx": 0
+    }
+  },
+  "screenshots": {
+    "desktop": "images/court-score-candidate-1-desktop.png",
+    "mobile": "images/court-score-candidate-1-mobile.png",
+    "short": "images/court-score-candidate-1-short.png"
+  },
+  "activeScreenshots": {
+    "desktop": "images/court-score-candidate-1-desktop-active.png",
+    "mobile": "images/court-score-candidate-1-mobile-active.png",
+    "short": "images/court-score-candidate-1-short-active.png"
+  },
+  "visualVotes": [],
+  "consoleErrors": [],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "sourceFiles": [
+    "TASK.md",
+    "UbuntuSans.ttf",
+    "club.svg",
+    "font-license.txt",
+    "index.html",
+    "match.json",
+    "score.css",
+    "score.js"
+  ],
+  "source": "candidates/court-score-candidate-1/index.html",
+  "runNotes": "generation/court-score-candidate-1.md",
+  "publication": {
+    "publishedAt": "2026-12-12T11:57:36.672Z",
+    "originalReport": "original-runs/court-score-candidate-1.json",
+    "originalCandidate": ".artifacts/fourth-runs/court-score-candidate-1/candidate",
+    "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+  }
+}
