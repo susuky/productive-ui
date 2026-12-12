@@ -16,7 +16,7 @@
 <main class="player">
   <a href="./">← Subtitle Studio</a>
   <h1>Check your Sundown export</h1>
-  <p>Play the second bell. The edited caption should appear at <b>3.200 s</b> and disappear at <b>5.700 s</b>. Use the player’s captions menu to switch between the two tracks.</p>
+  <p id="demo-guidance">Play the second bell. The edited caption should appear at <b>3.200 s</b> and disappear at <b>5.700 s</b>. Use the player’s captions menu to switch between the two tracks.</p>
   <video controls playsinline preload="metadata" src="sundown.webm" aria-label="Sundown with selectable captions">
     <track kind="captions" src="timed.vtt" srclang="en" label="Edited · 中文 + English" default>
     <track kind="captions" src="sundown.vtt" srclang="en" label="Original · English">
@@ -40,6 +40,7 @@
   input.onchange = () => {
     const file = input.files[0]
     if (!file) return
+    document.getElementById('demo-guidance').hidden = true
     if (local) URL.revokeObjectURL(local.src)
     for (const track of player.textTracks) track.mode = 'disabled'
     player.querySelectorAll('track').forEach(track => track.remove())
