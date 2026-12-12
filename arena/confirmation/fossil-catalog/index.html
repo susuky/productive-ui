@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fieldbook · Fossil catalog</title>
+  <style>
+    * { box-sizing: border-box }
+    body { font: 16px/1.4 system-ui, sans-serif; color: #222; margin: auto; padding: 14px; max-width: 1100px }
+    header, .filters, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px }
+    header { justify-content: space-between; margin-bottom: 16px }
+    h1, h2, h3 { line-height: 1.2; margin: 0 }
+    h1 { font-size: 24px }
+    h2 { font-size: 20px }
+    h3 { font-size: 17px; margin-top: 18px }
+    button, input, select, textarea { font: inherit; color: inherit; max-width: 100%; padding: 6px }
+    input, select, textarea { width: 100%; min-width: 0 }
+    button { cursor: pointer }
+    :focus-visible { outline: 3px solid #165ca6; outline-offset: 2px }
+    label { display: grid; gap: 4px; min-width: 0 }
+    main { display: grid; gap: 20px; grid-template-columns: minmax(280px, 42%) 1fr; margin-top: 16px }
+    section { min-width: 0; align-self: start }
+    #records { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px }
+    #records button { display: block; width: 100%; text-align: left }
+    #records button[aria-current] { background: #e4eff9; border: 2px solid #2a5989 }
+    #detail { border: 1px solid #aaa; padding: 12px; overflow-wrap: anywhere }
+    dl { margin: 12px 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px }
+    dt { font-weight: 600 }
+    dd { margin: 0 }
+    #note, #history li { white-space: pre-wrap }
+    .dimensions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px }
+    .actions { margin-top: 10px }
+    #history { margin: 8px 0 0; padding-left: 18px }
+    #history:empty { display: none }
+    #feedback { margin-left: 8px }
+    @media (max-width: 740px) {
+      main { display: block }
+      #records { max-height: 145px; overflow: auto; padding: 5px }
+      #detail { margin-top: 12px }
+      .filters label { flex: 1 1 150px }
+      header span { display: none }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Fieldbook<span> · Fossil catalog</span></h1>
+    <button id="download" aria-label="Download catalog JSON">Download<span> catalog</span> JSON</button>
+  </header>
+  <div class="filters">
+    <label>Search specimens<input id="query" type="search"></label>
+    <label>Group<select id="group"><option value="">All groups</option></select></label>
+    <output id="count"></output>
+  </div>
+  <main>
+    <section aria-label="Specimens">
+      <ul id="records"></ul>
+    </section>
+    <section id="detail" aria-labelledby="identity" hidden>
+      <h2 id="identity"></h2>
+      <dl>
+        <dt>Locality</dt><dd id="locality"></dd>
+        <dt>Formation</dt><dd id="formation"></dd>
+        <dt>Age</dt><dd id="age"></dd>
+        <dt>Group</dt><dd id="kind"></dd>
+      </dl>
+      <div id="reading">
+        <dl>
+          <dt>Length</dt><dd id="length"></dd>
+          <dt>Width</dt><dd id="width"></dd>
+          <dt>Note</dt><dd id="note"></dd>
+        </dl>
+        <button id="edit">Edit record</button><span role="status" id="feedback"></span>
+      </div>
+      <form id="editor" hidden>
+        <div class="dimensions">
+          <label>Length (mm)<input id="edit-length" type="number" min="0" step="any" required></label>
+          <label>Width (mm)<input id="edit-width" type="number" min="0" step="any" required></label>
+        </div>
+        <label>Note<textarea id="edit-note" rows="4"></textarea></label>
+        <div class="actions"><button type="submit">Save</button><button type="button" id="cancel">Cancel</button></div>
+      </form>
+      <h3>Record history</h3>
+      <p id="no-history">No edits yet.</p>
+      <ol id="history"></ol>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
