@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Crumb pickups</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="undo-icon" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10c5 0 7 3 7 7v2"/></symbol>
+  <symbol id="open-icon" viewBox="0 0 24 24"><path d="M3 19V6q0-2 2-2h5l2 3h7q2 0 2 2M3 19q0 1 2 1h14l3-9H6z"/></symbol>
+  <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
+  <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="edit-icon" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4q1-1 2 0l2 2q1 1 0 2L9 19zM14 6l4 4"/></symbol>
+  <symbol id="check-icon" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6"/></symbol>
+  <symbol id="bag-icon" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3zM8 10V6a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="close-icon" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+</svg>
+<header>
+  <div class="wordmark">Crumb<svg viewBox="0 0 26 32" aria-hidden="true"><path d="M4 14C0 11 3 0 6 1s0 12-2 13Zm5 2C7 13 19 4 21 8s-9 10-12 8Zm2 6c1-3 14-2 14 2s-16 0-14-2Z"/></svg></div>
+  <div class="title"><h1>Saturday pickups</h1><span id="batchDate"></span></div>
+  <div class="tools">
+    <button id="undo" disabled aria-label="Undo last pickup" title="Undo last pickup"><svg><use href="#undo-icon"/></svg><span>Undo<span> last pickup</span></span></button>
+    <button id="open" aria-label="Open orders from JSON file" title="Open orders from JSON file"><svg><use href="#open-icon"/></svg><span>Open file</span></button>
+    <input type="file" hidden accept=".json,application/json" id="file">
+    <button id="download" disabled aria-label="Download all orders" title="Download all orders"><svg><use href="#download-icon"/></svg><span>Download<span> all orders</span></span></button>
+  </div>
+</header>
+<main>
+  <section class="cloth" aria-labelledby="day-title">
+    <div class="intro"><h2 id="day-title">Left to collect</h2><p>All-day totals</p></div>
+    <ul id="totals"></ul>
+  </section>
+  <form role="search" class="filterbar">
+    <label class="search">
+      <svg aria-hidden="true"><use href="#search-icon"/></svg>
+      <input type="search" id="query" placeholder="Customer or order number" aria-label="Search orders by customer or order number">
+    </label>
+    <fieldset id="filter" aria-label="Order status">
+      <label><input type="radio" name="status" value="all" checked>All <span></span></label>
+      <label><input type="radio" name="status" value="outstanding">Outstanding <span></span></label>
+      <label><input type="radio" name="status" value="collected">Collected <span></span></label>
+    </fieldset>
+  </form>
+  <p role="alert" id="problem"></p>
+  <section aria-label="Pickup orders">
+    <div class="head row"><span>Pickup</span><span>Customer</span><span>Product</span><span>Ordered</span><span>Collected</span><span>Left</span></div>
+    <div id="orders"></div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<dialog aria-labelledby="action">
+  <form id="adjust" novalidate>
+    <button type="button" aria-label="Close" id="close"><svg><use href="#close-icon"/></svg></button>
+    <p id="who"></p>
+    <h2 id="action"></h2>
+    <p id="detail"></p>
+    <div id="quantity">
+      <label for="qty" id="label"></label>
+      <div class="stepper">
+        <button type="button" id="less" aria-label="Decrease quantity">−</button>
+        <input type="number" inputmode="numeric" step="1" id="qty" aria-describedby="detail issue" required>
+        <button type="button" id="more" aria-label="Increase quantity">+</button>
+      </div>
+    </div>
+    <p role="alert" id="issue"></p>
+    <div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary" id="confirm"></button></div>
+  </form>
+</dialog>
+</body>
+</html>
