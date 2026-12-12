@@ -1,0 +1,262 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #153644;
+  --paper: #fff;
+  --wash: #eff4f5;
+  --quiet: #516874;
+  --edge: #c4d1d5;
+  --pass: #04694c;
+  --fail: #a62743;
+  --focus: #2851c5;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.4 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+body { margin: auto; width: min(90%, 1296px) }
+h1,h2,p { margin: 0 }
+h2 { font-size: clamp(28px, 2.5vw, 36px); line-height: 1.1; letter-spacing: -.045em }
+svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none }
+.symbols { position: absolute; width: 0; height: 0 }
+button,input { color: inherit; font: inherit; padding: 0; border: 0; background: transparent }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; cursor: pointer; font-size: 15px; font-weight: 600 }
+button:disabled { opacity: .55; cursor: default }
+a { color: inherit; text-underline-offset: .2em }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 2px white }
+.mast, .heading, .context, footer, .reading, .actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mast, .heading, .reading { justify-content: space-between }
+.mast { padding: 24px 0; border-bottom: 1px solid var(--edge) }
+h1 { display: flex; line-height: 1; font-size: 26px; letter-spacing: -.055em; border: 2px solid var(--ink); border-radius: 5px; overflow: hidden }
+h1 span { padding: 3px 7px 6px 6px }
+h1 span:first-child { color: white; background: var(--ink); padding-left: 5px }
+#download, .actions [type=submit] { color: white; border-radius: 7px; padding: 0 19px; background: var(--ink) }
+#download:hover, .actions [type=submit]:hover { background: #285664 }
+.smallScreen { display: none }
+main { display: grid; grid-template-columns: minmax(0, 1.81fr) minmax(350px, 1fr); gap: clamp(26px, 3.5vw, 58px); padding: 32px 0 38px }
+#palette { padding-top: 28px }
+#pairName { color: var(--ink) }
+.context { color: var(--quiet); margin: 7px 0 22px; font-size: 15px }
+#summary { display: flex; align-items: center; gap: 18px }
+.verdict { display: inline-flex; align-items: center; gap: 5px; font-weight: 600 }
+.verdict svg { border-radius: 100%; width: 17px; height: 17px; stroke: white; stroke-width: 3 }
+.pass { color: var(--pass) }
+.fail { color: var(--fail) }
+.pass svg { background-color: var(--pass) }
+.fail svg { background-color: var(--fail) }
+
+/* Row and column controls share their axes with the specimens. */
+table { width: 100%; table-layout: fixed; border-spacing: 0 }
+td,th { padding: 0; vertical-align: middle; font-weight: 400 }
+thead td { width: 20%; text-align: left }
+.axes { display: grid; gap: 2px; color: var(--quiet); font-size: 14px }
+thead th { padding-bottom: 10px }
+.colorName {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px auto 16px;
+  gap: 0 9px;
+  justify-content: center;
+  align-items: center;
+  padding: 7px;
+  margin: auto;
+  border-radius: 7px;
+  font-size: 17px;
+  text-align: left;
+}
+.colorName:hover { background: var(--wash) }
+tbody .colorName { margin-left: -7px }
+.ink { height: 33px; border: 1px solid #10272f33; border-radius: 5px; grid-row: span 2 }
+.name { align-self: end }
+.value { grid-row: 2; grid-column: 2 / 4; font-size: 13px; font-weight: 400; color: var(--quiet) }
+.colorName svg { width: 14px; height: 14px; color: var(--quiet) }
+tbody td { border-right: 1px solid #1838442b; border-bottom: 1px solid #1838442b }
+tbody td:nth-child(2) { border-left: 1px solid var(--edge) }
+tbody tr:first-child td { border-top: 1px solid #1838442b }
+tbody tr:first-child td:nth-child(2) { border-top-left-radius: 12px }
+tbody tr:first-child td:last-child { border-top-right-radius: 12px }
+tbody tr:last-child td:nth-child(2) { border-bottom-left-radius: 12px }
+tbody tr:last-child td:last-child { border-bottom-right-radius: 12px }
+.pair {
+  position: relative;
+  border-radius: inherit;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: clamp(129px, 16vh, 158px);
+  gap: 12px;
+  font-weight: 400;
+}
+.sample { font: normal clamp(60px, 5.1vw, 76px)/1.08 'Nimbus Roman', 'Times New Roman', serif; letter-spacing: -.07em; padding-right: .06em }
+.score { display: flex; align-items: center; gap: 12px; color: #000 }
+.score .verdict { color: inherit; font-weight: 400 }
+.score svg { width: 16px; height: 16px }
+.dark .score { color: #fff }
+.dark svg { outline: 1px solid white }
+.pair[aria-current]::after, .pair:hover::after {
+  content: '';
+  border-radius: inherit;
+  position: absolute;
+  inset: -1px;
+  box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 4px white;
+}
+.pair:hover::after { box-shadow: inset 0 0 0 3px var(--focus), inset 0 0 0 4px white }
+.pair:focus-visible { z-index: 1 }
+.tip { display: flex; gap: 8px; margin-top: 18px; font-size: 14px; color: var(--quiet) }
+.tip svg { width: 16px; height: 18px }
+
+/* Shared controls stay on neutral paper while the selected pair changes. */
+#calculator { align-self: start; background-color: var(--wash); border-radius: 18px; padding: 28px clamp(19px, 2.15vw, 34px) }
+.preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: repeating-conic-gradient(#eee 0% 25%, white 25% 50%) 0 0 / 16px 16px;
+}
+#backgroundDisplay { padding: 27px 18px; display: grid; gap: 6px; align-content: center; min-height: 152px }
+.specimen { display: flex; align-items: center; gap: 12px; font: 50px/1 'Nimbus Roman', 'Times New Roman', serif; letter-spacing: -.05em }
+.bird { fill: currentColor; stroke: none; width: 30%; height: 61px }
+#backgroundDisplay p { font-size: 16px }
+.controls { display: grid; grid-template-columns: minmax(0, 1fr) 60px; gap: 17px 14px; margin: 23px 0; align-items: center }
+.foreground,.background { grid-column: 1 }
+label { display: inline-block; font-size: 15px; font-weight: 600; margin-bottom: 5px }
+.input-wrapper { display: flex; align-items: center; gap: 8px; border: 1px solid #90a6af; border-radius: 8px; background: var(--paper) }
+.input-wrapper:has([aria-invalid=true]) { border-color: var(--fail) }
+.input-wrapper:focus-within { outline: 3px solid var(--focus); outline-offset: 2px }
+.text-input, #hex { min-width: 0; width: 100%; padding: 0 7px 0 0; height: 46px; font-size: 18px; outline: none; box-shadow: none }
+.color-picker, #swatch { flex: none; appearance: none; height: 44px; width: 44px; padding: 5px; margin: 0 }
+.color-picker { cursor: pointer }
+.color-picker::-webkit-color-swatch-wrapper { padding: 0 }
+.color-picker::-webkit-color-swatch { border: 1px solid #0002; border-radius: 5px }
+.light { color: var(--quiet); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 13px; margin-top: 5px }
+.rl { font-weight: 600 }
+#swap { grid-row: 1 / 3; grid-column: 2; border: 1px solid #90a6af; border-radius: 10px; background: white; flex-direction: column; gap: 3px; padding: 10px 0; font-size: 14px }
+#swap svg { height: 24px; width: 24px }
+#swap:hover { border-color: var(--ink) }
+.reading { border-top: 1px solid var(--edge); padding-top: 14px }
+.contrast { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px }
+.contrast strong { font-size: 32px; line-height: 1.2; letter-spacing: -.04em }
+#decision { font-weight: 600 }
+.error:empty { display: none }
+#copyLink { white-space: nowrap; font-size: 14px }
+#copyLink:hover,.smallScreen:hover,#cancelEdit:hover { text-decoration: underline }
+#results { font-size: 14px; margin-top: 5px; color: var(--quiet); overflow-wrap: anywhere }
+#results ul { margin: 4px 0 0; padding-left: 20px }
+#preciseContrast { color: var(--ink) }
+#wcag { display: block; margin-top: 5px }
+footer { border-top: 1px solid var(--edge); padding: 18px 0; color: var(--quiet); font-size: 14px; gap: 12px 26px; flex-wrap: wrap }
+.siege { display: flex; align-items: center; gap: 9px; margin-left: auto; text-decoration: none; font-weight: 600 }
+.siege img { width: 26px; height: 26px }
+dialog { width: min(390px, 93%); max-width: none; padding: 26px; color: var(--ink); border: 0; border-radius: 16px }
+dialog::backdrop { background: #0c2634a1 }
+dialog h2 { font-size: 28px }
+dialog p { font-size: 15px; color: var(--quiet); margin: 8px 0 18px }
+#swatch { border: 5px solid white; border-radius: 10px; box-shadow: inset 0 0 0 1px #0002 }
+#hint { font-size: 14px }
+form:has([aria-invalid=true]) #hint { color: var(--fail) }
+.actions { justify-content: end; gap: 24px; margin-top: 22px }
+
+@media (max-width: 1170px) {
+  body { width: 94% }
+  .colorName { grid-template-columns: 21px auto 14px; gap: 0 5px; font-size: 16px }
+  .score { gap: 6px; font-size: 14px }
+  #summary { gap: 12px; font-size: 14px }
+}
+@media (max-width: 940px) {
+  body { max-width: 670px }
+  main { display: block; padding: 20px 0 24px }
+  .mast { padding: 15px 0 }
+  .smallScreen { display: inline-flex; gap: 1px }
+  .smallScreen svg { width: 16px; height: 16px }
+  #palette { padding: 0 }
+  body:not(.showCalculator) #calculator, .showCalculator #palette { display: none }
+  #palette { display: grid; grid-template-columns: 1fr auto }
+  #palette .heading { display: contents }
+  #projectTitle { align-self: center }
+  #toCalculator { justify-self: end }
+  #palette .context { grid-row: 2; grid-column: 1; margin: 8px 0 16px }
+  #summary { grid-row: 2; grid-column: 2; align-self: center; justify-self: end; margin: 8px 0 16px }
+  table,.tip { grid-column: 1/-1 }
+  #calculator { padding-top: 17px }
+  #calculatorTitle:focus { outline: none; box-shadow: none }
+  #calculatorTitle:focus-visible { text-decoration: underline; text-underline-offset: 4px }
+  .siege { margin-left: 0 }
+}
+@media (max-width: 550px) {
+  body { width: calc(100% - 28px) }
+  .mast { padding: 9px 0 }
+  h1 { font-size: 20px }
+  h1 span { padding: 3px 5px 5px }
+  #download { padding: 0 11px; font-size: 14px; gap: 6px }
+  #download svg { width: 17px }
+  h2 { font-size: 25px }
+  main { padding: 11px 0 17px }
+  .context, #summary { font-size: 13px }
+  #palette .context,#summary { margin: 4px 0 13px }
+  #summary { gap: 8px }
+  .verdict { gap: 3px }
+  .verdict svg { width: 14px; height: 14px }
+  .axes { font-size: 12px; gap: 5px }
+  thead td { width: 22% }
+  thead th { padding-bottom: 5px }
+  .colorName { font-size: 14px; grid-template-columns: auto 13px; gap: 2px 4px; padding: 5px 2px }
+  .colorName .ink { grid-row: 1; grid-column: 1/-1; height: 12px; border-radius: 3px }
+  .name { grid-row: 2 }
+  .value { grid-row: 3; grid-column: 1/-1; font-size: 12px }
+  .colorName svg { width: 12px; height: 12px }
+  tbody .colorName { margin-left: -2px }
+  .sample { font-size: 46px }
+  .pair { height: clamp(94px, 18vh, 136px); gap: 8px }
+  .score { flex-direction: column; font-size: 14px; gap: 2px }
+  .score .verdict { font-size: 13px }
+  .tip { font-size: 13px; margin-top: 12px }
+  footer { gap: 5px 17px; font-size: 13px; padding: 11px 0 }
+  footer a { padding: 7px 0 }
+  footer span { width: 100% }
+  #calculator { padding: 8px 14px 17px; margin: 0 -5px; border-radius: 13px }
+  #calculator .context { margin: 0 0 12px }
+  #backgroundDisplay { min-height: 103px; padding: 13px 12px }
+  .specimen { font-size: 39px }
+  .bird { height: 44px }
+  #backgroundDisplay p { font-size: 14px }
+  .controls { gap: 11px 10px; margin: 15px 0; grid-template-columns: minmax(0, 1fr) 53px }
+  label { margin-bottom: 2px; font-size: 14px }
+  .text-input { font-size: 16px; height: 44px }
+  .input-wrapper { gap: 3px }
+  .light { font-size: 12px; gap: 0 5px; margin-top: 3px }
+  .reading { padding-top: 5px }
+  .contrast strong { font-size: 27px }
+  #results { font-size: 13px }
+}
+@media (max-width: 374px) {
+  body { width: calc(100% - 18px) }
+  .mast { padding: 5px 0 }
+  h1 { font-size: 18px }
+  #download { font-size: 13px; padding: 0 9px; gap: 4px }
+  h2 { font-size: 22px }
+  .context, #summary { font-size: 12px }
+  .smallScreen { font-size: 14px }
+  main { padding: 6px 0 10px }
+  .colorName { font-size: 13px; gap: 1px 2px }
+  .colorName .value { font-size: 11px }
+  .colorName .ink { height: 9px }
+  .sample { font-size: 37px; line-height: 1.08 }
+  .score { font-size: 13px; gap: 0 }
+  .pair { gap: 4px; height: clamp(90px, 18vh, 122px) }
+  .axes { font-size: 11px }
+  .verdict svg { width: 13px; height: 13px }
+  #calculator { margin: 0; padding: 4px 10px 13px }
+  #calculator .context { margin-bottom: 9px }
+  #backgroundDisplay { padding: 9px 12px; min-height: 86px; gap: 3px }
+  .controls { margin: 9px 0; gap: 8px }
+  .light { font-size: 11.5px }
+  .contrast strong { font-size: 23px }
+  .contrast { font-size: 14px; column-gap: 6px }
+  #copyLink { font-size: 13px; gap: 4px }
+  dialog { padding: 19px }
+}
+

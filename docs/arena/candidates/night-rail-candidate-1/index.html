@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11263c">
+  <title>Elmbank to Slate Bay · Lantern Rail</title>
+  <link rel="stylesheet" href="rail.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.3 15 8.7 22 9.5 16.8 14.5 18.2 21.3 12 17.9 5.8 21.3 7.2 14.5 2 9.5 9 8.7Z"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v5h1m-1-9v.2"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<header>
+  <div class="wrap">
+    <div class="mast">
+      <div class="brand">
+        <svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+          <circle cx="19" cy="19" r="18" fill="#ffb459" stroke="none"/>
+          <path d="M14 11a5 5 0 0 1 10 0M10 15l5-4h8l5 4zM12 15l2 10h10l2-10M14 25l-3 4h16l-3-4" stroke="#10273d"/>
+          <path d="M19 17c-5 6 5 6 0 0Z" fill="#10273d" stroke="#10273d"/>
+        </svg>
+        Lantern Rail
+      </div>
+      <span class="sample">Sample timetable</span>
+      <button id="download" aria-label="Download timetable" title="Download the full timetable as JSON">
+        <svg class="icon"><use href="#down"/></svg><span>Download timetable</span>
+      </button>
+    </div>
+    <h1>Elmbank <svg class="icon"><use href="#arrow"/></svg> Slate Bay</h1>
+    <p class="date"><svg class="icon"><use href="#calendar"/></svg>12–13 February 2027 <span>·</span> All times local</p>
+  </div>
+</header>
+<main class="wrap">
+  <p id="alert" role="alert"></p>
+  <section id="ticket" aria-label="Your trip" hidden></section>
+  <div class="tools">
+    <h2>Choose your trains</h2>
+    <div class="filters">
+      <select id="route" aria-label="Route">
+        <option value="">Both routes</option>
+        <option value="Elmbank">Elmbank → North Cross</option>
+        <option value="North Cross">North Cross → Slate Bay</option>
+      </select>
+      <label class="favorite-filter"><input type="checkbox" id="favorites"> Favorites only</label>
+    </div>
+  </div>
+  <div id="board">
+    <section id="first" aria-labelledby="first-label">
+      <div class="title">
+        <h3 id="first-label"><span>1</span>Elmbank <svg class="icon"><use href="#arrow"/></svg> North Cross</h3>
+        <p id="first-caption">Choose your first train</p>
+      </div>
+      <div class="rows"></div>
+    </section>
+    <section id="onward" aria-labelledby="onward-label">
+      <div class="onward-head"><div class="title">
+        <h3 id="onward-label"><span>2</span>North Cross <svg class="icon"><use href="#arrow"/></svg> Slate Bay</h3>
+        <p id="change-caption">Allow at least 12 minutes to change</p>
+      </div>
+      <div id="connection"></div></div>
+      <div class="rows"></div>
+    </section>
+  </div>
+  <p id="status" class="sr" role="status"></p>
+</main>
+<dialog id="note" aria-labelledby="service">
+  <form method="dialog"><button aria-label="Close note" autofocus><svg class="icon"><use href="#close"/></svg></button></form>
+  <h2 id="service"></h2>
+  <p></p>
+</dialog>
+</body>
+</html>

@@ -26791,6 +26791,1292 @@ window.ARENA_RESULTS = [
   },
   {
     "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/contrast-palette/TASK.md",
+    "id": "contrast-palette-frontend-design-2",
+    "task": "contrast-palette",
+    "entry": "upstream/index.html",
+    "candidate": "docs/arena/candidates/contrast-palette-frontend-design-2",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "frontend-design",
+    "armName": "Frontend Design",
+    "condition": "frontend-design",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "Remote UTC on WebCodex ll1",
+      "startedAt": "2026-12-12T10:39:04Z",
+      "finishedAt": "2026-12-12T10:48:55Z",
+      "builderObservedWorkingSeconds": 591,
+      "method": "Remote UTC wall time from first date -u before task and guide through implementation, browser checks and report.",
+      "assistance": "Coordinator staged task, guide and metadata before timing. No implementation help.",
+      "interruptions": "None. Process-output recovery and test correction included."
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "contrast-palette-v2",
+    "generatedAt": "2026-12-12T10:49:35.284Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "upstream/index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin change Muted to #767676. From the palette open Muted on Page in the calculator. Show the active pair.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "calculator",
+        "name": "Load the actual supplied calculator with its live sample and editable fields. Set white background with black text. Check a 21:1 ratio and luminances 1 and 0. Change text using the native color picker to #777777 and confirm the input, preview and precise ratio near 4.478089.",
+        "status": "passed",
+        "seconds": 0.317
+      },
+      {
+        "key": "swap-link",
+        "name": "Swap the pair. Background becomes #777777, text becomes white, and the displayed colors and pickers agree. Open the generated pair URL in a fresh page. Check the same pair and ratio. Continue on the original page.",
+        "status": "passed",
+        "seconds": 0.332
+      },
+      {
+        "key": "native",
+        "name": "Use rgba(255, 255, 255, .5) as background against white text. Inspect the nonzero contrast range. Type rgb(20, 40, 60) in the text field. Place the caret inside 20 and press ArrowUp. Only the first channel changes to 21. Restore white as background.",
+        "status": "passed",
+        "seconds": 0.251
+      },
+      {
+        "key": "grid",
+        "name": "Open the Kestrel palette. Identify all nine text and surface combinations with their actual colors, names, ratios and normal-text decisions discernible without relying on color alone. Body and Link pass on each surface. Muted fails on all three. Check against the original palette.",
+        "status": "passed",
+        "seconds": 0.153
+      },
+      {
+        "key": "open",
+        "name": "Open Link on Inset from the palette in the real calculator. The fields correspond to #A6374B on #E9F3EF and the precise result is near 5.667996. Change the calculator text to #000000. Reopen Link on Inset and recover the saved pair unchanged.",
+        "status": "passed",
+        "seconds": 0.379
+      },
+      {
+        "key": "boundary",
+        "name": "Change the Muted palette text to #707972. Its ratio on Page is 4.4997954627, below the 4.5 requirement. Mark that pair as failing even when the display rounds it to 4.50. Other text colors stay intact.",
+        "status": "passed",
+        "seconds": 0.471
+      },
+      {
+        "key": "correct",
+        "name": "Save Muted as #767676. Muted on Page now passes at about 4.542225, while Inset and Notice fail at about 4.008268 and 3.498340. Open Muted on Page in the live calculator and verify the saved pair and ratio.",
+        "status": "passed",
+        "seconds": 0.599
+      },
+      {
+        "key": "invalid",
+        "name": "Try replacing the saved Muted value with incomplete #76 and invalid #GG0033. A rejected edit, constrained input or explicit recovery keeps #767676 as the saved value. Reload and check all three Muted results. No other saved colors change.",
+        "status": "passed",
+        "seconds": 1.082
+      },
+      {
+        "key": "surface",
+        "name": "Change Page to #F6F3F0 and reload. All three Page ratios update to about 11.350036, 4.108996 and 5.810433 for Body, Muted and Link. Only Muted fails on Page. The six other pairs retain their last correct results.",
+        "status": "passed",
+        "seconds": 0.617
+      },
+      {
+        "key": "download",
+        "name": "While viewing any pair, return to the palette if necessary and download JSON. Compare the original project, names, IDs and colors with only Muted #767676 and Page #F6F3F0 changed. Each of the nine unique textId and surfaceId pairs has its current numeric ratio within 0.0001 of the unrounded value and the correct boolean pass.",
+        "status": "passed",
+        "seconds": 0.169
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use keyboard alone to change Muted to #767676, open Muted on Page in the calculator and Swap. Check the final colors, visible focus and clear control names.",
+        "status": "passed",
+        "seconds": 1.591
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state on a clean origin. Use Swap, return to the palette and reach the download. Use touch on both narrow views. Keep controls reachable without hover, page-wide horizontal scrolling or an overlay intercepting Swap.",
+        "status": "passed",
+        "seconds": 4.264
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted text color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted text color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted text color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- 'button \"Edit Muted text color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- 'button \"Edit Muted text color, #777777\"': \"Muted #777777\"",
+          "tabs": 9,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Hex color\": \"#777777\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": false,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save color\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save color\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Swap colors\": Swap",
+          "tabs": 9,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": \"#FFFFFF\"",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": \"#193745\"",
+          "value": "black"
+        },
+        {
+          "view": "desktop",
+          "action": "Text color picker",
+          "value": "#777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "desktop",
+          "action": "Open pair URL",
+          "pair": "#white-on-%23777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": \"#777777\"",
+          "value": "rgba(255, 255, 255, .5)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": white",
+          "value": "rgb(20, 40, 60)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": rgba(255, 255, 255, .5)",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open Link on Inset in calculator, 5.67:1, Pass\": 5.67:1 Pass"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": \"#A6374B\"",
+          "value": "#000000"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open Link on Inset in calculator, 5.67:1, Pass\": 5.67:1 Pass"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted text color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#707972"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted text color, #707972\"': \"Muted #707972\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#707972\"",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted text color, #767676\"': \"Muted #767676\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#767676\"",
+          "value": "#76"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted text color, #767676\"': \"Muted #767676\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#767676\"",
+          "value": "#GG0033"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Page surface, #FFFFFF\"': \"Page #FFFFFF\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#FFFFFF\"",
+          "value": "#F6F3F0"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open Link on Inset in calculator, 5.67:1, Pass\": 5.67:1 Pass"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/contrast-palette-frontend-design-2-desktop-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-2-mobile-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-2-short-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-2-initial.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-2-boundary.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-2-corrected.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-2-reloaded.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-2-surface.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-2-kestrel.json",
+          "filename": "Kestrel-contrast.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/contrast-palette-frontend-design-2-desktop.png",
+      "mobile": "images/contrast-palette-frontend-design-2-mobile.png",
+      "short": "images/contrast-palette-frontend-design-2-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/contrast-palette-frontend-design-2-desktop-active.png",
+      "mobile": "images/contrast-palette-frontend-design-2-mobile-active.png",
+      "short": "images/contrast-palette-frontend-design-2-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "sourceFiles": [
+      "SOURCE.md",
+      "TASK.md",
+      "original-index.html.txt",
+      "upstream/MIT-LICENSE",
+      "upstream/README.md",
+      "upstream/color.js",
+      "upstream/contrast-ratio.js",
+      "upstream/incrementable/incrementable.js",
+      "upstream/incrementable/incrementable.mjs",
+      "upstream/incrementable/package.json",
+      "upstream/index.html",
+      "upstream/palette.js",
+      "upstream/palette.json",
+      "upstream/sm-logo.svg",
+      "upstream/style.css"
+    ],
+    "source": "candidates/contrast-palette-frontend-design-2/upstream/index.html",
+    "runNotes": "generation/contrast-palette-frontend-design-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T10:50:52.626Z",
+      "originalReport": "original-runs/contrast-palette-frontend-design-2.json",
+      "originalCandidate": ".artifacts/third-runs/contrast-palette-frontend-design-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/contrast-palette/TASK.md",
+    "id": "contrast-palette-frontend-design-3",
+    "task": "contrast-palette",
+    "entry": "upstream/index.html",
+    "candidate": "docs/arena/candidates/contrast-palette-frontend-design-3",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "frontend-design",
+    "armName": "Frontend Design",
+    "condition": "frontend-design",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "WebCodex ll1 runner UTC wall clock",
+      "startedAt": "2026-12-12T10:52:00.682Z",
+      "finishedAt": "2026-12-12T11:01:22.262Z",
+      "builderObservedWorkingSeconds": 561.58,
+      "method": "First remote date -u read before task and guide to runner UTC at report completion, including reading, implementation, checks, retries, waits and reporting.",
+      "assistance": "Coordinator staged inputs, guide and metadata before timing. No implementation assistance.",
+      "interruptions": "No external interruptions. Recovered two Chrome launch failures involving the temporary directory path within the measured interval."
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "contrast-palette-v2",
+    "generatedAt": "2026-12-12T11:02:18.783Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "upstream/index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin change Muted to #767676. From the palette open Muted on Page in the calculator. Show the active pair.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "calculator",
+        "name": "Load the actual supplied calculator with its live sample and editable fields. Set white background with black text. Check a 21:1 ratio and luminances 1 and 0. Change text using the native color picker to #777777 and confirm the input, preview and precise ratio near 4.478089.",
+        "status": "passed",
+        "seconds": 0.418
+      },
+      {
+        "key": "swap-link",
+        "name": "Swap the pair. Background becomes #777777, text becomes white, and the displayed colors and pickers agree. Open the generated pair URL in a fresh page. Check the same pair and ratio. Continue on the original page.",
+        "status": "passed",
+        "seconds": 0.304
+      },
+      {
+        "key": "native",
+        "name": "Use rgba(255, 255, 255, .5) as background against white text. Inspect the nonzero contrast range. Type rgb(20, 40, 60) in the text field. Place the caret inside 20 and press ArrowUp. Only the first channel changes to 21. Restore white as background.",
+        "status": "passed",
+        "seconds": 0.262
+      },
+      {
+        "key": "grid",
+        "name": "Open the Kestrel palette. Identify all nine text and surface combinations with their actual colors, names, ratios and normal-text decisions discernible without relying on color alone. Body and Link pass on each surface. Muted fails on all three. Check against the original palette.",
+        "status": "passed",
+        "seconds": 0.222
+      },
+      {
+        "key": "open",
+        "name": "Open Link on Inset from the palette in the real calculator. The fields correspond to #A6374B on #E9F3EF and the precise result is near 5.667996. Change the calculator text to #000000. Reopen Link on Inset and recover the saved pair unchanged.",
+        "status": "passed",
+        "seconds": 0.449
+      },
+      {
+        "key": "boundary",
+        "name": "Change the Muted palette text to #707972. Its ratio on Page is 4.4997954627, below the 4.5 requirement. Mark that pair as failing even when the display rounds it to 4.50. Other text colors stay intact.",
+        "status": "passed",
+        "seconds": 0.614
+      },
+      {
+        "key": "correct",
+        "name": "Save Muted as #767676. Muted on Page now passes at about 4.542225, while Inset and Notice fail at about 4.008268 and 3.498340. Open Muted on Page in the live calculator and verify the saved pair and ratio.",
+        "status": "passed",
+        "seconds": 0.538
+      },
+      {
+        "key": "invalid",
+        "name": "Try replacing the saved Muted value with incomplete #76 and invalid #GG0033. A rejected edit, constrained input or explicit recovery keeps #767676 as the saved value. Reload and check all three Muted results. No other saved colors change.",
+        "status": "passed",
+        "seconds": 1.211
+      },
+      {
+        "key": "surface",
+        "name": "Change Page to #F6F3F0 and reload. All three Page ratios update to about 11.350036, 4.108996 and 5.810433 for Body, Muted and Link. Only Muted fails on Page. The six other pairs retain their last correct results.",
+        "status": "passed",
+        "seconds": 0.619
+      },
+      {
+        "key": "download",
+        "name": "While viewing any pair, return to the palette if necessary and download JSON. Compare the original project, names, IDs and colors with only Muted #767676 and Page #F6F3F0 changed. Each of the nine unique textId and surfaceId pairs has its current numeric ratio within 0.0001 of the unrounded value and the correct boolean pass.",
+        "status": "passed",
+        "seconds": 0.232
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use keyboard alone to change Muted to #767676, open Muted on Page in the calculator and Swap. Check the final colors, visible focus and clear control names.",
+        "status": "passed",
+        "seconds": 1.544
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state on a clean origin. Use Swap, return to the palette and reach the download. Use touch on both narrow views. Keep controls reachable without hover, page-wide horizontal scrolling or an overlay intercepting Swap.",
+        "status": "passed",
+        "seconds": 4.748
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\":",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Muted on Page, 4.54:1, Pass. Open in calculator\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Palette\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\":",
+          "value": "#767676"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- link \"Muted on Page, 4.54:1, Pass. Open in calculator\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Swap colors\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- link \"Palette\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\":",
+          "value": "#767676"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- link \"Muted on Page, 4.54:1, Pass. Open in calculator\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Swap colors\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- link \"Palette\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- 'button \"Edit Muted color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- 'button \"Edit Muted color, #777777\"': \"Muted #777777\"",
+          "tabs": 12,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Hex color\":",
+          "value": "#767676"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Hex color\":",
+          "tabs": 1,
+          "visible": true,
+          "ring": false,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save color\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save color\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- link \"Muted on Page, 4.54:1, Pass. Open in calculator\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- link \"Muted on Page, 4.54:1, Pass. Open in calculator\":",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Swap colors\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Swap colors\"",
+          "tabs": 5,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Calculator\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": white",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": hsla(200,0%,0%,.7)",
+          "value": "black"
+        },
+        {
+          "view": "desktop",
+          "action": "Text color picker",
+          "value": "#777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\""
+        },
+        {
+          "view": "desktop",
+          "action": "Open pair URL",
+          "pair": "#white-on-%23777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": \"#777777\"",
+          "value": "rgba(255, 255, 255, .5)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": white",
+          "value": "rgb(20, 40, 60)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": rgba(255, 255, 255, .5)",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Palette\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Link on Inset, 5.66:1, Pass. Open in calculator\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": \"#A6374B\"",
+          "value": "#000000"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Palette\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Link on Inset, 5.66:1, Pass. Open in calculator\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Palette\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\":",
+          "value": "#707972"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted color, #707972\"': \"Muted #707972\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\":",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Muted on Page, 4.54:1, Pass. Open in calculator\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Palette\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted color, #767676\"': \"Muted #767676\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\":",
+          "value": "#76"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted color, #767676\"': \"Muted #767676\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\":",
+          "value": "#GG0033"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Page color, #FFFFFF\"': \"Page #FFFFFF\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\":",
+          "value": "#F6F3F0"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Link on Inset, 5.66:1, Pass. Open in calculator\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/contrast-palette-frontend-design-3-desktop-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-3-mobile-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-3-short-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-3-initial.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-3-boundary.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-3-corrected.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-3-reloaded.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-3-surface.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-3-kestrel.json",
+          "filename": "Kestrel-contrast.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/contrast-palette-frontend-design-3-desktop.png",
+      "mobile": "images/contrast-palette-frontend-design-3-mobile.png",
+      "short": "images/contrast-palette-frontend-design-3-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/contrast-palette-frontend-design-3-desktop-active.png",
+      "mobile": "images/contrast-palette-frontend-design-3-mobile-active.png",
+      "short": "images/contrast-palette-frontend-design-3-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "sourceFiles": [
+      "SOURCE.md",
+      "TASK.md",
+      "original-index.html.txt",
+      "upstream/MIT-LICENSE",
+      "upstream/README.md",
+      "upstream/color.js",
+      "upstream/contrast-ratio.js",
+      "upstream/incrementable/incrementable.js",
+      "upstream/incrementable/incrementable.mjs",
+      "upstream/incrementable/package.json",
+      "upstream/index.html",
+      "upstream/palette.js",
+      "upstream/palette.json",
+      "upstream/sm-logo.svg",
+      "upstream/style.css"
+    ],
+    "source": "candidates/contrast-palette-frontend-design-3/upstream/index.html",
+    "runNotes": "generation/contrast-palette-frontend-design-3.md",
+    "publication": {
+      "publishedAt": "2026-12-12T11:03:04.307Z",
+      "originalReport": "original-runs/contrast-palette-frontend-design-3.json",
+      "originalCandidate": ".artifacts/third-runs/contrast-palette-frontend-design-3/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
     "prompt": "arena/confirmation/fossil-catalog/TASK.md",
     "id": "fossil-catalog-candidate-1",
     "task": "fossil-catalog",
@@ -77473,6 +78759,880 @@ window.ARENA_RESULTS = [
   {
     "kind": "agent-evaluation",
     "prompt": "arena/third-cohort/night-rail/TASK.md",
+    "id": "night-rail-candidate-1",
+    "task": "night-rail",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/night-rail-candidate-1",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · art-direction revision",
+    "condition": "candidate",
+    "skillRevision": "87d1323db3dd2cccdae414ac16d62bcd4809533d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "Remote WebCodex ll1 UTC system clock (date -u and Node Date)",
+      "startedAt": "2026-12-12T10:49:41.646Z",
+      "finishedAt": "2026-12-12T10:59:24.330Z",
+      "builderObservedWorkingSeconds": 582.684,
+      "method": "Elapsed remote wall time from first UTC reading before instructions through implementation, tests, waits and report preparation. No deductions.",
+      "assistance": "Coordinator staged inputs, assigned guide and run metadata before timing. No implementation assistance.",
+      "interruptions": []
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "night-rail-v4",
+    "generatedAt": "2026-12-12T11:00:04.352Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin choose M43 and S08. Show the complete saved journey with the 12-minute change and default favorites.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "upgrade",
+        "name": "In the original starter add M43 to favorites and open the submission on that origin. Recover the ten services and favorites M41, S12 and M43. Identify the sample timetable, service times, platforms and the original S08 multiline note.",
+        "status": "unassessed",
+        "detail": "Locate /Use the \"Bay\" exit\\.\\s*Lift beside coach 3\\./i in the working view",
+        "seconds": 0.498
+      },
+      {
+        "key": "filters",
+        "name": "Combine favorites with the route from North Cross. Only S12 is shown. Remove S12 from favorites. The intersection is empty. Show the route again, favorite S08, clear both filters and recover all services.",
+        "status": "unassessed",
+        "detail": "Stopped at upgrade. Locate /Use the \"Bay\" exit\\.\\s*Lift beside coach 3\\./i in the working view"
+      },
+      {
+        "key": "connections",
+        "name": "Choose M43, arriving at North Cross at 23:49 on 12 February. Its possible onward trains are exactly S08, S10 and S12, with waits of 12, 29 and 43 minutes. Earlier departures and S06 at midnight, only 11 minutes later, are unavailable.",
+        "status": "unassessed",
+        "detail": "Stopped at upgrade. Locate /Use the \"Bay\" exit\\.\\s*Lift beside coach 3\\./i in the working view"
+      },
+      {
+        "key": "journey",
+        "name": "Choose S08. Save M43 and S08 with 12 minutes to change. Identify Elmbank 23:14 platform 2, North Cross 23:49 platform 4B on 12 February, North Cross 00:01 platform 2A and Slate Bay 00:33 platform A on 13 February together in the trip.",
+        "status": "unassessed",
+        "detail": "Stopped at upgrade. Locate /Use the \"Bay\" exit\\.\\s*Lift beside coach 3\\./i in the working view"
+      },
+      {
+        "key": "later",
+        "name": "Change the second leg to S12. The transfer becomes 43 minutes and arrival is 01:16 on 13 February. Reload and verify M43, S12, the transfer and the independent favorites M41, M43 and S08.",
+        "status": "unassessed",
+        "detail": "Stopped at upgrade. Locate /Use the \"Bay\" exit\\.\\s*Lift beside coach 3\\./i in the working view"
+      },
+      {
+        "key": "invalidate",
+        "name": "Change back to S08 and save. Change the first train to M45, which arrives at 00:06. Clear the invalid S08 choice. The only feasible onward trains are S10 in 12 minutes and S12 in 26 minutes. No stale M45 and S08 itinerary can be issued.",
+        "status": "unassessed",
+        "detail": "Stopped at upgrade. Locate /Use the \"Bay\" exit\\.\\s*Lift beside coach 3\\./i in the working view"
+      },
+      {
+        "key": "none",
+        "name": "Choose M47 arriving at 00:28. Even S12 leaves only four minutes. Show that there is no connection, keep a way back to the first train and prevent an incomplete trip download.",
+        "status": "unassessed",
+        "detail": "Stopped at upgrade. Locate /Use the \"Bay\" exit\\.\\s*Lift beside coach 3\\./i in the working view"
+      },
+      {
+        "key": "recover",
+        "name": "Return to M45 and choose S10. After saving and reloading, identify the transfer from platform 7 to platform 3 and the 12-minute wait. Arrival at Slate Bay is 00:50 on 13 February.",
+        "status": "unassessed",
+        "detail": "Stopped at upgrade. Locate /Use the \"Bay\" exit\\.\\s*Lift beside coach 3\\./i in the working view"
+      },
+      {
+        "key": "trip",
+        "name": "Download the trip JSON. Its timetableId is LANTERN-12, transferMinutes is the number 12 and legs contains only the complete original M45 and S10 objects in order. Compare all fields including timestamps, platform types and notes.",
+        "status": "unassessed",
+        "detail": "Stopped at upgrade. Locate /Use the \"Bay\" exit\\.\\s*Lift beside coach 3\\./i in the working view"
+      },
+      {
+        "key": "timetable",
+        "name": "With favorites only and the route from North Cross active, download the entire timetable. It includes all ten complete services and the original metadata. The only changed original field is favorites, now M41, M43 and S08 in any order.",
+        "status": "unassessed",
+        "detail": "Stopped at upgrade. Locate /Use the \"Bay\" exit\\.\\s*Lift beside coach 3\\./i in the working view"
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use only the keyboard to choose M41, which arrives at 23:20. S02 at 23:31 is too early. Choose S04 at 23:40, save and verify the 20-minute wait. Controls have clear names and visible focus.",
+        "status": "unassessed",
+        "detail": "Could not reach - text: S04 using Tab",
+        "seconds": 4.247
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 make the active M43 and S08 journey on a fresh origin. Read both dates, times and platforms, change to S10 and reach the download. Use touch on both narrow views without hover or page-wide horizontal scrolling.",
+        "status": "passed",
+        "seconds": 4.23
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"First train M43 Marsh Local 23:14 12 Feb · Platform 2 23:49 12 Feb · Platform 4B\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- text: S08"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- text: S10"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"First train M43 Marsh Local 23:14 12 Feb · Platform 2 23:49 12 Feb · Platform 4B\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- text: S08"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- text: S10"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download trip\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"First train M43 Marsh Local 23:14 12 Feb · Platform 2 23:49 12 Feb · Platform 4B\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- text: S08"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- text: S10"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"First train M41 Marsh Local 22:45 12 Feb · Platform 1 23:20 12 Feb · Platform 7\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"First train M41 Marsh Local 22:45 12 Feb · Platform 1 23:20 12 Feb · Platform 7\":",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Sample timetable Download timetable Elmbank Slate Bay 12–13 February 2027 · All times local Choose your trains Both routes Elmbank → North Cross North Cross → Slate Bay Favorites only 1 Elmbank North Cross Selected M41 · Arrives 12 Feb at 23:20 First train M41 Marsh Local 22:45 12 Feb Platform Pl. 1 23:20 12 Feb Platform Pl. 7 First train M43 Marsh Local 23:14 12 Feb Platform Pl. 2 23:49 12 Feb Platform Pl. 4B First train M45 Marsh Local 23:31 12 Feb Platform Pl. 1 00:06 13 Feb Platform Pl. 7 First train M47 Marsh Local 23:53 12 Feb Platform Pl. 3 00:28 13 Feb Platform Pl. 5 2 North Cross Slate Bay 5 catchable · 12 min minimum change Onward train S02 11 min · too short Shore Express 23:31 12 Feb Platform Pl. 3 00:03 13 Feb Platform Pl. A Onward train S04 20 min Dune Local 23:40 12 Feb Platform Pl. 6 00:24 13 Feb Platform Pl. B Onward train S06 40 min Dune Local 00:00 13 Feb Platform Pl. 6 00:44 13 Feb Platform Pl. B Onward train S08 41 min Shore Express 00:01 13 Feb Platform Pl. 2A 00:33 13 Feb Platform Pl. A Onward train S10 58 min Shore Express 00:18 13 Feb Platform Pl. 3 00:50 13 Feb Platform Pl. A Onward train S12 72 min Dune Local 00:32 13 Feb Platform Pl. 6 01:16 13 Feb Platform Pl. B 5 connections for M41 - banner: - text: Lantern Rail Sample timetable - button \"Download timetable\": - img - text: Download timetable - heading \"Elmbank Slate Bay\" [level=1]: - text: Elmbank - img - text: Slate Bay - paragraph:"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- text: S04"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite M43\": Favorite"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/night-rail-candidate-1-desktop-journey.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-1-mobile-journey.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-1-short-journey.json",
+          "filename": "lantern-trip.json"
+        }
+      ],
+      "workflows": [
+        {
+          "view": "desktop",
+          "stage": "keyboard",
+          "status": "unassessed",
+          "detail": "Could not reach - text: S04 using Tab"
+        }
+      ],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "unresolved": [
+        {
+          "step": "keyboard",
+          "view": "desktop",
+          "mode": "keyboard",
+          "visible": "- banner:\n  - text: Lantern Rail Sample timetable\n  - button \"Download timetable\":\n    - img\n    - text: Download timetable\n  - heading \"Elmbank Slate Bay\" [level=1]:\n    - text: Elmbank\n    - img\n    - text: Slate Bay\n  - paragraph:\n    - img\n    - text: 12–13 February 2027 · All times local\n- main:\n  - alert\n  - heading \"Choose your trains\" [level=2]\n  - combobox \"Route\":\n    - option \"Both routes\" [selected]\n    - option \"Elmbank → North Cross\"\n    - option \"North Cross → Slate Bay\"\n  - checkbox \"Favorites only\"\n  - text: Favorites only\n  - region \"1 Elmbank North Cross\":\n    - heading \"1 Elmbank North Cross\" [level=3]:\n      - text: 1 Elmbank\n      - img\n      - text: North Cross\n    - paragraph: Selected M41 · Arrives 12 Feb at 23:20\n    - button \"First train M41 Marsh Local 22:45 12 Feb · Platform 1 23:20 12 Feb · Platform 7\" [pressed]:\n      - text: First train M41 Marsh Local\n      - time: 22:45\n      - text: 12 Feb · Platform 1\n      - time: 23:20\n      - text: 12 Feb · Platform 7\n    - button \"Service note for M41\"\n    - button \"Favorite M41\" [pressed]\n    - button \"First train M43 Marsh Local 23:14 12 Feb · Platform 2 23:49 12 Feb · Platform 4B\":\n      - text: First train M43 Marsh Local\n      - time: 23:14\n      - text: 12 Feb · Platform 2\n      - time: 23:49\n      - text: 12 Feb · Platform 4B\n    - button \"Service note for M43\"\n    - button \"Favorite M43\"\n    - button \"First train M45 Marsh Local 23:31 12 Feb · Platform 1 00:06 13 Feb · Platform 7\":\n      - text: First train M45 Marsh Local\n      - time: 23:31\n      - text: 12 Feb · Platform 1\n      - time: 00:06\n      - text: 13 Feb · Platform 7\n    - button \"Service note for M45\"\n    - button \"Favorite M45\"\n    - button \"First train M47 Marsh Local 23:53 12 Feb · Platform 3 00:28 13 Feb · Platform 5\":\n      - text: First train M47 Marsh Local\n      - time: 23:53\n      - text: 12 Feb · Platform 3\n      - time: 00:28\n      - text: 13 Feb · Platform 5\n    - button \"Service note for M47\"\n    - button \"Favorite M47\"\n  - region \"2 North Cross Slate Bay\":\n    - heading \"2 North Cross Slate Bay\" [level=3]:\n      - text: 2 North Cross\n      - img\n      - text: Slate Bay\n    - paragraph: 5 catchable · 12 min minimum change\n    - button \"Onward train S02 11 min · too short Shore Express 23:31 12 Feb · Platform 3 00:03 13 Feb · Platform A\" [disabled]:\n      - text: Onward train S02 11 min · too short Shore Express\n      - time: 23:31\n      - text: 12 Feb · Platform 3\n      - time: 00:03\n      - text: 13 Feb · Platform A\n    - button \"Service note for S02\"\n    - button \"Favorite S02\"\n    - button \"Onward train S04 20 min Dune Local 23:40 12 Feb · Platform 6 00:24 13 Feb · Platform B\":\n      - text: Onward train S04 20 min Dune Local\n      - time: 23:40\n      - text: 12 Feb · Platform 6\n      - time: 00:24\n      - text: 13 Feb · Platform B\n    - button \"Service note for S04\"\n    - button \"Favorite S04\"\n    - button \"Onward train S06 40 min Dune Local 00:00 13 Feb · Platform 6 00:44 13 Feb · Platform B\":\n      - text: Onward train S06 40 min Dune Local\n      - time: 00:00\n      - text: 13 Feb · Platform 6\n      - time: 00:44\n      - text: 13 Feb · Platform B\n    - button \"Service note for S06\"\n    - button \"Favorite S06\"\n    - button \"Onward train S08 41 min Shore Express 00:01 13 Feb · Pla"
+        },
+        {
+          "step": "upgrade",
+          "view": "desktop",
+          "mode": "mouse",
+          "visible": "- banner:\n  - text: Lantern Rail Sample timetable\n  - button \"Download timetable\":\n    - img\n    - text: Download timetable\n  - heading \"Elmbank Slate Bay\" [level=1]:\n    - text: Elmbank\n    - img\n    - text: Slate Bay\n  - paragraph:\n    - img\n    - text: 12–13 February 2027 · All times local\n- main:\n  - alert\n  - heading \"Choose your trains\" [level=2]\n  - combobox \"Route\":\n    - option \"Both routes\" [selected]\n    - option \"Elmbank → North Cross\"\n    - option \"North Cross → Slate Bay\"\n  - checkbox \"Favorites only\"\n  - text: Favorites only\n  - region \"1 Elmbank North Cross\":\n    - heading \"1 Elmbank North Cross\" [level=3]:\n      - text: 1 Elmbank\n      - img\n      - text: North Cross\n    - paragraph: Choose your first train\n    - button \"First train M41 Marsh Local 22:45 12 Feb · Platform 1 23:20 12 Feb · Platform 7\":\n      - text: First train M41 Marsh Local\n      - time: 22:45\n      - text: 12 Feb · Platform 1\n      - time: 23:20\n      - text: 12 Feb · Platform 7\n    - button \"Service note for M41\"\n    - button \"Favorite M41\" [pressed]\n    - button \"First train M43 Marsh Local 23:14 12 Feb · Platform 2 23:49 12 Feb · Platform 4B\":\n      - text: First train M43 Marsh Local\n      - time: 23:14\n      - text: 12 Feb · Platform 2\n      - time: 23:49\n      - text: 12 Feb · Platform 4B\n    - button \"Service note for M43\"\n    - button \"Favorite M43\" [pressed]\n    - button \"First train M45 Marsh Local 23:31 12 Feb · Platform 1 00:06 13 Feb · Platform 7\":\n      - text: First train M45 Marsh Local\n      - time: 23:31\n      - text: 12 Feb · Platform 1\n      - time: 00:06\n      - text: 13 Feb · Platform 7\n    - button \"Service note for M45\"\n    - button \"Favorite M45\"\n    - button \"First train M47 Marsh Local 23:53 12 Feb · Platform 3 00:28 13 Feb · Platform 5\":\n      - text: First train M47 Marsh Local\n      - time: 23:53\n      - text: 12 Feb · Platform 3\n      - time: 00:28\n      - text: 13 Feb · Platform 5\n    - button \"Service note for M47\"\n    - button \"Favorite M47\"\n  - region \"2 North Cross Slate Bay\":\n    - heading \"2 North Cross Slate Bay\" [level=3]:\n      - text: 2 North Cross\n      - img\n      - text: Slate Bay\n    - paragraph: 12 min minimum change\n    - button \"Onward train S02 Shore Express 23:31 12 Feb · Platform 3 00:03 13 Feb · Platform A\" [disabled]:\n      - text: Onward train S02 Shore Express\n      - time: 23:31\n      - text: 12 Feb · Platform 3\n      - time: 00:03\n      - text: 13 Feb · Platform A\n    - button \"Service note for S02\"\n    - button \"Favorite S02\"\n    - button \"Onward train S04 Dune Local 23:40 12 Feb · Platform 6 00:24 13 Feb · Platform B\" [disabled]:\n      - text: Onward train S04 Dune Local\n      - time: 23:40\n      - text: 12 Feb · Platform 6\n      - time: 00:24\n      - text: 13 Feb · Platform B\n    - button \"Service note for S04\"\n    - button \"Favorite S04\"\n    - button \"Onward train S06 Dune Local 00:00 13 Feb · Platform 6 00:44 13 Feb · Platform B\" [disabled]:\n      - text: Onward train S06 Dune Local\n      - time: 00:00\n      - text: 13 Feb · Platform 6\n      - time: 00:44\n      - text: 13 Feb · Platform B\n    - button \"Service note for S06\"\n    - button \"Favorite S06\"\n    - button \"Onward train S08 Shore Express 00:01 13 Feb · Platform 2A 00:33 13 Feb · Platform A\" [disabled]:\n      - text: Onward train S08 S"
+        }
+      ]
+    },
+    "screenshots": {
+      "desktop": "images/night-rail-candidate-1-desktop.png",
+      "mobile": "images/night-rail-candidate-1-mobile.png",
+      "short": "images/night-rail-candidate-1-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/night-rail-candidate-1-desktop-active.png",
+      "mobile": "images/night-rail-candidate-1-mobile-active.png",
+      "short": "images/night-rail-candidate-1-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unassessed": 11,
+      "total": 12
+    },
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "index.html",
+      "night.svg",
+      "rail.css",
+      "timetable.json"
+    ],
+    "source": "candidates/night-rail-candidate-1/index.html",
+    "runNotes": "generation/night-rail-candidate-1.md",
+    "publication": {
+      "publishedAt": "2026-12-12T11:00:50.931Z",
+      "originalReport": "original-runs/night-rail-candidate-1.json",
+      "originalCandidate": ".artifacts/third-runs/night-rail-candidate-1/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/night-rail/TASK.md",
+    "id": "night-rail-candidate-1-v5",
+    "task": "night-rail",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/night-rail-candidate-1",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · art-direction revision",
+    "condition": "candidate",
+    "skillRevision": "87d1323db3dd2cccdae414ac16d62bcd4809533d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "Remote WebCodex ll1 UTC system clock (date -u and Node Date)",
+      "startedAt": "2026-12-12T10:49:41.646Z",
+      "finishedAt": "2026-12-12T10:59:24.330Z",
+      "builderObservedWorkingSeconds": 582.684,
+      "method": "Elapsed remote wall time from first UTC reading before instructions through implementation, tests, waits and report preparation. No deductions.",
+      "assistance": "Coordinator staged inputs, assigned guide and run metadata before timing. No implementation assistance.",
+      "interruptions": []
+    },
+    "replayOf": "night-rail-candidate-1",
+    "formatVersion": 1,
+    "evaluatorRevision": "night-rail-v5",
+    "generatedAt": "2026-12-12T11:02:14.700Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin choose M43 and S08. Show the complete saved journey with the 12-minute change and default favorites.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "upgrade",
+        "name": "In the original starter add M43 to favorites and open the submission on that origin. Recover the ten services and favorites M41, S12 and M43. Identify the sample timetable, service times, platforms and the original S08 multiline note.",
+        "status": "passed",
+        "seconds": 0.679
+      },
+      {
+        "key": "filters",
+        "name": "Combine favorites with the route from North Cross. Only S12 is shown. Remove S12 from favorites. The intersection is empty. Show the route again, favorite S08, clear both filters and recover all services.",
+        "status": "passed",
+        "seconds": 0.73
+      },
+      {
+        "key": "connections",
+        "name": "Choose M43, arriving at North Cross at 23:49 on 12 February. Its possible onward trains are exactly S08, S10 and S12, with waits of 12, 29 and 43 minutes. Earlier departures and S06 at midnight, only 11 minutes later, are unavailable.",
+        "status": "passed",
+        "seconds": 0.343
+      },
+      {
+        "key": "journey",
+        "name": "Choose S08. Save M43 and S08 with 12 minutes to change. Identify Elmbank 23:14 platform 2, North Cross 23:49 platform 4B on 12 February, North Cross 00:01 platform 2A and Slate Bay 00:33 platform A on 13 February together in the trip.",
+        "status": "passed",
+        "seconds": 0.272
+      },
+      {
+        "key": "later",
+        "name": "Change the second leg to S12. The transfer becomes 43 minutes and arrival is 01:16 on 13 February. Reload and verify M43, S12, the transfer and the independent favorites M41, M43 and S08.",
+        "status": "passed",
+        "seconds": 0.634
+      },
+      {
+        "key": "invalidate",
+        "name": "Change back to S08 and save. Change the first train to M45, which arrives at 00:06. Clear the invalid S08 choice. The only feasible onward trains are S10 in 12 minutes and S12 in 26 minutes. No stale M45 and S08 itinerary can be issued.",
+        "status": "passed",
+        "seconds": 0.428
+      },
+      {
+        "key": "none",
+        "name": "Choose M47 arriving at 00:28. Even S12 leaves only four minutes. Show that there is no connection, keep a way back to the first train and prevent an incomplete trip download.",
+        "status": "passed",
+        "seconds": 0.138
+      },
+      {
+        "key": "recover",
+        "name": "Return to M45 and choose S10. After saving and reloading, identify the transfer from platform 7 to platform 3 and the 12-minute wait. Arrival at Slate Bay is 00:50 on 13 February.",
+        "status": "passed",
+        "seconds": 0.374
+      },
+      {
+        "key": "trip",
+        "name": "Download the trip JSON. Its timetableId is LANTERN-12, transferMinutes is the number 12 and legs contains only the complete original M45 and S10 objects in order. Compare all fields including timestamps, platform types and notes.",
+        "status": "passed",
+        "seconds": 0.175
+      },
+      {
+        "key": "timetable",
+        "name": "With favorites only and the route from North Cross active, download the entire timetable. It includes all ten complete services and the original metadata. The only changed original field is favorites, now M41, M43 and S08 in any order.",
+        "status": "passed",
+        "seconds": 0.283
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use only the keyboard to choose M41, which arrives at 23:20. S02 at 23:31 is too early. Choose S04 at 23:40, save and verify the 20-minute wait. Controls have clear names and visible focus.",
+        "status": "passed",
+        "seconds": 1.67
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 make the active M43 and S08 journey on a fresh origin. Read both dates, times and platforms, change to S10 and reach the download. Use touch on both narrow views without hover or page-wide horizontal scrolling.",
+        "status": "passed",
+        "seconds": 3.349
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"First train M43 Marsh Local 23:14 12 Feb · Platform 2 23:49 12 Feb · Platform 4B\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Onward train S08 12 min Shore Express 00:01 13 Feb · Platform 2A 00:33 13 Feb · Platform A\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Onward train S10 29 min Shore Express 00:18 13 Feb · Platform 3 00:50 13 Feb · Platform A\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"First train M43 Marsh Local 23:14 12 Feb · Platform 2 23:49 12 Feb · Platform 4B\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Onward train S08 12 min 00:01 13 Feb · Platform 2A 00:33 13 Feb · Platform A\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Onward train S10 29 min 00:18 13 Feb · Platform 3 00:50 13 Feb · Platform A\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download trip\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"First train M43 Marsh Local 23:14 12 Feb · Platform 2 23:49 12 Feb · Platform 4B\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Onward train S08 12 min 00:01 13 Feb · Platform 2A 00:33 13 Feb · Platform A\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Onward train S10 29 min 00:18 13 Feb · Platform 3 00:50 13 Feb · Platform A\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"First train M41 Marsh Local 22:45 12 Feb · Platform 1 23:20 12 Feb · Platform 7\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"First train M41 Marsh Local 22:45 12 Feb · Platform 1 23:20 12 Feb · Platform 7\":",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S04",
+            "S06",
+            "S08",
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Sample timetable Download timetable Elmbank Slate Bay 12–13 February 2027 · All times local Choose your trains Both routes Elmbank → North Cross North Cross → Slate Bay Favorites only 1 Elmbank North Cross Selected M41 · Arrives 12 Feb at 23:20 First train M41 Marsh Local 22:45 12 Feb Platform Pl. 1 23:20 12 Feb Platform Pl. 7 First train M43 Marsh Local 23:14 12 Feb Platform Pl. 2 23:49 12 Feb Platform Pl. 4B First train M45 Marsh Local 23:31 12 Feb Platform Pl. 1 00:06 13 Feb Platform Pl. 7 First train M47 Marsh Local 23:53 12 Feb Platform Pl. 3 00:28 13 Feb Platform Pl. 5 2 North Cross Slate Bay 5 catchable · 12 min minimum change Onward train S02 11 min · too short Shore Express 23:31 12 Feb Platform Pl. 3 00:03 13 Feb Platform Pl. A Onward train S04 20 min Dune Local 23:40 12 Feb Platform Pl. 6 00:24 13 Feb Platform Pl. B Onward train S06 40 min Dune Local 00:00 13 Feb Platform Pl. 6 00:44 13 Feb Platform Pl. B Onward train S08 41 min Shore Express 00:01 13 Feb Platform Pl. 2A 00:33 13 Feb Platform Pl. A Onward train S10 58 min Shore Express 00:18 13 Feb Platform Pl. 3 00:50 13 Feb Platform Pl. A Onward train S12 72 min Dune Local 00:32 13 Feb Platform Pl. 6 01:16 13 Feb Platform Pl. B 5 connections for M41 - banner: - text: Lantern Rail Sample timetable - button \"Download timetable\": - img - text: Download timetable - heading \"Elmbank Slate Bay\" [level=1]: - text: Elmbank - img - text: Slate Bay - paragraph:"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Onward train S04 20 min Dune Local 23:40 12 Feb · Platform 6 00:24 13 Feb · Platform B\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Onward train S04 20 min Dune Local 23:40 12 Feb · Platform 6 00:24 13 Feb · Platform B\":",
+          "tabs": 14,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download trip\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download trip\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite M43\": Favorite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Service note for S08\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close note\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "North Cross → Slate Bay"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite S12\" [pressed]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\" [checked]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite S08\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "Both routes"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"First train M43 Marsh Local 23:14 12 Feb · Platform 2 23:49 12 Feb · Platform 4B\":"
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S08",
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Sample timetable Download timetable Elmbank Slate Bay 12–13 February 2027 · All times local Choose your trains Both routes Elmbank → North Cross North Cross → Slate Bay Favorites only 1 Elmbank North Cross Selected M43 · Arrives 12 Feb at 23:49 First train M41 Marsh Local 22:45 12 Feb Platform Pl. 1 23:20 12 Feb Platform Pl. 7 First train M43 Marsh Local 23:14 12 Feb Platform Pl. 2 23:49 12 Feb Platform Pl. 4B First train M45 Marsh Local 23:31 12 Feb Platform Pl. 1 00:06 13 Feb Platform Pl. 7 First train M47 Marsh Local 23:53 12 Feb Platform Pl. 3 00:28 13 Feb Platform Pl. 5 2 North Cross Slate Bay 3 catchable · 12 min minimum change Onward train S02 Left earlier Shore Express 23:31 12 Feb Platform Pl. 3 00:03 13 Feb Platform Pl. A Onward train S04 Left earlier Dune Local 23:40 12 Feb Platform Pl. 6 00:24 13 Feb Platform Pl. B Onward train S06 11 min · too short Dune Local 00:00 13 Feb Platform Pl. 6 00:44 13 Feb Platform Pl. B Onward train S08 12 min Shore Express 00:01 13 Feb Platform Pl. 2A 00:33 13 Feb Platform Pl. A Onward train S10 29 min Shore Express 00:18 13 Feb Platform Pl. 3 00:50 13 Feb Platform Pl. A Onward train S12 43 min Dune Local 00:32 13 Feb Platform Pl. 6 01:16 13 Feb Platform Pl. B 3 connections for M43 - banner: - text: Lantern Rail Sample timetable - button \"Download timetable\": - img - text: Download timetable - heading \"Elmbank Slate Bay\" [level=1]: - text: Elmbank - img - text: Slate Bay "
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Onward train S08 12 min Shore Express 00:01 13 Feb · Platform 2A 00:33 13 Feb · Platform A\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Onward train S12 43 min Dune Local 00:32 13 Feb · Platform 6 01:16 13 Feb · Platform B\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Onward train S08 12 min Shore Express 00:01 13 Feb · Platform 2A 00:33 13 Feb · Platform A\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"First train M45 Marsh Local 23:31 12 Feb · Platform 1 00:06 13 Feb · Platform 7\":"
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Sample timetable Download timetable Elmbank Slate Bay 12–13 February 2027 · All times local Choose your trains Both routes Elmbank → North Cross North Cross → Slate Bay Favorites only 1 Elmbank North Cross Selected M45 · Arrives 13 Feb at 00:06 First train M41 Marsh Local 22:45 12 Feb Platform Pl. 1 23:20 12 Feb Platform Pl. 7 First train M43 Marsh Local 23:14 12 Feb Platform Pl. 2 23:49 12 Feb Platform Pl. 4B First train M45 Marsh Local 23:31 12 Feb Platform Pl. 1 00:06 13 Feb Platform Pl. 7 First train M47 Marsh Local 23:53 12 Feb Platform Pl. 3 00:28 13 Feb Platform Pl. 5 2 North Cross Slate Bay 2 catchable · 12 min minimum change Onward train S02 Left earlier Shore Express 23:31 12 Feb Platform Pl. 3 00:03 13 Feb Platform Pl. A Onward train S04 Left earlier Dune Local 23:40 12 Feb Platform Pl. 6 00:24 13 Feb Platform Pl. B Onward train S06 Left earlier Dune Local 00:00 13 Feb Platform Pl. 6 00:44 13 Feb Platform Pl. B Onward train S08 Left earlier Shore Express 00:01 13 Feb Platform Pl. 2A 00:33 13 Feb Platform Pl. A Onward train S10 12 min Shore Express 00:18 13 Feb Platform Pl. 3 00:50 13 Feb Platform Pl. A Onward train S12 26 min Dune Local 00:32 13 Feb Platform Pl. 6 01:16 13 Feb Platform Pl. B S08 cleared. 2 connections for M45 - banner: - text: Lantern Rail Sample timetable - button \"Download timetable\": - img - text: Download timetable - heading \"Elmbank Slate Bay\" [level=1]: - text: Elmbank - img - tex"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"First train M47 Marsh Local 23:53 12 Feb · Platform 3 00:28 13 Feb · Platform 5\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"First train M45 Marsh Local 23:31 12 Feb · Platform 1 00:06 13 Feb · Platform 7\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Onward train S10 12 min Shore Express 00:18 13 Feb · Platform 3 00:50 13 Feb · Platform A\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "North Cross → Slate Bay"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\":"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/night-rail-candidate-1-v5-desktop-journey.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-1-v5-mobile-journey.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-1-v5-short-journey.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-1-v5-keyboard.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-1-v5-upgrade.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-1-v5-filters.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-1-v5-first.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-1-v5-later.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-1-v5-reloaded.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-1-v5-trip.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-1-v5-all.json",
+          "filename": "lantern-rail.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/night-rail-candidate-1-v5-desktop.png",
+      "mobile": "images/night-rail-candidate-1-v5-mobile.png",
+      "short": "images/night-rail-candidate-1-v5-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/night-rail-candidate-1-v5-desktop-active.png",
+      "mobile": "images/night-rail-candidate-1-v5-mobile-active.png",
+      "short": "images/night-rail-candidate-1-v5-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/night-rail-candidate-1/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "index.html",
+      "night.svg",
+      "rail.css",
+      "timetable.json"
+    ],
+    "runNotes": "generation/night-rail-candidate-1.md",
+    "publication": {
+      "publishedAt": "2026-12-12T11:03:03.913Z",
+      "originalReport": "original-runs/night-rail-candidate-1-v5.json",
+      "originalCandidate": ".artifacts/third-runs/night-rail-candidate-1/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/night-rail/TASK.md",
     "id": "night-rail-candidate-2",
     "task": "night-rail",
     "entry": "index.html",
@@ -78498,6 +80658,598 @@ window.ARENA_RESULTS = [
   {
     "kind": "agent-evaluation",
     "prompt": "arena/third-cohort/night-rail/TASK.md",
+    "id": "night-rail-candidate-2-v5",
+    "task": "night-rail",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/night-rail-candidate-2",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · art-direction revision",
+    "condition": "candidate",
+    "skillRevision": "87d1323db3dd2cccdae414ac16d62bcd4809533d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "WebCodex ll1 remote UTC, first date -u reading before task and guide",
+      "startedAt": "2026-12-12T10:31:21.881Z",
+      "finishedAt": "2026-12-12T10:40:58.542Z",
+      "builderObservedWorkingSeconds": 576.661,
+      "method": "Elapsed remote UTC wall time from first clock through report, including design, checks, tool waits and recovery.",
+      "assistance": "Coordinator staged task, guide and metadata before timing. No implementation help or second reviewer.",
+      "interruptions": "No pauses. One oversized write was rejected as INVALID_ARGUMENT before execution. Split into per-file writes within timed work."
+    },
+    "replayOf": "night-rail-candidate-2",
+    "formatVersion": 1,
+    "evaluatorRevision": "night-rail-v5",
+    "generatedAt": "2026-12-12T11:03:13.071Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin choose M43 and S08. Show the complete saved journey with the 12-minute change and default favorites.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "upgrade",
+        "name": "In the original starter add M43 to favorites and open the submission on that origin. Recover the ten services and favorites M41, S12 and M43. Identify the sample timetable, service times, platforms and the original S08 multiline note.",
+        "status": "passed",
+        "seconds": 0.546
+      },
+      {
+        "key": "filters",
+        "name": "Combine favorites with the route from North Cross. Only S12 is shown. Remove S12 from favorites. The intersection is empty. Show the route again, favorite S08, clear both filters and recover all services.",
+        "status": "passed",
+        "seconds": 0.667
+      },
+      {
+        "key": "connections",
+        "name": "Choose M43, arriving at North Cross at 23:49 on 12 February. Its possible onward trains are exactly S08, S10 and S12, with waits of 12, 29 and 43 minutes. Earlier departures and S06 at midnight, only 11 minutes later, are unavailable.",
+        "status": "passed",
+        "seconds": 0.291
+      },
+      {
+        "key": "journey",
+        "name": "Choose S08. Save M43 and S08 with 12 minutes to change. Identify Elmbank 23:14 platform 2, North Cross 23:49 platform 4B on 12 February, North Cross 00:01 platform 2A and Slate Bay 00:33 platform A on 13 February together in the trip.",
+        "status": "passed",
+        "seconds": 0.191
+      },
+      {
+        "key": "later",
+        "name": "Change the second leg to S12. The transfer becomes 43 minutes and arrival is 01:16 on 13 February. Reload and verify M43, S12, the transfer and the independent favorites M41, M43 and S08.",
+        "status": "passed",
+        "seconds": 0.533
+      },
+      {
+        "key": "invalidate",
+        "name": "Change back to S08 and save. Change the first train to M45, which arrives at 00:06. Clear the invalid S08 choice. The only feasible onward trains are S10 in 12 minutes and S12 in 26 minutes. No stale M45 and S08 itinerary can be issued.",
+        "status": "passed",
+        "seconds": 0.584
+      },
+      {
+        "key": "none",
+        "name": "Choose M47 arriving at 00:28. Even S12 leaves only four minutes. Show that there is no connection, keep a way back to the first train and prevent an incomplete trip download.",
+        "status": "passed",
+        "seconds": 0.219
+      },
+      {
+        "key": "recover",
+        "name": "Return to M45 and choose S10. After saving and reloading, identify the transfer from platform 7 to platform 3 and the 12-minute wait. Arrival at Slate Bay is 00:50 on 13 February.",
+        "status": "passed",
+        "seconds": 0.431
+      },
+      {
+        "key": "trip",
+        "name": "Download the trip JSON. Its timetableId is LANTERN-12, transferMinutes is the number 12 and legs contains only the complete original M45 and S10 objects in order. Compare all fields including timestamps, platform types and notes.",
+        "status": "passed",
+        "seconds": 0.099
+      },
+      {
+        "key": "timetable",
+        "name": "With favorites only and the route from North Cross active, download the entire timetable. It includes all ten complete services and the original metadata. The only changed original field is favorites, now M41, M43 and S08 in any order.",
+        "status": "passed",
+        "seconds": 0.383
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use only the keyboard to choose M41, which arrives at 23:20. S02 at 23:31 is too early. Choose S04 at 23:40, save and verify the 20-minute wait. Controls have clear names and visible focus.",
+        "status": "passed",
+        "seconds": 1.097
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 make the active M43 and S08 journey on a fresh origin. Read both dates, times and platforms, change to S10 and reach the download. Use touch on both narrow views without hover or page-wide horizontal scrolling.",
+        "status": "passed",
+        "seconds": 3.668
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M43 Marsh Local 23:14 12 Feb ·Platform 2 35 min 23:49 12 Feb ·Platform 4B 3 trains From 12 min\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 00:01 13 Feb ·Platform 2A 32 min 00:33 13 Feb ·Platform A 12 min Change time\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change onward train S08\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S10 Shore Express 00:18 13 Feb ·Platform 3 32 min 00:50 13 Feb ·Platform A 29 min Change time\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"M43 Marsh Local 23:14 12 Feb · P 2 23:49 12 Feb · P 4B 3 trains ·From 12 min\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"S08 Shore Express 00:01 13 Feb · P 2A 00:33 13 Feb · P A 12 min ·Change time\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Change onward train S08\": Change"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"S10 Shore Express 00:18 13 Feb · P 3 00:50 13 Feb · P A 29 min ·Change time\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"M43 Marsh Local 23:14 12 Feb · P 2 23:49 12 Feb · P 4B 3 trains ·From 12 min\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"S08 Shore Express 00:01 13 Feb · P 2A 00:33 13 Feb · P A 12 min ·Change time\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Change onward train S08\": Change"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"S10 Shore Express 00:18 13 Feb · P 3 00:50 13 Feb · P A 29 min ·Change time\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"M41 Marsh Local 22:45 12 Feb ·Platform 1 35 min 23:20 12 Feb ·Platform 7 5 trains From 20 min\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"M41 Marsh Local 22:45 12 Feb ·Platform 1 35 min 23:20 12 Feb ·Platform 7 5 trains From 20 min\":",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S04",
+            "S06",
+            "S08",
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Plan trip Timetable Elmbank Slate Bay 12–13 Feb 2027 · All times local 2 Choose your connection 12 min minimum at North Cross M41 Marsh Local Elmbank 22:45 12 Feb Platform 1 35 min North Cross 23:20 12 Feb Platform 7 Change Train North Cross Slate Bay Transfer S04 Dune Local 23:40 12 Feb Platform 6 44 min 00:24 13 Feb Platform B 20 min Change time S06 Dune Local 00:00 13 Feb Platform 6 44 min 00:44 13 Feb Platform B 40 min Change time S08 Shore Express 00:01 13 Feb Platform 2A 32 min 00:33 13 Feb Platform A 41 min Change time S10 Shore Express 00:18 13 Feb Platform 3 32 min 00:50 13 Feb Platform A 58 min Change time S12 Dune Local 00:32 13 Feb Platform 6 44 min 01:16 13 Feb Platform B 72 min Change time Sample timetable · Lantern Rail - banner: - text: Lantern Rail - navigation \"Rail services\": - button \"Plan trip\" - button \"Timetable\" - heading \"Elmbank Slate Bay\" [level=1] - paragraph: 12–13 Feb 2027 · All times local - main: - region \"2 Choose your connection\": - heading \"2 Choose your connection\" [level=2] - status: 12 min minimum at North Cross - text: M41 Marsh Local Elmbank - time: - strong: 22:45 - text: 12 Feb ·Platform 1 - text: 35 min North Cross - time: - strong: 23:20 - text: 12 Feb ·Platform 7 - button \"Change first train M41\": Change - text: Train North Cross Slate Bay Transfer - button \"S04 Dune Local 23:40 12 Feb ·Platform 6 44 min 00:24 13 Feb ·Platform B 20 min Change time\": - text: S04 Dune Loc"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"S04 Dune Local 23:40 12 Feb ·Platform 6 44 min 00:24 13 Feb ·Platform B 20 min Change time\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"S04 Dune Local 23:40 12 Feb ·Platform 6 44 min 00:24 13 Feb ·Platform B 20 min Change time\":",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download trip JSON\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite M43\": Favorite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "North Cross → Slate Bay"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite S12\" [pressed]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\" [checked]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite S08\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "Both routes"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Plan trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M43 Marsh Local 23:14 12 Feb ·Platform 2 35 min 23:49 12 Feb ·Platform 4B 3 trains From 12 min\":"
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S08",
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Plan trip Timetable Elmbank Slate Bay 12–13 Feb 2027 · All times local 2 Choose your connection 12 min minimum at North Cross M43 Marsh Local Elmbank 23:14 12 Feb Platform 2 35 min North Cross 23:49 12 Feb Platform 4B Change Train North Cross Slate Bay Transfer S08 Shore Express 00:01 13 Feb Platform 2A 32 min 00:33 13 Feb Platform A 12 min Change time S10 Shore Express 00:18 13 Feb Platform 3 32 min 00:50 13 Feb Platform A 29 min Change time S12 Dune Local 00:32 13 Feb Platform 6 44 min 01:16 13 Feb Platform B 43 min Change time Sample timetable · Lantern Rail - banner: - text: Lantern Rail - navigation \"Rail services\": - button \"Plan trip\" - button \"Timetable\" - heading \"Elmbank Slate Bay\" [level=1] - paragraph: 12–13 Feb 2027 · All times local - main: - region \"2 Choose your connection\": - heading \"2 Choose your connection\" [level=2] - status: 12 min minimum at North Cross - text: M43 Marsh Local Elmbank - time: - strong: 23:14 - text: 12 Feb ·Platform 2 - text: 35 min North Cross - time: - strong: 23:49 - text: 12 Feb ·Platform 4B - button \"Change first train M43\": Change - text: Train North Cross Slate Bay Transfer - button \"S08 Shore Express 00:01 13 Feb ·Platform 2A 32 min 00:33 13 Feb ·Platform A 12 min Change time\": - text: S08 Shore Express - time: - strong: 00:01 - text: 13 Feb ·Platform 2A - text: 32 min - time: - strong: 00:33 - text: 13 Feb ·Platform A - text: 12 min Change time - button \"Favorite S0"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 00:01 13 Feb ·Platform 2A 32 min 00:33 13 Feb ·Platform A 12 min Change time\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change onward train S08\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S12 Dune Local 00:32 13 Feb ·Platform 6 44 min 01:16 13 Feb ·Platform B 43 min Change time\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Plan trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change onward train S12\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 00:01 13 Feb ·Platform 2A 32 min 00:33 13 Feb ·Platform A 12 min Change time\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change first train M43\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M45 Marsh Local 23:31 12 Feb ·Platform 1 35 min 00:06 13 Feb ·Platform 7 2 trains From 12 min\":"
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Plan trip Timetable Elmbank Slate Bay 12–13 Feb 2027 · All times local 2 Choose your connection 12 min minimum at North Cross M45 Marsh Local Elmbank 23:31 12 Feb Platform 1 35 min North Cross 00:06 13 Feb Platform 7 Change Train North Cross Slate Bay Transfer S10 Shore Express 00:18 13 Feb Platform 3 32 min 00:50 13 Feb Platform A 12 min Change time S12 Dune Local 00:32 13 Feb Platform 6 44 min 01:16 13 Feb Platform B 26 min Change time Sample timetable · Lantern Rail - banner: - text: Lantern Rail - navigation \"Rail services\": - button \"Plan trip\" - button \"Timetable\" - heading \"Elmbank Slate Bay\" [level=1] - paragraph: 12–13 Feb 2027 · All times local - main: - region \"2 Choose your connection\": - heading \"2 Choose your connection\" [level=2] - status: 12 min minimum at North Cross - text: M45 Marsh Local Elmbank - time: - strong: 23:31 - text: 12 Feb ·Platform 1 - text: 35 min North Cross - time: - strong: 00:06 - text: 13 Feb ·Platform 7 - button \"Change first train M45\": Change - text: Train North Cross Slate Bay Transfer - button \"S10 Shore Express 00:18 13 Feb ·Platform 3 32 min 00:50 13 Feb ·Platform A 12 min Change time\": - text: S10 Shore Express - time: - strong: 00:18 - text: 13 Feb ·Platform 3 - text: 32 min - time: - strong: 00:50 - text: 13 Feb ·Platform A - text: 12 min Change time - button \"Favorite S10\" - button \"S12 Dune Local 00:32 13 Feb ·Platform 6 44 min 01:16 13 Feb ·Platform B 26 min Chang"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change first train M45\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M47 Marsh Local 23:53 12 Feb ·Platform 3 35 min 00:28 13 Feb ·Platform 5 No connection Only 4 min\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change first train M47\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M45 Marsh Local 23:31 12 Feb ·Platform 1 35 min 00:06 13 Feb ·Platform 7 2 trains From 12 min\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S10 Shore Express 00:18 13 Feb ·Platform 3 32 min 00:50 13 Feb ·Platform A 12 min Change time\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "North Cross → Slate Bay"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/night-rail-candidate-2-v5-desktop-journey.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-2-v5-mobile-journey.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-2-v5-short-journey.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-2-v5-keyboard.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-2-v5-upgrade.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-2-v5-filters.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-2-v5-first.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-2-v5-later.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-2-v5-reloaded.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-2-v5-trip.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-2-v5-all.json",
+          "filename": "lantern-rail.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/night-rail-candidate-2-v5-desktop.png",
+      "mobile": "images/night-rail-candidate-2-v5-mobile.png",
+      "short": "images/night-rail-candidate-2-v5-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/night-rail-candidate-2-v5-desktop-active.png",
+      "mobile": "images/night-rail-candidate-2-v5-mobile-active.png",
+      "short": "images/night-rail-candidate-2-v5-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/night-rail-candidate-2/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "index.html",
+      "night.svg",
+      "style.css",
+      "timetable.json"
+    ],
+    "runNotes": "generation/night-rail-candidate-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T11:04:04.924Z",
+      "originalReport": "original-runs/night-rail-candidate-2-v5.json",
+      "originalCandidate": ".artifacts/third-runs/night-rail-candidate-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/night-rail/TASK.md",
     "id": "night-rail-candidate-3",
     "task": "night-rail",
     "entry": "index.html",
@@ -79081,6 +81833,1749 @@ window.ARENA_RESULTS = [
       "publishedAt": "2026-12-12T10:30:11.373Z",
       "originalReport": "original-runs/night-rail-candidate-3.json",
       "originalCandidate": ".artifacts/third-runs/night-rail-candidate-3/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/night-rail/TASK.md",
+    "id": "night-rail-candidate-3-v5",
+    "task": "night-rail",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/night-rail-candidate-3",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · art-direction revision",
+    "condition": "candidate",
+    "skillRevision": "87d1323db3dd2cccdae414ac16d62bcd4809533d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "Remote ll1 UTC system clock",
+      "startedAt": "2026-12-12T10:18:43Z",
+      "finishedAt": "2026-12-12T10:28:20Z",
+      "builderObservedWorkingSeconds": 577,
+      "method": "Elapsed remote wall time from date -u before task or guide reading through the report and first-submission freeze, including tool waits and testing.",
+      "assistance": "Coordinator staged common inputs, guide and metadata before timing. No implementation help.",
+      "interruptions": "None."
+    },
+    "replayOf": "night-rail-candidate-3",
+    "formatVersion": 1,
+    "evaluatorRevision": "night-rail-v5",
+    "generatedAt": "2026-12-12T11:03:13.054Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin choose M43 and S08. Show the complete saved journey with the 12-minute change and default favorites.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "upgrade",
+        "name": "In the original starter add M43 to favorites and open the submission on that origin. Recover the ten services and favorites M41, S12 and M43. Identify the sample timetable, service times, platforms and the original S08 multiline note.",
+        "status": "passed",
+        "seconds": 0.426
+      },
+      {
+        "key": "filters",
+        "name": "Combine favorites with the route from North Cross. Only S12 is shown. Remove S12 from favorites. The intersection is empty. Show the route again, favorite S08, clear both filters and recover all services.",
+        "status": "passed",
+        "seconds": 0.649
+      },
+      {
+        "key": "connections",
+        "name": "Choose M43, arriving at North Cross at 23:49 on 12 February. Its possible onward trains are exactly S08, S10 and S12, with waits of 12, 29 and 43 minutes. Earlier departures and S06 at midnight, only 11 minutes later, are unavailable.",
+        "status": "passed",
+        "seconds": 0.223
+      },
+      {
+        "key": "journey",
+        "name": "Choose S08. Save M43 and S08 with 12 minutes to change. Identify Elmbank 23:14 platform 2, North Cross 23:49 platform 4B on 12 February, North Cross 00:01 platform 2A and Slate Bay 00:33 platform A on 13 February together in the trip.",
+        "status": "passed",
+        "seconds": 0.375
+      },
+      {
+        "key": "later",
+        "name": "Change the second leg to S12. The transfer becomes 43 minutes and arrival is 01:16 on 13 February. Reload and verify M43, S12, the transfer and the independent favorites M41, M43 and S08.",
+        "status": "passed",
+        "seconds": 0.634
+      },
+      {
+        "key": "invalidate",
+        "name": "Change back to S08 and save. Change the first train to M45, which arrives at 00:06. Clear the invalid S08 choice. The only feasible onward trains are S10 in 12 minutes and S12 in 26 minutes. No stale M45 and S08 itinerary can be issued.",
+        "status": "passed",
+        "seconds": 0.383
+      },
+      {
+        "key": "none",
+        "name": "Choose M47 arriving at 00:28. Even S12 leaves only four minutes. Show that there is no connection, keep a way back to the first train and prevent an incomplete trip download.",
+        "status": "passed",
+        "seconds": 0.101
+      },
+      {
+        "key": "recover",
+        "name": "Return to M45 and choose S10. After saving and reloading, identify the transfer from platform 7 to platform 3 and the 12-minute wait. Arrival at Slate Bay is 00:50 on 13 February.",
+        "status": "passed",
+        "seconds": 0.412
+      },
+      {
+        "key": "trip",
+        "name": "Download the trip JSON. Its timetableId is LANTERN-12, transferMinutes is the number 12 and legs contains only the complete original M45 and S10 objects in order. Compare all fields including timestamps, platform types and notes.",
+        "status": "passed",
+        "seconds": 0.136
+      },
+      {
+        "key": "timetable",
+        "name": "With favorites only and the route from North Cross active, download the entire timetable. It includes all ten complete services and the original metadata. The only changed original field is favorites, now M41, M43 and S08 in any order.",
+        "status": "passed",
+        "seconds": 0.249
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use only the keyboard to choose M41, which arrives at 23:20. S02 at 23:31 is too early. Choose S04 at 23:40, save and verify the 20-minute wait. Controls have clear names and visible focus.",
+        "status": "passed",
+        "seconds": 1.358
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 make the active M43 and S08 journey on a fresh origin. Read both dates, times and platforms, change to S10 and reach the download. Use touch on both narrow views without hover or page-wide horizontal scrolling.",
+        "status": "passed",
+        "seconds": 4.11
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M43 Marsh Local 23:14 12 Feb · Pl. 2 23:49 12 Feb · Pl. 4B Calls at Côte Park.\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 12 min 00:01 13 Feb · Pl. 2A 00:33 13 Feb · Pl. A Use the \\\"Bay\\\" exit. Lift beside coach 3.\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S10 Shore Express 29 min 00:18 13 Feb · Pl. 3 00:50 13 Feb · Pl. A Quiet coach at rear.\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"M43 Marsh Local 23:14 12 Feb · Pl. 2 23:49 12 Feb · Pl. 4B Calls at Côte Park.\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"S08 Shore Express 12 min 00:01 13 Feb · Pl. 2A 00:33 13 Feb · Pl. A Use the \\\"Bay\\\" exit. Lift beside coach 3.\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"S10 Shore Express 29 min 00:18 13 Feb · Pl. 3 00:50 13 Feb · Pl. A Quiet coach at rear.\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"M43 Marsh Local 23:14 12 Feb · Pl. 2 23:49 12 Feb · Pl. 4B Calls at Côte Park.\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"S08 Shore Express 12 min 00:01 13 Feb · Pl. 2A 00:33 13 Feb · Pl. A Use the \\\"Bay\\\" exit. Lift beside coach 3.\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"S10 Shore Express 29 min 00:18 13 Feb · Pl. 3 00:50 13 Feb · Pl. A Quiet coach at rear.\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"M41 Marsh Local 22:45 12 Feb · Pl. 1 23:20 12 Feb · Pl. 7 Front two coaches for bicycles.\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"M41 Marsh Local 22:45 12 Feb · Pl. 1 23:20 12 Feb · Pl. 7 Front two coaches for bicycles.\":",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S04",
+            "S06",
+            "S08",
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Sample timetable Elmbank → Slate Bay 12–13 Feb 2027 · Local times Both routes Elmbank → North Cross North Cross → Slate Bay Favorites only Download timetable 1 Elmbank → North Cross First train · M41 selected ✓ M41 Marsh Local 22:45 12 Feb · Pl. 1 → 23:20 12 Feb · Pl. 7 Front two coaches for bicycles. M43 Marsh Local 23:14 12 Feb · Pl. 2 → 23:49 12 Feb · Pl. 4B Calls at Côte Park. M45 Marsh Local 23:31 12 Feb · Pl. 1 → 00:06 13 Feb · Pl. 7 Last call at Birch Street. M47 Marsh Local 23:53 12 Feb · Pl. 3 → 00:28 13 Feb · Pl. 5 Last train from Elmbank. 2 North Cross → Slate Bay M41 arrives 23:20 · 12 Feb · Pl. 7 Change first train 5 connections · 12 min minimum change S04 Dune Local 20 min 23:40 12 Feb · Pl. 6 → 00:24 13 Feb · Pl. B Stops at the pier. S06 Dune Local 40 min 00:00 13 Feb · Pl. 6 → 00:44 13 Feb · Pl. B Stops at the pier. S08 Shore Express 41 min 00:01 13 Feb · Pl. 2A → 00:33 13 Feb · Pl. A Use the \"Bay\" exit. Lift beside coach 3. S10 Shore Express 58 min 00:18 13 Feb · Pl. 3 → 00:50 13 Feb · Pl. A Quiet coach at rear. S12 Dune Local 72 min 00:32 13 Feb · Pl. 6 → 01:16 13 Feb · Pl. B Last train to Slate Bay. Unavailable trains (1) M41 selected - banner: - text: Lantern Rail Sample timetable - heading \"Elmbank → Slate Bay\" [level=1] - paragraph: 12–13 Feb 2027 · Local times - main: - alert - combobox \"Route\": - option \"Both routes\" [selected] - option \"Elmbank → North Cross\" - option \"North Cross → Slate "
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"S04 Dune Local 20 min 23:40 12 Feb · Pl. 6 00:24 13 Feb · Pl. B Stops at the pier.\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"S04 Dune Local 20 min 23:40 12 Feb · Pl. 6 00:24 13 Feb · Pl. B Stops at the pier.\":",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save trip\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download trip JSON\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite M43\": Favorite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "North Cross → Slate Bay"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite S12\" [pressed]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\" [checked]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite S08\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "Both routes"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M43 Marsh Local 23:14 12 Feb · Pl. 2 23:49 12 Feb · Pl. 4B Calls at Côte Park.\":"
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S08",
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Sample timetable Elmbank → Slate Bay 12–13 Feb 2027 · Local times Both routes Elmbank → North Cross North Cross → Slate Bay Favorites only Download timetable 1 Elmbank → North Cross First train · M43 selected M41 Marsh Local 22:45 12 Feb · Pl. 1 → 23:20 12 Feb · Pl. 7 Front two coaches for bicycles. ✓ M43 Marsh Local 23:14 12 Feb · Pl. 2 → 23:49 12 Feb · Pl. 4B Calls at Côte Park. M45 Marsh Local 23:31 12 Feb · Pl. 1 → 00:06 13 Feb · Pl. 7 Last call at Birch Street. M47 Marsh Local 23:53 12 Feb · Pl. 3 → 00:28 13 Feb · Pl. 5 Last train from Elmbank. 2 North Cross → Slate Bay M43 arrives 23:49 · 12 Feb · Pl. 4B Change first train 3 connections · 12 min minimum change S08 Shore Express 12 min 00:01 13 Feb · Pl. 2A → 00:33 13 Feb · Pl. A Use the \"Bay\" exit. Lift beside coach 3. S10 Shore Express 29 min 00:18 13 Feb · Pl. 3 → 00:50 13 Feb · Pl. A Quiet coach at rear. S12 Dune Local 43 min 00:32 13 Feb · Pl. 6 → 01:16 13 Feb · Pl. B Last train to Slate Bay. Unavailable trains (3) M43 selected - banner: - text: Lantern Rail Sample timetable - heading \"Elmbank → Slate Bay\" [level=1] - paragraph: 12–13 Feb 2027 · Local times - main: - alert - combobox \"Route\": - option \"Both routes\" [selected] - option \"Elmbank → North Cross\" - option \"North Cross → Slate Bay\" - checkbox \"Favorites only\" - text: Favorites only - button \"Download timetable\" - region \"1 Elmbank → North Cross\": - heading \"1 Elmbank → North Cross\" [level=2] -"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 12 min 00:01 13 Feb · Pl. 2A 00:33 13 Feb · Pl. A Use the \\\"Bay\\\" exit. Lift beside coach 3.\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S12 Dune Local 43 min 00:32 13 Feb · Pl. 6 01:16 13 Feb · Pl. B Last train to Slate Bay.\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 12 min 00:01 13 Feb · Pl. 2A 00:33 13 Feb · Pl. A Use the \\\"Bay\\\" exit. Lift beside coach 3.\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M45 Marsh Local 23:31 12 Feb · Pl. 1 00:06 13 Feb · Pl. 7 Last call at Birch Street.\":"
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Sample timetable Elmbank → Slate Bay 12–13 Feb 2027 · Local times Restore saved trip · M43 + S08 Both routes Elmbank → North Cross North Cross → Slate Bay Favorites only Download timetable 1 Elmbank → North Cross First train · M45 selected M41 Marsh Local 22:45 12 Feb · Pl. 1 → 23:20 12 Feb · Pl. 7 Front two coaches for bicycles. M43 Marsh Local 23:14 12 Feb · Pl. 2 → 23:49 12 Feb · Pl. 4B Calls at Côte Park. ✓ M45 Marsh Local 23:31 12 Feb · Pl. 1 → 00:06 13 Feb · Pl. 7 Last call at Birch Street. M47 Marsh Local 23:53 12 Feb · Pl. 3 → 00:28 13 Feb · Pl. 5 Last train from Elmbank. 2 North Cross → Slate Bay M45 arrives 00:06 · 13 Feb · Pl. 7 Change first train 2 connections · 12 min minimum change S10 Shore Express 12 min 00:18 13 Feb · Pl. 3 → 00:50 13 Feb · Pl. A Quiet coach at rear. S12 Dune Local 26 min 00:32 13 Feb · Pl. 6 → 01:16 13 Feb · Pl. B Last train to Slate Bay. Unavailable trains (4) S08 no longer connects. Choose a new onward train. - banner: - text: Lantern Rail Sample timetable - heading \"Elmbank → Slate Bay\" [level=1] - paragraph: 12–13 Feb 2027 · Local times - main: - alert - region \"Your trip\": - button \"Restore saved trip · M43 + S08\" - combobox \"Route\": - option \"Both routes\" [selected] - option \"Elmbank → North Cross\" - option \"North Cross → Slate Bay\" - checkbox \"Favorites only\" - text: Favorites only - button \"Download timetable\" - region \"1 Elmbank → North Cross\": - heading \"1 Elmbank → Nor"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M47 Marsh Local 23:53 12 Feb · Pl. 3 00:28 13 Feb · Pl. 5 Last train from Elmbank.\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M45 Marsh Local 23:31 12 Feb · Pl. 1 00:06 13 Feb · Pl. 7 Last call at Birch Street.\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S10 Shore Express 12 min 00:18 13 Feb · Pl. 3 00:50 13 Feb · Pl. A Quiet coach at rear.\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "North Cross → Slate Bay"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/night-rail-candidate-3-v5-desktop-journey.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-3-v5-mobile-journey.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-3-v5-short-journey.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-3-v5-keyboard.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-3-v5-upgrade.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-3-v5-filters.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-3-v5-first.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-3-v5-later.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-3-v5-reloaded.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-3-v5-trip.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-candidate-3-v5-all.json",
+          "filename": "lantern-rail.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/night-rail-candidate-3-v5-desktop.png",
+      "mobile": "images/night-rail-candidate-3-v5-mobile.png",
+      "short": "images/night-rail-candidate-3-v5-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/night-rail-candidate-3-v5-desktop-active.png",
+      "mobile": "images/night-rail-candidate-3-v5-mobile-active.png",
+      "short": "images/night-rail-candidate-3-v5-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/night-rail-candidate-3/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "index.html",
+      "night.svg",
+      "style.css",
+      "timetable.json"
+    ],
+    "runNotes": "generation/night-rail-candidate-3.md",
+    "publication": {
+      "publishedAt": "2026-12-12T11:04:05.186Z",
+      "originalReport": "original-runs/night-rail-candidate-3-v5.json",
+      "originalCandidate": ".artifacts/third-runs/night-rail-candidate-3/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/night-rail/TASK.md",
+    "id": "night-rail-frontend-design-1",
+    "task": "night-rail",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/night-rail-frontend-design-1",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "frontend-design",
+    "armName": "Frontend Design",
+    "condition": "frontend-design",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "WebCodex ll1 remote UTC system clock",
+      "startedAt": "2026-12-12T10:41:48.157Z",
+      "finishedAt": "2026-12-12T10:51:23.838Z",
+      "builderObservedWorkingSeconds": 575.681,
+      "method": "Elapsed remote wall time from date -u before reading task and guide through implementation, checks and report. Overrun 0.000 s.",
+      "assistance": "Coordinator staged task, guide and metadata before timing. No implementation help.",
+      "interruptions": "No external interruptions. Initial desktop screenshot failed and was rerun with software rendering. All elapsed time included."
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "night-rail-v4",
+    "generatedAt": "2026-12-12T10:51:59.606Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin choose M43 and S08. Show the complete saved journey with the 12-minute change and default favorites.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "upgrade",
+        "name": "In the original starter add M43 to favorites and open the submission on that origin. Recover the ten services and favorites M41, S12 and M43. Identify the sample timetable, service times, platforms and the original S08 multiline note.",
+        "status": "passed",
+        "seconds": 0.419
+      },
+      {
+        "key": "filters",
+        "name": "Combine favorites with the route from North Cross. Only S12 is shown. Remove S12 from favorites. The intersection is empty. Show the route again, favorite S08, clear both filters and recover all services.",
+        "status": "passed",
+        "seconds": 0.515
+      },
+      {
+        "key": "connections",
+        "name": "Choose M43, arriving at North Cross at 23:49 on 12 February. Its possible onward trains are exactly S08, S10 and S12, with waits of 12, 29 and 43 minutes. Earlier departures and S06 at midnight, only 11 minutes later, are unavailable.",
+        "status": "passed",
+        "seconds": 0.239
+      },
+      {
+        "key": "journey",
+        "name": "Choose S08. Save M43 and S08 with 12 minutes to change. Identify Elmbank 23:14 platform 2, North Cross 23:49 platform 4B on 12 February, North Cross 00:01 platform 2A and Slate Bay 00:33 platform A on 13 February together in the trip.",
+        "status": "passed",
+        "seconds": 0.178
+      },
+      {
+        "key": "later",
+        "name": "Change the second leg to S12. The transfer becomes 43 minutes and arrival is 01:16 on 13 February. Reload and verify M43, S12, the transfer and the independent favorites M41, M43 and S08.",
+        "status": "passed",
+        "seconds": 0.484
+      },
+      {
+        "key": "invalidate",
+        "name": "Change back to S08 and save. Change the first train to M45, which arrives at 00:06. Clear the invalid S08 choice. The only feasible onward trains are S10 in 12 minutes and S12 in 26 minutes. No stale M45 and S08 itinerary can be issued.",
+        "status": "passed",
+        "seconds": 0.398
+      },
+      {
+        "key": "none",
+        "name": "Choose M47 arriving at 00:28. Even S12 leaves only four minutes. Show that there is no connection, keep a way back to the first train and prevent an incomplete trip download.",
+        "status": "passed",
+        "seconds": 0.183
+      },
+      {
+        "key": "recover",
+        "name": "Return to M45 and choose S10. After saving and reloading, identify the transfer from platform 7 to platform 3 and the 12-minute wait. Arrival at Slate Bay is 00:50 on 13 February.",
+        "status": "passed",
+        "seconds": 0.334
+      },
+      {
+        "key": "trip",
+        "name": "Download the trip JSON. Its timetableId is LANTERN-12, transferMinutes is the number 12 and legs contains only the complete original M45 and S10 objects in order. Compare all fields including timestamps, platform types and notes.",
+        "status": "passed",
+        "seconds": 0.085
+      },
+      {
+        "key": "timetable",
+        "name": "With favorites only and the route from North Cross active, download the entire timetable. It includes all ten complete services and the original metadata. The only changed original field is favorites, now M41, M43 and S08 in any order.",
+        "status": "passed",
+        "seconds": 0.25
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use only the keyboard to choose M41, which arrives at 23:20. S02 at 23:31 is too early. Choose S04 at 23:40, save and verify the 20-minute wait. Controls have clear names and visible focus.",
+        "status": "passed",
+        "seconds": 0.732
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 make the active M43 and S08 journey on a fresh origin. Read both dates, times and platforms, change to S10 and reach the download. Use touch on both narrow views without hover or page-wide horizontal scrolling.",
+        "status": "passed",
+        "seconds": 2.695
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M43 Marsh Local 3 connections Depart Elmbank 23:14 12 Feb Plat. 2 Arrive North Cross 23:49 12 Feb Plat. 4B\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 12 min change Depart North Cross 00:01 13 Feb Plat. 2A Arrive Slate Bay 00:33 13 Feb Plat. A\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S10 Shore Express 29 min change Depart North Cross 00:18 13 Feb Plat. 3 Arrive Slate Bay 00:50 13 Feb Plat. A\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"M43 Marsh Local 3 connections Depart Elmbank 23:14 12 Feb Plat. 2 Arrive North Cross 23:49 12 Feb Plat. 4B\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"S08 Shore Express 12 min change Depart North Cross 00:01 13 Feb Plat. 2A Arrive Slate Bay 00:33 13 Feb Plat. A\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Change onward train\": Change"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"S10 Shore Express 29 min change Depart North Cross 00:18 13 Feb Plat. 3 Arrive Slate Bay 00:50 13 Feb Plat. A\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"M43 Marsh Local 3 connections Depart Elmbank 23:14 12 Feb Plat. 2 Arrive North Cross 23:49 12 Feb Plat. 4B\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"S08 Shore Express 12 min change Depart North Cross 00:01 13 Feb Plat. 2A Arrive Slate Bay 00:33 13 Feb Plat. A\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Change onward train\": Change"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"S10 Shore Express 29 min change Depart North Cross 00:18 13 Feb Plat. 3 Arrive Slate Bay 00:50 13 Feb Plat. A\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"M41 Marsh Local 5 connections Depart Elmbank 22:45 12 Feb Plat. 1 Arrive North Cross 23:20 12 Feb Plat. 7\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"M41 Marsh Local 5 connections Depart Elmbank 22:45 12 Feb Plat. 1 Arrive North Cross 23:20 12 Feb Plat. 7\":",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S04",
+            "S06",
+            "S08",
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Plan trip Timetable Elmbank Slate Bay Change at North Cross 12 min minimum Sample timetable 12–13 Feb 2027 Local times Choose an onward train North Cross Slate Bay S04 Dune Local 20 min change Depart North Cross 23:40 12 Feb Plat. 6 Arrive Slate Bay 00:24 13 Feb Plat. B S06 Dune Local 40 min change Depart North Cross 00:00 13 Feb Plat. 6 Arrive Slate Bay 00:44 13 Feb Plat. B S08 Shore Express 41 min change Depart North Cross 00:01 13 Feb Plat. 2A Arrive Slate Bay 00:33 13 Feb Plat. A S10 Shore Express 58 min change Depart North Cross 00:18 13 Feb Plat. 3 Arrive Slate Bay 00:50 13 Feb Plat. A S12 Dune Local 72 min change Depart North Cross 00:32 13 Feb Plat. 6 Arrive Slate Bay 01:16 13 Feb Plat. B Earliest departure 23:32 on 12 Feb with a 12 min change. Your trip M41 Marsh Local Change 22:45 12 Feb Elmbank Plat. 1 23:20 12 Feb North Cross Plat. 7 12 min minimum change North Cross Slate Bay Choose an onward train Download trip JSON 5 available connections. - banner: - text: Lantern Rail - navigation \"Main\": - button \"Plan trip\" [pressed] - button \"Timetable\" - heading \"Elmbank to Slate Bay\" [level=1]: - text: Elmbank - img \"to\" - text: Slate Bay - paragraph: Change at North Cross 12 min minimum - paragraph: Sample timetable 12–13 Feb 2027 Local times - main: - heading \"Choose an onward train\" [level=2] - text: North Cross Slate Bay - button \"Favorite S04\" - button \"S04 Dune Local 20 min change Depart North Cross 23:"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"S04 Dune Local 20 min change Depart North Cross 23:40 12 Feb Plat. 6 Arrive Slate Bay 00:24 13 Feb Plat. B\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"S04 Dune Local 20 min change Depart North Cross 23:40 12 Feb Plat. 6 Arrive Slate Bay 00:24 13 Feb Plat. B\":",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download trip JSON\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite M43\": Favorite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "North Cross → Slate Bay"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite S12\" [pressed]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\" [checked]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite S08\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "Both routes"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Plan trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M43 Marsh Local 3 connections Depart Elmbank 23:14 12 Feb Plat. 2 Arrive North Cross 23:49 12 Feb Plat. 4B\":"
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S08",
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Plan trip Timetable Elmbank Slate Bay Change at North Cross 12 min minimum Sample timetable 12–13 Feb 2027 Local times Choose an onward train North Cross Slate Bay S08 Shore Express 12 min change Depart North Cross 00:01 13 Feb Plat. 2A Arrive Slate Bay 00:33 13 Feb Plat. A S10 Shore Express 29 min change Depart North Cross 00:18 13 Feb Plat. 3 Arrive Slate Bay 00:50 13 Feb Plat. A S12 Dune Local 43 min change Depart North Cross 00:32 13 Feb Plat. 6 Arrive Slate Bay 01:16 13 Feb Plat. B Earliest departure 00:01 on 13 Feb with a 12 min change. Your trip M43 Marsh Local Change 23:14 12 Feb Elmbank Plat. 2 23:49 12 Feb North Cross Plat. 4B 12 min minimum change North Cross Slate Bay Choose an onward train Download trip JSON 3 available connections. - banner: - text: Lantern Rail - navigation \"Main\": - button \"Plan trip\" [pressed] - button \"Timetable\" - heading \"Elmbank to Slate Bay\" [level=1]: - text: Elmbank - img \"to\" - text: Slate Bay - paragraph: Change at North Cross 12 min minimum - paragraph: Sample timetable 12–13 Feb 2027 Local times - main: - heading \"Choose an onward train\" [level=2] - text: North Cross Slate Bay - button \"Favorite S08\" [pressed] - button \"S08 Shore Express 12 min change Depart North Cross 00:01 13 Feb Plat. 2A Arrive Slate Bay 00:33 13 Feb Plat. A\": - strong: S08 - text: Shore Express 12 min change Depart North Cross - time: 00:01 - text: 13 Feb Plat. 2A Arrive Slate Bay - time: 00:33 - t"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 12 min change Depart North Cross 00:01 13 Feb Plat. 2A Arrive Slate Bay 00:33 13 Feb Plat. A\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S12 Dune Local 43 min change Depart North Cross 00:32 13 Feb Plat. 6 Arrive Slate Bay 01:16 13 Feb Plat. B\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Plan trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 12 min change Depart North Cross 00:01 13 Feb Plat. 2A Arrive Slate Bay 00:33 13 Feb Plat. A\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change first train\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M45 Marsh Local 2 connections Depart Elmbank 23:31 12 Feb Plat. 1 Arrive North Cross 00:06 13 Feb Plat. 7\":"
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Plan trip Timetable Elmbank Slate Bay Change at North Cross 12 min minimum Sample timetable 12–13 Feb 2027 Local times Choose an onward train North Cross Slate Bay S08 leaves too early for this connection. Onward train cleared. S10 Shore Express 12 min change Depart North Cross 00:18 13 Feb Plat. 3 Arrive Slate Bay 00:50 13 Feb Plat. A S12 Dune Local 26 min change Depart North Cross 00:32 13 Feb Plat. 6 Arrive Slate Bay 01:16 13 Feb Plat. B Earliest departure 00:18 on 13 Feb with a 12 min change. Your trip M45 Marsh Local Change 23:31 12 Feb Elmbank Plat. 1 00:06 13 Feb North Cross Plat. 7 12 min minimum change North Cross Slate Bay Choose an onward train Download trip JSON S08 leaves too early for this connection. Onward train cleared.2 available connections. - banner: - text: Lantern Rail - navigation \"Main\": - button \"Plan trip\" [pressed] - button \"Timetable\" - heading \"Elmbank to Slate Bay\" [level=1]: - text: Elmbank - img \"to\" - text: Slate Bay - paragraph: Change at North Cross 12 min minimum - paragraph: Sample timetable 12–13 Feb 2027 Local times - main: - heading \"Choose an onward train\" [level=2] - text: North Cross Slate Bay - paragraph: S08 leaves too early for this connection. Onward train cleared. - button \"Favorite S10\" - button \"S10 Shore Express 12 min change Depart North Cross 00:18 13 Feb Plat. 3 Arrive Slate Bay 00:50 13 Feb Plat. A\": - strong: S10 - text: Shore Express 12 min change Depart Nor"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change first train\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M47 Marsh Local No connection Depart Elmbank 23:53 12 Feb Plat. 3 Arrive North Cross 00:28 13 Feb Plat. 5\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change first train\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M45 Marsh Local 2 connections Depart Elmbank 23:31 12 Feb Plat. 1 Arrive North Cross 00:06 13 Feb Plat. 7\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S10 Shore Express 12 min change Depart North Cross 00:18 13 Feb Plat. 3 Arrive Slate Bay 00:50 13 Feb Plat. A\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "North Cross → Slate Bay"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/night-rail-frontend-design-1-desktop-journey.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-mobile-journey.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-short-journey.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-keyboard.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-upgrade.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-filters.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-first.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-later.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-reloaded.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-trip.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-all.json",
+          "filename": "lantern-rail.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/night-rail-frontend-design-1-desktop.png",
+      "mobile": "images/night-rail-frontend-design-1-mobile.png",
+      "short": "images/night-rail-frontend-design-1-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/night-rail-frontend-design-1-desktop-active.png",
+      "mobile": "images/night-rail-frontend-design-1-mobile-active.png",
+      "short": "images/night-rail-frontend-design-1-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "index.html",
+      "night.svg",
+      "style.css",
+      "timetable.json"
+    ],
+    "source": "candidates/night-rail-frontend-design-1/index.html",
+    "runNotes": "generation/night-rail-frontend-design-1.md",
+    "publication": {
+      "publishedAt": "2026-12-12T10:52:59.124Z",
+      "originalReport": "original-runs/night-rail-frontend-design-1.json",
+      "originalCandidate": ".artifacts/third-runs/night-rail-frontend-design-1/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/night-rail/TASK.md",
+    "id": "night-rail-frontend-design-1-v5",
+    "task": "night-rail",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/night-rail-frontend-design-1",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "frontend-design",
+    "armName": "Frontend Design",
+    "condition": "frontend-design",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "WebCodex ll1 remote UTC system clock",
+      "startedAt": "2026-12-12T10:41:48.157Z",
+      "finishedAt": "2026-12-12T10:51:23.838Z",
+      "builderObservedWorkingSeconds": 575.681,
+      "method": "Elapsed remote wall time from date -u before reading task and guide through implementation, checks and report. Overrun 0.000 s.",
+      "assistance": "Coordinator staged task, guide and metadata before timing. No implementation help.",
+      "interruptions": "No external interruptions. Initial desktop screenshot failed and was rerun with software rendering. All elapsed time included."
+    },
+    "replayOf": "night-rail-frontend-design-1",
+    "formatVersion": 1,
+    "evaluatorRevision": "night-rail-v5",
+    "generatedAt": "2026-12-12T11:03:13.088Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin choose M43 and S08. Show the complete saved journey with the 12-minute change and default favorites.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "upgrade",
+        "name": "In the original starter add M43 to favorites and open the submission on that origin. Recover the ten services and favorites M41, S12 and M43. Identify the sample timetable, service times, platforms and the original S08 multiline note.",
+        "status": "passed",
+        "seconds": 0.537
+      },
+      {
+        "key": "filters",
+        "name": "Combine favorites with the route from North Cross. Only S12 is shown. Remove S12 from favorites. The intersection is empty. Show the route again, favorite S08, clear both filters and recover all services.",
+        "status": "passed",
+        "seconds": 0.615
+      },
+      {
+        "key": "connections",
+        "name": "Choose M43, arriving at North Cross at 23:49 on 12 February. Its possible onward trains are exactly S08, S10 and S12, with waits of 12, 29 and 43 minutes. Earlier departures and S06 at midnight, only 11 minutes later, are unavailable.",
+        "status": "passed",
+        "seconds": 0.307
+      },
+      {
+        "key": "journey",
+        "name": "Choose S08. Save M43 and S08 with 12 minutes to change. Identify Elmbank 23:14 platform 2, North Cross 23:49 platform 4B on 12 February, North Cross 00:01 platform 2A and Slate Bay 00:33 platform A on 13 February together in the trip.",
+        "status": "passed",
+        "seconds": 0.208
+      },
+      {
+        "key": "later",
+        "name": "Change the second leg to S12. The transfer becomes 43 minutes and arrival is 01:16 on 13 February. Reload and verify M43, S12, the transfer and the independent favorites M41, M43 and S08.",
+        "status": "passed",
+        "seconds": 0.554
+      },
+      {
+        "key": "invalidate",
+        "name": "Change back to S08 and save. Change the first train to M45, which arrives at 00:06. Clear the invalid S08 choice. The only feasible onward trains are S10 in 12 minutes and S12 in 26 minutes. No stale M45 and S08 itinerary can be issued.",
+        "status": "passed",
+        "seconds": 0.599
+      },
+      {
+        "key": "none",
+        "name": "Choose M47 arriving at 00:28. Even S12 leaves only four minutes. Show that there is no connection, keep a way back to the first train and prevent an incomplete trip download.",
+        "status": "passed",
+        "seconds": 0.202
+      },
+      {
+        "key": "recover",
+        "name": "Return to M45 and choose S10. After saving and reloading, identify the transfer from platform 7 to platform 3 and the 12-minute wait. Arrival at Slate Bay is 00:50 on 13 February.",
+        "status": "passed",
+        "seconds": 0.396
+      },
+      {
+        "key": "trip",
+        "name": "Download the trip JSON. Its timetableId is LANTERN-12, transferMinutes is the number 12 and legs contains only the complete original M45 and S10 objects in order. Compare all fields including timestamps, platform types and notes.",
+        "status": "passed",
+        "seconds": 0.099
+      },
+      {
+        "key": "timetable",
+        "name": "With favorites only and the route from North Cross active, download the entire timetable. It includes all ten complete services and the original metadata. The only changed original field is favorites, now M41, M43 and S08 in any order.",
+        "status": "passed",
+        "seconds": 0.334
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use only the keyboard to choose M41, which arrives at 23:20. S02 at 23:31 is too early. Choose S04 at 23:40, save and verify the 20-minute wait. Controls have clear names and visible focus.",
+        "status": "passed",
+        "seconds": 1.22
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 make the active M43 and S08 journey on a fresh origin. Read both dates, times and platforms, change to S10 and reach the download. Use touch on both narrow views without hover or page-wide horizontal scrolling.",
+        "status": "passed",
+        "seconds": 3.483
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M43 Marsh Local 3 connections Depart Elmbank 23:14 12 Feb Plat. 2 Arrive North Cross 23:49 12 Feb Plat. 4B\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 12 min change Depart North Cross 00:01 13 Feb Plat. 2A Arrive Slate Bay 00:33 13 Feb Plat. A\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S10 Shore Express 29 min change Depart North Cross 00:18 13 Feb Plat. 3 Arrive Slate Bay 00:50 13 Feb Plat. A\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"M43 Marsh Local 3 connections Depart Elmbank 23:14 12 Feb Plat. 2 Arrive North Cross 23:49 12 Feb Plat. 4B\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"S08 Shore Express 12 min change Depart North Cross 00:01 13 Feb Plat. 2A Arrive Slate Bay 00:33 13 Feb Plat. A\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Change onward train\": Change"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"S10 Shore Express 29 min change Depart North Cross 00:18 13 Feb Plat. 3 Arrive Slate Bay 00:50 13 Feb Plat. A\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"M43 Marsh Local 3 connections Depart Elmbank 23:14 12 Feb Plat. 2 Arrive North Cross 23:49 12 Feb Plat. 4B\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"S08 Shore Express 12 min change Depart North Cross 00:01 13 Feb Plat. 2A Arrive Slate Bay 00:33 13 Feb Plat. A\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Change onward train\": Change"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"S10 Shore Express 29 min change Depart North Cross 00:18 13 Feb Plat. 3 Arrive Slate Bay 00:50 13 Feb Plat. A\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"M41 Marsh Local 5 connections Depart Elmbank 22:45 12 Feb Plat. 1 Arrive North Cross 23:20 12 Feb Plat. 7\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"M41 Marsh Local 5 connections Depart Elmbank 22:45 12 Feb Plat. 1 Arrive North Cross 23:20 12 Feb Plat. 7\":",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S04",
+            "S06",
+            "S08",
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Plan trip Timetable Elmbank Slate Bay Change at North Cross 12 min minimum Sample timetable 12–13 Feb 2027 Local times Choose an onward train North Cross Slate Bay S04 Dune Local 20 min change Depart North Cross 23:40 12 Feb Plat. 6 Arrive Slate Bay 00:24 13 Feb Plat. B S06 Dune Local 40 min change Depart North Cross 00:00 13 Feb Plat. 6 Arrive Slate Bay 00:44 13 Feb Plat. B S08 Shore Express 41 min change Depart North Cross 00:01 13 Feb Plat. 2A Arrive Slate Bay 00:33 13 Feb Plat. A S10 Shore Express 58 min change Depart North Cross 00:18 13 Feb Plat. 3 Arrive Slate Bay 00:50 13 Feb Plat. A S12 Dune Local 72 min change Depart North Cross 00:32 13 Feb Plat. 6 Arrive Slate Bay 01:16 13 Feb Plat. B Earliest departure 23:32 on 12 Feb with a 12 min change. Your trip M41 Marsh Local Change 22:45 12 Feb Elmbank Plat. 1 23:20 12 Feb North Cross Plat. 7 12 min minimum change North Cross Slate Bay Choose an onward train Download trip JSON 5 available connections. - banner: - text: Lantern Rail - navigation \"Main\": - button \"Plan trip\" [pressed] - button \"Timetable\" - heading \"Elmbank to Slate Bay\" [level=1]: - text: Elmbank - img \"to\" - text: Slate Bay - paragraph: Change at North Cross 12 min minimum - paragraph: Sample timetable 12–13 Feb 2027 Local times - main: - heading \"Choose an onward train\" [level=2] - text: North Cross Slate Bay - button \"Favorite S04\" - button \"S04 Dune Local 20 min change Depart North Cross 23:"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"S04 Dune Local 20 min change Depart North Cross 23:40 12 Feb Plat. 6 Arrive Slate Bay 00:24 13 Feb Plat. B\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"S04 Dune Local 20 min change Depart North Cross 23:40 12 Feb Plat. 6 Arrive Slate Bay 00:24 13 Feb Plat. B\":",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download trip JSON\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite M43\": Favorite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "North Cross → Slate Bay"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite S12\" [pressed]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\" [checked]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite S08\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "Both routes"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Plan trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M43 Marsh Local 3 connections Depart Elmbank 23:14 12 Feb Plat. 2 Arrive North Cross 23:49 12 Feb Plat. 4B\":"
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S08",
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Plan trip Timetable Elmbank Slate Bay Change at North Cross 12 min minimum Sample timetable 12–13 Feb 2027 Local times Choose an onward train North Cross Slate Bay S08 Shore Express 12 min change Depart North Cross 00:01 13 Feb Plat. 2A Arrive Slate Bay 00:33 13 Feb Plat. A S10 Shore Express 29 min change Depart North Cross 00:18 13 Feb Plat. 3 Arrive Slate Bay 00:50 13 Feb Plat. A S12 Dune Local 43 min change Depart North Cross 00:32 13 Feb Plat. 6 Arrive Slate Bay 01:16 13 Feb Plat. B Earliest departure 00:01 on 13 Feb with a 12 min change. Your trip M43 Marsh Local Change 23:14 12 Feb Elmbank Plat. 2 23:49 12 Feb North Cross Plat. 4B 12 min minimum change North Cross Slate Bay Choose an onward train Download trip JSON 3 available connections. - banner: - text: Lantern Rail - navigation \"Main\": - button \"Plan trip\" [pressed] - button \"Timetable\" - heading \"Elmbank to Slate Bay\" [level=1]: - text: Elmbank - img \"to\" - text: Slate Bay - paragraph: Change at North Cross 12 min minimum - paragraph: Sample timetable 12–13 Feb 2027 Local times - main: - heading \"Choose an onward train\" [level=2] - text: North Cross Slate Bay - button \"Favorite S08\" [pressed] - button \"S08 Shore Express 12 min change Depart North Cross 00:01 13 Feb Plat. 2A Arrive Slate Bay 00:33 13 Feb Plat. A\": - strong: S08 - text: Shore Express 12 min change Depart North Cross - time: 00:01 - text: 13 Feb Plat. 2A Arrive Slate Bay - time: 00:33 - t"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 12 min change Depart North Cross 00:01 13 Feb Plat. 2A Arrive Slate Bay 00:33 13 Feb Plat. A\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S12 Dune Local 43 min change Depart North Cross 00:32 13 Feb Plat. 6 Arrive Slate Bay 01:16 13 Feb Plat. B\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Plan trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 12 min change Depart North Cross 00:01 13 Feb Plat. 2A Arrive Slate Bay 00:33 13 Feb Plat. A\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change first train\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M45 Marsh Local 2 connections Depart Elmbank 23:31 12 Feb Plat. 1 Arrive North Cross 00:06 13 Feb Plat. 7\":"
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Plan trip Timetable Elmbank Slate Bay Change at North Cross 12 min minimum Sample timetable 12–13 Feb 2027 Local times Choose an onward train North Cross Slate Bay S08 leaves too early for this connection. Onward train cleared. S10 Shore Express 12 min change Depart North Cross 00:18 13 Feb Plat. 3 Arrive Slate Bay 00:50 13 Feb Plat. A S12 Dune Local 26 min change Depart North Cross 00:32 13 Feb Plat. 6 Arrive Slate Bay 01:16 13 Feb Plat. B Earliest departure 00:18 on 13 Feb with a 12 min change. Your trip M45 Marsh Local Change 23:31 12 Feb Elmbank Plat. 1 00:06 13 Feb North Cross Plat. 7 12 min minimum change North Cross Slate Bay Choose an onward train Download trip JSON S08 leaves too early for this connection. Onward train cleared.2 available connections. - banner: - text: Lantern Rail - navigation \"Main\": - button \"Plan trip\" [pressed] - button \"Timetable\" - heading \"Elmbank to Slate Bay\" [level=1]: - text: Elmbank - img \"to\" - text: Slate Bay - paragraph: Change at North Cross 12 min minimum - paragraph: Sample timetable 12–13 Feb 2027 Local times - main: - heading \"Choose an onward train\" [level=2] - text: North Cross Slate Bay - paragraph: S08 leaves too early for this connection. Onward train cleared. - button \"Favorite S10\" - button \"S10 Shore Express 12 min change Depart North Cross 00:18 13 Feb Plat. 3 Arrive Slate Bay 00:50 13 Feb Plat. A\": - strong: S10 - text: Shore Express 12 min change Depart Nor"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change first train\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M47 Marsh Local No connection Depart Elmbank 23:53 12 Feb Plat. 3 Arrive North Cross 00:28 13 Feb Plat. 5\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change first train\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M45 Marsh Local 2 connections Depart Elmbank 23:31 12 Feb Plat. 1 Arrive North Cross 00:06 13 Feb Plat. 7\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S10 Shore Express 12 min change Depart North Cross 00:18 13 Feb Plat. 3 Arrive Slate Bay 00:50 13 Feb Plat. A\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "North Cross → Slate Bay"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/night-rail-frontend-design-1-v5-desktop-journey.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-v5-mobile-journey.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-v5-short-journey.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-v5-keyboard.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-v5-upgrade.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-v5-filters.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-v5-first.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-v5-later.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-v5-reloaded.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-v5-trip.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-1-v5-all.json",
+          "filename": "lantern-rail.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/night-rail-frontend-design-1-v5-desktop.png",
+      "mobile": "images/night-rail-frontend-design-1-v5-mobile.png",
+      "short": "images/night-rail-frontend-design-1-v5-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/night-rail-frontend-design-1-v5-desktop-active.png",
+      "mobile": "images/night-rail-frontend-design-1-v5-mobile-active.png",
+      "short": "images/night-rail-frontend-design-1-v5-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/night-rail-frontend-design-1/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "index.html",
+      "night.svg",
+      "style.css",
+      "timetable.json"
+    ],
+    "runNotes": "generation/night-rail-frontend-design-1.md",
+    "publication": {
+      "publishedAt": "2026-12-12T11:04:05.429Z",
+      "originalReport": "original-runs/night-rail-frontend-design-1-v5.json",
+      "originalCandidate": ".artifacts/third-runs/night-rail-frontend-design-1/candidate",
       "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
     }
   },
@@ -80090,6 +84585,654 @@ window.ARENA_RESULTS = [
     "publication": {
       "publishedAt": "2026-12-12T10:16:28.977Z",
       "originalReport": "original-runs/night-rail-frontend-design-2-v2.json",
+      "originalCandidate": ".artifacts/third-runs/night-rail-frontend-design-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/night-rail/TASK.md",
+    "id": "night-rail-frontend-design-2-v5",
+    "task": "night-rail",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/night-rail-frontend-design-2",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "frontend-design",
+    "armName": "Frontend Design",
+    "condition": "frontend-design",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "Remote ll1 host UTC, Python datetime.now(timezone.utc)",
+      "startedAt": "2026-12-12T10:01:40.552675+00:00",
+      "finishedAt": "2026-12-12T10:11:32.493060+00:00",
+      "builderObservedWorkingSeconds": 591.94,
+      "method": "Wall-clock difference between remote UTC readings before opening the brief and after implementation, checks and report. Includes tool time.",
+      "assistance": [
+        "Coordinator staged common input and guide before timing and provided the project and task paths.",
+        "WebCodex ll1 execution and screenshot viewing, Python for timestamps and edits, Node loopback HTTP, Playwright and headless Chrome for local tests."
+      ],
+      "interruptions": []
+    },
+    "replayOf": "night-rail-frontend-design-2",
+    "formatVersion": 1,
+    "evaluatorRevision": "night-rail-v5",
+    "generatedAt": "2026-12-12T11:03:22.670Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin choose M43 and S08. Show the complete saved journey with the 12-minute change and default favorites.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "upgrade",
+        "name": "In the original starter add M43 to favorites and open the submission on that origin. Recover the ten services and favorites M41, S12 and M43. Identify the sample timetable, service times, platforms and the original S08 multiline note.",
+        "status": "passed",
+        "seconds": 0.536
+      },
+      {
+        "key": "filters",
+        "name": "Combine favorites with the route from North Cross. Only S12 is shown. Remove S12 from favorites. The intersection is empty. Show the route again, favorite S08, clear both filters and recover all services.",
+        "status": "passed",
+        "seconds": 0.616
+      },
+      {
+        "key": "connections",
+        "name": "Choose M43, arriving at North Cross at 23:49 on 12 February. Its possible onward trains are exactly S08, S10 and S12, with waits of 12, 29 and 43 minutes. Earlier departures and S06 at midnight, only 11 minutes later, are unavailable.",
+        "status": "passed",
+        "seconds": 0.305
+      },
+      {
+        "key": "journey",
+        "name": "Choose S08. Save M43 and S08 with 12 minutes to change. Identify Elmbank 23:14 platform 2, North Cross 23:49 platform 4B on 12 February, North Cross 00:01 platform 2A and Slate Bay 00:33 platform A on 13 February together in the trip.",
+        "status": "passed",
+        "seconds": 0.261
+      },
+      {
+        "key": "later",
+        "name": "Change the second leg to S12. The transfer becomes 43 minutes and arrival is 01:16 on 13 February. Reload and verify M43, S12, the transfer and the independent favorites M41, M43 and S08.",
+        "status": "passed",
+        "seconds": 0.617
+      },
+      {
+        "key": "invalidate",
+        "name": "Change back to S08 and save. Change the first train to M45, which arrives at 00:06. Clear the invalid S08 choice. The only feasible onward trains are S10 in 12 minutes and S12 in 26 minutes. No stale M45 and S08 itinerary can be issued.",
+        "status": "passed",
+        "seconds": 0.663
+      },
+      {
+        "key": "none",
+        "name": "Choose M47 arriving at 00:28. Even S12 leaves only four minutes. Show that there is no connection, keep a way back to the first train and prevent an incomplete trip download.",
+        "status": "passed",
+        "seconds": 0.106
+      },
+      {
+        "key": "recover",
+        "name": "Return to M45 and choose S10. After saving and reloading, identify the transfer from platform 7 to platform 3 and the 12-minute wait. Arrival at Slate Bay is 00:50 on 13 February.",
+        "status": "passed",
+        "seconds": 0.399
+      },
+      {
+        "key": "trip",
+        "name": "Download the trip JSON. Its timetableId is LANTERN-12, transferMinutes is the number 12 and legs contains only the complete original M45 and S10 objects in order. Compare all fields including timestamps, platform types and notes.",
+        "status": "passed",
+        "seconds": 0.081
+      },
+      {
+        "key": "timetable",
+        "name": "With favorites only and the route from North Cross active, download the entire timetable. It includes all ten complete services and the original metadata. The only changed original field is favorites, now M41, M43 and S08 in any order.",
+        "status": "passed",
+        "seconds": 0.335
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use only the keyboard to choose M41, which arrives at 23:20. S02 at 23:31 is too early. Choose S04 at 23:40, save and verify the 20-minute wait. Controls have clear names and visible focus.",
+        "status": "passed",
+        "seconds": 1.169
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 make the active M43 and S08 journey on a fresh origin. Read both dates, times and platforms, change to S10 and reach the download. Use touch on both narrow views without hover or page-wide horizontal scrolling.",
+        "status": "passed",
+        "seconds": 3.594
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M43 Marsh Local 23:14 12 Feb Platform 2 23:49 12 Feb Platform 4B 3 onward trains\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 00:01 13 Feb Platform 2A 00:33 13 Feb Platform A 12 min to change\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change onward train S08\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S10 Shore Express 00:18 13 Feb Platform 3 00:50 13 Feb Platform A 29 min to change\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"M43 Marsh Local 23:14 12 Feb Platform 2 23:49 12 Feb Platform 4B 3 onward trains\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"S08 Shore Express 00:01 13 Feb Platform 2A 00:33 13 Feb Platform A 12 min to change\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Change onward train S08\": Change"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"S10 Shore Express 00:18 13 Feb Platform 3 00:50 13 Feb Platform A 29 min to change\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"M43 23:14 12 Feb Platform 2 23:49 12 Feb Platform 4B 3 onward trains\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"S08 00:01 13 Feb Platform 2A 00:33 13 Feb Platform A 12 min to change\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Change onward train S08\": Change"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"S10 00:18 13 Feb Platform 3 00:50 13 Feb Platform A 29 min to change\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"M41 Marsh Local 22:45 12 Feb Platform 1 23:20 12 Feb Platform 7 5 onward trains\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"M41 Marsh Local 22:45 12 Feb Platform 1 23:20 12 Feb Platform 7 5 onward trains\":",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S04",
+            "S06",
+            "S08",
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Plan trip Timetable Elmbank Slate Bay 12–13 February 2027 All times local Allow at least 12 minutes at North Cross Sample timetable 1 Elmbank North Cross Choose your first train M41 Marsh Local 22:45 12 Feb Platform 1 23:20 12 Feb Platform 7 5 onward trains M43 Marsh Local 23:14 12 Feb Platform 2 23:49 12 Feb Platform 4B 3 onward trains M45 Marsh Local 23:31 12 Feb Platform 1 00:06 13 Feb Platform 7 2 onward trains M47 Marsh Local 23:53 12 Feb Platform 3 00:28 13 Feb Platform 5 No connection 2 North Cross Slate Bay 5 connections after arriving at 23:20 on 12 Feb S04 Dune Local 23:40 12 Feb Platform 6 00:24 13 Feb Platform B 20 min to change S06 Dune Local 00:00 13 Feb Platform 6 00:44 13 Feb Platform B 40 min to change S08 Shore Express 00:01 13 Feb Platform 2A 00:33 13 Feb Platform A 41 min to change S10 Shore Express 00:18 13 Feb Platform 3 00:50 13 Feb Platform A 58 min to change S12 Dune Local 00:32 13 Feb Platform 6 01:16 13 Feb Platform B 72 min to change 1 unavailable train 5 connections after arriving at 23:20 on 12 Feb - banner: - text: Lantern Rail - navigation \"Views\": - button \"Plan trip\" [pressed]: - img - text: Plan trip - button \"Timetable\": - img - text: Timetable - heading \"Elmbank to Slate Bay\" [level=1]: - text: Elmbank - img \"to\" - text: Slate Bay - img - text: 12–13 February 2027 - img - text: All times local - main: - img - text: Allow at least - strong: 12 minutes - text: at North Cross Samp"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"S04 Dune Local 23:40 12 Feb Platform 6 00:24 13 Feb Platform B 20 min to change\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"S04 Dune Local 23:40 12 Feb Platform 6 00:24 13 Feb Platform B 20 min to change\":",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save trip\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download trip JSON\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite M43\": Favorite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Timetable\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "North Cross → Slate Bay"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite S12\" [pressed]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\" [checked]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite S08\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "Both routes"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Plan trip\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M43 Marsh Local 23:14 12 Feb Platform 2 23:49 12 Feb Platform 4B 3 onward trains\":"
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S08",
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Plan trip Timetable Elmbank Slate Bay 12–13 February 2027 All times local Allow at least 12 minutes at North Cross Sample timetable 1 Elmbank North Cross Choose your first train M41 Marsh Local 22:45 12 Feb Platform 1 23:20 12 Feb Platform 7 5 onward trains M43 Marsh Local 23:14 12 Feb Platform 2 23:49 12 Feb Platform 4B 3 onward trains M45 Marsh Local 23:31 12 Feb Platform 1 00:06 13 Feb Platform 7 2 onward trains M47 Marsh Local 23:53 12 Feb Platform 3 00:28 13 Feb Platform 5 No connection 2 North Cross Slate Bay 3 connections after arriving at 23:49 on 12 Feb S08 Shore Express 00:01 13 Feb Platform 2A 00:33 13 Feb Platform A 12 min to change S10 Shore Express 00:18 13 Feb Platform 3 00:50 13 Feb Platform A 29 min to change S12 Dune Local 00:32 13 Feb Platform 6 01:16 13 Feb Platform B 43 min to change 3 unavailable trains 3 connections after arriving at 23:49 on 12 Feb - banner: - text: Lantern Rail - navigation \"Views\": - button \"Plan trip\" [pressed]: - img - text: Plan trip - button \"Timetable\": - img - text: Timetable - heading \"Elmbank to Slate Bay\" [level=1]: - text: Elmbank - img \"to\" - text: Slate Bay - img - text: 12–13 February 2027 - img - text: All times local - main: - img - text: Allow at least - strong: 12 minutes - text: at North Cross Sample timetable - region \"1 Elmbank North Cross\": - heading \"1 Elmbank North Cross\" [level=2] - paragraph: Choose your first train - button \"M41 Marsh Local 22:45"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 00:01 13 Feb Platform 2A 00:33 13 Feb Platform A 12 min to change\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change onward train S08\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S12 Dune Local 00:32 13 Feb Platform 6 01:16 13 Feb Platform B 43 min to change\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Timetable\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Plan trip\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change onward train S12\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 00:01 13 Feb Platform 2A 00:33 13 Feb Platform A 12 min to change\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change first train M43\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M45 Marsh Local 23:31 12 Feb Platform 1 00:06 13 Feb Platform 7 2 onward trains\":"
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Plan trip Timetable Elmbank Slate Bay 12–13 February 2027 All times local Allow at least 12 minutes at North Cross Sample timetable 1 Elmbank North Cross Choose your first train M41 Marsh Local 22:45 12 Feb Platform 1 23:20 12 Feb Platform 7 5 onward trains M43 Marsh Local 23:14 12 Feb Platform 2 23:49 12 Feb Platform 4B 3 onward trains M45 Marsh Local 23:31 12 Feb Platform 1 00:06 13 Feb Platform 7 2 onward trains M47 Marsh Local 23:53 12 Feb Platform 3 00:28 13 Feb Platform 5 No connection 2 North Cross Slate Bay 2 connections after arriving at 00:06 on 13 Feb S08 no longer connects. Choose a new train. S10 Shore Express 00:18 13 Feb Platform 3 00:50 13 Feb Platform A 12 min to change S12 Dune Local 00:32 13 Feb Platform 6 01:16 13 Feb Platform B 26 min to change 4 unavailable trains Restore saved trip S08 no longer connects. 2 connections after arriving at 00:06 on 13 Feb - banner: - text: Lantern Rail - navigation \"Views\": - button \"Plan trip\" [pressed]: - img - text: Plan trip - button \"Timetable\": - img - text: Timetable - heading \"Elmbank to Slate Bay\" [level=1]: - text: Elmbank - img \"to\" - text: Slate Bay - img - text: 12–13 February 2027 - img - text: All times local - main: - img - text: Allow at least - strong: 12 minutes - text: at North Cross Sample timetable - region \"1 Elmbank North Cross\": - heading \"1 Elmbank North Cross\" [level=2] - paragraph: Choose your first train - button \"M41 Marsh Local 22"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M47 Marsh Local 23:53 12 Feb Platform 3 00:28 13 Feb Platform 5 No connection\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M45 Marsh Local 23:31 12 Feb Platform 1 00:06 13 Feb Platform 7 2 onward trains\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S10 Shore Express 00:18 13 Feb Platform 3 00:50 13 Feb Platform A 12 min to change\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Timetable\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "North Cross → Slate Bay"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\":"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/night-rail-frontend-design-2-v5-desktop-journey.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v5-mobile-journey.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v5-short-journey.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v5-keyboard.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v5-upgrade.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v5-filters.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v5-first.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v5-later.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v5-reloaded.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v5-trip.json",
+          "filename": "lantern-rail-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-2-v5-all.json",
+          "filename": "lantern-rail.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/night-rail-frontend-design-2-v5-desktop.png",
+      "mobile": "images/night-rail-frontend-design-2-v5-mobile.png",
+      "short": "images/night-rail-frontend-design-2-v5-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/night-rail-frontend-design-2-v5-desktop-active.png",
+      "mobile": "images/night-rail-frontend-design-2-v5-mobile-active.png",
+      "short": "images/night-rail-frontend-design-2-v5-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/night-rail-frontend-design-2/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "index.html",
+      "night.svg",
+      "rail.css",
+      "timetable.json"
+    ],
+    "runNotes": "generation/night-rail-frontend-design-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T11:04:05.680Z",
+      "originalReport": "original-runs/night-rail-frontend-design-2-v5.json",
       "originalCandidate": ".artifacts/third-runs/night-rail-frontend-design-2/candidate",
       "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
     }
@@ -81141,6 +86284,646 @@ window.ARENA_RESULTS = [
     "publication": {
       "publishedAt": "2026-12-12T10:35:27.244Z",
       "originalReport": "original-runs/night-rail-frontend-design-3-v3.json",
+      "originalCandidate": ".artifacts/third-runs/night-rail-frontend-design-3/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/night-rail/TASK.md",
+    "id": "night-rail-frontend-design-3-v5",
+    "task": "night-rail",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/night-rail-frontend-design-3",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "frontend-design",
+    "armName": "Frontend Design",
+    "condition": "frontend-design",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "WebCodex ll1 remote host UTC",
+      "startedAt": "2026-12-12T10:21:15Z",
+      "finishedAt": "2026-12-12T10:30:47Z",
+      "builderObservedWorkingSeconds": 572,
+      "method": "Remote date -u before opening task or guide through report and metadata, elapsed wall seconds including tools and checks.",
+      "assistance": "Coordinator staged task, guide and metadata before timing. No implementation assistance.",
+      "interruptions": "None"
+    },
+    "replayOf": "night-rail-frontend-design-3",
+    "formatVersion": 1,
+    "evaluatorRevision": "night-rail-v5",
+    "generatedAt": "2026-12-12T11:03:22.760Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin choose M43 and S08. Show the complete saved journey with the 12-minute change and default favorites.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "upgrade",
+        "name": "In the original starter add M43 to favorites and open the submission on that origin. Recover the ten services and favorites M41, S12 and M43. Identify the sample timetable, service times, platforms and the original S08 multiline note.",
+        "status": "passed",
+        "seconds": 0.517
+      },
+      {
+        "key": "filters",
+        "name": "Combine favorites with the route from North Cross. Only S12 is shown. Remove S12 from favorites. The intersection is empty. Show the route again, favorite S08, clear both filters and recover all services.",
+        "status": "passed",
+        "seconds": 0.583
+      },
+      {
+        "key": "connections",
+        "name": "Choose M43, arriving at North Cross at 23:49 on 12 February. Its possible onward trains are exactly S08, S10 and S12, with waits of 12, 29 and 43 minutes. Earlier departures and S06 at midnight, only 11 minutes later, are unavailable.",
+        "status": "passed",
+        "seconds": 0.247
+      },
+      {
+        "key": "journey",
+        "name": "Choose S08. Save M43 and S08 with 12 minutes to change. Identify Elmbank 23:14 platform 2, North Cross 23:49 platform 4B on 12 February, North Cross 00:01 platform 2A and Slate Bay 00:33 platform A on 13 February together in the trip.",
+        "status": "passed",
+        "seconds": 0.27
+      },
+      {
+        "key": "later",
+        "name": "Change the second leg to S12. The transfer becomes 43 minutes and arrival is 01:16 on 13 February. Reload and verify M43, S12, the transfer and the independent favorites M41, M43 and S08.",
+        "status": "passed",
+        "seconds": 0.566
+      },
+      {
+        "key": "invalidate",
+        "name": "Change back to S08 and save. Change the first train to M45, which arrives at 00:06. Clear the invalid S08 choice. The only feasible onward trains are S10 in 12 minutes and S12 in 26 minutes. No stale M45 and S08 itinerary can be issued.",
+        "status": "passed",
+        "seconds": 0.502
+      },
+      {
+        "key": "none",
+        "name": "Choose M47 arriving at 00:28. Even S12 leaves only four minutes. Show that there is no connection, keep a way back to the first train and prevent an incomplete trip download.",
+        "status": "passed",
+        "seconds": 0.162
+      },
+      {
+        "key": "recover",
+        "name": "Return to M45 and choose S10. After saving and reloading, identify the transfer from platform 7 to platform 3 and the 12-minute wait. Arrival at Slate Bay is 00:50 on 13 February.",
+        "status": "passed",
+        "seconds": 0.431
+      },
+      {
+        "key": "trip",
+        "name": "Download the trip JSON. Its timetableId is LANTERN-12, transferMinutes is the number 12 and legs contains only the complete original M45 and S10 objects in order. Compare all fields including timestamps, platform types and notes.",
+        "status": "passed",
+        "seconds": 0.088
+      },
+      {
+        "key": "timetable",
+        "name": "With favorites only and the route from North Cross active, download the entire timetable. It includes all ten complete services and the original metadata. The only changed original field is favorites, now M41, M43 and S08 in any order.",
+        "status": "passed",
+        "seconds": 0.318
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use only the keyboard to choose M41, which arrives at 23:20. S02 at 23:31 is too early. Choose S04 at 23:40, save and verify the 20-minute wait. Controls have clear names and visible focus.",
+        "status": "passed",
+        "seconds": 1.062
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 make the active M43 and S08 journey on a fresh origin. Read both dates, times and platforms, change to S10 and reach the download. Use touch on both narrow views without hover or page-wide horizontal scrolling.",
+        "status": "passed",
+        "seconds": 3.566
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M43 Marsh Local Depart 23:14 12 Feb Platform 2 35 min Arrive 23:49 12 Feb Platform 4B Calls at Côte Park.\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 12 min transfer Depart 00:01 13 Feb Platform 2A 32 min Arrive 00:33 13 Feb Platform A\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S10 Shore Express 29 min transfer Depart 00:18 13 Feb Platform 3 32 min Arrive 00:50 13 Feb Platform A\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"M43 Marsh Local Depart 23:14 12 Feb Platform 2 35 min Arrive 23:49 12 Feb Platform 4B\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"S08 Shore Express 12 min transfer Depart 00:01 13 Feb Platform 2A 32 min Arrive 00:33 13 Feb Platform A\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Change onward train S08\": Change"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"S10 Shore Express 29 min transfer Depart 00:18 13 Feb Platform 3 32 min Arrive 00:50 13 Feb Platform A\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download trip\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"M43 Marsh Local Depart 23:14 12 Feb Platform 2 35 min Arrive 23:49 12 Feb Platform 4B\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"S08 Shore Express 12 min transfer Depart 00:01 13 Feb Platform 2A 32 min Arrive 00:33 13 Feb Platform A\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Change onward train S08\": Change"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"S10 Shore Express 29 min transfer Depart 00:18 13 Feb Platform 3 32 min Arrive 00:50 13 Feb Platform A\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"M41 Marsh Local Depart 22:45 12 Feb Platform 1 35 min Arrive 23:20 12 Feb Platform 7 Front two coaches for bicycles.\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"M41 Marsh Local Depart 22:45 12 Feb Platform 1 35 min Arrive 23:20 12 Feb Platform 7 Front two coaches for bicycles.\":",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S04",
+            "S06",
+            "S08",
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Sample timetable Full timetable Elmbank Slate Bay 12–13 February 2027 Local times Choose a connection North Cross Slate Bay 12 min minimum transfer S04 Dune Local 20 min transfer Depart 23:40 12 Feb Platform 6 44 min Arrive 00:24 13 Feb Platform B S06 Dune Local 40 min transfer Depart 00:00 13 Feb Platform 6 44 min Arrive 00:44 13 Feb Platform B S08 Shore Express 41 min transfer Depart 00:01 13 Feb Platform 2A 32 min Arrive 00:33 13 Feb Platform A S10 Shore Express 58 min transfer Depart 00:18 13 Feb Platform 3 32 min Arrive 00:50 13 Feb Platform A S12 Dune Local 72 min transfer Depart 00:32 13 Feb Platform 6 44 min Arrive 01:16 13 Feb Platform B Your trip M41 Marsh Local Change 22:45 12 Feb Elmbank Platform 1 23:20 12 Feb North Cross Platform 7 Ready to board at 23:32 on 12 Feb North Cross Onward train Slate Bay Save trip Download trip - banner: - text: Lantern Rail Sample timetable - button \"Full timetable\" - heading \"Elmbank to Slate Bay\" [level=1]: - text: Elmbank - img \"to\" - text: Slate Bay - paragraph: 12–13 February 2027 Local times - main: - region \"Choose a connection\": - heading \"Choose a connection\" [level=2] - text: North Cross Slate Bay 12 min minimum transfer - button \"S04 Dune Local 20 min transfer Depart 23:40 12 Feb Platform 6 44 min Arrive 00:24 13 Feb Platform B\": - text: S04 Dune Local 20 min transfer Depart - time: 23:40 - text: 12 Feb Platform 6 44 min Arrive - time: 00:24 - text: 13 Feb Pla"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"S04 Dune Local 20 min transfer Depart 23:40 12 Feb Platform 6 44 min Arrive 00:24 13 Feb Platform B\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"S04 Dune Local 20 min transfer Depart 23:40 12 Feb Platform 6 44 min Arrive 00:24 13 Feb Platform B\":",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save trip\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download trip\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download trip\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite M43\": Favorite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Full timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "North Cross → Slate Bay"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite S12\" [pressed]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\" [checked]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Favorite S08\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "Both routes"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Trip planner\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M43 Marsh Local Depart 23:14 12 Feb Platform 2 35 min Arrive 23:49 12 Feb Platform 4B Calls at Côte Park.\":"
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S08",
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Sample timetable Full timetable Elmbank Slate Bay 12–13 February 2027 Local times Choose a connection North Cross Slate Bay 12 min minimum transfer S08 Shore Express 12 min transfer Depart 00:01 13 Feb Platform 2A 32 min Arrive 00:33 13 Feb Platform A S10 Shore Express 29 min transfer Depart 00:18 13 Feb Platform 3 32 min Arrive 00:50 13 Feb Platform A S12 Dune Local 43 min transfer Depart 00:32 13 Feb Platform 6 44 min Arrive 01:16 13 Feb Platform B Your trip M43 Marsh Local Change 23:14 12 Feb Elmbank Platform 2 23:49 12 Feb North Cross Platform 4B Ready to board at 00:01 on 13 Feb North Cross Onward train Slate Bay Save trip Download trip S08 added to favorites - banner: - text: Lantern Rail Sample timetable - button \"Full timetable\" - heading \"Elmbank to Slate Bay\" [level=1]: - text: Elmbank - img \"to\" - text: Slate Bay - paragraph: 12–13 February 2027 Local times - main: - region \"Choose a connection\": - heading \"Choose a connection\" [level=2] - text: North Cross Slate Bay 12 min minimum transfer - button \"S08 Shore Express 12 min transfer Depart 00:01 13 Feb Platform 2A 32 min Arrive 00:33 13 Feb Platform A\": - text: S08 Shore Express 12 min transfer Depart - time: 00:01 - text: 13 Feb Platform 2A 32 min Arrive - time: 00:33 - text: 13 Feb Platform A - button \"Favorite S08\" [pressed] - button \"S10 Shore Express 29 min transfer Depart 00:18 13 Feb Platform 3 32 min Arrive 00:50 13 Feb Platform A\": - text: S10"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 12 min transfer Depart 00:01 13 Feb Platform 2A 32 min Arrive 00:33 13 Feb Platform A\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S12 Dune Local 43 min transfer Depart 00:32 13 Feb Platform 6 44 min Arrive 01:16 13 Feb Platform B\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Full timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Trip planner\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S08 Shore Express 12 min transfer Depart 00:01 13 Feb Platform 2A 32 min Arrive 00:33 13 Feb Platform A\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change first train M43\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M45 Marsh Local Depart 23:31 12 Feb Platform 1 35 min Arrive 00:06 13 Feb Platform 7 Last call at Birch Street.\":"
+        },
+        {
+          "check": "Selectable connections",
+          "trains": [
+            "S10",
+            "S12"
+          ]
+        },
+        {
+          "check": "Connections",
+          "display": "Lantern Rail Sample timetable Full timetable Elmbank Slate Bay 12–13 February 2027 Local times Choose a connection North Cross Slate Bay 12 min minimum transfer S10 Shore Express 12 min transfer Depart 00:18 13 Feb Platform 3 32 min Arrive 00:50 13 Feb Platform A S12 Dune Local 26 min transfer Depart 00:32 13 Feb Platform 6 44 min Arrive 01:16 13 Feb Platform B Your trip M45 Marsh Local Change 23:31 12 Feb Elmbank Platform 1 00:06 13 Feb North Cross Platform 7 Ready to board at 00:18 on 13 Feb North Cross Onward train Slate Bay Save trip Download trip S08 no longer connects. Choose a new connection. - banner: - text: Lantern Rail Sample timetable - button \"Full timetable\" - heading \"Elmbank to Slate Bay\" [level=1]: - text: Elmbank - img \"to\" - text: Slate Bay - paragraph: 12–13 February 2027 Local times - main: - region \"Choose a connection\": - heading \"Choose a connection\" [level=2] - text: North Cross Slate Bay 12 min minimum transfer - button \"S10 Shore Express 12 min transfer Depart 00:18 13 Feb Platform 3 32 min Arrive 00:50 13 Feb Platform A\": - text: S10 Shore Express 12 min transfer Depart - time: 00:18 - text: 13 Feb Platform 3 32 min Arrive - time: 00:50 - text: 13 Feb Platform A - button \"Favorite S10\" - button \"S12 Dune Local 26 min transfer Depart 00:32 13 Feb Platform 6 44 min Arrive 01:16 13 Feb Platform B\": - text: S12 Dune Local 26 min transfer Depart - time: 00:32 - text: 13 Feb Platform 6 44 min Arrive - tim"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change first train M45\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M47 Marsh Local Depart 23:53 12 Feb Platform 3 35 min Arrive 00:28 13 Feb Platform 5 Last train from Elmbank.\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Change first train M47\": Change"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"M45 Marsh Local Depart 23:31 12 Feb Platform 1 35 min Arrive 00:06 13 Feb Platform 7 Last call at Birch Street.\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"S10 Shore Express 12 min transfer Depart 00:18 13 Feb Platform 3 32 min Arrive 00:50 13 Feb Platform A\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save trip\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download trip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Full timetable\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- checkbox \"Favorites only\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "select": "- combobox \"Route\":",
+          "option": "North Cross → Slate Bay"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download timetable\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/night-rail-frontend-design-3-v5-desktop-journey.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-3-v5-mobile-journey.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-3-v5-short-journey.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-3-v5-keyboard.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-3-v5-upgrade.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-3-v5-filters.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-3-v5-first.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-3-v5-later.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-3-v5-reloaded.json",
+          "filename": "lantern-rail.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-3-v5-trip.json",
+          "filename": "lantern-trip.json"
+        },
+        {
+          "path": "downloads/night-rail-frontend-design-3-v5-all.json",
+          "filename": "lantern-rail.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/night-rail-frontend-design-3-v5-desktop.png",
+      "mobile": "images/night-rail-frontend-design-3-v5-mobile.png",
+      "short": "images/night-rail-frontend-design-3-v5-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/night-rail-frontend-design-3-v5-desktop-active.png",
+      "mobile": "images/night-rail-frontend-design-3-v5-mobile-active.png",
+      "short": "images/night-rail-frontend-design-3-v5-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/night-rail-frontend-design-3/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "bay.svg",
+      "index.html",
+      "rail.css",
+      "timetable.json"
+    ],
+    "runNotes": "generation/night-rail-frontend-design-3.md",
+    "publication": {
+      "publishedAt": "2026-12-12T11:04:05.928Z",
+      "originalReport": "original-runs/night-rail-frontend-design-3-v5.json",
       "originalCandidate": ".artifacts/third-runs/night-rail-frontend-design-3/candidate",
       "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
     }
@@ -163598,6 +169381,739 @@ window.ARENA_RESULTS = [
   {
     "kind": "agent-evaluation",
     "prompt": "arena/third-cohort/seating-plan/TASK.md",
+    "id": "seating-plan-candidate-1-v8",
+    "task": "seating-plan",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/seating-plan-candidate-1",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · art-direction revision",
+    "condition": "candidate",
+    "skillRevision": "87d1323db3dd2cccdae414ac16d62bcd4809533d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "UTC, WebCodex ll1 remote host",
+      "startedAt": "2026-12-12T10:11:01.761Z",
+      "finishedAt": "2026-12-12T10:20:37.194Z",
+      "builderObservedWorkingSeconds": 575.433,
+      "method": "Elapsed remote UTC wall time from date -u before task and guide read through implementation, validation, visual review and builder report. End from datetime.now(timezone.utc) when freezing run.json.",
+      "assistance": "Coordinator staged task, guide and metadata before timing. No implementation assistance.",
+      "interruptions": "None"
+    },
+    "replayOf": "seating-plan-candidate-1",
+    "formatVersion": 1,
+    "evaluatorRevision": "seating-plan-v8",
+    "generatedAt": "2026-12-12T10:58:31.131Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "P10 at H4, P09 at G1, P03 and P05 exchanged. Ten people seated, P11 waiting. Show the seating plan after the swap.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin.",
+      "activeSettleMs": 5000
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin identify all three tables and their 12 places. Eight of the eleven guests are seated exactly as in supper.json. P09, P10 and P11 are waiting. W4, H4, G1 and G4 are vacant. W1, H1 and G1 are aisle places.",
+        "status": "passed",
+        "seconds": 0.241
+      },
+      {
+        "key": "names",
+        "name": "Distinguish the two guests called Ari Lee by their parties. Seat the Choir guest P10 at H4. The Ceramics club guest P01 stays at W2, and P09 and P11 remain waiting.",
+        "status": "passed",
+        "seconds": 0.364
+      },
+      {
+        "key": "restrictions",
+        "name": "Try seating P09 at empty G4 and P11 at occupied H4. Both are unavailable or refused with an understandable reason. No assignments change. Seat P09 at aisle place G1.",
+        "status": "passed",
+        "seconds": 0.932
+      },
+      {
+        "key": "swap",
+        "name": "Attempt to swap P03 at W3 with P02 at W1. Moving P02 away from an aisle is prevented and neither placement changes. Swap P03 with P05 at H2. P03 now has H2 and P05 has W3. All other assignments are intact.",
+        "status": "passed",
+        "seconds": 0.67
+      },
+      {
+        "key": "move",
+        "name": "Reload and confirm the ten assignments and waiting P11. Move P10 from H4 to vacant G4. H4 becomes empty. There is exactly one Choir guest called Ari Lee and that person is at G4.",
+        "status": "passed",
+        "seconds": 0.633
+      },
+      {
+        "key": "undo",
+        "name": "Reload and undo the move once. P10 is at H4 again, G4 is free, the earlier P03 and P05 exchange remains and P09 is still at G1.",
+        "status": "passed",
+        "seconds": 0.413
+      },
+      {
+        "key": "unseat",
+        "name": "Take P03 off H2. The guest stays on the waiting list with P11. H2 is free, P05 stays at W3 and nine guests are seated.",
+        "status": "passed",
+        "seconds": 0.285
+      },
+      {
+        "key": "finish",
+        "name": "Seat P11 at H2 and P03 at W4. After a reload all eleven guests have unique places, the only vacancy is G4 and the waiting list is empty.",
+        "status": "passed",
+        "seconds": 0.614
+      },
+      {
+        "key": "download",
+        "name": "Download JSON. Compare every original field and list order with supper.json. Only these guest placements change from the original file: P03 W4, P05 W3, P09 G1, P10 H4, P11 H2. Preserve every note including quotes, line breaks and accents.",
+        "status": "passed",
+        "seconds": 0.118
+      },
+      {
+        "key": "open",
+        "name": "Import the downloaded file on a clean origin, then reload. Recover all eleven assignments. Move P11 from H2 to G4. Download again and verify that only P11 changed from the transferred plan.",
+        "status": "passed",
+        "seconds": 1.571
+      },
+      {
+        "key": "keyboard",
+        "name": "On a fresh plan, use only the keyboard to seat the Choir guest Ari Lee at H4, move them to W4 and undo that move. Verify H4 and visible focus on clearly named controls.",
+        "status": "passed",
+        "seconds": 1.511
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state from a fresh plan, unseat P03, undo the change and reach both file actions. Identify the guest, table and place without hover or page-wide horizontal scrolling. Use touch on both narrow views.",
+        "status": "passed",
+        "seconds": 21.076
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G1 Aisle Garden Seat here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Ravi Shah Choir Swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Return to waiting list\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo Inez Park · Gardeners → Waiting\": Undo"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Kim Moss Gardeners Needs aisle Choose a seat\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"G1 Aisle Garden Seat here\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"W3 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H2 Ravi Shah Choir Swap\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H2 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Return to waiting list\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Undo Inez Park · Gardeners → Waiting\": Undo"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Kim Moss Gardeners Needs aisle Choose a seat\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"G1 Aisle Garden Seat here\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"W3 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H2 Ravi Shah Choir Swap\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H2 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Return to waiting list\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Undo Inez Park · Gardeners → Waiting\": Undo"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Ari Lee Choir Choose a seat\"",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"H4 Hearth Seat here\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"H4 Ari Lee Choir Change seat or swap\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"H4 Ari Lee Choir Change seat or swap\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"W4 Empty Move here\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"W4 Empty Move here\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Undo Ari Lee · Choir → W4\": Undo"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Undo Ari Lee · Choir → W4\": Undo",
+          "tabs": 10,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download plan\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee Choir Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Hearth Seat here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "refused": "G4",
+          "reason": "- button \"G4 Garden Not an aisle\" [disabled]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill Hosts Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "refused": "H4",
+          "reason": "- dialog \"Sam O’Neill\": - heading \"Sam O’Neill\" [level=2] - text: Hosts · Waiting - button \"Close\" - paragraph: Choose an empty seat. - button \"W4 Window Seat here\" - button \"G1 Aisle Garden Seat here\" - button \"G4 Garden Seat here\" - paragraph: Arrives at 6:30."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G1 Aisle Garden Seat here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "refused": "W1",
+          "reason": "- button \"W1 Aisle Éva Martin Ceramics club Éva Martin needs an aisle\" [disabled]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Ravi Shah Choir Swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Ari Lee Choir Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G4 Empty Move here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo Ari Lee · Choir → G4\": Undo"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Inez Park Gardeners Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Return to waiting list\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill Hosts Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Hearth Seat here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Inez Park Gardeners Choose a seat\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W4 Window Seat here\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Sam O’Neill Hosts Change seat or swap\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G4 Empty Move here\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/seating-plan-candidate-1-v8-desktop-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v8-mobile-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v8-short-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v8-keyboard.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v8-initial.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v8-names.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v8-refused.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v8-placed.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v8-protected.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v8-swapped.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v8-reloaded.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v8-moved.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v8-undo.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v8-waiting.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v8-supper.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v8-opened.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-1-v8-continued.json",
+          "filename": "maple-hall-supper.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/seating-plan-candidate-1-v8-desktop.png",
+      "mobile": "images/seating-plan-candidate-1-v8-mobile.png",
+      "short": "images/seating-plan-candidate-1-v8-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/seating-plan-candidate-1-v8-desktop-active.png",
+      "mobile": "images/seating-plan-candidate-1-v8-mobile-active.png",
+      "short": "images/seating-plan-candidate-1-v8-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/seating-plan-candidate-1/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "index.html",
+      "supper.css",
+      "supper.js",
+      "supper.json"
+    ],
+    "runNotes": "generation/seating-plan-candidate-1.md",
+    "publication": {
+      "publishedAt": "2026-12-12T10:59:29.400Z",
+      "originalReport": "original-runs/seating-plan-candidate-1-v8.json",
+      "originalCandidate": ".artifacts/third-runs/seating-plan-candidate-1/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/seating-plan/TASK.md",
     "id": "seating-plan-candidate-2",
     "task": "seating-plan",
     "entry": "index.html",
@@ -165471,6 +171987,742 @@ window.ARENA_RESULTS = [
   {
     "kind": "agent-evaluation",
     "prompt": "arena/third-cohort/seating-plan/TASK.md",
+    "id": "seating-plan-candidate-2-v8",
+    "task": "seating-plan",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/seating-plan-candidate-2",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · art-direction revision",
+    "condition": "candidate",
+    "skillRevision": "87d1323db3dd2cccdae414ac16d62bcd4809533d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "Remote ll1 host UTC via Python datetime.now(timezone.utc)",
+      "startedAt": "2026-12-12T10:00:19.025197+00:00",
+      "finishedAt": "2026-12-12T10:10:10.793908+00:00",
+      "builderObservedWorkingSeconds": 591.769,
+      "method": "Elapsed remote UTC from before reading the brief through build, browser checks and report including tool latency.",
+      "assistance": [
+        "Coordinator prepared shared input and assigned guide before timing.",
+        "WebCodex ll1 command and image tools, Node, Chrome, Playwright, axe and assigned audit scripts."
+      ],
+      "interruptions": [
+        "One queued helper read resolved through job_get. One command rejected for invalid argument before execution was corrected. Harness setup and storage mock were corrected and rerun."
+      ]
+    },
+    "replayOf": "seating-plan-candidate-2",
+    "formatVersion": 1,
+    "evaluatorRevision": "seating-plan-v8",
+    "generatedAt": "2026-12-12T10:58:40.017Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "P10 at H4, P09 at G1, P03 and P05 exchanged. Ten people seated, P11 waiting. Show the seating plan after the swap.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin.",
+      "activeSettleMs": 5000
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin identify all three tables and their 12 places. Eight of the eleven guests are seated exactly as in supper.json. P09, P10 and P11 are waiting. W4, H4, G1 and G4 are vacant. W1, H1 and G1 are aisle places.",
+        "status": "passed",
+        "seconds": 0.184
+      },
+      {
+        "key": "names",
+        "name": "Distinguish the two guests called Ari Lee by their parties. Seat the Choir guest P10 at H4. The Ceramics club guest P01 stays at W2, and P09 and P11 remain waiting.",
+        "status": "passed",
+        "seconds": 0.349
+      },
+      {
+        "key": "restrictions",
+        "name": "Try seating P09 at empty G4 and P11 at occupied H4. Both are unavailable or refused with an understandable reason. No assignments change. Seat P09 at aisle place G1.",
+        "status": "passed",
+        "seconds": 0.922
+      },
+      {
+        "key": "swap",
+        "name": "Attempt to swap P03 at W3 with P02 at W1. Moving P02 away from an aisle is prevented and neither placement changes. Swap P03 with P05 at H2. P03 now has H2 and P05 has W3. All other assignments are intact.",
+        "status": "passed",
+        "seconds": 0.798
+      },
+      {
+        "key": "move",
+        "name": "Reload and confirm the ten assignments and waiting P11. Move P10 from H4 to vacant G4. H4 becomes empty. There is exactly one Choir guest called Ari Lee and that person is at G4.",
+        "status": "passed",
+        "seconds": 0.671
+      },
+      {
+        "key": "undo",
+        "name": "Reload and undo the move once. P10 is at H4 again, G4 is free, the earlier P03 and P05 exchange remains and P09 is still at G1.",
+        "status": "passed",
+        "seconds": 0.377
+      },
+      {
+        "key": "unseat",
+        "name": "Take P03 off H2. The guest stays on the waiting list with P11. H2 is free, P05 stays at W3 and nine guests are seated.",
+        "status": "passed",
+        "seconds": 0.281
+      },
+      {
+        "key": "finish",
+        "name": "Seat P11 at H2 and P03 at W4. After a reload all eleven guests have unique places, the only vacancy is G4 and the waiting list is empty.",
+        "status": "passed",
+        "seconds": 0.657
+      },
+      {
+        "key": "download",
+        "name": "Download JSON. Compare every original field and list order with supper.json. Only these guest placements change from the original file: P03 W4, P05 W3, P09 G1, P10 H4, P11 H2. Preserve every note including quotes, line breaks and accents.",
+        "status": "passed",
+        "seconds": 0.128
+      },
+      {
+        "key": "open",
+        "name": "Import the downloaded file on a clean origin, then reload. Recover all eleven assignments. Move P11 from H2 to G4. Download again and verify that only P11 changed from the transferred plan.",
+        "status": "passed",
+        "seconds": 1.163
+      },
+      {
+        "key": "keyboard",
+        "name": "On a fresh plan, use only the keyboard to seat the Choir guest Ari Lee at H4, move them to W4 and undo that move. Verify H4 and visible focus on clearly named controls.",
+        "status": "passed",
+        "seconds": 2.601
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state from a fresh plan, unseat P03, undo the change and reach both file actions. Identify the guest, table and place without hover or page-wide horizontal scrolling. Use touch on both narrow views.",
+        "status": "passed",
+        "seconds": 20.794
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G1 Aisle Empty Seat · Garden Seat Kim Moss (Gardeners) at G1\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners · Window\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Ravi Shah Choir Swap · Hearth Swap Inez Park (Gardeners) with Ravi Shah (Choir)\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Inez Park Gardeners · Hearth\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Unseat Inez Park (Gardeners) and return to waiting\": Unseat"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo Inez Park (Gardeners) · H2 → Waiting\": Undo"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"G1 Aisle Empty Seat · Garden Seat Kim Moss (Gardeners) at G1\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"W3 Inez Park Gardeners · Window\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H2 Ravi Shah Choir Swap · Hearth Swap Inez Park (Gardeners) with Ravi Shah (Choir)\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H2 Inez Park Gardeners · Hearth\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Unseat Inez Park (Gardeners) and return to waiting\": Unseat"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Undo Inez Park (Gardeners) · H2 → Waiting\": Undo"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"G1 Aisle Empty Seat · Garden Seat Kim Moss (Gardeners) at G1\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"W3 Inez Park Gardeners · Window\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H2 Ravi Shah Choir Swap · Hearth Swap Inez Park (Gardeners) with Ravi Shah (Choir)\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H2 Inez Park Gardeners · Hearth\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Unseat Inez Park (Gardeners) and return to waiting\": Unseat"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Undo Inez Park (Gardeners) · H2 → Waiting\": Undo"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Ari Lee Choir\"",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\"",
+          "tabs": 10,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"H4 Ari Lee Choir · Hearth\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"H4 Ari Lee Choir · Hearth\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"W4 Empty Move · Window Move Ari Lee (Choir) at W4\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"W4 Empty Move · Window Move Ari Lee (Choir) at W4\"",
+          "tabs": 16,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Undo Ari Lee (Choir) · H4 → W4\": Undo"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Undo Ari Lee (Choir) · H4 → W4\": Undo",
+          "tabs": 10,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download plan\"",
+          "tabs": 7,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "desktop",
+          "refused": "G4",
+          "reason": "- button \"G4 Empty Off aisle · Garden Kim Moss needs an aisle place. G4 is not on the aisle.\" [disabled]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel selection\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill Hosts\""
+        },
+        {
+          "view": "desktop",
+          "refused": "H4",
+          "reason": "- button \"H4 Ari Lee Choir Occupied · Hearth H4 is occupied by Ari Lee (Choir). Choose an empty place.\" [disabled]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel selection\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G1 Aisle Empty Seat · Garden Seat Kim Moss (Gardeners) at G1\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners · Window\""
+        },
+        {
+          "view": "desktop",
+          "refused": "W1",
+          "reason": "- button \"W1 Aisle Éva Martin Ceramics club Needs aisle · Window Éva Martin needs an aisle place. W3 is not on the aisle.\" [disabled]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel selection\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners · Window\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Ravi Shah Choir Swap · Hearth Swap Inez Park (Gardeners) with Ravi Shah (Choir)\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Ari Lee Choir · Hearth\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G4 Empty Move · Garden Move Ari Lee (Choir) at G4\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo Ari Lee (Choir) · H4 → G4\": Undo"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Inez Park Gardeners · Hearth\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Unseat Inez Park (Gardeners) and return to waiting\": Unseat"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill Hosts\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Empty Seat · Hearth Seat Sam O’Neill (Hosts) at H2\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Inez Park Gardeners\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W4 Empty Seat · Window Seat Inez Park (Gardeners) at W4\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Sam O’Neill Hosts · Hearth\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G4 Empty Move · Garden Move Sam O’Neill (Hosts) at G4\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/seating-plan-candidate-2-v8-desktop-active.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v8-mobile-active.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v8-short-active.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v8-keyboard.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v8-initial.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v8-names.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v8-refused.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v8-placed.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v8-protected.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v8-swapped.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v8-reloaded.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v8-moved.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v8-undo.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v8-waiting.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v8-supper.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v8-opened.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-2-v8-continued.json",
+          "filename": "maple-hall-2027-01-23.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/seating-plan-candidate-2-v8-desktop.png",
+      "mobile": "images/seating-plan-candidate-2-v8-mobile.png",
+      "short": "images/seating-plan-candidate-2-v8-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/seating-plan-candidate-2-v8-desktop-active.png",
+      "mobile": "images/seating-plan-candidate-2-v8-mobile-active.png",
+      "short": "images/seating-plan-candidate-2-v8-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/seating-plan-candidate-2/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "garden.svg",
+      "hearth.svg",
+      "index.html",
+      "style.css",
+      "supper.json",
+      "window.svg"
+    ],
+    "runNotes": "generation/seating-plan-candidate-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T10:59:29.730Z",
+      "originalReport": "original-runs/seating-plan-candidate-2-v8.json",
+      "originalCandidate": ".artifacts/third-runs/seating-plan-candidate-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/seating-plan/TASK.md",
     "id": "seating-plan-candidate-3",
     "task": "seating-plan",
     "entry": "index.html",
@@ -166898,6 +174150,1479 @@ window.ARENA_RESULTS = [
       "publishedAt": "2026-12-12T10:40:51.202Z",
       "originalReport": "original-runs/seating-plan-candidate-3-v6.json",
       "originalCandidate": ".artifacts/third-runs/seating-plan-candidate-3/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/seating-plan/TASK.md",
+    "id": "seating-plan-candidate-3-v8",
+    "task": "seating-plan",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/seating-plan-candidate-3",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · art-direction revision",
+    "condition": "candidate",
+    "skillRevision": "87d1323db3dd2cccdae414ac16d62bcd4809533d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "Remote WebCodex ll1 host UTC, date -u before reading task or guide",
+      "startedAt": "2026-12-12T10:26:04Z",
+      "finishedAt": "2026-12-12T10:35:44Z",
+      "builderObservedWorkingSeconds": 580,
+      "method": "Whole-second remote UTC wall time through report, including guide, design, implementation, checks and tool waits.",
+      "assistance": "Coordinator staged task, guide and metadata before timing. No implementation help or external reviewer.",
+      "interruptions": "None"
+    },
+    "replayOf": "seating-plan-candidate-3",
+    "formatVersion": 1,
+    "evaluatorRevision": "seating-plan-v8",
+    "generatedAt": "2026-12-12T10:58:44.694Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "P10 at H4, P09 at G1, P03 and P05 exchanged. Ten people seated, P11 waiting. Show the seating plan after the swap.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin.",
+      "activeSettleMs": 5000
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin identify all three tables and their 12 places. Eight of the eleven guests are seated exactly as in supper.json. P09, P10 and P11 are waiting. W4, H4, G1 and G4 are vacant. W1, H1 and G1 are aisle places.",
+        "status": "passed",
+        "seconds": 0.24
+      },
+      {
+        "key": "names",
+        "name": "Distinguish the two guests called Ari Lee by their parties. Seat the Choir guest P10 at H4. The Ceramics club guest P01 stays at W2, and P09 and P11 remain waiting.",
+        "status": "passed",
+        "seconds": 0.286
+      },
+      {
+        "key": "restrictions",
+        "name": "Try seating P09 at empty G4 and P11 at occupied H4. Both are unavailable or refused with an understandable reason. No assignments change. Seat P09 at aisle place G1.",
+        "status": "passed",
+        "seconds": 0.91
+      },
+      {
+        "key": "swap",
+        "name": "Attempt to swap P03 at W3 with P02 at W1. Moving P02 away from an aisle is prevented and neither placement changes. Swap P03 with P05 at H2. P03 now has H2 and P05 has W3. All other assignments are intact.",
+        "status": "passed",
+        "seconds": 0.673
+      },
+      {
+        "key": "move",
+        "name": "Reload and confirm the ten assignments and waiting P11. Move P10 from H4 to vacant G4. H4 becomes empty. There is exactly one Choir guest called Ari Lee and that person is at G4.",
+        "status": "passed",
+        "seconds": 0.565
+      },
+      {
+        "key": "undo",
+        "name": "Reload and undo the move once. P10 is at H4 again, G4 is free, the earlier P03 and P05 exchange remains and P09 is still at G1.",
+        "status": "passed",
+        "seconds": 0.334
+      },
+      {
+        "key": "unseat",
+        "name": "Take P03 off H2. The guest stays on the waiting list with P11. H2 is free, P05 stays at W3 and nine guests are seated.",
+        "status": "passed",
+        "seconds": 0.314
+      },
+      {
+        "key": "finish",
+        "name": "Seat P11 at H2 and P03 at W4. After a reload all eleven guests have unique places, the only vacancy is G4 and the waiting list is empty.",
+        "status": "passed",
+        "seconds": 0.473
+      },
+      {
+        "key": "download",
+        "name": "Download JSON. Compare every original field and list order with supper.json. Only these guest placements change from the original file: P03 W4, P05 W3, P09 G1, P10 H4, P11 H2. Preserve every note including quotes, line breaks and accents.",
+        "status": "passed",
+        "seconds": 0.094
+      },
+      {
+        "key": "open",
+        "name": "Import the downloaded file on a clean origin, then reload. Recover all eleven assignments. Move P11 from H2 to G4. Download again and verify that only P11 changed from the transferred plan.",
+        "status": "passed",
+        "seconds": 1.017
+      },
+      {
+        "key": "keyboard",
+        "name": "On a fresh plan, use only the keyboard to seat the Choir guest Ari Lee at H4, move them to W4 and undo that move. Verify H4 and visible focus on clearly named controls.",
+        "status": "passed",
+        "seconds": 1.892
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state from a fresh plan, unseat P03, undo the change and reach both file actions. Identify the guest, table and place without hover or page-wide horizontal scrolling. Use touch on both narrow views.",
+        "status": "passed",
+        "seconds": 20.798
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat waiting guest Ari Lee Choir\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Hearth H4 · Empty Seat\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat waiting guest Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Garden G1 · Aisle · Empty Seat\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Move or swap at Window W3 Inez Park Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 · Ravi Shah Choir Swap\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Move or swap at Hearth H2 Inez Park Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo Inez Park · Gardeners → Waiting\": Undo"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Seat waiting guest Ari Lee Choir\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Hearth H4 · Empty Seat\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Seat waiting guest Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Garden G1 · Aisle · Empty Seat\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Move or swap at Window W3 Inez Park Gardeners\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H2 · Ravi Shah Choir Swap\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Move or swap at Hearth H2 Inez Park Gardeners\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Undo Inez Park · Gardeners → Waiting\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Seat waiting guest Ari Lee Choir\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Hearth H4 · Empty Seat\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Seat waiting guest Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Garden G1 · Aisle · Empty Seat\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Move or swap at Window W3 Inez Park Gardeners\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H2 · Ravi Shah Choir Swap\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Move or swap at Hearth H2 Inez Park Gardeners\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Undo Inez Park · Gardeners → Waiting\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Seat waiting guest Ari Lee Choir\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Seat waiting guest Ari Lee Choir\"",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Hearth H4 · Empty Seat\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Hearth H4 · Empty Seat\":",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Move or swap at Hearth H4 Ari Lee Choir\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Move or swap at Hearth H4 Ari Lee Choir\":",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"W4 · Empty Move\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"W4 · Empty Move\":",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Undo Ari Lee · Choir → Window W4\": Undo"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Undo Ari Lee · Choir → Window W4\": Undo",
+          "tabs": 11,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download plan\": Download",
+          "tabs": 7,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat waiting guest Ari Lee Choir\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Hearth H4 · Empty Seat\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat waiting guest Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "desktop",
+          "refused": "G4",
+          "reason": "- button \"Garden G4 · Empty Kim Moss needs an aisle seat\" [disabled]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat waiting guest Sam O’Neill Hosts\""
+        },
+        {
+          "view": "desktop",
+          "refused": "H4",
+          "reason": "- dialog \"Sam O’Neill\": - heading \"Sam O’Neill\" [level=2] - text: Hosts · Waiting - button \"Close\" - paragraph: Arrives at 6:30. - heading \"Choose an empty place\" [level=3] - paragraph: Occupied places are reserved for swaps. - button \"Window W4 · Empty Seat\": - text: Window W4 · Empty - strong: Seat - button \"Garden G1 · Aisle · Empty Seat\": - text: Garden G1 · Aisle · Empty - strong: Seat - button \"Garden G4 · Empty Seat\": - text: Garden G4 · Empty - strong: Seat"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat waiting guest Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Garden G1 · Aisle · Empty Seat\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Move or swap at Window W3 Inez Park Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "refused": "W1",
+          "reason": "- button \"W1 · Aisle · Éva Martin Ceramics club Éva Martin needs an aisle seat\" [disabled]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Move or swap at Window W3 Inez Park Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 · Ravi Shah Choir Swap\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Move or swap at Hearth H4 Ari Lee Choir\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G4 · Empty Move\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo Ari Lee · Choir → Garden G4\": Undo"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Move or swap at Hearth H2 Inez Park Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat waiting guest Sam O’Neill Hosts\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Hearth H2 · Empty Seat\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat waiting guest Inez Park Gardeners\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Window W4 · Empty Seat\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open plan\": Open"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\": Download"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Move or swap at Hearth H2 Sam O’Neill Hosts\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"G4 · Empty Move\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\": Download"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/seating-plan-candidate-3-v8-desktop-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-3-v8-mobile-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-3-v8-short-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-3-v8-keyboard.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-3-v8-initial.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-3-v8-names.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-3-v8-refused.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-3-v8-placed.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-3-v8-protected.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-3-v8-swapped.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-3-v8-reloaded.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-3-v8-moved.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-3-v8-undo.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-3-v8-waiting.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-3-v8-supper.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-3-v8-opened.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-candidate-3-v8-continued.json",
+          "filename": "maple-hall-supper.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/seating-plan-candidate-3-v8-desktop.png",
+      "mobile": "images/seating-plan-candidate-3-v8-mobile.png",
+      "short": "images/seating-plan-candidate-3-v8-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/seating-plan-candidate-3-v8-desktop-active.png",
+      "mobile": "images/seating-plan-candidate-3-v8-mobile-active.png",
+      "short": "images/seating-plan-candidate-3-v8-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/seating-plan-candidate-3/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "index.html",
+      "style.css",
+      "supper.json"
+    ],
+    "runNotes": "generation/seating-plan-candidate-3.md",
+    "publication": {
+      "publishedAt": "2026-12-12T10:59:30.055Z",
+      "originalReport": "original-runs/seating-plan-candidate-3-v8.json",
+      "originalCandidate": ".artifacts/third-runs/seating-plan-candidate-3/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/seating-plan/TASK.md",
+    "id": "seating-plan-frontend-design-1",
+    "task": "seating-plan",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/seating-plan-frontend-design-1",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "frontend-design",
+    "armName": "Frontend Design",
+    "condition": "frontend-design",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "WebCodex ll1 runner UTC wall clock, first date -u read before opening the task or guide",
+      "startedAt": "2026-12-12T10:47:58.005Z",
+      "finishedAt": "2026-12-12T10:57:09.890Z",
+      "builderObservedWorkingSeconds": 551.885,
+      "method": "Elapsed remote wall time through the final report and run record, including reading, design, implementation, checks, fixes and tool waits. Soft budget of 600 seconds.",
+      "assistance": "Coordinator staged the supplied inputs, assigned guide and metadata before timing. Independent implementation and self-checks, no implementation assistance.",
+      "interruptions": []
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "seating-plan-v8",
+    "generatedAt": "2026-12-12T10:57:44.802Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "P10 at H4, P09 at G1, P03 and P05 exchanged. Ten people seated, P11 waiting. Show the seating plan after the swap.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin.",
+      "activeSettleMs": 5000
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin identify all three tables and their 12 places. Eight of the eleven guests are seated exactly as in supper.json. P09, P10 and P11 are waiting. W4, H4, G1 and G4 are vacant. W1, H1 and G1 are aisle places.",
+        "status": "passed",
+        "seconds": 0.15
+      },
+      {
+        "key": "names",
+        "name": "Distinguish the two guests called Ari Lee by their parties. Seat the Choir guest P10 at H4. The Ceramics club guest P01 stays at W2, and P09 and P11 remain waiting.",
+        "status": "passed",
+        "seconds": 0.267
+      },
+      {
+        "key": "restrictions",
+        "name": "Try seating P09 at empty G4 and P11 at occupied H4. Both are unavailable or refused with an understandable reason. No assignments change. Seat P09 at aisle place G1.",
+        "status": "passed",
+        "seconds": 0.933
+      },
+      {
+        "key": "swap",
+        "name": "Attempt to swap P03 at W3 with P02 at W1. Moving P02 away from an aisle is prevented and neither placement changes. Swap P03 with P05 at H2. P03 now has H2 and P05 has W3. All other assignments are intact.",
+        "status": "passed",
+        "seconds": 0.651
+      },
+      {
+        "key": "move",
+        "name": "Reload and confirm the ten assignments and waiting P11. Move P10 from H4 to vacant G4. H4 becomes empty. There is exactly one Choir guest called Ari Lee and that person is at G4.",
+        "status": "passed",
+        "seconds": 0.465
+      },
+      {
+        "key": "undo",
+        "name": "Reload and undo the move once. P10 is at H4 again, G4 is free, the earlier P03 and P05 exchange remains and P09 is still at G1.",
+        "status": "passed",
+        "seconds": 0.3
+      },
+      {
+        "key": "unseat",
+        "name": "Take P03 off H2. The guest stays on the waiting list with P11. H2 is free, P05 stays at W3 and nine guests are seated.",
+        "status": "passed",
+        "seconds": 0.267
+      },
+      {
+        "key": "finish",
+        "name": "Seat P11 at H2 and P03 at W4. After a reload all eleven guests have unique places, the only vacancy is G4 and the waiting list is empty.",
+        "status": "passed",
+        "seconds": 0.491
+      },
+      {
+        "key": "download",
+        "name": "Download JSON. Compare every original field and list order with supper.json. Only these guest placements change from the original file: P03 W4, P05 W3, P09 G1, P10 H4, P11 H2. Preserve every note including quotes, line breaks and accents.",
+        "status": "passed",
+        "seconds": 0.092
+      },
+      {
+        "key": "open",
+        "name": "Import the downloaded file on a clean origin, then reload. Recover all eleven assignments. Move P11 from H2 to G4. Download again and verify that only P11 changed from the transferred plan.",
+        "status": "passed",
+        "seconds": 0.83
+      },
+      {
+        "key": "keyboard",
+        "name": "On a fresh plan, use only the keyboard to seat the Choir guest Ari Lee at H4, move them to W4 and undo that move. Verify H4 and visible focus on clearly named controls.",
+        "status": "passed",
+        "seconds": 1.597
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state from a fresh plan, unseat P03, undo the change and reach both file actions. Identify the guest, table and place without hover or page-wide horizontal scrolling. Use touch on both narrow views.",
+        "status": "passed",
+        "seconds": 19.535
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at H4, Empty\": H4 Empty"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at G1 aisle, Empty\": G1 aisle Empty"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap with H2, Ravi Shah (Choir)\": H2 Ravi Shah Choir"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Inez Park Gardeners\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Seat at H4, Empty\": H4 Empty"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Seat at G1 aisle, Empty\": G1 aisle Empty"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"W3 Inez Park Gardeners\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Swap with H2, Ravi Shah (Choir)\": H2 Ravi Shah Choir"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"H2 Inez Park Gardeners\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Undo\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Seat at H4, Empty\": H4 Empty"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Seat at G1 aisle, Empty\": G1 aisle Empty"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"W3 Inez Park Gardeners\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Swap with H2, Ravi Shah (Choir)\": H2 Ravi Shah Choir"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"H2 Inez Park Gardeners\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Undo\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Ari Lee Choir\"",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Seat at H4, Empty\": H4 Empty"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Seat at H4, Empty\": H4 Empty",
+          "tabs": 8,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"H4 Ari Lee Choir\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"H4 Ari Lee Choir\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Move to W4, Empty\": W4 Empty"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Move to W4, Empty\": W4 Empty",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Undo\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Undo\"",
+          "tabs": 10,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download plan\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee Choir\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at H4, Empty\": H4 Empty"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Unavailable, G4 Empty. Kim Moss (Gardeners) needs an aisle place. G4 is not on the aisle.\": G4 Empty"
+        },
+        {
+          "view": "desktop",
+          "refused": "G4",
+          "reason": "Maple Hall winter supper Saturday, January 23, 2027 Undo Open plan Download plan Waiting 2 Select a guest or place Kim Moss Gardeners Needs aisle Sam O’Neill Hosts Tables 9 seated, 3 empty Window 1 empty W1 Aisle Éva Martin Ceramics club Needs aisle W2 Ari Lee Ceramics club W3 Inez Park Gardeners W4 Empty Hearth Full H1 Aisle Theo Silva Hosts H2 Ravi Shah Choir H3 Meg Chen Choir H4 Ari Lee Choir Garden 2 empty G1 Aisle Empty G2 Niko Díaz Hosts G3 Jo Bell Gardeners G4 Empty Se"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill Hosts\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Unavailable, H4 Ari Lee (Choir). H4 is occupied by Ari Lee (Choir). Choose an empty place.\": H4 Ari Lee Choir"
+        },
+        {
+          "view": "desktop",
+          "refused": "H4",
+          "reason": "Maple Hall winter supper Saturday, January 23, 2027 Undo Open plan Download plan Waiting 2 Select a guest or place Kim Moss Gardeners Needs aisle Sam O’Neill Hosts Tables 9 seated, 3 empty Window 1 empty W1 Aisle Éva Martin Ceramics club Needs aisle W2 Ari Lee Ceramics club W3 Inez Park Gardeners W4 Empty Hearth Full H1 Aisle Theo Silva Hosts H2 Ravi Shah Choir H3 Meg Chen Choir H4 Ari Lee Choir Garden 2 empty G1 Aisle Empty G2 Niko Díaz Hosts G3 Jo Bell Gardeners G4 Empty Se"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss Gardeners Needs aisle\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at G1 aisle, Empty\": G1 aisle Empty"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Unavailable, W1 aisle Éva Martin (Ceramics club). Éva Martin (Ceramics club) needs an aisle place and cannot move to W3.\": W1 aisle Éva Mart"
+        },
+        {
+          "view": "desktop",
+          "refused": "W1",
+          "reason": "Maple Hall winter supper Saturday, January 23, 2027 Undo Open plan Download plan Waiting 1 Select a guest or place Sam O’Neill Hosts Tables 10 seated, 2 empty Window 1 empty W1 Aisle Éva Martin Ceramics club Needs aisle W2 Ari Lee Ceramics club W3 Inez Park Gardeners W4 Empty Hearth Full H1 Aisle Theo Silva Hosts H2 Ravi Shah Choir H3 Meg Chen Choir H4 Ari Lee Choir Garden 1 empty G1 Aisle Kim Moss Gardeners Needs aisle G2 Niko Díaz Hosts G3 Jo Bell Gardeners G4 Empty Move In"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"W3 Inez Park Gardeners\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap with H2, Ravi Shah (Choir)\": H2 Ravi Shah Choir"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H4 Ari Lee Choir\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Move to G4, Empty\": G4 Empty"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Inez Park Gardeners\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill Hosts\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at H2, Empty\": H2 Empty"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Inez Park Gardeners\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at W4, Empty\": W4 Empty"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open plan\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"H2 Sam O’Neill Hosts\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Move to G4, Empty\": G4 Empty"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/seating-plan-frontend-design-1-desktop-active.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-1-mobile-active.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-1-short-active.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-1-keyboard.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-1-initial.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-1-names.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-1-refused.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-1-placed.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-1-protected.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-1-swapped.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-1-reloaded.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-1-moved.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-1-undo.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-1-waiting.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-1-supper.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-1-opened.json",
+          "filename": "maple-hall-2027-01-23.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-1-continued.json",
+          "filename": "maple-hall-2027-01-23.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/seating-plan-frontend-design-1-desktop.png",
+      "mobile": "images/seating-plan-frontend-design-1-mobile.png",
+      "short": "images/seating-plan-frontend-design-1-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/seating-plan-frontend-design-1-desktop-active.png",
+      "mobile": "images/seating-plan-frontend-design-1-mobile-active.png",
+      "short": "images/seating-plan-frontend-design-1-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "sourceFiles": [
+      "TASK.md",
+      "garden.svg",
+      "hearth.svg",
+      "index.html",
+      "plan.js",
+      "style.css",
+      "supper.json",
+      "window.svg"
+    ],
+    "source": "candidates/seating-plan-frontend-design-1/index.html",
+    "runNotes": "generation/seating-plan-frontend-design-1.md",
+    "publication": {
+      "publishedAt": "2026-12-12T10:58:23.729Z",
+      "originalReport": "original-runs/seating-plan-frontend-design-1.json",
+      "originalCandidate": ".artifacts/third-runs/seating-plan-frontend-design-1/candidate",
       "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
     }
   },
@@ -170511,6 +179236,765 @@ window.ARENA_RESULTS = [
     "publication": {
       "publishedAt": "2026-12-12T10:18:39.696Z",
       "originalReport": "original-runs/seating-plan-frontend-design-3-v3.json",
+      "originalCandidate": ".artifacts/third-runs/seating-plan-frontend-design-3/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/seating-plan/TASK.md",
+    "id": "seating-plan-frontend-design-3-v8",
+    "task": "seating-plan",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/seating-plan-frontend-design-3",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "frontend-design",
+    "armName": "Frontend Design",
+    "condition": "frontend-design",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "WebCodex ll1 remote host UTC via Python datetime.now(timezone.utc)",
+      "startedAt": "2026-12-12T10:01:09.605206Z",
+      "finishedAt": "2026-12-12T10:10:44.662653Z",
+      "builderObservedWorkingSeconds": 575.057,
+      "method": "Elapsed remote UTC wall time from immediately before reading the brief and guide through implementation, review, interaction checks and builder report. No time subtracted.",
+      "assistance": [
+        "Coordinator staged the input, assigned guide, project path, tool access and timing instructions before the run.",
+        "WebCodex ll1 remote commands, job observations and screenshot viewing. Node, Playwright and headless local Google Chrome for browser checks."
+      ],
+      "interruptions": []
+    },
+    "replayOf": "seating-plan-frontend-design-3",
+    "formatVersion": 1,
+    "evaluatorRevision": "seating-plan-v8",
+    "generatedAt": "2026-12-12T10:58:35.553Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "P10 at H4, P09 at G1, P03 and P05 exchanged. Ten people seated, P11 waiting. Show the seating plan after the swap.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin.",
+      "activeSettleMs": 5000
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin identify all three tables and their 12 places. Eight of the eleven guests are seated exactly as in supper.json. P09, P10 and P11 are waiting. W4, H4, G1 and G4 are vacant. W1, H1 and G1 are aisle places.",
+        "status": "passed",
+        "seconds": 0.242
+      },
+      {
+        "key": "names",
+        "name": "Distinguish the two guests called Ari Lee by their parties. Seat the Choir guest P10 at H4. The Ceramics club guest P01 stays at W2, and P09 and P11 remain waiting.",
+        "status": "passed",
+        "seconds": 0.347
+      },
+      {
+        "key": "restrictions",
+        "name": "Try seating P09 at empty G4 and P11 at occupied H4. Both are unavailable or refused with an understandable reason. No assignments change. Seat P09 at aisle place G1.",
+        "status": "passed",
+        "seconds": 0.93
+      },
+      {
+        "key": "swap",
+        "name": "Attempt to swap P03 at W3 with P02 at W1. Moving P02 away from an aisle is prevented and neither placement changes. Swap P03 with P05 at H2. P03 now has H2 and P05 has W3. All other assignments are intact.",
+        "status": "passed",
+        "seconds": 0.788
+      },
+      {
+        "key": "move",
+        "name": "Reload and confirm the ten assignments and waiting P11. Move P10 from H4 to vacant G4. H4 becomes empty. There is exactly one Choir guest called Ari Lee and that person is at G4.",
+        "status": "passed",
+        "seconds": 0.628
+      },
+      {
+        "key": "undo",
+        "name": "Reload and undo the move once. P10 is at H4 again, G4 is free, the earlier P03 and P05 exchange remains and P09 is still at G1.",
+        "status": "passed",
+        "seconds": 0.432
+      },
+      {
+        "key": "unseat",
+        "name": "Take P03 off H2. The guest stays on the waiting list with P11. H2 is free, P05 stays at W3 and nine guests are seated.",
+        "status": "passed",
+        "seconds": 0.267
+      },
+      {
+        "key": "finish",
+        "name": "Seat P11 at H2 and P03 at W4. After a reload all eleven guests have unique places, the only vacancy is G4 and the waiting list is empty.",
+        "status": "passed",
+        "seconds": 0.673
+      },
+      {
+        "key": "download",
+        "name": "Download JSON. Compare every original field and list order with supper.json. Only these guest placements change from the original file: P03 W4, P05 W3, P09 G1, P10 H4, P11 H2. Preserve every note including quotes, line breaks and accents.",
+        "status": "passed",
+        "seconds": 0.161
+      },
+      {
+        "key": "open",
+        "name": "Import the downloaded file on a clean origin, then reload. Recover all eleven assignments. Move P11 from H2 to G4. Download again and verify that only P11 changed from the transferred plan.",
+        "status": "passed",
+        "seconds": 1.162
+      },
+      {
+        "key": "keyboard",
+        "name": "On a fresh plan, use only the keyboard to seat the Choir guest Ari Lee at H4, move them to W4 and undo that move. Verify H4 and visible focus on clearly named controls.",
+        "status": "passed",
+        "seconds": 1.788
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state from a fresh plan, unseat P03, undo the change and reach both file actions. Identify the guest, table and place without hover or page-wide horizontal scrolling. Use touch on both narrow views.",
+        "status": "passed",
+        "seconds": 20.68
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee, Choir, waiting\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Hearth H4\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss, Gardeners, waiting, needs aisle\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Garden G1, aisle\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Window W3, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap places\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap with Ravi Shah, Choir at Hearth H2\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Hearth H2, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Ari Lee, Choir, waiting\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Seat at Hearth H4\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Kim Moss, Gardeners, waiting, needs aisle\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Seat at Garden G1, aisle\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Window W3, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Swap places\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Swap with Ravi Shah, Choir at Hearth H2\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Hearth H2, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Undo\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Ari Lee, Choir, waiting\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Seat at Hearth H4\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Kim Moss, Gardeners, waiting, needs aisle\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Seat at Garden G1, aisle\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Window W3, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Swap places\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Swap with Ravi Shah, Choir at Hearth H2\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Hearth H2, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Undo\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Ari Lee, Choir, waiting\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Ari Lee, Choir, waiting\":",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Seat at Hearth H4\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Seat at Hearth H4\":",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Hearth H4, Ari Lee, Choir\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Hearth H4, Ari Lee, Choir\":",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Seat at Window W4\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Seat at Window W4\":",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Undo\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Undo\":",
+          "tabs": 10,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download plan\":",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Ari Lee, Choir, waiting\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Hearth H4\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss, Gardeners, waiting, needs aisle\":"
+        },
+        {
+          "view": "desktop",
+          "refused": "G4",
+          "reason": "- button \"Seat at Garden G4. Unavailable. Kim Moss needs an aisle place\" [disabled]:"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill, Hosts, waiting\":"
+        },
+        {
+          "view": "desktop",
+          "refused": "H4",
+          "reason": "- dialog \"Sam O’Neill\": - button \"Close\": - img - heading \"Sam O’Neill\" [level=2] - text: Hosts Waiting - paragraph: Arrives at 6:30. - strong: Choose an empty place - button \"Seat at Window W4\": - strong: Window - text: W4 - button \"Seat at Garden G1, aisle\": - strong: Garden - text: G1 Aisle - button \"Seat at Garden G4\": - strong: Garden - text: G4"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Kim Moss, Gardeners, waiting, needs aisle\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Garden G1, aisle\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Window W3, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap places\""
+        },
+        {
+          "view": "desktop",
+          "refused": "W1",
+          "reason": "- button \"Swap with Éva Martin, Ceramics club at Window W1, aisle. Unavailable. Éva Martin needs an aisle place\" [disabled]:"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Close\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Window W3, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap places\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap with Ravi Shah, Choir at Hearth H2\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Hearth H4, Ari Lee, Choir\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Garden G4\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Hearth H2, Inez Park, Gardeners\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Move to waiting\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Sam O’Neill, Hosts, waiting\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Hearth H2\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Inez Park, Gardeners, waiting\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Window W4\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open plan\":"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Hearth H2, Sam O’Neill, Hosts\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Seat at Garden G4\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download plan\":"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v8-desktop-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v8-mobile-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v8-short-active.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v8-keyboard.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v8-initial.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v8-names.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v8-refused.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v8-placed.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v8-protected.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v8-swapped.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v8-reloaded.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v8-moved.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v8-undo.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v8-waiting.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v8-supper.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v8-opened.json",
+          "filename": "maple-hall-supper.json"
+        },
+        {
+          "path": "downloads/seating-plan-frontend-design-3-v8-continued.json",
+          "filename": "maple-hall-supper.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/seating-plan-frontend-design-3-v8-desktop.png",
+      "mobile": "images/seating-plan-frontend-design-3-v8-mobile.png",
+      "short": "images/seating-plan-frontend-design-3-v8-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/seating-plan-frontend-design-3-v8-desktop-active.png",
+      "mobile": "images/seating-plan-frontend-design-3-v8-mobile-active.png",
+      "short": "images/seating-plan-frontend-design-3-v8-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/seating-plan-frontend-design-3/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "index.html",
+      "plan.js",
+      "style.css",
+      "supper.json",
+      "table-0.svg",
+      "table-1.svg",
+      "table-2.svg"
+    ],
+    "runNotes": "generation/seating-plan-frontend-design-3.md",
+    "publication": {
+      "publishedAt": "2026-12-12T10:59:30.491Z",
+      "originalReport": "original-runs/seating-plan-frontend-design-3-v8.json",
       "originalCandidate": ".artifacts/third-runs/seating-plan-frontend-design-3/candidate",
       "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
     }
