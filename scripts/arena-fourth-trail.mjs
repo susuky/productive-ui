@@ -136,6 +136,13 @@ export async function trailSigns(fixture,h){
     await enter(ui,item,'caption',change.caption);
     await enter(ui,item,'payload',change.payload);
     await act(ui,await endButton(ui,action));
+    if(action==='save'){
+      await optional(ui,/^dismiss (?:message|notification|notice|toast)$/i);
+      // Four seconds covers the independently observed 2200–2800 ms save
+      // notices. Apply it equally before scanning or capturing any saved view.
+      await ui.p.waitForTimeout(4000);
+      log(ui,{action:'Wait for transient save feedback',milliseconds:4000});
+    }
     await signs(ui);
     if(action==='save'&&!norm(await text(ui.p)).includes(norm(change.caption)))
       unknown('Locate the saved '+item.id+' caption');

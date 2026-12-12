@@ -85,11 +85,14 @@ export async function bakeryPickup(fixture,h){
     await act(ui,await one(choices,'Select '+which+' orders'));
   }
   async function results(ui,expected){
-    const shown=clean(await ui.p.locator('body').innerText());
+    const orders=ui.p.locator('#orders');
+    if(await orders.count()!==1)unknown('Identify the filtered order list');
+    const shown=clean(await orders.innerText());
     const ids=[...new Set(shown.match(/\bCR-10[1-6]\b/g)||[])].sort();
     ui.obs.actions.push({check:'Visible order numbers',ids});
     if(!expected.length){
-      if(!/no (?:matching |more |collected )?(?:orders|results|matches)|nothing|0 (?:orders|results|matches)/i.test(shown))
+      const empty=clean(await ui.p.locator('body').innerText());
+      if(!/no (?:matching |more |collected )?(?:orders|results|matches)|nothing|0 (?:orders|results|matches)/i.test(empty))
         unknown('Inspect the empty order search result');
     }else if(!ids.length)unknown('Identify order numbers in the filtered list');
     assert.deepEqual(ids,expected,'Filtered orders');
@@ -162,7 +165,20 @@ export async function bakeryPickup(fixture,h){
     if(!input)unknown('Locate the '+kind+' control for '+first+' cardamom buns');
     return input;
   }
-  async function submit(ui,kind){
+  async function submit(ui,kind,field){
+    // An inline quantity field may have its own native form. Submit that form's
+    // unique visible action before looking for a dialog-wide confirmation.
+    if(field&&await field.count()===1){
+      const form=field.locator('xpath=ancestor::form[1]');
+      if(await form.count()===1){
+        const submit=form.locator('button[type=submit],button:not([type]),input[type=submit]').filter({visible:true});
+        if(await submit.count()===1){
+          if(!await submit.isEnabled())return false;
+          await act(ui,submit);
+          return true;
+        }
+      }
+    }
     const re=kind==='ordered'?/^(?:save|confirm|apply|update|done)\b/i:
       /^(?:record|save|confirm|apply|submit|collect \d|pick up \d|done)\b/i;
     const dialogs=ui.p.getByRole('dialog').filter({visible:true});
@@ -188,7 +204,7 @@ export async function bakeryPickup(fixture,h){
         await act(ui,field,quantity);
         if(refuse){
           const native=await field.evaluate(el=>el.validationMessage||'');
-          submitted=await submit(ui,kind);
+          submitted=await submit(ui,kind,field);
           if(native)reason=native;
         }
       }
@@ -200,7 +216,7 @@ export async function bakeryPickup(fixture,h){
         await act(ui,more);
       }
     }
-    if(!reason&&!submitted)submitted=await submit(ui,kind);
+    if(!reason&&!submitted)submitted=await submit(ui,kind,field);
     if(!submitted&&field&&await field.count()===1&&await field.evaluate(el=>el===document.activeElement)){
       await ui.p.keyboard.press('Tab');
       await settle(ui.p);
@@ -245,7 +261,11 @@ export async function bakeryPickup(fixture,h){
     let line=await orders.count()===1?orders:await bunLine(words(ui.p,bun));
     if(!line)await openOrder(ui,first);
     await requireNames(ui,token(first),/Alex Chen/i,/\b0?8:15\b/,bun);
-    await optional(ui,/^dismiss (?:message|notification|notice)$/i);
+    await optional(ui,/^dismiss (?:message|notification|notice|toast)$/i);
+    // Apply the same settling interval to every submission. The independently
+    // observed auto-dismiss notice remains for 3100 ms and has no close action.
+    await ui.p.waitForTimeout(4000);
+    ui.obs.actions.push({view:ui.view,action:'Wait for transient pickup feedback',milliseconds:4000});
     const item=await orders.count()===1?orders:await bunLine(words(ui.p,bun));
     if(!item)unknown('Identify the CR-103 bun line after pickup');
     await item.scrollIntoViewIfNeeded();
