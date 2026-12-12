@@ -26,13 +26,13 @@ For a new product, carry one real example through a useful result, a correction 
 
 **Make the important relationship visible.** When comparing, put the deciding differences together with shared alignment, units and scale. Keep identity next to the value or image it identifies. Carry that relationship into the phone view. Give values enough visual weight to be read before the controls around them. Open occasional fields where needed; keep the useful context through editing. Put secondary actions in the existing toolbar or affected object. Remove labels and containers that repeat what the layout already says.
 
-**Critique the rendered work before polishing.** Hide the name and look at a thumbnail. Does the composition still belong to this product? At actual size, find the first thing your eye lands on and the next two. Do they match the person's decision? Switch items and correct a mistake on the short phone. Fix the largest problem in hierarchy, material quality or spatial allocation first. Then refine type and spacing. Preserve time for this visual pass after the behavior works. Resolve visual craft and task ease separately.
+**Critique the rendered work before polishing.** Hide the name and look at a thumbnail. Does the composition still belong to this product? At actual size, find the first thing your eye lands on and the next two. Do they match the person's decision? On the short phone, read the two most easily confused items and their deciding values together, with the next action reachable. Switch items and correct a mistake while keeping that context. Fix the largest problem in hierarchy, material quality or spatial allocation first. Then refine type and spacing. Preserve time for this visual pass after the behavior works. Resolve visual craft and task ease separately.
 
 For substantial design work, inspect strong finished products in a comparable working state when available. Adapt a useful relationship or level of finish, then render and judge your own result.
 
 ## Make every action complete
 
-Use native semantics and the project's components. Name actions by their outcome, show the exact target and keep the next step visible when an action is blocked. Give precise gestures a keyboard equivalent and clear focus. Keep artwork outside hit areas.
+Use native semantics and the project's components. Name actions by their outcome, show the exact target and keep the next step visible when an action is blocked. Give precise gestures a keyboard equivalent and clear focus. Distinguish identity, selection and completion with text or shape as well as color. Keep artwork outside hit areas.
 
 Update in place and preserve drafts, selection, filters, position, manual zoom, native editing and IME input. Keep repeated targets steady. On resize, ensure marks, readouts and hit areas still agree with the underlying content. Motion should explain a change and respect reduced motion.
 
