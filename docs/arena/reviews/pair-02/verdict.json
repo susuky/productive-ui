@@ -1,0 +1,61 @@
+{
+  "pairId": "pair-02",
+  "taskPreference": "A",
+  "visualPreference": "B",
+  "reviewedAt": "2026-12-12T06:53:05+00:00",
+  "model": "GPT-6 (Codex)",
+  "tools": [
+    "WebCodex ll1",
+    "ImageMagick montage and native image viewer",
+    "Node.js Playwright with headless Chromium 159.0.8154.6",
+    "Temporary loopback static HTTP server, new browser context for every side and size"
+  ],
+  "evidenceInspected": {
+    "brief": [
+      "REVIEW.md",
+      "TASK.md",
+      "review.json"
+    ],
+    "screenshots": [
+      "A-desktop-initial.png",
+      "A-desktop-active.png",
+      "A-mobile-initial.png",
+      "A-mobile-active.png",
+      "A-short-initial.png",
+      "A-short-active.png",
+      "B-desktop-initial.png",
+      "B-desktop-active.png",
+      "B-mobile-initial.png",
+      "B-mobile-active.png",
+      "B-short-initial.png",
+      "B-short-active.png"
+    ],
+    "interactive": [
+      "review-d.png and review-p.png, full-resolution contact sheets of the twelve supplied screens",
+      "review-run.cjs and review-log.txt, keyboard focus, payment, client edits, filtered CSVs and reload",
+      "review-scroll.cjs, review-scroll.txt and review-scrolled.png, final invoice on a 320×480 phone"
+    ]
+  },
+  "journeysPerformed": [
+    "Both sides at 1440×900 and 320×480. Search 106 to distinguish two Mina Studio invoices. Use Tab and Enter on desktop and taps on phone to open payment. Submit 0 and 950.01 against 950.00. Neither was saved. Enter 125.25 and see 824.75 remaining.",
+    "Choose Partial with 106 still in search. The downloaded CSV has eight invoices including Unicode, embedded comma and quotes. USD outstanding is 3,724.75 with EUR and TWD unchanged.",
+    "Cancel a client edit, save Updated, studio, reload, and undo twice. Both return Mina Studio, 0 paid and 950.00 remaining. Clear search, filter overdue and check the four results.",
+    "Fresh short-phone sessions. Open the last payment action on INV-111, enter 0.01, reload, then tap Undo. Watch the row during and after the change."
+  ],
+  "taskReason": "A kept search, filters and the full last invoice visible after I paid €0.01 on INV-111, reloaded and undid it. A’s confirmation identified the amount and invoice. B’s overdue shortcut and result count were useful on the small screen, but its generic undo notice left the restored figures below the fold. A also showed days overdue and all three amounts in its payment dialog.",
+  "visualReason": "B’s serif headings, restrained blue summary, thin rules and aligned remaining balances made the eight-invoice register easier to scan. On phones, the client and payment action share a line and the three figures form a consistent bottom row. A’s strong button backgrounds make the actions obvious, but their repetition draws the eye away from the balances.",
+  "viewportObservations": {
+    "1440×900": "Both show all eight invoices and three distinct currency totals, then mark INV-106 after payment. A has a dedicated status column and precise overdue ages. B places the status by the invoice ID and uses lighter action links.",
+    "390×640": "B fits the first three sets of amounts and the overdue shortcut. A keeps search and status near the top of the active view and gives the saved invoice’s new balance in the header.",
+    "320×480": "A’s payment dialog groups Amount, Paid and Remaining above the field. B enlarges Remaining. At the end of the list A kept search at y=62 and INV-111 at y=259. B showed INV-111 at y=314 before Undo, then y=401 after."
+  },
+  "defects": [
+    {
+      "side": "B",
+      "viewport": "320×480",
+      "action": "In a fresh session, record €0.01 against INV-111, reload and tap the header Undo. Repeated in two fresh sessions.",
+      "observed": "INV-111 moves down from y=314 to y=401. Its restored €250.25 paid and €1,000.50 remaining are below the viewport, including after a further 1.3 seconds. The header reads INV-111 · Undone. Scrolling reveals the correct values.",
+      "impact": "An additional scroll is needed to verify the correction."
+    }
+  ]
+}

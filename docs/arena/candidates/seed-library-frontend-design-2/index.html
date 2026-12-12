@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faf5">
+  <title>Seed Library</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./library.css">
+  <script src="./prints.js" defer></script>
+  <script src="./library.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>
+      <svg viewBox="0 0 54 54" aria-hidden="true" fill="currentColor">
+        <path d="M25 40C25 16 32 5 51 5c-1 16-9 24-22 24 3-7 8-12 14-18-9 6-15 15-15 29zM24 32Q20 23 9 21q9 5 14 13Q6 34 2 15q22-1 22 17"/>
+        <path d="M5 45q18-15 44 0l-3 4Q26 38 8 49Z"/><circle cx="13" cy="7" r="4" fill="#b14660"/>
+      </svg>
+      Seed Library
+    </h1>
+    <div class="totals"><strong id="total-left"></strong> packets left <span><strong id="total-given"></strong> given</span></div>
+    <button id="export" aria-label="Download CSV for all seed lots" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+      <span>Download </span>CSV
+    </button>
+  </header>
+  <main>
+    <section class="inventory" aria-label="Inventory">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="search" autocomplete="off" aria-label="Search by crop, variety, year or lot" placeholder="Search by crop or variety">
+      </div>
+      <div class="columns" aria-hidden="true">
+        <span id="lot-count">Variety</span><span class="year">Year</span><span>Given</span><span>Left</span>
+      </div>
+      <div id="lots" role="radiogroup" aria-label="Choose a seed lot"></div>
+      <div id="empty" hidden>No matching seeds. <button id="clear">Clear search</button></div>
+    </section>
+    <section class="desk" aria-label="Hand out packets">
+      <div class="packet" id="packet">
+        <div class="packet-top"><span id="kind"></span><span id="lot-id"></span></div>
+        <h2 id="variety">Seed Library</h2>
+        <div id="art" aria-hidden="true"></div>
+        <div class="stock" id="stock"></div>
+      </div>
+      <form id="handout" novalidate>
+        <div class="amount">
+          <label for="quantity">Quantity</label>
+          <div class="stepper">
+            <button type="button" id="less" aria-label="Decrease quantity">−</button>
+            <input type="number" id="quantity" name="quantity" inputmode="numeric" min="1" step="1" required value="1" aria-describedby="error">
+            <button type="button" id="more" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+        <p id="error" role="alert"></p>
+        <button type="submit" id="give" disabled>Hand out</button>
+      </form>
+      <div class="history">
+        <span id="last"></span>
+        <button id="undo" aria-label="Undo last handout" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3-6 6 6 6M4 9h11a6 6 0 0 1 0 12h-4"/></svg>
+          Undo
+        </button>
+      </div>
+    </section>
+  </main>
+  <div id="updates" role="status" aria-live="polite" class="sr"></div>
+</body>
+</html>

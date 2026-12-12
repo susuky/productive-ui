@@ -189,6 +189,7 @@ async function init(){
  const seed=await fetch('seed.json').then(r=>r.json());
  try{const stored=localStorage.getItem(KEY);state=stored?JSON.parse(stored):seed;if(!stored)persist(seed);}catch(e){state=seed;writeError='Could not read local workspace. Export your work before closing.';}
  selected=location.hash.slice(1)||state.jobs[0]?.id||Object.keys(state.drafts)[0];wire();render();
+ $('#loading').hidden=true;$('.masthead').inert=false;$('#app').hidden=false;
  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('#connection').textContent=navigator.onLine?'Available offline':'Offline · local workspace').catch(()=>$('#connection').textContent='Local workspace');}
 }
-init().catch(error=>{$('#job-title').textContent='Workspace could not open';$('#job-client').textContent=error.message;console.error(error);});
+init().catch(error=>{$('#loading').textContent='Workspace could not open. '+error.message;console.error(error);});

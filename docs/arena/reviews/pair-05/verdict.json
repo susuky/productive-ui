@@ -1,0 +1,65 @@
+{
+  "pairId": "pair-05",
+  "model": "Codex (GPT-6)",
+  "tools": [
+    "WebCodex ll1",
+    "Node.js loopback static HTTP server",
+    "Playwright with Chromium 159.0.8154.6, fresh isolated context for each side and viewport",
+    "Browser accessibility tree, keyboard, pointer, touch and file downloads",
+    "PNG inspection"
+  ],
+  "taskPreference": "A",
+  "visualPreference": "B",
+  "evidenceInspected": [
+    "REVIEW.md",
+    "TASK.md",
+    "review.json",
+    "A-desktop-initial.png",
+    "A-desktop-active.png",
+    "A-mobile-initial.png",
+    "A-mobile-active.png",
+    "A-short-initial.png",
+    "A-short-active.png",
+    "B-desktop-initial.png",
+    "B-desktop-active.png",
+    "B-mobile-initial.png",
+    "B-mobile-active.png",
+    "B-short-initial.png",
+    "B-short-active.png",
+    "A/index.html and B/index.html in the browser",
+    "journey.log",
+    "place.log",
+    "A and B filtered all.csv downloads at all three sizes",
+    "A-short-test-pay.png",
+    "B-short-test-pay.png",
+    "A-short-test-error.png",
+    "B-short-test-error.png",
+    "A-short-test-paid.png",
+    "B-short-test-paid.png",
+    "A-short-test-farUndo.png",
+    "B-short-test-farUndo.png",
+    "A-short-test-undoTouch.png",
+    "B-short-test-undoTouch.png"
+  ],
+  "journeysPerformed": [
+    "Used Tab and Enter to find the second Mina Studio record at all three sizes on each side. Tried 0, −1 and 950.01 against 950.00, then saved 125.25 on INV-106. Rechecked 824.75 remaining, 3,724.75 outstanding USD and unchanged EUR/TWD.",
+    "Filtered by Mina and Partial. Examined the full eight-invoice CSV, reloaded, undid, switched from Partial to All and verified 0.00 paid on INV-106.",
+    "Cancelled a client rename, saved East, \"河\" instead, posted one cent, reloaded, then undid the cent and client edit separately.",
+    "Filtered to Overdue, settled the remaining €1,000.50 of INV-111, checked the filtered view and undid. Recorded and undid payment on INV-109 further down the list. Repeated using the visible Undo coordinates on 320×480 and checked the focus and row position."
+  ],
+  "taskReason": "A opens with the oldest unpaid balances first, gives the open count, and keeps search and status available while scrolling the phone. When I paid the remaining €1,000.50 on INV-111 under Overdue, A explained why that invoice disappeared. B confirmed the amount, reduced the overdue count from four to three and showed an empty list. Its payment dialog gives more accounting context and its Undo returned focus directly to INV-109, but its ID ordering and scrolling search made reviewing the late invoices slower. Both retained filters, cents, client edits and undo history across reload and exported all eight invoices.",
+  "visualReason": "B gives the remaining amount a consistent visual lead. The right-aligned balance sits above the other amounts on phones, and the desktop summary shows paid proportions against navy. B puts the saved amount beside the logo without covering a field. A's teal summary, aligned amount columns and distinct status chips make the initial view easy to scan. In the active phone views its dark confirmation covers part of the pinned controls, which tips the decision to B.",
+  "viewportObservations": {
+    "1440×900": "Both fit eight invoices. A groups late dates at the top and highlights the changed row in mint. B uses a separate bold balance column and the USD paid indicator moves from 35% to 37%.",
+    "390×640": "A shows two full cards with wide payment targets and keeps search and status pinned when scrolled. B shows two full records with inline payments. B's confirmation fits beside its logo in one line.",
+    "320×480": "Both payment dialogs and overpayment errors fit. A's smaller dialog emphasizes the remaining balance, while B also shows amount and paid. In the INV-109 touch test the payment buttons stayed in place at y=279 for A and y=254 for B after Undo."
+  },
+  "defects": [
+    {
+      "side": "A",
+      "action": "At 320×480, scroll to INV-109, save a partial payment and tap Undo in the header.",
+      "outcome": "Focus jumps from the invoice to Search invoices. The temporary Undo message partly covers the newly focused field and status selector. The invoice remains in place."
+    }
+  ],
+  "reviewedAt": "2026-12-12T07:09:16.277Z"
+}

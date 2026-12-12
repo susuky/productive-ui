@@ -1,0 +1,51 @@
+const { chromium }=require('playwright'), fs=require('fs'), http=require('http'), path=require('path'), assert=require('node:assert/strict');
+const base=path.resolve('upstream/src');
+const srv=http.createServer((req,res)=>{const p=path.join(base,req.url.split('?')[0]);if(!p.startsWith(base+'/')||!fs.existsSync(p)||!fs.statSync(p).isFile()){res.writeHead(404);res.end();return}res.setHeader('Content-Type',({'.js':'text/javascript','.html':'text/html','.css':'text/css','.wasm':'application/wasm','.wav':'audio/wav'})[path.extname(p)]||'application/octet-stream');fs.createReadStream(p).pipe(res)});
+srv.listen(0,'127.0.0.1',async()=>{let browser;try{
+const url='http://127.0.0.1:'+srv.address().port+'/index.html?skipintro=1';browser=await chromium.launch({headless:true});
+const newPage=async(width=1440,height=900,touch=false)=>{const context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch}); const page=await context.newPage();page.setDefaultTimeout(3500);page.on('pageerror',e=>console.error(e.message));page.on('dialog',d=>d.accept());await page.goto(url);return page};
+const open=async(p,file='sample.wav')=>{const picker=p.waitForEvent('filechooser');await p.getByRole('button',{name:'File',exact:true}).first().click();await p.getByText('Load from Computer',{exact:true}).first().click();await (await picker).setFiles(file);if(await p.evaluate(()=>PKAudioEditor.engine.is_ready))await p.getByText('OPEN NEW',{exact:true}).first().click();await p.waitForFunction(()=>PKAudioEditor.engine.is_ready);await p.waitForTimeout(350)};
+const ev=(p,event,...args)=>p.evaluate(([event,...args])=>PKAudioEditor.fireEvent(event,...args),[event,...args]);
+const region=p=>p.evaluate(()=>{const r=PKAudioEditor.engine.wavesurfer.regions.list[0];return r?[r.start,r.end]:null});
+const set=async(p,start,end)=>{await ev(p,'RequestRegionSet',start,end);return region(p)};
+const newMark=async(p,title)=>{await p.locator('.pk_review input').fill(title);await p.locator('.pk_review input').press('Enter')};
+const p=await newPage();
+await open(p);
+const pristine=await p.evaluateHandle(()=>PKAudioEditor.engine.wavesurfer.backend.buffer);
+const info=async()=>p.evaluate(()=>{const w=PKAudioEditor.engine.wavesurfer;return [w.isPlaying(),w.getDuration(),w.backend.buffer.length]});
+console.log('Opened',await info());
+const scope=p.locator('.pk_review'), input=scope.locator('input'), title=scope.locator('bdi');
+const names=()=>title.allTextContents();
+const exportData=async()=>{const wait=p.waitForEvent('download');await scope.locator('.rr-export').click();const d=await wait;return JSON.parse(fs.readFileSync(await d.path(),'utf-8'))};
+const importData=async data=>{const wait=p.waitForEvent('filechooser');await scope.locator('.rr-import').click();const f=await wait;await f.setFiles({name:'list.json',mimeType:'application/json',buffer:Buffer.from(typeof data==='string'?data:JSON.stringify(data))});await p.waitForTimeout(100);console.log(await scope.locator('.rr-feedback').textContent())};
+await p.locator('.pk_regions').focus();await p.keyboard.press('Enter');
+await newMark(p,'Missing selection');assert.deepEqual(await names(),[]);
+await set(p,2,2);await newMark(p,'Empty range');assert.deepEqual(await names(),[]);
+const a=await set(p,1.27,3.815);await newMark(p,'   ');assert.deepEqual(await names(),[]);await newMark(p,'Intro chapter');
+const b=await set(p,4.4,7.12345);await newMark(p,'Quote <b> & 中文');assert.deepEqual(await names(),['Intro chapter','Quote <b> & 中文']);
+await scope.getByRole('button',{name:/Rename region Intro/}).click();
+await newMark(p,'Opening scene');await scope.getByRole('button',{name:/Delete region Opening/}).click();assert.deepEqual(await names(),['Quote <b> & 中文']);await p.keyboard.press('Enter');assert.deepEqual(await names(),['Opening scene','Quote <b> & 中文']);
+await scope.locator('.rr-pick').first().click();assert.deepEqual(await region(p),a);
+const actual=await exportData();console.log('Export',actual);assert.deepEqual(actual,{filename:'sample.wav',regions:[{name:'Opening scene',start:a[0],end:a[1]},{name:'Quote <b> & 中文',start:b[0],end:b[1]}]});
+for(const invalid of ['{',{}, {filename:'other.wav',regions:[]}, [{name:'',start:1,end:2}], [actual.regions[0],{name:'bad',start:'1',end:3}], [{name:'bad',start:-1,end:2}], [{name:'bad',start:4,end:9}], [{name:'bad',start:4,end:4}]]) {
+await importData(invalid);assert.deepEqual(await names(),['Opening scene','Quote <b> & 中文']);}
+const precise={name:'Alien',start:0.112321443,end:5.669914332};
+await importData([precise]);await scope.locator('.rr-pick').first().click();assert.deepEqual(await region(p),[precise.start,precise.end]);await importData(actual);assert.deepEqual(await exportData(),actual);
+assert(await p.evaluate(old=>PKAudioEditor.engine.wavesurfer.backend.buffer===old,pristine));
+await p.reload();await open(p);await p.locator('.pk_regions').click();assert.deepEqual(await exportData(),actual);
+await open(p,{name:'another.wav',mimeType:'audio/wav',buffer:fs.readFileSync('sample.wav')});
+assert.deepEqual(await names(),[]);await set(p,1,4);await newMark(p,'Another');assert.deepEqual(await names(),['Another']);
+await open(p);assert.deepEqual(await exportData(),actual);console.log('Isolation OK');
+await scope.locator('.rr-pick').last().click();assert.deepEqual(await region(p),b);
+await p.locator('.pk_play').click();await p.waitForTimeout(75);console.log('Play',await info());assert.equal((await info())[0],true);
+await p.locator('.pk_pause').click();assert.equal((await info())[0],false);
+await p.locator('.icon-scissors').click();console.log('Cut',await info());assert((await info())[1]<8);
+await p.keyboard.press('Shift+z');await p.waitForTimeout(150);console.log('Undo',await info());assert.equal((await info())[1],8);
+await p.getByRole('button',{name:'File',exact:true}).first().click();
+await p.getByText('Export / Download',{exact:true}).first().click();
+await p.locator('label[for=k02]').click();
+const out=p.waitForEvent('download',{timeout:6000});
+await p.locator('.pk_modal .pk_modal_a_accpt').click();
+const download=await out; const data=fs.readFileSync(await download.path());console.log('Audio',download.suggestedFilename(),data.length,data.slice(0,4).toString());assert.equal(data.slice(0,4).toString(),'RIFF');
+console.log('PASS');
+}catch(err){console.error(err);process.exitCode=1}finally{if(browser)await browser.close();srv.close()}})

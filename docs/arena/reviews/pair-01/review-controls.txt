@@ -1,0 +1,102 @@
+A-desktop start
+A-desktop - banner:
+  - heading "Seed Library" [level=1]
+  - strong: "107"
+  - text: packets left
+  - strong: "0"
+  - text: given
+  - button "Download CSV for all lots": Download CSV
+- main:
+  - region "Inventory":
+    - searchbox "Search by crop, variety, lot or year"
+    - group "Choose a seed lot":
+      - button "Select lot Black Cherry Tomato · LOT-01 2026 0 given 24 left" [pressed]:
+        - text: Select lot Black Cherry Tomato · LOT-01 2026 0 given
+        - strong: "24"
+        - text: left
+      - button "Select lot Brandywine Tomato · LOT-02 2026 0 given 18 left":
+        - text: Select lot Brandywine Tomato · LOT-02 2026 0 given
+        - strong: "18"
+        - text: left
+      - button "Select lot Genovese Basil · LOT-03 2025 0 given 10 left":
+        - text: Select lot Genovese Basil · LOT-03 2025 0 given
+        - strong: "10"
+        - text: left
+      - button "Select lot Dragon's Tongue Bean · LOT-04 2026 0 given 32 left":
+        - text: Select lot Dragon's Tongue Bean · LOT-04 2026 0 given
+        - strong: "32"
+        - text: left
+      - button "Select lot Oakleaf, red Lettuce · LOT-05 2026 0 given 8 left":
+        - text: Select lot Oakleaf, red Lettuce · LOT-05 2026 0 given
+        - strong: "8"
+        - text: left
+      - button "Select lot 紅莧菜 Amaranth · LOT-06 2025 0 given 15 left":
+        - text: Select lot 紅莧菜 Amaranth · LOT-06 2025 0 given
+        - strong: "15"
+        - text: left
+    - status: 6 matching lots
+  - region "Handout":
+    - text: LOT-01 2026 Tomato
+    - heading "Black Cherry" [level=2]
+    - text: Packets 24 of 24 left
+    - button "Decrease quantity" [disabled]
+    - spinbutton "Quantity of packets": "1"
+    - button "Increase quantity"
+    - button "Give packets · Black Cherry Tomato": Give packets
+    - alert
+    - status: No handouts yet
+    - button "Undo last handout" [disabled]: Undo
+    - alert
+A-desktop Tab [ 'BUTTON', 'Download CSV for all lots', 53 ]
+A-desktop Tab [ 'INPUT', 'Search by crop, variety, lot or year', 180 ]
+A-desktop Tab [ 'BUTTON', 'Select lot\nBlack Cherry\nTomato · LO', 286 ]
+A-desktop Tab [ 'BUTTON', 'Select lot\nBrandywine\nTomato · LOT-', 374 ]
+A-desktop Tab [ 'BUTTON', 'Select lot\nGenovese\nBasil · LOT-03\n', 463 ]
+B-desktop start
+B-desktop - banner:
+  - heading "Seed Library" [level=1]
+  - strong: "107"
+  - text: packets left
+  - button "Download all lots as CSV": Download CSV
+- main:
+  - region "Seed inventory":
+    - searchbox "Search by variety, crop, year or lot"
+    - radiogroup "Choose a seed lot":
+      - radio "Black Cherry, Tomato, 2026, LOT-01, 0 given, 24 left" [checked]
+      - text: Black Cherry Tomato 2026 0
+      - strong: "24"
+      - radio "Brandywine, Tomato, 2026, LOT-02, 0 given, 18 left"
+      - text: Brandywine Tomato 2026 0
+      - strong: "18"
+      - radio "Genovese, Basil, 2025, LOT-03, 0 given, 10 left"
+      - text: Genovese Basil 2025 0
+      - strong: "10"
+      - radio "Dragon's Tongue, Bean, 2026, LOT-04, 0 given, 32 left"
+      - text: Dragon's Tongue Bean 2026 0
+      - strong: "32"
+      - radio "Oakleaf, red, Lettuce, 2026, LOT-05, 0 given, 8 left"
+      - text: Oakleaf, red Lettuce 2026 0
+      - strong: "8"
+      - radio "紅莧菜, Amaranth, 2025, LOT-06, 0 given, 15 left"
+      - text: 紅莧菜 Amaranth 2025 0
+      - strong: "15"
+  - complementary "Handouts":
+    - text: LOT-01 2026 Tomato
+    - heading "Black Cherry" [level=2]
+    - text: Packets 24 of 24 left
+    - button "Decrease quantity" [disabled]
+    - spinbutton "Packet quantity": "1"
+    - button "Increase quantity"
+    - button "Hand out"
+    - alert
+    - text: No handouts yet
+    - button "Undo last handout" [disabled]: Undo
+B-desktop Tab [ 'BUTTON', 'Download all lots as CSV', 48 ]
+B-desktop Tab [ 'INPUT', 'Search by variety, crop, year or lot', 137 ]
+B-desktop Tab [
+  'INPUT',
+  'Black Cherry, Tomato, 2026, LOT-01, 0 given, 24 left',
+  247
+]
+B-desktop Tab [ 'INPUT', 'Packet quantity', 581 ]
+B-desktop Tab [ 'BUTTON', 'Increase quantity', 578 ]

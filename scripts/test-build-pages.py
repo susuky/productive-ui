@@ -8,6 +8,8 @@ import sys
 import tempfile
 
 builder = Path(__file__).with_name("build-pages.py")
+browser_verifier = Path(__file__).with_name("verify-preview-storage-fixture.mjs")
+storage_fixture = Path(__file__).with_name("fixtures") / "preview-storage.js"
 checks = []
 with tempfile.TemporaryDirectory(prefix="productive-ui-pages318-") as directory:
     root = Path(directory)
@@ -62,9 +64,10 @@ const evidence='../../../evidence/sample/';</script>
     put("docs/reviews/proof/candidate/app.js", "document.body.dataset.ready='yes';")
     put("docs/reviews/proof/candidate/generated-name.png", b"dynamic application photo")
     put("evidence/sample/original.png", b"external evidence image")
-    preview = """<script>const k='list';localStorage.setItem(k,'[]');sessionStorage.getItem('view')</script>"""
+    preview = """<!doctype html><html><head><script src="storage-api.js"></script></head><body><script>const k='list';localStorage.setItem(k,'[]');sessionStorage.getItem('view')</script></body></html>"""
     for run in ("a", "b"):
         put("docs/arena/candidates/" + run + "/index.html", preview)
+        put("docs/arena/candidates/" + run + "/storage-api.js", storage_fixture.read_bytes())
     out = root / "published"
     process = subprocess.run([sys.executable, str(root / "scripts/build-pages.py"), "--destination", str(out), "--revision", "fixture-revision-318"], text=True, capture_output=True)
     assert process.returncode == 0, process.stderr
@@ -109,6 +112,10 @@ const evidence='../../../evidence/sample/';</script>
     assert 'content="noindex,follow"' in result and 'content="index"' not in result
     assert "noindex" not in (out / "index.html").read_text()
     checks.append("existing sitemap/indexing policy preserved")
+    if "--browser" in sys.argv:
+        browser = subprocess.run(["node", str(browser_verifier.resolve()), str(out)], text=True, capture_output=True)
+        assert browser.returncode == 0, browser.stderr + browser.stdout
+        checks.extend(json.loads(browser.stdout)["checks"])
     actual = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
     assert actual == report["publishedBytes"]
     checks.append("reported publishedBytes equals actual emitted files")

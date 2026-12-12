@@ -1,0 +1,338 @@
+{
+  "id": "seed-library-baseline-1",
+  "task": "seed-library",
+  "arm": "productive-ui",
+  "repetition": 1,
+  "cohort": "unfamiliar-domains-2026-12-12",
+  "model": "gpt-6.3-astra",
+  "reasoning": "max",
+  "generation": {
+    "seconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "status": "completed",
+  "skillSource": "https://github.com/susuky/productive-ui",
+  "skillRevision": "b72170322e2d91566b4ceccf32852288139f1fb7",
+  "guidance": "/home/nvidia/ping/productive-ui/.artifacts/heldout-inputs/baseline/skills/productive-ui/SKILL.md",
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null,
+    "meaning": "Same 600-second working target, including self-checks. Record actual elapsed, interruptions and missing usage; do not terminate an unfinished tool operation."
+  },
+  "startedAt": "2026-12-12T04:59:35.676Z",
+  "notes": [
+    "Host collaboration does not expose token usage; do not estimate.",
+    "Only assigned fixture and selected guidance are supplied to the fresh builder."
+  ],
+  "condition": "baseline",
+  "armName": "Productive UI baseline",
+  "completedAt": "2026-12-12T05:10:53.543566+00:00",
+  "modelSettings": "max",
+  "tools": [
+    "WebCodex ll1 shell and file tools",
+    "Node/Python",
+    "Playwright Chromium"
+  ],
+  "serviceMode": "local",
+  "services": [],
+  "split": "unfamiliar-at-first-generation",
+  "fixtureRevision": "domain-fixtures-2026-12-12",
+  "candidate": "docs/arena/candidates/seed-library-baseline-1",
+  "entry": "index.html",
+  "timing": {
+    "parentObservedUpperBoundSeconds": 677.87,
+    "builderReportedApproxSeconds": 590,
+    "method": "Parent first preparation to later completion check. The exact first-submission delivery timestamp was not exposed. Builder reported about9min50s. Neither is used as an exact generation measurement."
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "seed-library-v1",
+  "published": true,
+  "generatedAt": "2026-12-12T05:17:00.185Z",
+  "environment": {
+    "browser": "152.0.7977.82",
+    "channel": "chrome",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/domain-protocol.json",
+    "entry": "index.html",
+    "states": [
+      "initial loaded data",
+      "after primary action with feedback"
+    ],
+    "interaction": "Fresh origins per run, fresh browser contexts per workflow. Phones use touch. Inspect downloads and reopened data."
+  },
+  "checks": [
+    {
+      "key": "identity",
+      "name": "All six original lots keep exact IDs/crop/variety/year/initialPackets.",
+      "status": "passed",
+      "seconds": 0.421
+    },
+    {
+      "key": "right-lot",
+      "name": "Give 3 packets from LOT-02 Brandywine; only its given=3 and remaining=15 change.",
+      "status": "passed",
+      "seconds": 0
+    },
+    {
+      "key": "reload",
+      "name": "After reload, same six lots and Brandywine quantities remain.",
+      "status": "passed",
+      "seconds": 0.043
+    },
+    {
+      "key": "undo-after-reload",
+      "name": "Undo restores Brandywine remaining=18/given=0.",
+      "status": "passed",
+      "seconds": 0.12
+    },
+    {
+      "key": "overdraw",
+      "name": "A handout of 19 from Brandywine is rejected with no stock mutation.",
+      "status": "passed",
+      "seconds": 0.346
+    },
+    {
+      "key": "whole-positive",
+      "name": "Zero, negative and fractional handouts are rejected without a stock mutation.",
+      "status": "passed",
+      "seconds": 1.105
+    },
+    {
+      "key": "distinct-variety",
+      "name": "Searching Tomato distinguishes Black Cherry from Brandywine.",
+      "status": "passed",
+      "seconds": 0
+    },
+    {
+      "key": "csv-scope",
+      "name": "While Tomato search is active, exported CSV contains all six IDs and original Unicode/comma text.",
+      "status": "passed",
+      "seconds": 0.285
+    },
+    {
+      "key": "csv-arithmetic",
+      "name": "Every row initial=given+remaining with exact values after a valid handout.",
+      "status": "passed",
+      "seconds": 0
+    },
+    {
+      "key": "keyboard",
+      "name": "The handout and undo can be completed via visible named controls with keyboard.",
+      "status": "passed",
+      "seconds": 0.646
+    },
+    {
+      "key": "responsive",
+      "name": "The three stated viewports keep content and primary controls reachable without page-wide horizontal overflow.",
+      "status": "passed",
+      "seconds": 0
+    },
+    {
+      "key": "finish",
+      "name": "No main action is a dead end; feedback and state are understandable after the action.",
+      "status": "passed",
+      "seconds": 0.004
+    }
+  ],
+  "screenshots": {
+    "desktop": "images/seed-library-baseline-1-desktop.png",
+    "mobile": "images/seed-library-baseline-1-mobile.png",
+    "short": "images/seed-library-baseline-1-short.png"
+  },
+  "activeScreenshots": {
+    "desktop": "images/seed-library-baseline-1-desktop-active.png",
+    "mobile": "images/seed-library-baseline-1-mobile-active.png",
+    "short": "images/seed-library-baseline-1-short-active.png"
+  },
+  "observations": {
+    "actions": [
+      {
+        "mode": "mouse",
+        "id": "LOT-02",
+        "amount": "3",
+        "entered": "3",
+        "disabled": false
+      },
+      {
+        "mode": "mouse",
+        "action": "Undo"
+      },
+      {
+        "mode": "touch",
+        "id": "LOT-02",
+        "amount": "3",
+        "entered": "3",
+        "disabled": false
+      },
+      {
+        "mode": "touch",
+        "id": "LOT-02",
+        "amount": "3",
+        "entered": "3",
+        "disabled": false
+      },
+      {
+        "search": "Tomato",
+        "action": "Export CSV"
+      },
+      {
+        "mode": "mouse",
+        "id": "LOT-02",
+        "amount": "19",
+        "entered": "19",
+        "disabled": false,
+        "feedback": "Only 18 packets left."
+      },
+      {
+        "mode": "mouse",
+        "id": "LOT-02",
+        "amount": "0",
+        "entered": "0",
+        "disabled": false,
+        "feedback": "Enter a whole number of at least 1."
+      },
+      {
+        "mode": "mouse",
+        "id": "LOT-02",
+        "amount": "-1",
+        "entered": "-1",
+        "disabled": false,
+        "feedback": "Enter a whole number of at least 1."
+      },
+      {
+        "mode": "mouse",
+        "id": "LOT-02",
+        "amount": "1.5",
+        "entered": "1.5",
+        "disabled": false,
+        "feedback": "Enter a whole number of at least 1."
+      },
+      {
+        "mode": "keyboard",
+        "id": "LOT-02",
+        "amount": "3",
+        "entered": "3",
+        "disabled": false
+      },
+      {
+        "mode": "keyboard",
+        "action": "Undo"
+      }
+    ],
+    "downloads": [
+      {
+        "path": "downloads/seed-library-baseline-1-initial.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-baseline-1-desktop-after.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-baseline-1-reload.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-baseline-1-undo.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-baseline-1-mobile-after.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-baseline-1-short-after.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-baseline-1-filtered.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-baseline-1-invalid-19.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-baseline-1-invalid-0.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-baseline-1-invalid--1.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-baseline-1-invalid-1.5.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-baseline-1-keyboard-action.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-baseline-1-keyboard-undo.csv",
+        "filename": "seed-library.csv"
+      }
+    ],
+    "infrastructure": [],
+    "desktop": {
+      "overflowPx": 0,
+      "activeOverflowPx": 0,
+      "feedback": "Gave 3 × Brandywine · 15 left"
+    },
+    "mobile": {
+      "overflowPx": 0,
+      "activeOverflowPx": 0,
+      "feedback": "Gave 3 × Brandywine · 15 left"
+    },
+    "short": {
+      "overflowPx": 0,
+      "activeOverflowPx": 0,
+      "feedback": "Gave 3 × Brandywine · 15 left"
+    },
+    "filtered": "Seed Library\nUndo\nExport all CSV\n107 packets left\n2 SEED LOTS\nGIVEN\nLEFT\nBlack Cherry\nTomato · 2026\n0\ngiven\n24\nleft\nBrandywine\nTomato · 2026\n0\ngiven\n18\nleft\nTOMATO\nLOT-01 · 2026\nBlack Cherry\n24 packets left\n0 of 24 given\n−\n+\nHand out"
+  },
+  "visualVotes": [],
+  "consoleErrors": [],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "sourceFiles": [
+    "TASK.md",
+    "app.js",
+    "botany.js",
+    "index.html",
+    "lots.json",
+    "offline.js",
+    "style.css"
+  ],
+  "source": "candidates/seed-library-baseline-1/index.html",
+  "runNotes": "generation/seed-library-baseline-1.md",
+  "publication": {
+    "publishedAt": "2026-12-12T06:04:24.261Z",
+    "originalReport": "original-runs/seed-library-baseline-1.json",
+    "originalCandidate": ".artifacts/arena-domains/seed-library-baseline-1/candidate",
+    "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+  }
+}

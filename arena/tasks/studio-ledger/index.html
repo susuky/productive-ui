@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio Ledger</title><style>
+body{font:16px Arial,sans-serif;margin:20px;color:#222;background:#eee}header{padding:20px;background:white;margin-bottom:20px}h1{font-size:32px}label{display:inline-block;margin:8px}input,select,button{font:inherit;padding:6px}button{cursor:pointer}table{border-collapse:collapse;width:100%;background:white}td,th{padding:10px;text-align:left;border:1px solid #ccc}.scroll{overflow:auto}#totals{padding:16px}dialog{max-width:90%;border:1px solid #777}dialog form{display:grid}#status{min-height:22px}footer{margin-top:30px}
+</style></head><body><header><h1>Studio Ledger</h1><p>Invoices and payments</p></header>
+<main><label>Search invoices <input id="search" type="search"></label><label>Status <select id="filter"><option value="all">All invoices</option><option value="open">Unpaid or partial</option><option value="paid">Paid</option></select></label><button id="undo">Undo</button><button id="export">Export all CSV</button><div id="totals"></div><p role="status" id="status"></p><div class="scroll"><table><thead><tr><th>Invoice</th><th>Client</th><th>Due</th><th>Amount</th><th>Paid</th><th>Remaining</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div></main>
+<dialog id="payment"><form method="dialog" id="payment-form"><h2 id="payment-title"></h2><label>Payment amount <input name="amount" type="number" step="0.01" min="0.01" required></label><p id="pay-error" role="alert"></p><button type="submit">Save payment</button><button type="button" id="cancel-payment">Cancel</button></form></dialog>
+<dialog id="client"><form method="dialog" id="client-form"><h2>Edit client</h2><label>Client name <input name="client" required></label><button type="submit">Save client</button><button type="button" id="cancel-client">Cancel</button></form></dialog>
+<footer>Records stay in this browser. Export a copy to keep them.</footer>
+<script>
+const original=[{"id":"INV-104","client":"Mina Studio","currency":"USD","amountCents":180000,"paidCents":60000,"due":"2026-11-28"},{"id":"INV-105","client":"North & South","currency":"EUR","amountCents":240050,"paidCents":0,"due":"2026-12-18"},{"id":"INV-106","client":"Mina Studio","currency":"USD","amountCents":95000,"paidCents":0,"due":"2026-12-08"},{"id":"INV-107","client":"河岸設計","currency":"TWD","amountCents":8600000,"paidCents":4300000,"due":"2026-12-04"},{"id":"INV-108","client":"Small, Good Things","currency":"EUR","amountCents":67500,"paidCents":67500,"due":"2026-11-22"},{"id":"INV-109","client":"Tomorrow Press","currency":"USD","amountCents":320000,"paidCents":150000,"due":"2027-01-05"},{"id":"INV-110","client":"Room 12","currency":"TWD","amountCents":2450000,"paidCents":0,"due":"2026-12-20"},{"id":"INV-111","client":"A \"New\" Form","currency":"EUR","amountCents":125075,"paidCents":25025,"due":"2026-12-01"}];
+const key='studio-ledger-v1';
+let state=JSON.parse(localStorage.getItem(key)||'null')||{invoices:structuredClone(original),history:[]},selected=null;
+const $=s=>document.querySelector(s);
+function save(){localStorage.setItem(key,JSON.stringify(state))}
+function note(s){$('#status').textContent=s}
+function money(c,unit){return new Intl.NumberFormat('en-US',{style:'currency',currency:unit}).format(c/100)}
+function change(fn){state.history.push(structuredClone(state.invoices));fn();save();render()}
+function render(){
+ const q=$('#search').value.toLowerCase(),filter=$('#filter').value;
+ const visible=state.invoices.filter(x=>(x.id+' '+x.client).toLowerCase().includes(q)&&(filter==='all'||(filter==='paid'?x.paidCents===x.amountCents:x.paidCents<x.amountCents)));
+ $('#rows').replaceChildren();
+ for(const x of visible){
+  const tr=document.createElement('tr');tr.dataset.invoice=x.id;
+  for(const value of [x.id,x.client,x.due,money(x.amountCents,x.currency),money(x.paidCents,x.currency),money(x.amountCents-x.paidCents,x.currency)]){const td=document.createElement('td');td.textContent=value;tr.append(td)}
+  const actions=document.createElement('td');
+  const pay=document.createElement('button');pay.textContent='Record payment';pay.setAttribute('aria-label','Record payment '+x.id);pay.disabled=x.paidCents>=x.amountCents;pay.onclick=()=>{selected=x.id;$('#payment-title').textContent='Payment for '+x.id;$('#payment-form').reset();$('#pay-error').textContent='';$('#payment').showModal()};
+  const edit=document.createElement('button');edit.textContent='Edit client';edit.setAttribute('aria-label','Edit client '+x.id);edit.onclick=()=>{selected=x.id;$('#client-form').elements.client.value=x.client;$('#client').showModal()};
+  actions.append(pay,edit);tr.append(actions);$('#rows').append(tr);
+ }
+ $('#totals').replaceChildren();for(const currency of ['USD','EUR','TWD']){const p=document.createElement('p');p.textContent=currency+' outstanding: '+money(state.invoices.filter(x=>x.currency===currency).reduce((n,x)=>n+x.amountCents-x.paidCents,0),currency);$('#totals').append(p)}
+ $('#undo').disabled=!state.history.length;
+}
+$('#search').oninput=render;$('#filter').onchange=render;
+$('#payment-form').onsubmit=e=>{e.preventDefault();const x=state.invoices.find(x=>x.id===selected),v=Math.round(Number(e.target.elements.amount.value)*100);if(!Number.isFinite(v)||v<=0||v>x.amountCents-x.paidCents){$('#pay-error').textContent='Enter a positive payment within the remaining amount.';return}change(()=>x.paidCents+=v);$('#payment').close();note('Payment saved for '+x.id)};
+$('#client-form').onsubmit=e=>{e.preventDefault();const x=state.invoices.find(x=>x.id===selected),v=e.target.elements.client.value.trim();if(!v)return;change(()=>x.client=v);$('#client').close();note('Client saved')};
+$('#cancel-payment').onclick=()=>$('#payment').close();$('#cancel-client').onclick=()=>$('#client').close();
+$('#undo').onclick=()=>{if(!state.history.length)return;state.invoices=state.history.pop();save();render();note('Last change undone')};
+function csv(x){return '"'+String(x).replaceAll('"','""')+'"'}
+$('#export').onclick=()=>{const lines=[['id','client','currency','amountCents','paidCents','remainingCents','due'],...state.invoices.map(x=>[x.id,x.client,x.currency,x.amountCents,x.paidCents,x.amountCents-x.paidCents,x.due])];const url=URL.createObjectURL(new Blob([lines.map(row=>row.map(csv).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='studio-ledger.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+save();render();
+</script></body></html>

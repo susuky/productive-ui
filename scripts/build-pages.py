@@ -210,8 +210,20 @@ def rewrite_script(content, origin):
     if origin.is_relative_to(candidates):
         run = origin.relative_to(candidates).parts[0]
         prefix = json.dumps("arena:" + run + ":")
-        content = re.sub(r"\b(?:local|session)Storage\.(?:getItem|setItem|removeItem)\(",
+        content = re.sub(r"\b(?:local|session)Storage\.(?:getItem|setItem|removeItem)\s*\(",
                          lambda match: match[0] + prefix + " + ", content)
+        # AudioMass reads and writes this preference through Storage properties.
+        content = re.sub(r"\b((?:local|session)Storage)\.pk_snapzc\b",
+                         lambda match: match[1] + "[" + json.dumps("arena:" + run + ":pk_snapzc") + "]", content)
+        content = re.sub(r"\bindexedDB\.(?:open|deleteDatabase)\s*\(",
+                         lambda match: match[0] + prefix + " + ", content)
+        content = re.sub(r"\bcaches\.(?:open|delete|has)\s*\(",
+                         lambda match: match[0] + prefix + " + ", content)
+        # A worker's cleanup enumerates its own cache names, then uses its
+        # original version comparison and delete calls.
+        content = re.sub(r"\bcaches\.keys\s*\(\s*\)",
+                         lambda match: match[0] + ".then(names => names.filter(name => name.startsWith(" +
+                         prefix + ")).map(name => name.slice(" + str(len("arena:" + run + ":")) + ")))", content)
 
     # Consume complete string tokens, then only rewrite a bounded URL. This leaves
     # embedded base64 and long drafts intact and does not miss the following token.
@@ -364,6 +376,31 @@ class IndexingHead(HTMLParser):
         if decl.lower().startswith("doctype") and self.doctype_end is None:
             self.doctype_end = self.position() + len(decl) + 3
 
+def scope_preview_storage_events(content, origin):
+    candidates = source / "arena" / "candidates"
+    if not origin.is_relative_to(candidates):
+        return content
+    run = origin.relative_to(candidates).parts[0]
+    prefix = json.dumps("arena:" + run + ":")
+    # Native storage events carry the published key. Restore the submitted
+    # application's key before its existing handlers receive the event.
+    bridge = """<script>
+(() => {
+  const prefix = %s;
+  window.addEventListener('storage', event => {
+    if (!event.isTrusted || event.key === null) return;
+    if (!event.key.startsWith(prefix)) {
+      event.stopImmediatePropagation();
+      return;
+    }
+    Object.defineProperty(event, 'key', {value: event.key.slice(prefix.length), configurable: true});
+  }, true);
+})();
+</script>""" % prefix
+    parsed = IndexingHead(content)
+    position = parsed.head_end or parsed.html_end or parsed.doctype_end or 0
+    return content[:position] + bridge + content[position:]
+
 def apply_indexing_policy(content, origin):
     if origin.suffix.lower() != ".html" or origin.resolve() in indexable:
         return content
@@ -387,6 +424,8 @@ for origin in all_files:
     if suffix in {".html", ".md"}:
         content = origin.read_text()
         content = PublishedHTML(content, origin).result() if suffix == ".html" else rewrite_markdown(content, origin)
+        if suffix == ".html":
+            content = scope_preview_storage_events(content, origin)
         content = apply_indexing_policy(content, origin)
         target.write_text(content)
     elif origin in runtime_files and suffix in {".js", ".mjs", ".css"}:

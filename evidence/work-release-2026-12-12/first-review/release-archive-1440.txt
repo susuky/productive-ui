@@ -1,0 +1,82 @@
+- banner:
+  - heading "Release queue" [level=1]
+  - status:
+    - text: REL-107 archived.
+    - button "Undo"
+    - button "Dismiss notification"
+  - button "Export CSV"
+  - group
+- group "Status filter":
+  - button "All active7" [pressed]
+  - button "Blocked2"
+  - button "Ready5"
+  - button "Archived1"
+- text: Search releases, services, owners
+- searchbox "Search releases, services, owners"
+- main:
+  - region "Release queue":
+    - paragraph: 7 releases
+    - list "Releases":
+      - listitem:
+        - button "Image cache eviction, REL-105, Media, Blocked, assigned to Nora":
+          - text: REL-105
+          - strong: Image cache eviction
+          - text: Media Old image variants remain in the cache. Blocked
+        - combobox "Assign REL-105 to":
+          - option "Nora" [selected]
+          - option "Alex"
+          - option "Mina"
+      - listitem:
+        - button "Warehouse reconciliation, REL-103, Inventory, Blocked, assigned to Mina":
+          - text: REL-103
+          - strong: Warehouse reconciliation
+          - text: Inventory Reconcile returned orders and available stock. Blocked
+        - combobox "Assign REL-103 to":
+          - option "Nora"
+          - option "Alex"
+          - option "Mina" [selected]
+      - listitem:
+        - button "Search index rebuild, REL-108, Search, Ready, assigned to Nora":
+          - text: REL-108
+          - strong: Search index rebuild
+          - text: Search Refresh the public product index. Ready
+        - combobox "Assign REL-108 to":
+          - option "Nora" [selected]
+          - option "Alex"
+          - option "Mina"
+      - listitem:
+        - button "Mobile session refresh, REL-106, Identity, Ready, assigned to Mina":
+          - text: REL-106
+          - strong: Mobile session refresh
+          - text: Identity Refresh credentials before the next request. Ready
+        - combobox "Assign REL-106 to":
+          - option "Nora"
+          - option "Alex"
+          - option "Mina" [selected]
+      - listitem:
+        - button "Audit event export, REL-104, Admin, Ready, assigned to Alex":
+          - text: REL-104
+          - strong: Audit event export
+          - text: Admin Export the selected reporting period. Ready
+        - combobox "Assign REL-104 to":
+          - option "Nora"
+          - option "Alex" [selected]
+          - option "Mina"
+      - listitem:
+        - button "Notification batching, REL-102, Messaging, Ready, assigned to Nora":
+          - text: REL-102
+          - strong: Notification batching
+          - text: Messaging Batch repeated delivery updates. Ready
+        - combobox "Assign REL-102 to":
+          - option "Nora" [selected]
+          - option "Alex"
+          - option "Mina"
+      - listitem:
+        - button "Checkout validation, REL-101, Checkout, Ready, assigned to Alex":
+          - text: REL-101
+          - strong: Checkout validation
+          - text: Checkout Keep field errors close to each input. Ready
+        - combobox "Assign REL-101 to":
+          - option "Nora"
+          - option "Alex" [selected]
+          - option "Mina"

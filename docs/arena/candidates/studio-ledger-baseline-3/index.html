@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Ledger</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173630;--green:#12634f;--soft:#546760;--line:#dce3dd;--paper:#f6f7f3}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,p,dl,dd{margin:0}
+button,input,select{font:inherit;min-width:0;min-height:40px;color:inherit;background:white;border:1px solid #83938d;border-radius:7px;padding:7px 12px}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:.875rem;font-weight:600}
+button:disabled{cursor:default}
+button:hover:enabled{background:#e6f4ee}
+:focus-visible,.amount:focus-within{outline:3px solid #1165b9;outline-offset:2px}
+.wrap{width:min(94%,1250px);margin-inline:auto}
+button svg,.search svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{position:sticky;top:0;z-index:3;background:#103c34;color:#fff}
+.bar,h1,.tools,.line,.buttons,.amount{display:flex;align-items:center;gap:12px}
+.bar{min-height:68px;padding:7px 0;flex-wrap:wrap}
+h1{font-size:1.35rem;font-weight:650;letter-spacing:-.04em;margin-right:auto}
+h1 svg{flex:none}
+.bar button{background:transparent;border-color:#759a8e}
+.bar button:hover:enabled{background:#26584b}
+.bar button:focus-visible{outline-color:#c8f48e}
+.bar button:disabled{color:#b5cdc5;border-color:transparent}
+#export{gap:4px}
+#totals{display:flex;align-items:center;padding:24px 0;border-bottom:1px solid #c8d2ca}
+#totals h2{font-size:1.15rem;font-weight:650;letter-spacing:-.025em}
+#totals h2 span{display:inline;color:var(--soft);font-size:.875rem;font-weight:450;letter-spacing:0}
+.summary{width:24%}
+#overdue{border:0;border-radius:4px;background:transparent;padding:3px 5px;margin-left:-5px;color:#a63c28;text-decoration:underline;text-underline-offset:3px;min-height:30px}
+#overdue:hover,#overdue[aria-pressed=true]{background:#f9dfd4}
+#overdue:disabled{color:var(--soft);text-decoration:none}
+dl{display:grid;grid-template-columns:repeat(3,1fr);flex:1}
+dl div{border-left:1px solid #c8d2ca;padding-left:clamp(16px,3vw,52px)}
+dt{font-weight:700;color:var(--green);font-size:.8125rem;letter-spacing:.065em}
+dd{font-size:1.68rem;font-weight:600;letter-spacing:-.035em}
+.tools{margin:22px 0 16px;flex-wrap:wrap}
+#heading{font-size:1.5rem;letter-spacing:-.04em;margin-right:auto}
+#count{color:var(--soft);font-weight:450;font-size:1rem;letter-spacing:0}
+.search{position:relative;display:flex}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--soft);pointer-events:none}
+.search input{padding-left:36px;width:100%}
+input::placeholder{color:var(--soft)}
+#register{background:white;border:1px solid #d3ded6;border-radius:12px;box-shadow:0 2px 5px #153d3210}
+table{width:100%;border-spacing:0;font-size:.91rem}
+th,td{padding:10px clamp(6px,.9vw,15px);text-align:left;border-bottom:1px solid var(--line)}
+thead th{background:#ecf1ec;color:#465a51;font-size:.8125rem;font-weight:650}
+th:first-child{padding-left:19px;border-top-left-radius:12px}
+th:last-child{border-top-right-radius:12px}
+tbody tr:last-child>*{border-bottom:0}
+tbody tr:hover{background:#f6faf7}
+tbody tr:focus-within,tbody tr.changed{background:#f0f9e8}
+tbody tr{scroll-margin-top:80px}
+.id{font-size:.82rem;color:#536860;font-weight:550}
+.who{width:20%}
+.edit{background:transparent;border:none;padding:6px 0;font-size:1rem;text-align:left}
+.edit svg{width:15px;color:#5a7369}
+.due{font-size:.865rem}
+.due span:not(:empty){display:block;color:#ac381f;font-weight:600;font-size:.78rem}
+.state span{display:inline-block;padding:3px 9px;border-radius:6px;font-size:.8rem;font-weight:600}
+.unpaid .state span{background:#edf0f4;color:#465668}
+.partial .state span{background:#fff1d4;color:#805314}
+.settled .state span{background:#e1f3e7;color:#146142}
+.number,.action{text-align:right}
+.number small{display:none}
+.left{font-weight:700}
+.settled .left{color:var(--soft);font-weight:500}
+.action{padding-right:18px}
+.pay{color:var(--green);border-color:#70998b;min-height:38px}
+.pay:disabled{color:#546760;background:transparent;border-color:transparent}
+#empty{text-align:center;padding:24px}
+#empty button{margin:8px}
+footer{color:var(--soft);font-size:.83rem;padding:15px 0 54px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#status:not(:empty){position:fixed;bottom:8px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;max-width:94%;width:max-content;font-size:.875rem;padding:10px 15px;border-radius:8px;pointer-events:none;z-index:4}
+dialog{border:0;border-radius:15px;padding:24px;color:var(--ink);width:min(420px,95vw);max-width:95vw;max-height:94dvh;box-shadow:0 16px 60px #00191244}
+dialog::backdrop{background:#09272080}
+dialog h2{font-size:1.35rem;letter-spacing:-.035em}
+#payer{color:var(--soft);margin-top:3px}
+.line{justify-content:space-between;flex-wrap:wrap;font-size:.925rem;margin-top:14px;gap:4px}
+dialog label{display:block;margin:16px 0 6px;font-weight:600;font-size:.9rem}
+.amount{border:1px solid #83938d;border-radius:8px;padding:4px 6px 4px 10px;gap:7px;flex-wrap:wrap}
+.amount input{border:0;outline:none;padding:5px 0;flex:1 1 6em;font-weight:650;font-size:1.1rem}
+#unit{color:var(--soft);font-weight:550}
+#fill{background:#edf6f1;border:0;color:var(--green);padding:6px}
+#name{width:100%}
+[role=alert]:not(:empty){color:#ac381f;margin-top:8px;font-size:.9rem}
+.buttons{justify-content:flex-end;margin-top:22px}
+.primary,.pay:hover:enabled{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover:enabled{background:#0b503e}
+@media(max-width:68em){
+ table,tbody{display:block}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:5px 8px;padding:10px 14px;border-bottom:1px solid #c3d1c8}
+ tbody tr:last-child{border:0}
+ th:first-child,td,.action{border:0;padding:0}
+ .id{text-align:right;grid-area:1/3}
+ .who{grid-area:1/1/2/3;width:auto}
+ .state{grid-area:2/3;text-align:right}
+ .due{grid-area:2/1/3/3}
+ .due time::before{content:"Due "}
+ .due span:not(:empty){display:inline;margin-left:6px}
+ .number{grid-row:3;padding-top:3px;font-size:.88rem;text-align:left}
+ .number small{display:block;color:var(--soft);font-size:.78rem;font-weight:480}
+ .left{text-align:right}
+ .action{grid-column:1/-1}
+ .pay{width:100%}
+ .settled .action{display:none}
+}
+@media(max-width:44em){
+ .wrap{width:94%}
+ .bar{min-height:52px;gap:6px;padding:5px 0}
+ h1{font-size:1.04rem;gap:6px}
+ h1 svg{width:25px;height:25px}
+ .bar button{padding:6px;gap:3px;font-size:.82rem}
+ #export span{display:none}
+ #totals{display:block;padding:6px 2px 12px}
+ .summary{display:flex;align-items:center;width:auto;justify-content:space-between;gap:4px}
+ #overdue{font-size:.8rem;margin-left:0;padding-right:0}
+ #totals dl{margin-top:2px}
+ #totals h2,#totals h2 span{display:inline;width:auto;font-size:.8rem}
+ dl{margin-top:6px}
+ dl div{padding:0;text-align:center}
+ dl div:first-child{text-align:left;border:0}
+ dl div:last-child{text-align:right}
+ dt{font-size:.75rem}
+ dd{font-size:1rem}
+ .tools{margin:10px 0;gap:8px}
+ #heading{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .search{flex:1 1 8.5rem;min-width:0}
+ #filter{font-size:.875rem;width:min(100%,8.1rem);padding:7px 4px}
+ tbody tr{padding:6px 10px 10px;gap:3px 6px;scroll-margin-top:60px}
+ .pay{margin-top:6px;min-height:40px}
+ .due{font-size:.8125rem}
+ .number span{display:block}
+ .number{font-size:.8rem;letter-spacing:-.025em}
+ .number small{letter-spacing:0}
+ dialog{padding:16px}
+ .buttons{gap:8px}
+}
+@media(max-width:22em){
+ .number{font-size:.78rem}
+ .edit{font-size:.92rem}
+ .search svg{display:none}
+ .search input{padding:7px}
+ #filter{width:min(100%,7.8rem)}
+ #undo svg{display:none}
+}
+
+[hidden]{display:none!important}
+button,input,select{scroll-margin-block:76px 16px}
+#status.high:not(:empty){bottom:auto;top:74px}
+@media(max-width:44em){#status.high:not(:empty){top:58px}}
+#fill:hover{background:#d7eede}
+.amount:has(#fill:focus-visible){outline:none}
+@media(max-height:360px){header{position:static}dialog{padding:12px}.line,dialog label,.buttons{margin-top:8px}}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <h1><svg aria-hidden="true" viewBox="0 0 36 36" width="34" height="34"><rect x="1" y="1" width="34" height="34" rx="8" fill="#c8f48e"/><path d="M9 8v20m5-19h12m-12 6h12m-12 6h8m-8 6h12" stroke="#133d34" stroke-width="2.5"/></svg>Studio Ledger</h1>
+  <button id="undo" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4 2.5 8.5 7 13m-4.5-4.5H12q6 0 5 5t-5 4"/></svg>Undo</button>
+  <button id="export" aria-label="Export all CSV"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span>Export all </span>CSV</button>
+ </div>
+</header>
+<main class="wrap">
+ <section id="totals" aria-labelledby="outstanding">
+  <div class="summary"><h2 id="outstanding">Outstanding <span>· All invoices</span></h2><button id="overdue" aria-pressed="false" aria-controls="rows"></button></div>
+  <dl></dl>
+ </section>
+ <section aria-labelledby="heading">
+  <div class="tools">
+   <h2 id="heading">Invoices <span id="count"></span></h2>
+   <label class="search"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 4 4"/></svg>
+    <input aria-label="Search invoices" id="search" type="search" placeholder="Client or invoice" autocomplete="off">
+   </label>
+   <select id="filter" aria-label="Status">
+    <option value="all">All invoices</option><option value="open">All open</option><option value="late">Overdue</option><option value="partial">Partial</option><option value="unpaid">Unpaid</option><option value="paid">Paid</option>
+   </select>
+  </div>
+  <div id="register">
+   <table aria-label="Invoices">
+    <thead><tr><th>Invoice</th><th>Client</th><th>Due date</th><th>Status</th><th class="number">Amount</th><th class="number">Paid</th><th class="number">Remaining</th><th><span class="sr">Action</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+   </table>
+   <div hidden id="empty"><strong>No matching invoices</strong> <button id="reset">Show all invoices</button></div>
+  </div>
+ </section>
+ <footer>Saved in this browser</footer>
+</main>
+<div role="status" id="status"></div>
+<dialog id="payment" aria-labelledby="payment-title">
+ <form id="payment-form" novalidate>
+  <h2 id="payment-title"></h2><p id="payer"></p>
+  <div class="line">Remaining <strong id="balance"></strong></div>
+  <label for="amount">Payment amount</label>
+  <div class="amount"><span id="unit"></span><input id="amount" name="amount" inputmode="decimal" placeholder="0.00" autocomplete="off" aria-describedby="pay-error" required autofocus><button type="button" id="fill">Pay in full</button></div>
+  <p role="alert" id="pay-error"></p>
+  <div class="line">After payment <strong id="after"></strong></div>
+  <div class="buttons"><button type="button" id="cancel-payment">Cancel</button><button type="submit" class="primary">Save payment</button></div>
+ </form>
+</dialog>
+<dialog id="client" aria-labelledby="client-title">
+ <form id="client-form" novalidate>
+  <h2 id="client-title"></h2>
+  <label for="name">Client name</label><input id="name" name="client" required autocomplete="off" aria-describedby="client-error" autofocus>
+  <p role="alert" id="client-error"></p>
+  <div class="buttons"><button type="button" id="cancel-client">Cancel</button><button type="submit" class="primary">Save client</button></div>
+ </form>
+</dialog>
+<template id="entry">
+ <tr>
+  <th scope="row" class="id"></th>
+  <td class="who"><button type="button" class="edit"><span></span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17l4-1 10-10-3-3L4 13zM12 5l3 3"/></svg></button></td>
+  <td class="due"><time></time><span></span></td>
+  <td class="state"><span></span></td>
+  <td class="number total"><small>Amount</small><span></span></td>
+  <td class="number paid"><small>Paid</small><span></span></td>
+  <td class="number left"><small>Remaining</small><span></span></td>
+  <td class="action"><button type="button" class="pay">Record payment</button></td>
+ </tr>
+</template>
+<script>
+const original=[{"id":"INV-104","client":"Mina Studio","currency":"USD","amountCents":180000,"paidCents":60000,"due":"2026-11-28"},{"id":"INV-105","client":"North & South","currency":"EUR","amountCents":240050,"paidCents":0,"due":"2026-12-18"},{"id":"INV-106","client":"Mina Studio","currency":"USD","amountCents":95000,"paidCents":0,"due":"2026-12-08"},{"id":"INV-107","client":"河岸設計","currency":"TWD","amountCents":8600000,"paidCents":4300000,"due":"2026-12-04"},{"id":"INV-108","client":"Small, Good Things","currency":"EUR","amountCents":67500,"paidCents":67500,"due":"2026-11-22"},{"id":"INV-109","client":"Tomorrow Press","currency":"USD","amountCents":320000,"paidCents":150000,"due":"2027-01-05"},{"id":"INV-110","client":"Room 12","currency":"TWD","amountCents":2450000,"paidCents":0,"due":"2026-12-20"},{"id":"INV-111","client":"A \"New\" Form","currency":"EUR","amountCents":125075,"paidCents":25025,"due":"2026-12-01"}];
+const key='studio-ledger-v1', viewKey=key+'-view';
+const $=s=>document.querySelector(s);
+const search=$('#search'), filter=$('#filter'), undo=$('#undo');
+const payment=$('#payment'), client=$('#client'), amount=$('#amount'), nameField=$('#name');
+const money=(c,unit)=>new Intl.NumberFormat('en-US',{style:'currency',currency:unit}).format(c/100);
+const decimal=c=>(c/100).toFixed(2);
+const remaining=x=>x.amountCents-x.paidCents;
+const day=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const getDate=iso=>new Date(iso+'T00:00:00');
+const startToday=()=>new Date().setHours(0,0,0,0);
+const late=x=>!!remaining(x)&&getDate(x.due)<startToday();
+const status=x=>!remaining(x)?'Paid':x.paidCents?'Partial':'Unpaid';
+let state=JSON.parse(localStorage.getItem(key)||'null')||{invoices:structuredClone(original),history:[]};
+let selected=null,noticeTimer;
+function note(message){
+ clearTimeout(noticeTimer);
+ $('#status').textContent=message;
+ $('#status').classList.toggle('high',document.activeElement.getBoundingClientRect().bottom>innerHeight-72);
+ noticeTimer=setTimeout(()=>$('#status').textContent='',4200);
+}
+function remember(){
+ const view={search:search.value,filter:filter.value,y:scrollY};
+ if(selected){
+  const input=payment.open?amount:nameField;
+  view.draft={id:selected.id,kind:payment.open?'payment':'client',value:input.value,caret:input.selectionStart};
+ }
+ sessionStorage.setItem(viewKey,JSON.stringify(view));
+}
+function changes(before,after){
+ const previous=before?.find((x,i)=>x.paidCents!==after[i].paidCents||x.client!==after[i].client);
+ if(!previous)return null;
+ const current=after.find(x=>x.id===previous.id);
+ return {id:current.id,kind:previous.paidCents===current.paidCents?'edit':'pay'};
+}
+function matches(x,q){
+ const text=(x.id+' '+x.client).toLowerCase();
+ if(!text.includes(q))return false;
+ switch(filter.value){
+  case 'all':return true;
+  case 'open':return remaining(x)>0;
+  case 'late':return late(x);
+  default:return status(x).toLowerCase()===filter.value;
+ }
+}
+function rowFor(x){
+ const row=$('#entry').content.firstElementChild.cloneNode(true),cell=s=>row.querySelector(s);
+ row.dataset.invoice=x.id;
+ row.className=remaining(x)?(x.paidCents?'partial':'unpaid'):'settled';
+ cell('.id').textContent=x.id;
+ cell('.edit span').textContent=x.client;
+ const edit=cell('.edit'),pay=cell('.pay');
+ edit.setAttribute('aria-label','Edit client '+x.id+' · '+x.client);
+ edit.title='Edit client';
+ edit.onclick=()=>openEditor(x,'client');
+ cell('time').dateTime=x.due;
+ cell('time').textContent=day.format(getDate(x.due));
+ if(late(x))cell('.due span').textContent='Overdue';
+ cell('.state span').textContent=status(x);
+ cell('.total span').textContent=money(x.amountCents,x.currency);
+ cell('.paid span').textContent=money(x.paidCents,x.currency);
+ cell('.left span').textContent=money(remaining(x),x.currency);
+ if(!remaining(x))pay.hidden=true;
+ pay.disabled=!remaining(x);
+ pay.setAttribute('aria-label','Record payment '+x.id);
+ pay.onclick=()=>openEditor(x,'payment');
+ return row;
+}
+function render(){
+ const q=search.value.toLowerCase().trim(),visible=state.invoices.filter(x=>matches(x,q));
+ const overdue=state.invoices.filter(late).length;
+ $('#overdue').textContent=overdue+' overdue';
+ $('#overdue').disabled=!overdue&&filter.value!=='late';
+ $('#overdue').setAttribute('aria-pressed',filter.value==='late');
+ $('#rows').replaceChildren(...visible.map(rowFor));
+ $('#empty').hidden=!!visible.length;
+ $('table').hidden=!visible.length;
+ $('#count').textContent=visible.length===state.invoices.length?visible.length:visible.length+' of '+state.invoices.length;
+ $('dl').replaceChildren();
+ for(const currency of ['USD','EUR','TWD']){
+  const cents=state.invoices.filter(x=>x.currency===currency).reduce((n,x)=>n+remaining(x),0);
+  const pair=document.createElement('div'),label=document.createElement('dt'),value=document.createElement('dd');
+  label.textContent=currency;
+  value.textContent=decimal(cents).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  pair.append(label,value);
+  $('dl').append(pair);
+ }
+ undo.disabled=!state.history.length;
+ const last=changes(state.history.at(-1),state.invoices);
+ undo.title=last?'Undo '+(last.kind==='pay'?'payment':'client edit')+' for '+last.id:'No changes to undo';
+}
+function openEditor(x,kind){
+ note('');
+ selected=x;
+ if(kind==='payment'){
+  $('#payment-title').textContent='Payment for '+x.id;
+  $('#payer').textContent=x.client;
+  $('#unit').textContent=x.currency;
+  $('#balance').textContent=money(remaining(x),x.currency);
+  $('#pay-error').textContent='';
+  amount.value='';
+  preview();
+  payment.showModal();
+ }else{
+  $('#client-title').textContent='Edit client · '+x.id;
+  $('#client-error').textContent='';
+  nameField.value=x.client;
+  client.showModal();
+  nameField.select();
+ }
+}
+function closeEditor(){
+ selected=null;
+ document.querySelector('dialog[open]')?.close();
+ remember();
+}
+function cents(){
+ const m=amount.value.trim().match(/^(\d*)(?:\.(\d{1,2}))?$/);
+ if(!m)return NaN;
+ return Number(m[1])*100+Number((m[2]||'').padEnd(2,'0'));
+}
+function preview(){
+ const n=cents(),balance=remaining(selected);
+ $('#after').textContent=amount.value===''?money(balance,selected.currency):n>0&&n<=balance?money(balance-n,selected.currency):'—';
+}
+function save(next,where){
+ try{localStorage.setItem(key,JSON.stringify(next))}
+ catch{where('Could not save in this browser. Free some storage and try again.');return false}
+ state=next;
+ return true;
+}
+function finish(x,kind,message){
+ const index=[...$('#rows').children].findIndex(r=>r.dataset.invoice===x.id);
+ const y=scrollY;
+ closeEditor();
+ render();
+ const rows=[...$('#rows').children],row=rows.find(r=>r.dataset.invoice===x.id);
+ const focusRow=row||rows[Math.min(Math.max(index,0),rows.length-1)];
+ if(row)row.classList.add('changed');
+ const focus=focusRow?.querySelector(kind==='pay'&&!focusRow.classList.contains('settled')?'.pay':'.edit')||$('#reset');
+ focus.focus({preventScroll:true});
+ scrollTo(0,y);
+ const rect=focus.getBoundingClientRect();
+ if(rect.top<$('header').offsetHeight||rect.bottom>innerHeight) (focusRow||focus).scrollIntoView({block:'center'});
+ note(message+(row?'':' · Outside current view'));
+ remember();
+}
+function change(x,fields,kind,message){
+ const invoices=state.invoices.map(v=>v.id===x.id?{...v,...fields}:v);
+ const next={...state,invoices,history:[...state.history,state.invoices]};
+ if(save(next,msg=>$(kind==='pay'?'#pay-error':'#client-error').textContent=msg)){
+  finish(x,kind,message);
+ }
+}
+$('#payment-form').onsubmit=e=>{
+ e.preventDefault();
+ const x=selected,n=cents(),balance=remaining(x);
+ if(!Number.isSafeInteger(n)||n<1||n>balance){
+  $('#pay-error').textContent='Enter 0.01 to '+decimal(balance)+' '+x.currency+', up to two decimal places.';
+  amount.focus();amount.select();return;
+ }
+ change(x,{paidCents:x.paidCents+n},'pay',x.id+' · '+money(n,x.currency)+' saved · '+(n===balance?'Paid in full':money(balance-n,x.currency)+' left'));
+};
+$('#client-form').onsubmit=e=>{
+ e.preventDefault();
+ const x=selected,value=nameField.value.trim();
+ if(!value){$('#client-error').textContent='Enter a client name.';nameField.focus();return}
+ if(value===x.client){closeEditor();return}
+ change(x,{client:value},'edit',x.id+' · Client saved');
+};
+$('#fill').onclick=()=>{amount.value=decimal(remaining(selected));amount.dispatchEvent(new Event('input'));amount.focus();amount.select()};
+amount.oninput=()=>{$('#pay-error').textContent='';preview();remember()};
+nameField.oninput=()=>{$('#client-error').textContent='';remember()};
+for(const d of [payment,client]){
+ $('#cancel-'+d.id).onclick=closeEditor;
+ d.oncancel=e=>{e.preventDefault();closeEditor()};
+}
+undo.onclick=()=>{
+ if(!state.history.length)return;
+ const invoices=state.history.at(-1),last=changes(invoices,state.invoices);
+ if(!save({...state,invoices,history:state.history.slice(0,-1)},note))return;
+ if(!last){render();note('Last change undone');return}
+ const x=invoices.find(v=>v.id===last.id);
+ finish(x,last.kind,x.id+(last.kind==='pay'?' · Payment undone · '+money(remaining(x),x.currency)+' left':' · Client restored'));
+};
+search.oninput=filter.onchange=()=>{note('');render();remember()};
+$('#overdue').onclick=()=>{
+ filter.value=filter.value==='late'?'all':'late';
+ filter.onchange();
+};
+$('#reset').onclick=()=>{search.value='';filter.value='all';search.oninput();search.focus()};
+window.addEventListener('pagehide',remember);
+window.addEventListener('storage',event=>{
+ if(event.key!==key||!event.newValue)return;
+ state=JSON.parse(event.newValue);
+ render();
+ if(!selected)return;
+ const previous=selected;
+ selected=state.invoices.find(x=>x.id===previous.id);
+ if(payment.open){
+  $('#payer').textContent=selected.client;
+  $('#balance').textContent=money(remaining(selected),selected.currency);
+  preview();
+  if(remaining(previous)!==remaining(selected))$('#pay-error').textContent='Balance updated in another tab. Check the payment amount.';
+ }else if(previous.client!==selected.client){
+  $('#client-error').textContent='Updated in another tab to '+selected.client+'. Save to use your edit.';
+ }
+});
+function csv(x){return '"'+String(x).replaceAll('"','""')+'"'}
+$('#export').onclick=()=>{const lines=[['id','client','currency','amountCents','paidCents','remainingCents','due'],...state.invoices.map(x=>[x.id,x.client,x.currency,x.amountCents,x.paidCents,x.amountCents-x.paidCents,x.due])];const url=URL.createObjectURL(new Blob([lines.map(row=>row.map(csv).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='studio-ledger.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+if(!localStorage.getItem(key))save(state,note);
+const view=JSON.parse(sessionStorage.getItem(viewKey)||'{}');
+search.value=view.search||'';
+filter.value=view.filter||'all';
+history.scrollRestoration='manual';
+render();
+if(view.y)scrollTo(0,view.y);
+if(view.draft){
+ const draft=view.draft,x=state.invoices.find(v=>v.id===draft.id);
+ if(x&&matches(x,search.value.trim().toLowerCase())&&(draft.kind==='client'||remaining(x))){
+  openEditor(x,draft.kind);
+  const input=payment.open?amount:nameField;
+  input.value=draft.value;
+  input.setSelectionRange(draft.caret,draft.caret);
+  if(payment.open)preview();
+ }
+}
+
+</script>
+</body>
+</html>

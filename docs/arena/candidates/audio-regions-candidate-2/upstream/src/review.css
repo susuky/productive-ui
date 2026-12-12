@@ -1,0 +1,108 @@
+/* Keep the real transport and entire time axis available while reviewing. */
+.pk_regions,.pk_review button {
+    border:0; padding:0 7px; border-radius:var(--r-md);
+    min-height:32px; min-width:32px; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:5px;
+    color:var(--fg-0); line-height:1.25;
+}
+.pk_regions {
+    margin-left:auto; margin-right:12px; color:var(--ac); font-weight:600;
+    min-height:24px; border-radius:var(--r); white-space:nowrap;
+}
+.pk_regions + .pk_mt_topbtn {margin-left:0}
+.pk_regions b {font:600 12px var(--ff-mono)}
+.pk_regions b:empty {display:none}
+.pk_regions[aria-expanded=true],.pk_review [type=submit]:enabled {
+    background:var(--ac); color:var(--ac-ink); font-weight:650;
+}
+.pk_review:focus-within {border-color:var(--bd-h)}
+.pk_regions:focus-visible,.pk_review :focus-visible {outline:2px solid var(--ac); outline-offset:-2px}
+.pk_review [type=submit]:focus-visible,.pk_regions[aria-expanded=true]:focus-visible {outline-color:var(--ac-ink)}
+.pk_review button:disabled {color:var(--fg-2); cursor:default}
+@media (hover:hover) {
+    .pk_regions[aria-expanded=false]:hover,.pk_review button:enabled:hover {color:var(--ac); background:var(--bg-4)}
+    .pk_review li button:last-child:hover {color:#ff8b98}
+}
+.pk_review,.pk_review * {box-sizing:border-box}
+.pk_review {
+    display:flex; flex-direction:column; position:absolute; right:0;
+    width:344px; top:var(--review-top); height:var(--review-height);
+    background:var(--bg-1); border-left:1px solid var(--bd);
+    overflow:auto; overscroll-behavior:contain; touch-action:pan-y;
+}
+.pk_review[hidden],.pk_review [hidden],.pk_mt_on .pk_regions,.pk_mt_on .pk_review {display:none}
+.pk_review_open:not(.pk_mt_on) .pk_av_cont {margin-right:344px}
+.rr-tools,.pk_review form,.pk_review li {
+    display:flex; align-items:center; gap:2px; flex:none;
+}
+.rr-tools {padding:5px 7px; flex-wrap:wrap; border-bottom:1px solid var(--bd)}
+.rr-tools strong {
+    width:100%; padding:5px 7px; font-size:14px;
+    font-weight:600; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;
+}
+.rr-tools button {color:var(--fg-1)}
+.rr-tools .rr-close {margin-left:auto}
+.pk_review form {padding:12px 12px 0; gap:6px; flex-wrap:wrap}
+.pk_review input {
+    flex:1; min-width:5em; width:0; border:1px solid var(--fg-2);
+    background:var(--bg-0); color:var(--fg-0); padding:6px 8px;
+    min-height:36px; font:14px/1.3 var(--ff); border-radius:var(--r-md);
+}
+.pk_review input::placeholder {color:var(--fg-1)}
+.pk_review form button {min-height:36px; background:var(--bg-3); padding:5px 10px}
+.rr-feedback {flex:none; padding:6px 13px 12px; font:12px/1.4 var(--ff-mono); color:var(--ac); overflow-wrap:anywhere}
+.rr-error {color:#ffa6a6}
+.pk_review ol {margin:0; padding:0; list-style:none; overflow:auto; overscroll-behavior:contain; min-height:60px; flex:1}
+.pk_review li {padding:4px 6px; border-top:1px solid var(--bd); color:var(--fg-1)}
+.pk_review li button {color:var(--fg-1); min-height:38px; min-width:36px}
+.pk_review .rr-pick {
+    display:block; flex:1; min-width:0; padding:6px 8px 9px; min-height:54px;
+    position:relative; text-align:left; color:var(--fg-0); overflow:hidden;
+}
+.pk_review .rr-pick[aria-pressed=true] {background:var(--ac-soft); box-shadow:inset 3px 0 var(--ac); color:var(--ac)}
+.rr-pick bdi {display:block; overflow-wrap:anywhere; font-size:14px; font-weight:600}
+.rr-pick small {display:block; margin-top:3px; font:12px/1.3 var(--ff-mono); color:var(--fg-1)}
+.rr-pick::before,.rr-pick i {content:''; position:absolute; bottom:2px; height:2px; left:0; right:0; background:var(--bg-4)}
+.rr-pick i {min-width:2px; background:var(--ac)}
+.pk_review .rr-empty {justify-content:center; padding:16px}
+
+@media (max-width:850px) {
+    .pk_review_open:not(.pk_mt_on) .pk_av_cont {margin-right:0}
+    .pk_review {
+        position:static; width:100%; height:clamp(166px,35dvh,252px);
+        border:0; border-top:1px solid var(--bd-h);
+    }
+    .pk_review .rr-tools {flex-wrap:nowrap; padding:0 6px; border:0}
+    .rr-tools strong {flex:1; min-width:0; padding:0 4px; font-size:13px}
+    .rr-tools button,.pk_review li button {min-width:40px; min-height:40px}
+    .pk_review form {padding:0 8px; gap:4px}
+    .pk_review input {font-size:16px}
+    .rr-feedback {padding:3px 10px 4px; font-family:var(--ff)}
+    .pk_review li {padding:1px 5px}
+    .pk_review .rr-pick {min-height:51px; padding:4px 7px 7px}
+    .pk_review .rr-empty {padding:9px}
+}
+@media (max-width:660px) {
+    .pk_app .pk_hdr {height:auto; min-height:34px; padding:0 4px; flex-wrap:wrap; gap:1px}
+    .pk_hdr .pk_btn {margin:0; min-width:0}
+    .pk_hdr .pk_btn > button {padding:0 6px; min-height:32px; letter-spacing:0}
+    .pk_regions {margin-right:4px; padding:0 6px; min-height:32px; gap:4px}
+    .pk_mt_topbtn {margin-right:0; padding:0 5px; height:26px; letter-spacing:0}
+    .rr-tools button span {display:none}
+}
+@media (max-width:440px) {
+    .pk_hdr .pk_btn > button {padding:0 4px; font-size:12px}
+    .pk_regions {margin-right:2px; font-size:12px}
+    .pk_regions svg {display:none}
+    .pk_mt_topbtn {font-size:10px}
+}
+@media (max-width:365px) {
+    .pk_hdr .pk_btn > button {padding:0 3px}
+    .pk_regions {padding:0 4px}
+    .pk_regions b {display:none}
+    .pk_mt_topbtn {padding:0 3px}
+}
+@media (max-width:850px) {
+    .pk_review_open .pk_zoombtn .pk_zoom_in_v,
+    .pk_review_open .pk_zoombtn .pk_zoom_out_v {position:static}
+}

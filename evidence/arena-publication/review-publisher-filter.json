@@ -1,0 +1,12 @@
+{
+  "firstFailure": {
+    "command": "BROWSER_CHANNEL=chrome npm run check:local",
+    "check": "Published report works offline and renders every real run",
+    "actualOptions": 182,
+    "expectedOptions": 144
+  },
+  "cause": "The anonymous-review publisher rebuilt data.js from all stored reports, including 38 archived reports with published=false. The original run publisher already filtered them.",
+  "change": "Use the existing published flag when rebuilding public data; retained all historical files and all74 published observations in the new cohort.",
+  "publishedReports": 141,
+  "archivedReports": 38
+}

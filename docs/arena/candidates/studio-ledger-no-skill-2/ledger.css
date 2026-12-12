@@ -1,0 +1,299 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: light;
+  font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: #192824;
+  background: #f5f7f5;
+  --green: #086757;
+  --ink: #143e38;
+  --line: #dce3df;
+  --muted: #586962;
+  --paper: #f5f7f5;
+  --head: 68px;
+  --tools: 84px;
+  --shadow: 0 1px 3px #20382f09;
+  scroll-padding-top: calc(var(--head) + var(--tools) + 50px);
+  scroll-padding-bottom: 12px;
+}
+[hidden] { display: none !important }
+body, h1, h2, p, dl, dd { margin: 0 }
+button, input, select { color: inherit; font: inherit; background: none; border: 0; padding: 0; min-width: 0 }
+button, select { cursor: pointer; touch-action: manipulation }
+button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 14px; font-weight: 600; letter-spacing: -.015em;
+  border-radius: 8px; min-height: 38px; padding: 0 14px;
+  transition: color .12s, background-color .12s, box-shadow .12s;
+}
+button:disabled { cursor: default; color: #86938d }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #12836d; outline-offset: 2px }
+button:not(:disabled):hover { background: #e9efeb; color: var(--green) }
+button:not(:disabled):active { box-shadow: inset 0 0 0 2px #0a695e44 }
+.sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.icon {
+  width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.85;
+  stroke-linecap: round; stroke-linejoin: round; pointer-events: none;
+}
+.wrap { width: min(92%, 1256px); margin: 0 auto }
+.masthead {
+  position: sticky; top: 0; z-index: 4; height: var(--head);
+  background: white; border-bottom: 1px solid var(--line);
+}
+.masthead .wrap, .brand, .utilities, .toolbar, .heading, .search-box, .filter-box {
+  display: flex; align-items: center;
+}
+.masthead .wrap { justify-content: space-between; height: 100% }
+.brand { gap: 10px; font-size: 22px; font-weight: 700; letter-spacing: -.048em }
+.brand svg { width: 36px; height: 36px }
+.utilities { gap: 10px }
+#export, .buttons button:first-child { border: 1px solid #cdd7d2; box-shadow: var(--shadow) }
+#export { color: var(--ink) }
+.overview {
+  margin-top: 26px; min-height: 126px; padding: 22px 0;
+  display: grid; grid-template-columns: 24% 1fr; align-items: center;
+  position: relative; isolation: isolate; overflow: hidden;
+  background: linear-gradient(115deg,#123d39 12%,#104a41 72%,#0b5749);
+  color: white; border-radius: 16px;
+}
+.engraving {
+  width: 41%; height: 100%; position: absolute; bottom: 0; right: 0; z-index: -1;
+  pointer-events: none; fill: none; stroke: #90e4c3; stroke-width: .9; opacity: .28;
+}
+.summary { padding-left: clamp(24px, 3vw, 44px) }
+.summary h2 { font-size: 21px; letter-spacing: -.035em; font-weight: 600 }
+#overdue {
+  min-height: 32px; border-radius: 20px; padding: 0 11px; color: #fff2d6;
+  background: #ffffff15; margin: 8px 0 0; gap: 6px; font-size: 13px;
+}
+#overdue:not(:disabled):hover, #overdue[aria-pressed=true] { color: #143e38; background: #fff2d6 }
+#overdue:focus-visible { outline-color: #fff }
+#overdue .icon { width: 16px; height: 16px }
+#totals { display: grid; grid-template-columns: 1fr 1fr 1.25fr }
+#totals div { border-left: 1px solid #ccebdd47; padding: 3px 0 3px clamp(20px, 3.6vw, 52px) }
+dt { font-size: 13px; color: #b9dfd2; font-weight: 650; letter-spacing: .075em }
+dd { margin-top: 4px; font-size: clamp(22px,2.25vw,32px); font-weight: 600; letter-spacing: -.035em; line-height: 1.2 }
+.toolbar {
+  height: var(--tools); position: sticky; top: var(--head); z-index: 3;
+  background: var(--paper); gap: 12px;
+}
+.heading { gap: 10px; margin-right: auto }
+h1 { font-size: 26px; letter-spacing: -.04em }
+#count { color: #43584e; background: #e1e9e4; font-size: 13px; font-weight: 600; border-radius: 20px; padding: 3px 10px }
+.search-box, .filter-box {
+  height: 42px; position: relative; border: 1px solid #ced8d2; border-radius: 9px;
+  background: white; box-shadow: var(--shadow);
+}
+.search-box { width: min(28vw, 314px) }
+.search-box > svg { position: absolute; left: 12px; color: var(--muted) }
+#search { width: 100%; height: 100%; padding: 0 38px; font-size: 14px; border-radius: inherit; appearance: none }
+#search::-webkit-search-cancel-button { appearance: none }
+#search::placeholder { color: #687971; opacity: 1 }
+#clear { position: absolute; right: 0; width: 38px; padding: 0; color: var(--muted) }
+.filter-box { justify-content: space-between; min-width: 150px; gap: 10px; padding: 0 12px; font-size: 14px; font-weight: 500 }
+#filter { position: absolute; inset: 0; width: 100%; height: 100%; appearance: none; color: transparent; border-radius: inherit }
+#filter option { color: #1a302a; background: white }
+#filter-label { pointer-events: none }
+.filter-box:has(#filter.filtered) { color: var(--green); border-color: #72b7a7; background: #f1fcf7 }
+.register { border-radius: 14px; background: white; box-shadow: var(--shadow), 0 0 0 1px var(--line) }
+table { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; text-align: left; font-size: 14px }
+thead th {
+  position: sticky; top: calc(var(--head) + var(--tools)); z-index: 2;
+  background: #eaf0ec; height: 44px; color: #52645c;
+  font-size: 13px; font-weight: 600; padding: 0 12px; box-shadow: 0 -1px 0 var(--line);
+}
+thead th:first-child { width: 10%; border-radius: 14px 0 0; padding-left: 24px }
+thead th:nth-child(2) { width: 19% }
+thead th:nth-child(3) { width: 12% }
+thead th:nth-child(4) { width: 11% }
+thead th:nth-child(7) { width: 13% }
+thead th:last-child { width: 16%; border-radius: 0 14px 0 0 }
+thead button { font-size: inherit; padding: 0 2px; margin: 0 -2px; gap: 3px }
+thead .icon { width: 15px; color: #687e74 }
+[aria-sort=ascending] svg { transform: rotate(180deg) }
+tbody td, tbody th { height: 63px; padding: 6px 12px; border-top: 1px solid #e4eae6 }
+tbody tr:focus-within > *, tbody tr:hover > * { background: #f6faf8 }
+tbody tr:last-child th { border-bottom-left-radius: 14px }
+tbody tr:last-child td:last-child { border-bottom-right-radius: 14px }
+.id { font-size: 13px; font-weight: 550; color: #4d6259; padding-left: 24px; white-space: nowrap }
+.client div { display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 600; letter-spacing: -.016em }
+.client span, .context { overflow-wrap: anywhere }
+.edit { width: 36px; padding: 0; color: #768680; flex: none }
+.edit svg { width: 16px; height: 16px }
+.due { font-size: 14px; color: #43554d; white-space: nowrap }
+.late:not(:empty) { display: block; font-size: 12px; color: #ac3f2a; line-height: 1.5; font-weight: 500 }
+.badge {
+  font-size: 12px; font-weight: 600; display: inline-flex; gap: 6px;
+  align-items: center; border-radius: 20px; padding: 5px 10px;
+}
+.badge::before { content: ""; width: 10px; height: 10px; border-radius: 100%; border: 1.5px solid currentColor; box-sizing: border-box }
+[data-status=partial] { background: #fff2d8; color: #855008 }
+[data-status=partial]::before { background: linear-gradient(90deg,currentColor 50%,transparent 50%) }
+[data-status=unpaid] { background: #eef1f3; color: #55616d }
+[data-status=paid] { background: #dff5e9; color: #116449 }
+[data-status=paid]::before { border: solid currentColor; border-width: 0 2px 2px 0; border-radius: 0; width: 5px; height: 9px; margin: -2px 3px 0 1px; transform: rotate(45deg) }
+.num, dd, .after, .balance { font-variant-numeric: tabular-nums }
+.num, .action { text-align: right; white-space: nowrap }
+.paid { color: var(--muted) }
+.remaining { font-weight: 650; font-size: 15px }
+.action { padding-right: 24px }
+.pay { font-size: 13px; gap: 5px; border-radius: 8px; padding: 0 13px; color: var(--green); background: #e5f4ee }
+.pay .icon { width: 16px; height: 16px; stroke-width: 2.2 }
+.pay:not(:disabled):hover, .primary { background: var(--green); color: white }
+.pay:disabled { background: #f4f6f5 }
+.compact { display: none }
+#empty { text-align: center; padding: 42px 12px }
+#empty strong { font-size: 17px; display: block }
+#reset, #full { color: var(--green) }
+footer { text-align: center; font-size: 12px; color: var(--muted); padding: 14px }
+dialog {
+  color: inherit; padding: 0; border: 0; border-radius: 18px; width: min(416px, 94vw);
+  max-height: 96dvh; max-width: none; box-shadow: 0 14px 64px #001f2030; overscroll-behavior: contain;
+}
+dialog::backdrop { background: #06251f73 }
+html:has(dialog[open]) { overflow: hidden }
+form { padding: 26px }
+form h2 { font-size: 23px; letter-spacing: -.035em }
+.context { color: var(--muted); font-size: 14px; margin: 3px 0 20px }
+.balance, .field-heading, .amount-field, .after, .buttons, #notice { display: flex; align-items: center }
+.balance, .field-heading, .after { justify-content: space-between; gap: 8px }
+.balance { padding: 12px; margin: 0 0 12px; border-radius: 8px; background: #ecf6f0; color: var(--ink); font-size: 14px }
+.balance strong { font-size: 19px; letter-spacing: -.02em }
+label { font-size: 14px; font-weight: 600 }
+#full { font-size: 13px; padding: 0 6px; margin-right: -6px }
+.amount-field, #client-name { margin-top: 4px; height: 48px; border: 1px solid #b7c8bf; border-radius: 8px; padding: 0 12px; width: 100%; font-size: 16px }
+.amount-field { gap: 12px }
+.amount-field:focus-within { outline: 2px solid var(--green); outline-offset: 0 }
+#unit { font-size: 14px; font-weight: 600; color: #52675e }
+#amount { width: 100%; font-size: 21px; outline: 0; height: 100%; font-weight: 600 }
+#amount::placeholder { color: #8a9992; font-weight: 400 }
+.after, [role=alert]:not(:empty) { font-size: 13px; color: var(--muted); margin: 10px 0 0 }
+.after b { color: var(--ink); font-size: 14px }
+[role=alert]:not(:empty) { color: #ac3f2a }
+#pay-error:not(:empty) + .after { display: none }
+.buttons { gap: 10px; margin-top: 26px }
+.buttons button { min-height: 44px; flex: 1 }
+.buttons .primary { flex: 1.5 }
+.primary:not(:disabled):hover { color: white; background: #00493d }
+#notice {
+  color: var(--green); font-size: 14px; font-weight: 550;
+  gap: 8px; padding-left: 8px; margin-right: auto; margin-left: 24px;
+}
+#notice button { padding: 0 8px }
+@media (max-width: 1190px) {
+  .wrap { width: 96% }
+  table, .due, .remaining, .client div { font-size: 13px }
+  tbody td, tbody th, thead th { padding-inline: 7px }
+  thead th:first-child, .id { padding-left: 14px }
+  .action { padding-right: 14px }
+  .pay { padding: 0 10px; font-size: 12px }
+  .badge { padding: 4px 8px }
+}
+@media (max-width: 985px) {
+  :root { --head: 58px; --tools: 65px; scroll-padding-top: calc(var(--head) + var(--tools) + 10px) }
+  .wrap { width: calc(100% - 32px) }
+  .overview { min-height: 104px; margin-top: 16px; padding: 16px 0; border-radius: 12px }
+  .summary { padding-left: 18px }
+  .summary h2 { font-size: 18px }
+  #totals div { padding-left: 18px }
+  dd { font-size: 21px }
+  .brand { font-size: 20px }
+  .brand svg { width: 32px }
+  .search-box { width: min(320px,38vw) }
+  .register { background: none; box-shadow: none }
+  table { display: block }
+  thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  thead button { display: none }
+  tbody { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px }
+  tbody tr {
+    background: white; display: grid; gap: 0 6px; grid-template-columns: 1fr .93fr 1.15fr;
+    grid-template-areas: "client client id" "due due due" "amount paid remaining" "state action action";
+    border: 1px solid var(--line); padding: 3px 14px 11px; border-radius: 12px; box-shadow: var(--shadow);
+  }
+  tbody td, tbody th, .id, .action { padding: 0; height: auto; border: none; align-self: center }
+  tbody tr:focus-within > *, tbody tr:hover > * { background: none }
+  .client { grid-area: client; padding-right: 4px; margin-right: -20px }
+  .client div { font-size: 16px; line-height: 1.25; gap: 1px; min-height: 40px }
+  .edit { width: 40px; min-height: 40px }
+  .id { grid-area: id; text-align: right; font-size: 13px; font-weight: 500 }
+  .due { grid-area: due; margin-top: -3px; font-size: 13px }
+  .compact { display: inline }
+  .late:not(:empty) { display: inline; font-weight: 550; margin-left: 12px }
+  .amount { grid-area: amount; text-align: left }
+  .paid { grid-area: paid; text-align: center; color: inherit }
+  .remaining { grid-area: remaining }
+  .num { padding: 11px 0; font-size: 14px; letter-spacing: -.02em }
+  .num .compact { font-size: 12px; font-weight: 400; display: block; letter-spacing: normal; color: var(--muted) }
+  .state { grid-area: state }
+  .action { grid-area: action }
+  .pay { min-height: 40px; padding: 0 12px; font-size: 13px }
+  .badge { font-size: 12px }
+}
+@media (max-width: 720px) {
+  :root { --head: 54px; --tools: 62px }
+  .wrap { width: min(540px,calc(100% - 24px)) }
+  .brand { font-size: 18px; gap: 6px }
+  .brand svg { width: 29px }
+  .utilities { gap: 2px }
+  .utilities button { padding: 0 9px; min-height: 40px; gap: 5px; font-size: 13px }
+  .wide { display: none }
+  #export { border: none; box-shadow: none; margin-right: -6px }
+  .overview { display: block; margin-top: 12px; padding: 4px 14px 14px; min-height: 0 }
+  .engraving { width: 62%; opacity: .16 }
+  .summary { display: flex; align-items: center; justify-content: space-between; padding: 0; margin: 0 0 4px }
+  .summary h2 { font-size: 16px; letter-spacing: -.02em }
+  #overdue { background: none; padding: 0 6px; margin: 0 -6px 0 0; min-height: 38px; gap: 4px; font-size: 12px }
+  #totals { grid-template-columns: .95fr 1fr 1.15fr }
+  #totals div { padding: 0 0 0 12px }
+  #totals div:first-child { padding-left: 0; border: 0 }
+  dt { font-size: 11px }
+  dd { margin-top: 2px; font-size: clamp(14px,4.1vw,21px); letter-spacing: -.025em }
+  .toolbar { gap: 8px }
+  .heading { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  .search-box { width: auto; flex: 1; min-width: 0 }
+  #search, #filter { font-size: 16px }
+  #search::placeholder { font-size: 14px }
+  .filter-box { min-width: 0; gap: 6px; padding: 0 10px; font-size: 13px }
+  tbody { grid-template-columns: minmax(0,1fr); gap: 10px }
+  tbody tr { padding-inline: 14px }
+  .pay { min-height: 42px }
+  dialog { width: min(422px,calc(100% - 22px)); border-radius: 14px }
+  form { padding: 18px }
+  form h2 { font-size: 21px }
+  .context { margin-bottom: 14px }
+  .buttons { margin-top: 20px }
+  .buttons button { padding: 0 8px }
+  .masthead:has(#notice:not([hidden])) .brand { display: none }
+  #notice { font-size: 12px; line-height: 1.25; gap: 6px; margin: 0; padding: 0; max-width: calc(100% - 144px) }
+  #notice .icon { width: 16px }
+  #notice button { display: none }
+}
+@media (max-width: 365px) {
+  .wrap { width: calc(100% - 18px) }
+  .brand { font-size: 17px }
+  .brand svg { width: 25px }
+  .utilities button { padding: 0 7px }
+  .overview { padding: 3px 10px 10px; margin-top: 9px }
+  .summary { margin: 0 }
+  #totals div { padding-left: 7px }
+  dd { font-size: 13.5px }
+  .toolbar { gap: 6px }
+  .filter-box { gap: 3px; padding: 0 7px }
+  #search { padding: 0 30px 0 32px }
+  .search-box > svg { left: 8px }
+  #clear { width: 32px }
+  tbody tr { padding: 2px 10px 9px }
+  .client div { font-size: 15px }
+  .num { font-size: 13px; padding: 9px 0 }
+  .due, .id { font-size: 12px }
+  form { padding: 16px }
+}
+@media (max-height: 410px) {
+  form { padding-block: 10px }
+  .balance { padding: 6px 10px; margin-bottom: 4px }
+  .context, .buttons { margin: 4px 0 }
+  .buttons { margin-top: 12px }
+}
+

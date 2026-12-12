@@ -1,0 +1,285 @@
+:root {
+  --ink:#173730;
+  --teal:#155448;
+  --muted:#5c6b65;
+  --line:#dfe4dd;
+  --paper:#f6f7f2;
+  --red:#aa4128;
+  --mast:72px;
+  --width:min(1200px, 93vw);
+  color:var(--ink);
+  background:var(--paper);
+  font:15px/1.4 "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric:tabular-nums;
+  scroll-padding-top:calc(var(--mast) + 82px);
+}
+* { box-sizing:border-box }
+body, h1, h2, h3, p { margin:0 }
+button, input, select { font:inherit; color:inherit; border:0; background:none }
+button, select { cursor:pointer }
+button {
+  display:inline-flex; justify-content:center; align-items:center; gap:7px;
+  font-weight:600; font-size:14px; height:40px; border-radius:8px;
+  padding:0 14px; white-space:nowrap;
+}
+button:hover { background:#e3ebe4 }
+button:disabled { cursor:default; background:none; color:#75827c }
+button.primary { background:var(--teal); color:white }
+button.primary:hover { background:#0b3e34 }
+input,select { width:100%; min-width:0; height:42px; padding:0 12px; background:white; border:1px solid #cdd4ce; border-radius:8px }
+input::placeholder { color:#68756f }
+input[type=search]::-webkit-search-cancel-button { cursor:pointer; width:20px; height:20px }
+:focus-visible { outline:3px solid #147c73; outline-offset:2px }
+svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none }
+.symbols { position:absolute; width:0; height:0 }
+.wrap { width:var(--width); margin-inline:auto }
+h1, h2, h3 { font-family:Georgia,"Times New Roman",serif; font-weight:normal; letter-spacing:-.035em; line-height:1.13 }
+h1 { display:flex; align-items:center; font-weight:bold; font-size:27px; gap:10px; margin-right:auto }
+h2 { font-size:30px }
+h3 { font-size:24px }
+.mark { width:34px; height:34px; stroke:none }
+header { position:sticky; top:0; z-index:3; border-bottom:1px solid var(--line); background:var(--paper) }
+.mast { display:flex; height:var(--mast); align-items:center; gap:12px }
+#status { font-size:14px; font-weight:600; color:var(--teal) }
+#undo { border:1px solid #cad4cc }
+#undo:disabled { border-color:var(--line) }
+#totals {
+  margin-top:22px; border-radius:15px; overflow:hidden; background:#173f36; color:white;
+  display:grid; grid-template-columns:25% 1fr; align-items:center; min-height:128px;
+  position:relative; isolation:isolate;
+}
+#totals::after {
+  content:""; position:absolute; pointer-events:none; z-index:-1;
+  width:240px; height:270px; right:-67px; top:-82px;
+  border-radius:50%; transform:rotate(30deg) scaleX(.65);
+  background:repeating-radial-gradient(ellipse closest-side, transparent 0 7px, #a6d0ad33 7.5px 8px);
+  mask-image:linear-gradient(-90deg,#000,transparent);
+}
+.summary { padding-left:10% }
+.summary h2 { margin-bottom:7px; font-size:29px }
+.summary div { font-size:15px; color:#cfe5d7; display:flex; align-items:center; gap:9px }
+#overdue { color:#ffc0a6; font-size:inherit; padding:0; gap:5px; height:30px; font-weight:600 }
+#overdue:hover { text-decoration:underline; text-underline-offset:4px; background:none }
+#overdue:focus-visible { outline-color:white }
+#overdue:disabled { color:#cfe5d7; text-decoration:none }
+#overdue:disabled svg { display:none }
+#overdue svg { width:16px }
+#currencies { display:grid; grid-template-columns:repeat(3,1fr) }
+#currencies > div { padding-left:11%; border-left:1px solid #ffffff38 }
+#currencies span { display:block; font-size:12px; letter-spacing:.1em; font-weight:700; color:#cee1d8 }
+#currencies strong { display:block; letter-spacing:-.025em; font-size:clamp(24px,2.1vw,30px); margin:1px 0 3px; font-weight:600 }
+#currencies small { display:block; color:#fbd0bd; font-size:13px }
+.tools { display:flex; align-items:center; gap:12px; background:var(--paper); height:82px; position:sticky; top:var(--mast); z-index:2 }
+.tools h2 { margin-right:auto; display:flex; align-items:center; gap:10px }
+#count { font:600 14px/24px Arial, sans-serif; color:#48645b; background:#e1eae1; padding-inline:9px; border-radius:20px; letter-spacing:0 }
+.search, .filter { position:relative }
+.search svg, .filter svg, kbd { position:absolute; top:50%; transform:translateY(-50%); color:#425a52; pointer-events:none; left:13px }
+.search { width:312px }
+.search input { padding-left:39px; font-size:14px }
+kbd { left:auto; right:11px; border:1px solid var(--line); font:14px/21px Arial,sans-serif; border-radius:4px; width:20px; text-align:center }
+.search input:not(:placeholder-shown) + kbd { display:none }
+.filter select { appearance:none; padding:0 36px 0 39px; font-weight:500; font-size:14px }
+.filter svg:last-child { left:auto; right:12px; width:16px }
+.filter select:has(option:checked:not([value=all])) { background:#e6f0e7; border-color:#81a090; color:var(--teal) }
+.register { background:white; border:1px solid #dbe2db; overflow:hidden; border-radius:13px; box-shadow:0 2px 4px #16373104 }
+table { width:100%; border-spacing:0; white-space:nowrap; font-size:15px }
+th,td { text-align:left; padding:0 clamp(8px,1vw,15px) }
+tr > :first-child { padding-left:24px }
+tr > :last-child { padding-right:24px }
+thead th {
+  background:#edf1ea; color:#52655d; height:42px; font-size:12px; font-weight:600;
+  text-transform:uppercase; letter-spacing:.06em;
+}
+tbody th, tbody td { height:61px; border-top:1px solid #e6eae5 }
+tbody tr:is(:hover,:focus-within) { background:#f7faf5 }
+.invoice { font:600 14px/1.35 ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace; color:#34594f }
+.client { width:23%; min-width:160px; white-space:normal }
+.edit { padding:0; font-size:15px; font-weight:600; text-align:left; min-height:42px; height:auto; white-space:normal; gap:8px }
+.edit span { overflow-wrap:anywhere }
+.edit svg { width:15px; height:15px; color:#75887e; stroke-width:1.75 }
+.edit:hover { color:var(--teal); text-decoration:underline; text-underline-offset:4px; background:none }
+.edit:hover svg { color:var(--teal) }
+.due { font-size:14px; color:#42534b }
+@media (min-width:1021px) { .late .due-label { margin-bottom:1px } }
+.due-label,.of-total,.remaining-label { display:none }
+.late .due-label { display:block; font-weight:600; font-size:12px; color:var(--red) }
+.state > span { display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:600; padding:4px 10px 4px 8px; border-radius:15px; color:#4c5a54; background:#f0f2ef }
+.state .partial { background:#fbefd4; color:#895414 }
+.state .paid { background:#e2f2e8; color:#1d6648 }
+.state svg { width:15px; height:15px; stroke-width:2.3 }
+.state svg :is(path,use),.state .paid circle { display:none }
+.state .partial path { display:block; stroke:none; fill:currentColor }
+.state .paid use { display:block; stroke-width:3 }
+.numeric { text-align:right }
+.amount,.paid-sum { color:#495951 }
+.remaining { font-weight:bold; font-size:16px }
+.action { text-align:right }
+.pay { background:#fff; border:1px solid #c0d0c9; height:37px; color:var(--teal); font-size:14px; gap:5px; padding:0 11px }
+.pay:hover { color:white; background:var(--teal); border-color:var(--teal) }
+.pay:disabled { border-color:transparent; color:#476f61 }
+.pay:disabled svg { width:15px }
+#empty { padding:48px 16px; text-align:center }
+#clear { margin-top:18px }
+footer { text-align:right; font-size:13px; color:var(--muted); padding:14px 0 20px }
+dialog {
+  color:inherit; padding:0; width:min(415px,calc(100% - 24px)); max-width:none; max-height:calc(100dvh - 24px);
+  border-radius:16px; border:0; box-shadow:0 14px 60px #0c291e32;
+}
+dialog::backdrop { background:#081e1980 }
+form { padding:26px }
+form h2 { font-size:28px }
+.subtitle { color:var(--muted); margin:6px 0 20px; overflow-wrap:anywhere; max-height:4.5em; overflow:auto }
+.balance { display:flex; justify-content:space-between; align-items:center; gap:6px; background:#eff4ed; border-radius:8px; padding:13px; margin-bottom:14px }
+.balance strong { font-size:19px }
+.field-label { display:flex; align-items:center; justify-content:space-between }
+label { display:block; font-weight:bold; font-size:14px }
+#full { padding:0; color:var(--teal); text-decoration:underline; text-underline-offset:3px; font-size:13px }
+#full:hover { background:none }
+.money-field { position:relative }
+#unit { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:14px; font-weight:600 }
+#amount { font-size:21px; padding-left:60px; height:50px }
+input[aria-invalid=true] { border-color:var(--red); outline-color:var(--red) }
+#name { margin-top:8px; font-size:16px }
+#preview, .error:not(:empty) { font-size:14px; margin-top:9px; min-height:20px }
+#preview { color:var(--muted) }
+.error:not(:empty) { color:var(--red); font-weight:600 }
+.error:not(:empty) + #preview { display:none }
+.actions { display:flex; gap:10px; margin-top:23px; justify-content:flex-end }
+.actions button { height:44px }
+.actions button:first-child { border:1px solid #ccd5cd }
+
+@media (max-width:1140px) {
+  :root { --width:96vw }
+  tr > :first-child { padding-left:16px }
+  tr > :last-child { padding-right:16px }
+  td,th { padding:0 7px }
+  .client { width:auto }
+  .summary { padding-left:8% }
+  #currencies > div { padding-left:8% }
+}
+@media (max-width:1020px) {
+  :root { --width:94vw; --mast:62px; scroll-padding-top:calc(var(--mast) + 67px) }
+  #totals { grid-template-columns:28% 1fr; min-height:110px; margin-top:16px }
+  .summary h2 { font-size:24px }
+  .summary div { font-size:13px; gap:5px }
+  #currencies strong { font-size:clamp(18px,2.55vw,24px) }
+  #currencies small { font-size:12px }
+  .tools { height:67px }
+  .tools h2 { font-size:25px }
+  .search { width:min(300px,40vw) }
+  .register { border:none; background:none; box-shadow:none; border-radius:0 }
+  table,tbody { display:block }
+  thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  tbody { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+  tbody tr {
+    display:grid; grid-template-columns:max-content minmax(0,1fr) auto;
+    grid-template-areas:"id state remaining" "name name remaining" "paid paid action" "due due action";
+    align-content:start; align-items:center; column-gap:9px; background:white;
+    border:1px solid var(--line); border-radius:12px; padding:13px 16px; position:relative;
+  }
+  tbody tr > :is(td,th):nth-child(n) { padding:0; height:auto; border:0; width:auto; min-width:0 }
+  .invoice { grid-area:id; font-size:13px }
+  .client { grid-area:name; padding-right:5px }
+  .edit { font-size:16px; min-height:39px }
+  .due { grid-area:due; font-size:13px; color:var(--muted) }
+  .due-label { display:inline }
+  .late { color:var(--red) }
+  .late .due-label { display:inline; font-size:inherit }
+  .late .due-label::after { content:" · " }
+  .state { grid-area:state; line-height:1 }
+  .state > span { font-size:12px; padding:3px 7px; gap:4px }
+  .state svg { width:13px; height:13px }
+  .action { grid-area:action; align-self:end }
+  .amount { display:none }
+  .paid-sum { grid-area:paid; white-space:normal; text-align:left; font-size:13px; line-height:1.6 }
+  .of-total { display:inline }
+  .remaining { grid-area:remaining; font-size:19px; align-self:start; line-height:1.5 }
+  .remaining .remaining-label { display:block; font-size:12px; color:var(--muted); font-weight:500; margin-bottom:4px }
+  .pay { height:40px }
+  #empty { background:white; border-radius:12px }
+}
+@media (max-width:750px) {
+  #totals { display:block; min-height:0; padding:12px 16px 15px }
+  .summary { padding:0; display:flex; align-items:center; justify-content:space-between; margin-bottom:8px }
+  .summary h2 { margin:0; font-size:22px }
+  .summary div { font-size:14px }
+  #currencies > div { padding-left:12% }
+  #currencies > div:first-child { padding:0; border:0 }
+  #currencies strong { font-size:clamp(17px,3.5vw,22px); margin:0 }
+  #currencies small { display:none }
+  .tools h2 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .search { flex:1; min-width:0 }
+  .search input, .filter select { font-size:16px }
+  kbd { display:none }
+  tbody { grid-template-columns:1fr }
+  #status:not(:empty) { margin-right:auto; font-size:13px; line-height:1.25 }
+  .mast:has(#status:not(:empty)) h1 { position:absolute; clip-path:inset(50%) }
+  #undo, #export { font-size:13px; padding:0 10px; gap:5px }
+  .mast { gap:7px }
+  h1 { font-size:23px; gap:7px }
+  .mark { width:29px; height:29px }
+}
+@media (max-width:500px) {
+  :root { --mast:55px; --width:calc(100% - 24px); scroll-padding-top:117px }
+  .wide,.filter svg:first-child { display:none }
+  h1 { font-size:21px }
+  .mark { width:26px; height:26px }
+  #totals { margin-top:10px; padding:7px 13px 12px; border-radius:12px }
+  #totals::after { opacity:.55 }
+  .summary { margin-bottom:5px }
+  .summary h2 { font-size:20px }
+  .summary div { font-size:12px }
+  #overdue { height:34px; gap:3px }
+  #overdue svg { width:14px }
+  #currencies { grid-template-columns:1fr 1.1fr 1.22fr }
+  #currencies > div { padding-left:10% }
+  #currencies strong { font-size:clamp(14px,4.4vw,19px) }
+  #currencies span { font-size:10.5px }
+  #currencies small { font-size:11px }
+  .tools { height:62px; gap:8px }
+  .filter select { padding:0 28px 0 11px; font-size:14px }
+  .filter svg:last-child { right:9px }
+  .search input { padding-left:34px; padding-right:6px }
+  .search svg { left:10px }
+  tbody { gap:8px }
+  tbody tr { padding:12px 13px; column-gap:7px }
+  .pay { height:42px }
+  form { padding:20px }
+}
+@media (max-width:365px) {
+  :root { --width:calc(100% - 16px); --mast:51px; scroll-padding-top:107px }
+  .mast { gap:5px }
+  h1 { font-size:19px; gap:5px }
+  .mark { width:23px; height:23px }
+  #undo, #export { padding:0 8px; font-size:13px; gap:4px }
+  #undo svg, #export svg { width:16px }
+  #totals { padding:4px 10px 9px; margin-top:8px }
+  .summary h2 { font-size:18px }
+  .summary { margin-bottom:3px }
+  #currencies > div { padding-left:8% }
+  #currencies strong { font-size:14px }
+  .tools { height:56px; gap:6px }
+  tbody tr { padding:10px; column-gap:5px }
+  .state > span { font-size:11px; gap:3px; padding:3px 5px }
+  .invoice { font-size:12px }
+  .edit { font-size:15px; gap:5px; min-height:37px }
+  .remaining { font-size:16px }
+  .paid-sum, .due { font-size:12px }
+  .pay { font-size:13px; padding:0 8px; gap:4px; height:39px }
+  .pay svg { width:16px }
+  form { padding:15px }
+  #full, label { font-size:13px }
+}
+@media (max-height:500px) {
+  form h2 { font-size:24px }
+  .subtitle { margin:4px 0 10px }
+  .actions { margin-top:12px }
+  .balance { padding:9px; margin-bottom:5px }
+  #amount { height:44px }
+}
+@media (max-height:340px) {
+  form { padding:12px }
+  .balance { padding:4px 8px }
+  .subtitle { max-height:1.5em }
+  .tools { position:static }
+}

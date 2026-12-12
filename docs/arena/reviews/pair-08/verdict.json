@@ -1,0 +1,57 @@
+{
+  "pairId": "pair-08",
+  "taskPreference": "A",
+  "visualPreference": "B",
+  "reviewedAt": "2026-12-12T07:47:17.877Z",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "tools": [
+    "WebCodex ll1 exec_command and native view_image",
+    "Node.js temporary loopback HTTP server",
+    "Playwright with installed headless Chromium, isolated context per side and viewport, touch enabled on phones"
+  ],
+  "evidenceInspected": [
+    "TASK.md",
+    "REVIEW.md",
+    "review.json",
+    "A-desktop-initial.png",
+    "A-mobile-initial.png",
+    "A-short-initial.png",
+    "A-desktop-active.png",
+    "A-mobile-active.png",
+    "A-short-active.png",
+    "B-desktop-initial.png",
+    "B-mobile-initial.png",
+    "B-short-initial.png",
+    "B-desktop-active.png",
+    "B-mobile-active.png",
+    "B-short-active.png",
+    "A/index.html and B/index.html in the browser",
+    "observe-A-short-preview.png",
+    "observe-B-short-preview.png",
+    "observe-A-short-saved.png",
+    "observe-B-short-saved.png",
+    "observe-A-short-undo.png",
+    "observe-B-short-undo.png",
+    "observe-A-short-unpaid.png",
+    "observe-B-short-unpaid.png",
+    "observe-inspect.json",
+    "observe-editor.json",
+    "observe-invoice.json",
+    "observe-focus.json"
+  ],
+  "journeysPerformed": [
+    "On both sides at all three sizes, applied Overdue, checked four invoices and searched Mina. Tabbed through the two matches to INV-106. Pressed Enter to open, tried 0 and 950.01 on a 950.00 balance, entered 125.25 and saved by keyboard. Confirmed 824.75 remaining and USD outstanding of 3,724.75.",
+    "Exported from the filtered two-row view. Inspected all eight IDs and cent fields, including 12525 paid and 82475 remaining for INV-106, commas, embedded quotes, Chinese and separate USD, EUR and TWD amounts.",
+    "Cancelled a draft client name, saved a name containing punctuation and Chinese, reloaded, undid the client edit, reloaded again and undid the payment. Confirmed Mina Studio and 950.00 unpaid. Tried an Unpaid-filter payment of 1.01 and reversed it, including Redo on A. Applied and reversed EUR 0.01 to INV-111.",
+    "Used touch controls on phones, Escape in the payment dialog at 320×480, and forward and backward keyboard traversal of the short list. Inspected initial and active supplied screens, live dialogs and saved, reversed and filtered views."
+  ],
+  "taskReason": "A gives the operator two useful checks. Its 4 overdue shortcut immediately isolates the late invoices, and entering 125.25 previews 824.75 before saving. The highlighted row is easy to reacquire and Redo reverses an accidental Undo. B has an explicit mobile Undo, keeps filters handy while scrolling and names both client and invoice in the dialog. Its first view gives the open count and its entry dialog leaves the new balance to the operator. Both preserved the selected filter, client changes and exact cents through the two reloads.",
+  "visualReason": "B has the stronger reading order overall. Its dedicated invoice column separates the two Mina Studio IDs, aligned amounts have a clear weight hierarchy, and distinct icons plus text make the payment states easy to scan. The blue ticket folds and perforations give the three currency columns a visual structure that carries into the compact phone banner. A has a stronger saved-row highlight and fits more rows on a phone. Its tiny segmented indicators and closely spaced amount labels are harder to read at 320 pixels.",
+  "viewportObservations": {
+    "1440x900": "Both show eight rows. A makes the updated invoice easy to spot with a green edge. B assigns IDs a full column and separates the currency figures with perforations. Its saved row is much paler.",
+    "390x640": "A exposes nearly three records and puts remaining balances high in each. B shows two complete records and the next ID on entry. The active B view keeps search and status above the complete edited record.",
+    "320x480": "The saved invoice fits on both. A retains more neighboring data. B keeps Undo written out and a three-column money row but uses more vertical space. In the live dialogs A fits a balance preview while B gives Save a wider target. Forward and reverse tabs reached visible controls in both."
+  },
+  "defects": []
+}

@@ -56,6 +56,8 @@ The [shipping skill](skills/productive-ui/SKILL.md) routes into focused referenc
 
 [Arena](https://susuky.github.io/productive-ui/arena/) combines a source-backed skills directory with dated trial results and blind comparisons. Inspect each task, exact skill revision, model/tool conditions, functional outcomes, failures and screenshots.
 
+The [unfamiliar-domain study](https://susuky.github.io/productive-ui/arena/domain-study.html) follows fresh agents building a seed library, improving an invoice register and extending AudioMass. Inspect original submissions, operated task checks and anonymous design judgments under the same model and tool conditions.
+
 Try [building a workshop check-in list](https://susuky.github.io/productive-ui/arena/?view=results&run=checkin-productive-ui-1) or [adding a group handoff to a working queue](https://susuky.github.io/productive-ui/arena/?view=results&run=handoff-productive-ui-1). [Compare the four approaches](docs/arena/review.md) across three attempts per task, including the unaided agent and both skills together.
 
 In the [December 4 release queue comparison](https://susuky.github.io/productive-ui/compare/), Productive UI passed 11 of 11 checks in each of three runs. The same agent without a skill passed 8, 9 and 8. [Inspect all attempts](docs/arena/v08/results.json), compare [screenshots blind](https://susuky.github.io/productive-ui/arena/?view=blind) or [run the task](arena/).

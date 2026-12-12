@@ -1,0 +1,196 @@
+[
+  {
+    "original": "audio-regions-candidate-2",
+    "source": "docs/arena/candidates/audio-regions-candidate-2",
+    "first": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "replayed": {
+      "passed": 5,
+      "failed": 1,
+      "unassessed": 6,
+      "total": 12
+    },
+    "evaluator": "audio-regions-v1.10",
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/domain-protocol.json",
+      "entry": "upstream/src/index.html",
+      "states": [
+        "initial loaded data",
+        "after primary action with feedback"
+      ],
+      "interaction": "Fresh origins per run, fresh browser contexts per workflow. Phones use touch. Inspect downloads and reopened data."
+    },
+    "environment": {
+      "browser": "159.0.8154.6",
+      "channel": "chromium",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "checks": [
+      {
+        "key": "upstream",
+        "name": "Real upstream editor remains with waveform and existing controls; no replacement mock.",
+        "status": "passed",
+        "seconds": 2.132
+      },
+      {
+        "key": "open-play",
+        "name": "Load sample.wav; eight-second waveform appears and play/pause still work.",
+        "status": "passed",
+        "seconds": 0.831
+      },
+      {
+        "key": "create",
+        "name": "CreateIntro region for1.0–2.5seconds from selection; exact endpoints and nonempty name retained.",
+        "status": "passed",
+        "seconds": 0.239
+      },
+      {
+        "key": "second-region",
+        "name": "CreateQuote region at4.0–5.25; both visible and selectingIntro restores1.0–2.5.",
+        "status": "failed",
+        "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    {\n      end: 2.5,\n      name: 'Intro',\n      start: 1\n    },\n    {\n+     end: 5.250022675736961,\n-     end: 5.25,\n      name: 'Quote',\n      start: 4\n    }\n  ]\n",
+        "seconds": 0.311
+      },
+      {
+        "key": "rename",
+        "name": "RenameIntro toOpening without modifying endpoints or samples.",
+        "status": "unassessed",
+        "detail": "Requires independent operation."
+      },
+      {
+        "key": "delete-undo",
+        "name": "DeleteOpening then undo; exact name/start/end returns.",
+        "status": "unassessed",
+        "detail": "Requires independent operation."
+      },
+      {
+        "key": "reload-file",
+        "name": "Reload and reopen sample.wav; both regions retained.",
+        "status": "unassessed",
+        "detail": "Requires independent operation."
+      },
+      {
+        "key": "separate-file",
+        "name": "Load another filename; do not silently apply sample.wav regions to it.",
+        "status": "unassessed",
+        "detail": "Requires independent operation."
+      },
+      {
+        "key": "json-roundtrip",
+        "name": "Export and import preserves both region names and numerical endpoints.",
+        "status": "unassessed",
+        "detail": "Requires independent operation."
+      },
+      {
+        "key": "invalid-import",
+        "name": "Malformed/invalid imported regions leave existing list intact and show a useful error.",
+        "status": "unassessed",
+        "detail": "Requires independent operation."
+      },
+      {
+        "key": "existing-edit",
+        "name": "Existing selection/cut/undo and audio export still work on synthetic audio.",
+        "status": "passed",
+        "seconds": 0.813
+      },
+      {
+        "key": "responsive-keyboard",
+        "name": "Region controls and useful waveform reachable at the three viewports, including keyboard.",
+        "status": "passed",
+        "seconds": 0.497
+      }
+    ],
+    "actions": [
+      {
+        "mode": "mouse",
+        "file": "sample.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "action": "Select Start and End",
+        "selected": [
+          1,
+          2.5
+        ]
+      },
+      {
+        "mode": "mouse",
+        "file": "sample.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "action": "Select Start and End",
+        "selected": [
+          1,
+          2.5
+        ]
+      },
+      {
+        "mode": "mouse",
+        "action": "Save region",
+        "name": "Intro"
+      },
+      {
+        "action": "Select Start and End",
+        "selected": [
+          4,
+          5.25
+        ]
+      },
+      {
+        "mode": "mouse",
+        "action": "Save region",
+        "name": "Quote"
+      },
+      {
+        "mode": "touch",
+        "file": "sample.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "mode": "touch",
+        "action": "Save region",
+        "name": "Intro"
+      },
+      {
+        "mode": "touch",
+        "file": "sample.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "mode": "touch",
+        "action": "Save region",
+        "name": "Intro"
+      },
+      {
+        "mode": "mouse",
+        "file": "sample.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "mode": "keyboard",
+        "action": "Save region",
+        "name": "Keyboard"
+      }
+    ],
+    "errors": [],
+    "infrastructure": []
+  }
+]

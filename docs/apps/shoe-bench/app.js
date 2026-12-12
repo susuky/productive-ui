@@ -12,8 +12,8 @@ const hasPayment=r=>r.amountReceived!==undefined&&r.amountReceived!==null&&Strin
 const remaining=r=>hasPayment(r)?Number(r.quote)-Number(r.amountReceived):null;
 const balanceLabel=r=>remaining(r)<0?'溢收':'尚欠';
 const paymentText=r=>hasPayment(r)?'已收 '+money(r.amountReceived)+' · '+balanceLabel(r)+' '+money(Math.abs(remaining(r))):'收款未填寫';
-function draftFields(record,draft){const result=fieldsOf(record||blank());for(const key of fieldKeys)if(draft?.data&&Object.hasOwn(draft.data,key))result[key]=structuredClone(draft.data[key]);return result;}
-function mergeDraft(record,draft,snapshot,mode){const data=draftFields(record,draft);for(const key of scopedKeys(mode))data[key]=structuredClone(snapshot[key]);return JSON.stringify(data)===JSON.stringify(fieldsOf(record||blank()))?null:{data,mode:draft?.mode||mode,at:new Date().toISOString()};}
+function draftFields(record,draft){const result=fieldsOf(record||blank());for(const key of [...fieldKeys,'pickupDate','pickupTime'])if(draft?.data&&Object.hasOwn(draft.data,key))result[key]=structuredClone(draft.data[key]);return result;}
+function mergeDraft(record,draft,snapshot,mode){const data=draftFields(record,draft);for(const key of scopedKeys(mode))data[key]=structuredClone(snapshot[key]);if(scopedKeys(mode).includes('pickup'))for(const key of ['pickupDate','pickupTime']){if(Object.hasOwn(snapshot,key))data[key]=snapshot[key];else delete data[key];}return JSON.stringify(data)===JSON.stringify(fieldsOf(record||blank()))?null:{data,mode:draft?.mode||mode,at:new Date().toISOString()};}
 const dt=x=>x?new Date(x).toLocaleString('zh-TW',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}):'未約時間';
 const stamp=x=>new Date(x).toLocaleString('zh-TW',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
 let memoryDrafts={};
@@ -121,18 +121,18 @@ function openEditor(id,mode='full'){
  const record=workspace.records.find(r=>r.id===editorId),draft=pending(editorId);
  editData=fieldsOf(record||blank());
  if(mode==='full'){editData=draftFields(record,draft);if(draft)editorMode=draft.mode||'full';}
- else for(const key of scopedKeys(mode))if(draft?.data&&Object.hasOwn(draft.data,key))editData[key]=structuredClone(draft.data[key]);
+ else for(const key of [...scopedKeys(mode),...(mode==='pickup'?['pickupDate','pickupTime']:[])])if(draft?.data&&Object.hasOwn(draft.data,key))editData[key]=structuredClone(draft.data[key]);
  $('#editor-title').textContent=editorMode==='pickup'?'改時間':editorMode==='receive'?'部分收款':editorMode==='money'?'調整收款':record?'編輯':'接件';
  $('#editor-number').textContent=record?'#'+String(record.number).padStart(3,'0'):'新維修單';
  const saveLabel=editorMode==='receive'?'記錄收款':editorMode==='pickup'?'儲存時間':editorMode==='money'?'儲存收款':'儲存維修單';$('#save-button').textContent=saveLabel;$('#save-button').setAttribute('aria-label',saveLabel);
  $('#editor-fields').innerHTML=editorMode==='pickup'?scheduleFields(false):editorMode==='receive'?receiveFields():editorMode==='money'?moneyFields():field('客人姓名','customer')+field('電話','phone','tel')+field('鞋款與原始鞋況','shoe','text',true)+field('維修工作','repair','textarea',true)+scheduleFields(true)+field('客人交代','notes','textarea',true)+'<label class="file-field full">原始照片<input id="photos-input" type="file" accept="image/*" multiple></label><div class="photo-edit-list full" id="photo-edit-list"></div>';
- for(const input of $('#editor-fields').querySelectorAll('[name]'))input.value=input.name==='paymentAmount'?(Number(editData.amountReceived||0)>Number(record?.amountReceived||0)?String(Number(editData.amountReceived)-Number(record?.amountReceived||0)):''):input.name==='pickupDate'?editData.pickup.split('T')[0]||'':input.name==='pickupTime'?editData.pickup.split('T')[1]||'':editData[input.name]??'';
+ for(const input of $('#editor-fields').querySelectorAll('[name]'))input.value=input.name==='paymentAmount'?(Number(editData.amountReceived||0)>Number(record?.amountReceived||0)?String(Number(editData.amountReceived)-Number(record?.amountReceived||0)):''):input.name==='pickupDate'?(editData.pickupDate??editData.pickup.split('T')[0]??''):input.name==='pickupTime'?(editData.pickupTime??editData.pickup.split('T')[1]??''):editData[input.name]??'';
  $('#cancel-ticket').hidden=!record||editorMode!=='full';$('#cancel-ticket').textContent=record?.stage==='cancelled'?'恢復維修':'取消維修';
  renderEditPhotos();updateEditBalance();setStatus(draft?.failed?'草稿尚未寫入此裝置，請儲存重試。':draft?'接續草稿':'',!!draft?.failed);
  $('#editor-options').open=false;$('#editor').showModal();$('#editor-fields').scrollTop=0;$('#editor-fields input, #editor-fields textarea')?.focus();
 }
 function renderEditPhotos(){if(!$('#photo-edit-list'))return;$('#photo-edit-list').innerHTML=editData.photos.map((p,i)=>'<div class="photo-edit"><img src="'+esc(p.data)+'" alt="'+esc(p.name)+'"><p class="photo-name">'+esc(p.name)+'</p><button type="button" data-remove-photo="'+i+'">移除照片</button></div>').join('');}
-function capture(){for(const input of $('#editor-fields').querySelectorAll('[name]'))if(fieldKeys.includes(input.name))editData[input.name]=input.value;const date=$('[name=pickupDate]'),time=$('[name=pickupTime]');if(date&&time)editData.pickup=date.value&&time.value?date.value+'T'+time.value:'';if(editorMode==='receive'){const amount=$('[name=paymentAmount]').value,record=workspace.records.find(r=>r.id===editorId);editData.amountReceived=amount===''?(record.amountReceived??''):String(Number(record.amountReceived||0)+Number(amount));}return structuredClone(editData);}
+function capture(){for(const input of $('#editor-fields').querySelectorAll('[name]'))if(fieldKeys.includes(input.name))editData[input.name]=input.value;const date=$('[name=pickupDate]'),time=$('[name=pickupTime]');if(date&&time){editData.pickup=date.value&&time.value?date.value+'T'+time.value:'';if(!editData.pickup&&(date.value||time.value)){editData.pickupDate=date.value;editData.pickupTime=time.value}else{delete editData.pickupDate;delete editData.pickupTime;}}if(editorMode==='receive'){const amount=$('[name=paymentAmount]').value,record=workspace.records.find(r=>r.id===editorId);editData.amountReceived=amount===''?(record.amountReceived??''):String(Number(record.amountReceived||0)+Number(amount));}return structuredClone(editData);}
 function persistDraft(){
  const snapshot=capture(),id=editorId,mode=editorMode,generation=++draftGeneration;
  const original=workspace.records.find(r=>r.id===id),draft=mergeDraft(original,pending(id),snapshot,mode);if(draft)memoryDrafts[id]=draft;else delete memoryDrafts[id];
@@ -171,8 +171,18 @@ function download(name,data,type){const url=URL.createObjectURL(new Blob([data],
 async function exportAll(){
  $('#data-status').textContent='正在整理全部資料…';try{await serial;if($('#editor').open)await persistDraft();const transfer=structuredClone(workspace);transfer.view=structuredClone(view);transfer.drafts={...transfer.drafts,...structuredClone(memoryDrafts)};download('履修所-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(transfer,null,2),'application/json');$('#data-status').textContent='已開始下載 '+workspace.records.length+' 張維修單、'+Object.keys({...workspace.drafts,...memoryDrafts}).length+' 份草稿，含原始照片。';}catch(e){$('#data-status').textContent=errorText(e);}
 }
-async function inspectImport(file){if(!file)return;try{const data=JSON.parse(await file.text());if(data.format!=='shoebench-1'||!Array.isArray(data.records)||!data.drafts)throw new Error('format');importData=data;$('#data-status').textContent='檔案內有 '+data.records.length+' 張維修單與 '+Object.keys(data.drafts).length+' 份草稿。';$('#import-confirm').innerHTML='<p>'+(workspace.records.length?'匯入後會以這份資料取代此裝置現有店務資料。':'匯入完整照片與未完成工作。')+'</p><button class="primary" id="confirm-import">匯入這份資料</button><button id="cancel-import">取消</button>';}catch(e){$('#data-status').textContent='請選擇從履修所下載的完整店務資料檔。';}}
-async function importAll(){try{await commit(()=>structuredClone(importData));memoryDrafts={};view=structuredClone(workspace.view);$('#search').value=view.query;$('#data-status').textContent='已匯入全部資料。';$('#import-confirm').innerHTML='';$('#import-file').value='';importData=null;$('#data-dialog').close();render();($('.work-ticket')||$('#detail [data-action=new]')||$('#new-button')).focus({preventScroll:true});toast('已匯入全部店務資料');}catch(e){$('#data-status').textContent=errorText(e);}}
+function clearImport(){importData=null;$('#import-confirm').innerHTML='';$('#import-file').value='';}
+function importWorkspace(data){
+ const object=x=>x&&typeof x==='object'&&!Array.isArray(x),strings=(x,keys)=>object(x)&&keys.every(k=>typeof x[k]==='string');
+ if(!object(data)||data.format!=='shoebench-1'||!Array.isArray(data.records)||!object(data.drafts)||!Number.isInteger(data.nextNumber)||data.nextNumber<1||
+ !data.records.every(r=>strings(r,['id','customer','phone','shoe','repair','pickup','notes'])&&Number.isInteger(r.number)&&Object.hasOwn(labels,r.stage)&&Array.isArray(r.photos)&&Array.isArray(r.history)&&r.history.every(h=>strings(h,['at','text']))&&Number.isFinite(Number(r.quote))&&Number(r.quote)>=0&&(!hasPayment(r)||(Number.isFinite(Number(r.amountReceived))&&Number(r.amountReceived)>=0)))||
+ !Object.values(data.drafts).every(d=>object(d)&&object(d.data))||(data.view!==undefined&&!object(data.view)))throw Error('format');
+ const view={...initial().view,...(data.view===undefined?{filter:'all',selected:data.records[0]?.id||null}:data.view)};
+ if(typeof view.query!=='string'||!Object.hasOwn({...labels,all:''},view.filter)||(view.selected!==null&&typeof view.selected!=='string'))throw Error('view');
+ return {...data,view};
+}
+async function inspectImport(file){importData=null;$('#import-confirm').innerHTML='';if(!file)return;try{const data=importWorkspace(JSON.parse(await file.text()));if($('#import-file').files[0]!==file)return;importData=data;$('#data-status').textContent='檔案內有 '+data.records.length+' 張維修單與 '+Object.keys(data.drafts).length+' 份草稿。';$('#import-confirm').innerHTML='<p>'+(workspace.records.length?'匯入後會以這份資料取代此裝置現有店務資料。':'匯入完整照片與未完成工作。')+'</p><button class="primary" id="confirm-import">匯入這份資料</button><button id="cancel-import">取消</button>';}catch(e){if($('#import-file').files[0]===file)$('#data-status').textContent='請選擇從履修所下載的完整店務資料檔。';}}
+async function importAll(){const incoming=importData;if(!incoming)return;try{await commit(()=>structuredClone(incoming));memoryDrafts={};view=structuredClone(workspace.view);$('#search').value=view.query;$('#data-status').textContent='已匯入全部資料。';$('#import-confirm').innerHTML='';$('#import-file').value='';importData=null;$('#data-dialog').close();render();($('.work-ticket')||$('#detail [data-action=new]')||$('#new-button')).focus({preventScroll:true});toast('已匯入全部店務資料');}catch(e){$('#data-status').textContent=errorText(e);}}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.filter){const key=b.dataset.filter;updateView({filter:key,selected:null});render();document.querySelector('[data-filter="'+key+'"]')?.focus({preventScroll:true});return;}
@@ -182,7 +192,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.photo!==undefined){openPhoto(Number(b.dataset.photo));return;}
  if(b.dataset.removePhoto!==undefined){editData.photos.splice(Number(b.dataset.removePhoto),1);renderEditPhotos();persistDraft();return;}
  const a=b.dataset.action;if(a==='new'||a==='resume-new')openEditor(null);if(a==='edit'||a==='resume')openEditor(view.selected);if(a==='pickup')openEditor(view.selected,'pickup');if(a==='money')openEditor(view.selected,'money');if(a==='receive')openEditor(view.selected,'receive');if(a==='receive-balance')receiveBalance();if(a==='undo-payment')undoPayment();if(a==='redo-payment')redoPayment();if(a==='restore-cancel')restoreCancellation();if(a==='back'){updateView({selected:null});render();$('#search').focus({preventScroll:true});}if(a==='undo-stage')undoStage();if(a==='redo-stage')redoStage();if(a==='copy-message'){const r=workspace.records.find(x=>x.id===view.selected);navigator.clipboard.writeText(notificationText(r)).then(()=>{$('#copy-status').textContent='已複製，傳送後再記錄已通知。';}).catch(()=>{$('#copy-status').textContent='請選取上方通知文字複製。';});}
- if(b.id==='confirm-import')importAll();if(b.id==='cancel-import'){$('#import-confirm').innerHTML='';importData=null;}
+ if(b.id==='confirm-import')importAll();if(b.id==='cancel-import')clearImport();
 });
 $('#search').addEventListener('input',()=>{const query=$('#search').value;let returnSelection=view.searchReturnSelection;if(!view.query&&query)returnSelection=view.selected;const selected=query?view.selected:(returnSelection??view.selected);updateView({query,selected,searchReturnSelection:query?returnSelection:null});render();});
 $('#new-button').onclick=()=>openEditor(null);
@@ -196,13 +206,14 @@ $('#discard-button').onclick=discard;
 $('#cancel-ticket').onclick=openCancellation;
 $('#cancel-close').onclick=()=>$('#cancel-dialog').close();
 $('#cancel-form').onsubmit=cancelTicket;
-$('#data-button').onclick=()=>{$('#data-status').textContent='';$('#data-dialog').showModal();};
+$('#data-button').onclick=()=>{clearImport();$('#data-status').textContent='';$('#data-dialog').showModal();};
+$('#data-dialog').addEventListener('close',clearImport);
 $('#data-close').onclick=()=>$('#data-dialog').close();
 $('#export-button').onclick=exportAll;
 $('#import-file').onchange=e=>inspectImport(e.target.files[0]);
 $('#photo-close').onclick=()=>$('#photo-dialog').close();
 matchMedia('(max-width:760px)').addEventListener('change',()=>{if(workspace)placeNewEntry();});
 window.addEventListener('online',updateConnectivity);window.addEventListener('offline',updateConnectivity);
-(async()=>{try{db=await openDatabase();workspace=await load();view=structuredClone(workspace.view);$('#search').value=view.query;render();updateConnectivity();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?release=r346-final').catch(()=>{});}catch(e){$('#detail').innerHTML='<div class="inline-error">店務資料尚未開啟。請重新整理後再試。</div>';}})();
+(async()=>{try{db=await openDatabase();workspace=await load();workspace.view={...initial().view,...workspace.view};view=structuredClone(workspace.view);$('#search').value=view.query;render();updateConnectivity();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?release=r20261212-import').catch(()=>{});}catch(e){$('#detail').innerHTML='<div class="inline-error">店務資料尚未開啟。請重新整理後再試。</div>';}})();
 })();
 

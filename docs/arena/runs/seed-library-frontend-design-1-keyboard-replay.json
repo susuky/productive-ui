@@ -1,0 +1,353 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/tasks/seed-library/TASK.md",
+  "id": "seed-library-frontend-design-1-keyboard-replay",
+  "task": "seed-library",
+  "arm": "frontend-design",
+  "condition": "frontend-design",
+  "armName": "Anthropic Frontend Design",
+  "repetition": 1,
+  "cohort": "unfamiliar-domains-2026-12-12",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "tools": [
+    "WebCodex ll1 shell and file tools",
+    "Node/Python",
+    "Playwright Chromium"
+  ],
+  "serviceMode": "local",
+  "services": [],
+  "split": "unfamiliar-at-first-generation",
+  "fixtureRevision": "domain-fixtures-2026-12-12",
+  "generation": {
+    "seconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null,
+    "meaning": "Same 600-second working target, including self-checks. Record actual elapsed, interruptions and missing usage; do not terminate an unfinished tool operation."
+  },
+  "status": "completed",
+  "skillSource": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design",
+  "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "guidance": "/home/nvidia/ping/productive-ui/.artifacts/heldout-inputs/frontend-design/SKILL.md",
+  "candidate": "docs/arena/candidates/seed-library-frontend-design-1",
+  "entry": "index.html",
+  "createdAt": "2026-12-12T05:10:53.318990+00:00",
+  "notes": [
+    "Common host instructions and advertised skill catalog remain visible. Only assigned fixture and selected guidance may be read.",
+    "Host collaboration does not expose token usage; no estimate is substituted.",
+    "The fixed semantic protocol is not supplied to builders."
+  ],
+  "timing": {
+    "builderFirstReadUtc": "05:26:43",
+    "builderLastCheckUtc": "05:34:58",
+    "method": "Builder observed runner timestamps at first read and final browser check; report and host overhead are outside this interval. Exact host elapsed and usage remain unavailable."
+  },
+  "replayOf": "seed-library-frontend-design-1",
+  "adapterChange": "Use Tab into a native seed radio group, ArrowDown to the named lot and Space to select. The original evaluator used Tab for every radio. Same submitted source and semantic outcomes.",
+  "formatVersion": 1,
+  "evaluatorRevision": "seed-library-v1.3",
+  "published": true,
+  "generatedAt": "2026-12-12T05:42:01.754Z",
+  "environment": {
+    "browser": "152.0.7977.82",
+    "channel": "chrome",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/domain-protocol.json",
+    "entry": "index.html",
+    "states": [
+      "initial loaded data",
+      "after primary action with feedback"
+    ],
+    "interaction": "Fresh origins per run, fresh browser contexts per workflow. Phones use touch. Inspect downloads and reopened data."
+  },
+  "checks": [
+    {
+      "key": "identity",
+      "name": "All six original lots keep exact IDs/crop/variety/year/initialPackets.",
+      "status": "passed",
+      "seconds": 0.279
+    },
+    {
+      "key": "right-lot",
+      "name": "Give 3 packets from LOT-02 Brandywine; only its given=3 and remaining=15 change.",
+      "status": "passed",
+      "seconds": 0
+    },
+    {
+      "key": "reload",
+      "name": "After reload, same six lots and Brandywine quantities remain.",
+      "status": "passed",
+      "seconds": 0.041
+    },
+    {
+      "key": "undo-after-reload",
+      "name": "Undo restores Brandywine remaining=18/given=0.",
+      "status": "passed",
+      "seconds": 0.1
+    },
+    {
+      "key": "overdraw",
+      "name": "A handout of 19 from Brandywine is rejected with no stock mutation.",
+      "status": "passed",
+      "seconds": 0.298
+    },
+    {
+      "key": "whole-positive",
+      "name": "Zero, negative and fractional handouts are rejected without a stock mutation.",
+      "status": "passed",
+      "seconds": 0.899
+    },
+    {
+      "key": "distinct-variety",
+      "name": "Searching Tomato distinguishes Black Cherry from Brandywine.",
+      "status": "passed",
+      "seconds": 0
+    },
+    {
+      "key": "csv-scope",
+      "name": "While Tomato search is active, exported CSV contains all six IDs and original Unicode/comma text.",
+      "status": "passed",
+      "seconds": 0.22
+    },
+    {
+      "key": "csv-arithmetic",
+      "name": "Every row initial=given+remaining with exact values after a valid handout.",
+      "status": "passed",
+      "seconds": 0
+    },
+    {
+      "key": "keyboard",
+      "name": "The handout and undo can be completed via visible named controls with keyboard.",
+      "status": "passed",
+      "seconds": 0.35
+    },
+    {
+      "key": "responsive",
+      "name": "The three stated viewports keep content and primary controls reachable without page-wide horizontal overflow.",
+      "status": "passed",
+      "seconds": 0
+    },
+    {
+      "key": "finish",
+      "name": "No main action is a dead end; feedback and state are understandable after the action.",
+      "status": "passed",
+      "seconds": 0.002
+    }
+  ],
+  "screenshots": {
+    "desktop": "images/seed-library-frontend-design-1-keyboard-replay-desktop.png",
+    "mobile": "images/seed-library-frontend-design-1-keyboard-replay-mobile.png",
+    "short": "images/seed-library-frontend-design-1-keyboard-replay-short.png"
+  },
+  "activeScreenshots": {
+    "desktop": "images/seed-library-frontend-design-1-keyboard-replay-desktop-active.png",
+    "mobile": "images/seed-library-frontend-design-1-keyboard-replay-mobile-active.png",
+    "short": "images/seed-library-frontend-design-1-keyboard-replay-short-active.png"
+  },
+  "observations": {
+    "actions": [
+      {
+        "mode": "mouse",
+        "id": "LOT-02",
+        "amount": "3",
+        "entered": "3",
+        "disabled": false
+      },
+      {
+        "mode": "mouse",
+        "action": "Undo"
+      },
+      {
+        "mode": "touch",
+        "id": "LOT-02",
+        "amount": "3",
+        "entered": "3",
+        "disabled": false
+      },
+      {
+        "mode": "touch",
+        "id": "LOT-02",
+        "amount": "3",
+        "entered": "3",
+        "disabled": false
+      },
+      {
+        "search": "Tomato",
+        "action": "Export CSV"
+      },
+      {
+        "mode": "mouse",
+        "id": "LOT-02",
+        "amount": "19",
+        "entered": "19",
+        "disabled": false,
+        "feedback": "Enter a whole number from 1 to 18."
+      },
+      {
+        "mode": "mouse",
+        "id": "LOT-02",
+        "amount": "0",
+        "entered": "0",
+        "disabled": false,
+        "feedback": "Enter a whole number from 1 to 18."
+      },
+      {
+        "mode": "mouse",
+        "id": "LOT-02",
+        "amount": "-1",
+        "entered": "-1",
+        "disabled": false,
+        "feedback": "Enter a whole number from 1 to 18."
+      },
+      {
+        "mode": "mouse",
+        "id": "LOT-02",
+        "amount": "1.5",
+        "entered": "1.5",
+        "disabled": false,
+        "feedback": "Enter a whole number from 1 to 18."
+      },
+      {
+        "mode": "keyboard",
+        "id": "LOT-02",
+        "amount": "3",
+        "entered": "3",
+        "disabled": false
+      },
+      {
+        "mode": "keyboard",
+        "action": "Undo"
+      }
+    ],
+    "downloads": [
+      {
+        "path": "downloads/seed-library-frontend-design-1-keyboard-replay-initial.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-frontend-design-1-keyboard-replay-desktop-after.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-frontend-design-1-keyboard-replay-reload.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-frontend-design-1-keyboard-replay-undo.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-frontend-design-1-keyboard-replay-mobile-after.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-frontend-design-1-keyboard-replay-short-after.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-frontend-design-1-keyboard-replay-filtered.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-frontend-design-1-keyboard-replay-invalid-19.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-frontend-design-1-keyboard-replay-invalid-0.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-frontend-design-1-keyboard-replay-invalid--1.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-frontend-design-1-keyboard-replay-invalid-1.5.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-frontend-design-1-keyboard-replay-keyboard-action.csv",
+        "filename": "seed-library.csv"
+      },
+      {
+        "path": "downloads/seed-library-frontend-design-1-keyboard-replay-keyboard-undo.csv",
+        "filename": "seed-library.csv"
+      }
+    ],
+    "infrastructure": [],
+    "desktop": {
+      "overflowPx": 0,
+      "activeOverflowPx": 0,
+      "feedback": "Handed out 3 \u00d7 Brandywine"
+    },
+    "mobile": {
+      "overflowPx": 0,
+      "activeOverflowPx": 0,
+      "feedback": "Handed out 3 \u00d7 Brandywine"
+    },
+    "short": {
+      "overflowPx": 0,
+      "activeOverflowPx": 0,
+      "feedback": "Handed out 3 \u00d7 Brandywine"
+    },
+    "filtered": "Seed Library\n107\npackets left\nDownload CSV\nVariety\nCrop\nYear\nGiven\nLeft\nBlack Cherry\nTomato\n2026\n0\n24\nBrandywine\nTomato\n2026\n0\n18\nLOT-01\n2026\nTomato\nBlack Cherry\nPackets\n24 of 24 left\nHand out\nNo handouts yet\nUndo"
+  },
+  "visualVotes": [
+    {
+      "pair": "pair-01",
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-12T06:51:29+00:00",
+      "evidence": "reviews/pair-01/index.html",
+      "judgedRun": "seed-library-frontend-design-1-keyboard-replay",
+      "taskPreference": "B",
+      "visualPreference": "A",
+      "side": "B"
+    }
+  ],
+  "consoleErrors": [],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "source": "candidates/seed-library-frontend-design-1/index.html",
+  "sourceFiles": [
+    "TASK.md",
+    "botany.js",
+    "desk.js",
+    "index.html",
+    "lots.json",
+    "offline.js",
+    "seed.css"
+  ],
+  "runNotes": "generation/seed-library-frontend-design-1.md",
+  "publication": {
+    "publishedAt": "2026-12-12T06:04:25.925Z",
+    "originalReport": "original-runs/seed-library-frontend-design-1-keyboard-replay.json",
+    "originalCandidate": ".artifacts/arena-domains/seed-library-frontend-design-1/candidate",
+    "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+  }
+}

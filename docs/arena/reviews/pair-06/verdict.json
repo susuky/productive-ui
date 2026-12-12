@@ -1,0 +1,65 @@
+{
+  "pairId": "pair-06",
+  "model": "Codex (GPT-6)",
+  "tools": [
+    "WebCodex ll1",
+    "Node.js loopback static HTTP server",
+    "Playwright with Chromium 159.0.8154.6, fresh isolated context for each side and viewport",
+    "Browser accessibility tree, keyboard, pointer, touch and file downloads",
+    "PNG inspection"
+  ],
+  "taskPreference": "B",
+  "visualPreference": "B",
+  "evidenceInspected": [
+    "REVIEW.md",
+    "TASK.md",
+    "review.json",
+    "A-desktop-initial.png",
+    "A-desktop-active.png",
+    "A-mobile-initial.png",
+    "A-mobile-active.png",
+    "A-short-initial.png",
+    "A-short-active.png",
+    "B-desktop-initial.png",
+    "B-desktop-active.png",
+    "B-mobile-initial.png",
+    "B-mobile-active.png",
+    "B-short-initial.png",
+    "B-short-active.png",
+    "A/upstream/src/index.html and B/upstream/src/index.html in the browser with each side's sample.wav",
+    "actions.log",
+    "journey.log",
+    "edit.log",
+    "A-desktop-test-added.png",
+    "A-desktop-test-reselect.png",
+    "A-desktop-test-loaded.png",
+    "A-short-test-added.png",
+    "B-short-test-added.png",
+    "A-short-test-undo.png",
+    "B-short-test-undo.png",
+    "A-short-test-export.png",
+    "Browser-downloaded JSON after undo, reload, failed import, valid reimport and restoring the original filename on both sides at all three sizes.",
+    "export.log"
+  ],
+  "journeysPerformed": [
+    "Opened the eight-second local WAV through File on each side at 1440×900, 390×640 and 320×480. Checked the disabled Add state without a selection and attempted a whitespace name. Dragged to select, saved Intro, added Second and selected Intro again. On B entered an invalid end of 9 seconds then corrected it to 6 with Range.",
+    "Used Tab and Enter to rename Intro to First and delete it, then used region Undo. Exported both ranges, reloaded and reopened the same filename. Checked names and numeric endpoints in the JSON, including the fractional endpoints produced at 390×640.",
+    "Imported a changed first name with the second end beyond the audio. Re-exported the intact list, deleted one entry, imported the valid file and exported again. Loaded the same audio named other.wav to verify an empty list, then returned to sample.wav.",
+    "Separately played and paused both sides, cut 1.000–2.500 s with Shift+X and restored with Shift+Z at desktop and short sizes. Verified duration changed from 8 to 6.5 and back to 8 seconds. Chose whole-file WAV export in the editor and received a 705,644-byte download in all four runs."
+  ],
+  "taskReason": "B lets me mark a precise second passage from the keyboard. Range accepted 4 to 6 seconds on the short phone after rejecting 9 as an endpoint, and a bad import named the specific row and the valid 0–8 second interval. A's inline name field is faster after a drag and its undo includes renames. But opening its desktop sidebar initially put the highlight at the wrong ruler positions. Both restored the renamed First region at 1–2.5 seconds after deletion and reload, kept the full precision of dragged endpoints, and separated filenames.",
+  "visualReason": "B's bottom list preserves the full time axis and shows a name, endpoints and cyan position bar together. The bright Add state sits next to Range and the file actions. A's unobtrusive top entry saves space before editing, and the desktop sidebar gives long lists more vertical room. While working on a short phone, A devotes much of that area to the name field and unlabeled icons, leaving less space to compare the actual passages.",
+  "viewportObservations": {
+    "1440×900": "A starts with a taller waveform, then opens a right sidebar. The numeric readout and the shaded selection disagree until reselection. B keeps the horizontal scale stable when adding a row, with duration shown at the right.",
+    "390×640": "The active views both show Intro and the selected eight-second range. B leaves about 370 pixels of waveform height above the controls, versus about 245 for A. Both preserved a separately dragged 1.006825…–2.502290… second interval in exported JSON.",
+    "320×480": "A initially gives the waveform more space. With two regions restored, A shows the first row and the top edge of the next one. B shows both names, endpoint pairs, rename and delete controls below the waveform."
+  },
+  "defects": [
+    {
+      "side": "A",
+      "action": "At 1440×900, with Regions closed, load sample.wav, drag from 1.000 to 2.500 seconds, open Regions and save Intro.",
+      "outcome": "The ruler contracts but the shaded interval stays near x=221–479, visually about 1.33–3.33 seconds. The displayed values still say 1.000–2.500. Selecting the saved row again aligns it to x=178–372, and the exported seconds are correct."
+    }
+  ],
+  "reviewedAt": "2026-12-12T07:11:24.906Z"
+}
