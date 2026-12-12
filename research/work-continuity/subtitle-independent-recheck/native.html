@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="UTF-8">
+<title>Independent HTML video receiver</title>
+<style>body{margin:32px auto;max-width:900px;background:#1c2633;color:white;font:18px sans-serif}video{width:900px;display:block;margin-top:20px}</style>
+<label>Video <input type=file id=movie></label>
+<label>WebVTT <input type=file id=subtitle></label>
+<video controls muted></video>
+<script>
+const player=document.querySelector('video')
+movie.onchange=()=>{player.src=URL.createObjectURL(movie.files[0])}
+subtitle.onchange=()=>{
+  player.replaceChildren()
+  const cueTrack=document.createElement('track')
+  cueTrack.kind='subtitles'
+  cueTrack.default=true
+  cueTrack.src=URL.createObjectURL(subtitle.files[0])
+  player.append(cueTrack)
+  cueTrack.track.mode='showing'
+}
+</script>

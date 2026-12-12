@@ -1,0 +1,109 @@
+entry - banner:
+  - heading "Subtitle Studio" [level=1]
+  - button "Files"
+  - status
+  - navigation "Project":
+    - link "susuky / Source":
+      - /url: https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio
+    - text: ·
+    - link "MIT":
+      - /url: https://github.com/susuky/productive-ui/blob/main/LICENSE
+- main:
+  - article:
+    - heading "Fix subtitle timing." [level=2]
+    - paragraph: Edit SRT and WebVTT captions against your video in this free, open-source browser editor. Your files stay on this device.
+    - button "Open video"
+    - button "Import VTT / SRT"
+    - button "Restore a project"
+  - button "▶ Try Sundown 12 s · 4 cues":
+    - strong: ▶ Try Sundown
+    - text: 12 s · 4 cues
+  - group:
+    - text: Fix a caption that appears 100 ms early
+    - paragraph:
+      - text: In the
+      - link "practice SRT":
+        - /url: early.srt
+      - text: ", cue 02 starts at 3.000 s, just before the second bell in"
+      - link "Sundown":
+        - /url: sundown.webm
+      - text: . Open the cue, tap +100 ms once, then play it back. Download SRT or WebVTT.
+    - button "Open early cue"
+    - text: 3.100–5.600 s ·
+    - link "Fixed SRT":
+      - /url: synced.srt
+    - text: ·
+    - link "Original VTT":
+      - /url: sundown.vtt
+    - paragraph:
+      - text: Check your download in the
+      - link "native video player":
+        - /url: playback.html
+      - text: or read the
+      - link "playback results":
+        - /url: evidence.md
+      - text: or try a
+      - link "bilingual edit":
+        - /url: timed.vtt
+      - text: . For a delay across the entire video, choose All cues and shift the track together.
+      - link "Subtitle parser":
+        - /url: model.js
+      - text: ·
+      - link "Editor code":
+        - /url: app.js
+[
+  [ 'VIDEO', undefined, '', undefined, null ],
+  [ 'VIDEO', undefined, 'film', undefined, 'Video preview' ],
+  [ 'INPUT', 'range', 'seek', '', 'Playhead in milliseconds' ],
+  [ 'INPUT', 'text', 'start', '', null ],
+  [ 'INPUT', 'text', 'end', '', null ],
+  [ 'TEXTAREA', 'textarea', 'caption', undefined, 'Caption text' ],
+  [ 'INPUT', 'file', 'video', 'video/*', null ],
+  [
+    'INPUT',
+    'file',
+    'vtt',
+    '.vtt,.srt,text/vtt,application/x-subrip',
+    null
+  ],
+  [ 'INPUT', 'file', 'json', '.json,application/json', null ]
+]
+locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for getByText('Try Sundown', { exact: true }).first()[22m
+[2m    - locator resolved to <button data-demo="">Try Sundown</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    6 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 500ms[22m
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/final-product-review/subtitle-recheck/explore.cjs:13:58
+    at async session (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/final-product-review/subtitle-recheck/fixture.cjs:11:5) {
+  log: [
+    "  - waiting for getByText('Try Sundown', { exact: true }).first()",
+    '    - locator resolved to <button data-demo="">Try Sundown</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    6 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '      - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}

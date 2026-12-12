@@ -24,7 +24,9 @@ function render(){
   const count=sessions.flatMap(s=>conflicts(s)).length/2;
   $('#conflict-count').textContent=count;
   $('#conflict-filter').setAttribute('aria-pressed',overlapsOnly);
-  $('#coverage').innerHTML='<strong>'+sessions.filter(s=>s.volunteers.length).length+'/6</strong> covered';
+  const covered=sessions.filter(s=>s.volunteers.length).length;
+  $('#coverage').innerHTML='<strong>'+covered+'/6</strong> covered';
+  $('#coverage').classList.toggle('understaffed',covered<6);
   updateSaveStatus();
   $('#summary').textContent=storageError?'Could not save. Your draft is kept.':sessions.filter(s=>!s.volunteers.length).length+' unstaffed · '+count+' '+(count===1?'overlap':'overlaps')+(draftIds().size?'':' · All changes saved');
   if(!storageError&&lastChange)$('#summary').textContent=lastChange.message+' · Undo available';
@@ -137,7 +139,19 @@ function updateSaveStatus(){
   full.className='save-full';short.className='save-short';
   full.textContent=storageError?'Changes not saved':count?count+' '+(count===1?'draft':'drafts')+' to finish':'Saved on this device';
   short.textContent=storageError?'Not saved':count?count+' '+(count===1?'draft':'drafts'):'Saved';
-  status.replaceChildren(full,short);
+  if(count&&!storageError){
+    const resume=document.createElement('button');
+    resume.type='button';
+    resume.id='resume-draft';
+    resume.setAttribute('aria-label','Resume '+count+(count===1?' draft':' drafts'));
+    resume.append(full,short);
+    resume.onclick=()=>{
+      const id=draftIds().values().next().value;
+      if(sessionDrafts.has(id))openEditor(id,true);
+      else openNoteEditor(id);
+    };
+    status.replaceChildren(resume);
+  }else status.replaceChildren(full,short);
   status.dataset.short=storageError?'Not saved':count?count+' '+(count===1?'draft':'drafts'):'Saved';
   status.dataset.state=storageError?'error':count?'draft':'saved';
 }
@@ -408,7 +422,16 @@ $('#workspace-file').onchange=async()=>{
   if(data.format!=='mend-workspace'||data.version!==1||!validRows(data.sessions)||!Array.isArray(data.history)||!data.history.every(validRows)||
    !Array.isArray(data.sessionDrafts)||!Array.isArray(data.noteDrafts))throw new Error('Choose a workspace downloaded from MEND.');
   incomingWorkspace=data;
-  $('#workspace-message').textContent='Open '+data.sessions.length+' sessions and '+new Set([...data.sessionDrafts,...data.noteDrafts].map(([id])=>id)).size+' drafts. This replaces the schedule on this device.';
+  const drafts=new Set([...data.sessionDrafts,...data.noteDrafts].map(([id])=>id));
+  const overlapCount=data.sessions.flatMap(s=>conflicts(s,data.sessions)).length/2;
+  const covered=data.sessions.filter(s=>s.volunteers.length).length;
+  const titles=data.sessions.filter(s=>drafts.has(s.id)).map(s=>s.title);
+  $('#workspace-message').textContent=[
+    file.name,
+    data.sessions.length+' sessions · '+covered+'/6 covered · '+overlapCount+(overlapCount===1?' overlap':' overlaps'),
+    drafts.size?drafts.size+(drafts.size===1?' draft':' drafts')+' · '+titles.join(', '):'No unfinished drafts',
+    'Opening replaces the schedule, drafts and undo history on this device.'
+  ].join('\n');
   $('#workspace-open').disabled=false;$('#workspace-open').focus();
  }catch(e){$('#workspace-message').textContent=e instanceof SyntaxError?'Choose a workspace downloaded from MEND.':e.message;}
  $('#workspace-file').value='';
@@ -425,7 +448,14 @@ $('#workspace-open').onclick=()=>{
  const view=incomingWorkspace.view||{};
  $('#filter').value=PEOPLE.some(p=>p.id===view.volunteer)?view.volunteer:'all';overlapsOnly=Boolean(view.overlapsOnly);
  openNotes.clear();for(const id of view.openNotes||[])if(sessions.some(s=>s.id===id))openNotes.add(id);
- rememberView();render();$('#workspace-dialog').close();$('#summary').textContent='Workspace opened · '+draftIds().size+' drafts to finish';incomingWorkspace=null;$('.export summary').focus();
+ rememberView();render();$('#workspace-dialog').close();$('#summary').textContent='Workspace opened'+(draftIds().size?' · Tap the draft count to resume':'');incomingWorkspace=null;$('.export summary').focus();
 };
 
 $('#workspace-dialog').addEventListener('close',()=>$('.export summary').focus());
+
+// Reach the same file menu from the worked example.
+if(location.hash==='#files'){
+  $('#files').open=true;
+  $('#files summary').focus({preventScroll:true});
+  window.history.replaceState(null,'',location.pathname+location.search);
+}

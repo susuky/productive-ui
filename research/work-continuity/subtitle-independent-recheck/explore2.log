@@ -1,0 +1,274 @@
+entry - banner:
+  - heading "Subtitle Studio" [level=1]
+  - button "Files"
+  - status
+  - navigation "Project":
+    - link "susuky / Source":
+      - /url: https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio
+    - text: ·
+    - link "MIT":
+      - /url: https://github.com/susuky/productive-ui/blob/main/LICENSE
+- main:
+  - article:
+    - heading "Fix subtitle timing." [level=2]
+    - paragraph: Edit SRT and WebVTT captions against your video in this free, open-source browser editor. Your files stay on this device.
+    - button "Open video"
+    - button "Import VTT / SRT"
+    - button "Restore a project"
+  - button "▶ Try Sundown 12 s · 4 cues":
+    - strong: ▶ Try Sundown
+    - text: 12 s · 4 cues
+  - group:
+    - text: Fix a caption that appears 100 ms early
+    - paragraph:
+      - text: In the
+      - link "practice SRT":
+        - /url: early.srt
+      - text: ", cue 02 starts at 3.000 s, just before the second bell in"
+      - link "Sundown":
+        - /url: sundown.webm
+      - text: . Open the cue, tap +100 ms once, then play it back. Download SRT or WebVTT.
+    - button "Open early cue"
+    - text: 3.100–5.600 s ·
+    - link "Fixed SRT":
+      - /url: synced.srt
+    - text: ·
+    - link "Original VTT":
+      - /url: sundown.vtt
+    - paragraph:
+      - text: Check your download in the
+      - link "native video player":
+        - /url: playback.html
+      - text: or read the
+      - link "playback results":
+        - /url: evidence.md
+      - text: or try a
+      - link "bilingual edit":
+        - /url: timed.vtt
+      - text: . For a delay across the entire video, choose All cues and shift the track together.
+      - link "Subtitle parser":
+        - /url: model.js
+      - text: ·
+      - link "Editor code":
+        - /url: app.js
+[
+  [ 'VIDEO', undefined, '', undefined, null ],
+  [ 'VIDEO', undefined, 'film', undefined, 'Video preview' ],
+  [ 'INPUT', 'range', 'seek', '', 'Playhead in milliseconds' ],
+  [ 'INPUT', 'text', 'start', '', null ],
+  [ 'INPUT', 'text', 'end', '', null ],
+  [ 'TEXTAREA', 'textarea', 'caption', undefined, 'Caption text' ],
+  [ 'INPUT', 'file', 'video', 'video/*', null ],
+  [
+    'INPUT',
+    'file',
+    'vtt',
+    '.vtt,.srt,text/vtt,application/x-subrip',
+    null
+  ],
+  [ 'INPUT', 'file', 'json', '.json,application/json', null ]
+]
+demo - banner:
+  - heading "Subtitle Studio" [level=1]
+  - button "Files"
+  - status: Saved locally
+  - button "Undo" [disabled]
+  - button "Download VTT subtitles (WebVTT)": Download VTT ↓
+  - button "Download SRT subtitles (plain text)": SRT ↓
+- main:
+  - region "Video and timeline":
+    - button "Play"
+    - status: 00:03.100
+    - slider "Playhead in milliseconds": "3100"
+    - text: 00:12
+    - button "1×"
+    - button "Sundown.webm"
+    - button "Keyboard shortcuts"
+  - region "Subtitles":
+    - heading "Cue 2 / 4" [level=2]
+    - button "Previous cue": ‹
+    - button "Next cue": ›
+    - button "+ Cue"
+    - button "Delete cue"
+    - text: Start
+    - button "Set here, start at playhead": Set here
+    - textbox "Start": 00:03.100
+    - text: End
+    - button "Set here, end at playhead": Set here
+    - textbox "End": 00:05.600
+    - button "−100 ms move earlier": −100 ms
+    - combobox "Adjust timing for":
+      - option "Move cue" [selected]
+      - option "Start"
+      - option "End"
+      - option "All cues"
+    - button "+100 ms move later": +100 ms
+    - textbox "Caption text":
+      - /placeholder: Type a caption
+      - text: A higher note follows.
+    - status: 2.500 s
+    - heading "Sundown.vtt" [level=3]
+    - button "Import VTT / SRT"
+    - button "00:00.600 The first bell carries over the lake.":
+      - time: 00:00.600
+      - text: The first bell carries over the lake.
+    - button "00:03.100 A higher note follows.":
+      - time: 00:03.100
+      - text: A higher note follows.
+    - button "00:06.000 The third rings an octave above the first.":
+      - time: 00:06.000
+      - text: The third rings an octave above the first.
+    - button "00:08.800 Two last notes, then quiet.":
+      - time: 00:08.800
+      - text: Two last notes, then quiet.
+[
+  [ 'VIDEO', undefined, '', undefined, null ],
+  [ 'VIDEO', undefined, 'film', undefined, 'Video preview' ],
+  [ 'INPUT', 'range', 'seek', '', 'Playhead in milliseconds' ],
+  [ 'INPUT', 'text', 'start', '', null ],
+  [ 'INPUT', 'text', 'end', '', null ],
+  [ 'TEXTAREA', 'textarea', 'caption', undefined, 'Caption text' ],
+  [ 'INPUT', 'file', 'video', 'video/*', null ],
+  [
+    'INPUT',
+    'file',
+    'vtt',
+    '.vtt,.srt,text/vtt,application/x-subrip',
+    null
+  ],
+  [ 'INPUT', 'file', 'json', '.json,application/json', null ]
+]
+files - banner:
+  - heading "Subtitle Studio" [level=1]
+  - button "Files"
+  - status: Saved locally
+  - button "Undo" [disabled]
+  - button "Download VTT subtitles (WebVTT)": Download VTT ↓
+  - button "Download SRT subtitles (plain text)": SRT ↓
+- main:
+  - region "Video and timeline":
+    - button "Play"
+    - status: 00:03.100
+    - slider "Playhead in milliseconds": "3100"
+    - text: 00:12
+    - button "1×"
+    - button "Sundown.webm"
+    - button "Keyboard shortcuts"
+  - region "Subtitles":
+    - heading "Cue 2 / 4" [level=2]
+    - button "Previous cue": ‹
+    - button "Next cue": ›
+    - button "+ Cue"
+    - button "Delete cue"
+    - text: Start
+    - button "Set here, start at playhead": Set here
+    - textbox "Start": 00:03.100
+    - text: End
+    - button "Set here, end at playhead": Set here
+    - textbox "End": 00:05.600
+    - button "−100 ms move earlier": −100 ms
+    - combobox "Adjust timing for":
+      - option "Move cue" [selected]
+      - option "Start"
+      - option "End"
+      - option "All cues"
+    - button "+100 ms move later": +100 ms
+    - textbox "Caption text":
+      - /placeholder: Type a caption
+      - text: A higher note follows.
+    - status: 2.500 s
+    - heading "Sundown.vtt" [level=3]
+    - button "Import VTT / SRT"
+    - button "00:00.600 The first bell carries over the lake.":
+      - time: 00:00.600
+      - text: The first bell carries over the lake.
+    - button "00:03.100 A higher note follows.":
+      - time: 00:03.100
+      - text: A higher note follows.
+    - button "00:06.000 The third rings an octave above the first.":
+      - time: 00:06.000
+      - text: The third rings an octave above the first.
+    - button "00:08.800 Two last notes, then quiet.":
+      - time: 00:08.800
+      - text: Two last notes, then quiet.
+- dialog "Files":
+  - heading "Files" [level=2]
+  - button "Close": ×
+  - button "Open or replace video"
+  - button "Import WebVTT or SRT"
+  - button "Download project JSON"
+  - button "Restore project JSON"
+  - paragraph: Project files contain the subtitles and undo history. Reopen your original video on the other device.
+  - button "Try Sundown"
+  - button "New project"
+  - paragraph:
+    - link "Sample video":
+      - /url: sundown.webm
+    - text: ·
+    - link "Sample VTT":
+      - /url: sundown.vtt
+    - text: ·
+    - button "Open early cue"
+  - paragraph:
+    - link "Check your export":
+      - /url: playback.html
+    - text: ·
+    - link "Guide & source":
+      - /url: https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio
+    - text: ·
+    - link "MIT":
+      - /url: https://github.com/susuky/productive-ui/blob/main/LICENSE
+[
+  [ 'VIDEO', undefined, '', undefined, null ],
+  [ 'VIDEO', undefined, 'film', undefined, 'Video preview' ],
+  [ 'INPUT', 'range', 'seek', '', 'Playhead in milliseconds' ],
+  [ 'INPUT', 'text', 'start', '', null ],
+  [ 'INPUT', 'text', 'end', '', null ],
+  [ 'TEXTAREA', 'textarea', 'caption', undefined, 'Caption text' ],
+  [ 'INPUT', 'file', 'video', 'video/*', null ],
+  [
+    'INPUT',
+    'file',
+    'vtt',
+    '.vtt,.srt,text/vtt,application/x-subrip',
+    null
+  ],
+  [ 'INPUT', 'file', 'json', '.json,application/json', null ]
+]
+playback - main:
+  - link "← Subtitle Studio":
+    - /url: ./
+  - heading "Check your Sundown export" [level=1]
+  - paragraph: Play the second bell. The edited caption should appear at 3.200 s and disappear at 5.700 s. Use the player’s captions menu to switch between the two tracks.
+  - text: Play your downloaded Sundown VTT
+  - button "Play your downloaded Sundown VTT"
+  - status
+  - paragraph:
+    - link "Original VTT":
+      - /url: sundown.vtt
+    - text: · Cue 02, 3.100–5.600 s A higher note follows.
+  - paragraph:
+    - link "Edited VTT":
+      - /url: timed.vtt
+    - text: · Cue 02, 3.200–5.700 s 聽到第二聲。 A higher note follows.
+  - paragraph:
+    - text: To reproduce the edit, open
+    - link "Subtitle Studio":
+      - /url: ./
+    - text: and choose Try Sundown. With Move cue selected, press +100 ms once, insert the Chinese line above the English text and choose Download VTT. The other three cues keep their times.
+  - navigation:
+    - link "Download video":
+      - /url: sundown.webm
+    - text: ·
+    - link "Source by susuky":
+      - /url: https://github.com/susuky/productive-ui/tree/main/docs/apps/subtitle-studio
+[
+  [
+    'VIDEO',
+    undefined,
+    '',
+    undefined,
+    'Sundown with selectable captions'
+  ],
+  [ 'INPUT', 'file', 'file', '.vtt,text/vtt', null ]
+]

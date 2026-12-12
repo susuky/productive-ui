@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-12T20:59:23.713Z",
+  "role": "independent reviewer",
+  "entry": "docs/apps/subtitle-studio/",
+  "reviewTarget": "09d02f2f4fed1a488df492add46dafaf591eb0ea",
+  "decision": "PASS",
+  "scope": "票價比較符號與教學文字的雙語原文保存、WebVTT 格式、舊專案、復原與離線重開。",
+  "basis": "判斷來自原始需求、原始 legacy JSON、公開 README、操作畫面、自製測資、真實下載與獨立接收播放。建立這份判斷前未閱讀產品實作、作者驗收、交付或研究。",
+  "observations": [
+    "鍵盤輸入與上傳 SRT 的票價兩行及字面 Type &lt; and &amp;. 都完整。兩條來源各經 VTT、SRT 同格式連續重匯出三輪，逐輪核對預覽及接收。",
+    "兩個 HTML video 播放器實際 showing 狀態讀取 activeCues，SRT 以 FFmpeg 解碼及實際繪製對照。",
+    "變更時間、改字復原、跨乾淨環境 JSON 轉移、重新打開影片後重載、再次撤銷時間調整，WebVTT 的 NOTE、STYLE、voice、斜體、設定及識別碼保留。",
+    "舊 JSON 票價及四步歷史可用。320×480 離線關頁重開後可播放、改字、復原、移動時軸並下載兩種格式。"
+  ],
+  "viewports": [
+    "1440x900",
+    "390x844",
+    "320x568",
+    "320x480"
+  ],
+  "method": "Chromium 159.0.8154.6，桌面鍵盤與 Playwright 觸控模擬。影片為 sundown.webm。",
+  "runs": [
+    {
+      "file": "run2/checks.json",
+      "checks": 79,
+      "failed": 0,
+      "exceptions": 0,
+      "downloads": 12
+    },
+    {
+      "file": "run3/checks.json",
+      "checks": 155,
+      "failed": 0,
+      "exceptions": 0,
+      "downloads": 19
+    }
+  ],
+  "earlierRuns": "run1 的附帶播放器在 0.19 秒誤取樣，另有尚未切換的上傳按鈕及 context 建立方式兩個測試問題。已保留原始結果與調整後腳本。",
+  "blockers": []
+}

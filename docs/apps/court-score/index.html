@@ -4,26 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f4ec">
-<title>Court Score — table tennis scores and match handoff</title>
-<meta name="description" content="Keep table tennis scores, service, deuce and match points. Undo any rally, reopen offline and hand the complete match to another phone.">
+<title>Court Score — Free table tennis scoreboard for singles | Productive UI</title>
+<meta name="description" content="Score best-of-three table tennis on your phone. Track serves at deuce, undo rallies and pass a match to another scorer with a JSON file. No sign-up.">
 <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/court-score/">
-<meta property="og:title" content="Court Score — table tennis scorekeeper">
-<meta property="og:description" content="Score rallies, see the next server and pass the full match history to another phone.">
+<meta property="og:title" content="Court Score — Free table tennis scoreboard for singles">
+<meta property="og:description" content="Try a 10–10 decider. Save the match on one phone, then open it on another and undo the last rally.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://susuky.github.io/productive-ui/apps/court-score/">
 <meta property="og:image" content="https://susuky.github.io/productive-ui/apps/court-score/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Court Score", "applicationCategory": "SportsApplication", "operatingSystem": "Web", "url": "https://susuky.github.io/productive-ui/apps/court-score/", "description": "Table tennis scorekeeping with service rotation, deuce, undo and transferable match history.", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Hao-Ping Lin", "url": "https://github.com/susuky"}, "license": "https://github.com/susuky/productive-ui/blob/main/LICENSE"}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Court Score",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "Web",
+  "url": "https://susuky.github.io/productive-ui/apps/court-score/",
+  "description": "Free table tennis scoreboard for best-of-three singles. Track service, undo rallies and transfer a match between phones with a JSON file.",
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Person",
+    "name": "Hao-Ping Lin",
+    "url": "https://github.com/susuky",
+    "alternateName": "susuky"
+  },
+  "license": "https://susuky.github.io/productive-ui/apps/court-score/LICENSE",
+  "screenshot": "https://susuky.github.io/productive-ui/apps/court-score/phone.jpg",
+  "browserRequirements": "JavaScript enabled"
+}
+</script>
 <link rel="icon" href="club.svg">
 <link rel="preload" as="font" crossorigin href="UbuntuSans.ttf">
 <link rel="stylesheet" href="score.css">
 <script src="score.js" type="module"></script>
+<noscript><style>.files {display:none}</style></noscript>
 </head>
 <body>
 <header>
-  <a class="brand" href="../../work/" title="Back to Productive UI Work"><img width="48" height="48" src="club.svg" alt=""><div>Court Score<small>Table tennis</small></div></a>
+  <a class="brand" href="../../work/" title="Back to Productive UI Work"><img width="48" height="48" src="club.svg" alt=""><h1>Court Score<small>Table tennis</small></h1></a>
   <div class="files">
-    <button id="new-match" aria-label="New match" title="New match">New</button>
+    <button id="new-match" disabled aria-label="New match" title="New match">New</button>
     <button id="open" aria-label="Open JSON" title="Open match JSON" disabled>
       <svg viewBox="0 0 24 24"><path d="M3 18V5a1 1 0 0 1 1-1h5l2 3h8a1 1 0 0 1 1 1v2M3 19l2.6-8H22l-2.5 8.2a1 1 0 0 1-1 .8H4a1 1 0 0 1-1-1Z"/></svg>
       <span>Open</span>
@@ -40,7 +61,7 @@
   <section id="match" hidden aria-labelledby="event">
     <div class="heading">
       <div class="table"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M2 12h20M12 3v18"/></svg> <span id="table"></span></div>
-      <h1 id="event"></h1>
+      <h2 id="event" tabindex="-1"></h2>
       <button id="undo">
         <svg viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h11c5 0 7 3 7 8v1"/></svg>
         <span>Undo<span class="wide"> point</span></span>
@@ -52,6 +73,27 @@
       <div id="history"></div>
     </div>
     <div class="sr" role="status" id="readout"></div>
+  </section>
+  <section id="guide" aria-labelledby="guide-title">
+    <noscript><p>Enable JavaScript to score rallies. You can still read the rules and download the example below.</p></noscript>
+    <div class="guide-heading">
+      <h2 id="guide-title">Best-of-three singles</h2>
+      <button id="practice" hidden>Try 10–10</button>
+    </div>
+    <p>Choose <strong>New</strong> to set the players, table and first server. Tap the winner’s score after each rally.</p>
+    <div class="guide-tips">
+      <p><strong>Who serves next?</strong> Follow the Serving marker. Service changes every two points, then every point from 10–10 (deuce). The opening server alternates each game.</p>
+      <p><strong>Who wins?</strong> Reach 11 or more with a two-point lead. Win two games to take the match. <strong>Undo</strong> reverses even the winning point. Tap a name to correct it.</p>
+      <p><strong>Changing phones?</strong> Tap <strong>Save</strong>, send the JSON file to the next volunteer and choose <strong>Open</strong> on their phone. Check the rally count and last scorer before continuing there.</p>
+    </div>
+    <p><strong>Playing offline?</strong> Open Court Score online on both phones, then reload in airplane mode before the first rally.</p>
+    <details id="replay">
+      <summary>How to try a handoff at 10–10</summary>
+      <p>Tap <strong>Try 10–10</strong> to practice without changing your match. In game three, Léo serves. Give Maya one point to see 11–10, match point, with Maya serving. Save the file and open it on another phone.</p>
+      <p>Tap <strong>Undo</strong> there to return to 10–10. Give Maya two points to win 12–10. On the first phone, <strong>Back to match</strong> ends practice. A regular match resumes in the same browser.</p>
+      <p>Download the <a href="deuce.json" download>10–10 example</a> or the <a href="handoff.json" download>11–10 handoff</a>. See the <a href="evidence.md">54-rally transfer test</a>.</p>
+    </details>
+    <footer>By <a href="https://github.com/susuky">Hao-Ping Lin (susuky)</a> for <a href="https://github.com/susuky/productive-ui">Productive UI</a> · <a href="README.md">Guide</a> · <a href="score.js">Source code</a> · <a href="LICENSE">MIT license</a></footer>
   </section>
 </main>
 <template id="lane">

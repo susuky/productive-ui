@@ -13,7 +13,8 @@ const lanes = [0, 1].map(index => {
   return {lane, edit, point, name, score:lane.querySelector('.score'), flag:lane.querySelector('.flag')}
 })
 
-let original, key, match, board, editing
+const practice = $('#practice')
+let original, key, match, board, editing, previousMatch
 // Points are the complete scoring record. Finishing a game leaves its final
 // rally in the same list, so crossing that boundary in reverse is a pop.
 function replay(data) {
@@ -40,7 +41,7 @@ function replay(data) {
   return {scores, won, finished, game, winner, server}
 }
 
-function openRecord(text) {
+function openRecord(text, trial = false) {
   const data = JSON.parse(text)
   if (!data || typeof data.matchId !== 'string' || !data.matchId ||
       data.bestOf !== 3 || !Array.isArray(data.points) ||
@@ -51,6 +52,8 @@ function openRecord(text) {
       typeof data.event !== 'string' || typeof data.club !== 'string' ||
       !Number.isInteger(data.table) || data.table < 1) throw Error('Invalid match')
   const state = replay(data)
+  previousMatch = trial ? JSON.stringify(match) : null
+  practice.textContent = trial ? 'Back to match' : 'Try 10–10'
   match = data
   board = state
   key = 'court-score:' + match.matchId
@@ -63,6 +66,8 @@ function showNotice(text = '') {
 function commit(message = '') {
   board = replay(match)
   render(message)
+  // Practice supports the same scoring and export, leaving the active match alone.
+  if (previousMatch) return
   try {
     localStorage.setItem(key, JSON.stringify(match))
     localStorage.setItem('court-score:active', match.matchId)
@@ -77,6 +82,10 @@ function render(message = '') {
   const ended = winner !== null
   const names = match.players.map(p => p.name)
   const last = match.players.find(p => p.id === match.points.at(-1))
+  const count = match.points.length
+  $('#guide-title').textContent = last
+    ? count + (count === 1 ? ' rally' : ' rallies') + ' · Last point by ' + last.name
+    : 'Best-of-three singles'
   undo.disabled = !last
   undo.title = last ? 'Undo last point for ' + last.name : 'Undo last point'
   undo.setAttribute('aria-label', last ? 'Undo point for ' + last.name : 'Undo point')
@@ -167,6 +176,24 @@ $('#edit-dialog form').onsubmit = e => {
   commit('Name saved.')
 }
 
+practice.onclick = async () => {
+  if (previousMatch) {
+    openRecord(previousMatch)
+    render('Match restored.')
+  } else {
+    try {
+      openRecord(await (await fetch('deuce.json')).text(), true)
+    } catch {
+      showNotice('Could not load the practice match. Reconnect and try again.')
+      return
+    }
+    render('Practice started.')
+  }
+  showNotice()
+  $('#event').focus({preventScroll:true})
+  window.scrollTo(0, 0)
+}
+
 $('#open').onclick = () => file.click()
 file.onchange = async () => {
   const selected = file.files[0]
@@ -202,7 +229,8 @@ try {
   $('#table').textContent = 'Table ' + match.table
   render()
   $('#match').hidden = false
-  $('#download').disabled = $('#open').disabled = false
+  practice.hidden = false
+  $('#new-match').disabled = $('#download').disabled = $('#open').disabled = false
 } catch {
   showNotice('Could not load match.json. Reload to try again.')
 }
