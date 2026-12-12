@@ -59,3 +59,7 @@ The seat-v7 replay of seating-plan-frontend-design-2 reached the refusal to plac
 ## [Rail v5](third-v5-rail.patch) · Train buttons and service notes
 
 The first night-rail-candidate-1 observation reached all three active layouts but did not open its Service note for S08 dialog. The keyboard lookup also selected the text within Onward train S04 instead of its named button. The adapter recognizes First train, Onward train and Second train prefixes, including when checking the complete eligible set. It opens a visible note control when the required note is not already displayed, reads the original multiline content, and closes the dialog. The first rail-v4 report remains available. Train eligibility, transfer minutes, favorites and full original-record comparisons are unchanged.
+
+## [Palette v3](third-v3-palette.patch) · Shared colors and calculator trials
+
+The first contrast-palette-frontend-design-1 observation passed ten outcomes. When changing Page, the adapter selected the original calculator's Background Page field instead of the visible Edit Page control. Its subsequent download correctly retained the shared white Page, producing the recorded mismatch. The shared-color editor now excludes the two known original calculator trial fields; calculator tests continue to exercise those fields directly. Both invalid Muted inputs also go through the shared-color editor. The first palette-v2 report is retained. The expected shared colors, nine raw ratios, persistence and isolation checks are unchanged.

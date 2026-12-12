@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kestrel · Contrast Ratio</title>
+  <link rel="canonical" href="https://www.siegemedia.com/contrast-ratio">
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" type="image/png" href="about:blank">
+</head>
+<body>
+  <!-- Offline study copy. Changes and upstream source are documented in ../SOURCE.md. -->
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="M4 16 16.5 3.5a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="save-file" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="flip" viewBox="0 0 24 24"><path d="M3 8h18l-5-5M21 16H3l5 5"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+    <symbol id="half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></symbol>
+  </svg>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="#"><span>contrast</span> <b>ratio</b></a>
+      <nav aria-label="Views">
+        <button id="showPalette" aria-current="page"><svg aria-hidden="true"><use href="#grid"/></svg>Palette</button>
+        <button id="showCalculator"><svg aria-hidden="true"><use href="#half"/></svg>Calculator</button>
+      </nav>
+      <button id="download" class="solid" disabled aria-label="Download JSON" title="Download all nine results as JSON">
+        <svg aria-hidden="true"><use href="#save-file"/></svg><span>Download JSON</span>
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="paletteView" aria-labelledby="project">
+      <div class="heading">
+        <div>
+          <h1 id="project" tabindex="-1">Kestrel</h1>
+          <p>Normal text · 4.5:1 minimum</p>
+        </div>
+        <div id="totals" role="status"></div>
+      </div>
+      <table aria-label="Text contrast on each surface">
+        <thead><tr id="surfaceHeaders"><th scope="col" class="axis"><span>Surface →</span><span>Text ↓</span></th></tr></thead>
+        <tbody id="pairs"></tbody>
+      </table>
+      <div class="under">
+        <span class="key"><svg aria-hidden="true"><use href="#open"/></svg>Open a pair in Calculator</span>
+        <div class="feedback"><span role="status" id="saved"></span><button id="undo" hidden>Undo</button></div>
+      </div>
+    </section>
+
+    <section id="calculatorView" aria-labelledby="pairTitle" hidden>
+      <div class="heading">
+        <div>
+          <h1 id="pairTitle" tabindex="-1">Calculator</h1>
+          <p>Try colors here without changing the palette.</p>
+        </div>
+        <button id="backPalette" class="outline">← Palette</button>
+      </div>
+      <div class="controls">
+        <div class="background">
+          <label for="background">Background</label>
+          <div class="input-wrapper">
+            <input id="backgroundColorPicker" aria-label="Pick background color" class="color-picker" type="color">
+            <input id="background" class="text-input" value="white" spellcheck="false" autocapitalize="off" autocomplete="off">
+          </div>
+          <output for="background" class="rl" aria-label="Relative luminance"></output>
+        </div>
+        <button id="swap" class="outline" aria-label="Swap colors"><svg aria-hidden="true"><use href="#flip"/></svg>Swap</button>
+        <div class="foreground">
+          <label for="foreground">Text color</label>
+          <div class="input-wrapper">
+            <input id="foregroundColorPicker" aria-label="Pick text color" class="color-picker" type="color">
+            <input id="foreground" class="text-input" value="hsla(200,0%,0%,.7)" spellcheck="false" autocapitalize="off" autocomplete="off">
+          </div>
+          <output for="foreground" class="rl" aria-label="Relative luminance"></output>
+        </div>
+      </div>
+      <div class="proof">
+        <div id="backgroundDisplay" class="color-display">
+          <div class="specimen" aria-hidden="true">A<i>a</i></div>
+          <p>The kestrel hovers above the field, <em>wings spread</em> and eyes fixed on the grass.</p>
+        </div>
+        <div id="foregroundDisplay" class="color-display"></div>
+        <output for="background foreground" class="contrast" tabindex="0" aria-label="Contrast ratio">
+          <strong>?</strong><span class="error"></span>
+        </output>
+      </div>
+      <div id="results">
+        <div><span>Precise contrast</span><output for="background foreground" id="preciseContrast" aria-label="Precise contrast"></output></div>
+        <output for="background foreground" id="wcag"></output>
+      </div>
+      <p class="hint">Use ↑ and ↓ on a number to adjust it. Shift changes it by 10, Ctrl by 0.1.</p>
+    </section>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editTitle">
+    <form id="editForm" novalidate>
+      <h2 id="editTitle"></h2>
+      <label for="hex">Hex color</label>
+      <div class="input-wrapper">
+        <span id="sample" class="chip"></span>
+        <input id="hex" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="editError">
+      </div>
+      <p id="editError" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="cancel" class="outline">Cancel</button>
+        <button type="submit" class="solid">Save color</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="wrap">
+    <div>By <a href="https://lea.verou.me/" rel="noopener" target="_blank">Lea Verou</a> &amp; <a href="https://github.com/siege-media/contrast-ratio" rel="noopener" target="_blank">contributors</a></div>
+    <a href="https://www.w3.org/TR/WCAG/#contrast-minimum" rel="noopener" target="_blank">WCAG 2.1</a>
+    <a href="MIT-LICENSE">MIT license</a>
+    <a class="siege" href="https://www.siegemedia.com" rel="noopener" target="_blank"><img src="sm-logo.svg" alt="">Siege Media</a>
+  </footer>
+  <script type="module" src="incrementable/incrementable.js" id="incrementable"></script>
+  <script src="color.js"></script>
+  <script src="contrast-ratio.js"></script>
+  <script type="module" src="palette.js"></script>
+</body>
+</html>

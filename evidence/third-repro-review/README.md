@@ -1,0 +1,25 @@
+# Independent replay of three first submissions
+
+**36 of 36 checks passed.** On 12 December 2026 I read the [briefs and frozen protocol](../../arena/third-cohort/README.md), source submissions and raw task data before examining scores. I ran [evaluateDomain](../../scripts/arena-evaluate-third.mjs) on the three candidate submissions from repetition 2 using Chrome 152.0.7977.82 and Node 24.15.0. Each run used the source under `docs/arena/candidates/<first ID>`, the original entry and a private output directory. These three replays are independent technical checks. They add zero generations and zero preference votes.
+
+| Source | First observation, passed / unassessed | Independently reproduced | Parsed downloads |
+| --- | --- | --- | --- |
+| [Winter supper](../../docs/arena/candidates/seating-plan-candidate-2/index.html) | [v1, 2 / 10](../../docs/arena/original-runs/seating-plan-candidate-2.json) | [v8, 12 / 0](../../docs/arena/runs/seating-plan-candidate-2-v8.json) | 17 |
+| [Lantern Rail](../../docs/arena/candidates/night-rail-candidate-2/index.html) | [v3, 4 / 8](../../docs/arena/original-runs/night-rail-candidate-2.json) | [v5, 12 / 0](../../docs/arena/runs/night-rail-candidate-2-v5.json) | 11 |
+| [Contrast Ratio](../../docs/arena/candidates/contrast-palette-candidate-2/upstream/index.html) | [v2, 12 / 0](../../docs/arena/original-runs/contrast-palette-candidate-2.json) | [v2, 12 / 0](../../docs/arena/runs/contrast-palette-candidate-2.json) | 9 |
+
+The [session records](observations.json) preserve checks, viewport outcomes and additional touch observations. I inspected all 18 initial and active screenshots from the fresh runs at 1440 × 900, 390 × 640 and 320 × 480. All nine active states were reached, with zero page overflow and no console errors. The short seating view lands on Hearth after the swap. The complete changes are visible in the downloaded plan. The short rail view shows both dates and all four platforms. The short calculator shows both corrected colors and a reachable Swap. All 37 fresh downloads matched the linked reports’ application records.
+
+## Separate touch and data checks
+
+I also used the visible controls in a separate 320 × 480 Chrome session and computed expected outcomes from the starter JSON.
+
+- After seating Choir’s Ari Lee at H4, the plan disabled G4 for Kim Moss, occupied H4 for Sam O’Neill and a W3 to W1 swap that would move Éva Martin off the aisle. The whole plan retained just the Ari change. After transfer, the [continued plan](../../docs/arena/downloads/seating-plan-candidate-2-v8-continued.json) changed only P11 from H2 to G4, with names, notes, list order and table data intact.
+- Subtracting dated arrival from departure produced exactly the enabled options in minutes. M41 offered S04/20, S06/40, S08/41, S10/58 and S12/72. M43 offered S08/12, S10/29 and S12/43. M45 offered S10/12 and S12/26. M47 offered none. Switching from M43/S08 to M45 removed the trip download. The [recovered trip](../../docs/arena/downloads/night-rail-candidate-2-v5-trip.json) contains the complete M45 and S10 records and numeric 12. The full timetable kept all ten services and favorites M41, M43 and S08.
+- I calculated relative luminance and every pair’s contrast independently, checking nine unique pairs per download and the boolean decision on the unrounded ratio. The [boundary download](../../docs/arena/downloads/contrast-palette-candidate-2-boundary.json) gives 4.49979546274635 for #707972 on white. The visible cell reads “<4.50:1 Fail”. After changing Muted to #767676 the value was 4.542224959605253 and passed. Changing Page to #F6F3F0 gave 4.10899554672178 and failed.
+
+## Coverage at 11:07:15 UTC
+
+I examined 16 first reports and 23 linked replays from the [schedule](../arena-publication/third-schedule.json). The remaining IDs at that cutoff were contrast-palette-frontend-design-1 and contrast-palette-candidate-3. Source links, original observation references, guide revisions, timings and replay identities traced to their first runs. All five unavailable generation measurements stayed null. All 16 latest reports had six view links and three true activeReached flags. Eight missed active states remain recorded in the earlier first observations.
+
+I checked the meaning of 426 recorded downloads across those 39 reports. The 204 downloads in the latest reports met the expected records. The single historical mismatch was [seating-plan-candidate-1-v4](../../docs/arena/runs/seating-plan-candidate-1-v4.json). I reproduced it separately with the [same exported plan](../../docs/arena/downloads/seating-plan-candidate-1-v4-supper.json) in two clean contexts. Reloading at “Open this plan?” left eight guests seated and P03 at W3. Pressing the dialog’s Open plan before reload retained all eleven guests and P03 at W4. The [v5 action sequence](../../docs/arena/runs/seating-plan-candidate-1-v5.json) includes that confirmation and the original failed observation remains available. No unresolved discrepancy surfaced in the reviewed runs.

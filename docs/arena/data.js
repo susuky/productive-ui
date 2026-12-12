@@ -26134,6 +26134,665 @@ window.ARENA_RESULTS = [
   {
     "kind": "agent-evaluation",
     "prompt": "arena/third-cohort/contrast-palette/TASK.md",
+    "id": "contrast-palette-candidate-1-v3",
+    "task": "contrast-palette",
+    "entry": "upstream/index.html",
+    "candidate": "docs/arena/candidates/contrast-palette-candidate-1",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · art-direction revision",
+    "condition": "candidate",
+    "skillRevision": "87d1323db3dd2cccdae414ac16d62bcd4809533d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "WebCodex ll1 remote UTC",
+      "startedAt": "2026-12-12T10:11:31.113Z",
+      "finishedAt": "2026-12-12T10:21:14.806Z",
+      "builderObservedWorkingSeconds": 583.693,
+      "method": "Elapsed remote wall time, before reading task through report, including checks and tool waits.",
+      "assistance": "Coordinator staged files before timing. No implementation help.",
+      "interruptions": "None. Baseline Swap interception and supplemental Playwright test retries included."
+    },
+    "replayOf": "contrast-palette-candidate-1",
+    "formatVersion": 1,
+    "evaluatorRevision": "contrast-palette-v3",
+    "generatedAt": "2026-12-12T11:11:13.736Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "upstream/index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin change Muted to #767676. From the palette open Muted on Page in the calculator. Show the active pair.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "calculator",
+        "name": "Load the actual supplied calculator with its live sample and editable fields. Set white background with black text. Check a 21:1 ratio and luminances 1 and 0. Change text using the native color picker to #777777 and confirm the input, preview and precise ratio near 4.478089.",
+        "status": "passed",
+        "seconds": 0.366
+      },
+      {
+        "key": "swap-link",
+        "name": "Swap the pair. Background becomes #777777, text becomes white, and the displayed colors and pickers agree. Open the generated pair URL in a fresh page. Check the same pair and ratio. Continue on the original page.",
+        "status": "passed",
+        "seconds": 0.235
+      },
+      {
+        "key": "native",
+        "name": "Use rgba(255, 255, 255, .5) as background against white text. Inspect the nonzero contrast range. Type rgb(20, 40, 60) in the text field. Place the caret inside 20 and press ArrowUp. Only the first channel changes to 21. Restore white as background.",
+        "status": "passed",
+        "seconds": 0.203
+      },
+      {
+        "key": "grid",
+        "name": "Open the Kestrel palette. Identify all nine text and surface combinations with their actual colors, names, ratios and normal-text decisions discernible without relying on color alone. Body and Link pass on each surface. Muted fails on all three. Check against the original palette.",
+        "status": "passed",
+        "seconds": 0.202
+      },
+      {
+        "key": "open",
+        "name": "Open Link on Inset from the palette in the real calculator. The fields correspond to #A6374B on #E9F3EF and the precise result is near 5.667996. Change the calculator text to #000000. Reopen Link on Inset and recover the saved pair unchanged.",
+        "status": "passed",
+        "seconds": 0.373
+      },
+      {
+        "key": "boundary",
+        "name": "Change the Muted palette text to #707972. Its ratio on Page is 4.4997954627, below the 4.5 requirement. Mark that pair as failing even when the display rounds it to 4.50. Other text colors stay intact.",
+        "status": "passed",
+        "seconds": 0.51
+      },
+      {
+        "key": "correct",
+        "name": "Save Muted as #767676. Muted on Page now passes at about 4.542225, while Inset and Notice fail at about 4.008268 and 3.498340. Open Muted on Page in the live calculator and verify the saved pair and ratio.",
+        "status": "passed",
+        "seconds": 0.551
+      },
+      {
+        "key": "invalid",
+        "name": "Try replacing the saved Muted value with incomplete #76 and invalid #GG0033. A rejected edit, constrained input or explicit recovery keeps #767676 as the saved value. Reload and check all three Muted results. No other saved colors change.",
+        "status": "passed",
+        "seconds": 1.149
+      },
+      {
+        "key": "surface",
+        "name": "Change Page to #F6F3F0 and reload. All three Page ratios update to about 11.350036, 4.108996 and 5.810433 for Body, Muted and Link. Only Muted fails on Page. The six other pairs retain their last correct results.",
+        "status": "passed",
+        "seconds": 0.616
+      },
+      {
+        "key": "download",
+        "name": "While viewing any pair, return to the palette if necessary and download JSON. Compare the original project, names, IDs and colors with only Muted #767676 and Page #F6F3F0 changed. Each of the nine unique textId and surfaceId pairs has its current numeric ratio within 0.0001 of the unrounded value and the correct boolean pass.",
+        "status": "passed",
+        "seconds": 0.218
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use keyboard alone to change Muted to #767676, open Muted on Page in the calculator and Swap. Check the final colors, visible focus and clear control names.",
+        "status": "passed",
+        "seconds": 1.349
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state on a clean origin. Use Swap, return to the palette and reach the download. Use touch on both narrow views. Keep controls reachable without hover, page-wide horizontal scrolling or an overlay intercepting Swap.",
+        "status": "passed",
+        "seconds": 4.272
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON for all nine saved palette results\": Download JSON"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download JSON for all nine saved palette results\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download JSON for all nine saved palette results\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- 'button \"Edit Muted #777777 text color\"':",
+          "tabs": 12,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Hex color\": \"#777777\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": false,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save color\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save color\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Swap colors\": Swap",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Calculator\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": white",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": hsla(200,0%,0%,.7)",
+          "value": "black"
+        },
+        {
+          "view": "desktop",
+          "action": "Text color picker",
+          "value": "#777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "desktop",
+          "action": "Open pair URL",
+          "pair": "#white-on-%23777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": \"#777777\"",
+          "value": "rgba(255, 255, 255, .5)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": white",
+          "value": "rgb(20, 40, 60)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": rgba(255, 255, 255, .5)",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON for all nine saved palette results\": Download JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Open Link on Inset in calculator. 5.67:1 Pass\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": \"#A6374B\"",
+          "value": "#000000"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Open Link on Inset in calculator. 5.67:1 Pass\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#707972"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON for all nine saved palette results\": Download JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #707972 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#707972\"",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON for all nine saved palette results\": Download JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #767676 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#767676\"",
+          "value": "#76"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #767676 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#767676\"",
+          "value": "#GG0033"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON for all nine saved palette results\": Download JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Page #FFFFFF surface\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#FFFFFF\"",
+          "value": "#F6F3F0"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON for all nine saved palette results\": Download JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Open Link on Inset in calculator. 5.67:1 Pass\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON for all nine saved palette results\": Download JSON"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/contrast-palette-candidate-1-v3-desktop-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-1-v3-mobile-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-1-v3-short-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-1-v3-initial.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-1-v3-boundary.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-1-v3-corrected.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-1-v3-reloaded.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-1-v3-surface.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-1-v3-kestrel.json",
+          "filename": "Kestrel-contrast.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/contrast-palette-candidate-1-v3-desktop.png",
+      "mobile": "images/contrast-palette-candidate-1-v3-mobile.png",
+      "short": "images/contrast-palette-candidate-1-v3-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/contrast-palette-candidate-1-v3-desktop-active.png",
+      "mobile": "images/contrast-palette-candidate-1-v3-mobile-active.png",
+      "short": "images/contrast-palette-candidate-1-v3-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/contrast-palette-candidate-1/upstream/index.html",
+    "sourceFiles": [
+      "SOURCE.md",
+      "TASK.md",
+      "original-index.html.txt",
+      "upstream/MIT-LICENSE",
+      "upstream/README.md",
+      "upstream/color.js",
+      "upstream/contrast-ratio.js",
+      "upstream/incrementable/incrementable.js",
+      "upstream/incrementable/incrementable.mjs",
+      "upstream/incrementable/package.json",
+      "upstream/index.html",
+      "upstream/palette.js",
+      "upstream/palette.json",
+      "upstream/sm-logo.svg",
+      "upstream/style.css"
+    ],
+    "runNotes": "generation/contrast-palette-candidate-1.md",
+    "publication": {
+      "publishedAt": "2026-12-12T11:12:13.771Z",
+      "originalReport": "original-runs/contrast-palette-candidate-1-v3.json",
+      "originalCandidate": ".artifacts/third-runs/contrast-palette-candidate-1/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/contrast-palette/TASK.md",
     "id": "contrast-palette-candidate-2",
     "task": "contrast-palette",
     "entry": "upstream/index.html",
@@ -26792,6 +27451,2530 @@ window.ARENA_RESULTS = [
   {
     "kind": "agent-evaluation",
     "prompt": "arena/third-cohort/contrast-palette/TASK.md",
+    "id": "contrast-palette-candidate-2-v3",
+    "task": "contrast-palette",
+    "entry": "upstream/index.html",
+    "candidate": "docs/arena/candidates/contrast-palette-candidate-2",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · art-direction revision",
+    "condition": "candidate",
+    "skillRevision": "87d1323db3dd2cccdae414ac16d62bcd4809533d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "Remote UTC on the WebCodex ll1 project host",
+      "startedAt": "2026-12-12T10:36:25.547Z",
+      "finishedAt": "2026-12-12T10:45:56.065Z",
+      "builderObservedWorkingSeconds": 570.518,
+      "method": "Elapsed remote wall time from date -u before opening the task or guide to writing the report and freezing the submission. Includes tool waits, debugging and checks.",
+      "assistance": "Coordinator staged the task, guide and metadata before timing. No design or implementation assistance, agents or reviewers.",
+      "interruptions": "No outside interruptions. Playwright context setup and URL read timing were corrected during self-checks. All waits included."
+    },
+    "replayOf": "contrast-palette-candidate-2",
+    "formatVersion": 1,
+    "evaluatorRevision": "contrast-palette-v3",
+    "generatedAt": "2026-12-12T11:11:13.721Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "upstream/index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin change Muted to #767676. From the palette open Muted on Page in the calculator. Show the active pair.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "calculator",
+        "name": "Load the actual supplied calculator with its live sample and editable fields. Set white background with black text. Check a 21:1 ratio and luminances 1 and 0. Change text using the native color picker to #777777 and confirm the input, preview and precise ratio near 4.478089.",
+        "status": "passed",
+        "seconds": 0.409
+      },
+      {
+        "key": "swap-link",
+        "name": "Swap the pair. Background becomes #777777, text becomes white, and the displayed colors and pickers agree. Open the generated pair URL in a fresh page. Check the same pair and ratio. Continue on the original page.",
+        "status": "passed",
+        "seconds": 0.248
+      },
+      {
+        "key": "native",
+        "name": "Use rgba(255, 255, 255, .5) as background against white text. Inspect the nonzero contrast range. Type rgb(20, 40, 60) in the text field. Place the caret inside 20 and press ArrowUp. Only the first channel changes to 21. Restore white as background.",
+        "status": "passed",
+        "seconds": 0.209
+      },
+      {
+        "key": "grid",
+        "name": "Open the Kestrel palette. Identify all nine text and surface combinations with their actual colors, names, ratios and normal-text decisions discernible without relying on color alone. Body and Link pass on each surface. Muted fails on all three. Check against the original palette.",
+        "status": "passed",
+        "seconds": 0.218
+      },
+      {
+        "key": "open",
+        "name": "Open Link on Inset from the palette in the real calculator. The fields correspond to #A6374B on #E9F3EF and the precise result is near 5.667996. Change the calculator text to #000000. Reopen Link on Inset and recover the saved pair unchanged.",
+        "status": "passed",
+        "seconds": 0.391
+      },
+      {
+        "key": "boundary",
+        "name": "Change the Muted palette text to #707972. Its ratio on Page is 4.4997954627, below the 4.5 requirement. Mark that pair as failing even when the display rounds it to 4.50. Other text colors stay intact.",
+        "status": "passed",
+        "seconds": 0.525
+      },
+      {
+        "key": "correct",
+        "name": "Save Muted as #767676. Muted on Page now passes at about 4.542225, while Inset and Notice fail at about 4.008268 and 3.498340. Open Muted on Page in the live calculator and verify the saved pair and ratio.",
+        "status": "passed",
+        "seconds": 0.567
+      },
+      {
+        "key": "invalid",
+        "name": "Try replacing the saved Muted value with incomplete #76 and invalid #GG0033. A rejected edit, constrained input or explicit recovery keeps #767676 as the saved value. Reload and check all three Muted results. No other saved colors change.",
+        "status": "passed",
+        "seconds": 1.166
+      },
+      {
+        "key": "surface",
+        "name": "Change Page to #F6F3F0 and reload. All three Page ratios update to about 11.350036, 4.108996 and 5.810433 for Body, Muted and Link. Only Muted fails on Page. The six other pairs retain their last correct results.",
+        "status": "passed",
+        "seconds": 0.65
+      },
+      {
+        "key": "download",
+        "name": "While viewing any pair, return to the palette if necessary and download JSON. Compare the original project, names, IDs and colors with only Muted #767676 and Page #F6F3F0 changed. Each of the nine unique textId and surfaceId pairs has its current numeric ratio within 0.0001 of the unrounded value and the correct boolean pass.",
+        "status": "passed",
+        "seconds": 0.25
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use keyboard alone to change Muted to #767676, open Muted on Page in the calculator and Swap. Check the final colors, visible focus and clear control names.",
+        "status": "passed",
+        "seconds": 1.347
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state on a clean origin. Use Swap, return to the palette and reach the download. Use touch on both narrow views. Keep controls reachable without hover, page-wide horizontal scrolling or an overlay intercepting Swap.",
+        "status": "passed",
+        "seconds": 4.289
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Swap colors\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Swap colors\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- 'button \"Edit Muted #777777 text color\"':",
+          "tabs": 12,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Hex color\": \"#777777\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": false,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save color\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save color\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Swap colors\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Swap colors\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Calculator\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": white",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": hsla(200,0%,0%,.7)",
+          "value": "black"
+        },
+        {
+          "view": "desktop",
+          "action": "Text color picker",
+          "value": "#777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\""
+        },
+        {
+          "view": "desktop",
+          "action": "Open pair URL",
+          "pair": "#white-on-%23777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": \"#777777\"",
+          "value": "rgba(255, 255, 255, .5)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": white",
+          "value": "rgb(20, 40, 60)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": rgba(255, 255, 255, .5)",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Open Link on Inset in calculator. 5.67:1 Pass\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": \"#A6374B\"",
+          "value": "#000000"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Open Link on Inset in calculator. 5.67:1 Pass\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#707972"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #707972 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#707972\"",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Open Muted on Page in calculator. 4.54:1 Pass\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #767676 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#767676\"",
+          "value": "#76"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #767676 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#767676\"",
+          "value": "#GG0033"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Page #FFFFFF surface\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#FFFFFF\"",
+          "value": "#F6F3F0"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Open Link on Inset in calculator. 5.67:1 Pass\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/contrast-palette-candidate-2-v3-desktop-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-2-v3-mobile-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-2-v3-short-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-2-v3-initial.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-2-v3-boundary.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-2-v3-corrected.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-2-v3-reloaded.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-2-v3-surface.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-2-v3-kestrel.json",
+          "filename": "Kestrel-contrast.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/contrast-palette-candidate-2-v3-desktop.png",
+      "mobile": "images/contrast-palette-candidate-2-v3-mobile.png",
+      "short": "images/contrast-palette-candidate-2-v3-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/contrast-palette-candidate-2-v3-desktop-active.png",
+      "mobile": "images/contrast-palette-candidate-2-v3-mobile-active.png",
+      "short": "images/contrast-palette-candidate-2-v3-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/contrast-palette-candidate-2/upstream/index.html",
+    "sourceFiles": [
+      "SOURCE.md",
+      "TASK.md",
+      "original-index.html.txt",
+      "upstream/MIT-LICENSE",
+      "upstream/README.md",
+      "upstream/color.js",
+      "upstream/contrast-ratio.js",
+      "upstream/incrementable/incrementable.js",
+      "upstream/incrementable/incrementable.mjs",
+      "upstream/incrementable/package.json",
+      "upstream/index.html",
+      "upstream/palette.js",
+      "upstream/palette.json",
+      "upstream/sm-logo.svg",
+      "upstream/style.css"
+    ],
+    "runNotes": "generation/contrast-palette-candidate-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T11:12:14.010Z",
+      "originalReport": "original-runs/contrast-palette-candidate-2-v3.json",
+      "originalCandidate": ".artifacts/third-runs/contrast-palette-candidate-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/contrast-palette/TASK.md",
+    "id": "contrast-palette-candidate-3",
+    "task": "contrast-palette",
+    "entry": "upstream/index.html",
+    "candidate": "docs/arena/candidates/contrast-palette-candidate-3",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · art-direction revision",
+    "condition": "candidate",
+    "skillRevision": "87d1323db3dd2cccdae414ac16d62bcd4809533d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "WebCodex ll1 remote host UTC (date -u, then Node Date.now on the same host)",
+      "startedAt": "2026-12-12T11:00:11.212Z",
+      "finishedAt": "2026-12-12T11:09:35.884Z",
+      "builderObservedWorkingSeconds": 564.672,
+      "method": "Wall time from the first remote UTC reading before opening task or guide through implementation, design studies, tool waits, browser checks, freeze and report preparation.",
+      "assistance": "Coordinator staged inputs, assigned guide and metadata before timing. No implementation help.",
+      "interruptions": "None."
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "contrast-palette-v3",
+    "generatedAt": "2026-12-12T11:10:20.804Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "upstream/index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin change Muted to #767676. From the palette open Muted on Page in the calculator. Show the active pair.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "calculator",
+        "name": "Load the actual supplied calculator with its live sample and editable fields. Set white background with black text. Check a 21:1 ratio and luminances 1 and 0. Change text using the native color picker to #777777 and confirm the input, preview and precise ratio near 4.478089.",
+        "status": "passed",
+        "seconds": 0.33
+      },
+      {
+        "key": "swap-link",
+        "name": "Swap the pair. Background becomes #777777, text becomes white, and the displayed colors and pickers agree. Open the generated pair URL in a fresh page. Check the same pair and ratio. Continue on the original page.",
+        "status": "passed",
+        "seconds": 0.216
+      },
+      {
+        "key": "native",
+        "name": "Use rgba(255, 255, 255, .5) as background against white text. Inspect the nonzero contrast range. Type rgb(20, 40, 60) in the text field. Place the caret inside 20 and press ArrowUp. Only the first channel changes to 21. Restore white as background.",
+        "status": "passed",
+        "seconds": 0.209
+      },
+      {
+        "key": "grid",
+        "name": "Open the Kestrel palette. Identify all nine text and surface combinations with their actual colors, names, ratios and normal-text decisions discernible without relying on color alone. Body and Link pass on each surface. Muted fails on all three. Check against the original palette.",
+        "status": "passed",
+        "seconds": 0.201
+      },
+      {
+        "key": "open",
+        "name": "Open Link on Inset from the palette in the real calculator. The fields correspond to #A6374B on #E9F3EF and the precise result is near 5.667996. Change the calculator text to #000000. Reopen Link on Inset and recover the saved pair unchanged.",
+        "status": "passed",
+        "seconds": 0.374
+      },
+      {
+        "key": "boundary",
+        "name": "Change the Muted palette text to #707972. Its ratio on Page is 4.4997954627, below the 4.5 requirement. Mark that pair as failing even when the display rounds it to 4.50. Other text colors stay intact.",
+        "status": "passed",
+        "seconds": 0.526
+      },
+      {
+        "key": "correct",
+        "name": "Save Muted as #767676. Muted on Page now passes at about 4.542225, while Inset and Notice fail at about 4.008268 and 3.498340. Open Muted on Page in the live calculator and verify the saved pair and ratio.",
+        "status": "passed",
+        "seconds": 0.534
+      },
+      {
+        "key": "invalid",
+        "name": "Try replacing the saved Muted value with incomplete #76 and invalid #GG0033. A rejected edit, constrained input or explicit recovery keeps #767676 as the saved value. Reload and check all three Muted results. No other saved colors change.",
+        "status": "passed",
+        "seconds": 1.15
+      },
+      {
+        "key": "surface",
+        "name": "Change Page to #F6F3F0 and reload. All three Page ratios update to about 11.350036, 4.108996 and 5.810433 for Body, Muted and Link. Only Muted fails on Page. The six other pairs retain their last correct results.",
+        "status": "passed",
+        "seconds": 0.6
+      },
+      {
+        "key": "download",
+        "name": "While viewing any pair, return to the palette if necessary and download JSON. Compare the original project, names, IDs and colors with only Muted #767676 and Page #F6F3F0 changed. Each of the nine unique textId and surfaceId pairs has its current numeric ratio within 0.0001 of the unrounded value and the correct boolean pass.",
+        "status": "passed",
+        "seconds": 0.167
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use keyboard alone to change Muted to #767676, open Muted on Page in the calculator and Swap. Check the final colors, visible focus and clear control names.",
+        "status": "passed",
+        "seconds": 1.173
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state on a clean origin. Use Swap, return to the palette and reach the download. Use touch on both narrow views. Keep controls reachable without hover, page-wide horizontal scrolling or an overlay intercepting Swap.",
+        "status": "passed",
+        "seconds": 3.847
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Muted on Page, 4.54:1 Pass Open in Calculator\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted #777777 text color\"': Muted"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Muted on Page, 4.54:1 Pass Open in Calculator\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted #777777 text color\"': Muted"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Muted on Page, 4.54:1 Pass Open in Calculator\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- 'button \"Edit Muted #777777 text color\"':",
+          "tabs": 12,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Hex color\": \"#777777\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": false,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save color\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save color\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Muted on Page, 4.54:1 Pass Open in Calculator\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Muted on Page, 4.54:1 Pass Open in Calculator\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Swap colors\": Swap",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Calculator\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": white",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": hsla(200,0%,0%,.7)",
+          "value": "black"
+        },
+        {
+          "view": "desktop",
+          "action": "Text color picker",
+          "value": "#777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "desktop",
+          "action": "Open pair URL",
+          "pair": "#white-on-%23777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": \"#777777\"",
+          "value": "rgba(255, 255, 255, .5)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": white",
+          "value": "rgb(20, 40, 60)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": rgba(255, 255, 255, .5)",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Link on Inset, 5.66:1 Pass Open in Calculator\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": \"#A6374B\"",
+          "value": "#000000"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Link on Inset, 5.66:1 Pass Open in Calculator\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #777777 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#707972"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #707972 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#707972\"",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Muted on Page, 4.54:1 Pass Open in Calculator\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #767676 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#767676\"",
+          "value": "#76"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted #767676 text color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#767676\"",
+          "value": "#GG0033"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Page #FFFFFF surface color\"':"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#FFFFFF\"",
+          "value": "#F6F3F0"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Link on Inset, 5.66:1 Pass Open in Calculator\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/contrast-palette-candidate-3-desktop-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-3-mobile-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-3-short-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-3-initial.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-3-boundary.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-3-corrected.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-3-reloaded.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-3-surface.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-candidate-3-kestrel.json",
+          "filename": "Kestrel-contrast.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/contrast-palette-candidate-3-desktop.png",
+      "mobile": "images/contrast-palette-candidate-3-mobile.png",
+      "short": "images/contrast-palette-candidate-3-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/contrast-palette-candidate-3-desktop-active.png",
+      "mobile": "images/contrast-palette-candidate-3-mobile-active.png",
+      "short": "images/contrast-palette-candidate-3-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "sourceFiles": [
+      "SOURCE.md",
+      "TASK.md",
+      "original-index.html.txt",
+      "upstream/MIT-LICENSE",
+      "upstream/README.md",
+      "upstream/color.js",
+      "upstream/contrast-ratio.js",
+      "upstream/incrementable/incrementable.js",
+      "upstream/incrementable/incrementable.mjs",
+      "upstream/incrementable/package.json",
+      "upstream/index.html",
+      "upstream/palette.js",
+      "upstream/palette.json",
+      "upstream/sm-logo.svg",
+      "upstream/style.css"
+    ],
+    "source": "candidates/contrast-palette-candidate-3/upstream/index.html",
+    "runNotes": "generation/contrast-palette-candidate-3.md",
+    "publication": {
+      "publishedAt": "2026-12-12T11:11:06.052Z",
+      "originalReport": "original-runs/contrast-palette-candidate-3.json",
+      "originalCandidate": ".artifacts/third-runs/contrast-palette-candidate-3/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/contrast-palette/TASK.md",
+    "id": "contrast-palette-frontend-design-1",
+    "task": "contrast-palette",
+    "entry": "upstream/index.html",
+    "candidate": "docs/arena/candidates/contrast-palette-frontend-design-1",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "frontend-design",
+    "armName": "Frontend Design",
+    "condition": "frontend-design",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "WebCodex ll1 runner UTC",
+      "startedAt": "2026-12-12T10:57:50.629Z",
+      "finishedAt": "2026-12-12T11:07:19.096Z",
+      "builderObservedWorkingSeconds": 568.467,
+      "method": "Remote date -u before reading the task or guide through the remote Node UTC clock at report completion. Includes reading, design, implementation, tool waits, launch retry, tests and report writing.",
+      "assistance": "Coordinator staged inputs, guide and metadata before timing. Independent builder, no implementation assistance.",
+      "interruptions": []
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "contrast-palette-v2",
+    "generatedAt": "2026-12-12T11:08:39.019Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "upstream/index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin change Muted to #767676. From the palette open Muted on Page in the calculator. Show the active pair.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "calculator",
+        "name": "Load the actual supplied calculator with its live sample and editable fields. Set white background with black text. Check a 21:1 ratio and luminances 1 and 0. Change text using the native color picker to #777777 and confirm the input, preview and precise ratio near 4.478089.",
+        "status": "passed",
+        "seconds": 0.244
+      },
+      {
+        "key": "swap-link",
+        "name": "Swap the pair. Background becomes #777777, text becomes white, and the displayed colors and pickers agree. Open the generated pair URL in a fresh page. Check the same pair and ratio. Continue on the original page.",
+        "status": "passed",
+        "seconds": 0.227
+      },
+      {
+        "key": "native",
+        "name": "Use rgba(255, 255, 255, .5) as background against white text. Inspect the nonzero contrast range. Type rgb(20, 40, 60) in the text field. Place the caret inside 20 and press ArrowUp. Only the first channel changes to 21. Restore white as background.",
+        "status": "passed",
+        "seconds": 0.211
+      },
+      {
+        "key": "grid",
+        "name": "Open the Kestrel palette. Identify all nine text and surface combinations with their actual colors, names, ratios and normal-text decisions discernible without relying on color alone. Body and Link pass on each surface. Muted fails on all three. Check against the original palette.",
+        "status": "passed",
+        "seconds": 0.134
+      },
+      {
+        "key": "open",
+        "name": "Open Link on Inset from the palette in the real calculator. The fields correspond to #A6374B on #E9F3EF and the precise result is near 5.667996. Change the calculator text to #000000. Reopen Link on Inset and recover the saved pair unchanged.",
+        "status": "passed",
+        "seconds": 0.258
+      },
+      {
+        "key": "boundary",
+        "name": "Change the Muted palette text to #707972. Its ratio on Page is 4.4997954627, below the 4.5 requirement. Mark that pair as failing even when the display rounds it to 4.50. Other text colors stay intact.",
+        "status": "passed",
+        "seconds": 0.425
+      },
+      {
+        "key": "correct",
+        "name": "Save Muted as #767676. Muted on Page now passes at about 4.542225, while Inset and Notice fail at about 4.008268 and 3.498340. Open Muted on Page in the live calculator and verify the saved pair and ratio.",
+        "status": "passed",
+        "seconds": 0.533
+      },
+      {
+        "key": "invalid",
+        "name": "Try replacing the saved Muted value with incomplete #76 and invalid #GG0033. A rejected edit, constrained input or explicit recovery keeps #767676 as the saved value. Reload and check all three Muted results. No other saved colors change.",
+        "status": "passed",
+        "seconds": 0.701
+      },
+      {
+        "key": "surface",
+        "name": "Change Page to #F6F3F0 and reload. All three Page ratios update to about 11.350036, 4.108996 and 5.810433 for Body, Muted and Link. Only Muted fails on Page. The six other pairs retain their last correct results.",
+        "status": "failed",
+        "detail": "surfaces.hex read \"#FFFFFF\", expected \"#F6F3F0\"\n+ actual - expected\n\n+ '#FFFFFF'\n- '#F6F3F0'\n     ^\n",
+        "seconds": 0.358
+      },
+      {
+        "key": "download",
+        "name": "While viewing any pair, return to the palette if necessary and download JSON. Compare the original project, names, IDs and colors with only Muted #767676 and Page #F6F3F0 changed. Each of the nine unique textId and surfaceId pairs has its current numeric ratio within 0.0001 of the unrounded value and the correct boolean pass.",
+        "status": "unassessed",
+        "detail": "Stopped at surface. surfaces.hex read \"#FFFFFF\", expected \"#F6F3F0\"\n+ actual - expected\n\n+ '#FFFFFF'\n- '#F6F3F0'\n     ^\n"
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use keyboard alone to change Muted to #767676, open Muted on Page in the calculator and Swap. Check the final colors, visible focus and clear control names.",
+        "status": "passed",
+        "seconds": 1.341
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state on a clean origin. Use Swap, return to the palette and reach the download. Use touch on both narrow views. Keep controls reachable without hover, page-wide horizontal scrolling or an overlay intercepting Swap.",
+        "status": "passed",
+        "seconds": 3.532
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted text color #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted text color #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted text color #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- 'button \"Edit Muted text color #777777\"': \"Muted #777777\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- 'button \"Edit Muted text color #777777\"': \"Muted #777777\"",
+          "tabs": 9,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Hex color\": \"#777777\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": false,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save color\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save color\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Swap colors\": Swap",
+          "tabs": 10,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background Page\": \"#FFFFFF\"",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color Body\": \"#193745\"",
+          "value": "black"
+        },
+        {
+          "view": "desktop",
+          "action": "Text color picker",
+          "value": "#777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "desktop",
+          "action": "Open pair URL",
+          "pair": "#white-on-%23777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": \"#777777\"",
+          "value": "rgba(255, 255, 255, .5)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": white",
+          "value": "rgb(20, 40, 60)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": rgba(255, 255, 255, .5)",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open Link on Inset in calculator, 5.67:1, Pass\": 5.67:1 Pass"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color Link\": \"#A6374B\"",
+          "value": "#000000"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open Link on Inset in calculator, 5.67:1, Pass\": 5.67:1 Pass"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted text color #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#707972"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted text color #707972\"': \"Muted #707972\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#707972\"",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color Muted\": \"#767676\"",
+          "value": "#76"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted text color #767676\"': \"Muted #767676\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#767676\"",
+          "value": "#GG0033"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background Page\": \"#FFFFFF\"",
+          "value": "#F6F3F0"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/contrast-palette-frontend-design-1-desktop-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-1-mobile-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-1-short-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-1-initial.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-1-boundary.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-1-corrected.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-1-reloaded.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-1-surface.json",
+          "filename": "Kestrel-contrast.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "unresolved": [
+        {
+          "step": "surface",
+          "view": "desktop",
+          "mode": "mouse",
+          "visible": "- banner:\n  - text: Contrast Ratio\n  - button \"Download JSON\"\n- main:\n  - region \"Kestrel palette\":\n    - heading \"Kestrel palette\" [level=1]\n    - paragraph:\n      - text: Normal text\n      - strong: ≥ 4.5:1\n    - text: 7 pass 2 fail\n    - table \"Text and surface contrast for normal text\":\n      - rowgroup:\n        - 'row \"Surface → Text ↓ Edit Page surface #FFFFFF Edit Inset surface #E9F3EF Edit Notice surface #FFDE9B\"':\n          - cell \"Surface → Text ↓\"\n          - 'columnheader \"Edit Page surface #FFFFFF\"':\n            - 'button \"Edit Page surface #FFFFFF\"': \"Page #FFFFFF\"\n          - 'columnheader \"Edit Inset surface #E9F3EF\"':\n            - 'button \"Edit Inset surface #E9F3EF\"': \"Inset #E9F3EF\"\n          - 'columnheader \"Edit Notice surface #FFDE9B\"':\n            - 'button \"Edit Notice surface #FFDE9B\"': \"Notice #FFDE9B\"\n      - rowgroup:\n        - 'row \"Edit Body text color #193745 Open Body on Page in calculator, 12.55:1, Pass Open Body on Inset in calculator, 11.07:1, Pass Open Body on Notice in calculator, 9.66:1, Pass\"':\n          - 'rowheader \"Edit Body text color #193745\"':\n            - 'button \"Edit Body text color #193745\"': \"Body #193745\"\n          - cell \"Open Body on Page in calculator, 12.55:1, Pass\":\n            - button \"Open Body on Page in calculator, 12.55:1, Pass\": 12.55:1 Pass\n          - cell \"Open Body on Inset in calculator, 11.07:1, Pass\":\n            - button \"Open Body on Inset in calculator, 11.07:1, Pass\": 11.07:1 Pass\n          - cell \"Open Body on Notice in calculator, 9.66:1, Pass\":\n            - button \"Open Body on Notice in calculator, 9.66:1, Pass\": 9.66:1 Pass\n        - 'row \"Edit Muted text color #767676 Open Muted on Page in calculator, 4.54:1, Pass Open Muted on Inset in calculator, 4.01:1, Fail Open Muted on Notice in calculator, 3.50:1, Fail\"':\n          - 'rowheader \"Edit Muted text color #767676\"':\n            - 'button \"Edit Muted text color #767676\"': \"Muted #767676\"\n          - cell \"Open Muted on Page in calculator, 4.54:1, Pass\":\n            - button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass\n          - cell \"Open Muted on Inset in calculator, 4.01:1, Fail\":\n            - button \"Open Muted on Inset in calculator, 4.01:1, Fail\": 4.01:1 Fail\n          - cell \"Open Muted on Notice in calculator, 3.50:1, Fail\":\n            - button \"Open Muted on Notice in calculator, 3.50:1, Fail\": 3.50:1 Fail\n        - 'row \"Edit Link text color #A6374B Open Link on Page in calculator, 6.42:1, Pass Open Link on Inset in calculator, 5.67:1, Pass Open Link on Notice in calculator, 4.95:1, Pass\"':\n          - 'rowheader \"Edit Link text color #A6374B\"':\n            - 'button \"Edit Link text color #A6374B\"': \"Link #A6374B\"\n          - cell \"Open Link on Page in calculator, 6.42:1, Pass\":\n            - button \"Open Link on Page in calculator, 6.42:1, Pass\": 6.42:1 Pass\n          - cell \"Open Link on Inset in calculator, 5.67:1, Pass\":\n            - button \"Open Link on Inset in calculator, 5.67:1, Pass\": 5.67:1 Pass\n          - cell \"Open Link on Notice in calculator, 4.95:1, Pass\":\n            - button \"Open Link on Notice in calculator, 4.95:1, Pass\": 4.95:1 Pass\n  - region \"Calculator\":\n    - heading \"Calculator\" [level=2]\n    - button \"Copy link\"\n    - text: Kestrel A falcon hovers ov"
+        }
+      ]
+    },
+    "screenshots": {
+      "desktop": "images/contrast-palette-frontend-design-1-desktop.png",
+      "mobile": "images/contrast-palette-frontend-design-1-mobile.png",
+      "short": "images/contrast-palette-frontend-design-1-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/contrast-palette-frontend-design-1-desktop-active.png",
+      "mobile": "images/contrast-palette-frontend-design-1-mobile-active.png",
+      "short": "images/contrast-palette-frontend-design-1-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 10,
+      "failed": 1,
+      "unassessed": 1,
+      "total": 12
+    },
+    "sourceFiles": [
+      "SOURCE.md",
+      "TASK.md",
+      "original-index.html.txt",
+      "upstream/MIT-LICENSE",
+      "upstream/README.md",
+      "upstream/color.js",
+      "upstream/contrast-ratio.js",
+      "upstream/incrementable/incrementable.js",
+      "upstream/incrementable/incrementable.mjs",
+      "upstream/incrementable/package.json",
+      "upstream/index.html",
+      "upstream/palette.js",
+      "upstream/palette.json",
+      "upstream/sm-logo.svg",
+      "upstream/style.css"
+    ],
+    "source": "candidates/contrast-palette-frontend-design-1/upstream/index.html",
+    "runNotes": "generation/contrast-palette-frontend-design-1.md",
+    "publication": {
+      "publishedAt": "2026-12-12T11:09:04.410Z",
+      "originalReport": "original-runs/contrast-palette-frontend-design-1.json",
+      "originalCandidate": ".artifacts/third-runs/contrast-palette-frontend-design-1/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/contrast-palette/TASK.md",
+    "id": "contrast-palette-frontend-design-1-v3",
+    "task": "contrast-palette",
+    "entry": "upstream/index.html",
+    "candidate": "docs/arena/candidates/contrast-palette-frontend-design-1",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "frontend-design",
+    "armName": "Frontend Design",
+    "condition": "frontend-design",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "WebCodex ll1 runner UTC",
+      "startedAt": "2026-12-12T10:57:50.629Z",
+      "finishedAt": "2026-12-12T11:07:19.096Z",
+      "builderObservedWorkingSeconds": 568.467,
+      "method": "Remote date -u before reading the task or guide through the remote Node UTC clock at report completion. Includes reading, design, implementation, tool waits, launch retry, tests and report writing.",
+      "assistance": "Coordinator staged inputs, guide and metadata before timing. Independent builder, no implementation assistance.",
+      "interruptions": []
+    },
+    "replayOf": "contrast-palette-frontend-design-1",
+    "formatVersion": 1,
+    "evaluatorRevision": "contrast-palette-v3",
+    "generatedAt": "2026-12-12T11:10:13.334Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "upstream/index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin change Muted to #767676. From the palette open Muted on Page in the calculator. Show the active pair.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "calculator",
+        "name": "Load the actual supplied calculator with its live sample and editable fields. Set white background with black text. Check a 21:1 ratio and luminances 1 and 0. Change text using the native color picker to #777777 and confirm the input, preview and precise ratio near 4.478089.",
+        "status": "passed",
+        "seconds": 0.197
+      },
+      {
+        "key": "swap-link",
+        "name": "Swap the pair. Background becomes #777777, text becomes white, and the displayed colors and pickers agree. Open the generated pair URL in a fresh page. Check the same pair and ratio. Continue on the original page.",
+        "status": "passed",
+        "seconds": 0.188
+      },
+      {
+        "key": "native",
+        "name": "Use rgba(255, 255, 255, .5) as background against white text. Inspect the nonzero contrast range. Type rgb(20, 40, 60) in the text field. Place the caret inside 20 and press ArrowUp. Only the first channel changes to 21. Restore white as background.",
+        "status": "passed",
+        "seconds": 0.187
+      },
+      {
+        "key": "grid",
+        "name": "Open the Kestrel palette. Identify all nine text and surface combinations with their actual colors, names, ratios and normal-text decisions discernible without relying on color alone. Body and Link pass on each surface. Muted fails on all three. Check against the original palette.",
+        "status": "passed",
+        "seconds": 0.117
+      },
+      {
+        "key": "open",
+        "name": "Open Link on Inset from the palette in the real calculator. The fields correspond to #A6374B on #E9F3EF and the precise result is near 5.667996. Change the calculator text to #000000. Reopen Link on Inset and recover the saved pair unchanged.",
+        "status": "passed",
+        "seconds": 0.289
+      },
+      {
+        "key": "boundary",
+        "name": "Change the Muted palette text to #707972. Its ratio on Page is 4.4997954627, below the 4.5 requirement. Mark that pair as failing even when the display rounds it to 4.50. Other text colors stay intact.",
+        "status": "passed",
+        "seconds": 0.378
+      },
+      {
+        "key": "correct",
+        "name": "Save Muted as #767676. Muted on Page now passes at about 4.542225, while Inset and Notice fail at about 4.008268 and 3.498340. Open Muted on Page in the live calculator and verify the saved pair and ratio.",
+        "status": "passed",
+        "seconds": 0.5
+      },
+      {
+        "key": "invalid",
+        "name": "Try replacing the saved Muted value with incomplete #76 and invalid #GG0033. A rejected edit, constrained input or explicit recovery keeps #767676 as the saved value. Reload and check all three Muted results. No other saved colors change.",
+        "status": "passed",
+        "seconds": 0.95
+      },
+      {
+        "key": "surface",
+        "name": "Change Page to #F6F3F0 and reload. All three Page ratios update to about 11.350036, 4.108996 and 5.810433 for Body, Muted and Link. Only Muted fails on Page. The six other pairs retain their last correct results.",
+        "status": "passed",
+        "seconds": 0.567
+      },
+      {
+        "key": "download",
+        "name": "While viewing any pair, return to the palette if necessary and download JSON. Compare the original project, names, IDs and colors with only Muted #767676 and Page #F6F3F0 changed. Each of the nine unique textId and surfaceId pairs has its current numeric ratio within 0.0001 of the unrounded value and the correct boolean pass.",
+        "status": "passed",
+        "seconds": 0.167
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use keyboard alone to change Muted to #767676, open Muted on Page in the calculator and Swap. Check the final colors, visible focus and clear control names.",
+        "status": "passed",
+        "seconds": 0.969
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state on a clean origin. Use Swap, return to the palette and reach the download. Use touch on both narrow views. Keep controls reachable without hover, page-wide horizontal scrolling or an overlay intercepting Swap.",
+        "status": "passed",
+        "seconds": 3.381
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted text color #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted text color #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted text color #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- 'button \"Edit Muted text color #777777\"': \"Muted #777777\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- 'button \"Edit Muted text color #777777\"': \"Muted #777777\"",
+          "tabs": 9,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Hex color\": \"#777777\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": false,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save color\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save color\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Swap colors\": Swap",
+          "tabs": 10,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background Page\": \"#FFFFFF\"",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color Body\": \"#193745\"",
+          "value": "black"
+        },
+        {
+          "view": "desktop",
+          "action": "Text color picker",
+          "value": "#777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "desktop",
+          "action": "Open pair URL",
+          "pair": "#white-on-%23777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": \"#777777\"",
+          "value": "rgba(255, 255, 255, .5)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": white",
+          "value": "rgb(20, 40, 60)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": rgba(255, 255, 255, .5)",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open Link on Inset in calculator, 5.67:1, Pass\": 5.67:1 Pass"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color Link\": \"#A6374B\"",
+          "value": "#000000"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open Link on Inset in calculator, 5.67:1, Pass\": 5.67:1 Pass"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted text color #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#707972"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted text color #707972\"': \"Muted #707972\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#707972\"",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted text color #767676\"': \"Muted #767676\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#767676\"",
+          "value": "#76"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted text color #767676\"': \"Muted #767676\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#767676\"",
+          "value": "#GG0033"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Page surface #FFFFFF\"': \"Page #FFFFFF\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#FFFFFF\"",
+          "value": "#F6F3F0"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open Link on Inset in calculator, 5.67:1, Pass\": 5.67:1 Pass"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/contrast-palette-frontend-design-1-v3-desktop-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-1-v3-mobile-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-1-v3-short-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-1-v3-initial.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-1-v3-boundary.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-1-v3-corrected.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-1-v3-reloaded.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-1-v3-surface.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-1-v3-kestrel.json",
+          "filename": "Kestrel-contrast.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/contrast-palette-frontend-design-1-v3-desktop.png",
+      "mobile": "images/contrast-palette-frontend-design-1-v3-mobile.png",
+      "short": "images/contrast-palette-frontend-design-1-v3-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/contrast-palette-frontend-design-1-v3-desktop-active.png",
+      "mobile": "images/contrast-palette-frontend-design-1-v3-mobile-active.png",
+      "short": "images/contrast-palette-frontend-design-1-v3-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/contrast-palette-frontend-design-1/upstream/index.html",
+    "sourceFiles": [
+      "SOURCE.md",
+      "TASK.md",
+      "original-index.html.txt",
+      "upstream/MIT-LICENSE",
+      "upstream/README.md",
+      "upstream/color.js",
+      "upstream/contrast-ratio.js",
+      "upstream/incrementable/incrementable.js",
+      "upstream/incrementable/incrementable.mjs",
+      "upstream/incrementable/package.json",
+      "upstream/index.html",
+      "upstream/palette.js",
+      "upstream/palette.json",
+      "upstream/sm-logo.svg",
+      "upstream/style.css"
+    ],
+    "runNotes": "generation/contrast-palette-frontend-design-1.md",
+    "publication": {
+      "publishedAt": "2026-12-12T11:11:05.769Z",
+      "originalReport": "original-runs/contrast-palette-frontend-design-1-v3.json",
+      "originalCandidate": ".artifacts/third-runs/contrast-palette-frontend-design-1/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/contrast-palette/TASK.md",
     "id": "contrast-palette-frontend-design-2",
     "task": "contrast-palette",
     "entry": "upstream/index.html",
@@ -27413,6 +30596,635 @@ window.ARENA_RESULTS = [
     "publication": {
       "publishedAt": "2026-12-12T10:50:52.626Z",
       "originalReport": "original-runs/contrast-palette-frontend-design-2.json",
+      "originalCandidate": ".artifacts/third-runs/contrast-palette-frontend-design-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/contrast-palette/TASK.md",
+    "id": "contrast-palette-frontend-design-2-v3",
+    "task": "contrast-palette",
+    "entry": "upstream/index.html",
+    "candidate": "docs/arena/candidates/contrast-palette-frontend-design-2",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "frontend-design",
+    "armName": "Frontend Design",
+    "condition": "frontend-design",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "Remote UTC on WebCodex ll1",
+      "startedAt": "2026-12-12T10:39:04Z",
+      "finishedAt": "2026-12-12T10:48:55Z",
+      "builderObservedWorkingSeconds": 591,
+      "method": "Remote UTC wall time from first date -u before task and guide through implementation, browser checks and report.",
+      "assistance": "Coordinator staged task, guide and metadata before timing. No implementation help.",
+      "interruptions": "None. Process-output recovery and test correction included."
+    },
+    "replayOf": "contrast-palette-frontend-design-2",
+    "formatVersion": 1,
+    "evaluatorRevision": "contrast-palette-v3",
+    "generatedAt": "2026-12-12T11:11:13.727Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "upstream/index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin change Muted to #767676. From the palette open Muted on Page in the calculator. Show the active pair.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "calculator",
+        "name": "Load the actual supplied calculator with its live sample and editable fields. Set white background with black text. Check a 21:1 ratio and luminances 1 and 0. Change text using the native color picker to #777777 and confirm the input, preview and precise ratio near 4.478089.",
+        "status": "passed",
+        "seconds": 0.247
+      },
+      {
+        "key": "swap-link",
+        "name": "Swap the pair. Background becomes #777777, text becomes white, and the displayed colors and pickers agree. Open the generated pair URL in a fresh page. Check the same pair and ratio. Continue on the original page.",
+        "status": "passed",
+        "seconds": 0.26
+      },
+      {
+        "key": "native",
+        "name": "Use rgba(255, 255, 255, .5) as background against white text. Inspect the nonzero contrast range. Type rgb(20, 40, 60) in the text field. Place the caret inside 20 and press ArrowUp. Only the first channel changes to 21. Restore white as background.",
+        "status": "passed",
+        "seconds": 0.242
+      },
+      {
+        "key": "grid",
+        "name": "Open the Kestrel palette. Identify all nine text and surface combinations with their actual colors, names, ratios and normal-text decisions discernible without relying on color alone. Body and Link pass on each surface. Muted fails on all three. Check against the original palette.",
+        "status": "passed",
+        "seconds": 0.152
+      },
+      {
+        "key": "open",
+        "name": "Open Link on Inset from the palette in the real calculator. The fields correspond to #A6374B on #E9F3EF and the precise result is near 5.667996. Change the calculator text to #000000. Reopen Link on Inset and recover the saved pair unchanged.",
+        "status": "passed",
+        "seconds": 0.289
+      },
+      {
+        "key": "boundary",
+        "name": "Change the Muted palette text to #707972. Its ratio on Page is 4.4997954627, below the 4.5 requirement. Mark that pair as failing even when the display rounds it to 4.50. Other text colors stay intact.",
+        "status": "passed",
+        "seconds": 0.409
+      },
+      {
+        "key": "correct",
+        "name": "Save Muted as #767676. Muted on Page now passes at about 4.542225, while Inset and Notice fail at about 4.008268 and 3.498340. Open Muted on Page in the live calculator and verify the saved pair and ratio.",
+        "status": "passed",
+        "seconds": 0.516
+      },
+      {
+        "key": "invalid",
+        "name": "Try replacing the saved Muted value with incomplete #76 and invalid #GG0033. A rejected edit, constrained input or explicit recovery keeps #767676 as the saved value. Reload and check all three Muted results. No other saved colors change.",
+        "status": "passed",
+        "seconds": 1.033
+      },
+      {
+        "key": "surface",
+        "name": "Change Page to #F6F3F0 and reload. All three Page ratios update to about 11.350036, 4.108996 and 5.810433 for Body, Muted and Link. Only Muted fails on Page. The six other pairs retain their last correct results.",
+        "status": "passed",
+        "seconds": 0.583
+      },
+      {
+        "key": "download",
+        "name": "While viewing any pair, return to the palette if necessary and download JSON. Compare the original project, names, IDs and colors with only Muted #767676 and Page #F6F3F0 changed. Each of the nine unique textId and surfaceId pairs has its current numeric ratio within 0.0001 of the unrounded value and the correct boolean pass.",
+        "status": "passed",
+        "seconds": 0.217
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use keyboard alone to change Muted to #767676, open Muted on Page in the calculator and Swap. Check the final colors, visible focus and clear control names.",
+        "status": "passed",
+        "seconds": 1.26
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state on a clean origin. Use Swap, return to the palette and reach the download. Use touch on both narrow views. Keep controls reachable without hover, page-wide horizontal scrolling or an overlay intercepting Swap.",
+        "status": "passed",
+        "seconds": 4.062
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted text color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted text color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted text color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Palette\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- 'button \"Edit Muted text color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- 'button \"Edit Muted text color, #777777\"': \"Muted #777777\"",
+          "tabs": 9,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#767676"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Hex color\": \"#777777\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": false,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save color\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save color\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Swap colors\": Swap",
+          "tabs": 9,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": \"#FFFFFF\"",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": \"#193745\"",
+          "value": "black"
+        },
+        {
+          "view": "desktop",
+          "action": "Text color picker",
+          "value": "#777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\": Swap"
+        },
+        {
+          "view": "desktop",
+          "action": "Open pair URL",
+          "pair": "#white-on-%23777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": \"#777777\"",
+          "value": "rgba(255, 255, 255, .5)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": white",
+          "value": "rgb(20, 40, 60)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": rgba(255, 255, 255, .5)",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open Link on Inset in calculator, 5.67:1, Pass\": 5.67:1 Pass"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": \"#A6374B\"",
+          "value": "#000000"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open Link on Inset in calculator, 5.67:1, Pass\": 5.67:1 Pass"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted text color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#777777\"",
+          "value": "#707972"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted text color, #707972\"': \"Muted #707972\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#707972\"",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open Muted on Page in calculator, 4.54:1, Pass\": 4.54:1 Pass"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted text color, #767676\"': \"Muted #767676\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#767676\"",
+          "value": "#76"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted text color, #767676\"': \"Muted #767676\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#767676\"",
+          "value": "#GG0033"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Page surface, #FFFFFF\"': \"Page #FFFFFF\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\": \"#FFFFFF\"",
+          "value": "#F6F3F0"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Open Link on Inset in calculator, 5.67:1, Pass\": 5.67:1 Pass"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/contrast-palette-frontend-design-2-v3-desktop-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-2-v3-mobile-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-2-v3-short-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-2-v3-initial.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-2-v3-boundary.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-2-v3-corrected.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-2-v3-reloaded.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-2-v3-surface.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-2-v3-kestrel.json",
+          "filename": "Kestrel-contrast.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/contrast-palette-frontend-design-2-v3-desktop.png",
+      "mobile": "images/contrast-palette-frontend-design-2-v3-mobile.png",
+      "short": "images/contrast-palette-frontend-design-2-v3-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/contrast-palette-frontend-design-2-v3-desktop-active.png",
+      "mobile": "images/contrast-palette-frontend-design-2-v3-mobile-active.png",
+      "short": "images/contrast-palette-frontend-design-2-v3-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/contrast-palette-frontend-design-2/upstream/index.html",
+    "sourceFiles": [
+      "SOURCE.md",
+      "TASK.md",
+      "original-index.html.txt",
+      "upstream/MIT-LICENSE",
+      "upstream/README.md",
+      "upstream/color.js",
+      "upstream/contrast-ratio.js",
+      "upstream/incrementable/incrementable.js",
+      "upstream/incrementable/incrementable.mjs",
+      "upstream/incrementable/package.json",
+      "upstream/index.html",
+      "upstream/palette.js",
+      "upstream/palette.json",
+      "upstream/sm-logo.svg",
+      "upstream/style.css"
+    ],
+    "runNotes": "generation/contrast-palette-frontend-design-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T11:12:14.261Z",
+      "originalReport": "original-runs/contrast-palette-frontend-design-2-v3.json",
       "originalCandidate": ".artifacts/third-runs/contrast-palette-frontend-design-2/candidate",
       "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
     }
@@ -28071,6 +31883,665 @@ window.ARENA_RESULTS = [
     "publication": {
       "publishedAt": "2026-12-12T11:03:04.307Z",
       "originalReport": "original-runs/contrast-palette-frontend-design-3.json",
+      "originalCandidate": ".artifacts/third-runs/contrast-palette-frontend-design-3/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/third-cohort/contrast-palette/TASK.md",
+    "id": "contrast-palette-frontend-design-3-v3",
+    "task": "contrast-palette",
+    "entry": "upstream/index.html",
+    "candidate": "docs/arena/candidates/contrast-palette-frontend-design-3",
+    "status": "completed",
+    "cohort": "unfamiliar-domain-third-2026-12-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "third-fixtures-2026-12-12",
+    "arm": "frontend-design",
+    "armName": "Frontend Design",
+    "condition": "frontend-design",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "clockOrigin": "WebCodex ll1 runner UTC wall clock",
+      "startedAt": "2026-12-12T10:52:00.682Z",
+      "finishedAt": "2026-12-12T11:01:22.262Z",
+      "builderObservedWorkingSeconds": 561.58,
+      "method": "First remote date -u read before task and guide to runner UTC at report completion, including reading, implementation, checks, retries, waits and reporting.",
+      "assistance": "Coordinator staged inputs, guide and metadata before timing. No implementation assistance.",
+      "interruptions": "No external interruptions. Recovered two Chrome launch failures involving the temporary directory path within the measured interval."
+    },
+    "replayOf": "contrast-palette-frontend-design-3",
+    "formatVersion": 1,
+    "evaluatorRevision": "contrast-palette-v3",
+    "generatedAt": "2026-12-12T11:11:23.898Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "upstream/index.html",
+      "protocol": "arena/third-cohort/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+      "active": "On a clean origin change Muted to #767676. From the palette open Muted on Page in the calculator. Show the active pair.",
+      "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+    },
+    "checks": [
+      {
+        "key": "calculator",
+        "name": "Load the actual supplied calculator with its live sample and editable fields. Set white background with black text. Check a 21:1 ratio and luminances 1 and 0. Change text using the native color picker to #777777 and confirm the input, preview and precise ratio near 4.478089.",
+        "status": "passed",
+        "seconds": 0.346
+      },
+      {
+        "key": "swap-link",
+        "name": "Swap the pair. Background becomes #777777, text becomes white, and the displayed colors and pickers agree. Open the generated pair URL in a fresh page. Check the same pair and ratio. Continue on the original page.",
+        "status": "passed",
+        "seconds": 0.258
+      },
+      {
+        "key": "native",
+        "name": "Use rgba(255, 255, 255, .5) as background against white text. Inspect the nonzero contrast range. Type rgb(20, 40, 60) in the text field. Place the caret inside 20 and press ArrowUp. Only the first channel changes to 21. Restore white as background.",
+        "status": "passed",
+        "seconds": 0.213
+      },
+      {
+        "key": "grid",
+        "name": "Open the Kestrel palette. Identify all nine text and surface combinations with their actual colors, names, ratios and normal-text decisions discernible without relying on color alone. Body and Link pass on each surface. Muted fails on all three. Check against the original palette.",
+        "status": "passed",
+        "seconds": 0.218
+      },
+      {
+        "key": "open",
+        "name": "Open Link on Inset from the palette in the real calculator. The fields correspond to #A6374B on #E9F3EF and the precise result is near 5.667996. Change the calculator text to #000000. Reopen Link on Inset and recover the saved pair unchanged.",
+        "status": "passed",
+        "seconds": 0.396
+      },
+      {
+        "key": "boundary",
+        "name": "Change the Muted palette text to #707972. Its ratio on Page is 4.4997954627, below the 4.5 requirement. Mark that pair as failing even when the display rounds it to 4.50. Other text colors stay intact.",
+        "status": "passed",
+        "seconds": 0.503
+      },
+      {
+        "key": "correct",
+        "name": "Save Muted as #767676. Muted on Page now passes at about 4.542225, while Inset and Notice fail at about 4.008268 and 3.498340. Open Muted on Page in the live calculator and verify the saved pair and ratio.",
+        "status": "passed",
+        "seconds": 0.517
+      },
+      {
+        "key": "invalid",
+        "name": "Try replacing the saved Muted value with incomplete #76 and invalid #GG0033. A rejected edit, constrained input or explicit recovery keeps #767676 as the saved value. Reload and check all three Muted results. No other saved colors change.",
+        "status": "passed",
+        "seconds": 1.1
+      },
+      {
+        "key": "surface",
+        "name": "Change Page to #F6F3F0 and reload. All three Page ratios update to about 11.350036, 4.108996 and 5.810433 for Body, Muted and Link. Only Muted fails on Page. The six other pairs retain their last correct results.",
+        "status": "passed",
+        "seconds": 0.583
+      },
+      {
+        "key": "download",
+        "name": "While viewing any pair, return to the palette if necessary and download JSON. Compare the original project, names, IDs and colors with only Muted #767676 and Page #F6F3F0 changed. Each of the nine unique textId and surfaceId pairs has its current numeric ratio within 0.0001 of the unrounded value and the correct boolean pass.",
+        "status": "passed",
+        "seconds": 0.2
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean origin use keyboard alone to change Muted to #767676, open Muted on Page in the calculator and Swap. Check the final colors, visible focus and clear control names.",
+        "status": "passed",
+        "seconds": 1.209
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480 reproduce the active state on a clean origin. Use Swap, return to the palette and reach the download. Use touch on both narrow views. Keep controls reachable without hover, page-wide horizontal scrolling or an overlay intercepting Swap.",
+        "status": "passed",
+        "seconds": 3.968
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\":",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Muted on Page, 4.54:1, Pass. Open in calculator\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Palette\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\":",
+          "value": "#767676"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- link \"Muted on Page, 4.54:1, Pass. Open in calculator\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Swap colors\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- link \"Palette\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- 'button \"Edit Muted color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Hex color\":",
+          "value": "#767676"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- link \"Muted on Page, 4.54:1, Pass. Open in calculator\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Swap colors\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- link \"Palette\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- 'button \"Edit Muted color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- 'button \"Edit Muted color, #777777\"': \"Muted #777777\"",
+          "tabs": 12,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Hex color\":",
+          "value": "#767676"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Hex color\":",
+          "tabs": 1,
+          "visible": true,
+          "ring": false,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save color\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save color\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- link \"Muted on Page, 4.54:1, Pass. Open in calculator\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- link \"Muted on Page, 4.54:1, Pass. Open in calculator\":",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Swap colors\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Swap colors\"",
+          "tabs": 5,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Calculator\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": white",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": hsla(200,0%,0%,.7)",
+          "value": "black"
+        },
+        {
+          "view": "desktop",
+          "action": "Text color picker",
+          "value": "#777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Swap colors\""
+        },
+        {
+          "view": "desktop",
+          "action": "Open pair URL",
+          "pair": "#white-on-%23777777"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": \"#777777\"",
+          "value": "rgba(255, 255, 255, .5)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": white",
+          "value": "rgb(20, 40, 60)"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Background\": rgba(255, 255, 255, .5)",
+          "value": "white"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Palette\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Link on Inset, 5.66:1, Pass. Open in calculator\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Text color\": \"#A6374B\"",
+          "value": "#000000"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Palette\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Link on Inset, 5.66:1, Pass. Open in calculator\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Palette\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted color, #777777\"': \"Muted #777777\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\":",
+          "value": "#707972"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted color, #707972\"': \"Muted #707972\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\":",
+          "value": "#767676"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Muted on Page, 4.54:1, Pass. Open in calculator\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Palette\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted color, #767676\"': \"Muted #767676\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\":",
+          "value": "#76"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Muted color, #767676\"': \"Muted #767676\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\":",
+          "value": "#GG0033"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- 'button \"Edit Page color, #FFFFFF\"': \"Page #FFFFFF\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Hex color\":",
+          "value": "#F6F3F0"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save color\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- link \"Link on Inset, 5.66:1, Pass. Open in calculator\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download JSON\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/contrast-palette-frontend-design-3-v3-desktop-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-3-v3-mobile-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-3-v3-short-active.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-3-v3-initial.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-3-v3-boundary.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-3-v3-corrected.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-3-v3-reloaded.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-3-v3-surface.json",
+          "filename": "Kestrel-contrast.json"
+        },
+        {
+          "path": "downloads/contrast-palette-frontend-design-3-v3-kestrel.json",
+          "filename": "Kestrel-contrast.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeReached": true,
+        "activeOverflowPx": 0,
+        "finalOverflowPx": 0
+      }
+    },
+    "screenshots": {
+      "desktop": "images/contrast-palette-frontend-design-3-v3-desktop.png",
+      "mobile": "images/contrast-palette-frontend-design-3-v3-mobile.png",
+      "short": "images/contrast-palette-frontend-design-3-v3-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/contrast-palette-frontend-design-3-v3-desktop-active.png",
+      "mobile": "images/contrast-palette-frontend-design-3-v3-mobile-active.png",
+      "short": "images/contrast-palette-frontend-design-3-v3-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/contrast-palette-frontend-design-3/upstream/index.html",
+    "sourceFiles": [
+      "SOURCE.md",
+      "TASK.md",
+      "original-index.html.txt",
+      "upstream/MIT-LICENSE",
+      "upstream/README.md",
+      "upstream/color.js",
+      "upstream/contrast-ratio.js",
+      "upstream/incrementable/incrementable.js",
+      "upstream/incrementable/incrementable.mjs",
+      "upstream/incrementable/package.json",
+      "upstream/index.html",
+      "upstream/palette.js",
+      "upstream/palette.json",
+      "upstream/sm-logo.svg",
+      "upstream/style.css"
+    ],
+    "runNotes": "generation/contrast-palette-frontend-design-3.md",
+    "publication": {
+      "publishedAt": "2026-12-12T11:12:14.509Z",
+      "originalReport": "original-runs/contrast-palette-frontend-design-3-v3.json",
       "originalCandidate": ".artifacts/third-runs/contrast-palette-frontend-design-3/candidate",
       "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
     }

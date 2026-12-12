@@ -37,7 +37,7 @@ export async function evaluateDomain(run,{root,out,published=false,publishSource
   const views=Object.fromEntries(names.map((name,i)=>[name,protocol.visual.viewports[i]]));
   const obs={actions:[],downloads:[],workflows:[],infrastructure:[]};
   const report={kind:'agent-evaluation',prompt:'arena/third-cohort/'+task+'/TASK.md',...run,entry,
-    formatVersion:1,evaluatorRevision:task+'-'+({'seating-plan':'v8','night-rail':'v5','contrast-palette':'v2'}[task]),generatedAt:new Date().toISOString(),published,
+    formatVersion:1,evaluatorRevision:task+'-'+({'seating-plan':'v8','night-rail':'v5','contrast-palette':'v3'}[task]),generatedAt:new Date().toISOString(),published,
     environment:{channel:'chrome',browser:null,deviceScaleFactor:1,reducedMotion:'reduce'},
     method:{...views,entry,protocol:'arena/third-cohort/protocol.json',states:protocol.visual.states,
       initial:protocol.visual.initial,active:protocol.visual.active[task],
@@ -681,9 +681,9 @@ async function palette(fixture){
     await matrix(ui);
     const re=new RegExp('\\b'+name+'\\b','i');
     const field=async()=>{
-      const direct=ui.p.getByRole('textbox',{name:re}).filter({visible:true});
+      const direct=ui.p.getByRole('textbox',{name:re}).and(ui.p.locator(':not(#foreground):not(#background)')).filter({visible:true});
       if(await direct.count()===1)return direct.first();
-      const fields=ui.p.locator('input[type=text]:visible,input:not([type]):visible').filter({hasNot:ui.p.locator('option')});
+      const fields=ui.p.locator('input[type=text]:visible:not(#foreground):not(#background),input:not([type]):visible:not(#foreground):not(#background)').filter({hasNot:ui.p.locator('option')});
       return nearest(fields,re);
     };
     let box=await field();
