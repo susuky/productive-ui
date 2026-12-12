@@ -51,6 +51,8 @@ Tie generated output to the current input and settings. Mark the existing output
 
 ## Tie saving to the storage boundary
 
+For shared browser storage, start two tabs from the same record. Save in one, return to a suspended editor in the other and save a correction. Also submit together and reload immediately. Read both results from a fresh tab. Use the store’s transaction or serialize the read and write. When the saved version changed, preserve the pending edit for recovery and show which version is current.
+
 Use the existing deletion and restoration protocol for Undo. A locally restored row must retain its original ID, content and relationships through the actual persistence boundary. For a synchronized product, exercise deletion, Undo, accepted synchronization and a fresh login with no copied browser state; inspect the complete native record. Follow a rejected restore through the existing validation, transaction and outbox path and repair that transition. Keep ordinary writes to deleted records subject to their established rules.
 
 

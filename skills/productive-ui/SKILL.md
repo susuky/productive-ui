@@ -75,10 +75,10 @@ Choose checks from what changed. Common rules above apply throughout; open a dee
 
 | Changed consequence | Verification |
 |---|---|
-| Composition, type or controls | Matched populated/default and active frames; actual wrapping, clipping, focus and completion on desktop, 390px, 320px and the relevant short viewport |
+| Composition, type or controls | Matched populated/default and active frames; actual wrapping, clipping, focus, taps on both the label and inner edges, and completion on desktop, 390px, 320px and the relevant short viewport |
 | Editing or correction | Native selection, typing, composition, Save, Undo/Redo, switching away and continuing; complete resulting text and history |
 | Async requests or synchronization | The affected pending/failure/retry path, a later acknowledgment and newer or neighboring pending work |
-| Storage, offline behavior or installation updates | The affected failed write, whole-browser/server restart, offline return or existing installation update |
+| Storage, offline behavior or installation updates | The affected failed write, concurrent edits from a stale tab for shared storage, whole-browser/server restart, offline return or existing installation update |
 | Native transfer or recipient delivery | Complete export into an empty recipient workspace, a useful next edit, full native values and original media |
 
 For affected web surfaces, execute the [task accessibility pass](references/accessibility.md#finish-with-exercised-evidence) and [viewport pass](references/measure.md#inspect-the-changed-layout-across-widths): expose the actual state, run the existing rendered audit with axe, inspect the paint and operate completion. Use both [200% text enlargement modes](references/measure.md#measure-two-text-enlargement-states) on changed active layouts. Run relevant build and behavior checks; add regression coverage for a real changed behavior.
