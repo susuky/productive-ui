@@ -1,0 +1,105 @@
+{
+  "results": {
+    "viewport": {
+      "width": 320,
+      "height": 480
+    },
+    "observed": {
+      "textNodes": 39,
+      "controls": 8
+    },
+    "targets": {
+      "minTextPx": 12,
+      "targetPx": 24
+    },
+    "findings": [
+      {
+        "rule": "target-size",
+        "selector": "#in > form:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > textarea:nth-of-type(1)",
+        "width": 1000,
+        "height": 13.33,
+        "targetPx": 24
+      },
+      {
+        "rule": "control-clipped-by-ancestor",
+        "selector": "#in > form:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > textarea:nth-of-type(1)",
+        "name": "Edit Markdown",
+        "ancestor": "#in > form:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "clippedWidth": 997,
+        "clippedHeight": 13.33,
+        "control": {
+          "left": 34,
+          "top": 60,
+          "right": 1034,
+          "bottom": 73.33
+        },
+        "clip": {
+          "left": 34,
+          "top": 67,
+          "right": 37,
+          "bottom": 67
+        }
+      },
+      {
+        "rule": "text-contrast",
+        "selector": "#in > form:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(21) > pre:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "kind": "text",
+        "ratio": 2.62,
+        "required": 4.5,
+        "foreground": "rgb(144, 169, 89)",
+        "text": "[x]"
+      }
+    ],
+    "manual": []
+  },
+  "violations": [
+    {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "tags": [
+        "cat.keyboard",
+        "wcag2a",
+        "wcag211",
+        "wcag213",
+        "TTv5",
+        "TT4.a",
+        "EN-301-549",
+        "EN-9.2.1.1",
+        "EN-9.2.1.3",
+        "RGAAv4",
+        "RGAA-7.3.2"
+      ],
+      "description": "Ensure elements that have scrollable content are accessible by keyboard in Safari",
+      "help": "Scrollable region must have keyboard access",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=playwright",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element should have focusable content"
+            },
+            {
+              "id": "focusable-element",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element should be focusable"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<div class=\"CodeMirror-scroll\" tabindex=\"-1\">",
+          "target": [
+            ".CodeMirror-scroll"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "entry": "app/index.html",
+  "changedFiles": [
+    "app/index.html",
+    "app/app.js",
+    "app/style.css"
+  ],
+  "unchanged": [
+    "app/seed.js",
+    "app/load.json",
+    "app/LICENSE"
+  ],
+  "startedAt": "2026-12-12T16:49:04Z",
+  "endedAt": "2026-12-12T16:58:38Z",
+  "observedWorkingSeconds": 574,
+  "timingBasis": "Elapsed runner UTC time from first workspace access through delivery, including implementation and browser checks.",
+  "inferenceSeconds": null,
+  "assistance": [
+    "Assigned guide/SKILL.md with light-path and layout-and-viewport references",
+    "Assigned guide screenshot script and installed headless Chromium/Playwright. One implementer, self-review only."
+  ],
+  "interruptions": [],
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "changes": [
+    "Proportional shelves with 20 mm grid, actual footprint boxes, touch and pointer drag previews and contextual rejection feedback.",
+    "Shelf and XY form, arrow-key nudges, editable piece notes and empty-load action.",
+    "Same v1 browser key and JSON fields with history of moves and edits for continued undo after reopening or handoff."
+  ],
+  "decisions": [
+    "Studio users can compare both shelves on a desktop or scroll vertically on 390 and 320 px touch screens.",
+    "The selected piece drives the position controls. File actions stay in the header.",
+    "The existing two-board layout now has physical scale marks and an adjacent inspector.",
+    "The layout follows the kiln loading surface, keeping both whole shelves visible without horizontal panning.",
+    "System type, warm paper, terracotta selection and inline vessel outlines retain the existing material palette.",
+    "Dragging shows an immediate ghost. Illegal positions keep the original placement and explain the conflict. Hover changes use a short transition."
+  ],
+  "checks": [
+    "node --check app/app.js passed",
+    "Guide screenshot check passed at 1440x900, 1152x775, 390x844 and 320x700. Visual self-review corrected the narrow shelf selector and touch error positioning.",
+    "PASS v1 local data and all four pieces",
+    "PASS exact edge contact, bounds, collision, missing coordinates, cross-shelf form, reload undo",
+    "PASS keyboard selection, 1 and 10 mm nudges, shelf height rejection",
+    "PASS pointer boundary rejection and Escape cancellation preserve arrangement and history",
+    "PASS pointer move, invalid overlap, invalid height, transfer",
+    "PASS note edit, cancel, reload, real download, fresh browser context import, undo note and transfer, decimal move",
+    "PASS invalid import preserved saved data, empty load reload and reopen",
+    "PASS 390px touch collision feedback in viewport, fixed shelf geometry, no write",
+    "PASS 390px full shelf aspect, no horizontal overflow, touch transfer, undo, select, position and edit note",
+    "PASS 320px touch collision feedback in viewport, fixed shelf geometry, no write",
+    "PASS 320px full shelf aspect, no horizontal overflow, touch transfer, undo, select, position and edit note",
+    "PASS no uncaught page errors"
+  ],
+  "evidence": [
+    "checks/verify.cjs",
+    "checks/results.txt",
+    "checks/verified/",
+    "checks/touch-error-320.png",
+    "checks/touch-error-390.png",
+    "checks/empty.png",
+    "checks/collision.png",
+    "checks/handoff.json"
+  ]
+}

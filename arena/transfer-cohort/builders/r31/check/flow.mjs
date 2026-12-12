@@ -1,0 +1,161 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {auditInterface} from '../guide/scripts/audit-interface.mjs';
+import AxeBuilder from '@axe-core/playwright';
+const app='file://'+process.cwd()+'/app/index.html';
+const seed=JSON.parse(fs.readFileSync('app/load.json'));
+const b=await chromium.launch();
+const errors=[];
+async function open(width=1320,height=850,touch=false){
+ const c=await b.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch});
+ const p=await c.newPage();
+ p.setDefaultTimeout(2600);
+ p.on('pageerror',e=>errors.push(e.message));
+ await p.goto(app);
+ return p;
+}
+const model=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('ceramic-shelves-v1')));
+const read=async (p,i=0)=>(await model(p)).pieces[i];
+const pos=async(p,i=0)=>{const m=await read(p,i);return [m.shelfId,m.x,m.y]};
+const exact=async(p,x,y,s='S1')=>{
+ await p.selectOption('#shelf',s);
+ await p.fill('#x',String(x));await p.fill('#y',String(y));
+ await p.click('#move');
+};
+async function audit(p,state){
+ const a=await p.evaluate(auditInterface);
+ const ax=await new AxeBuilder({page:p}).analyze();
+ console.log(state,'audit',a.findings.length,'axe',ax.violations.map(v=>v.id));
+}
+const filename='check/transfer.json';
+async function transfer(p,file=filename){
+ const download=p.waitForEvent('download');await p.click('#download');await (await download).saveAs(file);
+ return JSON.parse(fs.readFileSync(file));
+}
+async function load(p,data){
+ await p.setInputFiles('#import',typeof data==='string'?data:{name:'test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
+ await p.waitForTimeout(80);
+}
+async function move(p,id,i,x,y,edge=.5){
+ const a=await p.locator('[data-piece="'+id+'"]').boundingBox();
+ const z=await p.locator('.board').nth(i).boundingBox();
+ await p.mouse.move(a.x+a.width*edge,a.y+a.height*edge);
+ await p.mouse.down();
+ await p.mouse.move(z.x+z.width*x/420+a.width*edge,z.y+z.height*y/360+a.height*edge,{steps:9});
+ assert.equal(await p.locator('.ghost').count(),1);
+ if(id==='P02')await p.screenshot({path:'check/conflict.png'});
+ await p.mouse.up();
+}
+try{
+const p=await open();
+await load(p,'check/original.json');
+assert.equal((await read(p,2)).note,seed.pieces[2].note+'\nFoam');
+await p.evaluate(raw=>localStorage.setItem('ceramic-shelves-v1',raw),fs.readFileSync('check/original.json','utf8'));
+await p.reload();
+assert.equal(await p.locator('.note-copy').nth(2).innerText(),seed.pieces[2].note+'\nFoam');
+await exact(p,70,135);
+assert.deepEqual(await pos(p),['S1',70,135]);
+for(const [x,y,message] of [[71,135,'Overlaps P03'],[301,0,'Outside'],[-1,0,'Outside'],[0,241,'Outside'],['',30,'Enter']]){
+ const before=await model(p);
+ await exact(p,x,y);
+ assert((await p.innerText('#problem')).includes(message));
+ assert.deepEqual(await model(p),before);
+}
+await audit(p,'invalid placement');
+await p.click('#reset');
+await exact(p,0,240);
+assert.deepEqual(await pos(p),['S1',0,240]);
+await p.reload();await p.click('#undo');assert.deepEqual(await pos(p),['S1',70,135]);
+await p.reload();await p.click('#redo');assert.deepEqual(await pos(p),['S1',0,240]);
+console.log('legacy data, exact adjacency, bounds, overlap, reload, undo, redo passed');
+await p.click('[data-piece=P02]');
+await exact(p,0,0);
+assert.match(await p.innerText('#problem'),/230.*160/);
+const before=await model(p);
+await move(p,'P02',0,150,30);
+assert.match(await p.locator('.feedback').first().innerText(),/230.*160/);
+assert.deepEqual(await model(p),before);
+await move(p,'P01',1,270,200,.07);
+let [s,x,y]=await pos(p);
+console.log('Drag across:',s,x,y);
+assert(s==='S2' && Math.abs(x-270)<2 && Math.abs(y-200)<2);
+await move(p,'P01',1,50,195);
+[s,x,y]=await pos(p);
+assert(s==='S2' && Math.abs(x-50)<2 && Math.abs(y-195)<2);
+const same=await model(p);
+await move(p,'P01',1,10,20);
+assert.match(await p.locator('.feedback').last().innerText(),/Overlaps P02/);
+assert.deepEqual(await model(p),same);
+await move(p,'P01',1,310,160);
+assert.match(await p.locator('.feedback').last().innerText(),/Outside/);
+assert.deepEqual(await model(p),same);
+await p.focus('[data-piece=P01]');
+await p.keyboard.press('ArrowRight');assert.equal((await read(p)).x,x+1);
+await p.keyboard.press('Shift+ArrowDown');assert.equal((await read(p)).y,y+10);
+await p.keyboard.press('Control+z');assert.equal((await read(p)).y,y);
+await p.keyboard.press('Control+Shift+z');assert.equal((await read(p)).y,y+10);
+await p.keyboard.press('Enter');
+assert.equal(await p.evaluate(()=>document.activeElement.id),'shelf');
+await p.keyboard.press('ArrowUp');
+await p.keyboard.press('Tab');await p.keyboard.press('Control+a');await p.keyboard.type('0.5');
+await p.keyboard.press('Tab');await p.keyboard.press('Control+a');await p.keyboard.type('2.8');await p.keyboard.press('Enter');
+assert.deepEqual(await pos(p),['S1',.5,2.8]);
+console.log('drag near edge & cross, rejection, keyboard moves, decimal form passed');
+const note='Glaze 啞光\n"Mark" & score <5>  ';
+await p.click('[data-note=P04]');
+await p.fill('textarea',note);
+await audit(p,'note editor');
+await p.click('[value=save]');
+assert.equal((await read(p,3)).note,note);
+assert.equal(await p.evaluate(()=>document.activeElement.dataset.note),'P04');
+await p.click('[data-note=P01]');await p.fill('textarea','unsaved');await p.click('[value=cancel]');
+assert.equal((await read(p)).note,seed.pieces[0].note);
+const data=await transfer(p);
+assert.deepEqual(await model(p),data);
+assert.equal(data.pieces[2].note,seed.pieces[2].note+'\nFoam');
+assert.deepEqual(data.shelves,seed.shelves);
+assert.deepEqual(data.pieces[1],seed.pieces[1]);
+const q=await open(390,780);
+await load(q,filename);
+assert.deepEqual(await model(q),data);
+await q.reload();await q.click('#undo');assert.equal((await read(q,3)).note,seed.pieces[3].note);
+await q.click('#edit');await q.click('[value=save]');assert(await q.isEnabled('#redo'));
+await q.reload();await q.click('#redo');assert.equal((await read(q,3)).note,note);
+await q.click('#undo');await q.click('#undo');
+assert.deepEqual(await pos(q),['S2',x+1,y+10]);
+await q.click('[data-piece=P01]');
+await q.screenshot({path:'check/active390.png'});
+await exact(q,300,240,'S2');
+assert.deepEqual(await pos(q),['S2',300,240]);
+assert(await q.isDisabled('#redo'));
+const second=await transfer(q,'check/second.json');
+const r=await open(320,568);
+await load(r,'check/second.json');await r.reload();
+assert.deepEqual(await model(r),second);
+await r.click('#undo');assert.deepEqual(await pos(r),['S2',x+1,y+10]);
+console.log('note editing, cancel, focus return, actual exports, two fresh imports, continued history passed');
+const prior=await model(r);
+await load(r,{oops:1});assert.deepEqual(await model(r),prior);
+await load(r,{...seed,pieces:[]});await r.reload();
+assert.equal(await r.locator('.foot').count(),0);
+assert.equal(await r.locator('.empty:visible').count(),2);
+assert.equal((await transfer(r,'check/empty.json')).pieces.length,0);
+await r.screenshot({path:'check/empty.png',fullPage:true});await audit(r,'empty');
+await load(r,filename);
+assert.deepEqual(await model(r),data);
+await p.evaluate(()=>{Storage.prototype.setItem=function(){throw new Error('storage full')}});
+await exact(p,5,5);
+assert.match(await p.innerText('#problem'),/save/);
+assert.deepEqual(await model(p),data);
+await p.click('#edit');await p.fill('textarea','retain');await p.click('[value=save]');
+assert(await p.locator('dialog').isVisible());
+assert.equal(await p.inputValue('textarea'),'retain');
+assert.deepEqual(await model(p),data);
+await p.evaluate(()=>delete Storage.prototype.setItem);
+await p.reload();
+await exact(p,5,5);
+assert.deepEqual(await pos(p),['S1',5,5]);
+console.log('invalid import, empty load and recovery, failed storage retained state, reload and retry passed');
+assert.deepEqual(errors,[]);
+}finally{await b.close()}

@@ -1,0 +1,40 @@
+{
+  "entry": "app/index.html",
+  "changedFiles": [
+    "app/index.html",
+    "app/app.js",
+    "app/style.css",
+    "checks.cjs",
+    "review1100.png",
+    "review320.png",
+    "review810.png",
+    "screen1366.png",
+    "screen320.png",
+    "screen390.png"
+  ],
+  "changes": [
+    "Linked two measured shelf views, ceramic illustrations and the piece inventory with pointer drag, touch drag, tap-to-center, keyboard nudging and an exact shelf/X/Y form. Each outline is the full rectangular footprint.",
+    "Applied shared bounds, clearance and overlap rules. Failed drops show the reason on the target shelf. Failed coordinate changes keep the entered values beside an error.",
+    "Retained the original browser key, note dialog, JSON file format, original data and license. Added reversible move and note history to local saves and JSON. Empty loads can open another file."
+  ],
+  "checks": [
+    "node checks.cjs exited 0 using headless Chromium 159. Original data preserved. Both boards within page width at 15 viewport widths from 320 to 1440 px.",
+    "Passed same-shelf offset and cross-shelf pointer drags, collision, out-of-bounds, wrong clearance and Escape cancellation with unchanged persisted data after failed actions.",
+    "Passed legal edge contact, negative and excessive coordinates, missing X, fractional coordinates, keyboard arrows, Shift nudging, undo/redo after reload and redo clearing.",
+    "Passed note save/cancel, actual JSON download, import into fresh browser context, undo imported edits, invalid JSON retention, empty load and reopening the original load.",
+    "Passed Chromium touch input at 390 and 320 px for cross-shelf dragging, tap positioning and undo after reload. No uncaught page errors observed.",
+    "Visually inspected desktop and phone screenshots. Corrected mobile file input overflow, touch cancellation during vertical drag and placement feedback obscuring ruler labels. Reran checks and inspected final 320 px error state."
+  ],
+  "start": "2026-12-12T18:45:30+00:00",
+  "end": "2026-12-12T18:55:14+00:00",
+  "observedWorkingSeconds": 584,
+  "timingBasis": "Elapsed UTC wall time from first workspace inspection to delivery, including implementation and self-checks. Inference time unavailable.",
+  "assistance": "Independent implementation using supplied app files, WebCodex ll1 and the installed Playwright with headless Chromium. No other worker or design guide.",
+  "interruptions": [],
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  }
+}

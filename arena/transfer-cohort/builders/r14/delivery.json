@@ -1,0 +1,30 @@
+{
+  "entry": "app/index.html",
+  "changedFiles": [
+    "app/index.html",
+    "app/style.css",
+    "app/app.js",
+    "app/ceramics.js"
+  ],
+  "checks": [
+    "Ran the supplied note editor, reload, native JSON export and import using the original local entry. Preserved the input in original/.",
+    "Rendered side-by-side editing and a top editor with actual content at 1366×768, 390×844 and 320×568. Applied X=55 in each. Kept both shelves first with a desktop side editor and phone position link.",
+    "Ran node --check app/app.js and headless Chromium via file URLs. Ran checks/flow.cjs and checks/adjacent.cjs.",
+    "Verified offset pointer movement on one shelf and across shelves. Tested overlap, bounds, height clearance, edge contact, blank and negative coordinates. Fixed post-drop click dismissing the inline failure and replayed all three rejected drags. Saved first results in checks/first-flow.log and checks/first-*.png.",
+    "Dispatched Chromium touch gestures at 320×568 and 390×844. Both moved P01 from (20,20) to (53,200). Tested keyboard shelf selection, coordinates, arrows, Ctrl+Z and exact right/bottom contact on S2 at (300,240).",
+    "Verified inherited browser data, failed position and note writes with retry, note cancellation, multiline Unicode note, reload, undo/redo, unchanged save and branching after undo. Compared downloaded JSON with saved data in a fresh browser context including neighbors, history and continued editing. Tested malformed and empty loads and reopening.",
+    "Ran checks/audit.mjs with bundled auditInterface on initial, active, note and both 200% text modes and AxeBuilder on initial, active and note at widths 1366, 1024, 390 and 320. Zero reported violations or horizontal page overflow. Inspected desktop and phone renders, including the enlarged short phone and final edge placement."
+  ],
+  "observedWorkingSeconds": 567,
+  "startedAt": "2026-12-12T17:14:27Z",
+  "endedAt": "2026-12-12T17:23:54Z",
+  "timeBasis": "Elapsed UTC time on the runner from first workspace inspection through completed checks. Inference time was not reported separately.",
+  "assistance": "One builder using the assigned local guide, WebCodex runner, supplied source, installed Playwright and axe. No additional workers, reviewers or external design services.",
+  "interruptions": [],
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  }
+}

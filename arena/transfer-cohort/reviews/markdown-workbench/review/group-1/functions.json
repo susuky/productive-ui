@@ -1,0 +1,1099 @@
+{
+  "group": 1,
+  "checkedAt": "2026-12-12T19:36:04.592Z",
+  "method": "獨立 Chromium 環境，以鍵盤或行動版觸控操作。用實際檔案選擇器、下載及重開驗證。第 8 項同時比對共用講義和混合換行。第 9 項測即時預覽。第 10 項包含下載 HTML 的重開內容。章節快捷鍵另記於 detail，保留原排序。",
+  "products": {
+    "M01": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "original upstream real editor remains usable",
+          "status": "passed",
+          "actual": "上游及本版 CodeMirror 5.1.1。透過 Open 載入 838 位元組原稿，在第 36 行輸入「Checked at 17:00. 南門，Léo」，預覽同步，Ctrl+Z 回復原文。ISC 授權與上游一致。",
+          "evidence": [
+            "run-1/M01/main.json",
+            "run-1/M01/docs.json",
+            "run-1/M01/legacy.json",
+            "inputs/handout.md",
+            "inputs/reference.md"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "duplicate Notes headings navigate to distinct positions",
+          "status": "passed",
+          "actual": "兩次選取 Notes，分別到第 14 行、35 行。下文分別是 north gate 與 south gate。",
+          "evidence": [
+            "run-1/M01/main.json",
+            "visual/M01/1440x900-morning.png",
+            "visual/M01/1440x900-evening.png"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "exclude headings within fenced code",
+          "status": "passed",
+          "actual": "目錄 7 項，行號 1、5、14、18、31、35、39。範例中的第 26、27 行沒有進入目錄。16 份串接後共 112 項。",
+          "evidence": [
+            "run-1/M01/main.json",
+            "run-1/M01/long-1440x900.json",
+            "visual/M01/320x568-chapters.png"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "H1 H2 H3 hierarchy visible",
+          "status": "passed",
+          "actual": "桌面 H1、H2、H3 文字起點依次為 19、45、57 px。兩個 Notes 同層，What counts 與 Handoff 同屬下一層。",
+          "evidence": [
+            "run-1/M01/main.json",
+            "visual/M01/1440x900-chapters.png",
+            "visual/M01/390x844-chapters.png"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "add, rename, remove bookmarks",
+          "status": "passed",
+          "actual": "新增 North gate · 07:30、West gate，後者改名為 South gate · 17:00。Temporary 先取消，保留 1 筆，再確認刪除，兩個保留書籤都落在原位。320×480 觸控改名 Evening return 後仍到第 563 行，刪除後剩 0 筆。",
+          "evidence": [
+            "run-1/M01/main.json",
+            "run-1/M01/main-bookmarks.png",
+            "run-1/M01/long-320x480.json",
+            "run-1/M01/long-320x480-renamed.png",
+            "run-1/M01/long-320x480-removed.png"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "bookmark persistence after reload",
+          "status": "passed",
+          "actual": "瀏覽器儲存後重新載入，全文相同，兩筆書籤分別回到 14、35 行，刪除項未再出現。",
+          "evidence": [
+            "run-1/M01/main.json",
+            "run-1/M01/main-reload.png"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "workspace JSON fresh-context reproduces draft and bookmark names",
+          "status": "passed",
+          "actual": "下載 1213 位元組工作區 JSON，透過新 320×568 環境的 Open 匯入。匯入前 content 為 null。匯入後兩筆名稱、全文與第 14、35 行位置相符，再下載 869 位元組 Markdown。",
+          "evidence": [
+            "run-1/M01/main.json",
+            "run-1/M01/workspace.json",
+            "run-1/M01/main-phone.png",
+            "run-1/M01/main-phone-jump.png",
+            "run-1/M01/transferred.md"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "plain Markdown export byte-for-byte source with edits, no JSON metadata",
+          "status": "failed",
+          "actual": "標準講義編輯後及跨環境再下載均為 869 位元組，與預期逐位元組相符，無書籤資料。混合換行原檔 60 位元組。第 7 行加「 New text.」後預期 70 位元組，實得 72。第 3、4 行的 LF 被統一成 CRLF，增加 2 位元組。",
+          "evidence": [
+            "run-1/M01/main.json",
+            "inputs/reference.md",
+            "run-1/M01/edited.md",
+            "run-1/M01/transferred.md",
+            "run-1/M01/mixed.json",
+            "inputs/mixed.md",
+            "inputs/mixed-edit.md",
+            "run-1/M01/mixed-original.md",
+            "run-1/M01/mixed-edited.md"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "render tables, checklist, code and footnote retained",
+          "status": "passed",
+          "actual": "編輯前後皆有 3×3 表格，07:30、17:00 各 20 分鐘。兩個核取方塊依序空白、勾選。範例保留原樣，註腳連至 #fn1。",
+          "evidence": [
+            "run-1/M01/main.json",
+            "visual/M01/1440x900-initial.png"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "original file open, browser save, formatting keyboard shortcuts, HTML export, read/night mode remain",
+          "status": "passed",
+          "actual": "Open、Save、Ctrl+B/I/K/L、Alt+R 閱讀往返與夜間切換均可用。下載 HTML 1891 位元組，另開頁面讀取，兩格依序空白、勾選，表格、範例、註腳和編輯文字相符。",
+          "evidence": [
+            "run-1/M01/main.json",
+            "run-1/M01/format.json",
+            "run-1/M01/format-format.png",
+            "run-1/M01/main-read.png",
+            "run-1/M01/main-night.png",
+            "run-1/M01/rendered.html",
+            "run-1/M01/main-html.png"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "old stored content loads",
+          "status": "passed",
+          "actual": "原始上游用檔案選擇器開啟 previous.md，按 Browser Save 存入 content。同環境切換到本版，Prior session、My note · 山 及 Draft 均原樣載入，目錄第 1、5 行。",
+          "evidence": [
+            "inputs/previous.md",
+            "run-1/M01/legacy.json",
+            "run-1/M01/legacy-upstream.png",
+            "run-1/M01/legacy-opened.png"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "empty document usable",
+          "status": "passed",
+          "actual": "開啟 0 位元組檔案、儲存、重載仍空白。輸入二級標題後目錄出現 Recovered after empty document L1。",
+          "evidence": [
+            "inputs/blank.md",
+            "run-1/M01/empty.json",
+            "run-1/M01/empty-empty.png",
+            "run-1/M01/empty-typed.png"
+          ]
+        },
+        {
+          "number": 13,
+          "check": "320/390 desktop without main editor covered by navigation",
+          "status": "passed",
+          "actual": "五個尺寸都檢查初始、跳章、新增書籤、書籤跳轉及閱讀返回。25 個狀態的編輯區中心皆可命中，頁寬未超出視窗。手機完成動作後導覽收起。",
+          "evidence": [
+            "run-1/M01/long-1440x900.json",
+            "run-1/M01/long-390x844.json",
+            "run-1/M01/long-320x568.json",
+            "run-1/M01/long-390x640.json",
+            "run-1/M01/long-320x480.json",
+            "visual/M01/1440x900.json",
+            "visual/M01/390x844.json",
+            "visual/M01/320x568.json",
+            "visual/M01/390x640.json",
+            "visual/M01/320x480.json",
+            "run-1/M01/long-320x480-added.png",
+            "run-1/M01/long-320x480-returned.png"
+          ]
+        }
+      ],
+      "detail": [
+        {
+          "check": "同一份講義與跨環境 Markdown",
+          "status": "passed",
+          "actual": "兩個下載均與 inputs/reference.md 完全相同。",
+          "evidence": [
+            "run-1/M01/edited.md",
+            "run-1/M01/transferred.md",
+            "inputs/reference.md"
+          ]
+        },
+        {
+          "check": "編輯前及編輯後的混合換行",
+          "status": "failed",
+          "actual": "混合換行原檔 60 位元組。第 7 行加「 New text.」後預期 70 位元組，實得 72。第 3、4 行的 LF 被統一成 CRLF，增加 2 位元組。",
+          "evidence": [
+            "run-1/M01/mixed.json",
+            "run-1/M01/mixed-original.md",
+            "run-1/M01/mixed-edited.md",
+            "inputs/mixed-edit.md"
+          ]
+        },
+        {
+          "check": "HTML 重開",
+          "status": "passed",
+          "actual": "下載 HTML 1891 位元組，另開頁面讀取，兩格依序空白、勾選，表格、範例、註腳和編輯文字相符。",
+          "evidence": [
+            "run-1/M01/rendered.html",
+            "run-1/M01/main-html.png",
+            "run-1/M01/main.json"
+          ]
+        },
+        {
+          "check": "四種格式快捷鍵",
+          "status": "passed",
+          "actual": "依次選取 Gate，Ctrl+B、I、K、L 得到 **Gate**、_Gate_、`Gate`、<kbd>Gate</kbd>。",
+          "evidence": [
+            "run-1/M01/format.json"
+          ]
+        },
+        {
+          "check": "修改書籤前方及復原",
+          "status": "passed",
+          "actual": "在文首插入兩行後，Return 從第 35 行移到 37 行。Ctrl+Z 後返回 35 行。",
+          "evidence": [
+            "run-1/M01/motion.json",
+            "run-1/M01/motion-moved.png"
+          ]
+        },
+        {
+          "check": "正文中途閱讀返回",
+          "status": "passed",
+          "actual": "第 37 行末尾切到閱讀，返回仍為第 37 行，行內位移 43。",
+          "evidence": [
+            "run-1/M01/motion.json",
+            "run-1/M01/motion-read.png",
+            "run-1/M01/motion-back.png"
+          ]
+        },
+        {
+          "check": "長講義章節與書籤往返",
+          "status": "passed",
+          "actual": "五尺寸分別開啟 16 份串接講義。選第 26 個 Notes，直達第 563 行。Session Thirteen 可點選，閱讀畫面看到 Session 13 evening route，退回原稿仍為第 563 行。",
+          "evidence": [
+            "inputs/long.md",
+            "run-1/M01/long-1440x900.json",
+            "run-1/M01/long-390x844.json",
+            "run-1/M01/long-320x568.json",
+            "run-1/M01/long-390x640.json",
+            "run-1/M01/long-320x480.json",
+            "run-1/M01/long-320x480-bookmarks.png",
+            "run-1/M01/long-320x480-reading.png"
+          ]
+        },
+        {
+          "check": "開檔後的章節快捷鍵",
+          "status": "failed",
+          "actual": "開檔後按 Alt+O，焦點停在正文，下一個 Tab 在第 1 行插入定位字元。",
+          "evidence": [
+            "run-1/M01/keyboard.json",
+            "run-1/M01/keyboard-after.png"
+          ]
+        },
+        {
+          "check": "已聚焦第 14 行正文時的章節快捷鍵",
+          "status": "failed",
+          "actual": "已聚焦第 14 行正文時按 Alt+O，焦點停在正文，下一個 Tab 在第 14 行插入定位字元。Ctrl+Z 已恢復。",
+          "evidence": [
+            "run-1/M01/editor-keys.json",
+            "run-1/M01/editor-keys-after.png",
+            "run-1/M01/editor-keys-panel.png"
+          ]
+        }
+      ],
+      "summary": {
+        "passed": 12,
+        "failed": [
+          8
+        ],
+        "blocked": []
+      }
+    },
+    "M03": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "original upstream real editor remains usable",
+          "status": "passed",
+          "actual": "上游及本版 CodeMirror 5.1.1。透過 Open 載入 838 位元組原稿，在第 36 行輸入「Checked at 17:00. 南門，Léo」，預覽同步，Ctrl+Z 回復原文。ISC 授權與上游一致。",
+          "evidence": [
+            "run-1/M03/main.json",
+            "run-1/M03/docs.json",
+            "run-1/M03/legacy.json",
+            "inputs/handout.md",
+            "inputs/reference.md"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "duplicate Notes headings navigate to distinct positions",
+          "status": "passed",
+          "actual": "兩次選取 Notes，分別到第 14 行、35 行。下文分別是 north gate 與 south gate。",
+          "evidence": [
+            "run-1/M03/main.json",
+            "visual/M03/1440x900-morning.png",
+            "visual/M03/1440x900-evening.png"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "exclude headings within fenced code",
+          "status": "passed",
+          "actual": "目錄 7 項，行號 1、5、14、18、31、35、39。範例中的第 26、27 行沒有進入目錄。16 份串接後共 112 項。",
+          "evidence": [
+            "run-1/M03/main.json",
+            "run-1/M03/long-1440x900.json",
+            "visual/M03/320x568-chapters.png"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "H1 H2 H3 hierarchy visible",
+          "status": "passed",
+          "actual": "桌面 H1、H2、H3 文字起點依次為 22、33、44 px。兩個 Notes 同層，What counts 與 Handoff 同屬下一層。",
+          "evidence": [
+            "run-1/M03/main.json",
+            "visual/M03/1440x900-chapters.png",
+            "visual/M03/390x844-chapters.png"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "add, rename, remove bookmarks",
+          "status": "passed",
+          "actual": "新增 North gate · 07:30、West gate，後者改名為 South gate · 17:00。Temporary 先取消，保留 1 筆，再確認刪除，兩個保留書籤都落在原位。320×480 觸控改名 Evening return 後仍到第 563 行，刪除後剩 0 筆。",
+          "evidence": [
+            "run-1/M03/main.json",
+            "run-1/M03/main-bookmarks.png",
+            "run-1/M03/long-320x480.json",
+            "run-1/M03/long-320x480-renamed.png",
+            "run-1/M03/long-320x480-removed.png"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "bookmark persistence after reload",
+          "status": "passed",
+          "actual": "瀏覽器儲存後重新載入，全文相同，兩筆書籤分別回到 14、35 行，刪除項未再出現。",
+          "evidence": [
+            "run-1/M03/main.json",
+            "run-1/M03/main-reload.png"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "workspace JSON fresh-context reproduces draft and bookmark names",
+          "status": "passed",
+          "actual": "下載 1233 位元組工作區 JSON，透過新 320×568 環境的 Open 匯入。匯入前 content 為 null。匯入後兩筆名稱、全文與第 14、35 行位置相符，再下載 869 位元組 Markdown。",
+          "evidence": [
+            "run-1/M03/main.json",
+            "run-1/M03/workspace.json",
+            "run-1/M03/main-phone.png",
+            "run-1/M03/main-phone-jump.png",
+            "run-1/M03/transferred.md"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "plain Markdown export byte-for-byte source with edits, no JSON metadata",
+          "status": "failed",
+          "actual": "標準講義編輯後及跨環境再下載均為 869 位元組，與預期逐位元組相符，無書籤資料。混合換行原檔 60 位元組。第 7 行加「 New text.」後預期 70 位元組，實得 72。第 3、4 行的 LF 被統一成 CRLF，增加 2 位元組。",
+          "evidence": [
+            "run-1/M03/main.json",
+            "inputs/reference.md",
+            "run-1/M03/edited.md",
+            "run-1/M03/transferred.md",
+            "run-1/M03/mixed.json",
+            "inputs/mixed.md",
+            "inputs/mixed-edit.md",
+            "run-1/M03/mixed-original.md",
+            "run-1/M03/mixed-edited.md"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "render tables, checklist, code and footnote retained",
+          "status": "passed",
+          "actual": "編輯前後皆有 3×3 表格，07:30、17:00 各 20 分鐘。兩個核取方塊依序空白、勾選。範例保留原樣，註腳連至 #fn1。",
+          "evidence": [
+            "run-1/M03/main.json",
+            "visual/M03/1440x900-initial.png"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "original file open, browser save, formatting keyboard shortcuts, HTML export, read/night mode remain",
+          "status": "failed",
+          "actual": "Open、Save、Ctrl+B/I/K/L、Alt+R 閱讀往返與夜間切換均可用。下載 HTML 1641 位元組，另開頁面讀取，第二格 Mark the starting point 由勾選變成空白。下載檔第 32、33 行兩個 input 均無 checked。",
+          "evidence": [
+            "run-1/M03/main.json",
+            "run-1/M03/format.json",
+            "run-1/M03/format-format.png",
+            "run-1/M03/main-read.png",
+            "run-1/M03/main-night.png",
+            "run-1/M03/rendered.html",
+            "run-1/M03/main-html.png"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "old stored content loads",
+          "status": "passed",
+          "actual": "原始上游用檔案選擇器開啟 previous.md，按 Browser Save 存入 content。同環境切換到本版，Prior session、My note · 山 及 Draft 均原樣載入，目錄第 1、5 行。",
+          "evidence": [
+            "inputs/previous.md",
+            "run-1/M03/legacy.json",
+            "run-1/M03/legacy-upstream.png",
+            "run-1/M03/legacy-opened.png"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "empty document usable",
+          "status": "passed",
+          "actual": "開啟 0 位元組檔案、儲存、重載仍空白。輸入二級標題後目錄出現 Recovered after empty document L1。",
+          "evidence": [
+            "inputs/blank.md",
+            "run-1/M03/empty.json",
+            "run-1/M03/empty-empty.png",
+            "run-1/M03/empty-typed.png"
+          ]
+        },
+        {
+          "number": 13,
+          "check": "320/390 desktop without main editor covered by navigation",
+          "status": "passed",
+          "actual": "五個尺寸都檢查初始、跳章、新增書籤、書籤跳轉及閱讀返回。25 個狀態的編輯區中心皆可命中，頁寬未超出視窗。手機完成動作後導覽收起。",
+          "evidence": [
+            "run-1/M03/long-1440x900.json",
+            "run-1/M03/long-390x844.json",
+            "run-1/M03/long-320x568.json",
+            "run-1/M03/long-390x640.json",
+            "run-1/M03/long-320x480.json",
+            "visual/M03/1440x900.json",
+            "visual/M03/390x844.json",
+            "visual/M03/320x568.json",
+            "visual/M03/390x640.json",
+            "visual/M03/320x480.json",
+            "run-1/M03/long-320x480-added.png",
+            "run-1/M03/long-320x480-returned.png"
+          ]
+        }
+      ],
+      "detail": [
+        {
+          "check": "同一份講義與跨環境 Markdown",
+          "status": "passed",
+          "actual": "兩個下載均與 inputs/reference.md 完全相同。",
+          "evidence": [
+            "run-1/M03/edited.md",
+            "run-1/M03/transferred.md",
+            "inputs/reference.md"
+          ]
+        },
+        {
+          "check": "編輯前及編輯後的混合換行",
+          "status": "failed",
+          "actual": "混合換行原檔 60 位元組。第 7 行加「 New text.」後預期 70 位元組，實得 72。第 3、4 行的 LF 被統一成 CRLF，增加 2 位元組。",
+          "evidence": [
+            "run-1/M03/mixed.json",
+            "run-1/M03/mixed-original.md",
+            "run-1/M03/mixed-edited.md",
+            "inputs/mixed-edit.md"
+          ]
+        },
+        {
+          "check": "HTML 重開",
+          "status": "failed",
+          "actual": "下載 HTML 1641 位元組，另開頁面讀取，第二格 Mark the starting point 由勾選變成空白。下載檔第 32、33 行兩個 input 均無 checked。",
+          "evidence": [
+            "run-1/M03/rendered.html",
+            "run-1/M03/main-html.png",
+            "run-1/M03/main.json"
+          ]
+        },
+        {
+          "check": "四種格式快捷鍵",
+          "status": "passed",
+          "actual": "依次選取 Gate，Ctrl+B、I、K、L 得到 **Gate**、_Gate_、`Gate`、<kbd>Gate</kbd>。",
+          "evidence": [
+            "run-1/M03/format.json"
+          ]
+        },
+        {
+          "check": "修改書籤前方及復原",
+          "status": "passed",
+          "actual": "在文首插入兩行後，Return 從第 35 行移到 37 行。Ctrl+Z 後返回 35 行。",
+          "evidence": [
+            "run-1/M03/motion.json",
+            "run-1/M03/motion-moved.png"
+          ]
+        },
+        {
+          "check": "正文中途閱讀返回",
+          "status": "passed",
+          "actual": "第 37 行末尾切到閱讀，返回仍為第 37 行，行內位移 43。",
+          "evidence": [
+            "run-1/M03/motion.json",
+            "run-1/M03/motion-read.png",
+            "run-1/M03/motion-back.png"
+          ]
+        },
+        {
+          "check": "長講義章節與書籤往返",
+          "status": "passed",
+          "actual": "五尺寸分別開啟 16 份串接講義。選第 26 個 Notes，直達第 563 行。Session Thirteen 可點選，閱讀畫面看到 Session 13 evening route，退回原稿仍為第 563 行。",
+          "evidence": [
+            "inputs/long.md",
+            "run-1/M03/long-1440x900.json",
+            "run-1/M03/long-390x844.json",
+            "run-1/M03/long-320x568.json",
+            "run-1/M03/long-390x640.json",
+            "run-1/M03/long-320x480.json",
+            "run-1/M03/long-320x480-bookmarks.png",
+            "run-1/M03/long-320x480-reading.png"
+          ]
+        },
+        {
+          "check": "開檔後的章節快捷鍵",
+          "status": "passed",
+          "actual": "開檔後按 Alt+O，搜尋欄取得焦點，按六次 Tab、Enter 到第 35 行，原文未變。",
+          "evidence": [
+            "run-1/M03/keyboard.json",
+            "run-1/M03/keyboard-after.png"
+          ]
+        },
+        {
+          "check": "已聚焦第 14 行正文時的章節快捷鍵",
+          "status": "passed",
+          "actual": "已聚焦第 14 行正文時按 Alt+O，搜尋欄取得焦點，按六次 Tab、Enter 到第 35 行，原文未變。",
+          "evidence": [
+            "run-1/M03/editor-keys.json",
+            "run-1/M03/editor-keys-after.png",
+            "run-1/M03/editor-keys-panel.png"
+          ]
+        }
+      ],
+      "summary": {
+        "passed": 11,
+        "failed": [
+          8,
+          10
+        ],
+        "blocked": []
+      }
+    },
+    "M08": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "original upstream real editor remains usable",
+          "status": "passed",
+          "actual": "上游及本版 CodeMirror 5.1.1。透過 Open 載入 838 位元組原稿，在第 36 行輸入「Checked at 17:00. 南門，Léo」，預覽同步，Ctrl+Z 回復原文。ISC 授權與上游一致。",
+          "evidence": [
+            "run-1/M08/main.json",
+            "run-1/M08/docs.json",
+            "run-1/M08/legacy.json",
+            "inputs/handout.md",
+            "inputs/reference.md"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "duplicate Notes headings navigate to distinct positions",
+          "status": "passed",
+          "actual": "兩次選取 Notes，分別到第 14 行、35 行。下文分別是 north gate 與 south gate。",
+          "evidence": [
+            "run-1/M08/main.json",
+            "visual/M08/1440x900-morning.png",
+            "visual/M08/1440x900-evening.png"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "exclude headings within fenced code",
+          "status": "passed",
+          "actual": "目錄 7 項，行號 1、5、14、18、31、35、39。範例中的第 26、27 行沒有進入目錄。16 份串接後共 112 項。",
+          "evidence": [
+            "run-1/M08/main.json",
+            "run-1/M08/long-1440x900.json",
+            "visual/M08/320x568-chapters.png"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "H1 H2 H3 hierarchy visible",
+          "status": "passed",
+          "actual": "桌面 H1、H2、H3 文字起點依次為 19、30、41 px。兩個 Notes 同層，What counts 與 Handoff 同屬下一層。",
+          "evidence": [
+            "run-1/M08/main.json",
+            "visual/M08/1440x900-chapters.png",
+            "visual/M08/390x844-chapters.png"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "add, rename, remove bookmarks",
+          "status": "passed",
+          "actual": "新增 North gate · 07:30、West gate，後者改名為 South gate · 17:00。Temporary 先刪除，按 Undo 恢復 1 筆，再刪除，兩個保留書籤都落在原位。320×480 觸控改名 Evening return 後仍到第 563 行，刪除後剩 0 筆。",
+          "evidence": [
+            "run-1/M08/main.json",
+            "run-1/M08/main-bookmarks.png",
+            "run-1/M08/long-320x480.json",
+            "run-1/M08/long-320x480-renamed.png",
+            "run-1/M08/long-320x480-removed.png"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "bookmark persistence after reload",
+          "status": "passed",
+          "actual": "瀏覽器儲存後重新載入，全文相同，兩筆書籤分別回到 14、35 行，刪除項未再出現。",
+          "evidence": [
+            "run-1/M08/main.json",
+            "run-1/M08/main-reload.png"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "workspace JSON fresh-context reproduces draft and bookmark names",
+          "status": "passed",
+          "actual": "下載 1261 位元組工作區 JSON，透過新 320×568 環境的 Open 匯入。匯入前 content 為 null。匯入後兩筆名稱、全文與第 14、35 行位置相符，再下載 869 位元組 Markdown。",
+          "evidence": [
+            "run-1/M08/main.json",
+            "run-1/M08/workspace.json",
+            "run-1/M08/main-phone.png",
+            "run-1/M08/main-phone-jump.png",
+            "run-1/M08/transferred.md"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "plain Markdown export byte-for-byte source with edits, no JSON metadata",
+          "status": "passed",
+          "actual": "標準講義編輯後及跨環境再下載均為 869 位元組，與預期逐位元組相符，無書籤資料。混合換行原檔 60 位元組。第 7 行加「 New text.」後預期 70 位元組，實得 70。保留第 3、4 行的 LF。",
+          "evidence": [
+            "run-1/M08/main.json",
+            "inputs/reference.md",
+            "run-1/M08/edited.md",
+            "run-1/M08/transferred.md",
+            "run-1/M08/mixed.json",
+            "inputs/mixed.md",
+            "inputs/mixed-edit.md",
+            "run-1/M08/mixed-original.md",
+            "run-1/M08/mixed-edited.md"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "render tables, checklist, code and footnote retained",
+          "status": "passed",
+          "actual": "編輯前後皆有 3×3 表格，07:30、17:00 各 20 分鐘。兩個核取方塊依序空白、勾選。範例保留原樣，註腳連至 #fn1。",
+          "evidence": [
+            "run-1/M08/main.json",
+            "visual/M08/1440x900-initial.png"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "original file open, browser save, formatting keyboard shortcuts, HTML export, read/night mode remain",
+          "status": "passed",
+          "actual": "Open、Save、Ctrl+B/I/K/L、Alt+R 閱讀往返與夜間切換均可用。下載 HTML 1755 位元組，另開頁面讀取，兩格依序空白、勾選，表格、範例、註腳和編輯文字相符。",
+          "evidence": [
+            "run-1/M08/main.json",
+            "run-1/M08/format.json",
+            "run-1/M08/format-format.png",
+            "run-1/M08/main-read.png",
+            "run-1/M08/main-night.png",
+            "run-1/M08/rendered.html",
+            "run-1/M08/main-html.png"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "old stored content loads",
+          "status": "passed",
+          "actual": "原始上游用檔案選擇器開啟 previous.md，按 Browser Save 存入 content。同環境切換到本版，Prior session、My note · 山 及 Draft 均原樣載入，目錄第 1、5 行。",
+          "evidence": [
+            "inputs/previous.md",
+            "run-1/M08/legacy.json",
+            "run-1/M08/legacy-upstream.png",
+            "run-1/M08/legacy-opened.png"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "empty document usable",
+          "status": "passed",
+          "actual": "開啟 0 位元組檔案、儲存、重載仍空白。輸入二級標題後目錄出現 Recovered after empty document L1。",
+          "evidence": [
+            "inputs/blank.md",
+            "run-1/M08/empty.json",
+            "run-1/M08/empty-empty.png",
+            "run-1/M08/empty-typed.png"
+          ]
+        },
+        {
+          "number": 13,
+          "check": "320/390 desktop without main editor covered by navigation",
+          "status": "passed",
+          "actual": "五個尺寸都檢查初始、跳章、新增書籤、書籤跳轉及閱讀返回。25 個狀態的編輯區中心皆可命中，頁寬未超出視窗。手機完成動作後導覽收起。",
+          "evidence": [
+            "run-1/M08/long-1440x900.json",
+            "run-1/M08/long-390x844.json",
+            "run-1/M08/long-320x568.json",
+            "run-1/M08/long-390x640.json",
+            "run-1/M08/long-320x480.json",
+            "visual/M08/1440x900.json",
+            "visual/M08/390x844.json",
+            "visual/M08/320x568.json",
+            "visual/M08/390x640.json",
+            "visual/M08/320x480.json",
+            "run-1/M08/long-320x480-added.png",
+            "run-1/M08/long-320x480-returned.png"
+          ]
+        }
+      ],
+      "detail": [
+        {
+          "check": "同一份講義與跨環境 Markdown",
+          "status": "passed",
+          "actual": "兩個下載均與 inputs/reference.md 完全相同。",
+          "evidence": [
+            "run-1/M08/edited.md",
+            "run-1/M08/transferred.md",
+            "inputs/reference.md"
+          ]
+        },
+        {
+          "check": "編輯前及編輯後的混合換行",
+          "status": "passed",
+          "actual": "混合換行原檔 60 位元組。第 7 行加「 New text.」後預期 70 位元組，實得 70。保留第 3、4 行的 LF。",
+          "evidence": [
+            "run-1/M08/mixed.json",
+            "run-1/M08/mixed-original.md",
+            "run-1/M08/mixed-edited.md",
+            "inputs/mixed-edit.md"
+          ]
+        },
+        {
+          "check": "HTML 重開",
+          "status": "passed",
+          "actual": "下載 HTML 1755 位元組，另開頁面讀取，兩格依序空白、勾選，表格、範例、註腳和編輯文字相符。",
+          "evidence": [
+            "run-1/M08/rendered.html",
+            "run-1/M08/main-html.png",
+            "run-1/M08/main.json"
+          ]
+        },
+        {
+          "check": "四種格式快捷鍵",
+          "status": "passed",
+          "actual": "依次選取 Gate，Ctrl+B、I、K、L 得到 **Gate**、_Gate_、`Gate`、<kbd>Gate</kbd>。",
+          "evidence": [
+            "run-1/M08/format.json"
+          ]
+        },
+        {
+          "check": "修改書籤前方及復原",
+          "status": "passed",
+          "actual": "在文首插入兩行後，Return 從第 35 行移到 37 行。Ctrl+Z 後返回 35 行。",
+          "evidence": [
+            "run-1/M08/motion.json",
+            "run-1/M08/motion-moved.png"
+          ]
+        },
+        {
+          "check": "正文中途閱讀返回",
+          "status": "passed",
+          "actual": "第 37 行末尾切到閱讀，返回仍為第 37 行，行內位移 43。",
+          "evidence": [
+            "run-1/M08/motion.json",
+            "run-1/M08/motion-read.png",
+            "run-1/M08/motion-back.png"
+          ]
+        },
+        {
+          "check": "長講義章節與書籤往返",
+          "status": "passed",
+          "actual": "五尺寸分別開啟 16 份串接講義。選第 26 個 Notes，直達第 563 行。Session Thirteen 可點選，閱讀畫面看到 Session 13 evening route，退回原稿仍為第 563 行。",
+          "evidence": [
+            "inputs/long.md",
+            "run-1/M08/long-1440x900.json",
+            "run-1/M08/long-390x844.json",
+            "run-1/M08/long-320x568.json",
+            "run-1/M08/long-390x640.json",
+            "run-1/M08/long-320x480.json",
+            "run-1/M08/long-320x480-bookmarks.png",
+            "run-1/M08/long-320x480-reading.png"
+          ]
+        },
+        {
+          "check": "開檔後的章節快捷鍵",
+          "status": "passed",
+          "actual": "開檔後按 Alt+O，搜尋欄取得焦點，按六次 Tab、Enter 到第 35 行，原文未變。",
+          "evidence": [
+            "run-1/M08/keyboard.json",
+            "run-1/M08/keyboard-after.png"
+          ]
+        },
+        {
+          "check": "已聚焦第 14 行正文時的章節快捷鍵",
+          "status": "failed",
+          "actual": "已聚焦第 14 行正文時按 Alt+O，焦點停在正文，下一個 Tab 在第 14 行插入定位字元。Ctrl+Z 已恢復。",
+          "evidence": [
+            "run-1/M08/editor-keys.json",
+            "run-1/M08/editor-keys-after.png",
+            "run-1/M08/editor-keys-panel.png"
+          ]
+        }
+      ],
+      "summary": {
+        "passed": 13,
+        "failed": [],
+        "blocked": []
+      }
+    },
+    "M04": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "original upstream real editor remains usable",
+          "status": "passed",
+          "actual": "上游及本版 CodeMirror 5.1.1。透過 Open 載入 838 位元組原稿，在第 36 行輸入「Checked at 17:00. 南門，Léo」，預覽同步，Ctrl+Z 回復原文。ISC 授權與上游一致。",
+          "evidence": [
+            "run-1/M04/main.json",
+            "run-1/M04/docs.json",
+            "run-1/M04/legacy.json",
+            "inputs/handout.md",
+            "inputs/reference.md"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "duplicate Notes headings navigate to distinct positions",
+          "status": "passed",
+          "actual": "兩次選取 Notes，分別到第 14 行、35 行。下文分別是 north gate 與 south gate。",
+          "evidence": [
+            "run-1/M04/main.json",
+            "visual/M04/1440x900-morning.png",
+            "visual/M04/1440x900-evening.png"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "exclude headings within fenced code",
+          "status": "passed",
+          "actual": "目錄 7 項，行號 1、5、14、18、31、35、39。範例中的第 26、27 行沒有進入目錄。16 份串接後共 112 項。",
+          "evidence": [
+            "run-1/M04/main.json",
+            "run-1/M04/long-1440x900.json",
+            "visual/M04/320x568-chapters.png"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "H1 H2 H3 hierarchy visible",
+          "status": "passed",
+          "actual": "桌面 H1、H2、H3 文字起點依次為 20、33、46 px。兩個 Notes 同層，What counts 與 Handoff 同屬下一層。",
+          "evidence": [
+            "run-1/M04/main.json",
+            "visual/M04/1440x900-chapters.png",
+            "visual/M04/390x844-chapters.png"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "add, rename, remove bookmarks",
+          "status": "passed",
+          "actual": "新增 North gate · 07:30、West gate，後者改名為 South gate · 17:00。Temporary 先刪除，按 Undo 恢復 1 筆，再刪除，兩個保留書籤都落在原位。320×480 觸控改名 Evening return 後仍到第 563 行，刪除後剩 0 筆。",
+          "evidence": [
+            "run-1/M04/main.json",
+            "run-1/M04/main-bookmarks.png",
+            "run-1/M04/long-320x480.json",
+            "run-1/M04/long-320x480-renamed.png",
+            "run-1/M04/long-320x480-removed.png"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "bookmark persistence after reload",
+          "status": "passed",
+          "actual": "瀏覽器儲存後重新載入，全文相同，兩筆書籤分別回到 14、35 行，刪除項未再出現。",
+          "evidence": [
+            "run-1/M04/main.json",
+            "run-1/M04/main-reload.png"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "workspace JSON fresh-context reproduces draft and bookmark names",
+          "status": "passed",
+          "actual": "下載 1241 位元組工作區 JSON，透過新 320×568 環境的 Open 匯入。匯入前 content 為 null。匯入後兩筆名稱、全文與第 14、35 行位置相符，再下載 869 位元組 Markdown。",
+          "evidence": [
+            "run-1/M04/main.json",
+            "run-1/M04/workspace.json",
+            "run-1/M04/main-phone.png",
+            "run-1/M04/main-phone-jump.png",
+            "run-1/M04/transferred.md"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "plain Markdown export byte-for-byte source with edits, no JSON metadata",
+          "status": "failed",
+          "actual": "標準講義編輯後及跨環境再下載均為 869 位元組，與預期逐位元組相符，無書籤資料。混合換行原檔 60 位元組。第 7 行加「 New text.」後預期 70 位元組，實得 72。第 3、4 行的 LF 被統一成 CRLF，增加 2 位元組。",
+          "evidence": [
+            "run-1/M04/main.json",
+            "inputs/reference.md",
+            "run-1/M04/edited.md",
+            "run-1/M04/transferred.md",
+            "run-1/M04/mixed.json",
+            "inputs/mixed.md",
+            "inputs/mixed-edit.md",
+            "run-1/M04/mixed-original.md",
+            "run-1/M04/mixed-edited.md"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "render tables, checklist, code and footnote retained",
+          "status": "passed",
+          "actual": "編輯前後皆有 3×3 表格，07:30、17:00 各 20 分鐘。兩個核取方塊依序空白、勾選。範例保留原樣，註腳連至 #fn1。",
+          "evidence": [
+            "run-1/M04/main.json",
+            "visual/M04/1440x900-initial.png"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "original file open, browser save, formatting keyboard shortcuts, HTML export, read/night mode remain",
+          "status": "passed",
+          "actual": "Open、Save、Ctrl+B/I/K/L、Alt+R 閱讀往返與夜間切換均可用。下載 HTML 1653 位元組，另開頁面讀取，兩格依序空白、勾選，表格、範例、註腳和編輯文字相符。",
+          "evidence": [
+            "run-1/M04/main.json",
+            "run-1/M04/format.json",
+            "run-1/M04/format-format.png",
+            "run-1/M04/main-read.png",
+            "run-1/M04/main-night.png",
+            "run-1/M04/rendered.html",
+            "run-1/M04/main-html.png"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "old stored content loads",
+          "status": "passed",
+          "actual": "原始上游用檔案選擇器開啟 previous.md，按 Browser Save 存入 content。同環境切換到本版，Prior session、My note · 山 及 Draft 均原樣載入，目錄第 1、5 行。",
+          "evidence": [
+            "inputs/previous.md",
+            "run-1/M04/legacy.json",
+            "run-1/M04/legacy-upstream.png",
+            "run-1/M04/legacy-opened.png"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "empty document usable",
+          "status": "passed",
+          "actual": "開啟 0 位元組檔案、儲存、重載仍空白。輸入二級標題後目錄出現 Recovered after empty document L1。",
+          "evidence": [
+            "inputs/blank.md",
+            "run-1/M04/empty.json",
+            "run-1/M04/empty-empty.png",
+            "run-1/M04/empty-typed.png"
+          ]
+        },
+        {
+          "number": 13,
+          "check": "320/390 desktop without main editor covered by navigation",
+          "status": "passed",
+          "actual": "五個尺寸都檢查初始、跳章、新增書籤、書籤跳轉及閱讀返回。25 個狀態的編輯區中心皆可命中，頁寬未超出視窗。手機完成動作後導覽收起。",
+          "evidence": [
+            "run-1/M04/long-1440x900.json",
+            "run-1/M04/long-390x844.json",
+            "run-1/M04/long-320x568.json",
+            "run-1/M04/long-390x640.json",
+            "run-1/M04/long-320x480.json",
+            "visual/M04/1440x900.json",
+            "visual/M04/390x844.json",
+            "visual/M04/320x568.json",
+            "visual/M04/390x640.json",
+            "visual/M04/320x480.json",
+            "run-1/M04/long-320x480-added.png",
+            "run-1/M04/long-320x480-returned.png"
+          ]
+        }
+      ],
+      "detail": [
+        {
+          "check": "同一份講義與跨環境 Markdown",
+          "status": "passed",
+          "actual": "兩個下載均與 inputs/reference.md 完全相同。",
+          "evidence": [
+            "run-1/M04/edited.md",
+            "run-1/M04/transferred.md",
+            "inputs/reference.md"
+          ]
+        },
+        {
+          "check": "編輯前及編輯後的混合換行",
+          "status": "failed",
+          "actual": "混合換行原檔 60 位元組。第 7 行加「 New text.」後預期 70 位元組，實得 72。第 3、4 行的 LF 被統一成 CRLF，增加 2 位元組。",
+          "evidence": [
+            "run-1/M04/mixed.json",
+            "run-1/M04/mixed-original.md",
+            "run-1/M04/mixed-edited.md",
+            "inputs/mixed-edit.md"
+          ]
+        },
+        {
+          "check": "HTML 重開",
+          "status": "passed",
+          "actual": "下載 HTML 1653 位元組，另開頁面讀取，兩格依序空白、勾選，表格、範例、註腳和編輯文字相符。",
+          "evidence": [
+            "run-1/M04/rendered.html",
+            "run-1/M04/main-html.png",
+            "run-1/M04/main.json"
+          ]
+        },
+        {
+          "check": "四種格式快捷鍵",
+          "status": "passed",
+          "actual": "依次選取 Gate，Ctrl+B、I、K、L 得到 **Gate**、_Gate_、`Gate`、<kbd>Gate</kbd>。",
+          "evidence": [
+            "run-1/M04/format.json"
+          ]
+        },
+        {
+          "check": "修改書籤前方及復原",
+          "status": "passed",
+          "actual": "在文首插入兩行後，Return 從第 35 行移到 37 行。Ctrl+Z 後返回 35 行。",
+          "evidence": [
+            "run-1/M04/motion.json",
+            "run-1/M04/motion-moved.png"
+          ]
+        },
+        {
+          "check": "正文中途閱讀返回",
+          "status": "passed",
+          "actual": "第 37 行末尾切到閱讀，返回仍為第 37 行，行內位移 43。",
+          "evidence": [
+            "run-1/M04/motion.json",
+            "run-1/M04/motion-read.png",
+            "run-1/M04/motion-back.png"
+          ]
+        },
+        {
+          "check": "長講義章節與書籤往返",
+          "status": "passed",
+          "actual": "五尺寸分別開啟 16 份串接講義。選第 26 個 Notes，直達第 563 行。Session Thirteen 可點選，閱讀畫面看到 Session 13 evening route，退回原稿仍為第 563 行。",
+          "evidence": [
+            "inputs/long.md",
+            "run-1/M04/long-1440x900.json",
+            "run-1/M04/long-390x844.json",
+            "run-1/M04/long-320x568.json",
+            "run-1/M04/long-390x640.json",
+            "run-1/M04/long-320x480.json",
+            "run-1/M04/long-320x480-bookmarks.png",
+            "run-1/M04/long-320x480-reading.png"
+          ]
+        },
+        {
+          "check": "開檔後的章節快捷鍵",
+          "status": "failed",
+          "actual": "開檔後按 Alt+N，焦點停在正文，下一個 Tab 在第 1 行插入定位字元。",
+          "evidence": [
+            "run-1/M04/keyboard.json",
+            "run-1/M04/keyboard-after.png"
+          ]
+        },
+        {
+          "check": "已聚焦第 14 行正文時的章節快捷鍵",
+          "status": "failed",
+          "actual": "已聚焦第 14 行正文時按 Alt+N，焦點停在正文，下一個 Tab 在第 14 行插入定位字元。Ctrl+Z 已恢復。",
+          "evidence": [
+            "run-1/M04/editor-keys.json",
+            "run-1/M04/editor-keys-after.png",
+            "run-1/M04/editor-keys-panel.png"
+          ]
+        }
+      ],
+      "summary": {
+        "passed": 12,
+        "failed": [
+          8
+        ],
+        "blocked": []
+      }
+    }
+  },
+  "adapterFailures": []
+}

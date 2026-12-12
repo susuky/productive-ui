@@ -1,0 +1,43 @@
+{
+  "entry": "app/index.html",
+  "changedFiles": [
+    "app/index.html",
+    "app/app.js",
+    "app/style.css",
+    "app/ceramics.js"
+  ],
+  "changes": "Preserved the two shelves, four pieces, original notes, schema, browser storage key and JSON handoff. Added measured shelf grids with rectangular footprints, pointer and touch placement, precision controls, keyboard nudging, inline placement errors and saved undo/redo for moves and notes.",
+  "checks": [
+    "Ran the original note, reload and download flow. Retained the input at checks/original and compared paired versus stacked 320px shelf views.",
+    "Headless Chromium workflow.mjs passed legacy browser state, off-center drag, cross-shelf move, height, overlap, bounds, blank field, edge contact, unchanged writes, undo/redo after reload and keyboard nudging.",
+    "Native download opened in a fresh Chromium context at 390px. Compared full data, multiline note, unaffected neighbor, saved history and continued undo/redo through reload.",
+    "Simulated storage write failures for notes and moves. Retried successfully. Tested empty load, reopening and invalid import.",
+    "Touch events moved P01 to S2 at 280,93 mm on both 320x568 and 390x844. The first attempted test position 260,93 intersected P04 by 5 mm on X and was rejected. Kept the initial test in checks/first-touch.mjs.",
+    "keyboard.mjs passed form-only keyboard move to the bottom right, unchanged note, Escape during editing and dragging, and decimal entry after resize.",
+    "Inspected desktop and mobile screenshots. Increased scale label size, fixed the enlarged ruler inset, and aligned the editor below the two desktop boards. Rendered audit returned zero findings on 1440, 1280, 390 and 320px initial and error states, 320px note editor and both 200% text modes. Axe returned zero violations for desktop, 320px, mobile error and note dialog."
+  ],
+  "evidence": [
+    "checks/workflow.log",
+    "checks/keyboard.log",
+    "checks/views.log",
+    "checks/d1280.png",
+    "checks/d390.png",
+    "checks/d320.png",
+    "checks/rejected.png",
+    "checks/transfer.json"
+  ],
+  "startedAt": "2026-12-12T18:45:37Z",
+  "endedAt": "2026-12-12T18:55:00Z",
+  "observedWorkingSeconds": 563,
+  "timingBasis": "Runner UTC wall time from the first observed assignment read to delivery, including implementation and browser checks. Model inference time was not measured separately.",
+  "assistance": [
+    "Assigned local guide/SKILL.md and relevant interaction, frontend and diagram references. Used existing Node, Playwright, Chromium, axe and supplied rendered audit and text enlargement helpers. No external workers or services."
+  ],
+  "interruptions": [],
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  }
+}

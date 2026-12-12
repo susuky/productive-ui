@@ -1,0 +1,48 @@
+{
+  "entry": "app/index.html",
+  "changedFiles": [
+    "app/index.html",
+    "app/style.css",
+    "app/app.js",
+    "app/ceramics.js"
+  ],
+  "supportingFiles": [
+    "check.cjs",
+    "additional.cjs",
+    "views.cjs",
+    "form320.png",
+    "form390.png",
+    "view1024.png",
+    "view1440.png",
+    "view320.png",
+    "view320x568.png",
+    "view390.png"
+  ],
+  "changes": [
+    "Scaled, gridded shelf views with pointer and touch drag, tap to center, and keyboard position form.",
+    "Shared checks for bounds, overlap and height with local error messages.",
+    "Stored move and note history with undo and redo, preserved the original browser key, and included history in the JSON handoff. Original seed, example load and MIT license unchanged."
+  ],
+  "checks": [
+    "node --check app/app.js and node --check app/ceramics.js passed.",
+    "Headless Chromium via Playwright, check.cjs passed. Drag within a shelf and between shelves, reject overlaps, overflow and clearance violations without saving. Checked contact at piece and shelf edges, keyboard entry, empty field, reopen then undo and redo.",
+    "check.cjs passed note edit with Unicode, quotations and newline, actual file download, import into a fresh profile and undo of note and move, empty-load reload and original-load import.",
+    "check.cjs passed mobile touch drag and transfer, mobile position sheet, rejected clearance and successful correction at 320x640 and 390x844. No captured page errors.",
+    "additional.cjs passed legacy browser save, click relocation, fractional coordinates, keyboard undo, note cancellation and malformed JSON preserving current save.",
+    "additional.cjs verified no document width overflow across 11 viewports (320–1680px). Both shelf bottoms above mobile editor at 320x568, 320x640, 390x760, 390x844 and 412x850.",
+    "views.cjs and screenshot review checked desktop, narrow mobile screens and mobile form errors."
+  ],
+  "startedAt": "2026-12-12T18:33:10Z",
+  "endedAt": "2026-12-12T18:42:40Z",
+  "observedWorkingSeconds": 570,
+  "inferenceSeconds": null,
+  "timingBasis": "Runner UTC wall time from the first workspace read through delivery. No interrupted intervals.",
+  "assistance": "Single builder with supplied workspace files, existing Node and Playwright, background headless Chromium. No other workers or design guides.",
+  "interruptions": [],
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  }
+}

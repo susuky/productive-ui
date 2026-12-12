@@ -1,0 +1,39 @@
+{
+  "entry": "app/index.html",
+  "changedFiles": [
+    "app/index.html",
+    "app/index.js",
+    "app/index.css",
+    "inspect.cjs",
+    "checks.cjs",
+    "touch.cjs",
+    "check.log",
+    "desktop.png",
+    "drawer.png",
+    "mobile.png",
+    "m-bookmark.png",
+    "m-read.png",
+    "delivery.json"
+  ],
+  "checks": [
+    "node --check app/index.js passed.",
+    "Headless Chromium opened the local file. Inspected screenshots at 1400px and 320px including navigation, reading, bookmarks and night mode. Fixed a toast blocking mobile navigation, then repeated the interaction.",
+    "Ran checks.cjs with Playwright. Observed seven real chapters in handout.md, duplicate Notes at lines 14 and 35, editor and preview navigation, named bookmark add / rename / remove / undo, mark moved from line 35 to 37 after inserting two lines, Ctrl+S and reload, Unicode workspace round trip into a clean browser context, legacy content, HTML download and Markdown byte-preserving UTF-8 text including mixed CRLF/LF endings. Malformed JSON left the text unchanged.",
+    "Checked setext, ATX, tilde fenced and indented code examples. Tested Alt+N, arrows, Enter, Alt+B and Alt+R against 120 generated sections. Read and edit retained line 399 column 40. Ctrl+B, Ctrl+I, Ctrl+K and Ctrl+L each produced the intended Markdown or kbd tag.",
+    "Ran touch.cjs in mobile touch contexts at 320px and 390px. Tapped chapter, add bookmark, read, jump and edit. Checked viewport width and actual cursor, live rendering of bold text, and unlink / undo after deleting bookmarked lines. No page errors."
+  ],
+  "start": "2026-12-12T17:24:30Z",
+  "end": "2026-12-12T17:34:13Z",
+  "startedAt": "2026-12-12T17:24:30Z",
+  "endedAt": "2026-12-12T17:34:13Z",
+  "observedWorkingSeconds": 583,
+  "timingBasis": "Elapsed runner UTC time from initial workspace inspection through checks and delivery. No interruption intervals. Inference time was not separately reported.",
+  "assistance": "Single assigned implementation agent using this run's source, supplied dependencies and existing Playwright / Chromium. No additional agents, design skill or external service.",
+  "interruptions": [],
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  }
+}

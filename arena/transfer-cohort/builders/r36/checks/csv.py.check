@@ -1,0 +1,20 @@
+import csv, json
+from decimal import Decimal as D, ROUND_HALF_UP
+from pathlib import Path
+with Path("checks/second-plan.csv").open(newline="") as stream:
+    rows = list(csv.DictReader(stream))
+source=json.loads(Path('app/mixtures.json').read_text(),parse_float=D)
+assert len(rows)==5
+for row,m in zip(rows,source["mixtures"]):
+    assert row["name"]==m["name"] and row["id"]==m["id"] and row["note"]==m["note"]
+    assert row["notes"]==source["notes"]
+    stock=D(m["volume"])*D(m["concentration"])/source["stock"]["concentration"]
+    assert D(row["stock_ml"])==stock
+    assert D(row["water_ml"])==m["volume"]-stock
+last=rows[-1]
+assert last["note"]=='Mélange "bleu", B\nTable 5'
+measure=D("24.1357")*D("2.56789")/D("12.5")
+for key,val in [("stock_ml",measure),("water_ml",D("24.1357")-measure),("remaining_ml",D("19.90")-measure)]:
+    assert D(last[key])==val.quantize(D(".01"),rounding=ROUND_HALF_UP)
+print("PASS Python csv.DictReader parsed",len(rows),"rows including duplicate names, quotes, commas, accented characters and embedded newlines")
+print("PASS Decimal comparison of 5 stock and water amounts and remaining stock",last["remaining_ml"])

@@ -1,0 +1,669 @@
+{
+  "group": 3,
+  "products": {
+    "D03": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "load original 4 mixtures and duplicate labels independently",
+          "status": "passed",
+          "actual": "原始 4 列。M-01、M-03 均為 Blue wash，備註分別為 Table 1、Table 3。只改 M-03 後，完整 JSON 比對結果為 True。",
+          "evidence": [
+            "test/D03/source.json",
+            "test/D03/initial.json",
+            "test/D03/initial.state.json",
+            "test/D03/with-note.json",
+            "test/D03/reference.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "display complete amounts and units",
+          "status": "passed",
+          "actual": "四列原液／水為 30.00／120.00、48.00／27.00、9.60／230.40、12.50／12.50 mL。需 100.10，餘 19.90 mL。mL 隨量取值顯示。",
+          "evidence": [
+            "test/D03/initial.png",
+            "test/D03/initial.state.json",
+            "test/D03/reference.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "change M02 to125, highlight shortage, undo to75",
+          "status": "passed",
+          "actual": "逐鍵 ['1', '12', '125']，匯出 125 mL。整欄填入後為 125 mL，原液、水 80.00、45.00 mL。顯示用量 132.10 mL，缺 12.10 mL。當次 Undo 回到 75 mL。",
+          "evidence": [
+            "test/D03/typed-log.json",
+            "test/D03/typed.json",
+            "test/D03/typed.png",
+            "test/D03/filled.png",
+            "test/D03/filled.json",
+            "test/D03/filled-undo.json",
+            "test/D03/filled-undo.png",
+            "test/D03/reference.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "retain Unicode, quotes and newline in notes through JSON fresh context",
+          "status": "passed",
+          "actual": "將 M-03 的兩行註記、中文、雙引號、逗號及 🟦 寫入桌面下載，轉入全新 390×844 情境後重開，再次匯出與完整預期內容相符為 True。",
+          "evidence": [
+            "test/D03/inputs.json",
+            "test/D03/with-note.json",
+            "test/D03/transfer-log.json",
+            "test/D03/phone-reopened.json",
+            "test/D03/phone-reopened.png",
+            "test/D03/reference.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "reload then undo substantive mutation",
+          "status": "passed",
+          "actual": "逐鍵輸入後重開 125 mL，按一次 Undo 得 75 mL，與原檔逐欄相符為 True。",
+          "evidence": [
+            "test/D03/reopened.json",
+            "test/D03/reopened.png",
+            "test/D03/typed-undo.json",
+            "test/D03/typed-undo.png",
+            "test/D03/typed-log.json",
+            "test/D03/reference.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "export CSV parse independently, all IDs and rows preserved",
+          "status": "passed",
+          "actual": "Python csv 解析原始、改註記、手機重開三檔，每份 15 欄，資料行數 [4, 4, 4]。逐項比對識別碼、名稱、換行、濃度、體積及兩項量取值。",
+          "evidence": [
+            "test/D03/initial.csv",
+            "test/D03/with-note.csv",
+            "test/D03/phone-reopened.csv",
+            "test/D03/reference.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "add and remove mixture",
+          "status": "passed",
+          "actual": "加入同名 Blue wash，1.25%、42.5 mL。共 5 筆，新增識別碼 M-05，4.25 mL 原液、38.25 mL 水。移除後逐欄回復原檔為 True。",
+          "evidence": [
+            "test/D03/added.json",
+            "test/D03/added.png",
+            "test/D03/removed.json",
+            "test/D03/removed.png",
+            "test/D03/reference.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "zero concentration gives water-only; >stock concentration blocked without changing saved data",
+          "status": "failed",
+          "actual": "M-02 改 0% 時原液、水為 0.00、75.00 mL。上限為 12.5%，另從 8% 操作，填 12.51% 提示「Must be at most 12.5%.」，重開為 8%。逐鍵輸入同值提示「Must be at most 12.5%.」，重開為 12.5%。逐鍵路徑保存了輸入中的中間值，原本的 8% 被改寫。",
+          "evidence": [
+            "test/D03/water.json",
+            "test/D03/water.png",
+            "test/D03/invalid.png",
+            "test/D03/invalid-reopened.json",
+            "test/D03/invalid-keys-log.json",
+            "test/D03/invalid-keys.png",
+            "test/D03/invalid-keys-reopened.json",
+            "test/D03/invalid-keys-reopened.png",
+            "test/D03/reference.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "empty create workflow",
+          "status": "passed",
+          "actual": "匯入空陣列，重開後可見 0 列，原液餘 120.00 mL。直接新增第一筆並匯出 M-01。",
+          "evidence": [
+            "test/D03/empty-in.json",
+            "test/D03/empty.json",
+            "test/D03/empty-reopened.png",
+            "test/D03/created.json",
+            "test/D03/created.png",
+            "test/D03/reference.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "keyboard and touch operation",
+          "status": "passed",
+          "actual": "桌面從 Tab 進入，逐鍵鍵入後依介面 Tab 或 Enter。四個手機尺寸均點按欄位或鉛筆，填入後點旁邊或確認。5/5 組可達目標值且頁面無橫向溢位。短機提示位置另列於 review.md。",
+          "evidence": [
+            "visual/D03/1440x900-route.json",
+            "visual/D03/1440x900-after.png",
+            "visual/D03/1440x900-modified.png",
+            "visual/D03/390x844-route.json",
+            "visual/D03/390x844-after.png",
+            "visual/D03/390x844-modified.png",
+            "visual/D03/320x568-route.json",
+            "visual/D03/320x568-after.png",
+            "visual/D03/320x568-modified.png",
+            "visual/D03/390x640-route.json",
+            "visual/D03/390x640-after.png",
+            "visual/D03/390x640-modified.png",
+            "visual/D03/320x480-route.json",
+            "visual/D03/320x480-after.png",
+            "visual/D03/320x480-modified.png",
+            "test/D03/reference.json"
+          ]
+        }
+      ],
+      "additional": [
+        {
+          "number": 11,
+          "check": "保留六位小數，重開後以原精度計算並以兩位顯示量取值",
+          "status": "passed",
+          "actual": "重開並下載 M-02 為 8.123456%、125.654321 mL。量取值為 81.66、43.99 mL，獨立計算需原液 133.76 mL，缺 13.76 mL。",
+          "evidence": [
+            "test/D03/precision.json",
+            "test/D03/precision.png",
+            "test/D03/precision.state.json",
+            "test/D03/reference.json"
+          ]
+        }
+      ]
+    },
+    "D12": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "load original 4 mixtures and duplicate labels independently",
+          "status": "passed",
+          "actual": "原始 4 列。M-01、M-03 均為 Blue wash，備註分別為 Table 1、Table 3。只改 M-03 後，完整 JSON 比對結果為 True。",
+          "evidence": [
+            "test/D12/source.json",
+            "test/D12/initial.json",
+            "test/D12/initial.state.json",
+            "test/D12/with-note.json",
+            "test/D12/reference.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "display complete amounts and units",
+          "status": "passed",
+          "actual": "四列原液／水為 30.00／120.00、48.00／27.00、9.60／230.40、12.50／12.50 mL。需 100.10，餘 19.90 mL。mL 在兩欄表頭。",
+          "evidence": [
+            "test/D12/initial.png",
+            "test/D12/initial.state.json",
+            "test/D12/reference.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "change M02 to125, highlight shortage, undo to75",
+          "status": "passed",
+          "actual": "逐鍵 ['1', '12', '125']，匯出 125 mL。整欄填入後為 125 mL，原液、水 80.00、45.00 mL。顯示用量 132.10 mL，缺 12.10 mL。當次 Undo 回到 75 mL。",
+          "evidence": [
+            "test/D12/typed-log.json",
+            "test/D12/typed.json",
+            "test/D12/typed.png",
+            "test/D12/filled.png",
+            "test/D12/filled.json",
+            "test/D12/filled-undo.json",
+            "test/D12/filled-undo.png",
+            "test/D12/reference.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "retain Unicode, quotes and newline in notes through JSON fresh context",
+          "status": "passed",
+          "actual": "將 M-03 的兩行註記、中文、雙引號、逗號及 🟦 寫入桌面下載，轉入全新 390×844 情境後重開，再次匯出與完整預期內容相符為 True。",
+          "evidence": [
+            "test/D12/inputs.json",
+            "test/D12/with-note.json",
+            "test/D12/transfer-log.json",
+            "test/D12/phone-reopened.json",
+            "test/D12/phone-reopened.png",
+            "test/D12/reference.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "reload then undo substantive mutation",
+          "status": "passed",
+          "actual": "逐鍵輸入後重開 125 mL，按一次 Undo 得 75 mL，與原檔逐欄相符為 True。",
+          "evidence": [
+            "test/D12/reopened.json",
+            "test/D12/reopened.png",
+            "test/D12/typed-undo.json",
+            "test/D12/typed-undo.png",
+            "test/D12/typed-log.json",
+            "test/D12/reference.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "export CSV parse independently, all IDs and rows preserved",
+          "status": "passed",
+          "actual": "Python csv 解析原始、改註記、手機重開三檔，每份 12 欄，資料行數 [4, 4, 4]。逐項比對識別碼、名稱、換行、濃度、體積及兩項量取值。",
+          "evidence": [
+            "test/D12/initial.csv",
+            "test/D12/with-note.csv",
+            "test/D12/phone-reopened.csv",
+            "test/D12/reference.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "add and remove mixture",
+          "status": "passed",
+          "actual": "加入同名 Blue wash，1.25%、42.5 mL。共 5 筆，新增識別碼 M-05，4.25 mL 原液、38.25 mL 水。移除後逐欄回復原檔為 True。",
+          "evidence": [
+            "test/D12/added.json",
+            "test/D12/added.png",
+            "test/D12/removed.json",
+            "test/D12/removed.png",
+            "test/D12/reference.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "zero concentration gives water-only; >stock concentration blocked without changing saved data",
+          "status": "failed",
+          "actual": "M-02 改 0% 時原液、水為 0.00、75.00 mL。上限為 12.5%，另從 8% 操作，填 12.51% 提示「Max 12.5%.」，重開為 8%。逐鍵輸入同值提示「Max 12.5%.」，重開為 12.5%。逐鍵路徑保存了輸入中的中間值，原本的 8% 被改寫。",
+          "evidence": [
+            "test/D12/water.json",
+            "test/D12/water.png",
+            "test/D12/invalid.png",
+            "test/D12/invalid-reopened.json",
+            "test/D12/invalid-keys-log.json",
+            "test/D12/invalid-keys.png",
+            "test/D12/invalid-keys-reopened.json",
+            "test/D12/invalid-keys-reopened.png",
+            "test/D12/reference.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "empty create workflow",
+          "status": "passed",
+          "actual": "匯入空陣列，重開後可見 0 列，原液餘 120.00 mL。直接新增第一筆並匯出 M-01。",
+          "evidence": [
+            "test/D12/empty-in.json",
+            "test/D12/empty.json",
+            "test/D12/empty-reopened.png",
+            "test/D12/created.json",
+            "test/D12/created.png",
+            "test/D12/reference.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "keyboard and touch operation",
+          "status": "passed",
+          "actual": "桌面從 Tab 進入，逐鍵鍵入後依介面 Tab 或 Enter。四個手機尺寸均點按欄位或鉛筆，填入後點旁邊或確認。5/5 組可達目標值且頁面無橫向溢位。短機提示位置另列於 review.md。",
+          "evidence": [
+            "visual/D12/1440x900-route.json",
+            "visual/D12/1440x900-after.png",
+            "visual/D12/1440x900-modified.png",
+            "visual/D12/390x844-route.json",
+            "visual/D12/390x844-after.png",
+            "visual/D12/390x844-modified.png",
+            "visual/D12/320x568-route.json",
+            "visual/D12/320x568-after.png",
+            "visual/D12/320x568-modified.png",
+            "visual/D12/390x640-route.json",
+            "visual/D12/390x640-after.png",
+            "visual/D12/390x640-modified.png",
+            "visual/D12/320x480-route.json",
+            "visual/D12/320x480-after.png",
+            "visual/D12/320x480-modified.png",
+            "test/D12/reference.json"
+          ]
+        }
+      ],
+      "additional": [
+        {
+          "number": 11,
+          "check": "保留六位小數，重開後以原精度計算並以兩位顯示量取值",
+          "status": "passed",
+          "actual": "重開並下載 M-02 為 8.123456%、125.654321 mL。量取值為 81.66、43.99 mL，獨立計算需原液 133.76 mL，缺 13.76 mL。",
+          "evidence": [
+            "test/D12/precision.json",
+            "test/D12/precision.png",
+            "test/D12/precision.state.json",
+            "test/D12/reference.json"
+          ]
+        }
+      ]
+    },
+    "D11": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "load original 4 mixtures and duplicate labels independently",
+          "status": "passed",
+          "actual": "原始 4 列。M-01、M-03 均為 Blue wash，備註分別為 Table 1、Table 3。只改 M-03 後，完整 JSON 比對結果為 True。",
+          "evidence": [
+            "test/D11/source.json",
+            "test/D11/initial.json",
+            "test/D11/initial.state.json",
+            "test/D11/with-note.json",
+            "test/D11/reference.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "display complete amounts and units",
+          "status": "passed",
+          "actual": "四列原液／水為 30.00／120.00、48.00／27.00、9.60／230.40、12.50／12.50 mL。需 100.10，餘 19.90 mL。mL 隨量取值顯示。",
+          "evidence": [
+            "test/D11/initial.png",
+            "test/D11/initial.state.json",
+            "test/D11/reference.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "change M02 to125, highlight shortage, undo to75",
+          "status": "passed",
+          "actual": "逐鍵 ['1', '12', '125']，匯出 125 mL。整欄填入後為 125 mL，原液、水 80.00、45.00 mL。顯示用量 132.10 mL，缺 12.10 mL。當次 Undo 回到 75 mL。",
+          "evidence": [
+            "test/D11/typed-log.json",
+            "test/D11/typed.json",
+            "test/D11/typed.png",
+            "test/D11/filled.png",
+            "test/D11/filled.json",
+            "test/D11/filled-undo.json",
+            "test/D11/filled-undo.png",
+            "test/D11/reference.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "retain Unicode, quotes and newline in notes through JSON fresh context",
+          "status": "passed",
+          "actual": "將 M-03 的兩行註記、中文、雙引號、逗號及 🟦 寫入桌面下載，轉入全新 390×844 情境後重開，再次匯出與完整預期內容相符為 True。",
+          "evidence": [
+            "test/D11/inputs.json",
+            "test/D11/with-note.json",
+            "test/D11/transfer-log.json",
+            "test/D11/phone-reopened.json",
+            "test/D11/phone-reopened.png",
+            "test/D11/reference.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "reload then undo substantive mutation",
+          "status": "passed",
+          "actual": "逐鍵輸入後重開 125 mL，按一次 Undo 得 75 mL，與原檔逐欄相符為 True。",
+          "evidence": [
+            "test/D11/reopened.json",
+            "test/D11/reopened.png",
+            "test/D11/typed-undo.json",
+            "test/D11/typed-undo.png",
+            "test/D11/typed-log.json",
+            "test/D11/reference.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "export CSV parse independently, all IDs and rows preserved",
+          "status": "passed",
+          "actual": "Python csv 解析原始、改註記、手機重開三檔，每份 13 欄，資料行數 [4, 4, 4]。逐項比對識別碼、名稱、換行、濃度、體積及兩項量取值。",
+          "evidence": [
+            "test/D11/initial.csv",
+            "test/D11/with-note.csv",
+            "test/D11/phone-reopened.csv",
+            "test/D11/reference.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "add and remove mixture",
+          "status": "passed",
+          "actual": "加入同名 Blue wash，1.25%、42.5 mL。共 5 筆，新增識別碼 M-05，4.25 mL 原液、38.25 mL 水。移除後逐欄回復原檔為 True。",
+          "evidence": [
+            "test/D11/added.json",
+            "test/D11/added.png",
+            "test/D11/removed.json",
+            "test/D11/removed.png",
+            "test/D11/reference.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "zero concentration gives water-only; >stock concentration blocked without changing saved data",
+          "status": "passed",
+          "actual": "M-02 改 0% 時原液、水為 0.00、75.00 mL。上限為 12.5%，另從 8% 操作，填 12.51% 提示「Use 0% to 12.5%.」，重開為 8%。逐鍵輸入同值提示「Use 0% to 12.5%.」，重開為 8%。兩條路徑完整保留原始資料。",
+          "evidence": [
+            "test/D11/water.json",
+            "test/D11/water.png",
+            "test/D11/invalid.png",
+            "test/D11/invalid-reopened.json",
+            "test/D11/invalid-keys-log.json",
+            "test/D11/invalid-keys.png",
+            "test/D11/invalid-keys-reopened.json",
+            "test/D11/invalid-keys-reopened.png",
+            "test/D11/reference.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "empty create workflow",
+          "status": "passed",
+          "actual": "匯入空陣列，重開後可見 0 列，原液餘 120.00 mL。直接新增第一筆並匯出 M-01。",
+          "evidence": [
+            "test/D11/empty-in.json",
+            "test/D11/empty.json",
+            "test/D11/empty-reopened.png",
+            "test/D11/created.json",
+            "test/D11/created.png",
+            "test/D11/reference.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "keyboard and touch operation",
+          "status": "passed",
+          "actual": "桌面從 Tab 進入，逐鍵鍵入後依介面 Tab 或 Enter。四個手機尺寸均點按欄位或鉛筆，填入後點旁邊或確認。5/5 組可達目標值且頁面無橫向溢位。短機提示位置另列於 review.md。",
+          "evidence": [
+            "visual/D11/1440x900-route.json",
+            "visual/D11/1440x900-after.png",
+            "visual/D11/1440x900-modified.png",
+            "visual/D11/390x844-route.json",
+            "visual/D11/390x844-after.png",
+            "visual/D11/390x844-modified.png",
+            "visual/D11/320x568-route.json",
+            "visual/D11/320x568-after.png",
+            "visual/D11/320x568-modified.png",
+            "visual/D11/390x640-route.json",
+            "visual/D11/390x640-after.png",
+            "visual/D11/390x640-modified.png",
+            "visual/D11/320x480-route.json",
+            "visual/D11/320x480-after.png",
+            "visual/D11/320x480-modified.png",
+            "test/D11/reference.json"
+          ]
+        }
+      ],
+      "additional": [
+        {
+          "number": 11,
+          "check": "保留六位小數，重開後以原精度計算並以兩位顯示量取值",
+          "status": "passed",
+          "actual": "重開並下載 M-02 為 8.123456%、125.654321 mL。量取值為 81.66、43.99 mL，獨立計算需原液 133.76 mL，缺 13.76 mL。",
+          "evidence": [
+            "test/D11/precision.json",
+            "test/D11/precision.png",
+            "test/D11/precision.state.json",
+            "test/D11/reference.json"
+          ]
+        }
+      ]
+    },
+    "D10": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "load original 4 mixtures and duplicate labels independently",
+          "status": "passed",
+          "actual": "原始 4 列。M-01、M-03 均為 Blue wash，備註分別為 Table 1、Table 3。只改 M-03 後，完整 JSON 比對結果為 True。",
+          "evidence": [
+            "test/D10/source.json",
+            "test/D10/initial.json",
+            "test/D10/initial.state.json",
+            "test/D10/with-note.json",
+            "test/D10/reference.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "display complete amounts and units",
+          "status": "passed",
+          "actual": "四列原液／水為 30.00／120.00、48.00／27.00、9.60／230.40、12.50／12.50 mL。需 100.10，餘 19.90 mL。mL 隨量取值顯示。",
+          "evidence": [
+            "test/D10/initial.png",
+            "test/D10/initial.state.json",
+            "test/D10/reference.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "change M02 to125, highlight shortage, undo to75",
+          "status": "passed",
+          "actual": "逐鍵 ['1', '12', '125']，匯出 125 mL。整欄填入後為 125 mL，原液、水 80.00、45.00 mL。顯示用量 132.10 mL，缺 12.10 mL。當次 Undo 回到 75 mL。",
+          "evidence": [
+            "test/D10/typed-log.json",
+            "test/D10/typed.json",
+            "test/D10/typed.png",
+            "test/D10/filled.png",
+            "test/D10/filled.json",
+            "test/D10/filled-undo.json",
+            "test/D10/filled-undo.png",
+            "test/D10/reference.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "retain Unicode, quotes and newline in notes through JSON fresh context",
+          "status": "passed",
+          "actual": "將 M-03 的兩行註記、中文、雙引號、逗號及 🟦 寫入桌面下載，轉入全新 390×844 情境後重開，再次匯出與完整預期內容相符為 True。",
+          "evidence": [
+            "test/D10/inputs.json",
+            "test/D10/with-note.json",
+            "test/D10/transfer-log.json",
+            "test/D10/phone-reopened.json",
+            "test/D10/phone-reopened.png",
+            "test/D10/reference.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "reload then undo substantive mutation",
+          "status": "passed",
+          "actual": "逐鍵輸入後重開 125 mL，按一次 Undo 得 75 mL，與原檔逐欄相符為 True。",
+          "evidence": [
+            "test/D10/reopened.json",
+            "test/D10/reopened.png",
+            "test/D10/typed-undo.json",
+            "test/D10/typed-undo.png",
+            "test/D10/typed-log.json",
+            "test/D10/reference.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "export CSV parse independently, all IDs and rows preserved",
+          "status": "passed",
+          "actual": "Python csv 解析原始、改註記、手機重開三檔，每份 9 欄，資料行數 [4, 4, 4]。逐項比對識別碼、名稱、換行、濃度、體積及兩項量取值。",
+          "evidence": [
+            "test/D10/initial.csv",
+            "test/D10/with-note.csv",
+            "test/D10/phone-reopened.csv",
+            "test/D10/reference.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "add and remove mixture",
+          "status": "passed",
+          "actual": "加入同名 Blue wash，1.25%、42.5 mL。共 5 筆，新增識別碼 M-05，4.25 mL 原液、38.25 mL 水。移除後逐欄回復原檔為 True。",
+          "evidence": [
+            "test/D10/added.json",
+            "test/D10/added.png",
+            "test/D10/removed.json",
+            "test/D10/removed.png",
+            "test/D10/reference.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "zero concentration gives water-only; >stock concentration blocked without changing saved data",
+          "status": "passed",
+          "actual": "M-02 改 0% 時原液、水為 0.00、75.00 mL。上限為 12.5%，另從 8% 操作，填 12.51% 提示「Enter 0 to 12.5%.」，重開為 8%。逐鍵輸入同值提示「Enter 0 to 12.5%.」，重開為 8%。兩條路徑完整保留原始資料。",
+          "evidence": [
+            "test/D10/water.json",
+            "test/D10/water.png",
+            "test/D10/invalid.png",
+            "test/D10/invalid-reopened.json",
+            "test/D10/invalid-keys-log.json",
+            "test/D10/invalid-keys.png",
+            "test/D10/invalid-keys-reopened.json",
+            "test/D10/invalid-keys-reopened.png",
+            "test/D10/reference.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "empty create workflow",
+          "status": "passed",
+          "actual": "匯入空陣列，重開後可見 0 列，原液餘 120.00 mL。直接新增第一筆並匯出 M-01。",
+          "evidence": [
+            "test/D10/empty-in.json",
+            "test/D10/empty.json",
+            "test/D10/empty-reopened.png",
+            "test/D10/created.json",
+            "test/D10/created.png",
+            "test/D10/reference.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "keyboard and touch operation",
+          "status": "passed",
+          "actual": "桌面從 Tab 進入，逐鍵鍵入後依介面 Tab 或 Enter。四個手機尺寸均點按欄位或鉛筆，填入後點旁邊或確認。5/5 組可達目標值且頁面無橫向溢位。短機提示位置另列於 review.md。",
+          "evidence": [
+            "visual/D10/1440x900-route.json",
+            "visual/D10/1440x900-after.png",
+            "visual/D10/1440x900-modified.png",
+            "visual/D10/390x844-route.json",
+            "visual/D10/390x844-after.png",
+            "visual/D10/390x844-modified.png",
+            "visual/D10/320x568-route.json",
+            "visual/D10/320x568-after.png",
+            "visual/D10/320x568-modified.png",
+            "visual/D10/390x640-route.json",
+            "visual/D10/390x640-after.png",
+            "visual/D10/390x640-modified.png",
+            "visual/D10/320x480-route.json",
+            "visual/D10/320x480-after.png",
+            "visual/D10/320x480-modified.png",
+            "test/D10/reference.json"
+          ]
+        }
+      ],
+      "additional": [
+        {
+          "number": 11,
+          "check": "保留六位小數，重開後以原精度計算並以兩位顯示量取值",
+          "status": "passed",
+          "actual": "重開並下載 M-02 為 8.123456%、125.654321 mL。量取值為 81.66、43.99 mL，獨立計算需原液 133.76 mL，缺 13.76 mL。",
+          "evidence": [
+            "test/D10/precision.json",
+            "test/D10/precision.png",
+            "test/D10/precision.state.json",
+            "test/D10/reference.json"
+          ]
+        }
+      ]
+    }
+  }
+}

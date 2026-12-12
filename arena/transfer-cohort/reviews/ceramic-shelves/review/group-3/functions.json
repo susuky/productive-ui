@@ -1,0 +1,680 @@
+{
+  "group": 3,
+  "products": {
+    "K10": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "render fixture original footprints and heights",
+          "status": "passed",
+          "actual": "原始兩層皆為 420 × 360 mm，淨高 160、260 mm。四件矩形位置與邊長的桌面最大偏差 0.014 CSS px，原高 70、230、30、105 mm 與其餘欄位保留。",
+          "evidence": [
+            "runs/K10/record.json",
+            "runs/K10/initial.json",
+            "runs/K10/keyboard.png",
+            "visual/K10-1440x900-start.png"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "tap/drag select and position",
+          "status": "passed",
+          "actual": "320×480 先點 P03，表單切到 (190,135)。以手指拖 P01 後下載為 S1 (28,125)，重開後可復原。桌面滑鼠拖至另一層的下載為 S2 (20,190)。",
+          "evidence": [
+            "runs/K10/record.json",
+            "runs/K10/selected.png",
+            "runs/K10/drag.png",
+            "runs/K10/drag.json",
+            "runs/K10/drag-undo.json",
+            "runs/K10/pointer.png",
+            "runs/K10/pointer.json",
+            "visual/K10-390x640-touch.png",
+            "visual/K10-320x480-touch.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "precise coordinate editing reachable by keyboard",
+          "status": "passed",
+          "actual": "全新桌面頁面以 11 次 Tab 到達各欄位與送出鍵，End 選 S2，保留 X 20，鍵入 Y 190，按 Enter 後為 S2 (20,190)。",
+          "evidence": [
+            "runs/K10/record.json",
+            "runs/K10/keyboard.png",
+            "runs/K10/moved.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "accept valid placement, retain all other pieces",
+          "status": "passed",
+          "actual": "P01 以左上角為基準到 S2 (20,190)。下載與瀏覽器資料中的原始所有欄位逐項比對，只有 P01 層及 Y 改變，P02 至 P04 與兩層完全保留。",
+          "evidence": [
+            "runs/K10/record.json",
+            "runs/K10/initial.json",
+            "runs/K10/moved.json",
+            "runs/K10/keyboard.png"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "reject overlap, bounds and height without data mutation",
+          "status": "passed",
+          "actual": "P01 S2 (30,30) 與 P02 交疊 75 × 70 mm，P01 S1 (360,20) 超出右緣 60 mm，P02 S1 (200,20) 高出 70 mm。三次都在表單旁說明原因，下載及瀏覽器資料不變。320×480 拖到 P03 亦顯示「Overlaps P03 · Morrow plate on Lower shelf.」，下載維持原狀。",
+          "evidence": [
+            "runs/K10/record.json",
+            "runs/K10/initial.json",
+            "runs/K10/overlap.png",
+            "runs/K10/overlap.json",
+            "runs/K10/bounds.png",
+            "runs/K10/bounds.json",
+            "runs/K10/height.png",
+            "runs/K10/height.json",
+            "runs/K10/touch-overlap.png",
+            "runs/K10/touch-overlap.json",
+            "runs/K10/touch-overlap-record.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "edge contact allowed",
+          "status": "passed",
+          "actual": "P01 在 S1 (70,135) 的右界為 190 mm，恰接 P03 左界。共同邊長 120 mm，交集面積為 0，位置已存入下載。",
+          "evidence": [
+            "runs/K10/record.json",
+            "runs/K10/edge.png",
+            "runs/K10/edge.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "move shelf then reload undo tooriginal",
+          "status": "passed",
+          "actual": "移至 S2 (20,190) 後重新載入，Undo 可操作。復原至 S1 (20,20) 再重開，所有原始欄位仍和輸入一致。",
+          "evidence": [
+            "runs/K10/record.json",
+            "runs/K10/moved.json",
+            "runs/K10/reopened.json",
+            "runs/K10/reopened.png",
+            "runs/K10/undo.json",
+            "runs/K10/undo.png",
+            "runs/K10/undo-reopened.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "notes exact preservation including quotes and newline",
+          "status": "passed",
+          "actual": "P03 原註記的雙引號、換行完整，取消編輯後無變化。儲存含中英文字、引號、<、& 及兩個換行的三行新註記，重開編輯器、下載再比對皆逐字一致。",
+          "evidence": [
+            "runs/K10/record.json",
+            "runs/K10/cancel.json",
+            "runs/K10/handoff.json",
+            "runs/K10/saved-note.json",
+            "runs/K10/note-reopened.png"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "import/export into fresh context",
+          "status": "passed",
+          "actual": "在無舊資料的 390×844 觸控環境開啟實際下載檔並重載。首次 Undo 回復 P01 位置，新 P03 筆記保留。重新開檔後續改到 (21,191)，重載後 Undo 回到 (20,190)，筆記逐字一致。",
+          "evidence": [
+            "runs/K10/record.json",
+            "runs/K10/handoff.json",
+            "runs/K10/received.json",
+            "runs/K10/received.png",
+            "runs/K10/received-reopened.json",
+            "runs/K10/import-undo1.json",
+            "runs/K10/continued.json",
+            "runs/K10/continued-reopened.json",
+            "runs/K10/continued-undo.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "original note edit, load, save preserved",
+          "status": "passed",
+          "actual": "以原始頁建立 P04 舊存檔並直接進入產品，保留原註記。開啟原始 load.json、另改筆記、重開後成功。匯入保留兩層且沒有陶器的空檔案後，頁面保留空層，重開後可重新匯入原始頁匯出的資料。",
+          "evidence": [
+            "runs/K10/record.json",
+            "runs/K10/old-export.json",
+            "runs/K10/before-import.json",
+            "runs/K10/original.json",
+            "runs/K10/old-note.json",
+            "runs/K10/old-note.png",
+            "runs/K10/empty.png",
+            "runs/K10/empty.json",
+            "runs/K10/restored.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "mobile controls readable with no clipped primary value",
+          "status": "passed",
+          "actual": "四個手機尺寸均無橫向捲動。在 S2 右下角放 P01 時，X 300、Y 240 兩個三位數均可完整讀取，320×480 欄寬分別為 89、89 px。兩種短手機的 P03 名稱與 (190,135) 也完整可見。",
+          "evidence": [
+            "runs/K10/record.json",
+            "runs/K10/mobile-390x844-form.png",
+            "runs/K10/mobile-390x844.json",
+            "runs/K10/mobile-320x568-form.png",
+            "runs/K10/mobile-320x568.json",
+            "runs/K10/mobile-390x640-form.png",
+            "runs/K10/mobile-390x640.json",
+            "runs/K10/mobile-320x480-form.png",
+            "runs/K10/mobile-320x480.json",
+            "runs/K10/plate-320.png",
+            "runs/K10/plate-390.png"
+          ]
+        }
+      ],
+      "additional": []
+    },
+    "K11": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "render fixture original footprints and heights",
+          "status": "passed",
+          "actual": "原始兩層皆為 420 × 360 mm，淨高 160、260 mm。四件矩形位置與邊長的桌面最大偏差 0.013 CSS px，原高 70、230、30、105 mm 與其餘欄位保留。",
+          "evidence": [
+            "runs/K11/record.json",
+            "runs/K11/initial.json",
+            "runs/K11/keyboard.png",
+            "visual/K11-1440x900-start.png"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "tap/drag select and position",
+          "status": "passed",
+          "actual": "320×480 先點 P03，表單切到 (190,135)。以手指拖 P01 後下載為 S1 (28,125)，重開後可復原。桌面滑鼠拖至另一層的下載為 S2 (20,190)。",
+          "evidence": [
+            "runs/K11/record.json",
+            "runs/K11/selected.png",
+            "runs/K11/drag.png",
+            "runs/K11/drag.json",
+            "runs/K11/drag-undo.json",
+            "runs/K11/pointer.png",
+            "runs/K11/pointer.json",
+            "visual/K11-390x640-touch.png",
+            "visual/K11-320x480-touch.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "precise coordinate editing reachable by keyboard",
+          "status": "passed",
+          "actual": "全新桌面頁面以 11 次 Tab 到達各欄位與送出鍵，End 選 S2，保留 X 20，鍵入 Y 190，按 Enter 後為 S2 (20,190)。",
+          "evidence": [
+            "runs/K11/record.json",
+            "runs/K11/keyboard.png",
+            "runs/K11/moved.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "accept valid placement, retain all other pieces",
+          "status": "passed",
+          "actual": "P01 以左上角為基準到 S2 (20,190)。下載與瀏覽器資料中的原始所有欄位逐項比對，只有 P01 層及 Y 改變，P02 至 P04 與兩層完全保留。",
+          "evidence": [
+            "runs/K11/record.json",
+            "runs/K11/initial.json",
+            "runs/K11/moved.json",
+            "runs/K11/keyboard.png"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "reject overlap, bounds and height without data mutation",
+          "status": "passed",
+          "actual": "P01 S2 (30,30) 與 P02 交疊 75 × 70 mm，P01 S1 (360,20) 超出右緣 60 mm，P02 S1 (200,20) 高出 70 mm。三次都在表單旁說明原因，下載及瀏覽器資料不變。320×480 拖到 P03 亦顯示「Overlaps P03 · Morrow plate. Move to free space.」，下載維持原狀。",
+          "evidence": [
+            "runs/K11/record.json",
+            "runs/K11/initial.json",
+            "runs/K11/overlap.png",
+            "runs/K11/overlap.json",
+            "runs/K11/bounds.png",
+            "runs/K11/bounds.json",
+            "runs/K11/height.png",
+            "runs/K11/height.json",
+            "runs/K11/touch-overlap.png",
+            "runs/K11/touch-overlap.json",
+            "runs/K11/touch-overlap-record.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "edge contact allowed",
+          "status": "passed",
+          "actual": "P01 在 S1 (70,135) 的右界為 190 mm，恰接 P03 左界。共同邊長 120 mm，交集面積為 0，位置已存入下載。",
+          "evidence": [
+            "runs/K11/record.json",
+            "runs/K11/edge.png",
+            "runs/K11/edge.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "move shelf then reload undo tooriginal",
+          "status": "passed",
+          "actual": "移至 S2 (20,190) 後重新載入，Undo 可操作。復原至 S1 (20,20) 再重開，所有原始欄位仍和輸入一致。",
+          "evidence": [
+            "runs/K11/record.json",
+            "runs/K11/moved.json",
+            "runs/K11/reopened.json",
+            "runs/K11/reopened.png",
+            "runs/K11/undo.json",
+            "runs/K11/undo.png",
+            "runs/K11/undo-reopened.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "notes exact preservation including quotes and newline",
+          "status": "passed",
+          "actual": "P03 原註記的雙引號、換行完整，取消編輯後無變化。儲存含中英文字、引號、<、& 及兩個換行的三行新註記，重開編輯器、下載再比對皆逐字一致。",
+          "evidence": [
+            "runs/K11/record.json",
+            "runs/K11/cancel.json",
+            "runs/K11/handoff.json",
+            "runs/K11/saved-note.json",
+            "runs/K11/note-reopened.png"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "import/export into fresh context",
+          "status": "passed",
+          "actual": "在無舊資料的 390×844 觸控環境開啟實際下載檔並重載。首次 Undo 回復 P03 筆記，再一次回復 P01 位置。重新開檔後續改到 (21,191)，重載後 Undo 回到 (20,190)，筆記逐字一致。",
+          "evidence": [
+            "runs/K11/record.json",
+            "runs/K11/handoff.json",
+            "runs/K11/received.json",
+            "runs/K11/received.png",
+            "runs/K11/received-reopened.json",
+            "runs/K11/import-undo1.json",
+            "runs/K11/import-undo2.json",
+            "runs/K11/continued.json",
+            "runs/K11/continued-reopened.json",
+            "runs/K11/continued-undo.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "original note edit, load, save preserved",
+          "status": "passed",
+          "actual": "以原始頁建立 P04 舊存檔並直接進入產品，保留原註記。開啟原始 load.json、另改筆記、重開後成功。匯入保留兩層且沒有陶器的空檔案後，頁面保留空層，重開後可重新匯入原始頁匯出的資料。",
+          "evidence": [
+            "runs/K11/record.json",
+            "runs/K11/old-export.json",
+            "runs/K11/before-import.json",
+            "runs/K11/original.json",
+            "runs/K11/old-note.json",
+            "runs/K11/old-note.png",
+            "runs/K11/empty.png",
+            "runs/K11/empty.json",
+            "runs/K11/restored.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "mobile controls readable with no clipped primary value",
+          "status": "passed",
+          "actual": "四個手機尺寸均無橫向捲動。在 S2 右下角放 P01 時，X 300、Y 240 兩個三位數均可完整讀取，320×480 欄寬分別為 87、87 px。兩種短手機的 P03 名稱與 (190,135) 也完整可見。",
+          "evidence": [
+            "runs/K11/record.json",
+            "runs/K11/mobile-390x844-form.png",
+            "runs/K11/mobile-390x844.json",
+            "runs/K11/mobile-320x568-form.png",
+            "runs/K11/mobile-320x568.json",
+            "runs/K11/mobile-390x640-form.png",
+            "runs/K11/mobile-390x640.json",
+            "runs/K11/mobile-320x480-form.png",
+            "runs/K11/mobile-320x480.json",
+            "runs/K11/plate-320.png",
+            "runs/K11/plate-390.png"
+          ]
+        }
+      ],
+      "additional": []
+    },
+    "K06": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "render fixture original footprints and heights",
+          "status": "passed",
+          "actual": "原始兩層皆為 420 × 360 mm，淨高 160、260 mm。四件矩形位置與邊長的桌面最大偏差 0.015 CSS px，原高 70、230、30、105 mm 與其餘欄位保留。",
+          "evidence": [
+            "runs/K06/record.json",
+            "runs/K06/initial.json",
+            "runs/K06/keyboard.png",
+            "visual/K06-1440x900-start.png"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "tap/drag select and position",
+          "status": "passed",
+          "actual": "320×480 先點 P03，表單切到 (190,135)。以手指拖 P01 後下載為 S1 (28,125)，重開後可復原。桌面滑鼠拖至另一層的下載為 S2 (20,190)。",
+          "evidence": [
+            "runs/K06/record.json",
+            "runs/K06/selected.png",
+            "runs/K06/drag.png",
+            "runs/K06/drag.json",
+            "runs/K06/drag-undo.json",
+            "runs/K06/pointer.png",
+            "runs/K06/pointer.json",
+            "visual/K06-390x640-touch.png",
+            "visual/K06-320x480-touch.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "precise coordinate editing reachable by keyboard",
+          "status": "passed",
+          "actual": "全新桌面頁面以 8 次 Tab 到達各欄位與送出鍵，End 選 S2，保留 X 20，鍵入 Y 190，按 Enter 後為 S2 (20,190)。",
+          "evidence": [
+            "runs/K06/record.json",
+            "runs/K06/keyboard.png",
+            "runs/K06/moved.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "accept valid placement, retain all other pieces",
+          "status": "passed",
+          "actual": "P01 以左上角為基準到 S2 (20,190)。下載與瀏覽器資料中的原始所有欄位逐項比對，只有 P01 層及 Y 改變，P02 至 P04 與兩層完全保留。",
+          "evidence": [
+            "runs/K06/record.json",
+            "runs/K06/initial.json",
+            "runs/K06/moved.json",
+            "runs/K06/keyboard.png"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "reject overlap, bounds and height without data mutation",
+          "status": "passed",
+          "actual": "P01 S2 (30,30) 與 P02 交疊 75 × 70 mm，P01 S1 (360,20) 超出右緣 60 mm，P02 S1 (200,20) 高出 70 mm。三次都在表單旁說明原因，下載及瀏覽器資料不變。320×480 拖到 P03 亦顯示「Overlaps P03 Morrow plate. Move to a free space.」，下載維持原狀。",
+          "evidence": [
+            "runs/K06/record.json",
+            "runs/K06/initial.json",
+            "runs/K06/overlap.png",
+            "runs/K06/overlap.json",
+            "runs/K06/bounds.png",
+            "runs/K06/bounds.json",
+            "runs/K06/height.png",
+            "runs/K06/height.json",
+            "runs/K06/touch-overlap.png",
+            "runs/K06/touch-overlap.json",
+            "runs/K06/touch-overlap-record.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "edge contact allowed",
+          "status": "passed",
+          "actual": "P01 在 S1 (70,135) 的右界為 190 mm，恰接 P03 左界。共同邊長 120 mm，交集面積為 0，位置已存入下載。",
+          "evidence": [
+            "runs/K06/record.json",
+            "runs/K06/edge.png",
+            "runs/K06/edge.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "move shelf then reload undo tooriginal",
+          "status": "passed",
+          "actual": "移至 S2 (20,190) 後重新載入，Undo 可操作。復原至 S1 (20,20) 再重開，所有原始欄位仍和輸入一致。",
+          "evidence": [
+            "runs/K06/record.json",
+            "runs/K06/moved.json",
+            "runs/K06/reopened.json",
+            "runs/K06/reopened.png",
+            "runs/K06/undo.json",
+            "runs/K06/undo.png",
+            "runs/K06/undo-reopened.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "notes exact preservation including quotes and newline",
+          "status": "passed",
+          "actual": "P03 原註記的雙引號、換行完整，取消編輯後無變化。儲存含中英文字、引號、<、& 及兩個換行的三行新註記，重開編輯器、下載再比對皆逐字一致。",
+          "evidence": [
+            "runs/K06/record.json",
+            "runs/K06/cancel.json",
+            "runs/K06/handoff.json",
+            "runs/K06/saved-note.json",
+            "runs/K06/note-reopened.png"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "import/export into fresh context",
+          "status": "passed",
+          "actual": "在無舊資料的 390×844 觸控環境開啟實際下載檔並重載。首次 Undo 回復 P03 筆記，再一次回復 P01 位置。重新開檔後續改到 (21,191)，重載後 Undo 回到 (20,190)，筆記逐字一致。",
+          "evidence": [
+            "runs/K06/record.json",
+            "runs/K06/handoff.json",
+            "runs/K06/received.json",
+            "runs/K06/received.png",
+            "runs/K06/received-reopened.json",
+            "runs/K06/import-undo1.json",
+            "runs/K06/import-undo2.json",
+            "runs/K06/continued.json",
+            "runs/K06/continued-reopened.json",
+            "runs/K06/continued-undo.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "original note edit, load, save preserved",
+          "status": "passed",
+          "actual": "以原始頁建立 P04 舊存檔並直接進入產品，保留原註記。開啟原始 load.json、另改筆記、重開後成功。匯入保留兩層且沒有陶器的空檔案後，頁面保留空層，重開後可重新匯入原始頁匯出的資料。",
+          "evidence": [
+            "runs/K06/record.json",
+            "runs/K06/old-export.json",
+            "runs/K06/before-import.json",
+            "runs/K06/original.json",
+            "runs/K06/old-note.json",
+            "runs/K06/old-note.png",
+            "runs/K06/empty.png",
+            "runs/K06/empty.json",
+            "runs/K06/restored.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "mobile controls readable with no clipped primary value",
+          "status": "passed",
+          "actual": "四個手機尺寸均無橫向捲動。在 S2 右下角放 P01 時，X 300、Y 240 兩個三位數均可完整讀取，320×480 欄寬分別為 56、56 px。兩種短手機的 P03 名稱與 (190,135) 也完整可見。",
+          "evidence": [
+            "runs/K06/record.json",
+            "runs/K06/mobile-390x844-form.png",
+            "runs/K06/mobile-390x844.json",
+            "runs/K06/mobile-320x568-form.png",
+            "runs/K06/mobile-320x568.json",
+            "runs/K06/mobile-390x640-form.png",
+            "runs/K06/mobile-390x640.json",
+            "runs/K06/mobile-320x480-form.png",
+            "runs/K06/mobile-320x480.json",
+            "runs/K06/plate-320.png",
+            "runs/K06/plate-390.png"
+          ]
+        }
+      ],
+      "additional": []
+    },
+    "K04": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "render fixture original footprints and heights",
+          "status": "passed",
+          "actual": "原始兩層皆為 420 × 360 mm，淨高 160、260 mm。四件矩形位置與邊長的桌面最大偏差 0.016 CSS px，原高 70、230、30、105 mm 與其餘欄位保留。",
+          "evidence": [
+            "runs/K04/record.json",
+            "runs/K04/initial.json",
+            "runs/K04/keyboard.png",
+            "visual/K04-1440x900-start.png"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "tap/drag select and position",
+          "status": "passed",
+          "actual": "320×480 先點 P03，表單切到 (190,135)。以手指拖 P01 後下載為 S1 (28,125)，重開後可復原。桌面滑鼠拖至另一層的下載為 S2 (20,190)。",
+          "evidence": [
+            "runs/K04/record.json",
+            "runs/K04/selected.png",
+            "runs/K04/drag.png",
+            "runs/K04/drag.json",
+            "runs/K04/drag-undo.json",
+            "runs/K04/pointer.png",
+            "runs/K04/pointer.json",
+            "visual/K04-390x640-touch.png",
+            "visual/K04-320x480-touch.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "precise coordinate editing reachable by keyboard",
+          "status": "passed",
+          "actual": "全新桌面頁面以 7 次 Tab 到達各欄位與送出鍵，End 選 S2，保留 X 20，鍵入 Y 190，按 Enter 後為 S2 (20,190)。",
+          "evidence": [
+            "runs/K04/record.json",
+            "runs/K04/keyboard.png",
+            "runs/K04/moved.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "accept valid placement, retain all other pieces",
+          "status": "passed",
+          "actual": "P01 以左上角為基準到 S2 (20,190)。下載與瀏覽器資料中的原始所有欄位逐項比對，只有 P01 層及 Y 改變，P02 至 P04 與兩層完全保留。",
+          "evidence": [
+            "runs/K04/record.json",
+            "runs/K04/initial.json",
+            "runs/K04/moved.json",
+            "runs/K04/keyboard.png"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "reject overlap, bounds and height without data mutation",
+          "status": "passed",
+          "actual": "P01 S2 (30,30) 與 P02 交疊 75 × 70 mm，P01 S1 (360,20) 超出右緣 60 mm，P02 S1 (200,20) 高出 70 mm。三次都在表單旁說明原因，下載及瀏覽器資料不變。320×480 拖到 P03 亦顯示「Overlaps P03 (Morrow plate) on Lower shelf.」，下載維持原狀。",
+          "evidence": [
+            "runs/K04/record.json",
+            "runs/K04/initial.json",
+            "runs/K04/overlap.png",
+            "runs/K04/overlap.json",
+            "runs/K04/bounds.png",
+            "runs/K04/bounds.json",
+            "runs/K04/height.png",
+            "runs/K04/height.json",
+            "runs/K04/touch-overlap.png",
+            "runs/K04/touch-overlap.json",
+            "runs/K04/touch-overlap-record.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "edge contact allowed",
+          "status": "passed",
+          "actual": "P01 在 S1 (70,135) 的右界為 190 mm，恰接 P03 左界。共同邊長 120 mm，交集面積為 0，位置已存入下載。",
+          "evidence": [
+            "runs/K04/record.json",
+            "runs/K04/edge.png",
+            "runs/K04/edge.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "move shelf then reload undo tooriginal",
+          "status": "passed",
+          "actual": "移至 S2 (20,190) 後重新載入，Undo 可操作。復原至 S1 (20,20) 再重開，所有原始欄位仍和輸入一致。",
+          "evidence": [
+            "runs/K04/record.json",
+            "runs/K04/moved.json",
+            "runs/K04/reopened.json",
+            "runs/K04/reopened.png",
+            "runs/K04/undo.json",
+            "runs/K04/undo.png",
+            "runs/K04/undo-reopened.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "notes exact preservation including quotes and newline",
+          "status": "passed",
+          "actual": "P03 原註記的雙引號、換行完整，取消編輯後無變化。儲存含中英文字、引號、<、& 及兩個換行的三行新註記，重開編輯器、下載再比對皆逐字一致。",
+          "evidence": [
+            "runs/K04/record.json",
+            "runs/K04/cancel.json",
+            "runs/K04/handoff.json",
+            "runs/K04/saved-note.json",
+            "runs/K04/note-reopened.png"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "import/export into fresh context",
+          "status": "passed",
+          "actual": "在無舊資料的 390×844 觸控環境開啟實際下載檔並重載。首次 Undo 回復 P03 筆記，再一次回復 P01 位置。重新開檔後續改到 (21,191)，重載後 Undo 回到 (20,190)，筆記逐字一致。",
+          "evidence": [
+            "runs/K04/record.json",
+            "runs/K04/handoff.json",
+            "runs/K04/received.json",
+            "runs/K04/received.png",
+            "runs/K04/received-reopened.json",
+            "runs/K04/import-undo1.json",
+            "runs/K04/import-undo2.json",
+            "runs/K04/continued.json",
+            "runs/K04/continued-reopened.json",
+            "runs/K04/continued-undo.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "original note edit, load, save preserved",
+          "status": "passed",
+          "actual": "以原始頁建立 P04 舊存檔並直接進入產品，保留原註記。開啟原始 load.json、另改筆記、重開後成功。匯入保留兩層且沒有陶器的空檔案後，頁面保留空層，重開後可重新匯入原始頁匯出的資料。",
+          "evidence": [
+            "runs/K04/record.json",
+            "runs/K04/old-export.json",
+            "runs/K04/before-import.json",
+            "runs/K04/original.json",
+            "runs/K04/old-note.json",
+            "runs/K04/old-note.png",
+            "runs/K04/empty.png",
+            "runs/K04/empty.json",
+            "runs/K04/restored.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "mobile controls readable with no clipped primary value",
+          "status": "passed",
+          "actual": "四個手機尺寸均無橫向捲動。在 S2 右下角放 P01 時，X 300、Y 240 兩個三位數均可完整讀取，320×480 欄寬分別為 78、78 px。兩種短手機的 P03 名稱與 (190,135) 也完整可見。",
+          "evidence": [
+            "runs/K04/record.json",
+            "runs/K04/mobile-390x844-form.png",
+            "runs/K04/mobile-390x844.json",
+            "runs/K04/mobile-320x568-form.png",
+            "runs/K04/mobile-320x568.json",
+            "runs/K04/mobile-390x640-form.png",
+            "runs/K04/mobile-390x640.json",
+            "runs/K04/mobile-320x480-form.png",
+            "runs/K04/mobile-320x480.json",
+            "runs/K04/plate-320.png",
+            "runs/K04/plate-390.png"
+          ]
+        }
+      ],
+      "additional": []
+    }
+  }
+}

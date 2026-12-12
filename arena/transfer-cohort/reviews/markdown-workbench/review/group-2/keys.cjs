@@ -1,0 +1,13 @@
+const {run,write,aliases,delay}=require('./harness.cjs'),{button,file,press,focus}=require('./actions.cjs')
+run(async({open})=>{for(const id of aliases){
+ const {page,ctx,body}=await open(id)
+ await file(page)
+ const tips=()=>page.getByRole('banner').getByRole('button').evaluateAll(nodes=>nodes.map(x=>[x.title,x.getAttribute('aria-keyshortcuts')]))
+ const menu=button(page,/More options/)
+ const hints=await tips()
+ await press(menu)
+ const opts=(await body()).split('\n').filter(l=>l.match(/Ctrl|⌘|Alt|Shift|shortcut|keys|menuitem|F\d/i)).map(l=>l.slice(0,80))
+ console.log(id,hints,opts)
+ write('first-look/'+id+'-keys.json',{hints,opts})
+ await ctx.close()
+}})

@@ -1,0 +1,56 @@
+{
+  "entry": "app/index.html",
+  "changedFiles": [
+    "app/index.html",
+    "app/index.js",
+    "app/index.css"
+  ],
+  "checkFiles": [
+    "check.cjs",
+    "keyboard.cjs",
+    "touch.cjs",
+    "export.json",
+    "add320.png",
+    "add390.png",
+    "doc.png",
+    "download320.png",
+    "download390.png",
+    "jump.png",
+    "menu320.png",
+    "menu390.png",
+    "nav320.png",
+    "nav390.png",
+    "new.png",
+    "night.png",
+    "read.png",
+    "read320.png",
+    "read390.png",
+    "write320.png",
+    "write390.png"
+  ],
+  "checks": [
+    "node --check app/index.js passed.",
+    "Headless Chromium check.cjs passed. Loaded pre-existing content, checked 19 chapters with repeated names, Setext, indented and fenced code. Jumped to line 77, added and renamed a bookmark, restored after reload, inserted two lines and verified target at 79. Removed the bookmark and reopened the exported workspace. Checked Markdown equality with mixed newlines and Unicode, and rendered HTML without source metadata.",
+    "Inspected initial, document, bookmark, reading, night mode, navigation, export and small-screen screenshots. Corrected mobile overflow, measured widths of 320 and 390 CSS pixels.",
+    "Headless Chromium keyboard.cjs passed. Alt+N filtering, arrows, Enter, Escape, Ctrl+Shift+B, Alt+R, Ctrl+B/I/K/L/S, caret restoration at line 39 column 6, scrolling to line 59 and back to editing, end heading, invalid workspace and empty document.",
+    "Headless Chromium touch.cjs passed with touch emulation at 320 and 390 pixels. Verified last chapter at line 184 across reading and editing and added, renamed and removed a bookmark by touch."
+  ],
+  "startedAt": "2026-12-12T17:44:42+00:00",
+  "endedAt": "2026-12-12T17:54:17+00:00",
+  "observedWorkingSeconds": 575,
+  "timingBasis": "Runner UTC from first workspace read through completed checks and delivery. No separate inference time supplied.",
+  "assistance": [
+    "Single assigned builder using the supplied editor, installed Playwright and WebCodex command and screenshot tools. No additional workers or design guide."
+  ],
+  "interruptions": [],
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "notes": [
+    "The legacy browser content key is retained. Opening a document saves it as the current local document. The workspace is a versioned JSON download.",
+    "Uses the native spelling setting instead of fetching an external spelling dictionary. Untouched Markdown keeps mixed line endings. Edits use the first newline style in the original."
+  ]
+}

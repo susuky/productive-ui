@@ -1,0 +1,67 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {auditInterface} from '../guide/scripts/audit-interface.mjs';
+import AxeBuilder from '@axe-core/playwright';
+const b=await chromium.launch();
+const err=[];
+try{
+for(const [width,height] of [[320,568],[390,760]]){
+ const c=await b.newContext({viewport:{width,height},hasTouch:true,isMobile:true});
+ const p=await c.newPage();
+ p.setDefaultTimeout(2600);
+ p.on('pageerror',e=>err.push(e.message));
+ await p.goto('file://'+process.cwd()+'/app/index.html');
+ const session=await c.newCDPSession(p);
+ const touch=(type,x,y)=>session.send('Input.dispatchTouchEvent',{type:'touch'+type,touchPoints:type==='End'||type==='Cancel'?[]:[{x,y}]});
+ const read=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('ceramic-shelves-v1'))?.pieces[0]);
+ const first=p.locator('[data-piece=P01]');
+ const box=()=>first.boundingBox();
+ const plane=p.locator('.board');
+ const start=async()=>{const r=await box();await touch('Start',r.x+r.width/2,r.y+r.height/2);};
+ const move=async(i,x,y)=>{
+   const r=await plane.nth(i).boundingBox();
+   await touch('Move',r.x+(x+60)*r.width/420,r.y+(y+60)*r.height/360);
+ };
+ await start();await move(0,10,165);await touch('End');
+ await p.waitForTimeout(90);
+ let m=await read();
+ console.log(width,'same shelf',m?.x,m?.y);
+ assert(m.shelfId==='S1' && Math.abs(m.x-10)<2 && Math.abs(m.y-165)<2);
+ await start();await move(0,200,155);await touch('End');
+ assert.match(await p.locator('.feedback').first().innerText(),/Overlaps/);
+ assert.deepEqual(await read(),m);
+ await start();await move(0,5,30);await touch('Cancel');
+ assert.deepEqual(await read(),m);
+ await start();
+ await touch('Move',50,height-12);
+ await p.waitForFunction(()=>document.querySelectorAll('.board')[1].getBoundingClientRect().bottom <= innerHeight-60);
+ await move(1,270,210);await touch('End');
+ await p.waitForTimeout(100);
+ m=await read();
+ console.log(width,'second shelf after scroll',m?.shelfId,m?.x,m?.y);
+ assert(m.shelfId==='S2' && Math.abs(m.x-270)<3 && Math.abs(m.y-210)<3);
+ await first.tap();
+ await p.waitForTimeout(80);
+ assert.equal(await p.evaluate(()=>document.activeElement.id),'shelf');
+ await p.fill('#x','301');await p.tap('#move');
+ assert.match(await p.innerText('#problem'),/Outside/);
+ await p.screenshot({path:'check/mobile-error'+width+'.png'});
+ const a=await p.evaluate(auditInterface);
+ const ax=await new AxeBuilder({page:p}).analyze();
+ console.log('invalid mobile',a.findings,ax.violations.map(v=>v.id));
+ await p.fill('#x','300');await p.fill('#y','240');await p.tap('#move');
+ await p.reload();assert.equal((await read()).x,300);assert.equal((await read()).y,240);
+ await p.tap('#undo');assert.deepEqual(await read(),m);
+ await p.tap('#redo');assert.equal((await read()).x,300);
+ await p.tap('[data-note=P03]');await p.fill('textarea','測試\nTouch');await p.tap('[value=save]');
+ await p.reload();assert.equal(await p.locator('.note-copy').nth(2).innerText(),'測試\nTouch');
+ await p.setViewportSize({width:1280,height:800});
+ await p.setViewportSize({width,height});
+ const z=await plane.nth(1).boundingBox(), r=await box();
+ assert(Math.abs(r.x+r.width-z.x-z.width)<.1);
+ assert(Math.abs(r.y+r.height-z.y-z.height)<.1);
+ console.log('touch, invalid, cancel, edit note, exact corner, reload & resize passed.');
+ await c.close();
+}
+assert.deepEqual(err,[]);
+}finally{await b.close()}

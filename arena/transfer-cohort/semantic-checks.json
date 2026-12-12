@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "frozenBeforeFirstBuilder": true,
+  "model": "gpt-6.3-astra",
+  "reasoning": "max",
+  "dimensions": [
+    "visual hierarchy and craft",
+    "first-use task path",
+    "functional and numeric correctness",
+    "retained data and feature continuity",
+    "recovery after change",
+    "keyboard and touch",
+    "desktop, 390px, 320px and short phone",
+    "independent handoff/export",
+    "human interventions",
+    "observed duration and actual host usage"
+  ],
+  "protocol": {
+    "inspectFirstDelivery": true,
+    "anonymousOrder": "seeded separately for each task/repetition and evaluator",
+    "screens": "1440x900,390x844,320x568; identical fixture and state",
+    "preference": "candidate versus preselected Oil UI; ties count as no win in 9-comparison denominator",
+    "qualityGate": "functional failures reported separately and cannot be offset by visual votes",
+    "usage": "null if not supplied by host; no byte/time/token estimation",
+    "assistance": "record every parent clarification or implementation hint",
+    "failure": "preserve original then separately record corrections"
+  },
+  "tasks": {
+    "dilution-desk": {
+      "startStock": [
+        30,
+        48,
+        9.6,
+        12.5
+      ],
+      "startWater": [
+        120,
+        27,
+        230.4,
+        12.5
+      ],
+      "stockTotal": 100.1,
+      "stockRemaining": 19.9,
+      "changedM02Volume": 125,
+      "changedStockTotal": 132.1,
+      "shortage": 12.1,
+      "checks": [
+        "load original 4 mixtures and duplicate labels independently",
+        "display complete amounts and units",
+        "change M02 to125, highlight shortage, undo to75",
+        "retain Unicode, quotes and newline in notes through JSON fresh context",
+        "reload then undo substantive mutation",
+        "export CSV parse independently, all IDs and rows preserved",
+        "add and remove mixture",
+        "zero concentration gives water-only; >stock concentration blocked without changing saved data",
+        "empty create workflow",
+        "keyboard and touch operation"
+      ]
+    },
+    "ceramic-shelves": {
+      "valid": {
+        "piece": "P01",
+        "shelf": "S2",
+        "x": 20,
+        "y": 190
+      },
+      "invalidHeight": {
+        "piece": "P02",
+        "shelf": "S1"
+      },
+      "overlap": {
+        "piece": "P01",
+        "shelf": "S2",
+        "x": 30,
+        "y": 30
+      },
+      "outOfBounds": {
+        "piece": "P01",
+        "x": 360
+      },
+      "checks": [
+        "render fixture original footprints and heights",
+        "tap/drag select and position",
+        "precise coordinate editing reachable by keyboard",
+        "accept valid placement, retain all other pieces",
+        "reject overlap, bounds and height without data mutation",
+        "edge contact allowed",
+        "move shelf then reload undo tooriginal",
+        "notes exact preservation including quotes and newline",
+        "import/export into fresh context",
+        "original note edit, load, save preserved",
+        "mobile controls readable with no clipped primary value"
+      ]
+    },
+    "markdown-workbench": {
+      "expectedHeadingCount": 7,
+      "excludedCodeHeadings": [
+        "This is code, not a chapter"
+      ],
+      "checks": [
+        "original upstream real editor remains usable",
+        "duplicate Notes headings navigate to distinct positions",
+        "exclude headings within fenced code",
+        "H1 H2 H3 hierarchy visible",
+        "add, rename, remove bookmarks",
+        "bookmark persistence after reload",
+        "workspace JSON fresh-context reproduces draft and bookmark names",
+        "plain Markdown export byte-for-byte source with edits, no JSON metadata",
+        "render tables, checklist, code and footnote retained",
+        "original file open, browser save, formatting keyboard shortcuts, HTML export, read/night mode remain",
+        "old stored content loads",
+        "empty document usable",
+        "320/390 desktop without main editor covered by navigation"
+      ]
+    }
+  }
+}

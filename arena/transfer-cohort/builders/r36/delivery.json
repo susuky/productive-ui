@@ -1,0 +1,100 @@
+{
+  "entry": "app/index.html",
+  "launch": "Open app/index.html directly in a browser. The supplied mixtures.json is embedded as the starting plan for file:// use. Keep desk.js and desk.css beside index.html.",
+  "startedAt": "2026-12-12T20:00:57Z",
+  "endedAt": "2026-12-12T20:10:26Z",
+  "observedWorkingSeconds": 569,
+  "timeBasis": "Observed elapsed UTC seconds from first clock to handoff, including command round trips, output collection and headless tests. No separate queue time was deducted. Inference time is unavailable.",
+  "inferenceSeconds": null,
+  "actualTotalTokens": null,
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "assistance": "One builder using WebCodex ll1, the supplied workspace files, existing Node/Playwright Chromium and Python standard library. No added skill, worker or model.",
+  "interruptions": [
+    "The large JS write was rejected by the command transport. Verified the file was absent and submitted two parts. See checks/transfer.log.",
+    "Output polling continued briefly after the first failed test exited. The first output and final cursor were collected."
+  ],
+  "changedFiles": [
+    "app/index.html",
+    "app/desk.css",
+    "app/desk.js",
+    "checks/csv.log",
+    "checks/csv.py.check",
+    "checks/first-desktop.png",
+    "checks/first-failure.png",
+    "checks/first-plan.json",
+    "checks/first-test.cjs",
+    "checks/first.log",
+    "checks/second-desktop.png",
+    "checks/second-empty.png",
+    "checks/second-mobile.png",
+    "checks/second-plan.csv",
+    "checks/second-plan.json",
+    "checks/second-shortage.png",
+    "checks/second.log",
+    "checks/stock.cjs",
+    "checks/stock.log",
+    "checks/test.cjs",
+    "checks/transfer.log",
+    "delivery.json"
+  ],
+  "features": [
+    "Inline editable concentrations, volumes, available stock and stock strength. Add, edit and remove mixtures by independent identity. Workshop details and notes are editable.",
+    "Each row and totals show stock and water in mL. Decimal scaling precedes rounding. Input focus restores full numeric precision. Shortages show a red warning, including amounts below 0.01 mL.",
+    "Local save, persistent undo and redo, offline JSON import and export, itemized CSV, keyboard controls, responsive layout and empty workspace."
+  ],
+  "checks": [
+    {
+      "result": "pass",
+      "command": "node --check app/desk.js"
+    },
+    {
+      "result": "failed",
+      "evidence": [
+        "checks/first.log",
+        "checks/first-failure.png",
+        "checks/first-test.cjs"
+      ],
+      "detail": "The first test expected two decimals on a field that Tab had just focused. It exposed 1000.123456789 for editing. The revised test asserts the full number during focus and 1000.12 after blur. The application was unchanged."
+    },
+    {
+      "result": "pass",
+      "command": "node checks/test.cjs second",
+      "evidence": [
+        "checks/second.log",
+        "checks/second-desktop.png",
+        "checks/second-mobile.png",
+        "checks/second-shortage.png",
+        "checks/second-empty.png"
+      ],
+      "detail": "Offline file URL in Chromium. Original plan totals were 100.10 mL stock and 389.90 mL water with 19.90 mL left. Covered duplicate names, malformed values and imports, keyboard, reload and undo, JSON transfer to a fresh context and widths 320 through 1440. No HTTP requests or page errors."
+    },
+    {
+      "result": "pass",
+      "command": "python3 checks/csv.py.check",
+      "evidence": [
+        "checks/csv.log",
+        "checks/second-plan.csv"
+      ],
+      "detail": "Parsed five rows including quotes and multiline UTF-8 notes. Independent Decimal calculations matched all five stock and water amounts and 14.94 mL remaining."
+    },
+    {
+      "result": "pass",
+      "command": "node checks/stock.cjs",
+      "evidence": [
+        "checks/stock.log",
+        "checks/second-plan.json"
+      ],
+      "detail": "Mobile Chromium touch emulation. Checked stock strength and supply, empty JSON transfer, touch add, decimal rounding, undo across import."
+    }
+  ],
+  "remainingIssues": [
+    "The top stock balance scrolls off screen when editing lower rows on a narrow phone. The add/edit dialog includes a shortage preview.",
+    "Undo history is local to this browser path and capped at 100 snapshots. JSON transfers the current plan. Local storage failures are shown in the header.",
+    "Input numbers use JavaScript Number precision before decimal scaling. Only Chromium was exercised."
+  ]
+}

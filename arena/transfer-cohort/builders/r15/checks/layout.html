@@ -1,0 +1,58 @@
+<body id="toplevel">
+<header id="navbar">
+  <a id="logo" href="https://github.com/jbt/markdown-editor" title="Markdown Editor on GitHub" target="_blank"><strong>#</strong> Markdown Editor</a>
+  <button id="chapters" aria-controls="outline" aria-expanded="true" title="Chapters and bookmarks (Alt+J)" aria-keyshortcuts="Alt+J"><i>format_list_bulleted</i>Chapters</button>
+  <button id="bookmark" aria-label="Add bookmark" title="Add bookmark (Alt+B)" aria-keyshortcuts="Alt+B"><i>bookmark_border</i><span class="wide">Bookmark</span></button>
+  <span class="space"></span>
+  <span id="state" role="status"></span>
+  <div id="actions">
+    <button id="openbutton" title="Open Markdown or workspace"><i>folder_open</i>Open</button>
+    <button id="browsersavebutton" title="Save in browser (Ctrl+S)"><i>save</i>Save</button>
+    <button id="savebutton" title="Download (Ctrl+Shift+S)"><i>file_download</i>Download</button>
+  </div>
+  <input id="fileInput" hidden type="file" accept=".md,.mdown,.txt,.markdown,.json"/>
+  <button id="readbutton" title="Reading mode (Alt+R)" aria-keyshortcuts="Alt+R" aria-pressed="false"><i>chrome_reader_mode</i><span>Read</span></button>
+  <button id="more" aria-label="More options" aria-controls="options" aria-expanded="false" title="More options"><i>more_vert</i></button>
+  <div id="options" class="popup" hidden>
+    <div id="smallActions"></div>
+    <button id="nightbutton" aria-pressed="false"><i>brightness_3</i>Night mode</button>
+    <button id="spellbutton" aria-pressed="true"><i>spellcheck</i>Spell check</button>
+    <button id="sharebutton"><i>share</i>Generate shareable link</button>
+    <button id="newbutton"><i>note_add</i>New document</button>
+  </div>
+</header>
+<div id="alert" role="alert" hidden><span></span><button id="retry">Retry save</button><button id="dismiss" aria-label="Dismiss"><i>close</i></button></div>
+<main>
+  <div id="shade" hidden></div>
+  <nav id="outline" aria-label="Chapters and bookmarks">
+    <div class="finder"><i>search</i><input id="find" type="search" placeholder="Find a chapter or bookmark" aria-label="Find a chapter or bookmark"><button id="closeNav" aria-label="Close navigator"><i>close</i></button></div>
+    <div id="lists">
+      <section><div class="heading"><strong>Bookmarks</strong><span id="markCount"></span><button id="add" aria-label="Add bookmark here" title="Add bookmark here (Alt+B)"><i>add</i></button></div>
+      <div id="marks"></div></section>
+      <section><div class="heading"><strong>Chapters</strong><span id="chapterCount"></span></div>
+      <div id="tree"></div></section>
+    </div>
+  </nav>
+  <section id="in" aria-label="Markdown source"><form><textarea id="code" aria-label="Markdown source"># New Document</textarea></form></section>
+  <article id="out" tabindex="0" aria-label="Live preview" class="markdown-body"></article>
+</main>
+<dialog id="menu" aria-labelledby="downloadTitle">
+  <div class="dialogHead"><h2 id="downloadTitle">Download</h2><button id="close-menu" aria-label="Close download options"><i>close</i></button></div>
+  <button id="saveas-workspace"><i>book</i><span>Workspace<small>Markdown and bookmarks · .json</small></span></button>
+  <button id="saveas-markdown"><i>description</i><span>Markdown<small>Original text · .md</small></span></button>
+  <button id="saveas-html"><i>code</i><span>HTML<small>Rendered document · .html</small></span></button>
+</dialog>
+<dialog id="naming" aria-labelledby="nameTitle">
+  <form id="nameForm">
+    <h2 id="nameTitle">Add bookmark</h2>
+    <p id="context"></p>
+    <label for="markName">Bookmark name</label>
+    <input id="markName" autocomplete="off" required pattern=".*\S.*" title="Enter a bookmark name">
+    <footer><button type="button" id="cancel">Cancel</button><button id="commit" class="primary">Add bookmark</button></footer>
+  </form>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirmText">
+  <h2 id="confirmText"></h2>
+  <footer><button id="keep">Cancel</button><button id="proceed" class="danger">Remove</button></footer>
+</dialog>
+

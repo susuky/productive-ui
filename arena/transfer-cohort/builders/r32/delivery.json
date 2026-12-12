@@ -1,0 +1,42 @@
+{
+  "entry": "app/index.html",
+  "changedFiles": [
+    "app/index.html",
+    "app/index.js",
+    "app/index.css",
+    "app/navigator.js"
+  ],
+  "checks": [
+    "Before editing, opened app/handout.md in the upstream app, used Ctrl+B and Ctrl+S and observed the rendered headings and localStorage.content.",
+    "Offline Playwright in headless Chromium, with GPU disabled, using the bundled handout. Legacy browser save, seven parsed chapters, repeated Notes targets, keyboard and touch commands, rename, remove, undo, reload, caret selection and text history.",
+    "Verified actual .md, .html and .json browser downloads, full Markdown equality including an additional CRLF handout, malformed import continuity, two independent fresh workspace imports with an intervening edit, bookmark line 35 to 37 after insertion.",
+    "Long handout with 53 headings including Setext, fenced and indented examples, repeated reading transitions, native scroll and edit at the same anchor, last heading, night mode, failed local save and successful retry.",
+    "Desktop 1366x768, 390x700 and 320x480 touch flows, screenshots, bundled auditInterface, axe and both 200% text checks."
+  ],
+  "assistance": [
+    "One assigned builder. Used this run’s guide, its interaction and frontend-engineering references, supplied source and local Playwright/axe dependencies. No external worker or delegated review."
+  ],
+  "interruptions": [],
+  "start": "2026-12-12T19:27:49Z",
+  "startedAt": "2026-12-12T19:27:49Z",
+  "firstDelivery": "review/first/ overlays the preserved upstream source. Snapshot copied at 19:33:25 UTC after the first working probe.",
+  "evidence": "review/original, review/probe1.log, review/check1.log, review/check2.log, review/check3.log, review/final.log, review/final/, review/check.cjs",
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "firstDeliveryCopiedAt": "2026-12-12T19:33:25Z",
+  "notes": [
+    "First full check caught a focus regression on Alt+C. Fixed by stopping editor key propagation and focusing the navigator after layout. Second pass caught an invalid test expectation at column 7. The final check explicitly moves to End before appending demo and compares undo and redo.",
+    "Final six flows passed with no axe violations. Rendered audit flags the upstream CodeMirror hidden input proxy for size and clipping. At 200% the bookmark heading now fits on one line at 320px.",
+    "Workspace JSON is local, with browser drafts persisted under a separate key. Explicit Save also updates legacy content. The upstream optional remote spell-check dictionary is opt-in."
+  ],
+  "observedWaitSeconds": 118.377,
+  "waitScope": "Sum of observed WebCodex round trips before writing delivery.json. Included in elapsed working time. No idle or external interruptions.",
+  "inferenceSeconds": null,
+  "endedAt": "2026-12-12T19:37:29Z",
+  "end": "2026-12-12T19:37:29Z",
+  "observedWorkingSeconds": 580
+}

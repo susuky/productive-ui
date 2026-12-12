@@ -1,0 +1,854 @@
+{
+  "group": 1,
+  "testedAt": "2026-12-12T19:21:00.066Z",
+  "products": {
+    "K02": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "render fixture original footprints and heights",
+          "status": "passed",
+          "actual": "以架面實測寬度換算毫米。桌面四件的 X、Y、寬、深最大誤差 0.015 mm，清單高度 70、230、30、105 mm，兩架淨高 160、260 mm。五個尺寸均符合原始資料。",
+          "evidence": [
+            "proof/K02/observations.json",
+            "proof/K02/initial.json",
+            "visual/K02-1440x900-start.png",
+            "visual/K02-320x568-start.png"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "tap/drag select and position",
+          "status": "passed",
+          "actual": "四種手機尺寸先點 P03，再點 P01，實際拖曳後下載均為 S1 (58, 20)。桌面滑鼠從 P01 中心拖至 S2 (20, 190) 成功。短手機跨屏手勢另列。",
+          "evidence": [
+            "proof/K02/observations.json",
+            "proof/K02/pointer.json",
+            "proof/K02/pointer-preview.png",
+            "proof/K02/pointer-result.png",
+            "proof/K02/touch-390x844-direct.json",
+            "proof/K02/touch-390x844-direct.png",
+            "proof/K02/touch-320x568-direct.json",
+            "proof/K02/touch-320x568-direct.png",
+            "proof/K02/touch-390x640-direct.json",
+            "proof/K02/touch-390x640-direct.png",
+            "proof/K02/touch-320x480-direct.json",
+            "proof/K02/touch-320x480-direct.png"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "precise coordinate editing reachable by keyboard",
+          "status": "passed",
+          "actual": "重新載入後從頁首按 7 次 Tab 到 Shelf，↓ 選 S2，Tab、全選與輸入 20、190，移至送出鍵按 Enter。鍵盤焦點和移動結果見紀錄。",
+          "evidence": [
+            "proof/K02/observations.json",
+            "proof/K02/keyboard.png",
+            "proof/K02/valid.json",
+            "visual/K02-1440x900-actions.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "accept valid placement, retain all other pieces",
+          "status": "passed",
+          "actual": "P01 在 S2 (20, 190)。扣除新增的 history 後，完整下載物件與僅改 P01 位置的預期資料深比對一致，包含所有架、四件器物尺寸、備註及其他座標。",
+          "evidence": [
+            "proof/K02/observations.json",
+            "proof/K02/initial.json",
+            "proof/K02/valid.json",
+            "proof/K02/pointer.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "reject overlap, bounds and height without data mutation",
+          "status": "passed",
+          "actual": "P01 在 S2 (30, 30) 和 (25, 99) 與 P02 重疊，S1 (360, 20) 越界。P02 於 S1 (290, 20) 高 230 超過 160 mm。四次表單拒絕都有鄰近原因，下載含歷史逐項相同，Undo 維持停用。",
+          "evidence": [
+            "proof/K02/observations.json",
+            "proof/K02/before-rules.json",
+            "proof/K02/overlap.png",
+            "proof/K02/overlap.json",
+            "proof/K02/outside.png",
+            "proof/K02/outside.json",
+            "proof/K02/height.png",
+            "proof/K02/height.json",
+            "proof/K02/sliver.png",
+            "proof/K02/sliver.json",
+            "visual/K02-320x480-drag.png"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "edge contact allowed",
+          "status": "passed",
+          "actual": "P01 的 Y=99 與 P02 重疊 1 mm，改成 Y=100 接觸即成功。S2 (300, 240) 也恰好貼齊右下邊界 420 × 360 mm。",
+          "evidence": [
+            "proof/K02/observations.json",
+            "proof/K02/sliver.json",
+            "proof/K02/edge.png",
+            "proof/K02/edge.json",
+            "proof/K02/corner.png",
+            "proof/K02/corner.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "move shelf then reload undo tooriginal",
+          "status": "passed",
+          "actual": "重開後仍是 S2 (20, 190)，Undo 回 S1 (20, 20)，再重開後全部原始欄位一致。",
+          "evidence": [
+            "proof/K02/observations.json",
+            "proof/K02/reopened.png",
+            "proof/K02/reopened.json",
+            "proof/K02/undo.png",
+            "proof/K02/undo.json",
+            "proof/K02/undo-reload.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "notes exact preservation including quotes and newline",
+          "status": "passed",
+          "actual": "P03 原附引號、換行的備註逐字讀回，改成有首尾空格、繁體、英文雙引號、換行與 & 的兩行文字，重新開啟及在新環境取消後都完整保留。",
+          "evidence": [
+            "proof/K02/observations.json",
+            "proof/K02/initial.json",
+            "proof/K02/handoff.json",
+            "proof/K02/destination.json",
+            "proof/K02/cancelled.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "import/export into fresh context",
+          "status": "passed",
+          "actual": "新瀏覽器環境起始無舊存檔。匯入後下載含歷史與交接檔相同，可先復原備註再復原跨架。再匯入，改 X=21，重開後可復原至 X=20。",
+          "evidence": [
+            "proof/K02/observations.json",
+            "proof/K02/handoff.json",
+            "proof/K02/destination.png",
+            "proof/K02/destination.json",
+            "proof/K02/reverse-note.json",
+            "proof/K02/reverse-move.json",
+            "proof/K02/continued.json",
+            "proof/K02/continued-undo.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "original note edit, load, save preserved",
+          "status": "passed",
+          "actual": "先在原版編輯 P04 再同來源切到產品，原本儲存值完整。以原版檔案開啟、編輯、重載成功。空載重開保留兩架，經 #import 再開原版下載可繼續。",
+          "evidence": [
+            "proof/K02/observations.json",
+            "proof/K02/legacy-original.json",
+            "proof/K02/legacy-read.json",
+            "proof/K02/legacy-reset.json",
+            "proof/K02/legacy-reload.json",
+            "proof/K02/legacy-import.json",
+            "proof/K02/empty.json",
+            "proof/K02/empty.png",
+            "proof/K02/empty-recovered.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "mobile controls readable with no clipped primary value",
+          "status": "passed",
+          "actual": "390×844、320×568、390×640、320×480 均可讀架別和 300、240，兩架捲入視窗後左右邊界完整，頁寬等於視窗寬。320×480 的 X 欄內容寬 87 px，三位數字寬 26.7 px。固定底列會遮住原先在下方的器物，可向下捲動查看。",
+          "evidence": [
+            "proof/K02/observations.json",
+            "proof/K02/touch-390x844-controls.png",
+            "proof/K02/touch-390x844-board.png",
+            "proof/K02/touch-390x844-corner.json",
+            "proof/K02/touch-320x568-controls.png",
+            "proof/K02/touch-320x568-board.png",
+            "proof/K02/touch-320x568-corner.json",
+            "proof/K02/touch-390x640-controls.png",
+            "proof/K02/touch-390x640-board.png",
+            "proof/K02/touch-390x640-corner.json",
+            "proof/K02/touch-320x480-controls.png",
+            "proof/K02/touch-320x480-board.png",
+            "proof/K02/touch-320x480-corner.json"
+          ]
+        }
+      ],
+      "supplementary": [
+        {
+          "check": "短手機從初始畫面不放手往下拖至 S2 (20, 190) 390x640",
+          "status": "passed",
+          "actual": "自動捲動 30 px，成功放到 S2 (20, 190)。",
+          "evidence": [
+            "proof/K02/supplement.json",
+            "proof/K02/cross-390x640-before-release.png",
+            "proof/K02/cross-390x640-result.png",
+            "proof/K02/cross-390x640.json"
+          ]
+        },
+        {
+          "check": "短手機從初始畫面不放手往下拖至 S2 (20, 190) 320x480",
+          "status": "passed",
+          "actual": "自動捲動 110 px，成功放到 S2 (20, 190)。",
+          "evidence": [
+            "proof/K02/supplement.json",
+            "proof/K02/cross-320x480-before-release.png",
+            "proof/K02/cross-320x480-result.png",
+            "proof/K02/cross-320x480.json"
+          ]
+        },
+        {
+          "check": "先保存有效移架，再開含 P01、P02 重疊的舊格式 JSON",
+          "status": "failed",
+          "actual": "讀入重疊配置，覆寫本機已儲存的移架。重開後仍重疊，Undo 停用。",
+          "evidence": [
+            "proof/K02/supplement.json",
+            "inputs/overlapping-import.json",
+            "proof/K02/import-before.json",
+            "proof/K02/import-overlap.json",
+            "proof/K02/import-overlap.png",
+            "proof/K02/import-reopened.json"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    "K01": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "render fixture original footprints and heights",
+          "status": "passed",
+          "actual": "以架面實測寬度換算毫米。桌面四件的 X、Y、寬、深最大誤差 0.012 mm，清單高度 70、230、30、105 mm，兩架淨高 160、260 mm。五個尺寸均符合原始資料。",
+          "evidence": [
+            "proof/K01/observations.json",
+            "proof/K01/initial.json",
+            "visual/K01-1440x900-start.png",
+            "visual/K01-320x568-start.png"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "tap/drag select and position",
+          "status": "passed",
+          "actual": "四種手機尺寸先點 P03，再點 P01，實際拖曳後下載均為 S1 (58, 20)。桌面滑鼠從 P01 中心拖至 S2 (20, 190) 成功。短手機跨屏手勢另列。",
+          "evidence": [
+            "proof/K01/observations.json",
+            "proof/K01/pointer.json",
+            "proof/K01/pointer-preview.png",
+            "proof/K01/pointer-result.png",
+            "proof/K01/touch-390x844-direct.json",
+            "proof/K01/touch-390x844-direct.png",
+            "proof/K01/touch-320x568-direct.json",
+            "proof/K01/touch-320x568-direct.png",
+            "proof/K01/touch-390x640-direct.json",
+            "proof/K01/touch-390x640-direct.png",
+            "proof/K01/touch-320x480-direct.json",
+            "proof/K01/touch-320x480-direct.png"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "precise coordinate editing reachable by keyboard",
+          "status": "passed",
+          "actual": "重新載入後從頁首按 8 次 Tab 到 Shelf，↓ 選 S2，Tab、全選與輸入 20、190，移至送出鍵按 Enter。鍵盤焦點和移動結果見紀錄。",
+          "evidence": [
+            "proof/K01/observations.json",
+            "proof/K01/keyboard.png",
+            "proof/K01/valid.json",
+            "visual/K01-1440x900-actions.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "accept valid placement, retain all other pieces",
+          "status": "passed",
+          "actual": "P01 在 S2 (20, 190)。扣除新增的 history 後，完整下載物件與僅改 P01 位置的預期資料深比對一致，包含所有架、四件器物尺寸、備註及其他座標。",
+          "evidence": [
+            "proof/K01/observations.json",
+            "proof/K01/initial.json",
+            "proof/K01/valid.json",
+            "proof/K01/pointer.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "reject overlap, bounds and height without data mutation",
+          "status": "passed",
+          "actual": "P01 在 S2 (30, 30) 和 (25, 99) 與 P02 重疊，S1 (360, 20) 越界。P02 於 S1 (290, 20) 高 230 超過 160 mm。四次表單拒絕都有鄰近原因，下載含歷史逐項相同，Undo 維持停用。",
+          "evidence": [
+            "proof/K01/observations.json",
+            "proof/K01/before-rules.json",
+            "proof/K01/overlap.png",
+            "proof/K01/overlap.json",
+            "proof/K01/outside.png",
+            "proof/K01/outside.json",
+            "proof/K01/height.png",
+            "proof/K01/height.json",
+            "proof/K01/sliver.png",
+            "proof/K01/sliver.json",
+            "visual/K01-320x480-drag.png"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "edge contact allowed",
+          "status": "passed",
+          "actual": "P01 的 Y=99 與 P02 重疊 1 mm，改成 Y=100 接觸即成功。S2 (300, 240) 也恰好貼齊右下邊界 420 × 360 mm。",
+          "evidence": [
+            "proof/K01/observations.json",
+            "proof/K01/sliver.json",
+            "proof/K01/edge.png",
+            "proof/K01/edge.json",
+            "proof/K01/corner.png",
+            "proof/K01/corner.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "move shelf then reload undo tooriginal",
+          "status": "passed",
+          "actual": "重開後仍是 S2 (20, 190)，Undo 回 S1 (20, 20)，再重開後全部原始欄位一致。",
+          "evidence": [
+            "proof/K01/observations.json",
+            "proof/K01/reopened.png",
+            "proof/K01/reopened.json",
+            "proof/K01/undo.png",
+            "proof/K01/undo.json",
+            "proof/K01/undo-reload.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "notes exact preservation including quotes and newline",
+          "status": "passed",
+          "actual": "P03 原附引號、換行的備註逐字讀回，改成有首尾空格、繁體、英文雙引號、換行與 & 的兩行文字，重新開啟及在新環境取消後都完整保留。",
+          "evidence": [
+            "proof/K01/observations.json",
+            "proof/K01/initial.json",
+            "proof/K01/handoff.json",
+            "proof/K01/destination.json",
+            "proof/K01/cancelled.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "import/export into fresh context",
+          "status": "passed",
+          "actual": "新瀏覽器環境起始無舊存檔。匯入後下載含歷史與交接檔相同，可先復原備註再復原跨架。再匯入，改 X=21，重開後可復原至 X=20。",
+          "evidence": [
+            "proof/K01/observations.json",
+            "proof/K01/handoff.json",
+            "proof/K01/destination.png",
+            "proof/K01/destination.json",
+            "proof/K01/reverse-note.json",
+            "proof/K01/reverse-move.json",
+            "proof/K01/continued.json",
+            "proof/K01/continued-undo.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "original note edit, load, save preserved",
+          "status": "passed",
+          "actual": "先在原版編輯 P04 再同來源切到產品，原本儲存值完整。以原版檔案開啟、編輯、重載成功。空載重開保留兩架，經 #load-empty 再開原版下載可繼續。",
+          "evidence": [
+            "proof/K01/observations.json",
+            "proof/K01/legacy-original.json",
+            "proof/K01/legacy-read.json",
+            "proof/K01/legacy-reset.json",
+            "proof/K01/legacy-reload.json",
+            "proof/K01/legacy-import.json",
+            "proof/K01/empty.json",
+            "proof/K01/empty.png",
+            "proof/K01/empty-recovered.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "mobile controls readable with no clipped primary value",
+          "status": "passed",
+          "actual": "390×844、320×568、390×640、320×480 均可讀架別和 300、240，兩架捲入視窗後左右邊界完整，頁寬等於視窗寬。320×480 的 X 欄內容寬 49 px，三位數字寬 26.7 px。座標欄在兩架下方。",
+          "evidence": [
+            "proof/K01/observations.json",
+            "proof/K01/touch-390x844-controls.png",
+            "proof/K01/touch-390x844-board.png",
+            "proof/K01/touch-390x844-corner.json",
+            "proof/K01/touch-320x568-controls.png",
+            "proof/K01/touch-320x568-board.png",
+            "proof/K01/touch-320x568-corner.json",
+            "proof/K01/touch-390x640-controls.png",
+            "proof/K01/touch-390x640-board.png",
+            "proof/K01/touch-390x640-corner.json",
+            "proof/K01/touch-320x480-controls.png",
+            "proof/K01/touch-320x480-board.png",
+            "proof/K01/touch-320x480-corner.json"
+          ]
+        }
+      ],
+      "supplementary": [
+        {
+          "check": "短手機從初始畫面不放手往下拖至 S2 (20, 190) 390x640",
+          "status": "failed",
+          "actual": "持續停在底緣後仍未捲動，目標中心位於視窗 Y=721.8 px。取消手勢後原位保留。可用座標移架。",
+          "evidence": [
+            "proof/K01/supplement.json",
+            "proof/K01/cross-390x640-unreachable.png",
+            "proof/K01/cross-390x640-result.png",
+            "proof/K01/cross-390x640.json"
+          ]
+        },
+        {
+          "check": "短手機從初始畫面不放手往下拖至 S2 (20, 190) 320x480",
+          "status": "failed",
+          "actual": "持續停在底緣後仍未捲動，目標中心位於視窗 Y=631.8 px。取消手勢後原位保留。可用座標移架。",
+          "evidence": [
+            "proof/K01/supplement.json",
+            "proof/K01/cross-320x480-unreachable.png",
+            "proof/K01/cross-320x480-result.png",
+            "proof/K01/cross-320x480.json"
+          ]
+        },
+        {
+          "check": "先保存有效移架，再開含 P01、P02 重疊的舊格式 JSON",
+          "status": "passed",
+          "actual": "拒絕重疊檔案，重開仍保留原本位置與復原入口。",
+          "evidence": [
+            "proof/K01/supplement.json",
+            "inputs/overlapping-import.json",
+            "proof/K01/import-before.json",
+            "proof/K01/import-overlap.json",
+            "proof/K01/import-overlap.png",
+            "proof/K01/import-reopened.json"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    "K07": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "render fixture original footprints and heights",
+          "status": "passed",
+          "actual": "以架面實測寬度換算毫米。桌面四件的 X、Y、寬、深最大誤差 0.010 mm，清單高度 70、230、30、105 mm，兩架淨高 160、260 mm。五個尺寸均符合原始資料。",
+          "evidence": [
+            "proof/K07/observations.json",
+            "proof/K07/initial.json",
+            "visual/K07-1440x900-start.png",
+            "visual/K07-320x568-start.png"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "tap/drag select and position",
+          "status": "passed",
+          "actual": "四種手機尺寸先點 P03，再點 P01，實際拖曳後下載均為 S1 (58, 20)。桌面滑鼠從 P01 中心拖至 S2 (20, 190) 成功。短手機跨屏手勢另列。",
+          "evidence": [
+            "proof/K07/observations.json",
+            "proof/K07/pointer.json",
+            "proof/K07/pointer-preview.png",
+            "proof/K07/pointer-result.png",
+            "proof/K07/touch-390x844-direct.json",
+            "proof/K07/touch-390x844-direct.png",
+            "proof/K07/touch-320x568-direct.json",
+            "proof/K07/touch-320x568-direct.png",
+            "proof/K07/touch-390x640-direct.json",
+            "proof/K07/touch-390x640-direct.png",
+            "proof/K07/touch-320x480-direct.json",
+            "proof/K07/touch-320x480-direct.png"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "precise coordinate editing reachable by keyboard",
+          "status": "passed",
+          "actual": "重新載入後從頁首按 8 次 Tab 到 Shelf，↓ 選 S2，Tab、全選與輸入 20、190，移至送出鍵按 Enter。鍵盤焦點和移動結果見紀錄。",
+          "evidence": [
+            "proof/K07/observations.json",
+            "proof/K07/keyboard.png",
+            "proof/K07/valid.json",
+            "visual/K07-1440x900-actions.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "accept valid placement, retain all other pieces",
+          "status": "passed",
+          "actual": "P01 在 S2 (20, 190)。扣除新增的 history 後，完整下載物件與僅改 P01 位置的預期資料深比對一致，包含所有架、四件器物尺寸、備註及其他座標。",
+          "evidence": [
+            "proof/K07/observations.json",
+            "proof/K07/initial.json",
+            "proof/K07/valid.json",
+            "proof/K07/pointer.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "reject overlap, bounds and height without data mutation",
+          "status": "passed",
+          "actual": "P01 在 S2 (30, 30) 和 (25, 99) 與 P02 重疊，S1 (360, 20) 越界。P02 於 S1 (290, 20) 高 230 超過 160 mm。四次表單拒絕都有鄰近原因，下載含歷史逐項相同，Undo 維持停用。",
+          "evidence": [
+            "proof/K07/observations.json",
+            "proof/K07/before-rules.json",
+            "proof/K07/overlap.png",
+            "proof/K07/overlap.json",
+            "proof/K07/outside.png",
+            "proof/K07/outside.json",
+            "proof/K07/height.png",
+            "proof/K07/height.json",
+            "proof/K07/sliver.png",
+            "proof/K07/sliver.json",
+            "visual/K07-320x480-drag.png"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "edge contact allowed",
+          "status": "passed",
+          "actual": "P01 的 Y=99 與 P02 重疊 1 mm，改成 Y=100 接觸即成功。S2 (300, 240) 也恰好貼齊右下邊界 420 × 360 mm。",
+          "evidence": [
+            "proof/K07/observations.json",
+            "proof/K07/sliver.json",
+            "proof/K07/edge.png",
+            "proof/K07/edge.json",
+            "proof/K07/corner.png",
+            "proof/K07/corner.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "move shelf then reload undo tooriginal",
+          "status": "passed",
+          "actual": "重開後仍是 S2 (20, 190)，Undo 回 S1 (20, 20)，再重開後全部原始欄位一致。",
+          "evidence": [
+            "proof/K07/observations.json",
+            "proof/K07/reopened.png",
+            "proof/K07/reopened.json",
+            "proof/K07/undo.png",
+            "proof/K07/undo.json",
+            "proof/K07/undo-reload.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "notes exact preservation including quotes and newline",
+          "status": "passed",
+          "actual": "P03 原附引號、換行的備註逐字讀回，改成有首尾空格、繁體、英文雙引號、換行與 & 的兩行文字，重新開啟及在新環境取消後都完整保留。",
+          "evidence": [
+            "proof/K07/observations.json",
+            "proof/K07/initial.json",
+            "proof/K07/handoff.json",
+            "proof/K07/destination.json",
+            "proof/K07/cancelled.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "import/export into fresh context",
+          "status": "passed",
+          "actual": "新瀏覽器環境起始無舊存檔。匯入後下載含歷史與交接檔相同，可先復原備註再復原跨架。再匯入，改 X=21，重開後可復原至 X=20。",
+          "evidence": [
+            "proof/K07/observations.json",
+            "proof/K07/handoff.json",
+            "proof/K07/destination.png",
+            "proof/K07/destination.json",
+            "proof/K07/reverse-note.json",
+            "proof/K07/reverse-move.json",
+            "proof/K07/continued.json",
+            "proof/K07/continued-undo.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "original note edit, load, save preserved",
+          "status": "passed",
+          "actual": "先在原版編輯 P04 再同來源切到產品，原本儲存值完整。以原版檔案開啟、編輯、重載成功。空載重開保留兩架，經 #empty-open 再開原版下載可繼續。",
+          "evidence": [
+            "proof/K07/observations.json",
+            "proof/K07/legacy-original.json",
+            "proof/K07/legacy-read.json",
+            "proof/K07/legacy-reset.json",
+            "proof/K07/legacy-reload.json",
+            "proof/K07/legacy-import.json",
+            "proof/K07/empty.json",
+            "proof/K07/empty.png",
+            "proof/K07/empty-recovered.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "mobile controls readable with no clipped primary value",
+          "status": "passed",
+          "actual": "390×844、320×568、390×640、320×480 均可讀架別和 300、240，兩架捲入視窗後左右邊界完整，頁寬等於視窗寬。320×480 的 X 欄內容寬 30 px，三位數字寬 27.5 px。三位數左右餘裕最少。",
+          "evidence": [
+            "proof/K07/observations.json",
+            "proof/K07/touch-390x844-controls.png",
+            "proof/K07/touch-390x844-board.png",
+            "proof/K07/touch-390x844-corner.json",
+            "proof/K07/touch-320x568-controls.png",
+            "proof/K07/touch-320x568-board.png",
+            "proof/K07/touch-320x568-corner.json",
+            "proof/K07/touch-390x640-controls.png",
+            "proof/K07/touch-390x640-board.png",
+            "proof/K07/touch-390x640-corner.json",
+            "proof/K07/touch-320x480-controls.png",
+            "proof/K07/touch-320x480-board.png",
+            "proof/K07/touch-320x480-corner.json"
+          ]
+        }
+      ],
+      "supplementary": [
+        {
+          "check": "短手機從初始畫面不放手往下拖至 S2 (20, 190) 390x640",
+          "status": "failed",
+          "actual": "持續停在底緣後仍未捲動，目標中心位於視窗 Y=878.7 px。取消手勢後原位保留。可用座標移架。",
+          "evidence": [
+            "proof/K07/supplement.json",
+            "proof/K07/cross-390x640-unreachable.png",
+            "proof/K07/cross-390x640-result.png",
+            "proof/K07/cross-390x640.json"
+          ]
+        },
+        {
+          "check": "短手機從初始畫面不放手往下拖至 S2 (20, 190) 320x480",
+          "status": "failed",
+          "actual": "持續停在底緣後仍未捲動，目標中心位於視窗 Y=788.1 px。取消手勢後原位保留。可用座標移架。",
+          "evidence": [
+            "proof/K07/supplement.json",
+            "proof/K07/cross-320x480-unreachable.png",
+            "proof/K07/cross-320x480-result.png",
+            "proof/K07/cross-320x480.json"
+          ]
+        },
+        {
+          "check": "先保存有效移架，再開含 P01、P02 重疊的舊格式 JSON",
+          "status": "passed",
+          "actual": "拒絕重疊檔案，重開仍保留原本位置與復原入口。",
+          "evidence": [
+            "proof/K07/supplement.json",
+            "inputs/overlapping-import.json",
+            "proof/K07/import-before.json",
+            "proof/K07/import-overlap.json",
+            "proof/K07/import-overlap.png",
+            "proof/K07/import-reopened.json"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    "K12": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "render fixture original footprints and heights",
+          "status": "passed",
+          "actual": "以架面實測寬度換算毫米。桌面四件的 X、Y、寬、深最大誤差 0.015 mm，清單高度 70、230、30、105 mm，兩架淨高 160、260 mm。五個尺寸均符合原始資料。",
+          "evidence": [
+            "proof/K12/observations.json",
+            "proof/K12/initial.json",
+            "visual/K12-1440x900-start.png",
+            "visual/K12-320x568-start.png"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "tap/drag select and position",
+          "status": "passed",
+          "actual": "四種手機尺寸先點 P03，再點 P01，實際拖曳後下載均為 S1 (58, 20)。桌面滑鼠從 P01 中心拖至 S2 (20, 190) 成功。短手機跨屏手勢另列。",
+          "evidence": [
+            "proof/K12/observations.json",
+            "proof/K12/pointer.json",
+            "proof/K12/pointer-preview.png",
+            "proof/K12/pointer-result.png",
+            "proof/K12/touch-390x844-direct.json",
+            "proof/K12/touch-390x844-direct.png",
+            "proof/K12/touch-320x568-direct.json",
+            "proof/K12/touch-320x568-direct.png",
+            "proof/K12/touch-390x640-direct.json",
+            "proof/K12/touch-390x640-direct.png",
+            "proof/K12/touch-320x480-direct.json",
+            "proof/K12/touch-320x480-direct.png"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "precise coordinate editing reachable by keyboard",
+          "status": "passed",
+          "actual": "重新載入後從頁首按 8 次 Tab 到 Shelf，↓ 選 S2，Tab、全選與輸入 20、190，移至送出鍵按 Enter。鍵盤焦點和移動結果見紀錄。",
+          "evidence": [
+            "proof/K12/observations.json",
+            "proof/K12/keyboard.png",
+            "proof/K12/valid.json",
+            "visual/K12-1440x900-actions.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "accept valid placement, retain all other pieces",
+          "status": "passed",
+          "actual": "P01 在 S2 (20, 190)。扣除新增的 history 後，完整下載物件與僅改 P01 位置的預期資料深比對一致，包含所有架、四件器物尺寸、備註及其他座標。",
+          "evidence": [
+            "proof/K12/observations.json",
+            "proof/K12/initial.json",
+            "proof/K12/valid.json",
+            "proof/K12/pointer.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "reject overlap, bounds and height without data mutation",
+          "status": "passed",
+          "actual": "P01 在 S2 (30, 30) 和 (25, 99) 與 P02 重疊，S1 (360, 20) 越界。P02 於 S1 (290, 20) 高 230 超過 160 mm。四次表單拒絕都有鄰近原因，下載含歷史逐項相同，Undo 維持停用。",
+          "evidence": [
+            "proof/K12/observations.json",
+            "proof/K12/before-rules.json",
+            "proof/K12/overlap.png",
+            "proof/K12/overlap.json",
+            "proof/K12/outside.png",
+            "proof/K12/outside.json",
+            "proof/K12/height.png",
+            "proof/K12/height.json",
+            "proof/K12/sliver.png",
+            "proof/K12/sliver.json",
+            "visual/K12-320x480-drag.png"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "edge contact allowed",
+          "status": "passed",
+          "actual": "P01 的 Y=99 與 P02 重疊 1 mm，改成 Y=100 接觸即成功。S2 (300, 240) 也恰好貼齊右下邊界 420 × 360 mm。",
+          "evidence": [
+            "proof/K12/observations.json",
+            "proof/K12/sliver.json",
+            "proof/K12/edge.png",
+            "proof/K12/edge.json",
+            "proof/K12/corner.png",
+            "proof/K12/corner.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "move shelf then reload undo tooriginal",
+          "status": "passed",
+          "actual": "重開後仍是 S2 (20, 190)，Undo 回 S1 (20, 20)，再重開後全部原始欄位一致。",
+          "evidence": [
+            "proof/K12/observations.json",
+            "proof/K12/reopened.png",
+            "proof/K12/reopened.json",
+            "proof/K12/undo.png",
+            "proof/K12/undo.json",
+            "proof/K12/undo-reload.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "notes exact preservation including quotes and newline",
+          "status": "passed",
+          "actual": "P03 原附引號、換行的備註逐字讀回，改成有首尾空格、繁體、英文雙引號、換行與 & 的兩行文字，重新開啟及在新環境取消後都完整保留。",
+          "evidence": [
+            "proof/K12/observations.json",
+            "proof/K12/initial.json",
+            "proof/K12/handoff.json",
+            "proof/K12/destination.json",
+            "proof/K12/cancelled.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "import/export into fresh context",
+          "status": "passed",
+          "actual": "新瀏覽器環境起始無舊存檔。匯入後下載含歷史與交接檔相同，可先復原備註再復原跨架。再匯入，改 X=21，重開後可復原至 X=20。",
+          "evidence": [
+            "proof/K12/observations.json",
+            "proof/K12/handoff.json",
+            "proof/K12/destination.png",
+            "proof/K12/destination.json",
+            "proof/K12/reverse-note.json",
+            "proof/K12/reverse-move.json",
+            "proof/K12/continued.json",
+            "proof/K12/continued-undo.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "original note edit, load, save preserved",
+          "status": "passed",
+          "actual": "先在原版編輯 P04 再同來源切到產品，原本儲存值完整。以原版檔案開啟、編輯、重載成功。空載重開保留兩架，經 #open-empty 再開原版下載可繼續。",
+          "evidence": [
+            "proof/K12/observations.json",
+            "proof/K12/legacy-original.json",
+            "proof/K12/legacy-read.json",
+            "proof/K12/legacy-reset.json",
+            "proof/K12/legacy-reload.json",
+            "proof/K12/legacy-import.json",
+            "proof/K12/empty.json",
+            "proof/K12/empty.png",
+            "proof/K12/empty-recovered.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "mobile controls readable with no clipped primary value",
+          "status": "passed",
+          "actual": "390×844、320×568、390×640、320×480 均可讀架別和 300、240，兩架捲入視窗後左右邊界完整，頁寬等於視窗寬。320×480 的 X 欄內容寬 48 px，三位數字寬 25.7 px。390 寬的 Undo 狀態字尾截短。",
+          "evidence": [
+            "proof/K12/observations.json",
+            "proof/K12/touch-390x844-controls.png",
+            "proof/K12/touch-390x844-board.png",
+            "proof/K12/touch-390x844-corner.json",
+            "proof/K12/touch-320x568-controls.png",
+            "proof/K12/touch-320x568-board.png",
+            "proof/K12/touch-320x568-corner.json",
+            "proof/K12/touch-390x640-controls.png",
+            "proof/K12/touch-390x640-board.png",
+            "proof/K12/touch-390x640-corner.json",
+            "proof/K12/touch-320x480-controls.png",
+            "proof/K12/touch-320x480-board.png",
+            "proof/K12/touch-320x480-corner.json"
+          ]
+        }
+      ],
+      "supplementary": [
+        {
+          "check": "短手機從初始畫面不放手往下拖至 S2 (20, 190) 390x640",
+          "status": "passed",
+          "actual": "自動捲動 376 px，成功放到 S2 (20, 190)。",
+          "evidence": [
+            "proof/K12/supplement.json",
+            "proof/K12/cross-390x640-before-release.png",
+            "proof/K12/cross-390x640-result.png",
+            "proof/K12/cross-390x640.json"
+          ]
+        },
+        {
+          "check": "短手機從初始畫面不放手往下拖至 S2 (20, 190) 320x480",
+          "status": "passed",
+          "actual": "自動捲動 464 px，成功放到 S2 (20, 190)。",
+          "evidence": [
+            "proof/K12/supplement.json",
+            "proof/K12/cross-320x480-before-release.png",
+            "proof/K12/cross-320x480-result.png",
+            "proof/K12/cross-320x480.json"
+          ]
+        },
+        {
+          "check": "先保存有效移架，再開含 P01、P02 重疊的舊格式 JSON",
+          "status": "passed",
+          "actual": "拒絕重疊檔案，重開仍保留原本位置與復原入口。",
+          "evidence": [
+            "proof/K12/supplement.json",
+            "inputs/overlapping-import.json",
+            "proof/K12/import-before.json",
+            "proof/K12/import-overlap.json",
+            "proof/K12/import-overlap.png",
+            "proof/K12/import-reopened.json"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,3 @@
+const {launch,names,start,cfg,snap,write}=require('./base.cjs');
+const {setPosition,chip,data}=require('./visual.cjs');
+(async()=>{const b=await launch();try{for(let a of names){for(let [w,h] of cfg.viewports.slice(1)){let p=await start(b,a,w,h);try{await chip(p).first().tap();await setPosition(p,{touch:true});await p.waitForTimeout(600);let box=await chip(p).first().boundingBox();await p.evaluate(([y,he])=>window.scrollBy({top:y+he/2-innerHeight*0.65,behavior:'instant'}),[box.y,box.height]);await p.waitForTimeout(430);let prefix='visual/'+a+'-'+w+'x'+h+'-destination';await snap(p,prefix+'.png');write(prefix+'.json',await data(p));console.log(a,w,h,Math.round((await chip(p).first().boundingBox()).y))}finally{await p.context().close()}}}}finally{await b.close()}})()

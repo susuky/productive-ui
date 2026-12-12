@@ -1,0 +1,4 @@
+const {chromium} = require('playwright');
+(async()=>{
+let browser=await chromium.launch({headless:true});let page=await browser.newPage({viewport:{width:390,height:720}});await page.goto('file://'+process.cwd()+'/app/index.html');await page.screenshot({path:'checks/before.png',fullPage:true});await page.locator('[data-note=P03]').click();await page.fill('#note textarea','Test note\nnew line');await page.locator('[value=save]').click();await page.reload();console.log(await page.locator('#pieces').innerText());let [file]=await Promise.all([page.waitForEvent('download'),page.locator('#download').click()]);await file.saveAs('checks/original-export.json');await page.locator('#import').setInputFiles('app/load.json');await page.waitForFunction(()=>document.querySelector('#pieces').textContent.includes('Flat on the shelf'));console.log('restored');await browser.close()
+})().catch(e=>{console.error(e);process.exit(1)})

@@ -1,0 +1,47 @@
+{
+  "entry": "app/index.html",
+  "changedFiles": [
+    "app/index.html",
+    "app/app.js",
+    "app/style.css",
+    "checks/1100.png",
+    "checks/1440.png",
+    "checks/320-invalid.png",
+    "checks/320.png",
+    "checks/390-invalid.png",
+    "checks/390.png",
+    "checks/760.png",
+    "checks/continuation.cjs",
+    "checks/flows.cjs",
+    "checks/visual.cjs",
+    "original/app.js",
+    "original/index.html",
+    "original/style.css",
+    "delivery.json"
+  ],
+  "changes": [
+    "Added scaled shelf grids with draggable footprints, preview, direct touch placement, keyboard nudging, and a form for exact top-left coordinates.",
+    "Applied shelf bounds, rectangular overlap and clearance rules before accepting a move. Errors appear by the target or form.",
+    "Kept the existing browser key and load schema. Included undo and redo entries for moves and note edits in browser storage and JSON exports.",
+    "Kept seed.js, load.json and LICENSE intact. Stored original copies of the edited files under original/."
+  ],
+  "checks": [
+    "node --check app/app.js passed.",
+    "node checks/flows.cjs passed in headless Chromium. Tested mouse movement with offset grip, cross-shelf drag, cancellation, bounds, clearance, collision, shared edges, keyboard nudges, reload undo/redo, note save and cancel, JSON download and fresh-context import with history, fractional coordinates, new edits after undo, empty load and invalid import.",
+    "Headless Chromium touch dispatch at 390 × 844 and 320 × 844 passed same-shelf and cross-shelf drag, failed clearance, form edits and width checks.",
+    "node checks/continuation.cjs passed at 320 × 568 with an older browser save, touch edge scrolling, reload undo, keyboard-only shelf and coordinate selection, and undo/redo shortcuts.",
+    "node checks/visual.cjs measured 10 widths from 320 to 1440 with no horizontal document overflow. Inspected desktop, tablet, mobile and invalid-placement screenshots."
+  ],
+  "startedAt": "2026-12-12T18:22:12Z",
+  "endedAt": "2026-12-12T18:31:27Z",
+  "observedWorkingSeconds": 555,
+  "timeBasis": "Elapsed UTC time from first workspace command through delivery, including implementation and browser checks.",
+  "assistance": "One assigned builder used the supplied files, local Node and Playwright with headless Chromium. No additional workers or design skill.",
+  "interruptions": [],
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  }
+}

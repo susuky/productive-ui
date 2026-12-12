@@ -1,0 +1,86 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+const browser=await chromium.launch(),url='file://'+path.resolve('app/index.html');
+const errors=[];
+const open=async width=>{
+ const p=await browser.newPage({viewport:{width,height:width===320?510:710}});
+ p.setDefaultTimeout(1600);
+ p.on('pageerror',e=>errors.push(e.message));
+ await p.goto(url);
+ return p;
+};
+const load=async (p,filename,text)=>{
+ await p.setInputFiles('#fileInput',{name:filename,mimeType:'text/plain',buffer:Buffer.from(text)});
+ await p.waitForTimeout(100);
+}
+const download=async (p,kind)=>{
+ await p.keyboard.press('Control+Shift+s');
+ const [file]=await Promise.all([p.waitForEvent('download'),p.click('#saveas-'+kind)]);
+ return fs.readFileSync(await file.path(),'utf8');
+};
+const testdoc='# Alpha\r\n\r\n'+('Paragraph.\r\n\r\n'.repeat(50))+'## Notes\r\n\r\nWelcome.\r\n\r\n~~~md\r\n## NO\r\n~~~\r\n\r\n'+('Example.\r\n\r\n'.repeat(50))+'## Notes\r\n\r\nEvening *work*.\r\n\r\nÜber café 加油\r\n---\r\n\r\n    # No\r\n\r\n'+('More.\r\n\r\n'.repeat(50));
+try{
+ const p=await open(1310);
+ await p.evaluate(()=>localStorage.setItem('content','# Saved\n\nWelcome back'));
+ await p.reload();
+ assert.equal(await p.evaluate(()=>editor.getValue()),'# Saved\n\nWelcome back');
+ console.log('legacy');
+ await load(p,'lesson.md',testdoc);
+ assert.equal(await p.locator('#tree button').count(),4);
+ console.log('structure',await p.locator('#tree').innerText());
+ assert.equal(await download(p,'markdown'),testdoc);
+ const html=await download(p,'html');
+ assert(html.includes('Evening <em>work</em>')&&!html.includes('data-source-line'));
+ console.log('markdown exact, html');
+ await p.keyboard.press('Alt+j');await p.keyboard.type('Evening');await p.keyboard.press('Enter');
+ await p.waitForTimeout(100);
+ const position=()=>p.evaluate(()=>[editor.getCursor(),place,editor.getScrollInfo().top,document.querySelector('.current')?.innerText]);
+ console.log('jump',await position());assert.equal((await position())[0].line,210);
+ await p.keyboard.press('Alt+b');await p.fill('#markName','South gate');await p.keyboard.press('Enter');
+ await p.click('#tree button[data-line="102"]');
+ await p.click('#readbutton');await p.click('#marks .jump');
+ console.log('read',await position());
+ await p.keyboard.press('Alt+r');
+ console.log('edit',await position());
+ assert.equal((await position())[0].line,210);
+ await p.click('[aria-label="Rename South gate"]');
+ await p.fill('#markName','Evening route');await p.keyboard.press('Enter');
+ await p.evaluate(()=>editor.replaceRange('intro\n\n',{line:0,ch:0}));
+ await p.click('#marks .jump'); await p.waitForTimeout(100);
+ console.log('moved',await position());
+ assert.equal((await position())[0].line,212);
+ await p.evaluate(()=>{editor.setSelection({line:214,ch:1},{line:214,ch:5});editor.focus()});
+ await p.keyboard.press('Alt+r');await p.keyboard.press('Alt+r');
+ assert.equal(await p.evaluate(()=>editor.getSelection()),'veni');
+ await p.keyboard.press('Control+b');
+ console.log('bold',await p.evaluate(()=>editor.getLine(214)));
+ assert.equal(await p.evaluate(()=>editor.getLine(214)),'E**veni**ng *work*.');
+ await p.keyboard.press('Control+s');
+ const transfer=await download(p,'workspace');
+ await p.reload();
+ assert.equal(await p.locator('#marks .jump .text').first().evaluate(n=>n.firstChild.textContent),'Evening route');
+ const phone=await open(320);
+ await load(phone,'workspace.json',transfer);
+ assert.equal(await phone.evaluate(()=>editor.getValue()),await p.evaluate(()=>editor.getValue()));
+ console.log('workspace reload, fresh');
+ await phone.click('#chapters');await phone.click('#marks .jump');
+ assert.equal(await phone.evaluate(()=>editor.getCursor().line),212);
+ await phone.click('#readbutton');await phone.click('#chapters');await phone.click('#tree button[data-line="104"]');await phone.click('#readbutton');
+ assert.equal(await phone.evaluate(()=>editor.getCursor().line),104);
+ await phone.click('#chapters');await phone.click('[aria-label="Remove Evening route"]');await phone.click('#proceed');await phone.reload();
+ assert.equal(await phone.locator('#marks .jump').count(),0);
+ console.log('mobile, remove, reload');
+ const before=await phone.evaluate(()=>editor.getValue());
+ await load(phone,'bad.json','{"bookmarks":[{}]}');
+ assert.equal(await phone.evaluate(()=>editor.getValue()),before);
+ assert(await phone.locator('#alert').isVisible());
+ await phone.click('#dismiss');
+ await phone.evaluate(()=>{window.savedSet=Storage.prototype.setItem;Storage.prototype.setItem=()=>{throw Error('quota')}});
+ await phone.keyboard.press('Control+s');assert(await phone.locator('#retry').isVisible());
+ await phone.evaluate(()=>Storage.prototype.setItem=savedSet);
+ await phone.click('#retry');assert(!await phone.locator('#alert').isVisible());
+ console.log('invalid import, quota, retry');
+} finally {console.log('errors',errors);await browser.close()}
+
