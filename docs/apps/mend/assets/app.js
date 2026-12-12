@@ -124,11 +124,18 @@ function changedFields(draft,saved){
   return changes;
 }
 try{
-  for(const [id,draft] of JSON.parse(sessionStorage.getItem(DRAFT_KEY)||'[]')){
+  // Carry over unfinished edits when an existing tab loads this version.
+  for(const key of [DRAFT_KEY,NOTE_DRAFT_KEY]){
+    const previous=sessionStorage.getItem(key);
+    if(previous===null)continue;
+    if(localStorage.getItem(key)===null)localStorage.setItem(key,previous);
+    sessionStorage.removeItem(key);
+  }
+  for(const [id,draft] of JSON.parse(localStorage.getItem(DRAFT_KEY)||'[]')){
     const saved=sessions.find(s=>s.id===id);if(!saved)continue;
     const changes=changedFields(draft,saved);if(Object.keys(changes).length)sessionDrafts.set(id,changes);
   }
-  for(const [id,note] of JSON.parse(sessionStorage.getItem(NOTE_DRAFT_KEY)||'[]')){
+  for(const [id,note] of JSON.parse(localStorage.getItem(NOTE_DRAFT_KEY)||'[]')){
     const saved=sessions.find(s=>s.id===id);if(saved&&note!==saved.notes)noteDrafts.set(id,note);
   }
 }catch{}
@@ -157,8 +164,8 @@ function updateSaveStatus(){
 }
 function storeSessionDrafts(){
   try{
-    sessionStorage.setItem(DRAFT_KEY,JSON.stringify([...sessionDrafts]));
-    sessionStorage.setItem(NOTE_DRAFT_KEY,JSON.stringify([...noteDrafts]));
+    localStorage.setItem(DRAFT_KEY,JSON.stringify([...sessionDrafts]));
+    localStorage.setItem(NOTE_DRAFT_KEY,JSON.stringify([...noteDrafts]));
     draftStorageError=false;updateSaveStatus();return true;
   }catch{draftStorageError=true;updateSaveStatus();return false}
 }

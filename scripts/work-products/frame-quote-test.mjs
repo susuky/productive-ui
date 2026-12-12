@@ -33,6 +33,22 @@ try{
    assert.equal(result.layout.hit,true,'Original image link receives the pointer')
    assert.equal(result.layout.overflow,0)
    assert.match(result.layout.total,/1,134/)
+   if(await p.locator('#back-list').isVisible())await p.locator('#back-list').click()
+   await p.locator('#new-job').click()
+   const add=p.getByRole('button',{name:'Add original artwork',exact:true})
+   result.upload=await add.evaluate(button=>{
+    const box=button.getBoundingClientRect(),range=document.createRange()
+    range.selectNodeContents(button.querySelector('.photo-placeholder'))
+    const parts=[...range.getClientRects()].filter(r=>r.width&&r.height)
+    return {width:box.width,height:box.height,fits:parts.length>0&&parts.every(r=>r.top>=box.top&&r.bottom<=box.bottom&&r.left>=box.left&&r.right<=box.right)}
+   })
+   assert(result.upload.fits,'Camera and label stay inside the upload button')
+   const [picker]=await Promise.all([p.waitForEvent('filechooser'),width<600?add.tap():add.click()])
+   await picker.setFiles('docs/studies/frame-studio/assets/city.svg')
+   await p.locator('#photo-label').filter({hasText:'city.svg'}).waitFor()
+   await p.reload()
+   await p.locator('#photo-label').filter({hasText:'city.svg'}).waitFor()
+   assert(await p.locator('#photo-preview img').evaluate(img=>img.naturalWidth>0))
    result.status='passed'
   }catch(error){result.status='failed';result.error=error.message}
   finally{results.push(result);await context.close()}

@@ -33,8 +33,14 @@ document.addEventListener('toggle',e=>{
  if(!e.target.matches?.('.work-files[open]'))return;
  const current=e.target;current.classList.remove('above');
  for(const d of document.querySelectorAll('.work-files[open]'))if(d!==current)d.open=false;
- const menu=current.querySelector('.work-files-menu'),box=menu.getBoundingClientRect();
- if(box.bottom>innerHeight-8&&current.getBoundingClientRect().top>box.height+8)current.classList.add('above');
+ const menu=current.querySelector('.work-files-menu');menu.style.maxHeight='';
+ const box=menu.getBoundingClientRect(),anchor=current.getBoundingClientRect();
+ const caption=current.closest('.work-card').querySelector('.work-caption').getBoundingClientRect();
+ if(box.bottom>innerHeight-8){
+  if(caption.top>box.height+16){
+   current.style.setProperty('--menu-bottom',(anchor.bottom-caption.top+8)+'px');current.classList.add('above');
+  }else menu.style.maxHeight=Math.max(44,innerHeight-box.top-8)+'px';
+ }
 },true);
 addEventListener('popstate',()=>restore());restore(true);writeURL('replace');
 })();

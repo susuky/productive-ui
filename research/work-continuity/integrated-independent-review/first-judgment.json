@@ -1,0 +1,60 @@
+{
+  "revision": "5a307161418a179e18adf43781c0a3a13b4e9ba2",
+  "stage": "公開入口首次判決，尚未閱讀實作、作者驗收與研究",
+  "verdict": "退回修正",
+  "sizes": [
+    "1440×900",
+    "390×844",
+    "320×568",
+    "320×480"
+  ],
+  "platform": "Playwright Chromium headless，桌機鍵盤與滑鼠，窄版觸控模擬，新裝置使用獨立 browser context，同機重開新分頁沿用原 context。",
+  "products": [
+    {
+      "product": "Court Score",
+      "status": "通過",
+      "evidence": "court-1",
+      "observations": [
+        "逐球獨立核對 13–11、0–11、12–10，改名、復原、關頁重開、JSON 跨裝置、勝球復原 65 個狀態全部正確。",
+        "Try 10–10 與 Back to match、新賽事、200 球後 100–100 可讀。320×480 新賽事需捲動才可見完整底部按鈕，可操作。"
+      ]
+    },
+    {
+      "product": "MEND",
+      "status": "退回修正",
+      "evidence": "mend-3, m-reopen.log, m-close-2s.json, m-reload-2s.json",
+      "observations": [
+        "P1 關閉分頁後同瀏覽器重開，Clothes 筆記草稿遺失。關閉前有 1 draft、Priya 篩選。重開後 noteDrafts 為空，排程、篩選與歷史仍在。立刻關閉與稍等兩秒皆重現，重新整理則皆保留。",
+        "Toasters 11:30–12:45，兩組重疊減為 Elliot 一組 15 分鐘。其餘五件未變。用重新整理保留草稿的檔案在三個手機環境移轉、完成、兩次復原成功，CSV 與 HTML 有六案及繁中筆記。",
+        "初始六案匯出無圖片欄位，排程亦無案件圖。需於判決後對照原始資料來源界定是否缺漏。"
+      ]
+    },
+    {
+      "product": "Frame Studio",
+      "status": "版面需修正",
+      "evidence": "frame-4",
+      "observations": [
+        "四種材料價格 NT$918、966、858、906。報價檔四尺寸實讀、原圖下載、列印事件及一頁式 A4 文件通過。原六案、新案、草稿皆完整。",
+        "P2 三個手機尺寸的無圖草稿中，Add original artwork 文字超出按鈕下緣約 15px，相機穿越上緣。320×480 下控制項底 455.23px，內容底 470.03px。"
+      ]
+    },
+    {
+      "product": "Work",
+      "status": "版面需修正",
+      "evidence": "work-2",
+      "observations": [
+        "24 件產品可組合搜尋與篩選，分享網址、重開與前後頁一致。Court Score 可進入，Sample 下載 JSON 實讀。Brief、Source、Checks、License 實際觸發正確的 GitHub 請求，在出站前截停，正式版本由發布端驗證。",
+        "P2 下緣展開 Files 的五項均未裁切、License 實際觸發。三個手機尺寸下 License 同時蓋住同卡 Open app 文字中心，標題仍可選。"
+      ]
+    }
+  ],
+  "methods": [
+    "保留全部探索、失敗、調整與原始輸出。採最後完成各全流程的腳本，依每組案例記錄原有歷史、文件實際名稱、手機返回清單的選取變化。",
+    "將 MEND 同一分頁重新整理與關頁重開分列，明確標示以重新整理匯出的草稿檔完成後續移轉。"
+  ],
+  "coverage": {
+    "checks": 209,
+    "passed": 202,
+    "failed": 7
+  }
+}
