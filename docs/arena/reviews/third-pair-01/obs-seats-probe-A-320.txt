@@ -1,0 +1,79 @@
+2026-12-12T11:14:39.406Z A 320 [320,320]
+["BUTTON","Kim Moss\nGardeners\nNeeds aisle","rgb(23, 76, 170) solid 3px","none",[18,163,284,53]]
+dialog focus ["BUTTON","Close","rgb(23, 76, 170) solid 3px","none",[267,37,44,44]] [320,320]
+Seat Kim Moss
+Gardeners, waiting Needs aisle
+
+Kim Moss (Gardeners) needs an aisle place. W4 is not on the aisle.
+
+Window
+W1 aisle
+Éva Martin
+Ceramics club
+W2
+Ari Lee
+Ceramics club
+W3
+Inez Park
+Gardeners
+W4
+Empty
+Hearth
+H1 aisle
+Theo Silva
+H
+G1 ["BUTTON","G1\nAisle\nKim Moss\nGardeners\nNeeds aisle","rgb(16, 46, 86) none 3px","none",[18,1112,284,60]]  empty
+
+H1
+Aisle
+Theo Silva
+Hosts
+H2
+Ravi Shah
+Choir
+H3
+Meg Chen
+Choir
+H4
+Empty
+Garden
+
+1 empty
+
+G1
+Aisle
+Kim Moss
+Gardeners
+Needs aisle
+G2
+Niko Díaz
+Hosts
+G3
+Jo Bell
+Gardeners
+G4
+Empty
+Kim Moss (Gardeners) seated at G1.
+- dialog "Move Ari Lee":
+  - button "Close"
+  - heading "Move Ari Lee" [level=2]
+  - text: Ceramics club, W2
+  - paragraph: Bringing two vases.
+  - status: Pick an empty place or a guest to swap.
+  - heading "Window" [level=3]
+  - button "Unavailable, W1 aisle Éva Martin (Ceramics club). Éva Martin (Ceramics club) needs an aisle place and cannot move to W2.": W1 aisle Éva Martin Ceramics club
+  - button "Unavailable, W2 Ari Lee (Ceramics club). Ari Lee (Ceramics club) already sits at W2.": W2 Ari Lee Ceramics club
+  - button "Swap with W3, Inez Park (Gardeners)": W3 Inez Park Gardeners
+  - button "Move to W4, Empty": W4 Empty
+  - heading "Hearth" [level=3]
+  - button "Swap with H1 aisle, Theo Silva (Hosts)": H1 aisle Theo Silva Hosts
+  - button "Swap with H2, Ravi Shah (Choir)": H2 Ravi Shah Choir
+  - button "Swap with H3, Meg Chen (Choir)": H3 Meg Chen Choir
+  - button "Move to H4, Empty": H4 Empty
+  - heading "Garden" [level=3]
+  - button "Unavailable, G1 aisle Kim Moss (Gardeners). Kim Moss (Gardeners) needs an aisle place and cannot move to W2.": G1 aisle Kim Moss Gardeners
+  - button "Swap with G2, Niko Díaz (Hosts)": G2 Niko Díaz Hosts
+  - button "Swap with G3, Jo Bell (Gardeners)": G3 Jo Bell Gardeners
+  - button "Move to G4, Empty": G4 Empty
+  - button "Move to waiting"
+  - button "Cancel"

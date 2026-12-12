@@ -1,0 +1,50 @@
+{
+  "pairId": "third-pair-02",
+  "taskPreference": "B",
+  "visualPreference": "B",
+  "reviewedAt": "2026-12-12T11:20:17.934Z",
+  "model": "gpt-6.3-astra/max (configured reviewer, not independently measured)",
+  "tools": [
+    "WebCodex ll1 exec_command, read_process, view_image and job_get",
+    "Installed Node Playwright 1.65.2, headless Google Chrome 152.0.7977.82 with isolated contexts, loopback HTTP server rooted at each entry directory",
+    "Role-based UI inspection, keyboard, mouse, emulated touch and downloaded JSON"
+  ],
+  "evidenceInspected": [
+    "TASK.md",
+    "REVIEW.md",
+    "review.json",
+    "A-desktop-initial.png",
+    "A-desktop-active.png",
+    "A-mobile-initial.png",
+    "A-mobile-active.png",
+    "A-short-initial.png",
+    "A-short-active.png",
+    "B-desktop-initial.png",
+    "B-desktop-active.png",
+    "B-mobile-initial.png",
+    "B-mobile-active.png",
+    "B-short-initial.png",
+    "B-short-active.png",
+    "obs-rail-check-*-320-{onward,trip,late}.png",
+    "Live keyboard focus, UI snapshots and downloaded outputs in obs-rail-check-*.txt"
+  ],
+  "journeysPerformed": [
+    "Both sides at 1440×900 and 320×480, mouse and Tab/Enter on desktop, touch and keyboard on short phone. Choose M43. Check S06 (11 min) unavailable and S08 (12 min) available. Save S08, reload and download both legs with dates, platforms, notes and numeric 12.",
+    "Change onward to S10 (29 min). Change first to M47 and inspect the cleared choice and unavailable trip export. Recover with M45 to S10 (12 min) and download the new pair.",
+    "Read the Côte Park note, add M43 and remove M41 from favorites, use the first route and Favorites only together. Downloaded timetable held all 10 services with favorites S12 and M43 despite one filtered result. Reloaded to see those favorites."
+  ],
+  "taskFailures": [],
+  "taskReasons": [
+    "B initially warns that M47 has no connections. Choosing M43 leaves three valid services with 12, 29 and 43 minutes together. When switching to M47, B explains that 00:40 is required, the last departure is 00:32 and the previous choice was cleared.",
+    "A shows the useful reason S06 misses by a minute and moves keyboard focus directly to S08 on the phone. Its retained rejected trains and extra controls make the valid set slower to scan. Both delivered correct saved trips and unfiltered exports."
+  ],
+  "visualReasons": [
+    "B’s pale platform tags align on the right of the ticket. The perforated divider with the transfer duration visually joins North Cross arrival and departure. The hierarchy survives all three widths.",
+    "A has a finely drawn night scene, expressive serif title and denser paired columns. Repeated stars, info icons, selection circles and rejection labels compete with the times."
+  ],
+  "viewports": {
+    "1440x900": "A initially fits both full routes, then places a compact summary over them. B changes the left list while maintaining the ticket on the right.",
+    "390x640": "B fits all four first-train choices with counts, then its complete ticket. A uses some of the opening screen for filters and its compact saved trip leaves room for timetable rows.",
+    "320x480": "B’s live next step fits all three valid connections and the ticket occupies one view. A shows S06 alongside S08, with part of S12 below the fold. A’s trip card is shorter."
+  }
+}

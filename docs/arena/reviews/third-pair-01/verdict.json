@@ -1,0 +1,51 @@
+{
+  "pairId": "third-pair-01",
+  "taskPreference": "B",
+  "visualPreference": "B",
+  "reviewedAt": "2026-12-12T11:18:55.531Z",
+  "model": "gpt-6.3-astra/max (configured reviewer, not independently measured)",
+  "tools": [
+    "WebCodex ll1 exec_command, read_process, view_image and job_get",
+    "Installed Node Playwright 1.65.2, headless Google Chrome 152.0.7977.82 with isolated contexts, loopback HTTP server rooted at each entry directory",
+    "Role-based UI inspection, keyboard, mouse, emulated touch and downloaded JSON"
+  ],
+  "evidenceInspected": [
+    "TASK.md",
+    "REVIEW.md",
+    "review.json",
+    "A-desktop-initial.png",
+    "A-desktop-active.png",
+    "A-mobile-initial.png",
+    "A-mobile-active.png",
+    "A-short-initial.png",
+    "A-short-active.png",
+    "B-desktop-initial.png",
+    "B-desktop-active.png",
+    "B-mobile-initial.png",
+    "B-mobile-active.png",
+    "B-short-initial.png",
+    "B-short-active.png",
+    "obs-seats-probe-*-320-{kim,swap}.png",
+    "obs-seats-live-*-320-kim-after.png",
+    "Live accessibility trees, visible focus and transfer records in obs-seats-*.txt. Fresh-context import was completed in seats-continue and seats-open."
+  ],
+  "journeysPerformed": [
+    "Both A and B at 1440×900 and 320×480, separate fresh contexts. Tab and Enter to choose Kim, inspect or try the W4 restriction, seat at G1. Select Choir Ari for H4 and inspect the W2 to W1 restriction on swapping Ceramics Ari with Éva.",
+    "Swap W2 with H2, move Ravi from W2 to W4, return him to waiting, reload and Undo. Check 10 seated and two empty, both Aris and groups, one waiting guest and the saved notes in the downloaded JSON.",
+    "Use Open on a separate clean context with that downloaded plan, continue by unseating Ravi, then reload and check W4 and the waiting list. Desktop used mouse and keyboard, short phone used touch and keyboard."
+  ],
+  "taskFailures": [],
+  "taskReasons": [
+    "From Close, B takes one Tab to the only legal G1 for Kim, while A takes nine. B lists the four empty seats with explicit restriction text and names the action in Undo. On import B shows counts and asks to open the plan.",
+    "A displays all 12 destinations in one short-phone dialog, especially useful for swaps. B needs scrolling for other tables in that dialog. Both completed all changes, transfers and recovery."
+  ],
+  "visualReasons": [
+    "B arranges four seat cards around each embroidered oval with a different cloth hue, making the table and occupancy readable as a unit. Empty dashed cards and rust aisle labels stand apart from occupied places. A has distinctive winter scenes and aligned lists, but its one remaining guest occupies part of a long white strip.",
+    "B keeps a visible destination marker after a touch placement, whereas A shows a message near the waiting list."
+  ],
+  "viewports": {
+    "1440x900": "A’s snow scenes introduce clean columns. B’s seat geometry and active H2 outline make the physical plan more immediate.",
+    "390x640": "A’s active view contains the full Window list. B’s active view shows the Window / Hearth boundary and both Hearth rows under the fixed actions.",
+    "320x480": "A initially reaches the Window illustration, B already shows W1 and W2. B’s active browser view frames H2 and the table, while A keeps the waiting list prominent. A fits all 12 destinations in its move dialog."
+  }
+}
