@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ribbon lengths</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcf6eb;color:#391a2c;font:17px/1.35 system-ui,sans-serif}
+main{margin:clamp(14px,9vh,95px) auto;max-width:39rem;padding:0 clamp(14px,4vw,42px)}
+h1{font:normal clamp(2rem,7vw,3.4rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:0;padding:.35em 0;border-block:1px solid #71374d}
+output{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;column-gap:.6em;margin-top:.3em}
+b{font:normal 1.68em Georgia,serif}#n{font-size:clamp(3.4rem,11vw,6rem);color:#962648}
+#strip{height:clamp(38px,8vw,66px);box-shadow:inset 0 0 0 1px #6b1e3966;background:repeating-linear-gradient(135deg,#f9eddd 0 4px,#ddbfab 4px 5px);margin:.6em 0 1em}
+#used{height:100%;background:linear-gradient(0deg,#842340,#b34765 45%,#9e2b4e);position:relative}
+#used:after{position:absolute;content:"";inset:0;background:linear-gradient(90deg,transparent calc(100% - 2px),#fcf6eb 0) 0 0/var(--step,100%) 100%,linear-gradient(transparent 9%,#f8d7c488 10% 11%,transparent 12% 88%,#f8d7c488 89% 90%,transparent 91%)}
+label{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:.6em 0;border-top:1px solid #d0b8aa}
+input{font:inherit;font-weight:600;min-height:44px;width:6em;max-width:100%;text-align:right;margin-left:auto;padding:.35em;color:inherit;border:1px solid #896854;background:#fffbf5;border-radius:3px}
+input:focus-visible{outline:3px solid #962648;outline-offset:2px}
+#note{color:#79213e;margin:.3em 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Ribbon lengths</h1>
+<output for="roll piece"><span><b id="n"></b> <span id="unit"></span></span><span><b id="rest"></b> cm left</span></output>
+<div id="strip" aria-hidden="true"><div id="used"></div></div>
+<label>Roll length<input type="number" inputmode="decimal" id="roll" value="240" min=".1" step=".1" required>cm</label>
+<label>Each piece<input type="number" inputmode="decimal" id="piece" value="45" min=".1" step=".1" required>cm</label>
+<p role="status" id="note"></p>
+</main>
+<script>
+const get=id=>document.getElementById(id)
+const fields=[get('roll'),get('piece')]
+function update(){
+  if(fields.some(field=>!field.validity.valid)){
+    get('n').textContent=get('rest').textContent='–'
+    get('unit').textContent='pieces'
+    get('used').style.width='0'
+    get('note').textContent='Use lengths of at least 0.1 cm, in tenths of a centimetre.'
+    return
+  }
+  const [roll,piece]=fields.map(field=>Math.round(field.valueAsNumber*10))
+  const count=Math.floor(roll/piece)
+  get('n').textContent=count
+  get('unit').textContent=count===1?'piece':'pieces'
+  get('rest').textContent=(roll%piece)/10
+  get('used').style.width=100*count*piece/roll+'%'
+  get('used').style.setProperty('--step',count>55?'100%':100/Math.max(1,count)+'%')
+  get('note').textContent=count?'':'The piece is longer than the roll.'
+  try{localStorage.setItem('ribbon-cm',JSON.stringify(fields.map(f=>f.value)))}
+  catch{get('note').textContent='Storage is unavailable. Sizes are kept in this tab.'}
+}
+try{const saved=JSON.parse(localStorage.getItem('ribbon-cm'));if(saved)fields.forEach((f,i)=>f.value=saved[i])}catch{}
+fields.forEach(f=>f.oninput=update)
+update()
+</script>
+</body>
+</html>
+

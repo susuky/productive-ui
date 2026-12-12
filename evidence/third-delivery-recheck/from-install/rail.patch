@@ -1,0 +1,99 @@
+--- a/index.html
++++ b/index.html
+@@ -16,10 +16,29 @@
+     time { white-space: nowrap; }
+     td:last-child { min-width: 12rem; white-space: pre-line; }
+     [aria-pressed=true] { color: #fff; background: #274879; }
++    label,select{max-width:100%}
++    button{min-height:44px}
++    #download+button{background:#204777;color:white;border:1px solid #204777;border-radius:3px}
++    #download+button:disabled{background:#e8eef5;color:#4d5a6d;border-color:#8391a3}
++    [type=checkbox]{width:24px;height:24px;vertical-align:middle}
++    @media(max-width:600px){
++      form{gap:.5rem}
++      select{display:block}
++      section{margin-top:.75rem}
++      thead{position:absolute;clip-path:inset(50%)}
++      table,tbody,tr,td{display:block}
++      td{padding:0;border:none;min-width:0!important;overflow-wrap:anywhere}
++      tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(7rem,100%),1fr));gap:.5rem;padding:.8rem 0;border-top:1px solid #8391a3}
++      td:first-child,td:last-child{grid-column:1/-1}
++      td:first-child{font-weight:650}
++      td:last-child{color:#415477}
++      time{white-space:normal}
++      [type=checkbox]{width:1.5rem;height:1.5rem;vertical-align:middle}
++    }
+   </style>
+   <script src="app.js" defer></script>
+ </head>
+-<body>
++<body><main>
+   <h1>Lantern Rail</h1>
+   <p>Sample timetable · 12–13 February 2027 · All times local</p>
+   <form>
+@@ -31,7 +50,7 @@
+       </select>
+     </label>
+     <label><input id="favorites" type="checkbox"> Favorites only</label>
+-    <button type="button" id="download">Download timetable</button>
++    <button type="button" id="download">Download all</button>
+   </form>
+   <section aria-label="Train times" tabindex="0">
+     <table>
+@@ -40,5 +59,5 @@
+     </table>
+     <p role="status"></p>
+   </section>
+-</body>
++</main></body>
+ </html>
+--- a/app.js
++++ b/app.js
+@@ -14,12 +14,18 @@
+     cell.append(station, document.createElement('br'), time, ' · Platform ' + platform);
+   }
+ 
++  const shown = document.createElement('button');
++  shown.type = 'button';
++  document.querySelector('#download').after(shown);
++  let visible;
+   function render() {
++    visible = [];
+     body.replaceChildren();
+     for (const train of timetable.services) {
+       const saved = timetable.favorites.includes(train.id);
+       if (route.value && train.from !== route.value) continue;
+       if (favorites.checked && !saved) continue;
++      visible.push(train);
+       const row = body.insertRow();
+       row.insertCell().textContent = train.id + ' · ' + train.name;
+       stop(row.insertCell(), train.from, train.departure, train.departurePlatform);
+@@ -40,19 +46,24 @@
+       row.insertCell().append(button);
+       row.insertCell().textContent = train.note;
+     }
++    shown.textContent = 'Download shown (' + visible.length + ')';
++    shown.disabled = !visible.length;
+     document.querySelector('[role="status"]').textContent = body.rows.length ? '' : 'No trains match.';
+   }
+ 
+   route.addEventListener('change', render);
+   favorites.addEventListener('change', render);
+-  document.querySelector('#download').addEventListener('click', () => {
+-    const file = new Blob([JSON.stringify(timetable, null, 2)], {type: 'application/json'});
++  function exportFile(contents, name) {
++    const file = new Blob([JSON.stringify(contents, null, 2)], {type: 'application/json'});
+     const link = document.createElement('a');
+     link.href = URL.createObjectURL(file);
+-    link.download = 'lantern-rail.json';
++    link.download = name;
+     link.click();
+     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+-  });
++  }
++  document.querySelector('#download').onclick = () => exportFile(timetable, 'lantern-rail.json');
++  shown.onclick = () => exportFile({...timetable, services:visible,
++    favorites:timetable.favorites.filter(id=>visible.some(s=>s.id===id))}, 'lantern-shown.json');
+   render();
+ }
+ 
