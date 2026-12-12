@@ -1,4 +1,4 @@
-const CACHE='scope-shell-v1';
+const CACHE='scope-shell-v2-focus';
 const ASSETS=['./','./index.html','./styles.css','./model.js','./strings.js','./app.js','../../assets/fonts/manrope-latin.woff2'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));

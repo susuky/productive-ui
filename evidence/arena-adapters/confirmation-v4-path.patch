@@ -1,0 +1,138 @@
+diff --git a/scripts/arena-evaluate-confirmation.mjs b/scripts/arena-evaluate-confirmation.mjs
+index 73bc63712..2f5feb4b5 100644
+--- a/scripts/arena-evaluate-confirmation.mjs
++++ b/scripts/arena-evaluate-confirmation.mjs
+@@ -22,7 +22,7 @@ export async function evaluateDomain(run,{root,out,published=false,publishSource
+   const views=Object.fromEntries(names.map((name,i)=>[name,protocol.visual.viewports[i]]));
+   const obs={actions:[],downloads:[],workflows:[],infrastructure:[]};
+   const report={kind:'agent-evaluation',prompt:'arena/confirmation/'+task+'/TASK.md',...run,entry,
+-    formatVersion:1,evaluatorRevision:task+'-v1',generatedAt:new Date().toISOString(),published,
++    formatVersion:1,evaluatorRevision:task+'-'+({'fossil-catalog':'v4','path-alternatives':'v4'}[task]||'v3'),generatedAt:new Date().toISOString(),published,
+     environment:{channel:'chrome',browser:null,deviceScaleFactor:1,reducedMotion:'reduce'},
+     method:{...views,entry,protocol:'arena/confirmation/protocol.json',states:protocol.visual.states,
+       initial:protocol.visual.initial,active:protocol.visual.active[task],
+@@ -173,7 +173,7 @@ const keyPattern=id=>new RegExp('\\b'+id.replace(' ','\\s*')+'\\b','i');
+ async function associated(loc,id){
+   const index=await loc.evaluateAll((els,id)=>{
+     const canonical=s=>s.toUpperCase().replace(/\s/g,'');
+-    const identities=/\b(?:PF-\d+|(?:NGC|M|Notch)\s*\d+)\b/ig;
++    const identities=/\b(?:PF-\d+|(?:NGC|M|Notch)\s*\d+\b)/ig;
+     const found=[];
+     for(const [i,el] of els.entries()){
+       let d=0;
+@@ -196,7 +196,11 @@ async function item(ui,id,re){
+ }
+ async function selectItem(ui,id){
+   const choices=controls(ui.p,keyPattern(id));
+-  if(await choices.count()===1)return act(ui,choices);
++  const selectable=await choices.evaluateAll(els=>els.flatMap((el,i)=>{
++    const label=(el.getAttribute('aria-label')||el.innerText||el.title||'').trim();
++    return /^(?:move\b|mark\b|undo\b|skip\b|observe\b|up next\b|next\b|notes?\b|restore\b|remove\b|edit\b|compare\b)/i.test(label)?[]:[i];
++  }));
++  if(selectable.length===1)return act(ui,choices.nth(selectable[0]));
+   const text=words(ui.p,keyPattern(id));
+   await act(ui,await one(text,'Select '+id));
+ }
+@@ -284,6 +288,11 @@ function same(data,expected,path='file'){
+ 
+ 
+ async function fileAction(ui,re,menu){
++  const modal=ui.p.getByRole('dialog').or(ui.p.getByRole('alertdialog')).filter({visible:true});
++  if(await modal.count()===1&&!await controls(modal,re).count()){
++    const close=controls(modal,/^(?:close|back|done)(?: target| details| specimen| comparison)?$/i);
++    if(await close.count()===1)await act(ui,close);
++  }
+   const matches=controls(ui.p,re).or(ui.p.locator('label[for]:visible,label:has(input[type=file]):visible').filter({hasText:re}));
+   if(!await exists(matches)&&menu){
+     const opener=controls(ui.p,menu);
+@@ -306,13 +315,13 @@ async function options(ui,loc,pattern){
+ }
+ async function expectResults(ui,expected,kind){
+   const result=await ui.p.evaluate(({kind,expected})=>{
+-    const re=kind==='fossils'?/\bPF-\d+\b/gi:/\b(?:M|NGC)\s*\d+\b/gi;
++    const re=kind==='fossils'?/\bPF-\d+/gi:/\b(?:M|NGC)\s*\d+\b/gi;
+     const ids=el=>[...new Set((el.innerText?.match(re)||[]).map(s=>s.toUpperCase().replace(/\s/g,'')))];
+     const text=document.body.innerText;
+     const groups=[...document.querySelectorAll('ul,ol,table,tbody,[role=list],[role=listbox],[role=grid],[role=table],section,main,div')].filter(
+-      el=>el.checkVisibility()&&el.children.length>0).map(el=>({ids:ids(el),rows:[...el.children].filter(c=>ids(c).length===1).length}));
++      el=>el.checkVisibility()&&el.children.length>0).map(el=>({ids:ids(el),rows:[...el.children].filter(c=>ids(c).length===1).length,semantic:el.matches('ul,ol,table,tbody,[role=list],[role=listbox],[role=grid],[role=table]')?1:0}));
+     const list=groups.filter(g=>g.ids.length&&g.rows>=Math.min(2,Math.max(1,expected.length))&&g.rows===g.ids.length)
+-      .sort((a,b)=>b.rows-a.rows)[0];
++      .sort((a,b)=>b.semantic-a.semantic||b.rows-a.rows)[0];
+     return {list:list?.ids,body:ids(document.body),text:text.slice(0,750)};
+   },{kind,expected});
+   ui.obs.actions.push({action:'Visible results',...result});
+@@ -354,12 +363,14 @@ async function evaluateNight({fixture,check,session,workflow,obs,report}){
+       for(const el of document.querySelectorAll('body *')){
+         if(!el.checkVisibility()||!el.innerText)continue;
+         const label=(el.innerText+' '+(el.getAttribute('aria-label')||'')).replace(/\s+/g,' ').trim();
+-        if(!/\b(?:next(?: up| target| object)?|up next|now observing|current target)\b/i.test(label)&&!el.matches('[aria-current=true],[aria-current=step]'))continue;
++        if(!/\b(?:next(?: up| target| object)?|up next|now observing|current target)\b/i.test(label))continue;
+         if(/\b(?:NGC|M)\s*\d+\b/i.test(label)&&label.length<430)result.add(label);
+       }
+       return [...result].sort((a,b)=>a.length-b.length);
+     });
+-    const cues=markers.filter(s=>new Set(s.match(/\b(?:NGC|M)\s*\d+\b/gi)).size===1&&!/\b(?:make|move|set) (?:this )?(?:as )?next\b/i.test(s));
++    const possible=markers.filter(s=>new Set((s.match(/\b(?:NGC|M)\s*\d+\b/gi)||[]).map(x=>x.toUpperCase().replace(/\s/g,''))).size===1&&!/\b(?:make|move|set) (?:this )?(?:as )?next\b/i.test(s));
++    const explicit=possible.filter(s=>/^(?:next(?: up| target| object)?|up next|now observing|current target)\b/i.test(s));
++    const cues=explicit.length?explicit:possible;
+     const match=cues.find(s=>keyPattern(id).test(s))||cues[0];
+     ui.obs.actions.push({action:'Next target',expected:id,visible:match||markers[0]});
+     if(cues.length&&cues.some(s=>!keyPattern(id).test(s))&&cues.some(s=>keyPattern(id).test(s)))unknown('Ambiguous next-target cues: '+cues.slice(0,3).join(' / '));
+@@ -388,9 +399,9 @@ async function evaluateNight({fixture,check,session,workflow,obs,report}){
+     for(let i=0;i<count;i++)await act(ui,await find(up)||await named(ui.p,up));
+   }
+   async function result(ui,id,status){
+-    const patterns={observed:/\b(observe[ds]?|seen|log sighting|mark (?:as )?(?:done|complete)|complete[sd]?)\b/i,
+-      skipped:/\b(skip(?:ped)?|pass|defer)\b/i,
+-      planned:/\b(undo|unskip|unmark|unobserve|reopen|planned|reset(?: result| status)?|reverse|clear (?:result|status|log)|return to (?:plan|queue)|back to (?:plan|queue)|restore)\b/i};
++    const patterns={observed:/^(?:mark\b.*\b(?:observed|done|complete)|observe[ds]?\b|seen\b|log sighting\b|complete[sd]?\b)/i,
++      skipped:/^(?:mark\b.*\bskipped|skip(?:ped)?\b|pass\b|defer\b)/i,
++      planned:/^(?:undo|unskip|unmark|unobserve|reopen|planned|reset(?: result| status)?|reverse|clear (?:result|status|log)|return to (?:plan|queue)|back to (?:plan|queue)|restore)\b/i};
+     const re=patterns[status],p=ui.p;
+     const direct=await associated(controls(p,re),id);
+     if(direct)return act(ui,direct);
+@@ -398,7 +409,7 @@ async function evaluateNight({fixture,check,session,workflow,obs,report}){
+     if(select&&await exists(select.locator('option').filter({hasText:re})))return options(ui,select,re);
+     const reveal=await associated(controls(p,/change|actions|result|details|status|edit|more/i),id);
+     if(reveal)await act(ui,reveal);
+-    else if(await controls(p,re).count()!==1)await selectItem(ui,id);
++    else await selectItem(ui,id);
+     const choice=await associated(controls(p,re),id)||await named(p,re);
+     await act(ui,choice);
+   }
+@@ -595,12 +606,17 @@ async function evaluateFossils({fixture,check,session,workflow,obs,report}){
+     await act(ui,await associated(controls(ui.p,re),id)||await named(ui.p,/^(?:\+\s*)?(?:add|pin|pick|compare|select|include)\b/i));
+   }
+   async function comparison(ui,rows){
++    // Open the actual tray when the catalog has no tray export in view.
++    if(!await controls(ui.p,trayFile).count()&&!await ui.p.getByRole('dialog').count()){
++      const opener=controls(ui.p,/^(?!.*\b(?:remove|add|pin|unpin|clear|export|download|hide|close|empty|edit|send|pick|select)\b).*\b(?:tray|compare|comparison|view selected|review picks)\b/i);
++      if(await opener.count()===1)await act(ui,opener);
++    }
+     // Attribute values to specimen cards, table rows or aligned table columns.
+     const read=()=>ui.p.evaluate(rows=>{
+       const collapse=s=>s.replace(/\s+/g,' ').toLowerCase();
+       const shows=(s,r)=>[r.id,r.taxon,r.locality].every(v=>s.includes(collapse(v)))&&
+         [r.lengthMm,r.widthMm].every(n=>new RegExp('(?:^|[^0-9.])'+String(n).replace('.','\\.')+'0*(?![\\d.])').test(s));
+-      const ids=s=>new Set(s.match(/\bpf-\d+\b/g)||[]);
++      const ids=s=>new Set(s.match(/\bpf-\d+/g)||[]);
+       const visible=[...document.querySelectorAll('body,main,section,aside,table,dialog,ul,ol,div,article,[role=region],[role=dialog],[role=grid]')]
+         .filter(el=>el.checkVisibility()).map(el=>({el,text:collapse(el.innerText||'')}));
+       const candidates=visible.filter(({el,text})=>{
+@@ -821,6 +837,10 @@ async function evaluatePaths({fixture,check,session,workflow,obs,report}){
+   const native=(p,kind)=>p.locator('app-'+kind+' button:visible').first();
+   async function pane(ui){
+     const p=ui.p;
++    if(!await path(p).isVisible()){
++      const tab=controls(p,/^path$/i);
++      if(await tab.count()===1)await act(ui,tab);
++    }
+     if(!await path(p).isVisible()){
+       const open=p.locator('.left-column-open:visible').or(controls(p,/^(?:show|open|edit)\s+(?:path|commands|editor|panel)\b/i));
+       await act(ui,await one(open,'Open path panel'));
+@@ -1119,4 +1139,3 @@ async function evaluatePaths({fixture,check,session,workflow,obs,report}){
+     responsive({report,obs},done);
+   });
+ }
+-

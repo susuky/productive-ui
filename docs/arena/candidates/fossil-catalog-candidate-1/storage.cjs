@@ -1,0 +1,35 @@
+const assert=require('node:assert/strict')
+require('./browser.cjs')(async(browser,url)=>{
+  const context=await browser.newContext({viewport:{width:1440,height:900}})
+  const first=await context.newPage(), peer=await context.newPage()
+  for(const p of [first,peer]) {
+    p.setDefaultTimeout(4000)
+    await p.goto(url)
+    await p.waitForSelector('.record')
+  }
+  await first.click('#edit')
+  await first.fill('#edit-note','Test write\nretry')
+  await first.evaluate(()=>{
+    window.setItem=Storage.prototype.setItem
+    Storage.prototype.setItem=()=>{throw new DOMException('Quota','QuotaExceededError')}
+  })
+  await first.click('#editor button[type=submit]')
+  assert.ok(await first.isVisible('#problem'))
+  assert.equal(await first.inputValue('#edit-note'),'Test write\nretry')
+  assert.equal(await first.evaluate(()=>localStorage.getItem('fieldbook-fossils-v1')),null)
+  await first.click('#PF-2101 .toggle')
+  assert.equal(await first.innerText('#total'),'0')
+  await first.evaluate(()=>Storage.prototype.setItem=window.setItem)
+  await first.click('#editor button[type=submit]')
+  await peer.waitForFunction(()=>document.getElementById('note').textContent==='Test write\nretry')
+  await peer.click('#PF-2103 .toggle')
+  await first.waitForFunction(()=>document.getElementById('total').textContent==='1')
+  await first.click('#PF-2108 .record',{position:{x:5,y:14}})
+  await first.click('#edit')
+  await first.fill('#edit-length','33.04')
+  await first.keyboard.press('Enter')
+  assert.equal(await first.innerText('#length'),'33.04 mm')
+  await peer.waitForFunction(()=>document.querySelector('#PF-2108 .num').textContent.includes('33.04'))
+  await context.close()
+  console.log('Storage failure, retry, cross-tab propagation, edge click and keyboard save passed.')
+})

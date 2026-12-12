@@ -1,11 +1,24 @@
 """Render the frozen unfamiliar-domain study from published observation files."""
 from pathlib import Path
-import json,statistics,html
+import json,statistics,html,argparse
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--confirmation',action='store_true')
+args=parser.parse_args(); confirmation=args.confirmation
 root=Path.cwd(); base=root/'docs/arena'
-tasks={'seed-library':'Seed Library','studio-ledger':'Studio Ledger','audio-regions':'AudioMass regions'}
-conditions={'baseline':'Productive UI · baseline','candidate':'Productive UI · candidate','frontend-design':'Frontend Design','no-skill':'No added skill'}
+cohort='unfamiliar-domain-confirmation-2026-12-12' if confirmation else 'unfamiliar-domains-2026-12-12'
+study_name='confirmation-study' if confirmation else 'domain-study'
+review_name='confirmation-review' if confirmation else 'domain-review'
+expected=18 if confirmation else 36
+tasks=({'observing-night':'Observing Night','fossil-catalog':'Fossil Catalog','path-alternatives':'Path Alternatives'} if confirmation else {'seed-library':'Seed Library','studio-ledger':'Studio Ledger','audio-regions':'AudioMass regions'})
+conditions=({'candidate':'Productive UI · working-state revision','frontend-design':'Frontend Design'} if confirmation else {'baseline':'Productive UI · baseline','candidate':'Productive UI · candidate','frontend-design':'Frontend Design','no-skill':'No added skill'})
+headline='Three new domains' if confirmation else 'Three unfamiliar domains'
+lead='A prospectively frozen confirmation: three new tasks, two conditions and three independent submissions each.' if confirmation else 'Three tasks, four conditions and three independent submissions each. Operated outcomes and anonymous design judgments.'
+page_title='Confirmation · UI design skill comparison' if confirmation else 'UI design skill comparison'
+description='Compare two frozen design skills across an observing plan, specimen catalog and existing SVG path editor. Original sources, task outcomes and anonymous judgments.' if confirmation else 'Compare Productive UI, Frontend Design and an unaided coding agent across seed inventory, invoices and AudioMass. Original submissions, operated task checks and anonymous reviews.'
+protocol_path='arena/confirmation/protocol.json' if confirmation else 'arena/domain-protocol.json'
+conditions_path='arena/confirmation/README.md' if confirmation else 'arena/DOMAIN_TASKS.md'
 records=[json.loads(p.read_text()) for p in (base/'runs').glob('*.json')]
-records=[r for r in records if r.get('cohort')=='unfamiliar-domains-2026-12-12']
+records=[r for r in records if r.get('cohort')==cohort]
 first=[r for r in records if not r.get('replayOf')]
 latest={}
 for r in sorted(records,key=lambda x:x.get('generatedAt','')):
@@ -20,7 +33,7 @@ for task,title in tasks.items():
   scored=[latest[r['id']] for r in group]
   original={k:sum(r.get('summary',{}).get(k,0) for r in group) for k in ['passed','failed','unassessed','total']}
   observed={k:sum(r.get('summary',{}).get(k,0) for r in scored) for k in ['passed','failed','unassessed','total']}
-  times=[v for r in group if isinstance(v:=r.get('timing',{}).get('builderObservedWorkingSeconds',r.get('timing',{}).get('observedSeconds')),(int,float))]
+  times=[v for r in group if isinstance(v:=r.get('timing',r).get('builderObservedWorkingSeconds',r.get('timing',r).get('observedSeconds')),(int,float))]
   tokens=[r['generation']['totalTokens'] for r in group if isinstance(r.get('generation',{}).get('totalTokens'),(int,float))]
   data={'task':task,'condition':condition,'submitted':len(group),'expected':3,'originalChecks':original,'latestChecks':observed,'reportedWorkSecondsMedian':statistics.median(times) if times else None,'actualHostTokensMedian':statistics.median(tokens) if len(tokens)==len(group) and group else None,'submissions':[r['id'] for r in group]}
   data['reportedWorkSecondsCount']=len(times)
@@ -38,7 +51,7 @@ for task,title in tasks.items():
   first_note='<small>'+esc(original_note)+'</small>' if original!=observed else ''
   body.append('<tr><th scope="row">'+esc(label)+'<small>'+trials+'</small><small>'+esc(interval)+'</small></th><td>'+esc(checks)+first_note+'</td></tr>')
  sections.append('<section id="'+task+'"><div class="batch-heading"><h2>'+esc(title)+'</h2><a href="task-'+task+'.html">Original brief</a></div><div class="table-scroll"><table class="batch-table"><thead><tr><th>Condition</th><th>Task checks</th></tr></thead><tbody>'+''.join(body)+'</tbody></table></div></section>')
-review_path=base/'domain-review.json'
+review_path=base/(review_name+'.json')
 review=json.loads(review_path.read_text()) if review_path.exists() else {'pairs':[]}
 judgments=review.get('pairs',[])
 visual={'candidate':0,'frontend-design':0,'tie':0,'unreviewed':9-len(judgments)}
@@ -48,25 +61,31 @@ for p in judgments:
  visual[p['visualWinner']]+=1;ease[p['taskWinner']]+=1
  vrows.append('<tr><th scope="row">'+esc(tasks[p['task']])+' · '+str(p['repetition'])+'</th><td>'+esc(conditions.get(p['taskWinner'],'Tie'))+'</td><td>'+esc(conditions.get(p['visualWinner'],'Tie'))+'</td><td><a href="'+esc(p['review'])+'">Judgment and evidence</a></td></tr>')
 visual_section=('<div class="table-scroll"><table class="batch-table"><thead><tr><th>Pair</th><th>Task ease</th><th>Visual craft</th><th>Review</th></tr></thead><tbody>'+''.join(vrows)+'</tbody></table></div>') if vrows else '<p>Independent anonymous judgments are pending.</p>'
-summary={'cohort':'unfamiliar-domains-2026-12-12','expectedFirstSubmissions':36,'firstSubmissions':len(first),'evaluations':len(records),'primaryBrowser':{'channel':'chrome','version':'152.0.7977.82'},'additionalBrowserEvidence':'https://github.com/susuky/productive-ui/blob/main/evidence/final-delivery-review/README.md#audiomass','rows':rows,'anonymousVisual':visual,'anonymousTaskEase':ease,'visualGate':{'requiredWins':6,'denominator':9,'observedWins':visual['candidate'],'passed':len(judgments)==9 and visual['candidate']>=6},'tokenEfficiencyGate':{'requiredReduction':0.2,'actualHostUsageAvailable':all(r['actualHostTokensMedian'] is not None and r['submitted']==3 for r in rows),'observedReduction':None,'passed':False},'method':'Frozen first sources; original observations retained. Latest label adapters replay unchanged sources. Each anonymous matched judgment covers three viewports and two states; ties stay in denominator.'}
-(base/'domain-study.json').write_text(json.dumps(summary,indent=2)+'\n')
+summary={'cohort':cohort,'expectedFirstSubmissions':expected,'firstSubmissions':len(first),'evaluations':len(records),'primaryBrowser':{'channel':'chrome','version':'152.0.7977.82'},'additionalBrowserEvidence':'https://github.com/susuky/productive-ui/blob/main/evidence/final-delivery-review/README.md#audiomass','rows':rows,'anonymousVisual':visual,'anonymousTaskEase':ease,'visualGate':{'requiredWins':6,'denominator':9,'observedWins':visual['candidate'],'passed':len(judgments)==9 and visual['candidate']>=6},'tokenEfficiencyGate':{'requiredReduction':0.2,'actualHostUsageAvailable':all(r['actualHostTokensMedian'] is not None and r['submitted']==3 for r in rows),'observedReduction':None,'passed':False},'method':'Frozen first sources; original observations retained. Latest label adapters replay unchanged sources. Each anonymous matched judgment covers three viewports and two states; ties stay in denominator.'}
+if confirmation:
+ summary.pop('additionalBrowserEvidence',None)
+ summary['tokenEfficiencyGate']={'evaluated':False,'actualHostUsageAvailable':False,'claim':None}
+ summary['priorStudy']='domain-study.json'
+ summary['candidateRevision']='2acf85339c8076d8aab00a7fafdab193e7073727'
+(base/(study_name+'.json')).write_text(json.dumps(summary,indent=2)+'\n')
+evidence_text='<p>The <a href="domain-study.html">first study</a> remains available with all 36 original submissions and its three visual wins out of nine. This confirmation uses three new domains after the working-state guidance revision. Tasks, outcomes, viewports, repetitions and the same six-of-nine visual target were fixed before these builders began.</p><p>Trial links open the latest observation of each unchanged first source. Original observations, label-adapter corrections and downloadable files remain linked from each result. The two named alternatives extend the actual pinned Angular SvgPathEditor.</p><p>Recorded durations include inspection, implementation, checks and tool waits. Host token fields remain null. Token efficiency was not evaluated in this confirmation.</p>' if confirmation else '<p>The matched checks use Chrome 152.0.7977.82. Original AudioMass zero-crossing selection snaps one endpoint a sample later in Chromium 159. The saved region preserves that selected endpoint. <a href="https://github.com/susuky/productive-ui/blob/main/evidence/final-delivery-review/README.md#audiomass">Independent browser observations</a> retain the first failure and the same inputs with snapping disabled.</p><p>Trial links open the observation counted in the table. Each replay links to the original result, including selector failures and interrupted checks. Replays use the same first submission.</p><p>Work medians use the durations builders reported, including tool waits. Three Seed Library medians use only trials 2 and 3. The first baseline trial has an upper bound and an estimate. The first Frontend Design and no-skill trials have timestamps only through the last browser check. All trials count toward task results. Actual model-token fields remain null, so the 20% token-efficiency target is unresolved.</p>\n'
 text=f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UI design skill comparison · Productive UI Arena</title>
-<meta name="description" content="Compare Productive UI, Frontend Design and an unaided coding agent across seed inventory, invoices and AudioMass. Original submissions, operated task checks and anonymous reviews.">
-<link rel="canonical" href="https://susuky.github.io/productive-ui/arena/domain-study.html">
-<meta property="og:title" content="UI design skill comparison · Productive UI Arena">
-<meta property="og:description" content="Three unfamiliar tasks, four conditions, original submissions and anonymous design judgments.">
-<meta property="og:url" content="https://susuky.github.io/productive-ui/arena/domain-study.html">
+<title>{page_title} · Productive UI Arena</title>
+<meta name="description" content="{description}">
+<link rel="canonical" href="https://susuky.github.io/productive-ui/arena/{study_name}.html">
+<meta property="og:title" content="{page_title} · Productive UI Arena">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="https://susuky.github.io/productive-ui/arena/{study_name}.html">
 <link rel="stylesheet" href="arena.css">
 <style>.study{{max-width:1100px;margin:0 auto;padding:24px}}h1{{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08}}.study>section{{margin:2.5rem 0}}.study p{{max-width:78ch;line-height:1.6}}.table-scroll{{overflow-x:auto}}.batch-table th,.batch-table td{{word-break:normal;overflow-wrap:normal}}.batch-table th:first-child{{width:60%}}.batch-table small{{display:block;margin-top:.35rem;font-weight:400}}.study a{{text-underline-offset:.2em}}.lead{{font-size:1.15rem}}.facts{{grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}}@media(max-width:480px){{.study{{padding:16px}}.batch-table th,.batch-table td{{padding:10px 8px}}}}</style></head>
-<body><main class="study"><a href="./?view=results">← Arena</a><h1>Three unfamiliar domains</h1>
-<p class="lead">Three tasks, four conditions and three independent submissions each. Operated outcomes and anonymous design judgments.</p>
-<dl class="facts"><div><dt>First submissions</dt><dd>{len(first)} / 36</dd></div><div><dt>Model</dt><dd>gpt-6.3-astra · max</dd></div><div><dt>Working target</dt><dd>600 seconds · unenforced</dd></div><div><dt>Browser</dt><dd>Chrome 152.0.7977.82</dd></div><div><dt>Host token usage</dt><dd>Unavailable</dd></div></dl>
+<body><main class="study"><a href="./?view=results">← Arena</a><h1>{headline}</h1>
+<p class="lead">{lead}</p>
+<dl class="facts"><div><dt>First submissions</dt><dd>{len(first)} / {expected}</dd></div><div><dt>Model</dt><dd>gpt-6.3-astra · max</dd></div><div><dt>Working target</dt><dd>600 seconds · unenforced</dd></div><div><dt>Browser</dt><dd>Chrome 152.0.7977.82</dd></div><div><dt>Host token usage</dt><dd>Unavailable</dd></div></dl>
 {''.join(sections)}
 <section><h2>Anonymous comparisons</h2><p>Each of the nine matched pairs compares the frozen Productive UI candidate with Frontend Design. Fresh gpt-6.3-astra reviewers see A and B at the same viewport and state, operate the products, then save task-ease and visual-craft decisions before identity reveal. Each reviewer covers one repetition across the three tasks. The required visual result is six wins out of nine; ties remain in the denominator.</p>{visual_section}</section>
-<section><h2>Read the evidence</h2><p>The matched checks use Chrome 152.0.7977.82. Original AudioMass zero-crossing selection snaps one endpoint a sample later in Chromium 159. The saved region preserves that selected endpoint. <a href="https://github.com/susuky/productive-ui/blob/main/evidence/final-delivery-review/README.md#audiomass">Independent browser observations</a> retain the first failure and the same inputs with snapping disabled.</p><p>Trial links open the observation counted in the table. Each replay links to the original result, including selector failures and interrupted checks. Replays use the same first submission.</p><p>Work medians use the durations builders reported, including tool waits. Three Seed Library medians use only trials 2 and 3. The first baseline trial has an upper bound and an estimate. The first Frontend Design and no-skill trials have timestamps only through the last browser check. All trials count toward task results. Actual model-token fields remain null, so the 20% token-efficiency target is unresolved.</p>
-<div class="links"><a href="domain-study.json">Study data</a><a href="https://github.com/susuky/productive-ui/blob/main/arena/DOMAIN_TASKS.md">Conditions and sources</a><a href="https://github.com/susuky/productive-ui/blob/main/arena/domain-protocol.json">Frozen semantic checks</a><a href="https://github.com/susuky/productive-ui/blob/main/arena/README.md">Reproduce a run</a></div></section>
+<section><h2>Read the evidence</h2>{evidence_text}
+<div class="links"><a href="{study_name}.json">Study data</a><a href="https://github.com/susuky/productive-ui/blob/main/{conditions_path}">Conditions and sources</a><a href="https://github.com/susuky/productive-ui/blob/main/{protocol_path}">Frozen semantic checks</a><a href="https://github.com/susuky/productive-ui/blob/main/arena/README.md">Reproduce a run</a></div></section>
 </main></body></html>"""
-(base/'domain-study.html').write_text(text+'\n')
+(base/(study_name+'.html')).write_text(text+'\n')
 print(json.dumps({'firstSubmissions':len(first),'evaluations':len(records),'judgments':len(judgments),'visualWins':visual['candidate']}))

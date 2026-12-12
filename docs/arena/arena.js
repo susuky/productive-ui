@@ -11,8 +11,12 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 const prompts={queue:'Find a blocked release, assign its owner, save, and return to the queue.',checkin:'Find a workshop attendee, check them in and correct a mistake.',handoff:'Give several releases to one teammate and undo the handoff.',
  'seed-library':'Find Brandywine, hand out three packets and correct a mistake.',
  'studio-ledger':'Record a partial payment on the right invoice, then undo it.',
- 'audio-regions':'Name a passage and return to the exact selection without changing the audio.'};
-const domain=task=>['seed-library','studio-ledger','audio-regions'].includes(task);
+ 'audio-regions':'Name a passage and return to the exact selection without changing the audio.',
+ 'observing-night':'Reorder an observing plan, record a result and hand off the complete night.',
+ 'fossil-catalog':'Compare specimens across filters, correct measurements and export the selected records.',
+ 'path-alternatives':'Keep two named SVG outlines, compare them and restore either for editing.'};
+const confirmation=task=>['observing-night','fossil-catalog','path-alternatives'].includes(task);
+const domain=task=>confirmation(task)||['seed-library','studio-ledger','audio-regions'].includes(task);
 const taskLink=task=>'task-'+(Object.hasOwn(prompts,task)?task:'queue')+'.html';
 function label(run){
  if(run.arm==='fixture-baseline')return 'Original fixture';
@@ -48,13 +52,13 @@ function render(run){
   (phone.fullyWithinClip>phone.fullyVisible?' Part of a visible target missed the pointer test.':'')+'</p>':'';
  const latest=latestBySubmission.get(run.replayOf||run.id);
  const latestLink=latest&&latest.id!==run.id?'<a href="?view=results&amp;run='+esc(latest.id)+'">Latest observation · '+esc(latest.evaluatorRevision)+'</a>':'';
- const firstLink=run.replayOf?'Same first submission. '+esc(run.adapterChange||'Evaluator replay')+' <a href="?view=results&amp;run='+esc(run.replayOf)+'">First observation</a>':'';
+ const firstLink=run.replayOf?'Same first submission. '+esc(run.adapterChange||run.replayReason||'Evaluator replay')+' <a href="?view=results&amp;run='+esc(run.replayOf)+'">First observation</a>':'';
  const replay=firstLink||latestLink?'<p class="reach">'+[firstLink,latestLink].filter(Boolean).join(' · ')+'</p>':'';
  const correction=run.recheck?.reason?'<p class="reach">First result '+run.summary.passed+'/'+run.summary.total+'. '+esc(run.recheck.reason)+' <a href="'+esc(run.recheck.image)+'">See the phone screen</a></p>':'';
  const checks=(run.recheck?.checks||run.checks||[]).map(c=>'<tr><td class="'+(c.status==='passed'?'status-pass':c.status==='failed'?'status-fail':'')+'">'+esc(c.status)+'</td><td>'+esc(c.name)+(c.detail?'<small>'+esc(c.detail)+'</small>':'')+'</td></tr>').join('');
  const state=run.status==='dependency-unavailable'?'Service unavailable':'Generation failed';
  const verdict=outcome?.failed?'Needs repair':outcome?.unassessed?'Partial review':'Passed';
- const method=domain(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/domain-protocol.json':historicalIds.has(run.id)?'v08/protocol.md':'protocol.md';
+ const method=confirmation(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/confirmation/protocol.json':domain(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/domain-protocol.json':historicalIds.has(run.id)?'v08/protocol.md':'protocol.md';
  const extra=domain(run.task)?['desktop','mobile','short'].map(k=>[k==='short'&&run.screenshots?.[k]?'<a href="'+esc(run.screenshots[k])+'">320 × 480</a>':'',run.activeScreenshots?.[k]?'<a href="'+esc(run.activeScreenshots[k])+'">'+({desktop:'Desktop',mobile:'Phone',short:'Short phone'})[k]+' after action</a>':''].join('')).join(''):'';
  const reviewLinks=(run.visualVotes||[]).filter(v=>v.evidence).map(v=>'<a href="'+esc(v.evidence)+'">Anonymous review</a>').join('');
  const score=outcome?'<strong>'+outcome.passed+' / '+outcome.total+'</strong><p>task checks'+(outcome.unassessed?' · '+outcome.unassessed+' unassessed':'')+'</p><span class="badge '+(outcome.failed?'failed':outcome.unassessed?'neutral':'')+'">'+verdict+'</span>':'<strong class="attempt-state">'+state+'</strong><p>No task score</p>';
@@ -66,8 +70,8 @@ function renderSetup(run){
  const tools=run.tools?.length?run.tools.join(', '):historicalIds.has(run.id)?'Shared WebCodex/browser setup in frozen protocol':'Not recorded';
  const budget=run.budget?.seconds==null?'Not supplied':run.budget.seconds+' seconds; '+(run.budget.enforced?'enforced limit':'requested target, not enforced');
  const fields=[['Cohort',run.cohort||(historicalIds.has(run.id)?'Frozen queue · 4 Dec 2026':'Legacy run')],['Task split',run.split||(run.task==='queue'?'Public practice fixture':'Not recorded')],['Skill revision',run.skillRevision??'None recorded'],['Fixture revision',run.fixtureRevision??'Not supplied'],['Evaluator',run.recheck?.evaluatorRevision??run.evaluatorRevision??'No evaluation'],['Tools',tools],['Model settings',run.modelSettings||(historicalIds.has(run.id)?'Host defaults; no override':'Not supplied')],['Service mode',run.serviceMode||(run.dependency?'Service required; unavailable':historicalIds.has(run.id)?'Local generation and browser checks':'Not supplied')],['Services',run.services?.length?run.services.map(s=>typeof s==='string'?s:JSON.stringify(s)).join('; '):run.dependency?'See observed dependency outcome':'None recorded'],['Implementation budget',budget],['Token budget',number(run.budget?.tokens)]];
- if(run.timing){
-  const t=run.timing,seconds=t.builderObservedWorkingSeconds??t.observedSeconds;
+ if(run.timing||run.builderObservedWorkingSeconds!=null){
+  const t=run.timing||run,seconds=t.builderObservedWorkingSeconds??t.observedSeconds;
   let interval='No reported duration.';
   if(seconds!=null)interval=seconds+' seconds.';
   else if(t.parentObservedUpperBoundSeconds!=null)interval='Upper bound of '+t.parentObservedUpperBoundSeconds+' seconds.';
