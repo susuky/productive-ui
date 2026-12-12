@@ -204,6 +204,15 @@ def rewrite_css(content, origin):
     )
 
 def rewrite_script(content, origin):
+    # Live Arena previews share an origin. Scope the entrants' storage keys to
+    # their own published run, leaving every submitted source file intact.
+    candidates = source / "arena" / "candidates"
+    if origin.is_relative_to(candidates):
+        run = origin.relative_to(candidates).parts[0]
+        prefix = json.dumps("arena:" + run + ":")
+        content = re.sub(r"\b(?:local|session)Storage\.(?:getItem|setItem|removeItem)\(",
+                         lambda match: match[0] + prefix + " + ", content)
+
     # Consume complete string tokens, then only rewrite a bounded URL. This leaves
     # embedded base64 and long drafts intact and does not miss the following token.
     def replace(match):

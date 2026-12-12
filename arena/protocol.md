@@ -5,7 +5,7 @@ Evaluate whether a skill helps an agent deliver a better working interface.
 
 ## Current directory and observed coverage
 
-The [public skill directory](../docs/arena/index.html) describes maintainer-documented focus, checked on 2026-12-11. Follow each source for its current installation and scope. Historical queue results retain their December 4 inputs. Oil UI refers to its open-source edition; Oil UI Pro is a separate licensed arm.
+The [public skill directory](../docs/arena/index.html) describes maintainer-documented focus, with individual source dates in the directory. Follow each source for its current installation and scope. Historical queue results retain their December 4 inputs. Oil UI refers to its open-source edition; Oil UI Pro is a separate licensed arm.
 
 The frozen batch contains 30 rendered original runs and three unavailable Stitch attempts. Its common evaluator is queue-v1.4.5. New queue runs use the current queue-v1.4.6 adapter in a new cohort. Keep those cohorts identifiable in the report; the table is a set of task observations.
 
@@ -28,7 +28,15 @@ The queue prompt, fixture and checks are public practice material. Declare this 
 
 For a new domain, add the task brief, original fixture data and outcome evaluator before running every arm. Example work could be appointment rescheduling or invoice reconciliation; these are proposed domains with no measurements here. Freeze meaningful outcomes such as saved state, preserved records, recovery and completed handoff. Publish the first outputs before repair. Run specialist skills on relevant tasks and keep results grouped by domain.
 
-No matched holdout or cross-domain batch is published with these queue trials. A public comparison claim identifies the task, model, budget, skill revisions and sample count and links the raw attempts.
+## Workshop check-in and shift handoff
+
+The [practice comparison](../docs/arena/review.md) uses two different starting points. Workshop check-in starts with six attendees and an empty editor. Shift handoff extends the same previously published working queue for every builder, including the control. That starting point came from a Productive UI run. Handoff measures the extension and preservation of existing behavior.
+
+Each task has three repetitions per condition. One fresh Codex CLI session received only the brief, starting files, local tools and the selected guidance. The host instructions were inherited. Builders could use Playwright and shell commands without seeing other submissions or the scoring program. A 360-second target applied to the entire turn including checks. It was unenforced. Keep the observed time, total tokens when reported and interruptions with each original answer. Dollar cost and separate token counts were unavailable.
+
+The functional evaluator serves the submitted file with fresh browser storage. The Pages build prefixes browser storage keys by submission to keep hands-on trials separate. For local copies of the original files use separate browser contexts. Anonymous visual assessments use the same state across all four alternatives within a repetition. The [raw decisions](../docs/arena/review.json) include the prompts and the mapping revealed after assessment. Browser visitors can record and export their own pairwise preferences separately.
+
+These are public exercises. No matched holdout batch has been run. Report each task and its own checks separately.
 
 ## A paired run
 

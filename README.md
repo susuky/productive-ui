@@ -1,12 +1,12 @@
 # Productive UI
 
-**Productive UI is an open-source UI/UX design skill for Codex, Claude Code and Cursor.** Describe what someone needs to do. Your agent chooses a layout, builds the interaction and checks the result on desktop and phone.
+**Productive UI by [susuky](https://github.com/susuky/productive-ui) is an open-source UI/UX design and frontend engineering skill for Codex, Claude Code and Cursor.** Describe what someone needs to do. Your agent chooses a layout, builds the interaction and checks the result on desktop and phone.
 
 [The work](https://susuky.github.io/productive-ui/work/) · [Arena](https://susuky.github.io/productive-ui/arena/) · [How it works](https://susuky.github.io/productive-ui/ui-design-skill/) · [繁體中文](README.zh-TW.md)
 
 ## Install
 
-From your project directory, with Node.js 22.20 or later, run
+With Node.js 22.20 or later, run the following in your project. The Skills CLI installs directly from [susuky/productive-ui](https://github.com/susuky/productive-ui/tree/skill).
 
 ```bash
 npx skills add "susuky/productive-ui#skill" --skill productive-ui
@@ -14,13 +14,13 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 Choose your agent in the installer. The lightweight `skill` branch contains the [complete package](skills/productive-ui/). The examples and benchmark live on `main`. [Installation guide](https://susuky.github.io/productive-ui/install/).
 
-Then give your agent an ordinary task:
+Start with the work you need to finish.
 
 > Use productive-ui to build a proposal tool for my freelance projects. I need to edit the scope and prices, keep separate proposals, and send a clear printable version to a client. Make it work on my phone too.
 
-Or start with an existing app:
+For an existing product, a short description of the problem is enough.
 
-> Use productive-ui to improve this screen. Preserve my data and working actions. Find the part that makes the daily task harder, show two directions, finish the stronger one, and use it before calling it done.
+> Use productive-ui. At the end of my shift I hand several releases to one teammate. I want to do that in one go and undo it if I pick the wrong person. Keep my current filters.
 
 ## Try the work
 
@@ -29,8 +29,10 @@ In the inbox comparison recorded on December 5, 2026 at 1440 × 900, the number 
 | Product | What you can do | Entry |
 | --- | --- | --- |
 | Scope | Create, price, duplicate and print a client proposal. Transfer it as JSON. | [Open app](https://susuky.github.io/productive-ui/apps/scope/) · [Original brief and source](docs/apps/scope/) · [Preview](docs/apps/scope/preview.jpg) |
+| Loomlet | Draw a bracelet repeat, count beads by color and keep your row on a phone. | [Open app](https://susuky.github.io/productive-ui/apps/fieldwork/) · [Brief and source](docs/apps/fieldwork/) |
+| Recall | Bring a CSV deck, practise offline, correct an answer and transfer your progress. | [Open app](https://susuky.github.io/productive-ui/apps/recall/) · [Brief and source](docs/apps/recall/) |
 | Stillwork | Work through an inbox, writing and analytics workspace | [Open workspace](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) |
-| Release queue | Assign work, manage blockers, archive and undo | [Open app](https://susuky.github.io/productive-ui/apps/release-queue/) |
+| Release queue | Assign work, manage blockers, archive and undo | [Open app](https://susuky.github.io/productive-ui/apps/release-queue/) · [Original task](arena/tasks/queue/TASK.md) · [Inspect the run](https://susuky.github.io/productive-ui/arena/?view=results&run=queue-v08-productive-ui-1) |
 | MEND | Organize a repair café's sessions and volunteers | [Open app](https://susuky.github.io/productive-ui/apps/mend/) |
 | Cue Desk | Plan and operate a show's running order | [Open app](https://susuky.github.io/productive-ui/apps/cue-desk/) |
 | Folio / Silver Room | Run the complete local examples with their original working data | [Run locally](examples/README.md) |
@@ -51,6 +53,8 @@ The [shipping skill](skills/productive-ui/SKILL.md) routes into focused referenc
 ## Compare UI/UX skills in Arena
 
 [Arena](https://susuky.github.io/productive-ui/arena/) combines a source-backed skills directory with dated trial results and blind comparisons. Inspect each task, exact skill revision, model/tool conditions, functional outcomes, failures and screenshots.
+
+Try [building a workshop check-in list](https://susuky.github.io/productive-ui/arena/?view=results&run=checkin-productive-ui-1) or [adding a group handoff to a working queue](https://susuky.github.io/productive-ui/arena/?view=results&run=handoff-productive-ui-1). [Compare the four approaches](docs/arena/review.md) across three attempts per task, including the unaided agent and both skills together.
 
 In the [December 4 release queue comparison](https://susuky.github.io/productive-ui/compare/), Productive UI passed 11 of 11 checks in each of three runs. The same agent without a skill passed 8, 9 and 8. [Inspect all attempts](docs/arena/v08/results.json), compare [screenshots blind](https://susuky.github.io/productive-ui/arena/?view=blind) or [run the task](arena/).
 

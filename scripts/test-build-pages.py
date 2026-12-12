@@ -62,10 +62,17 @@ const evidence='../../../evidence/sample/';</script>
     put("docs/reviews/proof/candidate/app.js", "document.body.dataset.ready='yes';")
     put("docs/reviews/proof/candidate/generated-name.png", b"dynamic application photo")
     put("evidence/sample/original.png", b"external evidence image")
+    preview = """<script>const k='list';localStorage.setItem(k,'[]');sessionStorage.getItem('view')</script>"""
+    for run in ("a", "b"):
+        put("docs/arena/candidates/" + run + "/index.html", preview)
     out = root / "published"
     process = subprocess.run([sys.executable, str(root / "scripts/build-pages.py"), "--destination", str(out), "--revision", "fixture-revision-318"], text=True, capture_output=True)
     assert process.returncode == 0, process.stderr
     report = json.loads(process.stdout)
+    for run in ("a", "b"):
+        trial = "arena/candidates/" + run + "/index.html"
+        assert (docs / trial).read_text() == preview
+        assert (out / trial).read_text().count('"arena:' + run + ':" + ') == 2
     result = (out / "reviews/proof/index.html").read_text()
     raw = "https://raw.githubusercontent.com/susuky/productive-ui/fixture-revision-318/"
     assert raw + "docs/reviews/proof/shots/desktop.png?v=1&amp;mode=full#open" in result

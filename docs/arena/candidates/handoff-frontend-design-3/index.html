@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Release queue</title>
+<style>
+:root{font:14px/1.45 system-ui,sans-serif;color:#1b2944;background:#f5f7fb;--ink:#1b2944;--muted:#596982;--line:#dfe5ef;--blue:#4056d9;--pad:clamp(22px,4vw,70px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p,ul{margin:0}
+body{height:100dvh;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select,input[type=checkbox]{cursor:pointer}
+button,select,input[type=search]{min-height:42px;border:1px solid #cfd7e5;background:white;border-radius:8px;padding:9px 15px}
+button{font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,select:hover{background:#f6f8fc;border-color:#adbcd2}
+:focus-visible{outline:3px solid #455bec;outline-offset:2px}
+svg{display:block}
+.icon{height:18px;width:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{background:white;border-bottom:1px solid var(--line)}
+.head,main{width:min(100% - var(--pad)*2,1360px);margin-inline:auto}
+.head{display:flex;align-items:center;gap:13px;height:83px}
+h1{font-size:25px;letter-spacing:-.85px;font-weight:680}
+.logo{width:39px}
+#summary{border-left:1px solid var(--line);padding-left:22px;margin-left:10px;display:flex;align-items:center;gap:18px;color:var(--muted);font-size:14px}
+#summary span{display:flex;align-items:center;gap:7px}
+#summary span:before,.badge:before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:var(--dot,var(--blue))}
+#export{margin-left:auto;font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1.76fr) minmax(350px,1fr);gap:24px;min-height:0;flex:1;padding-block:26px 28px}
+section{border:1px solid var(--line);border-radius:15px;background:white;overflow:hidden;box-shadow:0 3px 8px #34456e05,0 1px 2px #28315105;min-height:0}
+.queue-pane{display:flex;flex-direction:column}
+.toolbar{display:flex;gap:12px;padding:18px 21px}
+.field{display:flex;align-items:center;position:relative;min-width:0}
+.field>.icon{position:absolute;pointer-events:none;color:var(--muted);left:13px}
+.field>.arrow{left:auto;right:12px;width:16px}
+.field select{appearance:none;width:100%;padding-right:37px;font-weight:500}
+.search{flex:1}
+.search input,#status-filter{padding-left:40px;width:100%}
+.search input::placeholder{color:#687790}
+#status-filter{width:155px}
+.columns,.record{display:grid;grid-template-columns:minmax(0,1fr) 24% 19% 20px;align-items:center;padding-right:20px;flex:1;min-width:0}
+.columns{color:var(--muted);font-size:13px;font-weight:600}
+.column-head,#queue li{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
+.column-head{background:#f8f9fc;border-top:1px solid var(--line);min-height:45px}
+.check{display:grid;place-items:center;cursor:pointer;width:60px;flex:none}
+input[type=checkbox]{margin:0;appearance:none;border:1.5px solid #aab7cb;background:white;width:17px;height:17px;border-radius:5px;display:grid;place-items:center}
+input[type=checkbox]:hover{border-color:var(--blue)}
+input[type=checkbox]:checked,input[type=checkbox]:indeterminate{background:var(--blue);border-color:var(--blue)}
+input:checked:after{content:"";width:8px;height:4px;border:solid white;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+input:indeterminate:after{content:"";width:9px;height:2px;background:white}
+#result-count{margin-left:6px;background:#e8ecf4;border-radius:6px;padding:1px 6px;font-size:12px}
+#queue{padding:0;list-style:none;overflow:auto;min-height:0}
+#queue li:last-child{border:0}
+#queue li:hover{background:#f8faff}
+#queue li:has([aria-pressed=true]){background:#f0f3ff;box-shadow:inset 3px 0 var(--blue)}
+#queue li:has(:checked){background:#e9efff}
+.record{border:0;border-radius:0;background:transparent;text-align:left;justify-content:normal;gap:0;padding-left:0;min-height:clamp(72px,calc((100dvh - 272px)/8),88px)}
+.record:focus-visible{outline-offset:-4px}
+.record strong{font-size:15px;letter-spacing:-.2px;font-weight:625;display:block}
+.record-main{padding-right:8px}
+.meta{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:4px}
+.owner,.badge,.service,.top,.status,.actions{display:flex;align-items:center;gap:9px}
+.owner{font-weight:500;font-size:14px}
+.avatar{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:12px;font-weight:700}
+.Nora{background:#e1ddff;color:#6248b5}.Alex{background:#d7ebff;color:#235e9a}.Mina{background:#fae0ea;color:#a43d67}
+.badge{width:max-content;gap:7px;border-radius:20px;font-size:12.5px;font-weight:600;padding:4px 11px}
+.ready{color:#127052;background:#e1f6ed;--dot:#14a173}
+.blocked{color:#995011;background:#fff0d9;--dot:#ed8a24}
+.archived{color:#596982;background:#e9edf4;--dot:#778197}
+.record>.icon{color:#96a4bc;width:16px;justify-self:end}
+.record[aria-pressed=true]>.icon{color:var(--blue)}
+#bulk{display:flex;gap:10px;align-items:center;flex:1;padding:9px 17px 9px 0;min-width:0}
+.column-head:has(#bulk:not([hidden])){background:#eef2ff}
+#count{font-weight:650;color:#3548bb;margin-right:auto}
+#bulk button,#bulk select{min-height:38px;padding-block:7px}
+.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.primary:hover{background:#3045c1;color:white;border-color:#3045c1}
+button:disabled{opacity:.5;cursor:default}
+#notification{background:#eaf7f3;display:flex;align-items:center;gap:10px;padding:10px 18px;font-size:14px;color:#155d4c;border-bottom:1px solid #c9e8db}
+#notification span{flex:1}
+#notification button{min-height:34px;padding:4px 12px;background:transparent;border-color:#9bcbbc}
+#notification #dismiss{padding:5px;border:0}
+.detail{align-self:start;max-height:100%;overflow:auto}
+.art{display:block;width:100%;height:clamp(130px,18vh,184px);background:#edf1ff}
+.body{padding:26px 29px 29px}
+.top{gap:14px;color:var(--muted);font-weight:550;font-size:13px}
+h2{font-size:clamp(23px,1.9vw,29px);letter-spacing:-.8px;line-height:1.22;margin:15px 0 10px}
+.service{color:var(--muted);gap:7px}
+.note{font-size:15px;margin:22px 0 25px;color:#36445e;line-height:1.6}
+#edit{border-top:1px solid var(--line);padding-top:23px}
+#edit label{display:block;font-weight:600;margin-bottom:9px}
+#owner{padding-left:51px;min-height:46px}
+.field .avatar{position:absolute;left:12px;pointer-events:none;width:26px;height:26px}
+.actions{margin-top:18px;gap:12px}
+.actions .primary{flex:1}
+.status{font-size:13px;color:var(--muted);margin-top:16px;gap:6px}
+.status .icon{width:16px;color:#198264}
+.error,#notification.error{color:#ad3023}
+#notification.error{background:#fff0ed}
+.empty{display:block!important;padding:40px 22px;color:var(--muted);text-align:center}
+.empty button{margin-top:14px}
+.back{display:none}
+@media(max-width:1060px){
+:root{--pad:18px}main{gap:16px;grid-template-columns:minmax(0,1fr) 330px}.check{width:46px}.columns,.record{padding-right:12px;grid-template-columns:minmax(0,1fr) 21% 100px 15px}.body{padding:22px}.toolbar{padding:16px}.owner{gap:6px}.head{height:75px}
+}
+@media(max-width:900px){
+:root{--pad:16px}main{display:flex;flex-direction:column;padding-block:16px}section{width:100%}.queue-pane{height:100%}.detail,.show-detail .queue-pane{display:none}.show-detail .detail{display:block}
+.back{display:flex;color:var(--blue);border:0;padding-left:0;margin-bottom:10px}.art{display:none}.body{padding:10px 24px 24px}.record[aria-pressed=true]>.icon{color:#96a4bc}#queue li:has([aria-pressed=true]){background:white;box-shadow:none}
+}
+@media(max-width:650px){
+body{background:white}.head{gap:8px;height:66px}.logo{width:30px}h1{font-size:20px;letter-spacing:-.65px}#summary{display:none}#export{padding:7px 10px;min-height:38px;font-size:12px;gap:6px}
+main{padding:0;width:100%}section{border:0;border-radius:0;box-shadow:none}.toolbar{padding:14px;gap:8px}
+.field>.icon{left:10px}.field>.arrow{left:auto;right:7px}.field select{padding-right:25px}#status-filter{width:125px;padding-left:32px}.search input{padding-left:33px;padding-right:3px;font-size:15px}
+.check{width:45px}.columns,.record{grid-template-columns:minmax(0,1fr) 88px 15px;padding-right:11px}
+.columns>span:nth-child(2),.owner{display:none}.record{min-height:82px}.record strong{font-size:14px}.badge{font-size:12px;gap:5px;padding:4px 8px}.meta{font-size:12px}.meta:after{content:" · " attr(data-owner)}.body{padding:12px 20px 22px}h2{font-size:25px}.actions button,#owner{min-height:46px}
+#bulk{padding-right:10px;gap:7px;font-size:13px}#bulk button{padding-inline:10px}#bulk select{padding-left:9px}#bulk .primary .icon{display:none}#notification{padding:9px 12px;font-size:13px}
+}
+@media(max-width:365px){.toolbar .field:first-child svg,#status-filter+.icon,.record>.icon,#export .icon{display:none}.search input{padding-left:9px}.columns,.record{grid-template-columns:minmax(0,1fr) 81px}.check{width:39px}#bulk{gap:4px}#count{font-size:12px}#status-filter{width:113px;padding-right:3px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<path id="down" d="m6 9 6 6 6-6"/>
+<path id="cube" d="m3 7 9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/>
+<path id="tick" d="m8 12 3 3 5-6 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/>
+<path id="chev" d="m9 6 6 6-6 6"/>
+<path id="box" d="M3 4h18v5H3zM5 9v11h14V9m-9 4h4"/>
+</defs>
+</svg>
+<header><div class="head">
+<svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+<path fill="#3549ce" d="M1 29 20 18l19 11-19 11Z"/>
+<path fill="#768cff" stroke="white" stroke-width="2" d="M0 20 20 9l20 11-20 11Z"/>
+<path fill="#4056d9" stroke="white" stroke-width="2" d="M0 11 20 0l20 11-20 11Z"/>
+</svg>
+<h1>Release queue</h1><div id="summary"></div>
+<button id="export"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export CSV</button>
+</div></header>
+<main id="workspace">
+<section class="queue-pane" aria-label="Release queue">
+<div class="toolbar">
+<div class="search field"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="search" type="search" aria-label="Search releases" autocomplete="off" placeholder="Search releases"></div>
+<div class="field"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+<select id="status-filter" aria-label="Status"><option value="active">All active</option><option value="blocked">Blocked</option><option value="ready">Ready</option><option value="archived">Archived</option></select>
+<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></div>
+</div>
+<div id="notification" role="status" hidden><span></span><button id="undo">Undo</button><button id="dismiss" aria-label="Dismiss notification"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<div class="column-head">
+<label class="check"><input type="checkbox" id="all" aria-label="Select all visible releases"></label>
+<div class="columns"><span>Release <span id="result-count" role="status"></span></span><span>Owner</span><span>Status</span></div>
+<form id="bulk" hidden><span id="count" role="status"></span>
+<div class="field"><select id="target" aria-label="Hand off to" required><option value="">Hand off to</option></select><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></div>
+<button class="primary" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17m-5-5 5 5-5 5M21 17H4m5-5-5 5 5 5"/></svg>Hand off</button></form>
+</div>
+<ul id="queue" aria-label="Releases"></ul>
+</section>
+<section class="detail" id="detail" aria-label="Release details">
+<svg class="art" viewBox="0 0 480 165" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".95" fill="#b4c1f4"/></pattern>
+<linearGradient id="left" x2=".8" y2="1"><stop stop-color="#8398ff"/><stop offset="1" stop-color="#5064e8"/></linearGradient>
+<linearGradient id="right" x2=".8" y2="1"><stop stop-color="#5268ed"/><stop offset="1" stop-color="#2c40bd"/></linearGradient>
+<linearGradient id="lid" x2="1" y2=".7"><stop stop-color="#c7d4ff"/><stop offset="1" stop-color="#879bff"/></linearGradient>
+</defs>
+<rect width="480" height="165" fill="url(#grid)" opacity=".65"/>
+<g fill="none" stroke="#a1b1f9" stroke-width="1.3" stroke-linejoin="round">
+<path d="m-12 92 65-38h35l75 43h154l67-39h42l68 39M36 170l83-48h35l45-26h81l81 47h40l70-40"/>
+<path stroke-dasharray="4 4" d="M47 5l112 65h164l83-48h81M0 132l91-52h30m303 14-31 18h-49"/>
+<g fill="white" stroke-width="2"><circle cx="88" cy="54" r="4"/><circle cx="119" cy="122" r="4"/><circle cx="384" cy="58" r="4"/><circle cx="401" cy="143" r="4"/></g>
+<path fill="#dce4ff" d="m150 103 90-51 90 51-90 51Z"/><path fill="white" d="m150 96 90-51 90 51-90 51Z"/>
+</g>
+<path fill="#d6dfff" d="m171 96 69-39 69 39-69 40Z"/>
+<path fill="url(#left)" d="m185 48 55 31v52l-55-31Z"/>
+<path fill="url(#right)" d="m240 79 55-31v52l-55 31Z"/>
+<path fill="url(#lid)" d="m185 48 55-31 55 31-55 31Z"/>
+<path fill="#eef2ff" d="m206 36 13-7 55 31v21l-6-1-7 8V67Z"/>
+<path fill="none" stroke="white" stroke-width="2.5" d="m196 87 17 10m-17-4 11 6"/>
+<path fill="none" stroke="#7187ee" stroke-width="2" stroke-linecap="round" d="M151 27v12m-6-6h12m177 4v8m-4-4h8m-6 77v10m-5-5h10"/>
+</svg>
+<div class="body" id="content"></div>
+</section>
+</main>
+<script>
+const original=[
+{id:'REL-108',title:'Search index rebuild',service:'Search',owner:'Nora',status:'ready',note:'Refresh the public product index.'},
+{id:'REL-107',title:'Billing worker retry',service:'Billing',owner:'Alex',status:'blocked',note:'Retry queue stalls after an expired lease.'},
+{id:'REL-106',title:'Mobile session refresh',service:'Identity',owner:'Mina',status:'ready',note:'Refresh credentials before the next request.'},
+{id:'REL-105',title:'Image cache eviction',service:'Media',owner:'Nora',status:'blocked',note:'Old image variants remain in the cache.'},
+{id:'REL-104',title:'Audit event export',service:'Admin',owner:'Alex',status:'ready',note:'Export the selected reporting period.'},
+{id:'REL-103',title:'Warehouse reconciliation',service:'Inventory',owner:'Mina',status:'blocked',note:'Reconcile returned orders and available stock.'},
+{id:'REL-102',title:'Notification batching',service:'Messaging',owner:'Nora',status:'ready',note:'Batch repeated delivery updates.'},
+{id:'REL-101',title:'Checkout validation',service:'Checkout',owner:'Alex',status:'ready',note:'Keep field errors close to each input.'}];
+
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let items;try{items=JSON.parse(localStorage.getItem('release-queue'))||structuredClone(original)}catch{items=structuredClone(original)}
+let view={selected:items[0]?.id,query:'',filter:'active',scroll:0,open:false};try{Object.assign(view,JSON.parse(sessionStorage.getItem('release-queue-view'))||{})}catch{}
+let undoRecord=null,drafts={};
+function keep(){try{sessionStorage.setItem('release-queue-view',JSON.stringify(view))}catch{}}
+function visible(){return items.filter(x=>(view.filter==='active'?x.status!=='archived':x.status===view.filter)&&(x.id+' '+x.title+' '+x.service+' '+x.owner).toLowerCase().includes(view.query.toLowerCase()))}
+const team=['Nora','Alex','Mina'],checked=new Set(),queue=$('#queue'),target=$('#target'),all=$('#all');
+const options=name=>team.map(n=>'<option'+(n===name?' selected':'')+'>'+n+'</option>').join('');
+target.insertAdjacentHTML('beforeend',options());
+const icon=id=>'<svg class="icon '+(id==='down'?'arrow':'')+'" aria-hidden="true" viewBox="0 0 24 24"><use href="#'+id+'"/></svg>';
+const avatar=n=>'<span aria-hidden="true" class="avatar '+n+'">'+n[0]+'</span>';
+const badge=x=>'<span class="badge '+x.status+'">'+x.status[0].toUpperCase()+x.status.slice(1)+'</span>';
+function notify(msg,undo=false,error=false){
+ $('#notification span').textContent=msg;
+ $('#notification').hidden=false;
+ $('#notification').classList.toggle('error',error);
+ $('#undo').hidden=!undo;
+}
+function store(next){try{localStorage.setItem('release-queue',JSON.stringify(next));items=next;return true}catch{return false}}
+function selection(){
+ const n=checked.size,total=visible().length;
+ all.checked=!!n&&n===total;
+ all.indeterminate=n>0&&n<total;
+ all.disabled=!total;
+ $('.columns').hidden=!!n;
+ $('#bulk').hidden=!n;
+ $('#count').textContent=n+' selected';
+ if(!n)target.value='';
+ $('#bulk button').disabled=!n||!target.value;
+}
+target.onchange=selection;
+all.onchange=()=>{
+ for(const c of queue.querySelectorAll('input')){
+  c.checked=all.checked;
+  if(c.checked)checked.add(c.value);else checked.delete(c.value);
+ }
+ selection();
+};
+queue.onchange=e=>{
+ const c=e.target;
+ if(c.checked)checked.add(c.value);else checked.delete(c.value);
+ selection();
+};
+function list(){
+ const rows=visible(),scroll=queue.scrollTop;
+ for(const id of checked)if(!rows.some(x=>x.id===id))checked.delete(id);
+ queue.innerHTML=rows.length?rows.map(x=>`<li>
+ <label class="check"><input type="checkbox" aria-label="Select ${x.id}" value="${x.id}" ${checked.has(x.id)?'checked':''}></label>
+ <button class="record" data-id="${x.id}" aria-pressed="${view.selected===x.id}" aria-label="${esc(x.title)} ${x.id} · ${esc(x.service)} · ${esc(x.owner)} ●${x.status[0].toUpperCase()+x.status.slice(1)}">
+ <span class="record-main"><strong>${esc(x.title)}</strong><span class="meta" data-owner="${x.owner}">${x.id} · ${esc(x.service)}</span></span>
+ <span class="owner">${avatar(x.owner)}${esc(x.owner)}</span>${badge(x)}${icon('chev')}</button></li>`).join(''):'<li class="empty">No matching releases.<br><button id="clear">Clear search and filters</button></li>';
+ $('#result-count').textContent=rows.length;
+ $('#summary').innerHTML='<span>'+items.filter(x=>x.status!=='archived').length+' active</span><span style="--dot:#ed8a24">'+items.filter(x=>x.status==='blocked').length+' blocked</span>';
+ queue.scrollTop=scroll;
+ $('#clear')?.addEventListener('click',()=>{view.query='';view.filter='active';syncControls();filterChanged();$('#search').focus()});
+ queue.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>openRecord(b.dataset.id));
+ selection();
+}
+function refresh(preferred=view.selected){
+ const rows=visible();
+ view.selected=rows.find(x=>x.id===preferred)?.id||rows[0]?.id;
+ list();detail();keep();
+}
+function announce(record,message){
+ view.undo=record?{record,message}:null;
+ undoRecord=record;
+ keep();notify(message,!!record);
+ if(record)$('#undo').focus();
+}
+$('#bulk').onsubmit=e=>{
+ e.preventDefault();
+ const owner=target.value;
+ if(!owner||!checked.size)return;
+ const before=items.filter(x=>checked.has(x.id)).map(({id,owner})=>({id,owner}));
+ const next=items.map(x=>checked.has(x.id)?{...x,owner}:x);
+ if(!store(next)){notify('Could not save the handoff. Try again.',false,true);return}
+ for(const id of checked)delete drafts[id];
+ checked.clear();
+ refresh();
+ announce({before},'Handed off '+before.length+(before.length===1?' release':' releases')+' to '+owner+'.');
+};
+function detail(){
+ const x=items.find(x=>x.id===view.selected);
+ $('.art').hidden=!x;
+ if(!x){$('#content').innerHTML='<p class="empty">Select a release to inspect its details.</p>';return}
+ const owner=drafts[x.id]||x.owner;
+ $('#content').innerHTML=`<button class="back" id="back">← Back to queue</button>
+ <div class="top"><span>${x.id}</span>${badge(x)}</div>
+ <h2 id="detail-title" tabindex="-1">${esc(x.title)}</h2>
+ <p class="service">${icon('cube')}${esc(x.service)}</p><p class="note">${esc(x.note)}</p>
+ <form id="edit"><label for="owner">Assigned to</label>
+ <div class="field">${avatar(owner)}<select id="owner">${options(owner)}</select>${icon('down')}</div>
+ <div class="actions"><button class="primary">Save changes</button><button id="archive" type="button">${icon('box')}${x.status==='archived'?'Restore':'Archive'}</button></div>
+ <p class="status" id="save-state" role="status">${owner===x.owner?icon('tick')+'Saved locally':'Unsaved changes'}</p></form>`;
+ $('#back').onclick=returnQueue;
+ const status=$('#save-state');
+ $('#owner').onchange=e=>{
+  drafts[x.id]=e.target.value;
+  $('.field .avatar').outerHTML=avatar(e.target.value);
+  status.className='status';
+  status.textContent=e.target.value!==x.owner?'Unsaved changes':'Saved locally';
+ };
+ $('#edit').onsubmit=e=>{
+  e.preventDefault();
+  const owner=$('#owner').value;
+  if(!store(items.map(y=>y.id===x.id?{...y,owner}:y))){
+   status.className='status error';status.textContent='Could not save. Try Save changes again.';return
+  }
+  delete drafts[x.id];
+  if(undoRecord?.before?.some(b=>b.id===x.id)&&owner!==x.owner)dismiss();
+  list();keep();detail();
+  $('#save-state').textContent='Saved locally · Assigned to '+owner;
+  $('#edit .primary').focus();
+ };
+ $('#archive').onclick=()=>{
+  const restore=x.status==='archived';
+  const updated={...x,status:restore?x.archivedFrom||'ready':'archived',archivedFrom:restore?undefined:x.status};
+  if(!store(items.map(y=>y.id===x.id?updated:y))){
+   status.className='status error';status.textContent='Could not update release. Try again.';return
+  }
+  returnQueue();refresh();
+  announce(x,x.title+(restore?' restored':' archived'));
+ };
+}
+function dismiss(){
+ view.undo=null;undoRecord=null;keep();$('#notification').hidden=true;
+}
+$('#dismiss').onclick=()=>{dismiss();$('#search').focus()};
+$('#undo').onclick=()=>{
+ if(!undoRecord)return;
+ const {before}=undoRecord;
+ const next=items.map(x=>{
+  if(!before)return x.id===undoRecord.id?undoRecord:x;
+  const previous=before.find(b=>b.id===x.id);
+  return previous?{...x,owner:previous.owner}:x;
+ });
+ if(!store(next)){notify('Could not undo. Try again.',true,true);return}
+ if(before)before.forEach(x=>delete drafts[x.id]);
+ const message=before?'Handoff undone.':undoRecord.title+(undoRecord.status==='archived'?' archived':' restored');
+ refresh(before?view.selected:undoRecord.id);
+ announce(null,message);
+ (document.querySelector('[data-id="'+view.selected+'"]')||$('#search')).focus({preventScroll:true});
+};
+if(view.undo){undoRecord=view.undo.record;notify(view.undo.message,true)}
+function openRecord(id){view.scroll=$('#queue').scrollTop;view.selected=id;view.open=true;keep();history.pushState({release:id},'',location.pathname+'#'+id);list();detail();document.body.classList.add('show-detail');if(matchMedia('(max-width:900px)').matches)$('#detail-title').focus()}
+function returnQueue(){view.open=false;keep();document.body.classList.remove('show-detail');history.replaceState({},'',location.pathname);$('#queue').scrollTop=view.scroll;document.querySelector('[data-id="'+view.selected+'"]')?.focus({preventScroll:true})}
+function filterChanged(){checked.clear();const rows=visible();if(!rows.some(x=>x.id===view.selected))view.selected=rows[0]?.id;view.scroll=0;view.open=false;keep();list();detail();$('#queue').scrollTop=0;document.body.classList.remove('show-detail')}
+function syncControls(){$('#search').value=view.query;$('#status-filter').value=view.filter}
+$('#search').oninput=e=>{view.query=e.target.value;filterChanged()};
+$('#status-filter').onchange=e=>{view.filter=e.target.value;filterChanged()};
+$('#queue').onscroll=()=>{view.scroll=$('#queue').scrollTop;keep()};
+$('#export').onclick=()=>{const cell=v=>'"'+String(v??'').replaceAll('"','""')+'"';const csv='id,title,service,owner,status\n'+items.map(x=>[x.id,x.title,x.service,x.owner,x.status].map(cell).join(',')).join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='releases.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+window.addEventListener('popstate',()=>{view.open=!!location.hash;if(view.open){view.selected=location.hash.slice(1);list();detail();document.body.classList.add('show-detail')}else returnQueue();keep()});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&view.open)returnQueue()});
+syncControls();list();detail();$('#queue').scrollTop=view.scroll;document.body.classList.toggle('show-detail',view.open);
+</script></body></html>

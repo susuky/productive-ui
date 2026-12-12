@@ -1,0 +1,35 @@
+# Recall
+
+Build flashcard decks, review due cards on your phone and take your place with you when you change devices. Recall works in English and Traditional Chinese.
+
+[Open Recall](https://susuky.github.io/productive-ui/apps/recall/) · [Desktop](preview.jpg) · [Phone](phone.jpg) · [Evidence](evidence.md) · [MIT license](../../../LICENSE)
+
+## Original request
+
+> 我想自己做一疊單字或問答卡，在手機每天複習。能按主題做幾副牌、把 CSV 貼進來或整批匯入、點開看答案，記不住的要在這回再考我、記住的排到下次。能改錯字、復原手滑、關掉再繼續、匯出所有資料帶去另一台電腦。
+
+## Make a deck
+
+Choose **Create a deck** or try the three sample decks. Add cards one at a time, or choose **Import CSV** from the deck name menu. Paste two columns or select a UTF-8 file. Check the header option and preview the first few cards before importing.
+
+```csv
+question,answer
+le sentier,the trail
+la clairière,"a clearing, often in a forest"
+```
+
+On a phone, **Decks** opens your collection. The stacked layers beside the deck name open **All cards** to search and edit either side.
+
+## Review
+
+Tap the question or press Space. **Again** (1) puts it at the back of the current queue. **Got it** (2) schedules the card for tomorrow, then 3, 7, 14, 30 and 60 days after successive correct answers. It stays at 60 days until an **Again** resets the interval. Dates follow the device’s calendar.
+
+Use the pencil to fix a typo. **Undo** (Ctrl or Command + Z) reverses the last rating in the deck and keeps text edits. The next time you open Recall, each deck retains its queue and any revealed answer.
+
+## Save and transfer
+
+Recall stores decks, review schedules and the current draft in this browser’s `localStorage` under `recall.workspace.v1`. After a complete first load over HTTPS or localhost, the app can reopen offline.
+
+If two tabs save at once, Recall keeps the conflicting version in its own tab. Choose **Export JSON** there before closing it. Confirming **Open saved decks** discards that tab’s edits. In browsers without Web Locks, use a single tab for edits.
+
+Choose **Backup → Export all decks as JSON**. On another device, choose **Import a backup** and confirm the deck and card counts. A clean browser restores the entire workspace, including language. If decks already exist, the imported decks are added as separate copies. Export before clearing browser data.

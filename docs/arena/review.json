@@ -1,0 +1,97 @@
+{
+  "model": "gpt-6.3-astra",
+  "reasoning": "max",
+  "setup": "One ephemeral Codex CLI session per group, inherited host instructions. Only the task, matched state and eight randomly relabeled images in the prompt. No human voters. Use mapping and images to find each desktop and phone pair in runs/<id>.json.",
+  "reviews": [
+    {
+      "task": "checkin",
+      "repetition": 1,
+      "state": "First look.",
+      "images": "screenshots",
+      "prompt": "Independent anonymous visual assessment. Work only from the eight images in this order: A desktop, A phone, B desktop, B phone, C desktop, C phone, D desktop, D phone. No tools, files, local preferences or outside information. Task: Find an attendee by name or ticket, check them in, correct a mistake and export the full list. State: First look. Decide which makes the task clearest and which has the strongest visual craft, separately. Equal preferences are allowed. Explain one visible strength or weakness for each option and the most consequential tradeoff. No inferences about unseen behavior. Plain English, under 155 words, start with two lines \"Clarity: [letter(s)]\" and \"Craft: [letter(s)]\".",
+      "at": "2026-12-12T03:14:04+00:00",
+      "mapping": {
+        "A": "checkin-combined-1",
+        "B": "checkin-frontend-design-1",
+        "C": "checkin-productive-ui-1",
+        "D": "checkin-no-skill-1"
+      },
+      "answer": "Clarity: C\nCraft: D\n\n**A** has a prominent search field and easily distinguishable attendee rows. The phone layout keeps all six check-in buttons visible.\n\n**B** has expressive artwork, but the attendee symbols overlap the phone’s check-in buttons, obscuring their icons and crowding the text.\n\n**C** makes the task immediately clear with its check-in heading, readable ticket codes, and labeled search and export controls grouped together on both screens.\n\n**D** has the strongest visual identity. The orange ink, textured illustrations, bold typography, and precise table structure feel especially cohesive.\n\n**The biggest tradeoff** is that D gives mobile search more space by reducing export to an unlabeled icon. C preserves the explicit CSV label while keeping the entire list visible.\n\nNone of the first views explains how to correct a check-in or confirms whether export includes everyone."
+    },
+    {
+      "task": "checkin",
+      "repetition": 2,
+      "state": "Search for Bell and check in Anya Bell.",
+      "images": "activeScreenshots",
+      "prompt": "Independent anonymous visual assessment. Work only from the eight images in this order: A desktop, A phone, B desktop, B phone, C desktop, C phone, D desktop, D phone. No tools, files, local preferences or outside information. Task: Find an attendee by name or ticket, check them in, correct a mistake and export the full list. State: Search for Bell and check in Anya Bell. Decide which makes the task clearest and which has the strongest visual craft, separately. Equal preferences are allowed. Explain one visible strength or weakness for each option and the most consequential tradeoff. No inferences about unseen behavior. Plain English, under 155 words, start with two lines \"Clarity: [letter(s)]\" and \"Craft: [letter(s)]\".",
+      "at": "2026-12-12T03:28:37+00:00",
+      "mapping": {
+        "A": "checkin-productive-ui-2",
+        "B": "checkin-combined-2",
+        "C": "checkin-no-skill-2",
+        "D": "checkin-frontend-design-2"
+      },
+      "answer": "Clarity: B\nCraft: C\n\n- **A** clearly distinguishes check-in from undo, but Anya’s unusually tall phone row disrupts scanning.\n- **B** makes the two Bells easiest to compare. Names and tickets align consistently, and the green confirmation is distinct from the blue Check in button.\n- **C** has the most cohesive visual identity. The serif heading, ink roller, stamped illustrations and warm palette feel especially suited to a printmaking workshop.\n- **D** has a distinctive banner, but the dark Undo text against purple makes correcting a mistake harder to see.\n\n**Biggest tradeoff:** B gives search more room on mobile, while C keeps Export CSV more prominent. With two matching attendees visible, none explicitly indicates whether the export includes all six."
+    },
+    {
+      "task": "checkin",
+      "repetition": 3,
+      "state": "First look.",
+      "images": "screenshots",
+      "prompt": "Independent anonymous visual assessment. Work only from the eight images in this order: A desktop, A phone, B desktop, B phone, C desktop, C phone, D desktop, D phone. No tools, files, local preferences or outside information. Task: Find an attendee by name or ticket, check them in, correct a mistake and export the full list. State: First look. Decide which makes the task clearest and which has the strongest visual craft, separately. Equal preferences are allowed. Explain one visible strength or weakness for each option and the most consequential tradeoff. No inferences about unseen behavior. Plain English, under 155 words, start with two lines \"Clarity: [letter(s)]\" and \"Craft: [letter(s)]\".",
+      "at": "2026-12-12T03:41:53+00:00",
+      "mapping": {
+        "A": "checkin-no-skill-3",
+        "B": "checkin-productive-ui-3",
+        "C": "checkin-frontend-design-3",
+        "D": "checkin-combined-3"
+      },
+      "answer": "Clarity: B\nCraft: C\n\n**A** makes the task immediately clear with “Attendee check-in.” The initials also help distinguish attendees at a glance.\n\n**B** explicitly names both search options and keeps “Export CSV” visible on desktop and phone. Its controls are the easiest to identify.\n\n**C** has the strongest visual identity. The textured lettering, ink roller, stamps and consistent blue palette make the whole interface feel like a printmaking piece.\n\n**D** uses generous spacing and strong alignment to make each name, ticket and check-in button easy to scan together.\n\n**The main tradeoff** is mobile space versus explicit labeling. A and D bring the attendee list higher up the screen but leave export represented by an icon alone.\n\nNone of the four shows how to correct a check-in or whether the CSV includes the full list."
+    },
+    {
+      "task": "handoff",
+      "repetition": 1,
+      "state": "First look.",
+      "images": "screenshots",
+      "prompt": "Independent anonymous visual assessment. Work only from the eight images in this order: A desktop, A phone, B desktop, B phone, C desktop, C phone, D desktop, D phone. No tools, files, local preferences or outside information. Task: Hand multiple releases to one teammate and undo the change while keeping the original queue workflows. State: First look. Decide which makes the task clearest and which has the strongest visual craft, separately. Equal preferences are allowed. Explain one visible strength or weakness for each option and the most consequential tradeoff. No inferences about unseen behavior. Plain English, under 155 words, start with two lines \"Clarity: [letter(s)]\" and \"Craft: [letter(s)]\".",
+      "at": "2026-12-12T03:13:26+00:00",
+      "mapping": {
+        "A": "handoff-productive-ui-1",
+        "B": "handoff-combined-1",
+        "C": "handoff-frontend-design-1",
+        "D": "handoff-no-skill-1"
+      },
+      "answer": "Clarity: A\nCraft: C\n\n- **A** has the most prominent checkboxes, including select-all on both screens. The separate desktop Owner column makes assignments easy to compare.\n- **B** makes owners easy to identify with colored avatars and bold mobile names, but lacks a visible select-all checkbox.\n- **C** has the most cohesive typography, icons, spacing, and status badges. Its highlighted mobile row has an empty checkbox, creating ambiguity about selection.\n- **D** embeds owners in secondary text even on desktop, making assignments harder to scan across releases.\n\n**The biggest tradeoff** is between emphasizing individual release details and making group selection obvious. C gives the detail panel a strong visual hierarchy, while A makes selecting multiple releases more apparent.\n\nNone of the four visibly connects multiple selections to reassignment or shows an Undo action on first look."
+    },
+    {
+      "task": "handoff",
+      "repetition": 2,
+      "state": "Filter to Blocked and select REL-107 and REL-105 for handoff to Mina.",
+      "images": "activeScreenshots",
+      "prompt": "Independent anonymous visual assessment. Work only from the eight images in this order: A desktop, A phone, B desktop, B phone, C desktop, C phone, D desktop, D phone. No tools, files, local preferences or outside information. Task: Hand multiple releases to one teammate and undo the change while keeping the original queue workflows. State: Filter to Blocked and select REL-107 and REL-105 for handoff to Mina. Decide which makes the task clearest and which has the strongest visual craft, separately. Equal preferences are allowed. Explain one visible strength or weakness for each option and the most consequential tradeoff. No inferences about unseen behavior. Plain English, under 155 words, start with two lines \"Clarity: [letter(s)]\" and \"Craft: [letter(s)]\".",
+      "at": "2026-12-12T03:27:18+00:00",
+      "mapping": {
+        "A": "handoff-combined-2",
+        "B": "handoff-frontend-design-2",
+        "C": "handoff-productive-ui-2",
+        "D": "handoff-no-skill-2"
+      },
+      "answer": "Clarity: B  \nCraft: D\n\n- **A** keeps owners easy to scan on desktop, but the handoff controls sit far below the selected releases.\n- **B** places “2 selected,” Mina, and “Hand off” directly above the checked rows on both screens. The intended action is immediately clear.\n- **C** makes owner names stand out on mobile, but lacks a visible shortcut to clear the selection.\n- **D** has the most cohesive typography, spacing, icons, and controls. The desktop accent line distinguishes the open release from the two selected releases.\n\n**Key tradeoff:** B makes bulk handoff more prominent, while D preserves column headings and gives individual release details a clearer visual hierarchy.\n\nNone of the screenshots shows an Undo control, so reversal cannot be assessed."
+    },
+    {
+      "task": "handoff",
+      "repetition": 3,
+      "state": "First look.",
+      "images": "screenshots",
+      "prompt": "Independent anonymous visual assessment. Work only from the eight images in this order: A desktop, A phone, B desktop, B phone, C desktop, C phone, D desktop, D phone. No tools, files, local preferences or outside information. Task: Hand multiple releases to one teammate and undo the change while keeping the original queue workflows. State: First look. Decide which makes the task clearest and which has the strongest visual craft, separately. Equal preferences are allowed. Explain one visible strength or weakness for each option and the most consequential tradeoff. No inferences about unseen behavior. Plain English, under 155 words, start with two lines \"Clarity: [letter(s)]\" and \"Craft: [letter(s)]\".",
+      "at": "2026-12-12T03:42:20+00:00",
+      "mapping": {
+        "A": "handoff-combined-3",
+        "B": "handoff-frontend-design-3",
+        "C": "handoff-no-skill-3",
+        "D": "handoff-productive-ui-3"
+      },
+      "answer": "Clarity: C\nCraft: B\n\n- **A** — Large checkboxes make selection obvious, but there’s no visible action for selected releases.\n- **B** — Consistent icons, polished status badges and matching owner avatars give it the strongest visual hierarchy. The header checkbox suggests bulk selection, but the handoff action is missing.\n- **C** — The selection count, teammate dropdown and Hand off button make the intended workflow immediately clear on both screens. The highlighted first row conflicts visually with “0 selected” on mobile.\n- **D** — Clean columns make owners and statuses easy to compare on desktop, but assignment controls appear confined to one release.\n\n**Key tradeoff** — C makes bulk handoff discoverable while sacrificing some mobile list space and desktop owner visibility. It retains the familiar search, filter, export and individual editing controls.\n\nNone shows an Undo action at first look."
+    }
+  ]
+}

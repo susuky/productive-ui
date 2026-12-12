@@ -76,7 +76,7 @@ async function verifyTask(task) {
     const result = call(['evaluate', '--metadata', path, '--publish-source']);
     const report = JSON.parse(await readFile(output + '/runs/' + runId + '.json', 'utf8'));
     for (const key of Object.keys(run)) assert.deepEqual(report[key], run[key], key);
-    assert.equal(report.evaluatorRevision, task + '-v1');
+    assert.equal(report.evaluatorRevision, task === 'handoff' ? 'handoff-v1.1' : 'checkin-v1');
     assert.equal(report.published, false);
     assert.deepEqual(report.sourceFiles, ['index.html']);
     assert.deepEqual(await readFile(output + '/' + report.source), await readFile(html));

@@ -1,12 +1,12 @@
 # Productive UI
 
-**Productive UI 是給 Codex、Claude Code 和 Cursor 使用的開源 UI/UX 設計技能。** 說明使用者要完成什麼事，讓 agent 選擇版面、實作互動，再到電腦和手機畫面實際操作。
+**Productive UI 是 [susuky](https://github.com/susuky/productive-ui) 為 Codex、Claude Code 和 Cursor 開發的開源 UI/UX 設計與前端工程技能。** 說明使用者要完成什麼事，讓 agent 選擇版面、實作互動，再到電腦和手機畫面實際操作。
 
 [作品](https://susuky.github.io/productive-ui/work/) · [Arena 比較](https://susuky.github.io/productive-ui/arena/) · [使用方式](https://susuky.github.io/productive-ui/ui-design-skill/) · [English](README.md)
 
 ## 安裝
 
-在專案目錄用 Node.js 22.20 以上版本執行下列指令。
+在專案目錄使用 Node.js 22.20 以上版本執行下列指令，Skills CLI 會直接從 [susuky/productive-ui](https://github.com/susuky/productive-ui/tree/skill) 安裝。
 
 ```bash
 npx skills add "susuky/productive-ui#skill" --skill productive-ui
@@ -14,13 +14,13 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 在安裝程式中選擇你使用的 agent。`skill` 分支提供[完整套件](skills/productive-ui/)，`main` 保存網站、作品與評測。詳見[安裝說明](https://susuky.github.io/productive-ui/install/)。
 
-直接說明你要完成的工作：
+直接說明你要完成的工作。
 
 > 使用 productive-ui，做一個接案提案工具。我需要調整交付範圍、項目與費用，保存不同提案，再產出客戶看得懂的列印版本。手機也要能用。
 
-改善既有產品：
+改善既有產品時，說明平常卡在哪一步就好。
 
-> 使用 productive-ui 改善這個畫面。保留資料與原本能做的事，找出最妨礙日常操作的部分，比較兩個方向，完成較好的方案，並實際操作後再交付。
+> 使用 productive-ui。每次交班我都要把好幾筆發版工作交給同一位同事。我想一次交接，選錯人也能復原。請保留我目前的篩選條件。
 
 ## 直接使用作品
 
@@ -29,8 +29,10 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 | 產品 | 可以做什麼 | 入口 |
 | --- | --- | --- |
 | Scope | 建立提案、計價、複製、列印，以 JSON 匯出及換機接續 | [開啟工具](https://susuky.github.io/productive-ui/apps/scope/) · [原始需求](docs/apps/scope/README.zh-TW.md) · [程式碼](docs/apps/scope/) · [預覽](docs/apps/scope/preview.jpg) |
+| Loomlet | 設計珠織手環，計算每種顏色的珠數，用手機逐排記錄進度 | [開始設計](https://susuky.github.io/productive-ui/apps/fieldwork/) · [原始需求與程式碼](docs/apps/fieldwork/) |
+| Recall | 匯入 CSV 字卡，離線複習、修正答案，把進度帶到另一台裝置 | [開始複習](https://susuky.github.io/productive-ui/apps/recall/) · [原始需求與程式碼](docs/apps/recall/) |
 | Stillwork | 操作收件匣、編輯與分析工作區 | [開啟工作區](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) |
-| Release queue | 指派工作、處理阻礙、封存與復原 | [開啟工具](https://susuky.github.io/productive-ui/apps/release-queue/) |
+| Release queue | 指派工作、處理阻礙、封存與復原 | [開啟工具](https://susuky.github.io/productive-ui/apps/release-queue/) · [原始任務](arena/tasks/queue/TASK.md) · [查看實測](https://susuky.github.io/productive-ui/arena/?view=results&run=queue-v08-productive-ui-1) |
 | MEND | 安排維修咖啡館的場次與志工 | [開啟工具](https://susuky.github.io/productive-ui/apps/mend/) |
 | Cue Desk | 編排與執行演出流程 | [開啟工具](https://susuky.github.io/productive-ui/apps/cue-desk/) |
 | Folio／銀鹽 Silver Room | 用原始工作資料啟動完整本機範例 | [啟動說明](examples/README.md) |
@@ -51,6 +53,8 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 ## Arena：看各種 UI/UX skill 適合什麼
 
 [Arena](https://susuky.github.io/productive-ui/arena/)提供有來源的 skill 比較、標明日期的實測與盲評入口。每個試驗保留任務、skill 版本、模型及工具條件、實際功能結果、失敗與畫面。
+
+試試[從零做工作坊報到名單](https://susuky.github.io/productive-ui/arena/?view=results&run=checkin-productive-ui-1)，或[替現有佇列加上批次交接](https://susuky.github.io/productive-ui/arena/?view=results&run=handoff-productive-ui-1)。[比較四種做法](docs/arena/review.md)，每題各跑三次，包含不使用技能、各自使用和兩者合用。
 
 [12 月 4 日的發版佇列比較](https://susuky.github.io/productive-ui/compare/)中，Productive UI 三次都通過全部 11 項檢查。相同條件下，沒用 skill 的三次分別通過 8、9、8 項。你可以[查看所有試驗](docs/arena/v08/results.json)、[盲評畫面](https://susuky.github.io/productive-ui/arena/?view=blind)或[自行執行任務](arena/)。
 

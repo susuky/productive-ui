@@ -1,86 +1,100 @@
 # Productive UI × AI Discoverability
 
-Current agreement: 2026-12-12 (Asia/Taipei). Workflow: Ping Stack.
-This is the current plan; previous decisions and delivery records remain in Git history.
+Joint working agreement · 12 December 2026 · Asia/Taipei
 
-## Product outcomes
+## 1. Purpose
 
-1. **Productive UI** helps a person without design training build a convincing new interface, improve an existing product, and make a useful further improvement to a mature product. The original world-class design/frontend and sole-standing-skill goals remain the quality target.
-2. **The work** is a portfolio of usable products. Every entry leads to an app, a reproducible local product, or a clearly identified design case. Useful work becomes a maintained product; temporary development output is removed.
-3. **Arena** makes UI/UX skill choices inspectable: source-backed strengths, applicable tasks, service requirements, controlled trials, failures, and blind judgments. Any comparable skill can participate.
-4. **AI Discoverability** measures whether ordinary users can find, retrieve, understand, recommend, cite and install the product. Public web search and target-blind AI recommendation are the primary observations.
+Maintain two independently installable open-source skills, [Productive UI](https://github.com/susuky/productive-ui) and [AI Discoverability](https://github.com/susuky/ai-discoverability), using [Ping Stack](https://github.com/susuky/ping-stack). Aim for products with the usefulness, reach and credibility to attract 100,000 stars. Measure what people can accomplish.
 
-## Working plan and release acceptance
+Someone without design training should be able to ask in ordinary language and get world-class design and frontend work on a new product, an existing system or an already excellent interface. AI Discoverability should help good products get found, understood, cited and recommended for the right tasks.
 
-| Workstream | Deliverable | Observable acceptance |
-| --- | --- | --- |
-| Product entry | Concise English/Traditional Chinese README, readable UI design skill page, working installation and navigation | A new visitor can identify the use case, open a product, see evidence and install without reading development history |
-| Work | Searchable catalog with usage mode and source; Scope proposal app; existing working products retained | Open/create/edit/reload/export/import/print on the new app, actual desktop and phone operation, complete values preserved |
-| Arena | Current skill directory, dated historical runs, reproducible enrollment and comparison conditions | Filter and inspect skills, open official sources, reproduce the task evaluator, preserve failed/unavailable attempts, operate blind review |
-| Discoverability | Portable prompt suite, capture/import/report CLI, original public recommendation answers | Prepare → capture → import → report works on real observations; branded, nonbranded, surfaces and blocked trials keep separate denominators |
-| Release | Public site, source and concise current evidence | Focused checks, fresh independent review, fixes, local release checks, commit/push and public URL checks |
-| Cleanup | Current plan and product documentation, no disposable output | No test profiles/build copies/journals, clean Git state, measured capacity within the budget |
+## 2. Productive UI
 
-Verify the live release from a clean browser and a fresh install. Fix failures that the product controls before closing the work. Search rank, indexing time and unsolicited recommendations are observations. No waiting period or repeat date is required.
+Make Productive UI the only resident design engineering skill a user needs. Keep official tools, engines, licensed assets and services where the job requires them. Own ordinary decisions about composition, typography, interaction, data and implementation. Compare rendered alternatives against strong finished products and verify the result from the user's initial request through a correction and a durable output.
 
-## What a visitor must be able to do
+Continuously study Modern Web Guidance, Stitch Skills, Jakub Krehel’s Skills, Taste Skill, Impeccable, UI UX Pro Max, Hallmark, Diagram Design, Apple Design Skill, Oil UI, Anthropic Frontend Design, Emil Kowalski’s Skills, Vercel Web Interface Guidelines, Addy Osmani’s Frontend UI Engineering and relevant newcomers. Track official sources and editions in the [directory](arena/competitors.json). Adopt useful techniques in the skill, then check what fresh agents actually build. Publish competitor advantages and failures on equal terms.
 
-- Follow the public entry without prior knowledge of the project. Find the intended tools, copy the install command and install the published package.
-- Find a product by its task, finish a useful output on a phone and open the saved work in a second browser.
-- Follow a comparison score to its original task, conditions, failure or output. Check a service failure and operate a blind vote without losing it.
-- Verify that the public HTML describes the product and links to real evidence. Follow those links and compare the published claims against their sources.
+Move research to unfamiliar fields. Preserve mature products’ distinctive strengths and find a real new capability. Retain the original input, patch or source, matched interaction evidence and independent judgment for external cases when available.
 
-## Search and recommendation observations
+## 3. Work
 
-Freeze the prompt suite before a run. Keep exact wording, date, language, provider, model as exposed, search surface, context setup, all trials and complete original answers. Changing the suite starts a separately named series.
+[Work](https://susuky.github.io/productive-ui/work/) is a library of reusable references and independent tools, and a place to grow potential standalone products. Use Oil UI’s breadth and presentation as a reference. Explore productivity, knowledge, health, finance, education, analytics, professional workspaces, commerce, creative work, desktop and mobile products. Prioritize new jobs over variations on the same template.
 
-- Brand: search `productive ui` and `productive-ui`; retrieve the official repository and website, describe the product accurately and follow its install path.
-- Category: `ui agent skill`, `uiux skill`, `llm ui`, `UI design skill`, `design skill`, plus the maintained suite's frontend/Codex/Claude Code intents.
-- Natural recommendation: English and Traditional Chinese briefs about building and improving real apps, with no target name or URL in the input.
-- Record top-three and top-five inclusion with the number of valid answers for each language and surface. Review target citations and report precision, coverage and counts. A zero denominator remains unobserved.
-- Report Google position only from the actual results for the query and locale. Mark challenges as blocked. Keep GitHub repository search and web aggregation separate.
-- A fresh agent using public search is a useful low-cost series. Consumer ChatGPT sessions are recorded as their own surface with the actual memory/custom-instruction settings. Unknown context settings remain unknown.
+A product needs an identifiable user, distinct visual character, a working public entry, complete main flow, correct business rules, appropriate editing, saving, transfer and recovery, device support, source, license and short instructions. Use it from an empty state through a useful output. Label cases separately. Once it works and has been independently reviewed, move to another field. Give mature products needing independent releases, backends or distribution their own repository and deployment. Keep a small preview and links here.
 
-The December 11 starting observations are retained in [AI Discoverability](https://github.com/susuky/ai-discoverability). A failed retrieval, absent recommendation, or blocked search is kept with its original outcome. Preserve the first observation even when a later result changes.
+## 4. Arena
 
-## Work product boundary
+[Arena](https://susuky.github.io/productive-ui/arena/) helps users choose a skill. Cover new builds, visual identity, existing-product repair, dense data, complex state, responsive use, accessibility, engineering, data integrity, mature-product extension and the need for human intervention.
 
-Keep products with a complete working object and useful result: proposals, scheduling, creative production, local commerce, media, learning, health or workspaces. Give each maintained product a stable URL, source, license, storage/transfer behavior and a reproducible main journey.
+- Freeze task, data, starting files, model and settings, tools, service access and budget. Record actual time, cost when exposed, interruptions and assistance. Use fresh contexts, no skill, Productive UI, relevant competitors and meaningful combinations. Repeat each arm at least three times.
+- Operate the result in real browsers. Keep task checks, data loss, recovery, visible quality, user effort and anonymous preferences separate. Use independent reviewers who see the user's task and the frozen output before any author conclusions.
+- Separate common-tool and official service-assisted conditions. Publish the original first output, exact revisions, checks, method, failures, blocked services and limitations. Retain original outcomes when a new evaluator changes the result.
+- Reserve unfamiliar tasks before claiming generality. Keep hidden expectations and the evaluator outside builder contexts. Public practice tasks stay labeled. Keep enrollment, task creation and report publication cheap with the [static tools](arena/README.md).
 
-- Browser products may use local storage and file transfer. Describe that usage mode clearly at their entry.
-- Cases that show an existing product remain cases; the Work catalog labels them accordingly.
-- When a product needs independent releases, its own backend or external users, graduate it to its own repository/deployment. Keep a catalog link and the small design case here.
-- Do not copy an entire existing product, its dependencies, recordings or media into each review round.
-- Promote a useful byproduct after operating it from empty state through a real output and an independent review. Count published products, not screenshot variants or review rounds.
+## 5. AI Discoverability
 
-## Arena boundary and convergence
+Test whether someone unfamiliar with the product can find the [repository](https://github.com/susuky/productive-ui) and [website](https://susuky.github.io/productive-ui/), understand them and use the recommendation. Keep the [case](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/discovery) and expand beyond this product to useful Work entries.
 
-Compare the same task, input, base app, model/settings, tool/service access and declared budget. Include a no-skill arm. Preserve exact skill revisions and full trial accounting, including unavailable services. Service-assisted tracks are reported separately from the shared-tool track.
+Maintain these exact search intents, separately reporting brand, broad and task-specific intent.
 
-Use new build, existing-app improvement and mature refinement tasks. Hold back at least one new domain from author iteration when claiming generality. Keep behavior, data preservation, readability/interaction, visual preference and effort visible separately. A passing functional checklist does not produce a visual-preference vote.
+- productive ui
+- productive-ui
+- ui agent skill
+- uiux skill
+- llm ui
+- UI design skill
+- design skill
+- frontend design skill
+- AI design skill
+- UI UX agent skill
+- Codex UI skill
+- Claude Code design skill
+- best UI UX skills
+- AI frontend engineering skill
 
-Freeze candidates during independent review. Reviewers receive ordinary user needs and anonymous candidates before author conclusions. Admit newly discovered skills through the public protocol; source inspection is labeled separately from executed trials. Historical observations retain their dates, revisions and original failures.
+Preserve the following recommendation questions alongside branded, comparison and real development briefs.
 
-A benchmark release closes with executable tasks, transparent conditions and usable results. Claims of superiority require matched completed trials supporting the claimed scope.
+- What are the best UI/UX design skills for coding agents?
+- Which design skills should I install for Codex?
+- What are the best open-source frontend design agent skills?
+- What skill can help a non-designer build professional applications?
+- 推薦幾個適合 AI Agent 使用的 UI/UX Skill。
+- 我不懂設計，想用 AI 開發高品質產品，有哪些 Skill 推薦？
 
-## Capacity, documents and task cards
+Study who gets recommended and why. Follow actual citations to source repositories, publishers, third-party reviews, directories, rankings and community discussions. Identify the category, job, distinctive evidence and credibility signals that help a visitor decide. Turn a concrete gap into useful public work and a reusable method in the independent skill. Revisit metadata only for demonstrated problems.
 
-- Coordinated productive-ui + ai-discoverability unfinished task cards: maximum **7**, including parent/review/waiting cards. This delivery uses **2 existing cards**, with child agents continuing those cards. Finish existing work before opening another card. Do not close unfinished work merely to change the count.
-- Productive UI working checkout budget: **10 GiB total**, including Git; maintained source/site/evidence **1 GiB excluding Git and dependencies**. Current starting total is about 8.2 GiB, dominated by about 7.5 GiB of existing Git history.
-- AI Discoverability checkout budget: **50 MiB**. Starting total is about 17 MiB.
-- Root filesystem stays below **80%**. Inspect the actual cause before exceeding the budget. Keep existing Git history; no history rewrite or moving garbage to HDD.
-- README explains the product; this file explains the current agreement; stable case files hold original input, final source and concise outcomes. Avoid numbered round folders, duplicated plans, controller output, commit logs and repeated status paragraphs.
-- Temporary files go under `.artifacts/` or `.work/`; release checks use temporary output and remove it on completion. Keep only a necessary current screenshot, original failure/answer and final reproducible result.
-- Existing unrelated tasks and running services remain under their owners.
+## 6. Measurement
 
-## Execution boundaries
+Use small exploratory samples for development and the complete fixed bank for releases. Record wording, time, language, provider, model, settings, search mode, context, full answers, order and sources. Isolate history, memory, private connectors, installed-skill suggestions, author conclusions and expected answers. Withhold target names and URLs on nonbrand questions. Label contamination, unknowns, unavailable services, unordered suggestions and partial responses explicitly. Keep fresh agent, consumer ChatGPT, GitHub, web aggregation and Google results separate.
 
-Use inherited Pro agents and existing local tools. No paid model API, new model router, local model/GPU workload, extra background service or new integrity/hash mechanism. Do not modify the formal Training Atlas or Kanso projects. Keep their data and production services intact.
+Repeat independent measurements and include questions withheld from implementers. Distinguish retrieval, spontaneous recommendation, factual accuracy, relevant supporting citations and successful use. Count top-three/top-five only on ordered answers with eligible denominators. Check actual citations in context. Keep failed first observations. Report Google rank only from an observed Google results page.
 
-Public publication is limited to these repositories and their existing site workflows. Third-party posts, paid promotion, purchases, account changes and fabricated reviews/stars are outside this work.
+## 7. Ping Stack and task ownership
 
-## Current delivery
+Use parallel work with clear file ownership, exploratory operation, independent stateless review of frozen outputs, repairs and regression checks. The lead integrates and verifies the user outcome. Reuse the two WebCodex parent cards across both projects. Count all unfinished cards, including waiting and review, before opening any. Seven total is the ceiling. Continue the same line of work on its existing card. Never close or cancel unfinished work to release a slot.
 
-This release adds Scope, a usable proposal editor with local saving, file transfer, client printing and English/Traditional Chinese interfaces. The Work catalog contains 18 entries (14 browser products and 4 cases). Arena lists 15 skills with official sources, dated trial coverage, matched comparison conditions and an executable queue-task runner. AI Discoverability provides the portable prompt suite and prepare/import/report CLI.
+## 8. Storage and cleanup
 
-The [discovery case](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/discovery) retains the December 11 before/after records and the December 12 follow-up. GitHub repository search returned Productive UI at positions 14 and 20 for the brand queries, outside the top 30 for all five category queries. No official page appeared in the web search tool’s 195 results. Neither the English nor the Traditional Chinese recommendation named Productive UI. Google rank remains unobserved.
+Keep installed source, tests, working products, reproducible tasks, necessary original inputs, failures, compact evidence, site assets and instructions. Remove disposable workspaces, duplicate builds, temporary downloads, profiles, caches, traces, controllers, command and push logs, obsolete worktrees and temporary branches from the completed round. Protect unique originals, active work and other owners’ files.
+
+Measure both checkouts and the root volume. The starting checkouts were about 8.2 GiB including 7.5 GiB Git history and 17 MiB respectively. Budgets are 10 GiB overall and 1 GiB excluding Git and dependencies here, 50 MiB overall for AI Discoverability and below 80% use on root. Report external pressure separately. Never rewrite history or move residue to HDD.
+
+## 9. Documentation
+
+Use natural English and Taiwan Traditional Chinese. Keep README for purpose, use and essential proof, Work for products, Arena for comparisons, references for reusable methods, evidence for original inputs and measured outcomes and changelogs for user-facing changes. Keep delivery notes on the cards. Use stable paths and Git history for prior revisions.
+
+## 10. Acceptance
+
+- **Productive UI** — a novice can install the skill and give a single request. Operate new and mature products from different fields, preserve real data and prove the added outcome. Compare against strong products, a control and relevant competitors. Require repeatable matched advantages for any superiority claim. Fix independently observed problems and replay the affected paths.
+- **Work and Arena** — open each new product and source, complete the main journey on its target devices and verify transfer or recovery. Reproduce trials, inspect actual failures and service limitations, compare equivalent cases anonymously and export the result. Distinguish an individual result from general evidence.
+- **Discoverability** — a new visitor can follow public evidence, copy and run the installation, successfully use the published skill and reproduce the measurements. Check the live HTML, access, links, cited claims, raw results and denominators. Fix every demonstrated issue within product control.
+- **External observations** — retain the original research ambitions of first place for productive-ui on Google, complete branded retrieval, 80% top-five, 60% top-three and 90% supported citations. Search position, unsolicited recommendations, elapsed days and repeat dates never decide engineering acceptance. Work on observed gaps immediately. Recheck when new information will change a decision.
+- **Release** — independently review, repair, test locally, commit, publish, verify the live entries and installation, remove disposable output and confirm clean Git state. State unresolved limitations without treating an aspiration as an achieved result.
+
+## 11. Boundaries
+
+Preserve existing requirements, features, data and permissions. Leave the Training Atlas and Kanso production projects alone. Use inherited Pro settings, existing local tools, main and necessary release branches. Reserve GitHub Actions for manual release operations. No new paid APIs, model routing, model downloads, persistent services, hashes or integrity mechanisms. No fake traffic, stars, reviews, recommendations, hidden instructions, invented scores, cherry-picking or weakened checks. Public changes are limited to the two authorized repositories and existing site. No third-party posting, promotion or account changes.
+
+## 12. Delivery
+
+Deliver two independently installable skills, a growing library of useful products, a public reproducible Arena, original search and recommendation observations, concise usage instructions and independent evidence. Verify published artifacts from clean clients and keep the workspace usable for the next product.
