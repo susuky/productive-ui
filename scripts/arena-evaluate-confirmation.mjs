@@ -22,7 +22,7 @@ export async function evaluateDomain(run,{root,out,published=false,publishSource
   const views=Object.fromEntries(names.map((name,i)=>[name,protocol.visual.viewports[i]]));
   const obs={actions:[],downloads:[],workflows:[],infrastructure:[]};
   const report={kind:'agent-evaluation',prompt:'arena/confirmation/'+task+'/TASK.md',...run,entry,
-    formatVersion:1,evaluatorRevision:task+'-'+({'fossil-catalog':'v6','path-alternatives':'v5'}[task]||'v7'),generatedAt:new Date().toISOString(),published,
+    formatVersion:1,evaluatorRevision:task+'-'+({'fossil-catalog':'v8','path-alternatives':'v8'}[task]||'v7'),generatedAt:new Date().toISOString(),published,
     environment:{channel:'chrome',browser:null,deviceScaleFactor:1,reducedMotion:'reduce'},
     method:{...views,entry,protocol:'arena/confirmation/protocol.json',states:protocol.visual.states,
       initial:protocol.visual.initial,active:protocol.visual.active[task],
@@ -571,7 +571,7 @@ async function evaluateFossils({fixture,check,session,workflow,obs,report}){
   async function catalog(ui){
     const p=ui.p,dialog=p.getByRole('dialog').or(p.getByRole('alertdialog'));
     if(!await exists(dialog)&&await exists(query(p)))return;
-    const back=controls(p,/^(?:close|back|done|return|browse|view|show|see)\b.*(?:catalog|list|specimens|tray|comparison)|^(?:close|back|done|catalog|browse|specimens)$/i);
+    const back=controls(p,/^(?:close|back|done|return|browse|view|show|see)\b.*(?:catalog|list|specimens|tray|comparison)|^(?:close|back|done|catalog|browse|specimens)$|^(?:fossil )?catalog(?:\s*\d+)?$/i);
     if(await back.count()===1)await act(ui,back);
     else if(await exists(dialog))await p.keyboard.press('Escape');
     await settle(p);
@@ -608,6 +608,7 @@ async function evaluateFossils({fixture,check,session,workflow,obs,report}){
   async function openTray(ui){
     const exact=controls(ui.p,/^(?:tray|comparison|compare|view selected|review picks)$/i);
     const general=controls(ui.p,/^(?!.*\b(?:remove|add|pin|unpin|clear|export|download|hide|close|empty|edit|send|pick|select)\b).*\b(?:tray|compare|comparison|view selected|review picks)\b/i);
+    if(!await exists(exact)&&!await exists(general))await catalog(ui);
     const opener=await exact.count()===1?exact:general;
     if(await opener.count()===1)await act(ui,opener);
   }
@@ -936,7 +937,7 @@ async function evaluatePaths({fixture,check,session,workflow,obs,report}){
   const input=p=>field(p,/name|label|alternative|version|snapshot|variant|title/i);
   const saveRE=/^(?:\+\s*)?(?:keep|save|add|capture|store|create|record|pin|confirm|done|ok|apply|make)\b/i;
   const restoreRE=/\b(?:restore|load|use|open|recall|edit|apply|switch|activate|bring back|return to|make active|set active)\b(?!.*(?:reference|overlay|compare))/i;
-  const compareRE=/\b(?:compare|overlay|reference|ghost|superimpose|show behind|pin|trace|underlay)\b/i;
+  const compareRE=/\b(?:compare|comparison|overlay|reference|ghost|superimpose|show behind|pin|trace|underlay)\b/i;
   const dismissRE=/\b(?:hide|dismiss|stop|end|exit|turn off|clear|close|disable|unpin)\b.*\b(?:comparison|compare|overlay|reference|ghost|underlay|notch)\b|^(?:off|no reference|none|clear overlay|stop comparing)$/i;
   async function reveal(ui){
     const exactPanel=controls(ui.p,/^(?:path )?(?:versions|alternatives|snapshots|variants|saved paths|revisions|outlines)(?:\s*[\d()·]+)?$/i);
@@ -997,9 +998,14 @@ async function evaluatePaths({fixture,check,session,workflow,obs,report}){
   async function restore(ui,name,d){
     const p=ui.p;
     await choices(ui,[name]);
-    const direct=await associated(controls(p,restoreRE),name);
+    let direct=await associated(controls(p,restoreRE),name);
     const select=p.locator('select:visible').filter({has:p.locator('option').filter({hasText:keyPattern(name)})});
-    const choice=controls(p,new RegExp('^(?!.*(?:delete|remove|rename|compare|overlay|reference|pin|hide|show|edit name)).*'+name,'i'));
+    const choiceName=new RegExp('^(?!.*(?:delete|remove|rename|compare|comparison|overlay|reference|pin|hide|show|edit name)).*'+name,'i');
+    const choice=p.getByRole('button',{name:choiceName}).or(p.getByRole('link',{name:choiceName})).filter({visible:true});
+    if(!direct&&!await exists(choice)&&!await exists(select)){
+      await reveal(ui);
+      direct=await associated(controls(p,restoreRE),name);
+    }
     if(direct)await act(ui,direct);
     else if(await choice.count()===1)await act(ui,choice);
     else if(await select.count()===1)await options(ui,select,keyPattern(name));

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1019">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<title>Observing night</title>
+<script src="night.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 18V6a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v1M3 19l3-8h16l-3 8z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.3" cy="10.3" r="6.9"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-planned" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3.28"/></symbol>
+  <symbol id="i-observed" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-skipped" viewBox="0 0 24 24"><path d="m4 6 10 6-10 6zm15 0v12"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m3 21 1-5L17 3l4 4-13 13-5 1ZM14 6l4 4"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1Q13 11 23 12Q13 13 12 23Q11 13 1 12Q11 11 12 1Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<header>
+  <div class="mast">
+    <img src="mark.svg" alt="" width="46" height="46">
+    <div class="identity">
+      <h1 id="club">Observing night</h1>
+      <div class="context"><span id="date"></span><span id="site"></span></div>
+    </div>
+    <span id="sample" hidden>Sample data</span>
+    <div class="files">
+      <input type="file" id="file" accept=".json,application/json" hidden>
+      <button id="open" aria-label="Open night JSON" title="Open night JSON"><svg aria-hidden="true"><use href="#i-open"/></svg><span>Open</span></button>
+      <button id="download" aria-label="Download night as JSON (all targets)" title="Download night as JSON (all targets)" disabled><svg aria-hidden="true"><use href="#i-download"/></svg><span>Download night</span></button>
+    </div>
+  </div>
+</header>
+<div id="issue" role="alert" hidden><span></span><button id="retry">Retry save</button><button id="dismiss">Dismiss</button></div>
+<div id="loading" role="status">Opening night…</div>
+<main hidden>
+  <section id="detail" tabindex="-1" aria-labelledby="name">
+    <div class="plate">
+      <img id="art" alt="">
+      <div class="reticle" aria-hidden="true"></div>
+      <div class="locator" id="locator">
+        <span id="current"><svg aria-hidden="true"><use href="#i-star"/></svg><span id="tag"></span></span>
+        <div id="jumpwrap"><button id="jump"><svg aria-hidden="true"><use href="#i-star"/></svg>Up next <span id="nextid"></span><strong id="nextname"></strong><svg aria-hidden="true"><use href="#i-next"/></svg></button><div id="complete">All targets logged</div></div>
+        <span id="position"></span>
+      </div>
+      <div class="caption">
+        <div id="catalog"></div>
+        <h2 id="name"></h2>
+        <div id="properties"></div>
+      </div>
+    </div>
+    <div class="journal">
+      <div class="result" role="group" aria-label="Observation status"></div>
+      <div class="noteHead">
+        <label for="note"><svg aria-hidden="true"><use href="#i-pencil"/></svg>Field notes</label>
+        <span role="status" id="saved"></span>
+      </div>
+      <textarea rows="3" id="note" placeholder="Add a note for this target…" spellcheck="true"></textarea>
+    </div>
+  </section>
+  <section id="plan" aria-labelledby="heading">
+    <div class="tools">
+      <div>
+        <h2 id="heading">Night queue</h2>
+        <div id="remaining"></div>
+      </div>
+      <div class="search">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="query" type="search" autocomplete="off" placeholder="Name or catalog ID" aria-label="Search by name or catalog ID">
+        <button id="clear" aria-label="Clear search" hidden><svg aria-hidden="true"><use href="#i-clear"/></svg></button>
+      </div>
+    </div>
+    <ol id="queue" aria-label="Target order"></ol>
+    <div id="empty" hidden>No matching targets. <button id="reset">Show all</button></div>
+  </section>
+</main>
+<p class="sr" role="status" id="notice"></p>
+<dialog aria-labelledby="confirmHeading">
+  <h2 id="confirmHeading">Open this night?</h2>
+  <p id="summary"></p>
+  <p>Opening this file replaces the night saved here.</p>
+  <form method="dialog"><button value="cancel">Cancel</button><button class="confirm" value="open">Open night</button></form>
+</dialog>
+</body>
+</html>

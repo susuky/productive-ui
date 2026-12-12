@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fieldbook · Fossil catalog</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <div class="mast">
+    <h1><span data-icon="mark"></span>Fieldbook</h1>
+    <nav aria-label="Collection">
+      <button id="catalog-tab" aria-pressed="true" aria-controls="collection"><span data-icon="catalog"></span>Fossil catalog <span id="total"></span></button>
+      <button id="tray-tab" aria-pressed="false" aria-controls="collection"><span data-icon="tray"></span>Teaching tray <span id="tray-count">0</span></button>
+    </nav>
+    <button id="download" class="light" aria-label="Download catalog JSON"><span data-icon="download"></span><span><span class="long">Download </span>Catalog JSON</span></button>
+  </div>
+</header>
+<main>
+  <section id="collection" aria-label="Specimens">
+    <div id="filters" class="toolbar">
+      <label class="search"><span data-icon="search"></span><input id="query" type="search" aria-label="Search specimens" placeholder="Search name, ID, site or formation" autocomplete="off"></label>
+      <select id="group" aria-label="Group"><option value="">All groups</option></select>
+      <output id="count"></output>
+    </div>
+    <div id="tray-tools" class="toolbar" hidden>
+      <button id="back" class="quiet"><span data-icon="back"></span>Add specimens</button>
+      <button id="export" class="primary" aria-label="Download tray JSON"><span data-icon="download"></span><span><span class="long">Download </span>Tray JSON</span></button>
+    </div>
+    <div id="headings" aria-hidden="true">
+      <span>Specimen &amp; locality</span>
+      <span>Length <small>mm</small></span>
+      <span>Width <small>mm</small></span>
+      <span>Tray</span>
+    </div>
+    <ul id="records"></ul>
+    <div id="empty" hidden>
+      <span data-icon="tray"></span>
+      <h2 id="empty-title"></h2>
+      <p id="hint"></p>
+      <button id="reset" class="light">Clear filters</button>
+    </div>
+    <p id="loading" role="status">Loading specimens…</p>
+    <p id="problem" role="alert"></p>
+  </section>
+  <section id="detail" aria-labelledby="identity" hidden>
+    <div class="mobile-bar">
+      <h1 class="sr">Fieldbook specimen record</h1>
+      <button id="close" class="quiet"><span data-icon="back"></span><span id="return-label">Catalog</span></button>
+      <button id="mobile-pick" class="light"></button>
+    </div>
+    <div class="sheet">
+      <div class="plate">
+        <div id="figure" aria-hidden="true"></div>
+        <div class="accession">
+          <span id="kind"></span>
+          <span id="accession"></span>
+        </div>
+      </div>
+      <div class="content">
+        <h2 id="identity"></h2>
+        <p class="site"><span data-icon="pin"></span><span id="locality"></span></p>
+        <div id="reading">
+          <div class="line">
+            <h3>Measurements</h3>
+            <span id="feedback" role="status"></span>
+            <button id="edit" class="quiet"><span data-icon="edit"></span><span id="edit-label">Edit record</span></button>
+          </div>
+          <dl class="facts">
+            <div><dt>Length</dt><dd id="length"></dd></div>
+            <div><dt>Width</dt><dd id="width"></dd></div>
+            <div><dt>Length / width</dt><dd id="ratio"></dd></div>
+          </dl>
+          <h3>Note</h3>
+          <p id="note"></p>
+        </div>
+        <form id="editor" hidden novalidate>
+          <h3>Edit record</h3>
+          <div class="dimensions">
+            <label>Length (mm)<input id="edit-length" type="number" inputmode="decimal" min="0" step="any" required></label>
+            <label>Width (mm)<input id="edit-width" type="number" inputmode="decimal" min="0" step="any" required></label>
+          </div>
+          <label>Note<textarea id="edit-note" rows="3"></textarea></label>
+          <p id="error" role="alert"></p>
+          <div class="actions"><button type="submit" id="save" class="primary">Save</button><button type="button" id="cancel" class="light">Cancel</button></div>
+        </form>
+        <dl class="context">
+          <div><dt>Formation</dt><dd id="formation"></dd></div>
+          <div><dt>Age</dt><dd id="age"></dd></div>
+        </dl>
+        <div class="line"><h3>Record history</h3><span id="edits"></span></div>
+        <p id="no-history">No edits yet.</p>
+        <ol id="history"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="sr" role="status" id="announcement"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
+

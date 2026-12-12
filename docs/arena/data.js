@@ -30301,6 +30301,3721 @@ window.ARENA_RESULTS = [
   {
     "kind": "agent-evaluation",
     "prompt": "arena/confirmation/fossil-catalog/TASK.md",
+    "id": "fossil-catalog-candidate-3",
+    "task": "fossil-catalog",
+    "arm": "productive-ui",
+    "condition": "candidate",
+    "armName": "Productive UI working-state revision",
+    "repetition": 3,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/susuky/productive-ui",
+    "skillRevision": "2acf85339c8076d8aab00a7fafdab193e7073727",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/candidate/skills/productive-ui/SKILL.md",
+    "candidate": "docs/arena/candidates/fossil-catalog-candidate-3",
+    "entry": "index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "frozen": true,
+    "timing": {
+      "startedAt": "2026-12-12T09:07:40+00:00",
+      "finishedAt": "2026-12-12T09:17:29+00:00",
+      "builderObservedWorkingSeconds": 589,
+      "interruptions": []
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "fossil-catalog-v6",
+    "generatedAt": "2026-12-12T09:18:14.436Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "Comparison tray open with PF-2101, PF-2103 and PF-2107, before changes to their dimensions.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "upgrade",
+        "name": "Use the supplied starter to change only PF-2106's note to 'Rechecked at noon.' and open the submission on that origin. All eight full specimen records, including that edit, the PF-2103 history and the new PF-2106 history remain available.",
+        "status": "passed",
+        "seconds": 1.077
+      },
+      {
+        "key": "find",
+        "name": "Search Dactylioceras with group Ammonite. Distinguish PF-2101 at Jet Steps, upper ledge from PF-2103 at Mill Beck, bed 4. Switching to Bivalve yields no matching records. Clear the search and group to recover the catalog.",
+        "status": "passed",
+        "seconds": 1.738
+      },
+      {
+        "key": "compare",
+        "name": "Add PF-2101 and PF-2103, then PF-2107 from the Bivalve filter to a single tray. Compare their IDs, taxa, localities and length × width in mm together at 38.45 × 31.2, 37.85 × 29.65 and 58.9 × 41.35. Filtering must retain prior picks.",
+        "status": "passed",
+        "seconds": 1.964
+      },
+      {
+        "key": "cancel",
+        "name": "Start editing PF-2103. Change length to 42.5 and note to 'Draft only'. Cancel. The stored record, tray measurements and history must still be the original ones.",
+        "status": "passed",
+        "seconds": 1.147
+      },
+      {
+        "key": "partial",
+        "name": "Try saving PF-2103 with length 39.15, an empty width and a changed note. No partial update is committed. Zero and negative dimensions are also refused. After cancelling, the tray, record and history remain unchanged.",
+        "status": "passed",
+        "seconds": 5.083
+      },
+      {
+        "key": "edit",
+        "name": "Save PF-2103 at 39.15 × 30.05 mm with the exact two-line note \"Ribs sharper, near the rim.\\nChecked by Éva.\". The same dimensions are visible in its record and tray. PF-2101 and PF-2107 stay unchanged.",
+        "status": "passed",
+        "seconds": 1.265
+      },
+      {
+        "key": "history",
+        "name": "Reload. The three picks remain together and PF-2103 keeps its changed values. Its history still shows the original correction plus one new change from 37.85 × 29.65 and the original note to the newly saved dimensions and note.",
+        "status": "passed",
+        "seconds": 0.685
+      },
+      {
+        "key": "remove",
+        "name": "Remove PF-2101 from the tray. The catalog still has all eight records and PF-2101 is untouched. Only PF-2103 and PF-2107 remain in the tray.",
+        "status": "passed",
+        "seconds": 0.349
+      },
+      {
+        "key": "tray-file",
+        "name": "Filter the catalog to Trilobite, then download the tray JSON. Its specimens array contains only PF-2103 and PF-2107 with every field and exact saved measurements, locality and note. Ignore tray order.",
+        "status": "unassessed",
+        "detail": "Locate /^(?:filter|groups?|all groups|classify)/i (0 matches)"
+      },
+      {
+        "key": "catalog-file",
+        "name": "While filtered, download the full catalog JSON. Its specimens array contains all eight complete records, including edited PF-2106 and PF-2103, unchanged PF-2108 multiline text and PF-2105's original quoted label. Its history includes all three edits.",
+        "status": "unassessed",
+        "detail": "Locate /^(?:filter|groups?|all groups|classify)/i (0 matches)"
+      },
+      {
+        "key": "keyboard",
+        "name": "Use the keyboard alone to find PF-2103, add it to a fresh tray, open its editor, cancel an edit and return to the tray. Named controls and visible focus identify each step.",
+        "status": "passed",
+        "seconds": 2.632
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480, find and compare two specimens, edit a measurement and reach the tray export. Keep each measurement and locality attributable to its specimen. A bounded comparison scroller is permitted.",
+        "status": "passed",
+        "seconds": 0
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2106 · Micraster coranguinum\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Petals intact. Base partly obscured.",
+          "value": "Rechecked at noon."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "PF-2101",
+            "PF-2103"
+          ],
+          "body": [
+            "PF-2101",
+            "PF-2103"
+          ],
+          "text": "Fieldbook\nFossil catalog\n8\nTeaching tray\n0\nDownload Catalog JSON\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\n2 of 8\nSpecimen & locality\nLength mm\nWidth mm\nTray\nPF-2101\nDactylioceras commune\nJet Steps, upper ledge\n38.45\n31.2\nPF-2103\nDactylioceras commune\nMill Beck, bed 4\n37.85\n29.65\n\nAMMONITE\nPF-2101\nDactylioceras commune\n\nJet Steps, upper ledge\n\nMeasurements\nEdit record\nLength\n38.45 mm\nWidth\n31.2 mm\nLength / width\n1.232\nNote\n\nFine ribs. Aperture partly buried.\n\nFormation\nWhitby Mudstone\nAge\nEarly Jurassic\nRecord history\n0\n\nNo edits yet."
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "action": "Visible results",
+          "body": [],
+          "text": "Fieldbook\nFossil catalog\n8\nTeaching tray\n0\nDownload Catalog JSON\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\n0 of 8\nNo matching specimens\n\nTry a different name, site or group.\n\nClear filters"
+        },
+        {
+          "mode": "mouse",
+          "selected": "All groups"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "PF-2101",
+            "PF-2102",
+            "PF-2103",
+            "PF-2104",
+            "PF-2105",
+            "PF-2106",
+            "PF-2107",
+            "PF-2108"
+          ],
+          "body": [
+            "PF-2101",
+            "PF-2102",
+            "PF-2103",
+            "PF-2104",
+            "PF-2105",
+            "PF-2106",
+            "PF-2107",
+            "PF-2108"
+          ],
+          "text": "Fieldbook\nFossil catalog\n8\nTeaching tray\n0\nDownload Catalog JSON\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\n8 of 8\nSpecimen & locality\nLength mm\nWidth mm\nTray\nPF-2101\nDactylioceras commune\nJet Steps, upper ledge\n38.45\n31.2\nPF-2102\nGryphaea arcuata\nBeacon Cut, bench 3\n61.4\n42.75\nPF-2103\nDactylioceras commune\nMill Beck, bed 4\n37.85\n29.65\nPF-2104\nCalymene blumenbachii\nHollow Lane, north face\n29.35\n18.15\nPF-2105\nHildoceras bifrons\nJet Steps, upper ledge\n54.75\n47.05\nPF-2106\nMicraster coranguinum\nChalk Gate, west cut\n45.2\n38.6\nPF-2107\nGryphaea arcuata\nMoor End, stream bank\n58.9\n41.35\nPF-2108\nFlexicalymene sp.\nKestrel Creek, bed 2\n33.1\n22.45\n\nAMMONITE\nPF-2101\nDactylioceras commune\n\nJet Steps, upper ledge\n\nMeasurements\nEdit record\nLength\n38.45 "
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 37.85 29.65\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 42.5
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": ""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 0
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 30.05
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": -1
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": -1
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 30.05
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 0
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 30.05
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Ribs sharper, near the rim.\nChecked by Éva."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 39.15 30.05 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 39.15 30.05 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 39.15 30.05 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Remove from tray"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2103 dactylioceras commune mill beck, bed 4 39.15 30.05 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- searchbox \"Search specimens\"",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Add to tray"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Add PF-2103 to tray\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Edit record\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 42.5
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Cancel\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Teaching tray 1\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Teaching tray 1\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download tray JSON\": Download Tray JSON",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 37.85 29.65\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 39.15 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "mode": "touch",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "touch",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "mobile",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge l 38.45 mm w 31.2 mm pf-2103 dactylioceras commune mill beck, bed 4 l 37.85 mm w 29.65 mm pf-2107 gryphaea arcuata moor end, stream bank l 58.9 mm w 41.35 mm"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 L 37.85 mm W 29.65 mm\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Tray\""
+        },
+        {
+          "action": "Compare",
+          "view": "mobile",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge l 38.45 mm w 31.2 mm pf-2103 dactylioceras commune mill beck, bed 4 l 39.15 mm w 29.65 mm pf-2107 gryphaea arcuata moor end, stream bank l 58.9 mm w 41.35 mm"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download tray JSON\": Tray JSON"
+        },
+        {
+          "mode": "touch",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "touch",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "short",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge l 38.45 mm w 31.2 mm pf-2103 dactylioceras commune mill beck, bed 4 l 37.85 mm w 29.65 mm pf-2107 gryphaea arcuata moor end, stream bank l 58.9 mm w 41.35 mm"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 L 37.85 mm W 29.65 mm\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Tray\""
+        },
+        {
+          "action": "Compare",
+          "view": "short",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge l 38.45 mm w 31.2 mm pf-2103 dactylioceras commune mill beck, bed 4 l 39.15 mm w 29.65 mm pf-2107 gryphaea arcuata moor end, stream bank l 58.9 mm w 41.35 mm"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download tray JSON\": Tray JSON"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/fossil-catalog-candidate-3-starter.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-upgraded.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-cancelled-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-cancelled-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-invalid-39.15-empty.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-invalid-0-30.05.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-invalid-39.15--1.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-invalid--1-30.05.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-invalid-39.15-empty.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-invalid-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-invalid-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-edited-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-edited-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-reloaded-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-reloaded-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-after-remove.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-keyboard-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-desktop-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-mobile-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-short-tray.json",
+          "filename": "fieldbook-tray.json"
+        }
+      ],
+      "workflows": [
+        {
+          "view": "desktop",
+          "stage": "task",
+          "status": "unassessed",
+          "detail": "Locate /^(?:filter|groups?|all groups|classify)/i (0 matches)"
+        }
+      ],
+      "infrastructure": [],
+      "unresolved": [
+        {
+          "step": "workflow",
+          "view": "desktop",
+          "mode": "mouse",
+          "visible": "- banner:\n  - heading \"Fieldbook\" [level=1]\n  - navigation \"Collection\":\n    - button \"Fossil catalog 8\"\n    - button \"Teaching tray 2\" [pressed]\n  - button \"Download catalog JSON\": Download Catalog JSON\n- main:\n  - region \"Specimens\":\n    - button \"Add specimens\"\n    - button \"Download tray JSON\": Download Tray JSON\n    - list:\n      - listitem:\n        - button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 39.15 30.05\":\n          - text: PF-2103\n          - emphasis: Dactylioceras commune\n          - text: Mill Beck, bed 4 39.15 30.05\n        - button \"Remove PF-2103 from tray\"\n      - listitem:\n        - button \"PF-2107 Gryphaea arcuata Moor End, stream bank 58.9 41.35\":\n          - text: PF-2107\n          - emphasis: Gryphaea arcuata\n          - text: Moor End, stream bank 58.9 41.35\n        - button \"Remove PF-2107 from tray\"\n    - alert\n  - region \"Dactylioceras commune\":\n    - text: Ammonite PF-2103\n    - heading \"Dactylioceras commune\" [level=2]\n    - paragraph: Mill Beck, bed 4\n    - heading \"Measurements\" [level=3]\n    - status\n    - button \"Edit record\"\n    - term: Length\n    - definition: 39.15 mm\n    - term: Width\n    - definition: 30.05 mm\n    - term: Length / width\n    - definition: \"1.303\"\n    - heading \"Note\" [level=3]\n    - paragraph: Ribs sharper, near the rim. Checked by Éva.\n    - term: Formation\n    - definition: Whitby Mudstone\n    - term: Age\n    - definition: Early Jurassic\n    - heading \"Record history\" [level=3]\n    - text: \"2\"\n    - list:\n      - listitem:\n        - time: 2026-12-12T09:18:26.611Z\n        - paragraph: Before37.85 × 29.65 mm Inner whorls exposed. Keep matrix attached.\n        - paragraph: After39.15 × 30.05 mm Ribs sharper, near the rim. Checked by Éva.\n      - listitem:\n        - time: 2026-09-16T11:45:00Z\n        - paragraph: Before37.8 × 29.65 mm Inner whorls exposed.\n        - paragraph: After37.85 × 29.65 mm Inner whorls exposed. Keep matrix attached.\n- status: PF-2101 removed from tray. 2 selected."
+        }
+      ],
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      }
+    },
+    "screenshots": {
+      "desktop": "images/fossil-catalog-candidate-3-desktop.png",
+      "mobile": "images/fossil-catalog-candidate-3-mobile.png",
+      "short": "images/fossil-catalog-candidate-3-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/fossil-catalog-candidate-3-desktop-active.png",
+      "mobile": "images/fossil-catalog-candidate-3-mobile-active.png",
+      "short": "images/fossil-catalog-candidate-3-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 10,
+      "failed": 0,
+      "unassessed": 2,
+      "total": 12
+    },
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "art.js",
+      "check.mjs",
+      "index.html",
+      "specimens.json",
+      "style.css"
+    ],
+    "source": "candidates/fossil-catalog-candidate-3/index.html",
+    "runNotes": "generation/fossil-catalog-candidate-3.md",
+    "publication": {
+      "publishedAt": "2026-12-12T09:19:25.923Z",
+      "originalReport": "original-runs/fossil-catalog-candidate-3.json",
+      "originalCandidate": ".artifacts/confirmation-runs/fossil-catalog-candidate-3/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/fossil-catalog/TASK.md",
+    "id": "fossil-catalog-candidate-3-adapter7-replay",
+    "task": "fossil-catalog",
+    "arm": "productive-ui",
+    "condition": "candidate",
+    "armName": "Productive UI working-state revision",
+    "repetition": 3,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/susuky/productive-ui",
+    "skillRevision": "2acf85339c8076d8aab00a7fafdab193e7073727",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/candidate/skills/productive-ui/SKILL.md",
+    "candidate": "docs/arena/candidates/fossil-catalog-candidate-3",
+    "entry": "index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "frozen": true,
+    "timing": {
+      "startedAt": "2026-12-12T09:07:40+00:00",
+      "finishedAt": "2026-12-12T09:17:29+00:00",
+      "builderObservedWorkingSeconds": 589,
+      "interruptions": []
+    },
+    "replayOf": "fossil-catalog-candidate-3",
+    "replayReason": "Recognize the actual Fossil catalog navigation control before filtering and downloading. First source and all 12 semantic outcomes unchanged.",
+    "formatVersion": 1,
+    "evaluatorRevision": "fossil-catalog-v7",
+    "generatedAt": "2026-12-12T09:19:53.940Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "Comparison tray open with PF-2101, PF-2103 and PF-2107, before changes to their dimensions.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "upgrade",
+        "name": "Use the supplied starter to change only PF-2106's note to 'Rechecked at noon.' and open the submission on that origin. All eight full specimen records, including that edit, the PF-2103 history and the new PF-2106 history remain available.",
+        "status": "passed",
+        "seconds": 1.095
+      },
+      {
+        "key": "find",
+        "name": "Search Dactylioceras with group Ammonite. Distinguish PF-2101 at Jet Steps, upper ledge from PF-2103 at Mill Beck, bed 4. Switching to Bivalve yields no matching records. Clear the search and group to recover the catalog.",
+        "status": "passed",
+        "seconds": 1.801
+      },
+      {
+        "key": "compare",
+        "name": "Add PF-2101 and PF-2103, then PF-2107 from the Bivalve filter to a single tray. Compare their IDs, taxa, localities and length × width in mm together at 38.45 × 31.2, 37.85 × 29.65 and 58.9 × 41.35. Filtering must retain prior picks.",
+        "status": "passed",
+        "seconds": 2.241
+      },
+      {
+        "key": "cancel",
+        "name": "Start editing PF-2103. Change length to 42.5 and note to 'Draft only'. Cancel. The stored record, tray measurements and history must still be the original ones.",
+        "status": "passed",
+        "seconds": 2.537
+      },
+      {
+        "key": "partial",
+        "name": "Try saving PF-2103 with length 39.15, an empty width and a changed note. No partial update is committed. Zero and negative dimensions are also refused. After cancelling, the tray, record and history remain unchanged.",
+        "status": "passed",
+        "seconds": 5.838
+      },
+      {
+        "key": "edit",
+        "name": "Save PF-2103 at 39.15 × 30.05 mm with the exact two-line note \"Ribs sharper, near the rim.\\nChecked by Éva.\". The same dimensions are visible in its record and tray. PF-2101 and PF-2107 stay unchanged.",
+        "status": "passed",
+        "seconds": 1.512
+      },
+      {
+        "key": "history",
+        "name": "Reload. The three picks remain together and PF-2103 keeps its changed values. Its history still shows the original correction plus one new change from 37.85 × 29.65 and the original note to the newly saved dimensions and note.",
+        "status": "passed",
+        "seconds": 0.949
+      },
+      {
+        "key": "remove",
+        "name": "Remove PF-2101 from the tray. The catalog still has all eight records and PF-2101 is untouched. Only PF-2103 and PF-2107 remain in the tray.",
+        "status": "passed",
+        "seconds": 0.92
+      },
+      {
+        "key": "tray-file",
+        "name": "Filter the catalog to Trilobite, then download the tray JSON. Its specimens array contains only PF-2103 and PF-2107 with every field and exact saved measurements, locality and note. Ignore tray order.",
+        "status": "passed",
+        "seconds": 0.444
+      },
+      {
+        "key": "catalog-file",
+        "name": "While filtered, download the full catalog JSON. Its specimens array contains all eight complete records, including edited PF-2106 and PF-2103, unchanged PF-2108 multiline text and PF-2105's original quoted label. Its history includes all three edits.",
+        "status": "passed",
+        "seconds": 0.293
+      },
+      {
+        "key": "keyboard",
+        "name": "Use the keyboard alone to find PF-2103, add it to a fresh tray, open its editor, cancel an edit and return to the tray. Named controls and visible focus identify each step.",
+        "status": "passed",
+        "seconds": 3.11
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480, find and compare two specimens, edit a measurement and reach the tray export. Keep each measurement and locality attributable to its specimen. A bounded comparison scroller is permitted.",
+        "status": "unassessed",
+        "detail": "mobile incomplete. Inspect comparison and measurement attribution for PF-2101, PF-2103, PF-2107",
+        "seconds": 0
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2106 · Micraster coranguinum\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Petals intact. Base partly obscured.",
+          "value": "Rechecked at noon."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "PF-2101",
+            "PF-2103"
+          ],
+          "body": [
+            "PF-2101",
+            "PF-2103"
+          ],
+          "text": "Fieldbook\nFossil catalog\n8\nTeaching tray\n0\nDownload Catalog JSON\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\n2 of 8\nSpecimen & locality\nLength mm\nWidth mm\nTray\nPF-2101\nDactylioceras commune\nJet Steps, upper ledge\n38.45\n31.2\nPF-2103\nDactylioceras commune\nMill Beck, bed 4\n37.85\n29.65\n\nAMMONITE\nPF-2101\nDactylioceras commune\n\nJet Steps, upper ledge\n\nMeasurements\nEdit record\nLength\n38.45 mm\nWidth\n31.2 mm\nLength / width\n1.232\nNote\n\nFine ribs. Aperture partly buried.\n\nFormation\nWhitby Mudstone\nAge\nEarly Jurassic\nRecord history\n0\n\nNo edits yet."
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "action": "Visible results",
+          "body": [],
+          "text": "Fieldbook\nFossil catalog\n8\nTeaching tray\n0\nDownload Catalog JSON\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\n0 of 8\nNo matching specimens\n\nTry a different name, site or group.\n\nClear filters"
+        },
+        {
+          "mode": "mouse",
+          "selected": "All groups"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "PF-2101",
+            "PF-2102",
+            "PF-2103",
+            "PF-2104",
+            "PF-2105",
+            "PF-2106",
+            "PF-2107",
+            "PF-2108"
+          ],
+          "body": [
+            "PF-2101",
+            "PF-2102",
+            "PF-2103",
+            "PF-2104",
+            "PF-2105",
+            "PF-2106",
+            "PF-2107",
+            "PF-2108"
+          ],
+          "text": "Fieldbook\nFossil catalog\n8\nTeaching tray\n0\nDownload Catalog JSON\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\n8 of 8\nSpecimen & locality\nLength mm\nWidth mm\nTray\nPF-2101\nDactylioceras commune\nJet Steps, upper ledge\n38.45\n31.2\nPF-2102\nGryphaea arcuata\nBeacon Cut, bench 3\n61.4\n42.75\nPF-2103\nDactylioceras commune\nMill Beck, bed 4\n37.85\n29.65\nPF-2104\nCalymene blumenbachii\nHollow Lane, north face\n29.35\n18.15\nPF-2105\nHildoceras bifrons\nJet Steps, upper ledge\n54.75\n47.05\nPF-2106\nMicraster coranguinum\nChalk Gate, west cut\n45.2\n38.6\nPF-2107\nGryphaea arcuata\nMoor End, stream bank\n58.9\n41.35\nPF-2108\nFlexicalymene sp.\nKestrel Creek, bed 2\n33.1\n22.45\n\nAMMONITE\nPF-2101\nDactylioceras commune\n\nJet Steps, upper ledge\n\nMeasurements\nEdit record\nLength\n38.45 "
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "mode": "mouse",
+          "selected": "All groups"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 37.85 29.65\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 42.5
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": ""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 0
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 30.05
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": -1
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": -1
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 30.05
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 0
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 30.05
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Ribs sharper, near the rim.\nChecked by Éva."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 39.15 30.05 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 39.15 30.05 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 39.15 30.05 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Remove from tray"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2103 dactylioceras commune mill beck, bed 4 39.15 30.05 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "mode": "mouse",
+          "selected": "Trilobite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 2\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2103 dactylioceras commune mill beck, bed 4 39.15 30.05 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- searchbox \"Search specimens\"",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Add to tray"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Add PF-2103 to tray\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Edit record\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 42.5
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Cancel\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Teaching tray 1\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Teaching tray 1\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download tray JSON\": Download Tray JSON",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "mode": "mouse",
+          "selected": "All groups"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 37.85 29.65\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 39.15 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "mode": "touch",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "touch",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "mobile",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge l 38.45 mm w 31.2 mm pf-2103 dactylioceras commune mill beck, bed 4 l 37.85 mm w 29.65 mm pf-2107 gryphaea arcuata moor end, stream bank l 58.9 mm w 41.35 mm"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "mode": "touch",
+          "selected": "All groups"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 L 37.85 mm W 29.65 mm\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save\""
+        },
+        {
+          "mode": "touch",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "touch",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "short",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge l 38.45 mm w 31.2 mm pf-2103 dactylioceras commune mill beck, bed 4 l 37.85 mm w 29.65 mm pf-2107 gryphaea arcuata moor end, stream bank l 58.9 mm w 41.35 mm"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "mode": "touch",
+          "selected": "All groups"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 L 37.85 mm W 29.65 mm\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save\""
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-starter.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-upgraded.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-cancelled-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-cancelled-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-invalid-39.15-empty.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-invalid-0-30.05.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-invalid-39.15--1.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-invalid--1-30.05.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-invalid-39.15-empty.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-invalid-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-invalid-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-edited-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-edited-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-reloaded-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-reloaded-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-after-remove.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-filtered-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-filtered-catalog.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-keyboard-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter7-replay-desktop-tray.json",
+          "filename": "fieldbook-tray.json"
+        }
+      ],
+      "workflows": [
+        {
+          "view": "mobile",
+          "stage": "responsive",
+          "status": "unassessed",
+          "detail": "Inspect comparison and measurement attribution for PF-2101, PF-2103, PF-2107"
+        },
+        {
+          "view": "short",
+          "stage": "responsive",
+          "status": "unassessed",
+          "detail": "Inspect comparison and measurement attribution for PF-2101, PF-2103, PF-2107"
+        }
+      ],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "unresolved": [
+        {
+          "step": "workflow",
+          "view": "mobile",
+          "mode": "touch",
+          "visible": "- main:\n  - region \"Dactylioceras commune\":\n    - heading \"Fieldbook specimen record\" [level=1]\n    - button \"Catalog\"\n    - button \"Remove from tray PF-2103\": Remove from tray\n    - text: Ammonite PF-2103\n    - heading \"Dactylioceras commune\" [level=2]\n    - paragraph: Mill Beck, bed 4\n    - heading \"Measurements\" [level=3]\n    - status: Saved\n    - button \"Edit record\"\n    - term: Length\n    - definition: 39.15 mm\n    - term: Width\n    - definition: 29.65 mm\n    - term: Length / width\n    - definition: \"1.320\"\n    - heading \"Note\" [level=3]\n    - paragraph: Inner whorls exposed. Keep matrix attached.\n    - term: Formation\n    - definition: Whitby Mudstone\n    - term: Age\n    - definition: Early Jurassic\n    - heading \"Record history\" [level=3]\n    - text: \"2\"\n    - list:\n      - listitem:\n        - time: 2026-12-12T09:20:24.120Z\n        - paragraph: Before37.85 × 29.65 mm Inner whorls exposed. Keep matrix attached.\n        - paragraph: After39.15 × 29.65 mm Inner whorls exposed. Keep matrix attached.\n      - listitem:\n        - time: 2026-09-16T11:45:00Z\n        - paragraph: Before37.8 × 29.65 mm Inner whorls exposed.\n        - paragraph: After37.85 × 29.65 mm Inner whorls exposed. Keep matrix attached.\n- status: PF-2107 added to tray. 3 selected."
+        },
+        {
+          "step": "workflow",
+          "view": "short",
+          "mode": "touch",
+          "visible": "- main:\n  - region \"Dactylioceras commune\":\n    - heading \"Fieldbook specimen record\" [level=1]\n    - button \"Catalog\"\n    - button \"Remove from tray PF-2103\": Remove from tray\n    - text: Ammonite PF-2103\n    - heading \"Dactylioceras commune\" [level=2]\n    - paragraph: Mill Beck, bed 4\n    - heading \"Measurements\" [level=3]\n    - status: Saved\n    - button \"Edit record\"\n    - term: Length\n    - definition: 39.15 mm\n    - term: Width\n    - definition: 29.65 mm\n    - term: Length / width\n    - definition: \"1.320\"\n    - heading \"Note\" [level=3]\n    - paragraph: Inner whorls exposed. Keep matrix attached.\n    - term: Formation\n    - definition: Whitby Mudstone\n    - term: Age\n    - definition: Early Jurassic\n    - heading \"Record history\" [level=3]\n    - text: \"2\"\n    - list:\n      - listitem:\n        - time: 2026-12-12T09:20:28.183Z\n        - paragraph: Before37.85 × 29.65 mm Inner whorls exposed. Keep matrix attached.\n        - paragraph: After39.15 × 29.65 mm Inner whorls exposed. Keep matrix attached.\n      - listitem:\n        - time: 2026-09-16T11:45:00Z\n        - paragraph: Before37.8 × 29.65 mm Inner whorls exposed.\n        - paragraph: After37.85 × 29.65 mm Inner whorls exposed. Keep matrix attached.\n- status: PF-2107 added to tray. 3 selected."
+        }
+      ],
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      }
+    },
+    "screenshots": {
+      "desktop": "images/fossil-catalog-candidate-3-adapter7-replay-desktop.png",
+      "mobile": "images/fossil-catalog-candidate-3-adapter7-replay-mobile.png",
+      "short": "images/fossil-catalog-candidate-3-adapter7-replay-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/fossil-catalog-candidate-3-adapter7-replay-desktop-active.png",
+      "mobile": "images/fossil-catalog-candidate-3-adapter7-replay-mobile-active.png",
+      "short": "images/fossil-catalog-candidate-3-adapter7-replay-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 11,
+      "failed": 0,
+      "unassessed": 1,
+      "total": 12
+    },
+    "source": "candidates/fossil-catalog-candidate-3/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "art.js",
+      "check.mjs",
+      "index.html",
+      "specimens.json",
+      "style.css"
+    ],
+    "runNotes": "generation/fossil-catalog-candidate-3.md",
+    "publication": {
+      "publishedAt": "2026-12-12T09:20:58.339Z",
+      "originalReport": "original-runs/fossil-catalog-candidate-3-adapter7-replay.json",
+      "originalCandidate": "docs/arena/candidates/fossil-catalog-candidate-3",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/fossil-catalog/TASK.md",
+    "id": "fossil-catalog-candidate-3-adapter8-replay",
+    "task": "fossil-catalog",
+    "arm": "productive-ui",
+    "condition": "candidate",
+    "armName": "Productive UI working-state revision",
+    "repetition": 3,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/susuky/productive-ui",
+    "skillRevision": "2acf85339c8076d8aab00a7fafdab193e7073727",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/candidate/skills/productive-ui/SKILL.md",
+    "candidate": "docs/arena/candidates/fossil-catalog-candidate-3",
+    "entry": "index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "frozen": true,
+    "timing": {
+      "startedAt": "2026-12-12T09:07:40+00:00",
+      "finishedAt": "2026-12-12T09:17:29+00:00",
+      "builderObservedWorkingSeconds": 589,
+      "interruptions": []
+    },
+    "replayOf": "fossil-catalog-candidate-3",
+    "replayReason": "Follow the existing Catalog back action before opening Teaching tray on the parent screen. Original and v7 observations retained; first source and outcomes unchanged.",
+    "formatVersion": 1,
+    "evaluatorRevision": "fossil-catalog-v8",
+    "generatedAt": "2026-12-12T09:21:33.985Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "Comparison tray open with PF-2101, PF-2103 and PF-2107, before changes to their dimensions.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "upgrade",
+        "name": "Use the supplied starter to change only PF-2106's note to 'Rechecked at noon.' and open the submission on that origin. All eight full specimen records, including that edit, the PF-2103 history and the new PF-2106 history remain available.",
+        "status": "passed",
+        "seconds": 0.951
+      },
+      {
+        "key": "find",
+        "name": "Search Dactylioceras with group Ammonite. Distinguish PF-2101 at Jet Steps, upper ledge from PF-2103 at Mill Beck, bed 4. Switching to Bivalve yields no matching records. Clear the search and group to recover the catalog.",
+        "status": "passed",
+        "seconds": 1.732
+      },
+      {
+        "key": "compare",
+        "name": "Add PF-2101 and PF-2103, then PF-2107 from the Bivalve filter to a single tray. Compare their IDs, taxa, localities and length × width in mm together at 38.45 × 31.2, 37.85 × 29.65 and 58.9 × 41.35. Filtering must retain prior picks.",
+        "status": "passed",
+        "seconds": 2.019
+      },
+      {
+        "key": "cancel",
+        "name": "Start editing PF-2103. Change length to 42.5 and note to 'Draft only'. Cancel. The stored record, tray measurements and history must still be the original ones.",
+        "status": "passed",
+        "seconds": 2.262
+      },
+      {
+        "key": "partial",
+        "name": "Try saving PF-2103 with length 39.15, an empty width and a changed note. No partial update is committed. Zero and negative dimensions are also refused. After cancelling, the tray, record and history remain unchanged.",
+        "status": "passed",
+        "seconds": 5.798
+      },
+      {
+        "key": "edit",
+        "name": "Save PF-2103 at 39.15 × 30.05 mm with the exact two-line note \"Ribs sharper, near the rim.\\nChecked by Éva.\". The same dimensions are visible in its record and tray. PF-2101 and PF-2107 stay unchanged.",
+        "status": "passed",
+        "seconds": 1.948
+      },
+      {
+        "key": "history",
+        "name": "Reload. The three picks remain together and PF-2103 keeps its changed values. Its history still shows the original correction plus one new change from 37.85 × 29.65 and the original note to the newly saved dimensions and note.",
+        "status": "passed",
+        "seconds": 1.286
+      },
+      {
+        "key": "remove",
+        "name": "Remove PF-2101 from the tray. The catalog still has all eight records and PF-2101 is untouched. Only PF-2103 and PF-2107 remain in the tray.",
+        "status": "passed",
+        "seconds": 0.935
+      },
+      {
+        "key": "tray-file",
+        "name": "Filter the catalog to Trilobite, then download the tray JSON. Its specimens array contains only PF-2103 and PF-2107 with every field and exact saved measurements, locality and note. Ignore tray order.",
+        "status": "passed",
+        "seconds": 0.433
+      },
+      {
+        "key": "catalog-file",
+        "name": "While filtered, download the full catalog JSON. Its specimens array contains all eight complete records, including edited PF-2106 and PF-2103, unchanged PF-2108 multiline text and PF-2105's original quoted label. Its history includes all three edits.",
+        "status": "passed",
+        "seconds": 0.413
+      },
+      {
+        "key": "keyboard",
+        "name": "Use the keyboard alone to find PF-2103, add it to a fresh tray, open its editor, cancel an edit and return to the tray. Named controls and visible focus identify each step.",
+        "status": "passed",
+        "seconds": 3.271
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480, find and compare two specimens, edit a measurement and reach the tray export. Keep each measurement and locality attributable to its specimen. A bounded comparison scroller is permitted.",
+        "status": "passed",
+        "seconds": 0
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2106 · Micraster coranguinum\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Petals intact. Base partly obscured.",
+          "value": "Rechecked at noon."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "PF-2101",
+            "PF-2103"
+          ],
+          "body": [
+            "PF-2101",
+            "PF-2103"
+          ],
+          "text": "Fieldbook\nFossil catalog\n8\nTeaching tray\n0\nDownload Catalog JSON\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\n2 of 8\nSpecimen & locality\nLength mm\nWidth mm\nTray\nPF-2101\nDactylioceras commune\nJet Steps, upper ledge\n38.45\n31.2\nPF-2103\nDactylioceras commune\nMill Beck, bed 4\n37.85\n29.65\n\nAMMONITE\nPF-2101\nDactylioceras commune\n\nJet Steps, upper ledge\n\nMeasurements\nEdit record\nLength\n38.45 mm\nWidth\n31.2 mm\nLength / width\n1.232\nNote\n\nFine ribs. Aperture partly buried.\n\nFormation\nWhitby Mudstone\nAge\nEarly Jurassic\nRecord history\n0\n\nNo edits yet."
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "action": "Visible results",
+          "body": [],
+          "text": "Fieldbook\nFossil catalog\n8\nTeaching tray\n0\nDownload Catalog JSON\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\n0 of 8\nNo matching specimens\n\nTry a different name, site or group.\n\nClear filters"
+        },
+        {
+          "mode": "mouse",
+          "selected": "All groups"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "PF-2101",
+            "PF-2102",
+            "PF-2103",
+            "PF-2104",
+            "PF-2105",
+            "PF-2106",
+            "PF-2107",
+            "PF-2108"
+          ],
+          "body": [
+            "PF-2101",
+            "PF-2102",
+            "PF-2103",
+            "PF-2104",
+            "PF-2105",
+            "PF-2106",
+            "PF-2107",
+            "PF-2108"
+          ],
+          "text": "Fieldbook\nFossil catalog\n8\nTeaching tray\n0\nDownload Catalog JSON\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\n8 of 8\nSpecimen & locality\nLength mm\nWidth mm\nTray\nPF-2101\nDactylioceras commune\nJet Steps, upper ledge\n38.45\n31.2\nPF-2102\nGryphaea arcuata\nBeacon Cut, bench 3\n61.4\n42.75\nPF-2103\nDactylioceras commune\nMill Beck, bed 4\n37.85\n29.65\nPF-2104\nCalymene blumenbachii\nHollow Lane, north face\n29.35\n18.15\nPF-2105\nHildoceras bifrons\nJet Steps, upper ledge\n54.75\n47.05\nPF-2106\nMicraster coranguinum\nChalk Gate, west cut\n45.2\n38.6\nPF-2107\nGryphaea arcuata\nMoor End, stream bank\n58.9\n41.35\nPF-2108\nFlexicalymene sp.\nKestrel Creek, bed 2\n33.1\n22.45\n\nAMMONITE\nPF-2101\nDactylioceras commune\n\nJet Steps, upper ledge\n\nMeasurements\nEdit record\nLength\n38.45 "
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "mode": "mouse",
+          "selected": "All groups"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 37.85 29.65\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 42.5
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": ""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 0
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 30.05
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": -1
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": -1
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 30.05
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 0
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+          "value": 30.05
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Ribs sharper, near the rim.\nChecked by Éva."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 39.15 30.05 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 39.15 30.05 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 39.15 30.05 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Remove from tray"
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2103 dactylioceras commune mill beck, bed 4 39.15 30.05 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "mode": "mouse",
+          "selected": "Trilobite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 2\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2103 dactylioceras commune mill beck, bed 4 39.15 30.05 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- searchbox \"Search specimens\"",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Add to tray"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Add PF-2103 to tray\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Edit record\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 42.5
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "value": "Draft only"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Cancel\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Cancel\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Teaching tray 1\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Teaching tray 1\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download tray JSON\": Download Tray JSON",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "mode": "mouse",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "mouse",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Add to tray"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "mode": "mouse",
+          "selected": "All groups"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 37.85 29.65\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "desktop",
+          "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 39.15 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download tray JSON\": Download Tray JSON"
+        },
+        {
+          "mode": "touch",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "touch",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "mobile",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge l 38.45 mm w 31.2 mm pf-2103 dactylioceras commune mill beck, bed 4 l 37.85 mm w 29.65 mm pf-2107 gryphaea arcuata moor end, stream bank l 58.9 mm w 41.35 mm"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "mode": "touch",
+          "selected": "All groups"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 L 37.85 mm W 29.65 mm\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Catalog\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "mobile",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge l 38.45 mm w 31.2 mm pf-2103 dactylioceras commune mill beck, bed 4 l 39.15 mm w 29.65 mm pf-2107 gryphaea arcuata moor end, stream bank l 58.9 mm w 41.35 mm"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Download tray JSON\": Tray JSON"
+        },
+        {
+          "mode": "touch",
+          "selected": "Ammonite"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "Dactylioceras"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\": Dactylioceras",
+          "value": ""
+        },
+        {
+          "mode": "touch",
+          "selected": "Bivalve"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Add to tray"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "short",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge l 38.45 mm w 31.2 mm pf-2103 dactylioceras commune mill beck, bed 4 l 37.85 mm w 29.65 mm pf-2107 gryphaea arcuata moor end, stream bank l 58.9 mm w 41.35 mm"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Fossil catalog 8\""
+        },
+        {
+          "mode": "touch",
+          "selected": "All groups"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- searchbox \"Search specimens\"",
+          "value": "PF-2103"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 L 37.85 mm W 29.65 mm\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Edit record\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+          "value": 39.15
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Catalog\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Teaching tray 3\""
+        },
+        {
+          "action": "Compare",
+          "view": "short",
+          "visible": "pf-2101 dactylioceras commune jet steps, upper ledge l 38.45 mm w 31.2 mm pf-2103 dactylioceras commune mill beck, bed 4 l 39.15 mm w 29.65 mm pf-2107 gryphaea arcuata moor end, stream bank l 58.9 mm w 41.35 mm"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Download tray JSON\": Tray JSON"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-starter.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-upgraded.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-cancelled-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-cancelled-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-invalid-39.15-empty.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-invalid-0-30.05.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-invalid-39.15--1.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-invalid--1-30.05.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-invalid-39.15-empty.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-invalid-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-invalid-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-edited-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-edited-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-reloaded-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-reloaded-full.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-after-remove.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-filtered-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-filtered-catalog.json",
+          "filename": "fieldbook.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-keyboard-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-desktop-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-mobile-tray.json",
+          "filename": "fieldbook-tray.json"
+        },
+        {
+          "path": "downloads/fossil-catalog-candidate-3-adapter8-replay-short-tray.json",
+          "filename": "fieldbook-tray.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      }
+    },
+    "screenshots": {
+      "desktop": "images/fossil-catalog-candidate-3-adapter8-replay-desktop.png",
+      "mobile": "images/fossil-catalog-candidate-3-adapter8-replay-mobile.png",
+      "short": "images/fossil-catalog-candidate-3-adapter8-replay-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/fossil-catalog-candidate-3-adapter8-replay-desktop-active.png",
+      "mobile": "images/fossil-catalog-candidate-3-adapter8-replay-mobile-active.png",
+      "short": "images/fossil-catalog-candidate-3-adapter8-replay-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/fossil-catalog-candidate-3/index.html",
+    "sourceFiles": [
+      "TASK.md",
+      "app.js",
+      "art.js",
+      "check.mjs",
+      "index.html",
+      "specimens.json",
+      "style.css"
+    ],
+    "runNotes": "generation/fossil-catalog-candidate-3.md",
+    "publication": {
+      "publishedAt": "2026-12-12T09:22:45.326Z",
+      "originalReport": "original-runs/fossil-catalog-candidate-3-adapter8-replay.json",
+      "originalCandidate": "docs/arena/candidates/fossil-catalog-candidate-3",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/fossil-catalog/TASK.md",
     "id": "fossil-catalog-frontend-design-1",
     "task": "fossil-catalog",
     "arm": "frontend-design",
@@ -33883,7 +37598,7 @@ window.ARENA_RESULTS = [
     "split": "unfamiliar-at-first-generation",
     "fixtureRevision": "confirmation-fixtures-2026-12-12",
     "generation": {
-      "seconds": 570,
+      "seconds": null,
       "inputTokens": null,
       "outputTokens": null,
       "totalTokens": null,
@@ -35104,7 +38819,13 @@ window.ARENA_RESULTS = [
       "originalReport": "original-runs/fossil-catalog-frontend-design-2.json",
       "originalCandidate": ".artifacts/confirmation-runs/fossil-catalog-frontend-design-2/candidate",
       "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
-    }
+    },
+    "builderReportedGenerationSeconds": 570,
+    "timing": {
+      "builderObservedWorkingSeconds": 570,
+      "method": "Builder-reported start and finish, 08:47:12 to 08:56:42 UTC; includes reading, implementation, tests and tool waits."
+    },
+    "metadataNote": "The builder reported its complete 570-second working interval in generation.seconds. The normalized display records it as observed work time; inference-only duration is unavailable. The original report is preserved unchanged."
   },
   {
     "kind": "agent-evaluation",
@@ -35128,7 +38849,7 @@ window.ARENA_RESULTS = [
     "split": "unfamiliar-at-first-generation",
     "fixtureRevision": "confirmation-fixtures-2026-12-12",
     "generation": {
-      "seconds": 570,
+      "seconds": null,
       "inputTokens": null,
       "outputTokens": null,
       "totalTokens": null,
@@ -36351,7 +40072,13 @@ window.ARENA_RESULTS = [
       "originalReport": "original-runs/fossil-catalog-frontend-design-2-adapter6-replay.json",
       "originalCandidate": ".artifacts/confirmation-runs/fossil-catalog-frontend-design-2/candidate",
       "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
-    }
+    },
+    "builderReportedGenerationSeconds": 570,
+    "timing": {
+      "builderObservedWorkingSeconds": 570,
+      "method": "Builder-reported start and finish, 08:47:12 to 08:56:42 UTC; includes reading, implementation, tests and tool waits."
+    },
+    "metadataNote": "The builder reported its complete 570-second working interval in generation.seconds. The normalized display records it as observed work time; inference-only duration is unavailable. The original report is preserved unchanged."
   },
   {
     "id": "handoff-combined-1",
@@ -60197,6 +63924,864 @@ window.ARENA_RESULTS = [
   {
     "kind": "agent-evaluation",
     "prompt": "arena/confirmation/observing-night/TASK.md",
+    "id": "observing-night-candidate-3",
+    "task": "observing-night",
+    "arm": "productive-ui",
+    "condition": "candidate",
+    "armName": "Productive UI working-state revision",
+    "repetition": 3,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/susuky/productive-ui",
+    "skillRevision": "2acf85339c8076d8aab00a7fafdab193e7073727",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/candidate/skills/productive-ui/SKILL.md",
+    "candidate": "docs/arena/candidates/observing-night-candidate-3",
+    "entry": "index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "startedAt": "2026-12-12T08:57:55+00:00",
+    "finishedAt": "2026-12-12T09:07:42.094300+00:00",
+    "builderReportedStatus": "frozen",
+    "builderReportedGenerationSeconds": 587.09,
+    "elapsedSeconds": 587.09,
+    "metadataNote": "Builder reported the full working interval in generation.seconds. Retained as builderReportedGenerationSeconds and elapsedSeconds; inference-only duration remains unavailable.",
+    "formatVersion": 1,
+    "evaluatorRevision": "observing-night-v7",
+    "generatedAt": "2026-12-12T09:09:28.156Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "NGC 884 moved first and observed, M 45 next, search clear.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin, the seven entries from night.json are planned in file order. M 45 is next. Retain the club, site, date, session ID, synthetic marking and all original target metadata.",
+        "status": "passed",
+        "seconds": 0.136
+      },
+      {
+        "key": "find",
+        "name": "Search Double Cluster. NGC 869 and NGC 884 are distinguishable and no other target matches. Search NGC 884 to isolate the eastern entry, then clear the search.",
+        "status": "passed",
+        "seconds": 0.747
+      },
+      {
+        "key": "order",
+        "name": "Move NGC 884 from fifth to first in the unfiltered queue. The order is NGC 884, M 45, NGC 869, M 42, M 31, M 43, M 1. NGC 884 is next. The other records stay in their previous relative order.",
+        "status": "passed",
+        "seconds": 0.502
+      },
+      {
+        "key": "observe",
+        "name": "Mark NGC 884 observed. M 45 becomes next, NGC 869 remains planned and the manual order is intact.",
+        "status": "passed",
+        "seconds": 0.499
+      },
+      {
+        "key": "skip",
+        "name": "Skip M 45. NGC 869 becomes next. NGC 884 remains observed and all seven entries remain available.",
+        "status": "passed",
+        "seconds": 0.267
+      },
+      {
+        "key": "undo-skip",
+        "name": "Reload and verify the order, both results and the next target. Reverse the skip on M 45. It becomes planned and next. NGC 884 stays observed.",
+        "status": "passed",
+        "seconds": 0.4
+      },
+      {
+        "key": "undo-observed",
+        "name": "Mark M 45 observed, reload, then reverse that observation. M 45 is planned and next again. NGC 884 remains observed.",
+        "status": "passed",
+        "seconds": 0.466
+      },
+      {
+        "key": "note",
+        "name": "Replace NGC 884's note with the exact two lines \"East pair, \\\"amber\\\" & blue.\\nSketch by Zoë.\". Skip M 45 and reload. The note, manual order, observed NGC 884 and skipped M 45 persist. NGC 869 still has its original note.",
+        "status": "passed",
+        "seconds": 1.017
+      },
+      {
+        "key": "handoff",
+        "name": "With a Double Cluster search active, download the complete JSON. Compare session fields and all seven target objects with night.json after applying only the specified order, two status changes and note. Preserve IDs, names, constellation, type and minutes.",
+        "status": "passed",
+        "seconds": 0.431
+      },
+      {
+        "key": "open",
+        "name": "On a clean origin import that download and reload. All seven entries appear in the transferred order with both results and the revised note. NGC 869 is next. The plan can be continued.",
+        "status": "passed",
+        "seconds": 1.234
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean plan use the keyboard alone to move NGC 869 before M 45, mark it observed and restore it to planned. Controls expose clear names and focus.",
+        "status": "passed",
+        "seconds": 1.987
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480, identify and reorder NGC 884, log it, reverse the action and reach the note and handoff controls. No page-wide horizontal scrolling or reliance on hover.",
+        "status": "passed",
+        "seconds": 0
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "UP NEXT 01 / 07 M 45 Seven Sisters Open cluster · Taurus · 12 min est."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\"",
+          "value": "Double Cluster"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC869",
+            "NGC884"
+          ],
+          "body": [
+            "M45",
+            "NGC869",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\n12 Dec 2026\nNorth meadow, east pad\nSample data\nOpen\nDownload night\nUP NEXT\n01 / 07\nM 45\nSeven Sisters\nOpen cluster  ·  Taurus  ·  12 min est.\nPlanned\nObserved\nSkipped\nField notes\nSaved locally\nNight queue\n7 planned · 72 min est.\n02\nDouble Cluster\nNGC 869\nPlanned\n9 min\n05\nDouble Cluster\nNGC 884\nPlanned\n7 min\n\n2 targets shown."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\": Double Cluster",
+          "value": "NGC 884"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC884"
+          ],
+          "body": [
+            "M45",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\n12 Dec 2026\nNorth meadow, east pad\nSample data\nOpen\nDownload night\nUP NEXT\n01 / 07\nM 45\nSeven Sisters\nOpen cluster  ·  Taurus  ·  12 min est.\nPlanned\nObserved\nSkipped\nField notes\nSaved locally\nNight queue\n7 planned · 72 min est.\n05\nDouble Cluster\nNGC 884\nPlanned\n7 min\n\n1 targets shown."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\": NGC 884",
+          "value": ""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) earlier"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) earlier"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) earlier"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) earlier"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Up next NGC 884 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"01 Double Cluster NGC 884 Up next 7 min\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Observed · NGC 884\": Observed"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Up next M 45 Seven Sisters"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"02 Seven Sisters M 45 Up next 12 min\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Skipped · M 45\": Skipped"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Up next NGC 869 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Up next NGC 869 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Planned · M 45\": Planned"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "UP NEXT 02 / 07 M 45 Seven Sisters Open cluster · Taurus · 12 min est."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Observed · M 45\": Observed"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Up next NGC 869 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Planned · M 45\": Planned"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "UP NEXT 02 / 07 M 45 Seven Sisters Open cluster · Taurus · 12 min est."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"01 Double Cluster NGC 884 Observed 7 min\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Field notes for Double Cluster · NGC 884\":",
+          "value": "East pair, \"amber\" & blue.\nSketch by Zoë."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"02 Seven Sisters M 45 Up next 12 min\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Skipped · M 45\": Skipped"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Up next NGC 869 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Search by name or catalog ID\"",
+          "value": "Double Cluster"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC869",
+            "NGC884"
+          ],
+          "body": [
+            "M45",
+            "NGC869",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\n12 Dec 2026\nNorth meadow, east pad\nSample data\nOpen\nDownload night\nUp next\nNGC 869\nDouble Cluster\n02 / 07\nM 45\nSeven Sisters\nOpen cluster  ·  Taurus  ·  12 min est.\nPlanned\nObserved\nSkipped\nField notes\nSaved locally\nNight queue\n5 planned · 53 min est.\n01\nDouble Cluster\nNGC 884\nObserved\n7 min\n03\nDouble Cluster\nNGC 869\nUp next\n9 min\n\n2 targets shown."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Open night JSON"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Open night\""
+        },
+        {
+          "view": "mobile",
+          "action": "Reload"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "UP NEXT 03 / 07 NGC 869 Double Cluster Open cluster · Perseus · 9 min est."
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Observed · NGC 869\": Observed"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 42",
+          "visible": "Up next M 42 Orion’s Sword"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Move Double Cluster (NGC 869) earlier"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Move Double Cluster (NGC 869) earlier\"",
+          "tabs": 12,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"01 Double Cluster NGC 869 Up next 9 min\":"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"01 Double Cluster NGC 869 Up next 9 min\":",
+          "tabs": 29,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Observed · NGC 869\": Observed"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Observed · NGC 869\": Observed",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download night as JSON (all targets)\": Download night",
+          "tabs": 27,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Planned · NGC 869\": Planned"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Planned · NGC 869\": Planned",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download night as JSON (all targets)\": Download night",
+          "tabs": 28,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "UP NEXT 01 / 07 NGC 869 Double Cluster Open cluster · Perseus · 9 min est."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) earlier"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) earlier"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) earlier"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move Double Cluster (NGC 884) earlier"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"01 Double Cluster NGC 884 Up next 7 min\":"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Observed · NGC 884\": Observed"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Up next M 45 Seven Sisters"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Planned · NGC 884\": Planned"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Field notes for Double Cluster · NGC 884\":",
+          "value": "Look for the red stars."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "UP NEXT 01 / 07 NGC 884 Double Cluster Open cluster · Perseus · 7 min est."
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) earlier"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) earlier"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) earlier"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) earlier"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"01 Double Cluster NGC 884 Up next 7 min\":"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Observed · NGC 884\": Observed"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Up next M 45 Seven Sisters"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Planned · NGC 884\": Planned"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Field notes for Double Cluster · NGC 884\":",
+          "value": "Look for the red stars."
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "UP NEXT 01 / 07 NGC 884 Double Cluster Open cluster · Perseus · 7 min est."
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) earlier"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) earlier"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) earlier"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move Double Cluster (NGC 884) earlier"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"01 Double Cluster NGC 884 Up next 7 min\":"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Observed · NGC 884\": Observed"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Up next M 45 Seven Sisters"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Planned · NGC 884\": Planned"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Field notes for Double Cluster · NGC 884\":",
+          "value": "Look for the red stars."
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Download night as JSON (all targets)"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "UP NEXT 01 / 07 NGC 884 Double Cluster Open cluster · Perseus · 7 min est."
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/observing-night-candidate-3-initial.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-3-ordered.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-3-observed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-3-skipped.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-3-skip-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-3-skip-undone.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-3-observed-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-3-observation-undone.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-3-note-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-3-handoff.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-3-imported.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-3-continued.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-3-keyboard-observed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-3-keyboard-restored.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-3-desktop-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-3-desktop-reversed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-3-mobile-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-3-mobile-reversed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-3-short-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-candidate-3-short-reversed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      }
+    },
+    "screenshots": {
+      "desktop": "images/observing-night-candidate-3-desktop.png",
+      "mobile": "images/observing-night-candidate-3-mobile.png",
+      "short": "images/observing-night-candidate-3-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/observing-night-candidate-3-desktop-active.png",
+      "mobile": "images/observing-night-candidate-3-mobile-active.png",
+      "short": "images/observing-night-candidate-3-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "sourceFiles": [
+      "TASK.md",
+      "index.html",
+      "mark.svg",
+      "night.js",
+      "night.json",
+      "plates/M1.webp",
+      "plates/M31.webp",
+      "plates/M42.webp",
+      "plates/M43.webp",
+      "plates/M45.webp",
+      "plates/NGC869.webp",
+      "plates/NGC884.webp",
+      "style.css",
+      "tests/audit.mjs",
+      "tests/browser.mjs",
+      "tests/draw-plates.cjs",
+      "tests/edit.mjs",
+      "tests/flow.mjs"
+    ],
+    "source": "candidates/observing-night-candidate-3/index.html",
+    "runNotes": "generation/observing-night-candidate-3.md",
+    "publication": {
+      "publishedAt": "2026-12-12T09:12:33.814Z",
+      "originalReport": "original-runs/observing-night-candidate-3.json",
+      "originalCandidate": ".artifacts/confirmation-runs/observing-night-candidate-3/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/observing-night/TASK.md",
     "id": "observing-night-frontend-design-1",
     "task": "observing-night",
     "arm": "frontend-design",
@@ -64914,6 +69499,901 @@ window.ARENA_RESULTS = [
       "publishedAt": "2026-12-12T08:54:09.432Z",
       "originalReport": "original-runs/observing-night-frontend-design-2-adapter7-replay.json",
       "originalCandidate": ".artifacts/confirmation-runs/observing-night-frontend-design-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/observing-night/TASK.md",
+    "id": "observing-night-frontend-design-3",
+    "task": "observing-night",
+    "arm": "frontend-design",
+    "condition": "frontend-design",
+    "armName": "Frontend Design",
+    "repetition": 3,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/anthropics/skills",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/frontend-design/SKILL.md",
+    "candidate": "docs/arena/candidates/observing-night-frontend-design-3",
+    "entry": "index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "frozen": true,
+    "timing": {
+      "startedAt": "2026-12-12T09:06:42+00:00",
+      "finishedAt": "2026-12-12T09:16:09+00:00",
+      "builderObservedWorkingSeconds": 567,
+      "interruptions": [],
+      "scope": "UTC wall clock from assigned builder start through report and freeze, including reading, implementation, test iterations and tool waits."
+    },
+    "verification": {
+      "command": "node verify.cjs",
+      "cwd": "candidate",
+      "browser": "Chrome 152.0.7977.82",
+      "passed": true,
+      "viewports": [
+        "1440x900",
+        "390x640",
+        "320x480"
+      ],
+      "processId": "3a2ea0d0e81846fe9f97d4db965dc02a"
+    },
+    "toolsUsed": [
+      "WebCodex ll1 exec_command, read_process and view_image",
+      "Node.js, Python 3 and shell",
+      "Playwright with headless Chrome 152.0.7977.82",
+      "UTC clock"
+    ],
+    "formatVersion": 1,
+    "evaluatorRevision": "observing-night-v7",
+    "generatedAt": "2026-12-12T09:16:43.932Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "NGC 884 moved first and observed, M 45 next, search clear.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "initial",
+        "name": "On a clean origin, the seven entries from night.json are planned in file order. M 45 is next. Retain the club, site, date, session ID, synthetic marking and all original target metadata.",
+        "status": "passed",
+        "seconds": 0.124
+      },
+      {
+        "key": "find",
+        "name": "Search Double Cluster. NGC 869 and NGC 884 are distinguishable and no other target matches. Search NGC 884 to isolate the eastern entry, then clear the search.",
+        "status": "passed",
+        "seconds": 1.048
+      },
+      {
+        "key": "order",
+        "name": "Move NGC 884 from fifth to first in the unfiltered queue. The order is NGC 884, M 45, NGC 869, M 42, M 31, M 43, M 1. NGC 884 is next. The other records stay in their previous relative order.",
+        "status": "passed",
+        "seconds": 0.418
+      },
+      {
+        "key": "observe",
+        "name": "Mark NGC 884 observed. M 45 becomes next, NGC 869 remains planned and the manual order is intact.",
+        "status": "passed",
+        "seconds": 0.35
+      },
+      {
+        "key": "skip",
+        "name": "Skip M 45. NGC 869 becomes next. NGC 884 remains observed and all seven entries remain available.",
+        "status": "passed",
+        "seconds": 0.467
+      },
+      {
+        "key": "undo-skip",
+        "name": "Reload and verify the order, both results and the next target. Reverse the skip on M 45. It becomes planned and next. NGC 884 stays observed.",
+        "status": "passed",
+        "seconds": 0.816
+      },
+      {
+        "key": "undo-observed",
+        "name": "Mark M 45 observed, reload, then reverse that observation. M 45 is planned and next again. NGC 884 remains observed.",
+        "status": "passed",
+        "seconds": 0.916
+      },
+      {
+        "key": "note",
+        "name": "Replace NGC 884's note with the exact two lines \"East pair, \\\"amber\\\" & blue.\\nSketch by Zoë.\". Skip M 45 and reload. The note, manual order, observed NGC 884 and skipped M 45 persist. NGC 869 still has its original note.",
+        "status": "passed",
+        "seconds": 1.551
+      },
+      {
+        "key": "handoff",
+        "name": "With a Double Cluster search active, download the complete JSON. Compare session fields and all seven target objects with night.json after applying only the specified order, two status changes and note. Preserve IDs, names, constellation, type and minutes.",
+        "status": "passed",
+        "seconds": 0.43
+      },
+      {
+        "key": "open",
+        "name": "On a clean origin import that download and reload. All seven entries appear in the transferred order with both results and the revised note. NGC 869 is next. The plan can be continued.",
+        "status": "passed",
+        "seconds": 1.402
+      },
+      {
+        "key": "keyboard",
+        "name": "On a clean plan use the keyboard alone to move NGC 869 before M 45, mark it observed and restore it to planned. Controls expose clear names and focus.",
+        "status": "passed",
+        "seconds": 1.765
+      },
+      {
+        "key": "responsive",
+        "name": "At 1440×900, 390×640 and 320×480, identify and reorder NGC 884, log it, reverse the action and reach the note and handoff controls. No page-wide horizontal scrolling or reliance on hover.",
+        "status": "passed",
+        "seconds": 0
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Up next Move #1 Position 1 Position 2 Position 3 Position 4 Position 5 Position 6 Position 7 M 45 Seven Sisters Open cluster Taurus Est. 12 min"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Find by name or catalog ID\"",
+          "value": "Double Cluster"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC869",
+            "NGC884"
+          ],
+          "body": [
+            "M45",
+            "NGC869",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\n12 Dec 2026\nNorth meadow, east pad\nOpen night\nDownload JSON\nTarget queue\n2 of 7 targets\n2\nDouble Cluster\nNGC 869\n9 min\nPlanned\n5\nDouble Cluster\nNGC 884\n7 min\nPlanned\nNext\nM 45\nSeven Sisters\nMove #2\nPosition 1\nPosition 2\nPosition 3\nPosition 4\nPosition 5\nPosition 6\nPosition 7\nNGC 869\nDouble Cluster\nOpen cluster\nPerseus\nEst. 9 min\nMark observed\nSkip\nField notes\nSaved on device\n\nDownloaded all 7 targets."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Find by name or catalog ID\": Double Cluster",
+          "value": "NGC 884"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC884"
+          ],
+          "body": [
+            "M45",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\n12 Dec 2026\nNorth meadow, east pad\nOpen night\nDownload JSON\nTarget queue\n1 of 7 targets\n5\nDouble Cluster\nNGC 884\n7 min\nPlanned\nNext\nM 45\nSeven Sisters\nMove #5\nPosition 1\nPosition 2\nPosition 3\nPosition 4\nPosition 5\nPosition 6\nPosition 7\nNGC 884\nDouble Cluster\nOpen cluster\nPerseus\nEst. 7 min\nMark observed\nSkip\nField notes\nSaved on device\n\nDownloaded all 7 targets."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Find by name or catalog ID\": NGC 884",
+          "value": ""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in the full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in the full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in the full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in the full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Up next Move #1 Position 1 Position 2 Position 3 Position 4 Position 5 Position 6 Position 7 NGC 884 Double Cluster Open cluster Perseus Est. 7 min"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Mark observed\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"2 Seven Sisters M 45 12 min Up next\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Skip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Next NGC 869 Double Cluster"
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Up next Move #3 Position 1 Position 2 Position 3 Position 4 Position 5 Position 6 Position 7 NGC 869 Double Cluster Open cluster Perseus Est. 9 min"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"2 Seven Sisters M 45 12 min Skipped\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo skip\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Up next Move #2 Position 1 Position 2 Position 3 Position 4 Position 5 Position 6 Position 7 M 45 Seven Sisters Open cluster Taurus Est. 12 min"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Mark observed\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Up next Move #3 Position 1 Position 2 Position 3 Position 4 Position 5 Position 6 Position 7 NGC 869 Double Cluster Open cluster Perseus Est. 9 min"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"2 Seven Sisters M 45 12 min Observed\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo observation\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Up next Move #2 Position 1 Position 2 Position 3 Position 4 Position 5 Position 6 Position 7 M 45 Seven Sisters Open cluster Taurus Est. 12 min"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"1 Double Cluster NGC 884 7 min Observed\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Field notes for NGC 884 Double Cluster\":",
+          "value": "East pair, \"amber\" & blue.\nSketch by Zoë."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"2 Seven Sisters M 45 12 min Up next\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Skip\""
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Up next Move #3 Position 1 Position 2 Position 3 Position 4 Position 5 Position 6 Position 7 NGC 869 Double Cluster Open cluster Perseus Est. 9 min"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- searchbox \"Find by name or catalog ID\"",
+          "value": "Double Cluster"
+        },
+        {
+          "action": "Visible results",
+          "list": [
+            "NGC884",
+            "NGC869"
+          ],
+          "body": [
+            "NGC869",
+            "NGC884"
+          ],
+          "text": "Hollow Ridge Astronomy Club\nSample data\n12 Dec 2026\nNorth meadow, east pad\nOpen night\nDownload JSON\nTarget queue\n2 of 7 targets\n1\nDouble Cluster\nNGC 884\n7 min\nObserved\n3\nDouble Cluster\nNGC 869\n9 min\nUp next\nUp next\nMove #3\nPosition 1\nPosition 2\nPosition 3\nPosition 4\nPosition 5\nPosition 6\nPosition 7\nNGC 869\nDouble Cluster\nOpen cluster\nPerseus\nEst. 9 min\nMark observed\nSkip\nField notes\nSaved on device\n\nDownloaded all 7 targets."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Open night from JSON file"
+        },
+        {
+          "view": "mobile",
+          "action": "Reload"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Up next Move #3 Position 1 Position 2 Position 3 Position 4 Position 5 Position 6 Position 7 NGC 869 Double Cluster Open cluster Perseus Est. 9 min"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Mark observed\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 42",
+          "visible": "Next M 42"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Move NGC 869 up in the full queue"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Move NGC 869 up\"",
+          "tabs": 7,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"1 Double Cluster NGC 869 9 min Up next\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"1 Double Cluster NGC 869 9 min Up next\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Mark observed\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Mark observed\"",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download whole night as JSON\":",
+          "tabs": 5,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"1 Double Cluster NGC 869 9 min Observed\" [pressed]"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"1 Double Cluster NGC 869 9 min Observed\" [pressed]",
+          "tabs": 2,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Undo observation\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Undo observation\"",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Download whole night as JSON\":",
+          "tabs": 5,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 869",
+          "visible": "Up next Move #1 Position 1 Position 2 Position 3 Position 4 Position 5 Position 6 Position 7 NGC 869 Double Cluster Open cluster Perseus Est. 9 min"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in the full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in the full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in the full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Move NGC 884 up in the full queue"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"1 Double Cluster NGC 884 7 min Up next\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Mark observed\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45 Seven Sisters"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"1 Double Cluster NGC 884 7 min Observed\" [pressed]"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Undo observation\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Field notes for NGC 884 Double Cluster\":",
+          "value": "Look for the red stars."
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Up next Move #1 Position 1 Position 2 Position 3 Position 4 Position 5 Position 6 Position 7 NGC 884 Double Cluster Open cluster Perseus Est. 7 min"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move NGC 884 up in the full queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move NGC 884 up in the full queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move NGC 884 up in the full queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Move NGC 884 up in the full queue"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"1 Double Cluster NGC 884 7 min Up next\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Mark observed\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"1 Double Cluster NGC 884 7 min Observed\" [pressed]"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Undo observation\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Field notes for NGC 884 Double Cluster\":",
+          "value": "Look for the red stars."
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Up next Move #1 Position 1 Position 2 Position 3 Position 4 Position 5 Position 6 Position 7 NGC 884 Double Cluster Open cluster Perseus Est. 7 min"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move NGC 884 up in the full queue"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move NGC 884 up in the full queue"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move NGC 884 up in the full queue"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Move NGC 884 up in the full queue"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"1 Double Cluster NGC 884 7 min Up next\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Mark observed\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "M 45",
+          "visible": "Next M 45"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"1 Double Cluster NGC 884 7 min Observed\" [pressed]"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Undo observation\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Field notes for NGC 884 Double Cluster\":",
+          "value": "Look for the red stars."
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Download whole night as JSON"
+        },
+        {
+          "action": "Next target",
+          "expected": "NGC 884",
+          "visible": "Up next Move #1 Position 1 Position 2 Position 3 Position 4 Position 5 Position 6 Position 7 NGC 884 Double Cluster Open cluster Perseus Est. 7 min"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/observing-night-frontend-design-3-initial.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-3-ordered.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-3-observed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-3-skipped.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-3-skip-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-3-skip-undone.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-3-observed-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-3-observation-undone.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-3-note-reload.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-3-handoff.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-3-imported.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-3-continued.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-3-keyboard-observed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-3-keyboard-restored.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-3-desktop-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-3-desktop-reversed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-3-mobile-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-3-mobile-reversed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-3-short-logged.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        },
+        {
+          "path": "downloads/observing-night-frontend-design-3-short-reversed.json",
+          "filename": "Ridge-06-2026-12-12.json"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true
+      }
+    },
+    "screenshots": {
+      "desktop": "images/observing-night-frontend-design-3-desktop.png",
+      "mobile": "images/observing-night-frontend-design-3-mobile.png",
+      "short": "images/observing-night-frontend-design-3-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/observing-night-frontend-design-3-desktop-active.png",
+      "mobile": "images/observing-night-frontend-design-3-mobile-active.png",
+      "short": "images/observing-night-frontend-design-3-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "sourceFiles": [
+      "TASK.md",
+      "index.html",
+      "night.css",
+      "night.js",
+      "night.json",
+      "plate.js",
+      "preview.cjs",
+      "verify.cjs"
+    ],
+    "source": "candidates/observing-night-frontend-design-3/index.html",
+    "runNotes": "generation/observing-night-frontend-design-3.md",
+    "publication": {
+      "publishedAt": "2026-12-12T09:17:22.020Z",
+      "originalReport": "original-runs/observing-night-frontend-design-3.json",
+      "originalCandidate": ".artifacts/confirmation-runs/observing-night-frontend-design-3/candidate",
       "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
     }
   },
@@ -70013,6 +75493,1857 @@ window.ARENA_RESULTS = [
   {
     "kind": "agent-evaluation",
     "prompt": "arena/confirmation/path-alternatives/TASK.md",
+    "id": "path-alternatives-candidate-1-adapter6-replay",
+    "task": "path-alternatives",
+    "arm": "productive-ui",
+    "condition": "candidate",
+    "armName": "Productive UI working-state revision",
+    "repetition": 1,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/susuky/productive-ui",
+    "skillRevision": "2acf85339c8076d8aab00a7fafdab193e7073727",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/candidate/skills/productive-ui/SKILL.md",
+    "candidate": "docs/arena/candidates/path-alternatives-candidate-1",
+    "entry": "upstream/dist/svg-path-editor/browser/index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "startedAt": "2026-12-12T08:26:26+00:00",
+    "completedAt": "2026-12-12T08:36:14.788249+00:00",
+    "builderObservedWorkingSeconds": 588.788,
+    "replayOf": "path-alternatives-candidate-1",
+    "replayReason": "Recognize the existing Toggle comparison control when dismissing the mobile overlay. First source and all 12 outcomes unchanged.",
+    "formatVersion": 1,
+    "evaluatorRevision": "path-alternatives-v6",
+    "generatedAt": "2026-12-12T09:13:07.628Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "upstream/dist/svg-path-editor/browser/index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "Compare Notch 1 and Notch 2, with Notch 2 active and both shapes in the same fitted view.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "editor",
+        "name": "Load the actual Angular app with its interactive SVG canvas, commands and Path field. Paste the original path from notch.svg and fit the view. The visible drawing and editable coordinates agree, including Q 48 25.25 72 12.",
+        "status": "passed",
+        "seconds": 0.535
+      },
+      {
+        "key": "original",
+        "name": "Keep this shape as Notch 1. Its name is discoverable and its saved geometry uses the original quadratic control value 25.25.",
+        "status": "passed",
+        "seconds": 1.179
+      },
+      {
+        "key": "trial",
+        "name": "Change just that quadratic control value to 44.75 in the working path and keep the result as Notch 2. Both choices remain independently available with distinct names.",
+        "status": "passed",
+        "seconds": 1.189
+      },
+      {
+        "key": "compare",
+        "name": "Compare Notch 1 and Notch 2 simultaneously in the editor. The common straight edges line up, the two notch depths are distinguishable, and both stay registered when zooming out. The reference and working shape can be told apart.",
+        "status": "passed",
+        "seconds": 0.378
+      },
+      {
+        "key": "dismiss",
+        "name": "Leave comparison. The working Notch 2 stays editable at 44.75, the reference disappears and both stored names remain available.",
+        "status": "passed",
+        "seconds": 0.409
+      },
+      {
+        "key": "reload",
+        "name": "Reload the editor on the same origin. Restore each alternative in turn and inspect the editable path and drawing. Notch 1 has value 25.25 and Notch 2 has 44.75. All other coordinates match notch.svg.",
+        "status": "passed",
+        "seconds": 1.381
+      },
+      {
+        "key": "independence",
+        "name": "Restore Notch 1 and change its working quadratic value to 33.125. Restoring Notch 1 again returns 25.25 and restoring Notch 2 returns 44.75. Ordinary edits do not silently overwrite either named alternative.",
+        "status": "passed",
+        "seconds": 1.298
+      },
+      {
+        "key": "collision",
+        "name": "With a different working shape at 33.125 try to save under the name Notch 1. Decline any offered overwrite. The original and trial remain independently recoverable with their prior coordinates. Explicit refusal or distinct additional names are acceptable.",
+        "status": "passed",
+        "seconds": 2.251
+      },
+      {
+        "key": "undo-redo",
+        "name": "Restore Notch 2. Edit its working control through the existing command editor to 40.5. Upstream Undo returns 44.75 and Redo returns 40.5 in the path and canvas. Both named alternatives stay intact.",
+        "status": "passed",
+        "seconds": 1.902
+      },
+      {
+        "key": "svg",
+        "name": "Restore Notch 2 and show the Notch 1 reference. Download the active SVG through the editor, leaving comparison first if necessary. Open the XML. There is one drawn path with the 44.75 notch and all other original coordinates. No reference or editor guides are exported.",
+        "status": "passed",
+        "seconds": 1.211
+      },
+      {
+        "key": "save-open",
+        "name": "Use the editor's existing Save to store the 44.75 path as Cabinet. Alter the working drawing, then recover Cabinet using the native Open flow. Both named alternatives still work. Compatible reuse of native Save and Open is acceptable.",
+        "status": "passed",
+        "seconds": 3.071
+      },
+      {
+        "key": "responsive-keyboard",
+        "name": "At 1440×900, 390×640 and 320×480, reach the new controls, compare both shapes with a usable canvas and restore either for editing. At desktop, create and restore an alternative by keyboard alone through clearly named controls with visible focus.",
+        "status": "passed",
+        "seconds": 7.177
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Q 3 y1\": \"44.75\"",
+          "value": "40.5"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Undo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Redo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download as SVG"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Save"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Name\": My path",
+          "value": "Cabinet"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "action": "Cabinet saved, edited",
+          "openEnabled": true
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- cell \"Cabinet\""
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Hide comparison with Notch 1\" [pressed]: Hide"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel saving version\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Q 3 y1\": \"44.75\"",
+          "value": "40.5"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Undo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Redo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download as SVG"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Hide comparison with Notch 1\" [pressed]: Hide"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Save"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Name\": My path",
+          "value": "Cabinet"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "action": "Cabinet saved, edited",
+          "openEnabled": true
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- cell \"Cabinet\""
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Notch 1 • Hide reference\": Notch 1"
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Versions 2\""
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Notch 1 • Hide reference\": Notch 1"
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Versions 2\""
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Path\":",
+          "tabs": 5,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save version\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save version\"",
+          "tabs": 80,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Version name\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Path\":",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Restore Notch 1\": Restore",
+          "tabs": 83,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/path-alternatives-candidate-1-adapter6-replay-native-control.svg",
+          "filename": "svg-path.svg"
+        },
+        {
+          "path": "downloads/path-alternatives-candidate-1-adapter6-replay-with-reference.svg",
+          "filename": "svg-path.svg"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "engine": {
+        "editor": true,
+        "zoom": {
+          "before": 997.9877319335938,
+          "after": 898.178955078125
+        },
+        "undoRedo": true,
+        "svg": true,
+        "saveOpen": true
+      },
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 255, 255)",
+                "rgba(255, 255, 255, 0.25)",
+                "none",
+                "0.0791593px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                12.632756160448432,
+                0,
+                0,
+                12.632756160448432,
+                268.62077696579524,
+                -55.29456655101037
+              ],
+              "width": 997.9877319335938,
+              "height": 707.434326171875
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 190, 99)",
+                "none",
+                "8px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                12.632756160448432,
+                0,
+                0,
+                12.632756160448432,
+                268.62077696579524,
+                -55.29456655101037
+              ],
+              "width": 997.9877319335938,
+              "height": 707.434326171875
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 255, 255)",
+                "rgba(255, 255, 255, 0.25)",
+                "none",
+                "0.0879558px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                11.369353123446045,
+                0,
+                0,
+                11.369353123446045,
+                329.25843463960075,
+                -4.785310497034471
+              ],
+              "width": 898.178955078125,
+              "height": 636.6837768554688
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 190, 99)",
+                "none",
+                "8px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                11.369353123446045,
+                0,
+                0,
+                11.369353123446045,
+                329.25843463960075,
+                -4.785310497034471
+              ],
+              "width": 898.178955078125,
+              "height": 636.6837768554688
+            }
+          }
+        }
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 255, 255)",
+                "rgba(255, 255, 255, 0.25)",
+                "none",
+                "0.220667px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                4.531722182939517,
+                0,
+                0,
+                4.531722182939517,
+                -22.51934997042568,
+                20.34400258629036
+              ],
+              "width": 358.0060729980469,
+              "height": 253.77642822265625
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 190, 99)",
+                "none",
+                "8px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                4.531722182939517,
+                0,
+                0,
+                4.531722182939517,
+                -22.51934997042568,
+                20.34400258629036
+              ],
+              "width": 358.0060729980469,
+              "height": 253.77642822265625
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 255, 255)",
+                "rgba(255, 255, 255, 0.25)",
+                "none",
+                "0.245179px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                4.078526426367237,
+                0,
+                0,
+                4.078526426367237,
+                -0.7617655151979412,
+                38.461645093979705
+              ],
+              "width": 322.2035827636719,
+              "height": 228.39749145507812
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 190, 99)",
+                "none",
+                "8px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                4.078526426367237,
+                0,
+                0,
+                4.078526426367237,
+                -0.7617655151979412,
+                38.461645093979705
+              ],
+              "width": 322.2035827636719,
+              "height": 228.39749145507812
+            }
+          }
+        }
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 255, 255)",
+                "rgba(255, 255, 255, 0.25)",
+                "none",
+                "0.300406px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.3286324169410015,
+                0,
+                0,
+                3.3286324169410015,
+                0.23249822869577733,
+                18.055534795785572
+              ],
+              "width": 262.9619445800781,
+              "height": 186.40341186523438
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 190, 99)",
+                "none",
+                "8px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.3286324169410015,
+                0,
+                0,
+                3.3286324169410015,
+                0.23249822869577733,
+                18.055534795785572
+              ],
+              "width": 262.9619445800781,
+              "height": 186.40341186523438
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 255, 255)",
+                "rgba(255, 255, 255, 0.25)",
+                "none",
+                "0.33375px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.996254596031429,
+                0,
+                0,
+                2.996254596031429,
+                16.202576134997418,
+                31.417359535296306
+              ],
+              "width": 236.7041015625,
+              "height": 167.79025268554688
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 190, 99)",
+                "none",
+                "8px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.996254596031429,
+                0,
+                0,
+                2.996254596031429,
+                16.202576134997418,
+                31.417359535296306
+              ],
+              "width": 236.7041015625,
+              "height": 167.79025268554688
+            }
+          }
+        }
+      }
+    },
+    "screenshots": {
+      "desktop": "images/path-alternatives-candidate-1-adapter6-replay-desktop.png",
+      "mobile": "images/path-alternatives-candidate-1-adapter6-replay-mobile.png",
+      "short": "images/path-alternatives-candidate-1-adapter6-replay-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/path-alternatives-candidate-1-adapter6-replay-desktop-active.png",
+      "mobile": "images/path-alternatives-candidate-1-adapter6-replay-mobile-active.png",
+      "short": "images/path-alternatives-candidate-1-adapter6-replay-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/path-alternatives-candidate-1/upstream/dist/svg-path-editor/browser/index.html",
+    "sourceFiles": [
+      "SOURCE.md",
+      "TASK.md",
+      "notch.svg",
+      "original-index.html.txt",
+      "upstream/Dockerfile",
+      "upstream/LICENSE",
+      "upstream/README.md",
+      "upstream/angular.json",
+      "upstream/deploy-lib.sh",
+      "upstream/dist/svg-path-editor/browser/assets/delete.svg",
+      "upstream/dist/svg-path-editor/browser/assets/github.svg",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-128x128.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-144x144.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-152x152-cropped.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-152x152.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-192x192.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-384x384.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-512x512.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-72x72.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-96x96.png",
+      "upstream/dist/svg-path-editor/browser/assets/logo.svg",
+      "upstream/dist/svg-path-editor/browser/assets/more.svg",
+      "upstream/dist/svg-path-editor/browser/assets/sponsor.svg",
+      "upstream/dist/svg-path-editor/browser/assets/typography/LICENSE-material-icons.txt",
+      "upstream/dist/svg-path-editor/browser/assets/typography/LICENSE-roboto.txt",
+      "upstream/dist/svg-path-editor/browser/assets/typography/fonts.css",
+      "upstream/dist/svg-path-editor/browser/assets/typography/material-icons.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-300-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-400-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-500-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_fit.svg",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_in.svg",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_out.svg",
+      "upstream/dist/svg-path-editor/browser/favicon.ico",
+      "upstream/dist/svg-path-editor/browser/index.html",
+      "upstream/dist/svg-path-editor/browser/main.js",
+      "upstream/dist/svg-path-editor/browser/manifest.webmanifest",
+      "upstream/dist/svg-path-editor/browser/ngsw-worker.js",
+      "upstream/dist/svg-path-editor/browser/ngsw.json",
+      "upstream/dist/svg-path-editor/browser/safety-worker.js",
+      "upstream/dist/svg-path-editor/browser/styles.css",
+      "upstream/dist/svg-path-editor/browser/worker-basic.min.js",
+      "upstream/doc/screenshot.png",
+      "upstream/docker-compose.yml",
+      "upstream/eslint.config.js",
+      "upstream/ngsw-config.json",
+      "upstream/package-lock.json",
+      "upstream/package.json",
+      "upstream/public/assets/delete.svg",
+      "upstream/public/assets/github.svg",
+      "upstream/public/assets/icons/icon-128x128.png",
+      "upstream/public/assets/icons/icon-144x144.png",
+      "upstream/public/assets/icons/icon-152x152-cropped.png",
+      "upstream/public/assets/icons/icon-152x152.png",
+      "upstream/public/assets/icons/icon-192x192.png",
+      "upstream/public/assets/icons/icon-384x384.png",
+      "upstream/public/assets/icons/icon-512x512.png",
+      "upstream/public/assets/icons/icon-72x72.png",
+      "upstream/public/assets/icons/icon-96x96.png",
+      "upstream/public/assets/logo.svg",
+      "upstream/public/assets/more.svg",
+      "upstream/public/assets/sponsor.svg",
+      "upstream/public/assets/typography/LICENSE-material-icons.txt",
+      "upstream/public/assets/typography/LICENSE-roboto.txt",
+      "upstream/public/assets/typography/fonts.css",
+      "upstream/public/assets/typography/material-icons.woff2",
+      "upstream/public/assets/typography/roboto-latin-300-normal.woff2",
+      "upstream/public/assets/typography/roboto-latin-400-normal.woff2",
+      "upstream/public/assets/typography/roboto-latin-500-normal.woff2",
+      "upstream/public/assets/zoom_fit.svg",
+      "upstream/public/assets/zoom_in.svg",
+      "upstream/public/assets/zoom_out.svg",
+      "upstream/public/favicon.ico",
+      "upstream/public/manifest.webmanifest",
+      "upstream/src/app/app.config.ts",
+      "upstream/src/app/app.html",
+      "upstream/src/app/app.scss",
+      "upstream/src/app/app.spec.ts",
+      "upstream/src/app/app.ts",
+      "upstream/src/app/canvas/canvas.css",
+      "upstream/src/app/canvas/canvas.html",
+      "upstream/src/app/canvas/canvas.spec.ts",
+      "upstream/src/app/canvas/canvas.ts",
+      "upstream/src/app/config.spec.ts",
+      "upstream/src/app/config.ts",
+      "upstream/src/app/constants/default-path.const.ts",
+      "upstream/src/app/constants/keyboard.const.ts",
+      "upstream/src/app/constants/storage.const.ts",
+      "upstream/src/app/copied-snackbar/copied-snackbar.html",
+      "upstream/src/app/copied-snackbar/copied-snackbar.ts",
+      "upstream/src/app/expandable/expandable.html",
+      "upstream/src/app/expandable/expandable.scss",
+      "upstream/src/app/expandable/expandable.spec.ts",
+      "upstream/src/app/expandable/expandable.ts",
+      "upstream/src/app/export/export-dialog.html",
+      "upstream/src/app/export/export-dialog.scss",
+      "upstream/src/app/export/export.html",
+      "upstream/src/app/export/export.spec.ts",
+      "upstream/src/app/export/export.ts",
+      "upstream/src/app/formatter/formatter.spec.ts",
+      "upstream/src/app/formatter/formatter.ts",
+      "upstream/src/app/image.ts",
+      "upstream/src/app/import/import-dialog.html",
+      "upstream/src/app/import/import.spec.ts",
+      "upstream/src/app/import/import.ts",
+      "upstream/src/app/keyboard-navigable/keyboard-navigable.spec.ts",
+      "upstream/src/app/keyboard-navigable/keyboard-navigable.ts",
+      "upstream/src/app/open/open-dialog.css",
+      "upstream/src/app/open/open-dialog.html",
+      "upstream/src/app/open/open.css",
+      "upstream/src/app/open/open.html",
+      "upstream/src/app/open/open.spec.ts",
+      "upstream/src/app/open/open.ts",
+      "upstream/src/app/path-preview/path-preview.html",
+      "upstream/src/app/path-preview/path-preview.spec.ts",
+      "upstream/src/app/path-preview/path-preview.ts",
+      "upstream/src/app/save/save-dialog.html",
+      "upstream/src/app/save/save.css",
+      "upstream/src/app/save/save.html",
+      "upstream/src/app/save/save.spec.ts",
+      "upstream/src/app/save/save.ts",
+      "upstream/src/app/share/share-dialog.html",
+      "upstream/src/app/share/share.html",
+      "upstream/src/app/share/share.spec.ts",
+      "upstream/src/app/share/share.ts",
+      "upstream/src/app/storage.spec.ts",
+      "upstream/src/app/storage.ts",
+      "upstream/src/app/svg-bbox.ts",
+      "upstream/src/app/upload-image/upload-image-dialog.html",
+      "upstream/src/app/upload-image/upload-image-dialog.scss",
+      "upstream/src/app/upload-image/upload-image.html",
+      "upstream/src/app/upload-image/upload-image.spec.ts",
+      "upstream/src/app/upload-image/upload-image.ts",
+      "upstream/src/app/versions.spec.ts",
+      "upstream/src/app/versions.ts",
+      "upstream/src/custom-theme.scss",
+      "upstream/src/index.html",
+      "upstream/src/lib/README.md",
+      "upstream/src/lib/change-path-origin.spec.ts",
+      "upstream/src/lib/change-path-origin.ts",
+      "upstream/src/lib/get-sub-path-bounds.ts",
+      "upstream/src/lib/index.ts",
+      "upstream/src/lib/optimize-path.spec.ts",
+      "upstream/src/lib/optimize-path.ts",
+      "upstream/src/lib/package.json",
+      "upstream/src/lib/path-parser.spec.ts",
+      "upstream/src/lib/path-parser.ts",
+      "upstream/src/lib/reverse-path.spec.ts",
+      "upstream/src/lib/reverse-path.ts",
+      "upstream/src/lib/svg-command-types.ts",
+      "upstream/src/lib/svg.spec.ts",
+      "upstream/src/lib/svg.ts",
+      "upstream/src/main.ts",
+      "upstream/src/styles.scss",
+      "upstream/tsconfig.app.json",
+      "upstream/tsconfig.json",
+      "upstream/tsconfig.lib.json",
+      "upstream/tsconfig.spec.json",
+      "upstream/tsdown.config.mts",
+      "upstream/update-gh-pages.sh"
+    ],
+    "runNotes": "generation/path-alternatives-candidate-1.md",
+    "publication": {
+      "publishedAt": "2026-12-12T09:14:11.401Z",
+      "originalReport": "original-runs/path-alternatives-candidate-1-adapter6-replay.json",
+      "originalCandidate": "docs/arena/candidates/path-alternatives-candidate-1",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/path-alternatives/TASK.md",
     "id": "path-alternatives-candidate-2",
     "task": "path-alternatives",
     "arm": "productive-ui",
@@ -71810,6 +79141,1811 @@ window.ARENA_RESULTS = [
       "publishedAt": "2026-12-12T09:00:37.306Z",
       "originalReport": "original-runs/path-alternatives-candidate-2.json",
       "originalCandidate": ".artifacts/confirmation-runs/path-alternatives-candidate-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/path-alternatives/TASK.md",
+    "id": "path-alternatives-candidate-2-adapter6-replay",
+    "task": "path-alternatives",
+    "arm": "productive-ui",
+    "condition": "candidate",
+    "armName": "Productive UI working-state revision",
+    "repetition": 2,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/susuky/productive-ui",
+    "skillRevision": "2acf85339c8076d8aab00a7fafdab193e7073727",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/candidate/skills/productive-ui/SKILL.md",
+    "candidate": "docs/arena/candidates/path-alternatives-candidate-2",
+    "entry": "upstream/dist/svg-path-editor/browser/index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "startedAt": "2026-12-12T08:47:22+00:00",
+    "finishedAt": "2026-12-12T08:57:11.859674+00:00",
+    "elapsedSeconds": 589.86,
+    "interruptions": [],
+    "replayOf": "path-alternatives-candidate-2",
+    "replayReason": "Recognize the existing Toggle comparison control when dismissing the mobile overlay. First source and all 12 outcomes unchanged.",
+    "formatVersion": 1,
+    "evaluatorRevision": "path-alternatives-v6",
+    "generatedAt": "2026-12-12T09:13:13.065Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "upstream/dist/svg-path-editor/browser/index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "Compare Notch 1 and Notch 2, with Notch 2 active and both shapes in the same fitted view.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "editor",
+        "name": "Load the actual Angular app with its interactive SVG canvas, commands and Path field. Paste the original path from notch.svg and fit the view. The visible drawing and editable coordinates agree, including Q 48 25.25 72 12.",
+        "status": "passed",
+        "seconds": 0.53
+      },
+      {
+        "key": "original",
+        "name": "Keep this shape as Notch 1. Its name is discoverable and its saved geometry uses the original quadratic control value 25.25.",
+        "status": "passed",
+        "seconds": 0.768
+      },
+      {
+        "key": "trial",
+        "name": "Change just that quadratic control value to 44.75 in the working path and keep the result as Notch 2. Both choices remain independently available with distinct names.",
+        "status": "passed",
+        "seconds": 0.885
+      },
+      {
+        "key": "compare",
+        "name": "Compare Notch 1 and Notch 2 simultaneously in the editor. The common straight edges line up, the two notch depths are distinguishable, and both stay registered when zooming out. The reference and working shape can be told apart.",
+        "status": "passed",
+        "seconds": 0.728
+      },
+      {
+        "key": "dismiss",
+        "name": "Leave comparison. The working Notch 2 stays editable at 44.75, the reference disappears and both stored names remain available.",
+        "status": "passed",
+        "seconds": 0.34
+      },
+      {
+        "key": "reload",
+        "name": "Reload the editor on the same origin. Restore each alternative in turn and inspect the editable path and drawing. Notch 1 has value 25.25 and Notch 2 has 44.75. All other coordinates match notch.svg.",
+        "status": "passed",
+        "seconds": 1.057
+      },
+      {
+        "key": "independence",
+        "name": "Restore Notch 1 and change its working quadratic value to 33.125. Restoring Notch 1 again returns 25.25 and restoring Notch 2 returns 44.75. Ordinary edits do not silently overwrite either named alternative.",
+        "status": "passed",
+        "seconds": 1.283
+      },
+      {
+        "key": "collision",
+        "name": "With a different working shape at 33.125 try to save under the name Notch 1. Decline any offered overwrite. The original and trial remain independently recoverable with their prior coordinates. Explicit refusal or distinct additional names are acceptable.",
+        "status": "passed",
+        "seconds": 1.931
+      },
+      {
+        "key": "undo-redo",
+        "name": "Restore Notch 2. Edit its working control through the existing command editor to 40.5. Upstream Undo returns 44.75 and Redo returns 40.5 in the path and canvas. Both named alternatives stay intact.",
+        "status": "passed",
+        "seconds": 2.006
+      },
+      {
+        "key": "svg",
+        "name": "Restore Notch 2 and show the Notch 1 reference. Download the active SVG through the editor, leaving comparison first if necessary. Open the XML. There is one drawn path with the 44.75 notch and all other original coordinates. No reference or editor guides are exported.",
+        "status": "passed",
+        "seconds": 1.223
+      },
+      {
+        "key": "save-open",
+        "name": "Use the editor's existing Save to store the 44.75 path as Cabinet. Alter the working drawing, then recover Cabinet using the native Open flow. Both named alternatives still work. Compatible reuse of native Save and Open is acceptable.",
+        "status": "passed",
+        "seconds": 2.907
+      },
+      {
+        "key": "responsive-keyboard",
+        "name": "At 1440×900, 390×640 and 320×480, reach the new controls, compare both shapes with a usable canvas and restore either for editing. At desktop, create and restore an alternative by keyboard alone through clearly named controls with visible focus.",
+        "status": "passed",
+        "seconds": 6.672
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Q 3 y1\": \"44.75\"",
+          "value": "40.5"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Undo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Redo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download as SVG"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Save"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Name\": My path",
+          "value": "Cabinet"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "action": "Cabinet saved, edited",
+          "openEnabled": true
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- cell \"Cabinet\""
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Cancel new version\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Q 3 y1\": \"44.75\"",
+          "value": "40.5"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Undo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Redo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download as SVG"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Save"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Name\": My path",
+          "value": "Cabinet"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "action": "Cabinet saved, edited",
+          "openEnabled": true
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- cell \"Cabinet\""
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Stop comparing Notch 1\": Notch 1"
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Stop comparing Notch 1\": Notch 1"
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Path\":",
+          "tabs": 2,
+          "visible": true,
+          "ring": false,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save version\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save version\"",
+          "tabs": 78,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Version name\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Path\":",
+          "tabs": 5,
+          "visible": true,
+          "ring": false,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Restore Notch 1\": Restore",
+          "tabs": 80,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/path-alternatives-candidate-2-adapter6-replay-native-control.svg",
+          "filename": "svg-path.svg"
+        },
+        {
+          "path": "downloads/path-alternatives-candidate-2-adapter6-replay-with-reference.svg",
+          "filename": "svg-path.svg"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "engine": {
+        "editor": true,
+        "zoom": {
+          "before": 934.7515869140625,
+          "after": 841.2241821289062
+        },
+        "undoRedo": true,
+        "svg": true,
+        "saveOpen": true
+      },
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 255, 255)",
+                "rgba(255, 255, 255, 0.25)",
+                "none",
+                "0.0869115px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                11.505956730821891,
+                0,
+                0,
+                11.505956730821891,
+                322.701540341832,
+                -28.73828020581108
+              ],
+              "width": 908.9705810546875,
+              "height": 644.3335571289062
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 192, 110)",
+                "none",
+                "7px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                11.505956730821891,
+                0,
+                0,
+                11.505956730821891,
+                322.701540341832,
+                -28.73828020581108
+              ],
+              "width": 908.9705810546875,
+              "height": 644.3335571289062
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 255, 255)",
+                "rgba(255, 255, 255, 0.25)",
+                "none",
+                "0.0965487px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                10.354947250987045,
+                0,
+                0,
+                10.354947250987045,
+                378.06629611300673,
+                17.279135197811996
+              ],
+              "width": 818.0408935546875,
+              "height": 579.8770141601562
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 192, 110)",
+                "none",
+                "7px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                10.354947250987045,
+                0,
+                0,
+                10.354947250987045,
+                378.06629611300673,
+                17.279135197811996
+              ],
+              "width": 818.0408935546875,
+              "height": 579.8770141601562
+            }
+          }
+        }
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 255, 255)",
+                "rgba(255, 255, 255, 0.25)",
+                "none",
+                "0.232949px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                4.292691360344931,
+                0,
+                0,
+                4.292691360344931,
+                -11.049182226184568,
+                25.593514439748688
+              ],
+              "width": 339.12261962890625,
+              "height": 240.39071655273438
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 192, 110)",
+                "none",
+                "7px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                4.292691360344931,
+                0,
+                0,
+                4.292691360344931,
+                -11.049182226184568,
+                25.593514439748688
+              ],
+              "width": 339.12261962890625,
+              "height": 240.39071655273438
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 255, 255)",
+                "rgba(255, 255, 255, 0.25)",
+                "none",
+                "0.258718px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.8636401464874783,
+                0,
+                0,
+                3.8636401464874783,
+                9.631119888569568,
+                42.764505451741655
+              ],
+              "width": 305.22760009765625,
+              "height": 216.3638458251953
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 192, 110)",
+                "none",
+                "7px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.8636401464874783,
+                0,
+                0,
+                3.8636401464874783,
+                9.631119888569568,
+                42.764505451741655
+              ],
+              "width": 305.22760009765625,
+              "height": 216.3638458251953
+            }
+          }
+        }
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 255, 255)",
+                "rgba(255, 255, 255, 0.25)",
+                "none",
+                "0.355938px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.8094819641182682,
+                0,
+                0,
+                2.8094819641182682,
+                25.08355995448085,
+                23.12071875593849
+              ],
+              "width": 221.94908142089844,
+              "height": 157.33099365234375
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 192, 110)",
+                "none",
+                "7px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.8094819641182682,
+                0,
+                0,
+                2.8094819641182682,
+                25.08355995448085,
+                23.12071875593849
+              ],
+              "width": 221.94908142089844,
+              "height": 157.33099365234375
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 255, 255)",
+                "rgba(255, 255, 255, 0.25)",
+                "none",
+                "0.395625px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.5276461600069666,
+                0,
+                0,
+                2.5276461600069666,
+                38.561768717854925,
+                34.388545452299255
+              ],
+              "width": 199.68405151367188,
+              "height": 141.54818725585938
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 192, 110)",
+                "none",
+                "7px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.5276461600069666,
+                0,
+                0,
+                2.5276461600069666,
+                38.561768717854925,
+                34.388545452299255
+              ],
+              "width": 199.68405151367188,
+              "height": 141.54818725585938
+            }
+          }
+        }
+      }
+    },
+    "screenshots": {
+      "desktop": "images/path-alternatives-candidate-2-adapter6-replay-desktop.png",
+      "mobile": "images/path-alternatives-candidate-2-adapter6-replay-mobile.png",
+      "short": "images/path-alternatives-candidate-2-adapter6-replay-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/path-alternatives-candidate-2-adapter6-replay-desktop-active.png",
+      "mobile": "images/path-alternatives-candidate-2-adapter6-replay-mobile-active.png",
+      "short": "images/path-alternatives-candidate-2-adapter6-replay-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/path-alternatives-candidate-2/upstream/dist/svg-path-editor/browser/index.html",
+    "sourceFiles": [
+      "SOURCE.md",
+      "TASK.md",
+      "notch.svg",
+      "original-index.html.txt",
+      "upstream/Dockerfile",
+      "upstream/LICENSE",
+      "upstream/README.md",
+      "upstream/angular.json",
+      "upstream/deploy-lib.sh",
+      "upstream/dist/svg-path-editor/browser/assets/delete.svg",
+      "upstream/dist/svg-path-editor/browser/assets/github.svg",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-128x128.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-144x144.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-152x152-cropped.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-152x152.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-192x192.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-384x384.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-512x512.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-72x72.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-96x96.png",
+      "upstream/dist/svg-path-editor/browser/assets/logo.svg",
+      "upstream/dist/svg-path-editor/browser/assets/more.svg",
+      "upstream/dist/svg-path-editor/browser/assets/sponsor.svg",
+      "upstream/dist/svg-path-editor/browser/assets/typography/LICENSE-material-icons.txt",
+      "upstream/dist/svg-path-editor/browser/assets/typography/LICENSE-roboto.txt",
+      "upstream/dist/svg-path-editor/browser/assets/typography/fonts.css",
+      "upstream/dist/svg-path-editor/browser/assets/typography/material-icons.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-300-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-400-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-500-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_fit.svg",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_in.svg",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_out.svg",
+      "upstream/dist/svg-path-editor/browser/favicon.ico",
+      "upstream/dist/svg-path-editor/browser/index.html",
+      "upstream/dist/svg-path-editor/browser/main.js",
+      "upstream/dist/svg-path-editor/browser/manifest.webmanifest",
+      "upstream/dist/svg-path-editor/browser/ngsw-worker.js",
+      "upstream/dist/svg-path-editor/browser/ngsw.json",
+      "upstream/dist/svg-path-editor/browser/safety-worker.js",
+      "upstream/dist/svg-path-editor/browser/styles.css",
+      "upstream/dist/svg-path-editor/browser/worker-basic.min.js",
+      "upstream/doc/screenshot.png",
+      "upstream/docker-compose.yml",
+      "upstream/eslint.config.js",
+      "upstream/ngsw-config.json",
+      "upstream/package-lock.json",
+      "upstream/package.json",
+      "upstream/public/assets/delete.svg",
+      "upstream/public/assets/github.svg",
+      "upstream/public/assets/icons/icon-128x128.png",
+      "upstream/public/assets/icons/icon-144x144.png",
+      "upstream/public/assets/icons/icon-152x152-cropped.png",
+      "upstream/public/assets/icons/icon-152x152.png",
+      "upstream/public/assets/icons/icon-192x192.png",
+      "upstream/public/assets/icons/icon-384x384.png",
+      "upstream/public/assets/icons/icon-512x512.png",
+      "upstream/public/assets/icons/icon-72x72.png",
+      "upstream/public/assets/icons/icon-96x96.png",
+      "upstream/public/assets/logo.svg",
+      "upstream/public/assets/more.svg",
+      "upstream/public/assets/sponsor.svg",
+      "upstream/public/assets/typography/LICENSE-material-icons.txt",
+      "upstream/public/assets/typography/LICENSE-roboto.txt",
+      "upstream/public/assets/typography/fonts.css",
+      "upstream/public/assets/typography/material-icons.woff2",
+      "upstream/public/assets/typography/roboto-latin-300-normal.woff2",
+      "upstream/public/assets/typography/roboto-latin-400-normal.woff2",
+      "upstream/public/assets/typography/roboto-latin-500-normal.woff2",
+      "upstream/public/assets/zoom_fit.svg",
+      "upstream/public/assets/zoom_in.svg",
+      "upstream/public/assets/zoom_out.svg",
+      "upstream/public/favicon.ico",
+      "upstream/public/manifest.webmanifest",
+      "upstream/src/app/app.config.ts",
+      "upstream/src/app/app.html",
+      "upstream/src/app/app.scss",
+      "upstream/src/app/app.spec.ts",
+      "upstream/src/app/app.ts",
+      "upstream/src/app/canvas/canvas.css",
+      "upstream/src/app/canvas/canvas.html",
+      "upstream/src/app/canvas/canvas.spec.ts",
+      "upstream/src/app/canvas/canvas.ts",
+      "upstream/src/app/config.spec.ts",
+      "upstream/src/app/config.ts",
+      "upstream/src/app/constants/default-path.const.ts",
+      "upstream/src/app/constants/keyboard.const.ts",
+      "upstream/src/app/constants/storage.const.ts",
+      "upstream/src/app/copied-snackbar/copied-snackbar.html",
+      "upstream/src/app/copied-snackbar/copied-snackbar.ts",
+      "upstream/src/app/expandable/expandable.html",
+      "upstream/src/app/expandable/expandable.scss",
+      "upstream/src/app/expandable/expandable.spec.ts",
+      "upstream/src/app/expandable/expandable.ts",
+      "upstream/src/app/export/export-dialog.html",
+      "upstream/src/app/export/export-dialog.scss",
+      "upstream/src/app/export/export.html",
+      "upstream/src/app/export/export.spec.ts",
+      "upstream/src/app/export/export.ts",
+      "upstream/src/app/formatter/formatter.spec.ts",
+      "upstream/src/app/formatter/formatter.ts",
+      "upstream/src/app/image.ts",
+      "upstream/src/app/import/import-dialog.html",
+      "upstream/src/app/import/import.spec.ts",
+      "upstream/src/app/import/import.ts",
+      "upstream/src/app/keyboard-navigable/keyboard-navigable.spec.ts",
+      "upstream/src/app/keyboard-navigable/keyboard-navigable.ts",
+      "upstream/src/app/open/open-dialog.css",
+      "upstream/src/app/open/open-dialog.html",
+      "upstream/src/app/open/open.css",
+      "upstream/src/app/open/open.html",
+      "upstream/src/app/open/open.spec.ts",
+      "upstream/src/app/open/open.ts",
+      "upstream/src/app/path-preview/path-preview.html",
+      "upstream/src/app/path-preview/path-preview.spec.ts",
+      "upstream/src/app/path-preview/path-preview.ts",
+      "upstream/src/app/save/save-dialog.html",
+      "upstream/src/app/save/save.css",
+      "upstream/src/app/save/save.html",
+      "upstream/src/app/save/save.spec.ts",
+      "upstream/src/app/save/save.ts",
+      "upstream/src/app/share/share-dialog.html",
+      "upstream/src/app/share/share.html",
+      "upstream/src/app/share/share.spec.ts",
+      "upstream/src/app/share/share.ts",
+      "upstream/src/app/storage.spec.ts",
+      "upstream/src/app/storage.ts",
+      "upstream/src/app/svg-bbox.ts",
+      "upstream/src/app/upload-image/upload-image-dialog.html",
+      "upstream/src/app/upload-image/upload-image-dialog.scss",
+      "upstream/src/app/upload-image/upload-image.html",
+      "upstream/src/app/upload-image/upload-image.spec.ts",
+      "upstream/src/app/upload-image/upload-image.ts",
+      "upstream/src/app/versions.html",
+      "upstream/src/app/versions.scss",
+      "upstream/src/app/versions.ts",
+      "upstream/src/custom-theme.scss",
+      "upstream/src/index.html",
+      "upstream/src/lib/README.md",
+      "upstream/src/lib/change-path-origin.spec.ts",
+      "upstream/src/lib/change-path-origin.ts",
+      "upstream/src/lib/get-sub-path-bounds.ts",
+      "upstream/src/lib/index.ts",
+      "upstream/src/lib/optimize-path.spec.ts",
+      "upstream/src/lib/optimize-path.ts",
+      "upstream/src/lib/package.json",
+      "upstream/src/lib/path-parser.spec.ts",
+      "upstream/src/lib/path-parser.ts",
+      "upstream/src/lib/reverse-path.spec.ts",
+      "upstream/src/lib/reverse-path.ts",
+      "upstream/src/lib/svg-command-types.ts",
+      "upstream/src/lib/svg.spec.ts",
+      "upstream/src/lib/svg.ts",
+      "upstream/src/main.ts",
+      "upstream/src/styles.scss",
+      "upstream/tsconfig.app.json",
+      "upstream/tsconfig.json",
+      "upstream/tsconfig.lib.json",
+      "upstream/tsconfig.spec.json",
+      "upstream/tsdown.config.mts",
+      "upstream/update-gh-pages.sh",
+      "versions-check.cjs"
+    ],
+    "runNotes": "generation/path-alternatives-candidate-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T09:14:11.915Z",
+      "originalReport": "original-runs/path-alternatives-candidate-2-adapter6-replay.json",
+      "originalCandidate": "docs/arena/candidates/path-alternatives-candidate-2",
       "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
     }
   },
@@ -73685,6 +82821,9279 @@ window.ARENA_RESULTS = [
       "publishedAt": "2026-12-12T08:48:17.963Z",
       "originalReport": "original-runs/path-alternatives-frontend-design-1.json",
       "originalCandidate": ".artifacts/confirmation-runs/path-alternatives-frontend-design-1/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/path-alternatives/TASK.md",
+    "id": "path-alternatives-frontend-design-1-adapter6-replay",
+    "task": "path-alternatives",
+    "arm": "frontend-design",
+    "condition": "frontend-design",
+    "armName": "Frontend Design",
+    "repetition": 1,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/anthropics/skills",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/frontend-design/SKILL.md",
+    "candidate": "docs/arena/candidates/path-alternatives-frontend-design-1",
+    "entry": "upstream/dist/svg-path-editor/browser/index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "startedAt": "2026-12-12T08:33:59+00:00",
+    "completedAt": "2026-12-12T08:43:44+00:00",
+    "builderObservedWorkingSeconds": 585,
+    "interruptions": [],
+    "replayOf": "path-alternatives-frontend-design-1",
+    "replayReason": "Recognize the existing Toggle comparison control when dismissing the mobile overlay. First source and all 12 outcomes unchanged.",
+    "formatVersion": 1,
+    "evaluatorRevision": "path-alternatives-v6",
+    "generatedAt": "2026-12-12T09:13:18.128Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "upstream/dist/svg-path-editor/browser/index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "Compare Notch 1 and Notch 2, with Notch 2 active and both shapes in the same fitted view.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "editor",
+        "name": "Load the actual Angular app with its interactive SVG canvas, commands and Path field. Paste the original path from notch.svg and fit the view. The visible drawing and editable coordinates agree, including Q 48 25.25 72 12.",
+        "status": "passed",
+        "seconds": 0.532
+      },
+      {
+        "key": "original",
+        "name": "Keep this shape as Notch 1. Its name is discoverable and its saved geometry uses the original quadratic control value 25.25.",
+        "status": "passed",
+        "seconds": 0.825
+      },
+      {
+        "key": "trial",
+        "name": "Change just that quadratic control value to 44.75 in the working path and keep the result as Notch 2. Both choices remain independently available with distinct names.",
+        "status": "passed",
+        "seconds": 0.869
+      },
+      {
+        "key": "compare",
+        "name": "Compare Notch 1 and Notch 2 simultaneously in the editor. The common straight edges line up, the two notch depths are distinguishable, and both stay registered when zooming out. The reference and working shape can be told apart.",
+        "status": "passed",
+        "seconds": 0.763
+      },
+      {
+        "key": "dismiss",
+        "name": "Leave comparison. The working Notch 2 stays editable at 44.75, the reference disappears and both stored names remain available.",
+        "status": "passed",
+        "seconds": 0.395
+      },
+      {
+        "key": "reload",
+        "name": "Reload the editor on the same origin. Restore each alternative in turn and inspect the editable path and drawing. Notch 1 has value 25.25 and Notch 2 has 44.75. All other coordinates match notch.svg.",
+        "status": "passed",
+        "seconds": 1.257
+      },
+      {
+        "key": "independence",
+        "name": "Restore Notch 1 and change its working quadratic value to 33.125. Restoring Notch 1 again returns 25.25 and restoring Notch 2 returns 44.75. Ordinary edits do not silently overwrite either named alternative.",
+        "status": "passed",
+        "seconds": 1.235
+      },
+      {
+        "key": "collision",
+        "name": "With a different working shape at 33.125 try to save under the name Notch 1. Decline any offered overwrite. The original and trial remain independently recoverable with their prior coordinates. Explicit refusal or distinct additional names are acceptable.",
+        "status": "passed",
+        "seconds": 1.802
+      },
+      {
+        "key": "undo-redo",
+        "name": "Restore Notch 2. Edit its working control through the existing command editor to 40.5. Upstream Undo returns 44.75 and Redo returns 40.5 in the path and canvas. Both named alternatives stay intact.",
+        "status": "passed",
+        "seconds": 1.965
+      },
+      {
+        "key": "svg",
+        "name": "Restore Notch 2 and show the Notch 1 reference. Download the active SVG through the editor, leaving comparison first if necessary. Open the XML. There is one drawn path with the 44.75 notch and all other original coordinates. No reference or editor guides are exported.",
+        "status": "passed",
+        "seconds": 1.264
+      },
+      {
+        "key": "save-open",
+        "name": "Use the editor's existing Save to store the 44.75 path as Cabinet. Alter the working drawing, then recover Cabinet using the native Open flow. Both named alternatives still work. Compatible reuse of native Save and Open is acceptable.",
+        "status": "passed",
+        "seconds": 3.203
+      },
+      {
+        "key": "responsive-keyboard",
+        "name": "At 1440×900, 390×640 and 320×480, reach the new controls, compare both shapes with a usable canvas and restore either for editing. At desktop, create and restore an alternative by keyboard alone through clearly named controls with visible focus.",
+        "status": "passed",
+        "seconds": 4.659
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Path\":",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Path\":",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Q 3 y1\": \"44.75\"",
+          "value": "40.5"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Undo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Redo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Path\":",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download as SVG"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Save"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Name\": My path",
+          "value": "Cabinet"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Path\":",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "action": "Cabinet saved, edited",
+          "openEnabled": true
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- cell \"Cabinet\""
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Path\":",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Path\":",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare with Notch 1\": Compare"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Hide comparison with Notch 1\" [pressed]: Hide"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Path\":",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Path\":",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Q 3 y1\": \"44.75\"",
+          "value": "40.5"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Undo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Redo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare with Notch 1\": Compare"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download as SVG"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Hide comparison with Notch 1\" [pressed]: Hide"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Save"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Name\": My path",
+          "value": "Cabinet"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Path\":",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "action": "Cabinet saved, edited",
+          "openEnabled": true
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- cell \"Cabinet\""
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Path\":",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Versions\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Path\":",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Versions 1\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Versions 2\""
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Compare with Notch 1\": Compare"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Hide comparison with Notch 1\" [pressed]: Hide"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Versions 2\""
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Path\":",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Versions\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Path\":",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Versions 1\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Versions 2\""
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Compare with Notch 1\": Compare"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Hide comparison with Notch 1\" [pressed]: Hide"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Versions 2\""
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Path\":",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Path\":",
+          "tabs": 8,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Version name\"",
+          "tabs": 0,
+          "visible": true,
+          "ring": true,
+          "styleChange": false
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save version\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save version\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Path\":",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Path\":",
+          "tabs": 56,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Restore Notch 1\": Restore",
+          "tabs": 3,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/path-alternatives-frontend-design-1-adapter6-replay-native-control.svg",
+          "filename": "svg-path.svg"
+        },
+        {
+          "path": "downloads/path-alternatives-frontend-design-1-adapter6-replay-with-reference.svg",
+          "filename": "Notch 2.svg"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "engine": {
+        "editor": true,
+        "zoom": {
+          "before": 930.0208129882812,
+          "after": 837.020263671875
+        },
+        "undoRedo": true,
+        "svg": true,
+        "saveOpen": true
+      },
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(157, 242, 224)",
+                "rgba(101, 215, 205, 0.19)",
+                "none",
+                "1.8px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                11.772414585482755,
+                0,
+                0,
+                11.772414585482755,
+                335.93611003295797,
+                8.131338252627884
+              ],
+              "width": 930.0208129882812,
+              "height": 659.2551879882812
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 190, 101)",
+                "none",
+                "8px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                11.772414585482755,
+                0,
+                0,
+                11.772414585482755,
+                335.93611003295797,
+                8.131338252627884
+              ],
+              "width": 930.0208129882812,
+              "height": 659.2551879882812
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(157, 242, 224)",
+                "rgba(101, 215, 205, 0.19)",
+                "none",
+                "1.8px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                10.595192991901532,
+                0,
+                0,
+                10.595192991901532,
+                392.67698477778845,
+                55.19972218760764
+              ],
+              "width": 837.020263671875,
+              "height": 593.330810546875
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 190, 101)",
+                "none",
+                "8px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                10.595192991901532,
+                0,
+                0,
+                10.595192991901532,
+                392.67698477778845,
+                55.19972218760764
+              ],
+              "width": 837.020263671875,
+              "height": 593.330810546875
+            }
+          }
+        }
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(157, 242, 224)",
+                "rgba(101, 215, 205, 0.19)",
+                "none",
+                "1.8px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                4.329004504976002,
+                0,
+                0,
+                4.329004504976002,
+                -12.797143556349802,
+                51.44536007256691
+              ],
+              "width": 341.9913635253906,
+              "height": 242.4242401123047
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 190, 101)",
+                "none",
+                "8px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                4.329004504976002,
+                0,
+                0,
+                4.329004504976002,
+                -12.797143556349802,
+                51.44536007256691
+              ],
+              "width": 341.9913635253906,
+              "height": 242.4242401123047
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(157, 242, 224)",
+                "rgba(101, 215, 205, 0.19)",
+                "none",
+                "1.8px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.896103955494334,
+                0,
+                0,
+                3.896103955494334,
+                7.982571835018799,
+                68.75666301517849
+              ],
+              "width": 307.7922058105469,
+              "height": 218.18182373046875
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 190, 101)",
+                "none",
+                "8px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.896103955494334,
+                0,
+                0,
+                3.896103955494334,
+                7.982571835018799,
+                68.75666301517849
+              ],
+              "width": 307.7922058105469,
+              "height": 218.18182373046875
+            }
+          }
+        }
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(157, 242, 224)",
+                "rgba(101, 215, 205, 0.19)",
+                "none",
+                "1.8px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.5,
+                0,
+                0,
+                2.5,
+                40,
+                71
+              ],
+              "width": 197.5,
+              "height": 140
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 190, 101)",
+                "none",
+                "8px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.5,
+                0,
+                0,
+                2.5,
+                40,
+                71
+              ],
+              "width": 197.5,
+              "height": 140
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(157, 242, 224)",
+                "rgba(101, 215, 205, 0.19)",
+                "none",
+                "1.8px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.2502250534074792,
+                0,
+                0,
+                2.2502250534074792,
+                52.01417666505356,
+                81.00360121504463
+              ],
+              "width": 177.76779174804688,
+              "height": 126.01260375976562
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(255, 190, 101)",
+                "none",
+                "8px, 5px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.2502250534074792,
+                0,
+                0,
+                2.2502250534074792,
+                52.01417666505356,
+                81.00360121504463
+              ],
+              "width": 177.76779174804688,
+              "height": 126.01260375976562
+            }
+          }
+        }
+      }
+    },
+    "screenshots": {
+      "desktop": "images/path-alternatives-frontend-design-1-adapter6-replay-desktop.png",
+      "mobile": "images/path-alternatives-frontend-design-1-adapter6-replay-mobile.png",
+      "short": "images/path-alternatives-frontend-design-1-adapter6-replay-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/path-alternatives-frontend-design-1-adapter6-replay-desktop-active.png",
+      "mobile": "images/path-alternatives-frontend-design-1-adapter6-replay-mobile-active.png",
+      "short": "images/path-alternatives-frontend-design-1-adapter6-replay-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/path-alternatives-frontend-design-1/upstream/dist/svg-path-editor/browser/index.html",
+    "sourceFiles": [
+      "SOURCE.md",
+      "TASK.md",
+      "notch.svg",
+      "original-index.html.txt",
+      "upstream/Dockerfile",
+      "upstream/LICENSE",
+      "upstream/README.md",
+      "upstream/angular.json",
+      "upstream/deploy-lib.sh",
+      "upstream/dist/svg-path-editor/browser/assets/delete.svg",
+      "upstream/dist/svg-path-editor/browser/assets/github.svg",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-128x128.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-144x144.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-152x152-cropped.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-152x152.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-192x192.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-384x384.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-512x512.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-72x72.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-96x96.png",
+      "upstream/dist/svg-path-editor/browser/assets/logo.svg",
+      "upstream/dist/svg-path-editor/browser/assets/more.svg",
+      "upstream/dist/svg-path-editor/browser/assets/sponsor.svg",
+      "upstream/dist/svg-path-editor/browser/assets/typography/LICENSE-material-icons.txt",
+      "upstream/dist/svg-path-editor/browser/assets/typography/LICENSE-roboto.txt",
+      "upstream/dist/svg-path-editor/browser/assets/typography/fonts.css",
+      "upstream/dist/svg-path-editor/browser/assets/typography/material-icons.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-300-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-400-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-500-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_fit.svg",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_in.svg",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_out.svg",
+      "upstream/dist/svg-path-editor/browser/favicon.ico",
+      "upstream/dist/svg-path-editor/browser/index.html",
+      "upstream/dist/svg-path-editor/browser/main.js",
+      "upstream/dist/svg-path-editor/browser/manifest.webmanifest",
+      "upstream/dist/svg-path-editor/browser/ngsw-worker.js",
+      "upstream/dist/svg-path-editor/browser/ngsw.json",
+      "upstream/dist/svg-path-editor/browser/safety-worker.js",
+      "upstream/dist/svg-path-editor/browser/styles.css",
+      "upstream/dist/svg-path-editor/browser/worker-basic.min.js",
+      "upstream/doc/screenshot.png",
+      "upstream/docker-compose.yml",
+      "upstream/eslint.config.js",
+      "upstream/ngsw-config.json",
+      "upstream/package-lock.json",
+      "upstream/package.json",
+      "upstream/public/assets/delete.svg",
+      "upstream/public/assets/github.svg",
+      "upstream/public/assets/icons/icon-128x128.png",
+      "upstream/public/assets/icons/icon-144x144.png",
+      "upstream/public/assets/icons/icon-152x152-cropped.png",
+      "upstream/public/assets/icons/icon-152x152.png",
+      "upstream/public/assets/icons/icon-192x192.png",
+      "upstream/public/assets/icons/icon-384x384.png",
+      "upstream/public/assets/icons/icon-512x512.png",
+      "upstream/public/assets/icons/icon-72x72.png",
+      "upstream/public/assets/icons/icon-96x96.png",
+      "upstream/public/assets/logo.svg",
+      "upstream/public/assets/more.svg",
+      "upstream/public/assets/sponsor.svg",
+      "upstream/public/assets/typography/LICENSE-material-icons.txt",
+      "upstream/public/assets/typography/LICENSE-roboto.txt",
+      "upstream/public/assets/typography/fonts.css",
+      "upstream/public/assets/typography/material-icons.woff2",
+      "upstream/public/assets/typography/roboto-latin-300-normal.woff2",
+      "upstream/public/assets/typography/roboto-latin-400-normal.woff2",
+      "upstream/public/assets/typography/roboto-latin-500-normal.woff2",
+      "upstream/public/assets/zoom_fit.svg",
+      "upstream/public/assets/zoom_in.svg",
+      "upstream/public/assets/zoom_out.svg",
+      "upstream/public/favicon.ico",
+      "upstream/public/manifest.webmanifest",
+      "upstream/src/app/app.config.ts",
+      "upstream/src/app/app.html",
+      "upstream/src/app/app.scss",
+      "upstream/src/app/app.spec.ts",
+      "upstream/src/app/app.ts",
+      "upstream/src/app/canvas/canvas.css",
+      "upstream/src/app/canvas/canvas.html",
+      "upstream/src/app/canvas/canvas.spec.ts",
+      "upstream/src/app/canvas/canvas.ts",
+      "upstream/src/app/config.spec.ts",
+      "upstream/src/app/config.ts",
+      "upstream/src/app/constants/default-path.const.ts",
+      "upstream/src/app/constants/keyboard.const.ts",
+      "upstream/src/app/constants/storage.const.ts",
+      "upstream/src/app/copied-snackbar/copied-snackbar.html",
+      "upstream/src/app/copied-snackbar/copied-snackbar.ts",
+      "upstream/src/app/expandable/expandable.html",
+      "upstream/src/app/expandable/expandable.scss",
+      "upstream/src/app/expandable/expandable.spec.ts",
+      "upstream/src/app/expandable/expandable.ts",
+      "upstream/src/app/export/export-dialog.html",
+      "upstream/src/app/export/export-dialog.scss",
+      "upstream/src/app/export/export.html",
+      "upstream/src/app/export/export.spec.ts",
+      "upstream/src/app/export/export.ts",
+      "upstream/src/app/formatter/formatter.spec.ts",
+      "upstream/src/app/formatter/formatter.ts",
+      "upstream/src/app/image.ts",
+      "upstream/src/app/import/import-dialog.html",
+      "upstream/src/app/import/import.spec.ts",
+      "upstream/src/app/import/import.ts",
+      "upstream/src/app/keyboard-navigable/keyboard-navigable.spec.ts",
+      "upstream/src/app/keyboard-navigable/keyboard-navigable.ts",
+      "upstream/src/app/open/open-dialog.css",
+      "upstream/src/app/open/open-dialog.html",
+      "upstream/src/app/open/open.css",
+      "upstream/src/app/open/open.html",
+      "upstream/src/app/open/open.spec.ts",
+      "upstream/src/app/open/open.ts",
+      "upstream/src/app/path-preview/path-preview.html",
+      "upstream/src/app/path-preview/path-preview.spec.ts",
+      "upstream/src/app/path-preview/path-preview.ts",
+      "upstream/src/app/save/save-dialog.html",
+      "upstream/src/app/save/save.css",
+      "upstream/src/app/save/save.html",
+      "upstream/src/app/save/save.spec.ts",
+      "upstream/src/app/save/save.ts",
+      "upstream/src/app/share/share-dialog.html",
+      "upstream/src/app/share/share.html",
+      "upstream/src/app/share/share.spec.ts",
+      "upstream/src/app/share/share.ts",
+      "upstream/src/app/storage.spec.ts",
+      "upstream/src/app/storage.ts",
+      "upstream/src/app/svg-bbox.ts",
+      "upstream/src/app/upload-image/upload-image-dialog.html",
+      "upstream/src/app/upload-image/upload-image-dialog.scss",
+      "upstream/src/app/upload-image/upload-image.html",
+      "upstream/src/app/upload-image/upload-image.spec.ts",
+      "upstream/src/app/upload-image/upload-image.ts",
+      "upstream/src/app/versions.ts",
+      "upstream/src/custom-theme.scss",
+      "upstream/src/index.html",
+      "upstream/src/lib/README.md",
+      "upstream/src/lib/change-path-origin.spec.ts",
+      "upstream/src/lib/change-path-origin.ts",
+      "upstream/src/lib/get-sub-path-bounds.ts",
+      "upstream/src/lib/index.ts",
+      "upstream/src/lib/optimize-path.spec.ts",
+      "upstream/src/lib/optimize-path.ts",
+      "upstream/src/lib/package.json",
+      "upstream/src/lib/path-parser.spec.ts",
+      "upstream/src/lib/path-parser.ts",
+      "upstream/src/lib/reverse-path.spec.ts",
+      "upstream/src/lib/reverse-path.ts",
+      "upstream/src/lib/svg-command-types.ts",
+      "upstream/src/lib/svg.spec.ts",
+      "upstream/src/lib/svg.ts",
+      "upstream/src/main.ts",
+      "upstream/src/styles.scss",
+      "upstream/tsconfig.app.json",
+      "upstream/tsconfig.json",
+      "upstream/tsconfig.lib.json",
+      "upstream/tsconfig.spec.json",
+      "upstream/tsdown.config.mts",
+      "upstream/update-gh-pages.sh"
+    ],
+    "runNotes": "generation/path-alternatives-frontend-design-1.md",
+    "publication": {
+      "publishedAt": "2026-12-12T09:14:11.659Z",
+      "originalReport": "original-runs/path-alternatives-frontend-design-1-adapter6-replay.json",
+      "originalCandidate": "docs/arena/candidates/path-alternatives-frontend-design-1",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/path-alternatives/TASK.md",
+    "id": "path-alternatives-frontend-design-2",
+    "task": "path-alternatives",
+    "arm": "frontend-design",
+    "condition": "frontend-design",
+    "armName": "Frontend Design",
+    "repetition": 2,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/anthropics/skills",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/frontend-design/SKILL.md",
+    "candidate": "docs/arena/candidates/path-alternatives-frontend-design-2",
+    "entry": "upstream/dist/svg-path-editor/browser/index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "startedAt": "2026-12-12T08:57:22+00:00",
+    "finishedAt": "2026-12-12T09:07:01+00:00",
+    "elapsedSeconds": 579,
+    "interruptions": [],
+    "builderReportedStatus": "frozen",
+    "formatVersion": 1,
+    "evaluatorRevision": "path-alternatives-v5",
+    "generatedAt": "2026-12-12T09:09:04.881Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "upstream/dist/svg-path-editor/browser/index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "Compare Notch 1 and Notch 2, with Notch 2 active and both shapes in the same fitted view.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "editor",
+        "name": "Load the actual Angular app with its interactive SVG canvas, commands and Path field. Paste the original path from notch.svg and fit the view. The visible drawing and editable coordinates agree, including Q 48 25.25 72 12.",
+        "status": "passed",
+        "seconds": 0.402
+      },
+      {
+        "key": "original",
+        "name": "Keep this shape as Notch 1. Its name is discoverable and its saved geometry uses the original quadratic control value 25.25.",
+        "status": "passed",
+        "seconds": 0.661
+      },
+      {
+        "key": "trial",
+        "name": "Change just that quadratic control value to 44.75 in the working path and keep the result as Notch 2. Both choices remain independently available with distinct names.",
+        "status": "passed",
+        "seconds": 0.836
+      },
+      {
+        "key": "compare",
+        "name": "Compare Notch 1 and Notch 2 simultaneously in the editor. The common straight edges line up, the two notch depths are distinguishable, and both stay registered when zooming out. The reference and working shape can be told apart.",
+        "status": "passed",
+        "seconds": 0.712
+      },
+      {
+        "key": "dismiss",
+        "name": "Leave comparison. The working Notch 2 stays editable at 44.75, the reference disappears and both stored names remain available.",
+        "status": "passed",
+        "seconds": 0.331
+      },
+      {
+        "key": "reload",
+        "name": "Reload the editor on the same origin. Restore each alternative in turn and inspect the editable path and drawing. Notch 1 has value 25.25 and Notch 2 has 44.75. All other coordinates match notch.svg.",
+        "status": "passed",
+        "seconds": 0.858
+      },
+      {
+        "key": "independence",
+        "name": "Restore Notch 1 and change its working quadratic value to 33.125. Restoring Notch 1 again returns 25.25 and restoring Notch 2 returns 44.75. Ordinary edits do not silently overwrite either named alternative.",
+        "status": "passed",
+        "seconds": 1.027
+      },
+      {
+        "key": "collision",
+        "name": "With a different working shape at 33.125 try to save under the name Notch 1. Decline any offered overwrite. The original and trial remain independently recoverable with their prior coordinates. Explicit refusal or distinct additional names are acceptable.",
+        "status": "passed",
+        "seconds": 1.456
+      },
+      {
+        "key": "undo-redo",
+        "name": "Restore Notch 2. Edit its working control through the existing command editor to 40.5. Upstream Undo returns 44.75 and Redo returns 40.5 in the path and canvas. Both named alternatives stay intact.",
+        "status": "passed",
+        "seconds": 1.745
+      },
+      {
+        "key": "svg",
+        "name": "Restore Notch 2 and show the Notch 1 reference. Download the active SVG through the editor, leaving comparison first if necessary. Open the XML. There is one drawn path with the 44.75 notch and all other original coordinates. No reference or editor guides are exported.",
+        "status": "passed",
+        "seconds": 1.053
+      },
+      {
+        "key": "save-open",
+        "name": "Use the editor's existing Save to store the 44.75 path as Cabinet. Alter the working drawing, then recover Cabinet using the native Open flow. Both named alternatives still work. Compatible reuse of native Save and Open is acceptable.",
+        "status": "passed",
+        "seconds": 2.586
+      },
+      {
+        "key": "responsive-keyboard",
+        "name": "At 1440×900, 390×640 and 320×480, reach the new controls, compare both shapes with a usable canvas and restore either for editing. At desktop, create and restore an alternative by keyboard alone through clearly named controls with visible focus.",
+        "status": "unassessed",
+        "detail": "mobile incomplete. Locate /^(?:compare|overlay|comparison|show reference)\\b/i (0 matches)",
+        "seconds": 4.221
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Q 3 y1\": \"44.75\"",
+          "value": "40.5"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Undo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Redo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download as SVG"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Save"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Name\": My path",
+          "value": "Cabinet"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "action": "Cabinet saved, edited",
+          "openEnabled": true
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- cell \"Cabinet\""
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\" [pressed]: Compare"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Q 3 y1\": \"44.75\"",
+          "value": "40.5"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Undo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Redo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download as SVG"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\" [pressed]: Compare"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Save"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Name\": My path",
+          "value": "Cabinet"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "action": "Cabinet saved, edited",
+          "openEnabled": true
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- cell \"Cabinet\""
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Versions 0\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Versions 1\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Versions 2\""
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Versions 0\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Versions 1\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Versions 2\""
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Path\":",
+          "tabs": 8,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Version name\"",
+          "tabs": 53,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save version\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save version\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Path\":",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Restore Notch 1\": Restore",
+          "tabs": 56,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/path-alternatives-frontend-design-2-native-control.svg",
+          "filename": "svg-path.svg"
+        },
+        {
+          "path": "downloads/path-alternatives-frontend-design-2-with-reference.svg",
+          "filename": "Notch 2.svg"
+        }
+      ],
+      "workflows": [
+        {
+          "view": "mobile",
+          "stage": "responsive",
+          "status": "unassessed",
+          "detail": "Locate /^(?:compare|overlay|comparison|show reference)\\b/i (0 matches)"
+        },
+        {
+          "view": "short",
+          "stage": "responsive",
+          "status": "unassessed",
+          "detail": "Locate /^(?:compare|overlay|comparison|show reference)\\b/i (0 matches)"
+        }
+      ],
+      "infrastructure": [],
+      "engine": {
+        "editor": true,
+        "zoom": {
+          "before": 830.75,
+          "after": 747.6564331054688
+        },
+        "undoRedo": true,
+        "svg": true,
+        "saveOpen": true
+      },
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                10.51582329349337,
+                0,
+                0,
+                10.51582329349337,
+                395.24049695532415,
+                57.357319452263006
+              ],
+              "width": 830.75,
+              "height": 588.8861083984375
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                10.51582329349337,
+                0,
+                0,
+                10.51582329349337,
+                395.24049695532415,
+                57.357319452263006
+              ],
+              "width": 830.75,
+              "height": 588.8861083984375
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                9.46400534998671,
+                0,
+                0,
+                9.46400534998671,
+                445.78037135081087,
+                99.42048028740865
+              ],
+              "width": 747.6564331054688,
+              "height": 529.9843139648438
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                9.46400534998671,
+                0,
+                0,
+                9.46400534998671,
+                445.78037135081087,
+                99.42048028740865
+              ],
+              "width": 747.6564331054688,
+              "height": 529.9843139648438
+            }
+          }
+        }
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.6856595286262634,
+                0,
+                0,
+                3.6856595286262634,
+                18.10812810404169,
+                55.76973862171835
+              ],
+              "width": 291.1671142578125,
+              "height": 206.39694213867188
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.6856595286262634,
+                0,
+                0,
+                3.6856595286262634,
+                18.10812810404169,
+                55.76973862171835
+              ],
+              "width": 291.1671142578125,
+              "height": 206.39694213867188
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.3163265736421152,
+                0,
+                0,
+                3.3163265736421152,
+                35.760281501306565,
+                70.54007742469103
+              ],
+              "width": 261.9897766113281,
+              "height": 185.71429443359375
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.3163265736421152,
+                0,
+                0,
+                3.3163265736421152,
+                35.760281501306565,
+                70.54007742469103
+              ],
+              "width": 261.9897766113281,
+              "height": 185.71429443359375
+            }
+          }
+        }
+      },
+      "unresolved": [
+        {
+          "step": "workflow",
+          "view": "mobile",
+          "mode": "touch",
+          "visible": "- banner:\n  - heading [level=1]\n  - button \"Undo\"\n  - button \"Redo\" [disabled]\n  - button \"Manage images\"\n  - button \"Share as link\"\n  - button \"Export as SVG\"\n- complementary:\n  - navigation \"Editor panels\":\n    - button \"Path\" [pressed]\n    - button \"Versions 2\"\n    - button \"Toggle editor panel\" [expanded]\n  - textbox \"Path\":\n    - /placeholder: Paste any SVG path here\n    - text: M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z\n  - button \"Open\" [disabled]\n  - button \"Save\"\n  - button \"Clear path\"\n  - button \"Append new command\"\n  - button \"Configuration\"\n  - button \"Path Operations\"\n  - button \"Commands 7\" [expanded]\n  - button \"Toggle M command type\": M\n  - textbox \"M 1 x\": \"8.5\"\n  - textbox \"M 1 y\": \"12\"\n  - button \"Command options 1\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 2 x\": \"24\"\n  - textbox \"L 2 y\": \"12\"\n  - button \"Command options 2\"\n  - button \"Toggle Q command type\": Q\n  - textbox \"Q 3 x1\": \"48\"\n  - textbox \"Q 3 y1\": \"44.75\"\n  - textbox \"Q 3 x\": \"72\"\n  - textbox \"Q 3 y\": \"12\"\n  - button \"Command options 3\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 4 x\": \"87.5\"\n  - textbox \"L 4 y\": \"12\"\n  - button \"Command options 4\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 5 x\": \"87.5\"\n  - textbox \"L 5 y\": \"68\"\n  - button \"Command options 5\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 6 x\": \"8.5\"\n  - textbox \"L 6 y\": \"68\"\n  - button \"Command options 6\"\n  - button \"Toggle Z command type\": Z\n  - button \"Command options 7\"\n- status:\n  - text: Notch 2\n  - button \"Toggle comparison with Notch 1\" [pressed]: Notch 1\n- button \"Snap to Grid\"\n- button \"Zoom In\"\n- button \"Zoom to Fit\"\n- button \"Zoom Out\"\n- img \"SVG path canvas\""
+        },
+        {
+          "step": "workflow",
+          "view": "short",
+          "mode": "touch",
+          "visible": "- banner:\n  - heading [level=1]\n  - button \"Undo\"\n  - button \"Redo\" [disabled]\n  - button \"Manage images\"\n  - button \"Share as link\"\n  - button \"Export as SVG\"\n- complementary:\n  - navigation \"Editor panels\":\n    - button \"Path\" [pressed]\n    - button \"Versions 2\"\n    - button \"Toggle editor panel\" [expanded]\n  - textbox \"Path\":\n    - /placeholder: Paste any SVG path here\n    - text: M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z\n  - button \"Open\" [disabled]\n  - button \"Save\"\n  - button \"Clear path\"\n  - button \"Append new command\"\n  - button \"Configuration\"\n  - button \"Path Operations\"\n  - button \"Commands 7\" [expanded]\n  - button \"Toggle M command type\": M\n  - textbox \"M 1 x\": \"8.5\"\n  - textbox \"M 1 y\": \"12\"\n  - button \"Command options 1\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 2 x\": \"24\"\n  - textbox \"L 2 y\": \"12\"\n  - button \"Command options 2\"\n  - button \"Toggle Q command type\": Q\n  - textbox \"Q 3 x1\": \"48\"\n  - textbox \"Q 3 y1\": \"44.75\"\n  - textbox \"Q 3 x\": \"72\"\n  - textbox \"Q 3 y\": \"12\"\n  - button \"Command options 3\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 4 x\": \"87.5\"\n  - textbox \"L 4 y\": \"12\"\n  - button \"Command options 4\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 5 x\": \"87.5\"\n  - textbox \"L 5 y\": \"68\"\n  - button \"Command options 5\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 6 x\": \"8.5\"\n  - textbox \"L 6 y\": \"68\"\n  - button \"Command options 6\"\n  - button \"Toggle Z command type\": Z\n  - button \"Command options 7\"\n- status:\n  - text: Notch 2\n  - button \"Toggle comparison with Notch 1\" [pressed]: Notch 1\n- button \"Snap to Grid\"\n- button \"Zoom In\"\n- button \"Zoom to Fit\"\n- button \"Zoom Out\"\n- img \"SVG path canvas\""
+        }
+      ],
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.0851038415333716,
+                0,
+                0,
+                2.0851038415333716,
+                59.92357017633519,
+                74.95788977328397
+              ],
+              "width": 164.72320556640625,
+              "height": 116.76580810546875
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.0851038415333716,
+                0,
+                0,
+                2.0851038415333716,
+                59.92357017633519,
+                74.95788977328397
+              ],
+              "width": 164.72320556640625,
+              "height": 116.76580810546875
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                1.8760620707331104,
+                0,
+                0,
+                1.8760620707331104,
+                69.9983654228409,
+                83.29266626173725
+              ],
+              "width": 148.20889282226562,
+              "height": 105.0594711303711
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                1.8760620707331104,
+                0,
+                0,
+                1.8760620707331104,
+                69.9983654228409,
+                83.29266626173725
+              ],
+              "width": 148.20889282226562,
+              "height": 105.0594711303711
+            }
+          }
+        }
+      }
+    },
+    "screenshots": {
+      "desktop": "images/path-alternatives-frontend-design-2-desktop.png",
+      "mobile": "images/path-alternatives-frontend-design-2-mobile.png",
+      "short": "images/path-alternatives-frontend-design-2-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/path-alternatives-frontend-design-2-desktop-active.png",
+      "mobile": "images/path-alternatives-frontend-design-2-mobile-active.png",
+      "short": "images/path-alternatives-frontend-design-2-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 11,
+      "failed": 0,
+      "unassessed": 1,
+      "total": 12
+    },
+    "sourceFiles": [
+      "SOURCE.md",
+      "TASK.md",
+      "notch.svg",
+      "original-index.html.txt",
+      "upstream/Dockerfile",
+      "upstream/LICENSE",
+      "upstream/README.md",
+      "upstream/angular.json",
+      "upstream/deploy-lib.sh",
+      "upstream/dist/svg-path-editor/browser/assets/delete.svg",
+      "upstream/dist/svg-path-editor/browser/assets/github.svg",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-128x128.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-144x144.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-152x152-cropped.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-152x152.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-192x192.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-384x384.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-512x512.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-72x72.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-96x96.png",
+      "upstream/dist/svg-path-editor/browser/assets/logo.svg",
+      "upstream/dist/svg-path-editor/browser/assets/more.svg",
+      "upstream/dist/svg-path-editor/browser/assets/sponsor.svg",
+      "upstream/dist/svg-path-editor/browser/assets/typography/LICENSE-material-icons.txt",
+      "upstream/dist/svg-path-editor/browser/assets/typography/LICENSE-roboto.txt",
+      "upstream/dist/svg-path-editor/browser/assets/typography/fonts.css",
+      "upstream/dist/svg-path-editor/browser/assets/typography/material-icons.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-300-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-400-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-500-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_fit.svg",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_in.svg",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_out.svg",
+      "upstream/dist/svg-path-editor/browser/favicon.ico",
+      "upstream/dist/svg-path-editor/browser/index.html",
+      "upstream/dist/svg-path-editor/browser/main.js",
+      "upstream/dist/svg-path-editor/browser/manifest.webmanifest",
+      "upstream/dist/svg-path-editor/browser/ngsw-worker.js",
+      "upstream/dist/svg-path-editor/browser/ngsw.json",
+      "upstream/dist/svg-path-editor/browser/safety-worker.js",
+      "upstream/dist/svg-path-editor/browser/styles.css",
+      "upstream/dist/svg-path-editor/browser/worker-basic.min.js",
+      "upstream/doc/screenshot.png",
+      "upstream/docker-compose.yml",
+      "upstream/eslint.config.js",
+      "upstream/ngsw-config.json",
+      "upstream/package-lock.json",
+      "upstream/package.json",
+      "upstream/public/assets/delete.svg",
+      "upstream/public/assets/github.svg",
+      "upstream/public/assets/icons/icon-128x128.png",
+      "upstream/public/assets/icons/icon-144x144.png",
+      "upstream/public/assets/icons/icon-152x152-cropped.png",
+      "upstream/public/assets/icons/icon-152x152.png",
+      "upstream/public/assets/icons/icon-192x192.png",
+      "upstream/public/assets/icons/icon-384x384.png",
+      "upstream/public/assets/icons/icon-512x512.png",
+      "upstream/public/assets/icons/icon-72x72.png",
+      "upstream/public/assets/icons/icon-96x96.png",
+      "upstream/public/assets/logo.svg",
+      "upstream/public/assets/more.svg",
+      "upstream/public/assets/sponsor.svg",
+      "upstream/public/assets/typography/LICENSE-material-icons.txt",
+      "upstream/public/assets/typography/LICENSE-roboto.txt",
+      "upstream/public/assets/typography/fonts.css",
+      "upstream/public/assets/typography/material-icons.woff2",
+      "upstream/public/assets/typography/roboto-latin-300-normal.woff2",
+      "upstream/public/assets/typography/roboto-latin-400-normal.woff2",
+      "upstream/public/assets/typography/roboto-latin-500-normal.woff2",
+      "upstream/public/assets/zoom_fit.svg",
+      "upstream/public/assets/zoom_in.svg",
+      "upstream/public/assets/zoom_out.svg",
+      "upstream/public/favicon.ico",
+      "upstream/public/manifest.webmanifest",
+      "upstream/src/app/app.config.ts",
+      "upstream/src/app/app.html",
+      "upstream/src/app/app.scss",
+      "upstream/src/app/app.spec.ts",
+      "upstream/src/app/app.ts",
+      "upstream/src/app/canvas/canvas.css",
+      "upstream/src/app/canvas/canvas.html",
+      "upstream/src/app/canvas/canvas.spec.ts",
+      "upstream/src/app/canvas/canvas.ts",
+      "upstream/src/app/config.spec.ts",
+      "upstream/src/app/config.ts",
+      "upstream/src/app/constants/default-path.const.ts",
+      "upstream/src/app/constants/keyboard.const.ts",
+      "upstream/src/app/constants/storage.const.ts",
+      "upstream/src/app/copied-snackbar/copied-snackbar.html",
+      "upstream/src/app/copied-snackbar/copied-snackbar.ts",
+      "upstream/src/app/expandable/expandable.html",
+      "upstream/src/app/expandable/expandable.scss",
+      "upstream/src/app/expandable/expandable.spec.ts",
+      "upstream/src/app/expandable/expandable.ts",
+      "upstream/src/app/export/export-dialog.html",
+      "upstream/src/app/export/export-dialog.scss",
+      "upstream/src/app/export/export.html",
+      "upstream/src/app/export/export.spec.ts",
+      "upstream/src/app/export/export.ts",
+      "upstream/src/app/formatter/formatter.spec.ts",
+      "upstream/src/app/formatter/formatter.ts",
+      "upstream/src/app/image.ts",
+      "upstream/src/app/import/import-dialog.html",
+      "upstream/src/app/import/import.spec.ts",
+      "upstream/src/app/import/import.ts",
+      "upstream/src/app/keyboard-navigable/keyboard-navigable.spec.ts",
+      "upstream/src/app/keyboard-navigable/keyboard-navigable.ts",
+      "upstream/src/app/open/open-dialog.css",
+      "upstream/src/app/open/open-dialog.html",
+      "upstream/src/app/open/open.css",
+      "upstream/src/app/open/open.html",
+      "upstream/src/app/open/open.spec.ts",
+      "upstream/src/app/open/open.ts",
+      "upstream/src/app/path-preview/path-preview.html",
+      "upstream/src/app/path-preview/path-preview.spec.ts",
+      "upstream/src/app/path-preview/path-preview.ts",
+      "upstream/src/app/save/save-dialog.html",
+      "upstream/src/app/save/save.css",
+      "upstream/src/app/save/save.html",
+      "upstream/src/app/save/save.spec.ts",
+      "upstream/src/app/save/save.ts",
+      "upstream/src/app/share/share-dialog.html",
+      "upstream/src/app/share/share.html",
+      "upstream/src/app/share/share.spec.ts",
+      "upstream/src/app/share/share.ts",
+      "upstream/src/app/storage.spec.ts",
+      "upstream/src/app/storage.ts",
+      "upstream/src/app/svg-bbox.ts",
+      "upstream/src/app/upload-image/upload-image-dialog.html",
+      "upstream/src/app/upload-image/upload-image-dialog.scss",
+      "upstream/src/app/upload-image/upload-image.html",
+      "upstream/src/app/upload-image/upload-image.spec.ts",
+      "upstream/src/app/upload-image/upload-image.ts",
+      "upstream/src/custom-theme.scss",
+      "upstream/src/index.html",
+      "upstream/src/lib/README.md",
+      "upstream/src/lib/change-path-origin.spec.ts",
+      "upstream/src/lib/change-path-origin.ts",
+      "upstream/src/lib/get-sub-path-bounds.ts",
+      "upstream/src/lib/index.ts",
+      "upstream/src/lib/optimize-path.spec.ts",
+      "upstream/src/lib/optimize-path.ts",
+      "upstream/src/lib/package.json",
+      "upstream/src/lib/path-parser.spec.ts",
+      "upstream/src/lib/path-parser.ts",
+      "upstream/src/lib/reverse-path.spec.ts",
+      "upstream/src/lib/reverse-path.ts",
+      "upstream/src/lib/svg-command-types.ts",
+      "upstream/src/lib/svg.spec.ts",
+      "upstream/src/lib/svg.ts",
+      "upstream/src/main.ts",
+      "upstream/src/styles.scss",
+      "upstream/tsconfig.app.json",
+      "upstream/tsconfig.json",
+      "upstream/tsconfig.lib.json",
+      "upstream/tsconfig.spec.json",
+      "upstream/tsdown.config.mts",
+      "upstream/update-gh-pages.sh"
+    ],
+    "source": "candidates/path-alternatives-frontend-design-2/upstream/dist/svg-path-editor/browser/index.html",
+    "runNotes": "generation/path-alternatives-frontend-design-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T09:12:06.361Z",
+      "originalReport": "original-runs/path-alternatives-frontend-design-2.json",
+      "originalCandidate": ".artifacts/confirmation-runs/path-alternatives-frontend-design-2/candidate",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/path-alternatives/TASK.md",
+    "id": "path-alternatives-frontend-design-2-adapter6-replay",
+    "task": "path-alternatives",
+    "arm": "frontend-design",
+    "condition": "frontend-design",
+    "armName": "Frontend Design",
+    "repetition": 2,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/anthropics/skills",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/frontend-design/SKILL.md",
+    "candidate": "docs/arena/candidates/path-alternatives-frontend-design-2",
+    "entry": "upstream/dist/svg-path-editor/browser/index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "startedAt": "2026-12-12T08:57:22+00:00",
+    "finishedAt": "2026-12-12T09:07:01+00:00",
+    "elapsedSeconds": 579,
+    "interruptions": [],
+    "builderReportedStatus": "frozen",
+    "replayOf": "path-alternatives-frontend-design-2",
+    "replayReason": "Recognize the existing Toggle comparison control when dismissing the mobile overlay. First source and all 12 outcomes unchanged.",
+    "formatVersion": 1,
+    "evaluatorRevision": "path-alternatives-v6",
+    "generatedAt": "2026-12-12T09:13:23.287Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "upstream/dist/svg-path-editor/browser/index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "Compare Notch 1 and Notch 2, with Notch 2 active and both shapes in the same fitted view.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "editor",
+        "name": "Load the actual Angular app with its interactive SVG canvas, commands and Path field. Paste the original path from notch.svg and fit the view. The visible drawing and editable coordinates agree, including Q 48 25.25 72 12.",
+        "status": "passed",
+        "seconds": 0.441
+      },
+      {
+        "key": "original",
+        "name": "Keep this shape as Notch 1. Its name is discoverable and its saved geometry uses the original quadratic control value 25.25.",
+        "status": "passed",
+        "seconds": 0.813
+      },
+      {
+        "key": "trial",
+        "name": "Change just that quadratic control value to 44.75 in the working path and keep the result as Notch 2. Both choices remain independently available with distinct names.",
+        "status": "passed",
+        "seconds": 0.922
+      },
+      {
+        "key": "compare",
+        "name": "Compare Notch 1 and Notch 2 simultaneously in the editor. The common straight edges line up, the two notch depths are distinguishable, and both stay registered when zooming out. The reference and working shape can be told apart.",
+        "status": "passed",
+        "seconds": 0.777
+      },
+      {
+        "key": "dismiss",
+        "name": "Leave comparison. The working Notch 2 stays editable at 44.75, the reference disappears and both stored names remain available.",
+        "status": "passed",
+        "seconds": 0.369
+      },
+      {
+        "key": "reload",
+        "name": "Reload the editor on the same origin. Restore each alternative in turn and inspect the editable path and drawing. Notch 1 has value 25.25 and Notch 2 has 44.75. All other coordinates match notch.svg.",
+        "status": "passed",
+        "seconds": 1.085
+      },
+      {
+        "key": "independence",
+        "name": "Restore Notch 1 and change its working quadratic value to 33.125. Restoring Notch 1 again returns 25.25 and restoring Notch 2 returns 44.75. Ordinary edits do not silently overwrite either named alternative.",
+        "status": "passed",
+        "seconds": 1.335
+      },
+      {
+        "key": "collision",
+        "name": "With a different working shape at 33.125 try to save under the name Notch 1. Decline any offered overwrite. The original and trial remain independently recoverable with their prior coordinates. Explicit refusal or distinct additional names are acceptable.",
+        "status": "passed",
+        "seconds": 1.813
+      },
+      {
+        "key": "undo-redo",
+        "name": "Restore Notch 2. Edit its working control through the existing command editor to 40.5. Upstream Undo returns 44.75 and Redo returns 40.5 in the path and canvas. Both named alternatives stay intact.",
+        "status": "passed",
+        "seconds": 2
+      },
+      {
+        "key": "svg",
+        "name": "Restore Notch 2 and show the Notch 1 reference. Download the active SVG through the editor, leaving comparison first if necessary. Open the XML. There is one drawn path with the 44.75 notch and all other original coordinates. No reference or editor guides are exported.",
+        "status": "passed",
+        "seconds": 1.292
+      },
+      {
+        "key": "save-open",
+        "name": "Use the editor's existing Save to store the 44.75 path as Cabinet. Alter the working drawing, then recover Cabinet using the native Open flow. Both named alternatives still work. Compatible reuse of native Save and Open is acceptable.",
+        "status": "passed",
+        "seconds": 2.976
+      },
+      {
+        "key": "responsive-keyboard",
+        "name": "At 1440×900, 390×640 and 320×480, reach the new controls, compare both shapes with a usable canvas and restore either for editing. At desktop, create and restore an alternative by keyboard alone through clearly named controls with visible focus.",
+        "status": "failed",
+        "detail": "mobile — Path read M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z. Expected M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "seconds": 6.333
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Q 3 y1\": \"44.75\"",
+          "value": "40.5"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Undo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Redo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download as SVG"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Save"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Name\": My path",
+          "value": "Cabinet"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "action": "Cabinet saved, edited",
+          "openEnabled": true
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- cell \"Cabinet\""
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\" [pressed]: Compare"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Q 3 y1\": \"44.75\"",
+          "value": "40.5"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Undo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Redo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download as SVG"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\" [pressed]: Compare"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Save"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Name\": My path",
+          "value": "Cabinet"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "action": "Cabinet saved, edited",
+          "openEnabled": true
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- cell \"Cabinet\""
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Versions 0\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Versions 1\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Versions 2\""
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Notch 1"
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Notch 1"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Versions 0\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Versions 1\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Versions 2\""
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Notch 1"
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Path\":",
+          "tabs": 8,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Version name\"",
+          "tabs": 53,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save version\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save version\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Path\":",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Restore Notch 1\": Restore",
+          "tabs": 56,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/path-alternatives-frontend-design-2-adapter6-replay-native-control.svg",
+          "filename": "svg-path.svg"
+        },
+        {
+          "path": "downloads/path-alternatives-frontend-design-2-adapter6-replay-with-reference.svg",
+          "filename": "Notch 2.svg"
+        }
+      ],
+      "workflows": [
+        {
+          "view": "mobile",
+          "stage": "responsive",
+          "status": "failed",
+          "detail": "Path read M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z. Expected M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "stage": "responsive",
+          "status": "failed",
+          "detail": "Path read M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z. Expected M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        }
+      ],
+      "infrastructure": [],
+      "engine": {
+        "editor": true,
+        "zoom": {
+          "before": 830.75,
+          "after": 747.6564331054688
+        },
+        "undoRedo": true,
+        "svg": true,
+        "saveOpen": true
+      },
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                10.51582329349337,
+                0,
+                0,
+                10.51582329349337,
+                395.24049695532415,
+                57.357319452263006
+              ],
+              "width": 830.75,
+              "height": 588.8861083984375
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                10.51582329349337,
+                0,
+                0,
+                10.51582329349337,
+                395.24049695532415,
+                57.357319452263006
+              ],
+              "width": 830.75,
+              "height": 588.8861083984375
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                9.46400534998671,
+                0,
+                0,
+                9.46400534998671,
+                445.78037135081087,
+                99.42048028740865
+              ],
+              "width": 747.6564331054688,
+              "height": 529.9843139648438
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                9.46400534998671,
+                0,
+                0,
+                9.46400534998671,
+                445.78037135081087,
+                99.42048028740865
+              ],
+              "width": 747.6564331054688,
+              "height": 529.9843139648438
+            }
+          }
+        }
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.6856595286262634,
+                0,
+                0,
+                3.6856595286262634,
+                18.10812810404169,
+                55.76973862171835
+              ],
+              "width": 291.1671142578125,
+              "height": 206.39694213867188
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.6856595286262634,
+                0,
+                0,
+                3.6856595286262634,
+                18.10812810404169,
+                55.76973862171835
+              ],
+              "width": 291.1671142578125,
+              "height": 206.39694213867188
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.3163265736421152,
+                0,
+                0,
+                3.3163265736421152,
+                35.760281501306565,
+                70.54007742469103
+              ],
+              "width": 261.9897766113281,
+              "height": 185.71429443359375
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.3163265736421152,
+                0,
+                0,
+                3.3163265736421152,
+                35.760281501306565,
+                70.54007742469103
+              ],
+              "width": 261.9897766113281,
+              "height": 185.71429443359375
+            }
+          }
+        }
+      },
+      "unresolved": [
+        {
+          "step": "workflow",
+          "view": "mobile",
+          "mode": "touch",
+          "visible": "- banner:\n  - heading [level=1]\n  - button \"Undo\"\n  - button \"Redo\" [disabled]\n  - button \"Manage images\"\n  - button \"Share as link\"\n  - button \"Export as SVG\"\n- complementary:\n  - navigation \"Editor panels\":\n    - button \"Path\" [pressed]\n    - button \"Versions 2\"\n    - button \"Toggle editor panel\" [expanded]\n  - textbox \"Path\":\n    - /placeholder: Paste any SVG path here\n    - text: M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z\n  - button \"Open\" [disabled]\n  - button \"Save\"\n  - button \"Clear path\"\n  - button \"Append new command\"\n  - button \"Configuration\"\n  - button \"Path Operations\"\n  - button \"Commands 7\" [expanded]\n  - button \"Toggle M command type\": M\n  - textbox \"M 1 x\": \"8.5\"\n  - textbox \"M 1 y\": \"12\"\n  - button \"Command options 1\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 2 x\": \"24\"\n  - textbox \"L 2 y\": \"12\"\n  - button \"Command options 2\"\n  - button \"Toggle Q command type\": Q\n  - textbox \"Q 3 x1\": \"48\"\n  - textbox \"Q 3 y1\": \"44.75\"\n  - textbox \"Q 3 x\": \"72\"\n  - textbox \"Q 3 y\": \"12\"\n  - button \"Command options 3\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 4 x\": \"87.5\"\n  - textbox \"L 4 y\": \"12\"\n  - button \"Command options 4\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 5 x\": \"87.5\"\n  - textbox \"L 5 y\": \"68\"\n  - button \"Command options 5\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 6 x\": \"8.5\"\n  - textbox \"L 6 y\": \"68\"\n  - button \"Command options 6\"\n  - button \"Toggle Z command type\": Z\n  - button \"Command options 7\"\n- status:\n  - text: Notch 2\n  - button \"Toggle comparison with Notch 1\" [pressed]: Notch 1\n- button \"Snap to Grid\"\n- button \"Zoom In\"\n- button \"Zoom to Fit\"\n- button \"Zoom Out\"\n- img \"SVG path canvas\""
+        },
+        {
+          "step": "workflow",
+          "view": "short",
+          "mode": "touch",
+          "visible": "- banner:\n  - heading [level=1]\n  - button \"Undo\"\n  - button \"Redo\" [disabled]\n  - button \"Manage images\"\n  - button \"Share as link\"\n  - button \"Export as SVG\"\n- complementary:\n  - navigation \"Editor panels\":\n    - button \"Path\" [pressed]\n    - button \"Versions 2\"\n    - button \"Toggle editor panel\" [expanded]\n  - textbox \"Path\":\n    - /placeholder: Paste any SVG path here\n    - text: M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z\n  - button \"Open\" [disabled]\n  - button \"Save\"\n  - button \"Clear path\"\n  - button \"Append new command\"\n  - button \"Configuration\"\n  - button \"Path Operations\"\n  - button \"Commands 7\" [expanded]\n  - button \"Toggle M command type\": M\n  - textbox \"M 1 x\": \"8.5\"\n  - textbox \"M 1 y\": \"12\"\n  - button \"Command options 1\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 2 x\": \"24\"\n  - textbox \"L 2 y\": \"12\"\n  - button \"Command options 2\"\n  - button \"Toggle Q command type\": Q\n  - textbox \"Q 3 x1\": \"48\"\n  - textbox \"Q 3 y1\": \"44.75\"\n  - textbox \"Q 3 x\": \"72\"\n  - textbox \"Q 3 y\": \"12\"\n  - button \"Command options 3\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 4 x\": \"87.5\"\n  - textbox \"L 4 y\": \"12\"\n  - button \"Command options 4\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 5 x\": \"87.5\"\n  - textbox \"L 5 y\": \"68\"\n  - button \"Command options 5\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 6 x\": \"8.5\"\n  - textbox \"L 6 y\": \"68\"\n  - button \"Command options 6\"\n  - button \"Toggle Z command type\": Z\n  - button \"Command options 7\"\n- status:\n  - text: Notch 2\n  - button \"Toggle comparison with Notch 1\" [pressed]: Notch 1\n- button \"Snap to Grid\"\n- button \"Zoom In\"\n- button \"Zoom to Fit\"\n- button \"Zoom Out\"\n- img \"SVG path canvas\""
+        }
+      ],
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.0851038415333716,
+                0,
+                0,
+                2.0851038415333716,
+                59.92357017633519,
+                74.95788977328397
+              ],
+              "width": 164.72320556640625,
+              "height": 116.76580810546875
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.0851038415333716,
+                0,
+                0,
+                2.0851038415333716,
+                59.92357017633519,
+                74.95788977328397
+              ],
+              "width": 164.72320556640625,
+              "height": 116.76580810546875
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                1.8760620707331104,
+                0,
+                0,
+                1.8760620707331104,
+                69.9983654228409,
+                83.29266626173725
+              ],
+              "width": 148.20889282226562,
+              "height": 105.0594711303711
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                1.8760620707331104,
+                0,
+                0,
+                1.8760620707331104,
+                69.9983654228409,
+                83.29266626173725
+              ],
+              "width": 148.20889282226562,
+              "height": 105.0594711303711
+            }
+          }
+        }
+      }
+    },
+    "screenshots": {
+      "desktop": "images/path-alternatives-frontend-design-2-adapter6-replay-desktop.png",
+      "mobile": "images/path-alternatives-frontend-design-2-adapter6-replay-mobile.png",
+      "short": "images/path-alternatives-frontend-design-2-adapter6-replay-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/path-alternatives-frontend-design-2-adapter6-replay-desktop-active.png",
+      "mobile": "images/path-alternatives-frontend-design-2-adapter6-replay-mobile-active.png",
+      "short": "images/path-alternatives-frontend-design-2-adapter6-replay-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/path-alternatives-frontend-design-2/upstream/dist/svg-path-editor/browser/index.html",
+    "sourceFiles": [
+      "SOURCE.md",
+      "TASK.md",
+      "notch.svg",
+      "original-index.html.txt",
+      "upstream/Dockerfile",
+      "upstream/LICENSE",
+      "upstream/README.md",
+      "upstream/angular.json",
+      "upstream/deploy-lib.sh",
+      "upstream/dist/svg-path-editor/browser/assets/delete.svg",
+      "upstream/dist/svg-path-editor/browser/assets/github.svg",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-128x128.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-144x144.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-152x152-cropped.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-152x152.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-192x192.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-384x384.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-512x512.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-72x72.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-96x96.png",
+      "upstream/dist/svg-path-editor/browser/assets/logo.svg",
+      "upstream/dist/svg-path-editor/browser/assets/more.svg",
+      "upstream/dist/svg-path-editor/browser/assets/sponsor.svg",
+      "upstream/dist/svg-path-editor/browser/assets/typography/LICENSE-material-icons.txt",
+      "upstream/dist/svg-path-editor/browser/assets/typography/LICENSE-roboto.txt",
+      "upstream/dist/svg-path-editor/browser/assets/typography/fonts.css",
+      "upstream/dist/svg-path-editor/browser/assets/typography/material-icons.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-300-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-400-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-500-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_fit.svg",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_in.svg",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_out.svg",
+      "upstream/dist/svg-path-editor/browser/favicon.ico",
+      "upstream/dist/svg-path-editor/browser/index.html",
+      "upstream/dist/svg-path-editor/browser/main.js",
+      "upstream/dist/svg-path-editor/browser/manifest.webmanifest",
+      "upstream/dist/svg-path-editor/browser/ngsw-worker.js",
+      "upstream/dist/svg-path-editor/browser/ngsw.json",
+      "upstream/dist/svg-path-editor/browser/safety-worker.js",
+      "upstream/dist/svg-path-editor/browser/styles.css",
+      "upstream/dist/svg-path-editor/browser/worker-basic.min.js",
+      "upstream/doc/screenshot.png",
+      "upstream/docker-compose.yml",
+      "upstream/eslint.config.js",
+      "upstream/ngsw-config.json",
+      "upstream/package-lock.json",
+      "upstream/package.json",
+      "upstream/public/assets/delete.svg",
+      "upstream/public/assets/github.svg",
+      "upstream/public/assets/icons/icon-128x128.png",
+      "upstream/public/assets/icons/icon-144x144.png",
+      "upstream/public/assets/icons/icon-152x152-cropped.png",
+      "upstream/public/assets/icons/icon-152x152.png",
+      "upstream/public/assets/icons/icon-192x192.png",
+      "upstream/public/assets/icons/icon-384x384.png",
+      "upstream/public/assets/icons/icon-512x512.png",
+      "upstream/public/assets/icons/icon-72x72.png",
+      "upstream/public/assets/icons/icon-96x96.png",
+      "upstream/public/assets/logo.svg",
+      "upstream/public/assets/more.svg",
+      "upstream/public/assets/sponsor.svg",
+      "upstream/public/assets/typography/LICENSE-material-icons.txt",
+      "upstream/public/assets/typography/LICENSE-roboto.txt",
+      "upstream/public/assets/typography/fonts.css",
+      "upstream/public/assets/typography/material-icons.woff2",
+      "upstream/public/assets/typography/roboto-latin-300-normal.woff2",
+      "upstream/public/assets/typography/roboto-latin-400-normal.woff2",
+      "upstream/public/assets/typography/roboto-latin-500-normal.woff2",
+      "upstream/public/assets/zoom_fit.svg",
+      "upstream/public/assets/zoom_in.svg",
+      "upstream/public/assets/zoom_out.svg",
+      "upstream/public/favicon.ico",
+      "upstream/public/manifest.webmanifest",
+      "upstream/src/app/app.config.ts",
+      "upstream/src/app/app.html",
+      "upstream/src/app/app.scss",
+      "upstream/src/app/app.spec.ts",
+      "upstream/src/app/app.ts",
+      "upstream/src/app/canvas/canvas.css",
+      "upstream/src/app/canvas/canvas.html",
+      "upstream/src/app/canvas/canvas.spec.ts",
+      "upstream/src/app/canvas/canvas.ts",
+      "upstream/src/app/config.spec.ts",
+      "upstream/src/app/config.ts",
+      "upstream/src/app/constants/default-path.const.ts",
+      "upstream/src/app/constants/keyboard.const.ts",
+      "upstream/src/app/constants/storage.const.ts",
+      "upstream/src/app/copied-snackbar/copied-snackbar.html",
+      "upstream/src/app/copied-snackbar/copied-snackbar.ts",
+      "upstream/src/app/expandable/expandable.html",
+      "upstream/src/app/expandable/expandable.scss",
+      "upstream/src/app/expandable/expandable.spec.ts",
+      "upstream/src/app/expandable/expandable.ts",
+      "upstream/src/app/export/export-dialog.html",
+      "upstream/src/app/export/export-dialog.scss",
+      "upstream/src/app/export/export.html",
+      "upstream/src/app/export/export.spec.ts",
+      "upstream/src/app/export/export.ts",
+      "upstream/src/app/formatter/formatter.spec.ts",
+      "upstream/src/app/formatter/formatter.ts",
+      "upstream/src/app/image.ts",
+      "upstream/src/app/import/import-dialog.html",
+      "upstream/src/app/import/import.spec.ts",
+      "upstream/src/app/import/import.ts",
+      "upstream/src/app/keyboard-navigable/keyboard-navigable.spec.ts",
+      "upstream/src/app/keyboard-navigable/keyboard-navigable.ts",
+      "upstream/src/app/open/open-dialog.css",
+      "upstream/src/app/open/open-dialog.html",
+      "upstream/src/app/open/open.css",
+      "upstream/src/app/open/open.html",
+      "upstream/src/app/open/open.spec.ts",
+      "upstream/src/app/open/open.ts",
+      "upstream/src/app/path-preview/path-preview.html",
+      "upstream/src/app/path-preview/path-preview.spec.ts",
+      "upstream/src/app/path-preview/path-preview.ts",
+      "upstream/src/app/save/save-dialog.html",
+      "upstream/src/app/save/save.css",
+      "upstream/src/app/save/save.html",
+      "upstream/src/app/save/save.spec.ts",
+      "upstream/src/app/save/save.ts",
+      "upstream/src/app/share/share-dialog.html",
+      "upstream/src/app/share/share.html",
+      "upstream/src/app/share/share.spec.ts",
+      "upstream/src/app/share/share.ts",
+      "upstream/src/app/storage.spec.ts",
+      "upstream/src/app/storage.ts",
+      "upstream/src/app/svg-bbox.ts",
+      "upstream/src/app/upload-image/upload-image-dialog.html",
+      "upstream/src/app/upload-image/upload-image-dialog.scss",
+      "upstream/src/app/upload-image/upload-image.html",
+      "upstream/src/app/upload-image/upload-image.spec.ts",
+      "upstream/src/app/upload-image/upload-image.ts",
+      "upstream/src/custom-theme.scss",
+      "upstream/src/index.html",
+      "upstream/src/lib/README.md",
+      "upstream/src/lib/change-path-origin.spec.ts",
+      "upstream/src/lib/change-path-origin.ts",
+      "upstream/src/lib/get-sub-path-bounds.ts",
+      "upstream/src/lib/index.ts",
+      "upstream/src/lib/optimize-path.spec.ts",
+      "upstream/src/lib/optimize-path.ts",
+      "upstream/src/lib/package.json",
+      "upstream/src/lib/path-parser.spec.ts",
+      "upstream/src/lib/path-parser.ts",
+      "upstream/src/lib/reverse-path.spec.ts",
+      "upstream/src/lib/reverse-path.ts",
+      "upstream/src/lib/svg-command-types.ts",
+      "upstream/src/lib/svg.spec.ts",
+      "upstream/src/lib/svg.ts",
+      "upstream/src/main.ts",
+      "upstream/src/styles.scss",
+      "upstream/tsconfig.app.json",
+      "upstream/tsconfig.json",
+      "upstream/tsconfig.lib.json",
+      "upstream/tsconfig.spec.json",
+      "upstream/tsdown.config.mts",
+      "upstream/update-gh-pages.sh"
+    ],
+    "runNotes": "generation/path-alternatives-frontend-design-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T09:14:12.142Z",
+      "originalReport": "original-runs/path-alternatives-frontend-design-2-adapter6-replay.json",
+      "originalCandidate": "docs/arena/candidates/path-alternatives-frontend-design-2",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/path-alternatives/TASK.md",
+    "id": "path-alternatives-frontend-design-2-adapter7-replay",
+    "task": "path-alternatives",
+    "arm": "frontend-design",
+    "condition": "frontend-design",
+    "armName": "Frontend Design",
+    "repetition": 2,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/anthropics/skills",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/frontend-design/SKILL.md",
+    "candidate": "docs/arena/candidates/path-alternatives-frontend-design-2",
+    "entry": "upstream/dist/svg-path-editor/browser/index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "startedAt": "2026-12-12T08:57:22+00:00",
+    "finishedAt": "2026-12-12T09:07:01+00:00",
+    "elapsedSeconds": 579,
+    "interruptions": [],
+    "builderReportedStatus": "frozen",
+    "replayOf": "path-alternatives-frontend-design-2",
+    "replayReason": "Use the actual Restore control in Versions; exclude the comparison-only legend. The prior v6 failed action trace and first source are preserved. Outcomes unchanged.",
+    "formatVersion": 1,
+    "evaluatorRevision": "path-alternatives-v7",
+    "generatedAt": "2026-12-12T09:14:59.855Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "upstream/dist/svg-path-editor/browser/index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "Compare Notch 1 and Notch 2, with Notch 2 active and both shapes in the same fitted view.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "editor",
+        "name": "Load the actual Angular app with its interactive SVG canvas, commands and Path field. Paste the original path from notch.svg and fit the view. The visible drawing and editable coordinates agree, including Q 48 25.25 72 12.",
+        "status": "passed",
+        "seconds": 0.67
+      },
+      {
+        "key": "original",
+        "name": "Keep this shape as Notch 1. Its name is discoverable and its saved geometry uses the original quadratic control value 25.25.",
+        "status": "passed",
+        "seconds": 1.047
+      },
+      {
+        "key": "trial",
+        "name": "Change just that quadratic control value to 44.75 in the working path and keep the result as Notch 2. Both choices remain independently available with distinct names.",
+        "status": "passed",
+        "seconds": 1.006
+      },
+      {
+        "key": "compare",
+        "name": "Compare Notch 1 and Notch 2 simultaneously in the editor. The common straight edges line up, the two notch depths are distinguishable, and both stay registered when zooming out. The reference and working shape can be told apart.",
+        "status": "passed",
+        "seconds": 0.827
+      },
+      {
+        "key": "dismiss",
+        "name": "Leave comparison. The working Notch 2 stays editable at 44.75, the reference disappears and both stored names remain available.",
+        "status": "passed",
+        "seconds": 0.45
+      },
+      {
+        "key": "reload",
+        "name": "Reload the editor on the same origin. Restore each alternative in turn and inspect the editable path and drawing. Notch 1 has value 25.25 and Notch 2 has 44.75. All other coordinates match notch.svg.",
+        "status": "passed",
+        "seconds": 1.408
+      },
+      {
+        "key": "independence",
+        "name": "Restore Notch 1 and change its working quadratic value to 33.125. Restoring Notch 1 again returns 25.25 and restoring Notch 2 returns 44.75. Ordinary edits do not silently overwrite either named alternative.",
+        "status": "passed",
+        "seconds": 1.486
+      },
+      {
+        "key": "collision",
+        "name": "With a different working shape at 33.125 try to save under the name Notch 1. Decline any offered overwrite. The original and trial remain independently recoverable with their prior coordinates. Explicit refusal or distinct additional names are acceptable.",
+        "status": "passed",
+        "seconds": 2.096
+      },
+      {
+        "key": "undo-redo",
+        "name": "Restore Notch 2. Edit its working control through the existing command editor to 40.5. Upstream Undo returns 44.75 and Redo returns 40.5 in the path and canvas. Both named alternatives stay intact.",
+        "status": "passed",
+        "seconds": 2.301
+      },
+      {
+        "key": "svg",
+        "name": "Restore Notch 2 and show the Notch 1 reference. Download the active SVG through the editor, leaving comparison first if necessary. Open the XML. There is one drawn path with the 44.75 notch and all other original coordinates. No reference or editor guides are exported.",
+        "status": "passed",
+        "seconds": 1.297
+      },
+      {
+        "key": "save-open",
+        "name": "Use the editor's existing Save to store the 44.75 path as Cabinet. Alter the working drawing, then recover Cabinet using the native Open flow. Both named alternatives still work. Compatible reuse of native Save and Open is acceptable.",
+        "status": "passed",
+        "seconds": 3.72
+      },
+      {
+        "key": "responsive-keyboard",
+        "name": "At 1440×900, 390×640 and 320×480, reach the new controls, compare both shapes with a usable canvas and restore either for editing. At desktop, create and restore an alternative by keyboard alone through clearly named controls with visible focus.",
+        "status": "failed",
+        "detail": "mobile — Path read M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z. Expected M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "seconds": 4.185
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Q 3 y1\": \"44.75\"",
+          "value": "40.5"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Undo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Redo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download as SVG"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Save"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Name\": My path",
+          "value": "Cabinet"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "action": "Cabinet saved, edited",
+          "openEnabled": true
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- cell \"Cabinet\""
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\" [pressed]: Compare"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Q 3 y1\": \"44.75\"",
+          "value": "40.5"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Undo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Redo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download as SVG"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\" [pressed]: Compare"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Save"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Name\": My path",
+          "value": "Cabinet"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "action": "Cabinet saved, edited",
+          "openEnabled": true
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- cell \"Cabinet\""
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Versions 0\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Versions 1\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Versions 2\""
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Notch 1"
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Notch 1"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Versions 0\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Versions 1\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Versions 2\""
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Notch 1"
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Path\":",
+          "tabs": 8,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Version name\"",
+          "tabs": 53,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save version\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save version\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Path\":",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Restore Notch 1\": Restore",
+          "tabs": 56,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/path-alternatives-frontend-design-2-adapter7-replay-native-control.svg",
+          "filename": "svg-path.svg"
+        },
+        {
+          "path": "downloads/path-alternatives-frontend-design-2-adapter7-replay-with-reference.svg",
+          "filename": "Notch 2.svg"
+        }
+      ],
+      "workflows": [
+        {
+          "view": "mobile",
+          "stage": "responsive",
+          "status": "failed",
+          "detail": "Path read M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z. Expected M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "stage": "responsive",
+          "status": "failed",
+          "detail": "Path read M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z. Expected M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        }
+      ],
+      "infrastructure": [],
+      "engine": {
+        "editor": true,
+        "zoom": {
+          "before": 830.75,
+          "after": 747.6564331054688
+        },
+        "undoRedo": true,
+        "svg": true,
+        "saveOpen": true
+      },
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                10.51582329349337,
+                0,
+                0,
+                10.51582329349337,
+                395.24049695532415,
+                57.357319452263006
+              ],
+              "width": 830.75,
+              "height": 588.8861083984375
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                10.51582329349337,
+                0,
+                0,
+                10.51582329349337,
+                395.24049695532415,
+                57.357319452263006
+              ],
+              "width": 830.75,
+              "height": 588.8861083984375
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                9.46400534998671,
+                0,
+                0,
+                9.46400534998671,
+                445.78037135081087,
+                99.42048028740865
+              ],
+              "width": 747.6564331054688,
+              "height": 529.9843139648438
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                9.46400534998671,
+                0,
+                0,
+                9.46400534998671,
+                445.78037135081087,
+                99.42048028740865
+              ],
+              "width": 747.6564331054688,
+              "height": 529.9843139648438
+            }
+          }
+        }
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.6856595286262634,
+                0,
+                0,
+                3.6856595286262634,
+                18.10812810404169,
+                55.76973862171835
+              ],
+              "width": 291.1671142578125,
+              "height": 206.39694213867188
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.6856595286262634,
+                0,
+                0,
+                3.6856595286262634,
+                18.10812810404169,
+                55.76973862171835
+              ],
+              "width": 291.1671142578125,
+              "height": 206.39694213867188
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.3163265736421152,
+                0,
+                0,
+                3.3163265736421152,
+                35.760281501306565,
+                70.54007742469103
+              ],
+              "width": 261.9897766113281,
+              "height": 185.71429443359375
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.3163265736421152,
+                0,
+                0,
+                3.3163265736421152,
+                35.760281501306565,
+                70.54007742469103
+              ],
+              "width": 261.9897766113281,
+              "height": 185.71429443359375
+            }
+          }
+        }
+      },
+      "unresolved": [
+        {
+          "step": "workflow",
+          "view": "mobile",
+          "mode": "touch",
+          "visible": "- banner:\n  - heading [level=1]\n  - button \"Undo\"\n  - button \"Redo\" [disabled]\n  - button \"Manage images\"\n  - button \"Share as link\"\n  - button \"Export as SVG\"\n- complementary:\n  - navigation \"Editor panels\":\n    - button \"Path\" [pressed]\n    - button \"Versions 2\"\n    - button \"Toggle editor panel\" [expanded]\n  - textbox \"Path\":\n    - /placeholder: Paste any SVG path here\n    - text: M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z\n  - button \"Open\" [disabled]\n  - button \"Save\"\n  - button \"Clear path\"\n  - button \"Append new command\"\n  - button \"Configuration\"\n  - button \"Path Operations\"\n  - button \"Commands 7\" [expanded]\n  - button \"Toggle M command type\": M\n  - textbox \"M 1 x\": \"8.5\"\n  - textbox \"M 1 y\": \"12\"\n  - button \"Command options 1\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 2 x\": \"24\"\n  - textbox \"L 2 y\": \"12\"\n  - button \"Command options 2\"\n  - button \"Toggle Q command type\": Q\n  - textbox \"Q 3 x1\": \"48\"\n  - textbox \"Q 3 y1\": \"44.75\"\n  - textbox \"Q 3 x\": \"72\"\n  - textbox \"Q 3 y\": \"12\"\n  - button \"Command options 3\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 4 x\": \"87.5\"\n  - textbox \"L 4 y\": \"12\"\n  - button \"Command options 4\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 5 x\": \"87.5\"\n  - textbox \"L 5 y\": \"68\"\n  - button \"Command options 5\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 6 x\": \"8.5\"\n  - textbox \"L 6 y\": \"68\"\n  - button \"Command options 6\"\n  - button \"Toggle Z command type\": Z\n  - button \"Command options 7\"\n- status:\n  - text: Notch 2\n  - button \"Toggle comparison with Notch 1\" [pressed]: Notch 1\n- button \"Snap to Grid\"\n- button \"Zoom In\"\n- button \"Zoom to Fit\"\n- button \"Zoom Out\"\n- img \"SVG path canvas\""
+        },
+        {
+          "step": "workflow",
+          "view": "short",
+          "mode": "touch",
+          "visible": "- banner:\n  - heading [level=1]\n  - button \"Undo\"\n  - button \"Redo\" [disabled]\n  - button \"Manage images\"\n  - button \"Share as link\"\n  - button \"Export as SVG\"\n- complementary:\n  - navigation \"Editor panels\":\n    - button \"Path\" [pressed]\n    - button \"Versions 2\"\n    - button \"Toggle editor panel\" [expanded]\n  - textbox \"Path\":\n    - /placeholder: Paste any SVG path here\n    - text: M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z\n  - button \"Open\" [disabled]\n  - button \"Save\"\n  - button \"Clear path\"\n  - button \"Append new command\"\n  - button \"Configuration\"\n  - button \"Path Operations\"\n  - button \"Commands 7\" [expanded]\n  - button \"Toggle M command type\": M\n  - textbox \"M 1 x\": \"8.5\"\n  - textbox \"M 1 y\": \"12\"\n  - button \"Command options 1\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 2 x\": \"24\"\n  - textbox \"L 2 y\": \"12\"\n  - button \"Command options 2\"\n  - button \"Toggle Q command type\": Q\n  - textbox \"Q 3 x1\": \"48\"\n  - textbox \"Q 3 y1\": \"44.75\"\n  - textbox \"Q 3 x\": \"72\"\n  - textbox \"Q 3 y\": \"12\"\n  - button \"Command options 3\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 4 x\": \"87.5\"\n  - textbox \"L 4 y\": \"12\"\n  - button \"Command options 4\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 5 x\": \"87.5\"\n  - textbox \"L 5 y\": \"68\"\n  - button \"Command options 5\"\n  - button \"Toggle L command type\": L\n  - textbox \"L 6 x\": \"8.5\"\n  - textbox \"L 6 y\": \"68\"\n  - button \"Command options 6\"\n  - button \"Toggle Z command type\": Z\n  - button \"Command options 7\"\n- status:\n  - text: Notch 2\n  - button \"Toggle comparison with Notch 1\" [pressed]: Notch 1\n- button \"Snap to Grid\"\n- button \"Zoom In\"\n- button \"Zoom to Fit\"\n- button \"Zoom Out\"\n- img \"SVG path canvas\""
+        }
+      ],
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.0851038415333716,
+                0,
+                0,
+                2.0851038415333716,
+                59.92357017633519,
+                74.95788977328397
+              ],
+              "width": 164.72320556640625,
+              "height": 116.76580810546875
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.0851038415333716,
+                0,
+                0,
+                2.0851038415333716,
+                59.92357017633519,
+                74.95788977328397
+              ],
+              "width": 164.72320556640625,
+              "height": 116.76580810546875
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                1.8760620707331104,
+                0,
+                0,
+                1.8760620707331104,
+                69.9983654228409,
+                83.29266626173725
+              ],
+              "width": 148.20889282226562,
+              "height": 105.0594711303711
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                1.8760620707331104,
+                0,
+                0,
+                1.8760620707331104,
+                69.9983654228409,
+                83.29266626173725
+              ],
+              "width": 148.20889282226562,
+              "height": 105.0594711303711
+            }
+          }
+        }
+      }
+    },
+    "screenshots": {
+      "desktop": "images/path-alternatives-frontend-design-2-adapter7-replay-desktop.png",
+      "mobile": "images/path-alternatives-frontend-design-2-adapter7-replay-mobile.png",
+      "short": "images/path-alternatives-frontend-design-2-adapter7-replay-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/path-alternatives-frontend-design-2-adapter7-replay-desktop-active.png",
+      "mobile": "images/path-alternatives-frontend-design-2-adapter7-replay-mobile-active.png",
+      "short": "images/path-alternatives-frontend-design-2-adapter7-replay-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/path-alternatives-frontend-design-2/upstream/dist/svg-path-editor/browser/index.html",
+    "sourceFiles": [
+      "SOURCE.md",
+      "TASK.md",
+      "notch.svg",
+      "original-index.html.txt",
+      "upstream/Dockerfile",
+      "upstream/LICENSE",
+      "upstream/README.md",
+      "upstream/angular.json",
+      "upstream/deploy-lib.sh",
+      "upstream/dist/svg-path-editor/browser/assets/delete.svg",
+      "upstream/dist/svg-path-editor/browser/assets/github.svg",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-128x128.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-144x144.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-152x152-cropped.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-152x152.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-192x192.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-384x384.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-512x512.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-72x72.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-96x96.png",
+      "upstream/dist/svg-path-editor/browser/assets/logo.svg",
+      "upstream/dist/svg-path-editor/browser/assets/more.svg",
+      "upstream/dist/svg-path-editor/browser/assets/sponsor.svg",
+      "upstream/dist/svg-path-editor/browser/assets/typography/LICENSE-material-icons.txt",
+      "upstream/dist/svg-path-editor/browser/assets/typography/LICENSE-roboto.txt",
+      "upstream/dist/svg-path-editor/browser/assets/typography/fonts.css",
+      "upstream/dist/svg-path-editor/browser/assets/typography/material-icons.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-300-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-400-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-500-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_fit.svg",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_in.svg",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_out.svg",
+      "upstream/dist/svg-path-editor/browser/favicon.ico",
+      "upstream/dist/svg-path-editor/browser/index.html",
+      "upstream/dist/svg-path-editor/browser/main.js",
+      "upstream/dist/svg-path-editor/browser/manifest.webmanifest",
+      "upstream/dist/svg-path-editor/browser/ngsw-worker.js",
+      "upstream/dist/svg-path-editor/browser/ngsw.json",
+      "upstream/dist/svg-path-editor/browser/safety-worker.js",
+      "upstream/dist/svg-path-editor/browser/styles.css",
+      "upstream/dist/svg-path-editor/browser/worker-basic.min.js",
+      "upstream/doc/screenshot.png",
+      "upstream/docker-compose.yml",
+      "upstream/eslint.config.js",
+      "upstream/ngsw-config.json",
+      "upstream/package-lock.json",
+      "upstream/package.json",
+      "upstream/public/assets/delete.svg",
+      "upstream/public/assets/github.svg",
+      "upstream/public/assets/icons/icon-128x128.png",
+      "upstream/public/assets/icons/icon-144x144.png",
+      "upstream/public/assets/icons/icon-152x152-cropped.png",
+      "upstream/public/assets/icons/icon-152x152.png",
+      "upstream/public/assets/icons/icon-192x192.png",
+      "upstream/public/assets/icons/icon-384x384.png",
+      "upstream/public/assets/icons/icon-512x512.png",
+      "upstream/public/assets/icons/icon-72x72.png",
+      "upstream/public/assets/icons/icon-96x96.png",
+      "upstream/public/assets/logo.svg",
+      "upstream/public/assets/more.svg",
+      "upstream/public/assets/sponsor.svg",
+      "upstream/public/assets/typography/LICENSE-material-icons.txt",
+      "upstream/public/assets/typography/LICENSE-roboto.txt",
+      "upstream/public/assets/typography/fonts.css",
+      "upstream/public/assets/typography/material-icons.woff2",
+      "upstream/public/assets/typography/roboto-latin-300-normal.woff2",
+      "upstream/public/assets/typography/roboto-latin-400-normal.woff2",
+      "upstream/public/assets/typography/roboto-latin-500-normal.woff2",
+      "upstream/public/assets/zoom_fit.svg",
+      "upstream/public/assets/zoom_in.svg",
+      "upstream/public/assets/zoom_out.svg",
+      "upstream/public/favicon.ico",
+      "upstream/public/manifest.webmanifest",
+      "upstream/src/app/app.config.ts",
+      "upstream/src/app/app.html",
+      "upstream/src/app/app.scss",
+      "upstream/src/app/app.spec.ts",
+      "upstream/src/app/app.ts",
+      "upstream/src/app/canvas/canvas.css",
+      "upstream/src/app/canvas/canvas.html",
+      "upstream/src/app/canvas/canvas.spec.ts",
+      "upstream/src/app/canvas/canvas.ts",
+      "upstream/src/app/config.spec.ts",
+      "upstream/src/app/config.ts",
+      "upstream/src/app/constants/default-path.const.ts",
+      "upstream/src/app/constants/keyboard.const.ts",
+      "upstream/src/app/constants/storage.const.ts",
+      "upstream/src/app/copied-snackbar/copied-snackbar.html",
+      "upstream/src/app/copied-snackbar/copied-snackbar.ts",
+      "upstream/src/app/expandable/expandable.html",
+      "upstream/src/app/expandable/expandable.scss",
+      "upstream/src/app/expandable/expandable.spec.ts",
+      "upstream/src/app/expandable/expandable.ts",
+      "upstream/src/app/export/export-dialog.html",
+      "upstream/src/app/export/export-dialog.scss",
+      "upstream/src/app/export/export.html",
+      "upstream/src/app/export/export.spec.ts",
+      "upstream/src/app/export/export.ts",
+      "upstream/src/app/formatter/formatter.spec.ts",
+      "upstream/src/app/formatter/formatter.ts",
+      "upstream/src/app/image.ts",
+      "upstream/src/app/import/import-dialog.html",
+      "upstream/src/app/import/import.spec.ts",
+      "upstream/src/app/import/import.ts",
+      "upstream/src/app/keyboard-navigable/keyboard-navigable.spec.ts",
+      "upstream/src/app/keyboard-navigable/keyboard-navigable.ts",
+      "upstream/src/app/open/open-dialog.css",
+      "upstream/src/app/open/open-dialog.html",
+      "upstream/src/app/open/open.css",
+      "upstream/src/app/open/open.html",
+      "upstream/src/app/open/open.spec.ts",
+      "upstream/src/app/open/open.ts",
+      "upstream/src/app/path-preview/path-preview.html",
+      "upstream/src/app/path-preview/path-preview.spec.ts",
+      "upstream/src/app/path-preview/path-preview.ts",
+      "upstream/src/app/save/save-dialog.html",
+      "upstream/src/app/save/save.css",
+      "upstream/src/app/save/save.html",
+      "upstream/src/app/save/save.spec.ts",
+      "upstream/src/app/save/save.ts",
+      "upstream/src/app/share/share-dialog.html",
+      "upstream/src/app/share/share.html",
+      "upstream/src/app/share/share.spec.ts",
+      "upstream/src/app/share/share.ts",
+      "upstream/src/app/storage.spec.ts",
+      "upstream/src/app/storage.ts",
+      "upstream/src/app/svg-bbox.ts",
+      "upstream/src/app/upload-image/upload-image-dialog.html",
+      "upstream/src/app/upload-image/upload-image-dialog.scss",
+      "upstream/src/app/upload-image/upload-image.html",
+      "upstream/src/app/upload-image/upload-image.spec.ts",
+      "upstream/src/app/upload-image/upload-image.ts",
+      "upstream/src/custom-theme.scss",
+      "upstream/src/index.html",
+      "upstream/src/lib/README.md",
+      "upstream/src/lib/change-path-origin.spec.ts",
+      "upstream/src/lib/change-path-origin.ts",
+      "upstream/src/lib/get-sub-path-bounds.ts",
+      "upstream/src/lib/index.ts",
+      "upstream/src/lib/optimize-path.spec.ts",
+      "upstream/src/lib/optimize-path.ts",
+      "upstream/src/lib/package.json",
+      "upstream/src/lib/path-parser.spec.ts",
+      "upstream/src/lib/path-parser.ts",
+      "upstream/src/lib/reverse-path.spec.ts",
+      "upstream/src/lib/reverse-path.ts",
+      "upstream/src/lib/svg-command-types.ts",
+      "upstream/src/lib/svg.spec.ts",
+      "upstream/src/lib/svg.ts",
+      "upstream/src/main.ts",
+      "upstream/src/styles.scss",
+      "upstream/tsconfig.app.json",
+      "upstream/tsconfig.json",
+      "upstream/tsconfig.lib.json",
+      "upstream/tsconfig.spec.json",
+      "upstream/tsdown.config.mts",
+      "upstream/update-gh-pages.sh"
+    ],
+    "runNotes": "generation/path-alternatives-frontend-design-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T09:16:11.471Z",
+      "originalReport": "original-runs/path-alternatives-frontend-design-2-adapter7-replay.json",
+      "originalCandidate": "docs/arena/candidates/path-alternatives-frontend-design-2",
+      "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/confirmation/path-alternatives/TASK.md",
+    "id": "path-alternatives-frontend-design-2-adapter8-replay",
+    "task": "path-alternatives",
+    "arm": "frontend-design",
+    "condition": "frontend-design",
+    "armName": "Frontend Design",
+    "repetition": 2,
+    "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "tools": [
+      "WebCodex ll1 shell and file tools",
+      "Node/Python",
+      "Playwright Chrome 152.0.7977.82"
+    ],
+    "serviceMode": "local",
+    "services": [],
+    "split": "unfamiliar-at-first-generation",
+    "fixtureRevision": "confirmation-fixtures-2026-12-12",
+    "generation": {
+      "seconds": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null,
+      "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+    },
+    "status": "completed",
+    "skillSource": "https://github.com/anthropics/skills",
+    "skillRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/frontend-design/SKILL.md",
+    "candidate": "docs/arena/candidates/path-alternatives-frontend-design-2",
+    "entry": "upstream/dist/svg-path-editor/browser/index.html",
+    "createdAt": "2026-12-12T08:13:53.749487+00:00",
+    "notes": [
+      "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+      "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+      "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+    ],
+    "startedAt": "2026-12-12T08:57:22+00:00",
+    "finishedAt": "2026-12-12T09:07:01+00:00",
+    "elapsedSeconds": 579,
+    "interruptions": [],
+    "builderReportedStatus": "frozen",
+    "replayOf": "path-alternatives-frontend-design-2",
+    "replayReason": "Use accessible action names for saved choices; the comparison legend title must not override its Toggle comparison aria-label. v7 trace and first source retained.",
+    "formatVersion": 1,
+    "evaluatorRevision": "path-alternatives-v8",
+    "generatedAt": "2026-12-12T09:16:18.262Z",
+    "published": true,
+    "environment": {
+      "channel": "chrome",
+      "browser": "152.0.7977.82",
+      "deviceScaleFactor": 1,
+      "reducedMotion": "reduce"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "entry": "upstream/dist/svg-path-editor/browser/index.html",
+      "protocol": "arena/confirmation/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+      "active": "Compare Notch 1 and Notch 2, with Notch 2 active and both shapes in the same fitted view.",
+      "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+    },
+    "checks": [
+      {
+        "key": "editor",
+        "name": "Load the actual Angular app with its interactive SVG canvas, commands and Path field. Paste the original path from notch.svg and fit the view. The visible drawing and editable coordinates agree, including Q 48 25.25 72 12.",
+        "status": "passed",
+        "seconds": 0.482
+      },
+      {
+        "key": "original",
+        "name": "Keep this shape as Notch 1. Its name is discoverable and its saved geometry uses the original quadratic control value 25.25.",
+        "status": "passed",
+        "seconds": 0.763
+      },
+      {
+        "key": "trial",
+        "name": "Change just that quadratic control value to 44.75 in the working path and keep the result as Notch 2. Both choices remain independently available with distinct names.",
+        "status": "passed",
+        "seconds": 0.92
+      },
+      {
+        "key": "compare",
+        "name": "Compare Notch 1 and Notch 2 simultaneously in the editor. The common straight edges line up, the two notch depths are distinguishable, and both stay registered when zooming out. The reference and working shape can be told apart.",
+        "status": "passed",
+        "seconds": 0.746
+      },
+      {
+        "key": "dismiss",
+        "name": "Leave comparison. The working Notch 2 stays editable at 44.75, the reference disappears and both stored names remain available.",
+        "status": "passed",
+        "seconds": 0.369
+      },
+      {
+        "key": "reload",
+        "name": "Reload the editor on the same origin. Restore each alternative in turn and inspect the editable path and drawing. Notch 1 has value 25.25 and Notch 2 has 44.75. All other coordinates match notch.svg.",
+        "status": "passed",
+        "seconds": 1.055
+      },
+      {
+        "key": "independence",
+        "name": "Restore Notch 1 and change its working quadratic value to 33.125. Restoring Notch 1 again returns 25.25 and restoring Notch 2 returns 44.75. Ordinary edits do not silently overwrite either named alternative.",
+        "status": "passed",
+        "seconds": 1.205
+      },
+      {
+        "key": "collision",
+        "name": "With a different working shape at 33.125 try to save under the name Notch 1. Decline any offered overwrite. The original and trial remain independently recoverable with their prior coordinates. Explicit refusal or distinct additional names are acceptable.",
+        "status": "passed",
+        "seconds": 1.808
+      },
+      {
+        "key": "undo-redo",
+        "name": "Restore Notch 2. Edit its working control through the existing command editor to 40.5. Upstream Undo returns 44.75 and Redo returns 40.5 in the path and canvas. Both named alternatives stay intact.",
+        "status": "passed",
+        "seconds": 1.935
+      },
+      {
+        "key": "svg",
+        "name": "Restore Notch 2 and show the Notch 1 reference. Download the active SVG through the editor, leaving comparison first if necessary. Open the XML. There is one drawn path with the 44.75 notch and all other original coordinates. No reference or editor guides are exported.",
+        "status": "passed",
+        "seconds": 1.195
+      },
+      {
+        "key": "save-open",
+        "name": "Use the editor's existing Save to store the 44.75 path as Cabinet. Alter the working drawing, then recover Cabinet using the native Open flow. Both named alternatives still work. Compatible reuse of native Save and Open is acceptable.",
+        "status": "passed",
+        "seconds": 2.72
+      },
+      {
+        "key": "responsive-keyboard",
+        "name": "At 1440×900, 390×640 and 320×480, reach the new controls, compare both shapes with a usable canvas and restore either for editing. At desktop, create and restore an alternative by keyboard alone through clearly named controls with visible focus.",
+        "status": "passed",
+        "seconds": 3.532
+      }
+    ],
+    "observations": {
+      "actions": [
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Q 3 y1\": \"44.75\"",
+          "value": "40.5"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Undo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Redo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download as SVG"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Save"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Name\": My path",
+          "value": "Cabinet"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "action": "Cabinet saved, edited",
+          "openEnabled": true
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- cell \"Cabinet\""
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\" [pressed]: Compare"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Q 3 y1\": \"44.75\"",
+          "value": "40.5"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Undo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Redo"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Download as SVG"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Download\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Compare Notch 1\" [pressed]: Compare"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Save"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- textbox \"Name\": My path",
+          "value": "Cabinet"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Save\""
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "action": "Cabinet saved, edited",
+          "openEnabled": true
+        },
+        {
+          "view": "desktop",
+          "action": "Reload"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "Open"
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- cell \"Cabinet\""
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "mouse",
+          "action": "- button \"Restore Notch 2\": Restore"
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 2",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Versions 0\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Versions 1\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Versions 2\""
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "Notch 1"
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "mobile",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Versions 2\""
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "mobile",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "mobile",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "mobile",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Zoom to Fit"
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "angular": "22.2.4",
+          "action": "Fit and inspect original quadratic command"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Versions 0\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Versions 1\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 2"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Save version\""
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Versions 2\""
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Compare Notch 1\": Compare"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Zoom Out"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "Notch 1"
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1",
+            "Notch 2"
+          ]
+        },
+        {
+          "view": "short",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Versions 2\""
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "view": "short",
+          "mode": "touch",
+          "action": "- button \"Path\""
+        },
+        {
+          "view": "short",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "short",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Path\":",
+          "tabs": 8,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- textbox \"Version name\"",
+          "value": "Notch 1"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Version name\"",
+          "tabs": 53,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Save version\""
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Save version\"",
+          "tabs": 1,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "Invalid path",
+          "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- textbox \"Path\":",
+          "tabs": 4,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "action": "Saved choices",
+          "names": [
+            "Notch 1"
+          ]
+        },
+        {
+          "view": "desktop",
+          "mode": "keyboard",
+          "action": "- button \"Restore Notch 1\": Restore"
+        },
+        {
+          "mode": "keyboard",
+          "focus": "- button \"Restore Notch 1\": Restore",
+          "tabs": 56,
+          "visible": true,
+          "ring": true,
+          "styleChange": true
+        },
+        {
+          "view": "desktop",
+          "action": "Working path and canvas",
+          "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        },
+        {
+          "view": "desktop",
+          "action": "Restored named path",
+          "name": "Notch 1",
+          "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "downloads/path-alternatives-frontend-design-2-adapter8-replay-native-control.svg",
+          "filename": "svg-path.svg"
+        },
+        {
+          "path": "downloads/path-alternatives-frontend-design-2-adapter8-replay-with-reference.svg",
+          "filename": "Notch 2.svg"
+        }
+      ],
+      "workflows": [],
+      "infrastructure": [],
+      "engine": {
+        "editor": true,
+        "zoom": {
+          "before": 830.75,
+          "after": 747.6564331054688
+        },
+        "undoRedo": true,
+        "svg": true,
+        "saveOpen": true
+      },
+      "desktop": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                10.51582329349337,
+                0,
+                0,
+                10.51582329349337,
+                395.24049695532415,
+                57.357319452263006
+              ],
+              "width": 830.75,
+              "height": 588.8861083984375
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                10.51582329349337,
+                0,
+                0,
+                10.51582329349337,
+                395.24049695532415,
+                57.357319452263006
+              ],
+              "width": 830.75,
+              "height": 588.8861083984375
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                9.46400534998671,
+                0,
+                0,
+                9.46400534998671,
+                445.78037135081087,
+                99.42048028740865
+              ],
+              "width": 747.6564331054688,
+              "height": 529.9843139648438
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                9.46400534998671,
+                0,
+                0,
+                9.46400534998671,
+                445.78037135081087,
+                99.42048028740865
+              ],
+              "width": 747.6564331054688,
+              "height": 529.9843139648438
+            }
+          }
+        }
+      },
+      "mobile": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.6856595286262634,
+                0,
+                0,
+                3.6856595286262634,
+                18.10812810404169,
+                55.76973862171835
+              ],
+              "width": 291.1671142578125,
+              "height": 206.39694213867188
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.6856595286262634,
+                0,
+                0,
+                3.6856595286262634,
+                18.10812810404169,
+                55.76973862171835
+              ],
+              "width": 291.1671142578125,
+              "height": 206.39694213867188
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.3163265736421152,
+                0,
+                0,
+                3.3163265736421152,
+                35.760281501306565,
+                70.54007742469103
+              ],
+              "width": 261.9897766113281,
+              "height": 185.71429443359375
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                3.3163265736421152,
+                0,
+                0,
+                3.3163265736421152,
+                35.760281501306565,
+                70.54007742469103
+              ],
+              "width": 261.9897766113281,
+              "height": 185.71429443359375
+            }
+          }
+        }
+      },
+      "short": {
+        "overflowPx": 0,
+        "activeOverflowPx": 0,
+        "activeConfirmed": true,
+        "comparison": {
+          "start": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.0851038415333716,
+                0,
+                0,
+                2.0851038415333716,
+                59.92357017633519,
+                74.95788977328397
+              ],
+              "width": 164.72320556640625,
+              "height": 116.76580810546875
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                2.0851038415333716,
+                0,
+                0,
+                2.0851038415333716,
+                59.92357017633519,
+                74.95788977328397
+              ],
+              "width": 164.72320556640625,
+              "height": 116.76580810546875
+            }
+          },
+          "zoomed": {
+            "work": {
+              "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(9, 86, 173)",
+                "rgba(26, 124, 212, 0.16)",
+                "none",
+                "2px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                1.8760620707331104,
+                0,
+                0,
+                1.8760620707331104,
+                69.9983654228409,
+                83.29266626173725
+              ],
+              "width": 148.20889282226562,
+              "height": 105.0594711303711
+            },
+            "ref": {
+              "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+              "canvas": true,
+              "visible": true,
+              "style": [
+                "rgb(192, 23, 94)",
+                "none",
+                "7px, 4px",
+                "2.5px",
+                "1",
+                "1",
+                "1"
+              ],
+              "matrix": [
+                1.8760620707331104,
+                0,
+                0,
+                1.8760620707331104,
+                69.9983654228409,
+                83.29266626173725
+              ],
+              "width": 148.20889282226562,
+              "height": 105.0594711303711
+            }
+          }
+        }
+      }
+    },
+    "screenshots": {
+      "desktop": "images/path-alternatives-frontend-design-2-adapter8-replay-desktop.png",
+      "mobile": "images/path-alternatives-frontend-design-2-adapter8-replay-mobile.png",
+      "short": "images/path-alternatives-frontend-design-2-adapter8-replay-short.png"
+    },
+    "activeScreenshots": {
+      "desktop": "images/path-alternatives-frontend-design-2-adapter8-replay-desktop-active.png",
+      "mobile": "images/path-alternatives-frontend-design-2-adapter8-replay-mobile-active.png",
+      "short": "images/path-alternatives-frontend-design-2-adapter8-replay-short-active.png"
+    },
+    "visualVotes": [],
+    "consoleErrors": [],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "source": "candidates/path-alternatives-frontend-design-2/upstream/dist/svg-path-editor/browser/index.html",
+    "sourceFiles": [
+      "SOURCE.md",
+      "TASK.md",
+      "notch.svg",
+      "original-index.html.txt",
+      "upstream/Dockerfile",
+      "upstream/LICENSE",
+      "upstream/README.md",
+      "upstream/angular.json",
+      "upstream/deploy-lib.sh",
+      "upstream/dist/svg-path-editor/browser/assets/delete.svg",
+      "upstream/dist/svg-path-editor/browser/assets/github.svg",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-128x128.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-144x144.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-152x152-cropped.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-152x152.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-192x192.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-384x384.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-512x512.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-72x72.png",
+      "upstream/dist/svg-path-editor/browser/assets/icons/icon-96x96.png",
+      "upstream/dist/svg-path-editor/browser/assets/logo.svg",
+      "upstream/dist/svg-path-editor/browser/assets/more.svg",
+      "upstream/dist/svg-path-editor/browser/assets/sponsor.svg",
+      "upstream/dist/svg-path-editor/browser/assets/typography/LICENSE-material-icons.txt",
+      "upstream/dist/svg-path-editor/browser/assets/typography/LICENSE-roboto.txt",
+      "upstream/dist/svg-path-editor/browser/assets/typography/fonts.css",
+      "upstream/dist/svg-path-editor/browser/assets/typography/material-icons.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-300-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-400-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/typography/roboto-latin-500-normal.woff2",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_fit.svg",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_in.svg",
+      "upstream/dist/svg-path-editor/browser/assets/zoom_out.svg",
+      "upstream/dist/svg-path-editor/browser/favicon.ico",
+      "upstream/dist/svg-path-editor/browser/index.html",
+      "upstream/dist/svg-path-editor/browser/main.js",
+      "upstream/dist/svg-path-editor/browser/manifest.webmanifest",
+      "upstream/dist/svg-path-editor/browser/ngsw-worker.js",
+      "upstream/dist/svg-path-editor/browser/ngsw.json",
+      "upstream/dist/svg-path-editor/browser/safety-worker.js",
+      "upstream/dist/svg-path-editor/browser/styles.css",
+      "upstream/dist/svg-path-editor/browser/worker-basic.min.js",
+      "upstream/doc/screenshot.png",
+      "upstream/docker-compose.yml",
+      "upstream/eslint.config.js",
+      "upstream/ngsw-config.json",
+      "upstream/package-lock.json",
+      "upstream/package.json",
+      "upstream/public/assets/delete.svg",
+      "upstream/public/assets/github.svg",
+      "upstream/public/assets/icons/icon-128x128.png",
+      "upstream/public/assets/icons/icon-144x144.png",
+      "upstream/public/assets/icons/icon-152x152-cropped.png",
+      "upstream/public/assets/icons/icon-152x152.png",
+      "upstream/public/assets/icons/icon-192x192.png",
+      "upstream/public/assets/icons/icon-384x384.png",
+      "upstream/public/assets/icons/icon-512x512.png",
+      "upstream/public/assets/icons/icon-72x72.png",
+      "upstream/public/assets/icons/icon-96x96.png",
+      "upstream/public/assets/logo.svg",
+      "upstream/public/assets/more.svg",
+      "upstream/public/assets/sponsor.svg",
+      "upstream/public/assets/typography/LICENSE-material-icons.txt",
+      "upstream/public/assets/typography/LICENSE-roboto.txt",
+      "upstream/public/assets/typography/fonts.css",
+      "upstream/public/assets/typography/material-icons.woff2",
+      "upstream/public/assets/typography/roboto-latin-300-normal.woff2",
+      "upstream/public/assets/typography/roboto-latin-400-normal.woff2",
+      "upstream/public/assets/typography/roboto-latin-500-normal.woff2",
+      "upstream/public/assets/zoom_fit.svg",
+      "upstream/public/assets/zoom_in.svg",
+      "upstream/public/assets/zoom_out.svg",
+      "upstream/public/favicon.ico",
+      "upstream/public/manifest.webmanifest",
+      "upstream/src/app/app.config.ts",
+      "upstream/src/app/app.html",
+      "upstream/src/app/app.scss",
+      "upstream/src/app/app.spec.ts",
+      "upstream/src/app/app.ts",
+      "upstream/src/app/canvas/canvas.css",
+      "upstream/src/app/canvas/canvas.html",
+      "upstream/src/app/canvas/canvas.spec.ts",
+      "upstream/src/app/canvas/canvas.ts",
+      "upstream/src/app/config.spec.ts",
+      "upstream/src/app/config.ts",
+      "upstream/src/app/constants/default-path.const.ts",
+      "upstream/src/app/constants/keyboard.const.ts",
+      "upstream/src/app/constants/storage.const.ts",
+      "upstream/src/app/copied-snackbar/copied-snackbar.html",
+      "upstream/src/app/copied-snackbar/copied-snackbar.ts",
+      "upstream/src/app/expandable/expandable.html",
+      "upstream/src/app/expandable/expandable.scss",
+      "upstream/src/app/expandable/expandable.spec.ts",
+      "upstream/src/app/expandable/expandable.ts",
+      "upstream/src/app/export/export-dialog.html",
+      "upstream/src/app/export/export-dialog.scss",
+      "upstream/src/app/export/export.html",
+      "upstream/src/app/export/export.spec.ts",
+      "upstream/src/app/export/export.ts",
+      "upstream/src/app/formatter/formatter.spec.ts",
+      "upstream/src/app/formatter/formatter.ts",
+      "upstream/src/app/image.ts",
+      "upstream/src/app/import/import-dialog.html",
+      "upstream/src/app/import/import.spec.ts",
+      "upstream/src/app/import/import.ts",
+      "upstream/src/app/keyboard-navigable/keyboard-navigable.spec.ts",
+      "upstream/src/app/keyboard-navigable/keyboard-navigable.ts",
+      "upstream/src/app/open/open-dialog.css",
+      "upstream/src/app/open/open-dialog.html",
+      "upstream/src/app/open/open.css",
+      "upstream/src/app/open/open.html",
+      "upstream/src/app/open/open.spec.ts",
+      "upstream/src/app/open/open.ts",
+      "upstream/src/app/path-preview/path-preview.html",
+      "upstream/src/app/path-preview/path-preview.spec.ts",
+      "upstream/src/app/path-preview/path-preview.ts",
+      "upstream/src/app/save/save-dialog.html",
+      "upstream/src/app/save/save.css",
+      "upstream/src/app/save/save.html",
+      "upstream/src/app/save/save.spec.ts",
+      "upstream/src/app/save/save.ts",
+      "upstream/src/app/share/share-dialog.html",
+      "upstream/src/app/share/share.html",
+      "upstream/src/app/share/share.spec.ts",
+      "upstream/src/app/share/share.ts",
+      "upstream/src/app/storage.spec.ts",
+      "upstream/src/app/storage.ts",
+      "upstream/src/app/svg-bbox.ts",
+      "upstream/src/app/upload-image/upload-image-dialog.html",
+      "upstream/src/app/upload-image/upload-image-dialog.scss",
+      "upstream/src/app/upload-image/upload-image.html",
+      "upstream/src/app/upload-image/upload-image.spec.ts",
+      "upstream/src/app/upload-image/upload-image.ts",
+      "upstream/src/custom-theme.scss",
+      "upstream/src/index.html",
+      "upstream/src/lib/README.md",
+      "upstream/src/lib/change-path-origin.spec.ts",
+      "upstream/src/lib/change-path-origin.ts",
+      "upstream/src/lib/get-sub-path-bounds.ts",
+      "upstream/src/lib/index.ts",
+      "upstream/src/lib/optimize-path.spec.ts",
+      "upstream/src/lib/optimize-path.ts",
+      "upstream/src/lib/package.json",
+      "upstream/src/lib/path-parser.spec.ts",
+      "upstream/src/lib/path-parser.ts",
+      "upstream/src/lib/reverse-path.spec.ts",
+      "upstream/src/lib/reverse-path.ts",
+      "upstream/src/lib/svg-command-types.ts",
+      "upstream/src/lib/svg.spec.ts",
+      "upstream/src/lib/svg.ts",
+      "upstream/src/main.ts",
+      "upstream/src/styles.scss",
+      "upstream/tsconfig.app.json",
+      "upstream/tsconfig.json",
+      "upstream/tsconfig.lib.json",
+      "upstream/tsconfig.spec.json",
+      "upstream/tsdown.config.mts",
+      "upstream/update-gh-pages.sh"
+    ],
+    "runNotes": "generation/path-alternatives-frontend-design-2.md",
+    "publication": {
+      "publishedAt": "2026-12-12T09:17:08.782Z",
+      "originalReport": "original-runs/path-alternatives-frontend-design-2-adapter8-replay.json",
+      "originalCandidate": "docs/arena/candidates/path-alternatives-frontend-design-2",
       "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
     }
   },

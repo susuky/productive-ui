@@ -1,0 +1,858 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/confirmation/observing-night/TASK.md",
+  "id": "observing-night-candidate-3",
+  "task": "observing-night",
+  "arm": "productive-ui",
+  "condition": "candidate",
+  "armName": "Productive UI working-state revision",
+  "repetition": 3,
+  "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "tools": [
+    "WebCodex ll1 shell and file tools",
+    "Node/Python",
+    "Playwright Chrome 152.0.7977.82"
+  ],
+  "serviceMode": "local",
+  "services": [],
+  "split": "unfamiliar-at-first-generation",
+  "fixtureRevision": "confirmation-fixtures-2026-12-12",
+  "generation": {
+    "seconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null,
+    "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+  },
+  "status": "completed",
+  "skillSource": "https://github.com/susuky/productive-ui",
+  "skillRevision": "2acf85339c8076d8aab00a7fafdab193e7073727",
+  "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/candidate/skills/productive-ui/SKILL.md",
+  "candidate": "docs/arena/candidates/observing-night-candidate-3",
+  "entry": "index.html",
+  "createdAt": "2026-12-12T08:13:53.749487+00:00",
+  "notes": [
+    "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+    "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+    "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+  ],
+  "startedAt": "2026-12-12T08:57:55+00:00",
+  "finishedAt": "2026-12-12T09:07:42.094300+00:00",
+  "builderReportedStatus": "frozen",
+  "builderReportedGenerationSeconds": 587.09,
+  "elapsedSeconds": 587.09,
+  "metadataNote": "Builder reported the full working interval in generation.seconds. Retained as builderReportedGenerationSeconds and elapsedSeconds; inference-only duration remains unavailable.",
+  "formatVersion": 1,
+  "evaluatorRevision": "observing-night-v7",
+  "generatedAt": "2026-12-12T09:09:28.156Z",
+  "published": true,
+  "environment": {
+    "channel": "chrome",
+    "browser": "152.0.7977.82",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "entry": "index.html",
+    "protocol": "arena/confirmation/protocol.json",
+    "states": [
+      "initial",
+      "active"
+    ],
+    "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+    "active": "NGC 884 moved first and observed, M 45 next, search clear.",
+    "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+  },
+  "checks": [
+    {
+      "key": "initial",
+      "name": "On a clean origin, the seven entries from night.json are planned in file order. M 45 is next. Retain the club, site, date, session ID, synthetic marking and all original target metadata.",
+      "status": "passed",
+      "seconds": 0.136
+    },
+    {
+      "key": "find",
+      "name": "Search Double Cluster. NGC 869 and NGC 884 are distinguishable and no other target matches. Search NGC 884 to isolate the eastern entry, then clear the search.",
+      "status": "passed",
+      "seconds": 0.747
+    },
+    {
+      "key": "order",
+      "name": "Move NGC 884 from fifth to first in the unfiltered queue. The order is NGC 884, M 45, NGC 869, M 42, M 31, M 43, M 1. NGC 884 is next. The other records stay in their previous relative order.",
+      "status": "passed",
+      "seconds": 0.502
+    },
+    {
+      "key": "observe",
+      "name": "Mark NGC 884 observed. M 45 becomes next, NGC 869 remains planned and the manual order is intact.",
+      "status": "passed",
+      "seconds": 0.499
+    },
+    {
+      "key": "skip",
+      "name": "Skip M 45. NGC 869 becomes next. NGC 884 remains observed and all seven entries remain available.",
+      "status": "passed",
+      "seconds": 0.267
+    },
+    {
+      "key": "undo-skip",
+      "name": "Reload and verify the order, both results and the next target. Reverse the skip on M 45. It becomes planned and next. NGC 884 stays observed.",
+      "status": "passed",
+      "seconds": 0.4
+    },
+    {
+      "key": "undo-observed",
+      "name": "Mark M 45 observed, reload, then reverse that observation. M 45 is planned and next again. NGC 884 remains observed.",
+      "status": "passed",
+      "seconds": 0.466
+    },
+    {
+      "key": "note",
+      "name": "Replace NGC 884's note with the exact two lines \"East pair, \\\"amber\\\" & blue.\\nSketch by Zoë.\". Skip M 45 and reload. The note, manual order, observed NGC 884 and skipped M 45 persist. NGC 869 still has its original note.",
+      "status": "passed",
+      "seconds": 1.017
+    },
+    {
+      "key": "handoff",
+      "name": "With a Double Cluster search active, download the complete JSON. Compare session fields and all seven target objects with night.json after applying only the specified order, two status changes and note. Preserve IDs, names, constellation, type and minutes.",
+      "status": "passed",
+      "seconds": 0.431
+    },
+    {
+      "key": "open",
+      "name": "On a clean origin import that download and reload. All seven entries appear in the transferred order with both results and the revised note. NGC 869 is next. The plan can be continued.",
+      "status": "passed",
+      "seconds": 1.234
+    },
+    {
+      "key": "keyboard",
+      "name": "On a clean plan use the keyboard alone to move NGC 869 before M 45, mark it observed and restore it to planned. Controls expose clear names and focus.",
+      "status": "passed",
+      "seconds": 1.987
+    },
+    {
+      "key": "responsive",
+      "name": "At 1440×900, 390×640 and 320×480, identify and reorder NGC 884, log it, reverse the action and reach the note and handoff controls. No page-wide horizontal scrolling or reliance on hover.",
+      "status": "passed",
+      "seconds": 0
+    }
+  ],
+  "observations": {
+    "actions": [
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "action": "Next target",
+        "expected": "M 45",
+        "visible": "UP NEXT 01 / 07 M 45 Seven Sisters Open cluster · Taurus · 12 min est."
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search by name or catalog ID\"",
+        "value": "Double Cluster"
+      },
+      {
+        "action": "Visible results",
+        "list": [
+          "NGC869",
+          "NGC884"
+        ],
+        "body": [
+          "M45",
+          "NGC869",
+          "NGC884"
+        ],
+        "text": "Hollow Ridge Astronomy Club\n12 Dec 2026\nNorth meadow, east pad\nSample data\nOpen\nDownload night\nUP NEXT\n01 / 07\nM 45\nSeven Sisters\nOpen cluster  ·  Taurus  ·  12 min est.\nPlanned\nObserved\nSkipped\nField notes\nSaved locally\nNight queue\n7 planned · 72 min est.\n02\nDouble Cluster\nNGC 869\nPlanned\n9 min\n05\nDouble Cluster\nNGC 884\nPlanned\n7 min\n\n2 targets shown."
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search by name or catalog ID\": Double Cluster",
+        "value": "NGC 884"
+      },
+      {
+        "action": "Visible results",
+        "list": [
+          "NGC884"
+        ],
+        "body": [
+          "M45",
+          "NGC884"
+        ],
+        "text": "Hollow Ridge Astronomy Club\n12 Dec 2026\nNorth meadow, east pad\nSample data\nOpen\nDownload night\nUP NEXT\n01 / 07\nM 45\nSeven Sisters\nOpen cluster  ·  Taurus  ·  12 min est.\nPlanned\nObserved\nSkipped\nField notes\nSaved locally\nNight queue\n7 planned · 72 min est.\n05\nDouble Cluster\nNGC 884\nPlanned\n7 min\n\n1 targets shown."
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search by name or catalog ID\": NGC 884",
+        "value": ""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Move Double Cluster (NGC 884) earlier"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Move Double Cluster (NGC 884) earlier"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Move Double Cluster (NGC 884) earlier"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Move Double Cluster (NGC 884) earlier"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "action": "Next target",
+        "expected": "NGC 884",
+        "visible": "Up next NGC 884 Double Cluster"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"01 Double Cluster NGC 884 Up next 7 min\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Observed · NGC 884\": Observed"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "action": "Next target",
+        "expected": "M 45",
+        "visible": "Up next M 45 Seven Sisters"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"02 Seven Sisters M 45 Up next 12 min\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Skipped · M 45\": Skipped"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "action": "Next target",
+        "expected": "NGC 869",
+        "visible": "Up next NGC 869 Double Cluster"
+      },
+      {
+        "view": "desktop",
+        "action": "Reload"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "action": "Next target",
+        "expected": "NGC 869",
+        "visible": "Up next NGC 869 Double Cluster"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Planned · M 45\": Planned"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "action": "Next target",
+        "expected": "M 45",
+        "visible": "UP NEXT 02 / 07 M 45 Seven Sisters Open cluster · Taurus · 12 min est."
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Observed · M 45\": Observed"
+      },
+      {
+        "view": "desktop",
+        "action": "Reload"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "action": "Next target",
+        "expected": "NGC 869",
+        "visible": "Up next NGC 869 Double Cluster"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Planned · M 45\": Planned"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "action": "Next target",
+        "expected": "M 45",
+        "visible": "UP NEXT 02 / 07 M 45 Seven Sisters Open cluster · Taurus · 12 min est."
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"01 Double Cluster NGC 884 Observed 7 min\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Field notes for Double Cluster · NGC 884\":",
+        "value": "East pair, \"amber\" & blue.\nSketch by Zoë."
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"02 Seven Sisters M 45 Up next 12 min\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Skipped · M 45\": Skipped"
+      },
+      {
+        "view": "desktop",
+        "action": "Reload"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "action": "Next target",
+        "expected": "NGC 869",
+        "visible": "Up next NGC 869 Double Cluster"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search by name or catalog ID\"",
+        "value": "Double Cluster"
+      },
+      {
+        "action": "Visible results",
+        "list": [
+          "NGC869",
+          "NGC884"
+        ],
+        "body": [
+          "M45",
+          "NGC869",
+          "NGC884"
+        ],
+        "text": "Hollow Ridge Astronomy Club\n12 Dec 2026\nNorth meadow, east pad\nSample data\nOpen\nDownload night\nUp next\nNGC 869\nDouble Cluster\n02 / 07\nM 45\nSeven Sisters\nOpen cluster  ·  Taurus  ·  12 min est.\nPlanned\nObserved\nSkipped\nField notes\nSaved locally\nNight queue\n5 planned · 53 min est.\n01\nDouble Cluster\nNGC 884\nObserved\n7 min\n03\nDouble Cluster\nNGC 869\nUp next\n9 min\n\n2 targets shown."
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "Open night JSON"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Open night\""
+      },
+      {
+        "view": "mobile",
+        "action": "Reload"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "action": "Next target",
+        "expected": "NGC 869",
+        "visible": "UP NEXT 03 / 07 NGC 869 Double Cluster Open cluster · Perseus · 9 min est."
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Observed · NGC 869\": Observed"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "action": "Next target",
+        "expected": "M 42",
+        "visible": "Up next M 42 Orion’s Sword"
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "Move Double Cluster (NGC 869) earlier"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Move Double Cluster (NGC 869) earlier\"",
+        "tabs": 12,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"01 Double Cluster NGC 869 Up next 9 min\":"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"01 Double Cluster NGC 869 Up next 9 min\":",
+        "tabs": 29,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Observed · NGC 869\": Observed"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Observed · NGC 869\": Observed",
+        "tabs": 1,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Download night as JSON (all targets)\": Download night",
+        "tabs": 27,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Planned · NGC 869\": Planned"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Planned · NGC 869\": Planned",
+        "tabs": 2,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Download night as JSON (all targets)\": Download night",
+        "tabs": 28,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "action": "Next target",
+        "expected": "NGC 869",
+        "visible": "UP NEXT 01 / 07 NGC 869 Double Cluster Open cluster · Perseus · 9 min est."
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Move Double Cluster (NGC 884) earlier"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Move Double Cluster (NGC 884) earlier"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Move Double Cluster (NGC 884) earlier"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Move Double Cluster (NGC 884) earlier"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"01 Double Cluster NGC 884 Up next 7 min\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Observed · NGC 884\": Observed"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "action": "Next target",
+        "expected": "M 45",
+        "visible": "Up next M 45 Seven Sisters"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Planned · NGC 884\": Planned"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Field notes for Double Cluster · NGC 884\":",
+        "value": "Look for the red stars."
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "action": "Next target",
+        "expected": "NGC 884",
+        "visible": "UP NEXT 01 / 07 NGC 884 Double Cluster Open cluster · Perseus · 7 min est."
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "Move Double Cluster (NGC 884) earlier"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "Move Double Cluster (NGC 884) earlier"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "Move Double Cluster (NGC 884) earlier"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "Move Double Cluster (NGC 884) earlier"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"01 Double Cluster NGC 884 Up next 7 min\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Observed · NGC 884\": Observed"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "action": "Next target",
+        "expected": "M 45",
+        "visible": "Up next M 45 Seven Sisters"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Planned · NGC 884\": Planned"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- textbox \"Field notes for Double Cluster · NGC 884\":",
+        "value": "Look for the red stars."
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "action": "Next target",
+        "expected": "NGC 884",
+        "visible": "UP NEXT 01 / 07 NGC 884 Double Cluster Open cluster · Perseus · 7 min est."
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "Move Double Cluster (NGC 884) earlier"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "Move Double Cluster (NGC 884) earlier"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "Move Double Cluster (NGC 884) earlier"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "Move Double Cluster (NGC 884) earlier"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"01 Double Cluster NGC 884 Up next 7 min\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Observed · NGC 884\": Observed"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "action": "Next target",
+        "expected": "M 45",
+        "visible": "Up next M 45 Seven Sisters"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Planned · NGC 884\": Planned"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- textbox \"Field notes for Double Cluster · NGC 884\":",
+        "value": "Look for the red stars."
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "Download night as JSON (all targets)"
+      },
+      {
+        "action": "Next target",
+        "expected": "NGC 884",
+        "visible": "UP NEXT 01 / 07 NGC 884 Double Cluster Open cluster · Perseus · 7 min est."
+      }
+    ],
+    "downloads": [
+      {
+        "path": "downloads/observing-night-candidate-3-initial.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      },
+      {
+        "path": "downloads/observing-night-candidate-3-ordered.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      },
+      {
+        "path": "downloads/observing-night-candidate-3-observed.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      },
+      {
+        "path": "downloads/observing-night-candidate-3-skipped.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      },
+      {
+        "path": "downloads/observing-night-candidate-3-skip-reload.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      },
+      {
+        "path": "downloads/observing-night-candidate-3-skip-undone.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      },
+      {
+        "path": "downloads/observing-night-candidate-3-observed-reload.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      },
+      {
+        "path": "downloads/observing-night-candidate-3-observation-undone.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      },
+      {
+        "path": "downloads/observing-night-candidate-3-note-reload.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      },
+      {
+        "path": "downloads/observing-night-candidate-3-handoff.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      },
+      {
+        "path": "downloads/observing-night-candidate-3-imported.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      },
+      {
+        "path": "downloads/observing-night-candidate-3-continued.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      },
+      {
+        "path": "downloads/observing-night-candidate-3-keyboard-observed.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      },
+      {
+        "path": "downloads/observing-night-candidate-3-keyboard-restored.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      },
+      {
+        "path": "downloads/observing-night-candidate-3-desktop-logged.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      },
+      {
+        "path": "downloads/observing-night-candidate-3-desktop-reversed.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      },
+      {
+        "path": "downloads/observing-night-candidate-3-mobile-logged.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      },
+      {
+        "path": "downloads/observing-night-candidate-3-mobile-reversed.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      },
+      {
+        "path": "downloads/observing-night-candidate-3-short-logged.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      },
+      {
+        "path": "downloads/observing-night-candidate-3-short-reversed.json",
+        "filename": "Ridge-06-2026-12-12.json"
+      }
+    ],
+    "workflows": [],
+    "infrastructure": [],
+    "desktop": {
+      "overflowPx": 0,
+      "activeOverflowPx": 0,
+      "activeConfirmed": true
+    },
+    "mobile": {
+      "overflowPx": 0,
+      "activeOverflowPx": 0,
+      "activeConfirmed": true
+    },
+    "short": {
+      "overflowPx": 0,
+      "activeOverflowPx": 0,
+      "activeConfirmed": true
+    }
+  },
+  "screenshots": {
+    "desktop": "images/observing-night-candidate-3-desktop.png",
+    "mobile": "images/observing-night-candidate-3-mobile.png",
+    "short": "images/observing-night-candidate-3-short.png"
+  },
+  "activeScreenshots": {
+    "desktop": "images/observing-night-candidate-3-desktop-active.png",
+    "mobile": "images/observing-night-candidate-3-mobile-active.png",
+    "short": "images/observing-night-candidate-3-short-active.png"
+  },
+  "visualVotes": [],
+  "consoleErrors": [],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "sourceFiles": [
+    "TASK.md",
+    "index.html",
+    "mark.svg",
+    "night.js",
+    "night.json",
+    "plates/M1.webp",
+    "plates/M31.webp",
+    "plates/M42.webp",
+    "plates/M43.webp",
+    "plates/M45.webp",
+    "plates/NGC869.webp",
+    "plates/NGC884.webp",
+    "style.css",
+    "tests/audit.mjs",
+    "tests/browser.mjs",
+    "tests/draw-plates.cjs",
+    "tests/edit.mjs",
+    "tests/flow.mjs"
+  ],
+  "source": "candidates/observing-night-candidate-3/index.html",
+  "runNotes": "generation/observing-night-candidate-3.md",
+  "publication": {
+    "publishedAt": "2026-12-12T09:12:33.814Z",
+    "originalReport": "original-runs/observing-night-candidate-3.json",
+    "originalCandidate": ".artifacts/confirmation-runs/observing-night-candidate-3/candidate",
+    "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+  }
+}
