@@ -147,7 +147,8 @@ try{
    assert.equal(await page.locator('[data-skill]:visible').count(),count);
    await page.locator('#skill-search').fill('oil');
    assert.equal(await page.locator('[data-skill]:visible').count(),1);
-   assert.match(await page.locator('#skill-oil-ui').innerText(),/Not evaluated/);
+   for(const task of ['Dilution Desk','Ceramic Shelves','Markdown Workbench'])assert.ok((await page.locator('#skill-oil-ui').innerText()).includes(task+' · oil-ui (3)'));
+   assert.doesNotMatch(await page.locator('#skill-oil-ui').innerText(),/Not evaluated/);
    assert.equal(await page.locator('#skill-oil-ui th a').getAttribute('href'),'https://github.com/oil-oil/oil-ui');
    await page.locator('#skill-oil-ui summary').click();
    assert.match(await page.locator('#skill-oil-ui').innerText(),/open-source oil-ui/i);
@@ -162,7 +163,7 @@ try{
    await page.locator('#clear-skills').click();
    assert.equal(await page.locator('[data-skill]:visible').count(),20);
    await page.locator('#skill-coverage').selectOption('not-evaluated');
-   assert.equal(await page.locator('[data-skill]:visible').count(),9);
+   assert.equal(await page.locator('[data-skill]:visible').count(),8);
    await page.locator('#skill-coverage').selectOption('dependency-unavailable');
    assert.equal(await page.locator('[data-skill]:visible').count(),1);
    await page.locator('#skill-stitch-skills [data-attempt]').click();
