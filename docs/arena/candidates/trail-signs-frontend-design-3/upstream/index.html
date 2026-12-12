@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Heron Marsh · Trail signs</title>
+  <link rel="stylesheet" href="marsh.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header>
+    <nav class="frame" aria-label="QR tools">
+      <button id="trail-tab" type="button" aria-pressed="true" aria-controls="trail">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 2v2M3 4h15l3 3-3 3H3ZM21 13H6l-3 3 3 3h15ZM11 19v3m0-12v3"/></svg>
+        Trail signs
+      </button>
+      <button id="single-tab" type="button" aria-pressed="false" aria-controls="single">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 14h3v3h4v4m-7 0h2m5-7v.1"/></svg>
+        Single QR code
+      </button>
+    </nav>
+  </header>
+  <main>
+    <section id="trail" aria-labelledby="trail-name">
+      <div class="landscape">
+        <div class="frame heading">
+          <h1 id="trail-name">Heron Marsh</h1>
+          <p>4 trail signs on one A4 page</p>
+          <button type="button" id="export" class="primary" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+            Download signs <span>HTML</span>
+          </button>
+        </div>
+      </div>
+      <div class="frame">
+        <p id="loading-signs" role="status">Loading signs…</p>
+        <ol id="signs" aria-label="Signs in trail order"></ol>
+      </div>
+    </section>
+    <section class="frame" id="single" aria-labelledby="single-name" hidden>
+      <h1 id="single-name">Single QR code</h1>
+      <p id="loading">Loading generator…</p>
+      <form id="loaded" hidden onsubmit="event.preventDefault()">
+        <div class="settings">
+          <label for="text-input">Text or link</label>
+          <textarea id="text-input" rows="3" placeholder="Enter a link or field note" spellcheck="false"></textarea>
+          <fieldset>
+            <legend>Error correction</legend>
+            <div class="choices">
+              <label><input type="radio" name="errcorlvl" id="errcorlvl-low" checked>Low</label>
+              <label><input type="radio" name="errcorlvl" id="errcorlvl-medium">Medium</label>
+              <label><input type="radio" name="errcorlvl" id="errcorlvl-quartile">Quartile</label>
+              <label><input type="radio" name="errcorlvl" id="errcorlvl-high">High</label>
+            </div>
+            <label class="boost"><input type="checkbox" checked id="boost-ecc-input">Boost ECC within the same version</label>
+          </fieldset>
+          <div class="pair">
+            <label>Minimum version<input type="number" min="1" max="40" value="1" id="version-min-input" oninput="app.handleVersionMinMax('min')"></label>
+            <label>Maximum version<input type="number" min="1" max="40" value="40" id="version-max-input" oninput="app.handleVersionMinMax('max')"></label>
+            <label>Mask pattern<input type="number" min="-1" max="7" value="-1" id="mask-input" aria-describedby="mask-hint"><small id="mask-hint">−1 for automatic</small></label>
+            <label>Border<input type="number" min="0" max="100" value="4" id="border-input"><small>Modules</small></label>
+            <label>Light color<input type="text" value="#FFFFFF" id="light-color-input" spellcheck="false"></label>
+            <label>Dark color<input type="text" value="#000000" id="dark-color-input" spellcheck="false"></label>
+          </div>
+        </div>
+        <div class="preview">
+          <div class="plot">
+            <canvas id="qrcode-canvas" aria-label="PNG preview"></canvas>
+            <svg id="qrcode-svg" aria-label="SVG preview" role="img">
+              <rect width="100%" height="100%" fill="#FFFFFF"></rect>
+              <path d="" fill="#000000"></path>
+            </svg>
+          </div>
+          <fieldset>
+            <legend>Output format</legend>
+            <div class="choices">
+              <label><input type="radio" name="output-format" id="output-format-bitmap" checked>PNG (bitmap)</label>
+              <label><input type="radio" name="output-format" id="output-format-vector">SVG (vector)</label>
+            </div>
+          </fieldset>
+          <label id="scale-row">Scale <small>Pixels per module</small><input type="number" min="1" max="30" value="8" id="scale-input"></label>
+          <a id="download" class="primary">Download PNG</a>
+          <h2>Statistics</h2>
+          <div id="statistics-output" aria-live="polite"></div>
+        </div>
+      </form>
+    </section>
+  </main>
+  <footer class="frame">QR Code generator © <a href="https://www.nayuki.io/page/qr-code-generator-library">Project Nayuki</a></footer>
+  <dialog id="editor" aria-labelledby="edit-title">
+    <form id="edit-form" novalidate>
+      <h2 id="edit-title"></h2>
+      <label for="caption">Caption</label>
+      <textarea id="caption" name="caption" rows="2" autofocus required aria-describedby="caption-error"></textarea>
+      <p class="error" id="caption-error" role="alert"></p>
+      <label for="payload">QR content <small>Link or field note</small></label>
+      <textarea id="payload" name="payload" rows="4" required spellcheck="false" aria-describedby="payload-error"></textarea>
+      <p class="error" id="payload-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="cancel">Cancel</button>
+        <button type="submit" class="primary">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+  <template id="sign-template">
+    <li>
+      <article>
+        <div class="code"></div>
+        <div class="sign-top">
+          <span class="marker"></span>
+          <button class="edit" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16 12-12a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1ZM14 6l4 4"/></svg>
+            Edit
+          </button>
+        </div>
+        <h2></h2>
+        <p class="payload"></p>
+      </article>
+    </li>
+  </template>
+  <div id="notice" role="status"></div>
+  <script src="qrcodegen.js"></script>
+  <script src="qrcodegen-input-demo.js"></script>
+  <script src="signs.js"></script>
+</body>
+</html>

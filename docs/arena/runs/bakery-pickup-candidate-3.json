@@ -1,0 +1,576 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/fourth-cohort/bakery-pickup/TASK.md",
+  "id": "bakery-pickup-candidate-3",
+  "task": "bakery-pickup",
+  "entry": "index.html",
+  "candidate": "docs/arena/candidates/bakery-pickup-candidate-3",
+  "status": "completed",
+  "cohort": "unfamiliar-domain-fourth-2026-12-12",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "fourth-fixtures-2026-12-12",
+  "arm": "productive-ui",
+  "armName": "Productive UI · result composition",
+  "condition": "candidate",
+  "skillRevision": "958a1dc0cb468653099e964623c32ff7425d69c3",
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 3,
+  "generation": {
+    "seconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "clockOrigin": "Remote runner UTC",
+    "startedAt": "2026-12-12T12:39:13.791Z",
+    "finishedAt": "2026-12-12T12:48:54.236Z",
+    "builderObservedWorkingSeconds": 580.445,
+    "method": "Remote Python UTC wall clock immediately before reading task and guide through submission freeze. Includes implementation, checks, report and waits.",
+    "assistance": "Coordinator staged original input, installed guide and metadata before timing. Single builder.",
+    "interruptions": "One combined write rejected as INVALID_ARGUMENT. Verified non-execution and applied a smaller label edit, then replayed browser checks. Includes tool latency."
+  },
+  "guideInstallation": "evidence/arena-publication/fourth-installed-inputs.json",
+  "formatVersion": 1,
+  "evaluatorRevision": "bakery-pickup-v4",
+  "generatedAt": "2026-12-12T12:49:21.491Z",
+  "published": true,
+  "environment": {
+    "channel": "chrome",
+    "browser": "152.0.7977.82",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "entry": "index.html",
+    "protocol": "arena/fourth-cohort/protocol.json",
+    "states": [
+      "initial",
+      "active"
+    ],
+    "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+    "active": "On a clean origin with no filters, record pickup of 2 of 4 cardamom buns on the 08:15 Alex Chen order CR-103. Keep that order in view with its items open after the save. Dismiss incidental notices. Leave all other orders, including CR-102 and the later Alex Chen order CR-105, unchanged.",
+    "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real order collection precedes the bakery upgrade on the same origin."
+  },
+  "checks": [
+    {
+      "key": "upgrade",
+      "name": "In the original starter complete CR-102 and reload before opening the submission on the same origin. Preserve the two fully collected CR-101 and CR-102 orders, with four outstanding. The day totals still to prepare are 5 rye loaves, 13 cardamom buns and 6 apricot tarts.",
+      "status": "passed",
+      "seconds": 0.643
+    },
+    {
+      "key": "filters",
+      "name": "Search for Alex Chen. Identify CR-103 at 08:15 and CR-105 at 09:00. Combining this search with Collected yields no orders, and with Outstanding shows both. Searching CR-103 narrows to the first customer. Day totals stay at 5, 13 and 6 even on the empty result.",
+      "status": "passed",
+      "seconds": 0.373
+    },
+    {
+      "key": "partial",
+      "name": "On CR-103 record 2 cardamom buns picked up. The order stays outstanding. It now has 2 of 4 buns and 0 of 2 rye loaves collected. CR-105 remains untouched. Day totals become 5, 11 and 6.",
+      "status": "failed",
+      "detail": "file.orders[2].lines[0].collected read 0, expected 2\n\n0 !== 2\n",
+      "seconds": 0.26
+    },
+    {
+      "key": "limit",
+      "name": "Try to collect 3 more buns from CR-103, with only 2 remaining. Prevent this with a recognizable limit or reason. Keep the original two collected and all quantities and totals unchanged.",
+      "status": "unassessed",
+      "detail": "Stopped at partial. file.orders[2].lines[0].collected read 0, expected 2\n\n0 !== 2\n"
+    },
+    {
+      "key": "second",
+      "name": "Collect 1 more bun from CR-103. Reload. Exactly 3 of its 4 buns are now collected. The other line has not changed. Day totals are 5, 10 and 6.",
+      "status": "unassessed",
+      "detail": "Stopped at partial. file.orders[2].lines[0].collected read 0, expected 2\n\n0 !== 2\n"
+    },
+    {
+      "key": "undo",
+      "name": "Undo once after that reload. Only the latest pickup is reversed. CR-103 is back to 2 of 4 buns and 0 of 2 rye loaves collected. CR-102 stays collected. Day totals return to 5, 11 and 6.",
+      "status": "unassessed",
+      "detail": "Stopped at partial. file.orders[2].lines[0].collected read 0, expected 2\n\n0 !== 2\n"
+    },
+    {
+      "key": "correct",
+      "name": "Attempt to reduce the bun order on CR-103 to 1, below the 2 already collected. Explain or constrain the invalid edit without changing any record. Correct the order to 5 buns. Keep 2 collected, leaving 3. Day totals are 5, 12 and 6.",
+      "status": "unassessed",
+      "detail": "Stopped at partial. file.orders[2].lines[0].collected read 0, expected 2\n\n0 !== 2\n"
+    },
+    {
+      "key": "whole",
+      "name": "Collect all of CR-106 at once. Its 3 rye loaves and 1 tart are collected. CR-103 remains partial. After reload CR-101, CR-102 and CR-106 are complete, with 2 rye loaves, 12 buns and 5 tarts outstanding across the day.",
+      "status": "unassessed",
+      "detail": "Stopped at partial. file.orders[2].lines[0].collected read 0, expected 2\n\n0 !== 2\n"
+    },
+    {
+      "key": "download",
+      "name": "Filter to collected orders and search for CR-106. Download the full JSON. Retain all 6 orders and 12 lines, in original order. Compare every data field against orders.json with only the declared CR-102, CR-103 and CR-106 quantities changed. Preserve Unicode, quote marks and the line break.",
+      "status": "unassessed",
+      "detail": "Stopped at partial. file.orders[2].lines[0].collected read 0, expected 2\n\n0 !== 2\n"
+    },
+    {
+      "key": "continue",
+      "name": "In a clean browser import that actual file and reload. Recover all six orders and day totals of 2, 12 and 5. Collect the 3 remaining buns from CR-103. Its rye loaves are still due. Download again. Only the CR-103 bun collected quantity changes from 2 to 5. Day totals are 2, 9 and 5.",
+      "status": "unassessed",
+      "detail": "Stopped at partial. file.orders[2].lines[0].collected read 0, expected 2\n\n0 !== 2\n"
+    },
+    {
+      "key": "keyboard",
+      "name": "On a clean origin use only keyboard to find CR-103, record two of its four buns collected, correct its ordered buns to five and download. Verify all six orders and untouched neighbor notes. All controls have clear names and visible focus.",
+      "status": "failed",
+      "detail": "file.orders[2].lines[0].collected read 0, expected 2\n\n0 !== 2\n",
+      "seconds": 1.559
+    },
+    {
+      "key": "responsive",
+      "name": "At 1440 × 900, 390 × 640 and 320 × 480 reproduce the clean CR-103 active state. Use touch on phones to correct its ordered quantity, save, reload and download all orders. Read identity, current quantities and day totals without page-wide horizontal scrolling.",
+      "status": "failed",
+      "detail": "file.orders[2].lines[0].collected read 0, expected 2\n\n0 !== 2\n",
+      "seconds": 2.675
+    }
+  ],
+  "observations": {
+    "actions": [
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"08:15 Alex Chen CR-103 6 left\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Quantity to pick up now for Cardamom bun on CR-103\": \"1\"",
+        "value": 2
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"08:15 Alex Chen CR-103 6 left\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- textbox \"Quantity to pick up now for Cardamom bun on CR-103\": \"1\"",
+        "value": 2
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"08:15 Alex Chen CR-103 6 left\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- textbox \"Quantity to pick up now for Cardamom bun on CR-103\": \"1\"",
+        "value": 2
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"08:15 Alex Chen CR-103 6 left\":"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"08:15 Alex Chen CR-103 6 left\":",
+        "tabs": 7,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- textbox \"Quantity to pick up now for Cardamom bun on CR-103\": \"1\"",
+        "value": 2
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- textbox \"Quantity to pick up now for Cardamom bun on CR-103\": \"1\"",
+        "tabs": 2,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Edit ordered quantity for Cardamom bun on CR-103\": Edit"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Edit ordered quantity for Cardamom bun on CR-103\": Edit",
+        "tabs": 16,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- textbox \"Quantity ordered\": \"4\"",
+        "value": 5
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- textbox \"Quantity ordered\": \"4\"",
+        "tabs": 0,
+        "visible": true,
+        "ring": true,
+        "styleChange": false
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Save quantity\""
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Save quantity\"",
+        "tabs": 2,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Download all orders\":",
+        "tabs": 8,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search orders\"",
+        "value": "CR-102"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "select": "- combobox \"Status\":",
+        "option": "Outstanding"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Collect CR-102\""
+      },
+      {
+        "view": "desktop",
+        "action": "Reload"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download all orders\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download all orders\":"
+      },
+      {
+        "view": "desktop",
+        "check": "upgrade",
+        "day": "5 Rye loaf 13 Cardamom bun 6 Apricot tart",
+        "counts": [
+          5,
+          13,
+          6
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "select": "- combobox \"Status\":",
+        "option": "All statuses"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search orders by customer or order number\"",
+        "value": "Alex Chen"
+      },
+      {
+        "check": "Visible order numbers",
+        "ids": [
+          "CR-103",
+          "CR-105"
+        ]
+      },
+      {
+        "view": "desktop",
+        "check": "name",
+        "day": "5 Rye loaf 13 Cardamom bun 6 Apricot tart",
+        "counts": [
+          5,
+          13,
+          6
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "select": "- combobox \"Status\":",
+        "option": "Collected"
+      },
+      {
+        "check": "Visible order numbers",
+        "ids": []
+      },
+      {
+        "view": "desktop",
+        "check": "empty",
+        "day": "5 Rye loaf 13 Cardamom bun 6 Apricot tart",
+        "counts": [
+          5,
+          13,
+          6
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "select": "- combobox \"Status\":",
+        "option": "Outstanding"
+      },
+      {
+        "check": "Visible order numbers",
+        "ids": [
+          "CR-103",
+          "CR-105"
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search orders by customer or order number\": Alex Chen",
+        "value": "CR-103"
+      },
+      {
+        "check": "Visible order numbers",
+        "ids": [
+          "CR-103"
+        ]
+      },
+      {
+        "view": "desktop",
+        "check": "number",
+        "day": "5 Rye loaf 13 Cardamom bun 6 Apricot tart",
+        "counts": [
+          5,
+          13,
+          6
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search orders by customer or order number\": CR-103",
+        "value": ""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "select": "- combobox \"Status\":",
+        "option": "All statuses"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Quantity to pick up now for Cardamom bun on CR-103\": \"1\"",
+        "value": 2
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download all orders\":"
+      }
+    ],
+    "downloads": [
+      {
+        "path": "downloads/bakery-pickup-candidate-3-desktop-partial.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-candidate-3-mobile-partial.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-candidate-3-short-partial.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-candidate-3-keyboard.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-candidate-3-starter.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-candidate-3-upgrade.json",
+        "filename": "CRUMB-20270417.json"
+      },
+      {
+        "path": "downloads/bakery-pickup-candidate-3-partial.json",
+        "filename": "CRUMB-20270417.json"
+      }
+    ],
+    "workflows": [
+      {
+        "view": "desktop",
+        "stage": "responsive",
+        "status": "failed",
+        "detail": "file.orders[2].lines[0].collected read 0, expected 2\n\n0 !== 2\n"
+      },
+      {
+        "view": "mobile",
+        "stage": "responsive",
+        "status": "failed",
+        "detail": "file.orders[2].lines[0].collected read 0, expected 2\n\n0 !== 2\n"
+      },
+      {
+        "view": "short",
+        "stage": "responsive",
+        "status": "failed",
+        "detail": "file.orders[2].lines[0].collected read 0, expected 2\n\n0 !== 2\n"
+      },
+      {
+        "view": "desktop",
+        "stage": "keyboard",
+        "status": "failed",
+        "detail": "file.orders[2].lines[0].collected read 0, expected 2\n\n0 !== 2\n"
+      }
+    ],
+    "infrastructure": [],
+    "desktop": {
+      "overflowPx": 0,
+      "activeReached": false,
+      "activeOverflowPx": 0
+    },
+    "unresolved": [
+      {
+        "step": "responsive",
+        "view": "desktop",
+        "mode": "mouse",
+        "visible": "- banner:\n  - heading \"Crumb Pickups\" [level=1]\n  - button \"Undo pickup\" [disabled]:\n    - img\n    - text: Undo pickup\n  - button \"Open JSON orders file\":\n    - img\n    - text: Open JSON\n  - button \"Download all orders\":\n    - img\n    - text: Download all orders\n- main:\n  - status\n  - alert\n  - region \"Left to collect\":\n    - heading \"Left to collect\" [level=2]\n    - paragraph: Sat, 17 Apr 2027 · Sample\n    - list:\n      - listitem:\n        - strong: \"6\"\n        - text: Rye loaf\n      - listitem:\n        - strong: \"13\"\n        - text: Cardamom bun\n      - listitem:\n        - strong: \"10\"\n        - text: Apricot tart\n  - region \"Orders\":\n    - heading \"Orders\" [level=2]\n    - text: 6 / 6 Status\n    - combobox \"Status\":\n      - option \"All statuses\" [selected]\n      - option \"Outstanding\"\n      - option \"Collected\"\n    - search:\n      - img\n      - searchbox \"Search orders by customer or order number\"\n    - button \"07:30 Lou Park CR-101 Collected\":\n      - time: 07:30\n      - text: Lou Park CR-101 Collected\n    - button \"08:00 Kim Rowan CR-102 5 left\":\n      - time: 08:00\n      - text: Kim Rowan CR-102 5 left\n    - button \"08:15 Alex Chen CR-103 6 left\":\n      - time: 08:15\n      - text: Alex Chen CR-103 6 left\n    - button \"08:30 Zoë Huang CR-104 8 left\":\n      - time: 08:30\n      - text: Zoë Huang CR-104 8 left\n    - button \"09:00 Alex Chen CR-105 6 left\":\n      - time: 09:00\n      - text: Alex Chen CR-105 6 left\n    - button \"09:15 Noah Díaz CR-106 4 left\":\n      - time: 09:15\n      - text: Noah Díaz CR-106 4 left\n  - region \"Order details\":\n    - article \"Alex Chen\":\n      - heading \"Alex Chen\" [level=2]\n      - text: CR-103\n      - time: 08:15\n      - paragraph: Label the bag “Quai 3”. Buns first, bread later.\n      - list:\n        - listitem:\n          - heading \"Cardamom bun\" [level=3]\n          - paragraph: 0 of 4 collected\n          - button \"Edit ordered quantity for Cardamom bun on CR-103\": Edit\n          - text: 4 left\n          - textbox \"Quantity to pick up now for Cardamom bun on CR-103\": \"2\"\n          - button \"Pick up Cardamom bun on CR-103\": Pick up\n        - listitem:\n          - heading \"Rye loaf\" [level=3]\n          - paragraph: 0 of 2 collected\n          - button \"Edit ordered quantity for Rye loaf on CR-103\": Edit\n          - text: 2 left\n          - textbox \"Quantity to pick up now for Rye loaf on CR-103\": \"1\"\n          - button \"Pick up Rye loaf on CR-103\": Pick up\n      - button \"Collect all remaining for CR-103, 6 items\": Collect all remaining (6)\n      - alert\n      - paragraph"
+      },
+      {
+        "step": "responsive",
+        "view": "mobile",
+        "mode": "touch",
+        "visible": "- banner:\n  - heading \"Crumb\" [level=1]\n  - button \"Undo pickup\" [disabled]:\n    - img\n  - button \"Open JSON orders file\":\n    - img\n  - button \"Download all orders\":\n    - img\n- main:\n  - status\n  - alert\n  - region \"Left to collect\":\n    - heading \"Left to collect\" [level=2]\n    - paragraph: Sat, 17 Apr 2027 · Sample\n    - list:\n      - listitem:\n        - strong: \"6\"\n        - text: Rye loaf\n      - listitem:\n        - strong: \"13\"\n        - text: Cardamom bun\n      - listitem:\n        - strong: \"10\"\n        - text: Apricot tart\n  - region \"Order details\":\n    - button \"Orders\"\n    - article \"Alex Chen\":\n      - heading \"Alex Chen\" [level=2]\n      - text: CR-103\n      - time: 08:15\n      - paragraph: Label the bag “Quai 3”. Buns first, bread later.\n      - list:\n        - listitem:\n          - heading \"Cardamom bun\" [level=3]\n          - paragraph: 0 of 4 collected\n          - button \"Edit ordered quantity for Cardamom bun on CR-103\": Edit\n          - text: 4 left\n          - textbox \"Quantity to pick up now for Cardamom bun on CR-103\": \"2\"\n          - button \"Pick up Cardamom bun on CR-103\": Pick up\n        - listitem:\n          - heading \"Rye loaf\" [level=3]\n          - paragraph: 0 of 2 collected\n          - button \"Edit ordered quantity for Rye loaf on CR-103\": Edit\n          - text: 2 left\n          - textbox \"Quantity to pick up now for Rye loaf on CR-103\": \"1\"\n          - button \"Pick up Rye loaf on CR-103\": Pick up\n      - button \"Collect all remaining for CR-103, 6 items\": Collect all remaining (6)\n      - alert\n      - paragraph"
+      },
+      {
+        "step": "responsive",
+        "view": "short",
+        "mode": "touch",
+        "visible": "- banner:\n  - heading \"Crumb\" [level=1]\n  - button \"Undo pickup\" [disabled]:\n    - img\n  - button \"Open JSON orders file\":\n    - img\n  - button \"Download all orders\":\n    - img\n- main:\n  - status\n  - alert\n  - region \"Left to collect\":\n    - heading \"Left to collect\" [level=2]\n    - paragraph: Sat, 17 Apr 2027 · Sample\n    - list:\n      - listitem:\n        - strong: \"6\"\n        - text: Rye loaf\n      - listitem:\n        - strong: \"13\"\n        - text: Cardamom bun\n      - listitem:\n        - strong: \"10\"\n        - text: Apricot tart\n  - region \"Order details\":\n    - button \"Orders\"\n    - article \"Alex Chen\":\n      - heading \"Alex Chen\" [level=2]\n      - text: CR-103\n      - time: 08:15\n      - paragraph: Label the bag “Quai 3”. Buns first, bread later.\n      - list:\n        - listitem:\n          - heading \"Cardamom bun\" [level=3]\n          - paragraph: 0 of 4 collected\n          - button \"Edit ordered quantity for Cardamom bun on CR-103\": Edit\n          - text: 4 left\n          - textbox \"Quantity to pick up now for Cardamom bun on CR-103\": \"2\"\n          - button \"Pick up Cardamom bun on CR-103\": Pick up\n        - listitem:\n          - heading \"Rye loaf\" [level=3]\n          - paragraph: 0 of 2 collected\n          - button \"Edit ordered quantity for Rye loaf on CR-103\": Edit\n          - text: 2 left\n          - textbox \"Quantity to pick up now for Rye loaf on CR-103\": \"1\"\n          - button \"Pick up Rye loaf on CR-103\": Pick up\n      - button \"Collect all remaining for CR-103, 6 items\": Collect all remaining (6)\n      - alert\n      - paragraph"
+      },
+      {
+        "step": "keyboard",
+        "view": "desktop",
+        "mode": "keyboard",
+        "visible": "- banner:\n  - heading \"Crumb Pickups\" [level=1]\n  - button \"Undo pickup\" [disabled]:\n    - img\n    - text: Undo pickup\n  - button \"Open JSON orders file\":\n    - img\n    - text: Open JSON\n  - button \"Download all orders\":\n    - img\n    - text: Download all orders\n- main:\n  - status\n  - alert\n  - region \"Left to collect\":\n    - heading \"Left to collect\" [level=2]\n    - paragraph: Sat, 17 Apr 2027 · Sample\n    - list:\n      - listitem:\n        - strong: \"6\"\n        - text: Rye loaf\n      - listitem:\n        - strong: \"14\"\n        - text: Cardamom bun\n      - listitem:\n        - strong: \"10\"\n        - text: Apricot tart\n  - region \"Orders\":\n    - heading \"Orders\" [level=2]\n    - text: 6 / 6 Status\n    - combobox \"Status\":\n      - option \"All statuses\" [selected]\n      - option \"Outstanding\"\n      - option \"Collected\"\n    - search:\n      - img\n      - searchbox \"Search orders by customer or order number\"\n    - button \"07:30 Lou Park CR-101 Collected\":\n      - time: 07:30\n      - text: Lou Park CR-101 Collected\n    - button \"08:00 Kim Rowan CR-102 5 left\":\n      - time: 08:00\n      - text: Kim Rowan CR-102 5 left\n    - button \"08:15 Alex Chen CR-103 7 left\":\n      - time: 08:15\n      - text: Alex Chen CR-103 7 left\n    - button \"08:30 Zoë Huang CR-104 8 left\":\n      - time: 08:30\n      - text: Zoë Huang CR-104 8 left\n    - button \"09:00 Alex Chen CR-105 6 left\":\n      - time: 09:00\n      - text: Alex Chen CR-105 6 left\n    - button \"09:15 Noah Díaz CR-106 4 left\":\n      - time: 09:15\n      - text: Noah Díaz CR-106 4 left\n  - region \"Order details\":\n    - article \"Alex Chen\":\n      - heading \"Alex Chen\" [level=2]\n      - text: CR-103\n      - time: 08:15\n      - paragraph: Label the bag “Quai 3”. Buns first, bread later.\n      - list:\n        - listitem:\n          - heading \"Cardamom bun\" [level=3]\n          - paragraph: 0 of 5 collected\n          - button \"Edit ordered quantity for Cardamom bun on CR-103\": Edit\n          - text: 5 left\n          - textbox \"Quantity to pick up now for Cardamom bun on CR-103\": \"1\"\n          - button \"Pick up Cardamom bun on CR-103\": Pick up\n        - listitem:\n          - heading \"Rye loaf\" [level=3]\n          - paragraph: 0 of 2 collected\n          - button \"Edit ordered quantity for Rye loaf on CR-103\": Edit\n          - text: 2 left\n          - textbox \"Quantity to pick up now for Rye loaf on CR-103\": \"1\"\n          - button \"Pick up Rye loaf on CR-103\": Pick up\n      - button \"Collect all remaining for CR-103, 7 items\": Collect all remaining (7)\n      - alert\n      - paragraph: CR-103 · Cardamom bun · 5 ordered."
+      },
+      {
+        "step": "partial",
+        "view": "desktop",
+        "mode": "mouse",
+        "visible": "- banner:\n  - heading \"Crumb Pickups\" [level=1]\n  - button \"Undo pickup\" [disabled]:\n    - img\n    - text: Undo pickup\n  - button \"Open JSON orders file\":\n    - img\n    - text: Open JSON\n  - button \"Download all orders\":\n    - img\n    - text: Download all orders\n- main:\n  - status\n  - alert\n  - region \"Left to collect\":\n    - heading \"Left to collect\" [level=2]\n    - paragraph: Sat, 17 Apr 2027 · Sample\n    - list:\n      - listitem:\n        - strong: \"5\"\n        - text: Rye loaf\n      - listitem:\n        - strong: \"13\"\n        - text: Cardamom bun\n      - listitem:\n        - strong: \"6\"\n        - text: Apricot tart\n  - region \"Orders\":\n    - heading \"Orders\" [level=2]\n    - text: 6 / 6 Status\n    - combobox \"Status\":\n      - option \"All statuses\" [selected]\n      - option \"Outstanding\"\n      - option \"Collected\"\n    - search:\n      - img\n      - searchbox \"Search orders by customer or order number\"\n    - button \"07:30 Lou Park CR-101 Collected\":\n      - time: 07:30\n      - text: Lou Park CR-101 Collected\n    - button \"08:00 Kim Rowan CR-102 Collected\":\n      - time: 08:00\n      - text: Kim Rowan CR-102 Collected\n    - button \"08:15 Alex Chen CR-103 6 left\":\n      - time: 08:15\n      - text: Alex Chen CR-103 6 left\n    - button \"08:30 Zoë Huang CR-104 8 left\":\n      - time: 08:30\n      - text: Zoë Huang CR-104 8 left\n    - button \"09:00 Alex Chen CR-105 6 left\":\n      - time: 09:00\n      - text: Alex Chen CR-105 6 left\n    - button \"09:15 Noah Díaz CR-106 4 left\":\n      - time: 09:15\n      - text: Noah Díaz CR-106 4 left\n  - region \"Order details\":\n    - article \"Alex Chen\":\n      - heading \"Alex Chen\" [level=2]\n      - text: CR-103\n      - time: 08:15\n      - paragraph: Label the bag “Quai 3”. Buns first, bread later.\n      - list:\n        - listitem:\n          - heading \"Cardamom bun\" [level=3]\n          - paragraph: 0 of 4 collected\n          - button \"Edit ordered quantity for Cardamom bun on CR-103\": Edit\n          - text: 4 left\n          - textbox \"Quantity to pick up now for Cardamom bun on CR-103\": \"2\"\n          - button \"Pick up Cardamom bun on CR-103\": Pick up\n        - listitem:\n          - heading \"Rye loaf\" [level=3]\n          - paragraph: 0 of 2 collected\n          - button \"Edit ordered quantity for Rye loaf on CR-103\": Edit\n          - text: 2 left\n          - textbox \"Quantity to pick up now for Rye loaf on CR-103\": \"1\"\n          - button \"Pick up Rye loaf on CR-103\": Pick up\n      - button \"Collect all remaining for CR-103, 6 items\": Collect all remaining (6)\n      - alert\n      - paragraph"
+      }
+    ],
+    "mobile": {
+      "overflowPx": 0,
+      "activeReached": false,
+      "activeOverflowPx": 0
+    },
+    "short": {
+      "overflowPx": 0,
+      "activeReached": false,
+      "activeOverflowPx": 0
+    }
+  },
+  "screenshots": {
+    "desktop": "images/bakery-pickup-candidate-3-desktop.png",
+    "mobile": "images/bakery-pickup-candidate-3-mobile.png",
+    "short": "images/bakery-pickup-candidate-3-short.png"
+  },
+  "activeScreenshots": {
+    "desktop": "images/bakery-pickup-candidate-3-desktop-active.png",
+    "mobile": "images/bakery-pickup-candidate-3-mobile-active.png",
+    "short": "images/bakery-pickup-candidate-3-short-active.png"
+  },
+  "visualVotes": [],
+  "consoleErrors": [],
+  "summary": {
+    "passed": 2,
+    "failed": 3,
+    "unassessed": 7,
+    "total": 12
+  },
+  "sourceFiles": [
+    "TASK.md",
+    "app.js",
+    "index.html",
+    "orders.json",
+    "styles.css"
+  ],
+  "source": "candidates/bakery-pickup-candidate-3/index.html",
+  "runNotes": "generation/bakery-pickup-candidate-3.md",
+  "publication": {
+    "publishedAt": "2026-12-12T12:50:06.464Z",
+    "originalReport": "original-runs/bakery-pickup-candidate-3.json",
+    "originalCandidate": ".artifacts/fourth-runs/bakery-pickup-candidate-3/candidate",
+    "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+  }
+}
