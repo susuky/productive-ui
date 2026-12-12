@@ -165,7 +165,10 @@ export async function bakeryPickup(fixture,h){
   async function submit(ui,kind){
     const re=kind==='ordered'?/^(?:save|confirm|apply|update|done)\b/i:
       /^(?:record|save|confirm|apply|submit|collect \d|pick up \d|done)\b/i;
-    const buttons=controls(ui.p,re).and(controls(ui.p,/^(?!.*\b(?:file|json|download|export|backup)\b).+/i));
+    const dialogs=ui.p.getByRole('dialog').filter({visible:true});
+    const scope=await dialogs.count()===1?dialogs:ui.p;
+    const confirm=scope===ui.p?re:kind==='ordered'?re:/^(?:record|save|confirm|apply|submit|collect|pick up|done)\b/i;
+    const buttons=controls(scope,confirm).and(controls(scope,/^(?!.*\b(?:file|json|download|export|backup)\b).+/i));
     if(!await exists(buttons))return false;
     const save=await nearest(buttons,bun,token(first))||await one(buttons,'Confirm '+kind);
     if(!await save.isEnabled())return false;
@@ -258,11 +261,11 @@ export async function bakeryPickup(fixture,h){
   }
   async function active(ui){
     await change(ui,'pickup',2);
+    await verify(ui,buns(start,2),ui.view+'-partial');
     await showPartial(ui);
   }
   return {active,
     async narrow(ui){
-      await verify(ui,buns(start,2),ui.view+'-partial');
       await change(ui,'ordered',5);
       await reopen(ui);
       await verifyDay(ui,buns(start,2,5),ui.view+'-corrected');

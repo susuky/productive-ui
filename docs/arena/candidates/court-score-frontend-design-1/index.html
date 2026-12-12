@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f4ef">
+  <title>Friday Ladder · Canal Works Table Tennis Club</title>
+  <link rel="icon" href="club.svg" type="image/svg+xml">
+  <link rel="preload" href="CanalScore.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="score.css">
+  <script src="score.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 17V5.5A1.5 1.5 0 0 1 3.5 4H9l2.5 3H19c1 0 1.5.5 1.5 1.5V11M2 18l2.6-6a2 2 0 0 1 1.8-1.2h14c1.1 0 1.8.8 1.4 2L19.5 19c-.3.7-.9 1-1.7 1H3.5C2.4 20 1.6 19 2 18Z"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m5-5-5 5-5-5M3.5 15v4c0 .85.65 1.5 1.5 1.5h14c.85 0 1.5-.65 1.5-1.5v-4"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M8.5 4 3 9.5 8.5 15M4 9.5h10.5a6 6 0 1 1 0 12H10" transform="translate(0 -1)"/></symbol>
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="m4 15 12-12q1.6-1.6 3.2 0L21 4.8q1.6 1.6 0 3.2L9 20l-6 1zM14.4 4.6l5 5"/></symbol>
+    <symbol id="paddle" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M9.5 4.9c3.5-3.6 8.6-3.4 11.2-.2 2.6 3.2 1.6 8.1-1.6 10.8-2.4 2.1-5.1 2.2-7.3 1.4l-4 4.6a1.4 1.4 0 0 1-2 0l-2-2a1.4 1.4 0 0 1 0-2l4.5-4c-1.5-2.8-1.6-5.8 1.2-8.6Z"/><circle fill="currentColor" stroke="none" cx="3.7" cy="6.4" r="2.4"/></symbol>
+    <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-4 0h8"/></symbol>
+  </svg>
+  <header>
+    <div class="bar">
+      <div class="club"><img src="club.svg" width="57" height="52" alt=""><div>Canal Works <span>Table Tennis Club</span></div></div>
+      <div class="files">
+        <input type="file" id="file" accept=".json,application/json" hidden>
+        <button id="open" aria-label="Open match JSON" title="Open match JSON" disabled><svg aria-hidden="true"><use href="#folder"/></svg><span>Open<span class="extended"> match</span></span></button>
+        <button id="save" aria-label="Download JSON" title="Download JSON" disabled><svg aria-hidden="true"><use href="#download"/></svg><span>Download<span class="extended"> JSON</span></span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <p id="message" role="alert" hidden></p>
+    <section id="match" hidden>
+      <div class="context">
+        <h1><span id="table"></span> <small id="event"></small></h1>
+        <div class="current"><strong id="game"></strong><small id="stage"></small></div>
+        <button id="undo" aria-label="Undo point" disabled><svg aria-hidden="true"><use href="#back"/></svg><span>Undo<span class="extended"> point</span></span></button>
+      </div>
+      <div class="rack">
+        <div id="players"></div>
+        <div id="history" role="group" aria-label="Finished games" hidden></div>
+      </div>
+      <p class="visually-hidden" id="announcement" role="status" aria-atomic="true"></p>
+    </section>
+  </main>
+  <template id="player">
+    <section class="player">
+      <h2><button class="rename"><bdi class="name"></bdi><svg aria-hidden="true"><use href="#pencil"/></svg></button></h2>
+      <div class="won"></div>
+      <button class="leaf">
+        <span class="tag" hidden><svg aria-hidden="true"><use/></svg><span></span></span>
+        <span class="score"></span>
+        <span class="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Add point</span>
+      </button>
+    </section>
+  </template>
+  <dialog id="editor" aria-labelledby="edit-title">
+    <form>
+      <h2 id="edit-title">Edit player name</h2>
+      <label for="name">Player name</label>
+      <input type="text" id="name" autocomplete="off" autocapitalize="words" required>
+      <div class="actions">
+        <button id="cancel" type="button">Cancel</button>
+        <button id="update" type="submit">Save name</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

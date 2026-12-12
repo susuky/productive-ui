@@ -74,9 +74,10 @@ export async function courtScore(fixture,h){
           if(player)points[player].push({n,size:parseFloat(getComputedStyle(el).fontSize)});
         }
         if(player){
-          const group=tidy((el.getAttribute('aria-label')||'')+' '+text+' '+normalize(el.parentElement));
-          const won=group.match(/\bgames(?: won)?\s*[:·]?\s*([012])\b/i)||group.match(/\b([012])\s*games?\b/i);
-          if(won)games[player]=Number(won[1]);
+          for(const group of [el.getAttribute('aria-label')||'',text,normalize(el.parentElement)]){
+            const won=group.match(/\b([012])\s*games?\b/i)||group.match(/\bgames(?: won)?\s*[:·]?\s*([012])\b/i);
+            if(won){games[player]=Number(won[1]);break;}
+          }
         }
       }
       const score=ids.map(id=>{

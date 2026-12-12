@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crumb · Pickups</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="counter.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="headbar">
+      <h1><span id="bakery">Crumb</span> <span>Pickups</span></h1>
+      <p id="day"></p>
+      <div class="files">
+        <button id="history" hidden><svg aria-hidden="true"><use href="#back"/></svg><span id="historyText"></span></button>
+        <button id="open" aria-label="Open JSON orders" title="Open JSON orders"><svg aria-hidden="true"><use href="#folder"/></svg><span>Open JSON</span></button>
+        <input type="file" accept=".json,application/json" hidden id="upload" aria-label="Open orders file">
+        <button id="download" aria-label="Download all orders as JSON" title="Download all orders as JSON" disabled><svg aria-hidden="true"><use href="#save"/></svg><span>Download all orders</span></button>
+      </div>
+    </header>
+    <p role="alert" id="fileError"></p>
+    <section aria-labelledby="totalsHeading" class="totals">
+      <h2 id="totalsHeading">Left to collect <span>All day</span></h2>
+      <ul id="remaining"></ul>
+    </section>
+    <form role="search">
+      <h2>Orders <span id="matches"></span></h2>
+      <label class="query"><svg aria-hidden="true"><use href="#glass"/></svg>
+        <input id="query" aria-label="Search orders by customer or order number" type="search" placeholder="Name or ID">
+      </label>
+      <label class="filter">
+        <select id="filter" aria-label="Status">
+          <option value="all">All statuses</option>
+          <option value="outstanding">Outstanding</option>
+          <option value="collected">Collected</option>
+        </select>
+        <svg aria-hidden="true"><use href="#down"/></svg>
+      </label>
+    </form>
+    <div id="messages"><p role="status" class="sr-only"></p><p id="notice" tabindex="-1"></p></div>
+    <section id="orders" aria-label="Pickup orders"></section>
+    <p id="empty" hidden>No matching orders. <button type="button">Show all orders</button></p>
+    <dialog id="editor" aria-labelledby="editTitle" aria-describedby="detail">
+      <form method="dialog" novalidate>
+        <p class="identity" id="identity"></p>
+        <h2 id="editTitle"></h2>
+        <p id="detail"></p>
+        <label for="amount" id="caption"></label>
+        <div class="step">
+          <button type="button" id="less" aria-label="Decrease quantity"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+          <input id="amount" type="text" inputmode="numeric" autocomplete="off" aria-describedby="detail refusal" autofocus>
+          <button type="button" id="more" aria-label="Increase quantity"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+        </div>
+        <p id="refusal" role="alert"></p>
+        <div class="actions"><button type="button" class="cancel">Cancel</button><button class="solid" id="commit" type="submit"></button></div>
+      </form>
+    </dialog>
+    <dialog id="replacement" aria-labelledby="openTitle">
+      <h2 id="openTitle">Replace saved orders?</h2>
+      <p id="summary"></p>
+      <p>This replaces the orders and pickup history on this device.</p>
+      <p role="alert" id="importError"></p>
+      <div class="actions"><button type="button" class="cancel" autofocus>Cancel</button><button id="replace" class="solid">Open orders</button></div>
+    </dialog>
+  </main>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 18V5a1 1 0 0 1 1-1h6l3 3h8v3M2 19l3-9h17l-3 10H3Z"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12h-4M9 3 3 9l6 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="m3 21 5-1L21 7l-4-4L4 16Zm11-15 4 4"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  </svg>
+  <script id="starter" type="application/json">{
+  "batchId": "CRUMB-20270417",
+  "bakery": "Crumb",
+  "date": "2027-04-17",
+  "sample": true,
+  "products": [
+    {
+      "sku": "RYE",
+      "name": "Rye loaf"
+    },
+    {
+      "sku": "BUN",
+      "name": "Cardamom bun"
+    },
+    {
+      "sku": "TART",
+      "name": "Apricot tart"
+    }
+  ],
+  "orders": [
+    {
+      "id": "CR-101",
+      "customer": "Lou Park",
+      "time": "07:30",
+      "note": "Two small bags.",
+      "lines": [
+        {
+          "sku": "RYE",
+          "ordered": 2,
+          "collected": 2
+        },
+        {
+          "sku": "BUN",
+          "ordered": 2,
+          "collected": 2
+        }
+      ]
+    },
+    {
+      "id": "CR-102",
+      "customer": "Kim Rowan",
+      "time": "08:00",
+      "note": "Tarts in a flat box.",
+      "lines": [
+        {
+          "sku": "RYE",
+          "ordered": 1,
+          "collected": 0
+        },
+        {
+          "sku": "TART",
+          "ordered": 4,
+          "collected": 0
+        }
+      ]
+    },
+    {
+      "id": "CR-103",
+      "customer": "Alex Chen",
+      "time": "08:15",
+      "note": "Label the bag “Quai 3”.\nBuns first, bread later.",
+      "lines": [
+        {
+          "sku": "BUN",
+          "ordered": 4,
+          "collected": 0
+        },
+        {
+          "sku": "RYE",
+          "ordered": 2,
+          "collected": 0
+        }
+      ]
+    },
+    {
+      "id": "CR-104",
+      "customer": "Zoë Huang",
+      "time": "08:30",
+      "note": "Write \"For Léa\" on the box.",
+      "lines": [
+        {
+          "sku": "BUN",
+          "ordered": 6,
+          "collected": 0
+        },
+        {
+          "sku": "TART",
+          "ordered": 2,
+          "collected": 0
+        }
+      ]
+    },
+    {
+      "id": "CR-105",
+      "customer": "Alex Chen",
+      "time": "09:00",
+      "note": "Café pickup · side door.",
+      "lines": [
+        {
+          "sku": "BUN",
+          "ordered": 3,
+          "collected": 0
+        },
+        {
+          "sku": "TART",
+          "ordered": 3,
+          "collected": 0
+        }
+      ]
+    },
+    {
+      "id": "CR-106",
+      "customer": "Noah Díaz",
+      "time": "09:15",
+      "note": "No slicing, please.",
+      "lines": [
+        {
+          "sku": "RYE",
+          "ordered": 3,
+          "collected": 0
+        },
+        {
+          "sku": "TART",
+          "ordered": 1,
+          "collected": 0
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
