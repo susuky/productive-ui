@@ -30,7 +30,7 @@
 | WebP | 75 | 800 × 536 | 55,666 |
 | AVIF | 50 | 800 × 536 | 35,484 |
 
-每個檔案都透過畫面的 Download 下載，再由 Pillow 解碼。[下載紀錄](matched-downloads.json)與[實際檔案](downloads/)保留。
+每個檔案都透過畫面的 Download 下載，再由 Pillow 解碼。[下載紀錄](matched-downloads.json)與[實際檔案](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-9/downloads)保留。
 
 320 × 360／200% 文字下也完成 AVIF 下載；鍵盤 ArrowUp 將 Quality 50 改成 51，重新編碼後可下載。手動縮放及平移在五次尺寸變動後保持完全相同的 scale、x、y；鍵盤 Enter 啟動 Fit 後恢復自動取景。[操作檢查](interaction-checks.json)記錄完整數值。已操作頁面沒有 browser page error。
 
@@ -40,6 +40,8 @@
 
 完整 patch 對應上游 revision `e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3`，含 24 個非空來源檔差異；上游建置會產生三個空白 feature entry 檔。[建置紀錄](build.txt) · [乾淨來源重播](upstream-replay-build.txt) · [來源紀錄](provenance.json)
 
-重建指令與完整驗證方法見 [English README](README.md)。本地凍結來源／建置在 `.artifacts/v08/squoosh-iteration-9-after/`；比較期間 5914 維持第 8 版，5924 提供第 9 版。
+重建指令與完整驗證方法見 [English README](README.md)。原始對照使用 5914 埠提供第 8 版，5924 埠提供第 9 版。
 
-[執行事件](raw-actions.ndjson)、[失敗與修正紀錄](failed-attempts.json)、截圖、下載及 patch 保留在此資料夾。大型原始 trace 位於 [evidence/v08/squoosh-iteration-9](https://github.com/susuky/productive-ui/tree/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-9)，[移轉對照](trace-locations.json)保留原路徑、目前位置與檔案大小。
+[執行事件](raw-actions.ndjson)、[失敗與修正紀錄](failed-attempts.json)、比較頁使用的 20 張圖及 patch 保留在此資料夾。大型原始 trace 位於 [evidence/v08/squoosh-iteration-9](https://github.com/susuky/productive-ui/tree/0a866518b6d15cb0b7889de17fde6fd0016e0f54/evidence/v08/squoosh-iteration-9)，[移轉對照](trace-locations.json)保留移轉當時的路徑與檔案大小。
+
+[完整原始截圖與輸出](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-9)沿用測試紀錄中的檔案路徑。

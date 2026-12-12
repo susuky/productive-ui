@@ -25,7 +25,7 @@ Run the final candidate replay from the repository root with docs served on port
 /home/nvidia/miniforge3/bin/python docs/studies/current-input/refinement-5-evidence/verify-final.py
 ```
 
-Matched images and actual CSV files are in this directory; final candidate images/files are in final/.
+The original CSV downloads and replay results remain here and under [final/](final/).
 
 ## MEND enlarged-text replay
 
@@ -34,3 +34,5 @@ The final [MEND replay](c-text/final/verification.json) operates R4 and R5 acros
 ```sh
 /home/nvidia/miniforge3/bin/python docs/studies/current-input/refinement-5-evidence/verify-c-text-final.py
 ```
+
+[Original screenshots](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/refinement-5-evidence) follow the paths recorded in this study.

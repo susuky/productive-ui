@@ -14,9 +14,13 @@ const prompts={queue:'Find a blocked release, assign its owner, save, and return
  'audio-regions':'Name a passage and return to the exact selection without changing the audio.',
  'observing-night':'Reorder an observing plan, record a result and hand off the complete night.',
  'fossil-catalog':'Compare specimens across filters, correct measurements and export the selected records.',
- 'path-alternatives':'Keep two named SVG outlines, compare them and restore either for editing.'};
+ 'path-alternatives':'Keep two named SVG outlines, compare them and restore either for editing.',
+ 'seating-plan':'Seat the right guest, correct a swap and transfer the complete supper plan.',
+ 'night-rail':'Connect two trains across midnight and keep a usable saved journey.',
+ 'contrast-palette':'Compare shared colors across surfaces and export corrected results.'};
 const confirmation=task=>['observing-night','fossil-catalog','path-alternatives'].includes(task);
-const domain=task=>confirmation(task)||['seed-library','studio-ledger','audio-regions'].includes(task);
+const third=task=>['seating-plan','night-rail','contrast-palette'].includes(task);
+const domain=task=>third(task)||confirmation(task)||['seed-library','studio-ledger','audio-regions'].includes(task);
 const taskLink=task=>'task-'+(Object.hasOwn(prompts,task)?task:'queue')+'.html';
 function label(run){
  if(run.arm==='fixture-baseline')return 'Original fixture';
@@ -58,7 +62,7 @@ function render(run){
  const checks=(run.recheck?.checks||run.checks||[]).map(c=>'<tr><td class="'+(c.status==='passed'?'status-pass':c.status==='failed'?'status-fail':'')+'">'+esc(c.status)+'</td><td>'+esc(c.name)+(c.detail?'<small>'+esc(c.detail)+'</small>':'')+'</td></tr>').join('');
  const state=run.status==='dependency-unavailable'?'Service unavailable':'Generation failed';
  const verdict=outcome?.failed?'Needs repair':outcome?.unassessed?'Partial review':'Passed';
- const method=confirmation(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/confirmation/protocol.json':domain(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/domain-protocol.json':historicalIds.has(run.id)?'v08/protocol.md':'protocol.md';
+ const method=third(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/third-cohort/protocol.json':confirmation(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/confirmation/protocol.json':domain(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/domain-protocol.json':historicalIds.has(run.id)?'v08/protocol.md':'protocol.md';
  const extra=domain(run.task)?['desktop','mobile','short'].map(k=>[k==='short'&&run.screenshots?.[k]?'<a href="'+esc(run.screenshots[k])+'">320 × 480</a>':'',run.activeScreenshots?.[k]?'<a href="'+esc(run.activeScreenshots[k])+'">'+({desktop:'Desktop',mobile:'Phone',short:'Short phone'})[k]+' after action</a>':''].join('')).join(''):'';
  const reviewLinks=(run.visualVotes||[]).filter(v=>v.evidence).map(v=>'<a href="'+esc(v.evidence)+'">Anonymous review</a>').join('');
  const score=outcome?'<strong>'+outcome.passed+' / '+outcome.total+'</strong><p>task checks'+(outcome.unassessed?' · '+outcome.unassessed+' unassessed':'')+'</p><span class="badge '+(outcome.failed?'failed':outcome.unassessed?'neutral':'')+'">'+verdict+'</span>':'<strong class="attempt-state">'+state+'</strong><p>No task score</p>';
@@ -71,10 +75,10 @@ function renderSetup(run){
  const tools=run.tools?.length?run.tools.join(', '):historicalIds.has(run.id)?'Shared WebCodex/browser setup in frozen protocol':'Not recorded';
  const budget=run.budget?.seconds==null?'Not supplied':run.budget.seconds+' seconds; '+(run.budget.enforced?'enforced limit':'requested target, not enforced');
  const fields=[['Cohort',run.cohort||(historicalIds.has(run.id)?'Frozen queue · 4 Dec 2026':'Legacy run')],['Task split',run.split||(run.task==='queue'?'Public practice fixture':'Not recorded')],['Skill revision',run.skillRevision??'None recorded'],['Fixture revision',run.fixtureRevision??'Not supplied'],['Evaluator',run.recheck?.evaluatorRevision??run.evaluatorRevision??'No evaluation'],['Tools',tools],['Model settings',run.modelSettings||(historicalIds.has(run.id)?'Host defaults; no override':'Not supplied')],['Service mode',run.serviceMode||(run.dependency?'Service required; unavailable':historicalIds.has(run.id)?'Local generation and browser checks':'Not supplied')],['Services',run.services?.length?run.services.map(s=>typeof s==='string'?s:JSON.stringify(s)).join('; '):run.dependency?'See observed dependency outcome':'None recorded'],['Implementation budget',budget],['Token budget',number(run.budget?.tokens)]];
- if(run.timing||run.builderObservedWorkingSeconds!=null||(confirmation(run.task)&&(run.elapsedSeconds!=null||(run.startedAt&&run.finishedAt)))){
+ if(run.timing||run.builderObservedWorkingSeconds!=null||((confirmation(run.task)||third(run.task))&&(run.elapsedSeconds!=null||(run.startedAt&&run.finishedAt)))){
   const t=run.timing||run;
   let seconds=t.builderObservedWorkingSeconds??t.observedSeconds;
-  if(confirmation(run.task)&&seconds==null){
+  if((confirmation(run.task)||third(run.task))&&seconds==null){
    seconds=run.elapsedSeconds??(run.startedAt&&run.finishedAt?(Date.parse(run.finishedAt)-Date.parse(run.startedAt))/1000:null);
   }
   let interval='No reported duration.';

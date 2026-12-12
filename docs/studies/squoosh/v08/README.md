@@ -61,3 +61,5 @@ BROWSER_CHANNEL=chromium node docs/studies/squoosh/v08/regression.mjs
 The probe owns preview ports 5821 and 5822; the regression suite allocates its preview ports. Both close their own browsers and servers. Use BROWSER_CHANNEL=chrome for installed Chrome, or BROWSER_EXECUTABLE for a specific binary. Source snapshots and baseline directories are private working material; the patches, included upstream fixture, build instructions and observations are public.
 
 The original upstream app, identity, photograph, controls and compression implementations retain their attribution. [Attribution](ATTRIBUTION.txt) · [Upstream license](../UPSTREAM-LICENSE.txt).
+
+[Open the study](https://susuky.github.io/productive-ui/studies/squoosh/) · [Original captures and downloads](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08) · [Regression images](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/regression)

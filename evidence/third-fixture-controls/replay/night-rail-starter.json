@@ -1,0 +1,328 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/third-cohort/night-rail/TASK.md",
+  "task": "night-rail",
+  "id": "starter-night-rail-retained-replay",
+  "replayOf": "starter-night-rail",
+  "candidate": "arena/third-cohort/night-rail",
+  "entry": "index.html",
+  "formatVersion": 1,
+  "evaluatorRevision": "night-rail-v1",
+  "generatedAt": "2026-12-12T10:05:54.896Z",
+  "published": false,
+  "environment": {
+    "channel": "chrome",
+    "browser": "152.0.7977.82",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "entry": "index.html",
+    "protocol": "arena/third-cohort/protocol.json",
+    "states": [
+      "initial",
+      "active"
+    ],
+    "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+    "active": "On a clean origin choose M43 and S08. Show the complete saved journey with the 12-minute change and default favorites.",
+    "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+  },
+  "generation": {
+    "seconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "clockOrigin": null,
+    "startedAt": null,
+    "finishedAt": null,
+    "builderObservedWorkingSeconds": null,
+    "method": null,
+    "assistance": null,
+    "interruptions": null
+  },
+  "checks": [
+    {
+      "key": "upgrade",
+      "name": "In the original starter add M43 to favorites and open the submission on that origin. Recover the ten services and favorites M41, S12 and M43. Identify the sample timetable, service times, platforms and the original S08 multiline note.",
+      "status": "passed",
+      "seconds": 0.602
+    },
+    {
+      "key": "filters",
+      "name": "Combine favorites with the route from North Cross. Only S12 is shown. Remove S12 from favorites. The intersection is empty. Show the route again, favorite S08, clear both filters and recover all services.",
+      "status": "passed",
+      "seconds": 0.787
+    },
+    {
+      "key": "connections",
+      "name": "Choose M43, arriving at North Cross at 23:49 on 12 February. Its possible onward trains are exactly S08, S10 and S12, with waits of 12, 29 and 43 minutes. Earlier departures and S06 at midnight, only 11 minutes later, are unavailable.",
+      "status": "unassessed",
+      "detail": "Locate /\\b12\\s*(?:m|minute)/i in the working view",
+      "seconds": 0.236
+    },
+    {
+      "key": "journey",
+      "name": "Choose S08. Save M43 and S08 with 12 minutes to change. Identify Elmbank 23:14 platform 2, North Cross 23:49 platform 4B on 12 February, North Cross 00:01 platform 2A and Slate Bay 00:33 platform A on 13 February together in the trip.",
+      "status": "unassessed",
+      "detail": "Stopped at connections. Locate /\\b12\\s*(?:m|minute)/i in the working view"
+    },
+    {
+      "key": "later",
+      "name": "Change the second leg to S12. The transfer becomes 43 minutes and arrival is 01:16 on 13 February. Reload and verify M43, S12, the transfer and the independent favorites M41, M43 and S08.",
+      "status": "unassessed",
+      "detail": "Stopped at connections. Locate /\\b12\\s*(?:m|minute)/i in the working view"
+    },
+    {
+      "key": "invalidate",
+      "name": "Change back to S08 and save. Change the first train to M45, which arrives at 00:06. Clear the invalid S08 choice. The only feasible onward trains are S10 in 12 minutes and S12 in 26 minutes. No stale M45 and S08 itinerary can be issued.",
+      "status": "unassessed",
+      "detail": "Stopped at connections. Locate /\\b12\\s*(?:m|minute)/i in the working view"
+    },
+    {
+      "key": "none",
+      "name": "Choose M47 arriving at 00:28. Even S12 leaves only four minutes. Show that there is no connection, keep a way back to the first train and prevent an incomplete trip download.",
+      "status": "unassessed",
+      "detail": "Stopped at connections. Locate /\\b12\\s*(?:m|minute)/i in the working view"
+    },
+    {
+      "key": "recover",
+      "name": "Return to M45 and choose S10. After saving and reloading, identify the transfer from platform 7 to platform 3 and the 12-minute wait. Arrival at Slate Bay is 00:50 on 13 February.",
+      "status": "unassessed",
+      "detail": "Stopped at connections. Locate /\\b12\\s*(?:m|minute)/i in the working view"
+    },
+    {
+      "key": "trip",
+      "name": "Download the trip JSON. Its timetableId is LANTERN-12, transferMinutes is the number 12 and legs contains only the complete original M45 and S10 objects in order. Compare all fields including timestamps, platform types and notes.",
+      "status": "unassessed",
+      "detail": "Stopped at connections. Locate /\\b12\\s*(?:m|minute)/i in the working view"
+    },
+    {
+      "key": "timetable",
+      "name": "With favorites only and the route from North Cross active, download the entire timetable. It includes all ten complete services and the original metadata. The only changed original field is favorites, now M41, M43 and S08 in any order.",
+      "status": "unassessed",
+      "detail": "Stopped at connections. Locate /\\b12\\s*(?:m|minute)/i in the working view"
+    },
+    {
+      "key": "keyboard",
+      "name": "On a clean origin use only the keyboard to choose M41, which arrives at 23:20. S02 at 23:31 is too early. Choose S04 at 23:40, save and verify the 20-minute wait. Controls have clear names and visible focus.",
+      "status": "unassessed",
+      "detail": "Could not reach - cell \"M41 · Marsh Local\" using Tab",
+      "seconds": 3.495
+    },
+    {
+      "key": "responsive",
+      "name": "At 1440×900, 390×640 and 320×480 make the active M43 and S08 journey on a fresh origin. Read both dates, times and platforms, change to S10 and reach the download. Use touch on both narrow views without hover or page-wide horizontal scrolling.",
+      "status": "unassessed",
+      "detail": "Locate /\\b12\\s*(?:m|minute)/i in the working view",
+      "seconds": 3.611
+    }
+  ],
+  "observations": {
+    "actions": [
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- cell \"M43 · Marsh Local\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- cell \"S08 · Shore Express\""
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- cell \"M43 · Marsh Local\""
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- cell \"S08 · Shore Express\""
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- cell \"M43 · Marsh Local\""
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- cell \"S08 · Shore Express\""
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- cell \"M41 · Marsh Local\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Favorite M43\": Favorite"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download timetable\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- checkbox \"Favorites only\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "select": "- combobox \"Route\":",
+        "option": "North Cross → Slate Bay"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Favorite S12\" [pressed]: Favorite"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- checkbox \"Favorites only\" [checked]"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Favorite S08\": Favorite"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "select": "- combobox \"Route\":",
+        "option": "Both routes"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download timetable\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- cell \"M43 · Marsh Local\""
+      }
+    ],
+    "downloads": [
+      {
+        "path": "downloads/starter-night-rail-retained-replay-upgrade.json",
+        "filename": "lantern-rail.json"
+      },
+      {
+        "path": "downloads/starter-night-rail-retained-replay-filters.json",
+        "filename": "lantern-rail.json"
+      }
+    ],
+    "workflows": [
+      {
+        "view": "desktop",
+        "stage": "responsive",
+        "status": "unassessed",
+        "detail": "Locate /\\b12\\s*(?:m|minute)/i in the working view"
+      },
+      {
+        "view": "mobile",
+        "stage": "responsive",
+        "status": "unassessed",
+        "detail": "Locate /\\b12\\s*(?:m|minute)/i in the working view"
+      },
+      {
+        "view": "short",
+        "stage": "responsive",
+        "status": "unassessed",
+        "detail": "Locate /\\b12\\s*(?:m|minute)/i in the working view"
+      },
+      {
+        "view": "desktop",
+        "stage": "keyboard",
+        "status": "unassessed",
+        "detail": "Could not reach - cell \"M41 · Marsh Local\" using Tab"
+      }
+    ],
+    "infrastructure": [],
+    "desktop": {
+      "overflowPx": 0,
+      "activeReached": false,
+      "activeOverflowPx": 0
+    },
+    "unresolved": [
+      {
+        "step": "responsive",
+        "view": "desktop",
+        "mode": "mouse",
+        "visible": "- heading \"Lantern Rail\" [level=1]\n- paragraph: Sample timetable · 12–13 February 2027 · All times local\n- text: Route\n- combobox \"Route\":\n  - option \"Both routes\" [selected]\n  - option \"Elmbank → North Cross\"\n  - option \"North Cross → Slate Bay\"\n- checkbox \"Favorites only\"\n- text: Favorites only\n- button \"Download timetable\"\n- region \"Train times\":\n  - table:\n    - rowgroup:\n      - row \"Train Depart Arrive Favorite Notes\":\n        - columnheader \"Train\"\n        - columnheader \"Depart\"\n        - columnheader \"Arrive\"\n        - columnheader \"Favorite\"\n        - columnheader \"Notes\"\n    - rowgroup:\n      - row \"M41 · Marsh Local Elmbank 02-12 22:45 · Platform 1 North Cross 02-12 23:20 · Platform 7 Favorite M41 Front two coaches for bicycles.\":\n        - cell \"M41 · Marsh Local\"\n        - cell \"Elmbank 02-12 22:45 · Platform 1\":\n          - text: Elmbank\n          - time: 02-12 22:45\n          - text: · Platform 1\n        - cell \"North Cross 02-12 23:20 · Platform 7\":\n          - text: North Cross\n          - time: 02-12 23:20\n          - text: · Platform 7\n        - cell \"Favorite M41\":\n          - button \"Favorite M41\" [pressed]: Favorite\n        - cell \"Front two coaches for bicycles.\"\n      - row \"M43 · Marsh Local Elmbank 02-12 23:14 · Platform 2 North Cross 02-12 23:49 · Platform 4B Favorite M43 Calls at Côte Park.\":\n        - cell \"M43 · Marsh Local\"\n        - cell \"Elmbank 02-12 23:14 · Platform 2\":\n          - text: Elmbank\n          - time: 02-12 23:14\n          - text: · Platform 2\n        - cell \"North Cross 02-12 23:49 · Platform 4B\":\n          - text: North Cross\n          - time: 02-12 23:49\n          - text: · Platform 4B\n        - cell \"Favorite M43\":\n          - button \"Favorite M43\": Favorite\n        - cell \"Calls at Côte Park.\"\n      - row \"S02 · Shore Express North Cross 02-12 23:31 · Platform 3 Slate Bay 02-13 00:03 · Platform A Favorite S02 Quiet coach at rear.\":\n        - cell \"S02 · Shore Express\"\n        - cell \"North Cross 02-12 23:31 · Platform 3\":\n          - text: North Cross\n          - time: 02-12 23:31\n          - text: · Platform 3\n        - cell \"Slate Bay 02-13 00:03 · Platform A\":\n          - text: Slate Bay\n          - time: 02-13 00:03\n          - text: · Platform A\n        - cell \"Favorite S02\":\n          - button \"Favorite S02\": Favorite\n        - cell \"Quiet coach at rear.\"\n      - row \"M45 · Marsh Local Elmbank 02-12 23:31 · Platform 1 North Cross 02-13 00:06 · Platform 7 Favorite M45 Last call at Birch Street.\":\n        - cell \"M45 · Marsh Local\"\n        - cell \"Elmbank 02-12 23:31 · Platform 1\":\n          - text: Elmbank\n          - time: 02-12 23:31\n          - text: · Platform 1\n        - cell \"North Cross 02-13 00:06 · Platform 7\":\n          - text: North Cross\n          - time: 02-13 00:06\n          - text: · Platform 7\n        - cell \"Favorite M45\":\n          - button \"Favorite M45\": Favorite\n        - cell \"Last call at Birch Street.\"\n      - row \"S04 · Dune Local North Cross 02-12 23:40 · Platform 6 Slate Bay 02-13 00:24 · Platform B Favorite S04 Stops at the pier.\":\n        - cell \"S04 · Dune Local\"\n        - cell \"North Cross 02-12 23:40 · Platform 6\":\n          - text: North Cross\n          - time: 02-12 23:40\n          - text: · Platform 6\n        - cell \"Slate Bay 02-13 00:24 · Platform"
+      },
+      {
+        "step": "responsive",
+        "view": "mobile",
+        "mode": "touch",
+        "visible": "- heading \"Lantern Rail\" [level=1]\n- paragraph: Sample timetable · 12–13 February 2027 · All times local\n- text: Route\n- combobox \"Route\":\n  - option \"Both routes\" [selected]\n  - option \"Elmbank → North Cross\"\n  - option \"North Cross → Slate Bay\"\n- checkbox \"Favorites only\"\n- text: Favorites only\n- button \"Download timetable\"\n- region \"Train times\":\n  - table:\n    - rowgroup:\n      - row \"Train Depart Arrive Favorite Notes\":\n        - columnheader \"Train\"\n        - columnheader \"Depart\"\n        - columnheader \"Arrive\"\n        - columnheader \"Favorite\"\n        - columnheader \"Notes\"\n    - rowgroup:\n      - row \"M41 · Marsh Local Elmbank 02-12 22:45 · Platform 1 North Cross 02-12 23:20 · Platform 7 Favorite M41 Front two coaches for bicycles.\":\n        - cell \"M41 · Marsh Local\"\n        - cell \"Elmbank 02-12 22:45 · Platform 1\":\n          - text: Elmbank\n          - time: 02-12 22:45\n          - text: · Platform 1\n        - cell \"North Cross 02-12 23:20 · Platform 7\":\n          - text: North Cross\n          - time: 02-12 23:20\n          - text: · Platform 7\n        - cell \"Favorite M41\":\n          - button \"Favorite M41\" [pressed]: Favorite\n        - cell \"Front two coaches for bicycles.\"\n      - row \"M43 · Marsh Local Elmbank 02-12 23:14 · Platform 2 North Cross 02-12 23:49 · Platform 4B Favorite M43 Calls at Côte Park.\":\n        - cell \"M43 · Marsh Local\"\n        - cell \"Elmbank 02-12 23:14 · Platform 2\":\n          - text: Elmbank\n          - time: 02-12 23:14\n          - text: · Platform 2\n        - cell \"North Cross 02-12 23:49 · Platform 4B\":\n          - text: North Cross\n          - time: 02-12 23:49\n          - text: · Platform 4B\n        - cell \"Favorite M43\":\n          - button \"Favorite M43\": Favorite\n        - cell \"Calls at Côte Park.\"\n      - row \"S02 · Shore Express North Cross 02-12 23:31 · Platform 3 Slate Bay 02-13 00:03 · Platform A Favorite S02 Quiet coach at rear.\":\n        - cell \"S02 · Shore Express\"\n        - cell \"North Cross 02-12 23:31 · Platform 3\":\n          - text: North Cross\n          - time: 02-12 23:31\n          - text: · Platform 3\n        - cell \"Slate Bay 02-13 00:03 · Platform A\":\n          - text: Slate Bay\n          - time: 02-13 00:03\n          - text: · Platform A\n        - cell \"Favorite S02\":\n          - button \"Favorite S02\": Favorite\n        - cell \"Quiet coach at rear.\"\n      - row \"M45 · Marsh Local Elmbank 02-12 23:31 · Platform 1 North Cross 02-13 00:06 · Platform 7 Favorite M45 Last call at Birch Street.\":\n        - cell \"M45 · Marsh Local\"\n        - cell \"Elmbank 02-12 23:31 · Platform 1\":\n          - text: Elmbank\n          - time: 02-12 23:31\n          - text: · Platform 1\n        - cell \"North Cross 02-13 00:06 · Platform 7\":\n          - text: North Cross\n          - time: 02-13 00:06\n          - text: · Platform 7\n        - cell \"Favorite M45\":\n          - button \"Favorite M45\": Favorite\n        - cell \"Last call at Birch Street.\"\n      - row \"S04 · Dune Local North Cross 02-12 23:40 · Platform 6 Slate Bay 02-13 00:24 · Platform B Favorite S04 Stops at the pier.\":\n        - cell \"S04 · Dune Local\"\n        - cell \"North Cross 02-12 23:40 · Platform 6\":\n          - text: North Cross\n          - time: 02-12 23:40\n          - text: · Platform 6\n        - cell \"Slate Bay 02-13 00:24 · Platform"
+      },
+      {
+        "step": "responsive",
+        "view": "short",
+        "mode": "touch",
+        "visible": "- heading \"Lantern Rail\" [level=1]\n- paragraph: Sample timetable · 12–13 February 2027 · All times local\n- text: Route\n- combobox \"Route\":\n  - option \"Both routes\" [selected]\n  - option \"Elmbank → North Cross\"\n  - option \"North Cross → Slate Bay\"\n- checkbox \"Favorites only\"\n- text: Favorites only\n- button \"Download timetable\"\n- region \"Train times\":\n  - table:\n    - rowgroup:\n      - row \"Train Depart Arrive Favorite Notes\":\n        - columnheader \"Train\"\n        - columnheader \"Depart\"\n        - columnheader \"Arrive\"\n        - columnheader \"Favorite\"\n        - columnheader \"Notes\"\n    - rowgroup:\n      - row \"M41 · Marsh Local Elmbank 02-12 22:45 · Platform 1 North Cross 02-12 23:20 · Platform 7 Favorite M41 Front two coaches for bicycles.\":\n        - cell \"M41 · Marsh Local\"\n        - cell \"Elmbank 02-12 22:45 · Platform 1\":\n          - text: Elmbank\n          - time: 02-12 22:45\n          - text: · Platform 1\n        - cell \"North Cross 02-12 23:20 · Platform 7\":\n          - text: North Cross\n          - time: 02-12 23:20\n          - text: · Platform 7\n        - cell \"Favorite M41\":\n          - button \"Favorite M41\" [pressed]: Favorite\n        - cell \"Front two coaches for bicycles.\"\n      - row \"M43 · Marsh Local Elmbank 02-12 23:14 · Platform 2 North Cross 02-12 23:49 · Platform 4B Favorite M43 Calls at Côte Park.\":\n        - cell \"M43 · Marsh Local\"\n        - cell \"Elmbank 02-12 23:14 · Platform 2\":\n          - text: Elmbank\n          - time: 02-12 23:14\n          - text: · Platform 2\n        - cell \"North Cross 02-12 23:49 · Platform 4B\":\n          - text: North Cross\n          - time: 02-12 23:49\n          - text: · Platform 4B\n        - cell \"Favorite M43\":\n          - button \"Favorite M43\": Favorite\n        - cell \"Calls at Côte Park.\"\n      - row \"S02 · Shore Express North Cross 02-12 23:31 · Platform 3 Slate Bay 02-13 00:03 · Platform A Favorite S02 Quiet coach at rear.\":\n        - cell \"S02 · Shore Express\"\n        - cell \"North Cross 02-12 23:31 · Platform 3\":\n          - text: North Cross\n          - time: 02-12 23:31\n          - text: · Platform 3\n        - cell \"Slate Bay 02-13 00:03 · Platform A\":\n          - text: Slate Bay\n          - time: 02-13 00:03\n          - text: · Platform A\n        - cell \"Favorite S02\":\n          - button \"Favorite S02\": Favorite\n        - cell \"Quiet coach at rear.\"\n      - row \"M45 · Marsh Local Elmbank 02-12 23:31 · Platform 1 North Cross 02-13 00:06 · Platform 7 Favorite M45 Last call at Birch Street.\":\n        - cell \"M45 · Marsh Local\"\n        - cell \"Elmbank 02-12 23:31 · Platform 1\":\n          - text: Elmbank\n          - time: 02-12 23:31\n          - text: · Platform 1\n        - cell \"North Cross 02-13 00:06 · Platform 7\":\n          - text: North Cross\n          - time: 02-13 00:06\n          - text: · Platform 7\n        - cell \"Favorite M45\":\n          - button \"Favorite M45\": Favorite\n        - cell \"Last call at Birch Street.\"\n      - row \"S04 · Dune Local North Cross 02-12 23:40 · Platform 6 Slate Bay 02-13 00:24 · Platform B Favorite S04 Stops at the pier.\":\n        - cell \"S04 · Dune Local\"\n        - cell \"North Cross 02-12 23:40 · Platform 6\":\n          - text: North Cross\n          - time: 02-12 23:40\n          - text: · Platform 6\n        - cell \"Slate Bay 02-13 00:24 · Platform"
+      },
+      {
+        "step": "keyboard",
+        "view": "desktop",
+        "mode": "keyboard",
+        "visible": "- heading \"Lantern Rail\" [level=1]\n- paragraph: Sample timetable · 12–13 February 2027 · All times local\n- text: Route\n- combobox \"Route\":\n  - option \"Both routes\" [selected]\n  - option \"Elmbank → North Cross\"\n  - option \"North Cross → Slate Bay\"\n- checkbox \"Favorites only\"\n- text: Favorites only\n- button \"Download timetable\"\n- region \"Train times\":\n  - table:\n    - rowgroup:\n      - row \"Train Depart Arrive Favorite Notes\":\n        - columnheader \"Train\"\n        - columnheader \"Depart\"\n        - columnheader \"Arrive\"\n        - columnheader \"Favorite\"\n        - columnheader \"Notes\"\n    - rowgroup:\n      - row \"M41 · Marsh Local Elmbank 02-12 22:45 · Platform 1 North Cross 02-12 23:20 · Platform 7 Favorite M41 Front two coaches for bicycles.\":\n        - cell \"M41 · Marsh Local\"\n        - cell \"Elmbank 02-12 22:45 · Platform 1\":\n          - text: Elmbank\n          - time: 02-12 22:45\n          - text: · Platform 1\n        - cell \"North Cross 02-12 23:20 · Platform 7\":\n          - text: North Cross\n          - time: 02-12 23:20\n          - text: · Platform 7\n        - cell \"Favorite M41\":\n          - button \"Favorite M41\" [pressed]: Favorite\n        - cell \"Front two coaches for bicycles.\"\n      - row \"M43 · Marsh Local Elmbank 02-12 23:14 · Platform 2 North Cross 02-12 23:49 · Platform 4B Favorite M43 Calls at Côte Park.\":\n        - cell \"M43 · Marsh Local\"\n        - cell \"Elmbank 02-12 23:14 · Platform 2\":\n          - text: Elmbank\n          - time: 02-12 23:14\n          - text: · Platform 2\n        - cell \"North Cross 02-12 23:49 · Platform 4B\":\n          - text: North Cross\n          - time: 02-12 23:49\n          - text: · Platform 4B\n        - cell \"Favorite M43\":\n          - button \"Favorite M43\": Favorite\n        - cell \"Calls at Côte Park.\"\n      - row \"S02 · Shore Express North Cross 02-12 23:31 · Platform 3 Slate Bay 02-13 00:03 · Platform A Favorite S02 Quiet coach at rear.\":\n        - cell \"S02 · Shore Express\"\n        - cell \"North Cross 02-12 23:31 · Platform 3\":\n          - text: North Cross\n          - time: 02-12 23:31\n          - text: · Platform 3\n        - cell \"Slate Bay 02-13 00:03 · Platform A\":\n          - text: Slate Bay\n          - time: 02-13 00:03\n          - text: · Platform A\n        - cell \"Favorite S02\":\n          - button \"Favorite S02\": Favorite\n        - cell \"Quiet coach at rear.\"\n      - row \"M45 · Marsh Local Elmbank 02-12 23:31 · Platform 1 North Cross 02-13 00:06 · Platform 7 Favorite M45 Last call at Birch Street.\":\n        - cell \"M45 · Marsh Local\"\n        - cell \"Elmbank 02-12 23:31 · Platform 1\":\n          - text: Elmbank\n          - time: 02-12 23:31\n          - text: · Platform 1\n        - cell \"North Cross 02-13 00:06 · Platform 7\":\n          - text: North Cross\n          - time: 02-13 00:06\n          - text: · Platform 7\n        - cell \"Favorite M45\":\n          - button \"Favorite M45\": Favorite\n        - cell \"Last call at Birch Street.\"\n      - row \"S04 · Dune Local North Cross 02-12 23:40 · Platform 6 Slate Bay 02-13 00:24 · Platform B Favorite S04 Stops at the pier.\":\n        - cell \"S04 · Dune Local\"\n        - cell \"North Cross 02-12 23:40 · Platform 6\":\n          - text: North Cross\n          - time: 02-12 23:40\n          - text: · Platform 6\n        - cell \"Slate Bay 02-13 00:24 · Platform"
+      },
+      {
+        "step": "connections",
+        "view": "desktop",
+        "mode": "mouse",
+        "visible": "- heading \"Lantern Rail\" [level=1]\n- paragraph: Sample timetable · 12–13 February 2027 · All times local\n- text: Route\n- combobox \"Route\":\n  - option \"Both routes\" [selected]\n  - option \"Elmbank → North Cross\"\n  - option \"North Cross → Slate Bay\"\n- checkbox \"Favorites only\"\n- text: Favorites only\n- button \"Download timetable\"\n- region \"Train times\":\n  - table:\n    - rowgroup:\n      - row \"Train Depart Arrive Favorite Notes\":\n        - columnheader \"Train\"\n        - columnheader \"Depart\"\n        - columnheader \"Arrive\"\n        - columnheader \"Favorite\"\n        - columnheader \"Notes\"\n    - rowgroup:\n      - row \"M41 · Marsh Local Elmbank 02-12 22:45 · Platform 1 North Cross 02-12 23:20 · Platform 7 Favorite M41 Front two coaches for bicycles.\":\n        - cell \"M41 · Marsh Local\"\n        - cell \"Elmbank 02-12 22:45 · Platform 1\":\n          - text: Elmbank\n          - time: 02-12 22:45\n          - text: · Platform 1\n        - cell \"North Cross 02-12 23:20 · Platform 7\":\n          - text: North Cross\n          - time: 02-12 23:20\n          - text: · Platform 7\n        - cell \"Favorite M41\":\n          - button \"Favorite M41\" [pressed]: Favorite\n        - cell \"Front two coaches for bicycles.\"\n      - row \"M43 · Marsh Local Elmbank 02-12 23:14 · Platform 2 North Cross 02-12 23:49 · Platform 4B Favorite M43 Calls at Côte Park.\":\n        - cell \"M43 · Marsh Local\"\n        - cell \"Elmbank 02-12 23:14 · Platform 2\":\n          - text: Elmbank\n          - time: 02-12 23:14\n          - text: · Platform 2\n        - cell \"North Cross 02-12 23:49 · Platform 4B\":\n          - text: North Cross\n          - time: 02-12 23:49\n          - text: · Platform 4B\n        - cell \"Favorite M43\":\n          - button \"Favorite M43\" [pressed]: Favorite\n        - cell \"Calls at Côte Park.\"\n      - row \"S02 · Shore Express North Cross 02-12 23:31 · Platform 3 Slate Bay 02-13 00:03 · Platform A Favorite S02 Quiet coach at rear.\":\n        - cell \"S02 · Shore Express\"\n        - cell \"North Cross 02-12 23:31 · Platform 3\":\n          - text: North Cross\n          - time: 02-12 23:31\n          - text: · Platform 3\n        - cell \"Slate Bay 02-13 00:03 · Platform A\":\n          - text: Slate Bay\n          - time: 02-13 00:03\n          - text: · Platform A\n        - cell \"Favorite S02\":\n          - button \"Favorite S02\": Favorite\n        - cell \"Quiet coach at rear.\"\n      - row \"M45 · Marsh Local Elmbank 02-12 23:31 · Platform 1 North Cross 02-13 00:06 · Platform 7 Favorite M45 Last call at Birch Street.\":\n        - cell \"M45 · Marsh Local\"\n        - cell \"Elmbank 02-12 23:31 · Platform 1\":\n          - text: Elmbank\n          - time: 02-12 23:31\n          - text: · Platform 1\n        - cell \"North Cross 02-13 00:06 · Platform 7\":\n          - text: North Cross\n          - time: 02-13 00:06\n          - text: · Platform 7\n        - cell \"Favorite M45\":\n          - button \"Favorite M45\": Favorite\n        - cell \"Last call at Birch Street.\"\n      - row \"S04 · Dune Local North Cross 02-12 23:40 · Platform 6 Slate Bay 02-13 00:24 · Platform B Favorite S04 Stops at the pier.\":\n        - cell \"S04 · Dune Local\"\n        - cell \"North Cross 02-12 23:40 · Platform 6\":\n          - text: North Cross\n          - time: 02-12 23:40\n          - text: · Platform 6\n        - cell \"Slate Bay 02-13 00:24 "
+      }
+    ],
+    "mobile": {
+      "overflowPx": 0,
+      "activeReached": false,
+      "activeOverflowPx": 0
+    },
+    "short": {
+      "overflowPx": 0,
+      "activeReached": false,
+      "activeOverflowPx": 0
+    }
+  },
+  "screenshots": {
+    "desktop": "images/starter-night-rail-retained-replay-desktop.png",
+    "mobile": "images/starter-night-rail-retained-replay-mobile.png",
+    "short": "images/starter-night-rail-retained-replay-short.png"
+  },
+  "activeScreenshots": {
+    "desktop": "images/starter-night-rail-retained-replay-desktop-active.png",
+    "mobile": "images/starter-night-rail-retained-replay-mobile-active.png",
+    "short": "images/starter-night-rail-retained-replay-short-active.png"
+  },
+  "visualVotes": [],
+  "consoleErrors": [],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "unassessed": 10,
+    "total": 12
+  }
+}

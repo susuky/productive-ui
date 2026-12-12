@@ -30,11 +30,11 @@ Both versions open the same included **Large photo**, 3872 × 2592, in fresh Chr
 
 | Viewport | Exact before capture | Exact after capture |
 | --- | --- | --- |
-| Desktop | [Before initial](before-1440-initial.jpg) | [After initial](after-1440-initial.jpg) |
-| Phone | [Before initial](before-390-initial.jpg) | [After initial](after-390-initial.jpg) |
-| Small phone | [Before initial](before-320-initial.jpg) | [After initial](after-320-initial.jpg) |
+| Desktop | [Before initial](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/before-1440-initial.jpg) | [After initial](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/after-1440-initial.jpg) |
+| Phone | [Before initial](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/before-390-initial.jpg) | [After initial](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/after-390-initial.jpg) |
+| Small phone | [Before initial](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/before-320-initial.jpg) | [After initial](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/after-320-initial.jpg) |
 
-![The complete photograph appears immediately on desktop](after-1440-initial.jpg)
+![The complete photograph appears immediately on desktop](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/after-1440-initial.jpg)
 
 ## Comparison area during compression and editing
 
@@ -55,15 +55,15 @@ The second matched sequence presses Fit, opens output settings, enters quality 5
 
 | State | Exact before | Exact after |
 | --- | --- | --- |
-| 390 × 640, quality 50 | [Before](before-390-quality50.jpg) | [After](after-390-quality50.jpg) |
-| 390 × 640, Edit open | [Before](before-390-edit.jpg) | [After](after-390-edit.jpg) |
-| 320 × 568, quality 50 | [Before](before-320-quality50.jpg) | [After](after-320-quality50.jpg) |
-| 320 × 568, Edit open | [Before](before-320-edit.jpg) | [After](after-320-edit.jpg) |
-| Desktop, explicit Fit | [Before](before-1440-fit.jpg) | [After](after-1440-fit.jpg) |
+| 390 × 640, quality 50 | [Before](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/before-390-quality50.jpg) | [After](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/after-390-quality50.jpg) |
+| 390 × 640, Edit open | [Before](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/before-390-edit.jpg) | [After](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/after-390-edit.jpg) |
+| 320 × 568, quality 50 | [Before](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/before-320-quality50.jpg) | [After](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/after-320-quality50.jpg) |
+| 320 × 568, Edit open | [Before](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/before-320-edit.jpg) | [After](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/after-320-edit.jpg) |
+| Desktop, explicit Fit | [Before](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/before-1440-fit.jpg) | [After](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/after-1440-fit.jpg) |
 
 | 390 × 640, Edit open | 320 × 568, compression settings |
 | --- | --- |
-| ![Complete photo remains visible with compact Edit options](after-390-edit.jpg) | ![Short-phone photograph, quality and resulting download](after-320-quality50.jpg) |
+| ![Complete photo remains visible with compact Edit options](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/after-390-edit.jpg) | ![Short-phone photograph, quality and resulting download](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/after-320-quality50.jpg) |
 
 The preview row reserves 176 px at 390 × 640 and 160 px at 320 × 568 while the editing form grows. The actual resized/palette replay also observes complete photographs of 152 px and 136 px with reachable comparison handles. Long forms scroll below their existing sticky header. The short-phone expanded Edit state scrolls to reach the lower quality controls.
 
@@ -84,7 +84,7 @@ The build regenerates two CSS declaration files. The public patch contains the e
 
 ### Top-toolbar geometry
 
-An additional 800 × 700 observation reproduced a boundary case in the existing Fit calculation: the top toolbar was treated as the bottom boundary, so an explicit Fit left the large photo cropped at 100%. Fit now uses the toolbar's actual top or bottom position. The final first-load image is 481.37 × 322.23 px at 800 × 700 and wholly visible. [Before observation](before-800.json) · [After observation](after-800.json) · [Before capture](before-800-initial.jpg) · [After capture](after-800-initial.jpg).
+An additional 800 × 700 observation reproduced a boundary case in the existing Fit calculation: the top toolbar was treated as the bottom boundary, so an explicit Fit left the large photo cropped at 100%. Fit now uses the toolbar's actual top or bottom position. The final first-load image is 481.37 × 322.23 px at 800 × 700 and wholly visible. [Before observation](before-800.json) · [After observation](after-800.json) · [Before capture](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/before-800-initial.jpg) · [After capture](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/after-800-initial.jpg).
 
 ## Completed operation and actual files
 
@@ -103,12 +103,12 @@ It operated the actual interface through:
 
 | Actual output | Decoded dimensions / mode | Bytes | File |
 | --- | --- | ---: | --- |
-| Before, MozJPEG quality 50 | 3872 × 2592 RGB | 485,649 | [Before JPEG](before-quality50-photo.jpg) |
-| After, MozJPEG quality 50 | 3872 × 2592 RGB | 485,649 | [After JPEG](after-quality50-photo.jpg) |
-| After, MozJPEG quality 55, every device | 3872 × 2592 RGB | 544,853 | [Phone JPEG](downloads/phone-quality55-photo.jpg) |
-| After, WebP quality 65, every device | 3872 × 2592 RGB | 577,990 | [Phone WebP](downloads/phone-quality65-photo.webp) |
-| After, resized palette WebP, phone / small phone | 480 × 320 RGB | 13,856 | [Edited phone WebP](downloads/phone-resized-palette-photo.webp) |
-| After, resized palette WebP, desktop | 480 × 320 RGB | 20,522 | [Edited desktop WebP](downloads/desktop-resized-palette-photo.webp) |
+| Before, MozJPEG quality 50 | 3872 × 2592 RGB | 485,649 | [Before JPEG](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/before-quality50-photo.jpg) |
+| After, MozJPEG quality 50 | 3872 × 2592 RGB | 485,649 | [After JPEG](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/after-quality50-photo.jpg) |
+| After, MozJPEG quality 55, every device | 3872 × 2592 RGB | 544,853 | [Phone JPEG](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/downloads/phone-quality55-photo.jpg) |
+| After, WebP quality 65, every device | 3872 × 2592 RGB | 577,990 | [Phone WebP](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/downloads/phone-quality65-photo.webp) |
+| After, resized palette WebP, phone / small phone | 480 × 320 RGB | 13,856 | [Edited phone WebP](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/downloads/phone-resized-palette-photo.webp) |
+| After, resized palette WebP, desktop | 480 × 320 RGB | 20,522 | [Edited desktop WebP](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4/downloads/desktop-resized-palette-photo.webp) |
 
 All eleven downloaded files were loaded and decoded with Pillow; [decoded-outputs.json](decoded-outputs.json) records format, dimensions, mode and actual byte count for each. The edited phone and desktop sizes differ because the replay changes quality by touch on phone and keyboard on desktop, as in the preceding study. The quality-50 interface reports 486 kB and 83% reduction alongside the actual downloaded photograph.
 
@@ -144,3 +144,5 @@ node docs/studies/squoosh/v08/iteration-4/replay.mjs
 The scripts use installed Chrome through the repository's Playwright. Each owns its HTTP server on 127.0.0.1:5914 and closes that server and browser in `finally`; run them sequentially with that port free. Optional positional dimensions reproduce the recorded supplemental capture: `node docs/studies/squoosh/v08/iteration-4/capture.mjs after 800 700`.
 
 Squoosh's source, photograph, identity and codecs retain the existing [attribution](../ATTRIBUTION.txt) and [upstream license](../../UPSTREAM-LICENSE.txt).
+
+[Original captures and downloads](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-4) follow the paths recorded in this replay.

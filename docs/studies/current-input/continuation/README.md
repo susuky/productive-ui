@@ -36,7 +36,7 @@ Two working alternatives used the same entered-work fixture at 1440 × 900 and 3
 - **In-card selector:** cover stays inside the session it affects, retaining both complete session cards and a compact footer.
 - **Separate cover list:** full specialties are visible before choosing, but the repeated session heading and another section fill the short phone.
 
-Both alternatives completed the assignment successfully. The in-card selector was chosen after inspection at normal size and as thumbnails. The existing dark green kept card remains the visual anchor. See [the alternatives](evidence/alternative-thumbnails.png), [comparison report](evidence/alternatives/comparison.json), and [decision record](DECISIONS.md).
+Both alternatives completed the assignment successfully. The in-card selector was chosen after inspection at normal size and as thumbnails. The existing dark green kept card remains the visual anchor. See [the alternatives](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/continuation/evidence/alternative-thumbnails.png), [comparison report](evidence/alternatives/comparison.json), and [decision record](DECISIONS.md).
 
 The external craft anchor was When I Work's official [replacement](https://help.wheniwork.com/articles/finding-a-replacement-for-a-shift-computer/) and [reassignment](https://help.wheniwork.com/articles/reassigning-shifts-computer/) screens: shift-scoped availability and a clear selected state. The retained reference screenshots are under `evidence/reference/`.
 
@@ -59,7 +59,7 @@ The actual completed and restored records are retained separately:
 - [Saved result](evidence/after/completed-work.json)
 - [Original entered work restored after save, reload, Undo and reload](evidence/after/retained-work.json)
 - [Restored browser storage state](evidence/after/retained-browser-state.json)
-- [Original handover note visible on the phone](evidence/after/retained-handover-390x664.png)
+- [Original handover note visible on the phone](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/continuation/evidence/after/retained-handover-390x664.png)
 
 All new overlap states passed the supplied interface audit without findings. The mobile audit also exposed the existing short brand-link target and small painted saved label; these were adjusted to a 44 px hit height and 12 px text without adding header height. The full saved phrase is intentionally replaced by a CSS short label on mobile, so the audit's zero-size full-text finding is manually resolved against its actual 12 px painted label in [the header check](evidence/after/mobile-header-check.json).
 
@@ -86,3 +86,5 @@ The original source remains in `baseline/`; the delivered static app is in `app/
 [Execution record](evidence/run-record.json) contains the actual recorded start and finish timestamps, elapsed wall time, all input files read, source references, failure-path injections, observed repairs and interventions. No human intervention or implementation failure occurred. The supplied task, registration, input skill and baseline were not modified.
 
 The next open opportunity is a volunteer-centric view of workload and breaks. It is recorded for a future request.
+
+[Original screenshots](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/continuation/evidence) follow the paths recorded in this study.

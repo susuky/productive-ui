@@ -5,7 +5,8 @@ const published=[];for(const f of await readdir('docs/arena/runs')){if(!f.endsWi
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const skills=catalog.arms.filter(a=>a.kind==='skill').sort((a,b)=>a.name.localeCompare(b.name));
 const confirmations={'observing-night':'Observing Night','fossil-catalog':'Fossil Catalog','path-alternatives':'Path Alternatives'};
-const domains={...confirmations,'seed-library':'Seed Library','studio-ledger':'Studio Ledger','audio-regions':'AudioMass regions'};
+const third={'seating-plan':'Winter Supper','night-rail':'Lantern Rail','contrast-palette':'Contrast Ratio palette'};
+const domains={...third,...confirmations,'seed-library':'Seed Library','studio-ledger':'Studio Ledger','audio-regions':'AudioMass regions'};
 const tasks={checkin:'Workshop check-in',handoff:'Shift handoff',...domains};
 const condition=r=>domains[r.task]&&r.condition?r.arm+'/'+r.condition:r.arm;
 const label=run=>domains[run.task]&&run.armName?run.armName:run.arm==='combined'&&run.cohort===run.task+'-2026-12'?'Frontend Design + Productive UI':catalog.arms.find(a=>a.id===run.arm)?.name;
@@ -23,10 +24,10 @@ const comparisons=Array.from(groups.values(),group=>{
   const replayLink=replay?'<br><a href="runs/'+esc(replay.id)+'.json" data-run="'+esc(replay.id)+'">Replay '+replay.summary.passed+'/'+replay.summary.total+'</a>':'';
   return '<td><a href="runs/'+esc(run.id)+'.json" data-run="'+esc(run.id)+'">'+(outcome?outcome.passed+'/'+outcome.total+(outcome.unassessed?' · '+outcome.unassessed+' unassessed':''):run.status==='dependency-unavailable'?'Offline':'Failed')+'</a>'+replayLink+'</td>';
  }).join('')+'</tr>').join('');
- return '<section data-cohort="'+esc(cohort)+'"><div class="batch-heading"><h2>'+tasks[task]+'</h2><div class="links"><a href="task-'+task+'.html">Task brief</a>'+(domains[task]?'<a href="'+(confirmations[task]?'confirmation-study':'domain-study')+'.html#'+task+'">Study</a>':'')+'</div></div><table class="batch-table" aria-label="'+tasks[task]+' task checks"><thead><tr><th scope="col">Skill</th>'+head+'</tr></thead><tbody>'+rows+'</tbody></table><p class="batch-note">'+esc(cohort)+' · <a href="?view=blind&amp;task='+task+'">Blind review</a> · <a href="?view=conditions&amp;arm=no-skill&amp;task='+task+'">Reproduce</a></p></section>';
+ return '<section data-cohort="'+esc(cohort)+'"><div class="batch-heading"><h2>'+tasks[task]+'</h2><div class="links"><a href="task-'+task+'.html">Task brief</a>'+(domains[task]?'<a href="'+(third[task]?'third-study':confirmations[task]?'confirmation-study':'domain-study')+'.html#'+task+'">Study</a>':'')+'</div></div><table class="batch-table" aria-label="'+tasks[task]+' task checks"><thead><tr><th scope="col">Skill</th>'+head+'</tr></thead><tbody>'+rows+'</tbody></table><p class="batch-note">'+esc(cohort)+' · <a href="?view=blind&amp;task='+task+'">Blind review</a> · <a href="?view=conditions&amp;arm=no-skill&amp;task='+task+'">Reproduce</a></p></section>';
 }).join('');
 for(const [id,title] of Object.entries({...tasks,queue:'Queue repair'})){
- const taskRoot=(confirmations[id]?'arena/confirmation/':'arena/tasks/')+id;
+ const taskRoot=(third[id]?'arena/third-cohort/':confirmations[id]?'arena/confirmation/':'arena/tasks/')+id;
  const brief=await readFile(taskRoot+'/TASK.md','utf8');
  const url='https://github.com/susuky/productive-ui/blob/main/'+taskRoot+'/TASK.md';
  const start=domains[id]?'https://github.com/susuky/productive-ui/tree/main/'+taskRoot:id==='handoff'?'candidates/queue-v08-productive-ui-1/index.html':id==='queue'?'v08/starting-point/':null;

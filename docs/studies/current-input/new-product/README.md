@@ -4,9 +4,9 @@ A complete coffee tasting journal built from the ordinary-language request in `T
 
 ## Open the app
 
-[Open Aftertaste](http://127.0.0.1:5840/studies/current-input/new-product/app/)
+[Open Aftertaste](https://susuky.github.io/productive-ui/studies/current-input/new-product/app/)
 
-The existing docs service on port 5840 serves the app. No build or installation is needed.
+For the original replay, serve the repository’s docs directory on port 5840.
 
 ## A useful cup, remembered
 
@@ -49,17 +49,19 @@ The main replay uses isolated browser contexts and saves its actual export fixtu
 
 ## Evidence
 
-- [Final desktop](evidence/desktop-final.png)
-- [Phone collection](evidence/mobile-final-list.png)
-- [Phone note](evidence/mobile-final-detail.png)
-- [Phone editor](evidence/mobile-final-editor.png)
+- [Final desktop](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/new-product/evidence/desktop-final.png)
+- [Phone collection](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/new-product/evidence/mobile-final-list.png)
+- [Phone note](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/new-product/evidence/mobile-final-detail.png)
+- [Phone editor](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/new-product/evidence/mobile-final-editor.png)
 - [Failed save at short height](evidence/mobile-save-failure.png)
 - [Rendered alternative compositions](evidence/composition-thumbnails.png)
-- [Entry reference comparison](evidence/reference-entry-comparison.png)
-- [Active reference comparison](evidence/reference-active-comparison.png)
+- [Entry reference comparison](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/new-product/evidence/reference-entry-comparison.png)
+- [Active reference comparison](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/new-product/evidence/reference-active-comparison.png)
 - [Journey results](evidence/journeys.json)
 - [Additional checks](evidence/additional-checks.json)
 - [Actual commands](evidence/command-checks.json)
 - [Run provenance](evidence/run.json)
 
 [Design decisions](DESIGN.md) and [asset sources](ASSETS.md) accompany the implementation. The original task, registration and frozen skill input are unchanged.
+
+[Original screenshots](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/new-product/evidence) follow the paths recorded in this study.

@@ -3,8 +3,10 @@ from pathlib import Path
 import json,statistics,html,argparse
 from datetime import datetime
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--confirmation',action='store_true')
-args=parser.parse_args(); confirmation=args.confirmation
+choice=parser.add_mutually_exclusive_group()
+choice.add_argument('--confirmation',action='store_true')
+choice.add_argument('--third',action='store_true')
+args=parser.parse_args(); confirmation=args.confirmation; third=args.third
 root=Path.cwd(); base=root/'docs/arena'
 cohort='unfamiliar-domain-confirmation-2026-12-12' if confirmation else 'unfamiliar-domains-2026-12-12'
 study_name='confirmation-study' if confirmation else 'domain-study'
@@ -18,6 +20,17 @@ page_title='Confirmation · UI design skill comparison' if confirmation else 'UI
 description='Compare two frozen design skills across an observing plan, specimen catalog and existing SVG path editor. Original sources, task outcomes and anonymous judgments.' if confirmation else 'Compare Productive UI, Frontend Design and an unaided coding agent across seed inventory, invoices and AudioMass. Original submissions, operated task checks and anonymous reviews.'
 protocol_path='arena/confirmation/protocol.json' if confirmation else 'arena/domain-protocol.json'
 conditions_path='arena/confirmation/README.md' if confirmation else 'arena/DOMAIN_TASKS.md'
+if third:
+ cohort='unfamiliar-domain-third-2026-12-12'
+ study_name='third-study';review_name='third-review';expected=18
+ tasks={'seating-plan':'Winter Supper','night-rail':'Lantern Rail','contrast-palette':'Contrast Ratio palette'}
+ conditions={'candidate':'Productive UI · art-direction revision','frontend-design':'Frontend Design'}
+ headline='Design around the work'
+ lead='Three fresh domains, two frozen guides and three independent submissions each.'
+ page_title='Third study · UI design skill comparison'
+ description='Compare two design skills on a seating plan, midnight rail transfer and an existing contrast calculator. Frozen inputs, first outputs and anonymous judgments.'
+ protocol_path='arena/third-cohort/protocol.json';conditions_path='arena/third-cohort/README.md'
+
 records=[json.loads(p.read_text()) for p in (base/'runs').glob('*.json')]
 records=[r for r in records if r.get('cohort')==cohort]
 first=[r for r in records if not r.get('replayOf')]
@@ -30,7 +43,7 @@ def reported_work_seconds(r):
  t=r.get('timing') or r
  seconds=t.get('builderObservedWorkingSeconds',t.get('observedSeconds'))
  if isinstance(seconds,(int,float)):return seconds
- if confirmation:
+ if confirmation or third:
   seconds=r.get('elapsedSeconds')
   if isinstance(seconds,(int,float)):return seconds
   if r.get('startedAt') and r.get('finishedAt'):
@@ -78,10 +91,17 @@ if confirmation:
  summary['tokenEfficiencyGate']={'evaluated':False,'actualHostUsageAvailable':False,'claim':None}
  summary['priorStudy']='domain-study.json'
  summary['candidateRevision']='2acf85339c8076d8aab00a7fafdab193e7073727'
+if third:
+ summary.pop('additionalBrowserEvidence',None)
+ summary['tokenEfficiencyGate']={'evaluated':False,'actualHostUsageAvailable':False,'claim':None}
+ summary['priorStudies']=['domain-study.json','confirmation-study.json']
+ summary['candidateRevision']='87d1323db3dd2cccdae414ac16d62bcd4809533d'
 (base/(study_name+'.json')).write_text(json.dumps(summary,indent=2)+'\n')
 evidence_text='<p>The <a href="domain-study.html">first study</a> remains available with all 36 original submissions and its three visual wins out of nine. This confirmation uses three new domains after the working-state guidance revision. Tasks, outcomes, viewports, repetitions and the same six-of-nine visual target were fixed before these builders began.</p><p>Trial links open the latest observation of each unchanged first source. Original observations, label-adapter corrections and downloadable files remain linked from each result. The two named alternatives extend the actual pinned Angular SvgPathEditor.</p><p>Recorded durations include inspection, implementation, checks and tool waits. Host token fields remain null. Token efficiency was not evaluated in this confirmation.</p>' if confirmation else '<p>The matched checks use Chrome 152.0.7977.82. Original AudioMass zero-crossing selection snaps one endpoint a sample later in Chromium 159. The saved region preserves that selected endpoint. <a href="https://github.com/susuky/productive-ui/blob/main/evidence/final-delivery-review/README.md#audiomass">Independent browser observations</a> retain the first failure and the same inputs with snapping disabled.</p><p>Trial links open the observation counted in the table. Each replay links to the original result, including selector failures and interrupted checks. Replays use the same first submission.</p><p>Work medians use the durations builders reported, including tool waits. Three Seed Library medians use only trials 2 and 3. The first baseline trial has an upper bound and an estimate. The first Frontend Design and no-skill trials have timestamps only through the last browser check. All trials count toward task results. Actual model-token fields remain null, so the 20% token-efficiency target is unresolved.</p>\n'
-if not confirmation:
+if not confirmation and not third:
  evidence_text+='<p>A separate <a href="confirmation-study.html">confirmation study</a> tests the revised working-state guidance on three new tasks. Its submissions and judgments stay separate from this first cohort.</p>'
+if third:
+ evidence_text='<p>The <a href="domain-study.html">first study</a> and <a href="confirmation-study.html">second study</a> each recorded three visual wins out of nine. Their first submissions, failures and judgments remain available. This third cohort evaluates a new art-direction revision on tasks prepared independently before these builders began.</p><p>Trial links open the latest observation of each frozen first source. First outcomes, corrections and actual downloads remain linked. The palette task extends the pinned MIT-licensed Contrast Ratio calculator.</p><p>All trials use the same 600-second soft working target and fresh gpt-6.3-astra/max contexts. Working intervals include inspection, implementation, checks and tool waits; each trial records its clock, assistance and interruptions. Exposed host tokens, cost and inference-only time stay separate and null when unavailable.</p>'
 text=f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{page_title} · Productive UI Arena</title>

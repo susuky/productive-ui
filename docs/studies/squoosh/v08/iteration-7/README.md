@@ -59,9 +59,9 @@ Each file was produced through the app's download control and decoded with Pillo
 
 | Artifact | Format | Decoded dimensions | Bytes |
 | --- | --- | --- | --- |
-| [downloads/390x400-q60-photo.webp](downloads/390x400-q60-photo.webp) | WEBP | 1280 × 857 | 96,392 |
-| [downloads/320x360-q60-photo.webp](downloads/320x360-q60-photo.webp) | WEBP | 1280 × 857 | 96,392 |
-| [downloads/unlocked-960x600-photo.webp](downloads/unlocked-960x600-photo.webp) | WEBP | 960 × 600 | 58,694 |
+| [downloads/390x400-q60-photo.webp](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-7/downloads/390x400-q60-photo.webp) | WEBP | 1280 × 857 | 96,392 |
+| [downloads/320x360-q60-photo.webp](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-7/downloads/320x360-q60-photo.webp) | WEBP | 1280 × 857 | 96,392 |
+| [downloads/unlocked-960x600-photo.webp](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-7/downloads/unlocked-960x600-photo.webp) | WEBP | 960 × 600 | 58,694 |
 
 ## Provenance and reproduction
 
@@ -94,3 +94,5 @@ Eleven handwritten files and one generated CSS declaration.
 - `src/shared/custom-els/snack-bar/index.ts`
 - `src/shared/custom-els/snack-bar/styles.css`
 - `src/shared/prerendered-app/Intro/index.tsx`
+
+[Original captures and downloads](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-7) follow the paths recorded in this replay.

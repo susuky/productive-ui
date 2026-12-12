@@ -8,7 +8,7 @@ const args=process.argv.slice(2),command=args[0];
 const option=(name,fallback)=>{const i=args.indexOf('--'+name);return i<0?fallback:args[i+1]};
 const publish=args.includes('--publish');
 const usage=`Usage:
-  node scripts/arena-run.mjs prepare [--task queue|checkin|handoff|seed-library|studio-ledger|audio-regions|observing-night|fossil-catalog|path-alternatives] --arm ARM --id ID --cohort COHORT
+  node scripts/arena-run.mjs prepare [--task queue|checkin|handoff|seed-library|studio-ledger|audio-regions|observing-night|fossil-catalog|path-alternatives|seating-plan|night-rail|contrast-palette] --arm ARM --id ID --cohort COHORT
   node scripts/arena-run.mjs evaluate --metadata .artifacts/arena/ID/run.json [--publish] [--publish-source]
   node scripts/arena-run.mjs record --metadata PATH [--publish]
 
@@ -21,6 +21,7 @@ const domainFixtures='domain-fixtures-2026-12-12';
 const confirmation=JSON.parse(await readFile(join(root,'arena/confirmation/protocol.json'),'utf8'));
 const confirmationFixtures='confirmation-fixtures-2026-12-12';
 const confirmationRevisions={candidate:'2acf85339c8076d8aab00a7fafdab193e7073727','frontend-design':'c82f95bc9d46711013adb11f692bcd915f559ce0'};
+const third=JSON.parse(await readFile(join(root,'arena/third-cohort/protocol.json'),'utf8'));
 const domainRevisions={
  baseline:protocol.efficiency.baseline,
  candidate:'40d02faa06a3be230b028105420b062a2ef471ec',
@@ -30,6 +31,7 @@ const domainRevisions={
 const tasks={
  ...Object.fromEntries(Object.keys(protocol.tasks).map(task=>[task,{fixtureRevision:domainFixtures,domain:true}])),
  ...Object.fromEntries(Object.keys(confirmation.tasks).map(task=>[task,{fixtureRevision:confirmationFixtures,confirmation:true}])),
+ ...Object.fromEntries(Object.keys(third.tasks).map(task=>[task,{fixtureRevision:third.fixtureRevision,third:true}])),
  queue:{fixtureRevision:null},
  checkin:{fixtureRevision:'checkin-v1'},
  handoff:{fixtureRevision:'handoff-v1:9ad24df5e:'+handoffSource}
@@ -64,7 +66,12 @@ function conditions(run){
    run.budget.seconds===confirmation.budget.seconds&&run.budget.enforced===confirmation.budget.enforced&&
    confirmation.conditions.includes(run.condition)&&run.skillRevision===confirmationRevisions[run.condition]&&
    run.arm===(run.condition==='candidate'?'productive-ui':run.condition);
- if(!original&&!confirmationOriginal&&run.split!=='public-practice')throw new Error('The published '+run.task+' task is public practice. Use a new task and evaluator for a holdout.');
+ const thirdOriginal=taskFor(run.task).third&&run.split===third.split&&run.cohort===third.cohort&&
+   run.fixtureRevision===third.fixtureRevision&&run.model===third.model&&run.modelSettings===third.reasoning&&
+   run.budget.seconds===third.budget.seconds&&run.budget.enforced===third.budget.enforced&&run.serviceMode===third.runtime.serviceMode&&
+   third.conditions.includes(run.condition)&&run.skillRevision===third.revisions[run.condition]&&
+   run.arm===(run.condition==='candidate'?'productive-ui':run.condition);
+ if(!original&&!confirmationOriginal&&!thirdOriginal&&run.split!=='public-practice')throw new Error('The published '+run.task+' task is public practice. Use a new task and evaluator for a holdout.');
  if(run.serviceMode==='service-assisted'&&(!Array.isArray(run.services)||!run.services.length))throw new Error('Name each required service and its availability in services.');
 }
 if(command==='prepare'){
@@ -73,12 +80,17 @@ if(command==='prepare'){
  if(!validId(id)||!arm)throw new Error('Choose --arm from arena/competitors.json and supply a simple --id.');
  const cohort=option('cohort');if(!cohort)throw new Error('Supply --cohort for the shared experimental conditions.');
  const work=join(root,'.artifacts/arena',id);await unused(work);
- const start=(fixture.confirmation?'arena/confirmation/':'arena/tasks/')+task,candidate=join(work,'candidate');
+ const start=(fixture.third?'arena/third-cohort/':fixture.confirmation?'arena/confirmation/':'arena/tasks/')+task,candidate=join(work,'candidate');
  await mkdir(work,{recursive:true});await cp(join(root,start),candidate,{recursive:true});
  if(task==='handoff')await cp(join(root,handoffSource),join(candidate,'index.html'));
  const run=await readJSON(join(root,'arena/run.example.json'));
  Object.assign(run,{id,task,prompt:start+'/TASK.md',fixtureRevision:fixture.fixtureRevision,arm:arm.id,cohort,status:'prepared',skillSource:arm.source,skillRevision:null,serviceMode:arm.serviceMode==='service-assisted'?'service-assisted':'local',services:arm.dependency?[{name:arm.dependency,status:'not-checked'}]:[],candidate:relative(root,candidate)});
- if(fixture.domain||fixture.confirmation){
+ if(fixture.third){
+  run.budget={...third.budget};
+  run.generation.totalTokens=null;
+  run.timing={clockOrigin:null,startedAt:null,finishedAt:null,builderObservedWorkingSeconds:null,method:null,assistance:null,interruptions:null};
+  run.entry=third.runtime.entry[task];
+ }else if(fixture.domain||fixture.confirmation){
   run.budget={...(fixture.confirmation?confirmation:protocol).budget};
   run.generation.totalTokens=null;
   run.entry=task==='audio-regions'?'upstream/src/index.html':task==='path-alternatives'?'upstream/dist/svg-path-editor/browser/index.html':'index.html';
@@ -93,8 +105,9 @@ if(command==='prepare'){
  let report;
  if(command==='evaluate'){
   if(!['completed','incomplete'].includes(run.status))throw new Error('Record status as completed or incomplete after generation. Use record for unavailable or failed generation.');
-  if(taskFor(run.task).domain||taskFor(run.task).confirmation){
-   const {evaluateDomain}=await import(taskFor(run.task).confirmation?'./arena-evaluate-confirmation.mjs':'./arena-evaluate-domains.mjs');
+  const fixture=taskFor(run.task);
+  if(fixture.domain||fixture.confirmation||fixture.third){
+   const {evaluateDomain}=await import(fixture.third?'./arena-evaluate-third.mjs':fixture.confirmation?'./arena-evaluate-confirmation.mjs':'./arena-evaluate-domains.mjs');
    report=await evaluateDomain(run,{root,out,published:publish,publishSource:args.includes('--publish-source')});
    process.exitCode=report.summary.failed?1:report.summary.unassessed?2:0;
   }else{

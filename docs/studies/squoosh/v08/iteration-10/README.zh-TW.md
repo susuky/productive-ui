@@ -1,6 +1,6 @@
 # Squoosh iteration 10：即時對應目前設定的下載與輸入復原
 
-新候選位於 **http://127.0.0.1:5934/**；frozen iteration 9 的 5924 保留。這次修改在 [獨立 review 完整凍結](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-13/final-review.md) 後開始。原 review 的 **90/100** 屬於 iteration 9，未改動；iteration 10 交由另一位全新情境的 reviewer 評判。
+原始對照使用 5934 埠提供第 10 版，5924 埠提供第 9 版。這次修改在 [獨立 review 完整凍結](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-13/final-review.md) 後開始。原 review 的 **90/100** 屬於 iteration 9，未改動；iteration 10 交由另一位全新情境的 reviewer 評判。
 
 ## 實際完成的結果
 
@@ -8,7 +8,7 @@
 
 連續五次修改尺寸與品質、每次立即點下載，期間共 0 個誤下載；最後產生 **46,888 bytes、640×428 WebP**。改成 MozJPEG 品質 55，實檔為 **27,591 bytes、640×428 JPEG**。
 
-損壞 JPEG 現在顯示局部錯誤與 Choose image，沒有持續 spinner 或假的下載。320×360、文字放大 200% 時仍可選檔。成功新檔使錯誤消失，下載的原始輸入與選入的 WebP 完全相同；[輸出 JPEG](i10-recovered-output.jpg) 為 **39,589 bytes、640×428**。若失敗的是替換既有照片，照片與 150% 手動視角原樣保留。
+損壞 JPEG 現在顯示局部錯誤與 Choose image，沒有持續 spinner 或假的下載。320×360、文字放大 200% 時仍可選檔。成功新檔使錯誤消失，下載的原始輸入與選入的 WebP 完全相同；[輸出 JPEG](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-10/i10-recovered-output.jpg) 為 **39,589 bytes、640×428**。若失敗的是替換既有照片，照片與 150% 手動視角原樣保留。
 
 ## 實作
 
@@ -25,3 +25,5 @@
 workspace meter 將 inline 的 file-drop 當作 clientWidth/clientHeight=0 的裁切框，因此拋錯。實際 bbox 為 1440×900。已交付 [最小 fixture](meter-inline-fixture.html)、[失敗資料](meter-inline-failure.json) 與當時原函式供通用工具修正，沒有改凍結評分或依失敗測量推算畫面比例。
 
 [英文完整證據、檔案表與重播命令](README.md) · [失敗及更正紀錄](failed-attempts.json) · [來源與執行紀錄](provenance.json)
+
+[完整原始截圖與輸出](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-10)沿用測試紀錄中的檔案路徑。

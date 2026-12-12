@@ -21,7 +21,7 @@ for pair in plan['pairs']:
     verdicts[pair['id']]=verdict
 records={p.stem:json.loads(p.read_text()) for p in (base/'runs').glob('*.json')}
 labels={'candidate':'Productive UI candidate','frontend-design':'Frontend Design'}
-titles={'seed-library':'Seed Library','studio-ledger':'Studio Ledger','audio-regions':'AudioMass regions','observing-night':'Observing Night','fossil-catalog':'Fossil Catalog','path-alternatives':'Path Alternatives'}
+titles={'seed-library':'Seed Library','studio-ledger':'Studio Ledger','audio-regions':'AudioMass regions','observing-night':'Observing Night','fossil-catalog':'Fossil Catalog','path-alternatives':'Path Alternatives','seating-plan':'Winter Supper','night-rail':'Lantern Rail','contrast-palette':'Contrast Ratio palette'}
 esc=lambda value:html.escape(str(value),quote=True)
 def inline(text):
     return re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',esc(text))
@@ -43,6 +43,18 @@ def image_references(value):
     elif isinstance(value,str):
         found.update(re.findall(r'[A-Za-z0-9_./-]+\.(?:png|jpg|jpeg|webp)',value))
     return found
+def source_note(record,destination):
+    submitted=root/record['candidate']
+    source=submitted/'SOURCE.md'
+    if not source.exists():return
+    def link(match):
+        target=match.group(1)
+        if re.match(r'^(?:[a-z]+:|#|/)',target,re.I):return match.group(0)
+        kind='tree' if (submitted/target).is_dir() else 'blob'
+        path=(submitted/target).resolve().relative_to(root).as_posix()
+        return ']('+'https://github.com/susuky/productive-ui/'+kind+'/main/'+path+')'
+    destination.write_text(re.sub(r'\]\(([^)]+)\)',link,source.read_text()))
+
 previous=json.loads((base/(args.result+'.json')).read_text()) if (base/(args.result+'.json')).exists() else {}
 result={'cohort':plan['cohort'],'method':'Three fresh gpt-6.3-astra/max reviewers each judged one repetition across three tasks. Each judgment covered three viewports and two supplied states plus actual browser operation. A/B assignments were balanced and randomized before review. Original verdicts were saved before public arm reveal.','reviewerCount':3,'publicRevealAt':previous.get('publicRevealAt') or datetime.datetime.now(datetime.timezone.utc).isoformat(),'pairs':[]}
 for pair in plan['pairs']:
@@ -54,6 +66,7 @@ for pair in plan['pairs']:
     shutil.copyfile(folder/'review.json',dest/'original-inputs.json')
     shutil.copyfile(folder/'TASK.md',dest/'TASK.md')
     shutil.copyfile(folder/'REVIEW.md',dest/'REVIEW.md')
+    source_note(records[pair['observations']['A']['run']],dest/'SOURCE.md')
     provided={name for side in inputs['sides'].values() for states in side['screenshots'].values() for name in states.values() if name}
     cited=image_references(verdict)|image_references((folder/'review.md').read_text())
     retained=[]
