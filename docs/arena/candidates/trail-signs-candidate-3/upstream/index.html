@@ -1,0 +1,124 @@
+<!--
+  - QR Code generator input demo (HTML+JavaScript)
+  - 
+  - Copyright (c) Project Nayuki. (MIT License)
+  - https://www.nayuki.io/page/qr-code-generator-library
+  - 
+  - Permission is hereby granted, free of charge, to any person obtaining a copy of
+  - this software and associated documentation files (the "Software"), to deal in
+  - the Software without restriction, including without limitation the rights to
+  - use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+  - the Software, and to permit persons to whom the Software is furnished to do so,
+  - subject to the following conditions:
+  - * The above copyright notice and this permission notice shall be included in
+  -   all copies or substantial portions of the Software.
+  - * The Software is provided "as is", without warranty of any kind, express or
+  -   implied, including but not limited to the warranties of merchantability,
+  -   fitness for a particular purpose and noninfringement. In no event shall the
+  -   authors or copyright holders be liable for any claim, damages or other
+  -   liability, whether in an action of contract, tort or otherwise, arising from,
+  -   out of or in connection with the Software or the use or other dealings in the
+  -   Software.
+  -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heron Marsh · Nayuki QR</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <div class="brand">
+   <svg viewBox="0 0 34 34" width="32" height="32" fill="currentColor" aria-hidden="true">
+    <path d="M0 0h15v15H0zM19 0h15v15H19zM0 19h15v15H0zM4 4v7h7V4zm19 0v7h7V4zM4 23v7h7v-7z" fill-rule="evenodd"/>
+    <path d="M18 34l4-6C18 19 29 21 34 17c0 11-3 16-11 13l-2 4zm6-7 6-4-5 6z" fill-rule="evenodd"/>
+   </svg>
+   <span>Nayuki QR</span>
+  </div>
+  <nav aria-label="Generator">
+   <button aria-pressed="true" aria-controls="board">Trail signs</button>
+   <button aria-pressed="false" aria-controls="single">Single code</button>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <section id="board" aria-labelledby="trail">
+  <div class="bar title">
+    <h1 id="trail">Heron Marsh</h1>
+    <button id="export" class="primary" disabled>
+     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+     Download HTML
+    </button>
+  </div>
+  <div id="message" role="status"></div>
+  <ol id="stops"></ol>
+ </section>
+ <section id="single" hidden aria-label="Single code generator">
+ <h1>Single code</h1>
+ <div id="loading">Loading generator…</div>
+ <form id="loaded" hidden onsubmit="event.preventDefault()">
+  <div class="settings">
+   <label>Text string<textarea placeholder="Enter your text to be put into the QR Code" id="text-input" rows="3"></textarea></label>
+   <fieldset><legend>Error correction</legend>
+    <div class="choices">
+    <label><input type="radio" name="errcorlvl" id="errcorlvl-low" checked>Low</label>
+    <label><input type="radio" name="errcorlvl" id="errcorlvl-medium">Medium</label>
+    <label><input type="radio" name="errcorlvl" id="errcorlvl-quartile">Quartile</label>
+    <label><input type="radio" name="errcorlvl" id="errcorlvl-high">High</label>
+    </div>
+    <label><input type="checkbox" checked id="boost-ecc-input">Boost ECC within same version</label>
+   </fieldset>
+   <fieldset><legend>Output format</legend>
+    <div class="choices">
+    <label><input type="radio" name="output-format" id="output-format-bitmap" checked>Bitmap (PNG)</label>
+    <label><input type="radio" name="output-format" id="output-format-vector">Vector (SVG)</label>
+    </div>
+   </fieldset>
+   <div class="pair">
+    <label>Border (modules)<input type="number" value="4" min="0" max="100" step="1" id="border-input"></label>
+    <label id="scale-row">Scale (px / module)<input type="number" value="8" min="1" max="30" step="1" id="scale-input"></label>
+   </div>
+   <div class="pair">
+    <label>Light color<input type="text" value="#FFFFFF" id="light-color-input"></label>
+    <label>Dark color<input type="text" value="#000000" id="dark-color-input"></label>
+   </div>
+   <div class="pair">
+    <label>Minimum version<input type="number" value="1" min="1" max="40" step="1" id="version-min-input" oninput="app.handleVersionMinMax('min')"></label>
+    <label>Maximum version<input type="number" value="40" min="1" max="40" step="1" id="version-max-input" oninput="app.handleVersionMinMax('max')"></label>
+   </div>
+   <label>Mask pattern (−1 auto, 0–7 manual)<input type="number" value="-1" min="-1" max="7" step="1" id="mask-input"></label>
+  </div>
+  <div class="preview">
+   <canvas id="qrcode-canvas" role="img" aria-label="QR code bitmap preview"></canvas>
+   <svg id="qrcode-svg" role="img" aria-label="QR code vector preview">
+    <rect width="100%" height="100%" fill="#FFFFFF" stroke-width="0"></rect>
+    <path d="" fill="#000000" stroke-width="0"></path>
+   </svg>
+   <a id="download" class="primary">Download PNG</a>
+   <p id="problem" role="alert"></p>
+   <h2>Statistics</h2><p id="statistics-output" aria-live="polite"></p>
+  </div>
+ </form>
+ </section>
+</main>
+<footer class="wrap">QR Code generator © <a href="https://www.nayuki.io/page/qr-code-generator-library">Project Nayuki</a></footer>
+<dialog aria-labelledby="edit-title">
+ <form id="editor" novalidate>
+   <h2 id="edit-title"></h2>
+   <label>Caption<textarea autofocus rows="2" id="caption" required aria-describedby="caption-error"></textarea></label>
+   <p id="caption-error" class="error"></p>
+   <label>Code content <span>(link or field note)</span><textarea id="payload" required rows="4" aria-describedby="payload-error" spellcheck="false"></textarea></label>
+   <p id="payload-error" class="error"></p>
+   <p id="save-error" class="error" role="alert"></p>
+   <div class="row"><button type="button" id="cancel">Cancel</button><button class="primary">Save</button></div>
+ </form>
+</dialog>
+<script src="qrcodegen.js"></script>
+<script src="qrcodegen-input-demo.js"></script>
+<script src="marsh.js"></script>
+<script src="signs.js"></script>
+</body>
+</html>

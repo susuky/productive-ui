@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crumb pickups</title>
+  <link rel="stylesheet" href="counter.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="undo-icon" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10a6 6 0 0 1 0 12H8" transform="translate(0 -1)"/></symbol>
+  <symbol id="open" viewBox="0 0 24 24"><path d="M3 18V5q0-1 1-1h6l2 3h8v3M3 20l3-9h16l-3 9z"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+  <symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zM14 5l5 5"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3zM8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<main>
+  <header>
+    <div class="brand">Crumb<svg viewBox="0 0 24 23" aria-hidden="true"><path d="M4 14Q-5 -4 6 2Q10 5 4 14M9 15Q14 -2 22 5Q25 10 9 15M12 19Q24 15 21 22Q18 25 12 19"/></svg></div>
+    <div class="heading"><h1>Saturday pickups</h1><time datetime="2027-04-17">17 April 2027</time></div>
+    <div class="tools">
+      <button id="undo" aria-label="Undo last pickup" title="Undo last pickup" disabled><svg aria-hidden="true"><use href="#undo-icon"/></svg><span>Undo pickup</span></button>
+      <button id="import" aria-label="Open JSON file" title="Open JSON file"><svg aria-hidden="true"><use href="#open"/></svg><span>Open JSON</span></button>
+      <input type="file" id="file" accept=".json,application/json" aria-label="Choose orders JSON" hidden>
+      <button id="download" aria-label="Download all orders as JSON" title="Download all orders as JSON" disabled><svg aria-hidden="true"><use href="#save"/></svg><span>Download all</span></button>
+    </div>
+  </header>
+  <section class="cloth" aria-labelledby="day">
+    <div class="summary"><h2 id="day">Left to collect</h2><p id="remaining"></p></div>
+    <ul id="totals"></ul>
+  </section>
+  <form role="search" class="controls">
+    <label class="lookup"><svg aria-hidden="true"><use href="#find"/></svg><input id="query" type="search" placeholder="Customer or order number" aria-label="Search customer or order number" autocomplete="off"></label>
+    <div id="tabs" role="group" aria-label="Order status"></div>
+    <select id="filter" aria-label="Order status">
+      <option value="all">All orders</option>
+      <option value="outstanding">Outstanding</option>
+      <option value="collected">Collected</option>
+    </select>
+  </form>
+  <p role="alert" id="error"></p>
+  <p role="status" id="notice"></p>
+  <div class="columns grid" aria-hidden="true">
+    <div class="identity"><span>Pickup</span><span>Customer</span></div>
+    <div class="line"><span>Product</span><span>Ordered</span><span>Collected</span><span>Left</span></div>
+  </div>
+  <section id="orders" aria-label="Pickup orders"></section>
+</main>
+<dialog aria-labelledby="action-title" aria-describedby="context">
+  <form id="action" novalidate>
+    <p id="who"></p>
+    <h2 id="action-title"></h2>
+    <p id="context"></p>
+    <div id="quantity">
+      <label for="amount"></label>
+      <div class="stepper">
+        <button type="button" id="decrease" aria-label="Decrease quantity">−</button>
+        <input type="text" id="amount" inputmode="numeric" autocomplete="off" aria-describedby="reason">
+        <button type="button" id="increase" aria-label="Increase quantity">+</button>
+      </div>
+    </div>
+    <p role="alert" id="reason"></p>
+    <footer><button type="button" id="cancel">Cancel</button><button class="primary" id="submit">Record pickup</button></footer>
+  </form>
+</dialog>
+</body>
+</html>

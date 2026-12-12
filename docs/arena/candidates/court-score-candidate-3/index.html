@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ee">
+  <title>Friday Ladder · Canal Works Table Tennis Club</title>
+  <link rel="stylesheet" href="court.css">
+  <script type="module" src="match.js"></script>
+</head>
+<body>
+  <header>
+    <div class="lockup">
+      <svg class="crest" viewBox="0 0 56 52" aria-hidden="true">
+        <g transform="rotate(38 27 26)">
+          <path fill="currentColor" d="M23 26h8l1 21q-4.5 3-10 0z"/>
+          <path fill="#f5632b" d="M10 16C10-7 44-7 44 16c0 11-8 16-17 16S10 27 10 16"/>
+          <path stroke="currentColor" stroke-width="4" d="M16 26h22"/>
+        </g>
+        <path d="M6 5h10M2 10h10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="47" cy="36" r="6" fill="currentColor"/>
+      </svg>
+      <div><strong>Canal Works</strong><span>Table Tennis Club</span></div>
+    </div>
+    <div class="files">
+      <button id="open" disabled aria-label="Open JSON match" title="Open match JSON">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V5a1 1 0 0 1 1-1h6l2.5 3H20v3M3 19l2-9h17l-2 9z"/></svg>
+        <span>Open<span class="wide"> JSON</span></span>
+      </button>
+      <input type="file" id="file" accept=".json,application/json" aria-label="Open match JSON file" hidden>
+      <button id="download" disabled aria-label="Download JSON match" title="Download match JSON">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        <span>Download<span class="wide"> JSON</span></span>
+      </button>
+    </div>
+  </header>
+  <main>
+    <div id="alert" hidden><span role="alert"></span><button id="retry">Retry</button></div>
+    <div id="match" hidden>
+      <div class="context">
+        <div><span class="date"></span><h1></h1></div>
+        <div class="position">
+          <strong id="table"></strong>
+          <span id="game"></span>
+          <span id="format"></span>
+        </div>
+      </div>
+      <section aria-label="Match score" class="scoreboard">
+        <template id="lane">
+          <div class="player">
+            <button class="rename" aria-haspopup="dialog">
+              <bdi></bdi>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4.5-1L21 6.5l-3.5-3.6L5 15.5zM15 6l3 3"/></svg>
+            </button>
+            <div class="detail">
+              <span class="wins"></span>
+              <span class="duty"><svg viewBox="0 0 28 20" aria-hidden="true">
+                <path d="M4 6h5m-8 4h6m-3 4h5"/><circle fill="currentColor" cx="19" cy="10" r="6"/>
+              </svg><span></span></span>
+            </div>
+            <button class="score">
+              <span class="loop" aria-hidden="true"></span><span class="loop" aria-hidden="true"></span>
+              <span class="sr card-name"></span><span class="number"></span>
+              <span class="action"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Point</span></span>
+            </button>
+          </div>
+        </template>
+      </section>
+      <div class="record">
+        <button id="undo" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h10a6 6 0 0 1 0 12h-3M4 11l6-6M4 11l6 6" transform="translate(0 -2)"/></svg>
+          <span>Undo<span class="full"> last point</span></span>
+        </button>
+        <ol aria-label="Finished games"></ol>
+        <div id="state"></div>
+      </div>
+      <div class="sr" role="status" id="announce"></div>
+    </div>
+  </main>
+  <dialog aria-labelledby="editor-title">
+    <form>
+      <h2 id="editor-title">Edit player name</h2>
+      <label for="name"></label>
+      <input id="name" type="text" dir="auto" required autocomplete="off" autofocus>
+      <div class="choices">
+        <button type="button" id="cancel">Cancel</button>
+        <button id="save" type="submit">Save name</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
