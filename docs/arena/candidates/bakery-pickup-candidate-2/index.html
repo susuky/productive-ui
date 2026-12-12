@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crumb pickups</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="art.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap toolbar">
+    <h1><span class="brand"><svg viewBox="0 0 48 44" aria-hidden="true"><g fill="#ffca72" stroke="#ffca72" stroke-linecap="round" stroke-linejoin="round"><path d="M6 37Q22 30 32 12" fill="none" stroke-width="2.5"/><path d="M30 16Q30 5 42 2Q41 14 30 16ZM23 23Q17 13 25 5Q30 15 23 23ZM16 29Q6 24 13 12Q19 18 16 29ZM27 21Q37 16 44 22Q37 30 27 21ZM19 28Q29 26 36 34Q26 39 19 28ZM11 34Q21 34 24 42Q15 44 11 34Z"/></g></svg>Crumb</span> <span class="page">Pickups</span></h1>
+    <button id="back" class="return" aria-label="Orders · Back to order list"><i data-icon="back"></i>Orders</button>
+    <nav aria-label="Order tools">
+      <button id="undo" disabled><i data-icon="undo"></i><span>Undo pickup</span><small>Undo</small></button>
+      <button id="openFile" title="Open orders from JSON" aria-label="Open JSON orders"><i data-icon="open"></i><span>Open JSON</span><small>Open</small></button>
+      <input type="file" hidden id="file" accept=".json,application/json" aria-label="Choose orders JSON">
+      <button id="download" disabled title="Download all orders as JSON" aria-label="Download all orders as JSON"><i data-icon="download"></i><span>Download all orders</span><small>Download</small></button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="summary" aria-labelledby="today">
+    <div class="day"><h2 id="today">Left today</h2><time></time></div>
+    <ul id="counts"></ul>
+  </section>
+  <p id="error" role="alert"></p>
+  <div class="workspace">
+    <section class="list" aria-label="Pickup orders">
+      <form role="search" id="search">
+        <label><i data-icon="search"></i><input type="search" id="query" placeholder="Name or order #" aria-label="Search orders by customer or order number"></label>
+        <label class="select"><select id="filter" aria-label="Status">
+          <option value="all">All orders</option>
+          <option value="outstanding">Outstanding</option>
+          <option value="collected">Collected</option>
+        </select><i data-icon="down"></i></label>
+      </form>
+      <p id="message" role="status"></p>
+      <div id="orders"></div>
+    </section>
+    <div class="detailBox"><section id="ticket" aria-label="Selected order"></section><p role="status" id="receiptMessage"></p></div>
+  </div>
+
+</main>
+<dialog id="quantity" aria-labelledby="action" aria-describedby="context">
+  <form id="edit">
+    <p id="context"></p>
+    <h2 id="action"></h2>
+    <p id="current"></p>
+    <label for="amount" id="label"></label>
+    <div class="stepper">
+      <button type="button" id="less" aria-label="Decrease quantity"><i data-icon="minus"></i></button>
+      <input type="text" id="amount" inputmode="numeric" autocomplete="off" autofocus aria-describedby="limit failure">
+      <button type="button" id="more" aria-label="Increase quantity"><i data-icon="plus"></i></button>
+    </div>
+    <p id="limit"></p>
+    <p id="failure" role="alert"></p>
+    <footer><button type="button" id="cancel">Cancel</button><button class="primary" id="commit">Record pickup</button></footer>
+  </form>
+</dialog>
+<dialog id="replace" aria-labelledby="openHeading">
+  <h2 id="openHeading">Open these orders?</h2>
+  <p id="preview"></p>
+  <p>Opening this file replaces the orders and pickup undo saved in this browser.</p>
+  <p id="fileFailure" role="alert"></p>
+  <footer><button id="keep">Cancel</button><button id="load" class="primary">Open orders</button></footer>
+</dialog>
+<script id="local-orders" type="application/json">{
+  "batchId": "CRUMB-20270417",
+  "bakery": "Crumb",
+  "date": "2027-04-17",
+  "sample": true,
+  "products": [
+    {
+      "sku": "RYE",
+      "name": "Rye loaf"
+    },
+    {
+      "sku": "BUN",
+      "name": "Cardamom bun"
+    },
+    {
+      "sku": "TART",
+      "name": "Apricot tart"
+    }
+  ],
+  "orders": [
+    {
+      "id": "CR-101",
+      "customer": "Lou Park",
+      "time": "07:30",
+      "note": "Two small bags.",
+      "lines": [
+        {
+          "sku": "RYE",
+          "ordered": 2,
+          "collected": 2
+        },
+        {
+          "sku": "BUN",
+          "ordered": 2,
+          "collected": 2
+        }
+      ]
+    },
+    {
+      "id": "CR-102",
+      "customer": "Kim Rowan",
+      "time": "08:00",
+      "note": "Tarts in a flat box.",
+      "lines": [
+        {
+          "sku": "RYE",
+          "ordered": 1,
+          "collected": 0
+        },
+        {
+          "sku": "TART",
+          "ordered": 4,
+          "collected": 0
+        }
+      ]
+    },
+    {
+      "id": "CR-103",
+      "customer": "Alex Chen",
+      "time": "08:15",
+      "note": "Label the bag “Quai 3”.\nBuns first, bread later.",
+      "lines": [
+        {
+          "sku": "BUN",
+          "ordered": 4,
+          "collected": 0
+        },
+        {
+          "sku": "RYE",
+          "ordered": 2,
+          "collected": 0
+        }
+      ]
+    },
+    {
+      "id": "CR-104",
+      "customer": "Zoë Huang",
+      "time": "08:30",
+      "note": "Write \"For Léa\" on the box.",
+      "lines": [
+        {
+          "sku": "BUN",
+          "ordered": 6,
+          "collected": 0
+        },
+        {
+          "sku": "TART",
+          "ordered": 2,
+          "collected": 0
+        }
+      ]
+    },
+    {
+      "id": "CR-105",
+      "customer": "Alex Chen",
+      "time": "09:00",
+      "note": "Café pickup · side door.",
+      "lines": [
+        {
+          "sku": "BUN",
+          "ordered": 3,
+          "collected": 0
+        },
+        {
+          "sku": "TART",
+          "ordered": 3,
+          "collected": 0
+        }
+      ]
+    },
+    {
+      "id": "CR-106",
+      "customer": "Noah Díaz",
+      "time": "09:15",
+      "note": "No slicing, please.",
+      "lines": [
+        {
+          "sku": "RYE",
+          "ordered": 3,
+          "collected": 0
+        },
+        {
+          "sku": "TART",
+          "ordered": 1,
+          "collected": 0
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

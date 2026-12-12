@@ -40,7 +40,7 @@ export async function courtScore(fixture,h){
   // Read displayed digits within each named player's area. Match text and named
   // serve/winner markers to the smallest group containing only one player.
   async function board(ui){
-    const display=await ui.p.locator('body').evaluate(body=>{
+    const display=await ui.p.locator('body').evaluate((body,pointPattern)=>{
       const tidy=s=>s.replace(/\s+/g,' ').trim();
       const who=text=>{
         const a=/\bMaya\b/i.test(text),b=/\bL[ée]o\b/i.test(text);
@@ -80,7 +80,25 @@ export async function courtScore(fixture,h){
           }
         }
       }
+      const pointValues={};
+      const pointAction=new RegExp(pointPattern[0],pointPattern[1]);
+      for(const button of body.querySelectorAll('button,[role=button]')){
+        if(!button.getClientRects().length||!pointAction.test(label(button)))continue;
+        let player=null;
+        for(let group=button;group&&group!==body;group=group.parentElement){
+          const scope=label(group);
+          if(/\bMaya\b/i.test(scope)&&/\bL[ée]o\b/i.test(scope))break;
+          player=who(scope);if(player)break;
+        }
+        if(!player)continue;
+        const digits=[button,...button.querySelectorAll('*')].filter(el=>el.getClientRects().length)
+          .map(el=>tidy([...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ')))
+          .filter(value=>/^\d{1,2}$/.test(value)).map(Number);
+        const values=[...new Set(digits)];
+        if(values.length===1)pointValues[player]=values[0];
+      }
       const score=ids.map(id=>{
+        if(pointValues[id]!==undefined)return pointValues[id];
         const set=points[id].sort((a,b)=>b.size-a.size);
         if(!set.length||set.some(x=>x.size===set[0].size&&x.n!==set[0].n))return null;
         return set[0].n;
@@ -90,7 +108,7 @@ export async function courtScore(fixture,h){
       const totals=tally?tally.slice(1).map(Number):ids.map(id=>games[id]??null);
       const lines=rows.flatMap(a=>rows.filter(b=>b.x>a.x&&Math.abs(b.y-a.y)<5).map(b=>a.n+'-'+b.n));
       return {text,score,totals,serve:[...serve],winner:[...winner],lines};
-    });
+    },[point.source,point.flags]);
     const {lines,...record}=display;
     (ui.obs.scoreboard??=[]).push({view:ui.view,mode:ui.mode,...record,text:record.text.slice(0,620)});
     return display;

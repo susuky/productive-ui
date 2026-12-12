@@ -1,0 +1,125 @@
+<!--
+  - QR Code generator input demo (HTML+JavaScript)
+  - 
+  - Copyright (c) Project Nayuki. (MIT License)
+  - https://www.nayuki.io/page/qr-code-generator-library
+  - 
+  - Permission is hereby granted, free of charge, to any person obtaining a copy of
+  - this software and associated documentation files (the "Software"), to deal in
+  - the Software without restriction, including without limitation the rights to
+  - use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+  - the Software, and to permit persons to whom the Software is furnished to do so,
+  - subject to the following conditions:
+  - * The above copyright notice and this permission notice shall be included in
+  -   all copies or substantial portions of the Software.
+  - * The Software is provided "as is", without warranty of any kind, express or
+  -   implied, including but not limited to the warranties of merchantability,
+  -   fitness for a particular purpose and noninfringement. In no event shall the
+  -   authors or copyright holders be liable for any claim, damages or other
+  -   liability, whether in an action of contract, tort or otherwise, arising from,
+  -   out of or in connection with the Software or the use or other dealings in the
+  -   Software.
+  -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Heron Marsh • Trail signs</title>
+  <link rel="stylesheet" href="marsh.css">
+  <link rel="icon" href="data:,">
+  <script defer src="qrcodegen.js"></script>
+  <script defer src="qrcodegen-input-demo.js"></script>
+  <script defer src="trail.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="pen" viewBox="0 0 24 24"><path d="m15 5 4 4m-16 12 1-5L17 3c2-2 6 2 4 4L8 20z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="board" viewBox="0 0 24 24"><path d="M12 3v2M4 5h13l4 3-4 3H4zM12 11v10m-6 0h12"/></symbol>
+  <symbol id="qr" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2m4-2v6h-6"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-4-3 2-2a5 5 0 1 1 7 7l-2 2m-5 5-2 2a5 5 0 1 1-7-7l2-2"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M5 3h14v13l-5 5H5zM14 21v-5h5M9 8h6m-6 4h5"/></symbol>
+</svg>
+<header class="sky"><div class="wrap"><h1>Heron Marsh</h1></div></header>
+<main class="wrap">
+  <div class="toolbar">
+    <nav aria-label="Workspace">
+      <button type="button" aria-pressed="true" id="trail-tab" aria-controls="signs"><svg class="i"><use href="#board"/></svg>Trail signs</button>
+      <button type="button" aria-pressed="false" id="single-tab" aria-controls="single"><svg class="i"><use href="#qr"/></svg>Single QR generator</button>
+    </nav>
+    <button type="button" id="export" class="action" disabled title="Download all four signs in one offline HTML file for A4 printing"><svg class="i"><use href="#arrow"/></svg>Download all signs <span>HTML</span></button>
+  </div>
+  <section id="signs" aria-labelledby="trail-tab">
+    <p id="message" role="status"></p>
+    <ol id="stops"></ol>
+    <template id="stop">
+      <li>
+        <article>
+          <div class="top"><strong class="stop-id"></strong><button type="button" class="edit"><svg class="i"><use href="#pen"/></svg>Edit</button></div>
+          <h2 dir="auto"></h2>
+          <div class="art"></div>
+          <div class="source"><svg class="i"><use/></svg><p dir="auto"></p></div>
+        </article>
+      </li>
+    </template>
+  </section>
+  <section id="single" aria-labelledby="single-tab" hidden>
+    <p id="loading">Loading generator…</p>
+    <form id="loaded" hidden onsubmit="event.preventDefault()">
+      <div class="settings">
+        <div class="entry"><label for="text-input">Text or link</label>
+        <textarea rows="3" id="text-input" placeholder="Enter text for the QR code"></textarea></div>
+        <fieldset><legend>Output format</legend>
+          <label><input type="radio" name="output-format" id="output-format-bitmap" checked>Bitmap (PNG)</label>
+          <label><input type="radio" name="output-format" id="output-format-vector">Vector (SVG)</label>
+        </fieldset>
+        <fieldset><legend>Error correction</legend>
+          <label><input type="radio" name="errcorlvl" id="errcorlvl-low" checked>Low</label>
+          <label><input type="radio" name="errcorlvl" id="errcorlvl-medium">Medium</label>
+          <label><input type="radio" name="errcorlvl" id="errcorlvl-quartile">Quartile</label>
+          <label><input type="radio" name="errcorlvl" id="errcorlvl-high">High</label>
+        </fieldset>
+        <label class="boost"><input type="checkbox" checked id="boost-ecc-input">Boost ECC within the same version</label>
+        <div class="pairs">
+          <label>Border (modules)<input type="number" value="4" min="0" max="100" id="border-input" required></label>
+          <label id="scale-row">Scale (px/module)<input type="number" value="8" min="1" max="30" id="scale-input" required></label>
+          <label>Light color<input type="text" value="#FFFFFF" id="light-color-input" required></label>
+          <label>Dark color<input type="text" value="#000000" id="dark-color-input" required></label>
+          <label>Minimum version<input type="number" value="1" min="1" max="40" id="version-min-input" oninput="app.handleVersionMinMax('min')" required></label>
+          <label>Maximum version<input type="number" value="40" min="1" max="40" id="version-max-input" oninput="app.handleVersionMinMax('max')" required></label>
+          <label>Mask pattern<input type="number" value="-1" min="-1" max="7" id="mask-input" aria-describedby="mask-help" required></label>
+          <p id="mask-help">−1 for automatic<br>0 to 7 for manual</p>
+        </div>
+      </div>
+      <div class="preview">
+        <div class="picture">
+          <canvas id="qrcode-canvas" role="img" aria-label="PNG preview"></canvas>
+          <svg id="qrcode-svg" role="img" aria-label="SVG preview">
+            <rect width="100%" height="100%" fill="#FFFFFF"></rect><path d="" fill="#000000"></path>
+          </svg>
+        </div>
+        <a class="action" id="download"><svg class="i"><use href="#arrow"/></svg><span id="download-format">Download PNG</span></a>
+        <h2>Statistics</h2>
+        <p id="statistics-output" role="status"></p>
+      </div>
+    </form>
+  </section>
+</main>
+<footer class="wrap">QR Code generator © <a href="https://www.nayuki.io/page/qr-code-generator-library">Project Nayuki</a></footer>
+<dialog aria-labelledby="edit-title">
+  <form id="edit">
+    <h2 id="edit-title"></h2>
+    <div class="fields">
+      <label for="caption">Caption</label>
+      <textarea id="caption" name="caption" rows="2" autofocus aria-describedby="caption-error"></textarea>
+      <p id="caption-error" class="error"></p>
+      <label for="payload">Link or field note</label>
+      <textarea id="payload" name="payload" rows="4" aria-describedby="payload-error" spellcheck="false"></textarea>
+      <p id="payload-error" class="error"></p>
+    </div>
+    <div class="actions"><button type="button" id="cancel">Cancel</button><button type="submit" class="action">Save changes</button></div>
+  </form>
+</dialog>
+</body>
+</html>
