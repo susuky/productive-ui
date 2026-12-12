@@ -52,6 +52,29 @@ try{
  const share=await fresh.newPage();await share.goto(pathToFileURL(html).href);assert.equal(await share.locator('article').count(),6);await share.getByRole('heading',{name:'Toasters & kettles',exact:true}).waitFor();assert((await share.locator('body').innerText()).includes('Bring the multimeter and spare fuses.'));await share.screenshot({path:out+'/'+width+'-shared.jpg',quality:80});
  await q.screenshot({path:out+'/'+width+'-restored.jpg',quality:80});assert.equal(await q.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);assert.deepEqual(r.errors,[]);
  r.passed=true;r.csv=basename(csv);r.html=basename(html);r.checks=['Moved session removes one overlap','Unfinished handover note and filter survive reload, tab closure and restored browser storage','Preview identifies the file, session, coverage, overlaps, draft and replaced undo history','Editable workspace opens in a clean browser and survives closing the receiving tab','Header resumes a hidden note while retaining the volunteer and overlap filters','Finish transferred note, undo it and undo schedule; all six original sessions and history restored','CSV and standalone HTML download; second browser reads six complete sessions'];
+ r.multitab=[];
+ for(const reverse of [false,true]){
+  const shared=await browser.newContext({viewport:{width,height},hasTouch:width<600});
+  const tabs=[await shared.newPage(),await shared.newPage()];for(const tab of tabs){tab.setDefaultTimeout(7000);await tab.goto(url)}
+  for(const i of reverse?[1,0]:[0,1]){
+   const tab=tabs[i];
+   if(i===0){
+    const expand=tab.getByRole('button',{name:'Notes for Toasters & kettles',exact:true});if(await expand.isVisible())await press(tab,'Notes for Toasters & kettles');
+    await press(tab,'Edit notes for Toasters & kettles');await tab.getByLabel('Handover notes',{exact:true}).fill('Keep the blue key. 保留便箋');await press(tab,'Close notes');
+   }else{await press(tab,'Edit Bikes back on the road');await tab.getByLabel('Ends',{exact:true}).fill('12:23');await press(tab,'Close editor and keep draft')}
+   await tab.close();
+  }
+  const next=await shared.newPage();next.setDefaultTimeout(7000);await next.goto(url);
+  await next.getByRole('button',{name:'Resume 2 drafts',exact:true}).waitFor();
+  const both=JSON.parse(await readFile(await download(next,'Save workspace (.json)','two-tabs-'+reverse+'.json'),'utf8'));
+  assert.deepEqual(both.sessions,original.sessions);assert.deepEqual(both.history,original.history);
+  assert.deepEqual(both.noteDrafts,[['s1','Keep the blue key. 保留便箋']]);assert.equal(both.sessionDrafts.find(([id])=>id==='s3')[1].end,'12:23');
+  await press(next,'Resume draft for Bikes back on the road');await press(next,'Discard');await next.reload();
+  const discarded=JSON.parse(await readFile(await download(next,'Save workspace (.json)','discard-'+reverse+'.json'),'utf8'));
+  assert.deepEqual(discarded.sessions,original.sessions);assert.deepEqual(discarded.history,original.history);assert.deepEqual(discarded.noteDrafts,both.noteDrafts);assert.deepEqual(discarded.sessionDrafts,[]);
+  r.multitab.push({reverse,bothDraftsPreserved:true,discardOnlySelected:true});await shared.close();
+ }
+ r.checks.push('Two original tabs preserve different drafts in both writing orders; Discard removes only the selected session draft and keeps the other note, original records and history');
  results.push(r);console.log(width,'passed');await fresh.close();await context.close();
  }
 }finally{await writeFile(out+'/results.json',JSON.stringify(results,null,2)+'\n');await browser.close();await new Promise(r=>server.close(r));}
