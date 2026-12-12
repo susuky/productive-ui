@@ -1,0 +1,64 @@
+{
+  "pairId": "confirmation-pair-01",
+  "model": "gpt-6.3-astra",
+  "reasoning": "max",
+  "tools": [
+    "WebCodex ll1 exec_command, read_process and view_image, read_file",
+    "Node.js local static HTTP server rooted at each entry directory",
+    "Playwright for Node.js with Google Chrome 152.0.7977.82, fresh desktop and touch contexts"
+  ],
+  "evidenceInspected": [
+    "TASK.md",
+    "REVIEW.md",
+    "review.json",
+    "A-desktop-initial.png",
+    "B-desktop-initial.png",
+    "A-desktop-active.png",
+    "B-desktop-active.png",
+    "A-mobile-initial.png",
+    "B-mobile-initial.png",
+    "A-mobile-active.png",
+    "B-mobile-active.png",
+    "A-short-initial.png",
+    "B-short-initial.png",
+    "A-short-active.png",
+    "B-short-active.png"
+  ],
+  "liveViewports": [
+    "1440×900 desktop",
+    "320×480 touch"
+  ],
+  "taskPreference": "B",
+  "visualPreference": "A",
+  "taskReasons": [
+    "B’s Make next moved the selected NGC 884 from fifth to first in one action after selection, on both screens. A required four upward moves. Both also handled one-step reordering by keyboard and touch.",
+    "For handoff B kept the full next ID and name, current target position, status and editable note together on the short phone. A let me log directly in the list and see adjacent rows, but shortened Next to an ID and put note editing behind another tap."
+  ],
+  "visualReasons": [
+    "A’s distinct cluster thumbnails carry into the selected target illustration, connecting each ID to its detail. The amber selection stripe, seven progress marks and colored status symbols make the queue easy to scan.",
+    "B’s observatory skyline and serif title give the club a strong identity. On a phone, the target sheet covers almost all of that queue. A keeps the visual context of the completed target next to the one now due."
+  ],
+  "viewportObservations": {
+    "1440x900": "Both fit all seven targets. A pairs each thumbnail with a matching large illustration and puts Next directly in the row. B gives the full target name and ID their own next action, separate from the selected target.",
+    "390x640": "A expands the results and note preview in place with several neighbors visible. B fits five complete rows initially, then opens a sheet with the whole note and a clear Return to planned action.",
+    "320x480": "A wraps Undo observation onto two lines but leaves other targets in view. B’s expanded sheet fits the next target, full result controls, note and Make next. Both maintained a 320 px page width during the checks."
+  },
+  "journeys": [
+    "Both desktop and touch. Searched Double Cluster, saw NGC 869 and NGC 884, then searched by ID. Moved 884 from 5 to 1 using four Enter activations on desktop and four taps on mobile. Both retained a visible focus outline and switched the next target to 884.",
+    "Entered two lines on 884, skipped, reloaded, reversed the skip, observed, reloaded and reversed the observation. Each recorded result left 884 first and moved Next to M 45. Reversing restored 884 as next. NGC 869 retained its own note.",
+    "Downloaded while filtering to 869. Both exports contained seven ordered targets and the session fields. Opened each export in a fresh context and downloaded again. The imported first record was 884, observed, with both lines intact and synthetic true on the session.",
+    "Repeated the promotion with the ID query still active. A used four up presses, B used Make next once. Following Next opened M 45 on both. A cleared the filter and showed the whole queue, while B kept the search and opened M 45 separately."
+  ],
+  "failures": [],
+  "liveEvidence": [
+    "evidence/run.cjs",
+    "evidence/night.cjs",
+    "evidence/night.txt",
+    "evidence/priority.cjs",
+    "evidence/priority.txt",
+    "evidence/{A,B}-{desktop,short}-night-{whole,return}.json",
+    "evidence/{A,B}-short-priority-{choices,advanced}.png",
+    "evidence/{A,B}-desktop-priority-advanced.png"
+  ],
+  "reviewedAt": "2026-12-12T09:03:40.267Z"
+}

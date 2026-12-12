@@ -22,7 +22,7 @@ export async function evaluateDomain(run,{root,out,published=false,publishSource
   const views=Object.fromEntries(names.map((name,i)=>[name,protocol.visual.viewports[i]]));
   const obs={actions:[],downloads:[],workflows:[],infrastructure:[]};
   const report={kind:'agent-evaluation',prompt:'arena/confirmation/'+task+'/TASK.md',...run,entry,
-    formatVersion:1,evaluatorRevision:task+'-'+({'fossil-catalog':'v8','path-alternatives':'v8'}[task]||'v7'),generatedAt:new Date().toISOString(),published,
+    formatVersion:1,evaluatorRevision:task+'-'+({'fossil-catalog':'v9','path-alternatives':'v9'}[task]||'v7'),generatedAt:new Date().toISOString(),published,
     environment:{channel:'chrome',browser:null,deviceScaleFactor:1,reducedMotion:'reduce'},
     method:{...views,entry,protocol:'arena/confirmation/protocol.json',states:protocol.visual.states,
       initial:protocol.visual.initial,active:protocol.visual.active[task],
@@ -729,7 +729,7 @@ async function evaluateFossils({fixture,check,session,workflow,obs,report}){
         for(const [lengthMm,widthMm] of [[39.15,''],[0,30.05],[39.15,-1],[-1,30.05],[39.15,0]]){
           await form(ui,{lengthMm,widthMm,note:'Draft only'},'invalid');
           await catalog(ui);
-          await full(ui,'invalid-'+lengthMm+'-'+(widthMm||'empty'),upgraded);
+          await full(ui,'invalid-'+lengthMm+'-'+(widthMm===''?'empty':widthMm),upgraded);
         }
         await checkTray(ui,upgraded,'invalid');
       },
@@ -846,7 +846,7 @@ async function evaluatePaths({fixture,check,session,workflow,obs,report}){
   async function pane(ui){
     const p=ui.p;
     if(!await path(p).isVisible()){
-      const tab=controls(p,/^path$/i);
+      const tab=controls(p,/^path(?: editor)?$/i);
       if(await tab.count()===1)await act(ui,tab);
     }
     if(!await path(p).isVisible()){
@@ -998,6 +998,12 @@ async function evaluatePaths({fixture,check,session,workflow,obs,report}){
   async function restore(ui,name,d){
     const p=ui.p;
     await choices(ui,[name]);
+    const active=controls(p,new RegExp('^in editor\\s+'+name+'$','i'));
+    if(await active.count()===1&&await active.isDisabled()){
+      const verified=await drawing(ui,d);
+      ui.obs.actions.push({view:ui.view,action:'Named choice already active; verified working geometry',name,d:verified.d});
+      return;
+    }
     let direct=await associated(controls(p,restoreRE),name);
     const select=p.locator('select:visible').filter({has:p.locator('option').filter({hasText:keyPattern(name)})});
     const choiceName=new RegExp('^(?!.*(?:delete|remove|rename|compare|comparison|overlay|reference|pin|hide|show|edit name)).*'+name,'i');

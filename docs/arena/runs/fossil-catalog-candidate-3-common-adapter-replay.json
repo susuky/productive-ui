@@ -1,0 +1,1293 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/confirmation/fossil-catalog/TASK.md",
+  "id": "fossil-catalog-candidate-3-common-adapter-replay",
+  "task": "fossil-catalog",
+  "arm": "productive-ui",
+  "condition": "candidate",
+  "armName": "Productive UI working-state revision",
+  "repetition": 3,
+  "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "tools": [
+    "WebCodex ll1 shell and file tools",
+    "Node/Python",
+    "Playwright Chrome 152.0.7977.82"
+  ],
+  "serviceMode": "local",
+  "services": [],
+  "split": "unfamiliar-at-first-generation",
+  "fixtureRevision": "confirmation-fixtures-2026-12-12",
+  "generation": {
+    "seconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null,
+    "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+  },
+  "status": "completed",
+  "skillSource": "https://github.com/susuky/productive-ui",
+  "skillRevision": "2acf85339c8076d8aab00a7fafdab193e7073727",
+  "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/candidate/skills/productive-ui/SKILL.md",
+  "candidate": "docs/arena/candidates/fossil-catalog-candidate-3",
+  "entry": "index.html",
+  "createdAt": "2026-12-12T08:13:53.749487+00:00",
+  "notes": [
+    "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+    "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+    "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+  ],
+  "frozen": true,
+  "timing": {
+    "startedAt": "2026-12-12T09:07:40+00:00",
+    "finishedAt": "2026-12-12T09:17:29+00:00",
+    "builderObservedWorkingSeconds": 589,
+    "interruptions": []
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "fossil-catalog-v8",
+  "generatedAt": "2026-12-12T09:34:47.282Z",
+  "published": true,
+  "environment": {
+    "channel": "chrome",
+    "browser": "152.0.7977.82",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "entry": "index.html",
+    "protocol": "arena/confirmation/protocol.json",
+    "states": [
+      "initial",
+      "active"
+    ],
+    "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+    "active": "Comparison tray open with PF-2101, PF-2103 and PF-2107, before changes to their dimensions.",
+    "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+  },
+  "checks": [
+    {
+      "key": "upgrade",
+      "name": "Use the supplied starter to change only PF-2106's note to 'Rechecked at noon.' and open the submission on that origin. All eight full specimen records, including that edit, the PF-2103 history and the new PF-2106 history remain available.",
+      "status": "passed",
+      "seconds": 0.899
+    },
+    {
+      "key": "find",
+      "name": "Search Dactylioceras with group Ammonite. Distinguish PF-2101 at Jet Steps, upper ledge from PF-2103 at Mill Beck, bed 4. Switching to Bivalve yields no matching records. Clear the search and group to recover the catalog.",
+      "status": "passed",
+      "seconds": 1.677
+    },
+    {
+      "key": "compare",
+      "name": "Add PF-2101 and PF-2103, then PF-2107 from the Bivalve filter to a single tray. Compare their IDs, taxa, localities and length × width in mm together at 38.45 × 31.2, 37.85 × 29.65 and 58.9 × 41.35. Filtering must retain prior picks.",
+      "status": "passed",
+      "seconds": 1.924
+    },
+    {
+      "key": "cancel",
+      "name": "Start editing PF-2103. Change length to 42.5 and note to 'Draft only'. Cancel. The stored record, tray measurements and history must still be the original ones.",
+      "status": "passed",
+      "seconds": 2.263
+    },
+    {
+      "key": "partial",
+      "name": "Try saving PF-2103 with length 39.15, an empty width and a changed note. No partial update is committed. Zero and negative dimensions are also refused. After cancelling, the tray, record and history remain unchanged.",
+      "status": "passed",
+      "seconds": 5.399
+    },
+    {
+      "key": "edit",
+      "name": "Save PF-2103 at 39.15 × 30.05 mm with the exact two-line note \"Ribs sharper, near the rim.\\nChecked by Éva.\". The same dimensions are visible in its record and tray. PF-2101 and PF-2107 stay unchanged.",
+      "status": "passed",
+      "seconds": 1.55
+    },
+    {
+      "key": "history",
+      "name": "Reload. The three picks remain together and PF-2103 keeps its changed values. Its history still shows the original correction plus one new change from 37.85 × 29.65 and the original note to the newly saved dimensions and note.",
+      "status": "passed",
+      "seconds": 0.884
+    },
+    {
+      "key": "remove",
+      "name": "Remove PF-2101 from the tray. The catalog still has all eight records and PF-2101 is untouched. Only PF-2103 and PF-2107 remain in the tray.",
+      "status": "passed",
+      "seconds": 0.704
+    },
+    {
+      "key": "tray-file",
+      "name": "Filter the catalog to Trilobite, then download the tray JSON. Its specimens array contains only PF-2103 and PF-2107 with every field and exact saved measurements, locality and note. Ignore tray order.",
+      "status": "passed",
+      "seconds": 0.312
+    },
+    {
+      "key": "catalog-file",
+      "name": "While filtered, download the full catalog JSON. Its specimens array contains all eight complete records, including edited PF-2106 and PF-2103, unchanged PF-2108 multiline text and PF-2105's original quoted label. Its history includes all three edits.",
+      "status": "passed",
+      "seconds": 0.3
+    },
+    {
+      "key": "keyboard",
+      "name": "Use the keyboard alone to find PF-2103, add it to a fresh tray, open its editor, cancel an edit and return to the tray. Named controls and visible focus identify each step.",
+      "status": "passed",
+      "seconds": 2.536
+    },
+    {
+      "key": "responsive",
+      "name": "At 1440×900, 390×640 and 320×480, find and compare two specimens, edit a measurement and reach the tray export. Keep each measurement and locality attributable to its specimen. A bounded comparison scroller is permitted.",
+      "status": "passed",
+      "seconds": 0
+    }
+  ],
+  "observations": {
+    "actions": [
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"PF-2106 · Micraster coranguinum\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Edit record\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Note\": Petals intact. Base partly obscured.",
+        "value": "Rechecked at noon."
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download catalog JSON\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search specimens\"",
+        "value": "Dactylioceras"
+      },
+      {
+        "mode": "mouse",
+        "selected": "Ammonite"
+      },
+      {
+        "action": "Visible results",
+        "list": [
+          "PF-2101",
+          "PF-2103"
+        ],
+        "body": [
+          "PF-2101",
+          "PF-2103"
+        ],
+        "text": "Fieldbook\nFossil catalog\n8\nTeaching tray\n0\nDownload Catalog JSON\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\n2 of 8\nSpecimen & locality\nLength mm\nWidth mm\nTray\nPF-2101\nDactylioceras commune\nJet Steps, upper ledge\n38.45\n31.2\nPF-2103\nDactylioceras commune\nMill Beck, bed 4\n37.85\n29.65\n\nAMMONITE\nPF-2101\nDactylioceras commune\n\nJet Steps, upper ledge\n\nMeasurements\nEdit record\nLength\n38.45 mm\nWidth\n31.2 mm\nLength / width\n1.232\nNote\n\nFine ribs. Aperture partly buried.\n\nFormation\nWhitby Mudstone\nAge\nEarly Jurassic\nRecord history\n0\n\nNo edits yet."
+      },
+      {
+        "mode": "mouse",
+        "selected": "Bivalve"
+      },
+      {
+        "action": "Visible results",
+        "body": [],
+        "text": "Fieldbook\nFossil catalog\n8\nTeaching tray\n0\nDownload Catalog JSON\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\n0 of 8\nNo matching specimens\n\nTry a different name, site or group.\n\nClear filters"
+      },
+      {
+        "mode": "mouse",
+        "selected": "All groups"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search specimens\": Dactylioceras",
+        "value": ""
+      },
+      {
+        "action": "Visible results",
+        "list": [
+          "PF-2101",
+          "PF-2102",
+          "PF-2103",
+          "PF-2104",
+          "PF-2105",
+          "PF-2106",
+          "PF-2107",
+          "PF-2108"
+        ],
+        "body": [
+          "PF-2101",
+          "PF-2102",
+          "PF-2103",
+          "PF-2104",
+          "PF-2105",
+          "PF-2106",
+          "PF-2107",
+          "PF-2108"
+        ],
+        "text": "Fieldbook\nFossil catalog\n8\nTeaching tray\n0\nDownload Catalog JSON\nAll groups\nAmmonite\nBivalve\nTrilobite\nEchinoid\n8 of 8\nSpecimen & locality\nLength mm\nWidth mm\nTray\nPF-2101\nDactylioceras commune\nJet Steps, upper ledge\n38.45\n31.2\nPF-2102\nGryphaea arcuata\nBeacon Cut, bench 3\n61.4\n42.75\nPF-2103\nDactylioceras commune\nMill Beck, bed 4\n37.85\n29.65\nPF-2104\nCalymene blumenbachii\nHollow Lane, north face\n29.35\n18.15\nPF-2105\nHildoceras bifrons\nJet Steps, upper ledge\n54.75\n47.05\nPF-2106\nMicraster coranguinum\nChalk Gate, west cut\n45.2\n38.6\nPF-2107\nGryphaea arcuata\nMoor End, stream bank\n58.9\n41.35\nPF-2108\nFlexicalymene sp.\nKestrel Creek, bed 2\n33.1\n22.45\n\nAMMONITE\nPF-2101\nDactylioceras commune\n\nJet Steps, upper ledge\n\nMeasurements\nEdit record\nLength\n38.45 "
+      },
+      {
+        "mode": "mouse",
+        "selected": "Ammonite"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search specimens\"",
+        "value": "Dactylioceras"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Add to tray"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Add to tray"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search specimens\": Dactylioceras",
+        "value": ""
+      },
+      {
+        "mode": "mouse",
+        "selected": "Bivalve"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Add to tray"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Teaching tray 3\""
+      },
+      {
+        "action": "Compare",
+        "view": "desktop",
+        "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Fossil catalog 8\""
+      },
+      {
+        "mode": "mouse",
+        "selected": "All groups"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search specimens\"",
+        "value": "PF-2103"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 37.85 29.65\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Edit record\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+        "value": 42.5
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+        "value": "Draft only"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Cancel\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Teaching tray 3\""
+      },
+      {
+        "action": "Compare",
+        "view": "desktop",
+        "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download tray JSON\": Download Tray JSON"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Fossil catalog 8\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Edit record\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+        "value": 39.15
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+        "value": ""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+        "value": "Draft only"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Cancel\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Edit record\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+        "value": 0
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+        "value": 30.05
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+        "value": "Draft only"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Cancel\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Edit record\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+        "value": 39.15
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+        "value": -1
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+        "value": "Draft only"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Cancel\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Edit record\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+        "value": -1
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+        "value": 30.05
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+        "value": "Draft only"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Cancel\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Edit record\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+        "value": 39.15
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+        "value": 0
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+        "value": "Draft only"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Cancel\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Teaching tray 3\""
+      },
+      {
+        "action": "Compare",
+        "view": "desktop",
+        "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download tray JSON\": Download Tray JSON"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Fossil catalog 8\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Edit record\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+        "value": 39.15
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- spinbutton \"Width (mm)\": \"29.65\"",
+        "value": 30.05
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+        "value": "Ribs sharper, near the rim.\nChecked by Éva."
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Teaching tray 3\""
+      },
+      {
+        "action": "Compare",
+        "view": "desktop",
+        "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 39.15 30.05 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download tray JSON\": Download Tray JSON"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Fossil catalog 8\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Edit record\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Cancel\""
+      },
+      {
+        "view": "desktop",
+        "action": "Reload"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Teaching tray 3\""
+      },
+      {
+        "action": "Compare",
+        "view": "desktop",
+        "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 39.15 30.05 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download tray JSON\": Download Tray JSON"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Fossil catalog 8\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Teaching tray 3\""
+      },
+      {
+        "action": "Compare",
+        "view": "desktop",
+        "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 39.15 30.05 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Remove from tray"
+      },
+      {
+        "action": "Compare",
+        "view": "desktop",
+        "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2103 dactylioceras commune mill beck, bed 4 39.15 30.05 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Fossil catalog 8\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+      },
+      {
+        "mode": "mouse",
+        "selected": "Trilobite"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Teaching tray 2\""
+      },
+      {
+        "action": "Compare",
+        "view": "desktop",
+        "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2103 dactylioceras commune mill beck, bed 4 39.15 30.05 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download tray JSON\": Download Tray JSON"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Fossil catalog 8\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download catalog JSON\": Download Catalog JSON"
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- searchbox \"Search specimens\"",
+        "value": "PF-2103"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- searchbox \"Search specimens\"",
+        "tabs": 4,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "Add to tray"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Add PF-2103 to tray\"",
+        "tabs": 3,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Edit record\""
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Edit record\"",
+        "tabs": 1,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+        "value": 42.5
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- spinbutton \"Length (mm)\": \"37.85\"",
+        "tabs": 0,
+        "visible": true,
+        "ring": true,
+        "styleChange": false
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+        "value": "Draft only"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- textbox \"Note\": Inner whorls exposed. Keep matrix attached.",
+        "tabs": 2,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Cancel\""
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Cancel\"",
+        "tabs": 2,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Teaching tray 1\""
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Teaching tray 1\"",
+        "tabs": 3,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "action": "Compare",
+        "view": "desktop",
+        "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65"
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Download tray JSON\": Download Tray JSON"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Download tray JSON\": Download Tray JSON",
+        "tabs": 3,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "mode": "mouse",
+        "selected": "Ammonite"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search specimens\"",
+        "value": "Dactylioceras"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Add to tray"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Add to tray"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search specimens\": Dactylioceras",
+        "value": ""
+      },
+      {
+        "mode": "mouse",
+        "selected": "Bivalve"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Add to tray"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Teaching tray 3\""
+      },
+      {
+        "action": "Compare",
+        "view": "desktop",
+        "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 37.85 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Fossil catalog 8\""
+      },
+      {
+        "mode": "mouse",
+        "selected": "All groups"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- searchbox \"Search specimens\"",
+        "value": "PF-2103"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 37.85 29.65\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Edit record\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+        "value": 39.15
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Teaching tray 3\""
+      },
+      {
+        "action": "Compare",
+        "view": "desktop",
+        "visible": "add specimens download tray json specimen & locality length mm width mm tray pf-2101 dactylioceras commune jet steps, upper ledge 38.45 31.2 pf-2103 dactylioceras commune mill beck, bed 4 39.15 29.65 pf-2107 gryphaea arcuata moor end, stream bank 58.9 41.35"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download tray JSON\": Download Tray JSON"
+      },
+      {
+        "mode": "touch",
+        "selected": "Ammonite"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- searchbox \"Search specimens\"",
+        "value": "Dactylioceras"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "Add to tray"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "Add to tray"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- searchbox \"Search specimens\": Dactylioceras",
+        "value": ""
+      },
+      {
+        "mode": "touch",
+        "selected": "Bivalve"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "Add to tray"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Teaching tray 3\""
+      },
+      {
+        "action": "Compare",
+        "view": "mobile",
+        "visible": "pf-2101 dactylioceras commune jet steps, upper ledge l 38.45 mm w 31.2 mm pf-2103 dactylioceras commune mill beck, bed 4 l 37.85 mm w 29.65 mm pf-2107 gryphaea arcuata moor end, stream bank l 58.9 mm w 41.35 mm"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Fossil catalog 8\""
+      },
+      {
+        "mode": "touch",
+        "selected": "All groups"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- searchbox \"Search specimens\"",
+        "value": "PF-2103"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 L 37.85 mm W 29.65 mm\":"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Edit record\""
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+        "value": 39.15
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Save\""
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Catalog\""
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Teaching tray 3\""
+      },
+      {
+        "action": "Compare",
+        "view": "mobile",
+        "visible": "pf-2101 dactylioceras commune jet steps, upper ledge l 38.45 mm w 31.2 mm pf-2103 dactylioceras commune mill beck, bed 4 l 39.15 mm w 29.65 mm pf-2107 gryphaea arcuata moor end, stream bank l 58.9 mm w 41.35 mm"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Download tray JSON\": Tray JSON"
+      },
+      {
+        "mode": "touch",
+        "selected": "Ammonite"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- searchbox \"Search specimens\"",
+        "value": "Dactylioceras"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "Add to tray"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "Add to tray"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- searchbox \"Search specimens\": Dactylioceras",
+        "value": ""
+      },
+      {
+        "mode": "touch",
+        "selected": "Bivalve"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "Add to tray"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Teaching tray 3\""
+      },
+      {
+        "action": "Compare",
+        "view": "short",
+        "visible": "pf-2101 dactylioceras commune jet steps, upper ledge l 38.45 mm w 31.2 mm pf-2103 dactylioceras commune mill beck, bed 4 l 37.85 mm w 29.65 mm pf-2107 gryphaea arcuata moor end, stream bank l 58.9 mm w 41.35 mm"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Fossil catalog 8\""
+      },
+      {
+        "mode": "touch",
+        "selected": "All groups"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- searchbox \"Search specimens\"",
+        "value": "PF-2103"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"PF-2103 Dactylioceras commune Mill Beck, bed 4 L 37.85 mm W 29.65 mm\":"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Edit record\""
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- spinbutton \"Length (mm)\": \"37.85\"",
+        "value": 39.15
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Save\""
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Catalog\""
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Teaching tray 3\""
+      },
+      {
+        "action": "Compare",
+        "view": "short",
+        "visible": "pf-2101 dactylioceras commune jet steps, upper ledge l 38.45 mm w 31.2 mm pf-2103 dactylioceras commune mill beck, bed 4 l 39.15 mm w 29.65 mm pf-2107 gryphaea arcuata moor end, stream bank l 58.9 mm w 41.35 mm"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Download tray JSON\": Tray JSON"
+      }
+    ],
+    "downloads": [
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-starter.json",
+        "filename": "fieldbook.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-upgraded.json",
+        "filename": "fieldbook.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-cancelled-tray.json",
+        "filename": "fieldbook-tray.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-cancelled-full.json",
+        "filename": "fieldbook.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-invalid-39.15-empty.json",
+        "filename": "fieldbook.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-invalid-0-30.05.json",
+        "filename": "fieldbook.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-invalid-39.15--1.json",
+        "filename": "fieldbook.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-invalid--1-30.05.json",
+        "filename": "fieldbook.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-invalid-39.15-empty.json",
+        "filename": "fieldbook.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-invalid-tray.json",
+        "filename": "fieldbook-tray.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-invalid-full.json",
+        "filename": "fieldbook.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-edited-tray.json",
+        "filename": "fieldbook-tray.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-edited-full.json",
+        "filename": "fieldbook.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-reloaded-tray.json",
+        "filename": "fieldbook-tray.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-reloaded-full.json",
+        "filename": "fieldbook.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-after-remove.json",
+        "filename": "fieldbook.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-filtered-tray.json",
+        "filename": "fieldbook-tray.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-filtered-catalog.json",
+        "filename": "fieldbook.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-keyboard-tray.json",
+        "filename": "fieldbook-tray.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-desktop-tray.json",
+        "filename": "fieldbook-tray.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-mobile-tray.json",
+        "filename": "fieldbook-tray.json"
+      },
+      {
+        "path": "downloads/fossil-catalog-candidate-3-common-adapter-replay-short-tray.json",
+        "filename": "fieldbook-tray.json"
+      }
+    ],
+    "workflows": [],
+    "infrastructure": [],
+    "desktop": {
+      "overflowPx": 0,
+      "activeOverflowPx": 0,
+      "activeConfirmed": true
+    },
+    "mobile": {
+      "overflowPx": 0,
+      "activeOverflowPx": 0,
+      "activeConfirmed": true
+    },
+    "short": {
+      "overflowPx": 0,
+      "activeOverflowPx": 0,
+      "activeConfirmed": true
+    }
+  },
+  "screenshots": {
+    "desktop": "images/fossil-catalog-candidate-3-common-adapter-replay-desktop.png",
+    "mobile": "images/fossil-catalog-candidate-3-common-adapter-replay-mobile.png",
+    "short": "images/fossil-catalog-candidate-3-common-adapter-replay-short.png"
+  },
+  "activeScreenshots": {
+    "desktop": "images/fossil-catalog-candidate-3-common-adapter-replay-desktop-active.png",
+    "mobile": "images/fossil-catalog-candidate-3-common-adapter-replay-mobile-active.png",
+    "short": "images/fossil-catalog-candidate-3-common-adapter-replay-short-active.png"
+  },
+  "visualVotes": [],
+  "consoleErrors": [],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "sourceFiles": [
+    "TASK.md",
+    "app.js",
+    "art.js",
+    "check.mjs",
+    "index.html",
+    "specimens.json",
+    "style.css"
+  ],
+  "source": "candidates/fossil-catalog-candidate-3/index.html",
+  "runNotes": "generation/fossil-catalog-candidate-3.md",
+  "publication": {
+    "publishedAt": "2026-12-12T09:42:02.590Z",
+    "originalReport": "original-runs/fossil-catalog-candidate-3-common-adapter-replay.json",
+    "originalCandidate": "docs/arena/candidates/fossil-catalog-candidate-3",
+    "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+  },
+  "replayOf": "fossil-catalog-candidate-3",
+  "replayReason": "One common evaluator edition across all 18 frozen first submissions, so all nine matched comparisons use the same task adapters. Sources and preregistered outcomes unchanged."
+}

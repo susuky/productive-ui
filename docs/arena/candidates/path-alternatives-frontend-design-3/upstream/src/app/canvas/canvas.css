@@ -1,0 +1,158 @@
+/* Modified for named path versions and responsive proofing, 2026-12-12. */
+:host {
+  background-color: #1e1e1e;
+  user-select: none;
+}
+
+path {
+  stroke: white;
+  fill: none;
+}
+
+path.filled {
+  fill: rgba(255, 255, 255, 0.25);
+}
+
+path.hovered {
+  stroke: red;
+  fill: none;
+}
+
+path.dragged {
+  stroke: rgb(0, 174, 255);
+  fill: none;
+}
+
+rect.grid {
+  fill: #353536;
+  stroke: none;
+}
+
+rect.grid.tick {
+  fill: #454545;
+  stroke: none;
+}
+
+line.control {
+  stroke: gray;
+}
+
+line.hovered {
+  stroke: red;
+}
+
+circle {
+  cursor: pointer;
+  stroke: transparent;
+}
+
+circle.control {
+  fill: gray;
+}
+
+circle.target {
+  fill: white;
+}
+
+circle.hovered {
+  fill: red;
+}
+
+circle.dragged {
+  fill: rgb(0, 174, 255);
+}
+
+:host.preview {
+  background-color: white;
+}
+
+:host.preview path {
+  stroke: black;
+}
+
+:host.preview path.filled {
+  fill: black;
+  stroke: none;
+}
+
+:host.preview path.hovered {
+  stroke: red;
+  fill: none;
+}
+
+:host.preview circle,
+:host.preview line,
+:host.preview rect {
+  display: none;
+}
+
+text.tick {
+  fill: #595959;
+  text-anchor: end;
+  /* Prevent accidental selection of axis markers on drag */
+  cursor: default;
+  user-select: none;
+}
+
+/* images */
+image {
+  pointer-events: none;
+}
+
+rect.image-control {
+  fill: rgba(0, 0, 0, 0);
+  stroke: none;
+}
+
+line.image-control {
+  stroke: gray;
+}
+
+circle.image-control {
+  fill: gray;
+}
+
+.focused-image line.image-control {
+  stroke: rgb(0, 174, 255);
+}
+
+.focused-image circle.image-control {
+  fill: rgb(0, 174, 255);
+}
+
+.image-control.horizontal {
+  cursor: ns-resize;
+}
+
+.image-control.vertical {
+  cursor: ew-resize;
+}
+
+.image-control.down {
+  cursor: nwse-resize;
+}
+
+.image-control.up {
+  cursor: nesw-resize;
+}
+
+.image-control.move {
+  cursor: move;
+}
+
+:host {display:block; height:100%; width:100%; background:#f5f8fc; touch-action:none}
+rect.grid {fill:#dee6f0}
+rect.grid.tick {fill:#c8d4e0}
+text.tick {fill:#60758a}
+path {stroke:#2252ce;stroke-width:2.25;vector-effect:non-scaling-stroke}
+path.filled {fill:#5489ff29}
+path.comparison, :host.preview path.comparison {
+ stroke:#c52361; stroke-dasharray:8 6; stroke-width:3; fill:none; pointer-events:none;
+}
+path.hovered, path.dragged {stroke:#003da6;stroke-width:4}
+circle.target {fill:#2252ce}
+circle.control {fill:#143655}
+circle.hovered,circle.dragged {fill:#007e97}
+circle.target, circle.control {filter:drop-shadow(0 0 1px white)}
+line.control {stroke:#4c668b;stroke-dasharray:4 3;stroke-width:1.5;vector-effect:non-scaling-stroke}
+@media (pointer:coarse) {circle[stroke-width] {stroke-width:26;vector-effect:non-scaling-stroke}}

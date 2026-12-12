@@ -1,0 +1,63 @@
+{
+  "pairId": "confirmation-pair-04",
+  "taskPreference": "B",
+  "visualPreference": "A",
+  "reviewedAt": "2026-12-12T09:15:56Z",
+  "model": "gpt-6.3-astra",
+  "reasoningEffort": "max",
+  "tools": [
+    "WebCodex ll1 exec_command, read_process and view_image",
+    "Node.js loopback HTTP servers",
+    "Playwright 1.65.2 with Google Chrome 152.0.7977.82",
+    "Python and Pillow for contact sheets of supplied or captured views"
+  ],
+  "evidenceInspected": {
+    "brief": [
+      "TASK.md",
+      "REVIEW.md",
+      "review.json"
+    ],
+    "suppliedImages": [
+      "A-desktop-initial.png",
+      "B-desktop-initial.png",
+      "A-desktop-active.png",
+      "B-desktop-active.png",
+      "A-mobile-initial.png",
+      "B-mobile-initial.png",
+      "A-mobile-active.png",
+      "B-mobile-active.png",
+      "A-short-initial.png",
+      "B-short-initial.png",
+      "A-short-active.png",
+      "B-short-active.png"
+    ],
+    "live": [
+      "evidence/journey.cjs and journey.log, correction.cjs and correction.log",
+      "evidence/phone-comparison.png and accessibility snapshots for the four runs",
+      "A/B desktop and short downloads under evidence/ ending in before.json, filtered.json, restored.json and reopened.json"
+    ]
+  },
+  "journeys": [
+    "Used independent desktop and touch-phone browser contexts for A and B. Tab exposed focus. Used Enter or Space on desktop buttons and touch taps on the phone.",
+    "Filtered on Double Cluster. Moved NGC 884 from fifth to first with four upward actions. Both retained keyboard focus after a one-position move. Entered two lines for NGC 884, marked observed, narrowed to NGC 869 and skipped it. M 45 remained next in both.",
+    "Downloaded with just NGC 869 showing. All four files contained seven targets in the new order, synthetic true and the session data. The note for NGC 869 stayed unchanged. Reopened each on a clean opposite-size device, accepted Open night and compared the complete exported JSON to the imported data. All four matched.",
+    "Reloaded, read the note on NGC 884, reversed both results, downloaded again and observed seven planned targets. In another fresh session skipped M 45, changed it to observed and followed the next control to NGC 869."
+  ],
+  "taskReasons": "B made the repeated handoff at the telescope quicker. I could log the first object directly on the short phone and change a mistaken Skip to Observed in one action. A required opening the object on the phone, then Undo skip before Mark observed. A did explain how arrows move a filtered result through the full queue, and its next-object link worked inside the sheet. B kept search, the next ID and the other matching object in view while I edited.",
+  "visualReasons": "A had the clearest visual hierarchy across sizes. The amber next target, mint result, fine reticle and serif object names made the observing card distinct from the numbered list. The sheet retained that hierarchy at 320 px. B had excellent object thumbnails and precise columns on desktop. Its small phone row squeezed Return to planned between Notes and Saved locally and repeated Observed as both a badge and a button.",
+  "viewportObservations": {
+    "1440x900": {
+      "A": "A framed the current object on the left and kept all seven rows on the right. After logging, the selected row stayed outlined while Next up moved and the former action became Undo observation.",
+      "B": "B paired distinct thumbnail art and constellation columns with a matching detail image. The active card repeated Observed in its summary and action area."
+    },
+    "390x640": {
+      "A": "The featured next target left four full queue rows visible. The active sheet grouped the ID, note, explicit Undo and next-object link, covering search.",
+      "B": "The expanded first target included notes and both outcome buttons immediately. The active view retained search, next target and four other entries below."
+    },
+    "320x480": {
+      "A": "Three initial rows fit. Both filtered twins and the full-queue hint fit. The full correction and next link fit in the sheet, which I closed to search for the other twin.",
+      "B": "The first expanded target occupied most of the initial screen. During a filtered observation, NGC 869 remained visible beneath NGC 884. Return to planned sat between Notes and Saved locally."
+    }
+  },
+  "taskFailures": []
+}

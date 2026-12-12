@@ -1,0 +1,62 @@
+{
+  "pairId": "confirmation-pair-02",
+  "model": "gpt-6.3-astra",
+  "reasoning": "max",
+  "tools": [
+    "WebCodex ll1 exec_command, read_process and view_image",
+    "Node.js local static HTTP server rooted at each entry directory",
+    "Playwright for Node.js with Google Chrome 152.0.7977.82, fresh desktop and touch contexts"
+  ],
+  "evidenceInspected": [
+    "TASK.md",
+    "REVIEW.md",
+    "review.json",
+    "A-desktop-initial.png",
+    "B-desktop-initial.png",
+    "A-desktop-active.png",
+    "B-desktop-active.png",
+    "A-mobile-initial.png",
+    "B-mobile-initial.png",
+    "A-mobile-active.png",
+    "B-mobile-active.png",
+    "A-short-initial.png",
+    "B-short-initial.png",
+    "A-short-active.png",
+    "B-short-active.png"
+  ],
+  "liveViewports": [
+    "1440×900 desktop",
+    "320×480 touch"
+  ],
+  "taskPreference": "B",
+  "visualPreference": "B",
+  "taskReasons": [
+    "With the catalog filtered to Bivalve, B let me select the ammonite PF-2103 directly in the tray, edit it and immediately compare the revised dimensions. In A the tray offered removal and download. I closed it, cleared the group and found the specimen again to edit it.",
+    "B showed all three records and ratios together on the short phone. A labeled both measurements more explicitly, but the sticky download and back controls left room for only two complete picks. The third required scrolling."
+  ],
+  "visualReasons": [
+    "B’s rust IDs, italic species and separate locality lines distinguish same-taxon records quickly. Right-aligned dimension columns and bold green ratios stay easy to compare between the list and tray.",
+    "A’s dark green masthead, gold tray action, detailed shells and gridded illustrations are strong. Its tray drops the specimen imagery, and the stacked footer takes up a sizable share of the short comparison surface."
+  ],
+  "viewportObservations": {
+    "1440x900": "A has an especially legible, fully labeled modal table. B keeps the selected row, related detail, ratio and edit action beside the other picks, with the same visual structure as the catalog.",
+    "390x640": "A has larger, clearly boxed plus controls and three fully labeled tray rows. B keeps the pictures and IDs, and displays all three ratios using less height.",
+    "320x480": "B fits all three records through PF-2107 and the download action. A shows two records and a count of three. Both validation states focus the first invalid field in blue. Neither widened the document beyond 320 px."
+  },
+  "journeys": [
+    "Ran both sides at desktop and short touch sizes, including Tab and Enter on desktop. Seeded fieldbook-fossils-v1 using each product’s full download with a unique multiline note on PF-2108. The final downloads preserved it.",
+    "Searched Dactylioceras, selected PF-2101, searched Mill Beck for PF-2103, changed to Bivalve and added PF-2107. Both trays showed all three sites, species, IDs, dimensions and proportions.",
+    "Cancelled a 999 mm edit. Tried 0 and −1 together, saw validation and then saved PF-2103 as 39.125 × 28.375 mm with a two-line note. Both retained the earlier edit and added exactly one correct before/after record. The ratio changed from 1.28 to 1.38.",
+    "Reloaded and opened the persisted three picks, removed PF-2107, then downloaded two complete selected specimens. With Trilobite and Kestrel filtering the catalog to one result, both full downloads included all eight records, PF-2107 and both history items."
+  ],
+  "failures": [],
+  "liveEvidence": [
+    "evidence/run.cjs",
+    "evidence/fieldbook.cjs",
+    "evidence/fieldbook.txt",
+    "evidence/{A,B}-{desktop,short}-fieldbook-{initial,tray,full}.json",
+    "evidence/{A,B}-short-fieldbook-{after,invalid}.png",
+    "evidence/{A,B}-desktop-fieldbook-saved.png"
+  ],
+  "reviewedAt": "2026-12-12T09:04:08.594Z"
+}

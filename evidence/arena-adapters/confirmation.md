@@ -28,3 +28,7 @@ Path v8 resolves named choices by their accessible action names. The generic tit
 Fossil v7 recognizes the existing Fossil catalog <count> navigation button when returning from the teaching tray. The candidate repetition-three first report remains 10/12 with two unassessed filtered exports. The replay uses the same source, records, history and frozen download expectations.
 
 Fossil v8 follows the existing Catalog back button from a mobile specimen record when the tray navigation is on the parent screen. v7 reached the catalog-origin editor, whose back destination is Catalog rather than Tray; its 11/12 observation remains available. The same-source replay still checks every exact measurement, history entry and downloaded record.
+
+Path v9 follows the visible Path editor button on mobile. When the requested named choice already has a disabled In editor control, it verifies the exact working geometry instead of trying to click that no-op control. Earlier independent restores and mutation/recovery assertions remain in the sequence. The candidate repetition-three first report is retained at 8/12 with four unassessed; no source changes.
+
+Fossil v9 gives the refused blank-width and numeric-zero-width downloads distinct filenames. Independent replay found that both actions preserved the exact records but the later file overwrote the earlier file in v8 (22 references, 21 distinct paths). All six original v8 common observations remain available. The six v9 replays retain both files, with the same first sources, browser actions and semantic assertions.

@@ -1,0 +1,1045 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/confirmation/path-alternatives/TASK.md",
+  "id": "path-alternatives-candidate-3",
+  "task": "path-alternatives",
+  "arm": "productive-ui",
+  "condition": "candidate",
+  "armName": "Productive UI working-state revision",
+  "repetition": 3,
+  "cohort": "unfamiliar-domain-confirmation-2026-12-12",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "tools": [
+    "WebCodex ll1 shell and file tools",
+    "Node/Python",
+    "Playwright Chrome 152.0.7977.82"
+  ],
+  "serviceMode": "local",
+  "services": [],
+  "split": "unfamiliar-at-first-generation",
+  "fixtureRevision": "confirmation-fixtures-2026-12-12",
+  "generation": {
+    "seconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null,
+    "meaning": "Same soft working target including self-checks. Record elapsed time and interruptions. Dependency setup precedes both arms."
+  },
+  "status": "completed",
+  "skillSource": "https://github.com/susuky/productive-ui",
+  "skillRevision": "2acf85339c8076d8aab00a7fafdab193e7073727",
+  "guidance": "/home/nvidia/ping/productive-ui/.artifacts/confirmation-guidance/candidate/skills/productive-ui/SKILL.md",
+  "candidate": ".artifacts/confirmation-runs/path-alternatives-candidate-3/candidate",
+  "entry": "upstream/dist/svg-path-editor/browser/index.html",
+  "createdAt": "2026-12-12T08:13:53.749487+00:00",
+  "notes": [
+    "Common host instructions and advertised skill catalog remain visible; only assigned task, starter and selected guidance may be read.",
+    "All three tasks,36 semantic outcomes and9 paired judgments frozen before builders; prior36 outputs retained separately.",
+    "Native collaboration exposes no actual model-token usage. No estimate is substituted."
+  ],
+  "frozen": true,
+  "startedAt": "2026-12-12T09:16:46+00:00",
+  "finishedAt": "2026-12-12T09:27:35.411422+00:00",
+  "timing": {
+    "builderObservedWorkingSeconds": 649.411,
+    "method": "Remote UTC wall clock from first task and guidance read through implementation, build, checks, waits and report at freeze. No interruptions. Includes native Save race repair and rerun beyond soft target.",
+    "interruptions": []
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "path-alternatives-v8",
+  "generatedAt": "2026-12-12T09:28:49.134Z",
+  "published": false,
+  "environment": {
+    "channel": "chrome",
+    "browser": "152.0.7977.82",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "entry": "upstream/dist/svg-path-editor/browser/index.html",
+    "protocol": "arena/confirmation/protocol.json",
+    "states": [
+      "initial",
+      "active"
+    ],
+    "initial": "Fresh origin with supplied data. Use the editor's default path before any action.",
+    "active": "Compare Notch 1 and Notch 2, with Notch 2 active and both shapes in the same fitted view.",
+    "interaction": "Chrome, isolated browser contexts, local assets. Native controls, keyboard traversal, touch, downloaded files and reopened data. The upgrade starts with a real edit in the supplied catalog on the same origin."
+  },
+  "checks": [
+    {
+      "key": "editor",
+      "name": "Load the actual Angular app with its interactive SVG canvas, commands and Path field. Paste the original path from notch.svg and fit the view. The visible drawing and editable coordinates agree, including Q 48 25.25 72 12.",
+      "status": "passed",
+      "seconds": 0.527
+    },
+    {
+      "key": "original",
+      "name": "Keep this shape as Notch 1. Its name is discoverable and its saved geometry uses the original quadratic control value 25.25.",
+      "status": "passed",
+      "seconds": 1.102
+    },
+    {
+      "key": "trial",
+      "name": "Change just that quadratic control value to 44.75 in the working path and keep the result as Notch 2. Both choices remain independently available with distinct names.",
+      "status": "passed",
+      "seconds": 1.19
+    },
+    {
+      "key": "compare",
+      "name": "Compare Notch 1 and Notch 2 simultaneously in the editor. The common straight edges line up, the two notch depths are distinguishable, and both stay registered when zooming out. The reference and working shape can be told apart.",
+      "status": "passed",
+      "seconds": 0.421
+    },
+    {
+      "key": "dismiss",
+      "name": "Leave comparison. The working Notch 2 stays editable at 44.75, the reference disappears and both stored names remain available.",
+      "status": "passed",
+      "seconds": 0.42
+    },
+    {
+      "key": "reload",
+      "name": "Reload the editor on the same origin. Restore each alternative in turn and inspect the editable path and drawing. Notch 1 has value 25.25 and Notch 2 has 44.75. All other coordinates match notch.svg.",
+      "status": "passed",
+      "seconds": 1.322
+    },
+    {
+      "key": "independence",
+      "name": "Restore Notch 1 and change its working quadratic value to 33.125. Restoring Notch 1 again returns 25.25 and restoring Notch 2 returns 44.75. Ordinary edits do not silently overwrite either named alternative.",
+      "status": "passed",
+      "seconds": 1.352
+    },
+    {
+      "key": "collision",
+      "name": "With a different working shape at 33.125 try to save under the name Notch 1. Decline any offered overwrite. The original and trial remain independently recoverable with their prior coordinates. Explicit refusal or distinct additional names are acceptable.",
+      "status": "passed",
+      "seconds": 2.147
+    },
+    {
+      "key": "undo-redo",
+      "name": "Restore Notch 2. Edit its working control through the existing command editor to 40.5. Upstream Undo returns 44.75 and Redo returns 40.5 in the path and canvas. Both named alternatives stay intact.",
+      "status": "unassessed",
+      "detail": "locator.click: Timeout 2100ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^(?!.*(?:delete|remove|rename|compare|comparison|overlay|reference|pin|hide|show|edit name)).*Notch 2/i }).or(getByRole('link', { name: /^(?!.*(?:delete|remove|rename|compare|comparison|overlay|reference|pin|hide|show|edit name)).*Notch 2/i })).visible()\n    - locator resolved to <button type=\"button\" aria-disabled=\"true\" class=\"plain restore\" _ngcontent-ng-c383181695=\"\" aria-label=\"In editor Notch 2\"> In editor </button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - e",
+      "seconds": 2.196
+    },
+    {
+      "key": "svg",
+      "name": "Restore Notch 2 and show the Notch 1 reference. Download the active SVG through the editor, leaving comparison first if necessary. Open the XML. There is one drawn path with the 44.75 notch and all other original coordinates. No reference or editor guides are exported.",
+      "status": "unassessed",
+      "detail": "locator.click: Timeout 2100ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^(?!.*(?:delete|remove|rename|compare|comparison|overlay|reference|pin|hide|show|edit name)).*Notch 2/i }).or(getByRole('link', { name: /^(?!.*(?:delete|remove|rename|compare|comparison|overlay|reference|pin|hide|show|edit name)).*Notch 2/i })).visible()\n    - locator resolved to <button type=\"button\" aria-disabled=\"true\" class=\"plain restore\" _ngcontent-ng-c383181695=\"\" aria-label=\"In editor Notch 2\"> In editor </button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - e",
+      "seconds": 2.192
+    },
+    {
+      "key": "save-open",
+      "name": "Use the editor's existing Save to store the 44.75 path as Cabinet. Alter the working drawing, then recover Cabinet using the native Open flow. Both named alternatives still work. Compatible reuse of native Save and Open is acceptable.",
+      "status": "unassessed",
+      "detail": "locator.click: Timeout 2100ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^(?!.*(?:delete|remove|rename|compare|comparison|overlay|reference|pin|hide|show|edit name)).*Notch 2/i }).or(getByRole('link', { name: /^(?!.*(?:delete|remove|rename|compare|comparison|overlay|reference|pin|hide|show|edit name)).*Notch 2/i })).visible()\n    - locator resolved to <button type=\"button\" aria-disabled=\"true\" class=\"plain restore\" _ngcontent-ng-c383181695=\"\" aria-label=\"In editor Notch 2\"> In editor </button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - e",
+      "seconds": 2.238
+    },
+    {
+      "key": "responsive-keyboard",
+      "name": "At 1440×900, 390×640 and 320×480, reach the new controls, compare both shapes with a usable canvas and restore either for editing. At desktop, create and restore an alternative by keyboard alone through clearly named controls with visible focus.",
+      "status": "unassessed",
+      "detail": "mobile incomplete. Open path panel (0 matches)",
+      "seconds": 4.296
+    }
+  ],
+  "observations": {
+    "actions": [
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Invalid path",
+        "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Zoom to Fit"
+      },
+      {
+        "view": "desktop",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "angular": "22.2.4",
+        "action": "Fit and inspect original quadratic command"
+      },
+      {
+        "view": "desktop",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Zoom Out"
+      },
+      {
+        "view": "desktop",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Invalid path",
+        "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Q command 3 y1\": \"44.75\"",
+        "value": "40.5"
+      },
+      {
+        "view": "desktop",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Undo"
+      },
+      {
+        "view": "desktop",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Redo"
+      },
+      {
+        "view": "desktop",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 40.5 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Invalid path",
+        "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Download as SVG"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Save"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Name\": My path",
+        "value": "Cabinet"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Invalid path",
+        "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "action": "Cabinet saved, edited",
+        "openEnabled": true
+      },
+      {
+        "view": "desktop",
+        "action": "Reload"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Open"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- cell \"Cabinet\""
+      },
+      {
+        "view": "desktop",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Invalid path",
+        "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Zoom to Fit"
+      },
+      {
+        "view": "desktop",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "angular": "22.2.4",
+        "action": "Fit and inspect original quadratic command"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save version\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Version name\"",
+        "value": "Notch 1"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save\""
+      },
+      {
+        "view": "desktop",
+        "action": "Saved choices",
+        "names": [
+          "Notch 1"
+        ]
+      },
+      {
+        "view": "desktop",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Invalid path",
+        "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save version\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Version name\"",
+        "value": "Notch 2"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save\""
+      },
+      {
+        "view": "desktop",
+        "action": "Saved choices",
+        "names": [
+          "Notch 1",
+          "Notch 2"
+        ]
+      },
+      {
+        "view": "desktop",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Zoom Out"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Hide Notch 1"
+      },
+      {
+        "view": "desktop",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "action": "Saved choices",
+        "names": [
+          "Notch 1",
+          "Notch 2"
+        ]
+      },
+      {
+        "view": "desktop",
+        "action": "Reload"
+      },
+      {
+        "view": "desktop",
+        "action": "Saved choices",
+        "names": [
+          "Notch 1"
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Restore Notch 1\": Restore"
+      },
+      {
+        "view": "desktop",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "action": "Restored named path",
+        "name": "Notch 1",
+        "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "action": "Saved choices",
+        "names": [
+          "Notch 2"
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Restore Notch 2\": Restore"
+      },
+      {
+        "view": "desktop",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "action": "Restored named path",
+        "name": "Notch 2",
+        "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "action": "Saved choices",
+        "names": [
+          "Notch 1"
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Restore Notch 1\": Restore"
+      },
+      {
+        "view": "desktop",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "action": "Restored named path",
+        "name": "Notch 1",
+        "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Invalid path",
+        "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "action": "Saved choices",
+        "names": [
+          "Notch 1"
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Restore Notch 1\": Restore"
+      },
+      {
+        "view": "desktop",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "action": "Restored named path",
+        "name": "Notch 1",
+        "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "action": "Saved choices",
+        "names": [
+          "Notch 2"
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Restore Notch 2\": Restore"
+      },
+      {
+        "view": "desktop",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "action": "Restored named path",
+        "name": "Notch 2",
+        "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Invalid path",
+        "value": "M 8.5 12 L 24 12 Q 48 33.125 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save version\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Version name\"",
+        "value": "Notch 1"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Cancel saving version\""
+      },
+      {
+        "view": "desktop",
+        "action": "Saved choices",
+        "names": [
+          "Notch 1"
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Restore Notch 1\": Restore"
+      },
+      {
+        "view": "desktop",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "action": "Restored named path",
+        "name": "Notch 1",
+        "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "action": "Saved choices",
+        "names": [
+          "Notch 2"
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Restore Notch 2\": Restore"
+      },
+      {
+        "view": "desktop",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "action": "Restored named path",
+        "name": "Notch 2",
+        "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "action": "Saved choices",
+        "names": [
+          "Notch 2"
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"In editor Notch 2\" [disabled]: In editor"
+      },
+      {
+        "view": "desktop",
+        "action": "Saved choices",
+        "names": [
+          "Notch 2"
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"In editor Notch 2\" [disabled]: In editor"
+      },
+      {
+        "view": "desktop",
+        "action": "Saved choices",
+        "names": [
+          "Notch 2"
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"In editor Notch 2\" [disabled]: In editor"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "Invalid path",
+        "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "Zoom to Fit"
+      },
+      {
+        "view": "mobile",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "mobile",
+        "angular": "22.2.4",
+        "action": "Fit and inspect original quadratic command"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Save version\""
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- textbox \"Version name\"",
+        "value": "Notch 1"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Save\""
+      },
+      {
+        "view": "mobile",
+        "action": "Saved choices",
+        "names": [
+          "Notch 1"
+        ]
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "Invalid path",
+        "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "Zoom to Fit"
+      },
+      {
+        "view": "short",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "short",
+        "angular": "22.2.4",
+        "action": "Fit and inspect original quadratic command"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Save version\""
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- textbox \"Version name\"",
+        "value": "Notch 1"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Save\""
+      },
+      {
+        "view": "short",
+        "action": "Saved choices",
+        "names": [
+          "Notch 1"
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "Invalid path",
+        "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- textbox \"Path\":",
+        "tabs": 6,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Save version\""
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Save version\"",
+        "tabs": 3,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- textbox \"Version name\"",
+        "value": "Notch 1"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- textbox \"Version name\"",
+        "tabs": 0,
+        "visible": true,
+        "ring": true,
+        "styleChange": false
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Save\""
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Save\"",
+        "tabs": 1,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "Invalid path",
+        "value": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- textbox \"Path\":",
+        "tabs": 54,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "action": "Saved choices",
+        "names": [
+          "Notch 1"
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Restore Notch 1\": Restore"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Restore Notch 1\": Restore",
+        "tabs": 6,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "action": "Working path and canvas",
+        "value": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+        "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      },
+      {
+        "view": "desktop",
+        "action": "Restored named path",
+        "name": "Notch 1",
+        "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z"
+      }
+    ],
+    "downloads": [
+      {
+        "path": "downloads/path-alternatives-candidate-3-native-control.svg",
+        "filename": "svg-path.svg"
+      }
+    ],
+    "workflows": [
+      {
+        "view": "mobile",
+        "stage": "responsive",
+        "status": "unassessed",
+        "detail": "Open path panel (0 matches)"
+      },
+      {
+        "view": "short",
+        "stage": "responsive",
+        "status": "unassessed",
+        "detail": "Open path panel (0 matches)"
+      }
+    ],
+    "infrastructure": [],
+    "engine": {
+      "editor": true,
+      "zoom": {
+        "before": 935.6722412109375,
+        "after": 841.84130859375
+      },
+      "undoRedo": true,
+      "svg": true,
+      "saveOpen": true
+    },
+    "desktop": {
+      "overflowPx": 0,
+      "activeOverflowPx": 0,
+      "activeConfirmed": true,
+      "comparison": {
+        "start": {
+          "work": {
+            "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+            "canvas": true,
+            "visible": true,
+            "style": [
+              "rgb(206, 154, 255)",
+              "none",
+              "4px, 8px",
+              "3.5px",
+              "1",
+              "1",
+              "1"
+            ],
+            "matrix": [
+              11.84395137101586,
+              0,
+              0,
+              11.84395137101586,
+              327.4930535280274,
+              -3.7615007016451827
+            ],
+            "width": 935.6722412109375,
+            "height": 663.2612915039062
+          },
+          "ref": {
+            "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+            "canvas": true,
+            "visible": true,
+            "style": [
+              "rgb(255, 180, 87)",
+              "none",
+              "8px, 4px",
+              "3.5px",
+              "1",
+              "1",
+              "1"
+            ],
+            "matrix": [
+              11.84395137101586,
+              0,
+              0,
+              11.84395137101586,
+              327.4930535280274,
+              -3.7615007016451827
+            ],
+            "width": 935.6722412109375,
+            "height": 663.2612915039062
+          }
+        },
+        "zoomed": {
+          "work": {
+            "d": "M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+            "canvas": true,
+            "visible": true,
+            "style": [
+              "rgb(206, 154, 255)",
+              "none",
+              "4px, 8px",
+              "3.5px",
+              "1",
+              "1",
+              "1"
+            ],
+            "matrix": [
+              10.656219552008821,
+              0,
+              0,
+              10.656219552008821,
+              384.32628178500335,
+              44.53855358782931
+            ],
+            "width": 841.84130859375,
+            "height": 596.748291015625
+          },
+          "ref": {
+            "d": "M 8.5 12 L 24 12 Q 48 25.25 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z",
+            "canvas": true,
+            "visible": true,
+            "style": [
+              "rgb(255, 180, 87)",
+              "none",
+              "8px, 4px",
+              "3.5px",
+              "1",
+              "1",
+              "1"
+            ],
+            "matrix": [
+              10.656219552008821,
+              0,
+              0,
+              10.656219552008821,
+              384.32628178500335,
+              44.53855358782931
+            ],
+            "width": 841.84130859375,
+            "height": 596.748291015625
+          }
+        }
+      }
+    },
+    "unresolved": [
+      {
+        "step": "undo-redo",
+        "view": "desktop",
+        "mode": "mouse",
+        "visible": "- banner:\n  - text: SvgPathEditor\n  - button \"Path editor\" [expanded]\n  - button \"Undo\"\n  - button \"Redo\" [disabled]\n  - button \"Manage images\"\n  - button \"Share as link\"\n  - button \"Export SVG\"\n- main:\n  - complementary \"Path tools\":\n    - button \"Path 64 chars\" [expanded]\n    - textbox \"Path\":\n      - /placeholder: Paste any SVG path here\n      - text: M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z\n    - button \"Open\" [disabled]\n    - button \"Save\"\n    - button \"Clear path\"\n    - button \"Append new command\"\n    - region \"Path versions\":\n      - heading \"Versions 2\" [level=2]\n      - button \"Compare versions\" [pressed]: Compare\n      - button \"Save version\"\n      - status: Restored Notch 2 as an editable copy. Undo returns to the previous path.\n      - button \"Compare Notch 1\"\n      - text: Notch 1 Q y1 · 25.25\n      - button \"Restore Notch 1\": Restore\n      - button \"Compare Notch 2\" [pressed]\n      - text: Notch 2 Q y1 · 44.75\n      - button \"In editor Notch 2\" [disabled]: In editor\n    - button \"Commands 7\" [expanded]\n    - button \"Toggle M command type\": M\n    - textbox \"M command 1 x\": \"8.5\"\n    - textbox \"M command 1 y\": \"12\"\n    - button \"Command 1 actions\"\n    - button \"Toggle L command type\": L\n    - textbox \"L command 2 x\": \"24\"\n    - textbox \"L command 2 y\": \"12\"\n    - button \"Command 2 actions\"\n    - button \"Toggle Q command type\": Q\n    - textbox \"Q command 3 x1\": \"48\"\n    - textbox \"Q command 3 y1\": \"44.75\"\n    - textbox \"Q command 3 x\": \"72\"\n    - textbox \"Q command 3 y\": \"12\"\n    - button \"Command 3 actions\"\n    - button \"Toggle L command type\": L\n    - textbox \"L command 4 x\": \"87.5\"\n    - textbox \"L command 4 y\": \"12\"\n    - button \"Command 4 actions\"\n    - button \"Toggle L command type\": L\n    - textbox \"L command 5 x\": \"87.5\"\n    - textbox \"L command 5 y\": \"68\"\n    - button \"Command 5 actions\"\n    - button \"Toggle L command type\": L\n    - textbox \"L command 6 x\": \"8.5\"\n    - textbox \"L command 6 y\": \"68\"\n    - button \"Command 6 actions\"\n    - button \"Toggle Z command type\": Z\n    - button \"Command 7 actions\"\n    - button \"Configuration\"\n    - button \"Path Operations\"\n    - link \"GitHub\":\n      - /url: https://github.com/Yqnn/svg-path-editor\n    - link \"Sponsor\":\n      - /url: https://github.com/sponsors/Yqnn\n  - text: Editing a copy · Notch 2\n  - button \"Snap to Grid\" [pressed]\n  - button \"Zoom In\"\n  - button \"Zoom to Fit\"\n  - button \"Zoom Out\"\n  - img"
+      },
+      {
+        "step": "svg",
+        "view": "desktop",
+        "mode": "mouse",
+        "visible": "- banner:\n  - text: SvgPathEditor\n  - button \"Path editor\" [expanded]\n  - button \"Undo\"\n  - button \"Redo\" [disabled]\n  - button \"Manage images\"\n  - button \"Share as link\"\n  - button \"Export SVG\"\n- main:\n  - complementary \"Path tools\":\n    - button \"Path 64 chars\" [expanded]\n    - textbox \"Path\":\n      - /placeholder: Paste any SVG path here\n      - text: M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z\n    - button \"Open\" [disabled]\n    - button \"Save\"\n    - button \"Clear path\"\n    - button \"Append new command\"\n    - region \"Path versions\":\n      - heading \"Versions 2\" [level=2]\n      - button \"Compare versions\" [pressed]: Compare\n      - button \"Save version\"\n      - status: Restored Notch 2 as an editable copy. Undo returns to the previous path.\n      - button \"Compare Notch 1\"\n      - text: Notch 1 Q y1 · 25.25\n      - button \"Restore Notch 1\": Restore\n      - button \"Compare Notch 2\" [pressed]\n      - text: Notch 2 Q y1 · 44.75\n      - button \"In editor Notch 2\" [disabled]: In editor\n    - button \"Commands 7\" [expanded]\n    - button \"Toggle M command type\": M\n    - textbox \"M command 1 x\": \"8.5\"\n    - textbox \"M command 1 y\": \"12\"\n    - button \"Command 1 actions\"\n    - button \"Toggle L command type\": L\n    - textbox \"L command 2 x\": \"24\"\n    - textbox \"L command 2 y\": \"12\"\n    - button \"Command 2 actions\"\n    - button \"Toggle Q command type\": Q\n    - textbox \"Q command 3 x1\": \"48\"\n    - textbox \"Q command 3 y1\": \"44.75\"\n    - textbox \"Q command 3 x\": \"72\"\n    - textbox \"Q command 3 y\": \"12\"\n    - button \"Command 3 actions\"\n    - button \"Toggle L command type\": L\n    - textbox \"L command 4 x\": \"87.5\"\n    - textbox \"L command 4 y\": \"12\"\n    - button \"Command 4 actions\"\n    - button \"Toggle L command type\": L\n    - textbox \"L command 5 x\": \"87.5\"\n    - textbox \"L command 5 y\": \"68\"\n    - button \"Command 5 actions\"\n    - button \"Toggle L command type\": L\n    - textbox \"L command 6 x\": \"8.5\"\n    - textbox \"L command 6 y\": \"68\"\n    - button \"Command 6 actions\"\n    - button \"Toggle Z command type\": Z\n    - button \"Command 7 actions\"\n    - button \"Configuration\"\n    - button \"Path Operations\"\n    - link \"GitHub\":\n      - /url: https://github.com/Yqnn/svg-path-editor\n    - link \"Sponsor\":\n      - /url: https://github.com/sponsors/Yqnn\n  - text: Editing a copy · Notch 2\n  - button \"Snap to Grid\" [pressed]\n  - button \"Zoom In\"\n  - button \"Zoom to Fit\"\n  - button \"Zoom Out\"\n  - img"
+      },
+      {
+        "step": "save-open",
+        "view": "desktop",
+        "mode": "mouse",
+        "visible": "- banner:\n  - text: SvgPathEditor\n  - button \"Path editor\" [expanded]\n  - button \"Undo\"\n  - button \"Redo\" [disabled]\n  - button \"Manage images\"\n  - button \"Share as link\"\n  - button \"Export SVG\"\n- main:\n  - complementary \"Path tools\":\n    - button \"Path 64 chars\" [expanded]\n    - textbox \"Path\":\n      - /placeholder: Paste any SVG path here\n      - text: M 8.5 12 L 24 12 Q 48 44.75 72 12 L 87.5 12 L 87.5 68 L 8.5 68 Z\n    - button \"Open\" [disabled]\n    - button \"Save\"\n    - button \"Clear path\"\n    - button \"Append new command\"\n    - region \"Path versions\":\n      - heading \"Versions 2\" [level=2]\n      - button \"Compare versions\" [pressed]: Compare\n      - button \"Save version\"\n      - status: Restored Notch 2 as an editable copy. Undo returns to the previous path.\n      - button \"Compare Notch 1\"\n      - text: Notch 1 Q y1 · 25.25\n      - button \"Restore Notch 1\": Restore\n      - button \"Compare Notch 2\" [pressed]\n      - text: Notch 2 Q y1 · 44.75\n      - button \"In editor Notch 2\" [disabled]: In editor\n    - button \"Commands 7\" [expanded]\n    - button \"Toggle M command type\": M\n    - textbox \"M command 1 x\": \"8.5\"\n    - textbox \"M command 1 y\": \"12\"\n    - button \"Command 1 actions\"\n    - button \"Toggle L command type\": L\n    - textbox \"L command 2 x\": \"24\"\n    - textbox \"L command 2 y\": \"12\"\n    - button \"Command 2 actions\"\n    - button \"Toggle Q command type\": Q\n    - textbox \"Q command 3 x1\": \"48\"\n    - textbox \"Q command 3 y1\": \"44.75\"\n    - textbox \"Q command 3 x\": \"72\"\n    - textbox \"Q command 3 y\": \"12\"\n    - button \"Command 3 actions\"\n    - button \"Toggle L command type\": L\n    - textbox \"L command 4 x\": \"87.5\"\n    - textbox \"L command 4 y\": \"12\"\n    - button \"Command 4 actions\"\n    - button \"Toggle L command type\": L\n    - textbox \"L command 5 x\": \"87.5\"\n    - textbox \"L command 5 y\": \"68\"\n    - button \"Command 5 actions\"\n    - button \"Toggle L command type\": L\n    - textbox \"L command 6 x\": \"8.5\"\n    - textbox \"L command 6 y\": \"68\"\n    - button \"Command 6 actions\"\n    - button \"Toggle Z command type\": Z\n    - button \"Command 7 actions\"\n    - button \"Configuration\"\n    - button \"Path Operations\"\n    - link \"GitHub\":\n      - /url: https://github.com/Yqnn/svg-path-editor\n    - link \"Sponsor\":\n      - /url: https://github.com/sponsors/Yqnn\n  - text: Editing a copy · Notch 2\n  - button \"Snap to Grid\" [pressed]\n  - button \"Zoom In\"\n  - button \"Zoom to Fit\"\n  - button \"Zoom Out\"\n  - img"
+      },
+      {
+        "step": "workflow",
+        "view": "mobile",
+        "mode": "touch",
+        "visible": "- banner:\n  - button \"Path editor\": Path\n  - button \"Undo\"\n  - button \"Redo\" [disabled]\n  - button \"Manage images\"\n  - button \"Share as link\"\n  - button \"Export SVG\"\n- main:\n  - complementary \"Path tools\":\n    - region \"Path versions\":\n      - button \"Versions 1\" [expanded]\n      - button \"Compare versions\" [pressed]: Compare\n      - button \"Save version\"\n      - status: Saved Notch 1 on this device.\n      - button \"Compare Notch 1\" [pressed]\n      - text: Notch 1 7 commands\n      - button \"In editor Notch 1\" [disabled]: In editor\n  - text: Editing a copy · Notch 1\n  - button \"Snap to Grid\" [pressed]\n  - button \"Zoom In\"\n  - button \"Zoom to Fit\"\n  - button \"Zoom Out\"\n  - img"
+      },
+      {
+        "step": "workflow",
+        "view": "short",
+        "mode": "touch",
+        "visible": "- banner:\n  - button \"Path editor\": Path\n  - button \"Undo\"\n  - button \"Redo\" [disabled]\n  - button \"Manage images\"\n  - button \"Share as link\"\n  - button \"Export SVG\"\n- main:\n  - complementary \"Path tools\":\n    - region \"Path versions\":\n      - button \"Versions 1\" [expanded]\n      - button \"Compare versions\" [pressed]: Compare\n      - button \"Save version\"\n      - status: Saved Notch 1 on this device.\n      - button \"Compare Notch 1\" [pressed]\n      - text: Notch 1 7 commands\n      - button \"In editor Notch 1\" [disabled]: In editor\n  - text: Editing a copy · Notch 1\n  - button \"Snap to Grid\" [pressed]\n  - button \"Zoom In\"\n  - button \"Zoom to Fit\"\n  - button \"Zoom Out\"\n  - img"
+      }
+    ],
+    "mobile": {
+      "overflowPx": 0
+    },
+    "short": {
+      "overflowPx": 0
+    }
+  },
+  "screenshots": {
+    "desktop": "images/path-alternatives-candidate-3-desktop.png",
+    "mobile": "images/path-alternatives-candidate-3-mobile.png",
+    "short": "images/path-alternatives-candidate-3-short.png"
+  },
+  "activeScreenshots": {
+    "desktop": "images/path-alternatives-candidate-3-desktop-active.png"
+  },
+  "visualVotes": [],
+  "consoleErrors": [],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "unassessed": 4,
+    "total": 12
+  }
+}

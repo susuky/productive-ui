@@ -34,14 +34,14 @@ def markdown(text):
             parts.append('<ul>'+''.join('<li>'+inline(line[2:])+'</li>' for line in block.splitlines())+'</ul>')
         else:parts.append('<p>'+inline(block).replace('\n','<br>')+'</p>')
     return ''.join(parts)
-def png_references(value):
+def image_references(value):
     found=set()
     if isinstance(value,dict):
-        for item in value.values():found.update(png_references(item))
+        for item in value.values():found.update(image_references(item))
     elif isinstance(value,list):
-        for item in value:found.update(png_references(item))
+        for item in value:found.update(image_references(item))
     elif isinstance(value,str):
-        found.update(re.findall(r'[A-Za-z0-9_./-]+\.png',value))
+        found.update(re.findall(r'[A-Za-z0-9_./-]+\.(?:png|jpg|jpeg|webp)',value))
     return found
 previous=json.loads((base/(args.result+'.json')).read_text()) if (base/(args.result+'.json')).exists() else {}
 result={'cohort':plan['cohort'],'method':'Three fresh gpt-6.3-astra/max reviewers each judged one repetition across three tasks. Each judgment covered three viewports and two supplied states plus actual browser operation. A/B assignments were balanced and randomized before review. Original verdicts were saved before public arm reveal.','reviewerCount':3,'publicRevealAt':previous.get('publicRevealAt') or datetime.datetime.now(datetime.timezone.utc).isoformat(),'pairs':[]}
@@ -55,7 +55,7 @@ for pair in plan['pairs']:
     shutil.copyfile(folder/'TASK.md',dest/'TASK.md')
     shutil.copyfile(folder/'REVIEW.md',dest/'REVIEW.md')
     provided={name for side in inputs['sides'].values() for states in side['screenshots'].values() for name in states.values() if name}
-    cited=png_references(verdict)|png_references((folder/'review.md').read_text())
+    cited=image_references(verdict)|image_references((folder/'review.md').read_text())
     retained=[]
     cited_names={Path(name).name for name in cited}
     for path in sorted(folder.rglob('*')):
@@ -63,7 +63,7 @@ for pair in plan['pairs']:
         relative=path.relative_to(folder)
         if relative.parts[0] in ['A','B']:continue
         if relative.as_posix() in ['verdict.json','review.json']:continue
-        if path.suffix in ['.cjs','.mjs','.py','.txt','.json'] or (path.name in cited_names and relative.as_posix() not in provided):
+        if path.suffix in ['.cjs','.mjs','.py','.txt','.json','.svg','.csv'] or (path.name in cited_names and relative.as_posix() not in provided):
             target=dest/relative;target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(path,target);retained.append(relative.as_posix())
     input_links={}

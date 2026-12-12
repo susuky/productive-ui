@@ -1,0 +1,57 @@
+{
+  "pairId": "confirmation-pair-07",
+  "model": "GPT-6 Codex",
+  "tools": [
+    "WebCodex ll1 view_image and exec_command",
+    "Node.js loopback HTTP, independent ephemeral port per side",
+    "Playwright with headless Google Chrome 152.0.7977.82, fresh context for each side and device"
+  ],
+  "taskPreference": "A",
+  "visualPreference": "B",
+  "evidenceInspected": [
+    "TASK.md",
+    "REVIEW.md",
+    "review.json",
+    "A-desktop-initial.png",
+    "A-desktop-active.png",
+    "A-mobile-initial.png",
+    "A-mobile-active.png",
+    "A-short-initial.png",
+    "A-short-active.png",
+    "B-desktop-initial.png",
+    "B-desktop-active.png",
+    "B-mobile-initial.png",
+    "B-mobile-active.png",
+    "B-short-initial.png",
+    "B-short-active.png",
+    "check-A-desktop-handoff.json",
+    "check-A-desktop-observed.png",
+    "check-A-short-handoff.json",
+    "check-A-short-observed.png",
+    "check-B-desktop-handoff.json",
+    "check-B-desktop-observed.png",
+    "check-B-short-handoff.json",
+    "check-B-short-observed.png",
+    "check-B-desktop-jump.png",
+    "check-B-short-jump.png",
+    "check-A-desktop-baseline.json",
+    "check-B-desktop-baseline.json"
+  ],
+  "journeys": [
+    "Inspected all 12 supplied images. On both sides searched Double, selected NGC 869 then NGC 884 by ID, and tested NGC884 and NGC 884. Checked visible Tab focus, moved a result in the filtered whole queue with Enter and with touch, and checked global next.",
+    "At 1440×900 moved NGC 884 from position 5 to 1 by keyboard. Used the position selector and Home on A and repeated Enter on Move earlier on B. Skipped, reloaded, restored planned, entered a two-line note, observed, reloaded, and exported while filtered. Both downloads held the seven ordered targets, session metadata, synthetic true and distinct notes.",
+    "On a fresh 320×480 touch context opened the matching desktop download, confirmed B's import dialog, reloaded, reversed the observation, skipped, reloaded, reversed the skip, checked NGC 869's unchanged note, moved NGC 884 down and up, edited both lines, observed, exported, changed to skipped, reopened the export and reloaded. Both restored the observed target first. Followed the M 45 shortcut while NGC884 was the query."
+  ],
+  "reasons": {
+    "A": "The selected target has a direct position control and specific Undo skip and Undo observation actions. Following Next M 45 clears the excluding filter and shows the current item in the full queue. The phone's larger picture pushes search lower.",
+    "B": "Row arrows keep keyboard focus for repeated moves, and the file preview, coloured status selection and visible remaining estimates are useful. Following Up next under the NGC884 filter changes the detail to M 45 but leaves the list showing only NGC 884. Clearing search is another action to reorient. Visually the distinct thumbnail crops, aligned metadata and repeated colour treatment connect details to the list."
+  },
+  "viewports": {
+    "1440x900": "Both show seven items. A has a larger high-contrast hero and a wide search row. B aligns the card and the seven-row list at the bottom, with different images for the two Double Cluster entries and a mint Observed state.",
+    "390x640": "In B the initial view fits two whole rows and active fits three. A initially shows the top of the first row. Its larger heading and named actions remain readable.",
+    "320x480": "B's active view fits the selected row and the up-next row alongside the notes and search. A's first row starts at the foot of the active view, though the Move control remains on the card. Document width equalled viewport width on both live touch runs."
+  },
+  "taskFailures": [],
+  "friction": "After following Up next on B with search NGC884, M 45 becomes the current detail while the visible queue remains filtered to NGC 884. The link selects the correct object.",
+  "reviewedAt": "2026-12-12T09:32:32.770Z"
+}

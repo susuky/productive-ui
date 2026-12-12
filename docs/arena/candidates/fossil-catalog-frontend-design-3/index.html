@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fieldbook | Fossil catalog</title>
+  <link rel="stylesheet" href="fieldbook.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></symbol>
+    <symbol id="i-tray" viewBox="0 0 24 24"><path d="M2 13l4-9h12l4 9v7H2zm0 0h6l1 3h6l1-3h6"/></symbol>
+    <symbol id="i-remove" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M37 23C36 7 24 2 15 6S2 19 7 28s18 9 23 1c7-12-7-21-14-14-7 6 1 15 7 11 4-3 0-9-3-6-1 1 0 3 1 2M30 26l7-3M31 19l5-3M28 15l4-5m-8 3 2-7m-6 7L18 5m-1 9-5-6m2 10-8-3m8 7-9 1m11 2-6 7m10-6-1 9m5-10 4 6"/>
+        </svg>
+        Fieldbook
+      </div>
+      <nav aria-label="Study table">
+        <button id="catalog-tab" aria-current="page">Catalog</button>
+        <button id="tray-tab"><svg><use href="#i-tray"/></svg><span><span class="wide">Teaching </span>tray</span> <span id="badge">0</span></button>
+      </nav>
+      <button id="download" aria-label="Download catalog JSON" title="Download catalog JSON"><svg><use href="#i-download"/></svg><span class="wide">Download catalog JSON</span><span class="all-export">All JSON</span></button>
+    </div>
+  </header>
+  <main class="wrap" id="study">
+    <section id="catalog" aria-labelledby="catalog-title">
+      <div class="heading"><h1 id="catalog-title">Fossil catalog</h1><output id="count"></output></div>
+      <div class="filters">
+        <label class="search">
+          <svg><use href="#i-search"/></svg>
+          <input id="query" type="search" aria-label="Search specimens" placeholder="Search specimens" autocomplete="off">
+        </label>
+        <label class="group"><select id="group" aria-label="Group"><option value="">All groups</option></select><svg><use href="#i-arrow"/></svg></label>
+      </div>
+      <ul id="records"></ul>
+      <div id="no-results" hidden class="empty">
+        <h2>No matching specimens</h2>
+        <button id="reset">Clear search and group</button>
+      </div>
+    </section>
+    <section id="detail" aria-labelledby="identity" hidden>
+      <button id="back"><svg><use href="#i-back"/></svg>Back to catalog</button>
+      <div class="paper">
+        <figure><img id="plate" alt=""><figcaption><span id="kind"></span> illustration</figcaption></figure>
+        <div class="body">
+          <div class="detail-head">
+            <div><span class="tag" id="accession"></span><h2 id="identity" tabindex="-1"></h2></div>
+            <button id="pick"></button>
+          </div>
+          <dl class="measurements">
+            <div><dt>Length</dt><dd id="length"></dd></div>
+            <div><dt>Width</dt><dd id="width"></dd></div>
+          </dl>
+          <dl class="context">
+            <dt>Locality</dt><dd id="locality"></dd>
+            <dt>Formation</dt><dd id="formation"></dd>
+            <dt>Age</dt><dd id="age"></dd>
+            <dt>Note</dt><dd id="note"></dd>
+          </dl>
+          <div class="tools">
+            <button id="edit" aria-label="Edit record"><svg><use href="#i-edit"/></svg><span>Edit<span class="record-word"> record</span></span></button>
+            <span role="status" id="feedback"></span>
+          </div>
+          <details id="revisions">
+            <summary>Record history <span id="edits"></span><svg><use href="#i-arrow"/></svg></summary>
+            <p id="no-history">No edits yet.</p>
+            <ol id="history"></ol>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section id="tray" hidden aria-labelledby="tray-title">
+      <div class="heading">
+        <h1 id="tray-title" tabindex="-1">Teaching tray</h1>
+        <button class="primary" id="tray-download" aria-label="Download tray JSON"><svg><use href="#i-download"/></svg><span><span class="download-word">Download </span>tray JSON</span></button>
+      </div>
+      <div id="empty-tray" class="empty">
+        <svg><use href="#i-tray"/></svg>
+        <h2>Your tray is empty</h2>
+        <p>Use the plus beside a specimen to compare it here.</p>
+        <button id="browse">Browse catalog</button>
+      </div>
+      <div id="comparison" class="paper">
+        <div class="columns" aria-hidden="true"><span>Specimen</span><span>Locality</span><span>Length</span><span>Width</span><span>Length / width</span></div>
+        <ul id="picks"></ul>
+      </div>
+    </section>
+  </main>
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form id="editor">
+      <h2 id="edit-title">Edit record</h2>
+      <p id="editing"></p>
+      <div class="dimensions">
+        <label>Length (mm)<input id="edit-length" type="number" inputmode="decimal" min="0" step="any" required autofocus></label>
+        <label>Width (mm)<input id="edit-width" type="number" inputmode="decimal" min="0" step="any" required></label>
+      </div>
+      <label>Note<textarea id="edit-note" rows="4"></textarea></label>
+      <div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary" type="submit">Save</button></div>
+    </form>
+  </dialog>
+  <span class="sr" id="announce" role="status"></span>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

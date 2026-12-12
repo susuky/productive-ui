@@ -1,0 +1,38 @@
+const fs=require('node:fs');
+require('./operate.cjs')(async({id,p,side,touch,dir,act,snap,aria,log,btn,download,keyboard,pause,browser,url,opts})=>{
+  const a=side==='A',search=p.getByRole('searchbox'),group=p.getByRole('combobox');
+  const status=async(label,rx)=>{let s=await aria();fs.writeFileSync(dir+label+'.txt',s);log.push(label,s.split('\n').filter(l=>rx.test(l)).join('\n').slice(0,600))};
+  const locate=async t=>{await search.fill(t);await pause()};
+  const reload=async()=>{await p.reload();await p.waitForTimeout(400)};
+  const groupBy=async t=>{await group.selectOption({label:t});await pause()};
+  const pick=async num=>await act(btn(new RegExp('^Add to tray .*'+num)).first(),touch?null:'Space');
+  const openTray=async()=>await act(btn(/^(Teaching )?tray \d/i),touch?null:'Enter');
+  const back=async()=>{if(await btn(/^(Back to catalog|Catalog$|Specimens$|Close tray|Close teaching)/i).count())await act(btn(/^(Back to catalog|Catalog$|Specimens$|Close tray|Close teaching)/i).first());else if(await p.getByText(/^(Back to )?Catalog$/i).count())await act(p.getByText(/^(Back to )?Catalog$/i).first());else await p.keyboard.press('Escape');await pause()};
+  const dl=btn(/^Download catalog/i),trayDl=btn(/^(Download )?tray JSON/i);
+  await keyboard();const initial=await download(dl,'before');
+  await locate('Dactylioceras');await pick('2101');await locate('Mill Beck');await pick('2103');await locate('');await groupBy('Bivalve');await pick('2107');await openTray();await snap('tray3');
+  await status('tray3',/button ".*(?:[Cc]atalog|[Tt]ray|[Rr]emove)|link .*catalog/i);
+  const set3=await download(trayDl,'tray3');log.push('picked',set3.specimens.map(r=>r.id));await back();
+  await reload();await openTray();await snap('tray-reloaded');await status('reloaded',/button ".*Remove|PF-2107.*mm|tray 3/i);
+  await act(btn(/Remove.*2107/i).last(),touch?null:'Enter');await snap('removed');await back();
+  if(!await search.isVisible())await back();
+  await groupBy('All groups');await locate('PF-2103');
+  await act(btn(/^(Dactylioceras.*PF-2103|PF-2103 Dacty)/i),touch?null:'Enter');
+  await act(btn(/^Edit record/),touch?null:'Enter');await snap('edit');
+  await status('edit',/spinbutton|textbox|button "(?:Save|Cancel|Back|Close)|invalid|mm".*:/i);
+  const len=p.getByLabel(/^Length/i).filter({visible:true}).first(),wid=p.getByLabel(/^Width/i).filter({visible:true}).first(),note=p.locator('textarea:visible').first();
+  const change=async(l,w,msg)=>{await len.fill(l);await wid.fill(w);await note.fill(msg);await pause()};
+  const save=btn(/^Save/i);
+  await change('41.25','0','Discard this');if(await save.isEnabled())await act(save);else log.push('Disabled save on 0');await snap('invalid');
+  await status('invalid',/invalid|positive|greater|alert|must|minimum|error|valid|more than/i);
+  await act(btn(/^Cancel/i),touch?null:'Space');await status('cancel',/37\.85|29\.65|37,85|Discard|history/i);
+  const cancelled=await download(dl,'cancelled');log.push('cancel preserves',require('node:util').isDeepStrictEqual(initial,cancelled));await act(btn(/^Edit record/));await change('42.25','28.5','Fine ridge intact\nTeaching tray B');await act(save,touch?null:'Enter');await snap('saved');
+  const history=p.getByText(/^Record history/i);if(a&&await history.count())await act(history.first());
+  await status('history',/37\.85|29\.65|42\.25|28\.5|Fine ridge|Teaching tray B|history|Back to catalog|button "Catalog/i);
+  await snap('history');
+  if(!await search.isVisible())await back();
+  await locate('PF-2107');await status('catalog',/2107|of 8|tray 2/i);const after=await download(dl,'catalog');await openTray();await snap('tray-edited');
+  const out=await download(trayDl,'tray-edited');log.push('catalog',after.specimens.length,JSON.stringify(after.history).slice(0,500),'tray',JSON.stringify(out.specimens).slice(0,720));
+  await reload();const afterReload=await download(dl,'catalog-reloaded');log.push('reloaded catalog',require('node:util').isDeepStrictEqual(after,afterReload));if(!await trayDl.isVisible())await openTray();
+  await snap('final');const final=await download(trayDl,'tray-final');log.push('reloaded tray matches',require('node:util').isDeepStrictEqual(out,final));
+})
