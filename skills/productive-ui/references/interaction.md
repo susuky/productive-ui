@@ -100,6 +100,10 @@ Check a real touch surface when behavior depends on gestures or the keyboard.
 
 ## Selection and contextual actions
 
+When several items can change together, make the group action discoverable in the existing toolbar. Show its scope, selected count and a way to clear the selection close to those items. Distinguish an open detail from checked items and keyboard focus. For instance, a leading edge can identify the open item while checkmarks identify targets. Keep identity marks beside names, clear of changing actions. [Carbon's data table](https://carbondesignsystem.com/components/data-table/usage/) illustrates how the same toolbar space can switch to group actions.
+
+Try an open item outside the checked group. Change the filter, confirm the intended scope, apply one change and undo it. Compare different original values and a neighboring record through reload. Watch for shifting columns or action targets as the selection changes.
+
 Create work in the scope the visible surface promises. Name a child-page action accordingly; a global overview uses its explicit collection or the user’s configured default, including through keyboard shortcuts. Hidden navigation state should not silently attach new work to a previous parent. For a deep search hit, show the matching passage and open its actual location; carry the query through neighboring views.
 
 Bind the selected object to every dependent value and destination. Selecting a day in a chart should update the readout, its date, and the links to that day's details. Selecting a record should preserve its identity through editing, completion, and returning to the list.

@@ -18,13 +18,17 @@ Name the visible mechanism in a sentence: “the selected document owns the ligh
 
 For broad improvement, follow the daily entry and collection through the complete working object: read, edit, save and return. Choose the weakest recurring state for the composition work. Preserve successful type, selection, imagery and reading order while giving that state a clear subject and next action.
 
-For repeated items, let a distinctive mark help people recognize the item across states. Pair the mark with the item name and give the action its own clear space. Keep the operation recognizable when the mark disappears or the name wraps. In dense work, distinguish the open item from the checked group. A selected count and a named action in the existing toolbar should tell a first-time visitor what they can change together.
-
 ## Give the object a convincing representation
 
-Write a short visual thesis:
+Compose the image people will actually use. Cover the header and compare the work in its ordinary and active states. Look for the same visual idea at three distances.
 
-**[Working object] dominates through [composition]; [type or asset] gives it character; [ordinary action] starts useful work.**
+| View | What to inspect | What to change |
+|---|---|---|
+| Thumbnail | Where does the eye land? | Make the subject the strongest shape. Soften a repeated action that turns into a solid stripe. |
+| Reading distance | Can the person compare items and see what changed? | Hold the edges of names, values and actions steady. Reserve room for the longest normal action and let surrounding text reflow. |
+| Close view | Do the controls belong with this content? | Compare the visible weight of a stroke with the text beside it. Tune icon alignment, corners, type spacing and the crop of the actual image. |
+
+[IBM Plex](https://www.ibm.com/plex/) shows how letterforms can inherit details from an existing mark. [Linear's redesign](https://linear.app/now/how-we-redesigned-the-linear-ui) shows how labels, icons and buttons align across views. Inspect these details where the person works. In a dense product, give the most important exception a distinct shape and give controls consistent visual weight. In an expressive product, let an original illustration, photograph or letterform determine the proportions and rhythm of the surrounding layout.
 
 Choose a representation from the task:
 
@@ -38,7 +42,7 @@ Choose a representation from the task:
 
 Use the same complete content and active task in both alternatives at the chosen weak point. Change the spatial relationship, dominant subject or type character. Follow the chosen composition into reading, correction and return on desktop and the narrow phone. If the daily entry or collection still feels generic, recompose it before broad validation.
 
-Judge the first action with the image. A winning composition can absorb a useful relationship from the other route: aligned comparison marks in the existing observation band, or a persistent source beside the chosen document. Render the combination at its actual size; the addition should help the existing work.
+Judge the first action with the image. A winning composition can absorb a useful relationship from the other route: aligned comparison marks in the existing observation band, or a persistent source beside the chosen document. Render the combination at its actual size and check whether it helps the task.
 
 ### Worked example: three spot measurements
 
