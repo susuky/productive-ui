@@ -1,0 +1,1013 @@
+{
+  "kind": "development-validation",
+  "prompt": "arena/fourth-cohort/trail-signs/TASK.md",
+  "id": "trail-signs-candidate-2-published-stage",
+  "task": "trail-signs",
+  "entry": "upstream/index.html",
+  "candidate": ".artifacts/fourth-pages-stage/arena/candidates/trail-signs-candidate-2",
+  "status": "completed",
+  "cohort": "fourth-published-validation-2026-12-12",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "fourth-fixtures-2026-12-12",
+  "arm": "productive-ui",
+  "armName": "Productive UI · result composition",
+  "condition": "candidate",
+  "skillRevision": "958a1dc0cb468653099e964623c32ff7425d69c3",
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 2,
+  "generation": {
+    "seconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "guideInstallation": "evidence/arena-publication/fourth-installed-inputs.json",
+  "formatVersion": 1,
+  "evaluatorRevision": "trail-signs-v4",
+  "generatedAt": "2026-12-12T13:09:55.381Z",
+  "published": false,
+  "environment": {
+    "channel": "chrome",
+    "browser": "152.0.7977.82",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "entry": "upstream/index.html",
+    "protocol": "arena/fourth-cohort/protocol.json",
+    "states": [
+      "initial",
+      "active"
+    ],
+    "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+    "active": "On a clean origin edit T03 alone. Save the caption “Otter bend · West” and the payload https://heron.example/guide?stop=03&route=west&lang=fr then show the four-stop preview in its original order with T03 in view. Close the edit form and dismiss transient messages. Leave the other signs and the single generator unchanged.",
+    "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real order collection precedes the bakery upgrade on the same origin."
+  },
+  "runNotes": "generation/trail-signs-candidate-2.md",
+  "publicationOf": "trail-signs-candidate-2",
+  "timing": {
+    "clockOrigin": null,
+    "startedAt": null,
+    "finishedAt": null,
+    "builderObservedWorkingSeconds": null,
+    "method": null,
+    "assistance": null,
+    "interruptions": null
+  },
+  "checks": [
+    {
+      "key": "preview",
+      "name": "Start with no stored work. The preview has exactly T01, T02, T03 and T04 in supplied order with their captions. Decode the four rendered signs independently and match the corresponding original payloads, including T04’s accents and line break.",
+      "status": "passed",
+      "seconds": 0.88
+    },
+    {
+      "key": "cancel",
+      "name": "Change T02’s caption and content to the trial cancel values, then cancel. T02 retains its original caption and code. No other sign changes.",
+      "status": "passed",
+      "seconds": 1.195
+    },
+    {
+      "key": "edit",
+      "name": "Save both trial edit values for T03. The preview associates the new caption and scannable link with T03. Compare every other sign with the supplied record. Preserve the four IDs and order.",
+      "status": "passed",
+      "seconds": 5.351
+    },
+    {
+      "key": "blank",
+      "name": "Try saving T03 with empty content, then separately with an empty caption. Each attempt is blocked with a visible reason. Return to the saved preview. The T03 edit and its three neighbors survive.",
+      "status": "passed",
+      "seconds": 1.633
+    },
+    {
+      "key": "reload",
+      "name": "Reload the same origin and reopen the preview. All four current captions and decoded payloads match the saved set. The cancelled T02 draft and rejected T03 blanks remain absent.",
+      "status": "passed",
+      "seconds": 0.98
+    },
+    {
+      "key": "handoff",
+      "name": "Download the complete sign sheet as one HTML file. Open that file in a fresh offline browser context without project files or storage. All four stop IDs and captions appear in order. Decode each code and check it against the saved payload for that ID.",
+      "status": "passed",
+      "seconds": 0.879
+    },
+    {
+      "key": "print",
+      "name": "Print the downloaded file at A4, scale 1, headers and footers off, with its CSS orientation respected. Verify one page, four legible ID and caption pairs and four QR symbols that decode correctly on the rendered print page.",
+      "status": "passed",
+      "seconds": 0.828
+    },
+    {
+      "key": "bitmap",
+      "name": "In the original single generator enter the trial single URL with default controls. Check the live code, statistics and downloaded PNG. With the trial expert settings the bitmap is 306 by 306 pixels, uses the supplied colors and decodes to the single URL. Statistics show version 6, mask 3 and level H.",
+      "status": "passed",
+      "seconds": 1.671
+    },
+    {
+      "key": "vector",
+      "name": "From the expert trial switch to vector output and download SVG. The graphic is vector, has a 51 by 51 module viewBox including the chosen border, retains the colors and decodes to the single URL. Return to the signs. The independent experiment leaves the entire saved set intact.",
+      "status": "passed",
+      "seconds": 1.369
+    },
+    {
+      "key": "responsive",
+      "name": "Reach and use the T03 edit, save and sheet download at 1440 × 900, 390 × 640 and 320 × 480, using touch on both phones. Check the four signs and the single generator remain reachable without page-wide horizontal scrolling. Open each saved HTML offline and verify all four signs.",
+      "status": "passed",
+      "seconds": 18.439
+    },
+    {
+      "key": "keyboard",
+      "name": "On desktop use Tab traversal, visible focus and named controls to edit both T03 values, save and download the sheet. Verify all four signs in the resulting offline HTML file.",
+      "status": "passed",
+      "seconds": 5.977
+    }
+  ],
+  "observations": {
+    "actions": [
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Edit T03 · Otter bend\": Edit"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Caption\": Otter bend",
+        "value": "Otter bend · West"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"QR content Link or field note\": https://heron.example/guide?stop=03&lang=en",
+        "value": "https://heron.example/guide?stop=03&route=west&lang=fr"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save changes\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Wait for transient save feedback",
+        "milliseconds": 4000
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download HTML\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Offline desktop-sheet",
+        "decoded": [
+          [
+            "T01",
+            "Reed beds",
+            "https://heron.example/guide?stop=01&lang=en"
+          ],
+          [
+            "T02",
+            "Kingfisher pool",
+            "https://heron.example/guide?stop=02&lang=en"
+          ],
+          [
+            "T03",
+            "Otter bend · West",
+            "https://heron.example/guide?stop=03&route=west&lang=fr"
+          ],
+          [
+            "T04",
+            "Frog chorus",
+            "At dusk, listen for frogs.\nAu crépuscule, écoutez les grenouilles."
+          ]
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Single code\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Trail signs\""
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Edit T03 · Otter bend\": Edit"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- textbox \"Caption\": Otter bend",
+        "value": "Otter bend · West"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- textbox \"QR content Link or field note\": https://heron.example/guide?stop=03&lang=en",
+        "value": "https://heron.example/guide?stop=03&route=west&lang=fr"
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Save changes\""
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "Wait for transient save feedback",
+        "milliseconds": 4000
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Download HTML\""
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "Offline mobile-sheet",
+        "decoded": [
+          [
+            "T01",
+            "Reed beds",
+            "https://heron.example/guide?stop=01&lang=en"
+          ],
+          [
+            "T02",
+            "Kingfisher pool",
+            "https://heron.example/guide?stop=02&lang=en"
+          ],
+          [
+            "T03",
+            "Otter bend · West",
+            "https://heron.example/guide?stop=03&route=west&lang=fr"
+          ],
+          [
+            "T04",
+            "Frog chorus",
+            "At dusk, listen for frogs.\nAu crépuscule, écoutez les grenouilles."
+          ]
+        ]
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Single code\""
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Trail signs\""
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Edit T03 · Otter bend\": Edit"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- textbox \"Caption\": Otter bend",
+        "value": "Otter bend · West"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- textbox \"QR content Link or field note\": https://heron.example/guide?stop=03&lang=en",
+        "value": "https://heron.example/guide?stop=03&route=west&lang=fr"
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Save changes\""
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "Wait for transient save feedback",
+        "milliseconds": 4000
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Download HTML\""
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "Offline short-sheet",
+        "decoded": [
+          [
+            "T01",
+            "Reed beds",
+            "https://heron.example/guide?stop=01&lang=en"
+          ],
+          [
+            "T02",
+            "Kingfisher pool",
+            "https://heron.example/guide?stop=02&lang=en"
+          ],
+          [
+            "T03",
+            "Otter bend · West",
+            "https://heron.example/guide?stop=03&route=west&lang=fr"
+          ],
+          [
+            "T04",
+            "Frog chorus",
+            "At dusk, listen for frogs.\nAu crépuscule, écoutez les grenouilles."
+          ]
+        ]
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Single code\""
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Trail signs\""
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Edit T03 · Otter bend\": Edit"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Edit T03 · Otter bend\": Edit",
+        "tabs": 6,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- textbox \"Caption\": Otter bend",
+        "value": "Otter bend · West"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- textbox \"Caption\": Otter bend",
+        "tabs": 0,
+        "visible": true,
+        "ring": true,
+        "styleChange": false
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- textbox \"QR content Link or field note\": https://heron.example/guide?stop=03&lang=en",
+        "value": "https://heron.example/guide?stop=03&route=west&lang=fr"
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- textbox \"QR content Link or field note\": https://heron.example/guide?stop=03&lang=en",
+        "tabs": 1,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Save changes\""
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Save changes\"",
+        "tabs": 2,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "Wait for transient save feedback",
+        "milliseconds": 4000
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Download HTML\""
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Download HTML\"",
+        "tabs": 6,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "Offline keyboard-sheet",
+        "decoded": [
+          [
+            "T01",
+            "Reed beds",
+            "https://heron.example/guide?stop=01&lang=en"
+          ],
+          [
+            "T02",
+            "Kingfisher pool",
+            "https://heron.example/guide?stop=02&lang=en"
+          ],
+          [
+            "T03",
+            "Otter bend · West",
+            "https://heron.example/guide?stop=03&route=west&lang=fr"
+          ],
+          [
+            "T04",
+            "Frog chorus",
+            "At dusk, listen for frogs.\nAu crépuscule, écoutez les grenouilles."
+          ]
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Initial preview",
+        "decoded": [
+          [
+            "T01",
+            "Reed beds",
+            "https://heron.example/guide?stop=01&lang=en"
+          ],
+          [
+            "T02",
+            "Kingfisher pool",
+            "https://heron.example/guide?stop=02&lang=en"
+          ],
+          [
+            "T03",
+            "Otter bend",
+            "https://heron.example/guide?stop=03&lang=en"
+          ],
+          [
+            "T04",
+            "Frog chorus",
+            "At dusk, listen for frogs.\nAu crépuscule, écoutez les grenouilles."
+          ]
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Edit T02 · Kingfisher pool\": Edit"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Caption\": Kingfisher pool",
+        "value": "Kingfisher pool · North"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"QR content Link or field note\": https://heron.example/guide?stop=02&lang=en",
+        "value": "https://heron.example/guide?stop=02&route=north"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Cancel\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Cancelled T02",
+        "decoded": [
+          [
+            "T01",
+            "Reed beds",
+            "https://heron.example/guide?stop=01&lang=en"
+          ],
+          [
+            "T02",
+            "Kingfisher pool",
+            "https://heron.example/guide?stop=02&lang=en"
+          ],
+          [
+            "T03",
+            "Otter bend",
+            "https://heron.example/guide?stop=03&lang=en"
+          ],
+          [
+            "T04",
+            "Frog chorus",
+            "At dusk, listen for frogs.\nAu crépuscule, écoutez les grenouilles."
+          ]
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Edit T03 · Otter bend\": Edit"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Caption\": Otter bend",
+        "value": "Otter bend · West"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"QR content Link or field note\": https://heron.example/guide?stop=03&lang=en",
+        "value": "https://heron.example/guide?stop=03&route=west&lang=fr"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save changes\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Wait for transient save feedback",
+        "milliseconds": 4000
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Saved T03",
+        "decoded": [
+          [
+            "T01",
+            "Reed beds",
+            "https://heron.example/guide?stop=01&lang=en"
+          ],
+          [
+            "T02",
+            "Kingfisher pool",
+            "https://heron.example/guide?stop=02&lang=en"
+          ],
+          [
+            "T03",
+            "Otter bend · West",
+            "https://heron.example/guide?stop=03&route=west&lang=fr"
+          ],
+          [
+            "T04",
+            "Frog chorus",
+            "At dusk, listen for frogs.\nAu crépuscule, écoutez les grenouilles."
+          ]
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Edit T03 · Otter bend · West\": Edit"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"QR content Link or field note\": https://heron.example/guide?stop=03&route=west&lang=fr",
+        "value": ""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save changes\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Empty payload",
+        "reason": "tion QR content Link or field note Enter a link or field note. Cancel Save changes"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Cancel\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Edit T03 · Otter bend · West\": Edit"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Caption\": Otter bend · West",
+        "value": ""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Save changes\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Empty caption",
+        "reason": "oject Nayuki Edit sign T03 Caption Enter a caption. QR content Link or field note Cancel Save change"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Cancel\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Retained after blank values",
+        "decoded": [
+          [
+            "T01",
+            "Reed beds",
+            "https://heron.example/guide?stop=01&lang=en"
+          ],
+          [
+            "T02",
+            "Kingfisher pool",
+            "https://heron.example/guide?stop=02&lang=en"
+          ],
+          [
+            "T03",
+            "Otter bend · West",
+            "https://heron.example/guide?stop=03&route=west&lang=fr"
+          ],
+          [
+            "T04",
+            "Frog chorus",
+            "At dusk, listen for frogs.\nAu crépuscule, écoutez les grenouilles."
+          ]
+        ]
+      },
+      {
+        "view": "desktop",
+        "action": "Reload"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Reopened signs",
+        "decoded": [
+          [
+            "T01",
+            "Reed beds",
+            "https://heron.example/guide?stop=01&lang=en"
+          ],
+          [
+            "T02",
+            "Kingfisher pool",
+            "https://heron.example/guide?stop=02&lang=en"
+          ],
+          [
+            "T03",
+            "Otter bend · West",
+            "https://heron.example/guide?stop=03&route=west&lang=fr"
+          ],
+          [
+            "T04",
+            "Frog chorus",
+            "At dusk, listen for frogs.\nAu crépuscule, écoutez les grenouilles."
+          ]
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download HTML\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Offline all-signs",
+        "decoded": [
+          [
+            "T01",
+            "Reed beds",
+            "https://heron.example/guide?stop=01&lang=en"
+          ],
+          [
+            "T02",
+            "Kingfisher pool",
+            "https://heron.example/guide?stop=02&lang=en"
+          ],
+          [
+            "T03",
+            "Otter bend · West",
+            "https://heron.example/guide?stop=03&route=west&lang=fr"
+          ],
+          [
+            "T04",
+            "Frog chorus",
+            "At dusk, listen for frogs.\nAu crépuscule, écoutez les grenouilles."
+          ]
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Print A4",
+        "pages": 1,
+        "size": "594.96 x 841.92 pts (A4)",
+        "captions": "Heron Marsh · T01 Heron Marsh · T02 Reed beds Kingfisher pool https://heron.example/guide?stop=01&lang=en https://heron.example/guide?stop=02&lang=en Heron Marsh · T03 Heron Marsh · T04 Otter bend · West Frog chorus https://heron.example/guide? At dusk, listen for frogs. stop=03&route=west&lang=fr Au crépuscule, écoutez les grenouilles."
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Read printed codes at 120 dpi",
+        "codes": [
+          "At dusk, listen for frogs.\nAu crépuscule, écoutez les grenouilles.",
+          "https://heron.example/guide?stop=01&lang=en",
+          "https://heron.example/guide?stop=02&lang=en",
+          "https://heron.example/guide?stop=03&route=west&lang=fr"
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Single code\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Text string\":",
+        "value": "https://trail.example/fern?walk=3&lang=en"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- link \"Download PNG\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Decode single-default",
+        "width": 296,
+        "height": 296,
+        "payload": "https://trail.example/fern?walk=3&lang=en",
+        "paper": [
+          255,
+          255,
+          255
+        ],
+        "ink": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- radio \"High\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- checkbox \"Boost ECC within the same version\" [checked]"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- spinbutton \"Minimum version\": \"1\"",
+        "value": 6
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- spinbutton \"Maximum version\": \"40\"",
+        "value": 6
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- spinbutton \"Mask pattern −1 auto · 0–7 manual\": \"-1\"",
+        "value": 3
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- spinbutton \"Border (modules)\": \"4\"",
+        "value": 5
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- spinbutton \"Scale (pixels per module)\": \"8\"",
+        "value": 6
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Light color\": \"#FFFFFF\"",
+        "value": "#F7FFFE"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- textbox \"Dark color\": \"#000000\"",
+        "value": "#17334D"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Generator statistics",
+        "initial": "QR Code version = 3, mask pattern = 2, character count = 41, encoding mode = byte, error correction = level M, data bits = 340.",
+        "expert": "QR Code version = 6, mask pattern = 3, character count = 41, encoding mode = byte, error correction = level H, data bits = 340."
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- link \"Download PNG\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Decode single-expert",
+        "width": 306,
+        "height": 306,
+        "payload": "https://trail.example/fern?walk=3&lang=en",
+        "paper": [
+          247,
+          255,
+          254
+        ],
+        "ink": [
+          23,
+          51,
+          77
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- radio \"Vector (SVG)\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- link \"Download SVG\":"
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Decode single-vector",
+        "width": 612,
+        "height": 612,
+        "payload": "https://trail.example/fern?walk=3&lang=en",
+        "paper": [
+          247,
+          255,
+          254
+        ],
+        "ink": [
+          23,
+          51,
+          77
+        ]
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Trail signs\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "Signs after independent generator use",
+        "decoded": [
+          [
+            "T01",
+            "Reed beds",
+            "https://heron.example/guide?stop=01&lang=en"
+          ],
+          [
+            "T02",
+            "Kingfisher pool",
+            "https://heron.example/guide?stop=02&lang=en"
+          ],
+          [
+            "T03",
+            "Otter bend · West",
+            "https://heron.example/guide?stop=03&route=west&lang=fr"
+          ],
+          [
+            "T04",
+            "Frog chorus",
+            "At dusk, listen for frogs.\nAu crépuscule, écoutez les grenouilles."
+          ]
+        ]
+      }
+    ],
+    "downloads": [
+      {
+        "path": "downloads/trail-signs-candidate-2-published-stage-desktop-sheet.html",
+        "filename": "heron-marsh-signs.html"
+      },
+      {
+        "path": "downloads/trail-signs-candidate-2-published-stage-mobile-sheet.html",
+        "filename": "heron-marsh-signs.html"
+      },
+      {
+        "path": "downloads/trail-signs-candidate-2-published-stage-short-sheet.html",
+        "filename": "heron-marsh-signs.html"
+      },
+      {
+        "path": "downloads/trail-signs-candidate-2-published-stage-keyboard-sheet.html",
+        "filename": "heron-marsh-signs.html"
+      },
+      {
+        "path": "downloads/trail-signs-candidate-2-published-stage-all-signs.html",
+        "filename": "heron-marsh-signs.html"
+      },
+      {
+        "path": "downloads/trail-signs-candidate-2-published-stage-single-default.png",
+        "filename": "qr-code.png"
+      },
+      {
+        "path": "downloads/trail-signs-candidate-2-published-stage-single-expert.png",
+        "filename": "qr-code.png"
+      },
+      {
+        "path": "downloads/trail-signs-candidate-2-published-stage-single-vector.svg",
+        "filename": "qr-code.svg"
+      }
+    ],
+    "workflows": [],
+    "infrastructure": [],
+    "desktop": {
+      "overflowPx": 0,
+      "editorOverflowPx": 0,
+      "activeReached": true,
+      "activeOverflowPx": 0,
+      "generatorOverflowPx": 0,
+      "finalOverflowPx": 0
+    },
+    "mobile": {
+      "overflowPx": 0,
+      "editorOverflowPx": 0,
+      "activeReached": true,
+      "activeOverflowPx": 0,
+      "generatorOverflowPx": 0,
+      "finalOverflowPx": 0
+    },
+    "short": {
+      "overflowPx": 0,
+      "editorOverflowPx": 0,
+      "activeReached": true,
+      "activeOverflowPx": 0,
+      "generatorOverflowPx": 0,
+      "finalOverflowPx": 0
+    }
+  },
+  "screenshots": {},
+  "activeScreenshots": {},
+  "visualVotes": [],
+  "consoleErrors": [],
+  "summary": {
+    "passed": 11,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 11
+  },
+  "publicationValidation": {
+    "stage": ".artifacts/fourth-pages-stage",
+    "storagePrefix": "arena:trail-signs-candidate-2:",
+    "passed": true,
+    "method": "Run the frozen semantic checks on actual Pages build output. Use a real CR-102 collection in the original bakery starter with the same published storage namespace before opening its upgraded submission.",
+    "capturePolicy": "Duplicate passing stage screenshots removed; actual downloads and full observations retained."
+  }
+}

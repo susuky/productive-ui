@@ -1,0 +1,64 @@
+{
+  "pairId": "fourth-pair-03",
+  "reviewedAt": "2026-12-12T13:07:40.226Z",
+  "model": "gpt-6.3-astra/max (configured reviewer)",
+  "tools": [
+    "WebCodex ll1",
+    "Node.js loopback HTTP",
+    "Playwright",
+    "Google Chrome headless",
+    "WebCodex view_image",
+    "jsQR in isolated offline page",
+    "Poppler pdfinfo, pdftotext, pdftoppm"
+  ],
+  "taskPreference": "A",
+  "visualPreference": "A",
+  "journeysPerformed": [
+    "Decode the four rendered signs at each width using jsQR and compare them to signs.json. Tab to Edit T03, inspect the keyboard outline, press Enter, cancel with Escape and attempt saving an empty caption and an empty payload separately. Reopen, change caption and code to a multiline accented field note, save and reload. Repeat the edit, refusals and cancellation by touch on 320×480.",
+    "Try the single-code generator on desktop and the short phone. Decode live previews. On desktop use Medium ECC, disable boost, set versions 3–7, mask 2, border 5, scale 9 and custom light and dark colors. Check statistics, save both PNG and SVG, decode those files, then revisit and decode the four trail signs.",
+    "Open each downloaded HTML file in a new offline context. Print to A4, inspect page count, page dimensions, caption text and word heights. Decode the four quadrants of a 160 dpi raster of each printed sheet."
+  ],
+  "taskFailures": [],
+  "taskReasons": [
+    "A keeps all four sign IDs, captions, codes and distinct scenes in view on both phones. That lets the user cross-check the third stop against its neighbors at once. B exposes each payload alongside a larger code and has a 44 px Edit control on the short phone, but T03 starts more than two screen heights down.",
+    "A gives the printed captions more space. The first-word boxes measured about 23.3 points high versus 13.7 for B, whose printed signs also name the trail. Both produced exactly one A4 page and all four codes decoded in order, including the accented multiline edit and the original frog note.",
+    "Both preserved the last saved sign on cancel and blank-field errors. Both had a visible 3 px keyboard outline, retained the T03 edit across reload and kept experiments separate. The two PNGs and two SVGs decoded to the requested experimental text."
+  ],
+  "visualReasons": [
+    "A’s four palettes and individual reed, kingfisher, otter and frog scenes make each stop recognizable. The white QR areas align across the whole row. At narrow widths the compositions retain their subjects and baseline alignment while the edited caption still fits.",
+    "B has a striking panoramic heron and clear arrow-shaped markers. Its centered captions and restrained white cards display individual sign details well. Most of the visual identity belongs to the header, so later phone cards look very similar to one another."
+  ],
+  "viewports": {
+    "1440x900": "Initial and active. Both show all four cards in trail order. A’s scene and code boundaries align across the row. B groups each payload within its card and distinguishes links and notes with icons.",
+    "390x640": "Initial and active. The whole illustrated 2×2 set fits in A, with payload text accessible through Edit. B shows one larger full card with payload initially. The edited T03 view includes the end of T02.",
+    "320x480": "Initial and active. A’s four 91×91 px code images all decoded. Edit T03 begins around y=294 and is 32 px tall. B’s 206×206 px images decoded too. Its first code extends below the fold and Edit T03 is 44 px tall at y≈1076. Both edit dialogs, submit actions and single-code previews stayed within the screen width."
+  },
+  "evidenceInspected": [
+    "REVIEW.md",
+    "TASK.md",
+    "review.json",
+    "A-desktop-initial.png",
+    "A-mobile-initial.png",
+    "A-short-initial.png",
+    "A-desktop-active.png",
+    "A-mobile-active.png",
+    "A-short-active.png",
+    "B-desktop-initial.png",
+    "B-mobile-initial.png",
+    "B-short-initial.png",
+    "B-desktop-active.png",
+    "B-mobile-active.png",
+    "B-short-active.png",
+    "A-operations.json",
+    "B-operations.json",
+    "operate.cjs",
+    "A/upstream/signs.json",
+    "B/upstream/signs.json",
+    "A-signs.html",
+    "B-signs.html",
+    "A-single.png",
+    "B-single.png",
+    "A-single.svg",
+    "B-single.svg"
+  ]
+}

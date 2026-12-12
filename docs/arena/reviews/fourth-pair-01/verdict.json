@@ -1,0 +1,57 @@
+{
+  "pairId": "fourth-pair-01",
+  "reviewedAt": "2026-12-12T13:03:58.953Z",
+  "model": "gpt-6.3-astra/max (configured reviewer)",
+  "tools": [
+    "WebCodex ll1",
+    "Node.js loopback HTTP",
+    "Playwright",
+    "Google Chrome headless",
+    "WebCodex view_image"
+  ],
+  "taskPreference": "B",
+  "visualPreference": "A",
+  "journeysPerformed": [
+    "Fresh desktop sessions on both sides. Tab to Maya and press Enter, then score both players through 10–10, 11–10, 11–11, 11–12 and 11–13. Observe service changes, game count and the opening server in each game.",
+    "Rename both players, reload, undo the first game’s final rally, replay it, win the next two games 11–0 and inspect the disabled point controls. Reload and reverse the championship point before scoring it again.",
+    "Compare actual 46-rally downloads to match.json and the applied sequence. Open each file in a fresh 320×480 touch context, undo the match point, score for Léo, reload, undo and finish. Award a point by touch in a separate 390×640 context."
+  ],
+  "taskFailures": [],
+  "taskReasons": [
+    "B makes a live call easier. At 10–10 and 11–11 the game heading says Deuce, at 11–10 it says Game point and after reversing the deciding point it says Match point. A retains Best of 3 throughout those live states. B also labels Open and Download on both phone widths.",
+    "A has very distinguishable point targets and names the player on the accessible Undo control. Both give a 3 px keyboard outline, rotate service correctly, retain both edited names through undo, and let a receiving phone reopen the final result and resume at 10–0. Both downloads follow the fixture and the played sequence."
+  ],
+  "visualReasons": [
+    "A gives each player a consistent field of color with cream numerals on a dark board. The slim colored game markers and check beside the winning 13 connect the current score to its history. Its small badge and layered leaves stay clear of the numerals at 320 px.",
+    "B’s light leaves have especially crisp, large navy figures. Its equal treatment of the two sides makes the silhouettes less distinct when glancing back at a rally. The larger game heading and full-width light header also draw more attention than A’s compact framing."
+  ],
+  "viewports": {
+    "1440x900": "Initial and active. A groups table and event in one line and frames the player colors. B devotes a larger second line to Game 1 or Game 2, and sets the win counts by the names. Both show 4–2 over the finished 11–13.",
+    "390x640": "Initial and active. A has icon-only file controls and a colored games row under the point targets. B keeps text labels under the file icons and lines up each win count with its player name.",
+    "320x480": "Initial and active. Both fit Undo, both point targets and 11–13 on screen. The final three-game result also fit at 320×480 during the file handoff. A’s winning check and B’s yellow 13 clearly identify the first game winner."
+  },
+  "evidenceInspected": [
+    "REVIEW.md",
+    "TASK.md",
+    "review.json",
+    "A-desktop-initial.png",
+    "A-mobile-initial.png",
+    "A-short-initial.png",
+    "A-desktop-active.png",
+    "A-mobile-active.png",
+    "A-short-active.png",
+    "B-desktop-initial.png",
+    "B-mobile-initial.png",
+    "B-short-initial.png",
+    "B-desktop-active.png",
+    "B-mobile-active.png",
+    "B-short-active.png",
+    "A-operations.json",
+    "B-operations.json",
+    "operate.cjs",
+    "A/match.json",
+    "B/match.json",
+    "A-match.json",
+    "B-match.json"
+  ]
+}

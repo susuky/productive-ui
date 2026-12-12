@@ -1,0 +1,1131 @@
+{
+  "id": "fourth-pair-05",
+  "browser": "152.0.7977.82",
+  "runs": [
+    {
+      "side": "A",
+      "view": "desktop",
+      "events": [
+        [
+          "initial",
+          {
+            "text": "Crumb Saturday pickups 17 April 2027 (sample) Undo last pickup Open file Download all orders Left to collect All-day totals 6 Rye loaf 13 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 Pickup Customer Product Ordered Collected Left 07:30 Lou Park CR-101 Two small bags. Rye loaf 2 2 collected 0 left Cardamom bun 2 2 collected 0 left Collected 08:00 Kim Rowan CR-102 Tarts in a flat box. Rye loaf 1 0 collected 1 left Pick up Apricot tart 4 0 collected 4 left Pick up Collect all 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 4 0 collected 4 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all 08:30 Zoë Huang CR-104 Write \"For Léa\" on the box. Cardamom bun 6 0 collected 6 left Pick up Apricot tart 2 0 collected 2 left Pick up Collect all 09:00 Alex Chen CR-105 Café pickup · side door. Cardamom bun 3 0 collected 3 left Pick up Apricot tart 3 0 collected 3 left Pick up Collect all 09:15 Noah Díaz CR-106 No slicing, please. Rye loaf 3 0 collected 3 left Pick up Apricot tart 1 0 collected 1 left Pick up Collect all",
+            "width": 1440,
+            "scroll": 0
+          }
+        ],
+        [
+          "tab to search",
+          [
+            [
+              "Open orders from JSON file",
+              "rgb(165, 51, 84) solid 3px",
+              "none",
+              true
+            ],
+            [
+              "Download all orders",
+              "rgb(165, 51, 84) solid 3px",
+              "none",
+              true
+            ],
+            [
+              "Search orders by customer or order number",
+              "rgb(165, 51, 84) solid 3px",
+              "none",
+              true
+            ]
+          ]
+        ],
+        [
+          "Alex + collected",
+          {
+            "text": "Crumb Saturday pickups 17 April 2027 (sample) Undo last pickup Open file Download all orders Left to collect All-day totals 6 Rye loaf 13 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 Pickup Customer Product Ordered Collected Left No matching orders. Show all orders",
+            "width": 1440,
+            "scroll": 0
+          }
+        ],
+        [
+          "Alex + outstanding",
+          {
+            "text": "Crumb Saturday pickups 17 April 2027 (sample) Undo last pickup Open file Download all orders Left to collect All-day totals 6 Rye loaf 13 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 Pickup Customer Product Ordered Collected Left 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 4 0 collected 4 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all 09:00 Alex Chen CR-105 Café pickup · side door. Cardamom bun 3 0 collected 3 left Pick up Apricot tart 3 0 collected 3 left Pick up Collect all",
+            "width": 1440,
+            "scroll": 0
+          }
+        ],
+        [
+          "pickup dialog",
+          "- dialog \"Cardamom bun\":\n  - button \"Close\":\n    - img\n  - paragraph: 08:15, Alex Chen, CR-103\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered, 0 collected, 4 left\n  - text: Pick up now\n  - button \"Decrease quantity\" [disabled]: −\n  - spinbutton \"Pick up now\": \"1\"\n  - button \"Increase quantity\": +\n  - alert\n  - button \"Cancel\"\n  - button \"Pick up\""
+        ],
+        [
+          "picked up two buns on CR-103",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Undo last pickup Open file Download all orders Left to collect All-day totals 6 Rye loaf 11 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 Pickup Customer Product Ordered Collected Left 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 4 2 collected 2 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all 09:00 Alex Chen CR-105 Café pickup · side door. Cardamom bun 3 0 collected 3 left Pick up Apricot tart 3 0 collected 3 left Pick up Collect all CR-103 picked up 2 × Cardamom bun",
+            "details": [
+              "  - button \"Undo last pickup\":",
+              "    - text: Undo last pickup",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 4 ordered\": \"4\"",
+              "          - text: 2 collected 2 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": \"2\"",
+              "          - text: 0 collected 2 left",
+              "          - text: 0 collected 3 left",
+              "          - text: 0 collected 3 left",
+              "- status: CR-103 picked up 2 × Cardamom bun"
+            ]
+          }
+        ],
+        [
+          "attempt 3",
+          "- dialog \"Cardamom bun\":\n  - button \"Close\":\n    - img\n  - paragraph: 08:15, Alex Chen, CR-103\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered, 2 collected, 2 left\n  - text: Pick up now\n  - button \"Decrease quantity\": −\n  - spinbutton \"Pick up now\" [invalid]: \"3\"\n  - button \"Increase quantity\" [disabled]: +\n  - alert: Only 2 left. Pick up 2 or fewer.\n  - button \"Cancel\"\n  - button \"Pick up\""
+        ],
+        [
+          "attempt 1.5",
+          "- dialog \"Cardamom bun\":\n  - button \"Close\":\n    - img\n  - paragraph: 08:15, Alex Chen, CR-103\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered, 2 collected, 2 left\n  - text: Pick up now\n  - button \"Decrease quantity\": −\n  - spinbutton \"Pick up now\" [invalid]: \"1.5\"\n  - button \"Increase quantity\": +\n  - alert: Enter a whole number.\n  - button \"Cancel\"\n  - button \"Pick up\""
+        ],
+        [
+          "attempt 1",
+          "- dialog \"Cardamom bun\":\n  - button \"Close\":\n    - img\n  - paragraph: 08:15, Alex Chen, CR-103\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered, 2 collected, 2 left\n  - text: Quantity ordered\n  - button \"Decrease quantity\" [disabled]: −\n  - spinbutton \"Quantity ordered\" [invalid]: \"1\"\n  - button \"Increase quantity\": +\n  - alert: Already collected 2. Order at least 2.\n  - button \"Cancel\"\n  - button \"Save changes\""
+        ],
+        [
+          "attempt 3.5",
+          "- dialog \"Cardamom bun\":\n  - button \"Close\":\n    - img\n  - paragraph: 08:15, Alex Chen, CR-103\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered, 2 collected, 2 left\n  - text: Quantity ordered\n  - button \"Decrease quantity\": −\n  - spinbutton \"Quantity ordered\" [invalid]: \"3.5\"\n  - button \"Increase quantity\": +\n  - alert: Enter a whole number.\n  - button \"Cancel\"\n  - button \"Save changes\""
+        ],
+        [
+          "correct ordered to 5",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Undo last pickup Open file Download all orders Left to collect All-day totals 6 Rye loaf 12 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 Pickup Customer Product Ordered Collected Left 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 2 collected 3 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all 09:00 Alex Chen CR-105 Café pickup · side door. Cardamom bun 3 0 collected 3 left Pick up Apricot tart 3 0 collected 3 left Pick up Collect all CR-103 updated. Cardamom bun × 5",
+            "details": [
+              "  - button \"Undo last pickup\":",
+              "    - text: Undo last pickup",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": \"5\"",
+              "          - text: 2 collected 3 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": \"2\"",
+              "          - text: 0 collected 2 left",
+              "          - text: 0 collected 3 left",
+              "          - text: 0 collected 3 left",
+              "- status: CR-103 updated. Cardamom bun × 5"
+            ]
+          }
+        ],
+        [
+          "return for one more bun",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Undo last pickup Open file Download all orders Left to collect All-day totals 6 Rye loaf 11 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 Pickup Customer Product Ordered Collected Left 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 3 collected 2 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all 09:00 Alex Chen CR-105 Café pickup · side door. Cardamom bun 3 0 collected 3 left Pick up Apricot tart 3 0 collected 3 left Pick up Collect all CR-103 picked up 1 × Cardamom bun",
+            "details": [
+              "  - button \"Undo last pickup\":",
+              "    - text: Undo last pickup",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": \"5\"",
+              "          - text: 3 collected 2 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": \"2\"",
+              "          - text: 0 collected 2 left",
+              "          - text: 0 collected 3 left",
+              "          - text: 0 collected 3 left",
+              "- status: CR-103 picked up 1 × Cardamom bun"
+            ]
+          }
+        ],
+        [
+          "collect all remaining",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Undo last pickup Open file Download all orders Left to collect All-day totals 4 Rye loaf 9 Cardamom bun 10 Apricot tart All 6 Outstanding 4 Collected 2 Pickup Customer Product Ordered Collected Left 09:00 Alex Chen CR-105 Café pickup · side door. Cardamom bun 3 0 collected 3 left Pick up Apricot tart 3 0 collected 3 left Pick up Collect all CR-103 collected in full",
+            "details": [
+              "  - button \"Undo last pickup\":",
+              "    - text: Undo last pickup",
+              "          - text: 0 collected 3 left",
+              "          - text: 0 collected 3 left",
+              "- status: CR-103 collected in full"
+            ]
+          }
+        ],
+        [
+          "CR-103 + collected",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Undo last pickup Open file Download all orders Left to collect All-day totals 4 Rye loaf 9 Cardamom bun 10 Apricot tart All 6 Outstanding 4 Collected 2 Pickup Customer Product Ordered Collected Left 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 5 collected 0 left Rye loaf 2 2 collected 0 left Collected CR-103 collected in full",
+            "details": [
+              "  - button \"Undo last pickup\":",
+              "    - text: Undo last pickup",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": \"5\"",
+              "          - text: 5 collected 0 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": \"2\"",
+              "          - text: 2 collected 0 left",
+              "- status: CR-103 collected in full"
+            ]
+          }
+        ],
+        [
+          "reopened after collect all",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Undo last pickup Open file Download all orders Left to collect All-day totals 4 Rye loaf 9 Cardamom bun 10 Apricot tart All 6 Outstanding 4 Collected 2 Pickup Customer Product Ordered Collected Left 07:30 Lou Park CR-101 Two small bags. Rye loaf 2 2 collected 0 left Cardamom bun 2 2 collected 0 left Collected 08:00 Kim Rowan CR-102 Tarts in a flat box. Rye loaf 1 0 collected 1 left Pick up Apricot tart 4 0 collected 4 left Pick up Collect all 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 5 collected 0 left Rye loaf 2 2 collected 0 left Collected 08:30 Zoë Huang CR-104 Write \"For Léa\" on the box. Cardamom bun 6 0 collected 6 left Pick up Apricot tart 2 0 collected 2 left Pick up Collect all 09:00 Alex Chen CR-105 Café pickup · side door. Cardamom bun 3 0 collected 3 left Pick up Apricot tart 3 0 collected 3 left Pick up Collect all 09:15 Noah Díaz CR-106 No slicing, please. Rye loaf 3 0 collected 3 left Pick up Apricot tart 1 0 collected 1 left Pick up Collect all",
+            "details": [
+              "  - button \"Undo last pickup\":",
+              "    - text: Undo last pickup",
+              "          - text: 2 collected 0 left",
+              "          - text: 2 collected 0 left",
+              "          - text: 0 collected 1 left",
+              "          - text: 0 collected 4 left",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": \"5\"",
+              "          - text: 5 collected 0 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": \"2\"",
+              "          - text: 2 collected 0 left"
+            ]
+          }
+        ],
+        [
+          "undo all after reload",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Undo last pickup Open file Download all orders Left to collect All-day totals 6 Rye loaf 11 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 Pickup Customer Product Ordered Collected Left 07:30 Lou Park CR-101 Two small bags. Rye loaf 2 2 collected 0 left Cardamom bun 2 2 collected 0 left Collected 08:00 Kim Rowan CR-102 Tarts in a flat box. Rye loaf 1 0 collected 1 left Pick up Apricot tart 4 0 collected 4 left Pick up Collect all 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 3 collected 2 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all 08:30 Zoë Huang CR-104 Write \"For Léa\" on the box. Cardamom bun 6 0 collected 6 left Pick up Apricot tart 2 0 collected 2 left Pick up Collect all 09:00 Alex Chen CR-105 Café pickup · side door. Cardamom bun 3 0 collected 3 left Pick up Apricot tart 3 0 collected 3 left Pick up Collect all 09:15 Noah Díaz CR-106 No slicing, please. Rye loaf 3 0 collected 3 left Pick up Apricot tart 1 0 collected 1 left Pick up Collect all Undid last pickup for CR-103",
+            "details": [
+              "  - button \"Undo last pickup\" [disabled]:",
+              "    - text: Undo last pickup",
+              "          - text: 2 collected 0 left",
+              "          - text: 2 collected 0 left",
+              "          - text: 0 collected 1 left",
+              "          - text: 0 collected 4 left",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": \"5\"",
+              "          - text: 3 collected 2 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": \"2\"",
+              "          - text: 0 collected 2 left"
+            ]
+          }
+        ],
+        [
+          "verify quantities after undo",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Undo last pickup Open file Download all orders Left to collect All-day totals 6 Rye loaf 11 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 Pickup Customer Product Ordered Collected Left 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 3 collected 2 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all Undid last pickup for CR-103",
+            "details": [
+              "  - button \"Undo last pickup\" [disabled]:",
+              "    - text: Undo last pickup",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": \"5\"",
+              "          - text: 3 collected 2 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": \"2\"",
+              "          - text: 0 collected 2 left",
+              "- status: Undid last pickup for CR-103"
+            ]
+          }
+        ],
+        [
+          "download",
+          [
+            "CRUMB-20270417.json",
+            "A-desktop-orders.json"
+          ]
+        ],
+        [
+          "fresh client receives all orders",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Undo last pickup Open file Download all orders Left to collect All-day totals 6 Rye loaf 11 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 Pickup Customer Product Ordered Collected Left 07:30 Lou Park CR-101 Two small bags. Rye loaf 2 2 collected 0 left Cardamom bun 2 2 collected 0 left Collected 08:00 Kim Rowan CR-102 Tarts in a flat box. Rye loaf 1 0 collected 1 left Pick up Apricot tart 4 0 collected 4 left Pick up Collect all 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 3 collected 2 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all 08:30 Zoë Huang CR-104 Write \"For Léa\" on the box. Cardamom bun 6 0 collected 6 left Pick up Apricot tart 2 0 collected 2 left Pick up Collect all 09:00 Alex Chen CR-105 Café pickup · side door. Cardamom bun 3 0 collected 3 left Pick up Apricot tart 3 0 collected 3 left Pick up Collect all 09:15 Noah Díaz CR-106 No slicing, please. Rye loaf 3 0 collected 3 left Pick up Apricot tart 1 0 collected 1 left Pick up Collect all Opened CRUMB-20270417",
+            "details": [
+              "  - button \"Undo last pickup\" [disabled]:",
+              "    - text: Undo last pickup",
+              "          - text: 2 collected 0 left",
+              "          - text: 2 collected 0 left",
+              "          - text: 0 collected 1 left",
+              "          - text: 0 collected 4 left",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": \"5\"",
+              "          - text: 3 collected 2 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": \"2\"",
+              "          - text: 0 collected 2 left"
+            ]
+          }
+        ],
+        [
+          "imported CR-103",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Undo last pickup Open file Download all orders Left to collect All-day totals 6 Rye loaf 11 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 Pickup Customer Product Ordered Collected Left 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 3 collected 2 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all Opened CRUMB-20270417",
+            "details": [
+              "  - button \"Undo last pickup\" [disabled]:",
+              "    - text: Undo last pickup",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": \"5\"",
+              "          - text: 3 collected 2 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": \"2\"",
+              "          - text: 0 collected 2 left",
+              "- status: Opened CRUMB-20270417"
+            ]
+          }
+        ],
+        [
+          "next shift records one bun",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Undo last pickup Open file Download all orders Left to collect All-day totals 6 Rye loaf 10 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 Pickup Customer Product Ordered Collected Left 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 4 collected 1 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all CR-103 picked up 1 × Cardamom bun",
+            "details": [
+              "  - button \"Undo last pickup\":",
+              "    - text: Undo last pickup",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": \"5\"",
+              "          - text: 4 collected 1 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": \"2\"",
+              "          - text: 0 collected 2 left",
+              "- status: CR-103 picked up 1 × Cardamom bun"
+            ]
+          }
+        ],
+        [
+          "download",
+          [
+            "CRUMB-20270417.json",
+            "A-desktop-continued.json"
+          ]
+        ]
+      ]
+    },
+    {
+      "side": "A",
+      "view": "short",
+      "events": [
+        [
+          "initial",
+          {
+            "text": "Crumb Saturday pickups 17 April 2027 (sample) Left to collect All-day totals 6 Rye loaf 13 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 07:30 Lou Park CR-101 Two small bags. Rye loaf 2 2 collected 0 left Cardamom bun 2 2 collected 0 left Collected 08:00 Kim Rowan CR-102 Tarts in a flat box. Rye loaf 1 0 collected 1 left Pick up Apricot tart 4 0 collected 4 left Pick up Collect all 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 4 0 collected 4 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all 08:30 Zoë Huang CR-104 Write \"For Léa\" on the box. Cardamom bun 6 0 collected 6 left Pick up Apricot tart 2 0 collected 2 left Pick up Collect all 09:00 Alex Chen CR-105 Café pickup · side door. Cardamom bun 3 0 collected 3 left Pick up Apricot tart 3 0 collected 3 left Pick up Collect all 09:15 Noah Díaz CR-106 No slicing, please. Rye loaf 3 0 collected 3 left Pick up Apricot tart 1 0 collected 1 left Pick up Collect all",
+            "width": 320,
+            "scroll": 0
+          }
+        ],
+        [
+          "Alex + collected",
+          {
+            "text": "Crumb Saturday pickups 17 April 2027 (sample) Left to collect All-day totals 6 Rye loaf 13 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 No matching orders. Show all orders",
+            "width": 320,
+            "scroll": 0
+          }
+        ],
+        [
+          "Alex + outstanding",
+          {
+            "text": "Crumb Saturday pickups 17 April 2027 (sample) Left to collect All-day totals 6 Rye loaf 13 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 4 0 collected 4 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all 09:00 Alex Chen CR-105 Café pickup · side door. Cardamom bun 3 0 collected 3 left Pick up Apricot tart 3 0 collected 3 left Pick up Collect all",
+            "width": 320,
+            "scroll": 0
+          }
+        ],
+        [
+          "pickup dialog",
+          "- dialog \"Cardamom bun\":\n  - button \"Close\":\n    - img\n  - paragraph: 08:15, Alex Chen, CR-103\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered, 0 collected, 4 left\n  - text: Pick up now\n  - button \"Decrease quantity\" [disabled]: −\n  - spinbutton \"Pick up now\": \"1\"\n  - button \"Increase quantity\": +\n  - alert\n  - button \"Cancel\"\n  - button \"Pick up\""
+        ],
+        [
+          "picked up two buns on CR-103",
+          {
+            "width": 320,
+            "scroll": 281,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Left to collect All-day totals 6 Rye loaf 11 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 4 2 collected 2 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all 09:00 Alex Chen CR-105 Café pickup · side door. Cardamom bun 3 0 collected 3 left Pick up Apricot tart 3 0 collected 3 left Pick up Collect all CR-103 picked up 2 × Cardamom bun",
+            "details": [
+              "  - button \"Undo last pickup\":",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 4 ordered\": 4 ordered",
+              "          - text: 2 collected 2 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": 2 ordered",
+              "          - text: 0 collected 2 left",
+              "          - text: 0 collected 3 left",
+              "          - text: 0 collected 3 left",
+              "- status: CR-103 picked up 2 × Cardamom bun"
+            ]
+          }
+        ],
+        [
+          "attempt 3",
+          "- dialog \"Cardamom bun\":\n  - button \"Close\":\n    - img\n  - paragraph: 08:15, Alex Chen, CR-103\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered, 2 collected, 2 left\n  - text: Pick up now\n  - button \"Decrease quantity\": −\n  - spinbutton \"Pick up now\" [invalid]: \"3\"\n  - button \"Increase quantity\" [disabled]: +\n  - alert: Only 2 left. Pick up 2 or fewer.\n  - button \"Cancel\"\n  - button \"Pick up\""
+        ],
+        [
+          "attempt 1.5",
+          "- dialog \"Cardamom bun\":\n  - button \"Close\":\n    - img\n  - paragraph: 08:15, Alex Chen, CR-103\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered, 2 collected, 2 left\n  - text: Pick up now\n  - button \"Decrease quantity\": −\n  - spinbutton \"Pick up now\" [invalid]: \"1.5\"\n  - button \"Increase quantity\": +\n  - alert: Enter a whole number.\n  - button \"Cancel\"\n  - button \"Pick up\""
+        ],
+        [
+          "attempt 1",
+          "- dialog \"Cardamom bun\":\n  - button \"Close\":\n    - img\n  - paragraph: 08:15, Alex Chen, CR-103\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered, 2 collected, 2 left\n  - text: Quantity ordered\n  - button \"Decrease quantity\" [disabled]: −\n  - spinbutton \"Quantity ordered\" [invalid]: \"1\"\n  - button \"Increase quantity\": +\n  - alert: Already collected 2. Order at least 2.\n  - button \"Cancel\"\n  - button \"Save changes\""
+        ],
+        [
+          "attempt 3.5",
+          "- dialog \"Cardamom bun\":\n  - button \"Close\":\n    - img\n  - paragraph: 08:15, Alex Chen, CR-103\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered, 2 collected, 2 left\n  - text: Quantity ordered\n  - button \"Decrease quantity\": −\n  - spinbutton \"Quantity ordered\" [invalid]: \"3.5\"\n  - button \"Increase quantity\": +\n  - alert: Enter a whole number.\n  - button \"Cancel\"\n  - button \"Save changes\""
+        ],
+        [
+          "correct ordered to 5",
+          {
+            "width": 320,
+            "scroll": 281,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Left to collect All-day totals 6 Rye loaf 12 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 2 collected 3 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all 09:00 Alex Chen CR-105 Café pickup · side door. Cardamom bun 3 0 collected 3 left Pick up Apricot tart 3 0 collected 3 left Pick up Collect all CR-103 updated. Cardamom bun × 5",
+            "details": [
+              "  - button \"Undo last pickup\":",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": 5 ordered",
+              "          - text: 2 collected 3 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": 2 ordered",
+              "          - text: 0 collected 2 left",
+              "          - text: 0 collected 3 left",
+              "          - text: 0 collected 3 left",
+              "- status: CR-103 updated. Cardamom bun × 5"
+            ]
+          }
+        ],
+        [
+          "return for one more bun",
+          {
+            "width": 320,
+            "scroll": 281,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Left to collect All-day totals 6 Rye loaf 11 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 3 collected 2 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all 09:00 Alex Chen CR-105 Café pickup · side door. Cardamom bun 3 0 collected 3 left Pick up Apricot tart 3 0 collected 3 left Pick up Collect all CR-103 picked up 1 × Cardamom bun",
+            "details": [
+              "  - button \"Undo last pickup\":",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": 5 ordered",
+              "          - text: 3 collected 2 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": 2 ordered",
+              "          - text: 0 collected 2 left",
+              "          - text: 0 collected 3 left",
+              "          - text: 0 collected 3 left",
+              "- status: CR-103 picked up 1 × Cardamom bun"
+            ]
+          }
+        ],
+        [
+          "collect all remaining",
+          {
+            "width": 320,
+            "scroll": 175,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Left to collect All-day totals 4 Rye loaf 9 Cardamom bun 10 Apricot tart All 6 Outstanding 4 Collected 2 09:00 Alex Chen CR-105 Café pickup · side door. Cardamom bun 3 0 collected 3 left Pick up Apricot tart 3 0 collected 3 left Pick up Collect all CR-103 collected in full",
+            "details": [
+              "  - button \"Undo last pickup\":",
+              "          - text: 0 collected 3 left",
+              "          - text: 0 collected 3 left",
+              "- status: CR-103 collected in full"
+            ]
+          }
+        ],
+        [
+          "CR-103 + collected",
+          {
+            "width": 320,
+            "scroll": 154,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Left to collect All-day totals 4 Rye loaf 9 Cardamom bun 10 Apricot tart All 6 Outstanding 4 Collected 2 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 5 collected 0 left Rye loaf 2 2 collected 0 left Collected CR-103 collected in full",
+            "details": [
+              "  - button \"Undo last pickup\":",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": 5 ordered",
+              "          - text: 5 collected 0 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": 2 ordered",
+              "          - text: 2 collected 0 left",
+              "- status: CR-103 collected in full"
+            ]
+          }
+        ],
+        [
+          "reopened after collect all",
+          {
+            "width": 320,
+            "scroll": 154,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Left to collect All-day totals 4 Rye loaf 9 Cardamom bun 10 Apricot tart All 6 Outstanding 4 Collected 2 07:30 Lou Park CR-101 Two small bags. Rye loaf 2 2 collected 0 left Cardamom bun 2 2 collected 0 left Collected 08:00 Kim Rowan CR-102 Tarts in a flat box. Rye loaf 1 0 collected 1 left Pick up Apricot tart 4 0 collected 4 left Pick up Collect all 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 5 collected 0 left Rye loaf 2 2 collected 0 left Collected 08:30 Zoë Huang CR-104 Write \"For Léa\" on the box. Cardamom bun 6 0 collected 6 left Pick up Apricot tart 2 0 collected 2 left Pick up Collect all 09:00 Alex Chen CR-105 Café pickup · side door. Cardamom bun 3 0 collected 3 left Pick up Apricot tart 3 0 collected 3 left Pick up Collect all 09:15 Noah Díaz CR-106 No slicing, please. Rye loaf 3 0 collected 3 left Pick up Apricot tart 1 0 collected 1 left Pick up Collect all",
+            "details": [
+              "  - button \"Undo last pickup\":",
+              "          - text: 2 collected 0 left",
+              "          - text: 2 collected 0 left",
+              "          - text: 0 collected 1 left",
+              "          - text: 0 collected 4 left",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": 5 ordered",
+              "          - text: 5 collected 0 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": 2 ordered",
+              "          - text: 2 collected 0 left",
+              "          - text: 0 collected 6 left"
+            ]
+          }
+        ],
+        [
+          "undo all after reload",
+          {
+            "width": 320,
+            "scroll": 406,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Left to collect All-day totals 6 Rye loaf 11 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 07:30 Lou Park CR-101 Two small bags. Rye loaf 2 2 collected 0 left Cardamom bun 2 2 collected 0 left Collected 08:00 Kim Rowan CR-102 Tarts in a flat box. Rye loaf 1 0 collected 1 left Pick up Apricot tart 4 0 collected 4 left Pick up Collect all 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 3 collected 2 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all 08:30 Zoë Huang CR-104 Write \"For Léa\" on the box. Cardamom bun 6 0 collected 6 left Pick up Apricot tart 2 0 collected 2 left Pick up Collect all 09:00 Alex Chen CR-105 Café pickup · side door. Cardamom bun 3 0 collected 3 left Pick up Apricot tart 3 0 collected 3 left Pick up Collect all 09:15 Noah Díaz CR-106 No slicing, please. Rye loaf 3 0 collected 3 left Pick up Apricot tart 1 0 collected 1 left Pick up Collect all Undid last pickup for CR-103",
+            "details": [
+              "  - button \"Undo last pickup\" [disabled]:",
+              "          - text: 2 collected 0 left",
+              "          - text: 2 collected 0 left",
+              "          - text: 0 collected 1 left",
+              "          - text: 0 collected 4 left",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": 5 ordered",
+              "          - text: 3 collected 2 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": 2 ordered",
+              "          - text: 0 collected 2 left",
+              "          - text: 0 collected 6 left"
+            ]
+          }
+        ],
+        [
+          "verify quantities after undo",
+          {
+            "width": 320,
+            "scroll": 195,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Left to collect All-day totals 6 Rye loaf 11 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 3 collected 2 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all Undid last pickup for CR-103",
+            "details": [
+              "  - button \"Undo last pickup\" [disabled]:",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": 5 ordered",
+              "          - text: 3 collected 2 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": 2 ordered",
+              "          - text: 0 collected 2 left",
+              "- status: Undid last pickup for CR-103"
+            ]
+          }
+        ],
+        [
+          "download",
+          [
+            "CRUMB-20270417.json",
+            "A-short-orders.json"
+          ]
+        ],
+        [
+          "fresh client receives all orders",
+          {
+            "width": 320,
+            "scroll": 0,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Left to collect All-day totals 6 Rye loaf 11 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 07:30 Lou Park CR-101 Two small bags. Rye loaf 2 2 collected 0 left Cardamom bun 2 2 collected 0 left Collected 08:00 Kim Rowan CR-102 Tarts in a flat box. Rye loaf 1 0 collected 1 left Pick up Apricot tart 4 0 collected 4 left Pick up Collect all 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 3 collected 2 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all 08:30 Zoë Huang CR-104 Write \"For Léa\" on the box. Cardamom bun 6 0 collected 6 left Pick up Apricot tart 2 0 collected 2 left Pick up Collect all 09:00 Alex Chen CR-105 Café pickup · side door. Cardamom bun 3 0 collected 3 left Pick up Apricot tart 3 0 collected 3 left Pick up Collect all 09:15 Noah Díaz CR-106 No slicing, please. Rye loaf 3 0 collected 3 left Pick up Apricot tart 1 0 collected 1 left Pick up Collect all Opened CRUMB-20270417",
+            "details": [
+              "  - button \"Undo last pickup\" [disabled]:",
+              "          - text: 2 collected 0 left",
+              "          - text: 2 collected 0 left",
+              "          - text: 0 collected 1 left",
+              "          - text: 0 collected 4 left",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": 5 ordered",
+              "          - text: 3 collected 2 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": 2 ordered",
+              "          - text: 0 collected 2 left",
+              "          - text: 0 collected 6 left"
+            ]
+          }
+        ],
+        [
+          "imported CR-103",
+          {
+            "width": 320,
+            "scroll": 0,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Left to collect All-day totals 6 Rye loaf 11 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 3 collected 2 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all Opened CRUMB-20270417",
+            "details": [
+              "  - button \"Undo last pickup\" [disabled]:",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": 5 ordered",
+              "          - text: 3 collected 2 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": 2 ordered",
+              "          - text: 0 collected 2 left",
+              "- status: Opened CRUMB-20270417"
+            ]
+          }
+        ],
+        [
+          "next shift records one bun",
+          {
+            "width": 320,
+            "scroll": 195,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Left to collect All-day totals 6 Rye loaf 10 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 4 collected 1 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all CR-103 picked up 1 × Cardamom bun",
+            "details": [
+              "  - button \"Undo last pickup\":",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": 5 ordered",
+              "          - text: 4 collected 1 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": 2 ordered",
+              "          - text: 0 collected 2 left",
+              "- status: CR-103 picked up 1 × Cardamom bun"
+            ]
+          }
+        ],
+        [
+          "download",
+          [
+            "CRUMB-20270417.json",
+            "A-short-continued.json"
+          ]
+        ]
+      ]
+    },
+    {
+      "side": "A",
+      "view": "mobile",
+      "events": [
+        [
+          "existing crumb_pickup_v1 with one bun taken",
+          {
+            "width": 390,
+            "scroll": 0,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Left to collect All-day totals 6 Rye loaf 12 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 4 1 collected 3 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all",
+            "details": [
+              "  - button \"Undo last pickup\" [disabled]:",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 4 ordered\": 4 ordered",
+              "          - text: 1 collected 3 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": 2 ordered",
+              "          - text: 0 collected 2 left"
+            ]
+          }
+        ],
+        [
+          "mobile pickup followed by order correction to 5",
+          {
+            "width": 390,
+            "scroll": 0,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Left to collect All-day totals 6 Rye loaf 12 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 2 collected 3 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all CR-103 updated. Cardamom bun × 5",
+            "details": [
+              "  - button \"Undo last pickup\":",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": 5 ordered",
+              "          - text: 2 collected 3 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": 2 ordered",
+              "          - text: 0 collected 2 left",
+              "- status: CR-103 updated. Cardamom bun × 5"
+            ]
+          }
+        ],
+        [
+          "mobile picked one, reloaded and undid",
+          {
+            "width": 390,
+            "scroll": 47,
+            "lines": "Crumb Saturday pickups 17 April 2027 (sample) Left to collect All-day totals 6 Rye loaf 13 Cardamom bun 10 Apricot tart All 6 Outstanding 5 Collected 1 08:15 Alex Chen CR-103 Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 1 collected 4 left Pick up Rye loaf 2 0 collected 2 left Pick up Collect all Undid last pickup for CR-103",
+            "details": [
+              "  - button \"Undo last pickup\" [disabled]:",
+              "          - button \"Edit ordered quantity for Cardamom bun for CR-103, 5 ordered\": 5 ordered",
+              "          - text: 1 collected 4 left",
+              "          - button \"Edit ordered quantity for Rye loaf for CR-103, 2 ordered\": 2 ordered",
+              "          - text: 0 collected 2 left",
+              "- status: Undid last pickup for CR-103"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "side": "B",
+      "view": "desktop",
+      "events": [
+        [
+          "initial",
+          {
+            "text": "Crumb Pickups Undo pickup Open JSON Download all orders Left today Sat, 17 Apr 2027 6 Rye loaf 13 Cardamom bun 10 Apricot tart All orders Outstanding Collected 07:30 Lou Park CR-101 Collected 08:00 Kim Rowan CR-102 5 left 08:15 Alex Chen CR-103 6 left 08:30 Zoë Huang CR-104 8 left 09:00 Alex Chen CR-105 6 left 09:15 Noah Díaz CR-106 4 left CR-102 08:00 Kim Rowan Tarts in a flat box. Rye loaf 1 ordered 0 picked up 1 left Pick up Apricot tart 4 ordered 0 picked up 4 left Pick up Collect all 5 remaining",
+            "width": 1440,
+            "scroll": 0
+          }
+        ],
+        [
+          "tab to search",
+          [
+            [
+              "Open JSON orders",
+              "rgb(255, 219, 135) solid 3px",
+              "none",
+              true
+            ],
+            [
+              "Download all orders as JSON",
+              "rgb(255, 219, 135) solid 3px",
+              "none",
+              true
+            ],
+            [
+              "Search orders by customer or order number",
+              "rgb(159, 65, 4) solid 3px",
+              "none",
+              true
+            ]
+          ]
+        ],
+        [
+          "Alex + collected",
+          {
+            "text": "Crumb Pickups Undo pickup Open JSON Download all orders Left today Sat, 17 Apr 2027 6 Rye loaf 13 Cardamom bun 10 Apricot tart All orders Outstanding Collected No matching orders. Show all orders",
+            "width": 1440,
+            "scroll": 0
+          }
+        ],
+        [
+          "Alex + outstanding",
+          {
+            "text": "Crumb Pickups Undo pickup Open JSON Download all orders Left today Sat, 17 Apr 2027 6 Rye loaf 13 Cardamom bun 10 Apricot tart All orders Outstanding Collected 08:15 Alex Chen CR-103 6 left 09:00 Alex Chen CR-105 6 left CR-103 08:15 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 4 ordered 0 picked up 4 left Pick up Rye loaf 2 ordered 0 picked up 2 left Pick up Collect all 6 remaining",
+            "width": 1440,
+            "scroll": 0
+          }
+        ],
+        [
+          "pickup dialog",
+          "- dialog \"Cardamom bun\":\n  - paragraph: CR-103 · 08:15 · Alex Chen\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered · 0 picked up · 4 left\n  - text: Quantity to pick up\n  - button \"Decrease quantity\" [disabled]\n  - textbox \"Quantity to pick up\": \"1\"\n  - button \"Increase quantity\"\n  - paragraph: Enter a whole number from 1 to 4.\n  - alert\n  - contentinfo:\n    - button \"Cancel\"\n    - button \"Record pickup\""
+        ],
+        [
+          "picked up two buns on CR-103",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Pickups Undo pickup · CR-103 Open JSON Download all orders Left today Sat, 17 Apr 2027 6 Rye loaf 11 Cardamom bun 10 Apricot tart All orders Outstanding Collected 08:15 Alex Chen CR-103 4 left 09:00 Alex Chen CR-105 6 left CR-103 08:15 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 4 ordered 2 picked up 2 left Pick up Rye loaf 2 ordered 0 picked up 2 left Pick up Collect all 4 remaining CR-103 · 2 × Cardamom bun picked up.",
+            "details": [
+              "    - button \"Undo pickup · CR-103 · 2 × Cardamom bun\": Undo pickup · CR-103",
+              "          - button \"Edit 4 ordered · Cardamom bun · CR-103 · Alex Chen 08:15\": 4 ordered",
+              "          - text: 2 picked up",
+              "          - button \"Edit 2 ordered · Rye loaf · CR-103 · Alex Chen 08:15\": 2 ordered",
+              "          - text: 0 picked up",
+              "  - status: CR-103 · 2 × Cardamom bun picked up."
+            ]
+          }
+        ],
+        [
+          "attempt 3",
+          "- dialog \"Cardamom bun\":\n  - paragraph: CR-103 · 08:15 · Alex Chen\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered · 2 picked up · 2 left\n  - text: Quantity to pick up\n  - button \"Decrease quantity\"\n  - textbox \"Quantity to pick up\" [invalid]: \"3\"\n  - button \"Increase quantity\" [disabled]\n  - paragraph: Enter a whole number from 1 to 2.\n  - alert: Only 2 left. Pick up 2 or fewer.\n  - contentinfo:\n    - button \"Cancel\"\n    - button \"Record pickup\""
+        ],
+        [
+          "attempt 1.5",
+          "- dialog \"Cardamom bun\":\n  - paragraph: CR-103 · 08:15 · Alex Chen\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered · 2 picked up · 2 left\n  - text: Quantity to pick up\n  - button \"Decrease quantity\"\n  - textbox \"Quantity to pick up\" [invalid]: \"1.5\"\n  - button \"Increase quantity\"\n  - paragraph: Enter a whole number from 1 to 2.\n  - alert: Enter a positive whole number.\n  - contentinfo:\n    - button \"Cancel\"\n    - button \"Record pickup\""
+        ],
+        [
+          "attempt 1",
+          "- dialog \"Cardamom bun\":\n  - paragraph: CR-103 · 08:15 · Alex Chen\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered · 2 picked up · 2 left\n  - text: Quantity ordered\n  - button \"Decrease quantity\" [disabled]\n  - textbox \"Quantity ordered\" [invalid]: \"1\"\n  - button \"Increase quantity\"\n  - paragraph: Minimum 2 · already picked up\n  - alert: 2 already picked up. Order at least 2.\n  - contentinfo:\n    - button \"Cancel\"\n    - button \"Save quantity\""
+        ],
+        [
+          "attempt 3.5",
+          "- dialog \"Cardamom bun\":\n  - paragraph: CR-103 · 08:15 · Alex Chen\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered · 2 picked up · 2 left\n  - text: Quantity ordered\n  - button \"Decrease quantity\"\n  - textbox \"Quantity ordered\" [invalid]: \"3.5\"\n  - button \"Increase quantity\"\n  - paragraph: Minimum 2 · already picked up\n  - alert: Enter a whole number of 2 or more.\n  - contentinfo:\n    - button \"Cancel\"\n    - button \"Save quantity\""
+        ],
+        [
+          "correct ordered to 5",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Pickups Undo pickup · CR-103 Open JSON Download all orders Left today Sat, 17 Apr 2027 6 Rye loaf 12 Cardamom bun 10 Apricot tart All orders Outstanding Collected 08:15 Alex Chen CR-103 5 left 09:00 Alex Chen CR-105 6 left CR-103 08:15 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 ordered 2 picked up 3 left Pick up Rye loaf 2 ordered 0 picked up 2 left Pick up Collect all 5 remaining CR-103 · Cardamom bun: 5 ordered.",
+            "details": [
+              "    - button \"Undo pickup · CR-103 · 2 × Cardamom bun\": Undo pickup · CR-103",
+              "          - button \"Edit 5 ordered · Cardamom bun · CR-103 · Alex Chen 08:15\": 5 ordered",
+              "          - text: 2 picked up",
+              "          - button \"Edit 2 ordered · Rye loaf · CR-103 · Alex Chen 08:15\": 2 ordered",
+              "          - text: 0 picked up",
+              "  - status: \"CR-103 · Cardamom bun: 5 ordered.\""
+            ]
+          }
+        ],
+        [
+          "return for one more bun",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Pickups Undo pickup · CR-103 Open JSON Download all orders Left today Sat, 17 Apr 2027 6 Rye loaf 11 Cardamom bun 10 Apricot tart All orders Outstanding Collected 08:15 Alex Chen CR-103 4 left 09:00 Alex Chen CR-105 6 left CR-103 08:15 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 ordered 3 picked up 2 left Pick up Rye loaf 2 ordered 0 picked up 2 left Pick up Collect all 4 remaining CR-103 · 1 × Cardamom bun picked up.",
+            "details": [
+              "    - button \"Undo pickup · CR-103 · 1 × Cardamom bun\": Undo pickup · CR-103",
+              "          - button \"Edit 5 ordered · Cardamom bun · CR-103 · Alex Chen 08:15\": 5 ordered",
+              "          - text: 3 picked up",
+              "          - button \"Edit 2 ordered · Rye loaf · CR-103 · Alex Chen 08:15\": 2 ordered",
+              "          - text: 0 picked up",
+              "  - status: CR-103 · 1 × Cardamom bun picked up."
+            ]
+          }
+        ],
+        [
+          "collect all remaining",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Pickups Undo pickup · CR-103 Open JSON Download all orders Left today Sat, 17 Apr 2027 4 Rye loaf 9 Cardamom bun 10 Apricot tart All orders Outstanding Collected CR-103 · 4 items picked up. 09:00 Alex Chen CR-105 6 left CR-105 09:00 Alex Chen Café pickup · side door. Cardamom bun 3 ordered 0 picked up 3 left Pick up Apricot tart 3 ordered 0 picked up 3 left Pick up Collect all 6 remaining",
+            "details": [
+              "    - button \"Undo pickup · CR-103 · 4 items\": Undo pickup · CR-103",
+              "    - status: CR-103 · 4 items picked up.",
+              "          - text: 0 picked up",
+              "          - text: 0 picked up"
+            ]
+          }
+        ],
+        [
+          "CR-103 + collected",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Pickups Undo pickup · CR-103 Open JSON Download all orders Left today Sat, 17 Apr 2027 4 Rye loaf 9 Cardamom bun 10 Apricot tart All orders Outstanding Collected 08:15 Alex Chen CR-103 Collected CR-103 08:15 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 ordered 5 picked up 0 left Collected Rye loaf 2 ordered 2 picked up 0 left Collected Order collected",
+            "details": [
+              "    - button \"Undo pickup · CR-103 · 4 items\": Undo pickup · CR-103",
+              "          - button \"Edit 5 ordered · Cardamom bun · CR-103 · Alex Chen 08:15\": 5 ordered",
+              "          - text: 5 picked up",
+              "          - button \"Edit 2 ordered · Rye loaf · CR-103 · Alex Chen 08:15\": 2 ordered",
+              "          - text: 2 picked up"
+            ]
+          }
+        ],
+        [
+          "reopened after collect all",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Pickups Undo pickup · CR-103 Open JSON Download all orders Left today Sat, 17 Apr 2027 4 Rye loaf 9 Cardamom bun 10 Apricot tart All orders Outstanding Collected 07:30 Lou Park CR-101 Collected 08:00 Kim Rowan CR-102 5 left 08:15 Alex Chen CR-103 Collected 08:30 Zoë Huang CR-104 8 left 09:00 Alex Chen CR-105 6 left 09:15 Noah Díaz CR-106 4 left CR-102 08:00 Kim Rowan Tarts in a flat box. Rye loaf 1 ordered 0 picked up 1 left Pick up Apricot tart 4 ordered 0 picked up 4 left Pick up Collect all 5 remaining",
+            "details": [
+              "    - button \"Undo pickup · CR-103 · 4 items\": Undo pickup · CR-103",
+              "          - text: 0 picked up",
+              "          - text: 0 picked up"
+            ]
+          }
+        ],
+        [
+          "undo all after reload",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Pickups Undo pickup Open JSON Download all orders Left today Sat, 17 Apr 2027 6 Rye loaf 11 Cardamom bun 10 Apricot tart All orders Outstanding Collected 07:30 Lou Park CR-101 Collected 08:00 Kim Rowan CR-102 5 left 08:15 Alex Chen CR-103 4 left 08:30 Zoë Huang CR-104 8 left 09:00 Alex Chen CR-105 6 left 09:15 Noah Díaz CR-106 4 left CR-103 08:15 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 ordered 3 picked up 2 left Pick up Rye loaf 2 ordered 0 picked up 2 left Pick up Collect all 4 remaining Undone · CR-103 · 4 items",
+            "details": [
+              "    - button \"Undo pickup\" [disabled]",
+              "          - button \"Edit 5 ordered · Cardamom bun · CR-103 · Alex Chen 08:15\": 5 ordered",
+              "          - text: 3 picked up",
+              "          - button \"Edit 2 ordered · Rye loaf · CR-103 · Alex Chen 08:15\": 2 ordered",
+              "          - text: 0 picked up",
+              "  - status: Undone · CR-103 · 4 items"
+            ]
+          }
+        ],
+        [
+          "verify quantities after undo",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Pickups Undo pickup Open JSON Download all orders Left today Sat, 17 Apr 2027 6 Rye loaf 11 Cardamom bun 10 Apricot tart All orders Outstanding Collected 08:15 Alex Chen CR-103 4 left CR-103 08:15 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 ordered 3 picked up 2 left Pick up Rye loaf 2 ordered 0 picked up 2 left Pick up Collect all 4 remaining",
+            "details": [
+              "    - button \"Undo pickup\" [disabled]",
+              "          - button \"Edit 5 ordered · Cardamom bun · CR-103 · Alex Chen 08:15\": 5 ordered",
+              "          - text: 3 picked up",
+              "          - button \"Edit 2 ordered · Rye loaf · CR-103 · Alex Chen 08:15\": 2 ordered",
+              "          - text: 0 picked up"
+            ]
+          }
+        ],
+        [
+          "download",
+          [
+            "CRUMB-20270417.json",
+            "B-desktop-orders.json"
+          ]
+        ],
+        [
+          "open prompt",
+          "- dialog \"Open these orders?\":\n  - heading \"Open these orders?\" [level=2]\n  - paragraph: CRUMB-20270417 · Sat, 17 Apr 2027 · 6 orders\n  - paragraph: Opening this file replaces the orders and pickup undo saved in this browser.\n  - alert\n  - contentinfo:\n    - button \"Cancel\"\n    - button \"Open orders\""
+        ],
+        [
+          "fresh client receives all orders",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Pickups Undo pickup Open JSON Download all orders Left today Sat, 17 Apr 2027 6 Rye loaf 11 Cardamom bun 10 Apricot tart All orders Outstanding Collected Opened CRUMB-20270417 · 6 orders. 07:30 Lou Park CR-101 Collected 08:00 Kim Rowan CR-102 5 left 08:15 Alex Chen CR-103 4 left 08:30 Zoë Huang CR-104 8 left 09:00 Alex Chen CR-105 6 left 09:15 Noah Díaz CR-106 4 left CR-102 08:00 Kim Rowan Tarts in a flat box. Rye loaf 1 ordered 0 picked up 1 left Pick up Apricot tart 4 ordered 0 picked up 4 left Pick up Collect all 5 remaining",
+            "details": [
+              "    - button \"Undo pickup\" [disabled]",
+              "    - status: Opened CRUMB-20270417 · 6 orders.",
+              "          - text: 0 picked up",
+              "          - text: 0 picked up"
+            ]
+          }
+        ],
+        [
+          "imported CR-103",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Pickups Undo pickup Open JSON Download all orders Left today Sat, 17 Apr 2027 6 Rye loaf 11 Cardamom bun 10 Apricot tart All orders Outstanding Collected 08:15 Alex Chen CR-103 4 left CR-103 08:15 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 ordered 3 picked up 2 left Pick up Rye loaf 2 ordered 0 picked up 2 left Pick up Collect all 4 remaining",
+            "details": [
+              "    - button \"Undo pickup\" [disabled]",
+              "          - button \"Edit 5 ordered · Cardamom bun · CR-103 · Alex Chen 08:15\": 5 ordered",
+              "          - text: 3 picked up",
+              "          - button \"Edit 2 ordered · Rye loaf · CR-103 · Alex Chen 08:15\": 2 ordered",
+              "          - text: 0 picked up"
+            ]
+          }
+        ],
+        [
+          "next shift records one bun",
+          {
+            "width": 1440,
+            "scroll": 0,
+            "lines": "Crumb Pickups Undo pickup · CR-103 Open JSON Download all orders Left today Sat, 17 Apr 2027 6 Rye loaf 10 Cardamom bun 10 Apricot tart All orders Outstanding Collected 08:15 Alex Chen CR-103 3 left CR-103 08:15 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 ordered 4 picked up 1 left Pick up Rye loaf 2 ordered 0 picked up 2 left Pick up Collect all 3 remaining CR-103 · 1 × Cardamom bun picked up.",
+            "details": [
+              "    - button \"Undo pickup · CR-103 · 1 × Cardamom bun\": Undo pickup · CR-103",
+              "          - button \"Edit 5 ordered · Cardamom bun · CR-103 · Alex Chen 08:15\": 5 ordered",
+              "          - text: 4 picked up",
+              "          - button \"Edit 2 ordered · Rye loaf · CR-103 · Alex Chen 08:15\": 2 ordered",
+              "          - text: 0 picked up",
+              "  - status: CR-103 · 1 × Cardamom bun picked up."
+            ]
+          }
+        ],
+        [
+          "download",
+          [
+            "CRUMB-20270417.json",
+            "B-desktop-continued.json"
+          ]
+        ]
+      ]
+    },
+    {
+      "side": "B",
+      "view": "short",
+      "events": [
+        [
+          "initial",
+          {
+            "text": "Crumb Undo Open Download Left today Sat, 17 Apr 2027 6 Rye loaf 13 Cardamom bun 10 Apricot tart All orders Outstanding Collected 07:30 Lou Park CR-101 Collected 08:00 Kim Rowan CR-102 5 left 08:15 Alex Chen CR-103 6 left 08:30 Zoë Huang CR-104 8 left 09:00 Alex Chen CR-105 6 left 09:15 Noah Díaz CR-106 4 left",
+            "width": 320,
+            "scroll": 0
+          }
+        ],
+        [
+          "Alex + collected",
+          {
+            "text": "Crumb Undo Open Download Left today Sat, 17 Apr 2027 6 Rye loaf 13 Cardamom bun 10 Apricot tart All orders Outstanding Collected No matching orders. Show all orders",
+            "width": 320,
+            "scroll": 0
+          }
+        ],
+        [
+          "Alex + outstanding",
+          {
+            "text": "Crumb Undo Open Download Left today Sat, 17 Apr 2027 6 Rye loaf 13 Cardamom bun 10 Apricot tart All orders Outstanding Collected 08:15 Alex Chen CR-103 6 left 09:00 Alex Chen CR-105 6 left",
+            "width": 320,
+            "scroll": 0
+          }
+        ],
+        [
+          "pickup dialog",
+          "- dialog \"Cardamom bun\":\n  - paragraph: CR-103 · 08:15 · Alex Chen\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered · 0 picked up · 4 left\n  - text: Quantity to pick up\n  - button \"Decrease quantity\" [disabled]\n  - textbox \"Quantity to pick up\": \"1\"\n  - button \"Increase quantity\"\n  - paragraph: Enter a whole number from 1 to 4.\n  - alert\n  - contentinfo:\n    - button \"Cancel\"\n    - button \"Record pickup\""
+        ],
+        [
+          "picked up two buns on CR-103",
+          {
+            "width": 320,
+            "scroll": 0,
+            "lines": "Crumb Orders Undo pickup Open Download Left today Sat, 17 Apr 2027 6 Rye loaf 11 Cardamom bun 10 Apricot tart CR-103 08:15 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 4 ordered 2 picked up 2 left Pick up Rye loaf 2 ordered 0 picked up 2 left Pick up Collect all 4 remaining CR-103 · 2 × Cardamom bun picked up.",
+            "details": [
+              "    - button \"Undo pickup · CR-103 · 2 × Cardamom bun\": Undo pickup",
+              "          - button \"Edit 4 ordered · Cardamom bun · CR-103 · Alex Chen 08:15\": 4 ordered",
+              "          - text: 2 picked up",
+              "          - button \"Edit 2 ordered · Rye loaf · CR-103 · Alex Chen 08:15\": 2 ordered",
+              "          - text: 0 picked up",
+              "  - status: CR-103 · 2 × Cardamom bun picked up."
+            ]
+          }
+        ],
+        [
+          "attempt 3",
+          "- dialog \"Cardamom bun\":\n  - paragraph: CR-103 · 08:15 · Alex Chen\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered · 2 picked up · 2 left\n  - text: Quantity to pick up\n  - button \"Decrease quantity\"\n  - textbox \"Quantity to pick up\" [invalid]: \"3\"\n  - button \"Increase quantity\" [disabled]\n  - paragraph: Enter a whole number from 1 to 2.\n  - alert: Only 2 left. Pick up 2 or fewer.\n  - contentinfo:\n    - button \"Cancel\"\n    - button \"Record pickup\""
+        ],
+        [
+          "attempt 1.5",
+          "- dialog \"Cardamom bun\":\n  - paragraph: CR-103 · 08:15 · Alex Chen\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered · 2 picked up · 2 left\n  - text: Quantity to pick up\n  - button \"Decrease quantity\"\n  - textbox \"Quantity to pick up\" [invalid]: \"1.5\"\n  - button \"Increase quantity\"\n  - paragraph: Enter a whole number from 1 to 2.\n  - alert: Enter a positive whole number.\n  - contentinfo:\n    - button \"Cancel\"\n    - button \"Record pickup\""
+        ],
+        [
+          "attempt 1",
+          "- dialog \"Cardamom bun\":\n  - paragraph: CR-103 · 08:15 · Alex Chen\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered · 2 picked up · 2 left\n  - text: Quantity ordered\n  - button \"Decrease quantity\" [disabled]\n  - textbox \"Quantity ordered\" [invalid]: \"1\"\n  - button \"Increase quantity\"\n  - paragraph: Minimum 2 · already picked up\n  - alert: 2 already picked up. Order at least 2.\n  - contentinfo:\n    - button \"Cancel\"\n    - button \"Save quantity\""
+        ],
+        [
+          "attempt 3.5",
+          "- dialog \"Cardamom bun\":\n  - paragraph: CR-103 · 08:15 · Alex Chen\n  - heading \"Cardamom bun\" [level=2]\n  - paragraph: 4 ordered · 2 picked up · 2 left\n  - text: Quantity ordered\n  - button \"Decrease quantity\"\n  - textbox \"Quantity ordered\" [invalid]: \"3.5\"\n  - button \"Increase quantity\"\n  - paragraph: Minimum 2 · already picked up\n  - alert: Enter a whole number of 2 or more.\n  - contentinfo:\n    - button \"Cancel\"\n    - button \"Save quantity\""
+        ],
+        [
+          "correct ordered to 5",
+          {
+            "width": 320,
+            "scroll": 0,
+            "lines": "Crumb Orders Undo pickup Open Download Left today Sat, 17 Apr 2027 6 Rye loaf 12 Cardamom bun 10 Apricot tart CR-103 08:15 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 ordered 2 picked up 3 left Pick up Rye loaf 2 ordered 0 picked up 2 left Pick up Collect all 5 remaining CR-103 · Cardamom bun: 5 ordered.",
+            "details": [
+              "    - button \"Undo pickup · CR-103 · 2 × Cardamom bun\": Undo pickup",
+              "          - button \"Edit 5 ordered · Cardamom bun · CR-103 · Alex Chen 08:15\": 5 ordered",
+              "          - text: 2 picked up",
+              "          - button \"Edit 2 ordered · Rye loaf · CR-103 · Alex Chen 08:15\": 2 ordered",
+              "          - text: 0 picked up",
+              "  - status: \"CR-103 · Cardamom bun: 5 ordered.\""
+            ]
+          }
+        ],
+        [
+          "return for one more bun",
+          {
+            "width": 320,
+            "scroll": 0,
+            "lines": "Crumb Orders Undo pickup Open Download Left today Sat, 17 Apr 2027 6 Rye loaf 11 Cardamom bun 10 Apricot tart CR-103 08:15 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 ordered 3 picked up 2 left Pick up Rye loaf 2 ordered 0 picked up 2 left Pick up Collect all 4 remaining CR-103 · 1 × Cardamom bun picked up.",
+            "details": [
+              "    - button \"Undo pickup · CR-103 · 1 × Cardamom bun\": Undo pickup",
+              "          - button \"Edit 5 ordered · Cardamom bun · CR-103 · Alex Chen 08:15\": 5 ordered",
+              "          - text: 3 picked up",
+              "          - button \"Edit 2 ordered · Rye loaf · CR-103 · Alex Chen 08:15\": 2 ordered",
+              "          - text: 0 picked up",
+              "  - status: CR-103 · 1 × Cardamom bun picked up."
+            ]
+          }
+        ],
+        [
+          "collect all remaining",
+          {
+            "width": 320,
+            "scroll": 0,
+            "lines": "Crumb Undo pickup Open Download Left today Sat, 17 Apr 2027 4 Rye loaf 9 Cardamom bun 10 Apricot tart All orders Outstanding Collected CR-103 · 4 items picked up. 09:00 Alex Chen CR-105 6 left",
+            "details": [
+              "    - button \"Undo pickup · CR-103 · 4 items\": Undo pickup",
+              "    - status: CR-103 · 4 items picked up."
+            ]
+          }
+        ],
+        [
+          "CR-103 + collected",
+          {
+            "width": 320,
+            "scroll": 0,
+            "lines": "Crumb Undo pickup Open Download Left today Sat, 17 Apr 2027 4 Rye loaf 9 Cardamom bun 10 Apricot tart All orders Outstanding Collected 08:15 Alex Chen CR-103 Collected",
+            "details": [
+              "    - button \"Undo pickup · CR-103 · 4 items\": Undo pickup"
+            ]
+          }
+        ],
+        [
+          "reopened after collect all",
+          {
+            "width": 320,
+            "scroll": 0,
+            "lines": "Crumb Undo pickup Open Download Left today Sat, 17 Apr 2027 4 Rye loaf 9 Cardamom bun 10 Apricot tart All orders Outstanding Collected 07:30 Lou Park CR-101 Collected 08:00 Kim Rowan CR-102 5 left 08:15 Alex Chen CR-103 Collected 08:30 Zoë Huang CR-104 8 left 09:00 Alex Chen CR-105 6 left 09:15 Noah Díaz CR-106 4 left",
+            "details": [
+              "    - button \"Undo pickup · CR-103 · 4 items\": Undo pickup"
+            ]
+          }
+        ],
+        [
+          "undo all after reload",
+          {
+            "width": 320,
+            "scroll": 9,
+            "lines": "Crumb Undo Open Download Left today Sat, 17 Apr 2027 6 Rye loaf 11 Cardamom bun 10 Apricot tart All orders Outstanding Collected Undone · CR-103 · 4 items 07:30 Lou Park CR-101 Collected 08:00 Kim Rowan CR-102 5 left 08:15 Alex Chen CR-103 4 left 08:30 Zoë Huang CR-104 8 left 09:00 Alex Chen CR-105 6 left 09:15 Noah Díaz CR-106 4 left",
+            "details": [
+              "    - button \"Undo pickup\" [disabled]: Undo",
+              "    - status: Undone · CR-103 · 4 items"
+            ]
+          }
+        ],
+        [
+          "verify quantities after undo",
+          {
+            "width": 320,
+            "scroll": 0,
+            "lines": "Crumb Orders Undo Open Download Left today Sat, 17 Apr 2027 6 Rye loaf 11 Cardamom bun 10 Apricot tart CR-103 08:15 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 ordered 3 picked up 2 left Pick up Rye loaf 2 ordered 0 picked up 2 left Pick up Collect all 4 remaining",
+            "details": [
+              "    - button \"Undo pickup\" [disabled]: Undo",
+              "          - button \"Edit 5 ordered · Cardamom bun · CR-103 · Alex Chen 08:15\": 5 ordered",
+              "          - text: 3 picked up",
+              "          - button \"Edit 2 ordered · Rye loaf · CR-103 · Alex Chen 08:15\": 2 ordered",
+              "          - text: 0 picked up"
+            ]
+          }
+        ],
+        [
+          "download",
+          [
+            "CRUMB-20270417.json",
+            "B-short-orders.json"
+          ]
+        ],
+        [
+          "open prompt",
+          "- dialog \"Open these orders?\":\n  - heading \"Open these orders?\" [level=2]\n  - paragraph: CRUMB-20270417 · Sat, 17 Apr 2027 · 6 orders\n  - paragraph: Opening this file replaces the orders and pickup undo saved in this browser.\n  - alert\n  - contentinfo:\n    - button \"Cancel\"\n    - button \"Open orders\""
+        ],
+        [
+          "fresh client receives all orders",
+          {
+            "width": 320,
+            "scroll": 0,
+            "lines": "Crumb Undo Open Download Left today Sat, 17 Apr 2027 6 Rye loaf 11 Cardamom bun 10 Apricot tart All orders Outstanding Collected Opened CRUMB-20270417 · 6 orders. 07:30 Lou Park CR-101 Collected 08:00 Kim Rowan CR-102 5 left 08:15 Alex Chen CR-103 4 left 08:30 Zoë Huang CR-104 8 left 09:00 Alex Chen CR-105 6 left 09:15 Noah Díaz CR-106 4 left",
+            "details": [
+              "    - button \"Undo pickup\" [disabled]: Undo",
+              "    - status: Opened CRUMB-20270417 · 6 orders."
+            ]
+          }
+        ],
+        [
+          "imported CR-103",
+          {
+            "width": 320,
+            "scroll": 0,
+            "lines": "Crumb Orders Undo Open Download Left today Sat, 17 Apr 2027 6 Rye loaf 11 Cardamom bun 10 Apricot tart CR-103 08:15 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 ordered 3 picked up 2 left Pick up Rye loaf 2 ordered 0 picked up 2 left Pick up Collect all 4 remaining",
+            "details": [
+              "    - button \"Undo pickup\" [disabled]: Undo",
+              "          - button \"Edit 5 ordered · Cardamom bun · CR-103 · Alex Chen 08:15\": 5 ordered",
+              "          - text: 3 picked up",
+              "          - button \"Edit 2 ordered · Rye loaf · CR-103 · Alex Chen 08:15\": 2 ordered",
+              "          - text: 0 picked up"
+            ]
+          }
+        ],
+        [
+          "next shift records one bun",
+          {
+            "width": 320,
+            "scroll": 0,
+            "lines": "Crumb Orders Undo pickup Open Download Left today Sat, 17 Apr 2027 6 Rye loaf 10 Cardamom bun 10 Apricot tart CR-103 08:15 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 ordered 4 picked up 1 left Pick up Rye loaf 2 ordered 0 picked up 2 left Pick up Collect all 3 remaining CR-103 · 1 × Cardamom bun picked up.",
+            "details": [
+              "    - button \"Undo pickup · CR-103 · 1 × Cardamom bun\": Undo pickup",
+              "          - button \"Edit 5 ordered · Cardamom bun · CR-103 · Alex Chen 08:15\": 5 ordered",
+              "          - text: 4 picked up",
+              "          - button \"Edit 2 ordered · Rye loaf · CR-103 · Alex Chen 08:15\": 2 ordered",
+              "          - text: 0 picked up",
+              "  - status: CR-103 · 1 × Cardamom bun picked up."
+            ]
+          }
+        ],
+        [
+          "download",
+          [
+            "CRUMB-20270417.json",
+            "B-short-continued.json"
+          ]
+        ]
+      ]
+    },
+    {
+      "side": "B",
+      "view": "mobile",
+      "events": [
+        [
+          "existing crumb_pickup_v1 with one bun taken",
+          {
+            "width": 390,
+            "scroll": 0,
+            "lines": "Crumb Orders Undo Open Download Left today Sat, 17 Apr 2027 6 Rye loaf 12 Cardamom bun 10 Apricot tart CR-103 08:15 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 4 ordered 1 picked up 3 left Pick up Rye loaf 2 ordered 0 picked up 2 left Pick up Collect all 5 remaining",
+            "details": [
+              "    - button \"Undo pickup\" [disabled]: Undo",
+              "          - button \"Edit 4 ordered · Cardamom bun · CR-103 · Alex Chen 08:15\": 4 ordered",
+              "          - text: 1 picked up",
+              "          - button \"Edit 2 ordered · Rye loaf · CR-103 · Alex Chen 08:15\": 2 ordered",
+              "          - text: 0 picked up"
+            ]
+          }
+        ],
+        [
+          "mobile pickup followed by order correction to 5",
+          {
+            "width": 390,
+            "scroll": 0,
+            "lines": "Crumb Orders Undo pickup Open Download Left today Sat, 17 Apr 2027 6 Rye loaf 12 Cardamom bun 10 Apricot tart CR-103 08:15 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 ordered 2 picked up 3 left Pick up Rye loaf 2 ordered 0 picked up 2 left Pick up Collect all 5 remaining CR-103 · Cardamom bun: 5 ordered.",
+            "details": [
+              "    - button \"Undo pickup · CR-103 · 1 × Cardamom bun\": Undo pickup",
+              "          - button \"Edit 5 ordered · Cardamom bun · CR-103 · Alex Chen 08:15\": 5 ordered",
+              "          - text: 2 picked up",
+              "          - button \"Edit 2 ordered · Rye loaf · CR-103 · Alex Chen 08:15\": 2 ordered",
+              "          - text: 0 picked up",
+              "  - status: \"CR-103 · Cardamom bun: 5 ordered.\""
+            ]
+          }
+        ],
+        [
+          "mobile picked one, reloaded and undid",
+          {
+            "width": 390,
+            "scroll": 0,
+            "lines": "Crumb Orders Undo Open Download Left today Sat, 17 Apr 2027 6 Rye loaf 13 Cardamom bun 10 Apricot tart CR-103 08:15 Alex Chen Label the bag “Quai 3”. Buns first, bread later. Cardamom bun 5 ordered 1 picked up 4 left Pick up Rye loaf 2 ordered 0 picked up 2 left Pick up Collect all 6 remaining",
+            "details": [
+              "    - button \"Undo pickup\" [disabled]: Undo",
+              "          - button \"Edit 5 ordered · Cardamom bun · CR-103 · Alex Chen 08:15\": 5 ordered",
+              "          - text: 1 picked up",
+              "          - button \"Edit 2 ordered · Rye loaf · CR-103 · Alex Chen 08:15\": 2 ordered",
+              "          - text: 0 picked up"
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}
