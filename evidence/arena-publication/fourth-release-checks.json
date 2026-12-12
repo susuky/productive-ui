@@ -1,0 +1,83 @@
+{
+  "observedAt": "2026-12-12T13:19:42.529885+00:00",
+  "baseRevision": "a54bc69011375f2e7c781b87792172c76ded9fd1",
+  "changedScope": "Fourth cohort anonymous results and publication evidence; historical screenshot/download links now point to unchanged recorded Git originals. Frozen application sources are unchanged.",
+  "maintainedLinks": {
+    "command": "python3 scripts/check.py",
+    "exitCode": 0,
+    "outputHeader": [
+      "Skill structure and maintained local links passed.",
+      "Retained 197 broken links in frozen submissions and captured responses:",
+      "docs/arena/candidates/audio-regions-candidate-3/upstream/src/about.html: broken link /ico.ico",
+      "docs/arena/candidates/audio-regions-candidate-3/upstream/src/about.html: broken link /about/audiomass_top.jpg",
+      "docs/arena/candidates/audio-regions-candidate-3/upstream/src/about.html: broken link /about/audiomass_support.jpg",
+      "docs/arena/candidates/audio-regions-candidate-3/upstream/src/about.html: broken link /about/audiomass_2.jpg",
+      "docs/arena/candidates/audio-regions-candidate-3/upstream/src/about.html: broken link /about/audiomass_3.jpg",
+      "docs/arena/candidates/audio-regions-candidate-3/upstream/src/about.html: broken link /about/audiomass_4.jpg"
+    ]
+  },
+  "pagesBuildTests": {
+    "command": "python3 scripts/test-build-pages.py",
+    "passed": 8,
+    "checks": [
+      "HTML src, href, srcset (including adjacent candidates), data attrs, poster and object downloads use exact revision URLs",
+      "non-runtime records and Node controllers remain verbatim in Git; public download links use original source",
+      "Markdown links, images, reference destinations and embedded HTML rewrite while fenced code stays unchanged",
+      "large native JSON/JSONL and ZIP stay in original source; download query and fragment survive",
+      "CSS, inline scripts, browser module imports, fetched JSON references and application subtrees retain required local assets",
+      "directory navigation uses a GitHub tree URL; dynamic comparison prefix retains exact revision raw URL",
+      "existing sitemap/indexing policy preserved",
+      "reported publishedBytes equals actual emitted files"
+    ],
+    "fixturePublishedBytes": 1109855,
+    "fixtureArchivedFiles": 8
+  },
+  "arenaBrowser": {
+    "command": "BROWSER_CHANNEL=chrome node scripts/verify-arena.mjs",
+    "generatedAt": "2026-12-12T13:18:14.475Z",
+    "browser": "152.0.7977.82",
+    "checks": [
+      {
+        "name": "Published report works offline and renders every real run",
+        "status": "passed"
+      },
+      {
+        "name": "Arena and case remain usable across desktop and short phones",
+        "status": "passed"
+      },
+      {
+        "name": "Blind review matches experimental conditions, includes failed gates, and records state and vote",
+        "status": "passed"
+      },
+      {
+        "name": "Missing previews prevent a vote and a new pair recovers",
+        "status": "passed"
+      },
+      {
+        "name": "Votes survive another tab and a second reveal of the same pair",
+        "status": "passed"
+      },
+      {
+        "name": "Directory search, empty recovery, coverage, source and run preparation work",
+        "status": "passed"
+      },
+      {
+        "name": "New tasks preserve the brief, candidate, preview state and reproduction command",
+        "status": "passed"
+      },
+      {
+        "name": "Static directory and original result links remain usable without JavaScript",
+        "status": "passed"
+      },
+      {
+        "name": "New cohorts keep tools, services and model settings matched for blind pairs",
+        "status": "passed"
+      },
+      {
+        "name": "Report and case have no uncaught application errors",
+        "status": "passed"
+      }
+    ],
+    "consoleErrors": []
+  }
+}

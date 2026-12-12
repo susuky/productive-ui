@@ -1,0 +1,58 @@
+{
+  "pairId": "fourth-pair-02",
+  "reviewedAt": "2026-12-12T13:06:24.627Z",
+  "model": "gpt-6.3-astra/max (configured reviewer)",
+  "tools": [
+    "WebCodex ll1",
+    "Node.js loopback HTTP",
+    "Playwright",
+    "Google Chrome headless",
+    "WebCodex view_image"
+  ],
+  "taskPreference": "A",
+  "visualPreference": "A",
+  "journeysPerformed": [
+    "Combine Alex Chen with Outstanding and Collected, then search CR-103 and tab to Cardamom bun. Reject 1.5 and 5 against four remaining, submit 2, reject 1 and 4.5 ordered and change the order to 5.",
+    "Reload and undo to 0 of 5, pick up 2, complete both lines, reload and undo to 2 of 5 and 0 of 2. Filter to CR-103 and Outstanding and download. Read the six exported orders against the original fixture.",
+    "Open each actual file in a fresh short-phone context. Reject 4 with only 3 remaining, collect 1, reload and undo. Finish the order by touch, reload and undo again. In separate 390 px contexts start with a saved crumb_pickup_v1 record containing 3 of 6 buns on CR-104."
+  ],
+  "taskFailures": [],
+  "taskReasons": [
+    "A displays both Alex Chen orders and their times in the initial desktop view. Its primary line actions have outlines and the whole-order action sits below a divider. After the partial pickup, Undo CR-103 identifies the record even after reopening. B requires scrolling or filtering for the second Alex and labels the undo action generically.",
+    "B is especially clear in the pickup dialog. It states the maximum up front, uses Collect rest after partial pickup and shows search-specific status counts on desktop. Its short-phone list fits more orders per scroll. I give greater weight to identifying the correct order and undo target before committing.",
+    "Both retained legacy CR-104, picked up two buns on CR-103, kept the corrected five ordered through undo, rejected invalid quantities with specific messages and reopened all six orders in another browser. Both keyboard pickup targets showed a blue 3 px outline."
+  ],
+  "visualReasons": [
+    "A’s narrow illustrated totals strip leaves room for a precise two-row ticket grid. Large customer names, small IDs and dark red times align consistently. A subtle perforation separates whole-order actions from product controls and unifies the desktop and phone views.",
+    "B has carefully drawn pastries, a distinctive scalloped strip and a well-aligned time column. Its strong filled Collect all buttons pull attention from individual pickup controls. On the short phone the toolbar and illustrated strip push the first order lower, although the later rows are compact."
+  ],
+  "viewports": {
+    "1440x900": "Initial and active. A fits six complete tickets in 900 px. B’s list reaches the fourth customer with a measured total height of 1,265 px. The change from 13 to 11 buns is prominent on both.",
+    "390x640": "Initial and active. A’s file icons share the heading and the CR-103 ticket contains the note, 2 of 4, remaining rye and status. B labels all file controls, uses a separate row and gives Collect rest a prominent place beside Alex.",
+    "320x480": "Initial and active. A wraps the bun label onto two lines and starts orders near y=270. B begins around y=340 and uses less height per later order. Both pickup dialogs and submit buttons fit. The touch correction, reload and undo sequences stayed within the 320 px width."
+  },
+  "evidenceInspected": [
+    "REVIEW.md",
+    "TASK.md",
+    "review.json",
+    "A-desktop-initial.png",
+    "A-mobile-initial.png",
+    "A-short-initial.png",
+    "A-desktop-active.png",
+    "A-mobile-active.png",
+    "A-short-active.png",
+    "B-desktop-initial.png",
+    "B-mobile-initial.png",
+    "B-short-initial.png",
+    "B-desktop-active.png",
+    "B-mobile-active.png",
+    "B-short-active.png",
+    "A-operations.json",
+    "B-operations.json",
+    "operate.cjs",
+    "A/orders.json",
+    "B/orders.json",
+    "A-orders.json",
+    "B-orders.json"
+  ]
+}

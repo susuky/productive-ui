@@ -1,0 +1,54 @@
+{
+  "pairId": "fourth-pair-08",
+  "taskPreference": "A",
+  "visualPreference": "A",
+  "journeysPerformed": [
+    "Desktop keyboard and 320×480 touch on A and B. Searched Alex and Outstanding, distinguished CR-103 at 08:15 from CR-105 at 09:00, then handed out two of four buns for CR-103. At 390×640 repeated the split and undid it.",
+    "Tried pickups of 3 and 1.5 with two left. Tried ordered quantities of 1 and 2.5, set 5, collected one more, reloaded and undid it. Searched by ID, finished both lines together, checked Collected, reloaded and undid that pickup.",
+    "Downloaded with one of six orders visible. Read both complete batches, imported each in a fresh 320×480 browser and picked up another bun. Separately opened a pre-existing crumb_pickup_v1 batch with three tarts collected on CR-102."
+  ],
+  "taskFailures": [],
+  "taskReasons": [
+    "A puts both Alex orders, times, IDs and remaining counts together on a short screen. The selected ticket has editable quantities next to Pick up and states the count on Collect all remaining. B’s on-screen stepper works well, but every split opens a dialog and the second Alex is much farther down the phone list.",
+    "B gives distinct errors for fractions and excess, shows the day’s outstanding count and repeats the customer in the pickup dialog. A’s inline error displayed alongside the previous success message. I gave more weight to recognizing the right order and making repeated pickups quickly.",
+    "Both kept daily totals at 6 loaves, 11 buns and 10 tarts after the split despite the filter. Both restored 2 of 5 buns after reload and undo, preserved the other five orders in the download and continued to 3 of 5 on the fresh phone."
+  ],
+  "visualReasons": [
+    "A aligns the current row with a single perforated ticket. Its brown section headings, amber line actions and dark whole-order button distinguish the scopes of each action. The small illustrations remain legible when the daily totals stack.",
+    "B’s illustrated pink strip and aligned desktop quantity columns are strong. On a phone, similarly weighted full-width Collect all buttons frame adjacent orders, and the relationship between a control and its customer is less distinct."
+  ],
+  "viewports": {
+    "desktop": "1440×900 • A shows all six times with one active ticket. B shows more line detail at once and clearly separates ordered, collected and left, though the fourth order already meets the fold.",
+    "mobile": "390×640 • A’s initial list reaches the second Alex, then the active ticket keeps both products and the pickup receipt together. B opens with the full completed order and the next name close to the bottom.",
+    "short": "320×480 • A shows both Alex matches together after search. Its scrolled active capture leaves the header above the screen, with CR-103 repeated in the receipt. B keeps the chosen ID above the products in the active view, between neighboring orders. Both stayed at 320 px."
+  },
+  "reviewedAt": "2026-12-12T13:09:07.235Z",
+  "model": "gpt-6.3-astra/max (configured reviewer)",
+  "tools": [
+    "WebCodex ll1",
+    "Node.js loopback static HTTP server",
+    "Playwright with Chrome 152.0.7977.82, fresh keyboard and touch contexts"
+  ],
+  "evidenceInspected": [
+    "REVIEW.md",
+    "TASK.md",
+    "review.json",
+    "A-desktop-initial.png",
+    "A-mobile-initial.png",
+    "A-short-initial.png",
+    "A-desktop-active.png",
+    "A-mobile-active.png",
+    "A-short-active.png",
+    "B-desktop-initial.png",
+    "B-mobile-initial.png",
+    "B-short-initial.png",
+    "B-desktop-active.png",
+    "B-mobile-active.png",
+    "B-short-active.png",
+    "controller.cjs",
+    "observations.json",
+    "A/orders.json",
+    "A-orders.json",
+    "B-orders.json"
+  ]
+}
