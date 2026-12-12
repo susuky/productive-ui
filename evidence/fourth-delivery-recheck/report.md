@@ -1,0 +1,81 @@
+# Independent delivery review · 12 December 2026
+
+**All ten delivery review criteria passed after two repairs.** The [joint agreement](../../WORKING_PLAN.md) separately requires a 20% reduction in actual median model tokens. That gate remains open. I operated clean clients against the original requirements before reading author conclusions. I added no preference votes.
+
+## Findings from public use
+
+1. **Frame Studio assigned the same job number twice.** On a fresh 340 × 570 touch client, I held the first request for `assets/mountain.svg`, selected 新接一件, entered 松風, 林 and 35 × 40 cm and saved. When the image finished loading, I reloaded and exported. [The original export](frame-before.json) contains both 山霧之間 and 松風 under F-0101. A draft run also duplicated the code. The fixed local app kept creation, search and data actions unavailable until the records loaded. I also aborted the initial asset, used the keyboard retry and reopened F-0107, “Moons 月”, at 22 × 36. A correction to 22 × 39 survived saving and the next draft received F-0108. After release, the identical browser sequence on [Frame Studio](https://susuky.github.io/productive-ui/studies/frame-studio/) retained six seed jobs and gave 松風 F-0107 in the [new export](frame-after.json).
+2. **Work exposed a different word order to speech controls.** A 320 × 480 audit through the freshly installed guide and a separate Chrome run found [21 visible-label mismatches](labels-before.json) under axe 4.14.1. “Loomlet Open app” appeared as “Open app: Loomlet”. This affected 20 project links and the brand. The footer links measured 15 px high. Changing word order alone left 18 flagged cards. Including a literal space between the title and action fixed them. On [the repaired site](https://susuky.github.io/productive-ui/work/), the [second measurement](labels-after.json) has zero violations and all four footer links are 24 px high. The installed guide’s `audit-page.mjs https://susuky.github.io/productive-ui/work/ --viewport 320x480 --axe` also returned zero findings.
+
+From the project root, use `node evidence/fourth-delivery-recheck/frame.cjs` for delayed first load and `node evidence/fourth-delivery-recheck/labels.cjs` for the Work names. Both scripts run in a fresh browser. Run without additional arguments to inspect the results in memory.
+
+## Original review rubric
+
+| Criterion | Judgment | Evidence |
+| --- | --- | --- |
+| Useful outcome | Pass | The scorekeeper, partial pickups and trail sheet produced usable handoffs from three distinct starting points. |
+| Retained functionality and data | Pass | Full history and corrected names survived transfer. Both Alex orders stayed distinct. The four code labels and the original single generator were retained. The repaired first launch issued a distinct job number. |
+| Visual craft | Pass | The active scoring board kept large aligned digits with the service indicator. The bakery ticket separates individual and whole-order actions. The four illustrated stops stayed identifiable at phone size. |
+| Intuitive first use | Pass | The landing page exposes the install command and measured change. Use now leads to an empty editor or CSV import. The published release queue example names the record, correction and Undo. |
+| Readable responsive composition | Pass | All sixteen entries fit the two tested widths on opening. I checked active short-phone captures for score, split pickup and signs. On Crumb 3 the phone receipt identifies CR-103 while the customer and time sit above it. |
+| Keyboard and touch | Pass | I used desktop keyboard activation and phone taps in the same journeys. The new Work names and footer are covered above. |
+| Correction and recovery | Pass | Answer correction, payment reversal, restored assignments, imported JSON and browser reloads retained the expected records. |
+| Working published installation | Pass | I installed both public sources in separate empty projects and exercised their tools. |
+| Honest reproducible evidence | Pass | Initial failures, evaluator revisions, publication replay, individual decisions, null usage and unavailable ranks remain distinct. |
+| Clean maintainable delivery | Pass | At the handoff measurement, only this review folder remained untracked. The release and disk readings are below. |
+
+## Original acceptance gates
+
+### One request, unfamiliar domains, visual quality and Arena
+
+I checked the [frozen inputs](../../arena/fourth-cohort/), [installation record](../arena-publication/fourth-installed-inputs.json), [generation notes](../../docs/arena/generation/) and unadapted [first-run records](../../docs/arena/runs/). The published guide was installed before the working clocks started. Each task has three first submissions per condition, all using gpt-6.3-astra with maximum reasoning, local tools, no external service and an unenforced 600 s target. The public skill source is `958a1dc0` and the compared Anthropic Frontend Design source is `c82f95bc`. Fresh builders received their single task and installed guide. The first submissions cover a new product, an existing app and an upstream technical tool.
+
+- **Court Score 2.** I scored an 11–0 game for B, corrected the name to Léo 詹 and transferred the full JSON into a fresh desktop session. Keyboard Undo restored game one at 0–10 and preserved the name.
+- **Crumb 3.** Searching Alex, I tried to collect five of four buns from CR-103. The app named the limit. I collected three, downloaded all six orders and checked the untouched CR-105. Reload and Undo restored zero collected. The [original observation](../../docs/arena/runs/bakery-pickup-candidate-3.json) missed the actual Pick up submission. The [revised observation](../../docs/arena/runs/bakery-pickup-candidate-3-adapter-v5.json) operated the button.
+- **Heron Marsh 1.** A bilingual caption and a two-line note with accents and punctuation survived reopening. The downloaded HTML printed offline on one A4 page. I separately printed the six [staged all-signs downloads](../fourth-publication-check/), rasterized them at 120 dpi and used the bundled jsQR reader and Poppler on each quadrant. All 24 captions and stop IDs matched the adjacent payload, including the changed T03 and multiline T04.
+
+I counted the [nine original verdicts](../../docs/arena/fourth-review.json) from the [individual records](../../docs/arena/reviews/) against the [published A/B assignments](../../docs/arena/fourth-review-map.json). All nine timestamps precede the published reveal at 13:09:53 UTC. All 108 linked views are present for two arms, two states and three viewports per pair. The [live study](https://susuky.github.io/productive-ui/arena/fourth-study.html), each verdict, its input links and all eighteen paired app entries opened successfully.
+
+| Guide | Initial checks, pass / fail / unassessed | Common build replay | Visual | Ease | Median observed work |
+| --- | --- | --- | --- | --- | --- |
+| Productive UI | 79 / 3 / 23 | 105 / 105 | 7 / 9 | 8 / 9 | 580.137 s |
+| Frontend Design | 73 / 5 / 27 | 105 / 105 | 2 / 9 | 1 / 9 | 576.929 s |
+
+Seven of nine cleared the predeclared visual threshold of six, with ties included in the denominator. Court Score accounts for both opposing visual preferences and the one opposing task preference. Each of the three earlier cohorts recorded 3/9 visual preferences for Productive UI with different guides and tasks. The [replayed build](../arena-publication/fourth-published-build.json) retains the first sources. I counted the checks from each individual replay report. Six final match downloads have 55 rally IDs apiece. Every corrected bakery batch kept CR-103 at 2 of 5 and CR-105 at 0 of 3.
+
+**Routine efficiency remains open.** All 90 first submissions across the four studies have null host total tokens. The eighteen new records also have null generation seconds, input tokens, output tokens and cost. Recorded working time includes tool waits and reported interruptions. A median model-token reduction against the installed routine baseline has no measured value.
+
+### Product behavior and Work
+
+Run [work.cjs](work.cjs) from the project root with `node evidence/fourth-delivery-recheck/work.cjs phone` and again with `desktop`. I used Chrome 152.0.7977.82, a 340 × 570 touch viewport and a 1366 × 830 keyboard-activation viewport. Each app started with fresh storage. The script fills fields and selects options directly. I used keyboard activation on desktop and taps on emulated phones.
+
+| Entries | Observed result on both sizes |
+| --- | --- |
+| Loomlet, Scope, Recall | A 42-bead bracelet resumed on row 2 with 39 beads left. Two optional units at 310 moved from zero to TWD 620 on inclusion. The quoted CSV front “Hi, all” survived correction and fresh-client Undo. Each app imported its own JSON in a second client. |
+| Coffee Notes, Margin, Morrow Press, Frame Studio | Export contained the new tasting and a prior sample. Removing and undoing restored both books. A saved 95-copy print quote retained MP-1042. Changing frame and glass updated the 35 × 40 quote from NT$1,192 to NT$1,214. |
+| Afterimage, MANRI, Stillwork | Removing a conflicting film left 55 min and no overlap. The inquiry text retained the family package and note. A conversation and reply survived reload, then Analytics opened. |
+| 頁邊, 借物所, MEND | Reducing two books to one produced a 360 pickup ticket and YB-0001 on the desk. Undo restored the borrower and next reservation. Resolving and undoing a volunteer assignment changed overlaps 2 → 1 → 2. |
+| Release queue, Cue Desk, Shoe Bench | Archive and Undo restored REL-107 with Mina and preserved REL-105 with Nora in the CSV. A created show reached 1/1 tasks. Payment of the last 80 was reversible, and the corrected 140 payment carried through pickup. |
+
+### AI Discoverability and discovery research
+
+The cached Skills CLI 1.10.1 installed `susuky/productive-ui#skill` and `susuky/ai-discoverability` into separate clean Codex projects. I ran the installed interface audit at 320 × 480 with axe and reproduced the Work finding above. Recall and Loomlet had no reported violations. Scope’s 20 px checkbox had a 270 × 63 clickable label. Against the installed AI Discoverability evaluator, seven focused [published tests](https://github.com/susuky/ai-discoverability/blob/main/tests/test_evaluate.py) passed, covering generic phrases, same-name and name-only claims, ordered prefixes and the complete prepare/import/report CLI journey. A fresh report of Recall’s original Gemini answer gave 0/1 at both cutoffs and no eligible target-citation claims.
+
+I read the complete [four-product series](https://github.com/susuky/ai-discoverability/tree/main/examples/discovery-study). The following links identify the original captures in each directory.
+
+| Product | Search results inspected | Signed-out answers | Original records |
+| --- | --- | --- | --- |
+| Productive UI | 141 → 134 | 6 → 6 | [search before](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/productive-ui/search-before.json) · [search after](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/productive-ui/search-after.json) · [answers before](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/productive-ui/answers-before.json) · [answers after](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/productive-ui/answers-after.json) |
+| Scope | 19 → 17 | 1 → 1 | [search before](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/scope/search-before.json) · [search after](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/scope/search-after.json) · [answers before](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/scope/answers-before.json) · [answers after](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/scope/answers-after.json) |
+| Recall | 18 → 18 | 1 → 1 | [search before](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/recall/search-before.json) · [search after](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/recall/search-after.json) · [answers before](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/recall/answers-before.json) · [answers after](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/recall/answers-after.json) |
+| Loomlet | 16 → 18 | 1 → 1 | [search before](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/loomlet/search-before.json) · [search after](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/loomlet/search-after.json) · [answers before](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/loomlet/answers-before.json) · [answers after](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/loomlet/answers-after.json) |
+
+Each round preserved all 14 literal Productive UI queries and six recommendation questions from the agreement, plus two searches and a question per app. All 29 trials per round had timestamps and complete raw responses. Public search returned 194 then 187 URLs, with zero official destinations. Signed-out Gemini had zero confirmed recommendations in nine answers each round. Six skill answers per round were unordered. The three app answers gave three eligible rankings before and two after. The later Loomlet answer provided a one-item prefix and a conditional second tool. No official target claims were eligible for citation precision. Direct [Google before](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/productive-ui/google-before.json) and [after](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/productive-ui/google-after.json) both recorded a challenge and null rank.
+
+The [initial public fields](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/public-before.json) and [repeated fields](https://github.com/susuky/ai-discoverability/blob/main/examples/discovery-study/public-after.json) show the same working canonical destinations and clearer claims about optional pricing, transfer of review progress and printable patterns. The [Scope](../../docs/apps/scope/), [Recall](../../docs/apps/recall/) and [Loomlet](../../docs/apps/fieldwork/) guides link to working source and the project [MIT license](../../LICENSE). The first Scope answer linked a live editor to a differently owned repository. Its identity claim was correctly marked unsupported. The [submission material](https://github.com/susuky/ai-discoverability/tree/main/examples/discovery-study/submissions) contains the queue exercise and the three app entries. Discovery outcomes remained below the research ambitions.
+
+### Independent review and release
+
+The [repair release](https://github.com/susuky/productive-ui/commit/ccee969f1bc6df3c45e1065a46c2c887fce53c6a) follows the initial publication of the comparison. I repeated both findings after [the successful Pages run](https://github.com/susuky/productive-ui/actions/runs/48980455380), starting the Frame Studio export check at 13:39 UTC. I also copied the command from the [live homepage](https://susuky.github.io/productive-ui/) and opened The work → Scope Open app at 1440 × 900 with a keyboard and 320 × 480 by touch. Both clipboard values were `npx skills add "susuky/productive-ui#skill" --skill productive-ui`. The measured inbox change and installation controls were in the initial viewport. Scope opened on an empty proposal editor.
+
+The lead’s post-repair workspace reading before adding this report showed Productive UI at 8,978,484 KiB overall and 1,046,080 KiB excluding only Git and dependencies. The latter includes the empty `.artifacts` directory. AI Discoverability was 19,328 KiB with a clean checkout. Root usage was 71%. These meet the four storage limits. The Productive UI checkout had only this review directory awaiting its evidence commit. My browser contexts and local servers were closed. Temporary installations and profiles were removed.
