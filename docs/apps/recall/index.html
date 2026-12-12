@@ -17,6 +17,14 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="model.js"></script>
   <script defer src="app.js"></script>
+  <noscript><style>
+    body { display: flex; }
+    #rail { display: none; }
+    #desk { max-inline-size: 36rem; inline-size: 100%; margin: auto; }
+    details { inline-size: 100%; }
+    details span { display: block; }
+    summary { padding-block: .75rem; cursor: pointer; font-size: 1.2rem; font-weight: 700; }
+  </style></noscript>
 </head>
 <body>
   <a id="skip" href="#study">Skip to cards</a>
@@ -24,9 +32,17 @@
   <main id="study" tabindex="-1">
     <div id="notice" role="alert" hidden></div>
     <div id="toolbar"></div>
-    <div id="desk"></div>
+    <div id="desk"><noscript>
+      <article class="sheet welcome">
+        <h1>Recall</h1>
+        <strong>French outdoors</strong>
+        <details><summary lang="fr">le sentier</summary>the trail<span lang="zh-Hant">小徑</span></details>
+        <details><summary lang="fr">le ruisseau</summary>the stream<span lang="zh-Hant">小溪</span></details>
+        <details><summary lang="fr">la clairière</summary>a clearing in the woods<span lang="zh-Hant">林間空地</span></details>
+        <p>Enable JavaScript to make flashcards, import CSV and save your daily review progress.</p>
+      </article>
+    </noscript></div>
     <div class="sr" id="announce" role="status"></div>
-    <noscript>Enable JavaScript to make and review flashcards.</noscript>
   </main>
   <dialog id="library" aria-labelledby="library-title"></dialog>
   <dialog id="panel" aria-labelledby="panel-title"></dialog>
