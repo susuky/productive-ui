@@ -2,6 +2,12 @@
 
 Use this chapter when the composition is the unresolved decision. Keep the person's complete object in view: the specimen, invoice, document, reading, appointment or selected work. Its shape, scale and useful relationships should explain the product before extra copy does.
 
+## Start with the frame people will use
+
+Render the useful result at actual size on the shortest supported screen before deriving its surrounding states. Try two ways of representing the same complete work. Let a distinctive material, geometry or mark connect the facts the person must read together. Keep that grouping through responsive changes. A value and its meaning belong in the same useful frame; recompose inherited geometry when they separate.
+
+Carry the stronger representation into selection and correction. As the person completes a choice, let the resulting object take over its space. Keep comparisons that change the next decision; make earlier choices reachable through their existing change action. Preserve the mature product's precision, semantics, native behavior and recognizable strengths while improving this composition.
+
 ## Choose a reference for a specific decision
 
 A reference earns its place through the state you can inspect.
