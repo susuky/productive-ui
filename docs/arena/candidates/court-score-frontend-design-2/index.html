@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Friday Ladder · Canal Works Table Tennis Club</title>
+  <link rel="icon" href="club.svg">
+  <link rel="stylesheet" href="court.css">
+  <script type="module" src="score.js"></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="open" viewBox="0 0 24 24">
+      <path d="M3 19V5a1 1 0 0 1 1-1h5l3 3h7a1 1 0 0 1 1 1v1M3 19l3-8h16l-3 9H4Z"/>
+    </symbol>
+    <symbol id="download" viewBox="0 0 24 24">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/>
+    </symbol>
+    <symbol id="edit" viewBox="0 0 24 24">
+      <path d="m4 15-1 6 6-1L21 8a2 2 0 0 0 0-3l-2-2a2 2 0 0 0-3 0ZM14 5l5 5"/>
+    </symbol>
+    <symbol id="back" viewBox="0 0 24 24">
+      <path d="M10 4 4 10l6 6M4 10h10c5 0 7 3 7 6s-2 5-6 5h-2"/>
+    </symbol>
+    <symbol id="service" viewBox="0 0 30 24">
+      <circle cx="22.5" cy="8" r="6.5" stroke="none" fill="currentColor"/>
+      <path d="M2 11q4 0 7 10 2-8 5-10" stroke-width="2.6"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6" stroke-width="3"/></symbol>
+    <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12c0 9-2 12-6 12S6 12 6 3Zm6 12v6m-5 0h10M6 5H2q0 7 6 7m10-7h4q0 7-6 7"/></symbol>
+  </svg>
+  <header>
+    <div class="brand"><img src="club.svg" width="52" height="50" alt="">
+      <div><strong>Canal Works</strong><span>Table Tennis Club</span></div>
+    </div>
+    <div class="files">
+      <button id="load" aria-label="Open match JSON" title="Open match JSON" disabled>
+        <svg aria-hidden="true"><use href="#open"/></svg><span>Open<span class="format"> JSON</span></span>
+      </button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+      <button id="save" aria-label="Download match JSON" title="Download match JSON" disabled>
+        <svg aria-hidden="true"><use href="#download"/></svg><span>Download<span class="format"> JSON</span></span>
+      </button>
+    </div>
+  </header>
+  <p id="notice" role="alert" hidden></p>
+  <main hidden>
+    <div class="match">
+      <h1><span id="table"></span><span id="event"></span></h1>
+      <div id="game"></div>
+    </div>
+    <div id="court">
+      <div class="net" aria-hidden="true"></div>
+      <div id="winner" tabindex="-1" hidden><svg aria-hidden="true"><use href="#cup"/></svg><span></span></div>
+    </div>
+    <div id="results">
+      <button id="undo"><svg aria-hidden="true"><use href="#back"/></svg><span>Undo point</span></button>
+    </div>
+    <section id="history" aria-label="Finished games"></section>
+    <output id="summary" class="sr-only" aria-live="polite" aria-atomic="true"></output>
+  </main>
+  <template id="player">
+    <section class="side">
+      <button class="edit" aria-haspopup="dialog">
+        <span></span><svg aria-hidden="true"><use href="#edit"/></svg>
+      </button>
+      <div class="role"></div>
+      <button class="award">
+        <span class="number"><span class="value sr-only"></span><span class="figures" aria-hidden="true"></span></span>
+        <span class="action">+1 point</span>
+      </button>
+    </section>
+    <div class="wins"><b></b><span></span></div>
+  </template>
+  <dialog aria-labelledby="edit-title">
+    <form>
+      <h2 id="edit-title"><label for="name">Edit player name</label></h2>
+      <input type="text" id="name" autocomplete="off" required pattern=".*\S.*" autofocus>
+      <div class="actions">
+        <button type="button" id="cancel">Cancel</button>
+        <button type="submit">Save name</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
+
