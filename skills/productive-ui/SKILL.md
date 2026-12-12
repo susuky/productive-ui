@@ -6,49 +6,45 @@ description: >-
 
 # Productive UI
 
-Own the design and engineering decisions. Deliver working software the person can recognize, use and correct.
+Deliver a finished product with a distinct visual point of view and a complete working flow. Own the design and engineering decisions. A newcomer should see what to do; an expert should keep their speed and their place.
 
-**Use this page alone for routine builds, fixes and extensions.** Go straight to the work. For a specialist deliverable or an unresolved decision, open just the relevant section in the index below.
+Use this page for routine work. Open a specialist reference only when it changes the next decision.
 
-## Start with the person's work
+## Understand the work
 
-Read project instructions and inspect the actual content, assets, route and data owner. Infer who is acting, what they need to decide, what they must keep and where the result goes. Choose layout, type, interaction and stack yourself. Ask only for missing facts that materially change the outcome or permission.
+Read project instructions and inspect the actual content, assets, route and data owner. Identify the person's next decision, what they must retain and where the result goes. Choose the design and implementation yourself; ask for facts or permission only when the outcome depends on them.
 
-- **New.** Start with one complete working object and its most frequent correction. Build through to a useful result, then cover the remaining requested states.
-- **Existing.** Use the real flow first. Preserve its strengths, shortcuts, data and permissions. Repair a local issue in place. For a redesign, improve both the composition and an observed cost in daily use.
-- **Mature.** Find the point where an expert leaves the product, repeats a lookup or loses their place. Enable that next outcome in the familiar flow. A writer checking a source could read the passage in place and resume at the same caret. Prove the gain against the original.
+For a new product, carry one real example through a useful result, a correction and the next use. For an existing product, operate that flow first and preserve its strengths. In a mature product, find the moment when experts leave, repeat a lookup or lose their place. Extend that moment in the host's own visual language and prove the improvement with work already underway.
 
-## Give the work a visual identity
+## Make the work worth looking at
 
-Find a distinctive visual idea in the subject's materials, tools or conventions. Commit to it in the work itself. A sound editor can make speech and silence readable in the waveform and snap edits to the same gaps. In an established tool, extend its best detail into the new flow.
+**Art direction is part of the job.** Decide what makes this subject visually compelling before choosing components. Write a compact direction: the central visual idea, the dominant element, the type and palette, and the reading order. Challenge the first safe treatment. Keep choices that belong to this subject and audience; use the freedom in the brief to make something recognizable.
 
-- **Compose around the decision.** Give the decisive content the strongest scale or contrast. Put evidence and action within one glance. For a collection, a striking crop can carry from index to detail. For precision work, a shared scale can align values, exceptions and the active adjustment.
-- **Make the parts belong together.** Pick a distinctive type treatment for the subject and quieter text for reading. Tune line breaks and spacing on real names and values. Carry the subject's shapes and colors into controls and feedback. Match icon strokes to the type and align the visible edges optically. Use original or licensed imagery with a deliberate crop. Check actual loaded fonts and scripts.
-- **Finish the transition.** Compare initial and changed screenshots side by side. Keep comparable values, baselines and repeated targets steady. Size the action area for both labels. Make open, checked, focused and completed states distinguishable together by shape or text as well as color. Give immediate feedback and respect reduced motion.
-- **Spend space on work.** Group with alignment and space. Remove redundant headings, boxes and explanations. Keep secondary actions in the existing toolbar or affected object. On a short phone, recompose around the same subject and action, using a single pane when needed. Keep labels, units, readable type and comfortable touch targets.
+**Compose the active task.** Use real populated content. Make quick previews of two different arrangements, changing what dominates or how the person acts. These are composition studies, not two complete applications. Render the promising one early on desktop and a short phone. Give the decisive material the most useful space: the object being made, the passage being read, the relationship being compared. A selection list and an inspector are choices to earn, not a default page frame.
 
-For substantial new designs and broad redesigns, inspect excellent finished products in the relevant state when available. Identify a visible relationship worth adapting. Render **two genuinely different compositions** of the same populated task on desktop and phone. Vary the dominant object, reading order or relationship to controls. Reuse data and behavior in temporary previews.
+**Give that idea a coherent visual language.** Choose type for its shape and role; tune scale, weight, line length and breaks on actual text. Let imagery, illustration, diagrams or the live artifact carry specific information. Make original marks precise and use licensed assets at their intended quality. Load the real fonts and inspect crops. Keep supporting chrome quiet. Treat spacing, contrast, edges, icon strokes and selected states as one composition. A small amount of exceptional detail is more effective than decoration repeated everywhere.
 
-Judge first at thumbnail size for character, then at actual size for clarity and craft during correction. Cover the header. If the rest could belong to any product, change the representation or asset. If a column of buttons draws the eye before the work, reduce their visual weight. Bring the clearest actions into the strongest composition and operate it again. Keep only the chosen result in production.
+**Make the important relationship visible.** When comparing, put the deciding differences together with shared alignment, units and scale. Keep identity next to the value or image it identifies. Carry that relationship into the phone view. Give values enough visual weight to be read before the controls around them. Open occasional fields where needed; keep the useful context through editing. Put secondary actions in the existing toolbar or affected object. Remove labels and containers that repeat what the layout already says.
 
-## Complete the interaction
+**Critique the rendered work before polishing.** Hide the name and look at a thumbnail. Does the composition still belong to this product? At actual size, find the first thing your eye lands on and the next two. Do they match the person's decision? On the short phone, read the two most easily confused items and their deciding values together, with the next action reachable. Switch items and correct a mistake while keeping that context. Fix the largest problem in hierarchy, material quality or spatial allocation first. Then refine type and spacing. Preserve time for this visual pass after the behavior works. Resolve visual craft and task ease separately.
 
-Use native semantics and existing components. Make the next action discoverable before activation. Keep its label, scope and feedback close to the affected content. Keep artwork clear of hit areas. Update controls in place. Preserve focus, selection, filters, position, manual zoom, drafts, native editing and IME input.
+For substantial design work, inspect strong finished products in a comparable working state when available. Adapt a useful relationship or level of finish, then render and judge your own result.
 
-Trace each change to its actual destination. Distinguish visible, selected and all records in actions, totals and exports. Undo restores each prior value. Unchanged saves preserve history. Separate loading, empty and failure. Acknowledge only committed values, keep newer edits and offer recovery beside a failed action. For shared work, use the authorized shared store and verify continuation in another client.
+## Make every action complete
 
-## Verify the delivered result
+Use native semantics and the project's components. Name actions by their outcome, show the exact target and keep the next step visible when an action is blocked. Give precise gestures a keyboard equivalent and clear focus. Distinguish identity, selection and completion with text or shape as well as color. Keep artwork outside hit areas.
 
-Batch screenshots and checks into the real journey. Save verbose output locally and inspect the findings. Start cold, finish the task, correct a mistake, return and repeat the affected neighboring action. Inspect the reopened record, downloaded file or received result independently. Check full values, relationships, original media and an untouched neighbor. Choose checks by what changed.
+Update in place and preserve drafts, selection, filters, position, manual zoom, native editing and IME input. Keep repeated targets steady. On resize, ensure marks, readouts and hit areas still agree with the underlying content. Motion should explain a change and respect reduced motion.
 
-| Change | Exercise |
-|---|---|
-| Layout or controls | Compare settled initial and active frames at desktop, 390px, 320px and the relevant short height. Check contrast, wrapping, clipping, keyboard focus and completion. Tap labels and inner edges. |
-| Web UI | Run the rendered audit and axe in the exercised state. Inspect the active layout at 200% text with the root enlarged and again with its size fixed. |
-| Editing or storage | Type, switch, resume, save, reload immediately and exercise Undo/Redo. Test affected failed writes, stale tabs, restart, offline return or installation updates. |
-| Requests or transfer | Exercise pending, late response, failure and retry with newer work. Open a native transfer in an empty workspace and continue editing. |
+Show a saved or undone value in its useful context. Identify what Undo reverses, restore each prior value and preserve history on unchanged saves. Distinguish visible, selected and all records in actions and exports. Trace a change to its durable destination. Acknowledge committed values, retain newer edits and put recovery beside a failed action. Shared work uses the authorized shared store and must continue in another client.
 
-Run project checks and add regression coverage for changed behavior. Reuse unchanged evidence. Fix the most consequential observed defect and replay it with matched input, viewport and state. For substantial work, give a fresh reviewer the original request and rendered alternatives when available. Ask for their visual preference first, then have them operate the result. Resolve concrete objections. Report the working entry, observed gain and actual checks. Retain the original input and first failure outside the product.
+## Verify the delivered product
+
+Start cold, complete the task, correct it, return and repeat the affected neighboring action. Inspect the reopened record, native download or received result independently, including full values, original media and an untouched neighbor. Exercise relevant failed writes, late responses, retry, reload and transfer with unfinished work.
+
+Batch screenshots and checks into that journey. Inspect initial and active states at desktop, 390px, 320px and the relevant short height. Check readability, contrast, clipping, keyboard focus and touch. Tap labels and inner edges, then correct an item near the viewport edge. For web UI, run the bundled rendered audit and axe; inspect 200% text with the root enlarged and again fixed.
+
+Run project checks and meaningful regressions for changed behavior. Reuse unaffected evidence and keep verbose output local. Repair the most consequential observed defect and replay it with matched inputs. For substantial work, have a fresh reviewer judge visual preference and then operate the flow against the original request. Resolve concrete objections. Deliver the working entry, observed gain and actual checks; retain the original input and first failure outside the product.
 
 ## Specialist index
 
