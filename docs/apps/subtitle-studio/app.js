@@ -63,7 +63,7 @@ function clock() {
     const c=track().cues[i]
     $('rows').children[i]?.classList.add('playing')
     const line=document.createElement('span')
-    line.textContent=new VTTCue(0,1,c.text).getCueAsHTML().textContent
+    line.textContent=c.text
     if(box.firstChild)box.append(document.createElement('br'))
     box.append(line)
   }
@@ -207,7 +207,7 @@ $('add').onclick=()=>{
   if(loaded && project.at>=duration())return announce('Move the playhead before the end of the video.',true)
   snapshot('add cue')
   const start=project.at
-  const c={id:'',start,end:Math.min(start+2000,duration()||Infinity),text:'',settings:''}
+  const c={id:'',start,end:Math.min(start+2000,duration()||Infinity),text:'',settings:'',payload:null}
   const after=track().cues.findIndex(item=>item.start>start)
   track().selected=after<0?track().cues.length:after
   track().cues.splice(track().selected,0,c)
@@ -355,7 +355,7 @@ function restore(text){
   for(const item of [p,...p.history]){
     const t=item.track
     if(!Array.isArray(t.cues)||!Array.isArray(t.extras)||typeof t.header!=='string'||typeof t.name!=='string'||(t.cues.length&&!t.cues[t.selected]))throw Error('Choose a Subtitle Studio project.')
-    for(const c of t.cues){VTT.check(c);if(typeof c.text!=='string')throw Error('Invalid caption text.')}
+    for(const c of t.cues){VTT.check(c);if(typeof c.text!=='string')throw Error('Invalid caption text.');VTT.restoreCue(c)}
   }
   return p
 }

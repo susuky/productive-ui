@@ -1,0 +1,203 @@
+model.js
+    17	  function check(cue) {
+    18	    if (!Number.isSafeInteger(cue.start) || cue.start < 0) throw Error('Start at 00:00.000 or later.')
+    19	    if (!Number.isSafeInteger(cue.end) || cue.end <= cue.start) throw Error('End must be after start.')
+    20	  }
+    21	  function parseSRT(content, name) {
+    22	    const blocks = content.replace(/^\uFEFF/, '').replace(/\r\n?/g,'\n').trim().split(/\n[ \t]*\n+/)
+    23	    const cues = blocks.map((block,i) => {
+    24	      const lines = block.split('\n')
+    25	      const id = /^\d+$/.test(lines[0].trim()) ? lines.shift().trim() : ''
+    26	      const times = /^(\d{2,}:[0-5]\d:[0-5]\d,\d{3})\s+-->\s+(\d{2,}:[0-5]\d:[0-5]\d,\d{3})$/.exec(lines.shift()?.trim())
+    27	      const text = lines.join('\n')
+    28	      if (!times || !text.trim() || text.includes('-->'))
+    29	        throw Error('Check SRT cue ' + (i+1) + '. Use 00:00:03,100 --> 00:00:05,600 and a caption.')
+    30	      const cue = {id, start:parseTime(times[1].replace(',','.')), end:parseTime(times[2].replace(',','.')), settings:'', text}
+    31	      check(cue)
+    32	      return cue
+    33	    })
+    34	    return {name, header:'WEBVTT', extras:[], cues, selected:0}
+    35	  }
+    36	  function parse(content, name) {
+    37	    if (/\.srt$/i.test(name)) return parseSRT(content, name)
+    38	    const [header, ...blocks] = content.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').trimEnd().split(/\n{2,}/)
+    39	    if (!/^WEBVTT(?:[ \t\n]|$)/.test(header) || header.includes('-->')) throw Error('Choose a WebVTT file starting with WEBVTT and a blank line.')
+    40	    const cues = [], extras = []
+    41	    for (const block of blocks) {
+    42	      if (/^(NOTE|STYLE|REGION)(\s|$)/.test(block)) { extras.push(block); continue }
+    43	      const lines = block.split('\n')
+    44	      const id = lines[0].includes('-->') ? '' : lines.shift()
+    45	      const times = /^(\S+)\s+-->\s+(\S+)(.*)$/.exec(lines.shift()?.trim())
+    46	      if (!times || lines.some(line => line.includes('-->'))) throw Error('Check the time line and blank lines at cue ' + (cues.length + 1) + '.')
+    47	      const cue = { id, start: parseTime(times[1]), end: parseTime(times[2]), settings: times[3], text: lines.join('\n') }
+    48	      check(cue)
+    49	      cues.push(cue)
+    50	    }
+    51	    if (!cues.length) throw Error('No timed captions in this file. Choose another WebVTT file.')
+    52	    return { name, header, extras, cues, selected: 0 }
+    53	  }
+    54	  function encode(track, srt = false) {
+    55	    const blocks = srt ? [] : [track.header, ...track.extras]
+    56	    const stamp = ms => format(ms, true).replace('.', ',')
+    57	    for (const cue of [...track.cues].sort((a,b) => a.start - b.start)) {
+    58	      check(cue)
+    59	      if (!cue.text.trim() || /\n\s*\n|-->/.test(cue.text) || /^\n|\n$/.test(cue.text))
+    60	        throw Error('Check cue ' + (track.cues.indexOf(cue) + 1) + ' for empty lines or the arrow -->.')
+    61	      if (srt) {
+    62	        const text = new VTTCue(0,1,cue.text).getCueAsHTML().textContent.trim()
+    63	        if (!text || /\n\s*\n/.test(text)) throw Error('Check the plain text in cue ' + (track.cues.indexOf(cue)+1) + '.')
+    64	        blocks.push([blocks.length + 1, stamp(cue.start) + ' --> ' + stamp(cue.end), text].join('\n'))
+    65	        continue
+    66	      }
+    67	      blocks.push((cue.id ? cue.id + '\n' : '') + format(cue.start, true) + ' --> ' + format(cue.end, true) + cue.settings + '\n' + cue.text)
+    68	    }
+    69	    return blocks.join('\n\n') + '\n'
+    70	  }
+    71	  return {parseTime, format, check, parse, encode}
+    72	})()
+app.js
+    46	function clock() {
+    47	  const t=project.at
+    48	  $('clock').textContent=label(t)
+    49	  $('seek').value=t
+    50	  $('seek').setAttribute('aria-valuetext',label(t))
+    51	  $('head').style.left=Math.min(t/limit()*100,100)+'%'
+    52	  const active=[]
+    53	  track().cues.forEach((c,i)=>{
+    54	    if(t>=c.start && t<c.end)active.push(i)
+    55	  })
+    56	  const id=active.join(',')+':'+active.map(i=>track().cues[i].text).join('\n')
+    57	  const box=$('subtitles')
+    58	  if(box.dataset.current===id)return
+    59	  box.dataset.current=id
+    60	  box.replaceChildren()
+    61	  document.querySelectorAll('.playing').forEach(row=>row.classList.remove('playing'))
+    62	  for(const i of active) {
+    63	    const c=track().cues[i]
+    64	    $('rows').children[i]?.classList.add('playing')
+    65	    const line=document.createElement('span')
+    66	    line.textContent=new VTTCue(0,1,c.text).getCueAsHTML().textContent
+    67	    if(box.firstChild)box.append(document.createElement('br'))
+    68	    box.append(line)
+    69	  }
+    70	}
+   168	function adjust(target,amount,absolute=false){
+   169	  const c=cue()
+   170	  if(!c)return
+   171	  const edits=target==='all'?track().cues:[c]
+   172	  const changed=edits.map(item=>{
+   173	    const next={...item}
+   174	    for(const k of ['start','end'])if(target===k||target==='both'||target==='all')next[k]=absolute?amount:next[k]+amount
+   175	    return next
+   176	  })
+   177	  if(edits.every((old,i)=>old.start===changed[i].start && old.end===changed[i].end))return
+   178	  try { changed.forEach(VTT.check) }
+   179	  catch(e){render();announce(e.message,true);return}
+   195	$('caption').oninput=e=>{
+   196	  if(!typing)snapshot('caption edit')
+   197	  typing=true
+   198	  cue().text=e.target.value
+   199	  const row=$('rows').children[track().selected]
+   200	  row.lastChild.textContent=cue().text||'Empty caption'
+   201	  timeline();clock();buttons();save()
+   202	}
+   203	$('caption').onblur=()=>{typing=false}
+   253	document.addEventListener('keydown',e=>{
+   254	  if($('menu').open||$('editor').hidden||e.isComposing)return
+   255	  const editing=e.target.matches('input:not([type=range]),textarea')
+   256	  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&!editing){e.preventDefault();$('undo').click();return}
+   257	  if(editing||e.metaKey||e.ctrlKey||e.altKey)return
+   258	  const k=e.key.toLowerCase()
+   259	  if(k==='k'||(k===' '&&!e.target.matches('button,select')))toggle()
+   260	  else if(['[',']','{','}'].includes(k))adjust($('target').value,(k==='['||k==='{'?-1:1)*(e.shiftKey?10:100))
+   261	  else if(k==='p'||k==='n')selectCue(track().selected+(k==='p'?-1:1))
+   262	  else if(k==='i'||k==='o')adjust(k==='i'?'start':'end',project.at,true)
+   263	  else return
+   264	  e.preventDefault()
+   265	})
+   273	function exportTrack(format) {
+   274	  try {
+   275	    const srt = format === 'srt'
+   276	    const name = track().name.replace(/\.(vtt|srt)$/i,'') + '-timed.' + format
+   277	    const type = srt ? 'application/x-subrip' : 'text/vtt'
+   278	    download(VTT.encode(track(),srt), type+';charset=utf-8', name)
+   279	    alertUser()
+   280	  } catch(e) { alertUser(e.message) }
+   281	}
+   282	$('export').onclick=()=>exportTrack('vtt')
+   283	$('srt').onclick=()=>exportTrack('srt')
+   284	$('backup').onclick=()=>{
+   285	  download(JSON.stringify(project,null,2),'application/json','subtitle-project.json')
+   286	  $('menu').close()
+   371	      attach(file)
+   372	      save()
+   373	      await storeMedia(file)
+   374	    } else if(input.id==='vtt'){
+   375	      const next=VTT.parse(await file.text(),file.name)
+   376	      snapshot(/\.srt$/i.test(file.name) ? 'import SRT' : 'import WebVTT')
+   377	      project.track=next
+   378	      film.pause()
+   379	      commit(cue().start)
+   380	    } else replaceProject(restore(await file.text()))
+   381	  }catch(e){alertUser(input.id==='json'?'Choose a valid Subtitle Studio project JSON.':e.message)}
+   382	}
+   383	async function start(){
+   384	  try{const saved=localStorage.getItem(key);if(saved)project=restore(saved)}
+   385	  catch{alertUser('Open your saved project JSON from Files.')}
+   386	  render()
+   387	  if(project.demo)attach()
+   388	  else if(project.video){
+   389	    const name=project.video
+   390	    const file=await media().catch(()=>null)
+README.md
+    18	## Fix your video
+    19	
+    20	Choose **Open video** for a file your browser can play. Select **Import VTT / SRT**, or use **+ Cue** to write captions at the playhead. You can also edit the subtitle file on its own.
+    21	
+    22	| Symptom | Action |
+    23	| --- | --- |
+    24	| One line appears early or late | Select its transcript row, choose **Move cue**, then press **+100 ms** for later or **−100 ms** for earlier. |
+    25	| Every caption is late by the same amount | Select **All cues** and move earlier. If the first cue would start before zero, reduce the shift. |
+    26	| The delay grows throughout the video | Check the first and last lines. Correct affected cues individually with **Start**, **End** or **Set here**. For frame-rate drift, use a tool with two-point resynchronization. |
+    27	| A caption cuts off early | Pause at the intended end, then use **Set here** under **End** or type a time such as `00:05.600`. |
+    28	| Two lines appear together | All active captions appear in the preview. The highlighted row is the cue being edited. The duration flags overlaps and times past the video. |
+    29	
+    30	### Choose an export
+    31	
+    32	**VTT ↓** keeps WebVTT cue identifiers, inline markup, cue settings and header data. NOTE, STYLE and REGION blocks are grouped before the time-sorted cues. Check positioning and styled text in the destination player.
+    33	
+    34	**SRT ↓** writes UTF-8 plain text in playback order, renumbered from 1 with comma milliseconds. It keeps caption line breaks and drops WebVTT styles, positioning and notes. Use standard SRT times such as `00:00:03,100 --> 00:00:05,600` and a blank line between captions. Both exports keep the original video untouched.
+    35	
+    36	| Outside a text field | Action |
+    37	| --- | --- |
+    38	| K | Play or pause |
+    39	| [ or ] | Earlier or later by 100 ms |
+    40	| Shift with [ or ] | Earlier or later by 10 ms |
+    41	| I or O | Set start or end at the playhead |
+    42	| P or N | Previous or next caption |
+    43	| Ctrl or Command + Z | Undo |
+    44	
+    45	## Keep your work
+    46	
+    47	The last project and 25 undo steps live in this browser. IndexedDB stores the local video and localStorage stores the track. Open the app over HTTPS or localhost once to cache it for offline editing. Use **Files → Download project JSON** for transfer. On the other device restore that JSON, then reopen the original local video.
+sw.js
+     1	const shell = 'subtitle-studio-v2'
+     2	const files = ['./', './index.html', './styles.css', './model.js', './app.js', '../../assets/fonts/manrope-latin.woff2', './sundown.webm', './sundown.vtt', './early.srt', './synced.srt', './timed.vtt', './evidence.md', './playback.html']
+     3	const urls = files.map(path => new URL(path, location.href).href)
+     4	self.addEventListener('install', event => {
+     5	  event.waitUntil(caches.open(shell).then(cache => cache.addAll(files)).then(() => self.skipWaiting()))
+     6	})
+     7	self.addEventListener('activate', event => event.waitUntil(self.clients.claim()))
+     8	self.addEventListener('fetch', event => {
+     9	  const url = new URL(event.request.url)
+    10	  if (event.request.mode === 'navigate') { url.search = ''; url.hash = '' }
+    11	  if (event.request.method !== 'GET' || !urls.includes(url.href)) return
+    12	  event.respondWith(caches.open(shell).then(async cache => {
+    13	    try {
+    14	      const response = await fetch(event.request)
+    15	      if (response.status === 200) await cache.put(url.href, response.clone())
+    16	      return response
+    17	    } catch {
+    18	      return await cache.match(url.href) || Response.error()
+    19	    }
+    20	  }))

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "A01",
+    "input": "探索頁面所有 summary",
+    "operation": "按序點開教材說明。",
+    "expected": "只展開可見項目。",
+    "actual": "第一版誤點 Files 內不可見 Keyboard controls，逾時。dialogs.cjs 只點可見，再從 Files 開啟。",
+    "status": "fail",
+    "classified_as": "adapter",
+    "resolved": true,
+    "evidence": [
+      "explore.cjs",
+      "explore.log",
+      "dialogs.cjs",
+      "dialogs.log"
+    ]
+  },
+  {
+    "id": "A02",
+    "input": "初版四尺寸流程",
+    "operation": "以完整名稱 Undo 取按鈕。",
+    "expected": "執行復原。",
+    "actual": "每次修改後按鈕有 Undo 和動作名稱，原版固定完全相符導致 12 組逾時。改為辨識名稱開頭，全部通過。",
+    "status": "fail",
+    "classified_as": "adapter",
+    "resolved": true,
+    "evidence": [
+      "matrix.cjs",
+      "matrix-results.json",
+      "matrix.log",
+      "matrix2.cjs",
+      "matrix2-results.json"
+    ]
+  },
+  {
+    "id": "A03",
+    "input": "手機幾何 35",
+    "operation": "第一次 tap 後 125 ms 讀 body.innerText。",
+    "expected": "觀察核對文字。",
+    "actual": "初次快照過早且輸入值不在 innerText。獨立重做逐鍵輸入，等 500 ms 後取得過小、正確、完成算式三種回饋。",
+    "status": "fail",
+    "classified_as": "adapter",
+    "resolved": true,
+    "evidence": [
+      "matrix-g-390-844-result.json",
+      "feedback.cjs",
+      "feedback-390-touches.json",
+      "feedback-390-after.png",
+      "build-2-answer.json"
+    ]
+  },
+  {
+    "id": "A04",
+    "input": "空白三人帳單",
+    "operation": "以開頭 Discount 找初始按鈕。",
+    "expected": "開啟折扣輸入並輸出。",
+    "actual": "初始按鈕含前綴 +，逾時導致後續無輸出檔。改為比對含 Discount 的按鈕，固定折扣另對應 24.17 列印總額。",
+    "status": "fail",
+    "classified_as": "adapter",
+    "resolved": true,
+    "evidence": [
+      "bill.log",
+      "bill-subtotal.json",
+      "bill-results.json",
+      "receipts2.cjs"
+    ]
+  },
+  {
+    "id": "A05",
+    "input": "刪除 Cold tea 後的明細",
+    "operation": "檢查是否出現移除確認。",
+    "expected": "只刪除一次，重開後按 Undo。",
+    "actual": "寬鬆選擇器誤按 Undo Removed Cold tea，之後再復原折扣使金額不符，CSV 正確停用。去掉多餘點擊後成功。",
+    "status": "fail",
+    "classified_as": "adapter",
+    "resolved": true,
+    "evidence": [
+      "bill2.log",
+      "bill2-removed.json",
+      "bill2-reopened.json",
+      "bill2-undo.json",
+      "receipts3.cjs",
+      "bill3-reopened.json",
+      "bill3-undo-export.csv"
+    ]
+  },
+  {
+    "id": "A06",
+    "input": "兩個播放器的第一次實播",
+    "operation": "將全部播放器均按第一句開始比對。",
+    "expected": "觀察從各自開播後的完整轉場。",
+    "actual": "產品播放頁自動定位 2.900 s，比對時誤納第一句。play2.cjs 採用實際 playing 事件起點。獨立新播放器全程從 0 秒起播。",
+    "status": "fail",
+    "classified_as": "adapter",
+    "resolved": true,
+    "evidence": [
+      "play.cjs",
+      "play-provided-summary.json",
+      "play-results.json",
+      "play2.cjs",
+      "replay-provided-summary.json",
+      "replay-external-summary.json"
+    ]
+  },
+  {
+    "id": "A07",
+    "input": "預期原生顯示文字及編輯欄源字串逐字相同",
+    "operation": "對有效 &amp; 和 &lt; 來源 VTT 檢查 3 輪。",
+    "expected": "預覽、原生播放與 SRT 都保留可讀原文。",
+    "actual": "有效 VTT 的編輯區保留源碼，預覽及兩格式閱讀正確。原 entities-escaped-*-editor 斷言過嚴。字面 < 導致原生播放和 SRT 截斷另記 SUB-01。",
+    "status": "fail",
+    "classified_as": "adapter",
+    "resolved": true,
+    "evidence": [
+      "entities-escaped-cycles.json",
+      "entities-results.json",
+      "entities-escaped-2-editor.png",
+      "entities-escaped-2-actual.png",
+      "entities-escaped-2.srt"
+    ]
+  },
+  {
+    "id": "A08",
+    "input": "操作紀錄中每個控制項",
+    "operation": "第一次從 JSON 摘取 role。",
+    "expected": "讀取瀏覽器欄位。",
+    "actual": "初次臨時查詢遇到 KeyError role，因未設定 role 的節點未提供該欄位。改用可選欄位後成功擷取；原始操作檔保留。",
+    "status": "fail",
+    "classified_as": "adapter",
+    "resolved": true,
+    "evidence": [
+      "g-start.json",
+      "s-work.json",
+      "f-work.json"
+    ]
+  }
+]

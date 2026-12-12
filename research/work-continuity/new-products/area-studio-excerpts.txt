@@ -1,0 +1,232 @@
+model.js
+    27	  const cross=([x,y],[a,b],[u,v])=>(a-x)*(v-y)-(b-y)*(u-x)
+    28	  const area=poly=>Math.abs(poly.reduce((s,p,i)=>s+cross([0,0],p,poly[(i+1)%poly.length]),0))/2
+    29	  const total=pieces=>pieces.reduce((s,p)=>s+area(p),0)
+    30	  const inside=([x,y])=>x>=-tolerance&&x<=12+tolerance&&y>=-tolerance&&y<=9+tolerance
+    31	  const hit=(poly,p)=>poly.every((v,i)=>cross(v,poly[(i+1)%poly.length],p)>=-tolerance)
+    32	  const label=i=>i<26?String.fromCharCode(65+i):String(i+1)
+    33	  const position=p=>'('+p.join(', ')+')'
+    34	  // All pieces are convex and have the same winding. An edge separating
+    35	  // the two polygons rules out interior overlap, including a shared seam.
+    36	  function overlap(left,right){
+    37	    const apart=(a,b)=>a.some((v,i)=>b.every(p=>cross(v,a[(i+1)%a.length],p)<=tolerance))
+    38	    return !apart(left,right)&&!apart(right,left)
+    39	  }
+    40	  function cut(poly,a,b){
+    41	    const v=poly.map(p=>cross(a,b,p))
+    42	    if(!v.some(n=>n>tolerance)||!v.some(n=>n<-tolerance))return [poly]
+    43	    const back=[],front=[],edge=[]
+    44	    for(const [i,p] of poly.entries()){
+    45	      const j=(i+1)%poly.length
+    46	      if(v[i]>=-tolerance)front.push(p)
+    47	      if(v[i]<=tolerance)back.push(p)
+    48	      if(Math.abs(v[i])<tolerance)edge.push(p)
+    49	      if((v[i]>tolerance&&v[j]<-tolerance)||(v[i]<-tolerance&&v[j]>tolerance)){
+    50	        const t=v[i]/(v[i]-v[j])
+    51	        const point=p.map((u,k)=>u+t*(poly[j][k]-u))
+    52	        edge.push(point)
+    53	        front.push(point)
+    54	        back.push(point)
+    55	      }
+    56	    }
+    57	    // Both intersections must lie on the student's actual segment.
+    58	    if(edge.some(p=>(p[0]-a[0])*(p[0]-b[0])+(p[1]-a[1])*(p[1]-b[1])>tolerance))return [poly]
+    59	    return area(front)>=area(back)?[front,back]:[back,front]
+    60	  }
+    61	  function apply(pieces,action){
+    62	    const next=[...pieces]
+    63	    const {kind,id,dx,dy,a,b}=action
+    64	    let selected=id
+    65	    if(kind==='cut'){
+    66	      if(![a,b].every(point=>Array.isArray(point)&&point.length===2&&point.every(Number.isInteger)&&inside(point)))throw Error('Use grid points on the board.')
+    67	      for(const [i,p] of pieces.entries()){
+    68	        const [large,small]=cut(p,a,b)
+    69	        if(!small)continue
+    70	        next[i]=large
+    71	        selected=next.length
+    72	        next.push(small)
+    73	      }
+    74	      if(next.length===pieces.length)throw Error('Cut all the way through a shape, from edge to edge.')
+    75	    }else{
+    76	      const piece=pieces[id]
+    77	      if(!Number.isInteger(id)||!piece)throw Error('Select a piece first.')
+    78	      let candidate
+    79	      if(kind==='turn'){
+    80	        const sums=[0,1].map(k=>Math.min(...piece.map(p=>p[k]))+Math.max(...piece.map(p=>p[k])))
+    81	        candidate=piece.map(p=>p.map((v,k)=>sums[k]-v))
+    82	      }else if(kind==='move'&&Number.isInteger(dx)&&Number.isInteger(dy)){
+    83	        candidate=piece.map(([x,y])=>[x+dx,y+dy])
+    84	      }else throw Error('Move by a whole number of squares.')
+    85	      if(!candidate.every(inside))throw Error('Keep the whole piece on the grid.')
+    86	      if(pieces.some((p,i)=>i!==id&&overlap(p,candidate)))throw Error('Pieces overlap. Place them edge to edge.')
+    87	      next[id]=candidate
+    88	    }
+    89	    return {pieces:next,selected}
+    90	  }
+    91	  function solved(pieces,task){
+    92	    const [x,y,w,h]=task.box
+    93	    return pieces.length>1&&pieces.every(poly=>poly.every(([u,v])=>u>=x-tolerance&&u<=x+w+tolerance&&v>=y-tolerance&&v<=y+h+tolerance))&&Math.abs(total(pieces)-w*h)<tolerance
+    94	  }
+    95	  function replay(project){
+    96	    const task=tasks[project.task]
+    97	    if(!task||!Array.isArray(project.actions))throw Error('Choose an Area Studio project.')
+    98	    let pieces=[task.shape]
+    99	    for(const action of project.actions)pieces=apply(pieces,action).pieces
+   100	    return pieces
+   101	  }
+   102	  function solution(task){
+   103	    const actions=task.cuts.map(([a,b])=>({kind:'cut',a,b})).concat(task.moves)
+   104	    return actions.reduce((pieces,action)=>apply(pieces,action).pieces,[task.shape])
+   105	  }
+app.js
+   144	$('move').onclick=()=>setMode('move')
+   145	$('turn').onclick=()=>action({kind:'turn',id:page().selected})
+   146	$('hint').onclick=()=>{hint=!hint;render()}
+   147	$('pieces').onclick=e=>{
+   148	  const button=e.target.closest('[data-piece]')
+   149	  if(!button)return
+   150	  page().selected=+button.dataset.piece
+   151	  setMode('move')
+   152	  board.focus({preventScroll:true})
+   153	}
+   154	const move=(dx,dy)=>action({kind:'move',id:page().selected,dx,dy})
+   155	function arrow(dx,dy){
+   156	  const step={kind:'move',id:page().selected,dx:dx+(flight?.dx||0),dy:dy+(flight?.dy||0)}
+   157	  if(!step.dx&&!step.dy){flight=null;draw();guidance();return}
+   158	  try{G.apply(pieces,step)}
+   159	  catch(e){
+   160	    if(e.message.includes('overlap')){
+   161	      flight=step
+   162	      draw()
+   163	      return message('Overlap. Keep moving or select Move to cancel.',true)
+   164	    }
+   165	    return message(e.message,true)
+   166	  }
+   167	  action(step)
+   168	}
+   169	$('arrows').onclick=e=>{
+   170	  if(e.target.matches('button'))arrow(+(e.target.dataset.dx||0),+(e.target.dataset.dy||0))
+   171	}
+   172	$('task').onchange=e=>{
+   173	  book.index=+e.target.value
+   174	  previous=null
+   175	  openPage()
+   176	  save()
+   177	}
+   178	$('reset').onclick=()=>{
+   179	  if(!page().actions.length&&!page().guess&&!page().note)return
+   180	  previous=page()
+   181	  book.pages[book.index]=fresh(book.index)
+   182	  openPage()
+   183	  save()
+   184	}
+   185	$('undo').onclick=()=>{
+   186	  if(page().actions.length){
+   187	    const step=page().actions.pop()
+   188	    page().mode=step.kind==='cut'?'cut':'move'
+   189	    page().selected=step.id??0
+   190	  }else if(previous){
+   191	    book.pages[book.index]=previous
+   192	    previous=null
+   193	  }else return
+   194	  openPage()
+   195	  save()
+   196	}
+   197	function point(e){
+   198	  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(board.getScreenCTM().inverse())
+   199	  return [p.x,p.y]
+   200	}
+   201	const snap=e=>bounds(point(e).map(Math.round))
+   293	function importProject(data){
+   294	  if(!Number.isInteger(data.task)||!['cut','move'].includes(data.mode)||!Number.isInteger(data.selected)||
+   295	      typeof data.note!=='string'||typeof data.guess!=='string'||!G.replay(data)[data.selected])throw Error('Open a valid Area Studio project.')
+   296	  const old=book.pages[data.task]
+   297	  if((old.actions.length||old.note||old.guess)&&!confirm('Replace the saved '+G.tasks[data.task].name.toLowerCase()+'? Cancel to download it first.'))return
+   298	  previous=null
+   299	  book.index=data.task
+   300	  book.pages[book.index]=data
+   301	  $('error').hidden=true
+   302	  openPage()
+   303	  save()
+   304	}
+   305	function importError(){ $('error').textContent='Choose an Area Studio JSON file with valid cuts and moves.';$('error').hidden=false }
+   306	$('sample').onclick=async()=>{
+   307	  $('menu').close()
+   308	  try{importProject(await(await fetch('sample.json')).json())}
+   309	  catch{importError()}
+   310	}
+   311	$('restore').onclick=()=>{$('menu').close();$('load').click()}
+   312	$('load').onchange=async e=>{
+   313	  const [file]=e.target.files
+   314	  if(!file)return
+   315	  e.target.value=''
+   316	  try{importProject(JSON.parse(await file.text()))}catch{importError()}
+   317	}
+   318	function sheet(kind){
+   319	  const t=task(),[,,w,h]=t.box
+   320	  const figure=(figs,options)=>'<svg viewBox="-1 -1 13.75 10.75" xmlns="http://www.w3.org/2000/svg">'+picture(figs,options)+'</svg>'
+   321	  const title={question:'Question',solution:'Worked solution',student:'My work'}[kind]
+   322	  let html='<h2>'+t.name+' · '+title+'</h2><p>Area Studio　 /　Each grid square measures one square unit.</p>'
+   323	  if(kind==='question'){
+   324	    html+='<p>Name ______________________________　　 Date ______________</p>'+
+   325	     '<h3>Make a rectangle</h3><p>Draw a cut or several cuts. Move or turn every piece to fill the dashed outline. Show where the pieces go. Find the original area and explain why it stays the same.</p>'+
+   326	     figure([t.shape],{id:'paper'})+'<h3>Area __________ square units</h3><p>Explain your reasoning.</p><div class="ruled"></div>'
+   327	  }else if(kind==='solution'){
+   328	    html+='<div class="pair">'+figure([t.shape],{id:'initial',hints:true})+figure(G.solution(t),{id:'final'})+'</div>'+
+   329	     '<ol>'+t.steps.map(step=>'<li>'+step+'</li>').join('')+'</ol><h3>'+w+' × '+h+' = '+w*h+' square units</h3><p>'+t.why+'</p>'+
+   330	     '<p>The pieces cover the entire rectangle. Every part appears once, with no overlap or gap. The original shape has the same area.</p>'
+   331	  }else{
+   332	    html+=figure(pieces,{id:'student'})+'<h3>Construction</h3><ol>'+$('steps').innerHTML+'</ol><p id="written"></p>'
+   333	  }
+   334	  $('paper').innerHTML=html
+   335	  if(kind==='student')$('written').textContent='My answer: '+(page().guess||'________')+' square units\n'+page().note
+   336	}
+   337	for(const kind of ['question','solution','student'])$(kind).onclick=()=>{
+   338	  $('menu').close()
+   339	  sheet(kind)
+   340	  window.print()
+   341	}
+   342	try{
+   343	  const stored=localStorage.getItem(key)
+   344	  if(stored)book=JSON.parse(stored)
+   345	}catch{importError()}
+   346	const lesson=new URLSearchParams(location.search).get('shape')
+   347	const index=G.tasks.findIndex(t=>t.name.toLowerCase()===lesson)
+   348	if(index>=0)book.index=index
+   349	openPage()
+   350	if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js')
+README.md
+    19	## Make a rectangle
+    20	
+    21	Pick a parallelogram, triangle or trapezoid. Drag across the figure or tap two grid points to cut. A cut needs to reach both edges. The dashed outline marks the rectangle to fill. Each square measures one square unit.
+    22	
+    23	Drag a piece into place, tap **Turn 180°**, or choose its letter in **My pieces** and use the arrows. When an arrow move would overlap another piece, continue across it until the piece fits. Choose **Move** to cancel the pending displacement. **Undo** reverses one saved construction step.
+    24	
+    25	Focus the board to cut with a keyboard. Arrow keys move the cursor and Enter marks each endpoint. Escape cancels. In Move mode arrows shift the selected piece. Ctrl or Command + Z undoes a step.
+    26	
+    27	Enter an area and explain how the pieces support your answer. The notebook remembers each problem separately in this browser. **Files → Download project JSON** transfers the current shape, steps, answer and notes. **Open project JSON** replays those steps. Open the app once over HTTPS or localhost to work offline.
+    28	
+    29	## For teachers
+    30	
+    31	**Print** provides a clean question, a separate worked solution and a record of the student's own construction. Each answer uses the same cut, turn and movement operations as the interactive board. The teacher's version shows one way to solve the problem. Students can use any arrangement that puts all pieces inside the rectangle without overlap.
+sw.js
+     1	const shell = 'area-studio-v3'
+     2	const files = ['./', './index.html', './styles.css', './model.js', './app.js', '../../assets/fonts/manrope-latin.woff2', './sample.json',
+     3	  './question.pdf','./solution.pdf','./triangle-question.pdf','./triangle-solution.pdf',
+     4	  './trapezoid-question.pdf','./trapezoid-solution.pdf','./evidence.md']
+     5	const urls = files.map(path => new URL(path, location.href).href)
+     6	self.addEventListener('install', event => {
+     7	  event.waitUntil(caches.open(shell).then(cache => cache.addAll(files)).then(() => self.skipWaiting()))
+     8	})
+     9	self.addEventListener('activate', event => event.waitUntil(self.clients.claim()))
+    10	self.addEventListener('fetch', event => {
+    11	  const url = new URL(event.request.url)
+    12	  if (event.request.mode === 'navigate') { url.search = ''; url.hash = '' }
+    13	  if (event.request.method !== 'GET' || !urls.includes(url.href)) return
+    14	  event.respondWith(caches.open(shell).then(async cache => {
+    15	    try {
+    16	      const response = await fetch(event.request)
+    17	      if (response.status === 200) await cache.put(url.href, response.clone())
+    18	      return response
+    19	    } catch {
+    20	      return await cache.match(url.href) || Response.error()

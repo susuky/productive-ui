@@ -1,0 +1,1759 @@
+{
+  "version": "f1933af04645a7c7742744ce8479dbe78b780bb7",
+  "environment": "Chromium 159.0.8154.6，localhost 獨立來源，手機使用 Chromium touch emulation。",
+  "first_judgment": "first-judgment.json",
+  "scope_change": "intake.json",
+  "adapters": "adapters.json",
+  "criteria": [
+    "使用價值",
+    "原功能資料",
+    "視覺互動",
+    "首次直覺",
+    "多尺寸",
+    "鍵盤觸控",
+    "修改復原",
+    "公開入口",
+    "證據可重現",
+    "程式文件"
+  ],
+  "summary": {
+    "subtitle-studio": {
+      "counts": {
+        "pass": 20,
+        "fail": 6
+      },
+      "findings": [
+        "SUB-01"
+      ],
+      "criteria": 10
+    },
+    "fairshare": {
+      "counts": {
+        "pass": 18
+      },
+      "findings": [],
+      "criteria": 10
+    },
+    "area-studio": {
+      "counts": {
+        "pass": 27
+      },
+      "findings": [],
+      "criteria": 10
+    }
+  },
+  "checks": [
+    {
+      "id": "S01",
+      "product": "subtitle-studio",
+      "criterion": "使用價值",
+      "input": "Sundown 12.008 s，early.srt 第二句 3.000–5.500 s",
+      "operation": "桌面開啟影片、匯入 SRT，選第二句，按 ] 一次，下載 SRT。",
+      "expected": "第二句改為 3.100–5.600 s，其他三句與原文不變。",
+      "actual": "四句皆保留，第二句延後 100 ms。",
+      "status": "pass",
+      "evidence": [
+        "caption-import.png",
+        "caption-corrected.png",
+        "caption-fixed.srt",
+        "caption-results.json"
+      ]
+    },
+    {
+      "id": "S02",
+      "product": "subtitle-studio",
+      "criterion": "首次直覺",
+      "input": "全新瀏覽器與自己的影片",
+      "operation": "先看首頁，再分別從 Try Sundown、Open early cue、Open video 進入。",
+      "expected": "可直接找到練習、匯入與從空白建立的入口。",
+      "actual": "範例直接選取第二句。練習標出提早 100 ms。開自己的影片後，空白軌提供 + Cue 和匯入。",
+      "status": "pass",
+      "evidence": [
+        "s-start.png",
+        "extra-demo.png",
+        "s-work.png",
+        "caption-blank.png"
+      ]
+    },
+    {
+      "id": "S03",
+      "product": "subtitle-studio",
+      "criterion": "視覺互動",
+      "input": "桌面雙語時間軸、窄螢幕手機",
+      "operation": "比對預覽、播放頭、目前字幕清單與實際時間欄。",
+      "expected": "可對應同一句字幕、讀取起迄和兩行原文。",
+      "actual": "桌面預覽及起迄欄同時可見。手機時間軸顯示序號，明細內保留文字。320×480 要捲到輸入欄。",
+      "status": "pass",
+      "evidence": [
+        "caption-reopened-2.png",
+        "mobile-320-480.jpg",
+        "mobile-320-568.jpg",
+        "mobile-390-844.jpg"
+      ]
+    },
+    {
+      "id": "S04",
+      "product": "subtitle-studio",
+      "criterion": "鍵盤觸控",
+      "input": "已修正的 3.100–5.600 s 第二句",
+      "operation": "Shift+] 微調、Ctrl+Z、N、P、]，輸入雙語，K 播放及暫停。",
+      "expected": "先增加 10 ms 再撤銷，可往返第三和第二句及播放。",
+      "actual": "微調為 3.110–5.610 s，撤銷後回到 3.100–5.600 s。N 到 6.000 s，P 回第二句，最後出現 3.200–5.700 s 雙語字幕。",
+      "status": "pass",
+      "evidence": [
+        "s-keys.png",
+        "caption-fine.json",
+        "caption-fine-undo.json",
+        "caption-next.json",
+        "caption-playing.png",
+        "caption-results.json"
+      ]
+    },
+    {
+      "id": "S05",
+      "product": "subtitle-studio",
+      "criterion": "原功能資料",
+      "input": "Try Sundown 第二句，手動編輯的空白軌",
+      "operation": "試 All cues、Undo、Start −100 ms、End +100 ms，另從空白 + Cue 手動填寫兩行和時間。",
+      "expected": "整軌可一起平移，單端可獨立調整；新建字幕可下載。",
+      "actual": "四句平移後起點 0.700、3.300、6.100、8.900 s。復原後單改第二句為 3.100–5.800 s。空白軌另建 0.600–2.800 s 雙語第一句。",
+      "status": "pass",
+      "evidence": [
+        "extra-all.vtt",
+        "extra-undo.vtt",
+        "extra-ends.vtt",
+        "extra-typed.png",
+        "extra-typed.vtt"
+      ]
+    },
+    {
+      "id": "S06",
+      "product": "subtitle-studio",
+      "criterion": "原功能資料",
+      "input": "聽到第二聲。\nA higher note follows.",
+      "operation": "將中文插在英文上方，下載 WebVTT 與 SRT。在兩個全新 320×568 環境分別匯入再下載。",
+      "expected": "保留兩行、毫秒和其餘三句。",
+      "actual": "原 VTT 及重匯兩個版本的第二句皆在 3.200–5.700 s，SRT 使用逗號毫秒。",
+      "status": "pass",
+      "evidence": [
+        "caption.vtt",
+        "caption.srt",
+        "caption-from-vtt.vtt",
+        "caption-from-srt.vtt",
+        "caption-reimport-srt.png",
+        "caption-reimport-vtt.png"
+      ]
+    },
+    {
+      "id": "S07",
+      "product": "subtitle-studio",
+      "criterion": "原功能資料",
+      "input": "caption.vtt 與 sundown.webm",
+      "operation": "把真正下載的 VTT 用檔案欄位載入獨立 HTML video / track，記錄每幀與 cuechange，連續播放到 ended。",
+      "expected": "每句單獨出現，在空檔消失。第二句兩行依 3.200–5.700 s 播放。",
+      "actual": {
+        "start_s": 0.000142,
+        "observed_second_cue_s": [
+          3.20272,
+          5.70266
+        ],
+        "rendered": "聽到第二聲。\nA higher note follows.",
+        "all_edges_s": [
+          0.602748,
+          2.80272,
+          3.20272,
+          5.70266,
+          6.00262,
+          8.302628,
+          8.802494,
+          11.702408
+        ],
+        "frames": 727,
+        "tracks_showing": [
+          1
+        ],
+        "max_active_cues": 1,
+        "ended": true
+      },
+      "status": "pass",
+      "evidence": [
+        "caption.vtt",
+        "replay-external-summary.json",
+        "replay-external-raw.json",
+        "replay-external-3.65.png",
+        "replay-external-5.82.png",
+        "play2.cjs"
+      ]
+    },
+    {
+      "id": "S08",
+      "product": "subtitle-studio",
+      "criterion": "原功能資料",
+      "input": "caption.vtt 與 sundown.webm",
+      "operation": "把真正下載的 VTT 用檔案欄位載入產品 playback.html，記錄每幀與 cuechange，連續播放到 ended。",
+      "expected": "每句單獨出現，在空檔消失。第二句兩行依 3.200–5.700 s 播放。",
+      "actual": {
+        "start_s": 2.900232,
+        "observed_second_cue_s": [
+          3.201416,
+          5.701314
+        ],
+        "rendered": "聽到第二聲。\nA higher note follows.",
+        "all_edges_s": [
+          3.201416,
+          5.701314,
+          6.001289,
+          8.301211,
+          8.801224,
+          11.701111
+        ],
+        "frames": 553,
+        "tracks_showing": [
+          1
+        ],
+        "max_active_cues": 1,
+        "ended": true
+      },
+      "status": "pass",
+      "evidence": [
+        "caption.vtt",
+        "replay-provided-summary.json",
+        "replay-provided-raw.json",
+        "replay-provided-3.65.png",
+        "replay-provided-5.82.png",
+        "play2.cjs"
+      ]
+    },
+    {
+      "id": "S09",
+      "product": "subtitle-studio",
+      "criterion": "修改復原",
+      "input": "第二句中英雙語，4 步歷程，原影片 sundown.webm",
+      "operation": "下載專案 JSON，重開和離線重開，另在 390×844 還原 JSON，從 Files 重載原片、播放並復原。",
+      "expected": "字幕、時間及可撤銷歷程可移轉。",
+      "actual": "同裝置兩次重開及手機移轉後 VTT 相同。新裝置提示重開原片，播放成功，Undo 移除最後一次新增的中文，時間仍為 3.200–5.700 s。",
+      "status": "pass",
+      "evidence": [
+        "caption-project.json",
+        "caption-reloaded.vtt",
+        "caption-offline.vtt",
+        "caption-transfer.png",
+        "caption-transfer-play.png",
+        "caption-transfer.vtt",
+        "caption-transfer-undo.vtt"
+      ]
+    },
+    {
+      "id": "S10",
+      "product": "subtitle-studio",
+      "criterion": "修改復原",
+      "input": "四句已調整起迄時間的字幕",
+      "operation": "刪除第二句，按 Undo，再下載。",
+      "expected": "四句文字及起迄完整回復。",
+      "actual": "還原後 VTT 與刪除前逐字相同。",
+      "status": "pass",
+      "evidence": [
+        "extra-deleted.png",
+        "extra-restored.png",
+        "extra-ends.vtt",
+        "extra-restored.vtt"
+      ]
+    },
+    {
+      "id": "S11",
+      "product": "subtitle-studio",
+      "criterion": "原功能資料",
+      "input": "票價 < $5。\nTickets < $5.",
+      "operation": "桌面開片，從 compare-source.srt 匯入。下載 VTT，在獨立及產品播放器實播至片尾。",
+      "expected": "文字欄、預覽及原生播放器保留金額、換行和英文。",
+      "actual": [
+        {
+          "player": "external",
+          "text_in_file": "票價 < $5。\nTickets < $5.",
+          "text_rendered": "票價 ",
+          "observed_s": 3.209118,
+          "tracks_showing": [
+            1
+          ]
+        },
+        {
+          "player": "provided",
+          "text_in_file": "票價 < $5。\nTickets < $5.",
+          "text_rendered": "票價 ",
+          "observed_s": 3.201234,
+          "tracks_showing": [
+            1
+          ]
+        }
+      ],
+      "status": "fail",
+      "evidence": [
+        "compare.vtt",
+        "compare.cjs",
+        "compare-in-editor.png",
+        "fare-external-3.65.png",
+        "fare-provided-3.65.png",
+        "fare-external-summary.json",
+        "fare-provided-summary.json",
+        "fare-external-raw.json",
+        "fare-provided-raw.json"
+      ],
+      "finding": "SUB-01"
+    },
+    {
+      "id": "S12",
+      "product": "subtitle-studio",
+      "criterion": "原功能資料",
+      "input": "票價 < $5。\nTickets < $5.",
+      "operation": "新手機環境 Try Sundown，+100 ms，直接輸入兩行。下載 VTT，在獨立及產品播放器實播至片尾。",
+      "expected": "文字欄、預覽及原生播放器保留金額、換行和英文。",
+      "actual": [
+        {
+          "player": "external",
+          "text_in_file": "票價 < $5。\nTickets < $5.",
+          "text_rendered": "票價 ",
+          "observed_s": 3.21166,
+          "tracks_showing": [
+            1
+          ]
+        },
+        {
+          "player": "provided",
+          "text_in_file": "票價 < $5。\nTickets < $5.",
+          "text_rendered": "票價 ",
+          "observed_s": 3.217405,
+          "tracks_showing": [
+            1
+          ]
+        }
+      ],
+      "status": "fail",
+      "evidence": [
+        "compare-touch.vtt",
+        "compare.cjs",
+        "compare-touch.png",
+        "touchfare-external-3.65.png",
+        "touchfare-provided-3.65.png",
+        "touchfare-external-summary.json",
+        "touchfare-provided-summary.json",
+        "touchfare-external-raw.json",
+        "touchfare-provided-raw.json"
+      ],
+      "finding": "SUB-01"
+    },
+    {
+      "id": "S13",
+      "product": "subtitle-studio",
+      "criterion": "原功能資料",
+      "input": "票價 < $5。\nTickets < $5.",
+      "operation": "匯入 compare-source.srt，直接按 SRT 下載並開啟原檔。",
+      "expected": "第二句維持完整的中英文與價格。",
+      "actual": "輸出第二句只剩「票價」，時間與其餘三句正常。",
+      "status": "fail",
+      "evidence": [
+        "compare-source.srt",
+        "compare.srt",
+        "compare-in-editor.json",
+        "compare-in-editor.png"
+      ],
+      "finding": "SUB-01"
+    },
+    {
+      "id": "S14",
+      "product": "subtitle-studio",
+      "criterion": "原功能資料",
+      "input": "只把 compare.vtt 的兩個 < 改成 &lt; 作對照",
+      "operation": "用相同兩種原生播放器實播，查第二句顯示。",
+      "expected": "對照檔可以完整讀取兩行。",
+      "actual": "獨立播放器 3.214 s 與產品頁 3.202 s 均出現兩行全文，5.714 s、5.702 s 消失。",
+      "status": "pass",
+      "evidence": [
+        "comparison-control.vtt",
+        "encoded-external-summary.json",
+        "encoded-provided-summary.json",
+        "encoded-external-3.65.png",
+        "encoded-provided-3.65.png",
+        "loss-contact.jpg"
+      ]
+    },
+    {
+      "id": "S15",
+      "product": "subtitle-studio",
+      "criterion": "原功能資料",
+      "input": {
+        "format": "typed",
+        "text": "麵 & 茶 < $5。\nNoodles & tea < $5."
+      },
+      "operation": "初次匯出後連續兩次在新環境匯入前輪 VTT，三輪都下載 SRT 與 VTT，另用原生播放器 2 倍速播過第二句。",
+      "expected": "三輪輸出及播放保留相同字面內容。",
+      "actual": {
+        "rounds": [
+          {
+            "round": 0,
+            "editor": "麵 & 茶 < $5。\nNoodles & tea < $5.",
+            "player": "麵 & 茶 ",
+            "SRT_keeps_full_text": false
+          },
+          {
+            "round": 1,
+            "editor": "麵 & 茶 < $5。\nNoodles & tea < $5.",
+            "player": "麵 & 茶 ",
+            "SRT_keeps_full_text": false
+          },
+          {
+            "round": 2,
+            "editor": "麵 & 茶 < $5。\nNoodles & tea < $5.",
+            "player": "麵 & 茶 ",
+            "SRT_keeps_full_text": false
+          }
+        ],
+        "note": ""
+      },
+      "status": "fail",
+      "evidence": [
+        "entities-plain-cycles.json",
+        "entities-plain-0.vtt",
+        "entities-plain-0.srt",
+        "entities-plain-2.vtt",
+        "entities-plain-2.srt",
+        "entities-plain-2-editor.png",
+        "entities-plain-2-actual.png",
+        "entities.cjs"
+      ],
+      "finding": "SUB-01"
+    },
+    {
+      "id": "S16",
+      "product": "subtitle-studio",
+      "criterion": "原功能資料",
+      "input": {
+        "format": "typed",
+        "text": "A & B 雙人票。\nTickets for A & B."
+      },
+      "operation": "初次匯出後連續兩次在新環境匯入前輪 VTT，三輪都下載 SRT 與 VTT，另用原生播放器 2 倍速播過第二句。",
+      "expected": "三輪輸出及播放保留相同字面內容。",
+      "actual": {
+        "rounds": [
+          {
+            "round": 0,
+            "editor": "A & B 雙人票。\nTickets for A & B.",
+            "player": "A & B 雙人票。\nTickets for A & B.",
+            "SRT_keeps_full_text": true
+          },
+          {
+            "round": 1,
+            "editor": "A & B 雙人票。\nTickets for A & B.",
+            "player": "A & B 雙人票。\nTickets for A & B.",
+            "SRT_keeps_full_text": true
+          },
+          {
+            "round": 2,
+            "editor": "A & B 雙人票。\nTickets for A & B.",
+            "player": "A & B 雙人票。\nTickets for A & B.",
+            "SRT_keeps_full_text": true
+          }
+        ],
+        "note": ""
+      },
+      "status": "pass",
+      "evidence": [
+        "entities-amp-cycles.json",
+        "entities-amp-0.vtt",
+        "entities-amp-0.srt",
+        "entities-amp-2.vtt",
+        "entities-amp-2.srt",
+        "entities-amp-2-editor.png",
+        "entities-amp-2-actual.png",
+        "entities.cjs"
+      ]
+    },
+    {
+      "id": "S17",
+      "product": "subtitle-studio",
+      "criterion": "原功能資料",
+      "input": {
+        "format": "vtt",
+        "text": "麵 & 茶 < $5。\nNoodles & tea < $5."
+      },
+      "operation": "初次匯出後連續兩次在新環境匯入前輪 VTT，三輪都下載 SRT 與 VTT，另用原生播放器 2 倍速播過第二句。",
+      "expected": "三輪輸出及播放保留相同字面內容。合法 WebVTT 輸入的編輯欄顯示實體字串，預覽、SRT 及播放都顯示正確可讀文字。",
+      "actual": {
+        "rounds": [
+          {
+            "round": 0,
+            "editor": "麵 &amp; 茶 &lt; $5。\nNoodles &amp; tea &lt; $5.",
+            "player": "麵 & 茶 < $5。\nNoodles & tea < $5.",
+            "SRT_keeps_full_text": true
+          },
+          {
+            "round": 1,
+            "editor": "麵 &amp; 茶 &lt; $5。\nNoodles &amp; tea &lt; $5.",
+            "player": "麵 & 茶 < $5。\nNoodles & tea < $5.",
+            "SRT_keeps_full_text": true
+          },
+          {
+            "round": 2,
+            "editor": "麵 &amp; 茶 &lt; $5。\nNoodles &amp; tea &lt; $5.",
+            "player": "麵 & 茶 < $5。\nNoodles & tea < $5.",
+            "SRT_keeps_full_text": true
+          }
+        ],
+        "note": "合法 WebVTT 輸入的編輯欄顯示實體字串，預覽、SRT 及播放都顯示正確可讀文字。"
+      },
+      "status": "pass",
+      "evidence": [
+        "entities-escaped-cycles.json",
+        "entities-escaped-0.vtt",
+        "entities-escaped-0.srt",
+        "entities-escaped-2.vtt",
+        "entities-escaped-2.srt",
+        "entities-escaped-2-editor.png",
+        "entities-escaped-2-actual.png",
+        "entities.cjs"
+      ]
+    },
+    {
+      "id": "S18",
+      "product": "subtitle-studio",
+      "criterion": "原功能資料",
+      "input": {
+        "format": "typed",
+        "text": "原樣輸入 &lt; 和 &amp;。\nType &lt; and &amp; literally."
+      },
+      "operation": "初次匯出後連續兩次在新環境匯入前輪 VTT，三輪都下載 SRT 與 VTT，另用原生播放器 2 倍速播過第二句。",
+      "expected": "三輪輸出及播放保留相同字面內容。",
+      "actual": {
+        "rounds": [
+          {
+            "round": 0,
+            "editor": "原樣輸入 &lt; 和 &amp;。\nType &lt; and &amp; literally.",
+            "player": "原樣輸入 < 和 &。\nType < and & literally.",
+            "SRT_keeps_full_text": false
+          },
+          {
+            "round": 1,
+            "editor": "原樣輸入 &lt; 和 &amp;。\nType &lt; and &amp; literally.",
+            "player": "原樣輸入 < 和 &。\nType < and & literally.",
+            "SRT_keeps_full_text": false
+          },
+          {
+            "round": 2,
+            "editor": "原樣輸入 &lt; 和 &amp;。\nType &lt; and &amp; literally.",
+            "player": "原樣輸入 < 和 &。\nType < and & literally.",
+            "SRT_keeps_full_text": false
+          }
+        ],
+        "note": ""
+      },
+      "status": "fail",
+      "evidence": [
+        "entities-named-cycles.json",
+        "entities-named-0.vtt",
+        "entities-named-0.srt",
+        "entities-named-2.vtt",
+        "entities-named-2.srt",
+        "entities-named-2-editor.png",
+        "entities-named-2-actual.png",
+        "entities.cjs"
+      ],
+      "finding": "SUB-01"
+    },
+    {
+      "id": "S19",
+      "product": "subtitle-studio",
+      "criterion": "原功能資料",
+      "input": {
+        "format": "srt",
+        "text": "A & B > C。\nA & B > C."
+      },
+      "operation": "初次匯出後連續兩次在新環境匯入前輪 VTT，三輪都下載 SRT 與 VTT，另用原生播放器 2 倍速播過第二句。",
+      "expected": "三輪輸出及播放保留相同字面內容。",
+      "actual": {
+        "rounds": [
+          {
+            "round": 0,
+            "editor": "A & B > C。\nA & B > C.",
+            "player": "A & B > C。\nA & B > C.",
+            "SRT_keeps_full_text": true
+          },
+          {
+            "round": 1,
+            "editor": "A & B > C。\nA & B > C.",
+            "player": "A & B > C。\nA & B > C.",
+            "SRT_keeps_full_text": true
+          },
+          {
+            "round": 2,
+            "editor": "A & B > C。\nA & B > C.",
+            "player": "A & B > C。\nA & B > C.",
+            "SRT_keeps_full_text": true
+          }
+        ],
+        "note": ""
+      },
+      "status": "pass",
+      "evidence": [
+        "entities-label-cycles.json",
+        "entities-label-0.vtt",
+        "entities-label-0.srt",
+        "entities-label-2.vtt",
+        "entities-label-2.srt",
+        "entities-label-2-editor.png",
+        "entities-label-2-actual.png",
+        "entities.cjs"
+      ]
+    },
+    {
+      "id": "S20",
+      "product": "subtitle-studio",
+      "criterion": "程式文件",
+      "input": "原版字幕純文字和 WebVTT 帶標記句子",
+      "operation": "對照操作證據與 app.js 66、195–201，model.js 27–30、47、62、67 和 README 第 32–34 行。",
+      "expected": "SRT 純文字與 WebVTT 合法標記均按來源正確處理。",
+      "actual": "兩種來源共用 raw text。SRT 輸出和預覽直接以 VTTCue 解析，VTT 則原樣拼接，導致 < 之後的內容被當成未結束的標記。",
+      "status": "fail",
+      "evidence": [
+        "subtitle-studio-excerpts.txt",
+        "compare-source.srt",
+        "compare.srt",
+        "loss-contact.jpg"
+      ],
+      "finding": "SUB-01"
+    },
+    {
+      "id": "F01",
+      "product": "fairshare",
+      "criterion": "使用價值",
+      "input": "Sunday noodles 範例，三人四道菜，43.50 減 3.00",
+      "operation": "從首頁用 Enter 選範例，逐一開姓名明細，下載 CSV 與 JSON。",
+      "expected": "Jo、Ash、Kai 個人應付和每道分攤皆能核算。",
+      "actual": "13.87、12.88、13.75，合計 40.50。每欄和每列與獨立計算一致。",
+      "status": "pass",
+      "evidence": [
+        "bill3-sample-detail.png",
+        "bill3-sunday.csv",
+        "bill3-sunday.json",
+        "cent.json"
+      ]
+    },
+    {
+      "id": "F02",
+      "product": "fairshare",
+      "criterion": "首次直覺",
+      "input": "全新手機與桌面",
+      "operation": "依次檢視首頁、空白帳單與品項編輯。",
+      "expected": "能辨認從範例或自己開單，理解零份和二份。",
+      "actual": "首頁直接呈現算式、三人應付與兩個主要按鈕。品名筆圖示通往份數，服務費沿用品項表單。",
+      "status": "pass",
+      "evidence": [
+        "f-start.png",
+        "f-new.png",
+        "f-share.png",
+        "bill3-empty.png"
+      ]
+    },
+    {
+      "id": "F03",
+      "product": "fairshare",
+      "criterion": "視覺互動",
+      "input": "桌面與手機各人明細",
+      "operation": "對照左右欄、逐一點選姓名、在窄螢幕增加服務費。",
+      "expected": "收據、個人應付、差額可對照，手機能找到儲存按鈕。",
+      "actual": "桌面兩欄，手機有 Totals 連結。單次只展開一人，CSV 供同桌比較。320×480 需捲動對話框才能看見 Add item，實際送出成功。",
+      "status": "pass",
+      "evidence": [
+        "f-work.png",
+        "matrix2-f-320-480-fee.png",
+        "matrix2-f-320-480-added.png",
+        "bill3-reader-0.png",
+        "bill3-reader-1.png",
+        "bill3-reader-2.png"
+      ]
+    },
+    {
+      "id": "F04",
+      "product": "fairshare",
+      "criterion": "鍵盤觸控",
+      "input": "三人、兩項非整除及兩項均攤",
+      "operation": "鍵盤 Enter 開啟及送出，增第三人，以份額按鈕調整 2/1/0、0/1/2，Everyone 分配服務費。手機點 Tea eggs 的 All 與 Undo。",
+      "expected": "參與者及份額可編輯，恢復原設定。",
+      "actual": "新建完成三人四項，手動分攤保留 0 份。手機改為全員後再撤銷，CSV 恢復範例。",
+      "status": "pass",
+      "evidence": [
+        "receipts3.cjs",
+        "bill3-entry-0.png",
+        "bill3-entry-1.png",
+        "bill3-entry-3.png",
+        "bill3-percent.json",
+        "matrix2-f-390-844-shared.png",
+        "matrix2-f-390-844.csv"
+      ]
+    },
+    {
+      "id": "F05",
+      "product": "fairshare",
+      "criterion": "原功能資料",
+      "input": "43.50 的示例帳單另加 6.00 服務費，原列印總額 40.50",
+      "operation": "加入 Service charge、平均分，再看差額及調整列印總額為 46.50。",
+      "expected": "未對帳時顯示差 6.00 並暫停 CSV，對帳後各人服務費均 2.00。",
+      "actual": "更正後三人含折扣應付 15.88、14.87、15.75，合計 46.50。",
+      "status": "pass",
+      "evidence": [
+        "bill3-fee-mismatch.json",
+        "bill3-fee-match.png",
+        "bill3-service.csv",
+        "bill3-service.json",
+        "cent.json"
+      ]
+    },
+    {
+      "id": "F06",
+      "product": "fairshare",
+      "criterion": "原功能資料",
+      "input": "USD，Ana／小凱／Zoë。10.01、5.05、7.02、3.16。",
+      "operation": "逐筆輸入不均等份數和共同總額，獨立用有理數計算前一筆累積差額與分幣。",
+      "expected": "第一筆 6.67/3.34/0，第二筆 0/1.68/3.37，共同品項各 2.34，服務費 1.06/1.05/1.05。",
+      "actual": "逐筆符合，每人小計 10.07、8.41、6.76，合計 25.24。",
+      "status": "pass",
+      "evidence": [
+        "bill3-input.json",
+        "bill3-subtotal.png",
+        "bill3-percent.csv",
+        "cent.py",
+        "cent.json"
+      ]
+    },
+    {
+      "id": "F07",
+      "product": "fairshare",
+      "criterion": "原功能資料",
+      "input": "自建 25.24 帳單，固定折抵 1.07",
+      "operation": "輸入折扣並將列印總額改為 24.17，匯出兩格式，檢查比例餘數。",
+      "expected": "各人折抵 0.43、0.35、0.29，精確折抵 1.07。",
+      "actual": "應付 9.64、8.06、6.47，合計 24.17。",
+      "status": "pass",
+      "evidence": [
+        "bill3-amount-mismatch.json",
+        "bill3-amount.csv",
+        "bill3-amount.json",
+        "cent.json"
+      ]
+    },
+    {
+      "id": "F08",
+      "product": "fairshare",
+      "criterion": "原功能資料",
+      "input": "自建帳單，折扣 12.5%，含服務費總額 25.24",
+      "operation": "選 Percentage，輸入 12.5，逐人展開並查讀下載檔。",
+      "expected": "315.5 分先取 316 分，再依小計比例分配 126、105、85 分。",
+      "actual": "實收 881、736、591 分。各人、每列、總額均一致，22.08 精確對上。",
+      "status": "pass",
+      "evidence": [
+        "bill3-all.png",
+        "bill3-percent.json",
+        "bill3-percent.csv",
+        "cent.py",
+        "cent.json"
+      ]
+    },
+    {
+      "id": "F09",
+      "product": "fairshare",
+      "criterion": "修改復原",
+      "input": "4 項自建帳單，含 5.05 的 Cold tea",
+      "operation": "移除 Cold tea，重開頁面後才按 Undo，重新匯出並再離線重開。",
+      "expected": "刪除後保留其餘三項和復原歷程，復原可恢復含折扣 22.08。",
+      "actual": "重開時三項 17.67，復原後四項 22.08，離線重開與另存檔案均一致。",
+      "status": "pass",
+      "evidence": [
+        "bill3-removed.png",
+        "bill3-reopened.json",
+        "bill3-undo.png",
+        "bill3-undo-export.csv",
+        "bill3-offline.json"
+      ]
+    },
+    {
+      "id": "F10",
+      "product": "fairshare",
+      "criterion": "原功能資料",
+      "input": "名稱含逗號、中文、Zoë，兩份實際匯出的 CSV 及一份完整 JSON",
+      "operation": "用獨立的 LibreOffice Calc 使用者設定讀 CSV，另開全新手機環境從 Open JSON 匯入，逐人檢視後修改及撤銷。",
+      "expected": "收件端可從姓名欄看品項、折扣與總額，無分欄錯位，JSON 支援繼續編輯。",
+      "actual": "Calc 讀到 6 欄。Delta, 週日 12/7 和 Dumplings, spicy 各保留為一格。手機回存和撤銷後的錢數與原始 CSV 一致，8 筆歷程隨 JSON 匯入。",
+      "status": "pass",
+      "evidence": [
+        "reader.sh",
+        "reader/bill3-sunday.pdf",
+        "reader/bill3-percent.pdf",
+        "reader/bill3-percent-page.png",
+        "bill3-import.png",
+        "bill3-readback.csv",
+        "bill3-readback.json",
+        "bill3-reader-undo.csv"
+      ]
+    },
+    {
+      "id": "F11",
+      "product": "fairshare",
+      "criterion": "原功能資料",
+      "input": "Tea eggs 只有 Ash 一位付款人",
+      "operation": "在 320×480 點擊唯一已選的付款人，再移除選填的列印總額。",
+      "expected": "不會造成無人付款，移除選填值保留實際總額。",
+      "actual": "畫面提示先選另一位。仍由 Ash 負擔 5.25，合計 40.50。移除選填總額後可重新比較。",
+      "status": "pass",
+      "evidence": [
+        "extra-unassign.json",
+        "extra-noprinted.json"
+      ]
+    },
+    {
+      "id": "F12",
+      "product": "fairshare",
+      "criterion": "程式文件",
+      "input": "實際帳單、歷程、CSV、操作說明",
+      "operation": "核對 model.js 3–55 及 67–76、app.js 224–262 和 README 9–21。",
+      "expected": "份額、折扣、匯出與 UI 說明一致。",
+      "actual": "整數分計價，先依份數取商，餘分依累計差額分配，百分比先取整再用新一輪差額，CSV 使用帶引號欄位，JSON 保存歷程。",
+      "status": "pass",
+      "evidence": [
+        "fairshare-excerpts.txt",
+        "bill3-percent.csv",
+        "cent.json"
+      ]
+    },
+    {
+      "id": "G01",
+      "product": "area-studio",
+      "criterion": "使用價值",
+      "input": "空白平行四邊形，先猜 34、再猜 35，三題另猜 39",
+      "operation": "在切割前送出兩個預測，完成後再按 Check。",
+      "expected": "錯誤方向、先猜中及完成後三類回饋應可區分。",
+      "actual": "34 提示過小，39 提示過大。先猜對要求用碎片證明，完成後顯示矩形長寬和面積守恆。",
+      "status": "pass",
+      "evidence": [
+        "feedback-390-wrong.png",
+        "feedback-390-before.png",
+        "feedback-390-after.png",
+        "build-0-wrong.json",
+        "feedback-320-touches.json"
+      ]
+    },
+    {
+      "id": "G02",
+      "product": "area-studio",
+      "criterion": "首次直覺",
+      "input": "1440 與 390 的空白首頁和 Lessons",
+      "operation": "按鍵從第一項到末項，再逐一切換全部選項、閱讀畫面操作說明。",
+      "expected": "提供教材實際收錄的三個起始圖形，能看懂如何分割。",
+      "actual": "平行四邊形、三角形、梯形均可選。矩形為目標。畫布下提示兩端點與拖曳。最初作業單筆誤另列。",
+      "status": "pass",
+      "evidence": [
+        "g-shapes.json",
+        "g-directions.png",
+        "g-start.png",
+        "intake.json",
+        "brief-original.md",
+        "brief-on-disk.md"
+      ]
+    },
+    {
+      "id": "G03",
+      "product": "area-studio",
+      "criterion": "視覺互動",
+      "input": "已切割及重組的三幅圖",
+      "operation": "比對片號、顏色、面積與虛線，確認完成圖與回饋。",
+      "expected": "不依賴顏色也能對照碎片和大小。",
+      "actual": "圖上有片號，筆記有數值，完成後出現 Rectangle complete；320×568 需要向下捲到作答及說明。",
+      "status": "pass",
+      "evidence": [
+        "build-contact.jpg",
+        "build-2-steps.png",
+        "mobile-320-568.jpg"
+      ]
+    },
+    {
+      "id": "G04",
+      "product": "area-studio",
+      "criterion": "鍵盤觸控",
+      "input": "平行四邊形的鍵盤與手機操作",
+      "operation": "聚焦網格，Enter、下 5 格、Enter，選 B 向右 7 格。手機另用點選兩端及拖動。",
+      "expected": "鍵盤、點擊及拖曳均可完成。",
+      "actual": "鍵盤切點為 (4,2) 和 (4,7)。左右重疊時方向鍵暫存移動，抵達第 7 格後完成。手機點選與觸控拖曳同步完成。",
+      "status": "pass",
+      "evidence": [
+        "shapes.cjs",
+        "build-0-point.png",
+        "build-0-cut.png",
+        "build-0-solved.png",
+        "matrix2-g-320-480-moved.png"
+      ]
+    },
+    {
+      "id": "G05",
+      "product": "area-studio",
+      "criterion": "原功能資料",
+      "input": "平行四邊形斜切，另將左三角向右移一格",
+      "operation": "先試非範例切線 (3,3) 到 (9,6)，重設後重切，按一次向右。",
+      "expected": "可辨別不同切法和未完成重疊，不先宣布成功。",
+      "actual": "另切得到兩塊 17.5。右移一格時有 Overlap 提示，保留上次合法步驟。",
+      "status": "pass",
+      "evidence": [
+        "extra-badcut.png",
+        "extra-badcut.json",
+        "extra-overlap.png",
+        "extra-overlap.json"
+      ]
+    },
+    {
+      "id": "G1A",
+      "product": "area-studio",
+      "criterion": "原功能資料",
+      "input": "平行四邊形",
+      "operation": "從 (4,2) 切到 (4,7)，將 B 右移 7。再按 Check。",
+      "expected": "原面積與重組後矩形相同，7 × 5 = 35。",
+      "actual": "27.5 + 7.5。已完成，回饋為 7 × 5 = 35。",
+      "status": "pass",
+      "evidence": [
+        "build-0-cut.png",
+        "build-0-solved.png",
+        "build-0-answer.json",
+        "build-0-steps.png",
+        "build-0-work.json"
+      ]
+    },
+    {
+      "id": "G1B",
+      "product": "area-studio",
+      "criterion": "修改復原",
+      "input": "平行四邊形完成圖形，附猜測及中英說明",
+      "operation": "下載、線上及離線重開、復原、Reset，再從另一裝置匯入 JSON 和 Undo。",
+      "expected": "完成狀態與筆記可持續，復原最後一步會解除完成。",
+      "actual": "記錄 2 個動作。重開與移轉恢復全部動作和說明，復原後回到前一步。原環境重設後為一塊及 0 步。",
+      "status": "pass",
+      "evidence": [
+        "build-0-work.json",
+        "build-0-online.json",
+        "build-0-offline.json",
+        "build-0-undo.json",
+        "build-0-reset.json",
+        "build-0-transfer.json",
+        "build-0-transfer-undo.json"
+      ]
+    },
+    {
+      "id": "G1Q",
+      "product": "area-studio",
+      "criterion": "原功能資料",
+      "input": "平行四邊形課程連結、已完成的工作區",
+      "operation": "點選 Lessons 下載原 PDF，另從完成狀態點 Print 對應按鈕。開啟兩份 PDF，逐頁比對畫面和實際文字。",
+      "expected": "只顯示初始圖形、虛線目標和空白作答區。",
+      "actual": "下載與現場列印均為 1 頁。無數值答案、解答步驟及已填筆記。",
+      "status": "pass",
+      "evidence": [
+        "pdf-p-question.pdf",
+        "pdf-p-question-page.png",
+        "pdf-p-question.txt",
+        "build-0-question.pdf",
+        "build-0-question-page.png",
+        "build-0-question.txt",
+        "build-0-question-print.json"
+      ]
+    },
+    {
+      "id": "G1A1",
+      "product": "area-studio",
+      "criterion": "原功能資料",
+      "input": "平行四邊形課程連結、已完成的工作區",
+      "operation": "點選 Lessons 下載原 PDF，另從完成狀態點 Print 對應按鈕。開啟兩份 PDF，逐頁比對畫面和實際文字。",
+      "expected": "有兩個圖形、正確切點與推導。",
+      "actual": "下載與現場列印均為 1 頁。包含 7 × 5 = 35，說明完整覆蓋並且無空隙重疊。",
+      "status": "pass",
+      "evidence": [
+        "pdf-p-solution.pdf",
+        "pdf-p-solution-page.png",
+        "pdf-p-solution.txt",
+        "build-0-worked-solution.pdf",
+        "build-0-worked-solution-page.png",
+        "build-0-worked-solution.txt",
+        "build-0-worked-solution-print.json"
+      ]
+    },
+    {
+      "id": "G1W",
+      "product": "area-studio",
+      "criterion": "原功能資料",
+      "input": "平行四邊形完成圖、說明及答案",
+      "operation": "按 Print my work，檢視實際列印 PDF。",
+      "expected": "只有個人頁結合完成圖、本人的步驟與中英筆記。",
+      "actual": "1 頁，2 步，「面積守恆。」與作答保留下來。",
+      "status": "pass",
+      "evidence": [
+        "build-0-my-work.pdf",
+        "build-0-my-work-print.json",
+        "build-0-my-work-page.png",
+        "build-0-my-work.txt"
+      ]
+    },
+    {
+      "id": "G2A",
+      "product": "area-studio",
+      "criterion": "原功能資料",
+      "input": "三角形",
+      "operation": "從 (2,5) 拖到 (6,5)，B 轉 180°，向右 4 再下 3。再按 Check。",
+      "expected": "原面積與重組後矩形相同，8 × 3 = 24。",
+      "actual": "18 + 6。已完成，回饋為 8 × 3 = 24。",
+      "status": "pass",
+      "evidence": [
+        "build-1-cut.png",
+        "build-1-solved.png",
+        "build-1-answer.json",
+        "build-1-steps.png",
+        "build-1-work.json"
+      ]
+    },
+    {
+      "id": "G2B",
+      "product": "area-studio",
+      "criterion": "修改復原",
+      "input": "三角形完成圖形，附猜測及中英說明",
+      "operation": "下載、線上及離線重開、復原、Reset，再從另一裝置匯入 JSON 和 Undo。",
+      "expected": "完成狀態與筆記可持續，復原最後一步會解除完成。",
+      "actual": "記錄 9 個動作。重開與移轉恢復全部動作和說明，復原後回到前一步。原環境重設後為一塊及 0 步。",
+      "status": "pass",
+      "evidence": [
+        "build-1-work.json",
+        "build-1-online.json",
+        "build-1-offline.json",
+        "build-1-undo.json",
+        "build-1-reset.json",
+        "build-1-transfer.json",
+        "build-1-transfer-undo.json"
+      ]
+    },
+    {
+      "id": "G2Q",
+      "product": "area-studio",
+      "criterion": "原功能資料",
+      "input": "三角形課程連結、已完成的工作區",
+      "operation": "點選 Lessons 下載原 PDF，另從完成狀態點 Print 對應按鈕。開啟兩份 PDF，逐頁比對畫面和實際文字。",
+      "expected": "只顯示初始圖形、虛線目標和空白作答區。",
+      "actual": "下載與現場列印均為 1 頁。無數值答案、解答步驟及已填筆記。",
+      "status": "pass",
+      "evidence": [
+        "pdf-t-question.pdf",
+        "pdf-t-question-page.png",
+        "pdf-t-question.txt",
+        "build-1-question.pdf",
+        "build-1-question-page.png",
+        "build-1-question.txt",
+        "build-1-question-print.json"
+      ]
+    },
+    {
+      "id": "G2A1",
+      "product": "area-studio",
+      "criterion": "原功能資料",
+      "input": "三角形課程連結、已完成的工作區",
+      "operation": "點選 Lessons 下載原 PDF，另從完成狀態點 Print 對應按鈕。開啟兩份 PDF，逐頁比對畫面和實際文字。",
+      "expected": "有兩個圖形、正確切點與推導。",
+      "actual": "下載與現場列印均為 1 頁。包含 8 × 3 = 24，說明完整覆蓋並且無空隙重疊。",
+      "status": "pass",
+      "evidence": [
+        "pdf-t-solution.pdf",
+        "pdf-t-solution-page.png",
+        "pdf-t-solution.txt",
+        "build-1-worked-solution.pdf",
+        "build-1-worked-solution-page.png",
+        "build-1-worked-solution.txt",
+        "build-1-worked-solution-print.json"
+      ]
+    },
+    {
+      "id": "G2W",
+      "product": "area-studio",
+      "criterion": "原功能資料",
+      "input": "三角形完成圖、說明及答案",
+      "operation": "按 Print my work，檢視實際列印 PDF。",
+      "expected": "只有個人頁結合完成圖、本人的步驟與中英筆記。",
+      "actual": "1 頁，9 步，「面積守恆。」與作答保留下來。",
+      "status": "pass",
+      "evidence": [
+        "build-1-my-work.pdf",
+        "build-1-my-work-print.json",
+        "build-1-my-work-page.png",
+        "build-1-my-work.txt"
+      ]
+    },
+    {
+      "id": "G3A",
+      "product": "area-studio",
+      "criterion": "原功能資料",
+      "input": "梯形",
+      "operation": "(3,4) 到 (3,6) 與 (9,4) 到 (9,6) 切兩刀。B、C 各轉半圈，向內 1 格再向上 2 格。再按 Check。",
+      "expected": "原面積與重組後矩形相同，6 × 4 = 24。",
+      "actual": "22 + 1 + 1。已完成，回饋為 6 × 4 = 24。",
+      "status": "pass",
+      "evidence": [
+        "build-2-cut.png",
+        "build-2-solved.png",
+        "build-2-answer.json",
+        "build-2-steps.png",
+        "build-2-work.json"
+      ]
+    },
+    {
+      "id": "G3B",
+      "product": "area-studio",
+      "criterion": "修改復原",
+      "input": "梯形完成圖形，附猜測及中英說明",
+      "operation": "下載、線上及離線重開、復原、Reset，再從另一裝置匯入 JSON 和 Undo。",
+      "expected": "完成狀態與筆記可持續，復原最後一步會解除完成。",
+      "actual": "記錄 6 個動作。重開與移轉恢復全部動作和說明，復原後回到前一步。原環境重設後為一塊及 0 步。",
+      "status": "pass",
+      "evidence": [
+        "build-2-work.json",
+        "build-2-online.json",
+        "build-2-offline.json",
+        "build-2-undo.json",
+        "build-2-reset.json",
+        "build-2-transfer.json",
+        "build-2-transfer-undo.json"
+      ]
+    },
+    {
+      "id": "G3Q",
+      "product": "area-studio",
+      "criterion": "原功能資料",
+      "input": "梯形課程連結、已完成的工作區",
+      "operation": "點選 Lessons 下載原 PDF，另從完成狀態點 Print 對應按鈕。開啟兩份 PDF，逐頁比對畫面和實際文字。",
+      "expected": "只顯示初始圖形、虛線目標和空白作答區。",
+      "actual": "下載與現場列印均為 1 頁。無數值答案、解答步驟及已填筆記。",
+      "status": "pass",
+      "evidence": [
+        "pdf-tz-question.pdf",
+        "pdf-tz-question-page.png",
+        "pdf-tz-question.txt",
+        "build-2-question.pdf",
+        "build-2-question-page.png",
+        "build-2-question.txt",
+        "build-2-question-print.json"
+      ]
+    },
+    {
+      "id": "G3A1",
+      "product": "area-studio",
+      "criterion": "原功能資料",
+      "input": "梯形課程連結、已完成的工作區",
+      "operation": "點選 Lessons 下載原 PDF，另從完成狀態點 Print 對應按鈕。開啟兩份 PDF，逐頁比對畫面和實際文字。",
+      "expected": "有兩個圖形、正確切點與推導。",
+      "actual": "下載與現場列印均為 1 頁。包含 6 × 4 = 24，說明完整覆蓋並且無空隙重疊。",
+      "status": "pass",
+      "evidence": [
+        "pdf-tz-solution.pdf",
+        "pdf-tz-solution-page.png",
+        "pdf-tz-solution.txt",
+        "build-2-worked-solution.pdf",
+        "build-2-worked-solution-page.png",
+        "build-2-worked-solution.txt",
+        "build-2-worked-solution-print.json"
+      ]
+    },
+    {
+      "id": "G3W",
+      "product": "area-studio",
+      "criterion": "原功能資料",
+      "input": "梯形完成圖、說明及答案",
+      "operation": "按 Print my work，檢視實際列印 PDF。",
+      "expected": "只有個人頁結合完成圖、本人的步驟與中英筆記。",
+      "actual": "1 頁，6 步，「面積守恆。」與作答保留下來。",
+      "status": "pass",
+      "evidence": [
+        "build-2-my-work.pdf",
+        "build-2-my-work-print.json",
+        "build-2-my-work-page.png",
+        "build-2-my-work.txt"
+      ]
+    },
+    {
+      "id": "G06",
+      "product": "area-studio",
+      "criterion": "程式文件",
+      "input": "幾何引擎、列印分支及操作說明",
+      "operation": "核對 model.js 27–104、app.js 155–196 及 293–341，README 19–31。",
+      "expected": "實際分割和示範解法採一致幾何運算，列印內容分離。",
+      "actual": "多邊形面積及邊界、重疊與目標範圍由同一操作模型檢查。題目採原始圖形，解答由操作還原，個人頁讀取本次作答與筆記。",
+      "status": "pass",
+      "evidence": [
+        "area-studio-excerpts.txt",
+        "print-contact.jpg"
+      ]
+    },
+    {
+      "id": "SV1",
+      "product": "subtitle-studio",
+      "criterion": "多尺寸",
+      "input": "1440×900，桌面滑鼠",
+      "operation": "開練習、+100 ms、鍵入兩行、播放暫停、下載、復原、開 Files 及離線重開。",
+      "expected": "無頁面水平溢出，操作可達。下載包含 3.100–5.600 s 雙語第二句，復原後保留已修正時間。",
+      "actual": {
+        "result": "下載包含 3.100–5.600 s 雙語第二句，復原後保留已修正時間。",
+        "max_document_width": 1440,
+        "offline": true,
+        "stages": [
+          "initial",
+          "open",
+          "play",
+          "undo",
+          "files",
+          "offline"
+        ]
+      },
+      "status": "pass",
+      "evidence": [
+        "matrix2-s-1440-900-initial.png",
+        "matrix2-s-1440-900-open.png",
+        "matrix2-s-1440-900-play.png",
+        "matrix2-s-1440-900-undo.png",
+        "matrix2-s-1440-900-files.png",
+        "matrix2-s-1440-900-offline.png",
+        "matrix2-s-1440-900-offline.json",
+        "matrix2-results.json",
+        "matrix2-s-1440-900.vtt"
+      ]
+    },
+    {
+      "id": "SV2",
+      "product": "subtitle-studio",
+      "criterion": "多尺寸",
+      "input": "390×844，觸控模擬",
+      "operation": "開練習、+100 ms、鍵入兩行、播放暫停、下載、復原、開 Files 及離線重開。",
+      "expected": "無頁面水平溢出，操作可達。下載包含 3.100–5.600 s 雙語第二句，復原後保留已修正時間。",
+      "actual": {
+        "result": "下載包含 3.100–5.600 s 雙語第二句，復原後保留已修正時間。",
+        "max_document_width": 390,
+        "offline": true,
+        "stages": [
+          "initial",
+          "open",
+          "play",
+          "undo",
+          "files",
+          "offline"
+        ]
+      },
+      "status": "pass",
+      "evidence": [
+        "matrix2-s-390-844-initial.png",
+        "matrix2-s-390-844-open.png",
+        "matrix2-s-390-844-play.png",
+        "matrix2-s-390-844-undo.png",
+        "matrix2-s-390-844-files.png",
+        "matrix2-s-390-844-offline.png",
+        "matrix2-s-390-844-offline.json",
+        "matrix2-results.json",
+        "matrix2-s-390-844.vtt"
+      ]
+    },
+    {
+      "id": "SV3",
+      "product": "subtitle-studio",
+      "criterion": "多尺寸",
+      "input": "320×568，觸控模擬",
+      "operation": "開練習、+100 ms、鍵入兩行、播放暫停、下載、復原、開 Files 及離線重開。",
+      "expected": "無頁面水平溢出，操作可達。下載包含 3.100–5.600 s 雙語第二句，復原後保留已修正時間。",
+      "actual": {
+        "result": "下載包含 3.100–5.600 s 雙語第二句，復原後保留已修正時間。",
+        "max_document_width": 320,
+        "offline": true,
+        "stages": [
+          "initial",
+          "open",
+          "play",
+          "undo",
+          "files",
+          "offline"
+        ]
+      },
+      "status": "pass",
+      "evidence": [
+        "matrix2-s-320-568-initial.png",
+        "matrix2-s-320-568-open.png",
+        "matrix2-s-320-568-play.png",
+        "matrix2-s-320-568-undo.png",
+        "matrix2-s-320-568-files.png",
+        "matrix2-s-320-568-offline.png",
+        "matrix2-s-320-568-offline.json",
+        "matrix2-results.json",
+        "matrix2-s-320-568.vtt"
+      ]
+    },
+    {
+      "id": "SV4",
+      "product": "subtitle-studio",
+      "criterion": "多尺寸",
+      "input": "320×480，觸控模擬",
+      "operation": "開練習、+100 ms、鍵入兩行、播放暫停、下載、復原、開 Files 及離線重開。",
+      "expected": "無頁面水平溢出，操作可達。下載包含 3.100–5.600 s 雙語第二句，復原後保留已修正時間。",
+      "actual": {
+        "result": "下載包含 3.100–5.600 s 雙語第二句，復原後保留已修正時間。",
+        "max_document_width": 320,
+        "offline": true,
+        "stages": [
+          "initial",
+          "open",
+          "play",
+          "undo",
+          "files",
+          "offline"
+        ]
+      },
+      "status": "pass",
+      "evidence": [
+        "matrix2-s-320-480-initial.png",
+        "matrix2-s-320-480-open.png",
+        "matrix2-s-320-480-play.png",
+        "matrix2-s-320-480-undo.png",
+        "matrix2-s-320-480-files.png",
+        "matrix2-s-320-480-offline.png",
+        "matrix2-s-320-480-offline.json",
+        "matrix2-results.json",
+        "matrix2-s-320-480.vtt"
+      ]
+    },
+    {
+      "id": "SP",
+      "product": "subtitle-studio",
+      "criterion": "公開入口",
+      "input": "subtitle-studio/index.html 與站內相對連結",
+      "operation": "直接載入本機入口，逐一取得首頁、對話框及相關頁面在畫面中出現的站內連結 HEAD 回應。關閉原頁後在離線環境另開新頁。",
+      "expected": "入口可直接開啟，站內相對連結正常，離線頁恢復已存內容。",
+      "actual": {
+        "local_links_checked": 17,
+        "unique_links": 10,
+        "statuses": [
+          200
+        ],
+        "new_tab_offline": true,
+        "restored": "Sundown 第 2 句與 12.008 秒可用影片"
+      },
+      "status": "pass",
+      "evidence": [
+        "paths-links.json",
+        "paths-results.json",
+        "paths-s-offline-tab.json",
+        "paths-s-offline-tab.png"
+      ]
+    },
+    {
+      "id": "SR",
+      "product": "subtitle-studio",
+      "criterion": "證據可重現",
+      "input": "固定版本及同一組可執行腳本",
+      "operation": "檢查原始下載、截圖、操作程式及首次適配器失敗紀錄，按修正後流程核對。",
+      "expected": "第三人可依輸入、步驟和原始證據重現。",
+      "actual": "實際使用過的程式與原件均留在此目錄。replay.sh 會在新子目錄執行，首次失敗另存。",
+      "status": "pass",
+      "evidence": [
+        "replay.sh",
+        "browser.cjs",
+        "fixture.cjs",
+        "matrix2.cjs",
+        "first-judgment.json",
+        "adapters.json",
+        "subtitles.cjs",
+        "compare.cjs",
+        "play2.cjs",
+        "entities.cjs",
+        "replay-external-raw.json",
+        "touchfare-provided-raw.json"
+      ]
+    },
+    {
+      "id": "FV1",
+      "product": "fairshare",
+      "criterion": "多尺寸",
+      "input": "1440×900，桌面滑鼠",
+      "operation": "開範例、分配 Tea eggs、復原、檢視明細、加入 4.01 服務費、復原、下載、開 Files 及離線重開。",
+      "expected": "無頁面水平溢出，操作可達。新增後 44.51，撤銷後原分帳 40.50。",
+      "actual": {
+        "result": "新增後 44.51，撤銷後原分帳 40.50。",
+        "max_document_width": 1440,
+        "offline": true,
+        "stages": [
+          "initial",
+          "open",
+          "shared",
+          "detail",
+          "fee",
+          "added",
+          "files",
+          "offline"
+        ]
+      },
+      "status": "pass",
+      "evidence": [
+        "matrix2-f-1440-900-initial.png",
+        "matrix2-f-1440-900-open.png",
+        "matrix2-f-1440-900-shared.png",
+        "matrix2-f-1440-900-detail.png",
+        "matrix2-f-1440-900-fee.png",
+        "matrix2-f-1440-900-added.png",
+        "matrix2-f-1440-900-files.png",
+        "matrix2-f-1440-900-offline.png",
+        "matrix2-f-1440-900-offline.json",
+        "matrix2-results.json",
+        "matrix2-f-1440-900.csv"
+      ]
+    },
+    {
+      "id": "FV2",
+      "product": "fairshare",
+      "criterion": "多尺寸",
+      "input": "390×844，觸控模擬",
+      "operation": "開範例、分配 Tea eggs、復原、檢視明細、加入 4.01 服務費、復原、下載、開 Files 及離線重開。",
+      "expected": "無頁面水平溢出，操作可達。新增後 44.51，撤銷後原分帳 40.50。",
+      "actual": {
+        "result": "新增後 44.51，撤銷後原分帳 40.50。",
+        "max_document_width": 390,
+        "offline": true,
+        "stages": [
+          "initial",
+          "open",
+          "shared",
+          "detail",
+          "fee",
+          "added",
+          "files",
+          "offline"
+        ]
+      },
+      "status": "pass",
+      "evidence": [
+        "matrix2-f-390-844-initial.png",
+        "matrix2-f-390-844-open.png",
+        "matrix2-f-390-844-shared.png",
+        "matrix2-f-390-844-detail.png",
+        "matrix2-f-390-844-fee.png",
+        "matrix2-f-390-844-added.png",
+        "matrix2-f-390-844-files.png",
+        "matrix2-f-390-844-offline.png",
+        "matrix2-f-390-844-offline.json",
+        "matrix2-results.json",
+        "matrix2-f-390-844.csv"
+      ]
+    },
+    {
+      "id": "FV3",
+      "product": "fairshare",
+      "criterion": "多尺寸",
+      "input": "320×568，觸控模擬",
+      "operation": "開範例、分配 Tea eggs、復原、檢視明細、加入 4.01 服務費、復原、下載、開 Files 及離線重開。",
+      "expected": "無頁面水平溢出，操作可達。新增後 44.51，撤銷後原分帳 40.50。",
+      "actual": {
+        "result": "新增後 44.51，撤銷後原分帳 40.50。",
+        "max_document_width": 320,
+        "offline": true,
+        "stages": [
+          "initial",
+          "open",
+          "shared",
+          "detail",
+          "fee",
+          "added",
+          "files",
+          "offline"
+        ]
+      },
+      "status": "pass",
+      "evidence": [
+        "matrix2-f-320-568-initial.png",
+        "matrix2-f-320-568-open.png",
+        "matrix2-f-320-568-shared.png",
+        "matrix2-f-320-568-detail.png",
+        "matrix2-f-320-568-fee.png",
+        "matrix2-f-320-568-added.png",
+        "matrix2-f-320-568-files.png",
+        "matrix2-f-320-568-offline.png",
+        "matrix2-f-320-568-offline.json",
+        "matrix2-results.json",
+        "matrix2-f-320-568.csv"
+      ]
+    },
+    {
+      "id": "FV4",
+      "product": "fairshare",
+      "criterion": "多尺寸",
+      "input": "320×480，觸控模擬",
+      "operation": "開範例、分配 Tea eggs、復原、檢視明細、加入 4.01 服務費、復原、下載、開 Files 及離線重開。",
+      "expected": "無頁面水平溢出，操作可達。新增後 44.51，撤銷後原分帳 40.50。",
+      "actual": {
+        "result": "新增後 44.51，撤銷後原分帳 40.50。",
+        "max_document_width": 320,
+        "offline": true,
+        "stages": [
+          "initial",
+          "open",
+          "shared",
+          "detail",
+          "fee",
+          "added",
+          "files",
+          "offline"
+        ]
+      },
+      "status": "pass",
+      "evidence": [
+        "matrix2-f-320-480-initial.png",
+        "matrix2-f-320-480-open.png",
+        "matrix2-f-320-480-shared.png",
+        "matrix2-f-320-480-detail.png",
+        "matrix2-f-320-480-fee.png",
+        "matrix2-f-320-480-added.png",
+        "matrix2-f-320-480-files.png",
+        "matrix2-f-320-480-offline.png",
+        "matrix2-f-320-480-offline.json",
+        "matrix2-results.json",
+        "matrix2-f-320-480.csv"
+      ]
+    },
+    {
+      "id": "FP",
+      "product": "fairshare",
+      "criterion": "公開入口",
+      "input": "fairshare/index.html 與站內相對連結",
+      "operation": "直接載入本機入口，逐一取得首頁、對話框及相關頁面在畫面中出現的站內連結 HEAD 回應。關閉原頁後在離線環境另開新頁。",
+      "expected": "入口可直接開啟，站內相對連結正常，離線頁恢復已存內容。",
+      "actual": {
+        "local_links_checked": 9,
+        "unique_links": 5,
+        "statuses": [
+          200
+        ],
+        "new_tab_offline": true,
+        "restored": "範例帳單 40.50"
+      },
+      "status": "pass",
+      "evidence": [
+        "paths-links.json",
+        "paths-results.json",
+        "paths-f-offline-tab.json",
+        "paths-f-offline-tab.png"
+      ]
+    },
+    {
+      "id": "FR",
+      "product": "fairshare",
+      "criterion": "證據可重現",
+      "input": "固定版本及同一組可執行腳本",
+      "operation": "檢查原始下載、截圖、操作程式及首次適配器失敗紀錄，按修正後流程核對。",
+      "expected": "第三人可依輸入、步驟和原始證據重現。",
+      "actual": "實際使用過的程式與原件均留在此目錄。replay.sh 會在新子目錄執行，首次失敗另存。",
+      "status": "pass",
+      "evidence": [
+        "replay.sh",
+        "browser.cjs",
+        "fixture.cjs",
+        "matrix2.cjs",
+        "first-judgment.json",
+        "adapters.json",
+        "receipts3.cjs",
+        "cent.py",
+        "reader.sh",
+        "bill3-results.json",
+        "cent.json"
+      ]
+    },
+    {
+      "id": "GV1",
+      "product": "area-studio",
+      "criterion": "多尺寸",
+      "input": "1440×900，桌面滑鼠",
+      "operation": "切平行四邊形，B 向右拖七格，輸入 35、按 Check、撤銷、開 Print 及 Files、離線重開。",
+      "expected": "無頁面水平溢出，操作可達。27.5 與 7.5 重組為矩形，撤銷後回到兩片。",
+      "actual": {
+        "result": "27.5 與 7.5 重組為矩形，撤銷後回到兩片。",
+        "max_document_width": 1440,
+        "offline": true,
+        "stages": [
+          "initial",
+          "cut",
+          "moved",
+          "result",
+          "undo",
+          "print",
+          "files",
+          "offline"
+        ]
+      },
+      "status": "pass",
+      "evidence": [
+        "matrix2-g-1440-900-initial.png",
+        "matrix2-g-1440-900-cut.png",
+        "matrix2-g-1440-900-moved.png",
+        "matrix2-g-1440-900-result.png",
+        "matrix2-g-1440-900-undo.png",
+        "matrix2-g-1440-900-print.png",
+        "matrix2-g-1440-900-files.png",
+        "matrix2-g-1440-900-offline.png",
+        "matrix2-g-1440-900-offline.json",
+        "matrix2-results.json"
+      ]
+    },
+    {
+      "id": "GV2",
+      "product": "area-studio",
+      "criterion": "多尺寸",
+      "input": "390×844，觸控模擬",
+      "operation": "切平行四邊形，B 向右拖七格，輸入 35、按 Check、撤銷、開 Print 及 Files、離線重開。",
+      "expected": "無頁面水平溢出，操作可達。27.5 與 7.5 重組為矩形，撤銷後回到兩片。",
+      "actual": {
+        "result": "27.5 與 7.5 重組為矩形，撤銷後回到兩片。",
+        "max_document_width": 390,
+        "offline": true,
+        "stages": [
+          "initial",
+          "cut",
+          "moved",
+          "result",
+          "undo",
+          "print",
+          "files",
+          "offline"
+        ]
+      },
+      "status": "pass",
+      "evidence": [
+        "matrix2-g-390-844-initial.png",
+        "matrix2-g-390-844-cut.png",
+        "matrix2-g-390-844-moved.png",
+        "matrix2-g-390-844-result.png",
+        "matrix2-g-390-844-undo.png",
+        "matrix2-g-390-844-print.png",
+        "matrix2-g-390-844-files.png",
+        "matrix2-g-390-844-offline.png",
+        "matrix2-g-390-844-offline.json",
+        "matrix2-results.json"
+      ]
+    },
+    {
+      "id": "GV3",
+      "product": "area-studio",
+      "criterion": "多尺寸",
+      "input": "320×568，觸控模擬",
+      "operation": "切平行四邊形，B 向右拖七格，輸入 35、按 Check、撤銷、開 Print 及 Files、離線重開。",
+      "expected": "無頁面水平溢出，操作可達。27.5 與 7.5 重組為矩形，撤銷後回到兩片。",
+      "actual": {
+        "result": "27.5 與 7.5 重組為矩形，撤銷後回到兩片。",
+        "max_document_width": 320,
+        "offline": true,
+        "stages": [
+          "initial",
+          "cut",
+          "moved",
+          "result",
+          "undo",
+          "print",
+          "files",
+          "offline"
+        ]
+      },
+      "status": "pass",
+      "evidence": [
+        "matrix2-g-320-568-initial.png",
+        "matrix2-g-320-568-cut.png",
+        "matrix2-g-320-568-moved.png",
+        "matrix2-g-320-568-result.png",
+        "matrix2-g-320-568-undo.png",
+        "matrix2-g-320-568-print.png",
+        "matrix2-g-320-568-files.png",
+        "matrix2-g-320-568-offline.png",
+        "matrix2-g-320-568-offline.json",
+        "matrix2-results.json"
+      ]
+    },
+    {
+      "id": "GV4",
+      "product": "area-studio",
+      "criterion": "多尺寸",
+      "input": "320×480，觸控模擬",
+      "operation": "切平行四邊形，B 向右拖七格，輸入 35、按 Check、撤銷、開 Print 及 Files、離線重開。",
+      "expected": "無頁面水平溢出，操作可達。27.5 與 7.5 重組為矩形，撤銷後回到兩片。",
+      "actual": {
+        "result": "27.5 與 7.5 重組為矩形，撤銷後回到兩片。",
+        "max_document_width": 320,
+        "offline": true,
+        "stages": [
+          "initial",
+          "cut",
+          "moved",
+          "result",
+          "undo",
+          "print",
+          "files",
+          "offline"
+        ]
+      },
+      "status": "pass",
+      "evidence": [
+        "matrix2-g-320-480-initial.png",
+        "matrix2-g-320-480-cut.png",
+        "matrix2-g-320-480-moved.png",
+        "matrix2-g-320-480-result.png",
+        "matrix2-g-320-480-undo.png",
+        "matrix2-g-320-480-print.png",
+        "matrix2-g-320-480-files.png",
+        "matrix2-g-320-480-offline.png",
+        "matrix2-g-320-480-offline.json",
+        "matrix2-results.json"
+      ]
+    },
+    {
+      "id": "GP",
+      "product": "area-studio",
+      "criterion": "公開入口",
+      "input": "area-studio/index.html 與站內相對連結",
+      "operation": "直接載入本機入口，逐一取得首頁、對話框及相關頁面在畫面中出現的站內連結 HEAD 回應。關閉原頁後在離線環境另開新頁。",
+      "expected": "入口可直接開啟，站內相對連結正常，離線頁恢復已存內容。",
+      "actual": {
+        "local_links_checked": 25,
+        "unique_links": 12,
+        "statuses": [
+          200
+        ],
+        "new_tab_offline": true,
+        "restored": "從示例匯入的兩個步驟"
+      },
+      "status": "pass",
+      "evidence": [
+        "paths-links.json",
+        "paths-results.json",
+        "paths-g-offline-tab.json",
+        "paths-g-offline-tab.png"
+      ]
+    },
+    {
+      "id": "GR",
+      "product": "area-studio",
+      "criterion": "證據可重現",
+      "input": "固定版本及同一組可執行腳本",
+      "operation": "檢查原始下載、截圖、操作程式及首次適配器失敗紀錄，按修正後流程核對。",
+      "expected": "第三人可依輸入、步驟和原始證據重現。",
+      "actual": "實際使用過的程式與原件均留在此目錄。replay.sh 會在新子目錄執行，首次失敗另存。",
+      "status": "pass",
+      "evidence": [
+        "replay.sh",
+        "browser.cjs",
+        "fixture.cjs",
+        "matrix2.cjs",
+        "first-judgment.json",
+        "adapters.json",
+        "pdf-grid.cjs",
+        "shapes.cjs",
+        "render.sh",
+        "build-results.json",
+        "pdf-results.json"
+      ]
+    }
+  ]
+}

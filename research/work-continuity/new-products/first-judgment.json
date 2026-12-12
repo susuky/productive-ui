@@ -1,0 +1,61 @@
+{
+  "version": "f1933af04645a7c7742744ce8479dbe78b780bb7",
+  "time": "2026-12-12T19:56:03.739679+00:00",
+  "stage": "已完成全產品獨立操作、實際下載及檢視。此刻尚未讀取產品原始碼、作者測試或任何既有結論。",
+  "scope": "使用者原始目的與作業單指定尺寸，以 Chromium 獨立桌面與觸控環境逐一實作。初稿把三角形寫成矩形，依原始需求改回，選單、課程與目標框的獨立觀察保留在 intake.json。",
+  "verdict": "字幕有一項文字保留問題待修。分帳及面積教材通過本輪。",
+  "subtitle-studio": {
+    "status": "fail",
+    "value": "用實際 SRT 和影片，從 3.000 秒往後移 100 毫秒，兩步內可聽看校對，再加雙語、輸出、跨裝置接回。原生播放測得一般雙語 3.203 秒入、5.703 秒出，只有一條顯示軌。涉及金額比較時會漏字，會影響交件。",
+    "visualInteraction": "深色影片區和薄荷色選中塊對應清楚。桌面預覽、時間欄與清單可同頁對照。320 寬時間軸只標序號，精確微調仍有正負按鈕。480 高需要往下捲才到字幕輸入框。",
+    "firstUse": "首頁 Open video、Import VTT / SRT 和 Try Sundown 可直接開始。練習把使用者帶至第二句，錯 100 ms 和修正目標有明確對照。",
+    "readability": "普通中英兩行預覽可辨識。含小於號的兩行「票價 < $5。／Tickets < $5.」保留在文字欄，但編輯器影片預覽、兩個原生播放器和 SRT 下載皆只剩「票價」。正確編碼的 VTT 放回可完整播放，編輯欄會出現實體字串。",
+    "evidence": [
+      "s-start.png",
+      "caption-playing.png",
+      "mobile-320-480.jpg",
+      "caption.vtt",
+      "replay-external-summary.json",
+      "compare-in-editor.png",
+      "compare-source.srt",
+      "compare.srt",
+      "fare-external-3.65.png",
+      "touchfare-provided-3.65.png",
+      "entities-plain-cycles.json",
+      "encoded-external-summary.json"
+    ]
+  },
+  "fairshare": {
+    "status": "pass",
+    "value": "自建三人帳單含 2 比 1 份數和 3.16 服務費，25.24 的 12.5% 折扣恰為 315.5 分，取 316 分。三人 8.81、7.36、5.91，總和 22.08。收據差額、復原、另開裝置讀 JSON 及 Calc 讀 CSV 都可用。",
+    "visualInteraction": "桌面左列收據、右列分帳，姓名和金額容易對照。手機的 Totals 跳到明細。窄螢幕上底部 Add item 要在對話框捲動後才看得到。",
+    "firstUse": "示例收據直接顯示分配結果。服務費的一般品項用法出現在首頁及輸入框。勾選姓名即可改參與者，修改倍數則要先點菜名旁的筆。",
+    "readability": "收件端只要找到姓名欄就可按品項核對總額。帳單名與品項含逗號，中文與 Zoë 在獨立試算表都正確分欄顯示。介面只展開一人的明細，CSV 適合同桌核對。",
+    "evidence": [
+      "f-start.png",
+      "f-work.png",
+      "bill3-percent.json",
+      "bill3-percent.csv",
+      "bill3-reader-2.png",
+      "cent.json",
+      "reader/bill3-percent-page.png"
+    ]
+  },
+  "area-studio": {
+    "status": "pass",
+    "value": "預測、錯誤方向提示、分割及重組銜接。平行四邊形 7 × 5，三角形 8 × 3，梯形 6 × 4，各份面積與重組一致。三題均已保存步驟、轉移、撤銷與實印。學生筆記和答案只在各自的頁面出現。",
+    "visualInteraction": "網格、色塊、目標虛線與 A/B/C 對照清楚。觸控可點兩端或拖線，細部移動有方向鍵。320 寬可操作，答題區在下方，完成文字可提醒回到網格。",
+    "firstUse": "第一畫面就是可動手的圖形。先猜對會收到用圖形證明的邀請，完成後再給算式。鍵盤說明放在 Files，較難預期。",
+    "readability": "分割前後對照配合無重疊與空隙的理由，讓面積守恆可從圖形看出。題目紙未列切點或數值答案，解答頁中切法、旋轉和推導清楚，個人頁保留中英說明。",
+    "evidence": [
+      "g-start.png",
+      "build-contact.jpg",
+      "build-2-work.json",
+      "feedback-390-before.png",
+      "pdf-contact.jpg",
+      "print-contact.jpg",
+      "extra-overlap.png"
+    ]
+  },
+  "evidenceHandling": "最初固定名稱 Undo、表單起始標籤、刪除後誤點 Undo Removed、播放頁起播時間和受觸控延遲影響的觀測保存在原始紀錄。另存修正後流程。影片真實漏字已用獨立播放器、內建播放器、SRT 來源與直接輸入重現。"
+}

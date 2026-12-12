@@ -1,0 +1,61 @@
+RUN bill3-sample
+bill3-sunday ﻿"Receipt","Item","USD","Jo","Ash","Kai"
+"Sunday noodles","Crispy duck","18.95","12.63","6.32","0.00"
+"Sunday noodles","Tea eggs","5.25","0.00","5.25","0.00"
+"Sunday noodles","Chilli noodles","12.50","0.00","0.00","12.50"
+"Sunday noodles","Sesame cake","6.80","2.27","2.26","2.27"
+"Sunday noodles","Subtotal","43.50","14.90","13.83","14.77"
+"Sunday noodles","Discount","-3.00","-1.03","-0.95","-1.02"
+"Sunday noodles","Total","40.50","13.87","12.88","13.75"
+
+bill3-service ﻿"Receipt","Item","USD","Jo","Ash","Kai"
+"Sunday noodles","Crispy duck","18.95","12.63","6.32","0.00"
+"Sunday noodles","Tea eggs","5.25","0.00","5.25","0.00"
+"Sunday noodles","Chilli noodles","12.50","0.00","0.00","12.50"
+"Sunday noodles","Sesame cake","6.80","2.27","2.26","2.27"
+"Sunday noodles","Service charge","6.00","2.00","2.00","2.00"
+"Sunday noodles","Subtotal","49.50","16.90","15.83","16.77"
+"Sunday noodles","Discount","-3.00","-1.02","-0.96","-1.02"
+"Sunday noodles","Total","46.50","15.88","14.87","15.75"
+
+OK bill3-sample
+RUN bill3-create
+bill3-amount ﻿"Receipt","Item","USD","Ana","小凱","Zoë"
+"Delta, 週日 12/7","Dumplings, spicy","10.01","6.67","3.34","0.00"
+"Delta, 週日 12/7","Cold tea","5.05","0.00","1.68","3.37"
+"Delta, 週日 12/7","蔬菜麵","7.02","2.34","2.34","2.34"
+"Delta, 週日 12/7","Service","3.16","1.06","1.05","1.05"
+"Delta, 週日 12/7","Subtotal","25.24","10.07","8.41","6.76"
+"Delta, 週日 12/7","Discount","-1.07","-0.43","-0.35","-0.29"
+"Delta, 週日 12/7","Total","24.17","9.64","8.06","6.47"
+
+bill3-percent ﻿"Receipt","Item","USD","Ana","小凱","Zoë"
+"Delta, 週日 12/7","Dumplings, spicy","10.01","6.67","3.34","0.00"
+"Delta, 週日 12/7","Cold tea","5.05","0.00","1.68","3.37"
+"Delta, 週日 12/7","蔬菜麵","7.02","2.34","2.34","2.34"
+"Delta, 週日 12/7","Service","3.16","1.06","1.05","1.05"
+"Delta, 週日 12/7","Subtotal","25.24","10.07","8.41","6.76"
+"Delta, 週日 12/7","Discount","-3.16","-1.26","-1.05","-0.85"
+"Delta, 週日 12/7","Total","22.08","8.81","7.36","5.91"
+
+bill3-undo-export ﻿"Receipt","Item","USD","Ana","小凱","Zoë"
+"Delta, 週日 12/7","Dumplings, spicy","10.01","6.67","3.34","0.00"
+"Delta, 週日 12/7","Cold tea","5.05","0.00","1.68","3.37"
+"Delta, 週日 12/7","蔬菜麵","7.02","2.34","2.34","2.34"
+"Delta, 週日 12/7","Service","3.16","1.06","1.05","1.05"
+"Delta, 週日 12/7","Subtotal","25.24","10.07","8.41","6.76"
+"Delta, 週日 12/7","Discount","-3.16","-1.26","-1.05","-0.85"
+"Delta, 週日 12/7","Total","22.08","8.81","7.36","5.91"
+
+OK bill3-create
+RUN bill3-reader
+bill3-readback ﻿"Receipt","Item","USD","Ana","小凱","Zoë"
+"Delta, 週日 12/7","Dumplings, spicy","10.01","6.67","3.34","0.00"
+"Delta, 週日 12/7","Cold tea","5.05","0.00","1.68","3.37"
+"Delta, 週日 12/7","蔬菜麵","7.02","2.34","2.34","2.34"
+"Delta, 週日 12/7","Service","3.16","1.06","1.05","1.05"
+"Delta, 週日 12/7","Subtotal","25.24","10.07","8.41","6.76"
+"Delta, 週日 12/7","Discount","-3.16","-1.26","-1.05","-0.85"
+"Delta, 週日 12/7","Total","22.08","8.81","7.36","5.91"
+
+OK bill3-reader

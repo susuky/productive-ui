@@ -1,0 +1,65 @@
+const {withUI,save,read,dst,sample}=require('./fixture.cjs')
+const name=process.argv[2]||'matrix'
+withUI(name,async ({start,attempt,check,log})=>{
+ for(const [w,h] of [[390,844],[320,568],[320,480],[1440,900]])for(const a of ['s','f','g']){
+  const l=[name,a,w,h].join('-')
+  if(process.argv[3]&&!l.includes(process.argv[3]))continue
+  await attempt(l,async()=>{
+   const x=await start(a,w,h)
+   const {at,snap,role,btn,ctx,p,shot,wait,dl,key,grid,reopen,txt}=x
+   const initial=await shot(l+'-initial')
+   if(a==='s'){
+    await at('Open early cue')
+    await wait(230)
+    await shot(l+'-open')
+    await at(/\+100 ms/)
+    const input=role('textbox','Caption text')
+    await at(input)
+    await input.fill('第二聲鐘響。\nA higher note follows.')
+    await at('Play');await wait(460)
+    const moving=await shot(l+'-play')
+    await at('Pause')
+    const t=await p.locator('video:visible').first().evaluate(v=>v.currentTime)
+    check(l+'-video',t>3.1&&moving.text.includes('第二聲鐘響。'),'video > 3.1 s and visible translation',t,[l+'-play.png',l+'-play.json'])
+    await dl(/Download VTT/,l+'.vtt')
+    check(l+'-timing',read(l+'.vtt').includes('00:00:03.100 --> 00:00:05.600\n第二聲鐘響。\nA higher note follows.'),'3.1 … 5.6 plus bilingual text',read(l+'.vtt').slice(55,200),[l+'.vtt'])
+    await at('Undo')
+    await shot(l+'-undo')
+   }else if(a==='f'){
+    await at(/Try Sunday/)
+    await shot(l+'-open')
+    await at(role('group','Tea eggs').getByRole('button',{name:'All',exact:true}))
+    await shot(l+'-shared')
+    await at('Undo')
+    await at(/Ash \$/)
+    await shot(l+'-detail')
+    await at('+ Add item')
+    await shot(l+'-fee')
+    await role('textbox','Dish or shared cost').fill('Service')
+    await role('textbox',/Price/).fill('4.01')
+    await at('Add item')
+    const added=await shot(l+'-added')
+    check(l+'-edit',added.text.includes('$44.51'),'43.50 + 4.01 − 3.00 = 44.51',added.text.slice(-300),[l+'-added.png'])
+    await at('Undo')
+    await dl(/CSV/,l+'.csv')
+    check(l+'-undo',read(l+'.csv').includes('"40.50","13.87","12.88","13.75"'),'40.50 split 13.87 / 12.88 / 13.75',read(l+'.csv').split('\n').slice(-2),[l+'.csv'])
+   }else{
+    await grid([4,2],[4,7])
+    await shot(l+'-cut')
+    await at('Move');await grid([3.28,5.88],[10.28,5.88],true)
+    const solved=await shot(l+'-moved')
+    await role('textbox',/original area/).fill('35')
+    await at('Check')
+    const result=await shot(l+'-result')
+    check(l+'-area',result.text.includes('35')&&result.text.includes('7'), '7 × 5 = 35',result.text.slice(0,400),[l+'-moved.png',l+'-result.png'])
+    await at('Undo');await shot(l+'-undo')
+    await at(/Print/); await shot(l+'-print');await at('Close')
+   }
+   await at('Files');await shot(l+'-files');await at('Close')
+   const offline=await reopen(l+'-offline',true)
+   check(l+'-offline',offline.sw&&offline.text.includes(({s:'Cue',f:'Sunday noodles',g:'Make a rectangle'})[a]),'UI available offline',offline.text.slice(0,220),[l+'-offline.json'])
+   await ctx.close()
+  })
+ }
+})
+

@@ -1,0 +1,473 @@
+{
+  "started": "2026-12-12T19:47:42.147Z",
+  "browser": "159.0.8154.6",
+  "pages": [
+    {
+      "a": "s",
+      "w": 1440,
+      "h": 900,
+      "file": "index.html",
+      "events": [
+        {
+          "type": "download",
+          "name": "early-timed.srt"
+        },
+        {
+          "type": "download",
+          "name": "early-timed.vtt"
+        },
+        {
+          "type": "download",
+          "name": "early-timed.srt"
+        },
+        {
+          "type": "download",
+          "name": "subtitle-project.json"
+        },
+        {
+          "type": "download",
+          "name": "early-timed.vtt"
+        },
+        {
+          "type": "download",
+          "name": "early-timed.vtt"
+        }
+      ]
+    },
+    {
+      "a": "s",
+      "w": 390,
+      "h": 844,
+      "file": "index.html",
+      "events": [
+        {
+          "type": "download",
+          "name": "early-timed.vtt"
+        },
+        {
+          "type": "download",
+          "name": "early-timed.vtt"
+        }
+      ]
+    },
+    {
+      "a": "s",
+      "w": 320,
+      "h": 568,
+      "file": "index.html",
+      "events": [
+        {
+          "type": "download",
+          "name": "caption-timed.vtt"
+        }
+      ]
+    },
+    {
+      "a": "s",
+      "w": 320,
+      "h": 568,
+      "file": "index.html",
+      "events": [
+        {
+          "type": "download",
+          "name": "caption-timed.vtt"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "caption-blank-fit",
+      "status": "pass",
+      "expected": [
+        1440,
+        900
+      ],
+      "actual": [
+        1440,
+        900,
+        1440,
+        900,
+        0,
+        0
+      ],
+      "proof": [
+        "caption-blank.png",
+        "caption-blank.json"
+      ]
+    },
+    {
+      "id": "caption-import-fit",
+      "status": "pass",
+      "expected": [
+        1440,
+        900
+      ],
+      "actual": [
+        1440,
+        900,
+        1440,
+        900,
+        0,
+        0
+      ],
+      "proof": [
+        "caption-import.png",
+        "caption-import.json"
+      ]
+    },
+    {
+      "id": "caption-corrected-fit",
+      "status": "pass",
+      "expected": [
+        1440,
+        900
+      ],
+      "actual": [
+        1440,
+        900,
+        1440,
+        900,
+        0,
+        0
+      ],
+      "proof": [
+        "caption-corrected.png",
+        "caption-corrected.json"
+      ]
+    },
+    {
+      "id": "caption-shift",
+      "status": "pass",
+      "expected": "3.100–5.600",
+      "actual": "1\n00:00:00,600 --> 00:00:02,800\nThe first bell carries over the lake.\n\n2\n00:00:03,100 --> 00:00:05,600\nA higher note follows.\n\n3\n00:00:06,000 --> 00:00:08,300\nThe third rings an octave above the first.\n\n4\n00:00:08,800 --> 00:00:11,700\nTwo last notes, then quiet.\n",
+      "proof": [
+        "caption-corrected.png",
+        "caption-fixed.srt"
+      ]
+    },
+    {
+      "id": "caption-fine-fit",
+      "status": "pass",
+      "expected": [
+        1440,
+        900
+      ],
+      "actual": [
+        1440,
+        900,
+        1440,
+        900,
+        0,
+        0
+      ],
+      "proof": [
+        "caption-fine.png",
+        "caption-fine.json"
+      ]
+    },
+    {
+      "id": "caption-fine-undo-fit",
+      "status": "pass",
+      "expected": [
+        1440,
+        900
+      ],
+      "actual": [
+        1440,
+        900,
+        1440,
+        900,
+        0,
+        0
+      ],
+      "proof": [
+        "caption-fine-undo.png",
+        "caption-fine-undo.json"
+      ]
+    },
+    {
+      "id": "caption-next-fit",
+      "status": "pass",
+      "expected": [
+        1440,
+        900
+      ],
+      "actual": [
+        1440,
+        900,
+        1440,
+        900,
+        0,
+        0
+      ],
+      "proof": [
+        "caption-next.png",
+        "caption-next.json"
+      ]
+    },
+    {
+      "id": "caption-playing-fit",
+      "status": "pass",
+      "expected": [
+        1440,
+        900
+      ],
+      "actual": [
+        1440,
+        900,
+        1440,
+        900,
+        0,
+        0
+      ],
+      "proof": [
+        "caption-playing.png",
+        "caption-playing.json"
+      ]
+    },
+    {
+      "id": "caption-keyboard",
+      "status": "pass",
+      "expected": "K plays then pauses, text visible",
+      "actual": {
+        "paused": true,
+        "time": 3.941393,
+        "seconds": 12.008
+      },
+      "proof": [
+        "caption-playing.png"
+      ]
+    },
+    {
+      "id": "caption-bilingual",
+      "status": "pass",
+      "expected": "translation + original included at 3.2 … 5.7 s",
+      "actual": "WEBVTT\n\n1\n00:00:00.600 --> 00:00:02.800\nThe first bell carries over the lake.\n\n2\n00:00:03.200 --> 00:00:05.700\n聽到第二聲。\nA higher note follows.\n\n3\n00:00:06.000 --> 00:00:08.300\nThe third rings an octave above the first.\n\n4\n00:00:08.800 --> 00:00:11.700\nTwo last notes, then quiet.\n",
+      "proof": [
+        "caption.vtt",
+        "caption.srt"
+      ]
+    },
+    {
+      "id": "caption-reopen-fit",
+      "status": "pass",
+      "expected": [
+        1440,
+        900
+      ],
+      "actual": [
+        1440,
+        900,
+        1440,
+        900,
+        0,
+        0
+      ],
+      "proof": [
+        "caption-reopen.png",
+        "caption-reopen.json"
+      ]
+    },
+    {
+      "id": "caption-reopened-2-fit",
+      "status": "pass",
+      "expected": [
+        1440,
+        900
+      ],
+      "actual": [
+        1440,
+        900,
+        1440,
+        900,
+        0,
+        0
+      ],
+      "proof": [
+        "caption-reopened-2.png",
+        "caption-reopened-2.json"
+      ]
+    },
+    {
+      "id": "caption-offline-fit",
+      "status": "pass",
+      "expected": [
+        1440,
+        900
+      ],
+      "actual": [
+        1440,
+        900,
+        1440,
+        900,
+        0,
+        0
+      ],
+      "proof": [
+        "caption-offline.png",
+        "caption-offline.json"
+      ]
+    },
+    {
+      "id": "caption-persist",
+      "status": "pass",
+      "expected": "unchanged multiline export online and offline",
+      "actual": "Subtitle\nStudio\nFiles ⌄\nUndo\nDownload VTT ↓\nSRT ↓\n聽到第二聲。\nA higher note follows.\n00:03.200\n00:12\n1×\n01 The first bell carries over the lake.\n02 聽到第二聲。 A higher note follows.\n03 The third rings an octave above the first.\n04 Two last notes, then quiet.\nsundown.webm\nKeyboard shortcuts\nCue 2 / 4\n‹\n›\n+ Cue\nStart\nSet here\nEnd\nSet here\n−100 ms\nMove cue\nStart\nEnd\nAll cues\n+100 ms\n2.500 s\nearly.srt\nImport VTT / SRT\n00:00.600\nThe first bell carries over the",
+      "proof": [
+        "caption-reloaded.vtt",
+        "caption-offline.vtt"
+      ]
+    },
+    {
+      "id": "caption-transfer-fit",
+      "status": "pass",
+      "expected": [
+        390,
+        844
+      ],
+      "actual": [
+        390,
+        844,
+        390,
+        1060,
+        0,
+        0
+      ],
+      "proof": [
+        "caption-transfer.png",
+        "caption-transfer.json"
+      ]
+    },
+    {
+      "id": "caption-transfer-files-fit",
+      "status": "pass",
+      "expected": [
+        390,
+        844
+      ],
+      "actual": [
+        390,
+        844,
+        390,
+        1060,
+        0,
+        0
+      ],
+      "proof": [
+        "caption-transfer-files.png",
+        "caption-transfer-files.json"
+      ]
+    },
+    {
+      "id": "caption-transfer-play-fit",
+      "status": "pass",
+      "expected": [
+        390,
+        844
+      ],
+      "actual": [
+        390,
+        844,
+        390,
+        1060,
+        0,
+        0
+      ],
+      "proof": [
+        "caption-transfer-play.png",
+        "caption-transfer-play.json"
+      ]
+    },
+    {
+      "id": "caption-transfer-undo-fit",
+      "status": "pass",
+      "expected": [
+        390,
+        844
+      ],
+      "actual": [
+        390,
+        844,
+        390,
+        1036,
+        0,
+        0
+      ],
+      "proof": [
+        "caption-transfer-undo.png",
+        "caption-transfer-undo.json"
+      ]
+    },
+    {
+      "id": "caption-portable",
+      "status": "pass",
+      "expected": "transfer and history retained",
+      "actual": "WEBVTT\n\n1\n00:00:00.600 --> 00:00:02.800\nThe first bell carries over the lake.\n\n2\n00:00:03.200 --> 00:00:05.700\nA higher note follows.\n\n3\n00:00:06.000 --> 00:00:08.300\nThe third rings an octave above the first.\n\n4\n00:00:08.800 --> 00:00:11.700\nTwo last notes, then quiet.\n",
+      "proof": [
+        "caption-transfer.vtt",
+        "caption-transfer-undo.vtt"
+      ]
+    },
+    {
+      "id": "caption-reimport-srt-fit",
+      "status": "pass",
+      "expected": [
+        320,
+        568
+      ],
+      "actual": [
+        320,
+        568,
+        320,
+        1009,
+        0,
+        0
+      ],
+      "proof": [
+        "caption-reimport-srt.png",
+        "caption-reimport-srt.json"
+      ]
+    },
+    {
+      "id": "caption-from-srt",
+      "status": "pass",
+      "expected": "both lines returned",
+      "actual": "WEBVTT\n\n1\n00:00:00.600 --> 00:00:02.800\nThe first bell carries over the lake.\n\n2\n00:00:03.200 --> 00:00:05.700\n聽到第二聲。\nA higher note follows.\n\n3\n00:00:06.000 --> 00:00:08.300\nThe third rings an octave above the first.\n\n4\n00:00:08.800 --> 00:00:11.700\nTwo last notes, then quiet.\n",
+      "proof": [
+        "caption-from-srt.vtt"
+      ]
+    },
+    {
+      "id": "caption-reimport-vtt-fit",
+      "status": "pass",
+      "expected": [
+        320,
+        568
+      ],
+      "actual": [
+        320,
+        568,
+        320,
+        1009,
+        0,
+        0
+      ],
+      "proof": [
+        "caption-reimport-vtt.png",
+        "caption-reimport-vtt.json"
+      ]
+    },
+    {
+      "id": "caption-from-vtt",
+      "status": "pass",
+      "expected": "both lines returned",
+      "actual": "WEBVTT\n\n1\n00:00:00.600 --> 00:00:02.800\nThe first bell carries over the lake.\n\n2\n00:00:03.200 --> 00:00:05.700\n聽到第二聲。\nA higher note follows.\n\n3\n00:00:06.000 --> 00:00:08.300\nThe third rings an octave above the first.\n\n4\n00:00:08.800 --> 00:00:11.700\nTwo last notes, then quiet.\n",
+      "proof": [
+        "caption-from-vtt.vtt"
+      ]
+    }
+  ],
+  "errors": [],
+  "ended": "2026-12-12T19:47:55.192Z"
+}

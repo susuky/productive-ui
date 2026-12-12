@@ -1,0 +1,40 @@
+RUN plain
+entities-plain 0 ["麵 & 茶 < $5。\nNoodles & tea < $5.",["麵 & 茶 "],false]
+FAIL entities-plain-0-editor {"actual":"麵 & 茶 < $5。\nNoodles & tea < $5.","srt":false}
+FAIL entities-plain-0-native {"time":3.699933,"paused":false,"rate":2,"showing":1,"raw":["麵 & 茶 < $5。\nNoodles & tea < $5."],"rendered":["麵 & 茶 "]}
+entities-plain 1 ["麵 & 茶 < $5。\nNoodles & tea < $5.",["麵 & 茶 "],false]
+FAIL entities-plain-1-editor {"actual":"麵 & 茶 < $5。\nNoodles & tea < $5.","srt":false}
+FAIL entities-plain-1-native {"time":3.703183,"paused":false,"rate":2,"showing":1,"raw":["麵 & 茶 < $5。\nNoodles & tea < $5."],"rendered":["麵 & 茶 "]}
+entities-plain 2 ["麵 & 茶 < $5。\nNoodles & tea < $5.",["麵 & 茶 "],false]
+FAIL entities-plain-2-editor {"actual":"麵 & 茶 < $5。\nNoodles & tea < $5.","srt":false}
+FAIL entities-plain-2-native {"time":3.688061,"paused":false,"rate":2,"showing":1,"raw":["麵 & 茶 < $5。\nNoodles & tea < $5."],"rendered":["麵 & 茶 "]}
+OK plain
+RUN amp
+entities-amp 0 ["A & B 雙人票。\nTickets for A & B.",["A & B 雙人票。\nTickets for A & B."],true]
+entities-amp 1 ["A & B 雙人票。\nTickets for A & B.",["A & B 雙人票。\nTickets for A & B."],true]
+entities-amp 2 ["A & B 雙人票。\nTickets for A & B.",["A & B 雙人票。\nTickets for A & B."],true]
+OK amp
+RUN escaped
+entities-escaped 0 ["麵 &amp; 茶 &lt; $5。\nNoodles &amp; tea &lt; $5.",["麵 & 茶 < $5。\nNoodles & tea < $5."],true]
+FAIL entities-escaped-0-editor {"actual":"麵 &amp; 茶 &lt; $5。\nNoodles &amp; tea &lt; $5.","srt":true}
+entities-escaped 1 ["麵 &amp; 茶 &lt; $5。\nNoodles &amp; tea &lt; $5.",["麵 & 茶 < $5。\nNoodles & tea < $5."],true]
+FAIL entities-escaped-1-editor {"actual":"麵 &amp; 茶 &lt; $5。\nNoodles &amp; tea &lt; $5.","srt":true}
+entities-escaped 2 ["麵 &amp; 茶 &lt; $5。\nNoodles &amp; tea &lt; $5.",["麵 & 茶 < $5。\nNoodles & tea < $5."],true]
+FAIL entities-escaped-2-editor {"actual":"麵 &amp; 茶 &lt; $5。\nNoodles &amp; tea &lt; $5.","srt":true}
+OK escaped
+RUN named
+entities-named 0 ["原樣輸入 &lt; 和 &amp;。\nType &lt; and &amp; literally.",["原樣輸入 < 和 &。\nType < and & literally."],false]
+FAIL entities-named-0-editor {"actual":"原樣輸入 &lt; 和 &amp;。\nType &lt; and &amp; literally.","srt":false}
+FAIL entities-named-0-native {"time":3.682405,"paused":false,"rate":2,"showing":1,"raw":["原樣輸入 &lt; 和 &amp;。\nType &lt; and &amp; literally."],"rendered":["原樣輸入 < 和 &。\nType < and & literally."]}
+entities-named 1 ["原樣輸入 &lt; 和 &amp;。\nType &lt; and &amp; literally.",["原樣輸入 < 和 &。\nType < and & literally."],false]
+FAIL entities-named-1-editor {"actual":"原樣輸入 &lt; 和 &amp;。\nType &lt; and &amp; literally.","srt":false}
+FAIL entities-named-1-native {"time":3.672151,"paused":false,"rate":2,"showing":1,"raw":["原樣輸入 &lt; 和 &amp;。\nType &lt; and &amp; literally."],"rendered":["原樣輸入 < 和 &。\nType < and & literally."]}
+entities-named 2 ["原樣輸入 &lt; 和 &amp;。\nType &lt; and &amp; literally.",["原樣輸入 < 和 &。\nType < and & literally."],false]
+FAIL entities-named-2-editor {"actual":"原樣輸入 &lt; 和 &amp;。\nType &lt; and &amp; literally.","srt":false}
+FAIL entities-named-2-native {"time":3.675207,"paused":false,"rate":2,"showing":1,"raw":["原樣輸入 &lt; 和 &amp;。\nType &lt; and &amp; literally."],"rendered":["原樣輸入 < 和 &。\nType < and & literally."]}
+OK named
+RUN label
+entities-label 0 ["A & B > C。\nA & B > C.",["A & B > C。\nA & B > C."],true]
+entities-label 1 ["A & B > C。\nA & B > C.",["A & B > C。\nA & B > C."],true]
+entities-label 2 ["A & B > C。\nA & B > C.",["A & B > C。\nA & B > C."],true]
+OK label

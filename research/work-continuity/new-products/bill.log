@@ -1,0 +1,46 @@
+RUN bill-sample
+bill-sunday ﻿"Receipt","Item","USD","Jo","Ash","Kai"
+"Sunday noodles","Crispy duck","18.95","12.63","6.32","0.00"
+"Sunday noodles","Tea eggs","5.25","0.00","5.25","0.00"
+"Sunday noodles","Chilli noodles","12.50","0.00","0.00","12.50"
+"Sunday noodles","Sesame cake","6.80","2.27","2.26","2.27"
+"Sunday noodles","Subtotal","43.50","14.90","13.83","14.77"
+"Sunday noodles","Discount","-3.00","-1.03","-0.95","-1.02"
+"Sunday noodles","Total","40.50","13.87","12.88","13.75"
+
+bill-service ﻿"Receipt","Item","USD","Jo","Ash","Kai"
+"Sunday noodles","Crispy duck","18.95","12.63","6.32","0.00"
+"Sunday noodles","Tea eggs","5.25","0.00","5.25","0.00"
+"Sunday noodles","Chilli noodles","12.50","0.00","0.00","12.50"
+"Sunday noodles","Sesame cake","6.80","2.27","2.26","2.27"
+"Sunday noodles","Service charge","6.00","2.00","2.00","2.00"
+"Sunday noodles","Subtotal","49.50","16.90","15.83","16.77"
+"Sunday noodles","Discount","-3.00","-1.02","-0.96","-1.02"
+"Sunday noodles","Total","46.50","15.88","14.87","15.75"
+
+OK bill-sample
+RUN bill-create
+locator.click: Timeout 3400ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /^Discount/ })[22m
+
+    at Object.at (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/final-product-review/new-products/browser.cjs:43:107)
+    at useDiscount (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/final-product-review/new-products/receipts.cjs:14:11)
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/final-product-review/new-products/receipts.cjs:54:9
+    at async attempt (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/final-product-review/new-products/fixture.cjs:9:34)
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/final-product-review/new-products/receipts.cjs:31:2
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/final-product-review/new-products/fixture.cjs:62:7
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/final-product-review/new-products/browser.cjs:57:3)
+    at async withUI (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/final-product-review/new-products/fixture.cjs:4:2)
+RUN bill-reader
+Error: ENOENT: no such file or directory, stat '/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/final-product-review/new-products/bill-percent.json'
+    at async Object.stat (node:internal/fs/promises:1038:18)
+    at async resolvePathsAndDirectoryForInputFiles (/home/nvidia/ping/productive-ui/node_modules/playwright-core/lib/coreBundle.js:62746:18)
+    at async convertInputFiles (/home/nvidia/ping/productive-ui/node_modules/playwright-core/lib/coreBundle.js:62765:42)
+    at async _ElementHandle.setInputFiles (/home/nvidia/ping/productive-ui/node_modules/playwright-core/lib/coreBundle.js:62913:27)
+    at async FileChooser2.setFiles (/home/nvidia/ping/productive-ui/node_modules/playwright-core/lib/coreBundle.js:63006:16)
+    at async x.choose (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/final-product-review/new-products/fixture.cjs:22:5)
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/final-product-review/new-products/receipts.cjs:74:3
+    at async attempt (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/final-product-review/new-products/fixture.cjs:9:34)
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/final-product-review/new-products/receipts.cjs:71:2
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/final-product-review/new-products/fixture.cjs:62:7
