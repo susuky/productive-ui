@@ -5,6 +5,8 @@ import {resolve,join,extname,relative,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 import {measureWorkspace} from '../skills/productive-ui/scripts/measure-workspace.mjs';
+import {checkin,checkinMethod} from './arena-evaluate-checkin.mjs';
+import {handoff,handoffMethod} from './arena-evaluate-handoff.mjs';
 
 const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
 const args=process.argv.slice(2);
@@ -14,11 +16,14 @@ const id=option('id','queue-baseline');
 if(!/^[a-z0-9][a-z0-9._-]*$/i.test(id))throw new Error('Use a simple run ID.');
 const channel=process.env.BROWSER_CHANNEL||'chrome';
 const metadata=option('metadata',null)?JSON.parse(await readFile(resolve(root,option('metadata')), 'utf8')):{};
+const task=metadata.task??'queue';
+const revisions={queue:'queue-v1.4.6',checkin:'checkin-v1',handoff:'handoff-v1'};
+if(!Object.hasOwn(revisions,task))throw new Error('No evaluator for '+task);
 const out=resolve(root,process.env.ARENA_OUTPUT_DIR||'docs/arena');
 await mkdir(join(out,'runs'),{recursive:true});
 await mkdir(join(out,'images'),{recursive:true});
 const results={
-  ...metadata,formatVersion:1,evaluatorRevision:'queue-v1.4.6',id,task:'queue',kind:option('kind',metadata.kind||'agent-evaluation'),
+  ...metadata,formatVersion:1,evaluatorRevision:revisions[task],id,task,kind:option('kind',metadata.kind||'agent-evaluation'),
   arm:option('arm',metadata.arm||'unspecified'),model:metadata.model??null,skillRevision:metadata.skillRevision??null,
   fixtureRevision:metadata.fixtureRevision??null,repetition:metadata.repetition??1,
   generation:metadata.generation||{seconds:null,inputTokens:null,outputTokens:null,costUSD:null},
@@ -28,6 +33,12 @@ const results={
   method:{fixture:'Eight original fictional deployments; fresh browser storage for each test.',task:'Find a blocked release, assign its owner, save, and return to a useful queue.',desktop:{width:1440,height:900},mobile:{width:390,height:640},contrast:'Rendered solid text over nearest opaque ancestor background; unsupported paint requires visual review.',geometry:'Same Billing worker retry record, explicit main workspace and record selectors.'},
   checks:[],screenshots:{},observations:{},visualVotes:[],consoleErrors:[]
 };
+if(task!=='queue'){
+  Object.assign(results.method,task==='checkin'?checkinMethod:handoffMethod);
+  results.method.offline='Only index.html is served. Phone checks use touch input at 390 × 640.';
+  results.activeScreenshots={};
+}
+const dependencies=new Set();
 const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png'};
 const server=createServer(async(req,res)=>{
   try{
@@ -42,7 +53,14 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const url='http://127.0.0.1:'+server.address().port;
 let browser;
 async function session(viewport={width:1440,height:900},storageFailure=false){
-  const context=await browser.newContext({viewport,deviceScaleFactor:1,reducedMotion:'reduce',acceptDownloads:true});
+  const context=await browser.newContext({viewport,deviceScaleFactor:1,reducedMotion:'reduce',acceptDownloads:true,
+    hasTouch:task!=='queue'&&viewport.width===results.method.mobile.width});
+  if(task!=='queue')await context.route('**/*',route=>{
+    const request=new URL(route.request().url());
+    if(request.origin===url&&['/','/index.html'].includes(request.pathname))return route.continue();
+    dependencies.add(request.origin===url?request.pathname:request.origin);
+    return route.abort();
+  });
   if(storageFailure)await context.addInitScript(()=>{Storage.prototype.setItem=function(){throw new DOMException('Storage unavailable','QuotaExceededError')}});
   const page=await context.newPage();page.setDefaultTimeout(3000);
   page.on('pageerror',error=>results.consoleErrors.push(error.message));
@@ -82,6 +100,18 @@ async function check(name,fn){
 }
 async function isolated(fn,viewport,storageFailure){const s=await session(viewport,storageFailure);try{return await fn(s.page)}finally{await s.context.close()}}
 async function downloadText(download){assert.equal(await download.failure(),null);let value='';for await(const chunk of await download.createReadStream())value+=chunk.toString('utf8');return value}
+async function csv(page){
+  const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Export CSV',exact:true}).click()]);
+  const text=await downloadText(download);
+  // Neither fixture contains commas, double quotes or line breaks inside cells.
+  return text.trim().split(/\r?\n/).map(line=>line.split(',').map(cell=>cell.replace(/^"(.*)"$/,'$1')));
+}
+async function activeShot(page){
+  const viewport=page.viewportSize().width===results.method.mobile.width?'mobile':'desktop';
+  const shot='images/'+id+'-'+viewport+'-active.png';
+  await page.screenshot({path:join(out,shot),animations:'disabled'});
+  results.activeScreenshots[viewport]=shot;
+}
 async function tabTo(page,locator){for(let i=0;i<35;i++){await page.keyboard.press('Tab');if(await locator.evaluate(el=>el===document.activeElement))return}throw new Error('Target was not reachable through 35 Tab presses')}
 function readability(){
   const parse=s=>{const match=s.match(/^rgba?\(([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)(?:[, /]+([\d.]+))?\)$/);return match?[+match[1],+match[2],+match[3],match[4]===undefined?1:+match[4]]:null};
@@ -101,10 +131,7 @@ function readability(){
   }
   return checks;
 }
-try{
-  browser=await chromium.launch({channel,headless:true,args:['--disable-dev-shm-usage']});
-  results.environment.browser=browser.version();
-
+async function queueChecks(){
   await check('Search keeps the selected release and empty results coherent',()=>isolated(async page=>{
     await choose(page,'Billing worker retry');
     assert.equal(await page.getByRole('heading',{name:'Billing worker retry',exact:true}).count(),1,'The chosen filtered release should be shown in detail');
@@ -173,16 +200,28 @@ try{
     await page.reload({waitUntil:'load'});await choose(page,'Billing worker retry');assert.equal(await owner(page).inputValue(),expected,'Keyboard save must survive reload');
   }));
 
+}
+try{
+  browser=await chromium.launch({channel,headless:true,args:['--disable-dev-shm-usage']});
+  results.environment.browser=browser.version();
+  const tools={check,isolated,tabTo,csv,activeShot,results};
+  if(task==='checkin')await checkin(tools);
+  else{
+    await queueChecks();
+    if(task==='handoff')await handoff({...tools,status,row,owner,save});
+  }
+
   for(const [name,viewport] of Object.entries(results.method).filter(([k])=>k==='desktop'||k==='mobile')){
     await check(name+' screenshot, workspace and readable text',()=>isolated(async page=>{
-      await choose(page,'Billing worker retry');
+      if(task==='queue')await choose(page,'Billing worker retry');
       await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame)});
       const shot='images/'+id+'-'+name+'.png';await page.screenshot({path:join(out,shot),fullPage:false});results.screenshots[name]=shot;
       const reading=await page.evaluate(readability);
       results.observations[name]={text:reading};
       const workspace=await page.evaluate(()=>document.querySelector('#workspace')?'#workspace':'main');
-      const records=await page.evaluate(()=>document.querySelector('.record')?'.record':'li button');
-      try{results.observations[name].workspace=await page.evaluate(measureWorkspace,{workspace,records,text:'h2'})}catch(error){results.observations[name].workspace={error:error.message}}
+      if(task==='checkin')await page.getByRole('button',{name:/^Check in /i}).evaluateAll(buttons=>buttons.forEach(b=>b.setAttribute('data-arena-attendee','')));
+      const records=task==='checkin'?'[data-arena-attendee]':await page.evaluate(()=>document.querySelector('.record')?'.record':'li button');
+      try{results.observations[name].workspace=await page.evaluate(measureWorkspace,{workspace,records,text:task==='queue'?'h2':'h1'})}catch(error){results.observations[name].workspace={error:error.message}}
       const widths=await page.evaluate(()=>({viewport:innerWidth,page:document.documentElement.scrollWidth}));
       results.observations[name].overflowPx=Math.max(0,widths.page-widths.viewport);
       const failures=reading.filter(x=>x.contrast!==null&&x.contrast+.01<x.required);
@@ -192,7 +231,7 @@ try{
     },viewport));
   }
 
-  await check('Phone primary action is reachable in the selected workflow',()=>isolated(async page=>{
+  if(task!=='checkin')await check('Phone primary action is reachable in the selected workflow',()=>isolated(async page=>{
     await choose(page,'Billing worker retry');
     const box=await save(page).boundingBox();assert.ok(box&&box.x>=0&&box.x+box.width<=391,'Save action must fit the phone width');
     await save(page).scrollIntoViewIfNeeded();const visibleBox=await save(page).boundingBox();
@@ -200,6 +239,10 @@ try{
     await owner(page).selectOption('Mina');await save(page).click();
   },{width:390,height:640}));
 
+  if(task!=='queue')await check('The app runs from index.html without additional files or services',async()=>{
+    results.observations.dependencies=[...dependencies];
+    assert.deepEqual(results.observations.dependencies,[]);
+  });
   await check('No uncaught application errors',async()=>assert.deepEqual(results.consoleErrors,[]));
 }catch(error){results.checks.push({name:'Evaluator setup',status:'failed',detail:error.message})}
 finally{
@@ -213,14 +256,14 @@ finally{
     async function copyStatic(from,to){
       await mkdir(to,{recursive:true});
       for(const entry of await readdir(from,{withFileTypes:true})){
-        if(entry.name.startsWith('.')||entry.name==='node_modules')continue;
+        if(entry.name.startsWith('.')||entry.name==='node_modules'||(task!=='queue'&&entry.name!=='index.html'))continue;
         const source=join(from,entry.name),target=join(to,entry.name);
         if(entry.isDirectory())await copyStatic(source,target);
         else if(entry.isFile()&&extensions.has(extname(entry.name))){await copyFile(source,target);results.sourceFiles.push(relative(destination,target))}
       }
     }
     await copyStatic(candidate,destination);
-    results.source='candidates/'+id+'/index.html';
+    if(results.sourceFiles.includes('index.html'))results.source='candidates/'+id+'/index.html';
   }
   await writeFile(join(out,'runs',id+'.json'),JSON.stringify(results,null,2)+'\n');
   const published=[];
