@@ -68,9 +68,9 @@ The two added data journeys use the reviewer's natural coffee record and long re
 
 Useful matched screenshots:
 
-- A: [R3 long phone](extra-runs/20261205T032914Z/screens/A-r3-long-phone.png), [R4 long phone](extra-runs/20261205T032914Z/screens/A-r4-long-phone.png), [final desktop](screenshots/A-r4-long-desktop-final.png), [compact export feedback](extra-runs/20261205T032914Z/screens/A-r4-export-feedback.png).
-- B: [R3 filtered detail](screenshots/B-r3-blocked-desktop.png), [R4 filtered detail](screenshots/B-r4-blocked-desktop.png), [R3 failure](extra-runs/20261205T032914Z/screens/B-r3-assignment-failure.png), [R4 failure](extra-runs/20261205T032914Z/screens/B-r4-assignment-failure.png), [enlarged pending assignment](extra-runs/20261205T032914Z/screens/B-r4-pending-200.png).
-- C: [R3 long handover](screenshots/C-r3-long-desktop.png), [R4 long handover](screenshots/C-r4-long-desktop.png), [R3 200% editor](screenshots/C-r3-editor-phone-200.png), [R4 200% editor](screenshots/C-r4-editor-phone-200.png), [complete expanded note](extra-runs/20261205T032914Z/screens/C-r4-long-note-open.png).
+- A: [R3 long phone](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/refinement-4-evidence/extra-runs/20261205T032914Z/screens/A-r3-long-phone.png), [R4 long phone](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/refinement-4-evidence/extra-runs/20261205T032914Z/screens/A-r4-long-phone.png), [final desktop](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/refinement-4-evidence/screenshots/A-r4-long-desktop-final.png), [compact export feedback](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/refinement-4-evidence/extra-runs/20261205T032914Z/screens/A-r4-export-feedback.png).
+- B: [R3 filtered detail](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/refinement-4-evidence/screenshots/B-r3-blocked-desktop.png), [R4 filtered detail](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/refinement-4-evidence/screenshots/B-r4-blocked-desktop.png), [R3 failure](extra-runs/20261205T032914Z/screens/B-r3-assignment-failure.png), [R4 failure](extra-runs/20261205T032914Z/screens/B-r4-assignment-failure.png), [enlarged pending assignment](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/refinement-4-evidence/extra-runs/20261205T032914Z/screens/B-r4-pending-200.png).
+- C: [R3 long handover](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/refinement-4-evidence/screenshots/C-r3-long-desktop.png), [R4 long handover](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/refinement-4-evidence/screenshots/C-r4-long-desktop.png), [R3 200% editor](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/refinement-4-evidence/screenshots/C-r3-editor-phone-200.png), [R4 200% editor](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/refinement-4-evidence/screenshots/C-r4-editor-phone-200.png), [complete expanded note](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/refinement-4-evidence/extra-runs/20261205T032914Z/screens/C-r4-long-note-open.png).
 
 ### Replay
 
@@ -81,10 +81,12 @@ With the repository's docs server running on port 5840:
 /home/nvidia/miniforge3/bin/python docs/studies/current-input/refinement-4-evidence/extra-cases.py
 ~~~
 
-Both scripts use Playwright's Chrome channel and create a new timestamped run directory. They keep their actual screenshots, downloads, script copy, and result ledger. The first 59-check run and first 34-check extra run also remain in their original directories.
+Both scripts use Playwright's Chrome channel and create a new timestamped run directory. They keep their actual screenshots, downloads, script copy, and result ledger. The first 59-check run and first 34-check extra run retain their scripts, results and downloads here.
 
 ## Publication and review boundary
 
-These are repairs informed by review13. The original plain-language first deliveries retain their own directories and run records. A fresh reviewer will assess R4 independently. This implementation assigns no replacement score.
+These are repairs informed by review13. The original plain-language first deliveries retain their own directories and run records. The [refinement 5 study](../refinement-5-evidence/README.md) follows the next cold review.
 
 The frozen review's phase2 skill reading predates the parent's later shipping-skill update. R4 changes are in the three refinement-4/app directories and this evidence directory. Root handles the public entry points and metadata publication. The implementation worker's completion is recorded in verification.json and events.jsonl.
+
+[Original screenshots](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/refinement-4-evidence) follow the paths recorded in this study.

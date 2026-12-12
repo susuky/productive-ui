@@ -37,11 +37,11 @@ The following files were downloaded through the UI and decoded with Pillow. Qual
 | WebP | 75 | 800 × 536 | 55,666 |
 | AVIF | 50 | 800 × 536 | 35,484 |
 
-[Download records](matched-downloads.json) · [Actual files](downloads/)
+[Download records](matched-downloads.json) · [Actual files](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-9/downloads)
 
 A further AVIF download completed at **320 × 360 with actual 200% text**, producing the same 800 × 536, 35,484-byte file. In the enlarged form, keyboard ArrowUp changed Quality from 50 to 51 and produced another real decodable output. Closing and reopening the AVIF settings kept both downloads accessible.
 
-Three explicit zoom increments and a pointer pan were followed by five viewport transitions. The scale and x/y translations stayed exactly equal through every transition. Keyboard Enter on Fit then restored automatic framing. [Interaction measurements](interaction-checks.json), [deliberate pan](screens/after-manual-pan-desktop.png) and [keyboard Fit](screens/after-keyboard-fit-restored.png) retain that sequence. No browser page errors were recorded in the operated pages.
+Three explicit zoom increments and a pointer pan were followed by five viewport transitions. The scale and x/y translations stayed exactly equal through every transition. Keyboard Enter on Fit then restored automatic framing. [Interaction measurements](interaction-checks.json), [deliberate pan](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-9/screens/after-manual-pan-desktop.png) and [keyboard Fit](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-9/screens/after-keyboard-fit-restored.png) retain that sequence. No browser page errors were recorded in the operated pages.
 
 ## Source changes
 
@@ -78,7 +78,7 @@ npm --prefix squoosh run build
 python3 /absolute/path/productive-ui/docs/studies/squoosh/v08/iteration-9/serve.py squoosh/build --port 5924
 ~~~
 
-Open http://127.0.0.1:5924/. The local frozen source and build are `.artifacts/v08/squoosh-iteration-9-after/`; port 5914 was kept on frozen iteration 8 during the matched work.
+Open http://127.0.0.1:5924/ after starting the server. The original comparison used port 5914 for iteration 8.
 
 For the constrained replay: open Large photo, enable Resize and enter width 800, choose AVIF quality 50, use a 320 × 360 viewport, apply [the exact text-enlargement procedure](text-enlargement.js), and operate Quality, Download, settings disclosure and keyboard Fit.
 
@@ -91,5 +91,7 @@ Large browser traces are kept with the repository's raw evidence:
 - [Frozen iteration-8 comparison trace](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-9/traces/before.zip)
 - [Final iteration-9 trace](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-9/traces/final.zip)
 - [Original CSS prototypes](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/evidence/v08/squoosh-iteration-9/traces/initial-prototypes.zip)
-- [First candidate](https://github.com/susuky/productive-ui/blob/main/evidence/v08/squoosh-iteration-9/prototypes/first-candidate/browser-trace.zip)
-- [Candidate before the codec-glyph correction](https://github.com/susuky/productive-ui/blob/main/evidence/v08/squoosh-iteration-9/prototypes/pre-select-glyph-fix/browser-trace.zip)
+- [First candidate](https://github.com/susuky/productive-ui/blob/0a866518b6d15cb0b7889de17fde6fd0016e0f54/evidence/v08/squoosh-iteration-9/prototypes/first-candidate/browser-trace.zip)
+- [Candidate before the codec-glyph correction](https://github.com/susuky/productive-ui/blob/0a866518b6d15cb0b7889de17fde6fd0016e0f54/evidence/v08/squoosh-iteration-9/prototypes/pre-select-glyph-fix/browser-trace.zip)
+
+[Original captures and downloads](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-9) follow the paths recorded in this replay.

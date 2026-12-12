@@ -6,7 +6,7 @@ This is a feedback-informed implementation made **after** the independent review
 
 ## Operated result
 
-The final build is served at **http://127.0.0.1:5934/**. Frozen iteration 9 remains at port 5924. The built source and assets are in `.artifacts/v08/squoosh-iteration-10-after/`.
+The original replay used port 5934 for iteration 10 and port 5924 for iteration 9.
 
 | Real UI action | Frozen 9 evidence | Iteration 10 evidence |
 |---|---|---|
@@ -17,7 +17,7 @@ The final build is served at **http://127.0.0.1:5934/**. Frozen iteration 9 rema
 | Replace an existing photo with a corrupt file | — | The valid photograph remained visible. Both camera transforms stayed at scale 1.5, x −110, y −231.57421875. Choosing the next valid image cleared the local error. |
 | Keyboard download with enlarged text | — | Quality 41 at actual 200% text: Enter on the pending download produced no file; Enter after readiness downloaded a 419,382-byte JPEG, 3872 × 2592. |
 
-The before files are preserved in the frozen review: [immediate stale q35 download](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-13/photo-immediate-after-q35.webp), [settled q65](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-13/photo-phone-1280-q65-settled.webp), and [settled q35](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-13/photo-1280-q35-settled.webp). New files include [final q65](i10-final-q65.webp), [final q35](i10-final-q35.webp), [rapid final WebP](i10-rapid-final-640-q80.webp), [changed-format JPEG](i10-format-640-q55.jpg), and [recovered output](i10-recovered-output.jpg).
+The before files are preserved in the frozen review: [immediate stale q35 download](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-13/photo-immediate-after-q35.webp), [settled q65](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-13/photo-phone-1280-q65-settled.webp), and [settled q35](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mature-and-diagram-cold-13/photo-1280-q35-settled.webp). New files include [final q65](i10-final-q65.webp), [final q35](i10-final-q35.webp), [rapid final WebP](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-10/i10-rapid-final-640-q80.webp), [changed-format JPEG](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-10/i10-format-640-q55.jpg), and [recovered output](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-10/i10-recovered-output.jpg).
 
 ![Current settings immediately show Updating in the existing result row](19-final-immediate-q35-updating.jpg)
 
@@ -63,4 +63,6 @@ python3 /absolute/path/productive-ui/docs/studies/squoosh/v08/iteration-10/serve
 
 For the race replay: Large photo → WebP → Edit → Resize → width 1280 → quality 65 → wait for ready → download → quality 35 → immediately click the same download position → wait for ready → download. For recovery, choose a .jpg containing the text “not a photograph”, then choose the supplied valid WebP through Choose image.
 
-[Executed actions](raw-actions.ndjson) · [Build output](build.txt) · [Source/runtime provenance](provenance.json) · [Trace locations](trace-locations.json). Trace ZIPs are stored under `evidence/v08/squoosh-iteration-10/`; screenshots, settings, exports and concise evidence stay here.
+[Executed actions](raw-actions.ndjson) · [Build output](build.txt) · [Source/runtime provenance](provenance.json) · [Trace locations](trace-locations.json). [Original browser traces](https://github.com/susuky/productive-ui/tree/0a866518b6d15cb0b7889de17fde6fd0016e0f54/evidence/v08/squoosh-iteration-10) include the initial and final workflows.
+
+[Original captures and downloads](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-10) follow the paths recorded in this replay.

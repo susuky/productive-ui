@@ -34,25 +34,25 @@ The band and image bounds are DOM geometry. Reachability samples a 5 × 5 grid i
 
 | Before | After |
 |---|---|
-| ![Existing v08, settings covering the fitted photograph](before-phone-settings.jpg) | ![Photograph and comparison divider above compression settings](after-phone-settings.jpg) |
+| ![Existing v08, settings covering the fitted photograph](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/before-phone-settings.jpg) | ![Photograph and comparison divider above compression settings](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/after-phone-settings.jpg) |
 
 ### 320 × 568
 
 | Before | After |
 |---|---|
-| ![Existing short-phone settings state](before-short-settings.jpg) | ![Short-phone preview and settings](after-short-settings.jpg) |
+| ![Existing short-phone settings state](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/before-short-settings.jpg) | ![Short-phone preview and settings](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/after-short-settings.jpg) |
 
 ### 1440 × 900
 
 | Before | After |
 |---|---|
-| ![Existing desktop composition](before-desktop-settings.jpg) | ![Preserved desktop composition](after-desktop-settings.jpg) |
+| ![Existing desktop composition](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/before-desktop-settings.jpg) | ![Preserved desktop composition](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/after-desktop-settings.jpg) |
 
 ### Active image editing
 
 | 390 × 640 | 320 × 568 |
 |---|---|
-| ![Palette controls, persistent Edit header and visible comparison](replay-phone-edits.jpg) | ![The same controls on the short phone](replay-short-edits.jpg) |
+| ![Palette controls, persistent Edit header and visible comparison](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/replay-phone-edits.jpg) | ![The same controls on the short phone](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/replay-short-edits.jpg) |
 
 ## What changed
 
@@ -86,13 +86,13 @@ The replay uses visible controls and actual browser downloads. It exercises:
 
 | Output | Dimensions | Bytes | Evidence |
 |---|---:|---:|---|
-| Before: MozJPEG, quality 55 | 3872 × 2592 | 544,853 | [JPEG](downloads/before-quality55-photo.jpg) |
-| After: MozJPEG, quality 55 | 3872 × 2592 | 544,853 | [JPEG](downloads/phone-quality55-photo.jpg) |
-| Before: WebP, quality 65 | 3872 × 2592 | 577,990 | [WebP](downloads/before-quality65-photo.webp) |
-| After: WebP, quality 65 | 3872 × 2592 | 577,990 | [WebP](downloads/phone-quality65-photo.webp) |
-| After: resized, palette reduced, phone flow | 480 × 320 | 13,856 | [WebP](downloads/phone-resized-palette-photo.webp) |
+| Before: MozJPEG, quality 55 | 3872 × 2592 | 544,853 | [JPEG](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/downloads/before-quality55-photo.jpg) |
+| After: MozJPEG, quality 55 | 3872 × 2592 | 544,853 | [JPEG](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/downloads/phone-quality55-photo.jpg) |
+| Before: WebP, quality 65 | 3872 × 2592 | 577,990 | [WebP](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/downloads/before-quality65-photo.webp) |
+| After: WebP, quality 65 | 3872 × 2592 | 577,990 | [WebP](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/downloads/phone-quality65-photo.webp) |
+| After: resized, palette reduced, phone flow | 480 × 320 | 13,856 | [WebP](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/downloads/phone-resized-palette-photo.webp) |
 
-The short-phone and desktop flows also retain their actual files in [downloads](downloads/). The resized examples include the separate touch or keyboard quality changes used during the input replay. Each downloaded file was decoded to observe its actual dimensions.
+The short-phone and desktop flows also retain their actual files in [downloads](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/downloads). The resized examples include the separate touch or keyboard quality changes used during the input replay. Each downloaded file was decoded to observe its actual dimensions.
 
 ## Decisions and iteration
 
@@ -149,3 +149,5 @@ node docs/studies/squoosh/v08/iteration-2/replay.mjs http://127.0.0.1:5843
 The scripts use installed Chrome through Playwright, create fresh contexts and close their own browsers. They leave the supplied preview servers running.
 
 Squoosh's original identity, source, codecs and Large photo retain the [existing attribution](../ATTRIBUTION.txt) and [upstream license](../../UPSTREAM-LICENSE.txt).
+
+[Original captures and downloads](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2) follow the paths recorded in this replay.

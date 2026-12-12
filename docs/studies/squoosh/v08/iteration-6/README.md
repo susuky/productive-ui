@@ -25,16 +25,16 @@ The normal-height Edit photograph keeps its earlier 152 px height at 390 × 640.
 
 | State | Before | After |
 | --- | --- | --- |
-| Desktop entry | [Before](before-1440x900-start.jpg) | [After](after-1440x900-start.jpg) |
-| Phone entry | [Before](before-390x640-start.jpg) | [After](after-390x640-start.jpg) |
-| Desktop comparison | [Before](before-1440x900-initial.jpg) | [After](after-1440x900-initial.jpg) |
-| Phone comparison | [Before](before-390x640-initial.jpg) | [After](after-390x640-initial.jpg) |
-| Short phone Edit | [Before](before-390x400-fields.jpg) | [After](after-390x400-fields.jpg) |
-| Small short phone Edit | [Before](before-320x360-fields.jpg) | [After](after-320x360-fields.jpg) |
+| Desktop entry | [Before](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-6/before-1440x900-start.jpg) | [After](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-6/after-1440x900-start.jpg) |
+| Phone entry | [Before](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-6/before-390x640-start.jpg) | [After](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-6/after-390x640-start.jpg) |
+| Desktop comparison | [Before](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-6/before-1440x900-initial.jpg) | [After](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-6/after-1440x900-initial.jpg) |
+| Phone comparison | [Before](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-6/before-390x640-initial.jpg) | [After](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-6/after-390x640-initial.jpg) |
+| Short phone Edit | [Before](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-6/before-390x400-fields.jpg) | [After](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-6/after-390x400-fields.jpg) |
+| Small short phone Edit | [Before](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-6/before-320x360-fields.jpg) | [After](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-6/after-320x360-fields.jpg) |
 
-The remaining four initial/Edit pairs are listed in [comparison.json](comparison.json). [View options](after-390x640-view-options.jpg) records the actual open, keyboard-operated disclosure.
+The remaining four initial/Edit pairs are listed in [comparison.json](comparison.json). [View options](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-6/after-390x640-view-options.jpg) records the actual open, keyboard-operated disclosure.
 
-![Short-phone settings and output after the refinement](after-390x400-fields.jpg)
+![Short-phone settings and output after the refinement](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-6/after-390x400-fields.jpg)
 
 ## Completed operations
 
@@ -51,9 +51,9 @@ The replay operates:
 
 | Download | Decoded dimensions | Actual bytes |
 | --- | --- | ---: |
-| [390 × 400 JPEG](downloads/390x400-jpeg-photo.jpg) | 1280 × 857 | 130,882 |
-| [320 × 360 JPEG](downloads/320x360-jpeg-photo.jpg) | 960 × 643 | 80,922 |
-| [Full WebP](downloads/webp-full-photo.webp) | 3872 × 2592 | 704,468 |
+| [390 × 400 JPEG](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-6/downloads/390x400-jpeg-photo.jpg) | 1280 × 857 | 130,882 |
+| [320 × 360 JPEG](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-6/downloads/320x360-jpeg-photo.jpg) | 960 × 643 | 80,922 |
+| [Full WebP](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-6/downloads/webp-full-photo.webp) | 3872 × 2592 | 704,468 |
 
 The download byte counts come from the actual saved files, decoded by Pillow. The rotated view checks the changed image dimensions; the table above describes files downloaded before that rotation.
 
@@ -87,3 +87,5 @@ npm --prefix .artifacts/v08/squoosh-options run build
 ~~~
 
 The replay uses the existing current-build service on **127.0.0.1:5914** and owns one temporary baseline HTTP server on an available loopback port. Its `finally` blocks close the browser, contexts and temporary server. [build.txt](build.txt), [patch-check.txt](patch-check.txt), [verify.py](verify.py) and [run.json](run.json) preserve the exact executed evidence.
+
+[Original captures and downloads](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-6) follow the paths recorded in this replay.

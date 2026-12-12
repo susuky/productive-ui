@@ -1,15 +1,18 @@
-# Current shipping input: three ordinary briefs
+# Three ordinary product briefs
 
-## Current refinements
+[Open the current products](https://susuky.github.io/productive-ui/studies/current-input/) · [Coffee notes](https://susuky.github.io/productive-ui/apps/coffee-notes/) · [Release queue](https://susuky.github.io/productive-ui/apps/release-queue/) · [MEND](https://susuky.github.io/productive-ui/apps/mend/)
 
-[Operate the current versions](https://susuky.github.io/productive-ui/studies/current-input/). The latest completed [cold review of refinement 1](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-final-cold-11/final-review.md) scored coffee **91**, queue **89**, and MEND **92**. It selected Productive UI as a generalist default and accepted autonomous improvement within the operated scope. Its sole-skill and world-class verdicts were No.
+## Early refinements
 
-The current refinement 2 fixes the observed enlarged-header, pending-export, long-title and draft-discovery gaps. [Coffee and queue matched replay](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-refinement-2/README.md) retains 19 targeted checks and actual exports; [MEND replay](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mend-refinement-2/review.md) retains all 55 observations, five resolved exploratory assertions and no unresolved failure. The queue again passes the unchanged evaluator **11/11**. These are implementation observations; the frozen review remains attached to refinement 1.
+The [cold review of refinement 1](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-final-cold-11/final-review.md) scored coffee **91**, queue **89**, and MEND **92**. It selected Productive UI as a generalist default and accepted autonomous improvement within the operated scope. Its sole-skill and world-class verdicts were No.
+
+Refinement 2 fixed the observed enlarged-header, pending-export, long-title and draft-discovery gaps. [Coffee and queue matched replay](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-refinement-2/README.md) retains 19 targeted checks and actual exports; [MEND replay](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/mend-refinement-2/review.md) retains all 55 observations, five resolved exploratory assertions and no unresolved failure. The queue again passes the unchanged evaluator **11/11**. These are implementation observations; the frozen review remains attached to refinement 1.
 
 The original apps, the initial **92 / 85 / 93** verdict and [refinement 1](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/ordinary-refinement-1/README.md) stay available.
 
+[Refinement 3](refinement-3-evidence/README.md) · [Refinement 4](refinement-4-evidence/README.md) · [Refinement 5](refinement-5-evidence/README.md)
 
-[Open the three working products](https://susuky.github.io/productive-ui/studies/current-input/).
+## Original study
 
 Three separate fresh builder contexts received the frozen shipping skill and a plain-language task: new product, existing product, and continuation. Each retained its original task, complete input, source, elapsed time, rendered alternatives, intervention history and exercised outcomes. Independent reviewers operate the products before reading the author reports.
 
@@ -63,3 +66,5 @@ The coffee builder, recovering a transport response without a process identifier
 The continuation builder ran the repository-required checker, whose warnings named unrelated frozen submissions. It did not open those files. [Checker observation](continuation/evidence/run-record.json).
 
 Operational messages addressed server reuse, output ownership and recovery of the same durable execution. They supplied no design diagnosis. Every original baseline, task, registration, failed attempt and first output remains available.
+
+[Original study captures](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input) follow the paths recorded in the replay logs.

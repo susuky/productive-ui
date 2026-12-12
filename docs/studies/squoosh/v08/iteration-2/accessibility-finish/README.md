@@ -6,7 +6,7 @@
 
 This follow-up closes the concrete findings retained in the [first composition study](../README.md): the numeric quality companion now has an accessible name and a 24 px target; the zoom percent suffix is 12 px; desktop Copy, Save and Import have 24 × 24 px targets; and the colored desktop output flags use dark text with measured contrast above 4.5:1.
 
-The actual build and all three complete interaction replays passed. The initial composition screenshots, audits, downloads, patch and report remain in the parent study. This directory records the separate before and after of the accessibility work.
+The actual build and all three complete interaction replays passed. The [parent study](../README.md) links to the initial composition screenshots, audits, downloads, patch and report. This directory records the separate before and after of the accessibility work.
 
 ## Source changes
 
@@ -49,13 +49,13 @@ The audit's manual painted-background observations remain in the raw JSON. The c
 
 | Viewport | Before accessibility finish | After |
 |---|---|---|
-| 390 × 640 | [Phone before](before-phone.jpg) | [Phone after](after-phone.jpg) |
-| 320 × 568 | [Short phone before](before-short.jpg) | [Short phone after](after-short.jpg) |
-| 1440 × 900 | [Desktop before](before-desktop.jpg) | [Desktop after](after-desktop.jpg) |
+| 390 × 640 | [Phone before](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/accessibility-finish/before-phone.jpg) | [Phone after](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/accessibility-finish/after-phone.jpg) |
+| 320 × 568 | [Short phone before](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/accessibility-finish/before-short.jpg) | [Short phone after](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/accessibility-finish/after-short.jpg) |
+| 1440 × 900 | [Desktop before](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/accessibility-finish/before-desktop.jpg) | [Desktop after](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/accessibility-finish/after-desktop.jpg) |
 
-![Final phone settings](after-phone.jpg)
+![Final phone settings](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/accessibility-finish/after-phone.jpg)
 
-![Final desktop](after-desktop.jpg)
+![Final desktop](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/accessibility-finish/after-desktop.jpg)
 
 ## Painted result-flag contrast
 
@@ -70,8 +70,8 @@ The blue background and flag shape are unchanged. The pink flag was captured by 
 
 | Flag | Before | After |
 |---|---|---|
-| Blue | ![Blue before](before-blue-badge.png) | ![Blue after](after-blue-badge.png) |
-| Pink | ![Pink before](before-pink-badge.png) | ![Pink after](after-pink-badge.png) |
+| Blue | ![Blue before](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/accessibility-finish/before-blue-badge.png) | ![Blue after](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/accessibility-finish/after-blue-badge.png) |
+| Pink | ![Pink before](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/accessibility-finish/before-pink-badge.png) | ![Pink after](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/accessibility-finish/after-pink-badge.png) |
 
 [paint-evidence.json](paint-evidence.json) includes the image dimensions, RGB values, pixel counts and ratios.
 
@@ -96,13 +96,13 @@ The replay covers format and quality changes; keyboard, touch and pointer compar
 | Phone / short resized palette WebP | 13,856 | 480 × 320 |
 | Desktop resized palette WebP | 20,522 | 480 × 320 |
 
-The edited output differs because the phone replay changes quality by touch and the desktop replay changes it by keyboard. Actual output files are in [downloads](downloads/); dimensions were read by decoding those downloaded blobs. The focused verification also saves one JPEG per viewport directly in this directory.
+The edited output differs because the phone replay changes quality by touch and the desktop replay changes it by keyboard. Actual output files are in [downloads](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/accessibility-finish/downloads); dimensions were read by decoding those downloaded blobs. The focused verification also saves one JPEG per viewport directly in this directory.
 
 The full replay's earlier fixture corrections and composition iterations remain recorded in the parent study. This follow-up introduced no replay failures.
 
 ## Reproduction
 
-The active work copy is .artifacts/v08/squoosh-options. Its normal build is served at http://127.0.0.1:5843. The unchanged original v08 source and preview remain .artifacts/v08/squoosh and port 5842.
+The original replay used the candidate on port 5843 and the unchanged v08 baseline on port 5842.
 
 To reproduce the source change from original v08, apply ../refinement.patch first, then this directory's refinement.patch, and run the project's normal npm run build in that work copy. Serve the resulting build with its serve.json configuration on port 5843.
 
@@ -115,4 +115,6 @@ node docs/studies/squoosh/v08/iteration-2/accessibility-finish/replay.mjs
 
 The verification script's before argument records the pre-accessibility composition build; its after argument asserts the fixes. Both target port 5843. The saved before evidence was captured before this follow-up build. Each replay closes its owned browser in finally.
 
-The final preview is retained for review: serve PID 2084383, owned shell process 8b1925fd70ae4c50a2a7f20d304e6fec. No additional temporary servers remain from this follow-up.
+The commands above use the original replay ports.
+
+[Original captures and downloads](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-2/accessibility-finish) follow the paths recorded in this replay.

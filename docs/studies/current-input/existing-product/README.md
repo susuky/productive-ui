@@ -32,12 +32,12 @@ Both routes used the same eight records, REL-107 selected, and 1440 × 900.
 
 | Route | Evidence | Decision |
 | --- | --- | --- |
-| Aligned ledger and detail | [Preview](evidence/alternatives/ledger.html), [render](evidence/alternatives/ledger.png) | Chosen: stable order and aligned deciding values support repeated scanning. |
-| Status-grouped board and detail | [Preview](evidence/alternatives/board.html), [render](evidence/alternatives/board.png) | Rejected: grouping splits the original sequence across columns and spends more height per release. |
+| Aligned ledger and detail | [Preview](evidence/alternatives/ledger.html), [render](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/existing-product/evidence/alternatives/ledger.png) | Chosen: stable order and aligned deciding values support repeated scanning. |
+| Status-grouped board and detail | [Preview](evidence/alternatives/board.html), [render](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/existing-product/evidence/alternatives/board.png) | Rejected: grouping splits the original sequence across columns and spends more height per release. |
 
 Both previews were operated: selecting REL-105 showed its original note; choosing Alex and Save updated its in-memory assignment. They are composition previews. The delivered app includes complete persistence and recovery.
 
-The routes were inspected at normal size and as [thumbnails](evidence/alternatives/thumbnails.jpg). The chosen grammar continues through selection, editing, empty results, failed saves and phone detail.
+The routes were inspected at normal size and as [thumbnails](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/existing-product/evidence/alternatives/thumbnails.jpg). The chosen grammar continues through selection, editing, empty results, failed saves and phone detail.
 
 ### External craft anchor
 
@@ -135,8 +135,10 @@ The syntax and required repository checks exited 0. The latter listed existing f
 - [Main replay](evidence/interaction-results.json) and [source](evidence/replay.mjs).
 - [Targeted finish checks](evidence/final-check-results.json) and [source](evidence/final-check.mjs).
 - [Matched task and settled audit](evidence/task-comparison.json) and [source](evidence/task-comparison.mjs).
-- Desktop: [before](evidence/before-desktop.png), [after](evidence/after-desktop.png), [before selected](evidence/before-desktop-selected.png), [after selected](evidence/after-desktop-selected.png).
-- Phone: [before](evidence/before-mobile.png), [after](evidence/after-mobile.png), [before selected](evidence/before-mobile-selected.png), [after selected](evidence/after-mobile-selected.png).
-- Difficult states: [Save failure](evidence/after-save-error.png), [short phone saved](evidence/after-short-mobile-saved.png), [short phone retry](evidence/after-short-mobile-archive-error.png), [long CJK title](evidence/after-long-cjk-mobile.png).
+- Desktop: [before](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/existing-product/evidence/before-desktop.png), [after](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/existing-product/evidence/after-desktop.png), [before selected](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/existing-product/evidence/before-desktop-selected.png), [after selected](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/existing-product/evidence/after-desktop-selected.png).
+- Phone: [before](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/existing-product/evidence/before-mobile.png), [after](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/existing-product/evidence/after-mobile.png), [before selected](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/existing-product/evidence/before-mobile-selected.png), [after selected](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/existing-product/evidence/after-mobile-selected.png).
+- Difficult states: [Save failure](evidence/after-save-error.png), [short phone saved](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/existing-product/evidence/after-short-mobile-saved.png), [short phone retry](evidence/after-short-mobile-archive-error.png), [long CJK title](https://github.com/susuky/productive-ui/blob/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/existing-product/evidence/after-long-cjk-mobile.png).
 
 Port 5840's existing server was reused and left running. Only one Playwright worker ran at a time. No private server, dependency installation, external font, Git operation or write outside the owned study directory was introduced.
+
+[Original screenshots](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/current-input/existing-product/evidence) follow the paths recorded in this study.

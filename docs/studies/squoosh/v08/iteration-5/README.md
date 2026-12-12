@@ -16,7 +16,7 @@ At phone widths and window heights of at most 480 px, the preview's minimum heig
 
 | Before · 390 × 400 | After · 390 × 400 |
 |---|---|
-| ![Height obscured by the output row](before-390x400-fields.jpg) | ![Height available above the output row](after-390x400-fields.jpg) |
+| ![Height obscured by the output row](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-5/before-390x400-fields.jpg) | ![Height available above the output row](https://raw.githubusercontent.com/susuky/productive-ui/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-5/after-390x400-fields.jpg) |
 
 ## Actual completion
 
@@ -35,3 +35,5 @@ The first complete replay already downloaded both resized files and preserved th
 With Python Playwright and Pillow installed, run `python3 docs/studies/squoosh/v08/iteration-5/verify.py` from the repository root. It starts and closes a bounded server for `.artifacts/v08/squoosh-iteration-5-before/build`; the current Squoosh build is served at localhost:5914. Both builds descend from the upstream revision and attribution recorded in [iteration 4](../iteration-4/README.md).
 
 The independent iteration-4 score stays attached to that inspected build. This repair does not rewrite it.
+
+[Original captures and downloads](https://github.com/susuky/productive-ui/tree/452f3d3696673053f43c73449dd7a032d1033ee0/docs/studies/squoosh/v08/iteration-5) follow the paths recorded in this replay.
