@@ -1,0 +1,36 @@
+{
+  "revision": "a0386a5e6f8831c294352233bbe2528e7772838d",
+  "result": "changes_required",
+  "decision": "first-judgment.json",
+  "review": "first-review.zh-TW.md",
+  "followup": "review.zh-TW.md",
+  "runs": {
+    "final": {
+      "replay": "node replay.cjs rerun",
+      "results": "final/results.json",
+      "checks": 650,
+      "differences": 26,
+      "scenarios": 34,
+      "passing": 25,
+      "exceptions": 0
+    },
+    "upgrade": {
+      "replay": "node upgrade.cjs rerun-upgrade extra",
+      "results": "upgrade/results.json",
+      "checks": 137,
+      "differences": 1,
+      "scenarios": 5,
+      "passing": 4,
+      "exceptions": 0
+    },
+    "whitespace": {
+      "replay": "node notes.cjs rerun-notes extra",
+      "results": "whitespace/results.json",
+      "checks": 37,
+      "differences": 2,
+      "scenarios": 3,
+      "passing": 1,
+      "exceptions": 0
+    }
+  }
+}

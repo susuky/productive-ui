@@ -117,7 +117,7 @@ try{
  r.checks.push('Two pre-opened editors save different records without losing either change; mixed and same-kind edits retain both history entries, and Undo from different tabs restores one change at a time');
  if(width===320){
   const title='Chairs, stools & small fixes',hold='HOLD / 保留獨立便箋';r.draftChoices=[];
-  const note=async p=>{const expand=p.getByRole('button',{name:'Notes for '+title,exact:true});if(await expand.isVisible())await press(p,'Notes for '+title);await press(p,'Edit notes for '+title)};
+  const note=async p=>{if(!await p.getByRole('button',{name:'Edit notes for '+title,exact:true}).isVisible())await press(p,'Notes for '+title);await press(p,'Edit notes for '+title)};
   for(const mode of ['discard-shift','close-then-discard-note','save-shift']){
    const c=await browser.newContext({viewport:{width,height},hasTouch:true}),a=await c.newPage(),b=await c.newPage();for(const page of [a,b]){page.setDefaultTimeout(7000);await page.goto(url)}
    await press(a,'Edit '+title);await note(b);await a.getByLabel('Starts',{exact:true}).fill('12:38');await b.getByLabel('Handover notes',{exact:true}).fill(hold);

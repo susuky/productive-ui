@@ -1,0 +1,88 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "errors": [],
+    "passed": true,
+    "csv": "320-schedule.csv",
+    "html": "320-schedule.html",
+    "checks": [
+      "Moved session removes one overlap",
+      "Unfinished handover note and filter survive reload, tab closure and restored browser storage",
+      "Preview identifies the file, session, coverage, overlaps, draft and replaced undo history",
+      "Editable workspace opens in a clean browser and survives closing the receiving tab",
+      "Header resumes a hidden note while retaining the volunteer and overlap filters",
+      "Finish transferred note, undo it and undo schedule; all six original sessions and history restored",
+      "CSV and standalone HTML download; second browser reads six complete sessions",
+      "Two original tabs preserve different drafts in both writing orders; Discard removes only the selected session draft and keeps the other note, original records and history",
+      "Two pre-opened editors save different records without losing either change; mixed and same-kind edits retain both history entries, and Undo from different tabs restores one change at a time"
+    ],
+    "multitab": [
+      {
+        "reverse": false,
+        "bothDraftsPreserved": true,
+        "discardOnlySelected": true,
+        "explicitNoteDiscard": true
+      },
+      {
+        "reverse": true,
+        "bothDraftsPreserved": true,
+        "discardOnlySelected": true,
+        "explicitNoteDiscard": true
+      }
+    ],
+    "formalMultitab": [
+      {
+        "caseName": "note-shift",
+        "bothSaved": true,
+        "historyPreserved": true,
+        "undoAcrossTabs": true
+      },
+      {
+        "caseName": "shift-note",
+        "bothSaved": true,
+        "historyPreserved": true,
+        "undoAcrossTabs": true
+      },
+      {
+        "caseName": "two-notes",
+        "bothSaved": true,
+        "historyPreserved": true,
+        "undoAcrossTabs": true
+      },
+      {
+        "caseName": "two-shifts",
+        "bothSaved": true,
+        "historyPreserved": true,
+        "undoAcrossTabs": true
+      },
+      {
+        "caseName": "one-record-note-shift",
+        "bothSaved": true,
+        "historyPreserved": true,
+        "undoAcrossTabs": true
+      },
+      {
+        "caseName": "one-record-shift-note",
+        "bothSaved": true,
+        "historyPreserved": true,
+        "undoAcrossTabs": true
+      }
+    ],
+    "draftChoices": [
+      {
+        "mode": "discard-shift",
+        "passed": true
+      },
+      {
+        "mode": "close-then-discard-note",
+        "passed": true
+      },
+      {
+        "mode": "save-shift",
+        "passed": true
+      }
+    ],
+    "paddedNotePreserved": true
+  }
+]

@@ -1,0 +1,206 @@
+{
+  "version": "a0386a5e6f8831c294352233bbe2528e7772838d",
+  "created": "2026-12-12T22:29:03.754Z",
+  "sourceRead": false,
+  "scope": "archived docs/apps/mend at local /productive-ui/apps/mend/",
+  "verdict": "changes_required",
+  "findings": [
+    {
+      "severity": "high",
+      "issue": "s4 班次的 Resume、Discard 或 Save 會影響獨立便箋草稿，單一分頁可重現",
+      "proof": [
+        "final/single-tab-both.json",
+        "final/single-tab-discarded.json",
+        "final/shiftFirst-initial.json",
+        "final/shiftFirst-after-discard.json",
+        "final/escape-final.png"
+      ]
+    },
+    {
+      "severity": "visual",
+      "issue": "320 寬 Move 12:20 PM 和 Ends 文字重疊 4.0625 CSS px",
+      "proof": [
+        "final/move-320-metrics.json",
+        "final/move-short-metrics.json",
+        "final/phone-short-time.png"
+      ]
+    }
+  ],
+  "checks": 650,
+  "failed": 26,
+  "scenarios": [
+    {
+      "trial": "base",
+      "checks": 7,
+      "failed": 0
+    },
+    {
+      "trial": "diff-note-shift",
+      "checks": 18,
+      "failed": 0
+    },
+    {
+      "trial": "diff-shift-note",
+      "checks": 19,
+      "failed": 0
+    },
+    {
+      "trial": "same-note-shift",
+      "checks": 21,
+      "failed": 0
+    },
+    {
+      "trial": "same-shift-note",
+      "checks": 18,
+      "failed": 0
+    },
+    {
+      "trial": "notes",
+      "checks": 18,
+      "failed": 0
+    },
+    {
+      "trial": "shifts",
+      "checks": 18,
+      "failed": 0
+    },
+    {
+      "trial": "shifts-same",
+      "checks": 18,
+      "failed": 0
+    },
+    {
+      "trial": "shifts-volunteer",
+      "checks": 18,
+      "failed": 0
+    },
+    {
+      "trial": "shift-inline",
+      "checks": 18,
+      "failed": 0
+    },
+    {
+      "trial": "late-note-shift",
+      "checks": 18,
+      "failed": 0
+    },
+    {
+      "trial": "late-shift-note",
+      "checks": 18,
+      "failed": 0
+    },
+    {
+      "trial": "late-different",
+      "checks": 18,
+      "failed": 0
+    },
+    {
+      "trial": "late-type",
+      "checks": 18,
+      "failed": 0
+    },
+    {
+      "trial": "unsorted-volunteers",
+      "checks": 18,
+      "failed": 0
+    },
+    {
+      "trial": "restart",
+      "checks": 37,
+      "failed": 3
+    },
+    {
+      "trial": "legacy",
+      "checks": 21,
+      "failed": 0
+    },
+    {
+      "trial": "legacy-live",
+      "checks": 8,
+      "failed": 0
+    },
+    {
+      "trial": "distinct",
+      "checks": 31,
+      "failed": 0
+    },
+    {
+      "trial": "transfer",
+      "checks": 47,
+      "failed": 0
+    },
+    {
+      "trial": "phone-390",
+      "checks": 29,
+      "failed": 0
+    },
+    {
+      "trial": "phone-320",
+      "checks": 29,
+      "failed": 0
+    },
+    {
+      "trial": "phone-short",
+      "checks": 29,
+      "failed": 0
+    },
+    {
+      "trial": "move-320",
+      "checks": 4,
+      "failed": 1
+    },
+    {
+      "trial": "move-short",
+      "checks": 4,
+      "failed": 1
+    },
+    {
+      "trial": "move-390",
+      "checks": 3,
+      "failed": 0
+    },
+    {
+      "trial": "single-tab",
+      "checks": 14,
+      "failed": 2
+    },
+    {
+      "trial": "separate",
+      "checks": 10,
+      "failed": 0
+    },
+    {
+      "trial": "shiftFirst",
+      "checks": 15,
+      "failed": 2
+    },
+    {
+      "trial": "notesFirst",
+      "checks": 15,
+      "failed": 0
+    },
+    {
+      "trial": "saveShift",
+      "checks": 15,
+      "failed": 2
+    },
+    {
+      "trial": "escape",
+      "checks": 25,
+      "failed": 5
+    },
+    {
+      "trial": "cross",
+      "checks": 25,
+      "failed": 5
+    },
+    {
+      "trial": "expand",
+      "checks": 26,
+      "failed": 5
+    }
+  ],
+  "details": "first-review.zh-TW.md",
+  "raw": "final/results.json",
+  "replay": "node replay.cjs rerun"
+}

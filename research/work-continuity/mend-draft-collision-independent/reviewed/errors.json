@@ -1,0 +1,68 @@
+[
+  {
+    "trial": "restart",
+    "name": "reopened note s4 notes",
+    "actual": "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection.",
+    "expected": "D4 | 椅子 × 2"
+  },
+  {
+    "trial": "restart",
+    "name": "discard note s4 notes",
+    "actual": "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection.",
+    "expected": "D4 | 椅子 × 2"
+  },
+  {
+    "trial": "restart",
+    "name": "note-discarded shift drafts",
+    "actual": {
+      "s4": {
+        "station": "北側 C4",
+        "start": "12:36",
+        "end": "13:40",
+        "notes": "D4 | 椅子 × 2"
+      },
+      "s1": {
+        "station": "電器桌 A1",
+        "end": "10:26"
+      }
+    },
+    "expected": {
+      "s4": {
+        "start": "12:36",
+        "end": "13:40",
+        "station": "北側 C4"
+      },
+      "s1": {
+        "end": "10:26",
+        "station": "電器桌 A1"
+      }
+    }
+  },
+  {
+    "trial": "transfer",
+    "name": "filtered input",
+    "actual": {
+      "volunteer": "p4",
+      "overlapsOnly": true,
+      "openNotes": [
+        "s1",
+        "s5",
+        "s4"
+      ]
+    },
+    "expected": {
+      "volunteer": "p4",
+      "overlapsOnly": true,
+      "openNotes": [
+        "s5",
+        "s4"
+      ]
+    }
+  },
+  {
+    "trial": "transfer",
+    "name": "UI notes expanded s1",
+    "actual": false,
+    "expected": true
+  }
+]
