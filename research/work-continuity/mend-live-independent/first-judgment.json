@@ -1,0 +1,105 @@
+{
+  "revision": "3c6714e1ae601c4e211e241a59f62943a2df6cde",
+  "at": "2026-12-12T23:24:21.708Z",
+  "phase": "只操作產品、檢視 UI 與匯出資料，尚未閱讀實作或 README",
+  "verdict": "FAIL",
+  "severity": "P1 資料遺失",
+  "actualTokens": null,
+  "costUSD": null,
+  "finding": "兩個分頁同時以 Save 和 Save note 提交同一班次的不同欄位，可能只保留一筆，另筆可能變回草稿或完全遺失。click-02 所有分頁均呈現 Saved on this device。",
+  "concrete": "clicks1/click-02-ready.json 兩筆草稿均有。點擊後 click-02-closed-A/B/C.json 皆為 12:33、舊便箋、兩種草稿為空，history 長度 2。undo1 回初始，undo2 回原快照，遺失的文字不存在。",
+  "keyboardMisses": [
+    "rapid-01",
+    "rapid-02",
+    "rapid-03",
+    "rapid-05"
+  ],
+  "mouseMisses": [
+    "click-01",
+    "click-02",
+    "click-03",
+    "click-04",
+    "click-05",
+    "click-06"
+  ],
+  "lostEntirely": [
+    "click-02",
+    "click-05",
+    "click-06"
+  ],
+  "passes": [
+    "兩種草稿經真下載後匯入全新環境。八種先後與儲存捨棄組合、改回原文、多行空白與完整歷史吻合。",
+    "三頁不同篩選與連續更新，活編輯器保留新文字及不同本機草稿，Save、重設時間、Escape、×、Undo 皆吻合。",
+    "桌機鍵盤與 390、320 兩寬度觸控走通。完整起迄時間與 Move 文字可讀。"
+  ],
+  "artifacts": {
+    "basic1": {
+      "pass": 82,
+      "failure": 0,
+      "broken-step": 0,
+      "download": 57,
+      "import": 13,
+      "pageerror": 0,
+      "console": 0
+    },
+    "triples1": {
+      "pass": 293,
+      "failure": 0,
+      "broken-step": 0,
+      "download": 123,
+      "import": 0,
+      "pageerror": 0,
+      "console": 0
+    },
+    "rapid1": {
+      "pass": 228,
+      "failure": 36,
+      "broken-step": 0,
+      "download": 121,
+      "import": 0,
+      "pageerror": 0,
+      "console": 0
+    },
+    "clicks1": {
+      "pass": 122,
+      "failure": 54,
+      "broken-step": 0,
+      "download": 81,
+      "import": 0,
+      "pageerror": 0,
+      "console": 0
+    },
+    "interactive1": {
+      "pass": 4,
+      "failure": 0,
+      "broken-step": 2,
+      "download": 4,
+      "import": 0,
+      "pageerror": 0,
+      "console": 0
+    },
+    "interactive2": {
+      "pass": 20,
+      "failure": 2,
+      "broken-step": 0,
+      "download": 14,
+      "import": 0,
+      "pageerror": 0,
+      "console": 0
+    },
+    "interactive3": {
+      "pass": 22,
+      "failure": 0,
+      "broken-step": 0,
+      "download": 14,
+      "import": 0,
+      "pageerror": 0,
+      "console": 0
+    }
+  },
+  "corrections": [
+    "首次 WebCodex 絕對 cwd 遭拒，使用專案相對工作目錄。",
+    "interactive1 手機要先展開 Notes for Chairs，已增補。",
+    "interactive2 解析 Move 時間須比對 U+00A0，interactive3 依真實標籤重測。"
+  ]
+}
