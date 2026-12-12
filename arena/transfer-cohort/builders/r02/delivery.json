@@ -1,0 +1,50 @@
+{
+  "entry": "app/index.html",
+  "changedFiles": [
+    "app/index.html",
+    "delivery.json",
+    "checks/audit.json",
+    "checks/audit.mjs",
+    "checks/before-edit320.png",
+    "checks/compare.cjs",
+    "checks/compare.png",
+    "checks/csv.csv",
+    "checks/edit1366.png",
+    "checks/edit320.png",
+    "checks/edit390.png",
+    "checks/extra.json",
+    "checks/extra.mjs",
+    "checks/initial1366.png",
+    "checks/initial320.png",
+    "checks/initial390.png",
+    "checks/journey.cjs",
+    "checks/json.json",
+    "checks/pending.json",
+    "checks/short.png"
+  ],
+  "start": "2026-12-12T16:12:17+00:00",
+  "end": "2026-12-12T16:21:53+00:00",
+  "observedWorkingSeconds": 576,
+  "timing": "Elapsed UTC wall time on the runner from opening the assigned instructions to writing this record, including implementation and checks. Inference timing was not supplied.",
+  "assistance": [
+    "Assigned guide/SKILL.md, interaction and frontend-engineering references, audit-interface and text-enlargement scripts. Installed Playwright, axe and Python. No additional agents, external services or independent reviewer."
+  ],
+  "interruptions": [],
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "changes": [
+    "Self-contained offline entry embeds the supplied dataset. The original JSON and MIT license remain unchanged.",
+    "Graduated vessels, per-mixture stock and water ratios, exact decimal dose calculations and live shortage preview. Editable workshop, stock and mixtures, local save with Undo and Redo, JSON workspace transfer and itemized CSV. JSON carries the current plan. Undo history stays on the device."
+  ],
+  "checks": [
+    "Compared two 320px frames with actual records. Inspected rendered desktop, 390px and 320px frames and dialogs. Reduced form height to bring Save into view at 320x568, then rechecked the same input. Before and after screenshots in checks/.",
+    "Headless Chromium opened app/index.html via file URL offline. Verified four original doses and 19.90 mL left, distinct edits of same-name records, removal, add from empty, zero and maximum concentration, invalid inputs, sub-cent shortage, stock and project edits, and two consecutive undos.",
+    "Verified six-decimal inputs, keyboard save, persistent profile cold reopen, Ctrl+Z, reload, unchanged save then Redo. Verified blocked storage, pending export, retry and reload.",
+    "Compared actual downloaded JSON with complete edited records, imported into clean offline contexts, rejected duplicate IDs, resumed editing. Independently parsed CSV using Python csv.reader, checked each dose, target, ID, name, commas, quotes, multiline Unicode notes and workshop notes.",
+    "Rendered audit at 1366x820, 390x740 and 320x568 for initial and editing states including both 200% text modes. Axe ran on each base state plus project, stock, shortage, export menu, add and invalid states. Zero reported violations or rendered findings. Also checked overflow at 740, 741, 850, 901 and 1024px."
+  ]
+}

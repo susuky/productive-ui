@@ -1,0 +1,2 @@
+const {launch,names,ui,snap,write,start}=require('./base.cjs');
+(async()=>{const b=await launch();try{for(const a of names){for(const [w,h] of [[1440,900],[320,480]]){const p=await start(b,a,w,h);const controls=await ui(p);console.log(a,w,controls.join(' | '));await snap(p,'probe/'+a+'-'+w+'.png');write('probe/'+a+'-'+w+'.json',controls);await p.context().close()}}}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1})

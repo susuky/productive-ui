@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Markdown Editor</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="lib/material-icons.css">
+    <link rel="stylesheet" href="lib/base16-light.css">
+    <link rel="stylesheet" href="codemirror/lib/codemirror.css">
+    <link rel="stylesheet" href="lib/default.css">
+    <link rel="stylesheet" href="lib/github-markdown.css">
+    <link rel="stylesheet" href="lib/spell-checker.min.css">
+    <link rel="stylesheet" href="lib/sweetalert.css">
+    <link rel="stylesheet" href="index.css">
+  </head>
+  <body id="toplevel">
+
+<header id="navbar">
+  <a id="logo" href="https://github.com/jbt/markdown-editor"><b>#</b> Markdown Editor</a>
+  <button id="browse" title="Chapters and bookmarks (Alt+O)" aria-label="Chapters and bookmarks (Alt+O)" aria-controls="navigator"><i class="material-icons" aria-hidden="true">format_list_bulleted</i><span>Chapters</span></button>
+  <button id="mark" title="Add bookmark (Alt+B)" aria-label="Add bookmark (Alt+B)" ><i class="material-icons" aria-hidden="true">bookmark_border</i><span>Bookmark</span></button>
+  <span class="space"></span>
+  <input id="fileInput" type="file" hidden accept=".md,.mdown,.txt,.markdown,.json">
+  <div id="utilities" popover>
+    <button id="openbutton" title="Open file" aria-label="Open file" ><i class="material-icons" aria-hidden="true">folder_open</i><span>Open file</span></button>
+    <button id="browsersavebutton" title="Save in browser (Ctrl+S)" aria-label="Save in browser (Ctrl+S)" ><i class="material-icons" aria-hidden="true">save</i><span>Save in browser</span></button>
+    <button id="nightbutton" title="Night mode" aria-label="Night mode" aria-pressed="false"><i class="material-icons" aria-hidden="true">brightness_4</i><span>Night mode</span></button>
+    <button id="spellbutton" title="Spell check" aria-label="Spell check" aria-pressed="false"><i class="material-icons" aria-hidden="true">spellcheck</i><span>Spell check</span></button>
+    <button id="sharebutton" title="Generate shareable link" aria-label="Generate shareable link" ><i class="material-icons" aria-hidden="true">share</i><span>Share link</span></button>
+  </div>
+  <button id="savebutton" title="Download (Ctrl+Shift+S)" aria-label="Download (Ctrl+Shift+S)" ><i class="material-icons" aria-hidden="true">file_download</i><span>Download</span></button>
+  <button id="readbutton" title="Reading mode (Alt+R)" aria-label="Reading mode (Alt+R)" aria-pressed="false"><i class="material-icons" aria-hidden="true">chrome_reader_mode</i><span>Read</span></button>
+  <button id="more" title="More options" aria-label="More options" popovertarget="utilities"><i class="material-icons" aria-hidden="true">more_vert</i></button>
+</header>
+<div id="work">
+  <nav id="navigator" aria-label="Document navigation">
+    <div class="tabs">
+      <button id="chapters" aria-pressed="true">Chapters</button>
+      <button id="bookmarks" aria-pressed="false">Bookmarks</button>
+      <button id="closeNav" title="Close" aria-label="Close" type="button" class="close"><i class="material-icons" aria-hidden="true">close</i></button>
+    </div>
+    <div class="search"><i class="material-icons" aria-hidden="true">search</i><input id="filter" aria-label="Filter chapters" type="search" placeholder="Find a chapter" autocomplete="off"></div>
+    <button id="addHere"><i class="material-icons" aria-hidden="true">add</i> Add bookmark</button>
+    <div id="entries"></div>
+  </nav>
+  <main>
+    <section id="in" aria-label="Markdown source"><textarea id="code"># New Document</textarea></section>
+    <article id="out" class="markdown-body" tabindex="0" aria-label="Live preview"></article>
+  </main>
+</div>
+<dialog id="drawer" aria-label="Chapters and bookmarks"></dialog>
+<dialog id="menu" aria-labelledby="downloadTitle">
+  <div class="head"><h2 id="downloadTitle">Download</h2><button id="close-menu" title="Close" aria-label="Close" type="button" class="close"><i class="material-icons" aria-hidden="true">close</i></button></div>
+  <button id="saveas-markdown"><i class="material-icons" aria-hidden="true">short_text</i>Markdown <small>.md</small></button>
+  <button id="saveas-html"><i class="material-icons" aria-hidden="true">code</i>HTML <small>.html</small></button>
+  <button id="saveas-workspace"><i class="material-icons" aria-hidden="true">book</i><span>Workspace <small>Document and bookmarks</small></span><small>.json</small></button>
+</dialog>
+<dialog id="naming" aria-labelledby="operation">
+  <form>
+    <div class="head"><h2 id="operation">Add bookmark</h2><button id="cancelX" title="Close" aria-label="Close" type="button" class="close"><i class="material-icons" aria-hidden="true">close</i></button></div>
+    <div id="where"></div>
+    <label for="name">Bookmark name</label>
+    <input id="name" required autocomplete="off">
+    <div class="actions">
+      <button id="cancel" type="button">Cancel</button>
+      <button id="apply" class="primary" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+<div id="notice" role="status" hidden><span></span><button id="recover" hidden></button><button id="dismiss" title="Close" aria-label="Close" type="button" class="close"><i class="material-icons" aria-hidden="true">close</i></button></div>
+    <script src="lib/markdown-it.js"></script>
+    <script src="lib/markdown-it-footnote.js"></script>
+    <script src="lib/highlight.pack.js"></script>
+    <script src="lib/emojify.js"></script>
+    <script src="codemirror/lib/codemirror.js"></script>
+    <script src="codemirror/overlay.js"></script>
+    <script src="codemirror/xml/xml.js"></script>
+    <script src="codemirror/markdown/markdown.js"></script>
+    <script src="codemirror/gfm/gfm.js"></script>
+    <script src="codemirror/javascript/javascript.js"></script>
+    <script src="codemirror/css/css.js"></script>
+    <script src="codemirror/htmlmixed/htmlmixed.js"></script>
+    <script src="codemirror/lib/util/continuelist.js"></script>
+    <script src="lib/spell-checker.min.js"></script>
+    <script src="lib/rawinflate.js"></script>
+    <script src="lib/rawdeflate.js"></script>
+
+    <script src="index.js"></script>
+  </body>
+</html>

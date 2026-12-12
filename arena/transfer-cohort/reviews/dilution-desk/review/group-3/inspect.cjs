@@ -1,0 +1,5 @@
+const {main,start,save,aria,form}=require('./base.cjs')
+main(async(b,id)=>{const {p,c,errors}=await start(b,id)
+const text=await aria(p);save('visual/'+id+'/desktop-accessibility.txt',text)
+console.log(id,text.slice(0,1900),errors)
+await c.close()})

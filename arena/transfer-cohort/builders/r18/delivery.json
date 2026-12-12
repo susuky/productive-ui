@@ -1,0 +1,43 @@
+{
+  "entry": "app/index.html",
+  "changedFiles": [
+    "app/index.html",
+    "checks/empty.png",
+    "checks/mobile-error.png",
+    "checks/mobile-shortage.png",
+    "checks/page-1280x800.png",
+    "checks/page-320x700.png",
+    "checks/page-390x844.png",
+    "checks/page-820x900.png",
+    "checks/report.json",
+    "checks/result.txt",
+    "checks/shortage.png",
+    "checks/test.cjs",
+    "delivery.json"
+  ],
+  "startedAt": "2026-12-12T17:34:44Z",
+  "endedAt": "2026-12-12T17:44:02Z",
+  "observedWorkingSeconds": 558,
+  "timingBasis": "Observed UTC wall time from the first clock reading during tool discovery through this delivery, including browser checks.",
+  "inferenceSeconds": null,
+  "assistance": [
+    "Assigned oil-ui guide and relevant references in this run. Self-review of screenshots and interactions. No independent reviewers or external workers."
+  ],
+  "interruptions": [],
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "changes": [
+    "Built a standalone offline dilution worksheet with a copy of the supplied JSON, editable mixtures and workshop metadata. The supplied JSON and license are unchanged.",
+    "Used full input values in calculations, two-place displays, an animated usage meter with immediate shortage warnings, browser storage with undo and redo, schema-compatible JSON transfers and itemized CSV."
+  ],
+  "checks": [
+    "Ran the assigned screenshot script at 1280x800, 820x900, 390x844 and 320x700. Reviewed all four views, stock shortage, validation errors and the empty workshop. Reduced label weight and tightened rows to show the desktop totals. Final screenshot report has no reported issues.",
+    "Ran node checks/test.cjs under headless Chromium in offline mode against file URL. Checked exact seed JSON and initial amounts, zero and stock concentration boundaries, invalid values, true shortage below 0.01 mL and exact fit.",
+    "Checked keyboard editing and focus, undo/redo after closing and reopening, preserving precision, workshop edits, duplicate names, removal, empty state, addition, import rejection, import undo, UTF-8 CSV with quoted multiline fields and storage error handling.",
+    "Repeated the download tests with batches separated after Chromium timed out during rapid successive downloads. Final run passed with no page errors or HTTP requests. See checks/result.txt."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "entry": "app/index.html",
+  "changedFiles": [
+    "app/index.html",
+    "app/style.css",
+    "app/app.js"
+  ],
+  "startedAt": "2026-12-12T20:00:51Z",
+  "endedAt": "2026-12-12T20:10:42Z",
+  "observedWorkingSeconds": 591,
+  "timing": "Wall clock from first local clock observation through checks and handoff. Includes tool waits. Inference time unavailable.",
+  "actualTotalTokens": null,
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "assistance": "Single assigned builder with workspace guide. Node, local Chromium headless, Playwright and axe. No additional workers.",
+  "interruptions": [],
+  "features": [
+    "Direct pointer and touch drag between shelves with preview and rejection beside target",
+    "Shelf and top-left X/Y form, arrow nudges 1 mm or Shift 10 mm",
+    "Rectangles, clearance and full bounds checked before mutation",
+    "Original note dialog and browser key, persistent Undo and Redo, JSON load handoff and empty loads"
+  ],
+  "checks": [
+    "Original editor note, reload and native JSON handoff. See checks/original.log and checks/original/.",
+    "Compared controls above and beside at 1280 and 320 with P01. See checks/compare.log.",
+    "node --check app/app.js passed",
+    "node checks/journey-first.mjs final passed on file URL. Legacy state, edge contact and 1 mm conflict, bounds, height, off-center drag, keyboard, save failure, malformed files, note fidelity, native export and fresh context import, Undo, Redo, empty load and direct touch. See checks/final-journey.log and checks/final-handoff.json.",
+    "node checks/audit.mjs final. Checks at 1280, 390 and 320 px for cold, rejected and note states. No reported axe or rendered findings. Both text enlargement modes had no document horizontal overflow. See checks/final-audit.log and PNGs.",
+    "node checks/mobile.mjs passed at 320x568 and 390x844. Touch P04 across shelves, reload, Undo, unchanged note save and Redo. See checks/mobile.log."
+  ],
+  "firstFailures": [
+    "checks/first-failure.log records long tool request rejection. Retried in sections.",
+    "checks/first-audit.log records original small labels and axe setup. Corrected controls and used explicit browser context.",
+    "checks/first-journey.log and checks/first-failure.png record 1 mm mouse drag interpreted as click. Mouse threshold adjusted. Unchanged input passed on final rerun."
+  ],
+  "remainingIssues": [
+    "Touch tests used emulated Chromium. Direct touch motion under 3 CSS pixels selects the piece. Use the coordinate editor for fine movement.",
+    "Uncommitted coordinate previews are session-local. JSON includes committed edits, notes and history."
+  ]
+}

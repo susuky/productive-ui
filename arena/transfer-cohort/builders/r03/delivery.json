@@ -1,0 +1,31 @@
+{
+  "entry": "app/index.html",
+  "changedFiles": [
+    "app/index.html",
+    "app/index.css",
+    "app/index.js"
+  ],
+  "checks": [
+    "Operated the original editor with app/handout.md in headless Chromium. Original source copies and screenshot are in checks/original/ and checks/original.png.",
+    "checks/flow.cjs passed all 8 groups. Loaded the legacy content key, selected duplicate Notes by keyboard at source lines 14 and 35, excluded fenced examples, tested reading, editing, bold and undo, named and renamed a Unicode bookmark, shifted it by inserting text, saved and reloaded.",
+    "Independently read the browser's native Markdown, HTML and workspace downloads. Opened workspace in a clean browser context and verified full text and bookmark position. Tested invalid workspace, remove, undo removal and reload.",
+    "Round-tripped mixed CRLF and LF source, Setext heading, tilde and indented code, failed storage write and retry. Tested 85 chapters, reading scroll and typing at the returned line.",
+    "Touch interactions at 390x568 and 320x568, including add, jump, read, scroll, return, night mode, rename and remove.",
+    "checks/extra.cjs passed exact-position insertion, preservation of selected text, whitespace rejection, Escape and focus restoration, and creating a bookmark while reading a Setext heading.",
+    "checks/audit.mjs exercised navigation and rename at 1280, 390 and 320 and night reading. Final axe results had zero violations. Bundled audit only flagged the upstream CodeMirror hidden input on desktop for target size and clipping. Checked 200% text with and without scaling root and repaired overflow, syntax contrast and scroll keyboard access."
+  ],
+  "start": "2026-12-12T16:16:22.797Z",
+  "end": "2026-12-12T16:26:09.252Z",
+  "startedAt": "2026-12-12T16:16:22.797Z",
+  "endedAt": "2026-12-12T16:26:09.252Z",
+  "observedWorkingSeconds": 586.455,
+  "timingBasis": "Elapsed wall time from first task workspace read to delivery. Inference time not separately reported.",
+  "assistance": "Assigned guide/SKILL.md and interaction reference, bundled audit and text enlargement helpers, supplied upstream app, existing Playwright and axe. No additional agents or external workers.",
+  "interruptions": [],
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  }
+}

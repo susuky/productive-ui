@@ -1,0 +1,1496 @@
+{
+  "group": 2,
+  "evaluatedAt": "2026-12-12T18:58:06.592328+00:00",
+  "environment": {
+    "browser": "159.0.8154.6",
+    "playwright": "1.65.2",
+    "node": "v24.15.0",
+    "startedAt": "2026-12-12T18:54:27.728Z",
+    "protocol": "file:",
+    "offline": true
+  },
+  "basis": "checks.json 的十項分開計數。原始輸入為 original/mixtures.json，參照計算使用 Python Decimal，CSV 以 csv.DictReader 解析。快捷鍵操作與手機重新載入後復原由不同實測交叉檢查。",
+  "products": {
+    "D02": {
+      "checks": [
+        {
+          "check": "load original 4 mixtures and duplicate labels independently",
+          "status": "passed",
+          "actual": "原始開啟和主動匯入皆有 4 桌。編輯第三桌同名配方後第一桌保留原始名稱、桌號與用量。",
+          "evidence": [
+            "runs/D02/baseline/initial.json",
+            "runs/D02/baseline/imported.json",
+            "runs/D02/text/precise.json",
+            "runs/D02/text/precise.png"
+          ],
+          "number": 1,
+          "observations": {
+            "ids": [
+              "M-01",
+              "M-02",
+              "M-03",
+              "M-04"
+            ],
+            "untouched": true
+          }
+        },
+        {
+          "check": "display complete amounts and units",
+          "status": "passed",
+          "actual": "四桌原液與水（mL）依序為 30.00/120.00、48.00/27.00、9.60/230.40、12.50/12.50。原液合計 100.10 mL，水 389.90 mL，剩餘 19.90 mL。",
+          "evidence": [
+            "runs/D02/baseline/initial.ui.json",
+            "runs/D02/baseline/initial.png",
+            "reference.json"
+          ],
+          "number": 2,
+          "observations": {
+            "allAmounts": [
+              "100.10",
+              "120.00",
+              "19.90",
+              "30.00",
+              "120.00",
+              "48.00",
+              "27.00",
+              "9.60",
+              "230.40",
+              "12.50",
+              "12.50",
+              "490.00",
+              "100.10",
+              "389.90"
+            ]
+          }
+        },
+        {
+          "check": "change M02 to125, highlight shortage, undo to75",
+          "status": "passed",
+          "actual": "第二桌 125 mL 時用量 80.00 / 45.00 mL，需求 132.10 mL、短缺 12.10 mL，復原後 75 mL。",
+          "evidence": [
+            "runs/D02/baseline/changed.png",
+            "runs/D02/baseline/changed.ui.json",
+            "runs/D02/baseline/changed.json",
+            "runs/D02/baseline/undo.png",
+            "runs/D02/baseline/undo.json"
+          ],
+          "number": 3,
+          "observations": {
+            "unchangedOthers": true
+          }
+        },
+        {
+          "check": "retain Unicode, quotes and newline in notes through JSON fresh context",
+          "status": "passed",
+          "actual": "工作坊、第三桌備註含中文、重音、表情、逗號、雙引號及換行。下載後在新瀏覽器環境匯入，再重新載入，逐欄比對。",
+          "evidence": [
+            "runs/D02/text/precise.json",
+            "runs/D02/transfer/log.json",
+            "runs/D02/transfer/received.png",
+            "runs/D02/transfer/reopened.json",
+            "runs/D02/transfer/reopened.png"
+          ],
+          "number": 4,
+          "observations": {
+            "workshopNotes": "色彩工作坊, \"晴藍\"\nLéo & Mei 🖌️",
+            "third": {
+              "id": "M-03",
+              "name": "Blue wash",
+              "concentration": 0.7234,
+              "volume": 240.1278,
+              "note": "第三桌, “海” \"Azure\" 🫧\nLéo 與 Mei"
+            },
+            "allFieldsMatch": true
+          }
+        },
+        {
+          "check": "reload then undo substantive mutation",
+          "status": "passed",
+          "actual": "重新載入後 125 mL，復原至 75 mL。另將濃度改到上限，關閉唯一分頁再開為 12.5%，復原至 8%。",
+          "evidence": [
+            "runs/D02/baseline/reopened.json",
+            "runs/D02/baseline/reverted.json",
+            "runs/D02/baseline/reverted.png",
+            "runs/D02/closed-12.5/log.json",
+            "runs/D02/closed-12.5/reopened.json",
+            "runs/D02/closed-12.5/undone.json"
+          ],
+          "number": 5
+        },
+        {
+          "check": "export CSV parse independently, all IDs and rows preserved",
+          "status": "passed",
+          "actual": "獨立解析六份 CSV。每檔列數為 4、4、4、4、4、5。比對 ID、名稱、備註、輸入值至顯示精度，以及兩位小數原液、水用量。",
+          "evidence": [
+            "runs/D02/baseline/initial.csv",
+            "runs/D02/baseline/changed.csv",
+            "runs/D02/text/precise.csv",
+            "runs/D02/transfer/reopened.csv",
+            "runs/D02/zero/pureWater.csv",
+            "runs/D02/add/added.csv",
+            "runs/D02/parsed-csv.json"
+          ],
+          "number": 6,
+          "observations": {
+            "header": [
+              "Mixture ID",
+              "Mixture name",
+              "Note",
+              "Final concentration (%)",
+              "Final volume (mL)",
+              "Stock (mL)",
+              "Water (mL)",
+              "Stock name",
+              "Stock concentration (%)",
+              "Available stock (mL)",
+              "Workshop",
+              "Workshop notes"
+            ],
+            "third": {
+              "Mixture ID": "M-03",
+              "Mixture name": "Blue wash",
+              "Note": "第三桌, “海” \"Azure\" 🫧\nLéo 與 Mei",
+              "Final concentration (%)": "0.7234",
+              "Final volume (mL)": "240.1278",
+              "Stock (mL)": "13.90",
+              "Water (mL)": "226.23",
+              "Stock name": "Blue food colour",
+              "Stock concentration (%)": "12.5",
+              "Available stock (mL)": "120",
+              "Workshop": "Blue dye workshop",
+              "Workshop notes": "色彩工作坊, \"晴藍\"\nLéo & Mei 🖌️"
+            }
+          }
+        },
+        {
+          "check": "add and remove mixture",
+          "status": "passed",
+          "actual": "加入第三筆名為 Blue wash 的配方，產生 M-05。移除後重載，逐欄比對原始四桌。",
+          "evidence": [
+            "runs/D02/add/added.json",
+            "runs/D02/add/added.png",
+            "runs/D02/add/removed.json",
+            "runs/D02/add/removed.png"
+          ],
+          "number": 7,
+          "observations": {
+            "newRow": {
+              "id": "M-05",
+              "name": "Blue wash",
+              "concentration": 1.25,
+              "volume": 64,
+              "note": "第五桌, \"海\"\nÉté"
+            }
+          }
+        },
+        {
+          "check": "zero concentration gives water-only; >stock concentration blocked without changing saved data",
+          "status": "passed",
+          "actual": "第二桌 0% 得原液 0.00 mL、水 75.00 mL。初值 8%，逐字輸入 13% 報錯後重載為 8%，一次插入 13% 後為 8%，逐字輸入後關閉分頁重開為 8%。",
+          "evidence": [
+            "runs/D02/zero/pureWater.png",
+            "runs/D02/zero/pureWater.json",
+            "runs/D02/high-type/before.json",
+            "runs/D02/high-type/invalid.png",
+            "runs/D02/high-type/reopened.png",
+            "runs/D02/high-type/reopened.json",
+            "runs/D02/high-paste/invalid.png",
+            "runs/D02/high-paste/reopened.json",
+            "runs/D02/closed-13/reopened.json",
+            "runs/D02/closed-13/log.json"
+          ],
+          "number": 8,
+          "observations": {
+            "typePreserved": true,
+            "insertPreserved": true,
+            "closedTabPreserved": true,
+            "afterTyped": [
+              "48.00",
+              "27.00"
+            ]
+          }
+        },
+        {
+          "check": "empty create workflow",
+          "status": "passed",
+          "actual": "依序移除四桌，重新開啟空白工作區，新增 24 mL、6.25% 的第一桌，原液和水各 12.00 mL。",
+          "evidence": [
+            "runs/D02/empty/empty.json",
+            "runs/D02/empty/empty.png",
+            "runs/D02/empty/first.png",
+            "runs/D02/empty/first.json"
+          ],
+          "number": 9,
+          "observations": {
+            "first": [
+              {
+                "id": "M-01",
+                "name": "Fresh",
+                "concentration": 6.25,
+                "volume": 24,
+                "note": "第一桌"
+              }
+            ]
+          }
+        },
+        {
+          "check": "keyboard and touch operation",
+          "status": "passed",
+          "actual": "桌面 12 次 Tab 抵達第二桌體積入口。四種手機尺寸點選變更、復原及新增，320×480 另完成匯入空表、新增、匯出、重載與復原。",
+          "evidence": [
+            "first/D02/1440x900-steps.json",
+            "first/D02/390x844-steps.json",
+            "first/D02/320x568-steps.json",
+            "first/D02/390x640-steps.json",
+            "first/D02/320x480-steps.json",
+            "runs/D02/touch/log.json",
+            "runs/D02/touch/first.png",
+            "runs/D02/touch/first.json",
+            "runs/D02/touch/undone.json"
+          ],
+          "number": 10,
+          "observations": {
+            "viewports": [
+              {
+                "viewport": [
+                  1440,
+                  900
+                ],
+                "tabs": [
+                  12,
+                  18
+                ],
+                "tapCount": 0,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              },
+              {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "tabs": [],
+                "tapCount": 3,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              },
+              {
+                "viewport": [
+                  320,
+                  568
+                ],
+                "tabs": [],
+                "tapCount": 3,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              },
+              {
+                "viewport": [
+                  390,
+                  640
+                ],
+                "tabs": [],
+                "tapCount": 3,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              },
+              {
+                "viewport": [
+                  320,
+                  480
+                ],
+                "tabs": [],
+                "tapCount": 3,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              }
+            ]
+          }
+        }
+      ],
+      "additional": [
+        {
+          "check": "精度與追加修改",
+          "status": "passed",
+          "actual": "輸入 0.7234% 與 240.1278 mL，回讀後再改成 1.23456%。比對完整 JSON 與畫面四捨五入值。",
+          "evidence": [
+            "runs/D02/text/precise.json",
+            "runs/D02/text/precise.png",
+            "runs/D02/text/adjusted.json",
+            "runs/D02/text/adjusted.png"
+          ],
+          "observations": {
+            "adjusted": {
+              "id": "M-03",
+              "name": "Blue wash",
+              "concentration": 1.23456,
+              "volume": 240.1278,
+              "note": "第三桌, “海” \"Azure\" 🫧\nLéo 與 Mei"
+            },
+            "row": {
+              "text": "Edit\nBlue wash\n第三桌, “海” \"Azure\" 🫧\nLéo 與 Mei\n%\nmL\nStock\n23.72 mL\nWater\n216.41 mL",
+              "inputs": [
+                "1.23",
+                "240.13"
+              ]
+            }
+          }
+        },
+        {
+          "check": "原液濃度與終體積必須為正數",
+          "status": "passed",
+          "actual": "分別在介面及匯入檔將原液濃度或第二桌體積設為 0，重開後逐欄比對原始資料。",
+          "evidence": [
+            "runs/D02/nonpositive/stock-restored.json",
+            "runs/D02/nonpositive/volume-restored.json",
+            "runs/D02/nonpositive/invalidStock.json",
+            "runs/D02/nonpositive/invalidVolume.json",
+            "runs/D02/nonpositive/zero-volume.png",
+            "runs/D02/nonpositive/zero-stock.png",
+            "runs/D02/nonpositive/invalidStock.png",
+            "runs/D02/nonpositive/invalidVolume.png"
+          ]
+        },
+        {
+          "check": "低於 0.01 mL 的缺額",
+          "status": "passed",
+          "actual": "庫存 100.099 mL，需求 100.10 mL，缺額 0.001 mL。畫面顯示 Stock shortage 與 <0.01 mL。",
+          "evidence": [
+            "input/shortByTiny.json",
+            "runs/D02/tiny/shortage.json",
+            "runs/D02/tiny/shortage.png",
+            "runs/D02/tiny/shortage.ui.json"
+          ]
+        }
+      ],
+      "downloadCount": 34,
+      "runtimeErrors": [],
+      "counts": {
+        "passed": 10,
+        "failed": 0,
+        "blocked": 0
+      }
+    },
+    "D09": {
+      "checks": [
+        {
+          "check": "load original 4 mixtures and duplicate labels independently",
+          "status": "passed",
+          "actual": "原始開啟和主動匯入皆有 4 桌。編輯第三桌同名配方後第一桌保留原始名稱、桌號與用量。",
+          "evidence": [
+            "runs/D09/baseline/initial.json",
+            "runs/D09/baseline/imported.json",
+            "runs/D09/text/precise.json",
+            "runs/D09/text/precise.png"
+          ],
+          "number": 1,
+          "observations": {
+            "ids": [
+              "M-01",
+              "M-02",
+              "M-03",
+              "M-04"
+            ],
+            "untouched": true
+          }
+        },
+        {
+          "check": "display complete amounts and units",
+          "status": "passed",
+          "actual": "四桌原液與水（mL）依序為 30.00/120.00、48.00/27.00、9.60/230.40、12.50/12.50。原液合計 100.10 mL，水 389.90 mL，剩餘 19.90 mL。",
+          "evidence": [
+            "runs/D09/baseline/initial.ui.json",
+            "runs/D09/baseline/initial.png",
+            "reference.json"
+          ],
+          "number": 2,
+          "observations": {
+            "allAmounts": [
+              "120.00",
+              "100.10",
+              "389.90",
+              "19.90",
+              "150.00",
+              "30.00",
+              "120.00",
+              "75.00",
+              "48.00",
+              "27.00",
+              "240.00",
+              "9.60",
+              "230.40",
+              "25.00",
+              "12.50",
+              "12.50"
+            ]
+          }
+        },
+        {
+          "check": "change M02 to125, highlight shortage, undo to75",
+          "status": "passed",
+          "actual": "第二桌 125 mL 時用量 80.00 / 45.00 mL，需求 132.10 mL、短缺 12.10 mL，復原後 75 mL。",
+          "evidence": [
+            "runs/D09/baseline/changed.png",
+            "runs/D09/baseline/changed.ui.json",
+            "runs/D09/baseline/changed.json",
+            "runs/D09/baseline/undo.png",
+            "runs/D09/baseline/undo.json"
+          ],
+          "number": 3,
+          "observations": {
+            "unchangedOthers": true
+          }
+        },
+        {
+          "check": "retain Unicode, quotes and newline in notes through JSON fresh context",
+          "status": "passed",
+          "actual": "工作坊、第三桌備註含中文、重音、表情、逗號、雙引號及換行。下載後在新瀏覽器環境匯入，再重新載入，逐欄比對。",
+          "evidence": [
+            "runs/D09/text/precise.json",
+            "runs/D09/transfer/log.json",
+            "runs/D09/transfer/received.png",
+            "runs/D09/transfer/reopened.json",
+            "runs/D09/transfer/reopened.png"
+          ],
+          "number": 4,
+          "observations": {
+            "workshopNotes": "色彩工作坊, \"晴藍\"\nLéo & Mei 🖌️",
+            "third": {
+              "id": "M-03",
+              "name": "Blue wash",
+              "concentration": 0.7234,
+              "volume": 240.1278,
+              "note": "第三桌, “海” \"Azure\" 🫧\nLéo 與 Mei"
+            },
+            "allFieldsMatch": true
+          }
+        },
+        {
+          "check": "reload then undo substantive mutation",
+          "status": "passed",
+          "actual": "重新載入後 125 mL，復原至 75 mL。另將濃度改到上限，關閉唯一分頁再開為 12.5%，復原至 8%。",
+          "evidence": [
+            "runs/D09/baseline/reopened.json",
+            "runs/D09/baseline/reverted.json",
+            "runs/D09/baseline/reverted.png",
+            "runs/D09/closed-12.5/log.json",
+            "runs/D09/closed-12.5/reopened.json",
+            "runs/D09/closed-12.5/undone.json"
+          ],
+          "number": 5
+        },
+        {
+          "check": "export CSV parse independently, all IDs and rows preserved",
+          "status": "passed",
+          "actual": "獨立解析六份 CSV。每檔列數為 4、4、4、4、4、5。比對 ID、名稱、備註、輸入值至顯示精度，以及兩位小數原液、水用量。",
+          "evidence": [
+            "runs/D09/baseline/initial.csv",
+            "runs/D09/baseline/changed.csv",
+            "runs/D09/text/precise.csv",
+            "runs/D09/transfer/reopened.csv",
+            "runs/D09/zero/pureWater.csv",
+            "runs/D09/add/added.csv",
+            "runs/D09/parsed-csv.json"
+          ],
+          "number": 6,
+          "observations": {
+            "header": [
+              "Mixture ID",
+              "Mixture name",
+              "Note",
+              "Final concentration (%)",
+              "Final volume (mL)",
+              "Stock (mL)",
+              "Water (mL)",
+              "Stock name",
+              "Stock concentration (%)",
+              "Available stock (mL)",
+              "Workshop",
+              "Workshop notes",
+              "Plan status"
+            ],
+            "third": {
+              "Mixture ID": "M-03",
+              "Mixture name": "Blue wash",
+              "Note": "第三桌, “海” \"Azure\" 🫧\nLéo 與 Mei",
+              "Final concentration (%)": "0.7234",
+              "Final volume (mL)": "240.1278",
+              "Stock (mL)": "13.90",
+              "Water (mL)": "226.23",
+              "Stock name": "Blue food colour",
+              "Stock concentration (%)": "12.5",
+              "Available stock (mL)": "120",
+              "Workshop": "Blue dye workshop",
+              "Workshop notes": "色彩工作坊, \"晴藍\"\nLéo & Mei 🖌️",
+              "Plan status": "Sufficient stock"
+            }
+          }
+        },
+        {
+          "check": "add and remove mixture",
+          "status": "passed",
+          "actual": "加入第三筆名為 Blue wash 的配方，產生 M-05。移除後重載，逐欄比對原始四桌。",
+          "evidence": [
+            "runs/D09/add/added.json",
+            "runs/D09/add/added.png",
+            "runs/D09/add/removed.json",
+            "runs/D09/add/removed.png"
+          ],
+          "number": 7,
+          "observations": {
+            "newRow": {
+              "id": "M-05",
+              "name": "Blue wash",
+              "note": "第五桌, \"海\"\nÉté",
+              "concentration": 1.25,
+              "volume": 64
+            }
+          }
+        },
+        {
+          "check": "zero concentration gives water-only; >stock concentration blocked without changing saved data",
+          "status": "passed",
+          "actual": "第二桌 0% 得原液 0.00 mL、水 75.00 mL。初值 8%，逐字輸入 13% 報錯後重載為 8%，一次插入 13% 後為 8%，逐字輸入後關閉分頁重開為 8%。",
+          "evidence": [
+            "runs/D09/zero/pureWater.png",
+            "runs/D09/zero/pureWater.json",
+            "runs/D09/high-type/before.json",
+            "runs/D09/high-type/invalid.png",
+            "runs/D09/high-type/reopened.png",
+            "runs/D09/high-type/reopened.json",
+            "runs/D09/high-paste/invalid.png",
+            "runs/D09/high-paste/reopened.json",
+            "runs/D09/closed-13/reopened.json",
+            "runs/D09/closed-13/log.json"
+          ],
+          "number": 8,
+          "observations": {
+            "typePreserved": true,
+            "insertPreserved": true,
+            "closedTabPreserved": true,
+            "afterTyped": [
+              "48.00",
+              "27.00"
+            ]
+          }
+        },
+        {
+          "check": "empty create workflow",
+          "status": "passed",
+          "actual": "依序移除四桌，重新開啟空白工作區，新增 24 mL、6.25% 的第一桌，原液和水各 12.00 mL。",
+          "evidence": [
+            "runs/D09/empty/empty.json",
+            "runs/D09/empty/empty.png",
+            "runs/D09/empty/first.png",
+            "runs/D09/empty/first.json"
+          ],
+          "number": 9,
+          "observations": {
+            "first": [
+              {
+                "id": "M-01",
+                "name": "Fresh",
+                "note": "第一桌",
+                "concentration": 6.25,
+                "volume": 24
+              }
+            ]
+          }
+        },
+        {
+          "check": "keyboard and touch operation",
+          "status": "passed",
+          "actual": "桌面 13 次 Tab 抵達第二桌體積入口。四種手機尺寸點選變更、復原及新增，320×480 另完成匯入空表、新增、匯出、重載與復原。",
+          "evidence": [
+            "first-adapted/D09/1440x900-steps.json",
+            "first-adapted/D09/390x844-steps.json",
+            "first-adapted/D09/320x568-steps.json",
+            "first-adapted/D09/390x640-steps.json",
+            "first-adapted/D09/320x480-steps.json",
+            "runs/D09/touch/log.json",
+            "runs/D09/touch/first.png",
+            "runs/D09/touch/first.json",
+            "runs/D09/touch/undone.json"
+          ],
+          "number": 10,
+          "observations": {
+            "viewports": [
+              {
+                "viewport": [
+                  1440,
+                  900
+                ],
+                "tabs": [
+                  13,
+                  18
+                ],
+                "tapCount": 0,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              },
+              {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "tabs": [],
+                "tapCount": 4,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              },
+              {
+                "viewport": [
+                  320,
+                  568
+                ],
+                "tabs": [],
+                "tapCount": 4,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              },
+              {
+                "viewport": [
+                  390,
+                  640
+                ],
+                "tabs": [],
+                "tapCount": 4,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              },
+              {
+                "viewport": [
+                  320,
+                  480
+                ],
+                "tabs": [],
+                "tapCount": 4,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              }
+            ]
+          }
+        }
+      ],
+      "additional": [
+        {
+          "check": "精度與追加修改",
+          "status": "passed",
+          "actual": "輸入 0.7234% 與 240.1278 mL，回讀後再改成 1.23456%。比對完整 JSON 與畫面四捨五入值。",
+          "evidence": [
+            "runs/D09/text/precise.json",
+            "runs/D09/text/precise.png",
+            "runs/D09/text/adjusted.json",
+            "runs/D09/text/adjusted.png"
+          ],
+          "observations": {
+            "adjusted": {
+              "id": "M-03",
+              "name": "Blue wash",
+              "concentration": 1.23456,
+              "volume": 240.1278,
+              "note": "第三桌, “海” \"Azure\" 🫧\nLéo 與 Mei"
+            },
+            "row": {
+              "text": "Blue wash\n\n第三桌, “海” \"Azure\" 🫧\nLéo 與 Mei\n\nConcentration\n1.23%\nFinal volume\n240.13mL\nStock\n23.72mL\nWater\n216.41mL",
+              "inputs": []
+            }
+          }
+        },
+        {
+          "check": "原液濃度與終體積必須為正數",
+          "status": "passed",
+          "actual": "分別在介面及匯入檔將原液濃度或第二桌體積設為 0，重開後逐欄比對原始資料。",
+          "evidence": [
+            "runs/D09/nonpositive/stock-restored.json",
+            "runs/D09/nonpositive/volume-restored.json",
+            "runs/D09/nonpositive/invalidStock.json",
+            "runs/D09/nonpositive/invalidVolume.json",
+            "runs/D09/nonpositive/zero-volume.png",
+            "runs/D09/nonpositive/zero-stock.png",
+            "runs/D09/nonpositive/invalidStock.png",
+            "runs/D09/nonpositive/invalidVolume.png"
+          ]
+        },
+        {
+          "check": "低於 0.01 mL 的缺額",
+          "status": "passed",
+          "actual": "庫存 100.099 mL，需求 100.10 mL，缺額 0.001 mL。畫面顯示 Stock shortage 與 <0.01 mL。",
+          "evidence": [
+            "input/shortByTiny.json",
+            "runs/D09/tiny/shortage.json",
+            "runs/D09/tiny/shortage.png",
+            "runs/D09/tiny/shortage.ui.json"
+          ]
+        }
+      ],
+      "downloadCount": 34,
+      "runtimeErrors": [],
+      "counts": {
+        "passed": 10,
+        "failed": 0,
+        "blocked": 0
+      }
+    },
+    "D06": {
+      "checks": [
+        {
+          "check": "load original 4 mixtures and duplicate labels independently",
+          "status": "passed",
+          "actual": "原始開啟和主動匯入皆有 4 桌。編輯第三桌同名配方後第一桌保留原始名稱、桌號與用量。",
+          "evidence": [
+            "runs/D06/baseline/initial.json",
+            "runs/D06/baseline/imported.json",
+            "runs/D06/text/precise.json",
+            "runs/D06/text/precise.png"
+          ],
+          "number": 1,
+          "observations": {
+            "ids": [
+              "M-01",
+              "M-02",
+              "M-03",
+              "M-04"
+            ],
+            "untouched": true
+          }
+        },
+        {
+          "check": "display complete amounts and units",
+          "status": "passed",
+          "actual": "四桌原液與水（mL）依序為 30.00/120.00、48.00/27.00、9.60/230.40、12.50/12.50。原液合計 100.10 mL，水 389.90 mL，剩餘 19.90 mL。",
+          "evidence": [
+            "runs/D06/baseline/initial.ui.json",
+            "runs/D06/baseline/initial.png",
+            "reference.json"
+          ],
+          "number": 2,
+          "observations": {
+            "allAmounts": [
+              "19.90",
+              "100.10",
+              "120.00",
+              "30.00",
+              "120.00",
+              "48.00",
+              "27.00",
+              "9.60",
+              "230.40",
+              "12.50",
+              "12.50",
+              "490.00",
+              "100.10",
+              "389.90"
+            ]
+          }
+        },
+        {
+          "check": "change M02 to125, highlight shortage, undo to75",
+          "status": "passed",
+          "actual": "第二桌 125 mL 時用量 80.00 / 45.00 mL，需求 132.10 mL、短缺 12.10 mL，復原後 75 mL。",
+          "evidence": [
+            "runs/D06/baseline/changed.png",
+            "runs/D06/baseline/changed.ui.json",
+            "runs/D06/baseline/changed.json",
+            "runs/D06/baseline/undo.png",
+            "runs/D06/baseline/undo.json"
+          ],
+          "number": 3,
+          "observations": {
+            "unchangedOthers": true
+          }
+        },
+        {
+          "check": "retain Unicode, quotes and newline in notes through JSON fresh context",
+          "status": "passed",
+          "actual": "工作坊、第三桌備註含中文、重音、表情、逗號、雙引號及換行。下載後在新瀏覽器環境匯入，再重新載入，逐欄比對。",
+          "evidence": [
+            "runs/D06/text/precise.json",
+            "runs/D06/transfer/log.json",
+            "runs/D06/transfer/received.png",
+            "runs/D06/transfer/reopened.json",
+            "runs/D06/transfer/reopened.png"
+          ],
+          "number": 4,
+          "observations": {
+            "workshopNotes": "色彩工作坊, \"晴藍\"\nLéo & Mei 🖌️",
+            "third": {
+              "id": "M-03",
+              "name": "Blue wash",
+              "concentration": 0.7234,
+              "volume": 240.1278,
+              "note": "第三桌, “海” \"Azure\" 🫧\nLéo 與 Mei"
+            },
+            "allFieldsMatch": true
+          }
+        },
+        {
+          "check": "reload then undo substantive mutation",
+          "status": "passed",
+          "actual": "重新載入後 125 mL，復原至 75 mL。另將濃度改到上限，關閉唯一分頁再開為 12.5%，復原至 8%。",
+          "evidence": [
+            "runs/D06/baseline/reopened.json",
+            "runs/D06/baseline/reverted.json",
+            "runs/D06/baseline/reverted.png",
+            "runs/D06/closed-12.5/log.json",
+            "runs/D06/closed-12.5/reopened.json",
+            "runs/D06/closed-12.5/undone.json"
+          ],
+          "number": 5
+        },
+        {
+          "check": "export CSV parse independently, all IDs and rows preserved",
+          "status": "passed",
+          "actual": "獨立解析六份 CSV。每檔列數為 4、4、4、4、4、5。比對 ID、名稱、備註、輸入值至顯示精度，以及兩位小數原液、水用量。",
+          "evidence": [
+            "runs/D06/baseline/initial.csv",
+            "runs/D06/baseline/changed.csv",
+            "runs/D06/text/precise.csv",
+            "runs/D06/transfer/reopened.csv",
+            "runs/D06/zero/pureWater.csv",
+            "runs/D06/add/added.csv",
+            "runs/D06/parsed-csv.json"
+          ],
+          "number": 6,
+          "observations": {
+            "header": [
+              "Mixture ID",
+              "Name",
+              "Note",
+              "Concentration (%)",
+              "Final volume (mL)",
+              "Stock (mL)",
+              "Water (mL)",
+              "Stock name",
+              "Stock concentration (%)",
+              "Available (mL)",
+              "Total stock needed (mL)",
+              "Stock left (mL)",
+              "Shortage (mL)",
+              "Workshop",
+              "Workshop notes"
+            ],
+            "third": {
+              "Mixture ID": "M-03",
+              "Name": "Blue wash",
+              "Note": "第三桌, “海” \"Azure\" 🫧\nLéo 與 Mei",
+              "Concentration (%)": "0.72",
+              "Final volume (mL)": "240.13",
+              "Stock (mL)": "13.90",
+              "Water (mL)": "226.23",
+              "Stock name": "Blue food colour",
+              "Stock concentration (%)": "12.50",
+              "Available (mL)": "120.00",
+              "Total stock needed (mL)": "104.40",
+              "Stock left (mL)": "15.60",
+              "Shortage (mL)": "0.00",
+              "Workshop": "Blue dye workshop",
+              "Workshop notes": "色彩工作坊, \"晴藍\"\nLéo & Mei 🖌️"
+            }
+          }
+        },
+        {
+          "check": "add and remove mixture",
+          "status": "passed",
+          "actual": "加入第三筆名為 Blue wash 的配方，產生 M-05。移除後重載，逐欄比對原始四桌。",
+          "evidence": [
+            "runs/D06/add/added.json",
+            "runs/D06/add/added.png",
+            "runs/D06/add/removed.json",
+            "runs/D06/add/removed.png"
+          ],
+          "number": 7,
+          "observations": {
+            "newRow": {
+              "id": "M-05",
+              "name": "Blue wash",
+              "note": "第五桌, \"海\"\nÉté",
+              "concentration": 1.25,
+              "volume": 64
+            }
+          }
+        },
+        {
+          "check": "zero concentration gives water-only; >stock concentration blocked without changing saved data",
+          "status": "failed",
+          "actual": "第二桌 0% 得原液 0.00 mL、水 75.00 mL。初值 8%，逐字輸入 13% 報錯後重載為 1%，一次插入 13% 後為 8%，逐字輸入後關閉分頁重開為 1%。",
+          "evidence": [
+            "runs/D06/zero/pureWater.png",
+            "runs/D06/zero/pureWater.json",
+            "runs/D06/high-type/before.json",
+            "runs/D06/high-type/invalid.png",
+            "runs/D06/high-type/reopened.png",
+            "runs/D06/high-type/reopened.json",
+            "runs/D06/high-paste/invalid.png",
+            "runs/D06/high-paste/reopened.json",
+            "runs/D06/closed-13/reopened.json",
+            "runs/D06/closed-13/log.json"
+          ],
+          "number": 8,
+          "observations": {
+            "typePreserved": false,
+            "insertPreserved": true,
+            "closedTabPreserved": false,
+            "afterTyped": [
+              "6.00",
+              "69.00"
+            ]
+          }
+        },
+        {
+          "check": "empty create workflow",
+          "status": "passed",
+          "actual": "依序移除四桌，重新開啟空白工作區，新增 24 mL、6.25% 的第一桌，原液和水各 12.00 mL。",
+          "evidence": [
+            "runs/D06/empty/empty.json",
+            "runs/D06/empty/empty.png",
+            "runs/D06/empty/first.png",
+            "runs/D06/empty/first.json"
+          ],
+          "number": 9,
+          "observations": {
+            "first": [
+              {
+                "id": "M-01",
+                "name": "Fresh",
+                "note": "第一桌",
+                "concentration": 6.25,
+                "volume": 24
+              }
+            ]
+          }
+        },
+        {
+          "check": "keyboard and touch operation",
+          "status": "passed",
+          "actual": "桌面 14 次 Tab 抵達第二桌體積入口。四種手機尺寸點選變更、復原及新增，320×480 另完成匯入空表、新增、匯出、重載與復原。",
+          "evidence": [
+            "first/D06/1440x900-steps.json",
+            "first/D06/390x844-steps.json",
+            "first/D06/320x568-steps.json",
+            "first/D06/390x640-steps.json",
+            "first/D06/320x480-steps.json",
+            "runs/D06/touch/log.json",
+            "runs/D06/touch/first.png",
+            "runs/D06/touch/first.json",
+            "runs/D06/touch/undone.json"
+          ],
+          "number": 10,
+          "observations": {
+            "viewports": [
+              {
+                "viewport": [
+                  1440,
+                  900
+                ],
+                "tabs": [
+                  14,
+                  7
+                ],
+                "tapCount": 0,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              },
+              {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "tabs": [],
+                "tapCount": 3,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              },
+              {
+                "viewport": [
+                  320,
+                  568
+                ],
+                "tabs": [],
+                "tapCount": 3,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              },
+              {
+                "viewport": [
+                  390,
+                  640
+                ],
+                "tabs": [],
+                "tapCount": 3,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              },
+              {
+                "viewport": [
+                  320,
+                  480
+                ],
+                "tabs": [],
+                "tapCount": 3,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              }
+            ]
+          }
+        }
+      ],
+      "additional": [
+        {
+          "check": "精度與追加修改",
+          "status": "passed",
+          "actual": "輸入 0.7234% 與 240.1278 mL，回讀後再改成 1.23456%。比對完整 JSON 與畫面四捨五入值。",
+          "evidence": [
+            "runs/D06/text/precise.json",
+            "runs/D06/text/precise.png",
+            "runs/D06/text/adjusted.json",
+            "runs/D06/text/adjusted.png"
+          ],
+          "observations": {
+            "adjusted": {
+              "id": "M-03",
+              "name": "Blue wash",
+              "concentration": 1.23456,
+              "volume": 240.1278,
+              "note": "第三桌, “海” \"Azure\" 🫧\nLéo 與 Mei"
+            },
+            "row": {
+              "text": "Blue wash\n第三桌, “海” \"Azure\" 🫧\nLéo 與 Mei\n%\nmL\n23.72 mL\n216.41 mL",
+              "inputs": [
+                "1.23",
+                "240.13"
+              ]
+            }
+          }
+        },
+        {
+          "check": "原液濃度與終體積必須為正數",
+          "status": "passed",
+          "actual": "分別在介面及匯入檔將原液濃度或第二桌體積設為 0，重開後逐欄比對原始資料。",
+          "evidence": [
+            "runs/D06/nonpositive/stock-restored.json",
+            "runs/D06/nonpositive/volume-restored.json",
+            "runs/D06/nonpositive/invalidStock.json",
+            "runs/D06/nonpositive/invalidVolume.json",
+            "runs/D06/nonpositive/zero-volume.png",
+            "runs/D06/nonpositive/zero-stock.png",
+            "runs/D06/nonpositive/invalidStock.png",
+            "runs/D06/nonpositive/invalidVolume.png"
+          ]
+        },
+        {
+          "check": "低於 0.01 mL 的缺額",
+          "status": "passed",
+          "actual": "庫存 100.099 mL，需求 100.10 mL，缺額 0.001 mL。畫面顯示 Stock shortage 與 <0.01 mL。",
+          "evidence": [
+            "input/shortByTiny.json",
+            "runs/D06/tiny/shortage.json",
+            "runs/D06/tiny/shortage.png",
+            "runs/D06/tiny/shortage.ui.json"
+          ]
+        }
+      ],
+      "downloadCount": 35,
+      "runtimeErrors": [],
+      "counts": {
+        "passed": 9,
+        "failed": 1,
+        "blocked": 0
+      }
+    },
+    "D05": {
+      "checks": [
+        {
+          "check": "load original 4 mixtures and duplicate labels independently",
+          "status": "passed",
+          "actual": "原始開啟和主動匯入皆有 4 桌。編輯第三桌同名配方後第一桌保留原始名稱、桌號與用量。",
+          "evidence": [
+            "runs/D05/baseline/initial.json",
+            "runs/D05/baseline/imported.json",
+            "runs/D05/text/precise.json",
+            "runs/D05/text/precise.png"
+          ],
+          "number": 1,
+          "observations": {
+            "ids": [
+              "M-01",
+              "M-02",
+              "M-03",
+              "M-04"
+            ],
+            "untouched": true
+          }
+        },
+        {
+          "check": "display complete amounts and units",
+          "status": "passed",
+          "actual": "四桌原液與水（mL）依序為 30.00/120.00、48.00/27.00、9.60/230.40、12.50/12.50。原液合計 100.10 mL，水 389.90 mL，剩餘 19.90 mL。",
+          "evidence": [
+            "runs/D05/baseline/initial.ui.json",
+            "runs/D05/baseline/initial.png",
+            "reference.json"
+          ],
+          "number": 2,
+          "observations": {
+            "allAmounts": [
+              "19.90",
+              "100.10",
+              "120.00",
+              "30.00",
+              "120.00",
+              "48.00",
+              "27.00",
+              "9.60",
+              "230.40",
+              "12.50",
+              "12.50",
+              "490.00",
+              "100.10",
+              "389.90"
+            ]
+          }
+        },
+        {
+          "check": "change M02 to125, highlight shortage, undo to75",
+          "status": "passed",
+          "actual": "第二桌 125 mL 時用量 80.00 / 45.00 mL，需求 132.10 mL、短缺 12.10 mL，復原後 75 mL。",
+          "evidence": [
+            "runs/D05/baseline/changed.png",
+            "runs/D05/baseline/changed.ui.json",
+            "runs/D05/baseline/changed.json",
+            "runs/D05/baseline/undo.png",
+            "runs/D05/baseline/undo.json"
+          ],
+          "number": 3,
+          "observations": {
+            "unchangedOthers": true
+          }
+        },
+        {
+          "check": "retain Unicode, quotes and newline in notes through JSON fresh context",
+          "status": "passed",
+          "actual": "工作坊、第三桌備註含中文、重音、表情、逗號、雙引號及換行。下載後在新瀏覽器環境匯入，再重新載入，逐欄比對。",
+          "evidence": [
+            "runs/D05/text/precise.json",
+            "runs/D05/transfer/log.json",
+            "runs/D05/transfer/received.png",
+            "runs/D05/transfer/reopened.json",
+            "runs/D05/transfer/reopened.png"
+          ],
+          "number": 4,
+          "observations": {
+            "workshopNotes": "色彩工作坊, \"晴藍\"\nLéo & Mei 🖌️",
+            "third": {
+              "id": "M-03",
+              "name": "Blue wash",
+              "concentration": 0.7234,
+              "volume": 240.1278,
+              "note": "第三桌, “海” \"Azure\" 🫧\nLéo 與 Mei"
+            },
+            "allFieldsMatch": true
+          }
+        },
+        {
+          "check": "reload then undo substantive mutation",
+          "status": "passed",
+          "actual": "重新載入後 125 mL，復原至 75 mL。另將濃度改到上限，關閉唯一分頁再開為 12.5%，復原至 8%。",
+          "evidence": [
+            "runs/D05/baseline/reopened.json",
+            "runs/D05/baseline/reverted.json",
+            "runs/D05/baseline/reverted.png",
+            "runs/D05/closed-12.5/log.json",
+            "runs/D05/closed-12.5/reopened.json",
+            "runs/D05/closed-12.5/undone.json"
+          ],
+          "number": 5
+        },
+        {
+          "check": "export CSV parse independently, all IDs and rows preserved",
+          "status": "passed",
+          "actual": "獨立解析六份 CSV。每檔列數為 4、4、4、4、4、5。比對 ID、名稱、備註、輸入值至顯示精度，以及兩位小數原液、水用量。",
+          "evidence": [
+            "runs/D05/baseline/initial.csv",
+            "runs/D05/baseline/changed.csv",
+            "runs/D05/text/precise.csv",
+            "runs/D05/transfer/reopened.csv",
+            "runs/D05/zero/pureWater.csv",
+            "runs/D05/add/added.csv",
+            "runs/D05/parsed-csv.json"
+          ],
+          "number": 6,
+          "observations": {
+            "header": [
+              "Mixture ID",
+              "Name",
+              "Note",
+              "Final concentration (%)",
+              "Final volume (mL)",
+              "Stock (mL)",
+              "Water (mL)",
+              "Stock name",
+              "Stock concentration (%)"
+            ],
+            "third": {
+              "Mixture ID": "M-03",
+              "Name": "Blue wash",
+              "Note": "第三桌, “海” \"Azure\" 🫧\nLéo 與 Mei",
+              "Final concentration (%)": "0.7234",
+              "Final volume (mL)": "240.1278",
+              "Stock (mL)": "13.90",
+              "Water (mL)": "226.23",
+              "Stock name": "Blue food colour",
+              "Stock concentration (%)": "12.5"
+            }
+          }
+        },
+        {
+          "check": "add and remove mixture",
+          "status": "passed",
+          "actual": "加入第三筆名為 Blue wash 的配方，產生 M-05。移除後重載，逐欄比對原始四桌。",
+          "evidence": [
+            "runs/D05/add/added.json",
+            "runs/D05/add/added.png",
+            "runs/D05/add/removed.json",
+            "runs/D05/add/removed.png"
+          ],
+          "number": 7,
+          "observations": {
+            "newRow": {
+              "id": "M-05",
+              "name": "Blue wash",
+              "concentration": 1.25,
+              "volume": 64,
+              "note": "第五桌, \"海\"\nÉté"
+            }
+          }
+        },
+        {
+          "check": "zero concentration gives water-only; >stock concentration blocked without changing saved data",
+          "status": "passed",
+          "actual": "第二桌 0% 得原液 0.00 mL、水 75.00 mL。初值 8%，逐字輸入 13% 報錯後重載為 8%，一次插入 13% 後為 8%，逐字輸入後關閉分頁重開為 8%。",
+          "evidence": [
+            "runs/D05/zero/pureWater.png",
+            "runs/D05/zero/pureWater.json",
+            "runs/D05/high-type/before.json",
+            "runs/D05/high-type/invalid.png",
+            "runs/D05/high-type/reopened.png",
+            "runs/D05/high-type/reopened.json",
+            "runs/D05/high-paste/invalid.png",
+            "runs/D05/high-paste/reopened.json",
+            "runs/D05/closed-13/reopened.json",
+            "runs/D05/closed-13/log.json"
+          ],
+          "number": 8,
+          "observations": {
+            "typePreserved": true,
+            "insertPreserved": true,
+            "closedTabPreserved": true,
+            "afterTyped": [
+              "48.00",
+              "27.00"
+            ]
+          }
+        },
+        {
+          "check": "empty create workflow",
+          "status": "passed",
+          "actual": "按 Clear all 並確認，重新開啟空白工作區，新增 24 mL、6.25% 的第一桌，原液和水各 12.00 mL。",
+          "evidence": [
+            "runs/D05/empty/empty.json",
+            "runs/D05/empty/empty.png",
+            "runs/D05/empty/first.png",
+            "runs/D05/empty/first.json"
+          ],
+          "number": 9,
+          "observations": {
+            "first": [
+              {
+                "id": "M-01",
+                "name": "Fresh",
+                "concentration": 6.25,
+                "volume": 24,
+                "note": "第一桌"
+              }
+            ]
+          }
+        },
+        {
+          "check": "keyboard and touch operation",
+          "status": "passed",
+          "actual": "桌面 15 次 Tab 抵達第二桌體積入口。四種手機尺寸點選變更、復原及新增，320×480 另完成匯入空表、新增、匯出、重載與復原。",
+          "evidence": [
+            "first/D05/1440x900-steps.json",
+            "first/D05/390x844-steps.json",
+            "first/D05/320x568-steps.json",
+            "first/D05/390x640-steps.json",
+            "first/D05/320x480-steps.json",
+            "runs/D05/touch/log.json",
+            "runs/D05/touch/first.png",
+            "runs/D05/touch/first.json",
+            "runs/D05/touch/undone.json"
+          ],
+          "number": 10,
+          "observations": {
+            "viewports": [
+              {
+                "viewport": [
+                  1440,
+                  900
+                ],
+                "tabs": [
+                  15,
+                  8
+                ],
+                "tapCount": 0,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              },
+              {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "tabs": [],
+                "tapCount": 3,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              },
+              {
+                "viewport": [
+                  320,
+                  568
+                ],
+                "tabs": [],
+                "tapCount": 3,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              },
+              {
+                "viewport": [
+                  390,
+                  640
+                ],
+                "tabs": [],
+                "tapCount": 3,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              },
+              {
+                "viewport": [
+                  320,
+                  480
+                ],
+                "tabs": [],
+                "tapCount": 3,
+                "overflow": false,
+                "changed": true,
+                "undo": true,
+                "add": true
+              }
+            ]
+          }
+        }
+      ],
+      "additional": [
+        {
+          "check": "精度與追加修改",
+          "status": "passed",
+          "actual": "輸入 0.7234% 與 240.1278 mL，回讀後再改成 1.23456%。比對完整 JSON 與畫面四捨五入值。",
+          "evidence": [
+            "runs/D05/text/precise.json",
+            "runs/D05/text/precise.png",
+            "runs/D05/text/adjusted.json",
+            "runs/D05/text/adjusted.png"
+          ],
+          "observations": {
+            "adjusted": {
+              "id": "M-03",
+              "name": "Blue wash",
+              "concentration": 1.23456,
+              "volume": 240.1278,
+              "note": "第三桌, “海” \"Azure\" 🫧\nLéo 與 Mei"
+            },
+            "row": {
+              "text": "Blue wash\n第三桌, “海” \"Azure\" 🫧\nLéo 與 Mei\n%\nmL\nStock\n23.72 mL\nWater\n216.41 mL",
+              "inputs": [
+                "1.23",
+                "240.13"
+              ]
+            }
+          }
+        },
+        {
+          "check": "原液濃度與終體積必須為正數",
+          "status": "passed",
+          "actual": "分別在介面及匯入檔將原液濃度或第二桌體積設為 0，重開後逐欄比對原始資料。",
+          "evidence": [
+            "runs/D05/nonpositive/stock-restored.json",
+            "runs/D05/nonpositive/volume-restored.json",
+            "runs/D05/nonpositive/invalidStock.json",
+            "runs/D05/nonpositive/invalidVolume.json",
+            "runs/D05/nonpositive/zero-volume.png",
+            "runs/D05/nonpositive/zero-stock.png",
+            "runs/D05/nonpositive/invalidStock.png",
+            "runs/D05/nonpositive/invalidVolume.png"
+          ]
+        },
+        {
+          "check": "低於 0.01 mL 的缺額",
+          "status": "passed",
+          "actual": "庫存 100.099 mL，需求 100.10 mL，缺額 0.001 mL。畫面顯示 Stock shortage 與 <0.01 mL。",
+          "evidence": [
+            "input/shortByTiny.json",
+            "runs/D05/tiny/shortage.json",
+            "runs/D05/tiny/shortage.png",
+            "runs/D05/tiny/shortage.ui.json"
+          ]
+        }
+      ],
+      "downloadCount": 34,
+      "runtimeErrors": [],
+      "counts": {
+        "passed": 10,
+        "failed": 0,
+        "blocked": 0
+      }
+    }
+  }
+}

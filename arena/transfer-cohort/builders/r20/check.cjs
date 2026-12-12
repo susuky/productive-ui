@@ -1,0 +1,82 @@
+const {chromium} = require('playwright'), assert = require('node:assert/strict'), fs=require('node:fs');
+const url = 'file://' + process.cwd() + '/app/index.html';
+const input = '# Visual storytelling\r\n\r\nA workshop on communicating data with clarity.\n\n' + '## Before you begin\n\n- Find a story\n- Collect your data\n- [x] Open your notebook\n\n' + '### Warm-up\n\n> What do you want your audience to remember?\n\n' + '## Exercise\n\n**Pair up** and discuss your ideas.\n\n```md\n# Not a chapter\n```\n\n~~~\n## Nor this\n~~~\n\n    # Not this\n\n' + Array.from({length:12},(_,i)=>'### Step ' + (i+1) + '\n\nTake a blank sheet and sketch your idea.\n\n').join('') + '## Exercise\n\nRepeat as a group.\n\nSummary\n-------\n\n' + 'More text.\n\n'.repeat(50) + '## Next steps\n\n🎉 Great work.\n';
+const errors = [];
+(async()=>{const browser=await chromium.launch({args:['--no-sandbox']});
+try {
+ const page = await browser.newPage({viewport:{width:1366,height:820}});
+ page.setDefaultTimeout(3000);
+ page.on('pageerror',e=>{console.log(e);errors.push(e.message)});
+ page.on('request',r=>{if(r.url().startsWith('http'))console.log('Network request',r.url())});
+ const click = sel => page.locator(sel).click(), key = k=>page.keyboard.press(k);
+ const cursor = () => page.evaluate(()=>editor.getCursor());
+ const shot = name => page.screenshot({path:name+'.png'});
+ await page.goto(url);
+ await shot('new');
+ await page.evaluate(text=>localStorage.setItem('content',text),input);
+ await page.reload();
+ console.log('chapters',await page.locator('#chapters .jump span').allTextContents());
+ assert.equal(await page.locator('#chapters .jump').count(),19);
+ await shot('doc');
+ const exercise = () => page.getByRole('button',{name:/^Exercise · Line/}).nth(1);
+ await exercise().click();
+ const target=input.split('\n').lastIndexOf('## Exercise');
+ console.log('jump',target,await cursor());
+ assert.equal((await cursor()).line,target);
+ await click('#add');
+ await page.locator('#name').fill('Circle back');
+ await key('Enter');
+ await shot('jump');
+ await click('#bookmarks [aria-label^=Rename]');
+ await page.locator('#name').fill('Group activity');
+ await key('Enter');
+ await click('#readbutton');
+ await page.waitForTimeout(150);
+ console.log('reader',await page.evaluate(()=>[place,activeChapter?.name,activeChapter?.node.getBoundingClientRect().top,editor.getCursor()]));
+ await shot('read');
+ await click('#readbutton');
+ assert.equal((await cursor()).line,target);
+ await page.reload();
+ console.log('reload',await cursor(),await page.locator('#bookmarks').innerText());
+ assert.equal((await cursor()).line,target);
+ for (const type of ['markdown','workspace','html']) {
+   await click('#savebutton');
+   const download = page.waitForEvent('download');
+   await click('#saveas-'+type);
+   const file=await download;
+   const content=fs.readFileSync(await file.path(),'utf8');
+   if (type==='markdown') assert.equal(content,input);
+   if (type==='workspace') fs.writeFileSync('export.json',content);
+   if (type==='html') assert(content.includes('<h1>Visual storytelling</h1>') && !content.includes('data-source-line'));
+   console.log(file.suggestedFilename(),content.length);
+ }
+ await page.evaluate(()=>editor.replaceRange('Hello!\n\n',{line:0,ch:0}));
+ await click('#bookmarks .jump');
+ assert.equal((await cursor()).line,target+2);
+ await click('#bookmarks [aria-label^=Remove]'); await click('#confirm');
+ assert.equal(await page.locator('#bookmarks .jump').count(),0);
+ await page.setInputFiles('#fileInput','export.json');
+ await page.waitForSelector('#bookmarks .jump');
+ assert.equal((await cursor()).line,target);
+ await click('#nightbutton');
+ await shot('night');
+ await click('#nightbutton');
+ for (const width of [390,320]) {
+   await page.setViewportSize({width,height:675});
+   await shot('write'+width);
+   await click('#toggle'); await shot('nav'+width);
+   await page.locator('#filter').fill('group'); await key('Enter');
+   assert.equal((await cursor()).line,target);
+   await click('#readbutton'); await shot('read'+width);
+   await click('#quick');
+   await page.locator('#name').fill('Mobile '+width);
+   await shot('add'+width); await key('Enter');
+   await click('#options'); await shot('menu'+width);
+   await click('#savebutton'); await shot('download'+width); await key('Escape');
+   await click('#readbutton'); assert.equal((await cursor()).line,target);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width); console.log('width',width,await page.evaluate(()=>[document.documentElement.scrollWidth,document.body.scrollHeight]));
+ }
+ assert.deepEqual(errors,[]);
+ console.log('Passed');
+} finally { await browser.close(); }
+})()

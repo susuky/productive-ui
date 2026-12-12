@@ -1,0 +1,32 @@
+{
+  "entry": "app/index.html",
+  "changedFiles": [
+    "app/index.html",
+    "delivery.json"
+  ],
+  "start": "2026-12-12T16:22:31Z",
+  "end": "2026-12-12T16:31:53Z",
+  "observedWorkingSeconds": 562,
+  "assistance": "One assigned agent implemented and self-reviewed this run using guide/SKILL.md (oil-ui), its light-path, layout-and-viewport, workdir and screenshot utilities, and the installed headless Playwright. No external workers or independent review.",
+  "interruptions": [],
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "changes": [
+    "Embedded the supplied mixtures.json so the single HTML file runs offline. The source JSON and license remain unchanged.",
+    "Implemented inline numeric editing, mixture and workshop forms, independent row IDs, exact decimal scaling, live shortage messages, local undo history, JSON interchange and itemized CSV.",
+    "Placed the stock balance above a measurement ledger with concentration-dependent glass swatches and a short usage-bar transition. On phones, each mixture and both amounts share an unbroken row group."
+  ],
+  "checks": [
+    "Ran guide/scripts/shoot.mjs at 1440x900, 390x844 and 320x660. Reviewed desktop and phone images. Removed a redundant phone heading and excess boxes, adjusted text weight and re-ran with no reported issues.",
+    "Ran .oil-ui/dilution/check.cjs in headless Chromium offline via file URL. Verified original JSON roundtrip, stock 100.10 mL, water 389.90 mL, remaining 19.90 mL, zero and full-strength mixtures, invalid values, exact 150.005 retained, shortage under 0.01 mL and exact exhaustion.",
+    "Verified add, remove, edit notes, repeated undo after closing and reopening a page, malformed and invalid imports preserving data, empty workspace reload, undo after import, and JSON restoration.",
+    "Parsed the downloaded itemized CSV with Python csv.DictReader. Verified five rows, three matching names, quotes, comma, Unicode and multiline notes.",
+    "Tested 320x660 touch add, 320x390 dialog submission, shortage, delete, reopen, undo and note editing. Inspected phone shortage screenshot. No page errors or HTTP requests observed.",
+    "Tested keyboard-only add, stock strength change and undo, simulated localStorage write failure and horizontal overflow across 15 viewport widths from 320 to 1440 pixels."
+  ],
+  "evidence": ".oil-ui/dilution/ (temporary browser checks, CSV and screenshots outside app)"
+}

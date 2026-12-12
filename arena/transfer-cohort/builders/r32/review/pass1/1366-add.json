@@ -1,0 +1,86 @@
+{
+  "results": {
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "observed": {
+      "textNodes": 6,
+      "controls": 4
+    },
+    "targets": {
+      "minTextPx": 12,
+      "targetPx": 24
+    },
+    "findings": [],
+    "manual": []
+  },
+  "violations": [
+    {
+      "id": "link-in-text-block",
+      "impact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2a",
+        "wcag141",
+        "TTv5",
+        "TT13.a",
+        "EN-301-549",
+        "EN-9.1.4.1",
+        "RGAAv4",
+        "RGAA-10.6.1"
+      ],
+      "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+      "help": "Links must be distinguishable without relying on color",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-in-text-block?application=playwright",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "link-in-text-block",
+              "data": {
+                "messageKey": "fgContrast",
+                "contrastRatio": 2.17,
+                "requiredContrastRatio": 3,
+                "nodeColor": "#086752",
+                "parentColor": "#172a32"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<p data-source=\"42\">Preserve the observation, even if it disagrees with the first visit. <a href=\"#fnref1\" class=\"footnote-backref\">↩</a></p>",
+                  "target": [
+                    "p[data-source=\"42\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "The link has insufficient color contrast of 2.17:1 with the surrounding text. (Minimum contrast is 3:1, link text: #086752, surrounding text: #172a32)"
+            },
+            {
+              "id": "link-in-text-block-style",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<p data-source=\"42\">Preserve the observation, even if it disagrees with the first visit. <a href=\"#fnref1\" class=\"footnote-backref\">↩</a></p>",
+                  "target": [
+                    "p[data-source=\"42\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<a href=\"#fnref1\" class=\"footnote-backref\">↩</a>",
+          "target": [
+            ".footnote-backref"
+          ],
+          "failureSummary": "Fix any of the following:\n  The link has insufficient color contrast of 2.17:1 with the surrounding text. (Minimum contrast is 3:1, link text: #086752, surrounding text: #172a32)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+        }
+      ]
+    }
+  ]
+}

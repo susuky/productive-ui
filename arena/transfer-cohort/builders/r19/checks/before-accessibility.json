@@ -1,0 +1,181 @@
+{
+  "findings": {
+    "viewport": {
+      "width": 1366,
+      "height": 860
+    },
+    "observed": {
+      "textNodes": 66,
+      "controls": 23
+    },
+    "targets": {
+      "minTextPx": 12,
+      "targetPx": 24
+    },
+    "findings": [],
+    "manual": [
+      {
+        "rule": "painted-background",
+        "selector": "#stockName",
+        "kind": "text",
+        "text": "Blue food colour"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#stockFields > label:nth-of-type(1) > span:nth-of-type(1)",
+        "kind": "text",
+        "text": "Stock strength"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#stockFields > label:nth-of-type(1) > span:nth-of-type(2) > input:nth-of-type(1)",
+        "kind": "value",
+        "text": "12.5"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#stockFields > label:nth-of-type(1) > span:nth-of-type(2) > small:nth-of-type(1)",
+        "kind": "text",
+        "text": "%"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#stockFields > label:nth-of-type(2) > span:nth-of-type(1)",
+        "kind": "text",
+        "text": "Available"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#stockFields > label:nth-of-type(2) > span:nth-of-type(2) > input:nth-of-type(1)",
+        "kind": "value",
+        "text": "120"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#stockFields > label:nth-of-type(2) > span:nth-of-type(2) > small:nth-of-type(1)",
+        "kind": "text",
+        "text": "mL"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#reading > b:nth-of-type(1)",
+        "kind": "text",
+        "text": "19.90"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#reading > span:nth-of-type(1)",
+        "kind": "text",
+        "text": "mL left"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#used",
+        "kind": "text",
+        "text": "of 120.00 mL required"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#used > strong:nth-of-type(1)",
+        "kind": "text",
+        "text": "100.10 mL"
+      }
+    ]
+  },
+  "violations": [
+    {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "tags": [
+        "cat.semantics",
+        "wcag21a",
+        "wcag253",
+        "EN-301-549",
+        "EN-9.2.5.3",
+        "RGAAv4",
+        "RGAA-6.1.5"
+      ],
+      "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Text inside the element is not included in the accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button class=\"identity\" aria-label=\"Edit Blue wash, Table 1, M-01\" title=\"Edit name and note\">",
+          "target": [
+            "button[aria-label=\"Edit Blue wash, Table 1, M-01\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Text inside the element is not included in the accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button class=\"identity\" aria-label=\"Edit Deep blue, Table 2, M-02\" title=\"Edit name and note\">",
+          "target": [
+            "button[aria-label=\"Edit Deep blue, Table 2, M-02\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Text inside the element is not included in the accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button class=\"identity\" aria-label=\"Edit Blue wash, Table 3, M-03\" title=\"Edit name and note\">",
+          "target": [
+            "button[aria-label=\"Edit Blue wash, Table 3, M-03\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Text inside the element is not included in the accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button class=\"identity\" aria-label=\"Edit Middle blue, Teacher's sample, M-04\" title=\"Edit name and note\">",
+          "target": [
+            "article:nth-child(4) > .identity[title=\"Edit name and note\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        }
+      ]
+    }
+  ]
+}

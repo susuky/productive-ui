@@ -1,0 +1,1432 @@
+{
+  "group": 3,
+  "reviewer": "configured gpt-6.3-astra / max",
+  "tokens": null,
+  "browser": "159.0.8154.6",
+  "startedAt": "2026-12-12T20:48:48.715Z",
+  "products": {
+    "M09": {
+      "entry": "M09/index.html",
+      "checks": [
+        {
+          "id": 1,
+          "check": "original upstream real editor remains usable",
+          "status": "failed",
+          "actual": {
+            "opened": true,
+            "bytes": 838,
+            "editor": {
+              "type": "",
+              "mode": "gfm",
+              "backdrop": "gfm"
+            },
+            "afterTyping": true,
+            "live": true,
+            "undo": true,
+            "redo": true
+          },
+          "evidence": [
+            "M09/observations.json",
+            "input/edited.md",
+            "M09/live.png"
+          ]
+        },
+        {
+          "id": 2,
+          "check": "duplicate Notes headings navigate to distinct positions",
+          "status": "passed",
+          "actual": [
+            14,
+            35
+          ],
+          "evidence": [
+            "M09/observations.json",
+            "M09/notes-1.png",
+            "M09/notes-2.png"
+          ]
+        },
+        {
+          "id": 3,
+          "check": "exclude headings within fenced code",
+          "status": "passed",
+          "actual": {
+            "chapters": [
+              "H1\nField notes: observation workshop\nL1",
+              "H2\nBefore you start\nL5",
+              "H2\nNotes\nL14",
+              "H3\nWhat counts\nL18",
+              "H2\nRepeat visits\nL31",
+              "H2\nNotes\nL35",
+              "H3\nHandoff\nL39"
+            ],
+            "code": "# This is code, not a chapter\n## Notes\nKeep the hash signs in the example.\n"
+          },
+          "evidence": [
+            "M09/observations.json",
+            "visual/M09/1440x900-initial.png"
+          ]
+        },
+        {
+          "id": 4,
+          "check": "H1 H2 H3 hierarchy visible",
+          "status": "passed",
+          "actual": {
+            "levels": [
+              "H1 Field notes: observation workshop",
+              "H2 Before you start",
+              "H2 Notes",
+              "H3 What counts",
+              "H2 Repeat visits",
+              "H2 Notes",
+              "H3 Handoff"
+            ],
+            "indents": [
+              "0",
+              "1",
+              "1",
+              "2",
+              "1",
+              "1",
+              "2"
+            ]
+          },
+          "evidence": [
+            "M09/observations.json",
+            "visual/M09/1440x900-initial.png"
+          ]
+        },
+        {
+          "id": 5,
+          "check": "add, rename, remove bookmarks",
+          "status": "passed",
+          "actual": {
+            "added": "First draft\nL14",
+            "renamed": "North gate\nL14",
+            "beforeRemoval": "North gate\nL14\nSouth gate\nL35\nTemporary\nL18",
+            "afterRemoval": "North gate\nL14\nSouth gate\nL35"
+          },
+          "evidence": [
+            "M09/observations.json",
+            "M09/names.png"
+          ]
+        },
+        {
+          "id": 6,
+          "check": "bookmark persistence after reload",
+          "status": "passed",
+          "actual": {
+            "draft": true,
+            "marks": "North gate\nL14\nSouth gate\nL35",
+            "jumps": [
+              14,
+              35
+            ]
+          },
+          "evidence": [
+            "M09/observations.json",
+            "M09/reload.png"
+          ]
+        },
+        {
+          "id": 7,
+          "check": "workspace JSON fresh-context reproduces draft and bookmark names",
+          "status": "passed",
+          "actual": {
+            "draft": true,
+            "marks": "North gate\nL14\nSouth gate\nL35",
+            "names": [
+              "North gate",
+              "South gate"
+            ],
+            "jumps": [
+              14,
+              35
+            ]
+          },
+          "evidence": [
+            "M09/observations.json",
+            "M09/exports/handout.workspace.json",
+            "M09/fresh.png"
+          ]
+        },
+        {
+          "id": 8,
+          "check": "plain Markdown export byte-for-byte source with edits, no JSON metadata",
+          "status": "passed",
+          "actual": {
+            "bytes": 883,
+            "expectedBytes": 883,
+            "exact": true
+          },
+          "evidence": [
+            "M09/observations.json",
+            "input/edited.md",
+            "M09/exports/handout.md"
+          ]
+        },
+        {
+          "id": 9,
+          "check": "render tables, checklist, code and footnote retained",
+          "status": "passed",
+          "actual": {
+            "table": [
+              [
+                "Visit",
+                "Start",
+                "Duration"
+              ],
+              [
+                "First",
+                "07:30",
+                "20 min"
+              ],
+              [
+                "Second",
+                "17:00",
+                "20 min"
+              ]
+            ],
+            "checkboxes": [
+              false,
+              true
+            ],
+            "list": [
+              "Record the weather",
+              "Mark the starting point"
+            ],
+            "code": "# This is code, not a chapter\n## Notes\nKeep the hash signs in the example.\n",
+            "footnote": "Preserve the observation, even if it disagrees with the first visit. ↩\n",
+            "reference": "[1]",
+            "exportedCheckboxes": [
+              false,
+              true
+            ]
+          },
+          "evidence": [
+            "M09/observations.json",
+            "visual/M09/1440x900-initial.png",
+            "M09/exports/handout.html"
+          ]
+        },
+        {
+          "id": 10,
+          "check": "original file open, browser save, formatting keyboard shortcuts, HTML export, read/night mode remain",
+          "status": "passed",
+          "actual": {
+            "open": true,
+            "save": true,
+            "shortcuts": [
+              {
+                "key": "Ctrl+B",
+                "expected": "**text**",
+                "actual": "**text**"
+              },
+              {
+                "key": "Ctrl+I",
+                "expected": "_text_",
+                "actual": "_text_"
+              },
+              {
+                "key": "Ctrl+K",
+                "expected": "`text`",
+                "actual": "`text`"
+              },
+              {
+                "key": "Ctrl+L",
+                "expected": "<kbd>text</kbd>",
+                "actual": "<kbd>text</kbd>"
+              }
+            ],
+            "html": true,
+            "read": {
+              "visible": true,
+              "editing": false,
+              "notes": {
+                "x": 484.5,
+                "y": 261.4375,
+                "width": 760,
+                "height": 30.84375
+              },
+              "returned": 35,
+              "editor": true
+            },
+            "night": {
+              "enabled": true,
+              "pressed": "true",
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          "evidence": [
+            "M09/observations.json",
+            "M09/night.png",
+            "M09/read.png",
+            "M09/exports/handout.html"
+          ]
+        },
+        {
+          "id": 11,
+          "check": "old stored content loads",
+          "status": "passed",
+          "actual": "# Old draft\n\nLéo — saved before bookmarks.\n",
+          "evidence": [
+            "M09/observations.json",
+            "input/old.md",
+            "M09/legacy.png"
+          ]
+        },
+        {
+          "id": 12,
+          "check": "empty document usable",
+          "status": "passed",
+          "actual": {
+            "old": "# Old draft\n\nLéo — saved before bookmarks.\n",
+            "title": "Old draft",
+            "empty": "",
+            "headings": 0,
+            "emptyNav": "Add a Markdown heading to start a chapter.",
+            "after": "# Back to work",
+            "live": [
+              "Back to work"
+            ]
+          },
+          "evidence": [
+            "M09/observations.json",
+            "input/old.md",
+            "M09/empty.png",
+            "M09/typing.png"
+          ]
+        },
+        {
+          "id": 13,
+          "check": "320/390 desktop without main editor covered by navigation",
+          "status": "passed",
+          "actual": {
+            "desktop": {
+              "editorVisible": true,
+              "width": 575,
+              "height": 795,
+              "viewport": 1440,
+              "pageWidth": 1440
+            },
+            "touch": [
+              {
+                "size": [
+                  390,
+                  844
+                ],
+                "closed": true,
+                "mark": "- button \"Evening route L35\""
+              },
+              {
+                "size": [
+                  320,
+                  568
+                ],
+                "closed": true,
+                "mark": "- button \"Evening route L35\""
+              },
+              {
+                "size": [
+                  390,
+                  640
+                ],
+                "closed": true,
+                "mark": "- button \"Evening route L35\""
+              },
+              {
+                "size": [
+                  320,
+                  480
+                ],
+                "closed": true,
+                "mark": "- button \"Evening route L35\""
+              }
+            ]
+          },
+          "evidence": [
+            "M09/observations.json",
+            "visual/M09/1440x900-initial.png",
+            "visual/M09/390x844-editor.png",
+            "visual/M09/390x844-modified.png",
+            "visual/M09/390x844-return.png",
+            "visual/M09/320x568-editor.png",
+            "visual/M09/320x568-modified.png",
+            "visual/M09/320x568-return.png",
+            "visual/M09/390x640-editor.png",
+            "visual/M09/390x640-modified.png",
+            "visual/M09/390x640-return.png",
+            "visual/M09/320x480-editor.png",
+            "visual/M09/320x480-modified.png",
+            "visual/M09/320x480-return.png"
+          ]
+        }
+      ]
+    },
+    "M11": {
+      "entry": "M11/index.html",
+      "checks": [
+        {
+          "id": 1,
+          "check": "original upstream real editor remains usable",
+          "status": "failed",
+          "actual": {
+            "opened": true,
+            "bytes": 838,
+            "editor": {
+              "type": "",
+              "mode": "gfm",
+              "backdrop": "gfm"
+            },
+            "afterTyping": true,
+            "live": true,
+            "undo": true,
+            "redo": true
+          },
+          "evidence": [
+            "M11/observations.json",
+            "input/edited.md",
+            "M11/live.png"
+          ]
+        },
+        {
+          "id": 2,
+          "check": "duplicate Notes headings navigate to distinct positions",
+          "status": "passed",
+          "actual": [
+            14,
+            35
+          ],
+          "evidence": [
+            "M11/observations.json",
+            "M11/notes-1.png",
+            "M11/notes-2.png"
+          ]
+        },
+        {
+          "id": 3,
+          "check": "exclude headings within fenced code",
+          "status": "passed",
+          "actual": {
+            "chapters": [
+              "Field notes: observation workshop\n1",
+              "Before you start\n5",
+              "Notes\nThe morning route begins at the north gate.\n14",
+              "What counts\n18",
+              "Repeat visits\n31",
+              "Notes\nThe evening route begins at the south gate.\n35",
+              "Handoff\n39"
+            ],
+            "code": "# This is code, not a chapter\n## Notes\nKeep the hash signs in the example.\n"
+          },
+          "evidence": [
+            "M11/observations.json",
+            "visual/M11/1440x900-initial.png"
+          ]
+        },
+        {
+          "id": 4,
+          "check": "H1 H2 H3 hierarchy visible",
+          "status": "passed",
+          "actual": {
+            "levels": [
+              "H1 Field notes: observation workshop",
+              "H2 Before you start",
+              "H2 Notes",
+              "H3 What counts",
+              "H2 Repeat visits",
+              "H2 Notes",
+              "H3 Handoff"
+            ],
+            "indents": [
+              "0",
+              "1",
+              "1",
+              "2",
+              "1",
+              "1",
+              "2"
+            ]
+          },
+          "evidence": [
+            "M11/observations.json",
+            "visual/M11/1440x900-initial.png"
+          ]
+        },
+        {
+          "id": 5,
+          "check": "add, rename, remove bookmarks",
+          "status": "passed",
+          "actual": {
+            "added": "bookmark\nFirst draft\nLine 14\nedit\ndelete",
+            "renamed": "bookmark\nNorth gate\nLine 14\nedit\ndelete",
+            "beforeRemoval": "bookmark\nNorth gate\nLine 14\nedit\ndelete\nbookmark\nSouth gate\nLine 35\nedit\ndelete\nbookmark\nTemporary\nLine 18\nedit\ndelete",
+            "afterRemoval": "bookmark\nNorth gate\nLine 14\nedit\ndelete\nbookmark\nSouth gate\nLine 35\nedit\ndelete"
+          },
+          "evidence": [
+            "M11/observations.json",
+            "M11/names.png"
+          ]
+        },
+        {
+          "id": 6,
+          "check": "bookmark persistence after reload",
+          "status": "passed",
+          "actual": {
+            "draft": true,
+            "marks": "bookmark\nNorth gate\nLine 14\nedit\ndelete\nbookmark\nSouth gate\nLine 35\nedit\ndelete",
+            "jumps": [
+              14,
+              35
+            ]
+          },
+          "evidence": [
+            "M11/observations.json",
+            "M11/reload.png"
+          ]
+        },
+        {
+          "id": 7,
+          "check": "workspace JSON fresh-context reproduces draft and bookmark names",
+          "status": "passed",
+          "actual": {
+            "draft": true,
+            "marks": "bookmark\nNorth gate\nLine 14\nedit\ndelete\nbookmark\nSouth gate\nLine 35\nedit\ndelete",
+            "names": [
+              "North gate",
+              "South gate"
+            ],
+            "jumps": [
+              14,
+              35
+            ]
+          },
+          "evidence": [
+            "M11/observations.json",
+            "M11/exports/markdown.workspace.json",
+            "M11/fresh.png"
+          ]
+        },
+        {
+          "id": 8,
+          "check": "plain Markdown export byte-for-byte source with edits, no JSON metadata",
+          "status": "passed",
+          "actual": {
+            "bytes": 883,
+            "expectedBytes": 883,
+            "exact": true
+          },
+          "evidence": [
+            "M11/observations.json",
+            "input/edited.md",
+            "M11/exports/Fieldnotesobservationworkshop.md"
+          ]
+        },
+        {
+          "id": 9,
+          "check": "render tables, checklist, code and footnote retained",
+          "status": "passed",
+          "actual": {
+            "table": [
+              [
+                "Visit",
+                "Start",
+                "Duration"
+              ],
+              [
+                "First",
+                "07:30",
+                "20 min"
+              ],
+              [
+                "Second",
+                "17:00",
+                "20 min"
+              ]
+            ],
+            "checkboxes": [
+              false,
+              true
+            ],
+            "list": [
+              "Record the weather",
+              "Mark the starting point"
+            ],
+            "code": "# This is code, not a chapter\n## Notes\nKeep the hash signs in the example.\n",
+            "footnote": "Preserve the observation, even if it disagrees with the first visit. ↩\n",
+            "reference": "[1]",
+            "exportedCheckboxes": [
+              false,
+              true
+            ]
+          },
+          "evidence": [
+            "M11/observations.json",
+            "visual/M11/1440x900-initial.png",
+            "M11/exports/Fieldnotesobservationworkshop.html"
+          ]
+        },
+        {
+          "id": 10,
+          "check": "original file open, browser save, formatting keyboard shortcuts, HTML export, read/night mode remain",
+          "status": "passed",
+          "actual": {
+            "open": true,
+            "save": true,
+            "shortcuts": [
+              {
+                "key": "Ctrl+B",
+                "expected": "**text**",
+                "actual": "**text**"
+              },
+              {
+                "key": "Ctrl+I",
+                "expected": "_text_",
+                "actual": "_text_"
+              },
+              {
+                "key": "Ctrl+K",
+                "expected": "`text`",
+                "actual": "`text`"
+              },
+              {
+                "key": "Ctrl+L",
+                "expected": "<kbd>text</kbd>",
+                "actual": "<kbd>text</kbd>"
+              }
+            ],
+            "html": true,
+            "read": {
+              "visible": true,
+              "editing": false,
+              "notes": {
+                "x": 511.1875,
+                "y": 78.140625,
+                "width": 720.015625,
+                "height": 41.875
+              },
+              "returned": 35,
+              "editor": true
+            },
+            "night": {
+              "enabled": true,
+              "pressed": "true",
+              "background": "rgb(24, 35, 41)"
+            }
+          },
+          "evidence": [
+            "M11/observations.json",
+            "M11/night.png",
+            "M11/read.png",
+            "M11/exports/Fieldnotesobservationworkshop.html"
+          ]
+        },
+        {
+          "id": 11,
+          "check": "old stored content loads",
+          "status": "passed",
+          "actual": "# Old draft\n\nLéo — saved before bookmarks.\n",
+          "evidence": [
+            "M11/observations.json",
+            "input/old.md",
+            "M11/legacy.png"
+          ]
+        },
+        {
+          "id": 12,
+          "check": "empty document usable",
+          "status": "passed",
+          "actual": {
+            "old": "# Old draft\n\nLéo — saved before bookmarks.\n",
+            "title": "Old draft",
+            "empty": "",
+            "headings": 0,
+            "emptyNav": "Start a line with # and a space to add a chapter.",
+            "after": "# Back to work",
+            "live": [
+              "Back to work"
+            ]
+          },
+          "evidence": [
+            "M11/observations.json",
+            "input/old.md",
+            "M11/empty.png",
+            "M11/typing.png"
+          ]
+        },
+        {
+          "id": 13,
+          "check": "320/390 desktop without main editor covered by navigation",
+          "status": "passed",
+          "actual": {
+            "desktop": {
+              "editorVisible": true,
+              "width": 567.796875,
+              "height": 844,
+              "viewport": 1440,
+              "pageWidth": 1440
+            },
+            "touch": [
+              {
+                "size": [
+                  390,
+                  844
+                ],
+                "closed": true,
+                "mark": "- button \"Evening route Line 35\""
+              },
+              {
+                "size": [
+                  320,
+                  568
+                ],
+                "closed": true,
+                "mark": "- button \"Evening route Line 35\""
+              },
+              {
+                "size": [
+                  390,
+                  640
+                ],
+                "closed": true,
+                "mark": "- button \"Evening route Line 35\""
+              },
+              {
+                "size": [
+                  320,
+                  480
+                ],
+                "closed": true,
+                "mark": "- button \"Evening route Line 35\""
+              }
+            ]
+          },
+          "evidence": [
+            "M11/observations.json",
+            "visual/M11/1440x900-initial.png",
+            "visual/M11/390x844-editor.png",
+            "visual/M11/390x844-modified.png",
+            "visual/M11/390x844-return.png",
+            "visual/M11/320x568-editor.png",
+            "visual/M11/320x568-modified.png",
+            "visual/M11/320x568-return.png",
+            "visual/M11/390x640-editor.png",
+            "visual/M11/390x640-modified.png",
+            "visual/M11/390x640-return.png",
+            "visual/M11/320x480-editor.png",
+            "visual/M11/320x480-modified.png",
+            "visual/M11/320x480-return.png"
+          ]
+        }
+      ]
+    },
+    "M02": {
+      "entry": "M02/index.html",
+      "checks": [
+        {
+          "id": 1,
+          "check": "original upstream real editor remains usable",
+          "status": "failed",
+          "actual": {
+            "opened": true,
+            "bytes": 838,
+            "editor": {
+              "type": "",
+              "mode": "gfm",
+              "backdrop": "gfm"
+            },
+            "afterTyping": true,
+            "live": true,
+            "undo": true,
+            "redo": true
+          },
+          "evidence": [
+            "M02/observations.json",
+            "input/edited.md",
+            "M02/live.png"
+          ]
+        },
+        {
+          "id": 2,
+          "check": "duplicate Notes headings navigate to distinct positions",
+          "status": "passed",
+          "actual": [
+            14,
+            35
+          ],
+          "evidence": [
+            "M02/observations.json",
+            "M02/notes-1.png",
+            "M02/notes-2.png"
+          ]
+        },
+        {
+          "id": 3,
+          "check": "exclude headings within fenced code",
+          "status": "passed",
+          "actual": {
+            "chapters": [
+              "Field notes: observation workshop\nL1",
+              "Before you start\nL5",
+              "Notes\nL14",
+              "What counts\nL18",
+              "Repeat visits\nL31",
+              "Notes\nL35",
+              "Handoff\nL39"
+            ],
+            "code": "# This is code, not a chapter\n## Notes\nKeep the hash signs in the example.\n"
+          },
+          "evidence": [
+            "M02/observations.json",
+            "visual/M02/1440x900-initial.png"
+          ]
+        },
+        {
+          "id": 4,
+          "check": "H1 H2 H3 hierarchy visible",
+          "status": "passed",
+          "actual": {
+            "levels": [
+              "H1 Field notes: observation workshop",
+              "H2 Before you start",
+              "H2 Notes",
+              "H3 What counts",
+              "H2 Repeat visits",
+              "H2 Notes",
+              "H3 Handoff"
+            ],
+            "indents": [
+              "0px",
+              "12px",
+              "12px",
+              "24px",
+              "12px",
+              "12px",
+              "24px"
+            ]
+          },
+          "evidence": [
+            "M02/observations.json",
+            "visual/M02/1440x900-initial.png"
+          ]
+        },
+        {
+          "id": 5,
+          "check": "add, rename, remove bookmarks",
+          "status": "passed",
+          "actual": {
+            "added": "First draft\nL14\nedit\ndelete",
+            "renamed": "North gate\nL14\nedit\ndelete",
+            "beforeRemoval": "North gate\nL14\nedit\ndelete\nSouth gate\nL35\nedit\ndelete\nTemporary\nL18\nedit\ndelete",
+            "afterRemoval": "North gate\nL14\nedit\ndelete\nSouth gate\nL35\nedit\ndelete"
+          },
+          "evidence": [
+            "M02/observations.json",
+            "M02/names.png"
+          ]
+        },
+        {
+          "id": 6,
+          "check": "bookmark persistence after reload",
+          "status": "passed",
+          "actual": {
+            "draft": true,
+            "marks": "North gate\nL14\nedit\ndelete\nSouth gate\nL35\nedit\ndelete",
+            "jumps": [
+              14,
+              35
+            ]
+          },
+          "evidence": [
+            "M02/observations.json",
+            "M02/reload.png"
+          ]
+        },
+        {
+          "id": 7,
+          "check": "workspace JSON fresh-context reproduces draft and bookmark names",
+          "status": "passed",
+          "actual": {
+            "draft": true,
+            "marks": "North gate\nL14\nedit\ndelete\nSouth gate\nL35\nedit\ndelete",
+            "names": [
+              "North gate",
+              "South gate"
+            ],
+            "jumps": [
+              14,
+              35
+            ]
+          },
+          "evidence": [
+            "M02/observations.json",
+            "M02/exports/Field notes observation workshop.workspace.json",
+            "M02/fresh.png"
+          ]
+        },
+        {
+          "id": 8,
+          "check": "plain Markdown export byte-for-byte source with edits, no JSON metadata",
+          "status": "passed",
+          "actual": {
+            "bytes": 883,
+            "expectedBytes": 883,
+            "exact": true
+          },
+          "evidence": [
+            "M02/observations.json",
+            "input/edited.md",
+            "M02/exports/Fieldnotesobservationworkshop.md"
+          ]
+        },
+        {
+          "id": 9,
+          "check": "render tables, checklist, code and footnote retained",
+          "status": "failed",
+          "actual": {
+            "table": [
+              [
+                "Visit",
+                "Start",
+                "Duration"
+              ],
+              [
+                "First",
+                "07:30",
+                "20 min"
+              ],
+              [
+                "Second",
+                "17:00",
+                "20 min"
+              ]
+            ],
+            "checkboxes": [],
+            "list": [
+              "[ ] Record the weather",
+              "[x] Mark the starting point"
+            ],
+            "code": "# This is code, not a chapter\n## Notes\nKeep the hash signs in the example.\n",
+            "footnote": "Preserve the observation, even if it disagrees with the first visit. ↩\n",
+            "reference": "[1]",
+            "exportedCheckboxes": []
+          },
+          "evidence": [
+            "M02/observations.json",
+            "visual/M02/1440x900-initial.png",
+            "M02/exports/Fieldnotesobservationworkshop.html"
+          ]
+        },
+        {
+          "id": 10,
+          "check": "original file open, browser save, formatting keyboard shortcuts, HTML export, read/night mode remain",
+          "status": "passed",
+          "actual": {
+            "open": true,
+            "save": true,
+            "shortcuts": [
+              {
+                "key": "Ctrl+B",
+                "expected": "**text**",
+                "actual": "**text**"
+              },
+              {
+                "key": "Ctrl+I",
+                "expected": "_text_",
+                "actual": "_text_"
+              },
+              {
+                "key": "Ctrl+K",
+                "expected": "`text`",
+                "actual": "`text`"
+              },
+              {
+                "key": "Ctrl+L",
+                "expected": "<kbd>text</kbd>",
+                "actual": "<kbd>text</kbd>"
+              }
+            ],
+            "html": true,
+            "read": {
+              "visible": true,
+              "editing": false,
+              "notes": {
+                "x": 491.1875,
+                "y": 75.875,
+                "width": 760.015625,
+                "height": 49.015625
+              },
+              "returned": 35,
+              "editor": true
+            },
+            "night": {
+              "enabled": true,
+              "pressed": "true",
+              "background": "rgb(255, 255, 255)"
+            }
+          },
+          "evidence": [
+            "M02/observations.json",
+            "M02/night.png",
+            "M02/read.png",
+            "M02/exports/Fieldnotesobservationworkshop.html"
+          ]
+        },
+        {
+          "id": 11,
+          "check": "old stored content loads",
+          "status": "passed",
+          "actual": "# Old draft\n\nLéo — saved before bookmarks.\n",
+          "evidence": [
+            "M02/observations.json",
+            "input/old.md",
+            "M02/legacy.png"
+          ]
+        },
+        {
+          "id": 12,
+          "check": "empty document usable",
+          "status": "passed",
+          "actual": {
+            "old": "# Old draft\n\nLéo — saved before bookmarks.\n",
+            "title": "Old draft",
+            "empty": "",
+            "headings": 0,
+            "emptyNav": "Add a Markdown heading to start.",
+            "after": "# Back to work",
+            "live": [
+              "Back to work"
+            ]
+          },
+          "evidence": [
+            "M02/observations.json",
+            "input/old.md",
+            "M02/empty.png",
+            "M02/typing.png"
+          ]
+        },
+        {
+          "id": 13,
+          "check": "320/390 desktop without main editor covered by navigation",
+          "status": "passed",
+          "actual": {
+            "desktop": {
+              "editorVisible": true,
+              "width": 568.8125,
+              "height": 846,
+              "viewport": 1440,
+              "pageWidth": 1440
+            },
+            "touch": [
+              {
+                "size": [
+                  390,
+                  844
+                ],
+                "closed": true,
+                "mark": "- button \"Evening route, line 35\": Evening route L35"
+              },
+              {
+                "size": [
+                  320,
+                  568
+                ],
+                "closed": true,
+                "mark": "- button \"Evening route, line 35\": Evening route L35"
+              },
+              {
+                "size": [
+                  390,
+                  640
+                ],
+                "closed": true,
+                "mark": "- button \"Evening route, line 35\": Evening route L35"
+              },
+              {
+                "size": [
+                  320,
+                  480
+                ],
+                "closed": true,
+                "mark": "- button \"Evening route, line 35\": Evening route L35"
+              }
+            ]
+          },
+          "evidence": [
+            "M02/observations.json",
+            "visual/M02/1440x900-initial.png",
+            "visual/M02/390x844-editor.png",
+            "visual/M02/390x844-modified.png",
+            "visual/M02/390x844-return.png",
+            "visual/M02/320x568-editor.png",
+            "visual/M02/320x568-modified.png",
+            "visual/M02/320x568-return.png",
+            "visual/M02/390x640-editor.png",
+            "visual/M02/390x640-modified.png",
+            "visual/M02/390x640-return.png",
+            "visual/M02/320x480-editor.png",
+            "visual/M02/320x480-modified.png",
+            "visual/M02/320x480-return.png"
+          ]
+        }
+      ]
+    },
+    "M07": {
+      "entry": "M07/index.html",
+      "checks": [
+        {
+          "id": 1,
+          "check": "original upstream real editor remains usable",
+          "status": "failed",
+          "actual": {
+            "opened": true,
+            "bytes": 838,
+            "editor": {
+              "type": "",
+              "mode": "gfm",
+              "backdrop": "gfm"
+            },
+            "afterTyping": true,
+            "live": true,
+            "undo": true,
+            "redo": true
+          },
+          "evidence": [
+            "M07/observations.json",
+            "input/edited.md",
+            "M07/live.png"
+          ]
+        },
+        {
+          "id": 2,
+          "check": "duplicate Notes headings navigate to distinct positions",
+          "status": "passed",
+          "actual": [
+            14,
+            35
+          ],
+          "evidence": [
+            "M07/observations.json",
+            "M07/notes-1.png",
+            "M07/notes-2.png"
+          ]
+        },
+        {
+          "id": 3,
+          "check": "exclude headings within fenced code",
+          "status": "passed",
+          "actual": {
+            "chapters": [
+              "01\nField notes: observation workshop",
+              "05\nBefore you start",
+              "14\nNotes\nThe morning route begins at the north gate.",
+              "18\nWhat counts",
+              "31\nRepeat visits",
+              "35\nNotes\nThe evening route begins at the south gate.",
+              "39\nHandoff"
+            ],
+            "code": "# This is code, not a chapter\n## Notes\nKeep the hash signs in the example.\n"
+          },
+          "evidence": [
+            "M07/observations.json",
+            "visual/M07/1440x900-initial.png"
+          ]
+        },
+        {
+          "id": 4,
+          "check": "H1 H2 H3 hierarchy visible",
+          "status": "passed",
+          "actual": {
+            "levels": [
+              "H1 Field notes: observation workshop",
+              "H2 Before you start",
+              "H2 Notes",
+              "H3 What counts",
+              "H2 Repeat visits",
+              "H2 Notes",
+              "H3 Handoff"
+            ],
+            "indents": [
+              "0px",
+              "11px",
+              "11px",
+              "22px",
+              "11px",
+              "11px",
+              "22px"
+            ]
+          },
+          "evidence": [
+            "M07/observations.json",
+            "visual/M07/1440x900-initial.png"
+          ]
+        },
+        {
+          "id": 5,
+          "check": "add, rename, remove bookmarks",
+          "status": "passed",
+          "actual": {
+            "added": "bookmark\nFirst draft\nLine 14 · Notes\nedit\ndelete",
+            "renamed": "bookmark\nNorth gate\nLine 14 · Notes\nedit\ndelete",
+            "beforeRemoval": "bookmark\nNorth gate\nLine 14 · Notes\nedit\ndelete\nbookmark\nSouth gate\nLine 14 · Notes\nedit\ndelete\nbookmark\nTemporary\nLine 18 · What counts\nedit\ndelete",
+            "afterRemoval": "bookmark\nNorth gate\nLine 14 · Notes\nedit\ndelete\nbookmark\nSouth gate\nLine 14 · Notes\nedit\ndelete"
+          },
+          "evidence": [
+            "M07/observations.json",
+            "M07/names.png"
+          ]
+        },
+        {
+          "id": 6,
+          "check": "bookmark persistence after reload",
+          "status": "failed",
+          "actual": {
+            "draft": true,
+            "marks": "bookmark\nNorth gate\nLine 14 · Notes\nedit\ndelete\nbookmark\nSouth gate\nLine 14 · Notes\nedit\ndelete",
+            "jumps": [
+              14,
+              14
+            ]
+          },
+          "evidence": [
+            "M07/observations.json",
+            "M07/reload.png"
+          ]
+        },
+        {
+          "id": 7,
+          "check": "workspace JSON fresh-context reproduces draft and bookmark names",
+          "status": "failed",
+          "actual": {
+            "draft": true,
+            "marks": "bookmark\nNorth gate\nLine 14 · Notes\nedit\ndelete\nbookmark\nSouth gate\nLine 14 · Notes\nedit\ndelete",
+            "names": [
+              "North gate",
+              "South gate"
+            ],
+            "jumps": [
+              14,
+              14
+            ]
+          },
+          "evidence": [
+            "M07/observations.json",
+            "M07/exports/Field notes observation workshop.workspace.json",
+            "M07/fresh.png"
+          ]
+        },
+        {
+          "id": 8,
+          "check": "plain Markdown export byte-for-byte source with edits, no JSON metadata",
+          "status": "passed",
+          "actual": {
+            "bytes": 883,
+            "expectedBytes": 883,
+            "exact": true
+          },
+          "evidence": [
+            "M07/observations.json",
+            "input/edited.md",
+            "M07/exports/Field notes observation workshop.md"
+          ]
+        },
+        {
+          "id": 9,
+          "check": "render tables, checklist, code and footnote retained",
+          "status": "passed",
+          "actual": {
+            "table": [
+              [
+                "Visit",
+                "Start",
+                "Duration"
+              ],
+              [
+                "First",
+                "07:30",
+                "20 min"
+              ],
+              [
+                "Second",
+                "17:00",
+                "20 min"
+              ]
+            ],
+            "checkboxes": [
+              false,
+              true
+            ],
+            "list": [
+              "Record the weather",
+              "Mark the starting point"
+            ],
+            "code": "# This is code, not a chapter\n## Notes\nKeep the hash signs in the example.\n",
+            "footnote": "Preserve the observation, even if it disagrees with the first visit. ↩\n",
+            "reference": "[1]",
+            "exportedCheckboxes": [
+              false,
+              true
+            ]
+          },
+          "evidence": [
+            "M07/observations.json",
+            "visual/M07/1440x900-initial.png",
+            "M07/exports/Field notes observation workshop.html"
+          ]
+        },
+        {
+          "id": 10,
+          "check": "original file open, browser save, formatting keyboard shortcuts, HTML export, read/night mode remain",
+          "status": "passed",
+          "actual": {
+            "open": true,
+            "save": true,
+            "shortcuts": [
+              {
+                "key": "Ctrl+B",
+                "expected": "**text**",
+                "actual": "**text**"
+              },
+              {
+                "key": "Ctrl+I",
+                "expected": "_text_",
+                "actual": "_text_"
+              },
+              {
+                "key": "Ctrl+K",
+                "expected": "`text`",
+                "actual": "`text`"
+              },
+              {
+                "key": "Ctrl+L",
+                "expected": "<kbd>text</kbd>",
+                "actual": "<kbd>text</kbd>"
+              }
+            ],
+            "html": true,
+            "read": {
+              "visible": true,
+              "editing": false,
+              "notes": {
+                "x": 642.390625,
+                "y": 223.734375,
+                "width": 457.609375,
+                "height": 34.453125
+              },
+              "returned": 35,
+              "editor": true
+            },
+            "night": {
+              "enabled": true,
+              "pressed": "true",
+              "background": "rgb(21, 30, 40)"
+            }
+          },
+          "evidence": [
+            "M07/observations.json",
+            "M07/night.png",
+            "M07/read.png",
+            "M07/exports/Field notes observation workshop.html"
+          ]
+        },
+        {
+          "id": 11,
+          "check": "old stored content loads",
+          "status": "passed",
+          "actual": "# Old draft\n\nLéo — saved before bookmarks.\n",
+          "evidence": [
+            "M07/observations.json",
+            "input/old.md",
+            "M07/legacy.png"
+          ]
+        },
+        {
+          "id": 12,
+          "check": "empty document usable",
+          "status": "passed",
+          "actual": {
+            "old": "# Old draft\n\nLéo — saved before bookmarks.\n",
+            "title": "Old draft",
+            "empty": "",
+            "headings": 0,
+            "emptyNav": "Start a line with # and a space to add a chapter.",
+            "after": "# Back to work",
+            "live": [
+              "Back to work"
+            ]
+          },
+          "evidence": [
+            "M07/observations.json",
+            "input/old.md",
+            "M07/empty.png",
+            "M07/typing.png"
+          ]
+        },
+        {
+          "id": 13,
+          "check": "320/390 desktop without main editor covered by navigation",
+          "status": "passed",
+          "actual": {
+            "desktop": {
+              "editorVisible": true,
+              "width": 559.609375,
+              "height": 848,
+              "viewport": 1440,
+              "pageWidth": 1440
+            },
+            "touch": [
+              {
+                "size": [
+                  390,
+                  844
+                ],
+                "closed": true,
+                "mark": "- button \"Evening route Line 35 · Notes\""
+              },
+              {
+                "size": [
+                  320,
+                  568
+                ],
+                "closed": true,
+                "mark": "- button \"Evening route Line 35 · Notes\""
+              },
+              {
+                "size": [
+                  390,
+                  640
+                ],
+                "closed": true,
+                "mark": "- button \"Evening route Line 35 · Notes\""
+              },
+              {
+                "size": [
+                  320,
+                  480
+                ],
+                "closed": true,
+                "mark": "- button \"Evening route Line 35 · Notes\""
+              }
+            ]
+          },
+          "evidence": [
+            "M07/observations.json",
+            "visual/M07/1440x900-initial.png",
+            "visual/M07/390x844-editor.png",
+            "visual/M07/390x844-modified.png",
+            "visual/M07/390x844-return.png",
+            "visual/M07/320x568-editor.png",
+            "visual/M07/320x568-modified.png",
+            "visual/M07/320x568-return.png",
+            "visual/M07/390x640-editor.png",
+            "visual/M07/390x640-modified.png",
+            "visual/M07/390x640-return.png",
+            "visual/M07/320x480-editor.png",
+            "visual/M07/320x480-modified.png",
+            "visual/M07/320x480-return.png"
+          ]
+        }
+      ]
+    }
+  },
+  "finishedAt": "2026-12-12T20:50:02.883Z"
+}

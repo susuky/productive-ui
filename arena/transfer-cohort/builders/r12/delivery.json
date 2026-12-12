@@ -1,0 +1,48 @@
+{
+  "entry": "app/index.html",
+  "changedFiles": [
+    "app/index.html",
+    "app/style.css",
+    "app/app.js",
+    "delivery.json"
+  ],
+  "changes": [
+    "Added scaled shelf grids, rectangular touch and pointer targets, draggable ceramic profiles, live coordinates and in-place placement feedback.",
+    "Added shelf and top-left coordinate controls, arrow-key nudges and move-only undo with history in browser saves and JSON. Notes survive undo.",
+    "Kept original seed, load, license, note dialog and local storage key. Added empty-load UI and import errors."
+  ],
+  "checks": [
+    "node --check app/app.js",
+    "Assigned guide screenshot checks and visual self-review at 1440x900, 390x844 and 320x680. No overflow, loading, console or readability warnings in final report.",
+    "Existing local v1 save, extra fields, exact clearance, same-position no-op and note retention",
+    "Original load preserved, including dimensions, IDs and notes",
+    "Mouse move, shelf transfer, cancellation, local clearance, collision and boundary rejections",
+    "Note edit/save/cancel, reload, JSON download and import in fresh browser context, two undos after reopen with notes unchanged",
+    "Keyboard moves, exact touching edge vs 1mm overlap, near and far bounds, empty input, decimal coordinates, 1 mm and Shift+10 mm key steps and keyboard undo",
+    "Malformed JSON, impossible load, empty import, empty reload/export, original file reopening",
+    "390px real Chromium touch transfer, touch cancel, invalid drag and form, no overflow, note editor at reduced viewport, reload and undo",
+    "320px real Chromium touch transfer, touch cancel, invalid drag and form, no overflow, note editor at reduced viewport, reload and undo",
+    "PASS, no page exceptions."
+  ],
+  "evidence": [
+    ".oil-ui/ceramics/before.png",
+    ".oil-ui/ceramics/shots/",
+    ".oil-ui/ceramics/check.cjs",
+    ".oil-ui/ceramics/check.log",
+    ".oil-ui/ceramics/height-error.png",
+    ".oil-ui/ceramics/mobile-rejected-390.png",
+    ".oil-ui/ceramics/touch-preview-320.png"
+  ],
+  "startedAt": "2026-12-12T17:04:28.637Z",
+  "endedAt": "2026-12-12T17:13:51.525Z",
+  "observedWorkingSeconds": 562.888,
+  "inferenceSeconds": null,
+  "assistance": "Single implementer. Used assigned oil-ui guide, its screenshot script and installed Playwright in headless Chromium. Visual and interaction self-review only, per workspace restriction on independent agents.",
+  "interruptions": [],
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  }
+}

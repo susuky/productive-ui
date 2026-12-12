@@ -1,0 +1,11 @@
+const {chromium}=require("playwright"),d=require('../app/mixtures.json');
+(async()=>{
+const b=await chromium.launch(),p=await b.newPage();
+for(const route of ['ledger','cards'])for(const width of [1050,320]){
+ await p.setViewportSize({width,height:520})
+ await p.setContent(`<style>*{box-sizing:border-box}body{margin:0;padding:14px;color:#0a243b;font:15px Arial;background:#f4f7fb}aside{background:#152b52;color:white;display:flex;gap:18px;padding:12px;flex-wrap:wrap;position:sticky;top:0;align-items:center}b{font-size:22px}section{display:grid;gap:2px}article{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:12px;align-items:center;padding:13px;background:white}label{font-size:13px}input{background:#f6faff;width:100%;padding:7px;font-size:16px;border:1px solid #aac}i{font-style:normal;color:#114fbb}div{font-size:17px;font-weight:600}small{display:block;font-size:13px;font-weight:400}main.cards{display:grid;grid-template-columns:230px 1fr;gap:20px} .cards section{grid-template-columns:1fr 1fr;gap:10px}.cards article{grid-template-columns:1fr 1fr}.cards div{grid-column:1/-1}.cards aside{height:max-content}@media(max-width:570px){main.cards{display:block}.cards section{grid-template-columns:1fr}article{grid-template-columns:1fr 1fr}div{grid-column:1/-1}.cards aside{position:static}}</style><h2>${d.title}</h2><main class="${route}"><aside>${d.stock.name}<b></b></aside><section>${d.mixtures.map((m,i)=>`<article><div>${m.name}<small>${m.note}</small></div><label>Final %<input value="${m.concentration}"></label><label>Volume mL<input value="${m.volume}"></label><i></i><span></span></article>`).join('')}</section></main>`);
+ await p.evaluate(()=>{function calc(){let left=120;for(const a of document.querySelectorAll('article')){const [c,v]=a.querySelectorAll("input");const s=c.value*v.value/12.5;left-=s;a.querySelector('i').textContent=s.toFixed(2)+' stock';a.querySelector('span').textContent=(v.value-s).toFixed(2)+' water'}document.querySelector('b').textContent=Math.abs(left).toFixed(2)+(left<0?' mL short':' mL left')} document.oninput=calc;calc()})
+ const field=p.locator('input').nth(4);await field.fill('5');await field.evaluate(e=>e.scrollIntoView({block:'center'}));await p.screenshot({path:'checks/'+route+width+'.png'})
+ if(width===320)console.log(route,await p.locator('aside').boundingBox())
+}
+await b.close()})()

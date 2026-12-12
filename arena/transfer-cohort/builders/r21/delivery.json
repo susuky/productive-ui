@@ -1,0 +1,52 @@
+{
+  "entry": "app/index.html",
+  "changedFiles": [
+    "app/index.html",
+    "app/index.css",
+    "app/index.js",
+    "app/navigation.js"
+  ],
+  "checks": [
+    "node --check app/index.js and app/navigation.js passed.",
+    "node check.cjs passed on headless Chromium with 1376px, 1200px, 390px and 320px browser contexts. Verified legacy content, live formatting with Ctrl+B, and the empty outline.",
+    "Verified a 49-heading Markdown document with repeated Exercise sections, Setext and inline formatting. Backtick and tilde fences and indented code were excluded from the navigator.",
+    "Verified Alt+O search, arrow keys and Enter; Alt+M and Alt+R; duplicate chapter jumps, night mode, returning from reading, and jumps initiated from reading.",
+    "Created, renamed and removed bookmarks, cancelled deletion, inserted text above and at an anchor, saved with Ctrl+S, reloaded the document, and imported the workspace in a fresh context with the original cursor and bookmark column.",
+    "Verified .md text equality for edited LF and untouched CRLF sources, .html rendered output without map attributes, .workspace.json download and import, malformed workspace rejection and a simulated localStorage write failure.",
+    "Mobile drawer, chapter and bookmark jumps, add/rename/remove, reading and editing, night mode, long names and workspace downloads passed at 390px and 320px.",
+    "guide/scripts/shoot.mjs passed at 1440x900, 390x844 and 320x660 with no console errors, horizontal overflow or broken images. Inspected baseline, editor, reading, drawer, add and bookmark screenshots."
+  ],
+  "observedWorkingSeconds": 566,
+  "startedAt": "2026-12-12T17:54:27Z",
+  "endedAt": "2026-12-12T18:03:52.896Z",
+  "timingBasis": "Elapsed UTC time from the first run-local command through implementation and self-checks. Inference time was not measured separately.",
+  "assistance": "One agent using the supplied oil-ui guide, supplied source, installed Playwright Chromium and guide screenshot tool. Self-reviewed only. No external workers, other design skills or independent review.",
+  "interruptions": [],
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "evidence": [
+    "check.cjs",
+    "test.log",
+    "shots.log",
+    "shots/",
+    "baseline.png",
+    "workshop.png",
+    "reader.png",
+    "drawer390.png",
+    "drawer320.png",
+    "add320.png",
+    "add390.png",
+    "marks320.png",
+    "marks390.png"
+  ],
+  "design": "Preserved the single dark toolbar and CodeMirror/preview split. A teal active location links the outline to the reading surface. On small screens navigation opens over the document. A brief highlight marks jumps and respects reduced motion.",
+  "decisions": [
+    "Browser autosave uses the legacy content slot and a workspace record. Opening a local file replaces the active browser document.",
+    "Bookmark positions use zero-based line and column values. If a replacement consumes an anchor, it moves to the start of the edit.",
+    "Upstream spell checking is opt-in because its dictionary is fetched remotely. Core navigation, preview and workspace use local resources."
+  ]
+}

@@ -1,0 +1,82 @@
+- banner:
+  - link "# Markdown Editor":
+    - /url: https://github.com/jbt/markdown-editor
+  - button "Chapters and bookmarks" [expanded]: Chapters
+  - button "Open file": Open
+  - button "Save in browser": Save
+  - button "Download"
+  - button "Read document": Read
+  - button "Night mode"
+  - button "More options"
+- main:
+  - navigation "Chapters and bookmarks":
+    - heading "Chapters" [level=2]
+    - button "Close navigator"
+    - searchbox "Find a chapter"
+    - 'button "Field notes: observation workshop 1"':
+      - strong: "Field notes: observation workshop"
+      - text: "1"
+    - button "Before you start 5"
+    - button "Notes The morning route begins at the north gate. 14"
+    - button "What counts 18"
+    - button "Repeat visits 31"
+    - button "Notes The evening route begins at the south gate. 35"
+    - button "Handoff 39"
+    - heading "Bookmarks" [level=2]
+    - button "Add bookmark": Add
+    - paragraph: Bookmark a line to return to it later.
+  - region "Markdown editor":
+    - textbox "Markdown source"
+    - text: "1 # Field notes: observation workshop 2 3 A handout for Léo, Mei and the North Bank group. 4 5 ## Before you start 6 7 Bring a pencil, a notebook and a watch. Use **the same site** on each visit. 8 9 | Visit | Start | Duration | 10 | --- | --- | --- | 11 | First | 07:30 | 20 min | 12 | Second | 17:00 | 20 min | 13 14 ## Notes 15 16 The morning route begins at the north gate. 17 18 ### What counts 19 20 - [ ] Record the weather 21 - [x] Mark the starting point 22 23 Use this literal example: 24 25 ```markdown 26 # This is code, not a chapter 27 ## Notes 28 Keep the hash signs in the example. 29 ``` 30 31 ## Repeat visits 32 33 Return to the same position and record a fresh sample. 34 35 ## Notes 36 37 The evening route begins at the south gate. 38 39 ### Handoff 40 41 Keep the two sets of notes separate. A missing entry is different from zero.[^1] 42 43 [^1]: Preserve the observation, even if it disagrees with the first visit. 44"
+  - article "Live preview":
+    - 'heading "Field notes: observation workshop" [level=1]'
+    - paragraph: A handout for Léo, Mei and the North Bank group.
+    - heading "Before you start" [level=2]
+    - paragraph:
+      - text: Bring a pencil, a notebook and a watch. Use
+      - strong: the same site
+      - text: on each visit.
+    - table:
+      - rowgroup:
+        - row "Visit Start Duration":
+          - columnheader "Visit"
+          - columnheader "Start"
+          - columnheader "Duration"
+      - rowgroup:
+        - row "First 07:30 20 min":
+          - cell "First"
+          - cell "07:30"
+          - cell "20 min"
+        - row "Second 17:00 20 min":
+          - cell "Second"
+          - cell "17:00"
+          - cell "20 min"
+    - heading "Notes" [level=2]
+    - paragraph: The morning route begins at the north gate.
+    - heading "What counts" [level=3]
+    - list:
+      - listitem:
+        - checkbox "Record the weather" [disabled]
+        - text: Record the weather
+      - listitem:
+        - checkbox "Mark the starting point" [checked] [disabled]
+        - text: Mark the starting point
+    - paragraph: "Use this literal example:"
+    - code: "# This is code, not a chapter ## Notes Keep the hash signs in the example."
+    - heading "Repeat visits" [level=2]
+    - paragraph: Return to the same position and record a fresh sample.
+    - heading "Notes" [level=2]
+    - paragraph: The evening route begins at the south gate.
+    - heading "Handoff" [level=3]
+    - paragraph:
+      - text: Keep the two sets of notes separate. A missing entry is different from zero.
+      - superscript:
+        - link "[1]":
+          - /url: "#fn1"
+    - separator
+    - list:
+      - listitem:
+        - paragraph:
+          - text: Preserve the observation, even if it disagrees with the first visit.
+          - link "↩":
+            - /url: "#fnref1"

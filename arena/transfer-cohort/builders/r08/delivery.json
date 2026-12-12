@@ -1,0 +1,29 @@
+{
+  "entry": "app/index.html",
+  "changedFiles": [
+    "app/index.html",
+    "app/index.css",
+    "app/index.js"
+  ],
+  "checks": [
+    "Baseline upstream CodeMirror 5.1.1, local file open of handout.md, live render, reader and screenshot.",
+    "Offline headless Playwright on file URL at 1320x820, 390x780 and 320x524. Sample 7 real headings, 2 Notes with context, line 35 selected, reader and add bookmark.",
+    "Rendered audit and axe on desktop, phones and both phone navigators. Final axe zero violations on these states. Interface audit reports sizing and clipping of the internal CodeMirror input; no navigator findings. Text enlargement 200% with and without root, screenshots and layout widths.",
+    "Regression journey check/flow.cjs with existing content key, Ctrl+B and live render, original checkboxes, night mode, setext and tilde fence, repeated titles, Alt+J arrow navigation, Alt+B, rename, reading jump, native markdown/html/workspace downloads. Compared original mixed line endings, Unicode and complete exported Markdown.",
+    "Fresh offline context at 320px imported the downloaded workspace data; verified insertion above bookmark, Ctrl+S, reload, bookmark jump, remove, reload, malformed import and browser write failure with successful retry.",
+    "390px preserved selection through read/edit and returned to line 35 after scrolling in reader. Renamed bookmark using CJK and emoji.",
+    "Fixed initial checklist rendering, contrast and accessible naming; reran audits. Fixed Alt+J focus returning to CodeMirror; replayed keyboard and transfer journey successfully."
+  ],
+  "start": "2026-12-12T16:43:09.090+00:00",
+  "end": "2026-12-12T16:52:51.270+00:00",
+  "observedWorkingSeconds": 582.18,
+  "assistance": "One assigned builder using supplied productive-ui guide, upstream code and installed Node/Playwright and axe. No external workers or additional agents.",
+  "interruptions": [],
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "notes": "Wall time from first workspace command to delivery. Original sources in check/original, initial pass and failures in check/first, walkthroughs and captures in check. Native input spell checking used to avoid remote dictionary requests."
+}

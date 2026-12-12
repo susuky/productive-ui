@@ -1,0 +1,4 @@
+const {entries,viewports,save,snap,pause,visible,run}=require('./shared.cjs')
+const {drag,piece}=require('./practice.cjs')
+run(async fresh=>{for(const {alias} of entries)await Promise.all(viewports.slice(1).map(async viewport=>{const errors=[],p=await fresh(alias,viewport,errors),name='visual/'+alias+'-'+viewport.join('x')+'-touch',data={alias,viewport,errors}
+try{const target=piece(p,'P01');await target.tap();await pause(p,200);await target.scrollIntoViewIfNeeded();await drag(p,target,38,0,data);await snap(p,name);data.result=await visible(p);data.newPosition=await target.getAttribute('aria-label');console.log(alias,viewport.join('x'),data.newPosition,errors)}catch(e){errors.push(e.stack||String(e))}finally{await p.context().close();save(name+'.json',data)}}))}).catch(e=>{console.error(e);process.exitCode=1})
