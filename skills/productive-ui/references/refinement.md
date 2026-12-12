@@ -2,7 +2,7 @@
 
 ## Establish what deserves to survive
 
-Start here for an existing product. Complete one ordinary task, inspect its populated reading and correction states on desktop and phone, and name the strengths to keep: readable density, stable selection, recognizable material or predictable editing.
+Use this chapter when choosing or measuring a consequential improvement to an existing product. Complete one ordinary task, inspect its populated reading and correction states on desktop and phone, and name the strengths to keep: readable density, stable selection, recognizable material or predictable editing.
 
 Infer the routine from the product and complete available work. Match the scope in [the main instructions](../SKILL.md#start-with-the-persons-work). A broad request for stronger looks and use includes both the visual choice and a consequential task improvement. Use [Art direction](art-direction.md) when composition is unresolved, [Typography](typography.md) for painted type, or [Quality frontier](quality-frontier.md) when the next valuable gain is unclear. Return to implementation after the decision.
 
