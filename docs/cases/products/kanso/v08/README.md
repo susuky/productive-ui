@@ -26,7 +26,7 @@ The independent review of iteration 12 remains **97/100**, with its long-note an
 
 Canvas tools retain their positions. **Read selected card** in the existing toolbar presents source text at **14.4–16 px** on phones while preserving all card geometry, arrows and deliberate camera state. **21/21** workflows, **10/10** history routes, **23/23** preservation checks and **11/11** new regressions pass. Normal Docker deployment preserves the original data mount.
 
-[Seven matched views](iteration-12/caseviewer-pairs.json) retain exact comparison conditions. [Iteration 11](iteration-11/README.md) supplies typed source evidence and contained drawing controls. Earlier checkpoints follow.
+[Seven matched views](https://github.com/susuky/productive-ui/blob/278e9df00264aa353c274e67cc25ed0ab9377a89/docs/cases/products/kanso/v08/iteration-12/caseviewer-pairs.json) retain exact comparison conditions. [Iteration 11](iteration-11/README.md) supplies typed source evidence and contained drawing controls. Earlier checkpoints follow.
 
 
 ## Iteration 10: direct chapters and readable research work
@@ -35,7 +35,7 @@ The [iteration 10 refinement](iteration-10/README.md) opens long-note chapters i
 
 The two-node desktop graph grows from 685.33 to 1223 px of working width, and native canvas database radios accept Space and arrow keys and save the result. Reading/card checks complete in four groups (34, 16, 21 and 20); the final supplemental replay passes 17/17. Typecheck, production build and normal deployment pass with the existing data mount.
 
-Seven matched comparisons retain their exact baseline: the first five compare iteration 9 with the final reading/card work; the final two compare the reading/card stage with its subsequent sidebar and graph changes. [Exact pair manifest](iteration-10/caseviewer-pairs.json).
+Seven matched comparisons retain their exact baseline: the first five compare iteration 9 with the final reading/card work; the final two compare the reading/card stage with its subsequent sidebar and graph changes. [Exact pair manifest](https://github.com/susuky/productive-ui/blob/278e9df00264aa353c274e67cc25ed0ab9377a89/docs/cases/products/kanso/v08/iteration-10/caseviewer-pairs.json).
 
 ## Iteration 9: return to the canvas and keep phone work readable
 
