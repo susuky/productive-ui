@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maple Hall winter supper · Seating plan</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div class="title">
+    <div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 40 40" width="24" height="24"><path fill="currentColor" d="M19 37l.3-7-10 1 1.5-3L1 20l3-1.4L2 12l7 1.6 1.3-3.3 5.1 6L13 5l4 2 3-7 3 7 4-2-2.4 11.3 5-6 1.4 3.3 7-1.6-2 6.6 3 1.4-9.8 8 1.5 3-10-1 .3 7z"/></svg> Maple Hall <span>·</span> <time datetime="2027-01-23">Jan 23, 2027</time></div>
+    <h1>Winter supper</h1>
+  </div>
+  <nav aria-label="Plan actions">
+    <button id="undo" disabled>Undo</button>
+    <button id="open">Open<span> plan</span></button>
+    <button id="download">Download<span> plan</span></button>
+    <input type="file" id="file" accept="application/json,.json" hidden aria-label="Choose a seating plan">
+  </nav>
+</header>
+<div id="error" role="alert" hidden></div>
+<section id="queue" aria-labelledby="waiting"></section>
+<section aria-labelledby="tables">
+<div class="summary"><h2 id="tables">Tables</h2><span id="count"></span><span id="hint">Select a guest to seat, move or swap</span></div>
+<aside id="action" aria-label="Selected guest" hidden></aside>
+<div id="board"></div>
+</section>
+<footer><span id="save"></span><span id="last"></span></footer>
+
+</main>
+<dialog id="picker" aria-labelledby="pick-title"></dialog>
+<div class="sr" role="status" id="announce"></div>
+<noscript>Turn on JavaScript to arrange the seating plan.</noscript>
+</body>
+</html>

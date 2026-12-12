@@ -1,0 +1,402 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/third-cohort/seating-plan/TASK.md",
+  "id": "seating-plan-candidate-2",
+  "task": "seating-plan",
+  "entry": "index.html",
+  "candidate": "docs/arena/candidates/seating-plan-candidate-2",
+  "status": "completed",
+  "cohort": "unfamiliar-domain-third-2026-12-12",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "third-fixtures-2026-12-12",
+  "arm": "productive-ui",
+  "armName": "Productive UI · art-direction revision",
+  "condition": "candidate",
+  "skillRevision": "87d1323db3dd2cccdae414ac16d62bcd4809533d",
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 2,
+  "generation": {
+    "seconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "clockOrigin": "Remote ll1 host UTC via Python datetime.now(timezone.utc)",
+    "startedAt": "2026-12-12T10:00:19.025197+00:00",
+    "finishedAt": "2026-12-12T10:10:10.793908+00:00",
+    "builderObservedWorkingSeconds": 591.769,
+    "method": "Elapsed remote UTC from before reading the brief through build, browser checks and report including tool latency.",
+    "assistance": [
+      "Coordinator prepared shared input and assigned guide before timing.",
+      "WebCodex ll1 command and image tools, Node, Chrome, Playwright, axe and assigned audit scripts."
+    ],
+    "interruptions": [
+      "One queued helper read resolved through job_get. One command rejected for invalid argument before execution was corrected. Harness setup and storage mock were corrected and rerun."
+    ]
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "seating-plan-v1",
+  "generatedAt": "2026-12-12T10:10:58.387Z",
+  "published": true,
+  "environment": {
+    "channel": "chrome",
+    "browser": "152.0.7977.82",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "entry": "index.html",
+    "protocol": "arena/third-cohort/protocol.json",
+    "states": [
+      "initial",
+      "active"
+    ],
+    "initial": "Clean origin at the local app entry with default data loaded. No saved edits, URL parameters or selections beyond the app defaults.",
+    "active": "P10 at H4, P09 at G1, P03 and P05 exchanged. Ten people seated, P11 waiting. Show the seating plan after the swap.",
+    "interaction": "Isolated Chrome contexts. Visible controls and labels, Tab traversal, touch and downloaded data. A real favorite edit precedes the rail upgrade on the same origin."
+  },
+  "checks": [
+    {
+      "key": "initial",
+      "name": "On a clean origin identify all three tables and their 12 places. Eight of the eleven guests are seated exactly as in supper.json. P09, P10 and P11 are waiting. W4, H4, G1 and G4 are vacant. W1, H1 and G1 are aisle places.",
+      "status": "passed",
+      "seconds": 0.134
+    },
+    {
+      "key": "names",
+      "name": "Distinguish the two guests called Ari Lee by their parties. Seat the Choir guest P10 at H4. The Ceramics club guest P01 stays at W2, and P09 and P11 remain waiting.",
+      "status": "passed",
+      "seconds": 0.317
+    },
+    {
+      "key": "restrictions",
+      "name": "Try seating P09 at empty G4 and P11 at occupied H4. Both are unavailable or refused with an understandable reason. No assignments change. Seat P09 at aisle place G1.",
+      "status": "unassessed",
+      "detail": "Locate place G1 (2 matches)",
+      "seconds": 0.545
+    },
+    {
+      "key": "swap",
+      "name": "Attempt to swap P03 at W3 with P02 at W1. Moving P02 away from an aisle is prevented and neither placement changes. Swap P03 with P05 at H2. P03 now has H2 and P05 has W3. All other assignments are intact.",
+      "status": "unassessed",
+      "detail": "Stopped at restrictions. Locate place G1 (2 matches)"
+    },
+    {
+      "key": "move",
+      "name": "Reload and confirm the ten assignments and waiting P11. Move P10 from H4 to vacant G4. H4 becomes empty. There is exactly one Choir guest called Ari Lee and that person is at G4.",
+      "status": "unassessed",
+      "detail": "Stopped at restrictions. Locate place G1 (2 matches)"
+    },
+    {
+      "key": "undo",
+      "name": "Reload and undo the move once. P10 is at H4 again, G4 is free, the earlier P03 and P05 exchange remains and P09 is still at G1.",
+      "status": "unassessed",
+      "detail": "Stopped at restrictions. Locate place G1 (2 matches)"
+    },
+    {
+      "key": "unseat",
+      "name": "Take P03 off H2. The guest stays on the waiting list with P11. H2 is free, P05 stays at W3 and nine guests are seated.",
+      "status": "unassessed",
+      "detail": "Stopped at restrictions. Locate place G1 (2 matches)"
+    },
+    {
+      "key": "finish",
+      "name": "Seat P11 at H2 and P03 at W4. After a reload all eleven guests have unique places, the only vacancy is G4 and the waiting list is empty.",
+      "status": "unassessed",
+      "detail": "Stopped at restrictions. Locate place G1 (2 matches)"
+    },
+    {
+      "key": "download",
+      "name": "Download JSON. Compare every original field and list order with supper.json. Only these guest placements change from the original file: P03 W4, P05 W3, P09 G1, P10 H4, P11 H2. Preserve every note including quotes, line breaks and accents.",
+      "status": "unassessed",
+      "detail": "Stopped at restrictions. Locate place G1 (2 matches)"
+    },
+    {
+      "key": "open",
+      "name": "Import the downloaded file on a clean origin, then reload. Recover all eleven assignments. Move P11 from H2 to G4. Download again and verify that only P11 changed from the transferred plan.",
+      "status": "unassessed",
+      "detail": "Stopped at restrictions. Locate place G1 (2 matches)"
+    },
+    {
+      "key": "keyboard",
+      "name": "On a fresh plan, use only the keyboard to seat the Choir guest Ari Lee at H4, move them to W4 and undo that move. Verify H4 and visible focus on clearly named controls.",
+      "status": "unassessed",
+      "detail": "Select Ari Lee of Choir (5 matches)",
+      "seconds": 0.685
+    },
+    {
+      "key": "responsive",
+      "name": "At 1440×900, 390×640 and 320×480 reproduce the active state from a fresh plan, unseat P03, undo the change and reach both file actions. Identify the guest, table and place without hover or page-wide horizontal scrolling. Use touch on both narrow views.",
+      "status": "unassessed",
+      "detail": "Locate place G1 (2 matches)",
+      "seconds": 2.193
+    }
+  ],
+  "observations": {
+    "actions": [
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Ari Lee Choir\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Kim Moss Gardeners Needs aisle\""
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Ari Lee Choir\""
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+      },
+      {
+        "view": "mobile",
+        "mode": "touch",
+        "action": "- button \"Kim Moss Gardeners Needs aisle\""
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Ari Lee Choir\""
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+      },
+      {
+        "view": "short",
+        "mode": "touch",
+        "action": "- button \"Kim Moss Gardeners Needs aisle\""
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"Ari Lee Choir\""
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"Ari Lee Choir\"",
+        "tabs": 4,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "keyboard",
+        "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+      },
+      {
+        "mode": "keyboard",
+        "focus": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\"",
+        "tabs": 10,
+        "visible": true,
+        "ring": true,
+        "styleChange": true
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download plan\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Ari Lee Choir\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"H4 Empty Seat · Hearth Seat Ari Lee (Choir) at H4\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download plan\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Kim Moss Gardeners Needs aisle\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Sam O’Neill Hosts\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Download plan\""
+      },
+      {
+        "view": "desktop",
+        "mode": "mouse",
+        "action": "- button \"Kim Moss Gardeners Needs aisle\""
+      }
+    ],
+    "downloads": [
+      {
+        "path": "downloads/seating-plan-candidate-2-initial.json",
+        "filename": "maple-hall-2027-01-23.json"
+      },
+      {
+        "path": "downloads/seating-plan-candidate-2-names.json",
+        "filename": "maple-hall-2027-01-23.json"
+      },
+      {
+        "path": "downloads/seating-plan-candidate-2-refused.json",
+        "filename": "maple-hall-2027-01-23.json"
+      }
+    ],
+    "workflows": [
+      {
+        "view": "desktop",
+        "stage": "responsive",
+        "status": "unassessed",
+        "detail": "Locate place G1 (2 matches)"
+      },
+      {
+        "view": "mobile",
+        "stage": "responsive",
+        "status": "unassessed",
+        "detail": "Locate place G1 (2 matches)"
+      },
+      {
+        "view": "short",
+        "stage": "responsive",
+        "status": "unassessed",
+        "detail": "Locate place G1 (2 matches)"
+      },
+      {
+        "view": "desktop",
+        "stage": "keyboard",
+        "status": "unassessed",
+        "detail": "Select Ari Lee of Choir (5 matches)"
+      }
+    ],
+    "infrastructure": [],
+    "desktop": {
+      "overflowPx": 0,
+      "activeReached": false,
+      "activeOverflowPx": 0
+    },
+    "unresolved": [
+      {
+        "step": "responsive",
+        "view": "desktop",
+        "mode": "mouse",
+        "visible": "- main:\n  - text: Maple Hall ·\n  - time: Jan 23, 2027\n  - heading \"Winter supper\" [level=1]\n  - navigation \"Plan actions\":\n    - button \"Undo Ari Lee (Choir) · Waiting → H4\": Undo\n    - button \"Open plan\"\n    - button \"Download plan\"\n  - region \"Waiting 2\":\n    - heading \"Waiting 2\" [level=2]\n    - button \"Kim Moss Gardeners Needs aisle\" [pressed]\n    - button \"Sam O’Neill Hosts\"\n  - region \"Tables\":\n    - complementary \"Selected guest\":\n      - strong: Kim Moss · Waiting\n      - text: Gardeners · Needs aisle\n      - button \"Cancel selection\"\n      - paragraph: Aisle only. Choose an empty place.\n      - button \"Seat at Garden G1\"\n    - region \"Window\":\n      - heading \"Window\" [level=3]\n      - text: 3 of 4 seated\n      - button \"W1 Aisle Éva Martin Ceramics club Occupied · Window W1 is occupied by Éva Martin (Ceramics club). Choose an empty place.\" [disabled]\n      - button \"W2 Ari Lee Ceramics club Off aisle · Window Kim Moss needs an aisle place. W2 is not on the aisle.\" [disabled]\n      - button \"W3 Inez Park Gardeners Off aisle · Window Kim Moss needs an aisle place. W3 is not on the aisle.\" [disabled]\n      - button \"W4 Empty Off aisle · Window Kim Moss needs an aisle place. W4 is not on the aisle.\" [disabled]\n    - region \"Hearth\":\n      - heading \"Hearth\" [level=3]\n      - text: 4 of 4 seated\n      - button \"H1 Aisle Theo Silva Hosts Occupied · Hearth H1 is occupied by Theo Silva (Hosts). Choose an empty place.\" [disabled]\n      - button \"H2 Ravi Shah Choir Off aisle · Hearth Kim Moss needs an aisle place. H2 is not on the aisle.\" [disabled]\n      - button \"H3 Meg Chen Choir Off aisle · Hearth Kim Moss needs an aisle place. H3 is not on the aisle.\" [disabled]\n      - button \"H4 Ari Lee Choir Off aisle · Hearth Kim Moss needs an aisle place. H4 is not on the aisle.\" [disabled]\n    - region \"Garden\":\n      - heading \"Garden\" [level=3]\n      - text: 2 of 4 seated\n      - button \"G1 Aisle Empty Seat · Garden Seat Kim Moss (Gardeners) at G1\"\n      - button \"G2 Niko Díaz Hosts Off aisle · Garden Kim Moss needs an aisle place. G2 is not on the aisle.\" [disabled]\n      - button \"G3 Jo Bell Gardeners Off aisle · Garden Kim Moss needs an aisle place. G3 is not on the aisle.\" [disabled]\n      - button \"G4 Empty Off aisle · Garden Kim Moss needs an aisle place. G4 is not on the aisle.\" [disabled]\n  - text: Saved in this browser Ari Lee (Choir) · Waiting → H4\n- status: Kim Moss (Gardeners) selected. Aisle only. Choose an empty place."
+      },
+      {
+        "step": "responsive",
+        "view": "mobile",
+        "mode": "touch",
+        "visible": "- main:\n  - text: Maple Hall ·\n  - time: Jan 23, 2027\n  - heading \"Winter supper\" [level=1]\n  - navigation \"Plan actions\":\n    - button \"Undo Ari Lee (Choir) · Waiting → H4\": Undo\n    - button \"Open plan\": Open\n    - button \"Download plan\": Download\n  - region \"Waiting 2\":\n    - heading \"Waiting 2\" [level=2]\n    - button \"Kim Moss Gardeners Needs aisle\" [pressed]\n    - button \"Sam O’Neill Hosts\"\n  - region \"Tables\":\n    - heading \"Tables\" [level=2]\n    - text: 9 seated · 3 empty Choose a highlighted place\n    - complementary \"Selected guest\":\n      - strong: Kim Moss · Waiting\n      - text: Gardeners · Needs aisle\n      - button \"Cancel selection\"\n      - paragraph: Aisle only. Choose an empty place.\n      - button \"Seat at Garden G1\"\n    - region \"Window\":\n      - heading \"Window\" [level=3]\n      - text: 3 of 4 seated\n      - button \"W1 Aisle Éva Martin Ceramics club Occupied · Window W1 is occupied by Éva Martin (Ceramics club). Choose an empty place.\" [disabled]\n      - button \"W2 Ari Lee Ceramics club Off aisle · Window Kim Moss needs an aisle place. W2 is not on the aisle.\" [disabled]\n      - button \"W3 Inez Park Gardeners Off aisle · Window Kim Moss needs an aisle place. W3 is not on the aisle.\" [disabled]\n      - button \"W4 Empty Off aisle · Window Kim Moss needs an aisle place. W4 is not on the aisle.\" [disabled]\n    - region \"Hearth\":\n      - heading \"Hearth\" [level=3]\n      - text: 4 of 4 seated\n      - button \"H1 Aisle Theo Silva Hosts Occupied · Hearth H1 is occupied by Theo Silva (Hosts). Choose an empty place.\" [disabled]\n      - button \"H2 Ravi Shah Choir Off aisle · Hearth Kim Moss needs an aisle place. H2 is not on the aisle.\" [disabled]\n      - button \"H3 Meg Chen Choir Off aisle · Hearth Kim Moss needs an aisle place. H3 is not on the aisle.\" [disabled]\n      - button \"H4 Ari Lee Choir Off aisle · Hearth Kim Moss needs an aisle place. H4 is not on the aisle.\" [disabled]\n    - region \"Garden\":\n      - heading \"Garden\" [level=3]\n      - text: 2 of 4 seated\n      - button \"G1 Aisle Empty Seat · Garden Seat Kim Moss (Gardeners) at G1\"\n      - button \"G2 Niko Díaz Hosts Off aisle · Garden Kim Moss needs an aisle place. G2 is not on the aisle.\" [disabled]\n      - button \"G3 Jo Bell Gardeners Off aisle · Garden Kim Moss needs an aisle place. G3 is not on the aisle.\" [disabled]\n      - button \"G4 Empty Off aisle · Garden Kim Moss needs an aisle place. G4 is not on the aisle.\" [disabled]\n  - text: Saved in this browser Ari Lee (Choir) · Waiting → H4\n- status: Kim Moss (Gardeners) selected. Aisle only. Choose an empty place."
+      },
+      {
+        "step": "responsive",
+        "view": "short",
+        "mode": "touch",
+        "visible": "- main:\n  - text: Maple Hall ·\n  - time: Jan 23, 2027\n  - heading \"Winter supper\" [level=1]\n  - navigation \"Plan actions\":\n    - button \"Undo Ari Lee (Choir) · Waiting → H4\": Undo\n    - button \"Open plan\": Open\n    - button \"Download plan\": Download\n  - region \"Waiting 2\":\n    - heading \"Waiting 2\" [level=2]\n    - button \"Kim Moss Gardeners Needs aisle\" [pressed]\n    - button \"Sam O’Neill Hosts\"\n  - region \"Tables\":\n    - heading \"Tables\" [level=2]\n    - text: 9 seated · 3 empty Choose a highlighted place\n    - complementary \"Selected guest\":\n      - strong: Kim Moss · Waiting\n      - text: Gardeners · Needs aisle\n      - button \"Cancel selection\"\n      - paragraph: Aisle only. Choose an empty place.\n      - button \"Seat at Garden G1\"\n    - region \"Window\":\n      - heading \"Window\" [level=3]\n      - text: 3 of 4 seated\n      - button \"W1 Aisle Éva Martin Ceramics club Occupied · Window W1 is occupied by Éva Martin (Ceramics club). Choose an empty place.\" [disabled]\n      - button \"W2 Ari Lee Ceramics club Off aisle · Window Kim Moss needs an aisle place. W2 is not on the aisle.\" [disabled]\n      - button \"W3 Inez Park Gardeners Off aisle · Window Kim Moss needs an aisle place. W3 is not on the aisle.\" [disabled]\n      - button \"W4 Empty Off aisle · Window Kim Moss needs an aisle place. W4 is not on the aisle.\" [disabled]\n    - region \"Hearth\":\n      - heading \"Hearth\" [level=3]\n      - text: 4 of 4 seated\n      - button \"H1 Aisle Theo Silva Hosts Occupied · Hearth H1 is occupied by Theo Silva (Hosts). Choose an empty place.\" [disabled]\n      - button \"H2 Ravi Shah Choir Off aisle · Hearth Kim Moss needs an aisle place. H2 is not on the aisle.\" [disabled]\n      - button \"H3 Meg Chen Choir Off aisle · Hearth Kim Moss needs an aisle place. H3 is not on the aisle.\" [disabled]\n      - button \"H4 Ari Lee Choir Off aisle · Hearth Kim Moss needs an aisle place. H4 is not on the aisle.\" [disabled]\n    - region \"Garden\":\n      - heading \"Garden\" [level=3]\n      - text: 2 of 4 seated\n      - button \"G1 Aisle Empty Seat · Garden Seat Kim Moss (Gardeners) at G1\"\n      - button \"G2 Niko Díaz Hosts Off aisle · Garden Kim Moss needs an aisle place. G2 is not on the aisle.\" [disabled]\n      - button \"G3 Jo Bell Gardeners Off aisle · Garden Kim Moss needs an aisle place. G3 is not on the aisle.\" [disabled]\n      - button \"G4 Empty Off aisle · Garden Kim Moss needs an aisle place. G4 is not on the aisle.\" [disabled]\n  - text: Saved in this browser Ari Lee (Choir) · Waiting → H4\n- status: Kim Moss (Gardeners) selected. Aisle only. Choose an empty place."
+      },
+      {
+        "step": "keyboard",
+        "view": "desktop",
+        "mode": "keyboard",
+        "visible": "- main:\n  - text: Maple Hall ·\n  - time: Jan 23, 2027\n  - heading \"Winter supper\" [level=1]\n  - navigation \"Plan actions\":\n    - button \"Undo Ari Lee (Choir) · Waiting → H4\": Undo\n    - button \"Open plan\"\n    - button \"Download plan\"\n  - region \"Waiting 2\":\n    - heading \"Waiting 2\" [level=2]\n    - button \"Kim Moss Gardeners Needs aisle\"\n    - button \"Sam O’Neill Hosts\"\n  - region \"Tables\":\n    - heading \"Tables\" [level=2]\n    - text: 9 seated · 3 empty Select a guest to seat, move or swap\n    - region \"Window\":\n      - heading \"Window\" [level=3]\n      - text: 3 of 4 seated\n      - button \"W1 Aisle Éva Martin Ceramics club Needs aisle · Window\"\n      - button \"W2 Ari Lee Ceramics club · Window\"\n      - button \"W3 Inez Park Gardeners · Window\"\n      - button \"W4 Empty · Window\"\n    - region \"Hearth\":\n      - heading \"Hearth\" [level=3]\n      - text: 4 of 4 seated\n      - button \"H1 Aisle Theo Silva Hosts · Hearth\"\n      - button \"H2 Ravi Shah Choir · Hearth\"\n      - button \"H3 Meg Chen Choir · Hearth\"\n      - button \"H4 Ari Lee Choir · Hearth\"\n    - region \"Garden\":\n      - heading \"Garden\" [level=3]\n      - text: 2 of 4 seated\n      - button \"G1 Aisle Empty · Garden\"\n      - button \"G2 Niko Díaz Hosts · Garden\"\n      - button \"G3 Jo Bell Gardeners · Garden\"\n      - button \"G4 Empty · Garden\"\n  - text: Saved in this browser Ari Lee (Choir) · Waiting → H4\n- status: Ari Lee (Choir) · Waiting → H4\n- text: Ari Lee (Choir) · Waiting → H4"
+      },
+      {
+        "step": "restrictions",
+        "view": "desktop",
+        "mode": "mouse",
+        "visible": "- main:\n  - text: Maple Hall ·\n  - time: Jan 23, 2027\n  - heading \"Winter supper\" [level=1]\n  - navigation \"Plan actions\":\n    - button \"Undo Ari Lee (Choir) · Waiting → H4\": Undo\n    - button \"Open plan\"\n    - button \"Download plan\"\n  - region \"Waiting 2\":\n    - heading \"Waiting 2\" [level=2]\n    - button \"Kim Moss Gardeners Needs aisle\" [pressed]\n    - button \"Sam O’Neill Hosts\"\n  - region \"Tables\":\n    - complementary \"Selected guest\":\n      - strong: Kim Moss · Waiting\n      - text: Gardeners · Needs aisle\n      - button \"Cancel selection\"\n      - paragraph: Aisle only. Choose an empty place.\n      - button \"Seat at Garden G1\"\n    - region \"Window\":\n      - heading \"Window\" [level=3]\n      - text: 3 of 4 seated\n      - button \"W1 Aisle Éva Martin Ceramics club Occupied · Window W1 is occupied by Éva Martin (Ceramics club). Choose an empty place.\" [disabled]\n      - button \"W2 Ari Lee Ceramics club Off aisle · Window Kim Moss needs an aisle place. W2 is not on the aisle.\" [disabled]\n      - button \"W3 Inez Park Gardeners Off aisle · Window Kim Moss needs an aisle place. W3 is not on the aisle.\" [disabled]\n      - button \"W4 Empty Off aisle · Window Kim Moss needs an aisle place. W4 is not on the aisle.\" [disabled]\n    - region \"Hearth\":\n      - heading \"Hearth\" [level=3]\n      - text: 4 of 4 seated\n      - button \"H1 Aisle Theo Silva Hosts Occupied · Hearth H1 is occupied by Theo Silva (Hosts). Choose an empty place.\" [disabled]\n      - button \"H2 Ravi Shah Choir Off aisle · Hearth Kim Moss needs an aisle place. H2 is not on the aisle.\" [disabled]\n      - button \"H3 Meg Chen Choir Off aisle · Hearth Kim Moss needs an aisle place. H3 is not on the aisle.\" [disabled]\n      - button \"H4 Ari Lee Choir Off aisle · Hearth Kim Moss needs an aisle place. H4 is not on the aisle.\" [disabled]\n    - region \"Garden\":\n      - heading \"Garden\" [level=3]\n      - text: 2 of 4 seated\n      - button \"G1 Aisle Empty Seat · Garden Seat Kim Moss (Gardeners) at G1\"\n      - button \"G2 Niko Díaz Hosts Off aisle · Garden Kim Moss needs an aisle place. G2 is not on the aisle.\" [disabled]\n      - button \"G3 Jo Bell Gardeners Off aisle · Garden Kim Moss needs an aisle place. G3 is not on the aisle.\" [disabled]\n      - button \"G4 Empty Off aisle · Garden Kim Moss needs an aisle place. G4 is not on the aisle.\" [disabled]\n  - text: Saved in this browser Ari Lee (Choir) · Waiting → H4\n- status: Kim Moss (Gardeners) selected. Aisle only. Choose an empty place."
+      }
+    ],
+    "mobile": {
+      "overflowPx": 0,
+      "activeReached": false,
+      "activeOverflowPx": 0
+    },
+    "short": {
+      "overflowPx": 0,
+      "activeReached": false,
+      "activeOverflowPx": 0
+    }
+  },
+  "screenshots": {
+    "desktop": "images/seating-plan-candidate-2-desktop.png",
+    "mobile": "images/seating-plan-candidate-2-mobile.png",
+    "short": "images/seating-plan-candidate-2-short.png"
+  },
+  "activeScreenshots": {
+    "desktop": "images/seating-plan-candidate-2-desktop-active.png",
+    "mobile": "images/seating-plan-candidate-2-mobile-active.png",
+    "short": "images/seating-plan-candidate-2-short-active.png"
+  },
+  "visualVotes": [],
+  "consoleErrors": [],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "unassessed": 10,
+    "total": 12
+  },
+  "sourceFiles": [
+    "TASK.md",
+    "app.js",
+    "garden.svg",
+    "hearth.svg",
+    "index.html",
+    "style.css",
+    "supper.json",
+    "window.svg"
+  ],
+  "source": "candidates/seating-plan-candidate-2/index.html",
+  "runNotes": "generation/seating-plan-candidate-2.md",
+  "publication": {
+    "publishedAt": "2026-12-12T10:12:34.948Z",
+    "originalReport": "original-runs/seating-plan-candidate-2.json",
+    "originalCandidate": ".artifacts/third-runs/seating-plan-candidate-2/candidate",
+    "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+  }
+}
