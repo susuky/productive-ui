@@ -45,7 +45,7 @@ Judge each painted route against the requested quality before comparing them. It
 
 Choose a compact grammar of type, spacing, semantic color, surfaces, controls and motion. Load actual licensed assets and inspect settled fonts, mixed scripts and image crops. Preserve an existing identity when its working states earn it. Use [art direction](references/art-direction.md) for unresolved composition.
 
-Compare task effort and visual preference separately. Bring a useful comparison or action from the clearer route into the stronger-looking route's existing region, then render and operate the combination. Keep variants in development previews.
+Compare task effort and visual preference separately. If the clearest route feels generic, keep its explicit actions and borrow the stronger route’s type relationships, material and rhythm. Check the smallest screen again. Operate the combined result. Keep variants in development previews.
 
 ## Complete the ordinary journey
 
