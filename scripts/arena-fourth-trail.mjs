@@ -63,7 +63,6 @@ export async function trailSigns(fixture,h){
 
   async function verify(ui,expected,stage){
     const {p}=ui;
-    const body=norm(await text(p));
     let previous=-1;
     const images=p.locator('canvas:visible,img:visible,svg:visible');
     const groups=await images.evaluateAll((els,ids)=>els.map(el=>{
@@ -80,10 +79,6 @@ export async function trailSigns(fixture,h){
     const values=[];
     await readCodes(ui,async decode=>{
       for(const s of expected){
-        const position=body.indexOf(s.id.toLowerCase());
-        if(position<0)unknown('Locate '+s.id+' in '+stage);
-        if(position<=previous)unknown('Inspect visible stop order in '+stage);
-        previous=position;
         const candidates=groups.map((v,i)=>({...v,i})).filter(v=>v.id===s.id&&v.area>0)
           .sort((a,b)=>b.area-a.area);
         if(!candidates.length)unknown('Locate the rendered code beside '+s.id+' in '+stage);
@@ -93,6 +88,8 @@ export async function trailSigns(fixture,h){
           const {payload}=await decode(bytes);
           if(payload===null)continue;
           if(!norm(item.label).includes(norm(s.caption)))unknown('Inspect '+s.id+' caption in '+stage+': '+clean(item.label).slice(0,130));
+          assert.ok(item.i>previous,stage+' rendered sign order at '+s.id);
+          previous=item.i;
           code=payload;break;
         }
         if(code===undefined)unknown('Reader could not isolate the '+s.id+' symbol in '+stage);
@@ -152,7 +149,7 @@ export async function trailSigns(fixture,h){
     const reason=await ui.p.evaluate(()=>[...document.querySelectorAll('input:invalid,textarea:invalid')]
       .filter(el=>el.getClientRects().length).map(el=>el.validationMessage).join(' '));
     const page=await text(ui.p);
-    const message=reason||page.match(/.{0,35}(?:required|cannot be|can’t be|must|blank|missing|please enter|please add|empty|needs? (?:a |some )?(?:caption|text|content|link)).{0,50}/i)?.[0];
+    const message=reason||page.match(/.{0,35}(?:required|cannot be|can’t be|must|blank|missing|(?:please )?enter(?: a| some)? (?:caption|text|content|link|field note)|please add|empty|needs? (?:a |some )?(?:caption|text|content|link)).{0,50}/i)?.[0];
     if(!message)unknown('Inspect feedback for empty '+key);
     log(ui,{action:'Empty '+key,reason:message});
     await act(ui,await endButton(ui,'cancel'));

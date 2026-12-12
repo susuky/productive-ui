@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Friday Ladder · Canal Works Table Tennis Club</title>
+  <link rel="icon" href="paddle.svg">
+  <link rel="stylesheet" href="court.css">
+  <script type="module" src="match.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="club">
+        <img src="paddle.svg" alt="" width="60" height="56">
+        <span><strong>Canal Works</strong>Table Tennis Club</span>
+      </div>
+      <div class="tools">
+        <button id="open" aria-label="Open match from JSON" title="Open match from JSON" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V5a1 1 0 0 1 1-1h5l2.5 3H20a1 1 0 0 1 1 1v2M3 19l2.7-8H22l-2.7 8a1 1 0 0 1-1 .7H4a1 1 0 0 1-1-.7Z"/></svg>
+          <span>Open match</span>
+        </button>
+        <input type="file" accept=".json,application/json" id="file" aria-label="Open match JSON file" hidden>
+        <button id="download" aria-label="Download JSON" title="Download JSON" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg>
+          <span>Download JSON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="error" role="alert" hidden></p>
+    <div class="match" hidden>
+      <div class="context">
+        <h1 id="event"></h1>
+        <span id="table"></span>
+        <div class="game"><span id="phase"></span><strong id="game"></strong></div>
+      </div>
+      <div id="court"></div>
+      <div class="foot">
+        <span id="rules">Best of 3 <span>· First to 11, win by 2</span></span>
+        <ol aria-label="Finished games" id="history"></ol>
+        <button id="undo" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h11a6 6 0 0 1 0 12H9M9 3 3 9l6 6"/></svg>
+          <span>Undo<span> point</span></span>
+        </button>
+      </div>
+      <p id="call" class="sr" role="status"></p>
+    </div>
+  </main>
+  <template id="player">
+    <section class="player">
+      <h2><button class="name"><bdi></bdi>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15.5 5.5 3 3M4 20l4.5-1L21 6.5a1.4 1.4 0 0 0 0-2l-1.5-1.5a1.4 1.4 0 0 0-2 0L5 15.5Z"/></svg>
+      </button></h2>
+      <div class="tile">
+        <span class="flip">
+          <span class="rings" aria-hidden="true"></span>
+          <span class="score"></span>
+          <span class="summary">
+            <span class="games"></span>
+            <span class="marker"></span>
+          </span>
+        </span>
+        <button class="point"><span class="action"></span></button>
+      </div>
+    </section>
+  </template>
+  <dialog aria-labelledby="editTitle">
+    <form>
+      <h2 id="editTitle">Edit player names</h2>
+      <label class="a" for="name-a">Player A <span></span></label>
+      <input id="name-a" dir="auto" required autocomplete="off">
+      <label class="b" for="name-b">Player B <span></span></label>
+      <input id="name-b" dir="auto" required autocomplete="off">
+      <div class="actions">
+        <button type="button" id="cancel">Cancel</button>
+        <button class="save">Save names</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
