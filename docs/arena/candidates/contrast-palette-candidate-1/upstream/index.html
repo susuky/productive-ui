@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Contrast Ratio · Kestrel</title>
+	<link rel="canonical" href="https://www.siegemedia.com/contrast-ratio">
+	<link rel="stylesheet" href="style.css">
+	<link rel="shortcut icon" type="image/png" href="about:blank">
+</head>
+<body>
+	<!-- Local adaptation of Contrast Ratio. See ../SOURCE.md and MIT-LICENSE. -->
+	<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+		<symbol id="pencil" viewBox="0 0 24 24"><path d="m4 16 12-12a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1zM14 6l4 4"/></symbol>
+		<symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+		<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+		<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+	</svg>
+	<header>
+		<div class="wrap toolbar">
+			<a class="brand" href="./"><span>contrast</span> <strong>ratio</strong></a>
+			<nav aria-label="Workspace">
+				<button id="showPalette" aria-pressed="true">Palette</button>
+				<button id="showPair" aria-pressed="false">Calculator</button>
+			</nav>
+			<button id="download" class="solid" aria-label="Download JSON for all nine saved palette results" title="Download JSON for all nine saved palette results" disabled>
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></svg>
+				<span>Download JSON</span>
+			</button>
+		</div>
+	</header>
+	<main class="wrap">
+		<section id="paletteView" aria-labelledby="projectName">
+			<div class="heading">
+				<h1 id="projectName">Kestrel</h1>
+				<p id="rule">Normal text ≥ 4.5:1</p>
+				<div id="summary" aria-live="polite"></div>
+			</div>
+			<table aria-label="Text and surface contrast. Edit a header color or open a pair in the calculator." aria-describedby="rule">
+				<thead><tr id="surfacesRow"><td><div class="axis"><span>Surface →</span><span>Text ↓</span></div></td></tr></thead>
+				<tbody id="paletteRows"></tbody>
+			</table>
+			<div class="feedback" role="status" id="noticeLine"></div>
+		</section>
+		<section id="calculatorView" aria-labelledby="pairName" hidden>
+			<div class="heading">
+				<h1 id="pairName" tabindex="-1">Calculator</h1>
+				<p>Changes here stay separate from the palette.</p>
+			</div>
+			<div class="controls">
+				<div class="background">
+					<label for="background">Background</label>
+					<div class="input-wrapper">
+						<input id="backgroundColorPicker" class="color-picker" aria-label="Choose background color" type="color">
+						<input id="background" class="text-input" value="white" spellcheck="false" autocapitalize="off">
+					</div>
+					<output for="background foreground" class="rl" aria-label="Background relative luminance"></output>
+				</div>
+				<button id="swap" aria-label="Swap colors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18l-4-4M21 16H3l4 4"/></svg>Swap</button>
+				<div class="foreground">
+					<label for="foreground">Text color</label>
+					<div class="input-wrapper">
+						<input id="foregroundColorPicker" class="color-picker" aria-label="Choose text color" type="color">
+						<input id="foreground" class="text-input" value="hsla(200,0%,0%,.7)" spellcheck="false" autocapitalize="off">
+					</div>
+					<output for="background foreground" class="rl" aria-label="Text relative luminance"></output>
+				</div>
+			</div>
+			<div class="sample">
+				<section class="color-display" id="backgroundDisplay">
+					<div class="specimen" aria-hidden="true">Aa</div>
+					<p>The kestrel hovers <em>above</em> the field, then dives in a <strong>single swift motion.</strong></p>
+				</section>
+				<section class="color-display" id="foregroundDisplay" aria-label="Text color swatch"></section>
+				<output for="background foreground" class="contrast" tabindex="0" aria-live="polite" aria-label="Contrast ratio">
+					<strong>?</strong><span class="error"></span>
+				</output>
+			</div>
+			<section id="results">
+				<div><h2>Normal text</h2><output id="normalResult" for="background foreground"></output></div>
+				<div><h2>Precise contrast</h2><output for="background foreground" id="preciseContrast" aria-label="Precise contrast"></output></div>
+				<output for="background foreground" id="wcag"></output>
+			</section>
+			<p class="hint">Use ↑ or ↓ on a number in a CSS color to adjust it. Share this pair with the page URL.</p>
+		</section>
+	</main>
+	<footer class="wrap">
+		<span>By <a href="http://lea.verou.me" rel="noopener" target="_blank">Lea Verou</a> &amp; <a href="https://github.com/siege-media/contrast-ratio">contributors</a></span>
+		<a href="https://www.w3.org/TR/WCAG/#contrast-minimum" rel="noopener" target="_blank">WCAG 2.1 contrast</a>
+		<a class="siege-media-cta" href="https://www.siegemedia.com"><img src="./sm-logo.svg" alt="">Siege Media</a>
+	</footer>
+	<dialog id="editor" aria-labelledby="editTitle">
+		<form id="editForm" novalidate>
+			<h2 id="editTitle"></h2>
+			<label for="hex">Hex color</label>
+			<div class="input-wrapper">
+				<span id="chip"></span><input id="hex" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="editError" required>
+			</div>
+			<p id="editError" role="alert"></p>
+			<div id="affected"></div>
+			<div class="actions">
+				<button id="cancelEdit" type="button">Cancel</button>
+				<button class="solid" type="submit">Save color</button>
+			</div>
+		</form>
+	</dialog>
+	<script type="module" src="incrementable/incrementable.js" id="incrementable"></script>
+	<script src="color.js"></script>
+	<script src="contrast-ratio.js"></script>
+	<script src="palette.js"></script>
+</body>
+</html>
