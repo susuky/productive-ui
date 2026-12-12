@@ -1,0 +1,54 @@
+- main:
+  - region "Job details":
+    - button "Back to jobs"
+    - text: Artwork title
+    - textbox "Artwork title":
+      - /placeholder: e.g. Morning mist
+    - button "Start work"
+    - button "Delete this job"
+    - group:
+      - text: Customer and due date F-0107 Pending 12/20 due Customer
+      - textbox "Customer"
+      - text: Due date
+      - textbox "Due date": 2026-12-20
+      - text: Contact
+      - textbox "Contact":
+        - /placeholder: Phone or LINE
+      - text: Status
+      - combobox "Status":
+        - option "Pending" [selected]
+        - option "In progress"
+        - option "Ready"
+        - option "Collected"
+    - button "Add original artwork"
+    - button "Choose image"
+    - region "Dimensions and pricing":
+      - text: Width (cm)
+      - spinbutton "Width (cm)"
+      - text: Height (cm)
+      - spinbutton "Height (cm)"
+      - group "Frame and glazing":
+        - text: Frame and glazing
+        - button "Wood · Standard glass Enter size" [pressed]:
+          - text: Wood · Standard glass
+          - strong: Enter size
+        - button "Wood · Low reflection Enter size":
+          - text: Wood · Low reflection
+          - strong: Enter size
+        - button "Aluminum · Standard glass Enter size":
+          - text: Aluminum · Standard glass
+          - strong: Enter size
+        - button "Aluminum · Low reflection Enter size":
+          - text: Aluminum · Low reflection
+          - strong: Enter size
+      - group: ＋ Price breakdown
+      - text: Total incl. tax
+      - strong: NT$—
+    - group:
+      - text: − Customer notes Customer notes included in quote
+      - textbox "Customer notes included in quote":
+        - /placeholder: e.g. Keep the margins visible. Message on LINE when ready.
+    - status: Draft · Saved locally
+    - button "Job JSON"
+    - button "Download quote" [disabled]
+    - button "Save job"
