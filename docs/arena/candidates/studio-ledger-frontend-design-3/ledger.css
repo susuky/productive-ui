@@ -1,0 +1,245 @@
+:root {
+  --ink:#172442;
+  --muted:#56637e;
+  --line:#dce3ed;
+  --print:#2843c7;
+  --paper:#dae5ff;
+  --late:#b13c18;
+  --green:#096448;
+  --mast:82px;
+  color:var(--ink);
+  background:#fff;
+  font:15px/1.42 "Noto Sans", "Helvetica Neue", sans-serif;
+  font-variant-numeric:tabular-nums;
+  --offset:calc(var(--mast) + 12px);
+}
+* { box-sizing:border-box }
+body,h1,h2,h3,p { margin:0 }
+.library { position:absolute; width:0; height:0 }
+.icon { width:18px; height:18px; flex:none; stroke:currentColor; stroke-width:1.85; fill:none; stroke-linecap:round; stroke-linejoin:round }
+.sr { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+.wrap { margin-inline:auto; width:min(92%,1232px) }
+button,input,select { color:inherit; font:inherit; border:1px solid #bfcad9; background:#fff; border-radius:8px; min-height:42px }
+button,select { cursor:pointer; font-weight:600; font-size:14px }
+button { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:0 15px; white-space:nowrap }
+button:disabled { cursor:default; color:#778297; border-color:var(--line) }
+button:hover:enabled,select:hover { background:#f4f6fd; border-color:#9faccc }
+.primary { background:var(--ink); color:white; border-color:var(--ink) }
+.primary:hover:enabled { background:var(--print); border-color:var(--print) }
+:focus-visible { outline:3px solid #355bea; outline-offset:2px }
+header { position:sticky; top:0; z-index:3; background:white }
+.mast { height:var(--mast); display:flex; gap:10px; align-items:center }
+h1,h2,h3,.figure {
+  font-family:"Helvetica Neue","Nimbus Sans",Arial,sans-serif;
+  letter-spacing:-.04em; line-height:1.1;
+}
+h1 { font-size:28px; display:flex; gap:11px; align-items:center; margin-right:auto }
+h1 svg { color:var(--print); width:34px; height:34px }
+#status { text-align:right; color:var(--print); font-weight:600; font-size:14px; margin-right:6px }
+#status:empty { display:none }
+h2 { font-size:25px }
+.statement {
+  display:flex; align-items:stretch; position:relative; overflow:hidden; isolation:isolate;
+  color:#152d88; background:var(--paper); border-radius:13px;
+}
+#engraving { position:absolute; inset:0 auto 0 0; width:25%; height:100%; z-index:-1; color:#597fee }
+.summary,.sum { padding:30px clamp(22px,3vw,46px); display:flex; justify-content:center; flex-direction:column; gap:7px }
+.summary { width:25% }
+.summary h2 { font-size:26px }
+#open-count { font-size:14px; font-weight:500 }
+#totals { display:grid; grid-template-columns:repeat(3,1fr); flex:1 }
+.sum {
+  position:relative;
+  background:radial-gradient(ellipse 8px 8px at 0% 0%,white 96%,transparent 100%),
+             radial-gradient(ellipse 8px 8px at 0% 100%,white 96%,transparent 100%);
+}
+.sum:before,.sum:after { content:""; position:absolute; left:0 }
+.sum:before { inset:9px auto 9px 0; border-left:1px dashed #8fa8df }
+.sum:after { top:0; bottom:0; width:9px; transform:translateX(-100%); background:radial-gradient(ellipse 8px 8px at 100% 0%,white 96%,transparent 100%),radial-gradient(ellipse 8px 8px at 100% 100%,white 96%,transparent 100%) }
+.currency { font-size:14px; font-weight:650; color:#354ea2 }
+.figure { font-size:clamp(26px,2.44vw,36px); font-weight:bold; letter-spacing:-.035em; white-space:nowrap }
+.toolbar { display:flex; align-items:center; gap:12px; padding:27px 0 17px }
+#heading { margin-right:auto; display:flex; align-items:baseline; gap:9px }
+#count { font:500 16px "Noto Sans",sans-serif; color:var(--muted); letter-spacing:0 }
+.search,.filter { position:relative }
+.search .icon,.filter .icon { position:absolute; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none }
+.search .icon { left:13px }
+.filter .icon { right:12px }
+#search { width:272px; padding:0 10px 0 40px }
+#search::placeholder { color:#61708c }
+select { appearance:none; padding:0 40px 0 14px }
+table { border-collapse:collapse; width:100%; font-size:14px }
+th,td { text-align:left; padding:0 14px; border-bottom:1px solid var(--line) }
+th { font-weight:600; font-size:13px; height:40px; color:#4f607c; background:#f2f5fa }
+th:first-child { border-radius:8px 0 0 0 }
+th:last-child { border-radius:0 8px 0 0 }
+td { height:62px }
+tbody tr, tbody button, #reset { scroll-margin-top:var(--offset) }
+tbody tr:focus-within,tbody tr:hover { background:#f7f9ff }
+.id,.due { white-space:nowrap }
+.id { font-size:13px; color:var(--muted); font-weight:550 }
+.client { width:23%; max-width:250px }
+.edit { width:fit-content; max-width:100%; padding:0 6px; margin-left:-6px; background:none; font-size:15px; text-align:left; border:0; font-weight:650; white-space:normal; overflow-wrap:anywhere }
+.edit .icon { color:var(--muted); width:15px; height:15px }
+.edit:hover:enabled { color:var(--print); background:#edf1ff }
+.due span { color:var(--late); font-size:12px; font-weight:600; display:block }
+.badge { display:inline-flex; gap:6px; align-items:center; font-size:13px; font-weight:550 }
+.badge i { width:14px; height:14px; border-radius:50%; border:1.6px solid currentColor; display:grid; place-items:center }
+.badge.unpaid { color:var(--muted) }
+.badge.partial { color:var(--print) }
+.partial i { background:linear-gradient(to right,currentColor 50%, transparent 50%) }
+.badge.paid { color:var(--green) }
+.badge.paid i { background:currentColor }
+.badge.paid svg { width:12px; height:12px; color:white; stroke-width:3 }
+.number { text-align:right; white-space:nowrap }
+.amount,.paid { color:#42516b }
+.remaining { font-size:15px }
+.action { text-align:right; width:1%; padding-left:22px }
+.pay { border:none; min-height:38px; padding:0 13px; color:#223fbe; background:#eaf0ff; font-size:13px; gap:5px }
+.pay .icon { width:16px; height:16px; stroke-width:2.2 }
+.pay:hover:enabled { color:white; background:var(--print) }
+.pay:disabled { background:transparent; color:var(--green) }
+#empty { padding:44px 0; text-align:center; border-bottom:1px solid var(--line) }
+h3 { font-size:22px; margin-bottom:18px }
+footer { display:flex; gap:7px; align-items:center; color:var(--muted); padding:20px 0; font-size:13px }
+footer svg.icon { width:16px }
+.mobile,[hidden],.due span[hidden] { display:none }
+dialog { width:min(404px,100% - 24px); max-width:none; max-height:calc(100dvh - 24px); padding:0; border:0; border-radius:16px; box-shadow:0 12px 50px #101a3e30; color:inherit }
+dialog::backdrop { background:rgba(16,26,56,.46) }
+form { padding:26px }
+.context { color:var(--muted); margin:7px 0 22px; overflow-wrap:anywhere; max-height:4.4em; overflow:auto }
+.balance { padding:14px; background:#ecf2ff; color:#223d9c; display:flex; justify-content:space-between; margin-bottom:18px; border-radius:8px }
+form label { display:block; margin-bottom:6px; font-weight:600; font-size:14px }
+form input { width:100%; padding:0 12px; font-size:17px; min-height:46px }
+.entry { position:relative }
+#unit { position:absolute; top:50%; transform:translateY(-50%); left:14px; color:var(--muted); font-weight:600 }
+#amount { padding-left:62px }
+.error { margin-top:7px; font-size:14px; color:var(--late) }
+.error:empty { margin:0 }
+[aria-invalid="true"] { border-color:var(--late); outline-color:var(--late) }
+.controls { display:flex; gap:10px; margin-top:25px }
+.controls .primary { flex:1; background:var(--print); border-color:var(--print) }
+.controls .primary:hover { background:var(--ink) }
+@media (max-width:1150px) {
+  .wrap { width:95% }
+  th,td { padding:0 8px }
+  .action { padding-left:8px }
+  .pay { padding:0 8px }
+  .client { width:20% }
+}
+@media (max-width:1020px) {
+  :root { --mast:70px }
+  .wrap { width:92% }
+  .summary,.sum { padding:24px 15px }
+  .summary h2 { font-size:22px }
+  .figure { font-size:clamp(20px,2.86vw,27px) }
+  .toolbar { padding-top:20px }
+  .mobile { display:block }
+  thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  table,tbody { display:block }
+  tbody { border-top:1px solid var(--line) }
+  tbody tr {
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) 162px;
+    grid-template-areas:"client client id state" "amount paid remaining action" "due due due action";
+    gap:7px 0; padding:14px 0; align-items:center; border-bottom:1px solid var(--line);
+  }
+  td { display:block; height:auto; padding:0; border:0 }
+  .client { grid-area:client; width:auto; max-width:none; min-width:0 }
+  .edit { font-size:17px; min-height:38px }
+  .id { grid-area:id }
+  .due { grid-area:due; color:var(--muted); font-size:13px }
+  .due time::before { content:"Due " }
+  .due span { display:inline-block; margin-left:7px }
+  .state { grid-area:state; text-align:right }
+  .number { text-align:left }
+  .number .mobile { color:var(--muted); font-size:12px; margin:0 0 2px }
+  .number:nth-child(5) { grid-area:amount }
+  .number:nth-child(6) { grid-area:paid }
+  .number:nth-child(7) { grid-area:remaining }
+  .action { grid-area:action; width:auto; padding:0 }
+  .pay { padding:0 12px; min-height:42px }
+}
+@media (max-width:760px) {
+  :root { --mast:62px }
+  h1 { font-size:23px; gap:7px }
+  h1 svg { width:28px; height:28px }
+  .wide { display:none }
+  .mast { gap:6px }
+  .mast button { padding:0 10px; font-size:13px; gap:5px }
+  .mast:has(#status:not(:empty)) h1 { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  #status { text-align:left; margin-right:auto; font-size:13px; line-height:1.3 }
+  .statement { display:block; border-radius:10px }
+  #engraving { width:58%; height:105%; right:-40px; left:auto; opacity:.6 }
+  .summary { flex-direction:row; width:auto; align-items:center; justify-content:space-between; padding:12px 14px 0 }
+  .summary h2 { font-size:18px }
+  #open-count { font-size:12px; color:#1a3386; font-weight:600 }
+  .sum { padding:10px 14px 15px; gap:3px; background:none }
+  .sum:before,.sum:after { content:none }
+  .sum + .sum { padding-left:0 }
+  .sum:last-child { text-align:right }
+  .currency { font-size:12px }
+  .figure { font-size:clamp(16px,4.6vw,23px) }
+  .toolbar { padding:13px 0; gap:8px; position:sticky; top:var(--mast); background:white; z-index:2 }
+  #heading { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  .search { flex:1; min-width:0 }
+  #search { width:100%; padding-left:34px; font-size:16px }
+  #search::placeholder { font-size:14px }
+  .search .icon { left:10px }
+  select { padding:0 32px 0 10px; font-size:13px }
+  .filter .icon { right:9px }
+  :root { --offset:calc(var(--mast) + 76px) }
+  tbody tr {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-areas:"id id state" "client client client" "amount paid remaining" "due action action";
+    padding:12px 0; gap:0;
+  }
+  .id { letter-spacing:.01em }
+  .edit { padding:0 8px; margin-left:-8px; min-height:40px }
+  .edit .icon { width:16px; height:16px }
+  .number { padding:4px 0 11px }
+  .number:nth-child(6) { text-align:center }
+  .number:nth-child(7) { text-align:right }
+  .due { grid-column:1 / 4; grid-row:4; width:fit-content; line-height:1.35 }
+  .due span { display:block; margin:0 }
+  .action { justify-self:end }
+  .pay { min-height:40px }
+  form { padding:21px }
+}
+@media (max-width:470px) {
+  h1 { font-size:21px }
+  .mast button { min-height:38px; padding:0 9px }
+  #totals { grid-template-columns:30% 29% 41% }
+  .sum { padding:9px 12px 12px }
+  .sum:nth-child(2) { text-align:center; padding-right:0 }
+  .summary { padding:11px 12px 0 }
+  select { field-sizing:content; min-width:113px }
+  h2 { font-size:23px }
+}
+@media (max-width:369px) {
+  :root { --mast:54px }
+  h1 { font-size:19px; gap:5px }
+  h1 svg { width:23px }
+  .mast button { padding:0 7px; gap:4px; font-size:12px }
+  .mast .icon { width:15px }
+  #status { font-size:12px }
+  .figure { font-size:15px }
+  .toolbar { padding:10px 0 }
+  #search { padding-left:28px; padding-right:4px }
+  #search::placeholder { font-size:12px }
+  .search .icon { left:7px; width:15px }
+  .filter .icon { right:5px }
+  select { font-size:12px; min-width:103px; padding:0 25px 0 7px }
+  .number { font-size:12.5px }
+  .remaining { font-size:13px }
+  .due { font-size:12px }
+  .pay { padding:0 9px }
+  form { padding:18px }
+  .controls button { padding:0 11px }
+}
+@media (max-height:490px) {
+  form { padding:16px }
+  .context { margin:4px 0 13px }
+  .balance { margin-bottom:12px; padding:10px }
+  .controls { margin-top:16px }
+}
+

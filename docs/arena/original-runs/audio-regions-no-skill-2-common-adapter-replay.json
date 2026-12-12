@@ -1,0 +1,433 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/tasks/audio-regions/TASK.md",
+  "id": "audio-regions-no-skill-2-common-adapter-replay",
+  "task": "audio-regions",
+  "arm": "no-skill",
+  "condition": "no-skill",
+  "armName": "No added skill",
+  "repetition": 2,
+  "cohort": "unfamiliar-domains-2026-12-12",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "tools": [
+    "WebCodex ll1 shell and file tools",
+    "Node/Python",
+    "Playwright Chromium"
+  ],
+  "serviceMode": "local",
+  "services": [],
+  "split": "unfamiliar-at-first-generation",
+  "fixtureRevision": "domain-fixtures-2026-12-12",
+  "generation": {
+    "seconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null,
+    "meaning": "Same 600-second working target, including self-checks. Record actual elapsed, interruptions and missing usage; do not terminate an unfinished tool operation."
+  },
+  "status": "completed",
+  "skillSource": null,
+  "skillRevision": null,
+  "guidance": null,
+  "candidate": ".artifacts/arena-domains/audio-regions-no-skill-2/candidate",
+  "entry": "upstream/src/index.html",
+  "createdAt": "2026-12-12T05:10:53.525866+00:00",
+  "notes": [
+    "Common host instructions and advertised skill catalog remain visible. Only assigned fixture and selected guidance may be read.",
+    "Host collaboration does not expose token usage; no estimate is substituted.",
+    "The fixed semantic protocol is not supplied to builders."
+  ],
+  "timing": {
+    "builderObservedWorkingSeconds": 601,
+    "method": "Runner UTC wall time from the first fixture command (date -u at 2026-12-12T06:50:24Z) to writing builder-report.md, including test retries and tool waits."
+  },
+  "replayOf": "audio-regions-no-skill-2",
+  "adapterChange": "Shared Audio v1.10 replay: observed controls and actionable range-error wording. Source, task and semantic requirements unchanged.",
+  "formatVersion": 1,
+  "evaluatorRevision": "audio-regions-v1.10",
+  "published": false,
+  "generatedAt": "2026-12-12T07:50:10.148Z",
+  "environment": {
+    "browser": "152.0.7977.82",
+    "channel": "chrome",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/domain-protocol.json",
+    "entry": "upstream/src/index.html",
+    "states": [
+      "initial loaded data",
+      "after primary action with feedback"
+    ],
+    "interaction": "Fresh origins per run, fresh browser contexts per workflow. Phones use touch. Inspect downloads and reopened data."
+  },
+  "checks": [
+    {
+      "key": "upstream",
+      "name": "Real upstream editor remains with waveform and existing controls; no replacement mock.",
+      "status": "passed",
+      "seconds": 2.421
+    },
+    {
+      "key": "open-play",
+      "name": "Load sample.wav; eight-second waveform appears and play/pause still work.",
+      "status": "passed",
+      "seconds": 0.853
+    },
+    {
+      "key": "create",
+      "name": "CreateIntro region for1.0–2.5seconds from selection; exact endpoints and nonempty name retained.",
+      "status": "passed",
+      "seconds": 0.249
+    },
+    {
+      "key": "second-region",
+      "name": "CreateQuote region at4.0–5.25; both visible and selectingIntro restores1.0–2.5.",
+      "status": "passed",
+      "seconds": 0.312
+    },
+    {
+      "key": "rename",
+      "name": "RenameIntro toOpening without modifying endpoints or samples.",
+      "status": "passed",
+      "seconds": 1.323
+    },
+    {
+      "key": "delete-undo",
+      "name": "DeleteOpening then undo; exact name/start/end returns.",
+      "status": "passed",
+      "seconds": 0.143
+    },
+    {
+      "key": "reload-file",
+      "name": "Reload and reopen sample.wav; both regions retained.",
+      "status": "passed",
+      "seconds": 0.396
+    },
+    {
+      "key": "separate-file",
+      "name": "Load another filename; do not silently apply sample.wav regions to it.",
+      "status": "passed",
+      "seconds": 0.443
+    },
+    {
+      "key": "json-roundtrip",
+      "name": "Export and import preserves both region names and numerical endpoints.",
+      "status": "passed",
+      "seconds": 0.66
+    },
+    {
+      "key": "invalid-import",
+      "name": "Malformed/invalid imported regions leave existing list intact and show a useful error.",
+      "status": "passed",
+      "seconds": 0.262
+    },
+    {
+      "key": "existing-edit",
+      "name": "Existing selection/cut/undo and audio export still work on synthetic audio.",
+      "status": "passed",
+      "seconds": 0.796
+    },
+    {
+      "key": "responsive-keyboard",
+      "name": "Region controls and useful waveform reachable at the three viewports, including keyboard.",
+      "status": "passed",
+      "seconds": 0.747
+    }
+  ],
+  "screenshots": {
+    "desktop": "images/audio-regions-no-skill-2-common-adapter-replay-desktop.png",
+    "mobile": "images/audio-regions-no-skill-2-common-adapter-replay-mobile.png",
+    "short": "images/audio-regions-no-skill-2-common-adapter-replay-short.png"
+  },
+  "activeScreenshots": {
+    "desktop": "images/audio-regions-no-skill-2-common-adapter-replay-desktop-active.png",
+    "mobile": "images/audio-regions-no-skill-2-common-adapter-replay-mobile-active.png",
+    "short": "images/audio-regions-no-skill-2-common-adapter-replay-short-active.png"
+  },
+  "observations": {
+    "actions": [
+      {
+        "mode": "mouse",
+        "file": "sample.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "action": "Select Start and End",
+        "selected": [
+          1,
+          2.5
+        ]
+      },
+      {
+        "mode": "mouse",
+        "file": "sample.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "action": "Select Start and End",
+        "selected": [
+          1,
+          2.5
+        ]
+      },
+      {
+        "mode": "mouse",
+        "action": "Save region",
+        "name": "Intro"
+      },
+      {
+        "action": "Select Start and End",
+        "selected": [
+          4,
+          5.25
+        ]
+      },
+      {
+        "mode": "mouse",
+        "action": "Save region",
+        "name": "Quote"
+      },
+      {
+        "mode": "mouse",
+        "file": "sample.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "mode": "mouse",
+        "file": "sample.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "action": "Import malformed JSON",
+        "error": "Invalid JSON. Regions unchanged."
+      },
+      {
+        "action": "Import invalid JSON",
+        "error": "Invalid name or range. Regions unchanged."
+      },
+      {
+        "mode": "mouse",
+        "file": "other.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "mode": "touch",
+        "file": "sample.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "mode": "touch",
+        "action": "Save region",
+        "name": "Intro"
+      },
+      {
+        "mode": "touch",
+        "file": "sample.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "mode": "touch",
+        "action": "Save region",
+        "name": "Intro"
+      },
+      {
+        "mode": "mouse",
+        "file": "sample.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "mode": "keyboard",
+        "action": "Save region",
+        "name": "Keyboard"
+      }
+    ],
+    "downloads": [
+      {
+        "path": "downloads/audio-regions-no-skill-2-common-adapter-replay-restored.wav",
+        "filename": "audiomass-output.wav"
+      },
+      {
+        "path": "downloads/audio-regions-no-skill-2-common-adapter-replay-desktop-intro.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-no-skill-2-common-adapter-replay-two.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-no-skill-2-common-adapter-replay-before-rename.wav",
+        "filename": "audiomass-output.wav"
+      },
+      {
+        "path": "downloads/audio-regions-no-skill-2-common-adapter-replay-renamed.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-no-skill-2-common-adapter-replay-after-rename.wav",
+        "filename": "audiomass-output.wav"
+      },
+      {
+        "path": "downloads/audio-regions-no-skill-2-common-adapter-replay-deleted.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-no-skill-2-common-adapter-replay-restored.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-no-skill-2-common-adapter-replay-reopened.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-no-skill-2-common-adapter-replay-imported.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-no-skill-2-common-adapter-replay-malformed.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-no-skill-2-common-adapter-replay-invalid.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-no-skill-2-common-adapter-replay-mobile-intro.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-no-skill-2-common-adapter-replay-short-intro.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-no-skill-2-common-adapter-replay-keyboard.json",
+        "filename": "sample.wav.regions.json"
+      }
+    ],
+    "infrastructure": [],
+    "upstream": {
+      "revision": "21f5ee1362a47be6f0dbe6e4969a15e43d21b044",
+      "sources": [
+        "dist/wavesurfer.js",
+        "dist/plugin/wavesurfer.regions.js",
+        "oneup.js",
+        "app.js",
+        "keys.js",
+        "markers.js",
+        "contextmenu.js",
+        "lufs.js",
+        "ui-fx.js",
+        "ui.js",
+        "modal.js",
+        "state.js",
+        "engine.js",
+        "actions.js",
+        "drag.js",
+        "recorder.js",
+        "welcome.js",
+        "fx-pg-eq.js",
+        "fx-auto.js",
+        "local.js",
+        "id3.js",
+        "lzma.js",
+        "amss-format.js",
+        "multitrack.js",
+        "review-regions.js"
+      ]
+    },
+    "playheadPx": {
+      "start": 48,
+      "playing": 104,
+      "paused": 110,
+      "later": 110
+    },
+    "edit": {
+      "cut": "00:06:500",
+      "restored": "00:08:000",
+      "format": "WAVE",
+      "bytes": 705644
+    },
+    "desktop": {
+      "overflowPx": 0,
+      "waveform": {
+        "x": 49,
+        "y": 93,
+        "width": 1034,
+        "height": 736
+      },
+      "activeOverflowPx": 0,
+      "activeWaveform": {
+        "x": 49,
+        "y": 93,
+        "width": 1034,
+        "height": 736
+      }
+    },
+    "otherFile": {
+      "filename": "other.wav",
+      "visibleRegionCount": 0,
+      "renderedRows": [],
+      "exportDisabled": true
+    },
+    "mobile": {
+      "overflowPx": 0,
+      "waveform": {
+        "x": 49,
+        "y": 103.84375,
+        "width": 326,
+        "height": 466
+      },
+      "activeOverflowPx": 0,
+      "activeWaveform": {
+        "x": 49,
+        "y": 103.84375,
+        "width": 326,
+        "height": 261
+      }
+    },
+    "short": {
+      "overflowPx": 0,
+      "waveform": {
+        "x": 49,
+        "y": 103.84375,
+        "width": 256,
+        "height": 298
+      },
+      "activeOverflowPx": 0,
+      "activeWaveform": {
+        "x": 49,
+        "y": 103.84375,
+        "width": 256,
+        "height": 144
+      }
+    }
+  },
+  "visualVotes": [],
+  "consoleErrors": [],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  }
+}

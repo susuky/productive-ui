@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Ledger</title>
+  <link rel="stylesheet" href="ledger.css">
+  <script defer src="ledger.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6m-6-6h11a6 6 0 0 1 0 12H9" transform="translate(0,-1)"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m4 16 12-12q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="done" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <h1>
+        <svg class="logo" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor">
+          <path d="M1 7 26 1v7L1 14zm0 10 25-6v7L1 24zm0 10 25-6v7L1 34zM29 8l6-2v24l-6 2z"/>
+        </svg>
+        Studio Ledger
+      </h1>
+      <button id="undo" disabled><svg aria-hidden="true"><use href="#back"/></svg>Undo</button>
+      <button id="export" aria-label="Export all CSV" title="Export all invoices as CSV"><svg aria-hidden="true"><use href="#download"/></svg><span>Export all CSV</span></button>
+    </div>
+    <div id="status" role="status"></div>
+  </header>
+  <main class="wrap">
+    <section id="summary" aria-labelledby="summary-title">
+      <svg id="engraving" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1200 120"></svg>
+      <div class="scope">
+        <h2 id="summary-title">Outstanding <span id="scope"></span></h2>
+        <button id="late"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <dl id="totals"></dl>
+    </section>
+    <section class="book" aria-label="Invoice register">
+      <div class="tools">
+        <h2>Invoices <span id="count"></span></h2>
+        <label class="finder">
+          <svg aria-hidden="true"><use href="#search-icon"/></svg>
+          <input id="search" type="search" aria-label="Search invoices" placeholder="Search invoices" autocomplete="off">
+        </label>
+        <label class="select">
+          <span aria-hidden="true"></span><select id="filter" aria-label="Status">
+            <option value="all">All invoices</option>
+            <option value="open">Unpaid or partial</option>
+            <option value="overdue">Overdue</option>
+            <option value="partial">Partial</option>
+            <option value="unpaid">Unpaid</option>
+            <option value="paid">Paid</option>
+          </select>
+          <svg aria-hidden="true"><use href="#chevron"/></svg>
+        </label>
+      </div>
+      <table aria-label="Invoices">
+        <thead><tr><th>Invoice</th><th>Client</th><th>Due date</th><th>Amount</th><th>Paid</th><th>Remaining</th><th><span class="sr">Actions</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" hidden><h3>No matching invoices</h3><button id="clear">Clear search and filters</button></div>
+      <p class="sr" aria-live="polite" id="result"></p>
+    </section>
+  </main>
+  <template id="row">
+    <tr>
+      <th scope="row" class="ref"><span></span><small></small></th>
+      <td class="customer"><button class="edit"><span></span><svg aria-hidden="true"><use href="#edit"/></svg></button></td>
+      <td class="due"><time></time><small>Overdue</small></td>
+      <td class="amount"><span>Amount</span><bdi></bdi></td>
+      <td class="paid"><span>Paid</span><bdi></bdi></td>
+      <td class="remaining"><span>Remaining</span><bdi></bdi></td>
+      <td class="action">
+        <button class="pay"><svg aria-hidden="true"><use href="#plus"/></svg><span><span class="verb">Record </span>payment</span></button>
+        <span class="settled"><svg aria-hidden="true"><use href="#done"/></svg>Paid in full</span>
+      </td>
+    </tr>
+  </template>
+  <dialog id="payment" aria-labelledby="payment-title" aria-describedby="payment-info">
+    <form id="payment-form" novalidate>
+      <h2 id="payment-title">Record payment</h2>
+      <p id="payment-info" class="context"></p>
+      <div class="balance"><span>Remaining</span><strong id="balance"></strong></div>
+      <div class="label">
+        <label for="amount">Payment amount</label>
+        <button type="button" id="full">Pay in full</button>
+      </div>
+      <div class="money-input">
+        <span id="currency"></span>
+        <input id="amount" name="amount" required type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="currency pay-error" autofocus>
+      </div>
+      <p id="pay-error" role="alert"></p>
+      <p id="after" aria-live="polite"></p>
+      <div class="buttons">
+        <button type="button" id="cancel-payment">Cancel</button>
+        <button class="primary">Save payment</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="client" aria-labelledby="client-title" aria-describedby="client-info">
+    <form id="client-form" novalidate>
+      <h2 id="client-title">Edit client</h2>
+      <p id="client-info" class="context"></p>
+      <label for="client-name">Client name</label>
+      <input id="client-name" name="client" required autocomplete="off" aria-describedby="client-error" autofocus>
+      <p id="client-error" role="alert"></p>
+      <div class="buttons">
+        <button type="button" id="cancel-client">Cancel</button>
+        <button class="primary">Save client</button>
+      </div>
+    </form>
+  </dialog>
+  <script id="seed" type="application/json">[
+  {
+    "id": "INV-104",
+    "client": "Mina Studio",
+    "currency": "USD",
+    "amountCents": 180000,
+    "paidCents": 60000,
+    "due": "2026-11-28"
+  },
+  {
+    "id": "INV-105",
+    "client": "North & South",
+    "currency": "EUR",
+    "amountCents": 240050,
+    "paidCents": 0,
+    "due": "2026-12-18"
+  },
+  {
+    "id": "INV-106",
+    "client": "Mina Studio",
+    "currency": "USD",
+    "amountCents": 95000,
+    "paidCents": 0,
+    "due": "2026-12-08"
+  },
+  {
+    "id": "INV-107",
+    "client": "河岸設計",
+    "currency": "TWD",
+    "amountCents": 8600000,
+    "paidCents": 4300000,
+    "due": "2026-12-04"
+  },
+  {
+    "id": "INV-108",
+    "client": "Small, Good Things",
+    "currency": "EUR",
+    "amountCents": 67500,
+    "paidCents": 67500,
+    "due": "2026-11-22"
+  },
+  {
+    "id": "INV-109",
+    "client": "Tomorrow Press",
+    "currency": "USD",
+    "amountCents": 320000,
+    "paidCents": 150000,
+    "due": "2027-01-05"
+  },
+  {
+    "id": "INV-110",
+    "client": "Room 12",
+    "currency": "TWD",
+    "amountCents": 2450000,
+    "paidCents": 0,
+    "due": "2026-12-20"
+  },
+  {
+    "id": "INV-111",
+    "client": "A \"New\" Form",
+    "currency": "EUR",
+    "amountCents": 125075,
+    "paidCents": 25025,
+    "due": "2026-12-01"
+  }
+]
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+const { chromium }=require("playwright"), fs=require('fs'), path=require('path'), http=require('http');
+const config=JSON.parse(fs.readFileSync('review.json','utf8'));
+const server=http.createServer((req,res)=>{
+ const filename=path.resolve('.'+decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname));
+ if(!['A','B'].some(side=>filename.startsWith(path.resolve(side)+'/'))||!fs.existsSync(filename)||!fs.statSync(filename).isFile()){res.writeHead(404);return res.end();}
+ res.setHeader("Content-Type",({'.js':'text/javascript','.html':'text/html; charset=UTF-8','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.wav':'audio/wav','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2','.woff':'font/woff','.webp':'image/webp'})[path.extname(filename)]||'application/octet-stream');
+ fs.createReadStream(filename).pipe(res);
+});
+(async()=>{
+ await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+ const origin='http://127.0.0.1:'+server.address().port;
+ const browser=await chromium.launch({headless:true});
+ try {
+ for(const side of (process.env.SIDES||'AB')) for(const view of (process.env.VIEWS||'desktop short').split(' ')) {
+ const [width,height]=config.viewports[view];
+ const ctx=await browser.newContext({viewport:{width,height},hasTouch:view!='desktop',isMobile:view!='desktop',acceptDownloads:true,serviceWorkers:'block'});
+ await ctx.route('**/*',r=>{let u=r.request().url();return u.startsWith(origin+'/')||u.startsWith("blob:")||u.startsWith("data:")?r.continue():r.abort()});
+ const p=await ctx.newPage();p.setDefaultTimeout(2200);
+ const id=side+'-'+view,log=(...s)=>console.log(id,...s),key=k=>p.keyboard.press(k), wait=t=>p.waitForTimeout(t),body=()=>p.locator('body').innerText(), txt=t=>p.getByText(t,{exact:typeof t==='string'}).first(), role=(r,n)=>p.getByRole(r,{name:n,exact:typeof n==='string'}).first(),btn=n=>role('button',n), click=l=>view==='desktop'?l.click():l.tap(), shot=name=>p.screenshot({path:'review-'+id+'-'+name+'.png'}), visible=async()=>log((await p.locator('body').ariaSnapshot()).slice(0,4800));
+ const focus=()=>p.evaluate(()=>{const e=document.activeElement;return [e.tagName,e.getAttribute('aria-label')||e.innerText?.slice(0,35)||e.placeholder||e.type,Math.round(e.getBoundingClientRect().y)]});
+ const tab=async(n=1)=>{for(let i=0;i<n;i++){await key("Tab");log('Tab',await focus())}};
+ const csv=async l=>{const [dl]=await Promise.all([p.waitForEvent('download'),click(l)]);return fs.readFileSync(await dl.path(),'utf8')};
+ try {log('start');await p.goto(origin+'/'+config.sides[side].entry);await wait(250);
+ await journey({p,ctx,view,side,width,height,log,key,wait,body,txt,role,btn,click,shot,visible,focus,tab,csv});
+ }catch(e){log('ERROR',e.message.slice(0,700));await shot("error")}
+ finally{await ctx.close()}
+ }
+ }finally{await browser.close();server.close()}
+})().catch(e=>{console.error(e);server.close();process.exitCode=1})
+async function journey({p,ctx,view,side,width,height,log,key,wait,body,txt,role,btn,click,shot,visible,focus,tab,csv}){
+const loadAudio=async(file=path.resolve(side+'/sample.wav'))=>{
+if(await txt('OK').isVisible())await click(txt("OK"));await wait(250);await click(btn("File"));await wait(170);const [fc]=await Promise.all([p.waitForEvent('filechooser'),click(txt("Load from Computer"))]);await fc.setFiles(file);await wait(800)};
+const drag=async(f,g)=>{const x=u=>49+(width-64)*u/8,y=190;await p.mouse.move(x(f),y);await p.mouse.down();await p.mouse.move(x(g),y,{steps:20});await p.mouse.up();await wait(100)};
+const regs=async()=>log((await p.locator('body').ariaSnapshot()).split('\n').filter(t=>/region|selection|Import|Export|Undo|Save|name|passage|Start|End|textbox|Cancel|Intro|Cutaway|Opening/i.test(t)).join('\n'));
+await loadAudio();await wait(200);
+
+await key('Tab');const goto=async(re,cap=45)=>{for(let i=0;i<cap;i++){let f=await focus();if(re.test(f[1])){log("found",i,f);return true}await key("Tab")}log("not reached",re,await focus());return false};
+if(side==="A"){if(await goto(/Regions/i))await key("Enter");await wait(140)}
+if(!await goto(/Set range|Set selection/i))return;
+await key("Enter");await wait(160);log('range',await focus());
+if(!await goto(/start|number|0\.0/i,10))return;
+await key("Control+a");await p.keyboard.type('0.751');await key("Tab");log('end',await focus());await key("Control+a");await p.keyboard.type('2.125');await key("Enter");await wait(200);
+if(side==='B'){if(await goto(/Add/i,10))await key('Enter');await wait(170)}
+log('name focus',await focus());if(await p.getByRole("textbox").count()&&!await role("textbox").evaluate(e=>e===document.activeElement))await goto(/name|text/i,30);
+if(await p.getByRole("textbox").count()&&await role("textbox").evaluate(e=>e===document.activeElement)){await p.keyboard.type("Interview");await key("Enter");await wait(160);log("named",await focus());await regs();await shot("keyboard");}else{await regs()}
+
+}

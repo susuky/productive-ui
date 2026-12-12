@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>Studio Ledger</title>
+  <link rel="stylesheet" href="ledger.css">
+  <script src="ledger.js" defer></script>
+</head>
+<body>
+  <svg class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="pencil" viewBox="0 0 24 24">
+      <path d="m14.5 5.5 4 4M4 20l4.7-.7L21 7a2.8 2.8 0 0 0-4-4L4.7 15.3Z"/>
+    </symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap mast">
+      <h1>
+        <svg viewBox="0 0 40 40" aria-hidden="true" fill="currentColor">
+          <path d="M1 12 12 2h27L28 12zm0 13 11-10h27L28 25zm0 13 11-10h27L28 38z"/>
+        </svg>
+        Studio Ledger
+      </h1>
+      <output id="status" role="status"></output>
+      <button id="undo" disabled>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4-6 6 6 6M4 10h10a7 7 0 0 1 7 7v2"/></svg>
+        Undo
+      </button>
+      <button id="export" class="primary" aria-label="Export all CSV" title="Export all invoices as CSV">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>
+        <span><span class="wide">Export all </span>CSV</span>
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="statement" aria-labelledby="balance-label">
+      <svg aria-hidden="true" id="engraving" viewBox="0 0 360 172" preserveAspectRatio="xMidYMid slice"></svg>
+      <div class="summary">
+        <h2 id="balance-label">Outstanding</h2>
+        <span id="open-count"></span>
+      </div>
+      <div id="totals"></div>
+    </section>
+    <section aria-labelledby="heading">
+      <div class="toolbar">
+        <h2 id="heading">Invoices <span id="count" aria-live="polite"></span></h2>
+        <label class="search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+          <input type="search" id="search" placeholder="Client or invoice" aria-label="Search invoices" autocomplete="off">
+        </label>
+        <label class="filter">
+          <select id="filter" aria-label="Status">
+            <option value="all">All invoices</option>
+            <option value="open">Unpaid or partial</option>
+            <option value="overdue">Overdue</option>
+            <option value="unpaid">Unpaid</option>
+            <option value="partial">Partial</option>
+            <option value="paid">Paid</option>
+          </select>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+      </div>
+      <table aria-label="Invoices">
+        <thead><tr>
+          <th scope="col">Invoice</th><th scope="col">Client</th>
+          <th scope="col">Due date</th><th scope="col">Status</th>
+          <th scope="col" class="number">Amount</th>
+          <th scope="col" class="number">Paid</th>
+          <th scope="col" class="number">Remaining</th>
+          <th scope="col"><span class="sr">Actions</span></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div hidden id="empty">
+        <h3>No matching invoices</h3>
+        <button id="reset">Clear search and filters</button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zm5 17h8m-4 0v-4"/></svg>
+    Records are saved in this browser.
+  </footer>
+  <template id="invoice">
+    <tr>
+      <td class="id"></td>
+      <td class="client">
+        <button class="edit">
+          <span></span><svg class="icon" aria-hidden="true"><use href="#pencil"/></svg>
+        </button>
+      </td>
+      <td class="due"><time></time><span hidden>Overdue</span></td>
+      <td class="state"><span class="badge"><i aria-hidden="true"></i><span></span></span></td>
+      <td class="number"><span class="mobile">Amount</span><span class="amount"></span></td>
+      <td class="number"><span class="mobile">Paid</span><span class="paid"></span></td>
+      <td class="number"><span class="mobile">Remaining</span><strong class="remaining"></strong></td>
+      <td class="action">
+        <button class="pay"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg><span>Record payment</span></button>
+      </td>
+    </tr>
+  </template>
+  <dialog id="payment" aria-labelledby="payment-title" aria-describedby="payment-for">
+    <form id="payment-form" novalidate>
+      <h2 id="payment-title">Record payment</h2>
+      <p id="payment-for" class="context"></p>
+      <div class="balance">Remaining <strong id="available"></strong></div>
+      <label for="amount">Payment amount</label>
+      <div class="entry">
+        <span id="unit"></span>
+        <input type="text" name="amount" id="amount" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="unit pay-error" required autofocus>
+      </div>
+      <p class="error" id="pay-error" role="alert"></p>
+      <div class="controls">
+        <button type="submit" class="primary">Save payment</button>
+        <button type="button" id="cancel-payment">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="client" aria-labelledby="client-title" aria-describedby="client-for">
+    <form id="client-form" novalidate>
+      <h2 id="client-title">Edit client</h2>
+      <p id="client-for" class="context"></p>
+      <label for="client-name">Client name</label>
+      <input type="text" name="client" id="client-name" required aria-describedby="client-error" autocomplete="off" autofocus>
+      <p class="error" id="client-error" role="alert"></p>
+      <div class="controls">
+        <button type="submit" class="primary">Save client</button>
+        <button type="button" id="cancel-client">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
+

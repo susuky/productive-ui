@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173e31">
+  <title>Seed Library</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="botany.js"></script>
+  <script defer src="library.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap">
+      <h1>
+        <svg viewBox="0 0 42 48" width="42" height="48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M3 10 21 2l18 8v34H3Z"/><path d="M3 10h36M10 39q11-5 22 0M21 37q-1-15 8-19" />
+          <path fill="currentColor" stroke="none" d="M21 28Q19 16 32 15Q32 26 21 28M21 34Q10 34 9 22Q20 23 21 34"/>
+        </svg>
+        Seed Library
+      </h1>
+      <button type="button" id="download" aria-label="Download CSV of entire inventory" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        Download CSV
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="inventory" aria-labelledby="inventory-title">
+      <div class="tools">
+        <div class="overview">
+          <div class="caption"><h2 id="inventory-title">Inventory</h2><span id="count" role="status"></span></div>
+          <p id="totals"></p>
+        </div>
+        <div class="find">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="search" type="search" placeholder="Find a crop or variety" aria-label="Search seed lots by crop, variety, year or ID" autocomplete="off">
+          <button type="button" id="clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+      <div class="sheet">
+        <div class="columns grid" aria-hidden="true"><span>Seed lot</span><span>Initial</span><span>Given</span><span>Left</span></div>
+        <div id="lots" role="radiogroup" aria-label="Choose a seed lot"></div>
+        <div class="empty" hidden><strong>No matching lots</strong><button type="button" id="show-all">Show all lots</button></div>
+      </div>
+    </section>
+    <section class="station" aria-label="Hand out packets">
+      <div class="label">
+        <div class="plate">
+          <div class="edition"><span id="lot-id"></span><span id="year"></span></div>
+          <div id="illustration" aria-hidden="true"></div>
+          <div id="selection"><h2 id="name"></h2><span id="crop"></span></div>
+        </div>
+      </div>
+      <form id="handout" novalidate>
+        <div class="qty-head"><label for="quantity">Quantity</label><span id="available"></span></div>
+        <div class="stepper">
+          <button type="button" id="minus" aria-label="Decrease quantity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <input id="quantity" name="quantity" aria-label="Quantity of packets" required inputmode="numeric" type="number" min="1" step="1" value="1" autocomplete="off" aria-describedby="available error">
+          <button type="button" id="plus" aria-label="Increase quantity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+        </div>
+        <p id="error" role="alert"></p>
+        <button id="give" type="submit" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l4-2h5a2 2 0 0 1 0 4h-4m5-1 4-2a1.8 1.8 0 0 1 2 3l-7 5H9l-4-2H3Zm0-1v7M14 8q-6 0-6-6 6 0 6 6Zm0 0q0-5 6-6-1 6-6 6Z"/></svg>
+          Hand out packets
+        </button>
+      </form>
+      <div class="last">
+        <div class="activity" aria-live="polite" aria-atomic="true">
+          <span id="last-title"></span>
+          <strong id="last-lot"></strong>
+        </div>
+        <button type="button" id="undo" aria-label="Undo last handout" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6m-6-6h11a6 6 0 0 1 0 12" transform="translate(0 -1)"/></svg>
+          Undo
+        </button>
+      </div>
+    </section>
+  </main>
+  <div id="feedback" role="status"></div>
+</body>
+</html>

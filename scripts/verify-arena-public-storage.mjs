@@ -1,0 +1,32 @@
+import {chromium} from 'playwright';
+import {createServer} from 'node:http';
+import {readFile,mkdir,writeFile,stat} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+const siteArg=process.argv[2],out=process.argv[3];
+if(!siteArg||!out)throw Error('Usage: node scripts/verify-arena-public-storage.mjs SITE OUTPUT.json');
+const isRemote=/^https?:\/\//.test(siteArg),site=resolve(siteArg);
+const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.wav':'audio/wav','.wasm':'application/wasm'};
+const server=createServer(async(req,res)=>{try{let p=resolve(site,'.'+decodeURIComponent(new URL(req.url,'http://local').pathname));if(!p.startsWith(site+sep))throw Error('path');if((await stat(p)).isDirectory())p=resolve(p,'index.html');res.setHeader('content-type',types[extname(p)]||'application/octet-stream');res.end(await readFile(p))}catch{res.statusCode=404;res.end('Not found')}});
+if(!isRemote)await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const origin=isRemote?siteArg.replace(/\/$/,''):'http://127.0.0.1:'+server.address().port;
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const report={observedAt:new Date().toISOString(),checks:[],source:siteArg,kind:'development-validation',surface:isRemote?'published-site':'built-pages-stage'};
+try{
+ const context=await browser.newContext({viewport:{width:1440,height:900}});
+ const a=await context.newPage(),peer=await context.newPage(),other=await context.newPage();
+ const path='/arena/candidates/seed-library-candidate-2/';
+ await a.goto(origin+path);await peer.goto(origin+path);
+ await a.locator('#LOT-02').click();await a.locator('#quantity').fill('3');await a.getByRole('button',{name:'Give packets',exact:true}).click();
+ await peer.waitForFunction(()=>document.querySelector('#LOT-02 .left')?.textContent==='15',null,{timeout:1500}).catch(()=>{});
+ const local=await a.locator('#LOT-02 .left').innerText(),remote=await peer.locator('#LOT-02 .left').innerText();
+ report.checks.push({name:'Same preview updates its second tab after a real handout',expected:{local:'15',peer:'15'},observed:{local,peer:remote},passed:local==='15'&&remote==='15'});
+ await a.reload();await a.locator('#LOT-02 .left').waitFor();const reopened=await a.locator('#LOT-02 .left').innerText();
+ report.checks.push({name:'Reload keeps the handout',observed:reopened,expected:'15',passed:reopened==='15'});
+ await other.goto(origin+'/arena/candidates/seed-library-baseline-1/');
+ const pending=other.waitForEvent('download');await other.getByRole('button',{name:/export.*csv/i}).click();const download=await pending,stream=await download.createReadStream();let csv='';for await(const chunk of stream)csv+=chunk;
+ const row=csv.split(/\r?\n/).find(line=>line.includes('LOT-02'));
+ report.checks.push({name:'Another first submission retains its own initial Brandywine stock',csvRow:row,passed:/[,"]0[,"]/.test(row)&&/18/.test(row)});
+ await context.close();
+}finally{await browser.close();if(server.listening)await new Promise(r=>server.close(r));await mkdir(resolve(out,'..'),{recursive:true});await writeFile(out,JSON.stringify(report,null,2)+'\n')}
+console.log(JSON.stringify(report));
+process.exitCode=report.checks.every(c=>c.passed)?0:1;

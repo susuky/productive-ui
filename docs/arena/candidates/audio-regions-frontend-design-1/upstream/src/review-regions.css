@@ -1,0 +1,190 @@
+/* Review sheet. Use AudioMass's selection colors for in/out points. */
+.pk_mt_on .review, .review [hidden] {display:none}
+.review {
+	--row:40px;
+	--visible:3;
+	margin:-6px -14px 7px;
+	border-bottom:1px solid var(--bd);
+	background:var(--bg-2);
+	user-select:none;
+}
+.review *, .review-dialog * {box-sizing:border-box}
+.review button,.review-dialog button {
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+	gap:6px;
+	border:1px solid transparent;
+	border-radius:var(--r-md);
+	padding:0 10px;
+	min-height:32px;
+	white-space:nowrap;
+	cursor:pointer;
+	font:500 13px/1 var(--ff);
+}
+.review svg {
+	width:16px; height:16px;
+	flex-shrink:0;
+	fill:none;stroke:currentColor;stroke-width:1.8;
+	stroke-linecap:round;stroke-linejoin:round;
+}
+.review button:enabled:hover,.review-dialog button:hover {background:var(--bg-4);color:var(--ac)}
+.review .primary,.review-dialog .primary {
+	background:var(--ac); color:var(--ac-ink);
+	font-weight:650;
+}
+.review .primary:enabled:hover,.review-dialog .primary:hover {
+	background:#acf8ff; color:var(--ac-ink)
+}
+.review button:disabled {cursor:default;color:var(--fg-1)}
+.review .primary:disabled {background:var(--bg-4)}
+.review button:focus-visible,.review-dialog :focus-visible {
+	outline:2px solid var(--ac);outline-offset:-2px
+}
+.review .primary:focus-visible,.review-dialog .primary:focus-visible {
+	outline:2px solid var(--bg-0);outline-offset:-4px
+}
+.rr-tools {
+	display:flex;align-items:center;
+	gap:3px;
+	padding:5px 14px;
+}
+.review .rr-toggle {padding-left:4px;font-size:14px;font-weight:650}
+.rr-toggle svg,.rr-count,.review .rr-undo {color:var(--ac)}
+.rr-toggle[aria-expanded=false] svg {transform:rotate(-90deg)}
+.rr-source {
+	flex:1;min-width:0;
+	padding-left:4px;
+	color:var(--fg-1);font-size:12px
+}
+.rr-source,.review strong,.rr-times {
+	white-space:nowrap;text-overflow:ellipsis;overflow:hidden;
+}
+.review .rr-add {margin-left:6px}
+.rr-add span {margin-left:-3px}
+.rr-status:not(:empty),.rr-empty {
+	margin:0;
+	padding:2px 14px 9px 41px;
+	color:var(--fg-1);
+	font-size:13px;
+	overflow-wrap:anywhere
+}
+.rr-status:not(:empty) {color:var(--warn)}
+.review ul {
+	padding:0;
+	margin:0;
+	max-height:calc(var(--visible) * var(--row));
+	overflow-y:auto;
+	overscroll-behavior:contain;
+	touch-action:pan-y;
+	list-style:none;
+	scrollbar-color:var(--fg-2) var(--bg-1);
+	scrollbar-width:thin
+}
+.review li {
+	display:flex;align-items:center;
+	height:var(--row);
+	padding:0 13px 0 14px;
+	border-top:1px solid var(--bd);
+	background:var(--bg-1);
+}
+.review li:has([aria-pressed=true]) {box-shadow:inset 3px 0 var(--ac);background:var(--ac-soft)}
+.review .rr-select {
+	min-width:0;
+	height:100%;
+	flex:1;
+	display:grid;
+	grid-template-columns:minmax(140px,25%) minmax(40px,1fr) minmax(170px,18%);
+	gap:20px;
+	text-align:left
+}
+.rr-select[aria-pressed=true] strong {color:var(--ac)}
+.review strong {font-weight:600;font-size:14px}
+.rr-times,.review-dialog p {
+	text-align:right;
+	color:#b7c4cf;
+	font:13px/1.2 var(--ff-mono);
+	font-variant-numeric:tabular-nums;
+}
+.rr-track {
+	position:relative;
+	display:block;
+	height:2px;
+	background:var(--bg-4)
+}
+.rr-track i {
+	position:absolute;top:-4px;
+	height:10px;
+	min-width:2px;
+	background:linear-gradient(90deg,rgba(90,242,255,.45),rgba(245,87,210,.42));
+	border-inline:2px solid;
+	border-left-color:var(--ac);border-right-color:#f0a3e4;
+}
+.review .rr-delete:enabled:hover {color:#ff8e9d}
+.review-dialog {
+	width:min(360px,calc(100vw - 24px));
+	padding:18px;box-sizing:border-box;
+	color:var(--fg-0);
+	background:var(--bg-2);
+	border:1px solid var(--bd-h);
+	border-radius:var(--r-lg);
+	box-shadow:0 15px 48px #0008
+}
+.review-dialog::backdrop {background:rgba(0,0,0,.64)}
+.review-dialog h2 {margin:0;font-size:17px;font-weight:600}
+.review-dialog p {text-align:left;margin:5px 0 16px;overflow-wrap:anywhere;color:var(--ac-2)}
+.review-dialog input {
+	display:block;
+	margin-top:5px;
+	padding:8px;
+	width:100%;
+	font:16px var(--ff);color:var(--fg-0);
+	background:var(--bg-0);
+	border:1px solid var(--fg-2);border-radius:var(--r-md)
+}
+.rr-fields {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rr-fields label {min-width:0}
+.review-dialog [role=alert] {color:var(--warn);margin-top:6px}
+.review-dialog footer {display:flex;justify-content:flex-end;gap:10px;margin-top:15px}
+.review-dialog button {min-height:38px;padding:0 14px}
+@media(max-width:740px) {
+	.review {--row:50px;--visible:2}
+	.rr-tools {gap:0;padding:2px 6px}
+	.rr-tools button:not(.rr-toggle) span {display:none}
+	.review .rr-toggle {gap:4px;padding:0 5px}
+	.review .rr-add {margin-left:3px;padding:0 9px;gap:3px}
+	.review button {padding:0 7px;min-height:38px;min-width:38px}
+	.rr-source {padding:0;font-size:11px}
+	.review li {padding:0 6px}
+	.review .rr-select {
+		grid-template-columns:minmax(0,1fr) 18%;
+		grid-template-rows:auto auto;
+		gap:2px 10px;
+		align-content:center;
+	}
+	.rr-track {grid-column:2;grid-row:1/-1}
+	.rr-times {text-align:left;font-size:11px}
+	.rr-status:not(:empty),.rr-empty {padding:0 12px 6px;font-size:12px}
+}
+@media(max-width:480px) {
+	.rr-source {visibility:hidden}
+	.pk_hdr .pk_btn {min-width:0;margin:0 2px}
+	.pk_hdr .pk_btn>button {padding:3px 6px}
+	.pk_hdr .pk_mt_topbtn {margin-right:2px;padding:0 7px}
+}
+@media(max-width:359px) {
+	.rr-tools {padding:2px 3px}
+	.rr-tools button {min-width:35px;padding:0 5px}
+	.rr-tools .rr-toggle {font-size:13px;padding:0 3px;gap:3px}
+	.rr-tools .rr-add {padding:0 6px}
+	.pk_hdr .pk_btn>button {padding:3px 4px;font-size:12px}
+}
+@media(max-height:545px) {
+	.review {--visible:2;--row:44px}
+	.pk_mob .pk_hdr {padding-top:env(safe-area-inset-top,0)}
+}
+
+
+/* Keep the vertical zoom pair on the same rail as the other zoom tools. */
+.pk_app:not(.pk_mt_on) .pk_zoombtn :is(.pk_zoom_out_v,.pk_zoom_in_v) {position:static}
+.review .rr-open {padding:0;min-height:0;color:var(--ac);font:inherit}

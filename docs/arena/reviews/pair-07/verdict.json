@@ -1,0 +1,74 @@
+{
+  "pairId": "pair-07",
+  "taskPreference": "B",
+  "visualPreference": "A",
+  "reviewedAt": "2026-12-12T07:48:01.878Z",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "tools": [
+    "WebCodex ll1 exec_command and native view_image",
+    "Node.js temporary loopback HTTP server",
+    "Playwright with installed headless Chromium, isolated context per side and viewport, touch enabled on phones"
+  ],
+  "evidenceInspected": [
+    "TASK.md",
+    "REVIEW.md",
+    "review.json",
+    "A-desktop-initial.png",
+    "A-mobile-initial.png",
+    "A-short-initial.png",
+    "A-desktop-active.png",
+    "A-mobile-active.png",
+    "A-short-active.png",
+    "B-desktop-initial.png",
+    "B-mobile-initial.png",
+    "B-short-initial.png",
+    "B-desktop-active.png",
+    "B-mobile-active.png",
+    "B-short-active.png",
+    "A/index.html and B/index.html in the browser",
+    "observe-A-short-reloaded.png",
+    "observe-B-short-reloaded.png",
+    "observe-A-short-above-limit.png",
+    "observe-B-short-above-limit.png",
+    "observe-A-short-other-undo.png",
+    "observe-B-short-other-undo.png",
+    "observe-A-short-last.png",
+    "observe-B-short-last.png",
+    "observe-A-short-id.png",
+    "observe-B-short-id.png",
+    "observe-inspect.json",
+    "observe-swap.json",
+    "observe-focus.json",
+    "observe-last.json"
+  ],
+  "journeysPerformed": [
+    "At all three sizes on both sides, typed tomato from the keyboard, distinguished two results and chose Brandywine with ArrowDown in A or Tab and Enter in B. Tried 0, 1.5 and 19 against 18 packets and then gave 3. Checked the 3 given and 15 left against Black Cherry’s unchanged 24.",
+    "Downloaded CSV with the tomato search active and inspected six lots, all seven fields, the quoted Oakleaf, red and 紅莧菜. Reloaded, searched for Genovese, undid the tomato handout and searched again to verify 18 Brandywine.",
+    "Gave two 紅莧菜 using the quantity stepper, searched for a missing variety and recovered. Reloaded and undid. Searched by LOT-05, handed out all eight lettuce packets, verified the empty lot and restored eight after another reload.",
+    "On the short phone, traversed controls forward and backward, selected the final lot from the keyboard, and pressed Enter directly from the quantity field for a three-packet tomato handout. Used touch as well as keyboard on phones."
+  ],
+  "taskReason": "B makes a correction easier to verify at the table. Reload kept Brandywine selected with 15 of 18 and Gave 3 × Brandywine next to Undo. The receipt remained visible while I searched for basil. A restored the correct counts but reopened Black Cherry with a generic phone Undo. A’s keyboard radio group, changing Hand out 3 packets label and visible mobile lot ID are useful advantages. B also keeps one more complete row in view at both phone sizes, including after a handout.",
+  "visualReason": "A’s packet design links the selected thumb to the large illustration with the same colored paper. The serrated edge, cutout and dotted seam frame the controls, and the blue to apricot switch is recognizable even in the reduced phone strip. The check mark distinguishes selection from crop color. B has crisp type, a strong yellow selected row and a fine seed-count illustration. Its quieter phone strip keeps a steadier layout but loses much of the distinctive desktop identity.",
+  "viewportObservations": {
+    "1440x900": "All six rows fit on both sides. A shows starting stock in the table, with a color-matched packet and specific Undo. B keeps all-lot totals at the top and shows the selected lot’s proportion as a trail of seeds above the controls.",
+    "390x640": "B fits all six varieties above the action strip in both states. A starts with five complete rows and the confirmation takes part of the fifth. A keeps the illustration and lot ID near the action.",
+    "320x480": "B has four complete rows even with the receipt. A has three, with a sliver of row four initially. Both scroll to the last lot from the keyboard and show the full action. A identifies LOT-05 in its strip. In B the ID is visible only as the search query."
+  },
+  "defects": [
+    {
+      "side": "A",
+      "viewport": "390x640 and 320x480",
+      "severity": "minor",
+      "action": "Give three Brandywine packets, reload and inspect the next Undo before pressing it.",
+      "observed": "Black Cherry is now selected and the visible phone button says Undo without the prior quantity or variety. Undo still restores the correct three packets to Brandywine."
+    },
+    {
+      "side": "B",
+      "viewport": "320x480",
+      "severity": "minor",
+      "action": "Select 紅莧菜 from the list or search for LOT-05 and inspect the handout area.",
+      "observed": "The strip shows the variety and counts but omits the identifier from the selection. A search finds LOT-05 correctly, with the identifier visible only in the typed query."
+    }
+  ]
+}

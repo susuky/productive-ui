@@ -2,10 +2,17 @@ const runs=window.ARENA_RESULTS||[];
 const batch=window.ARENA_BATCH;
 const historicalAttempts=(batch?.rows||[]).flatMap(row=>row.trials.filter(t=>!t.summary).map(t=>({...t,arm:row.arm,armName:row.name,task:'queue',kind:'unrendered-attempt',rawSource:'v08/results.json',notes:'Frozen December 4 batch; see its protocol for shared generation conditions.'}))).filter(t=>!runs.some(r=>r.id===t.id));
 const reports=[...runs,...historicalAttempts];
+const latestBySubmission=new Map();
+for(const r of [...runs].sort((a,b)=>(a.generatedAt||'').localeCompare(b.generatedAt||'')))latestBySubmission.set(r.replayOf||r.id,r);
+const comparableRuns=[...latestBySubmission.values()];
 const historicalIds=new Set((batch?.rows||[]).flatMap(row=>row.trials.map(t=>t.id)));
 const $=s=>document.querySelector(s);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const prompts={queue:'Find a blocked release, assign its owner, save, and return to the queue.',checkin:'Find a workshop attendee, check them in and correct a mistake.',handoff:'Give several releases to one teammate and undo the handoff.'};
+const prompts={queue:'Find a blocked release, assign its owner, save, and return to the queue.',checkin:'Find a workshop attendee, check them in and correct a mistake.',handoff:'Give several releases to one teammate and undo the handoff.',
+ 'seed-library':'Find Brandywine, hand out three packets and correct a mistake.',
+ 'studio-ledger':'Record a partial payment on the right invoice, then undo it.',
+ 'audio-regions':'Name a passage and return to the exact selection without changing the audio.'};
+const domain=task=>['seed-library','studio-ledger','audio-regions'].includes(task);
 const taskLink=task=>'task-'+(Object.hasOwn(prompts,task)?task:'queue')+'.html';
 function label(run){
  if(run.arm==='fixture-baseline')return 'Original fixture';
@@ -14,7 +21,9 @@ function label(run){
 }
 const number=value=>value===null||value===undefined?'Not supplied':String(value);
 const same=(a,b)=>{
- if(a.arm===b.arm||!a.model||!a.fixtureRevision||a.evaluatorRevision!==b.evaluatorRevision||a.task!==b.task||a.model!==b.model||a.fixtureRevision!==b.fixtureRevision||JSON.stringify(a.budget)!==JSON.stringify(b.budget))return false;
+ const revisions=domain(a.task)&&a.arm==='productive-ui'&&[a.condition,b.condition].sort().join('/')==='baseline/candidate'&&a.skillRevision!==b.skillRevision;
+ if(domain(a.task)&&a.repetition!==b.repetition)return false;
+ if((a.arm===b.arm&&!revisions)||!a.model||!a.fixtureRevision||a.evaluatorRevision!==b.evaluatorRevision||a.task!==b.task||a.model!==b.model||a.fixtureRevision!==b.fixtureRevision||JSON.stringify(a.budget)!==JSON.stringify(b.budget))return false;
  if(a.cohort||b.cohort)return !!(a.cohort&&a.cohort===b.cohort&&a.modelSettings&&JSON.stringify(a.modelSettings)===JSON.stringify(b.modelSettings)&&a.tools?.length&&b.tools?.length&&JSON.stringify([...a.tools].sort())===JSON.stringify([...b.tools].sort())&&a.serviceMode&&a.serviceMode===b.serviceMode&&JSON.stringify(a.services||[])===JSON.stringify(b.services||[])&&a.split&&a.split===b.split);
  return historicalIds.has(a.id)&&historicalIds.has(b.id);
 };
@@ -31,17 +40,25 @@ $('#export-votes').onclick=()=>download('productive-ui-arena-votes.json',readVot
 function render(run){
  if(!run){$('#run-content').innerHTML='<div class="empty"><h2>No published run</h2><a href="?view=conditions">Prepare a comparison</a></div>';return}
  const outcome=run.recheck?.summary??run.summary;
- const kind=run.kind==='fixture-baseline'?'Original repair fixture':run.kind==='agent-evaluation'?'Agent evaluation':run.kind==='development-validation'?'Feedback iteration':run.kind==='unrendered-attempt'?'Unrendered attempt':run.kind;
+ const kind=run.replayOf?'Evaluator replay':run.kind==='fixture-baseline'?'Original repair fixture':run.kind==='agent-evaluation'?'Agent evaluation':run.kind==='development-validation'?'Feedback iteration':run.kind==='unrendered-attempt'?'Unrendered attempt':run.kind;
  const shots=['desktop','mobile'].filter(k=>run.screenshots?.[k]).map(k=>'<figure><a href="'+esc(run.screenshots[k])+'"><img src="'+esc(run.screenshots[k])+'" alt="'+esc(k+' rendering for '+run.id)+'"></a><figcaption>'+esc(k==='desktop'?'1440 × 900':'390 × 640')+'</figcaption></figure>').join('');
  const phone=run.observations?.mobile?.workspace?.records;
  const reach=phone&&run.task!=='queue'&&phone.total?
   '<p class="reach">'+phone.fullyVisible+' of '+phone.total+(run.task==='checkin'?' check-in buttons':' release rows')+' fully visible and reachable on the initial phone screen.'+
   (phone.fullyWithinClip>phone.fullyVisible?' Part of a visible target missed the pointer test.':'')+'</p>':'';
+ const latest=latestBySubmission.get(run.replayOf||run.id);
+ const latestLink=latest&&latest.id!==run.id?'<a href="?view=results&amp;run='+esc(latest.id)+'">Latest observation · '+esc(latest.evaluatorRevision)+'</a>':'';
+ const firstLink=run.replayOf?'Same first submission. '+esc(run.adapterChange||'Evaluator replay')+' <a href="?view=results&amp;run='+esc(run.replayOf)+'">First observation</a>':'';
+ const replay=firstLink||latestLink?'<p class="reach">'+[firstLink,latestLink].filter(Boolean).join(' · ')+'</p>':'';
  const correction=run.recheck?.reason?'<p class="reach">First result '+run.summary.passed+'/'+run.summary.total+'. '+esc(run.recheck.reason)+' <a href="'+esc(run.recheck.image)+'">See the phone screen</a></p>':'';
- const checks=(run.recheck?.checks||run.checks||[]).map(c=>'<tr><td class="'+(c.status==='passed'?'status-pass':'status-fail')+'">'+esc(c.status)+'</td><td>'+esc(c.name)+(c.detail?'<small>'+esc(c.detail)+'</small>':'')+'</td></tr>').join('');
+ const checks=(run.recheck?.checks||run.checks||[]).map(c=>'<tr><td class="'+(c.status==='passed'?'status-pass':c.status==='failed'?'status-fail':'')+'">'+esc(c.status)+'</td><td>'+esc(c.name)+(c.detail?'<small>'+esc(c.detail)+'</small>':'')+'</td></tr>').join('');
  const state=run.status==='dependency-unavailable'?'Service unavailable':'Generation failed';
- const score=outcome?'<strong>'+outcome.passed+' / '+outcome.total+'</strong><p>task checks</p><span class="badge '+(outcome.failed?'failed':'')+'">'+(outcome.failed?'Needs repair':'Passed')+'</span>':'<strong class="attempt-state">'+state+'</strong><p>No task score</p>';
- $('#run-content').innerHTML='<section class="summary"><div class="main"><span class="badge neutral">'+esc(kind)+'</span><h2>'+esc(label(run))+'</h2><div class="meta"><span>'+esc(run.id)+'</span><span>'+esc((run.generatedAt||run.recordedAt||run.completedAt||'').replace('T',' ').slice(0,19))+'</span><span>Repetition '+esc(run.repetition)+'</span></div></div><div class="score">'+score+'</div></section><dl class="facts"><div><dt>Model</dt><dd>'+esc(number(run.model))+'</dd></div><div><dt>Agent generation</dt><dd>'+esc(run.generation?.seconds==null?'Not timed':run.generation.seconds+' seconds')+'</dd></div><div><dt>Recorded cost</dt><dd>'+esc(run.generation?.costUSD==null?'Not supplied':'$'+run.generation.costUSD)+'</dd></div><div><dt>Visual preference</dt><dd>'+esc(outcome?((run.visualVotes||[]).length===0?'No votes in this record':run.visualVotes.length+' votes'):'No rendered candidate')+'</dd></div></dl>'+correction+reach+(shots?'<div class="shots">'+shots+'</div>':'')+(checks?'<details open><summary>Checks and failures</summary><table><thead><tr><th>Result</th><th>Task</th></tr></thead><tbody>'+checks+'</tbody></table></details>':'')+(run.dependency?'<details open><summary>Observed dependency outcome</summary><pre>'+esc(JSON.stringify(run.dependency,null,2))+'</pre></details>':'')+(run.interruptions?.length?'<details><summary>Generation interruptions and failures</summary><ul>'+run.interruptions.map(x=>'<li>'+esc(typeof x==='string'?x:JSON.stringify(x))+'</li>').join('')+'</ul></details>':'')+'<div class="links"><a href="'+esc(run.rawSource||'runs/'+run.id+'.json')+'">Raw observations</a>'+(run.source?'<a href="'+esc(run.source)+'">Open candidate</a>':'')+(run.source?'<a href="https://github.com/susuky/productive-ui/blob/main/docs/arena/'+esc(run.source)+'">Original source</a>':'')+'<a href="'+taskLink(run.task)+'">Task prompt</a><a href="'+(historicalIds.has(run.id)?'v08/protocol.md':'protocol.md')+'">Evaluation method</a></div>';
+ const verdict=outcome?.failed?'Needs repair':outcome?.unassessed?'Partial review':'Passed';
+ const method=domain(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/domain-protocol.json':historicalIds.has(run.id)?'v08/protocol.md':'protocol.md';
+ const extra=domain(run.task)?['desktop','mobile','short'].map(k=>[k==='short'&&run.screenshots?.[k]?'<a href="'+esc(run.screenshots[k])+'">320 × 480</a>':'',run.activeScreenshots?.[k]?'<a href="'+esc(run.activeScreenshots[k])+'">'+({desktop:'Desktop',mobile:'Phone',short:'Short phone'})[k]+' after action</a>':''].join('')).join(''):'';
+ const reviewLinks=(run.visualVotes||[]).filter(v=>v.evidence).map(v=>'<a href="'+esc(v.evidence)+'">Anonymous review</a>').join('');
+ const score=outcome?'<strong>'+outcome.passed+' / '+outcome.total+'</strong><p>task checks'+(outcome.unassessed?' · '+outcome.unassessed+' unassessed':'')+'</p><span class="badge '+(outcome.failed?'failed':outcome.unassessed?'neutral':'')+'">'+verdict+'</span>':'<strong class="attempt-state">'+state+'</strong><p>No task score</p>';
+ $('#run-content').innerHTML='<section class="summary"><div class="main"><span class="badge neutral">'+esc(kind)+'</span><h2>'+esc(label(run))+'</h2><div class="meta"><span>'+esc(run.id)+'</span><span>'+esc((run.generatedAt||run.recordedAt||run.completedAt||'').replace('T',' ').slice(0,19))+'</span><span>Repetition '+esc(run.repetition)+'</span></div></div><div class="score">'+score+'</div></section><dl class="facts"><div><dt>Model</dt><dd>'+esc(number(run.model))+'</dd></div><div><dt>Agent generation</dt><dd>'+esc(run.generation?.seconds==null?'Not timed':run.generation.seconds+' seconds')+'</dd></div><div><dt>Recorded cost</dt><dd>'+esc(run.generation?.costUSD==null?'Not supplied':'$'+run.generation.costUSD)+'</dd></div><div><dt>Visual preference</dt><dd>'+esc(outcome?((run.visualVotes||[]).length===0?'No votes in this record':run.visualVotes.length+(run.visualVotes[0]?.kind==='independent-ai-review'?' independent review':' votes')):'No rendered candidate')+'</dd></div></dl>'+replay+correction+reach+(shots?'<div class="shots">'+shots+'</div>':'')+(checks?'<details open><summary>Checks and failures</summary><table><thead><tr><th>Result</th><th>Task</th></tr></thead><tbody>'+checks+'</tbody></table></details>':'')+(run.dependency?'<details open><summary>Observed dependency outcome</summary><pre>'+esc(JSON.stringify(run.dependency,null,2))+'</pre></details>':'')+(run.interruptions?.length?'<details><summary>Generation interruptions and failures</summary><ul>'+run.interruptions.map(x=>'<li>'+esc(typeof x==='string'?x:JSON.stringify(x))+'</li>').join('')+'</ul></details>':'')+'<div class="links"><a href="'+esc(run.rawSource||run.publication?.originalReport||'runs/'+run.id+'.json')+'">Raw observations</a>'+(run.source?'<a href="'+esc(run.source)+'">Open candidate</a>':'')+(run.source?'<a href="https://github.com/susuky/productive-ui/blob/main/docs/arena/'+esc(run.source)+'">Original source</a>':'')+'<a href="'+taskLink(run.task)+'">Task prompt</a><a href="'+method+'">Evaluation method</a>'+extra+reviewLinks+'</div>';
  renderSetup(run);
 }
 function renderSetup(run){
@@ -49,13 +66,22 @@ function renderSetup(run){
  const tools=run.tools?.length?run.tools.join(', '):historicalIds.has(run.id)?'Shared WebCodex/browser setup in frozen protocol':'Not recorded';
  const budget=run.budget?.seconds==null?'Not supplied':run.budget.seconds+' seconds; '+(run.budget.enforced?'enforced limit':'requested target, not enforced');
  const fields=[['Cohort',run.cohort||(historicalIds.has(run.id)?'Frozen queue · 4 Dec 2026':'Legacy run')],['Task split',run.split||(run.task==='queue'?'Public practice fixture':'Not recorded')],['Skill revision',run.skillRevision??'None recorded'],['Fixture revision',run.fixtureRevision??'Not supplied'],['Evaluator',run.recheck?.evaluatorRevision??run.evaluatorRevision??'No evaluation'],['Tools',tools],['Model settings',run.modelSettings||(historicalIds.has(run.id)?'Host defaults; no override':'Not supplied')],['Service mode',run.serviceMode||(run.dependency?'Service required; unavailable':historicalIds.has(run.id)?'Local generation and browser checks':'Not supplied')],['Services',run.services?.length?run.services.map(s=>typeof s==='string'?s:JSON.stringify(s)).join('; '):run.dependency?'See observed dependency outcome':'None recorded'],['Implementation budget',budget],['Token budget',number(run.budget?.tokens)]];
+ if(run.timing){
+  const t=run.timing,seconds=t.builderObservedWorkingSeconds??t.observedSeconds;
+  let interval='No reported duration.';
+  if(seconds!=null)interval=seconds+' seconds.';
+  else if(t.parentObservedUpperBoundSeconds!=null)interval='Upper bound of '+t.parentObservedUpperBoundSeconds+' seconds.';
+  else if(t.builderFirstReadUtc&&t.builderLastCheckUtc)interval='First read to last check, '+t.builderFirstReadUtc+'–'+t.builderLastCheckUtc+' UTC.';
+  fields.push(['Observed work interval',[interval,t.method||t.measurementMethod].filter(Boolean).join(' ')]);
+ }
+ if(domain(run.task)&&run.generation?.totalTokens==null)fields.push(['Tokens used','Not supplied']);
  if(run.generation?.totalTokens)fields.push(['Tokens used',run.generation.totalTokens.toLocaleString('en-US')]);
  panel.innerHTML='<summary>Run conditions and provenance</summary><dl>'+fields.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(typeof v==='object'?JSON.stringify(v):v)+'</dd>').join('')+'</dl>'+(run.notes?'<p>'+esc(run.notes)+'</p>':'')+(run.runNotes?'<a href="'+esc(run.runNotes)+'">Generation notes</a>':'')+(run.skillSource?' <a href="'+esc(run.skillSource)+'">Skill input</a>':'');
  $('#run-content').append(panel);
 }
 $('#run-select').innerHTML=reports.map((r,i)=>'<option value="'+i+'">'+esc(label(r)+' · '+r.id)+'</option>').join('');
 $('#run-select').disabled=reports.length===0;
-$('#run-count').textContent=runs.filter(r=>r.summary).length+' rendered runs · '+reports.filter(r=>!r.summary).length+' unrendered attempts';
+$('#run-count').textContent=runs.filter(r=>r.summary).length+' rendered evaluations · '+reports.filter(r=>!r.summary).length+' unrendered attempts';
 function selectRun(index,show=true){
  const run=reports[index];if(!run)return;
  $('#run-select').value=String(index);render(run);
@@ -102,6 +128,7 @@ $('#clear-skills').onclick=()=>{$('#skill-search').value='';$('#skill-focus').va
 filterSkills();
 function prepareCommand(update=true){
  const arm=$('#prepare-arm').value,task=$('#prepare-task').value,id=arm+'-'+task+'-1';
+ $('#prepare-prompt').href=taskLink(task);
  $('#prepare-command').textContent='node scripts/arena-run.mjs prepare --task '+task+' --arm '+arm+' --id '+id+' --cohort '+task+'-local';
  $('#evaluate-command').textContent='node scripts/arena-run.mjs evaluate --metadata .artifacts/arena/'+id+'/run.json';
  $('#copy-status').textContent='';
@@ -127,7 +154,10 @@ $('#blind-task').onchange=$('#prepare-task').onchange=e=>{
 $('#copy-prepare').onclick=async()=>{try{await navigator.clipboard.writeText($('#prepare-command').textContent);$('#copy-status').textContent='Command copied.'}catch{$('#copy-status').textContent='Select the command above and copy it.'}};
 function newPair(){
  $('#shuffle').disabled=$('#blind-state').disabled=$('#blind-viewport').disabled=false;
- const candidates=runs.filter(r=>r.task===$('#blind-task').value&&r.kind==='agent-evaluation'&&r.summary&&r.screenshots?.desktop&&r.screenshots?.mobile);
+ const short=$('#blind-viewport').querySelector('[value="short"]');
+ short.disabled=!domain($('#blind-task').value);
+ if(short.disabled&&short.selected)$('#blind-viewport').value='mobile';
+ const candidates=comparableRuns.filter(r=>r.task===$('#blind-task').value&&r.kind==='agent-evaluation'&&r.summary&&r.screenshots?.desktop&&r.screenshots?.mobile&&(!domain(r.task)||r.screenshots.short));
  const pairs=[];for(let a=0;a<candidates.length;a++)for(let b=a+1;b<candidates.length;b++)if(same(candidates[a],candidates[b]))pairs.push([candidates[a],candidates[b]]);
  const votes=readVotes();
  const unseen=pairs.filter(candidate=>!reviewed(votes,candidate));
@@ -152,7 +182,7 @@ function renderPair(){
  $('#blind-state').querySelector('[value="active"]').disabled=!active;
  if(!active)$('#blind-state').value='entry';
  const shot=r=>$('#blind-state').value==='entry'?(window.ARENA_ENTRIES||[]).find(x=>x.id===r.id)?.views.find(x=>x.name===viewport)?.image||r.screenshots[viewport]:r.activeScreenshots?.[viewport]||r.screenshots[viewport];
- $('#pair').innerHTML='<div class="pair '+viewport+'">'+pair.map((r,i)=>'<figure><figcaption>'+['A','B'][i]+'</figcaption><img src="'+esc(shot(r))+'" alt="Candidate '+['A','B'][i]+' '+viewport+' interface"></figure>').join('')+'</div>';
+ $('#pair').innerHTML='<div class="pair '+(viewport==='short'?'mobile':viewport)+'">'+pair.map((r,i)=>'<figure><figcaption>'+['A','B'][i]+'</figcaption><img src="'+esc(shot(r))+'" alt="Candidate '+['A','B'][i]+' '+viewport+' interface"></figure>').join('')+'</div>';
  if(revealed)return;
  const images=[...document.querySelectorAll('#pair img')];
  $('#blind-status').textContent='Loading both previews…';

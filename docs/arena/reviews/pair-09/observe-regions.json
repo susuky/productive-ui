@@ -1,0 +1,1378 @@
+[
+  {
+    "v": "desktop",
+    "side": "A",
+    "steps": [
+      {
+        "label": "width",
+        "value": [
+          1440,
+          1440
+        ]
+      },
+      {
+        "label": "no selection",
+        "value": "- region \"Review regions\":\n  - button \"Regions 0\" [expanded]\n  - text: sample.wav\n  - textbox \"Region name\":\n    - /placeholder: Select audio first\n    - text: Without a range\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\" [disabled]: Export\n  - alert\n  - status\n  - list \"Saved regions\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "blank name",
+        "value": "- region \"Review regions\":\n  - button \"Regions 0\" [expanded]\n  - text: sample.wav\n  - textbox \"Region name\"\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\" [disabled]: Export\n  - alert\n  - status\n  - list \"Saved regions\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "first",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - text: sample.wav\n  - textbox \"Region name\"\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert\n  - status: Added Intro\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Intro, 1.000 – 2.500 s\" [pressed]: Intro 1.000 – 2.500 s\n      - button \"Rename Intro\": Rename\n      - button \"Delete Intro\": Delete\n- text: Loaded Successfully"
+      },
+      {
+        "label": "added Follow-up",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - text: sample.wav\n  - textbox \"Region name\"\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert\n  - status: Added Follow-up\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Intro, 1.000 – 2.500 s\": Intro 1.000 – 2.500 s\n      - button \"Rename Intro\": Rename\n      - button \"Delete Intro\": Delete\n    - listitem:\n      - button \"Select Follow-up, 4.250 – 6.127 s\" [pressed]: Follow-up 4.250 – 6.127 s\n      - button \"Rename Follow-up\": Rename\n      - button \"Delete Follow-up\": Delete"
+      },
+      {
+        "label": "two regions",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Intro",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.127278911564626
+            }
+          ]
+        }
+      },
+      {
+        "label": "reselected",
+        "value": [
+          "- text: 00:01:000 00:08:000 00:05:918",
+          "- text: \"Selection: Start: 1.000 End: 2.500 Duration: 1.500\"",
+          "      - button \"Select Intro, 1.000 – 2.500 s\" [pressed]: Intro 1.000 – 2.500 s"
+        ]
+      },
+      {
+        "label": "renamed",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.127278911564626
+            }
+          ]
+        }
+      },
+      {
+        "label": "after delete",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - text: sample.wav\n  - textbox \"Region name\"\n  - button \"+ Add region\" [disabled]\n  - button \"Undo delete Opening, 片頭\": Undo\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert\n  - status: Deleted Opening, 片頭\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Follow-up, 4.250 – 6.127 s\": Follow-up 4.250 – 6.127 s\n      - button \"Rename Follow-up\": Rename\n      - button \"Delete Follow-up\": Delete"
+      },
+      {
+        "label": "undo result",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.127278911564626
+            }
+          ]
+        }
+      },
+      {
+        "label": "after reload",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.127278911564626
+            }
+          ]
+        }
+      },
+      {
+        "label": "invalid syntax",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - text: sample.wav\n  - textbox \"Region name\":\n    - /placeholder: Select audio first\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert: Could not read JSON. Choose a regions file.\n  - status\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Opening, 片頭, 1.000 – 2.500 s\": Opening, 片頭 1.000 – 2.500 s\n      - button \"Rename Opening, 片頭\": Rename\n      - button \"Delete Opening, 片頭\": Delete\n    - listitem:\n      - button \"Select Follow-up, 4.250 – 6.127 s\": Follow-up 4.250 – 6.127 s\n      - button \"Rename Follow-up\": Rename\n      - button \"Delete Follow-up\": Delete\n- text: Loaded Successfully"
+      },
+      {
+        "label": "after syntax error",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.127278911564626
+            }
+          ]
+        }
+      },
+      {
+        "label": "invalid bounds",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - text: sample.wav\n  - textbox \"Region name\":\n    - /placeholder: Select audio first\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert: Check every name and time range (0–8.000 s).\n  - status\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Opening, 片頭, 1.000 – 2.500 s\": Opening, 片頭 1.000 – 2.500 s\n      - button \"Rename Opening, 片頭\": Rename\n      - button \"Delete Opening, 片頭\": Delete\n    - listitem:\n      - button \"Select Follow-up, 4.250 – 6.127 s\": Follow-up 4.250 – 6.127 s\n      - button \"Rename Follow-up\": Rename\n      - button \"Delete Follow-up\": Delete\n- text: Loaded Successfully"
+      },
+      {
+        "label": "after bounds error",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.127278911564626
+            }
+          ]
+        }
+      },
+      {
+        "label": "restored from JSON",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - text: sample.wav\n  - textbox \"Region name\":\n    - /placeholder: Select audio first\n  - button \"+ Add region\" [disabled]\n  - button \"Undo import\": Undo\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert\n  - status: Imported 2 regions\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Opening, 片頭, 1.000 – 2.500 s\": Opening, 片頭 1.000 – 2.500 s\n      - button \"Rename Opening, 片頭\": Rename\n      - button \"Delete Opening, 片頭\": Delete\n    - listitem:\n      - button \"Select Follow-up, 4.250 – 6.127 s\": Follow-up 4.250 – 6.127 s\n      - button \"Rename Follow-up\": Rename\n      - button \"Delete Follow-up\": Delete"
+      },
+      {
+        "label": "round trip",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.127278911564626
+            }
+          ]
+        }
+      },
+      {
+        "label": "precision input",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - text: sample.wav\n  - textbox \"Region name\":\n    - /placeholder: Select audio first\n  - button \"+ Add region\" [disabled]\n  - button \"Undo import\": Undo\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert\n  - status: Imported 1 regions\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Fine, 訪談, 1.012 – 2.123 s\": Fine, 訪談 1.012 – 2.123 s\n      - button \"Rename Fine, 訪談\": Rename\n      - button \"Delete Fine, 訪談\": Delete"
+      },
+      {
+        "label": "precision export",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Fine, 訪談",
+              "start": 1.012345,
+              "end": 2.123456
+            }
+          ]
+        }
+      },
+      {
+        "label": "different filename",
+        "value": "- region \"Review regions\":\n  - button \"Regions 0\" [expanded]\n  - text: other-interview.wav\n  - textbox \"Region name\":\n    - /placeholder: Select audio first\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\" [disabled]: Export\n  - alert\n  - status\n  - list \"Saved regions\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "added Different",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - text: other-interview.wav\n  - textbox \"Region name\"\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert\n  - status: Added Different\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Different, 3.000 – 4.000 s\" [pressed]: Different 3.000 – 4.000 s\n      - button \"Rename Different\": Rename\n      - button \"Delete Different\": Delete\n- text: Loaded Successfully"
+      },
+      {
+        "label": "other file export",
+        "value": {
+          "source": "other-interview.wav",
+          "regions": [
+            {
+              "name": "Different",
+              "start": 3,
+              "end": 4
+            }
+          ]
+        }
+      },
+      {
+        "label": "original after other file",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Fine, 訪談",
+              "start": 1.012345,
+              "end": 2.123456
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "v": "desktop",
+    "side": "B",
+    "steps": [
+      {
+        "label": "width",
+        "value": [
+          1440,
+          1440
+        ]
+      },
+      {
+        "label": "no selection",
+        "value": "- region \"Review regions\":\n  - button \"Regions 0\" [expanded]\n  - text: sample.wav\n  - button \"Import regions JSON\": Import JSON\n  - button \"Export regions JSON\" [disabled]: Export JSON\n  - button \"Add region\"\n  - alert: Select a range on the waveform first.\n  - list \"Saved regions\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "blank name",
+        "value": "- region \"Review regions\":\n  - button \"Regions 0\"\n  - text: sample.wav\n  - button \"Import regions JSON\": Import JSON\n  - button \"Export regions JSON\" [disabled]: Export JSON\n  - button \"Add region\"\n  - text: Add region\n  - status: 1.000 – 2.500 s\n  - textbox \"Region name\"\n  - button \"Save\"\n  - button \"Cancel\"\n  - alert: Enter a region name.\n- text: Loaded Successfully"
+      },
+      {
+        "label": "first",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - text: sample.wav\n  - button \"Import regions JSON\": Import JSON\n  - button \"Export regions JSON\": Export JSON\n  - button \"Add region\"\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Intro, 1.000 – 2.500 s\" [pressed]:\n        - strong: Intro\n        - text: 1.000 – 2.500 s 1.500 s\n      - button \"Rename region Intro\": Rename\n      - button \"Delete region Intro\": Delete\n- text: Loaded Successfully"
+      },
+      {
+        "label": "added Follow-up",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - text: sample.wav\n  - button \"Import regions JSON\": Import JSON\n  - button \"Export regions JSON\": Export JSON\n  - button \"Add region\"\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Intro, 1.000 – 2.500 s\":\n        - strong: Intro\n        - text: 1.000 – 2.500 s 1.500 s\n      - button \"Rename region Intro\": Rename\n      - button \"Delete region Intro\": Delete\n    - listitem:\n      - button \"Select region Follow-up, 4.250 – 6.127 s\" [pressed]:\n        - strong: Follow-up\n        - text: 4.250 – 6.127 s 1.877 s\n      - button \"Rename region Follow-up\": Rename\n      - button \"Delete region Follow-up\": Delete"
+      },
+      {
+        "label": "two regions",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Intro",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.127278911564626
+            }
+          ]
+        }
+      },
+      {
+        "label": "reselected",
+        "value": [
+          "- text: 00:01:000 00:08:000 00:05:918",
+          "- text: \"Selection: Start: 1.000 End: 2.500 Duration: 1.500\"",
+          "      - button \"Select region Intro, 1.000 – 2.500 s\" [pressed]:"
+        ]
+      },
+      {
+        "label": "renamed",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.127278911564626
+            }
+          ]
+        }
+      },
+      {
+        "label": "after delete",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - text: sample.wav\n  - button \"Undo delete\"\n  - button \"Import regions JSON\": Import JSON\n  - button \"Export regions JSON\": Export JSON\n  - button \"Add region\"\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Follow-up, 4.250 – 6.127 s\":\n        - strong: Follow-up\n        - text: 4.250 – 6.127 s 1.877 s\n      - button \"Rename region Follow-up\": Rename\n      - button \"Delete region Follow-up\": Delete"
+      },
+      {
+        "label": "undo result",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.127278911564626
+            }
+          ]
+        }
+      },
+      {
+        "label": "after reload",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.127278911564626
+            }
+          ]
+        }
+      },
+      {
+        "label": "invalid syntax",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - text: sample.wav\n  - button \"Import regions JSON\": Import JSON\n  - button \"Export regions JSON\": Export JSON\n  - button \"Add region\"\n  - alert: Invalid JSON. Choose a regions JSON file.\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Opening, 片頭, 1.000 – 2.500 s\":\n        - strong: Opening, 片頭\n        - text: 1.000 – 2.500 s 1.500 s\n      - button \"Rename region Opening, 片頭\": Rename\n      - button \"Delete region Opening, 片頭\": Delete\n    - listitem:\n      - button \"Select region Follow-up, 4.250 – 6.127 s\":\n        - strong: Follow-up\n        - text: 4.250 – 6.127 s 1.877 s\n      - button \"Rename region Follow-up\": Rename\n      - button \"Delete region Follow-up\": Delete\n- text: Loaded Successfully"
+      },
+      {
+        "label": "after syntax error",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.127278911564626
+            }
+          ]
+        }
+      },
+      {
+        "label": "invalid bounds",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - text: sample.wav\n  - button \"Import regions JSON\": Import JSON\n  - button \"Export regions JSON\": Export JSON\n  - button \"Add region\"\n  - alert: Invalid regions. Each needs a name and numeric start < end within the clip.\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Opening, 片頭, 1.000 – 2.500 s\":\n        - strong: Opening, 片頭\n        - text: 1.000 – 2.500 s 1.500 s\n      - button \"Rename region Opening, 片頭\": Rename\n      - button \"Delete region Opening, 片頭\": Delete\n    - listitem:\n      - button \"Select region Follow-up, 4.250 – 6.127 s\":\n        - strong: Follow-up\n        - text: 4.250 – 6.127 s 1.877 s\n      - button \"Rename region Follow-up\": Rename\n      - button \"Delete region Follow-up\": Delete\n- text: Loaded Successfully"
+      },
+      {
+        "label": "after bounds error",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.127278911564626
+            }
+          ]
+        }
+      },
+      {
+        "label": "restored from JSON",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - text: sample.wav\n  - button \"Import regions JSON\": Import JSON\n  - button \"Export regions JSON\": Export JSON\n  - button \"Add region\"\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Opening, 片頭, 1.000 – 2.500 s\":\n        - strong: Opening, 片頭\n        - text: 1.000 – 2.500 s 1.500 s\n      - button \"Rename region Opening, 片頭\": Rename\n      - button \"Delete region Opening, 片頭\": Delete\n    - listitem:\n      - button \"Select region Follow-up, 4.250 – 6.127 s\":\n        - strong: Follow-up\n        - text: 4.250 – 6.127 s 1.877 s\n      - button \"Rename region Follow-up\": Rename\n      - button \"Delete region Follow-up\": Delete"
+      },
+      {
+        "label": "round trip",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.127278911564626
+            }
+          ]
+        }
+      },
+      {
+        "label": "precision input",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - text: sample.wav\n  - button \"Import regions JSON\": Import JSON\n  - button \"Export regions JSON\": Export JSON\n  - button \"Add region\"\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Fine, 訪談, 1.012 – 2.123 s\":\n        - strong: Fine, 訪談\n        - text: 1.012 – 2.123 s 1.111 s\n      - button \"Rename region Fine, 訪談\": Rename\n      - button \"Delete region Fine, 訪談\": Delete"
+      },
+      {
+        "label": "precision export",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Fine, 訪談",
+              "start": 1.012345,
+              "end": 2.123456
+            }
+          ]
+        }
+      },
+      {
+        "label": "different filename",
+        "value": "- region \"Review regions\":\n  - button \"Regions 0\" [expanded]\n  - text: other-interview.wav\n  - button \"Import regions JSON\": Import JSON\n  - button \"Export regions JSON\" [disabled]: Export JSON\n  - button \"Add region\"\n  - text: Drag across the waveform to mark a region.\n  - list \"Saved regions\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "added Different",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - text: other-interview.wav\n  - button \"Import regions JSON\": Import JSON\n  - button \"Export regions JSON\": Export JSON\n  - button \"Add region\"\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Different, 3.000 – 4.000 s\" [pressed]:\n        - strong: Different\n        - text: 3.000 – 4.000 s 1.000 s\n      - button \"Rename region Different\": Rename\n      - button \"Delete region Different\": Delete\n- text: Loaded Successfully"
+      },
+      {
+        "label": "other file export",
+        "value": {
+          "source": "other-interview.wav",
+          "regions": [
+            {
+              "name": "Different",
+              "start": 3,
+              "end": 4
+            }
+          ]
+        }
+      },
+      {
+        "label": "original after other file",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Fine, 訪談",
+              "start": 1.012345,
+              "end": 2.123456
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "v": "short",
+    "side": "A",
+    "steps": [
+      {
+        "label": "width",
+        "value": [
+          320,
+          320
+        ]
+      },
+      {
+        "label": "no selection",
+        "value": "- region \"Review regions\":\n  - button \"Regions 0\" [expanded]\n  - textbox \"Region name\":\n    - /placeholder: Select audio first\n    - text: Without a range\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\" [disabled]: Export\n  - alert\n  - status\n  - list \"Saved regions\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "blank name",
+        "value": "- region \"Review regions\":\n  - button \"Regions 0\" [expanded]\n  - textbox \"Region name\"\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\" [disabled]: Export\n  - alert\n  - status\n  - list \"Saved regions\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "first",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - textbox \"Region name\"\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert\n  - status: Added Intro\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Intro, 1.000 – 2.500 s\" [pressed]: Intro 1.000 – 2.500 s\n      - button \"Rename Intro\"\n      - button \"Delete Intro\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "added Follow-up",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - textbox \"Region name\"\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert\n  - status: Added Follow-up\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Intro, 1.000 – 2.500 s\": Intro 1.000 – 2.500 s\n      - button \"Rename Intro\"\n      - button \"Delete Intro\"\n    - listitem:\n      - button \"Select Follow-up, 4.250 – 6.124 s\" [pressed]: Follow-up 4.250 – 6.124 s\n      - button \"Rename Follow-up\"\n      - button \"Delete Follow-up\""
+      },
+      {
+        "label": "two regions",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Intro",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.124263038548753
+            }
+          ]
+        }
+      },
+      {
+        "label": "reselected",
+        "value": [
+          "- text: 00:01:000 00:08:000 00:00:000",
+          "      - button \"Select Intro, 1.000 – 2.500 s\" [pressed]: Intro 1.000 – 2.500 s"
+        ]
+      },
+      {
+        "label": "renamed",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.124263038548753
+            }
+          ]
+        }
+      },
+      {
+        "label": "after delete",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - textbox \"Region name\"\n  - button \"+ Add region\" [disabled]\n  - button \"Undo delete Opening, 片頭\": Undo\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert\n  - status: Deleted Opening, 片頭\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Follow-up, 4.250 – 6.124 s\": Follow-up 4.250 – 6.124 s\n      - button \"Rename Follow-up\"\n      - button \"Delete Follow-up\""
+      },
+      {
+        "label": "undo result",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.124263038548753
+            }
+          ]
+        }
+      },
+      {
+        "label": "after reload",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.124263038548753
+            }
+          ]
+        }
+      },
+      {
+        "label": "invalid syntax",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - textbox \"Region name\":\n    - /placeholder: Select audio first\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert: Could not read JSON. Choose a regions file.\n  - status\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Opening, 片頭, 1.000 – 2.500 s\": Opening, 片頭 1.000 – 2.500 s\n      - button \"Rename Opening, 片頭\"\n      - button \"Delete Opening, 片頭\"\n    - listitem:\n      - button \"Select Follow-up, 4.250 – 6.124 s\": Follow-up 4.250 – 6.124 s\n      - button \"Rename Follow-up\"\n      - button \"Delete Follow-up\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "after syntax error",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.124263038548753
+            }
+          ]
+        }
+      },
+      {
+        "label": "invalid bounds",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - textbox \"Region name\":\n    - /placeholder: Select audio first\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert: Check every name and time range (0–8.000 s).\n  - status\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Opening, 片頭, 1.000 – 2.500 s\": Opening, 片頭 1.000 – 2.500 s\n      - button \"Rename Opening, 片頭\"\n      - button \"Delete Opening, 片頭\"\n    - listitem:\n      - button \"Select Follow-up, 4.250 – 6.124 s\": Follow-up 4.250 – 6.124 s\n      - button \"Rename Follow-up\"\n      - button \"Delete Follow-up\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "after bounds error",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.124263038548753
+            }
+          ]
+        }
+      },
+      {
+        "label": "restored from JSON",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - textbox \"Region name\":\n    - /placeholder: Select audio first\n  - button \"+ Add region\" [disabled]\n  - button \"Undo import\": Undo\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert\n  - status: Imported 2 regions\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Opening, 片頭, 1.000 – 2.500 s\": Opening, 片頭 1.000 – 2.500 s\n      - button \"Rename Opening, 片頭\"\n      - button \"Delete Opening, 片頭\"\n    - listitem:\n      - button \"Select Follow-up, 4.250 – 6.124 s\": Follow-up 4.250 – 6.124 s\n      - button \"Rename Follow-up\"\n      - button \"Delete Follow-up\""
+      },
+      {
+        "label": "round trip",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.124263038548753
+            }
+          ]
+        }
+      },
+      {
+        "label": "precision input",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - textbox \"Region name\":\n    - /placeholder: Select audio first\n  - button \"+ Add region\" [disabled]\n  - button \"Undo import\": Undo\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert\n  - status: Imported 1 regions\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Fine, 訪談, 1.012 – 2.123 s\": Fine, 訪談 1.012 – 2.123 s\n      - button \"Rename Fine, 訪談\"\n      - button \"Delete Fine, 訪談\""
+      },
+      {
+        "label": "precision export",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Fine, 訪談",
+              "start": 1.012345,
+              "end": 2.123456
+            }
+          ]
+        }
+      },
+      {
+        "label": "different filename",
+        "value": "- region \"Review regions\":\n  - button \"Regions 0\" [expanded]\n  - textbox \"Region name\":\n    - /placeholder: Select audio first\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\" [disabled]: Export\n  - alert\n  - status\n  - list \"Saved regions\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "added Different",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - textbox \"Region name\"\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert\n  - status: Added Different\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Different, 3.000 – 4.000 s\" [pressed]: Different 3.000 – 4.000 s\n      - button \"Rename Different\"\n      - button \"Delete Different\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "other file export",
+        "value": {
+          "source": "other-interview.wav",
+          "regions": [
+            {
+              "name": "Different",
+              "start": 3,
+              "end": 4
+            }
+          ]
+        }
+      },
+      {
+        "label": "original after other file",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Fine, 訪談",
+              "start": 1.012345,
+              "end": 2.123456
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "v": "short",
+    "side": "B",
+    "steps": [
+      {
+        "label": "width",
+        "value": [
+          320,
+          320
+        ]
+      },
+      {
+        "label": "no selection",
+        "value": "- region \"Review regions\":\n  - button \"Regions 0\" [expanded]\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\" [disabled]\n  - button \"Add region\"\n  - alert: Select a range on the waveform first.\n  - list \"Saved regions\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "blank name",
+        "value": "- region \"Review regions\":\n  - button \"Regions 0\"\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\" [disabled]\n  - button \"Add region\"\n  - textbox \"Region name\"\n  - button \"Save\"\n  - button \"Cancel\"\n  - alert: Enter a region name.\n- text: Loaded Successfully"
+      },
+      {
+        "label": "first",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\"\n  - button \"Add region\"\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Intro, 1.000 – 2.500 s\" [pressed]:\n        - strong: Intro\n        - text: 1.000 – 2.500 s\n      - button \"Rename region Intro\"\n      - button \"Delete region Intro\""
+      },
+      {
+        "label": "added Follow-up",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\"\n  - button \"Add region\"\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Intro, 1.000 – 2.500 s\":\n        - strong: Intro\n        - text: 1.000 – 2.500 s\n      - button \"Rename region Intro\"\n      - button \"Delete region Intro\"\n    - listitem:\n      - button \"Select region Follow-up, 4.250 – 6.124 s\" [pressed]:\n        - strong: Follow-up\n        - text: 4.250 – 6.124 s\n      - button \"Rename region Follow-up\"\n      - button \"Delete region Follow-up\""
+      },
+      {
+        "label": "two regions",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Intro",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.124263038548753
+            }
+          ]
+        }
+      },
+      {
+        "label": "reselected",
+        "value": [
+          "- text: 00:01:000 00:08:000 00:00:000",
+          "      - button \"Select region Intro, 1.000 – 2.500 s\" [pressed]:"
+        ]
+      },
+      {
+        "label": "renamed",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.124263038548753
+            }
+          ]
+        }
+      },
+      {
+        "label": "after delete",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - button \"Undo delete\"\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\"\n  - button \"Add region\"\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Follow-up, 4.250 – 6.124 s\":\n        - strong: Follow-up\n        - text: 4.250 – 6.124 s\n      - button \"Rename region Follow-up\"\n      - button \"Delete region Follow-up\""
+      },
+      {
+        "label": "undo result",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.124263038548753
+            }
+          ]
+        }
+      },
+      {
+        "label": "after reload",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.124263038548753
+            }
+          ]
+        }
+      },
+      {
+        "label": "invalid syntax",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\"\n  - button \"Add region\"\n  - alert: Invalid JSON. Choose a regions JSON file.\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Opening, 片頭, 1.000 – 2.500 s\":\n        - strong: Opening, 片頭\n        - text: 1.000 – 2.500 s\n      - button \"Rename region Opening, 片頭\"\n      - button \"Delete region Opening, 片頭\"\n    - listitem:\n      - button \"Select region Follow-up, 4.250 – 6.124 s\":\n        - strong: Follow-up\n        - text: 4.250 – 6.124 s\n      - button \"Rename region Follow-up\"\n      - button \"Delete region Follow-up\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "after syntax error",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.124263038548753
+            }
+          ]
+        }
+      },
+      {
+        "label": "invalid bounds",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\"\n  - button \"Add region\"\n  - alert: Invalid regions. Each needs a name and numeric start < end within the clip.\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Opening, 片頭, 1.000 – 2.500 s\":\n        - strong: Opening, 片頭\n        - text: 1.000 – 2.500 s\n      - button \"Rename region Opening, 片頭\"\n      - button \"Delete region Opening, 片頭\"\n    - listitem:\n      - button \"Select region Follow-up, 4.250 – 6.124 s\":\n        - strong: Follow-up\n        - text: 4.250 – 6.124 s\n      - button \"Rename region Follow-up\"\n      - button \"Delete region Follow-up\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "after bounds error",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.124263038548753
+            }
+          ]
+        }
+      },
+      {
+        "label": "restored from JSON",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\"\n  - button \"Add region\"\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Opening, 片頭, 1.000 – 2.500 s\":\n        - strong: Opening, 片頭\n        - text: 1.000 – 2.500 s\n      - button \"Rename region Opening, 片頭\"\n      - button \"Delete region Opening, 片頭\"\n    - listitem:\n      - button \"Select region Follow-up, 4.250 – 6.124 s\":\n        - strong: Follow-up\n        - text: 4.250 – 6.124 s\n      - button \"Rename region Follow-up\"\n      - button \"Delete region Follow-up\""
+      },
+      {
+        "label": "round trip",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1,
+              "end": 2.5
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.250022675736961,
+              "end": 6.124263038548753
+            }
+          ]
+        }
+      },
+      {
+        "label": "precision input",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\"\n  - button \"Add region\"\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Fine, 訪談, 1.012 – 2.123 s\":\n        - strong: Fine, 訪談\n        - text: 1.012 – 2.123 s\n      - button \"Rename region Fine, 訪談\"\n      - button \"Delete region Fine, 訪談\""
+      },
+      {
+        "label": "precision export",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Fine, 訪談",
+              "start": 1.012345,
+              "end": 2.123456
+            }
+          ]
+        }
+      },
+      {
+        "label": "different filename",
+        "value": "- region \"Review regions\":\n  - button \"Regions 0\" [expanded]\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\" [disabled]\n  - button \"Add region\"\n  - text: Drag across the waveform to mark a region.\n  - list \"Saved regions\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "added Different",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\"\n  - button \"Add region\"\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Different, 3.000 – 4.000 s\" [pressed]:\n        - strong: Different\n        - text: 3.000 – 4.000 s\n      - button \"Rename region Different\"\n      - button \"Delete region Different\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "other file export",
+        "value": {
+          "source": "other-interview.wav",
+          "regions": [
+            {
+              "name": "Different",
+              "start": 3,
+              "end": 4
+            }
+          ]
+        }
+      },
+      {
+        "label": "original after other file",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Fine, 訪談",
+              "start": 1.012345,
+              "end": 2.123456
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "v": "mobile",
+    "side": "A",
+    "steps": [
+      {
+        "label": "width",
+        "value": [
+          390,
+          390
+        ]
+      },
+      {
+        "label": "no selection",
+        "value": "- region \"Review regions\":\n  - button \"Regions 0\" [expanded]\n  - textbox \"Region name\":\n    - /placeholder: Select audio first\n    - text: Without a range\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\" [disabled]: Export\n  - alert\n  - status\n  - list \"Saved regions\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "blank name",
+        "value": "- region \"Review regions\":\n  - button \"Regions 0\" [expanded]\n  - textbox \"Region name\"\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\" [disabled]: Export\n  - alert\n  - status\n  - list \"Saved regions\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "first",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - textbox \"Region name\"\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert\n  - status: Added Intro\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Intro, 1.007 – 2.502 s\" [pressed]: Intro 1.007 – 2.502 s\n      - button \"Rename Intro\"\n      - button \"Delete Intro\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "added Follow-up",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - textbox \"Region name\"\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert\n  - status: Added Follow-up\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Intro, 1.007 – 2.502 s\": Intro 1.007 – 2.502 s\n      - button \"Rename Intro\"\n      - button \"Delete Intro\"\n    - listitem:\n      - button \"Select Follow-up, 4.245 – 6.135 s\" [pressed]: Follow-up 4.245 – 6.135 s\n      - button \"Rename Follow-up\"\n      - button \"Delete Follow-up\""
+      },
+      {
+        "label": "two regions",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Intro",
+              "start": 1.0068253968253968,
+              "end": 2.5022902494331065
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.24546485260771,
+              "end": 6.1348526077097505
+            }
+          ]
+        }
+      },
+      {
+        "label": "reselected",
+        "value": [
+          "- text: 00:01:006 00:08:000 00:00:000",
+          "      - button \"Select Intro, 1.007 – 2.502 s\" [pressed]: Intro 1.007 – 2.502 s"
+        ]
+      },
+      {
+        "label": "renamed",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1.0068253968253968,
+              "end": 2.5022902494331065
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.24546485260771,
+              "end": 6.1348526077097505
+            }
+          ]
+        }
+      },
+      {
+        "label": "after delete",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - textbox \"Region name\"\n  - button \"+ Add region\" [disabled]\n  - button \"Undo delete Opening, 片頭\": Undo\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert\n  - status: Deleted Opening, 片頭\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Follow-up, 4.245 – 6.135 s\": Follow-up 4.245 – 6.135 s\n      - button \"Rename Follow-up\"\n      - button \"Delete Follow-up\""
+      },
+      {
+        "label": "undo result",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1.0068253968253968,
+              "end": 2.5022902494331065
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.24546485260771,
+              "end": 6.1348526077097505
+            }
+          ]
+        }
+      },
+      {
+        "label": "after reload",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1.0068253968253968,
+              "end": 2.5022902494331065
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.24546485260771,
+              "end": 6.1348526077097505
+            }
+          ]
+        }
+      },
+      {
+        "label": "invalid syntax",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - textbox \"Region name\":\n    - /placeholder: Select audio first\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert: Could not read JSON. Choose a regions file.\n  - status\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Opening, 片頭, 1.007 – 2.502 s\": Opening, 片頭 1.007 – 2.502 s\n      - button \"Rename Opening, 片頭\"\n      - button \"Delete Opening, 片頭\"\n    - listitem:\n      - button \"Select Follow-up, 4.245 – 6.135 s\": Follow-up 4.245 – 6.135 s\n      - button \"Rename Follow-up\"\n      - button \"Delete Follow-up\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "after syntax error",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1.0068253968253968,
+              "end": 2.5022902494331065
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.24546485260771,
+              "end": 6.1348526077097505
+            }
+          ]
+        }
+      },
+      {
+        "label": "invalid bounds",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - textbox \"Region name\":\n    - /placeholder: Select audio first\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert: Check every name and time range (0–8.000 s).\n  - status\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Opening, 片頭, 1.007 – 2.502 s\": Opening, 片頭 1.007 – 2.502 s\n      - button \"Rename Opening, 片頭\"\n      - button \"Delete Opening, 片頭\"\n    - listitem:\n      - button \"Select Follow-up, 4.245 – 6.135 s\": Follow-up 4.245 – 6.135 s\n      - button \"Rename Follow-up\"\n      - button \"Delete Follow-up\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "after bounds error",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1.0068253968253968,
+              "end": 2.5022902494331065
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.24546485260771,
+              "end": 6.1348526077097505
+            }
+          ]
+        }
+      },
+      {
+        "label": "restored from JSON",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - textbox \"Region name\":\n    - /placeholder: Select audio first\n  - button \"+ Add region\" [disabled]\n  - button \"Undo import\": Undo\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert\n  - status: Imported 2 regions\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Opening, 片頭, 1.007 – 2.502 s\": Opening, 片頭 1.007 – 2.502 s\n      - button \"Rename Opening, 片頭\"\n      - button \"Delete Opening, 片頭\"\n    - listitem:\n      - button \"Select Follow-up, 4.245 – 6.135 s\": Follow-up 4.245 – 6.135 s\n      - button \"Rename Follow-up\"\n      - button \"Delete Follow-up\""
+      },
+      {
+        "label": "round trip",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1.0068253968253968,
+              "end": 2.5022902494331065
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.24546485260771,
+              "end": 6.1348526077097505
+            }
+          ]
+        }
+      },
+      {
+        "label": "precision input",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - textbox \"Region name\":\n    - /placeholder: Select audio first\n  - button \"+ Add region\" [disabled]\n  - button \"Undo import\": Undo\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert\n  - status: Imported 1 regions\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Fine, 訪談, 1.012 – 2.123 s\": Fine, 訪談 1.012 – 2.123 s\n      - button \"Rename Fine, 訪談\"\n      - button \"Delete Fine, 訪談\""
+      },
+      {
+        "label": "precision export",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Fine, 訪談",
+              "start": 1.012345,
+              "end": 2.123456
+            }
+          ]
+        }
+      },
+      {
+        "label": "different filename",
+        "value": "- region \"Review regions\":\n  - button \"Regions 0\" [expanded]\n  - textbox \"Region name\":\n    - /placeholder: Select audio first\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\" [disabled]: Export\n  - alert\n  - status\n  - list \"Saved regions\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "added Different",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - textbox \"Region name\"\n  - button \"+ Add region\" [disabled]\n  - button \"Import regions from JSON\": Import\n  - button \"Export regions as JSON\": Export\n  - alert\n  - status: Added Different\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select Different, 2.993 – 4.000 s\" [pressed]: Different 2.993 – 4.000 s\n      - button \"Rename Different\"\n      - button \"Delete Different\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "other file export",
+        "value": {
+          "source": "other-interview.wav",
+          "regions": [
+            {
+              "name": "Different",
+              "start": 2.993197278911565,
+              "end": 4
+            }
+          ]
+        }
+      },
+      {
+        "label": "original after other file",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Fine, 訪談",
+              "start": 1.012345,
+              "end": 2.123456
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "v": "mobile",
+    "side": "B",
+    "steps": [
+      {
+        "label": "width",
+        "value": [
+          390,
+          390
+        ]
+      },
+      {
+        "label": "no selection",
+        "value": "- region \"Review regions\":\n  - button \"Regions 0\" [expanded]\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\" [disabled]\n  - button \"Add region\"\n  - alert: Select a range on the waveform first.\n  - list \"Saved regions\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "blank name",
+        "value": "- region \"Review regions\":\n  - button \"Regions 0\"\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\" [disabled]\n  - button \"Add region\"\n  - textbox \"Region name\"\n  - button \"Save\"\n  - button \"Cancel\"\n  - alert: Enter a region name.\n- text: Loaded Successfully"
+      },
+      {
+        "label": "first",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\"\n  - button \"Add region\"\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Intro, 1.007 – 2.502 s\" [pressed]:\n        - strong: Intro\n        - text: 1.007 – 2.502 s\n      - button \"Rename region Intro\"\n      - button \"Delete region Intro\""
+      },
+      {
+        "label": "added Follow-up",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\"\n  - button \"Add region\"\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Intro, 1.007 – 2.502 s\":\n        - strong: Intro\n        - text: 1.007 – 2.502 s\n      - button \"Rename region Intro\"\n      - button \"Delete region Intro\"\n    - listitem:\n      - button \"Select region Follow-up, 4.245 – 6.135 s\" [pressed]:\n        - strong: Follow-up\n        - text: 4.245 – 6.135 s\n      - button \"Rename region Follow-up\"\n      - button \"Delete region Follow-up\""
+      },
+      {
+        "label": "two regions",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Intro",
+              "start": 1.0068253968253968,
+              "end": 2.5022902494331065
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.24546485260771,
+              "end": 6.1348526077097505
+            }
+          ]
+        }
+      },
+      {
+        "label": "reselected",
+        "value": [
+          "- text: 00:01:006 00:08:000 00:00:000",
+          "      - button \"Select region Intro, 1.007 – 2.502 s\" [pressed]:"
+        ]
+      },
+      {
+        "label": "renamed",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1.0068253968253968,
+              "end": 2.5022902494331065
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.24546485260771,
+              "end": 6.1348526077097505
+            }
+          ]
+        }
+      },
+      {
+        "label": "after delete",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - button \"Undo delete\"\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\"\n  - button \"Add region\"\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Follow-up, 4.245 – 6.135 s\":\n        - strong: Follow-up\n        - text: 4.245 – 6.135 s\n      - button \"Rename region Follow-up\"\n      - button \"Delete region Follow-up\""
+      },
+      {
+        "label": "undo result",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1.0068253968253968,
+              "end": 2.5022902494331065
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.24546485260771,
+              "end": 6.1348526077097505
+            }
+          ]
+        }
+      },
+      {
+        "label": "after reload",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1.0068253968253968,
+              "end": 2.5022902494331065
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.24546485260771,
+              "end": 6.1348526077097505
+            }
+          ]
+        }
+      },
+      {
+        "label": "invalid syntax",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\"\n  - button \"Add region\"\n  - alert: Invalid JSON. Choose a regions JSON file.\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Opening, 片頭, 1.007 – 2.502 s\":\n        - strong: Opening, 片頭\n        - text: 1.007 – 2.502 s\n      - button \"Rename region Opening, 片頭\"\n      - button \"Delete region Opening, 片頭\"\n    - listitem:\n      - button \"Select region Follow-up, 4.245 – 6.135 s\":\n        - strong: Follow-up\n        - text: 4.245 – 6.135 s\n      - button \"Rename region Follow-up\"\n      - button \"Delete region Follow-up\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "after syntax error",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1.0068253968253968,
+              "end": 2.5022902494331065
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.24546485260771,
+              "end": 6.1348526077097505
+            }
+          ]
+        }
+      },
+      {
+        "label": "invalid bounds",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\"\n  - button \"Add region\"\n  - alert: Invalid regions. Each needs a name and numeric start < end within the clip.\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Opening, 片頭, 1.007 – 2.502 s\":\n        - strong: Opening, 片頭\n        - text: 1.007 – 2.502 s\n      - button \"Rename region Opening, 片頭\"\n      - button \"Delete region Opening, 片頭\"\n    - listitem:\n      - button \"Select region Follow-up, 4.245 – 6.135 s\":\n        - strong: Follow-up\n        - text: 4.245 – 6.135 s\n      - button \"Rename region Follow-up\"\n      - button \"Delete region Follow-up\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "after bounds error",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1.0068253968253968,
+              "end": 2.5022902494331065
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.24546485260771,
+              "end": 6.1348526077097505
+            }
+          ]
+        }
+      },
+      {
+        "label": "restored from JSON",
+        "value": "- region \"Review regions\":\n  - button \"Regions 2\" [expanded]\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\"\n  - button \"Add region\"\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Opening, 片頭, 1.007 – 2.502 s\":\n        - strong: Opening, 片頭\n        - text: 1.007 – 2.502 s\n      - button \"Rename region Opening, 片頭\"\n      - button \"Delete region Opening, 片頭\"\n    - listitem:\n      - button \"Select region Follow-up, 4.245 – 6.135 s\":\n        - strong: Follow-up\n        - text: 4.245 – 6.135 s\n      - button \"Rename region Follow-up\"\n      - button \"Delete region Follow-up\""
+      },
+      {
+        "label": "round trip",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Opening, 片頭",
+              "start": 1.0068253968253968,
+              "end": 2.5022902494331065
+            },
+            {
+              "name": "Follow-up",
+              "start": 4.24546485260771,
+              "end": 6.1348526077097505
+            }
+          ]
+        }
+      },
+      {
+        "label": "precision input",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\"\n  - button \"Add region\"\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Fine, 訪談, 1.012 – 2.123 s\":\n        - strong: Fine, 訪談\n        - text: 1.012 – 2.123 s\n      - button \"Rename region Fine, 訪談\"\n      - button \"Delete region Fine, 訪談\""
+      },
+      {
+        "label": "precision export",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Fine, 訪談",
+              "start": 1.012345,
+              "end": 2.123456
+            }
+          ]
+        }
+      },
+      {
+        "label": "different filename",
+        "value": "- region \"Review regions\":\n  - button \"Regions 0\" [expanded]\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\" [disabled]\n  - button \"Add region\"\n  - text: Drag across the waveform to mark a region.\n  - list \"Saved regions\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "added Different",
+        "value": "- region \"Review regions\":\n  - button \"Regions 1\" [expanded]\n  - button \"Import regions JSON\"\n  - button \"Export regions JSON\"\n  - button \"Add region\"\n  - list \"Saved regions\":\n    - listitem:\n      - button \"Select region Different, 2.993 – 4.000 s\" [pressed]:\n        - strong: Different\n        - text: 2.993 – 4.000 s\n      - button \"Rename region Different\"\n      - button \"Delete region Different\"\n- text: Loaded Successfully"
+      },
+      {
+        "label": "other file export",
+        "value": {
+          "source": "other-interview.wav",
+          "regions": [
+            {
+              "name": "Different",
+              "start": 2.993197278911565,
+              "end": 4
+            }
+          ]
+        }
+      },
+      {
+        "label": "original after other file",
+        "value": {
+          "source": "sample.wav",
+          "regions": [
+            {
+              "name": "Fine, 訪談",
+              "start": 1.012345,
+              "end": 2.123456
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

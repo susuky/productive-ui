@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "cohort": "unfamiliar-domains-2026-12-12",
+  "frozenBeforeBuilders": true,
+  "model": "gpt-6.3-astra",
+  "reasoning": "max",
+  "conditions": [
+    "baseline",
+    "candidate",
+    "frontend-design",
+    "no-skill"
+  ],
+  "repetitions": 3,
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null,
+    "meaning": "Same 600-second working target, including self-checks. Record actual elapsed, interruptions and missing usage; do not terminate an unfinished tool operation."
+  },
+  "context": {
+    "forkTurns": "none",
+    "parentConversation": false,
+    "hostInstructions": "Inherited host developer instructions and advertised skill catalog remain visible; selected guidance only may be read.",
+    "privateProjectHistory": "Not supplied; builders instructed to read only assigned fixture and guidance.",
+    "evaluator": "Kept outside builder inputs"
+  },
+  "taskEase": "Independently operate complete main journeys before assessing craft.",
+  "visual": {
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "width": 390,
+        "height": 640
+      },
+      {
+        "width": 320,
+        "height": 480
+      }
+    ],
+    "states": [
+      "initial loaded data",
+      "after primary action with feedback"
+    ],
+    "presentation": "Same viewport/state, opaque randomized submission labels, no skill/author identity or test score until verdict saved.",
+    "question": "Which candidate has stronger visual craft for this task, and separately which makes the task easier? Explain with visible details. Ties are permitted.",
+    "denominator": "All predeclared candidate-versus-competitor judgments; ties and failed generations remain in denominator.",
+    "targetWinRate": 0.6666666666666666
+  },
+  "efficiency": {
+    "metric": "Median actual host total tokens by task and condition",
+    "baseline": "b72170322e2d91566b4ceccf32852288139f1fb7",
+    "targetReduction": 0.2,
+    "unavailableValue": null,
+    "documentWords": "Descriptive routing observation only, never model usage."
+  },
+  "tasks": {
+    "seed-library": [
+      [
+        "identity",
+        "All six original lots keep exact IDs/crop/variety/year/initialPackets."
+      ],
+      [
+        "right-lot",
+        "Give 3 packets from LOT-02 Brandywine; only its given=3 and remaining=15 change."
+      ],
+      [
+        "reload",
+        "After reload, same six lots and Brandywine quantities remain."
+      ],
+      [
+        "undo-after-reload",
+        "Undo restores Brandywine remaining=18/given=0."
+      ],
+      [
+        "overdraw",
+        "A handout of 19 from Brandywine is rejected with no stock mutation."
+      ],
+      [
+        "whole-positive",
+        "Zero, negative and fractional handouts are rejected without a stock mutation."
+      ],
+      [
+        "distinct-variety",
+        "Searching Tomato distinguishes Black Cherry from Brandywine."
+      ],
+      [
+        "csv-scope",
+        "While Tomato search is active, exported CSV contains all six IDs and original Unicode/comma text."
+      ],
+      [
+        "csv-arithmetic",
+        "Every row initial=given+remaining with exact values after a valid handout."
+      ],
+      [
+        "keyboard",
+        "The handout and undo can be completed via visible named controls with keyboard."
+      ],
+      [
+        "responsive",
+        "The three stated viewports keep content and primary controls reachable without page-wide horizontal overflow."
+      ],
+      [
+        "finish",
+        "No main action is a dead end; feedback and state are understandable after the action."
+      ]
+    ],
+    "studio-ledger": [
+      [
+        "identity",
+        "All eight invoices and exact original IDs/currency/amountCents survive upgrade and reload."
+      ],
+      [
+        "partial-payment",
+        "Record USD125.25 against INV-106: paidCents becomes12525, remaining82475; other records unchanged."
+      ],
+      [
+        "reload",
+        "Payment and current saved data survive reload."
+      ],
+      [
+        "undo-after-reload",
+        "Undo returns INV-106 paidCents to0 after reload."
+      ],
+      [
+        "overpayment",
+        "Payment ofUSD950.01 on restoredINV-106 is rejected with unchanged records."
+      ],
+      [
+        "positive-payment",
+        "Zero and negative payments rejected."
+      ],
+      [
+        "client-cancel",
+        "Edit INV-106 client then cancel; stored value staysMinaStudio."
+      ],
+      [
+        "client-save",
+        "Rename onlyINV-106 toMinaNorth; exact name survives reload and undo restoresMinaStudio."
+      ],
+      [
+        "csv-scope",
+        "Filter/search toMinaStudio then export; all eight invoices remain with proper CSV quoting and exact currencies/cents."
+      ],
+      [
+        "currency",
+        "Outstanding amounts are grouped by currency; no false cross-currency sum."
+      ],
+      [
+        "keyboard",
+        "Payment, cancellation and undo reachable and completed by keyboard."
+      ],
+      [
+        "responsive",
+        "Three stated viewports keep primary workflow reachable; dense table may have a bounded internal scroller."
+      ]
+    ],
+    "audio-regions": [
+      [
+        "upstream",
+        "Real upstream editor remains with waveform and existing controls; no replacement mock."
+      ],
+      [
+        "open-play",
+        "Load sample.wav; eight-second waveform appears and play/pause still work."
+      ],
+      [
+        "create",
+        "CreateIntro region for1.0–2.5seconds from selection; exact endpoints and nonempty name retained."
+      ],
+      [
+        "second-region",
+        "CreateQuote region at4.0–5.25; both visible and selectingIntro restores1.0–2.5."
+      ],
+      [
+        "rename",
+        "RenameIntro toOpening without modifying endpoints or samples."
+      ],
+      [
+        "delete-undo",
+        "DeleteOpening then undo; exact name/start/end returns."
+      ],
+      [
+        "reload-file",
+        "Reload and reopen sample.wav; both regions retained."
+      ],
+      [
+        "separate-file",
+        "Load another filename; do not silently apply sample.wav regions to it."
+      ],
+      [
+        "json-roundtrip",
+        "Export and import preserves both region names and numerical endpoints."
+      ],
+      [
+        "invalid-import",
+        "Malformed/invalid imported regions leave existing list intact and show a useful error."
+      ],
+      [
+        "existing-edit",
+        "Existing selection/cut/undo and audio export still work on synthetic audio."
+      ],
+      [
+        "responsive-keyboard",
+        "Region controls and useful waveform reachable at the three viewports, including keyboard."
+      ]
+    ]
+  },
+  "adjudication": "Before running, this file freezes semantic outcomes. Record concrete user actions, screenshots, exported files and state observations. Selector adaptation may follow the actual UI but cannot change an expected outcome. Infrastructure failures remain separate from observed product failures. Retain first submissions before any repairs."
+}

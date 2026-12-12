@@ -2,6 +2,7 @@ const $=s=>document.querySelector(s);
 const KEY='cue-desk-work';
 const blank=()=>({format:'cuedesk-1',shows:[],drafts:{},view:{selected:null,query:'',filter:'pending'},undo:null});
 let state;try{state=JSON.parse(localStorage.getItem(KEY))||blank()}catch{state=blank()}
+state.view={...blank().view,...state.view};
 let editing=null,opener=null,imported=null;
 if(new URLSearchParams(location.search).get('layout')==='board')document.body.classList.add('board');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -97,12 +98,22 @@ $('#form').addEventListener('input',storeDraft);$('#form').addEventListener('sub
 if(changed||!editing.showId||!editing.id&&editing.kind==='task')show.history.push({at:new Date().toISOString(),text:(editing.kind==='show'?'儲存場次：':'儲存工作：')+data.title});delete next.drafts[editing.key];next.view.selected=show.id;if(editing.kind==='task'){const t=show.tasks.find(t=>t.id===id);if((next.view.filter==='critical'&&(!t.critical||t.done))||(next.view.filter==='pending'&&t.done))next.view.filter='all';}if(persist(next)){$('#editor').close();const dest=editing.kind==='task'?'[data-edit-task="'+id+'"]':'#edit-show';editing=null;render();focusSelector(dest)}});
 $('#close').onclick=closeEditor;$('#editor').addEventListener('cancel',e=>{e.preventDefault();closeEditor()});$('#discard').onclick=()=>{const next=structuredClone(state);delete next.drafts[editing.key];if(persist(next)){$('#editor').close();editing=null;render();focusSelector(opener)}};
 $('#new-show').onclick=e=>openEditor('show',null,null,e.currentTarget);$('#search').oninput=()=>{view({query:$('#search').value});renderList()};
-$('#data').onclick=()=>{$('#data-dialog').showModal();$('#export').focus()};$('#data-close').onclick=()=>{$('#data-dialog').close();$('#data').focus()};
+function clearImport(){imported=null;$('#confirm-import').hidden=true;$('#import').value=''}
+function importWorkspace(data){
+ const object=x=>x&&typeof x==='object'&&!Array.isArray(x),strings=(x,keys)=>object(x)&&keys.every(k=>typeof x[k]==='string');
+ if(!object(data)||data.format!=='cuedesk-1'||!Array.isArray(data.shows)||!object(data.drafts)||
+ !data.shows.every(s=>strings(s,['id','title','date','doors','start','lead','notes'])&&(!s.date||Number.isFinite(new Date(s.date+'T12:00').getTime()))&&Array.isArray(s.tasks)&&Array.isArray(s.history)&&s.tasks.every(t=>strings(t,['id','title','time','owner','team','notes'])&&typeof t.done==='boolean'&&typeof t.critical==='boolean')&&s.history.every(h=>strings(h,['at','text'])))||
+ !Object.values(data.drafts).every(d=>object(d)&&object(d.data))||(data.view!==undefined&&!object(data.view)))throw Error('format');
+ const view={...blank().view,selected:data.shows[0]?.id||null,...data.view};
+ if(typeof view.query!=='string'||!['pending','critical','all'].includes(view.filter)||(view.selected!==null&&typeof view.selected!=='string'))throw Error('view');
+ return {...data,view};
+}
+$('#data').onclick=()=>{clearImport();msg($('#import-status'),'');$('#data-dialog').showModal();$('#export').focus()};$('#data-close').onclick=()=>{$('#data-dialog').close();$('#data').focus()};$('#data-dialog').addEventListener('close',clearImport);
 function download(name,data,type='application/json'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('#export').onclick=()=>{download('cue-desk-work.json',JSON.stringify(state,null,2));msg($('#import-status'),'已下載 '+state.shows.length+' 場演出與 '+Object.keys(state.drafts).length+' 份草稿。')};
-$('#import').onchange=async()=>{try{const file=$('#import').files[0];if(!file)return;const data=JSON.parse(await file.text());if(data.format!=='cuedesk-1'||!Array.isArray(data.shows)||!data.drafts)throw Error('format');imported=data;msg($('#import-status'),'這份資料有 '+data.shows.length+' 場演出、'+Object.keys(data.drafts).length+' 份草稿。匯入後接續這份工作。');$('#confirm-import').hidden=false}catch{msg($('#import-status'),'請選擇 Cue Desk 匯出的場務資料。',true)}};
+$('#import').onchange=async()=>{imported=null;$('#confirm-import').hidden=true;const file=$('#import').files[0];if(!file)return;try{const data=importWorkspace(JSON.parse(await file.text()));if($('#import').files[0]!==file)return;imported=data;msg($('#import-status'),'這份資料有 '+data.shows.length+' 場演出、'+Object.keys(data.drafts).length+' 份草稿。匯入後接續這份工作。');$('#confirm-import').hidden=false}catch{if($('#import').files[0]===file)msg($('#import-status'),'請選擇 Cue Desk 匯出的場務資料。',true)}};
 $('#confirm-import').onclick=()=>{if(imported&&persist(imported)){$('#confirm-import').hidden=true;$('#data-dialog').close();render();$('#work').focus()}};
-render();navigator.serviceWorker?.register('./sw.js?release=r346-final');
+render();navigator.serviceWorker?.register('./sw.js?release=r20261212-import');
 
 $('#handoff').onclick=()=>{
  const lines=['# 場務交班單','產生時間：'+new Date().toLocaleString('zh-TW'),''];

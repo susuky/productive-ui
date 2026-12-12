@@ -1,0 +1,1329 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/tasks/studio-ledger/TASK.md",
+  "id": "studio-ledger-candidate-2",
+  "task": "studio-ledger",
+  "arm": "productive-ui",
+  "condition": "candidate",
+  "armName": "Productive UI candidate",
+  "repetition": 2,
+  "cohort": "unfamiliar-domains-2026-12-12",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "tools": [
+    "WebCodex ll1 shell and file tools",
+    "Node/Python",
+    "Playwright Chromium"
+  ],
+  "serviceMode": "local",
+  "services": [],
+  "split": "unfamiliar-at-first-generation",
+  "fixtureRevision": "domain-fixtures-2026-12-12",
+  "generation": {
+    "seconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null,
+    "meaning": "Same 600-second working target, including self-checks. Record actual elapsed, interruptions and missing usage; do not terminate an unfinished tool operation."
+  },
+  "status": "completed",
+  "skillSource": "https://github.com/susuky/productive-ui",
+  "skillRevision": "40d02faa06a3be230b028105420b062a2ef471ec",
+  "guidance": "/home/nvidia/ping/productive-ui/.artifacts/heldout-inputs/candidate/skills/productive-ui/SKILL.md",
+  "candidate": ".artifacts/arena-domains/studio-ledger-candidate-2/candidate",
+  "entry": "index.html",
+  "createdAt": "2026-12-12T05:10:53.330516+00:00",
+  "notes": [
+    "Common host instructions and advertised skill catalog remain visible. Only assigned fixture and selected guidance may be read.",
+    "Host collaboration does not expose token usage; no estimate is substituted.",
+    "The fixed semantic protocol is not supplied to builders."
+  ],
+  "timing": {
+    "builderObservedWorkingSeconds": 592,
+    "method": "Runner epoch seconds from first command date -u at 2026-12-12T06:28:35Z to report write at 2026-12-12T06:38:27Z"
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "studio-ledger-v1.3",
+  "published": false,
+  "generatedAt": "2026-12-12T06:39:08.939Z",
+  "environment": {
+    "browser": "152.0.7977.82",
+    "channel": "chrome",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/domain-protocol.json",
+    "entry": "index.html",
+    "states": [
+      "initial loaded data",
+      "after primary action with feedback"
+    ],
+    "interaction": "Fresh origins per run, fresh browser contexts per workflow. Phones use touch. Inspect downloads and reopened data."
+  },
+  "checks": [
+    {
+      "key": "identity",
+      "name": "All eight invoices and exact original IDs/currency/amountCents survive upgrade and reload.",
+      "status": "passed",
+      "seconds": 0.565
+    },
+    {
+      "key": "partial-payment",
+      "name": "Record USD125.25 against INV-106: paidCents becomes12525, remaining82475; other records unchanged.",
+      "status": "passed",
+      "seconds": 0
+    },
+    {
+      "key": "reload",
+      "name": "Payment and current saved data survive reload.",
+      "status": "passed",
+      "seconds": 0.003
+    },
+    {
+      "key": "undo-after-reload",
+      "name": "Undo returns INV-106 paidCents to0 after reload.",
+      "status": "passed",
+      "seconds": 0.066
+    },
+    {
+      "key": "overpayment",
+      "name": "Payment ofUSD950.01 on restoredINV-106 is rejected with unchanged records.",
+      "status": "passed",
+      "seconds": 0.371
+    },
+    {
+      "key": "positive-payment",
+      "name": "Zero and negative payments rejected.",
+      "status": "passed",
+      "seconds": 0.717
+    },
+    {
+      "key": "client-cancel",
+      "name": "Edit INV-106 client then cancel; stored value staysMinaStudio.",
+      "status": "passed",
+      "seconds": 0.448
+    },
+    {
+      "key": "client-save",
+      "name": "Rename onlyINV-106 toMinaNorth; exact name survives reload and undo restoresMinaStudio.",
+      "status": "passed",
+      "seconds": 0.499
+    },
+    {
+      "key": "csv-scope",
+      "name": "Filter/search toMinaStudio then export; all eight invoices remain with proper CSV quoting and exact currencies/cents.",
+      "status": "passed",
+      "seconds": 0.299
+    },
+    {
+      "key": "currency",
+      "name": "Outstanding amounts are grouped by currency; no false cross-currency sum.",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "key": "keyboard",
+      "name": "Payment, cancellation and undo reachable and completed by keyboard.",
+      "status": "passed",
+      "seconds": 0.6
+    },
+    {
+      "key": "responsive",
+      "name": "Three stated viewports keep primary workflow reachable; dense table may have a bounded internal scroller.",
+      "status": "passed",
+      "seconds": 0
+    }
+  ],
+  "screenshots": {
+    "desktop": "images/studio-ledger-candidate-2-desktop.png",
+    "mobile": "images/studio-ledger-candidate-2-mobile.png",
+    "short": "images/studio-ledger-candidate-2-short.png"
+  },
+  "activeScreenshots": {
+    "desktop": "images/studio-ledger-candidate-2-desktop-active.png",
+    "mobile": "images/studio-ledger-candidate-2-mobile-active.png",
+    "short": "images/studio-ledger-candidate-2-short-active.png"
+  },
+  "observations": {
+    "actions": [
+      {
+        "mode": "mouse",
+        "id": "INV-106",
+        "amount": "125.25",
+        "entered": "125.25",
+        "disabled": false
+      },
+      {
+        "mode": "mouse",
+        "action": "Undo"
+      },
+      {
+        "mode": "touch",
+        "id": "INV-106",
+        "amount": "125.25",
+        "entered": "125.25",
+        "disabled": false
+      },
+      {
+        "mode": "touch",
+        "id": "INV-106",
+        "amount": "125.25",
+        "entered": "125.25",
+        "disabled": false
+      },
+      {
+        "search": "Mina Studio",
+        "action": "Export CSV"
+      },
+      {
+        "mode": "mouse",
+        "id": "INV-106",
+        "amount": "950.01",
+        "entered": "950.01",
+        "disabled": false,
+        "feedback": "Enter 0.01 to 950.00 USD with up to two decimal places."
+      },
+      {
+        "mode": "mouse",
+        "id": "INV-106",
+        "amount": "0",
+        "entered": "0",
+        "disabled": false,
+        "feedback": "Enter 0.01 to 950.00 USD with up to two decimal places."
+      },
+      {
+        "mode": "mouse",
+        "id": "INV-106",
+        "amount": "-1",
+        "entered": "-1",
+        "disabled": false,
+        "feedback": "Enter 0.01 to 950.00 USD with up to two decimal places."
+      },
+      {
+        "mode": "mouse",
+        "id": "INV-106",
+        "client": "Mina North",
+        "save": false
+      },
+      {
+        "mode": "mouse",
+        "id": "INV-106",
+        "client": "Mina North",
+        "save": true
+      },
+      {
+        "mode": "mouse",
+        "action": "Undo"
+      },
+      {
+        "mode": "keyboard",
+        "id": "INV-106",
+        "client": "Mina North",
+        "save": false
+      },
+      {
+        "mode": "keyboard",
+        "id": "INV-106",
+        "amount": "125.25",
+        "entered": "125.25",
+        "disabled": false
+      },
+      {
+        "mode": "keyboard",
+        "action": "Undo"
+      }
+    ],
+    "downloads": [
+      {
+        "path": "downloads/studio-ledger-candidate-2-upgrade.csv",
+        "filename": "studio-ledger.csv"
+      },
+      {
+        "path": "downloads/studio-ledger-candidate-2-filtered.csv",
+        "filename": "studio-ledger.csv"
+      }
+    ],
+    "infrastructure": [],
+    "saved": {
+      "upgrade": {
+        "invoices": [
+          {
+            "id": "INV-104",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 180000,
+            "paidCents": 60000,
+            "due": "2026-11-28"
+          },
+          {
+            "id": "INV-105",
+            "client": "North & South Studio",
+            "currency": "EUR",
+            "amountCents": 240050,
+            "paidCents": 0,
+            "due": "2026-12-18"
+          },
+          {
+            "id": "INV-106",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 95000,
+            "paidCents": 0,
+            "due": "2026-12-08"
+          },
+          {
+            "id": "INV-107",
+            "client": "河岸設計",
+            "currency": "TWD",
+            "amountCents": 8600000,
+            "paidCents": 4300000,
+            "due": "2026-12-04"
+          },
+          {
+            "id": "INV-108",
+            "client": "Small, Good Things",
+            "currency": "EUR",
+            "amountCents": 67500,
+            "paidCents": 67500,
+            "due": "2026-11-22"
+          },
+          {
+            "id": "INV-109",
+            "client": "Tomorrow Press",
+            "currency": "USD",
+            "amountCents": 320000,
+            "paidCents": 150000,
+            "due": "2027-01-05"
+          },
+          {
+            "id": "INV-110",
+            "client": "Room 12",
+            "currency": "TWD",
+            "amountCents": 2450000,
+            "paidCents": 0,
+            "due": "2026-12-20"
+          },
+          {
+            "id": "INV-111",
+            "client": "A \"New\" Form",
+            "currency": "EUR",
+            "amountCents": 125075,
+            "paidCents": 25025,
+            "due": "2026-12-01"
+          }
+        ],
+        "historyEntries": 1
+      },
+      "desktop-after": {
+        "invoices": [
+          {
+            "id": "INV-104",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 180000,
+            "paidCents": 60000,
+            "due": "2026-11-28"
+          },
+          {
+            "id": "INV-105",
+            "client": "North & South",
+            "currency": "EUR",
+            "amountCents": 240050,
+            "paidCents": 0,
+            "due": "2026-12-18"
+          },
+          {
+            "id": "INV-106",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 95000,
+            "paidCents": 12525,
+            "due": "2026-12-08"
+          },
+          {
+            "id": "INV-107",
+            "client": "河岸設計",
+            "currency": "TWD",
+            "amountCents": 8600000,
+            "paidCents": 4300000,
+            "due": "2026-12-04"
+          },
+          {
+            "id": "INV-108",
+            "client": "Small, Good Things",
+            "currency": "EUR",
+            "amountCents": 67500,
+            "paidCents": 67500,
+            "due": "2026-11-22"
+          },
+          {
+            "id": "INV-109",
+            "client": "Tomorrow Press",
+            "currency": "USD",
+            "amountCents": 320000,
+            "paidCents": 150000,
+            "due": "2027-01-05"
+          },
+          {
+            "id": "INV-110",
+            "client": "Room 12",
+            "currency": "TWD",
+            "amountCents": 2450000,
+            "paidCents": 0,
+            "due": "2026-12-20"
+          },
+          {
+            "id": "INV-111",
+            "client": "A \"New\" Form",
+            "currency": "EUR",
+            "amountCents": 125075,
+            "paidCents": 25025,
+            "due": "2026-12-01"
+          }
+        ],
+        "historyEntries": 1
+      },
+      "reload": {
+        "invoices": [
+          {
+            "id": "INV-104",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 180000,
+            "paidCents": 60000,
+            "due": "2026-11-28"
+          },
+          {
+            "id": "INV-105",
+            "client": "North & South",
+            "currency": "EUR",
+            "amountCents": 240050,
+            "paidCents": 0,
+            "due": "2026-12-18"
+          },
+          {
+            "id": "INV-106",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 95000,
+            "paidCents": 12525,
+            "due": "2026-12-08"
+          },
+          {
+            "id": "INV-107",
+            "client": "河岸設計",
+            "currency": "TWD",
+            "amountCents": 8600000,
+            "paidCents": 4300000,
+            "due": "2026-12-04"
+          },
+          {
+            "id": "INV-108",
+            "client": "Small, Good Things",
+            "currency": "EUR",
+            "amountCents": 67500,
+            "paidCents": 67500,
+            "due": "2026-11-22"
+          },
+          {
+            "id": "INV-109",
+            "client": "Tomorrow Press",
+            "currency": "USD",
+            "amountCents": 320000,
+            "paidCents": 150000,
+            "due": "2027-01-05"
+          },
+          {
+            "id": "INV-110",
+            "client": "Room 12",
+            "currency": "TWD",
+            "amountCents": 2450000,
+            "paidCents": 0,
+            "due": "2026-12-20"
+          },
+          {
+            "id": "INV-111",
+            "client": "A \"New\" Form",
+            "currency": "EUR",
+            "amountCents": 125075,
+            "paidCents": 25025,
+            "due": "2026-12-01"
+          }
+        ],
+        "historyEntries": 1
+      },
+      "undo": {
+        "invoices": [
+          {
+            "id": "INV-104",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 180000,
+            "paidCents": 60000,
+            "due": "2026-11-28"
+          },
+          {
+            "id": "INV-105",
+            "client": "North & South",
+            "currency": "EUR",
+            "amountCents": 240050,
+            "paidCents": 0,
+            "due": "2026-12-18"
+          },
+          {
+            "id": "INV-106",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 95000,
+            "paidCents": 0,
+            "due": "2026-12-08"
+          },
+          {
+            "id": "INV-107",
+            "client": "河岸設計",
+            "currency": "TWD",
+            "amountCents": 8600000,
+            "paidCents": 4300000,
+            "due": "2026-12-04"
+          },
+          {
+            "id": "INV-108",
+            "client": "Small, Good Things",
+            "currency": "EUR",
+            "amountCents": 67500,
+            "paidCents": 67500,
+            "due": "2026-11-22"
+          },
+          {
+            "id": "INV-109",
+            "client": "Tomorrow Press",
+            "currency": "USD",
+            "amountCents": 320000,
+            "paidCents": 150000,
+            "due": "2027-01-05"
+          },
+          {
+            "id": "INV-110",
+            "client": "Room 12",
+            "currency": "TWD",
+            "amountCents": 2450000,
+            "paidCents": 0,
+            "due": "2026-12-20"
+          },
+          {
+            "id": "INV-111",
+            "client": "A \"New\" Form",
+            "currency": "EUR",
+            "amountCents": 125075,
+            "paidCents": 25025,
+            "due": "2026-12-01"
+          }
+        ],
+        "historyEntries": 0
+      },
+      "mobile-after": {
+        "invoices": [
+          {
+            "id": "INV-104",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 180000,
+            "paidCents": 60000,
+            "due": "2026-11-28"
+          },
+          {
+            "id": "INV-105",
+            "client": "North & South",
+            "currency": "EUR",
+            "amountCents": 240050,
+            "paidCents": 0,
+            "due": "2026-12-18"
+          },
+          {
+            "id": "INV-106",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 95000,
+            "paidCents": 12525,
+            "due": "2026-12-08"
+          },
+          {
+            "id": "INV-107",
+            "client": "河岸設計",
+            "currency": "TWD",
+            "amountCents": 8600000,
+            "paidCents": 4300000,
+            "due": "2026-12-04"
+          },
+          {
+            "id": "INV-108",
+            "client": "Small, Good Things",
+            "currency": "EUR",
+            "amountCents": 67500,
+            "paidCents": 67500,
+            "due": "2026-11-22"
+          },
+          {
+            "id": "INV-109",
+            "client": "Tomorrow Press",
+            "currency": "USD",
+            "amountCents": 320000,
+            "paidCents": 150000,
+            "due": "2027-01-05"
+          },
+          {
+            "id": "INV-110",
+            "client": "Room 12",
+            "currency": "TWD",
+            "amountCents": 2450000,
+            "paidCents": 0,
+            "due": "2026-12-20"
+          },
+          {
+            "id": "INV-111",
+            "client": "A \"New\" Form",
+            "currency": "EUR",
+            "amountCents": 125075,
+            "paidCents": 25025,
+            "due": "2026-12-01"
+          }
+        ],
+        "historyEntries": 1
+      },
+      "short-after": {
+        "invoices": [
+          {
+            "id": "INV-104",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 180000,
+            "paidCents": 60000,
+            "due": "2026-11-28"
+          },
+          {
+            "id": "INV-105",
+            "client": "North & South",
+            "currency": "EUR",
+            "amountCents": 240050,
+            "paidCents": 0,
+            "due": "2026-12-18"
+          },
+          {
+            "id": "INV-106",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 95000,
+            "paidCents": 12525,
+            "due": "2026-12-08"
+          },
+          {
+            "id": "INV-107",
+            "client": "河岸設計",
+            "currency": "TWD",
+            "amountCents": 8600000,
+            "paidCents": 4300000,
+            "due": "2026-12-04"
+          },
+          {
+            "id": "INV-108",
+            "client": "Small, Good Things",
+            "currency": "EUR",
+            "amountCents": 67500,
+            "paidCents": 67500,
+            "due": "2026-11-22"
+          },
+          {
+            "id": "INV-109",
+            "client": "Tomorrow Press",
+            "currency": "USD",
+            "amountCents": 320000,
+            "paidCents": 150000,
+            "due": "2027-01-05"
+          },
+          {
+            "id": "INV-110",
+            "client": "Room 12",
+            "currency": "TWD",
+            "amountCents": 2450000,
+            "paidCents": 0,
+            "due": "2026-12-20"
+          },
+          {
+            "id": "INV-111",
+            "client": "A \"New\" Form",
+            "currency": "EUR",
+            "amountCents": 125075,
+            "paidCents": 25025,
+            "due": "2026-12-01"
+          }
+        ],
+        "historyEntries": 1
+      },
+      "invalid-950.01": {
+        "invoices": [
+          {
+            "id": "INV-104",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 180000,
+            "paidCents": 60000,
+            "due": "2026-11-28"
+          },
+          {
+            "id": "INV-105",
+            "client": "North & South",
+            "currency": "EUR",
+            "amountCents": 240050,
+            "paidCents": 0,
+            "due": "2026-12-18"
+          },
+          {
+            "id": "INV-106",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 95000,
+            "paidCents": 0,
+            "due": "2026-12-08"
+          },
+          {
+            "id": "INV-107",
+            "client": "河岸設計",
+            "currency": "TWD",
+            "amountCents": 8600000,
+            "paidCents": 4300000,
+            "due": "2026-12-04"
+          },
+          {
+            "id": "INV-108",
+            "client": "Small, Good Things",
+            "currency": "EUR",
+            "amountCents": 67500,
+            "paidCents": 67500,
+            "due": "2026-11-22"
+          },
+          {
+            "id": "INV-109",
+            "client": "Tomorrow Press",
+            "currency": "USD",
+            "amountCents": 320000,
+            "paidCents": 150000,
+            "due": "2027-01-05"
+          },
+          {
+            "id": "INV-110",
+            "client": "Room 12",
+            "currency": "TWD",
+            "amountCents": 2450000,
+            "paidCents": 0,
+            "due": "2026-12-20"
+          },
+          {
+            "id": "INV-111",
+            "client": "A \"New\" Form",
+            "currency": "EUR",
+            "amountCents": 125075,
+            "paidCents": 25025,
+            "due": "2026-12-01"
+          }
+        ],
+        "historyEntries": 0
+      },
+      "invalid-0": {
+        "invoices": [
+          {
+            "id": "INV-104",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 180000,
+            "paidCents": 60000,
+            "due": "2026-11-28"
+          },
+          {
+            "id": "INV-105",
+            "client": "North & South",
+            "currency": "EUR",
+            "amountCents": 240050,
+            "paidCents": 0,
+            "due": "2026-12-18"
+          },
+          {
+            "id": "INV-106",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 95000,
+            "paidCents": 0,
+            "due": "2026-12-08"
+          },
+          {
+            "id": "INV-107",
+            "client": "河岸設計",
+            "currency": "TWD",
+            "amountCents": 8600000,
+            "paidCents": 4300000,
+            "due": "2026-12-04"
+          },
+          {
+            "id": "INV-108",
+            "client": "Small, Good Things",
+            "currency": "EUR",
+            "amountCents": 67500,
+            "paidCents": 67500,
+            "due": "2026-11-22"
+          },
+          {
+            "id": "INV-109",
+            "client": "Tomorrow Press",
+            "currency": "USD",
+            "amountCents": 320000,
+            "paidCents": 150000,
+            "due": "2027-01-05"
+          },
+          {
+            "id": "INV-110",
+            "client": "Room 12",
+            "currency": "TWD",
+            "amountCents": 2450000,
+            "paidCents": 0,
+            "due": "2026-12-20"
+          },
+          {
+            "id": "INV-111",
+            "client": "A \"New\" Form",
+            "currency": "EUR",
+            "amountCents": 125075,
+            "paidCents": 25025,
+            "due": "2026-12-01"
+          }
+        ],
+        "historyEntries": 0
+      },
+      "invalid--1": {
+        "invoices": [
+          {
+            "id": "INV-104",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 180000,
+            "paidCents": 60000,
+            "due": "2026-11-28"
+          },
+          {
+            "id": "INV-105",
+            "client": "North & South",
+            "currency": "EUR",
+            "amountCents": 240050,
+            "paidCents": 0,
+            "due": "2026-12-18"
+          },
+          {
+            "id": "INV-106",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 95000,
+            "paidCents": 0,
+            "due": "2026-12-08"
+          },
+          {
+            "id": "INV-107",
+            "client": "河岸設計",
+            "currency": "TWD",
+            "amountCents": 8600000,
+            "paidCents": 4300000,
+            "due": "2026-12-04"
+          },
+          {
+            "id": "INV-108",
+            "client": "Small, Good Things",
+            "currency": "EUR",
+            "amountCents": 67500,
+            "paidCents": 67500,
+            "due": "2026-11-22"
+          },
+          {
+            "id": "INV-109",
+            "client": "Tomorrow Press",
+            "currency": "USD",
+            "amountCents": 320000,
+            "paidCents": 150000,
+            "due": "2027-01-05"
+          },
+          {
+            "id": "INV-110",
+            "client": "Room 12",
+            "currency": "TWD",
+            "amountCents": 2450000,
+            "paidCents": 0,
+            "due": "2026-12-20"
+          },
+          {
+            "id": "INV-111",
+            "client": "A \"New\" Form",
+            "currency": "EUR",
+            "amountCents": 125075,
+            "paidCents": 25025,
+            "due": "2026-12-01"
+          }
+        ],
+        "historyEntries": 0
+      },
+      "cancelled": {
+        "invoices": [
+          {
+            "id": "INV-104",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 180000,
+            "paidCents": 60000,
+            "due": "2026-11-28"
+          },
+          {
+            "id": "INV-105",
+            "client": "North & South",
+            "currency": "EUR",
+            "amountCents": 240050,
+            "paidCents": 0,
+            "due": "2026-12-18"
+          },
+          {
+            "id": "INV-106",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 95000,
+            "paidCents": 0,
+            "due": "2026-12-08"
+          },
+          {
+            "id": "INV-107",
+            "client": "河岸設計",
+            "currency": "TWD",
+            "amountCents": 8600000,
+            "paidCents": 4300000,
+            "due": "2026-12-04"
+          },
+          {
+            "id": "INV-108",
+            "client": "Small, Good Things",
+            "currency": "EUR",
+            "amountCents": 67500,
+            "paidCents": 67500,
+            "due": "2026-11-22"
+          },
+          {
+            "id": "INV-109",
+            "client": "Tomorrow Press",
+            "currency": "USD",
+            "amountCents": 320000,
+            "paidCents": 150000,
+            "due": "2027-01-05"
+          },
+          {
+            "id": "INV-110",
+            "client": "Room 12",
+            "currency": "TWD",
+            "amountCents": 2450000,
+            "paidCents": 0,
+            "due": "2026-12-20"
+          },
+          {
+            "id": "INV-111",
+            "client": "A \"New\" Form",
+            "currency": "EUR",
+            "amountCents": 125075,
+            "paidCents": 25025,
+            "due": "2026-12-01"
+          }
+        ],
+        "historyEntries": 0
+      },
+      "saved": {
+        "invoices": [
+          {
+            "id": "INV-104",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 180000,
+            "paidCents": 60000,
+            "due": "2026-11-28"
+          },
+          {
+            "id": "INV-105",
+            "client": "North & South",
+            "currency": "EUR",
+            "amountCents": 240050,
+            "paidCents": 0,
+            "due": "2026-12-18"
+          },
+          {
+            "id": "INV-106",
+            "client": "Mina North",
+            "currency": "USD",
+            "amountCents": 95000,
+            "paidCents": 0,
+            "due": "2026-12-08"
+          },
+          {
+            "id": "INV-107",
+            "client": "河岸設計",
+            "currency": "TWD",
+            "amountCents": 8600000,
+            "paidCents": 4300000,
+            "due": "2026-12-04"
+          },
+          {
+            "id": "INV-108",
+            "client": "Small, Good Things",
+            "currency": "EUR",
+            "amountCents": 67500,
+            "paidCents": 67500,
+            "due": "2026-11-22"
+          },
+          {
+            "id": "INV-109",
+            "client": "Tomorrow Press",
+            "currency": "USD",
+            "amountCents": 320000,
+            "paidCents": 150000,
+            "due": "2027-01-05"
+          },
+          {
+            "id": "INV-110",
+            "client": "Room 12",
+            "currency": "TWD",
+            "amountCents": 2450000,
+            "paidCents": 0,
+            "due": "2026-12-20"
+          },
+          {
+            "id": "INV-111",
+            "client": "A \"New\" Form",
+            "currency": "EUR",
+            "amountCents": 125075,
+            "paidCents": 25025,
+            "due": "2026-12-01"
+          }
+        ],
+        "historyEntries": 1
+      },
+      "clientUndo": {
+        "invoices": [
+          {
+            "id": "INV-104",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 180000,
+            "paidCents": 60000,
+            "due": "2026-11-28"
+          },
+          {
+            "id": "INV-105",
+            "client": "North & South",
+            "currency": "EUR",
+            "amountCents": 240050,
+            "paidCents": 0,
+            "due": "2026-12-18"
+          },
+          {
+            "id": "INV-106",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 95000,
+            "paidCents": 0,
+            "due": "2026-12-08"
+          },
+          {
+            "id": "INV-107",
+            "client": "河岸設計",
+            "currency": "TWD",
+            "amountCents": 8600000,
+            "paidCents": 4300000,
+            "due": "2026-12-04"
+          },
+          {
+            "id": "INV-108",
+            "client": "Small, Good Things",
+            "currency": "EUR",
+            "amountCents": 67500,
+            "paidCents": 67500,
+            "due": "2026-11-22"
+          },
+          {
+            "id": "INV-109",
+            "client": "Tomorrow Press",
+            "currency": "USD",
+            "amountCents": 320000,
+            "paidCents": 150000,
+            "due": "2027-01-05"
+          },
+          {
+            "id": "INV-110",
+            "client": "Room 12",
+            "currency": "TWD",
+            "amountCents": 2450000,
+            "paidCents": 0,
+            "due": "2026-12-20"
+          },
+          {
+            "id": "INV-111",
+            "client": "A \"New\" Form",
+            "currency": "EUR",
+            "amountCents": 125075,
+            "paidCents": 25025,
+            "due": "2026-12-01"
+          }
+        ],
+        "historyEntries": 0
+      },
+      "keyboardCancel": {
+        "invoices": [
+          {
+            "id": "INV-104",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 180000,
+            "paidCents": 60000,
+            "due": "2026-11-28"
+          },
+          {
+            "id": "INV-105",
+            "client": "North & South",
+            "currency": "EUR",
+            "amountCents": 240050,
+            "paidCents": 0,
+            "due": "2026-12-18"
+          },
+          {
+            "id": "INV-106",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 95000,
+            "paidCents": 0,
+            "due": "2026-12-08"
+          },
+          {
+            "id": "INV-107",
+            "client": "河岸設計",
+            "currency": "TWD",
+            "amountCents": 8600000,
+            "paidCents": 4300000,
+            "due": "2026-12-04"
+          },
+          {
+            "id": "INV-108",
+            "client": "Small, Good Things",
+            "currency": "EUR",
+            "amountCents": 67500,
+            "paidCents": 67500,
+            "due": "2026-11-22"
+          },
+          {
+            "id": "INV-109",
+            "client": "Tomorrow Press",
+            "currency": "USD",
+            "amountCents": 320000,
+            "paidCents": 150000,
+            "due": "2027-01-05"
+          },
+          {
+            "id": "INV-110",
+            "client": "Room 12",
+            "currency": "TWD",
+            "amountCents": 2450000,
+            "paidCents": 0,
+            "due": "2026-12-20"
+          },
+          {
+            "id": "INV-111",
+            "client": "A \"New\" Form",
+            "currency": "EUR",
+            "amountCents": 125075,
+            "paidCents": 25025,
+            "due": "2026-12-01"
+          }
+        ],
+        "historyEntries": 0
+      },
+      "keyboard-action": {
+        "invoices": [
+          {
+            "id": "INV-104",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 180000,
+            "paidCents": 60000,
+            "due": "2026-11-28"
+          },
+          {
+            "id": "INV-105",
+            "client": "North & South",
+            "currency": "EUR",
+            "amountCents": 240050,
+            "paidCents": 0,
+            "due": "2026-12-18"
+          },
+          {
+            "id": "INV-106",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 95000,
+            "paidCents": 12525,
+            "due": "2026-12-08"
+          },
+          {
+            "id": "INV-107",
+            "client": "河岸設計",
+            "currency": "TWD",
+            "amountCents": 8600000,
+            "paidCents": 4300000,
+            "due": "2026-12-04"
+          },
+          {
+            "id": "INV-108",
+            "client": "Small, Good Things",
+            "currency": "EUR",
+            "amountCents": 67500,
+            "paidCents": 67500,
+            "due": "2026-11-22"
+          },
+          {
+            "id": "INV-109",
+            "client": "Tomorrow Press",
+            "currency": "USD",
+            "amountCents": 320000,
+            "paidCents": 150000,
+            "due": "2027-01-05"
+          },
+          {
+            "id": "INV-110",
+            "client": "Room 12",
+            "currency": "TWD",
+            "amountCents": 2450000,
+            "paidCents": 0,
+            "due": "2026-12-20"
+          },
+          {
+            "id": "INV-111",
+            "client": "A \"New\" Form",
+            "currency": "EUR",
+            "amountCents": 125075,
+            "paidCents": 25025,
+            "due": "2026-12-01"
+          }
+        ],
+        "historyEntries": 1
+      },
+      "keyboard-undo": {
+        "invoices": [
+          {
+            "id": "INV-104",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 180000,
+            "paidCents": 60000,
+            "due": "2026-11-28"
+          },
+          {
+            "id": "INV-105",
+            "client": "North & South",
+            "currency": "EUR",
+            "amountCents": 240050,
+            "paidCents": 0,
+            "due": "2026-12-18"
+          },
+          {
+            "id": "INV-106",
+            "client": "Mina Studio",
+            "currency": "USD",
+            "amountCents": 95000,
+            "paidCents": 0,
+            "due": "2026-12-08"
+          },
+          {
+            "id": "INV-107",
+            "client": "河岸設計",
+            "currency": "TWD",
+            "amountCents": 8600000,
+            "paidCents": 4300000,
+            "due": "2026-12-04"
+          },
+          {
+            "id": "INV-108",
+            "client": "Small, Good Things",
+            "currency": "EUR",
+            "amountCents": 67500,
+            "paidCents": 67500,
+            "due": "2026-11-22"
+          },
+          {
+            "id": "INV-109",
+            "client": "Tomorrow Press",
+            "currency": "USD",
+            "amountCents": 320000,
+            "paidCents": 150000,
+            "due": "2027-01-05"
+          },
+          {
+            "id": "INV-110",
+            "client": "Room 12",
+            "currency": "TWD",
+            "amountCents": 2450000,
+            "paidCents": 0,
+            "due": "2026-12-20"
+          },
+          {
+            "id": "INV-111",
+            "client": "A \"New\" Form",
+            "currency": "EUR",
+            "amountCents": 125075,
+            "paidCents": 25025,
+            "due": "2026-12-01"
+          }
+        ],
+        "historyEntries": 0
+      }
+    },
+    "desktop": {
+      "overflowPx": 0,
+      "activeOverflowPx": 0,
+      "feedback": "INV-106 · $125.25 saved"
+    },
+    "totals": "Studio Ledger\nUndo\nExport all CSV\nOutstanding\nAll 8 invoices\nUSD\n3,850.00\n35% paid\nEUR\n3,401.00\n21% paid\nTWD\n67,500.00\n39% paid\nInvoices 8\nAll invoices\nUnpaid or partial\nOverdue (4)\nUnpaid\nPartial\nPaid\nInvoice\nClient\nDue date\nAmount\nPaid\nRemaining\nStatus\nINV-104\nMina Studio\nDue\nNov 28, 2026\n14d overdue\nAmount\n$1,800.00\nPaid\n$600.00\nRemaining\n$1,200.00\nPartial\nRecord payment\nINV-105\nNorth & South\nDue\nDec 18, 2026\nAmount\n€2,400.50\nPaid\n€0.00\nRemaining\n€2,400.50\nUnpaid\nRecord payment\nINV-106\nMina Studio\nDue\nDec 8, 2026\n4d overdue\nAmount\n$950.00\nPaid\n$0.00\nRemaining\n$950.00\nUnpaid\nRecord payment\nINV-107\n河岸設計\nDue\nDec 4, 2026\n8d overdue\nAmount\nNT$86,000.00\nPaid\nNT$43,000.00\nRemaining\nNT$43,000.00\nPartial\nRecord payment\nINV-108\nSmall, Good Things\nDue\nNov 22, 2026\nAmount\n€675.00\nPaid\n€675.00\nRemaining\n€0.00\nPaid\nINV-109\nTomorrow Press\nDue\nJan 5, 2027\nAmount\n$3,200.00\nPaid\n$1,500.00\nRemaining\n$1,700.00\nPartial\nRecord payment\nINV-110\nRoom 12\nDue\nDec 20, 2026\nAmount\nNT$24,500.00\nPaid\nNT$0.00\nRemaining\nNT$24,500.00\nUnpaid\nRecord payment\nINV-111\nA \"New\" Form\nDue\nDec 1, 2026\n11d overdue\nAmount\n€1,250.75\nPaid\n€250.25\nRemaining\n€1,000.50\nPartial\nRecord payment\nSaved in this browser · CSV includes all invoices",
+    "mobile": {
+      "overflowPx": 0,
+      "activeOverflowPx": 0,
+      "feedback": "INV-106 · $125.25 saved"
+    },
+    "short": {
+      "overflowPx": 0,
+      "activeOverflowPx": 0,
+      "feedback": "INV-106 · $125.25 saved"
+    },
+    "filtered": "Studio Ledger\nUndo\nExport all CSV\nOutstanding\nAll 8 invoices\nUSD\n3,850.00\n35% paid\nEUR\n3,401.00\n21% paid\nTWD\n67,500.00\n39% paid\nInvoices 2\nAll invoices\nUnpaid or partial\nOverdue (4)\nUnpaid\nPartial\nPaid\nInvoice\nClient\nDue date\nAmount\nPaid\nRemaining\nStatus\nINV-104\nMina Studio\nDue\nNov 28, 2026\n14d overdue\nAmount\n$1,800.00\nPaid\n$600.00\nRemaining\n$1,200.00\nPartial\nRecord payment\nINV-106\nMina Studio\nDue\nDec 8, 2026\n4d overdue\nAmount\n$950.00\nPaid\n$0.00\nRemaining\n$950.00\nUnpaid\nRecord payment\nSaved in this browser · CSV includes all invoices"
+  },
+  "visualVotes": [],
+  "consoleErrors": [],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  }
+}

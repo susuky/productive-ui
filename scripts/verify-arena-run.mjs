@@ -134,3 +134,59 @@ try{
 await verifyTask('checkin');
 await verifyTask('handoff');
 console.log('PASS blank check-in and mature handoff inputs, original queue capabilities, workflow failures, screenshots and source');
+
+// Run the supplied starters as controls. These are neither generated attempts nor published scores.
+async function verifyDomain(task){
+  const runId=id+'-'+task, dir=resolve('.artifacts/arena',runId), output=resolve(evaluations,runId);
+  const path=dir+'/run.json', reportPath=output+'/runs/'+runId+'.json';
+  try{
+    const prepared=call(['prepare','--task',task,'--arm','no-skill','--id',runId,'--cohort','local-control']);
+    assert.equal(prepared.status,0,prepared.stderr);
+    const run=JSON.parse(await readFile(path,'utf8'));
+    assert.equal(run.task,task);
+    assert.equal(run.split,'public-practice');
+    assert.equal(run.budget.seconds,600);
+    assert.equal(run.generation.totalTokens,null);
+    assert.equal(await readFile(run.candidate+'/TASK.md','utf8'),await readFile(run.prompt,'utf8'));
+    const sample={'seed-library':'lots.json','studio-ledger':'invoices.json','audio-regions':'sample.wav'}[task];
+    assert.deepEqual(await readFile(run.candidate+'/'+sample),await readFile('arena/tasks/'+task+'/'+sample));
+    Object.assign(run,{kind:'fixture-baseline',model:'local control',modelSettings:'no generation',tools:['browser'],status:'completed'});
+    const seed=task==='seed-library';
+    if(seed){
+      run.status='generation-failed';
+      run.interruptions=['Test control without an app.'];
+    }
+    await writeFile(path,JSON.stringify(run));
+    const result=call([seed?'record':'evaluate','--metadata',path,...(task==='studio-ledger'?['--publish-source']:[])]);
+    const report=JSON.parse(await readFile(reportPath,'utf8').catch(()=>assert.fail(result.stderr)));
+    assert.equal(report.published,false);
+    assert.equal(report.generation.totalTokens,null);
+    if(seed){
+      assert.equal(result.status,0,result.stderr);
+      assert.equal(report.summary,null);
+      assert.deepEqual(report.checks,[]);
+      return;
+    }
+    const protocol=JSON.parse(await readFile('arena/domain-protocol.json','utf8'));
+    assert.deepEqual(report.checks.map(c=>[c.key,c.name]),protocol.tasks[task]);
+    for(const key of ['desktop','mobile','short'])assert.ok((await readFile(output+'/'+report.screenshots[key])).length);
+    const issues=JSON.stringify([report.checks.filter(c=>c.status!=='passed'),report.observations.infrastructure]);
+    if(task==='studio-ledger'){
+      assert.equal(result.status,0,issues);
+      assert.deepEqual(report.summary,{passed:12,failed:0,unassessed:0,total:12});
+      assert.deepEqual(report.sourceFiles.sort(),['index.html','invoices.json']);
+      assert.deepEqual(Object.keys(report.activeScreenshots),['desktop','mobile','short']);
+    }else{
+      assert.equal(result.status,2,issues);
+      assert.deepEqual(report.checks.filter(c=>c.status==='passed').map(c=>c.key),['upstream','open-play','existing-edit'],issues);
+      assert.equal(report.summary.unassessed,9);
+      assert.equal(report.summary.failed,0);
+      assert.deepEqual(report.activeScreenshots,{});
+    }
+  }finally{
+    await rm(dir,{recursive:true,force:true});
+    await rm(output,{recursive:true,force:true});
+  }
+}
+for(const task of ['seed-library','studio-ledger','audio-regions'])await verifyDomain(task);
+console.log('PASS all domain inputs, no-score generation failure, saved ledger workflows and original AudioMass with unassessed region extension');

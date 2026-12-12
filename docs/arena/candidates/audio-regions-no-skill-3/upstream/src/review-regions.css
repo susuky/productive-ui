@@ -1,0 +1,129 @@
+/* Review ranges share the waveform's vertical space on wide screens. */
+.pk_review_area { position:relative; --review-width:clamp(304px,24vw,368px) }
+.pk_review_open .pk_av_cont { margin-right:var(--review-width) }
+.pk_mt_on .pk_review_area, .pk_mt_on .pk_review_regions, .pk_review[hidden], .pk_review [hidden] { display:none }
+.pk_review {
+	position:absolute; inset:0 0 0 auto; width:var(--review-width);
+	border-left:1px solid var(--bd); background:var(--bg-1);
+	display:flex; flex-direction:column; min-height:0; box-sizing:border-box;
+}
+.pk_review *, .pk_review_regions { box-sizing:border-box }
+.pk_review button, .pk_review_regions {
+	display:inline-flex; align-items:center; justify-content:center; gap:5px;
+	border:none; border-radius:var(--r-md); color:var(--fg-1); cursor:pointer;
+	font:500 12px var(--ff); padding:0 7px; min-width:34px; min-height:34px;
+}
+.pk_review svg, .pk_review_regions svg {
+	width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8;
+	stroke-linecap:round; stroke-linejoin:round; flex:none;
+}
+.pk_review button:disabled, .pk_review_regions:disabled { opacity:.48; cursor:default }
+.pk_review button:enabled:hover, .pk_review_regions:enabled:hover { color:var(--ac); background:var(--ac-soft) }
+.pk_review button:focus-visible, .pk_review input:focus-visible, .pk_review_regions:focus-visible {
+	outline:2px solid var(--ac); outline-offset:-2px;
+}
+.pk_review_regions { min-height:23px; color:var(--fg-0); margin-left:auto; margin-right:12px }
+.pk_review_regions + .pk_mt_topbtn { margin-left:0 }
+.pk_review_regions[aria-expanded=true] { color:var(--ac); background:var(--ac-soft) }
+.pk_review_regions span {
+	font:600 11px/16px var(--ff-mono); border-radius:var(--r);
+	min-width:18px; background:var(--bg-3); padding:0 3px;
+}
+.pk_review_regions:disabled span { display:none }
+.pk_review_head {
+	display:flex; align-items:center; gap:3px; min-height:46px;
+	padding:0 8px 0 14px; background:var(--bg-2); border-bottom:1px solid var(--bd);
+}
+.pk_review_head strong { font-size:14px; font-weight:600; margin-right:4px }
+.pk_review_source { color:var(--fg-1); font-size:12px; margin-right:auto; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.pk_review_head .pk_review_undo { color:var(--ac) }
+.pk_review_head button { flex:none }
+.pk_review_form { display:flex; gap:6px; align-items:stretch; margin:12px 12px 0 }
+.pk_review_form input {
+	min-width:0; flex:1; padding:0 9px; font:13px var(--ff); border-radius:var(--r-md);
+	background:var(--bg-0); color:var(--fg-0); border:1px solid #373e47;
+}
+.pk_review_form input::placeholder { color:var(--fg-1) }
+.pk_review_form button[type=submit] {
+	min-width:76px; padding:0 10px; font-weight:650; white-space:nowrap;
+	background:var(--ac); color:var(--ac-ink);
+}
+.pk_review_form button[type=submit]:enabled:hover { background:#b3f9ff; color:var(--ac-ink) }
+.pk_review_form button[type=submit]:disabled { color:var(--fg-1); background:var(--bg-4); opacity:1 }
+.pk_review_info { color:var(--fg-1); font:12px/18px var(--ff); margin:5px 13px 12px; font-variant-numeric:tabular-nums }
+.pk_review_info.pk_review_error { color:var(--warn) }
+.pk_region_list {
+	display:flex; flex-direction:column; flex:1; overflow:auto; overscroll-behavior:contain;
+	list-style:none; margin:0; padding:0; border-top:1px solid var(--bd);
+}
+.pk_region_list:empty::before {
+	content:'No saved regions'; display:block; margin:auto; color:var(--fg-1);
+	font:12px var(--ff); text-align:center;
+}
+.pk_region_row {
+	display:flex; align-items:center; gap:2px; flex:none; border-bottom:1px solid var(--bd);
+	padding:0 7px 0 4px; border-left:3px solid transparent;
+}
+.pk_region_row:hover { background:var(--bg-2) }
+.pk_region_row.pk_review_active { border-left-color:var(--ac); background:var(--ac-soft) }
+.pk_region_row .pk_review_jump {
+	display:grid; grid-template-columns:auto minmax(0,1fr); gap:1px 12px;
+	flex:1; text-align:left; min-width:0; padding:8px; color:var(--fg-0); font-size:14px;
+}
+.pk_review_jump b { grid-row:1/3; font:12px var(--ff-mono); color:var(--fg-1) }
+.pk_review_jump span, .pk_review_jump small { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.pk_review_jump small { color:#b1bdc7; font:12px/18px var(--ff-mono) }
+.pk_review_active .pk_review_jump b, .pk_review_active .pk_review_jump span { color:var(--ac) }
+.pk_region_row .pk_review_remove:enabled:hover { background:#ff335522; color:#ff8196 }
+.pk_review_marks { position:absolute; inset:auto 0 0; height:6px; z-index:4; pointer-events:none; overflow:hidden }
+.pk_review_marks i { position:absolute; height:100%; min-width:2px; background:#5af2ff66; box-shadow:inset 1px 0 var(--ac), inset -1px 0 var(--ac) }
+.pk_review_marks i.pk_review_active { background:var(--ac) }
+
+@media (max-width:820px) {
+	.pk_review_open .pk_av_cont { margin-right:0 }
+	.pk_review {
+		position:static; width:100%; height:clamp(139px,30vh,218px);
+		border:0; border-top:1px solid var(--bd-h);
+	}
+	.pk_review_head { min-height:37px; padding:0 5px 0 10px }
+	.pk_review_head strong { display:none }
+	.pk_review_form { margin:5px 7px; gap:5px }
+	.pk_review_form input { font-size:16px }
+	.pk_review_form input::placeholder { font-size:13px }
+	.pk_review button { min-width:38px; min-height:35px }
+	.pk_region_row .pk_review_jump { min-width:0; padding:4px 5px; font-size:13px; gap:0 9px }
+	.pk_review_jump small { font-size:11px; line-height:16px }
+	.pk_review_info { margin:0 10px 4px }
+	.pk_app .pk_hdr { height:34px; padding:env(safe-area-inset-top,0) 4px 0 }
+	.pk_hdr .pk_btn { margin:0; min-width:0 }
+	.pk_hdr .pk_btn>button { padding:5px 6px; font-size:12px }
+	.pk_hdr .pk_btn .pk_menu { top:30px }
+	.pk_hdr .pk_mt_topbtn { margin-right:0; padding:0 6px; letter-spacing:0; height:24px }
+	.pk_review_regions { min-height:30px; margin-right:5px; gap:3px; padding:0 5px }
+	.pk_review_regions svg { display:none }
+	.pk_mono .pk_av { width:calc(100% - 16px); margin-left:7px }
+	.pk_review_open ~ .pk_ftr .pk_zoombtn .pk_zoom_in_v,
+	.pk_review_open ~ .pk_ftr .pk_zoombtn .pk_zoom_out_v { position:static }
+}
+@media (max-width:369px) {
+	.pk_hdr .pk_btn>button { padding:5px 4px; font-size:11px; letter-spacing:0 }
+	.pk_review_regions { font-size:11px; gap:2px; margin-right:2px; padding:0 4px }
+	.pk_hdr .pk_mt_topbtn { font-size:10px; padding:0 4px }
+}
+@media (max-width:820px) and (max-height:560px) {
+	.pk_review_info:not(.pk_review_error) { display:none }
+	.pk_review_info.pk_review_error { font-size:11px; margin:0 8px; line-height:16px }
+	.pk_review { height:140px }
+	.pk_mob .pk_ftr { padding-top:3px; padding-bottom:3px }
+	.pk_ftr .pk_wavescroll { margin-bottom:3px }
+}
+.pk_review_head button { font-size:11px; gap:4px; padding:0 5px }
+.pk_review_head button svg { width:15px; height:15px }
+.pk_review_head:has(.pk_review_undo:not([hidden])) strong { display:none }
+@media (max-width:820px) and (max-height:560px) {
+	.pk_review { height:156px }
+	.pk_review_head { min-height:35px }
+	.pk_review_form { margin:3px 7px 4px }
+	.pk_review_head button { padding:0 4px }
+	.pk_region_row .pk_review_jump { padding:2px 5px }
+}

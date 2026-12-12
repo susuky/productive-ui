@@ -1,0 +1,54 @@
+{
+  "pairId": "pair-03",
+  "taskPreference": "B",
+  "visualPreference": "B",
+  "reviewedAt": "2026-12-12T06:54:18+00:00",
+  "model": "GPT-6 (Codex)",
+  "tools": [
+    "WebCodex ll1",
+    "ImageMagick montage and native image viewer",
+    "Node.js Playwright with headless Chromium 159.0.8154.6",
+    "Temporary loopback static HTTP server, new browser context for every side and size"
+  ],
+  "evidenceInspected": {
+    "brief": [
+      "REVIEW.md",
+      "TASK.md",
+      "review.json"
+    ],
+    "screenshots": [
+      "A-desktop-initial.png",
+      "A-desktop-active.png",
+      "A-mobile-initial.png",
+      "A-mobile-active.png",
+      "A-short-initial.png",
+      "A-short-active.png",
+      "B-desktop-initial.png",
+      "B-desktop-active.png",
+      "B-mobile-initial.png",
+      "B-mobile-active.png",
+      "B-short-initial.png",
+      "B-short-active.png"
+    ],
+    "interactive": [
+      "review-d.png and review-p.png, full-resolution contact sheets of the twelve supplied screens",
+      "review-run.cjs, review-log.txt and review-audio.png, two named ranges, selection, deletion, recovery and reload",
+      "review-keyboard.cjs and review-keyboard.txt for keyboard-only range and naming after opening audio",
+      "review-editor-check.cjs and review-editor-check.txt for validation, review-editor-flow.cjs and review-editor-flow.txt for playback, cut, audio undo and WAV export"
+    ]
+  },
+  "journeysPerformed": [
+    "Both sides at 1440×900 and 320×480, fresh contexts. Open sample.wav through File, drag 1.000–2.500 s on the waveform, name it Intro, and enter 3.125–4.875 s with the range controls for Cutaway. Revisit Intro, rename it Opening, delete it and undo deletion. Use keyboard activation on desktop, taps on phone controls, and pointer drag for waveform selection.",
+    "Export JSON and inspect both names and endpoints. Import a region outside the eight-second file (12–20 s). Both reject it and preserve the list. Delete Cutaway, import the earlier export, reload and open sample.wav again. Reselect Cutaway. Check separate other.wav using identical audio and a different filename. Both show zero regions there.",
+    "Desktop keyboard session using Tab, Enter and typing after file load. Enter 0.751–2.125 s and save Interview. Both show the 1.374 s selection and focus its saved entry. A rejects Add with no selection, B disables Add, and both reject whitespace names.",
+    "Play, pause, select and name a passage. Cut the 1.500 s selection and press Shift+Z. Duration went 8.000 → 6.500 → 8.000 s. File > Export / Download produced a 705644-byte WAV on both sizes and sides."
+  ],
+  "taskReason": "B exposed the list at load and kept both named passages in view on the 320×480 phone. I could alternate between Opening and Cutaway directly. A’s inline name field and explicit Import, Export and Undo labels were useful, but its short-phone list showed one passage at a time. B also pointed to the offending region on bad input and offered Undo import after a valid replacement.",
+  "visualReason": "B grouped Regions, Add and the saved rows between the waveform and zoom tools. The active row’s cyan edge, name and interval marker echoed the waveform. A offered more initial waveform space and an excellent overview strip, but opening its panel separated the list from the waveform with the zoom controls and meter, then crowded the short screen with two rows of form controls.",
+  "viewportObservations": {
+    "1440×900": "A starts collapsed with nearly the full height for audio and gains a lower form and interval map when expanded. B starts with a shallow visible list and adds a named row with a position marker. Both show the precise active selection in the top bar.",
+    "390×640": "A shows text labels for the lower controls, while the active view leaves a relatively short waveform above them. B keeps Add and the selected row together with more waveform visible. B’s secondary phone actions are icons.",
+    "320×480": "In the supplied active views A repeats the selected time beside Undo and below the name. B shows it under the saved name. In live use with two regions, A shows one at a time and B shows both, with each row’s rename and delete buttons visible."
+  },
+  "defects": []
+}

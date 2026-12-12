@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed Library</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="data:,">
+<script defer src="./garden.js"></script>
+<script defer src="./library.js"></script>
+</head>
+<body>
+<header>
+  <svg aria-hidden="true" viewBox="0 0 56 56" class="logo" fill="currentColor">
+    <path d="M4 24Q21 27 26 36V51Q19 44 4 42Z M52 24Q35 27 30 36V51Q37 44 52 42Z"/>
+    <path d="M29 24Q26 4 47 4Q47 22 29 24M26 23Q10 24 9 10Q25 9 26 23"/>
+    <path d="M28 34V22" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="24" cy="6" r="3.5" fill="#bc562e"/>
+  </svg>
+  <h1>Seed Library</h1>
+  <div id="total"></div>
+  <button id="csv" aria-label="Export CSV for all seed lots">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+    <span><span class="wide">Export </span>CSV</span>
+  </button>
+</header>
+<main>
+  <section class="inventory" aria-label="Seed inventory">
+    <div class="search">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" id="search" placeholder="Search variety, crop or lot" aria-label="Search variety, crop or lot" autocomplete="off">
+      <button id="clear" hidden aria-label="Clear search"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="heading"><span>Variety</span><span>Given</span><span>Left</span></div>
+    <div id="lots" role="radiogroup" aria-label="Choose a seed lot"></div>
+    <p id="empty" hidden>No matching varieties. <button id="showAll">Show all seeds</button></p>
+  </section>
+  <section class="packet" aria-label="Hand out packets">
+    <div class="details">
+      <div class="ticket"><span id="code"></span><span id="year"></span></div>
+      <div id="portrait" aria-hidden="true"></div>
+      <div class="identity"><span id="crop"></span><h2 id="name"></h2></div>
+      <div id="left"></div>
+      <div id="scale" aria-hidden="true"></div>
+    </div>
+    <form novalidate>
+      <label for="quantity">Quantity</label>
+      <div class="controls">
+        <div class="step">
+          <button type="button" id="minus" aria-label="Decrease quantity"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+          <input type="number" inputmode="numeric" id="quantity" min="1" step="1" value="1" required aria-describedby="problem">
+          <button type="button" id="plus" aria-label="Increase quantity"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+        </div>
+        <button id="give" type="submit">Hand out</button>
+      </div>
+      <p id="problem" role="alert"></p>
+    </form>
+    <div class="history">
+      <div id="recent" role="status"></div>
+      <button id="undo" aria-label="Undo last handout" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5-5 5 5 5M3 10h11a6 6 0 0 1 5.3 9"/></svg>Undo</button>
+    </div>
+    <p id="failure" role="alert"></p>
+  </section>
+</main>
+</body></html>

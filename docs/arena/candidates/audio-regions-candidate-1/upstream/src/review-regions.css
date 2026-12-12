@@ -1,0 +1,169 @@
+/* The footer already participates in AudioMass's waveform height calculation. */
+.pk_reviews_toggle, #pk_reviews button, #pk_reviews input {
+	box-sizing:border-box;
+	border-radius:var(--r-md);
+	font:inherit;
+	border:1px solid transparent;
+}
+.pk_reviews_toggle, #pk_reviews button {
+	cursor:pointer;
+	padding:4px 9px;
+	color:var(--fg-0);
+}
+.pk_reviews_toggle {
+	display:flex;
+	align-items:center;
+	gap:6px;
+	float:right;
+	margin:-4px 0 0 10px;
+	padding:2px 8px;
+	min-height:24px;
+	font-weight:600;
+	font-size:12px;
+	color:var(--ac);
+	border-color:var(--bd-h);
+	background:var(--bg-2);
+}
+.pk_reviews_toggle b { font:12px var(--ff-mono); color:var(--fg-0) }
+.pk_reviews_toggle[aria-expanded=true] { background:var(--ac-soft); border-color:var(--ac) }
+.pk_reviews_toggle svg, #pk_reviews svg {
+	display:block;
+	width:17px;
+	height:17px;
+	fill:none;
+	stroke:currentColor;
+	stroke-linecap:round;
+	stroke-linejoin:round;
+	stroke-width:1.7;
+	margin:auto;
+}
+.pk_mt_on .pk_reviews_toggle, .pk_mt_on .pk_review_marks, .pk_mt_on #pk_reviews,
+#pk_reviews[hidden], #pk_reviews [hidden] { display:none }
+.pk_review_marks { position:absolute; inset:auto 0 0; height:3px; pointer-events:none }
+.pk_review_marks b, .rv_pick b {
+	position:absolute;
+	top:0;
+	height:100%;
+	min-width:2px;
+	background:var(--ac);
+}
+#pk_reviews {
+	clear:both;
+	display:flex;
+	flex-direction:column;
+	box-sizing:border-box;
+	height:clamp(140px,24dvh,240px);
+	margin-top:8px;
+	border-top:1px solid var(--bd);
+	padding-top:8px;
+	gap:6px;
+	overflow:auto;
+	overscroll-behavior:contain;
+	scrollbar-color:var(--bg-4) transparent;
+}
+.rv_tools, .rv_info, .rv_actions, #pk_reviews form, #pk_reviews li {
+	display:flex;
+	align-items:center;
+	gap:6px;
+	min-width:0;
+}
+.rv_tools { justify-content:space-between; gap:18px }
+.rv_info { flex:1; gap:12px }
+.rv_file, .rv_pick span {
+	overflow:hidden;
+	white-space:nowrap;
+	text-overflow:ellipsis;
+	text-align:left;
+}
+.rv_file { font-weight:600 }
+#pk_reviews .rv_range {
+	padding-inline:4px;
+	font:12px var(--ff-mono);
+	color:var(--ac);
+	white-space:nowrap;
+}
+.rv_new { flex:1 0 290px }
+#pk_reviews input {
+	min-width:0;
+	width:100%;
+	flex:1;
+	color:var(--fg-0);
+	user-select:text;
+	background:var(--bg-0);
+	padding:5px 10px;
+	border-color:#5c6c78;
+}
+#pk_reviews input::placeholder { color:var(--fg-1) }
+#pk_reviews button, #pk_reviews input { min-height:32px }
+#pk_reviews button { white-space:nowrap; background:var(--bg-3); font-weight:500 }
+#pk_reviews .rv_primary { background:var(--ac); color:var(--ac-ink); font-weight:650 }
+#pk_reviews button:disabled, #pk_reviews input:disabled { color:var(--fg-1); background:var(--bg-2); cursor:default }
+#pk_reviews button:hover:enabled, .pk_reviews_toggle:hover { border-color:var(--ac); background:var(--bg-4); color:var(--ac) }
+.pk_reviews_toggle:focus-visible, #pk_reviews :focus-visible { outline:2px solid var(--ac); outline-offset:-2px }
+#pk_reviews .rv_primary:focus-visible { outline-color:var(--ac-ink); outline-offset:-4px }
+.rv_feedback { color:var(--ac); font-size:13px; padding:1px 3px }
+.rv_feedback.rv_error { color:#ffa18c }
+.rv_feedback:empty { display:none }
+.rv_scroll { overflow:auto; flex:1; min-height:48px; scrollbar-width:thin }
+.rv_empty { text-align:center; color:var(--fg-1); padding:10px 4px }
+#pk_reviews ol { margin:0; padding:0; list-style:none }
+#pk_reviews li { gap:3px; border-top:1px solid var(--bd); padding:3px 0 }
+#pk_reviews li>button { background:transparent; color:var(--fg-1) }
+#pk_reviews li>button[title="Delete"]:hover { color:#ff91a6; border-color:var(--rec) }
+#pk_reviews .rv_pick {
+	flex:1;
+	min-width:0;
+	display:grid;
+	grid-template-columns:14px minmax(0,1fr) auto minmax(140px,38%);
+	gap:14px;
+	align-items:center;
+	color:var(--fg-0);
+}
+.rv_pick:before { content:''; width:10px }
+.rv_pick[aria-current]:before { content:'✓'; font-weight:bold; color:var(--ac) }
+#pk_reviews .rv_pick[aria-current] { background:var(--ac-soft); color:var(--ac) }
+.rv_pick small { font:12px var(--ff-mono); color:var(--fg-1) }
+.rv_pick[aria-current] small { color:var(--fg-0) }
+.rv_pick i { position:relative; background:var(--bg-4); height:5px; overflow:hidden }
+.rv_pick:not([aria-current]) b { background:var(--ac-2) }
+.rv_outside small { color:var(--warn) }
+#pk_reviews li.rv_edit>button { display:none }
+#pk_reviews li form { flex:1 }
+
+@media(max-width:880px) {
+	#pk_reviews { height:clamp(138px,32dvh,210px); margin-top:4px; padding-top:2px; gap:3px }
+	.rv_tools { flex-wrap:wrap; gap:3px; flex-shrink:0 }
+	.rv_file { display:none }
+	.rv_new { order:-1; flex-basis:100% }
+	.rv_tools .rv_info { min-width:9.4em }
+	#pk_reviews .rv_range { line-height:1.15 }
+	.rv_info, .rv_actions { align-self:start }
+	.rv_actions { gap:1px; margin-left:auto }
+	.rv_info, .rv_actions { min-width:0 }
+	#pk_reviews .rv_range { font-size:12px; padding:2px; background:transparent; white-space:normal; overflow-wrap:anywhere; min-width:0 }
+	#pk_reviews .rv_actions button { padding:4px 6px; font-size:12px }
+	#pk_reviews .rv_pick {
+		grid-template-columns:14px minmax(0,1fr);
+		gap:1px 6px;
+		padding:3px;
+	}
+	.rv_pick:before { grid-row:1/3 }
+	.rv_pick small { text-align:left; white-space:normal; overflow-wrap:anywhere }
+	.rv_pick i { grid-column:2; height:3px; margin-top:3px }
+	#pk_reviews li>button { min-height:42px; min-width:40px }
+	#pk_reviews input { font-size:16px }
+	#pk_reviews button, #pk_reviews input { min-height:36px }
+	.rv_undo span { display:none }
+	#pk_reviews .rv_actions .rv_undo:enabled { color:var(--ac); background:var(--ac-soft) }
+	.pk_reviews_toggle { min-height:30px; margin-top:-6px; padding:2px 6px; gap:4px; margin-left:6px }
+	.pk_ftr .pk_wavescroll { margin-bottom:11px }
+}
+@media(max-width:360px) {
+	.pk_hdr .pk_btn { margin:2px 1px 0 }
+	.pk_hdr .pk_btn>button { padding-inline:5px }
+	.pk_hdr .pk_mt_topbtn { padding-inline:6px; margin-right:0 }
+	.pk_ftr { padding-inline:8px }
+}
+@media(max-height:520px) {
+	#pk_reviews { height:138px }
+}

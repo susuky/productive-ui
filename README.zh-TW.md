@@ -56,6 +56,8 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 [Arena](https://susuky.github.io/productive-ui/arena/)提供有來源的 skill 比較、標明日期的實測與盲評入口。每個試驗保留任務、skill 版本、模型及工具條件、實際功能結果、失敗與畫面。
 
+[陌生領域比較](https://susuky.github.io/productive-ui/arena/domain-study.html)讓全新代理從零製作種子庫、改善帳務系統，以及擴充 AudioMass 音訊編輯器。相同模型與工具條件下，保留首次提交、實際操作檢查與匿名設計判斷。
+
 試試[從零做工作坊報到名單](https://susuky.github.io/productive-ui/arena/?view=results&run=checkin-productive-ui-1)，或[替現有佇列加上批次交接](https://susuky.github.io/productive-ui/arena/?view=results&run=handoff-productive-ui-1)。[比較四種做法](docs/arena/review.md)，每題各跑三次，包含不使用技能、各自使用和兩者合用。
 
 [12 月 4 日的發版佇列比較](https://susuky.github.io/productive-ui/compare/)中，Productive UI 三次都通過全部 11 項檢查。相同條件下，沒用 skill 的三次分別通過 8、9、8 項。你可以[查看所有試驗](docs/arena/v08/results.json)、[盲評畫面](https://susuky.github.io/productive-ui/arena/?view=blind)或[自行執行任務](arena/)。

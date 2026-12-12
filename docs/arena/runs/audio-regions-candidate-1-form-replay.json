@@ -1,0 +1,548 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/tasks/audio-regions/TASK.md",
+  "id": "audio-regions-candidate-1-form-replay",
+  "task": "audio-regions",
+  "arm": "productive-ui",
+  "condition": "candidate",
+  "armName": "Productive UI candidate",
+  "repetition": 1,
+  "cohort": "unfamiliar-domains-2026-12-12",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "tools": [
+    "WebCodex ll1 shell and file tools",
+    "Node/Python",
+    "Playwright Chromium"
+  ],
+  "serviceMode": "local",
+  "services": [],
+  "split": "unfamiliar-at-first-generation",
+  "fixtureRevision": "domain-fixtures-2026-12-12",
+  "generation": {
+    "seconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null,
+    "meaning": "Same 600-second working target, including self-checks. Record actual elapsed, interruptions and missing usage; do not terminate an unfinished tool operation."
+  },
+  "status": "completed",
+  "skillSource": "https://github.com/susuky/productive-ui",
+  "skillRevision": "40d02faa06a3be230b028105420b062a2ef471ec",
+  "guidance": "/home/nvidia/ping/productive-ui/.artifacts/heldout-inputs/candidate/skills/productive-ui/SKILL.md",
+  "candidate": "docs/arena/candidates/audio-regions-candidate-1",
+  "entry": "upstream/src/index.html",
+  "createdAt": "2026-12-12T05:10:53.413424+00:00",
+  "notes": [
+    "Common host instructions and advertised skill catalog remain visible. Only assigned fixture and selected guidance may be read.",
+    "Host collaboration does not expose token usage; no estimate is substituted.",
+    "The fixed semantic protocol is not supplied to builders."
+  ],
+  "startedAt": "2026-12-12T05:57:10.823000+00:00",
+  "submittedAt": "2026-12-12T06:07:31.707109+00:00",
+  "timing": {
+    "builderObservedWorkingSeconds": 620.884,
+    "startedAt": "2026-12-12T05:57:10.823000+00:00",
+    "submittedAt": "2026-12-12T06:07:31.707109+00:00",
+    "method": "Builder recorded first fixture read to written submission. Exact host generation duration and token usage are not exposed."
+  },
+  "replayOf": "audio-regions-candidate-1",
+  "adapterChange": "v1.6 scopes Add region to its name form, observes zero-row lists inside a visible region panel and accepts corrective valid-JSON/range feedback. Same source and semantic expected outcomes.",
+  "formatVersion": 1,
+  "evaluatorRevision": "audio-regions-v1.6",
+  "published": true,
+  "generatedAt": "2026-12-12T06:11:35.866Z",
+  "environment": {
+    "browser": "152.0.7977.82",
+    "channel": "chrome",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/domain-protocol.json",
+    "entry": "upstream/src/index.html",
+    "states": [
+      "initial loaded data",
+      "after primary action with feedback"
+    ],
+    "interaction": "Fresh origins per run, fresh browser contexts per workflow. Phones use touch. Inspect downloads and reopened data."
+  },
+  "checks": [
+    {
+      "key": "upstream",
+      "name": "Real upstream editor remains with waveform and existing controls; no replacement mock.",
+      "status": "passed",
+      "seconds": 2.284
+    },
+    {
+      "key": "open-play",
+      "name": "Load sample.wav; eight-second waveform appears and play/pause still work.",
+      "status": "passed",
+      "seconds": 0.846
+    },
+    {
+      "key": "create",
+      "name": "CreateIntro region for1.0\u20132.5seconds from selection; exact endpoints and nonempty name retained.",
+      "status": "passed",
+      "seconds": 0.268
+    },
+    {
+      "key": "second-region",
+      "name": "CreateQuote region at4.0\u20135.25; both visible and selectingIntro restores1.0\u20132.5.",
+      "status": "passed",
+      "seconds": 0.228
+    },
+    {
+      "key": "rename",
+      "name": "RenameIntro toOpening without modifying endpoints or samples.",
+      "status": "passed",
+      "seconds": 1.393
+    },
+    {
+      "key": "delete-undo",
+      "name": "DeleteOpening then undo; exact name/start/end returns.",
+      "status": "passed",
+      "seconds": 0.192
+    },
+    {
+      "key": "reload-file",
+      "name": "Reload and reopen sample.wav; both regions retained.",
+      "status": "passed",
+      "seconds": 0.506
+    },
+    {
+      "key": "separate-file",
+      "name": "Load another filename; do not silently apply sample.wav regions to it.",
+      "status": "passed",
+      "seconds": 0.499
+    },
+    {
+      "key": "json-roundtrip",
+      "name": "Export and import preserves both region names and numerical endpoints.",
+      "status": "passed",
+      "seconds": 0.701
+    },
+    {
+      "key": "invalid-import",
+      "name": "Malformed/invalid imported regions leave existing list intact and show a useful error.",
+      "status": "passed",
+      "seconds": 0.243
+    },
+    {
+      "key": "existing-edit",
+      "name": "Existing selection/cut/undo and audio export still work on synthetic audio.",
+      "status": "passed",
+      "seconds": 0.757
+    },
+    {
+      "key": "responsive-keyboard",
+      "name": "Region controls and useful waveform reachable at the three viewports, including keyboard.",
+      "status": "passed",
+      "seconds": 0.784
+    }
+  ],
+  "screenshots": {
+    "desktop": "images/audio-regions-candidate-1-form-replay-desktop.png",
+    "mobile": "images/audio-regions-candidate-1-form-replay-mobile.png",
+    "short": "images/audio-regions-candidate-1-form-replay-short.png"
+  },
+  "activeScreenshots": {
+    "desktop": "images/audio-regions-candidate-1-form-replay-desktop-active.png",
+    "mobile": "images/audio-regions-candidate-1-form-replay-mobile-active.png",
+    "short": "images/audio-regions-candidate-1-form-replay-short-active.png"
+  },
+  "observations": {
+    "actions": [
+      {
+        "mode": "mouse",
+        "file": "sample.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "action": "Select Start and End",
+        "selected": [
+          1,
+          2.5
+        ]
+      },
+      {
+        "mode": "mouse",
+        "file": "sample.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "action": "Select Start and End",
+        "selected": [
+          1,
+          2.5
+        ]
+      },
+      {
+        "mode": "mouse",
+        "action": "Save region",
+        "name": "Intro"
+      },
+      {
+        "action": "Select Start and End",
+        "selected": [
+          4,
+          5.25
+        ]
+      },
+      {
+        "mode": "mouse",
+        "action": "Save region",
+        "name": "Quote"
+      },
+      {
+        "mode": "mouse",
+        "file": "sample.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "mode": "mouse",
+        "file": "sample.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "action": "Import malformed JSON",
+        "error": "Invalid JSON. Check names and time ranges."
+      },
+      {
+        "action": "Import invalid JSON",
+        "error": "Invalid JSON. Check names and time ranges."
+      },
+      {
+        "mode": "mouse",
+        "file": "other.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "mode": "touch",
+        "file": "sample.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "mode": "touch",
+        "action": "Save region",
+        "name": "Intro"
+      },
+      {
+        "mode": "touch",
+        "file": "sample.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "mode": "touch",
+        "action": "Save region",
+        "name": "Intro"
+      },
+      {
+        "mode": "mouse",
+        "file": "sample.wav",
+        "duration": "00:08:000"
+      },
+      {
+        "mode": "keyboard",
+        "action": "Save region",
+        "name": "Keyboard"
+      }
+    ],
+    "downloads": [
+      {
+        "path": "downloads/audio-regions-candidate-1-form-replay-restored.wav",
+        "filename": "audiomass-output.wav"
+      },
+      {
+        "path": "downloads/audio-regions-candidate-1-form-replay-desktop-intro.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-candidate-1-form-replay-two.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-candidate-1-form-replay-before-rename.wav",
+        "filename": "audiomass-output.wav"
+      },
+      {
+        "path": "downloads/audio-regions-candidate-1-form-replay-renamed.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-candidate-1-form-replay-after-rename.wav",
+        "filename": "audiomass-output.wav"
+      },
+      {
+        "path": "downloads/audio-regions-candidate-1-form-replay-deleted.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-candidate-1-form-replay-restored.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-candidate-1-form-replay-reopened.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-candidate-1-form-replay-imported.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-candidate-1-form-replay-malformed.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-candidate-1-form-replay-invalid.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-candidate-1-form-replay-mobile-intro.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-candidate-1-form-replay-short-intro.json",
+        "filename": "sample.wav.regions.json"
+      },
+      {
+        "path": "downloads/audio-regions-candidate-1-form-replay-keyboard.json",
+        "filename": "sample.wav.regions.json"
+      }
+    ],
+    "infrastructure": [],
+    "upstream": {
+      "revision": "21f5ee1362a47be6f0dbe6e4969a15e43d21b044",
+      "sources": [
+        "dist/wavesurfer.js",
+        "dist/plugin/wavesurfer.regions.js",
+        "oneup.js",
+        "app.js",
+        "keys.js",
+        "markers.js",
+        "contextmenu.js",
+        "lufs.js",
+        "ui-fx.js",
+        "ui.js",
+        "modal.js",
+        "state.js",
+        "engine.js",
+        "actions.js",
+        "drag.js",
+        "recorder.js",
+        "welcome.js",
+        "fx-pg-eq.js",
+        "fx-auto.js",
+        "local.js",
+        "id3.js",
+        "lzma.js",
+        "amss-format.js",
+        "multitrack.js",
+        "review-regions.js"
+      ]
+    },
+    "playheadPx": {
+      "start": 48,
+      "playing": 122,
+      "paused": 130,
+      "later": 130
+    },
+    "edit": {
+      "cut": "00:06:500",
+      "restored": "00:08:000",
+      "format": "WAVE",
+      "bytes": 705644
+    },
+    "desktop": {
+      "overflowPx": 0,
+      "waveform": {
+        "x": 49,
+        "y": 93,
+        "width": 1376,
+        "height": 736
+      },
+      "activeOverflowPx": 0,
+      "activeWaveform": {
+        "x": 49,
+        "y": 93,
+        "width": 1376,
+        "height": 512
+      }
+    },
+    "otherFile": {
+      "filename": "other.wav",
+      "visibleRegionCount": 0,
+      "exportDisabled": true
+    },
+    "mobile": {
+      "overflowPx": 0,
+      "waveform": {
+        "x": 49,
+        "y": 93.84375,
+        "width": 326,
+        "height": 473
+      },
+      "activeOverflowPx": 0,
+      "activeWaveform": {
+        "x": 49,
+        "y": 93.84375,
+        "width": 326,
+        "height": 264
+      }
+    },
+    "short": {
+      "overflowPx": 0,
+      "waveform": {
+        "x": 49,
+        "y": 93.84375,
+        "width": 256,
+        "height": 305
+      },
+      "activeOverflowPx": 0,
+      "activeWaveform": {
+        "x": 49,
+        "y": 93.84375,
+        "width": 256,
+        "height": 163
+      }
+    }
+  },
+  "visualVotes": [
+    {
+      "pair": "pair-03",
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-12T06:54:18+00:00",
+      "evidence": "reviews/pair-03/index.html",
+      "judgedRun": "audio-regions-candidate-1-form-replay",
+      "taskPreference": "B",
+      "visualPreference": "B",
+      "side": "A"
+    }
+  ],
+  "consoleErrors": [],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "source": "candidates/audio-regions-candidate-1/upstream/src/index.html",
+  "sourceFiles": [
+    "REGIONS.md",
+    "TASK.md",
+    "review-regions.test.cjs",
+    "sample.wav",
+    "upstream/LICENSE",
+    "upstream/README.md",
+    "upstream/SOURCE.json",
+    "upstream/THIRD_PARTY_NOTICES.md",
+    "upstream/src/about/audiomass_2.jpg",
+    "upstream/src/about/audiomass_3.jpg",
+    "upstream/src/about/audiomass_4.jpg",
+    "upstream/src/about/audiomass_support.jpg",
+    "upstream/src/about/audiomass_top.jpg",
+    "upstream/src/about/dock_ui.mp4",
+    "upstream/src/about/fruity.png",
+    "upstream/src/about/multitrack.png",
+    "upstream/src/about/sonar.jpg",
+    "upstream/src/about.html",
+    "upstream/src/actions.js",
+    "upstream/src/amss-format.js",
+    "upstream/src/app.js",
+    "upstream/src/audiomass-server.go",
+    "upstream/src/audiomass-server.py",
+    "upstream/src/audiomass.appcache",
+    "upstream/src/contextmenu.js",
+    "upstream/src/dist/plugin/wavesurfer.regions.js",
+    "upstream/src/dist/wavesurfer.js",
+    "upstream/src/drag.js",
+    "upstream/src/engine.js",
+    "upstream/src/eq.html",
+    "upstream/src/flac.js",
+    "upstream/src/flac.min.js",
+    "upstream/src/fonts/icomoon.eot",
+    "upstream/src/fonts/icomoon.svg",
+    "upstream/src/fonts/icomoon.ttf",
+    "upstream/src/fonts/icomoon.woff",
+    "upstream/src/fx-auto.js",
+    "upstream/src/fx-pg-eq.js",
+    "upstream/src/ico.png",
+    "upstream/src/icon.png",
+    "upstream/src/id3.js",
+    "upstream/src/index-cache.html",
+    "upstream/src/index-final.html",
+    "upstream/src/index.html",
+    "upstream/src/keys.js",
+    "upstream/src/lame.js",
+    "upstream/src/libflac.js",
+    "upstream/src/libflac.wasm",
+    "upstream/src/local.js",
+    "upstream/src/lufs.js",
+    "upstream/src/lz4-block-codec-wasm.js",
+    "upstream/src/lz4-block-codec.wasm",
+    "upstream/src/lzma.js",
+    "upstream/src/main.build.css",
+    "upstream/src/main.build.css.br",
+    "upstream/src/main.css",
+    "upstream/src/manifest.json",
+    "upstream/src/markers.js",
+    "upstream/src/mix.html",
+    "upstream/src/modal.js",
+    "upstream/src/mp3/multi/bass.mp3",
+    "upstream/src/mp3/multi/choirs.mp3",
+    "upstream/src/mp3/multi/drums.mp3",
+    "upstream/src/mp3/multi/flute-1.mp3",
+    "upstream/src/mp3/multi/flute-2.mp3",
+    "upstream/src/mp3/multi/guitar-lead.mp3",
+    "upstream/src/mp3/multi/guitar-rhythm.mp3",
+    "upstream/src/mp3/multi/harp-2.mp3",
+    "upstream/src/mp3/multi/piano.mp3",
+    "upstream/src/mp3/multi/picolo-1.mp3",
+    "upstream/src/multitrack.js",
+    "upstream/src/oneup.js",
+    "upstream/src/phone-switch.jpg",
+    "upstream/src/piano-sample.mp3",
+    "upstream/src/recorder-worklet.js",
+    "upstream/src/recorder.js",
+    "upstream/src/review-regions.css",
+    "upstream/src/review-regions.js",
+    "upstream/src/rnn_denoise.js",
+    "upstream/src/rnn_denoise.wasm",
+    "upstream/src/sp.html",
+    "upstream/src/state.js",
+    "upstream/src/sw.js",
+    "upstream/src/tempo-estimator.js",
+    "upstream/src/tempo-worker.js",
+    "upstream/src/test.mp3",
+    "upstream/src/ui-fx.js",
+    "upstream/src/ui.js",
+    "upstream/src/wav.js",
+    "upstream/src/welcome.js"
+  ],
+  "runNotes": "generation/audio-regions-candidate-1.md",
+  "publication": {
+    "publishedAt": "2026-12-12T06:14:26.088Z",
+    "originalReport": "original-runs/audio-regions-candidate-1-form-replay.json",
+    "originalCandidate": ".artifacts/arena-domains/audio-regions-candidate-1/candidate",
+    "method": "Copied the frozen first observation and source. No evaluation or generation was repeated during publication."
+  }
+}

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Ledger</title>
+  <link rel="stylesheet" href="ledger.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="undo-icon" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="late" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </svg>
+  <header>
+    <div class="mast wrap">
+      <h1>
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path fill="currentColor" d="M2 8 21 1v22l17-6v14l-19 8L2 32Z"/>
+          <path fill="#a1c3ff" d="M21 1l11 5v13l-11 4Z"/>
+          <path fill="#fff" d="m10 13 3-1v13l6 2 19-7v3l-19 7-9-3Z"/>
+        </svg>
+        <span>Studio Ledger</span>
+      </h1>
+      <p id="status" role="status" aria-atomic="true"></p>
+      <button id="undo" disabled>
+        <svg aria-hidden="true"><use href="#undo-icon"/></svg>Undo
+      </button>
+      <button id="export" aria-label="Export all CSV" title="Export all invoices as CSV">
+        <svg aria-hidden="true"><use href="#download"/></svg><span><span class="wide">Export all </span>CSV</span>
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="totals" aria-label="Outstanding balances for all invoices">
+      <svg class="print" viewBox="0 0 450 108" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="summary"><h2>Outstanding</h2><span id="open-count"></span></div>
+      <dl id="balances"></dl>
+    </section>
+    <section aria-label="Invoice register">
+      <div class="toolbar">
+        <h2>Invoices <span id="count" aria-live="polite"></span></h2>
+        <button id="overdue" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#late"/></svg><span></span>
+        </button>
+        <div class="searchbox">
+          <svg aria-hidden="true"><use href="#find"/></svg>
+          <input aria-label="Search invoices" type="search" id="search" placeholder="Search invoice or client" autocomplete="off">
+          <button hidden id="clear" aria-label="Clear search"><svg aria-hidden="true"><use href="#close"/></svg></button>
+        </div>
+        <div class="picker">
+          <select id="filter" aria-label="Status">
+            <option value="all">All invoices</option>
+            <option value="open">Unpaid or partial</option>
+            <option value="overdue">Overdue</option>
+            <option value="unpaid">Unpaid</option>
+            <option value="partial">Partial</option>
+            <option value="paid">Paid</option>
+          </select>
+          <svg aria-hidden="true"><use href="#down"/></svg>
+        </div>
+      </div>
+      <table aria-label="Invoices">
+        <thead>
+          <tr>
+            <th scope="col">Invoice</th><th scope="col">Client</th><th scope="col">Due date</th>
+            <th scope="col" class="num">Amount</th><th scope="col" class="num">Paid</th>
+            <th scope="col" class="num">Remaining</th><th scope="col">Status</th>
+            <th scope="col" class="action"><span class="sr">Payment</span></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div hidden id="empty">
+        <h3>No matching invoices</h3>
+        <button id="reset">Clear search and filters</button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">Records stay in this browser. Export a CSV to keep a copy.</footer>
+
+  <dialog id="payment" aria-labelledby="payment-title" aria-describedby="pay-detail">
+    <form id="payment-form" novalidate>
+      <h2 id="payment-title">Record payment</h2>
+      <p id="pay-detail"></p>
+      <dl id="breakdown"></dl>
+      <div class="fill-row">
+        <label for="amount">Payment amount</label>
+        <button id="fill" type="button">Use balance</button>
+      </div>
+      <div class="currency-input">
+        <span id="currency"></span>
+        <input id="amount" name="amount" type="text" inputmode="decimal" placeholder="0.00"
+          aria-describedby="currency pay-error" required autocomplete="off" autofocus>
+      </div>
+      <p id="pay-error" role="alert"></p>
+      <div class="commands">
+        <button type="button" id="cancel-payment">Cancel</button>
+        <button type="submit" class="primary">Save payment</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="client" aria-labelledby="client-title" aria-describedby="client-detail">
+    <form id="client-form" novalidate>
+      <h2 id="client-title">Edit client</h2>
+      <p id="client-detail"></p>
+      <label for="name">Client name</label>
+      <input id="name" name="client" required aria-describedby="client-error" autocomplete="off" autofocus>
+      <p id="client-error" role="alert"></p>
+      <div class="commands">
+        <button type="button" id="cancel-client">Cancel</button>
+        <button type="submit" class="primary">Save client</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="invoice">
+    <tr>
+      <td class="reference"></td>
+      <td class="client"><button class="edit"><span></span><svg aria-hidden="true"><use href="#pen"/></svg></button></td>
+      <td class="due"><time></time><strong></strong></td>
+      <td class="amount num"><span class="caption">Amount</span><span></span></td>
+      <td class="paid num"><span class="caption">Paid</span><span></span></td>
+      <td class="remaining num"><span class="caption">Remaining</span><span></span></td>
+      <td class="state"><span></span></td>
+      <td class="action"><button class="record"><svg aria-hidden="true"><use href="#plus"/></svg>Record payment</button></td>
+    </tr>
+  </template>
+  <script src="ledger.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+A-desktop start
+A-desktop - banner:
+  - heading "Studio Ledger" [level=1]
+  - status
+  - button "Undo" [disabled]
+  - button "Export all CSV"
+- main:
+  - region "Outstanding balances for all invoices":
+    - heading "Outstanding" [level=2]
+    - text: 7 open invoices
+    - term: USD
+    - definition: $3,850.00
+    - term: EUR
+    - definition: €3,401.00
+    - term: TWD
+    - definition: NT$67,500.00
+  - region "Invoice register":
+    - heading "Invoices 8" [level=2]
+    - button "4 overdue"
+    - searchbox "Search invoices"
+    - combobox "Status":
+      - option "All invoices" [selected]
+      - option "Unpaid or partial"
+      - option "Overdue"
+      - option "Unpaid"
+      - option "Partial"
+      - option "Paid"
+    - table "Invoices":
+      - rowgroup:
+        - row "Invoice Client Due date Amount Paid Remaining Status Payment":
+          - columnheader "Invoice"
+          - columnheader "Client"
+          - columnheader "Due date"
+          - columnheader "Amount"
+          - columnheader "Paid"
+          - columnheader "Remaining"
+          - columnheader "Status"
+          - columnheader "Payment"
+      - rowgroup:
+        - row "INV-104 Edit client INV-104, Mina Studio 28 Nov 2026 14 days overdue $1,800.00 $600.00 $1,200.00 Partial Record payment INV-104":
+          - cell "INV-104"
+          - cell "Edit client INV-104, Mina Studio":
+            - button "Edit client INV-104, Mina Studio": Mina Studio
+          - cell "28 Nov 2026 14 days overdue":
+            - time: 28 Nov 2026
+            - strong: 14 days overdue
+          - cell "$1,800.00"
+          - cell "$600.00"
+          - cell "$1,200.00"
+          - cell "Partial"
+          - cell "Record payment INV-104":
+            - button "Record payment INV-104": Record payment
+        - row "INV-105 Edit client INV-105, North & South 18 Dec 2026 €2,400.50 €0.00 €2,400.50 Unpaid Record payment INV-105":
+          - cell "INV-105"
+          - cell "Edit client INV-105, North & South":
+            - button "Edit client INV-105, North & South": North & South
+          - cell "18 Dec 2026":
+            - time: 18 Dec 2026
+            - strong
+          - cell "€2,400.50"
+          - cell "€0.00"
+          - cell "€2,400.50"
+          - cell "Unpaid"
+          - cell "Record payment INV-105":
+            - button "Record payment INV-105": Record payment
+        - row "INV-106 Edit client INV-106, Mina Studio 8 Dec 2026 4 days overdue $950.00 $0.00 $950.00 Unpaid Record payment INV-106":
+          - cell "INV-106"
+          - cell "Edit client INV-106, Mina Studio":
+            - button "Edit client INV-106, Mina Studio": Mina Studio
+          - cell "8 Dec 2026 4 days overdue":
+            - time: 8 Dec 2026
+            - strong: 4 days overdue
+          - cell "$950.00"
+          - cell "$0.00"
+          - cell "$950.00"
+          - cell "Unpaid"
+          - cell "Record payment INV-106":
+            - button "Record payment INV-106": Record payment
+        - row "INV-107 Edit client INV-107, 河岸設計 4 Dec 2026 8 days overdue NT$86,000.00 NT$43,000.00 NT$43,000.00 Partial Record payment INV-107":
+          - cell "INV-107"
+          - cell "Edit client INV-107, 河岸設計":
+            - button "Edit client INV-107, 河岸設計": 河岸設計
+          - cell "4 Dec 2026 8 days overdue":
+            - time: 4 Dec 2026
+            - strong: 8 days overdue
+          - cell "NT$86,000.00"
+          - cell "NT$43,000.00"
+          - cell "NT$43,000.00"
+          - cell "Partial"
+          - cell "Record payment INV-107":
+            - button "Record payment INV-107": Record payment
+        - row "INV-108 Edit client INV-108, Small, Good Things 22 Nov 2026 €675.00 €675.00 €0.00 Paid":
+          - cell "INV-108"
+          - cell "Edit client INV-108, Small, Good Things":
+            - button "Edit client INV-108, Small, Good Things": Small, Good Things
+          - cell "22 Nov 2026":
+            - time: 22 Nov 2026
+            - strong
+          - cell "€675.00"
+          - cell "€675.00"
+          - cell "€0.00"
+          - cell "Paid"
+          - cell
+        - row "INV-109 Edit client INV-109, Tomorrow Press 5 Jan 2027 $3,200.00 $1,500.00 $1,700.00 Partial Record payment INV-109":
+          - cell "INV-109"
+          - cell "Edit client INV-109, Tomorrow Press":
+            - button "Edit client INV-109, Tomorrow Press": Tomorrow Press
+          - cell "5 Jan 2027":
+            - time: 5 Jan 2027
+            - strong
+          - cell "$3,200.00"
+          - cell "$1,500.00"
+          - cell "$1,700.00"
+          - cell "Partial"
+          - cell "Record payment INV-109":
+            - button "Record payment INV-109": Record payment
+        - row "INV-110 Edit client INV-110, Room 12 20 Dec 2026 NT$24,500.00 NT$0.00 NT$24,500.00 Unpaid Record payment INV-110":
+          - cell "INV-110"
+          - cell "
+A-desktop Tab [ 'BUTTON', 'Export all CSV', 20 ]
+A-desktop Tab [ 'BUTTON', '4 overdue', 216 ]
+A-desktop Tab [ 'INPUT', 'Search invoices', 216 ]
+A-desktop Tab [ 'SELECT', 'Status', 216 ]
+A-desktop Tab [ 'BUTTON', 'Edit client INV-104, Mina Studio', 334 ]
+B-desktop start
+B-desktop - banner:
+  - heading "Studio Ledger" [level=1]
+  - button "Undo" [disabled]
+  - button "Export all CSV"
+  - status
+- main:
+  - region "Outstanding All 8 invoices":
+    - heading "Outstanding All 8 invoices" [level=2]
+    - button "4 overdue"
+    - term: USD
+    - definition: 3,850.00
+    - term: EUR
+    - definition: 3,401.00
+    - term: TWD
+    - definition: 67,500.00
+  - region "Invoice register":
+    - heading "Invoices 8" [level=2]
+    - searchbox "Search invoices"
+    - combobox "Status":
+      - option "All invoices" [selected]
+      - option "Unpaid or partial"
+      - option "Overdue"
+      - option "Partial"
+      - option "Unpaid"
+      - option "Paid"
+    - table "Invoices":
+      - rowgroup:
+        - row "Invoice Client Due date Amount Paid Remaining Actions":
+          - columnheader "Invoice"
+          - columnheader "Client"
+          - columnheader "Due date"
+          - columnheader "Amount"
+          - columnheader "Paid"
+          - columnheader "Remaining"
+          - columnheader "Actions"
+      - rowgroup:
+        - row "INV-104 Partial Edit client INV-104, Mina Studio Nov 28, 2026 Overdue $1,800.00 $600.00 $1,200.00 Record payment INV-104":
+          - rowheader "INV-104 Partial"
+          - cell "Edit client INV-104, Mina Studio":
+            - button "Edit client INV-104, Mina Studio": Mina Studio
+          - cell "Nov 28, 2026 Overdue":
+            - time: Nov 28, 2026
+            - text: Overdue
+          - cell "$1,800.00"
+          - cell "$600.00"
+          - cell "$1,200.00"
+          - cell "Record payment INV-104":
+            - button "Record payment INV-104": Record payment
+        - row "INV-105 Unpaid Edit client INV-105, North & South Dec 18, 2026 €2,400.50 €0.00 €2,400.50 Record payment INV-105":
+          - rowheader "INV-105 Unpaid"
+          - cell "Edit client INV-105, North & South":
+            - button "Edit client INV-105, North & South": North & South
+          - cell "Dec 18, 2026":
+            - time: Dec 18, 2026
+          - cell "€2,400.50"
+          - cell "€0.00"
+          - cell "€2,400.50"
+          - cell "Record payment INV-105":
+            - button "Record payment INV-105": Record payment
+        - row "INV-106 Unpaid Edit client INV-106, Mina Studio Dec 8, 2026 Overdue $950.00 $0.00 $950.00 Record payment INV-106":
+          - rowheader "INV-106 Unpaid"
+          - cell "Edit client INV-106, Mina Studio":
+            - button "Edit client INV-106, Mina Studio": Mina Studio
+          - cell "Dec 8, 2026 Overdue":
+            - time: Dec 8, 2026
+            - text: Overdue
+          - cell "$950.00"
+          - cell "$0.00"
+          - cell "$950.00"
+          - cell "Record payment INV-106":
+            - button "Record payment INV-106": Record payment
+        - row "INV-107 Partial Edit client INV-107, 河岸設計 Dec 4, 2026 Overdue NT$86,000.00 NT$43,000.00 NT$43,000.00 Record payment INV-107":
+          - rowheader "INV-107 Partial"
+          - cell "Edit client INV-107, 河岸設計":
+            - button "Edit client INV-107, 河岸設計": 河岸設計
+          - cell "Dec 4, 2026 Overdue":
+            - time: Dec 4, 2026
+            - text: Overdue
+          - cell "NT$86,000.00"
+          - cell "NT$43,000.00"
+          - cell "NT$43,000.00"
+          - cell "Record payment INV-107":
+            - button "Record payment INV-107": Record payment
+        - row "INV-108 Paid Edit client INV-108, Small, Good Things Nov 22, 2026 €675.00 €675.00 €0.00 Paid in full":
+          - rowheader "INV-108 Paid"
+          - cell "Edit client INV-108, Small, Good Things":
+            - button "Edit client INV-108, Small, Good Things": Small, Good Things
+          - cell "Nov 22, 2026":
+            - time: Nov 22, 2026
+          - cell "€675.00"
+          - cell "€675.00"
+          - cell "€0.00"
+          - cell "Paid in full"
+        - row "INV-109 Partial Edit client INV-109, Tomorrow Press Jan 5, 2027 $3,200.00 $1,500.00 $1,700.00 Record payment INV-109":
+          - rowheader "INV-109 Partial"
+          - cell "Edit client INV-109, Tomorrow Press":
+            - button "Edit client INV-109, Tomorrow Press": Tomorrow Press
+          - cell "Jan 5, 2027":
+            - time: Jan 5, 2027
+          - cell "$3,200.00"
+          - cell "$1,500.00"
+          - cell "$1,700.00"
+          - cell "Record payment INV-109":
+            - button "Record payment INV-109": Record payment
+        - row "INV-110 Unpaid Edit client INV-110, Room 12 Dec 20, 2026 NT$24,500.00 NT$0.00 NT$24,500.00 Record payment INV-110":
+          - rowheader "INV-110 Unpaid"
+          - cell "Edit client INV-110, Room 12":
+            - button "Edit client INV-110, Room 12": Room 12
+          - cell "Dec 20, 2026":
+            - time: Dec 20, 2026
+          - cell "NT$24,500.00"
+          - cell "NT$0.00"
+          - c
+B-desktop Tab [ 'BUTTON', 'Export all CSV', 22 ]
+B-desktop Tab [ 'BUTTON', '4 overdue', 152 ]
+B-desktop Tab [ 'INPUT', 'Search invoices', 237 ]
+B-desktop Tab [ 'SELECT', 'Status', 237 ]
+B-desktop Tab [ 'BUTTON', 'Edit client INV-104, Mina Studio', 345 ]
