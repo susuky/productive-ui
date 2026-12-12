@@ -9,6 +9,7 @@ const output=resolve(process.env.VERIFY_OUTPUT_DIR||'.artifacts/arena-check');aw
 const reports=[];
 for(const f of await readdir(resolve(root,'arena/runs'))){if(f.endsWith('.json')){const r=JSON.parse(await readFile(resolve(root,'arena/runs',f),'utf8'));if(r.published)reports.push(r)}}
 const batch=JSON.parse(await readFile(resolve(root,'arena/v08/results.json'),'utf8'));
+const originals=JSON.parse(await readFile(resolve(root,'arena/v08/batch.json'),'utf8')).runs;
 const unrendered=batch.rows.flatMap(r=>r.trials.filter(t=>!t.summary)).filter(t=>!reports.some(r=>r.id===t.id));
 assert.ok(reports.length>=4,'The published pilot must include its fixture and three arms');
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.json':'application/json','.md':'text/plain'};
@@ -29,6 +30,13 @@ try{
    assert.equal(await page.locator('#run-select option').count(),reports.length+unrendered.length);
    for(let i=0;i<reports.length;i++){await page.locator('#run-select').selectOption(String(i));assert.ok(await page.locator('.score strong').innerText());assert.ok(await page.locator('.run-setup').count());await page.waitForFunction(()=>[...document.querySelectorAll('.shots img')].every(i=>i.complete&&i.naturalWidth>0))}
    const pending=page.waitForEvent('download');await page.locator('#download').click();const exported=JSON.parse(await contents(await pending));assert.equal(exported.length,reports.length+unrendered.length);assert.equal(exported.filter(r=>r.status==='dependency-unavailable').length,3);
+   for(const attempt of exported.filter(r=>r.status==='dependency-unavailable')){
+    const source=originals.find(r=>r.id===attempt.id);
+    for(const key of ['model','skillRevision','budget'])assert.deepEqual(attempt[key],source[key]);
+    const generation=JSON.parse(await readFile(resolve(root,'arena/v08/'+attempt.id+'-generation.json'),'utf8'));
+    assert.equal(attempt.completedAt,generation.completedAt);
+    assert.equal(attempt.summary,null);
+   }
   }finally{await context.close()}
  });
  await check('Arena and case remain usable across desktop and short phones',async()=>{
@@ -72,7 +80,52 @@ try{
    assert.equal(await page.locator('#pair img').evaluateAll(images=>images.every(i=>i.src.includes('-mobile.png'))),true);
    await page.locator('[data-vote="task"][data-choice="tie"]').click();await page.locator('[data-vote="craft"][data-choice="a"]').click();await page.locator('#reveal').click();
    assert.match(await page.locator('#blind-status').innerText(),/Vote saved/);
-   const pending=page.waitForEvent('download');await page.locator('#export-votes').click();const votes=JSON.parse(await contents(await pending));assert.equal(votes.length,1);assert.equal(votes[0].viewport,'mobile');assert.equal(votes[0].taskPreference,'tie');assert.equal(votes[0].state,'entry');assert.match(await page.locator('#blind-status').innerText(),/10\/11 task checks/);await page.locator('#blind-state').selectOption('active');assert.equal(await page.locator('#pair img').count(),2);
+   assert.match(await page.locator('#blind-status').innerText(),/10\/11 task checks/);
+   assert.equal(await page.locator('[data-vote]:enabled').count(),0);
+   await page.locator('#blind-state').selectOption('active');
+   await page.locator('#blind-viewport').selectOption('desktop');
+   assert.equal(await page.locator('#pair img').count(),2);
+   assert.equal(await page.locator('[data-vote]:enabled, #reveal:enabled').count(),0);
+   await page.locator('#shuffle').click();
+   assert.match(await page.locator('#blind-status').innerText(),/reviewed all matching pairs/);
+   await page.reload();
+   assert.ok(await page.locator('#vote-controls').isHidden());
+   const pending=page.waitForEvent('download');await page.locator('#export-votes').click();
+   const votes=JSON.parse(await contents(await pending));
+   assert.equal(votes.length,1);assert.equal(votes[0].viewport,'mobile');assert.equal(votes[0].taskPreference,'tie');assert.equal(votes[0].state,'entry');
+  }finally{await context.close()}
+ });
+ await check('Missing previews prevent a vote and a new pair recovers',async()=>{
+  const {page,context}=await pageAt({width:390,height:640});
+  try{
+   await page.route('**/arena/images/*',route=>route.abort());
+   await page.goto(base+'/arena/?view=blind');
+   assert.match(await page.locator('#blind-status').innerText(),/Preview unavailable/);
+   assert.equal(await page.locator('[data-vote]:enabled, #reveal:enabled').count(),0);
+   await page.unroute('**/arena/images/*');
+   await page.locator('#shuffle').click();
+   await page.locator('[data-vote]:enabled').first().waitFor();
+   assert.equal(await page.locator('#pair img').evaluateAll(images=>images.every(img=>img.complete&&img.naturalWidth>0)),true);
+  }finally{await context.close()}
+ });
+ await check('Votes survive another tab and a second reveal of the same pair',async()=>{
+  const {page,context}=await pageAt({width:390,height:640});
+  try{
+   const runs=[...new Map(reports.filter(r=>r.kind==='agent-evaluation'&&r.evaluatorRevision==='queue-v1.4.5').map(r=>[r.arm,r])).values()];
+   const other=await context.newPage(),duplicate=await context.newPage();
+   for(const p of [page,other,duplicate]){
+    const pair=[runs[0],runs[p===other?2:1]];
+    await p.route('**/data.js',route=>route.fulfill({contentType:'text/javascript',body:'window.ARENA_RESULTS = '+JSON.stringify(pair)}));
+    await p.goto(base+'/arena/?view=blind');
+    await p.locator('[data-vote="task"][data-choice="a"]').click();
+    await p.locator('[data-vote="craft"][data-choice="tie"]').click();
+   }
+   for(const p of [page,other,duplicate])await p.locator('#reveal').click();
+   assert.match(await duplicate.locator('#blind-status').innerText(),/Already reviewed/);
+   const pending=page.waitForEvent('download');await page.locator('#export-votes').click();
+   const votes=JSON.parse(await contents(await pending));
+   assert.equal(votes.length,2);
+   assert.deepEqual(new Set(votes.flatMap(v=>[v.a,v.b])),new Set(runs.slice(0,3).map(r=>r.id)));
   }finally{await context.close()}
  });
  await check('Directory search, empty recovery, coverage, source and run preparation work',async()=>{
@@ -82,6 +135,11 @@ try{
    await page.goto(base+'/arena/');
    assert.ok(await page.locator('#skills').isVisible());
    assert.equal(await page.locator('[data-skill]').count(),15);
+   await page.locator('#skill-search').fill('all');
+   const count=await page.locator('[data-skill]:visible').count();
+   await page.reload();
+   assert.equal(await page.locator('#skill-search').inputValue(),'all');
+   assert.equal(await page.locator('[data-skill]:visible').count(),count);
    await page.locator('#skill-search').fill('oil');
    assert.equal(await page.locator('[data-skill]:visible').count(),1);
    assert.match(await page.locator('#skill-oil-ui').innerText(),/Not evaluated/);
@@ -107,6 +165,10 @@ try{
    assert.match(await page.locator('#run-content').innerText(),/Service unavailable/);
    assert.match(await page.locator('#run-content').innerText(),/No task score/);
    assert.match(await page.locator('#run-content pre').innerText(),/Stitch/);
+   const stitch=originals.find(r=>r.id==='queue-v08-stitch-skills-1');
+   await page.locator('.run-setup summary').click();
+   const details=await page.locator('#run-content').innerText();
+   for(const text of [stitch.model,stitch.skillRevision,stitch.budget.seconds+' seconds'])assert.ok(details.includes(text));
    await page.goto(base+'/arena/?view=results&run=queue-v08-no-skill-1');
    assert.equal(await page.locator('.score strong').innerText(),'8 / 11');
    await page.locator('#skills-tab').click();await page.reload();

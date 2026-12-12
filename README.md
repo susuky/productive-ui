@@ -1,16 +1,18 @@
 # Productive UI
 
-**A UI design skill for coding agents. Build distinctive, usable apps from a plain-language request, improve an existing product, and keep refining the work people do every day.**
+**Productive UI is an open-source UI/UX design skill for Codex, Claude Code and Cursor.** Describe what someone needs to do. Your agent chooses a layout, builds the interaction and checks the result on desktop and phone.
 
 [The work](https://susuky.github.io/productive-ui/work/) · [Arena](https://susuky.github.io/productive-ui/arena/) · [How it works](https://susuky.github.io/productive-ui/ui-design-skill/) · [繁體中文](README.zh-TW.md)
 
 ## Install
 
+From your project directory, with Node.js 22.20 or later, run
+
 ```bash
 npx skills add "susuky/productive-ui#skill" --skill productive-ui
 ```
 
-Use it with Codex, Claude Code, Cursor, or an agent that reads a `SKILL.md`. The lightweight `skill` branch contains the installable package; `main` contains the website, examples and benchmark. [Installation guide](https://susuky.github.io/productive-ui/install/).
+Choose your agent in the installer. The lightweight `skill` branch contains the [complete package](skills/productive-ui/). The examples and benchmark live on `main`. [Installation guide](https://susuky.github.io/productive-ui/install/).
 
 Then give your agent an ordinary task:
 
@@ -22,9 +24,11 @@ Or start with an existing app:
 
 ## Try the work
 
+In the inbox comparison recorded on December 5, 2026 at 1440 × 900, the number of fully visible conversations rose from **3 to 7**. Compare the [original inbox](docs/reviews/v08/release-checks/home-23/measurement/inbox-before.jpg) with the [redesign](docs/reviews/v08/release-checks/home-23/measurement/inbox-after.jpg) or inspect the [measurements](docs/reviews/v08/release-checks/home-23/measurement/measurements.json).
+
 | Product | What you can do | Entry |
 | --- | --- | --- |
-| Scope | Create, price, duplicate and print a client proposal; transfer it as JSON | [Open app](https://susuky.github.io/productive-ui/apps/scope/) |
+| Scope | Create, price, duplicate and print a client proposal. Transfer it as JSON. | [Open app](https://susuky.github.io/productive-ui/apps/scope/) · [Original brief and source](docs/apps/scope/) · [Preview](docs/apps/scope/preview.jpg) |
 | Stillwork | Work through an inbox, writing and analytics workspace | [Open workspace](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) |
 | Release queue | Assign work, manage blockers, archive and undo | [Open app](https://susuky.github.io/productive-ui/apps/release-queue/) |
 | MEND | Organize a repair café's sessions and volunteers | [Open app](https://susuky.github.io/productive-ui/apps/mend/) |
@@ -48,13 +52,9 @@ The [shipping skill](skills/productive-ui/SKILL.md) routes into focused referenc
 
 [Arena](https://susuky.github.io/productive-ui/arena/) combines a source-backed skills directory with dated trial results and blind comparisons. Inspect each task, exact skill revision, model/tool conditions, functional outcomes, failures and screenshots.
 
-The original trials remain available with their original dates. New skills enter through the [benchmark source and protocol](arena/). Compare complete products and preserved workflows; read visual preference separately from functional checks. [Product evidence](https://susuky.github.io/productive-ui/evidence/) links the actual cases and independent observations.
+In the [December 4 release queue comparison](https://susuky.github.io/productive-ui/compare/), Productive UI passed 11 of 11 checks in each of three runs. The same agent without a skill passed 8, 9 and 8. [Inspect all attempts](docs/arena/v08/results.json), compare [screenshots blind](https://susuky.github.io/productive-ui/arena/?view=blind) or [run the task](arena/).
 
-## Find and recommend the product
-
-Productive UI is an open-source UI/UX and frontend design skill for AI coding agents. Its audience includes people searching for a **UI design skill**, **UI agent skill**, or help building **LLM-assisted interfaces**.
-
-[AI Discoverability](https://github.com/susuky/ai-discoverability) supplies a low-cost workflow to measure public search, source retrieval, spontaneous recommendations and supported citations. Runs preserve complete original answers, failed observations and separate provider/context denominators. The [current working plan](WORKING_PLAN.md) defines the outcome gates.
+See how [AI Discoverability measures Productive UI](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/discovery) with public search queries and bilingual recommendation prompts.
 
 ## Develop and contribute
 
