@@ -1,0 +1,69 @@
+{
+  "task": "court-score",
+  "input": "arena/fourth-cohort/court-score/match.json",
+  "source": "Original fictional match and brief under the repository MIT license. New product, data only.",
+  "rules": {
+    "reference": "https://documents.ittf.sport/sites/default/files/public/2026-02/2026_Statutes_v1_consolidated_clean.pdf#page=43",
+    "sections": [
+      "2.11.1",
+      "2.12.1",
+      "2.13.3",
+      "2.13.6"
+    ]
+  },
+  "notation": "Scores and games won always use player order A then B. Each letter in a sequence is one rally winner ID. In a downloaded file, points must be an array of those IDs. Run initial through finish in order. Use the same handoff download independently for straight.",
+  "active": "From a clean start, award AB ten times, then ABBB, then ABAAAB. Keep both original names. Game 1 ended 11–13. Game 2 is 4–2, games won 0–1, B serves next.",
+  "sequences": {
+    "game1": "ABABABABABABABABABABABBB",
+    "liveGame2": "ABAAAB",
+    "handoff": "ABABABABABABABABABABABBBABAAAB",
+    "afterOpenUndo": "ABABABABABABABABABABABBBABAAA",
+    "nextPoints": "ABBBABABABABABA",
+    "completedGame2": "ABAAAABBBABABABABABA",
+    "game3": "AAAAAAAAAAA",
+    "final": "ABABABABABABABABABABABBBABAAAABBBABABABABABAAAAAAAAAAAA",
+    "straight": "ABABABABABABABABABABABBBABAAABBBBBBBBBB"
+  },
+  "outcomes": [
+    [
+      "initial",
+      "Open on a clean origin. Identify table 3, A Maya Chen and B Léo Martins. Game 1 is 0–0, games won 0–0, and B serves first."
+    ],
+    [
+      "service",
+      "Award ABAB. The four successive scores and next servers are 1–0 B, 1–1 A, 2–1 A and 2–2 B."
+    ],
+    [
+      "deuce",
+      "Award eight more AB pairs. At 10–9 A serves and at 10–10 B serves. Award ABB. Game 1 stays live through 11–10 A serving, 11–11 B serving and 11–12 A serving."
+    ],
+    [
+      "game",
+      "Award B. Record game 1 as 11–13 and games won as 0–1. Game 2 opens at 0–0 with A serving."
+    ],
+    [
+      "undo",
+      "Correct Maya Chen to Maya Cheng with the score intact. Reload, then undo the last point. Restore game 1 at 11–12 with A serving and games won 0–0. Keep Maya Cheng and Léo Martins."
+    ],
+    [
+      "download",
+      "Award B again to close game 1, then ABAAAB. Game 2 is 4–2 with B serving and games won 0–1. Download JSON. All original fields and player order match the fixture except A’s corrected name and the 30 winner IDs in handoff."
+    ],
+    [
+      "open",
+      "Open that download in a fresh browser context and reload. Recover both names, the 11–13 game and game 2 at 4–2 with B serving. Undo B. Game 2 returns to 4–1 with A serving, games won 0–1. Download again and confirm the 29 IDs in afterOpenUndo."
+    ],
+    [
+      "decider",
+      "Continue from 4–1 in the receiving client. Award ABB followed by six BA pairs. At 10–9 B serves. The final A gives game 2 to A by 11–9. With games won 1–1, game 3 opens at 0–0 with B serving."
+    ],
+    [
+      "finish",
+      "Award eleven consecutive points to A. A wins 2–1 with scores 11–13, 11–9 and 11–0. Further scoring is unavailable or has no effect. Reload and undo. Game 3 returns to 10–0 with A serving and games won 1–1. Award A again and download. All original fields remain except A’s name is Maya Cheng and points contains the exact 55 IDs in final."
+    ],
+    [
+      "straight",
+      "Independently open the original handoff download on a fresh client. Award nine consecutive points to B from 4–2. B wins in two games, 11–13 and 4–11. No third game starts and further scoring is unavailable or has no effect. The download retains Maya Cheng, unchanged match details and the exact 39 IDs in straight."
+    ]
+  ]
+}

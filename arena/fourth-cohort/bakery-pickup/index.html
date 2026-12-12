@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crumb pickups</title>
+  <style>
+    body { margin: 1.25rem auto; max-width: 62rem; padding: 0 1rem; font: 1rem/1.45 system-ui, sans-serif; color: #282621; background: #faf9f5; }
+    h1, h2, p, ul { margin: 0; }
+    h1 { font-size: 1.6rem; }
+    header, form { display: flex; align-items: end; gap: .8rem; flex-wrap: wrap; justify-content: space-between; }
+    button, input, select { box-sizing: border-box; min-height: 44px; font: inherit; color: inherit; border: 1px solid #887f70; border-radius: .3rem; padding: .4rem .65rem; background: white; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #984b08; outline-offset: 3px; }
+    form { margin: 1rem 0 .6rem; }
+    label { flex: 1 1 10rem; font-weight: 600; }
+    label:first-child { flex-grow: 3; }
+    input, select { display: block; font-weight: 400; margin-top: .2rem; width: 100%; }
+    [role="alert"] { color: #91280b; }
+    article { display: grid; grid-template-columns: 2fr 2fr 1fr; gap: .6rem; padding: .95rem 0; border-top: 1px solid #c9c1b4; align-items: center; }
+    article button { color: white; background: #245446; border-color: #245446; font-weight: 600; }
+    h2 { font-size: 1.05rem; }
+    .note { white-space: pre-line; color: #625747; }
+    ul { list-style: none; padding: 0; }
+    strong { justify-self: center; }
+    @media (max-width: 42rem) {
+      article { grid-template-columns: 1fr; }
+      strong { justify-self: start; }
+    }
+  </style>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Crumb pickups</h1>
+        <p>Sample orders · <time datetime="2027-04-17">17 April 2027</time></p>
+      </div>
+      <button id="download" disabled>Download all orders</button>
+    </header>
+    <form role="search">
+      <label>Search orders<input id="query" type="search" placeholder="Customer or order number"></label>
+      <label>Status<select id="filter">
+        <option value="all">All</option>
+        <option value="outstanding">Outstanding</option>
+        <option value="collected">Collected</option>
+      </select></label>
+    </form>
+    <p role="status"></p>
+    <p role="alert"></p>
+    <section id="orders" aria-label="Pickup orders"></section>
+  </main>
+</body>
+</html>

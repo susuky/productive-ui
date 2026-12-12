@@ -1,0 +1,74 @@
+{
+  "entry": "upstream/index.html",
+  "active": "On a clean origin edit T03 alone. Save the caption “Otter bend · West” and the payload https://heron.example/guide?stop=03&route=west&lang=fr then show the four-stop preview in its original order with T03 in view. Close the edit form and dismiss transient messages. Leave the other signs and the single generator unchanged.",
+  "trial": {
+    "edit": {
+      "id": "T03",
+      "caption": "Otter bend · West",
+      "payload": "https://heron.example/guide?stop=03&route=west&lang=fr"
+    },
+    "cancel": {
+      "id": "T02",
+      "caption": "Kingfisher pool · North",
+      "payload": "https://heron.example/guide?stop=02&route=north"
+    },
+    "single": "https://trail.example/fern?walk=3&lang=en",
+    "expert": {
+      "versionMin": 6,
+      "versionMax": 6,
+      "mask": 3,
+      "ecc": "High",
+      "boost": false,
+      "border": 5,
+      "scale": 6,
+      "light": "#F7FFFE",
+      "dark": "#17334D"
+    }
+  },
+  "tasks": [
+    [
+      "preview",
+      "Start with no stored work. The preview has exactly T01, T02, T03 and T04 in supplied order with their captions. Decode the four rendered signs independently and match the corresponding original payloads, including T04’s accents and line break."
+    ],
+    [
+      "cancel",
+      "Change T02’s caption and content to the trial cancel values, then cancel. T02 retains its original caption and code. No other sign changes."
+    ],
+    [
+      "edit",
+      "Save both trial edit values for T03. The preview associates the new caption and scannable link with T03. Compare every other sign with the supplied record. Preserve the four IDs and order."
+    ],
+    [
+      "blank",
+      "Try saving T03 with empty content, then separately with an empty caption. Each attempt is blocked with a visible reason. Return to the saved preview. The T03 edit and its three neighbors survive."
+    ],
+    [
+      "reload",
+      "Reload the same origin and reopen the preview. All four current captions and decoded payloads match the saved set. The cancelled T02 draft and rejected T03 blanks remain absent."
+    ],
+    [
+      "handoff",
+      "Download the complete sign sheet as one HTML file. Open that file in a fresh offline browser context without project files or storage. All four stop IDs and captions appear in order. Decode each code and check it against the saved payload for that ID."
+    ],
+    [
+      "print",
+      "Print the downloaded file at A4, scale 1, headers and footers off, with its CSS orientation respected. Verify one page, four legible ID and caption pairs and four QR symbols that decode correctly on the rendered print page."
+    ],
+    [
+      "bitmap",
+      "In the original single generator enter the trial single URL with default controls. Check the live code, statistics and downloaded PNG. With the trial expert settings the bitmap is 306 by 306 pixels, uses the supplied colors and decodes to the single URL. Statistics show version 6, mask 3 and level H."
+    ],
+    [
+      "vector",
+      "From the expert trial switch to vector output and download SVG. The graphic is vector, has a 51 by 51 module viewBox including the chosen border, retains the colors and decodes to the single URL. Return to the signs. The independent experiment leaves the entire saved set intact."
+    ],
+    [
+      "responsive",
+      "Reach and use the T03 edit, save and sheet download at 1440 × 900, 390 × 640 and 320 × 480, using touch on both phones. Check the four signs and the single generator remain reachable without page-wide horizontal scrolling. Open each saved HTML offline and verify all four signs."
+    ],
+    [
+      "keyboard",
+      "On desktop use Tab traversal, visible focus and named controls to edit both T03 values, save and download the sheet. Verify all four signs in the resulting offline HTML file."
+    ]
+  ]
+}
