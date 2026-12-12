@@ -1,4 +1,4 @@
-const CACHE='frame-studio-canonical-238-v1-246-polish267-work277-refinement284-refinement319-publication331-handoff2';
+const CACHE='frame-studio-canonical-238-v1-246-polish267-work277-refinement284-refinement319-publication331-handoff3';
 const ASSETS=['./','index.html','style.css?v=215','zh.html','quote/','quote/pine-ridge.json','quote/pine-ridge.html','app.js','README.md','LICENSE','manifest.webmanifest','assets/icon.svg','assets/mountain.svg','assets/botanical.svg','assets/city.svg','assets/abstract.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('frame-studio-canonical-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));

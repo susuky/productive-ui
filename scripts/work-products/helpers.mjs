@@ -22,13 +22,14 @@ export const server=createServer(async(req,res)=>{
 })
 await new Promise(r=>server.listen(0,'127.0.0.1',r))
 export const origin='http://127.0.0.1:'+server.address().port
+export const productOrigin=(process.env.WORK_PRODUCTS_ORIGIN||origin).replace(/\/$/,'')
 export const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',args:['--disable-gpu']})
 export async function open(name,width=1440,height=900){
  const ctx=await browser.newContext({viewport:{width,height},hasTouch:width<600})
  const p=await ctx.newPage()
  p.setDefaultTimeout(3500)
  p.on('pageerror',e=>{console.log(e.message);errors.push(e.message)})
- await p.goto(origin+'/apps/'+name+'/')
+ await p.goto(productOrigin+'/apps/'+name+'/')
  await p.evaluate(async()=>{await document.fonts.ready;await navigator.serviceWorker.ready})
  return p
 }

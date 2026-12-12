@@ -17,7 +17,7 @@ Choose **Show all sessions** to return to the rota. Open **Edit** to change time
 ## Hand over an editable schedule
 
 1. Click a note, expanding **Notes** first on phones. **Save note** commits the change. Closing with **×** keeps a draft for **Resume**. **Cancel** discards a note draft.
-2. Before closing your tab, choose **Files → Save workspace (.json)** and send that file privately to the next organiser. It includes all six sessions, undo history, unfinished session and note drafts, the current filters and expanded notes.
+2. To transfer the work, choose **Files → Save workspace (.json)** and send that file privately to the next organiser. It includes all six sessions, undo history, unfinished session and note drafts, the current filters and expanded notes.
 3. On the other phone, choose **Files → Open workspace…**, select the file, review the preview and confirm replacement. Tap the draft count at the top to resume even when a filter hides the session. Save the note, reload and choose **Show all sessions** if the draft was outside the filter. **Undo** restores the preceding saved state.
 
 Try the [working handover](handover.json) with one saved Chairs note, an unfinished Last fixes note and the Overlaps filter active. Follow the [worked example](handover.html) to reproduce both downloads. Pass a fresh file after further changes. The devices keep separate copies.
@@ -26,6 +26,6 @@ Try the [working handover](handover.json) with one saved Chairs note, an unfinis
 
 ## Run locally
 
-Serve the Productive UI docs directory over HTTP and open /apps/mend/. In a preview mounted at /productive-ui/ use /productive-ui/apps/mend/. MEND uses local storage for saved sessions and session storage for unfinished drafts.
+Serve the Productive UI docs directory over HTTP and open /apps/mend/. In a preview mounted at /productive-ui/ use /productive-ui/apps/mend/. MEND keeps the schedule, undo history and unfinished drafts in local storage. Reopen MEND in the same browser profile to resume. Use the same URL to restore the filters and expanded notes.
 
 [MEND source by susuky](https://github.com/susuky/productive-ui/tree/main/docs/apps/mend) · [Application source](assets/app.js) · [Original request](../../studies/current-input/continuation/TASK.md) · [MIT license](LICENSE)
