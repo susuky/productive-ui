@@ -1,0 +1,410 @@
+:root {
+  --paper: #f7f6f2;
+  --ink: #1d201e;
+  --dim: #5a605b;
+  --line: #cfcec7;
+  --focus: #0645bb;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+* {box-sizing: border-box}
+body, h1, h2, p {margin: 0}
+[hidden], canvas, .symbols {display: none !important}
+svg {
+  height: 18px;
+  width: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+button, input {color: inherit; font: inherit}
+button {
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: .9rem;
+}
+button, a, input {touch-action: manipulation}
+a {color: inherit; text-underline-offset: .22em}
+:focus-visible {outline: 3px solid var(--focus); outline-offset: 3px; z-index: 2}
+h1:focus {outline: none}
+.wrap {width: min(1120px, 92%); margin-inline: auto; container-type: inline-size}
+.bar {border-bottom: 1px solid var(--line)}
+.bar .wrap, nav {display: flex; align-items: center}
+.bar .wrap {gap: clamp(20px, 5vw, 72px); min-height: 76px}
+.brand {
+  display: flex;
+  font-size: 1.55rem;
+  font-weight: 750;
+  letter-spacing: -.055em;
+  text-decoration: none;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  line-height: 1.38;
+  background: white;
+}
+.brand span, .brand b {padding-inline: .27em .32em}
+.brand span {background: var(--ink); color: white}
+nav {align-self: stretch; gap: 28px}
+nav button {height: 100%; color: var(--dim); position: relative}
+nav [aria-current=page], nav button:hover {color: var(--ink)}
+nav [aria-current=page]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: currentColor;
+}
+.solid, .outline {
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid var(--ink);
+  border-radius: 7px;
+}
+.solid {background: var(--ink); color: white}
+.solid:hover {background: #3a403c}
+.outline {background: white; border-color: #91958d}
+.outline:hover {background: #eee}
+#download {margin-left: auto}
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-block: clamp(28px, 5vh, 52px) clamp(18px, 3vh, 32px);
+}
+h1 {font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.05; letter-spacing: -.055em}
+.heading p {color: var(--dim); line-height: 1.4; margin-top: 8px}
+#totals {display: flex; gap: 22px; font-size: 1.1rem; font-weight: 600; flex-wrap: wrap}
+#totals span, .verdict, .feedback, .key {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.verdict svg, #totals svg {stroke-width: 2.8; border: 1.5px solid; border-radius: 50%; padding: 1px}
+#totals svg {width: 23px; height: 23px; border: none; color: white; background: #176146; padding: 4px}
+#totals span:last-child svg {background: #a7343e}
+
+table {
+  border-spacing: 0;
+  width: 100%;
+  table-layout: fixed;
+  border-block: 1px solid #8d918b;
+}
+th, td {padding: 0; text-align: left; font-weight: inherit}
+th:first-child {width: 19%}
+.axis {
+  font-size: .85rem;
+  color: var(--dim);
+  text-align: left;
+  line-height: 1.55;
+}
+.axis span {display: block}
+th + th, td {border-left: 1px solid #0002}
+tbody th, td {border-top: 1px solid #0002}
+.edit {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  gap: 4px 13px;
+  width: 100%;
+  font-size: 1.08rem;
+  padding: 18px 0;
+  position: relative;
+  border-radius: 2px;
+}
+tbody .edit {justify-content: start}
+.chip {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px #0003;
+  grid-row: span 2;
+  display: block;
+}
+.name {display: flex; gap: 8px; align-items: center}
+.name svg {width: 15px; height: 15px; color: var(--dim)}
+.edit code {font: .85rem/1.2 'Liberation Mono', monospace; text-align: left; color: var(--dim)}
+.edit:hover .name {text-decoration: underline; text-underline-offset: .2em}
+.edit:hover .chip {box-shadow: inset 0 0 0 1px #0005, 0 0 0 3px white, 0 0 0 4px var(--line)}
+.pair {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: clamp(120px, 16vh, 167px);
+  gap: clamp(12px, 2vw, 32px);
+  padding: 16px 6px;
+  box-shadow: inset 0 0 0 1px transparent;
+  font-variant-numeric: tabular-nums;
+}
+.specimen {
+  font: 4.75rem/.95 'Times New Roman', Times, serif;
+  letter-spacing: -.07em;
+  display: block;
+  padding-right: .08em;
+  padding-bottom: .06em;
+}
+.specimen i {margin-left: .015em}
+.reading {display: grid; text-align: left; gap: 7px; min-width: 5.35em}
+.reading b {font-size: 1.4rem; letter-spacing: -.045em}
+.reading small {font-size: .78em; font-weight: 400; letter-spacing: -.025em}
+.verdict {font-size: .91rem; font-weight: 500; gap: 5px}
+.verdict svg {width: 16px; height: 16px}
+.fail .verdict {font-weight: bold}
+.fail .verdict svg {background: currentColor; stroke: var(--cell, white); border-radius: 4px; padding: 0}
+.pair > svg {position: absolute; top: 13px; right: 13px; width: 15px; height: 15px; opacity: .55}
+.pair:hover {box-shadow: inset 0 0 0 2px currentColor}
+.pair:hover > svg {opacity: 1}
+.pair:focus-visible, .edit:focus-visible {outline-offset: -3px; box-shadow: inset 0 0 0 5px white}
+.under, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  color: var(--dim);
+  font-size: .865rem;
+}
+.under {padding-top: 14px}
+.key svg {width: 15px; height: 15px}
+.feedback {flex-wrap: wrap; color: var(--ink)}
+.feedback:has(#saved:empty) {display: none}
+#undo {text-decoration: underline; text-underline-offset: .2em; min-height: 30px}
+footer.wrap {
+  justify-content: start;
+  margin-top: 42px;
+  padding-block: 18px 25px;
+  border-top: 1px solid var(--line);
+  font-size: .81rem;
+}
+footer a:hover {color: black}
+.siege {display: flex; align-items: center; gap: 7px; margin-left: auto}
+.siege img {width: 26px; height: 26px}
+
+dialog {
+  background: var(--paper);
+  color: var(--ink);
+  width: min(360px, 92%);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 20px 65px #0003;
+  padding: 24px;
+}
+dialog::backdrop {background: #15191566}
+h2 {font-size: 1.7rem; letter-spacing: -.04em; margin-bottom: 21px}
+label {font-size: .92rem; font-weight: 600; display: block; margin-bottom: 7px}
+#editError {margin-top: 7px; font-size: .88rem; color: #98232b}
+.actions {display: flex; justify-content: end; gap: 10px; margin-top: 22px; flex-wrap: wrap}
+.input-wrapper {
+  display: flex;
+  background: white;
+  padding: 5px;
+  gap: 9px;
+  border: 1px solid #90968d;
+  border-radius: 8px;
+  align-items: center;
+}
+.input-wrapper:has([aria-invalid=true]) {border: 2px solid #a7343e; padding: 4px}
+input {font: 1.08rem 'Liberation Mono', monospace; border: 0; padding: 0; min-width: 0; width: 100%; min-height: 40px}
+input:not([type=color]):focus {outline: none}
+.input-wrapper:has(input:focus) {outline: 3px solid var(--focus); outline-offset: 2px}
+.input-wrapper .chip, .color-picker {flex: none; width: 40px; height: 40px; border-radius: 4px}
+.color-picker {cursor: pointer; background: none}
+.color-picker::-webkit-color-swatch-wrapper {padding: 0}
+.color-picker::-webkit-color-swatch {border: 1px solid #0002; border-radius: 4px}
+
+#pairTitle {font-size: clamp(1.65rem, 3.2vw, 2.65rem)}
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  gap: 20px;
+  align-items: center;
+}
+#swap {min-height: 48px; padding: 8px 16px}
+.rl {display: block; color: var(--dim); font-size: .82rem; margin-top: 8px; font-variant-numeric: tabular-nums}
+.rl::before {content: 'Relative luminance · '}
+.proof {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid #0002;
+  border-radius: 9px;
+  overflow: hidden;
+  margin-block: 25px;
+  background: repeating-conic-gradient(#ddd 0% 25%, white 0% 50%) 50% / 20px 20px;
+}
+#backgroundDisplay {padding: 32px 96px 38px 40px}
+#backgroundDisplay .specimen {font-size: clamp(5rem, 9vw, 8rem)}
+#backgroundDisplay p {font-size: 1.15rem; max-width: 30ch; line-height: 1.45}
+.contrast {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  aspect-ratio: 1;
+  width: 7.6rem;
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  color: white;
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 2px 12px #0003;
+}
+.contrast .error {font-size: .55em}
+#results {
+  display: flex;
+  align-items: start;
+  gap: 25px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#results > div {flex: 0 1 40%}
+#results span, .hint {font-size: .9rem; color: var(--dim)}
+#preciseContrast {display: block; font-size: 1.1rem; font-weight: 600}
+#wcag {flex: 1}
+#wcag ul {margin: 8px 0 0; padding-left: 1.25em}
+.hint {margin-top: 22px; line-height: 1.45}
+
+@container (width < 60em) {
+  .specimen {font-size: 3.6rem}
+  .reading b {font-size: 1.22rem}
+  .edit {gap: 3px 8px}
+  .edit .chip {width: 32px; height: 32px; border-radius: 8px}
+  .pair {gap: 12px}
+  .pair > svg {width: 13px; height: 13px; top: 9px; right: 9px}
+  .edit {font-size: .97rem}
+}
+@container (width < 48em) {
+  nav button svg {display: none}
+  #download span {display: none}
+  #download {padding: 8px 10px}
+  .brand {font-size: 1.28rem}
+  .specimen {font-size: 3rem}
+  .reading {text-align: center; gap: 4px; min-width: 0}
+  .reading b {font-size: 1.1rem}
+  .verdict {justify-content: center; font-size: .85rem}
+  .pair {flex-direction: column; gap: 6px; padding: 10px 1px; min-height: 117px}
+  .edit {display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 12px 0}
+  .edit .chip {width: 28px; height: 28px}
+  .axis {font-size: .74rem}
+  .name {gap: 4px}
+  .name svg {width: 12px; height: 12px}
+  .controls {grid-template-columns: minmax(0, 1fr) auto; gap: 14px 12px}
+  #swap {grid-row: 1 / 3; grid-column: 2; flex-direction: column; padding: 8px 11px; gap: 3px}
+  #swap svg {transform: rotate(90deg)}
+  .rl {font-size: .8rem; margin-top: 5px; overflow-wrap: anywhere}
+  #backgroundDisplay {padding: 22px 60px 22px 16px}
+  #backgroundDisplay .specimen {font-size: 4.8rem}
+  #backgroundDisplay p {font-size: 1rem}
+  .contrast {width: 6rem; font-size: 1.55rem}
+  #results {display: grid; gap: 12px}
+  #backPalette {display: none}
+}
+@media (width < 760px) {
+  .bar .wrap {gap: 18px; min-height: 60px}
+  nav {gap: 18px}
+  footer.wrap {margin-top: 26px}
+}
+@media (width < 540px) {
+  .bar .wrap {min-height: 56px; gap: 10px}
+  .wrap {width: calc(100% - 24px)}
+  nav {gap: clamp(10px, 4vw, 18px); margin-inline: auto}
+  footer.wrap {gap: 12px; line-height: 1.55}
+  .siege {margin-left: 0}
+}
+@container (width < 31em) {
+  .brand {font-size: 1.08rem}
+  nav button {font-size: .84rem}
+  #download {padding: 7px; min-width: 36px; min-height: 36px; margin-left: 0}
+  .heading {gap: 10px; margin-block: 20px 16px}
+  .heading p {font-size: .84rem; margin-top: 4px}
+  #totals {display: grid; gap: 5px; font-size: .87rem}
+  #totals svg {width: 17px; height: 17px; padding: 2px}
+  .edit {font-size: .855rem; padding-block: 10px}
+  .edit code {display: none}
+  .edit .chip {width: 24px; height: 24px; border-radius: 6px}
+  th:first-child {width: 19.5%}
+  .axis {font-size: .75rem; letter-spacing: -.045em}
+  .pair > svg {display: none}
+  .specimen {font-size: 2.5rem}
+  .pair {min-height: 112px}
+  .reading b {font-size: 1rem}
+  .verdict {font-size: .81rem; gap: 4px}
+  .verdict svg {width: 14px; height: 14px}
+  .under {font-size: .8rem; padding-top: 11px}
+  .key:has(+ .feedback #saved:not(:empty)) {display: none}
+  #backgroundDisplay {padding: 18px 44px 18px 12px}
+  #backgroundDisplay .specimen {font-size: 3.2rem}
+  #backgroundDisplay p {font-size: .91rem; overflow-wrap: anywhere}
+  .contrast {width: 5rem; font-size: 1.25rem}
+  .input-wrapper {gap: 6px; padding: 3px}
+  .input-wrapper:has([aria-invalid=true]) {padding: 2px}
+  .text-input {font-size: 1rem}
+  .proof {margin: 16px 0}
+}
+@container (width < 21em) {
+  .brand {font-size: .94rem}
+  nav button {font-size: .79rem}
+  .edit {font-size: .78rem; padding-block: 8px}
+  .name {gap: 2px}
+  .name svg {width: 10px; height: 10px}
+  .heading {margin-block: 14px 12px}
+  h1 {font-size: 1.75rem}
+  .heading p {font-size: .79rem}
+  .pair {min-height: 95px; padding-block: 7px; gap: 4px}
+  .specimen {font-size: 2rem}
+  .reading b {font-size: .92rem}
+  .verdict {font-size: .77rem}
+  .axis span:first-child {letter-spacing: -.06em}
+  .controls {gap: 12px 8px}
+  #swap {padding-inline: 8px}
+  .rl {font-size: .75rem}
+}
+
+.brand {min-height: 24px; line-height: 1.45}
+footer > a {display: inline-flex; align-items: center; min-height: 24px}
+.reading small {font-size: max(.8em, .75rem); margin-left: .08em}
+.reading b {letter-spacing: -.025em}
+@media(max-width: 350px) {
+  .pair {min-height: 91px}
+  .heading {margin-block: 12px}
+}
+.bar .wrap {flex-wrap: wrap}
+@container (width < 16em) {
+  nav {order: 3; width: 100%; height: auto; min-height: 48px; justify-content: space-around}
+  #download {margin-left: auto}
+  .brand, #download {margin-top: 8px}
+  .axis {display: none}
+  table, thead, tbody, th, td {display: block; width: 100%}
+  th:first-child {width: 100%}
+  #surfaceHeaders {display: grid; grid-template-columns: repeat(3,minmax(0,1fr))}
+  .edit .name {flex-direction: column; gap: 3px}
+  tbody tr {display: grid; grid-template-columns: repeat(2, minmax(0,1fr))}
+  tbody th {grid-column: 1 / -1}
+  tbody .edit, tbody .edit .name {flex-direction: row; gap: 8px}
+  .pair::before {content: attr(data-surface); font-size: .8rem; font-weight: 400}
+  .pair {gap: 10px; padding: 14px 2px}
+  tr td:last-child {grid-column: 1 / -1}
+  .proof {grid-template-columns: 1fr}
+  #backgroundDisplay {padding: 16px}
+  #foregroundDisplay {height: 6.5rem; min-height: 185px; position: relative}
+  .contrast {bottom: 12px; top: auto; transform: translateX(-50%)}
+  .controls {grid-template-columns: minmax(0,1fr)}
+  #swap {grid-column: auto; grid-row: 2; flex-direction: row; justify-self: start}
+}
+.sr-only {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
