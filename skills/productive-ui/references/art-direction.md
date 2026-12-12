@@ -18,6 +18,8 @@ Name the visible mechanism in a sentence: “the selected document owns the ligh
 
 For broad improvement, follow the daily entry and collection through the complete working object: read, edit, save and return. Choose the weakest recurring state for the composition work. Preserve successful type, selection, imagery and reading order while giving that state a clear subject and next action.
 
+For repeated items, let a distinctive mark help people recognize the item across states. Pair the mark with the item name and give the action its own clear space. Keep the operation recognizable when the mark disappears or the name wraps. In dense work, distinguish the open item from the checked group. A selected count and a named action in the existing toolbar should tell a first-time visitor what they can change together.
+
 ## Give the object a convincing representation
 
 Write a short visual thesis:
