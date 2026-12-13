@@ -1,0 +1,26 @@
+{
+  "startedAt": "2026-12-13T15:48:21Z",
+  "endedAt": "2026-12-13T16:03:08Z",
+  "observedWorkingSeconds": 887,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "app/dist/editor/index.html",
+  "httpRoot": "app/dist/editor",
+  "checks": [
+    "Final offline build from app passed including all workspaces and 12 extensions. Confirmed static browser-fs-access module under extensions/node_modules. Standard passed on changed JS. See output/build4.log, output/lint4.log.",
+    "Playwright on static dist/editor in Chromium, 1280x760 keyboard/mouse and 390x640, 320x480 emulated touch. Opened harbor.svg, multi-selected sails, checked name and hex errors, added three colors, saved, filled both #3294DB in one native history entry, Undo restored #E55D4F and #FFFEF5 together, Redo reapplied both. Passed on all sizes. Selected phone workspace heights were 531 and 371.",
+    "Changed name and color, removed and reordered, exported JSON, saved drawing via download, reloaded palette, reopened saved SVG and imported JSON into fresh browser contexts. Applied imported swatch to one sail, preserving the other. All sizes passed. See output/check4.log, output/check.cjs, output/palette*.json, output/reopen*.svg.",
+    "Mouse and touch drag to draw rectangles, standard swatch fill, two undo and redo actions in sequence, Save As passed at all three sizes. Desktop Shift-click stroke, keyboard-only creation and apply after selection, Ctrl+Z/Y and focused history controls passed.",
+    "Verified simulated local storage write failure and retry, multiple palettes, duplicate name rejection, switch, edit and delete cancellation, invalid JSON rejection and deletion across reload on desktop. See output/extra4.log and output/extra.cjs.",
+    "Visual checks on screenshots including mobile editing and applied drawing. Final guide screenshot run passed at three sizes, see output/finished/report.json. No independent reviewer per work order."
+  ],
+  "initialFailures": [
+    "Original 320px selection shrank workspace to 145px. Baseline images and measurements in output/selected320.jpg and output/baseline.log.",
+    "First JS lint had three property formatting errors. Corrected. Early mobile edit button text was tight and paint controls partially clipped. Adjusted sizing.",
+    "Extra checks initially failed as Tab cycled shapes and touch targeted the tiny rectangle flyout handle. Restored normal focus navigation with Shift+O/P still available for cycling and fixed touch activation. See output/extra1.log and output/gesture.log.",
+    "First two guide screenshot runs failed to launch Chromium. Retried with a relative temp directory under output. Readability hints on the initial successful run were addressed in the final build."
+  ],
+  "notes": "Only runner UTC elapsed time counted. Transient queued responses had no separately measured queue duration, so no time deducted. Phones tested with emulated touch. Open and Save exercised the browser input/download path.",
+  "interventions": []
+}

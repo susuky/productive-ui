@@ -1,0 +1,64 @@
+<button type="button" id="open-palettes" class="palette_expand_btn" aria-haspopup="dialog" aria-controls="palette_popup" aria-expanded="false">
+  <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true">
+    <rect x="1" y="1" width="8" height="8" rx="1.5" fill="#f9bc01"/>
+    <rect x="11" y="1" width="8" height="8" rx="1.5" fill="#ff8d79"/>
+    <rect x="1" y="11" width="8" height="8" rx="1.5" fill="#6ad6c2"/>
+    <rect x="11" y="11" width="8" height="8" rx="1.5" fill="#a7bdff"/>
+  </svg>
+  Palettes
+</button>
+<div id="palette_holder"><div id="js-se-palette" role="group" aria-label="Palette colors"></div></div>
+<dialog id="palette_popup" aria-labelledby="palette-heading">
+  <header>
+    <h2 id="palette-heading">Palettes</h2>
+    <button id="new-palette" class="primary" type="button">+ New palette</button>
+    <button id="close" type="button" aria-label="Close palettes" title="Close palettes">×</button>
+  </header>
+  <section id="library">
+    <div class="row">
+      <select id="palette-list" aria-label="Palette"></select>
+      <button id="edit" aria-label="Edit palette" type="button">Edit</button>
+    </div>
+    <div class="meta"><span id="target"></span><span id="count"></span></div>
+    <div class="swatches" id="colors" role="group" aria-label="Apply color"></div>
+    <footer>
+      <input type="file" id="palette-file" accept=".json,application/json" hidden>
+      <button id="import" aria-label="Import palette" type="button" title="Import palette from JSON">Import</button>
+      <button id="export" aria-label="Export palette" type="button" title="Export palette as JSON">Export</button>
+      <button type="button" class="danger" id="delete">Delete</button>
+    </footer>
+    <div id="confirm-delete" hidden>
+      <p id="delete-question"></p>
+      <div class="row">
+        <button type="button" id="keep">Cancel</button>
+        <button type="button" id="remove-palette" class="danger">Delete palette</button>
+      </div>
+    </div>
+  </section>
+  <form id="editor" hidden novalidate>
+    <label for="palette-name">Palette name</label>
+    <input type="text" id="palette-name" placeholder="e.g. Seaside" autocomplete="off" required>
+    <div class="meta">
+      <label for="hex">Hex color</label>
+      <span id="edit-index"></span>
+    </div>
+    <div class="row color-entry">
+      <input type="color" aria-label="Choose color" id="picker" value="#287F92" title="Choose color">
+      <input type="text" aria-label="Hex color" id="hex" placeholder="#287F92" spellcheck="false" autocomplete="off">
+      <button type="button" id="add-color">Add color</button>
+    </div>
+    <div class="meta"><span id="edit-hint">Colors</span><span id="edit-count"></span></div>
+    <div id="draft" class="swatches" role="group" aria-label="Edit colors"></div>
+    <div class="row" id="color-tools" hidden>
+      <button type="button" id="back" title="Move left" aria-label="Move color left">←</button>
+      <button type="button" id="forward" title="Move right" aria-label="Move color right">→</button>
+      <button type="button" id="remove" class="danger">Remove</button>
+      <button type="button" id="reset">Cancel edit</button>
+    </div>
+    <footer>
+      <button type="button" id="cancel">Cancel</button>
+      <button type="submit" class="primary" id="save">Save palette</button>
+    </footer>
+  </form>
+  <div id="notice" role="status" aria-live="polite"></div>
+</dialog>

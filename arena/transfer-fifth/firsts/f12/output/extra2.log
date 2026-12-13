@@ -1,0 +1,12 @@
+mode 1280 rect
+mode 320 rect
+mode 390 rect
+draw 1280 svg_1 [ 'history', 1, 0, '#E55D4F', '#FFFEF5' ]
+keyboard apply [ 'mainsail', 'history', 2, 0, '#40AF8F', '#FFFEF5' ] #40AF8F
+PASS keyboard tab create, arrow apply, Ctrl+z/y + keyboard history buttons
+draw 320 svg_1 [ 'history', 1, 0, '#E55D4F', '#FFFEF5' ]
+draw 390 svg_1 [ 'history', 1, 0, '#E55D4F', '#FFFEF5' ]
+PASS draw + stack order + save as 1280 harbor.svg
+PASS draw + stack order + save as 390 harbor.svg
+PASS draw + stack order + save as 320 harbor.svg
+PASS storage error recovery, duplicate names, switching, cancel edit/delete, bad JSON, delete on reload
