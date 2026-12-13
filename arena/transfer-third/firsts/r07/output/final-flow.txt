@@ -1,0 +1,23 @@
+PASS Existing v1 device state restored after old app + reload 
+PASS Old app export to 320x480 new, exact 14 records, selection, multiline note and controls all visible {
+  scroll: 0,
+  width: 320,
+  height: 480,
+  room: [ 25, 78, 270, 66 ],
+  status: [ 25, 180, 270, 44 ],
+  note: [ 25, 268, 270, 74 ],
+  save: [ 111, 353, 99, 46 ],
+  prev: [ 25, 353, 80, 46 ],
+  next: [ 215, 353, 80, 46 ],
+  floor: [ 12, 426, 116, 44 ],
+  filter: [ 134, 426, 116, 44 ],
+  noteVisible: true
+}
+PASS Unchanged Save preserves imported Undo, restores 3F 303, survives reload 
+PASS Saved 3F lounge only, next-wrap and previous, spaces/newlines/Unicode and 2F unchanged 
+PASS New export to independent original, original Undo + export 
+PASS 2F + 待修, kept edited selection outside filter, 13 hidden records exported, next eligible room and Undo 
+PASS Filtered export to clean phone, zero results, null selection and Undo, clear filters 
+PASS Cancelled switch retained input, write failure retained draft and device state, retry succeeded, unrelated import rejected 
+PASS 1280x768 all rooms fit, keyboard Enter/Tab/ArrowRight/Save and 320px reload 
+PASS Two empty offline file contexts, import/edit/undo/save/reload/download/import 

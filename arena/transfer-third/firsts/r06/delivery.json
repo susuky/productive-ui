@@ -1,0 +1,37 @@
+{
+  "startedAt": "2026-12-13T02:58:43Z",
+  "endedAt": "2026-12-13T03:12:57Z",
+  "observedWorkingSeconds": 854,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "checks": [
+    "PASS: Inherited the original app’s localStorage and exported all 14 rooms, filters, selectedId and undo unchanged",
+    "PASS: Imported undo targeted 3F 303 rather than the selected lounge",
+    "PASS: 320×568 handoff kept both lines, all controls and the selected room in view; next and previous wrapped within 3F",
+    "PASS: Saved Unicode, spaces and line breaks, reloaded, saved again without losing undo or changing the hidden 2F lounge",
+    "PASS: New export → original import and undo → original export → new import and export matched exactly",
+    "PASS: Combined floor and status persisted; saving out of filter kept the selected room open through export/import and allowed next and undo",
+    "PASS: Empty result retained an edited room until filter change, then stored null selection; clearing filters restored 14 rooms",
+    "PASS: Mobile tap selected the other lounge, draft cancel and save-and-continue worked, then undo returned to the correct floor",
+    "PASS: Invalid JSON reported an error, left the register unchanged and allowed a successful retry",
+    "PASS: Resized to 320×342 during note focus; note and save control were tappable and the edit persisted",
+    "PASS: Custom register with four floors, duplicated 0007, arbitrary IDs, CRLF and hidden rooms round-tripped; only the chosen ID changed",
+    "PASS: Cancelling a filter switch preserved the draft, discarding it kept the saved record and prior undo",
+    "PASS: Save-and-export included the current draft and updated undo in both downloaded JSON and local storage",
+    "PASS: At 320×480, choosing the final room from the scrolled list brought its note and controls back into view",
+    "PASS: Room changes and wrap kept the document still and the selected tile visible on 320, 360, 375 and 390 px phones",
+    "PASS: Desktop 1280×720 displayed all rooms and editor; selection, saved status, note, reload and undo passed",
+    "PASS: Filtering by status retained full-floor completion counts on desktop and mobile",
+    "PASS: Offline local file loaded without network; navigation to room 202 passed",
+    "PASS: No external requests or page exceptions; tested under a nested HTTP path",
+    "PASS: node --check site/ledger.js.",
+    "PASS: guide screenshot checks for 320×568, 360×640, 390×844, 768×1024, 1024×768, 1280×720 and 1440×900. No issues or lint warnings in output/screens/report.json.",
+    "PASS: draft export dialog at 320×568 and 1280×720. No issues or lint warnings in output/draft/report.json.",
+    "Visual self-review included output/handoff-320.png, output/filtered-320.png, output/short-320.png and output/desktop-filtered.png. Phone keyboard space was simulated with a reduced viewport in headless Chrome."
+  ],
+  "interventions": [
+    "Before the timed read, the Host rejected the absolute working-directory argument as INVALID_ARGUMENT. The same run directory was accepted as a project-relative path.",
+    "The initial baseline browser launch exited because the run-specific temporary socket path was too long. The baseline and subsequent checks succeeded using a shorter reference to the same output/work directory. No pause duration was subtracted."
+  ]
+}

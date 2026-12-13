@@ -8,7 +8,8 @@ import { chromium } from 'playwright';
 import { cases } from '../docs/cases/product-data.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const docs = resolve(root, 'docs');
+const docs = resolve(root, process.env.PRODUCT_CASE_DOCS || 'docs');
+const archiveRevision = process.env.PRODUCT_CASE_ARCHIVE_REVISION;
 const output = resolve(root, process.env.PRODUCT_CASE_REPORT_DIR || '.artifacts/case-viewer-review');
 const results = { cases: [], viewports: [], checks: [], pageErrors: [] };
 let server, browser, baseURL = process.env.BASE_URL;
@@ -84,11 +85,14 @@ async function selected(page, product, view) {
   assert.equal(await page.locator('#review-verdict').textContent(), publication.review);
   assert.equal(await page.locator('#report-link').getAttribute('href'), reportUrl(publication.report));
   const images = await page.locator('#product-shots img').evaluateAll((nodes) => nodes.map((img) => ({
-    src: new URL(img.currentSrc).pathname, width: img.naturalWidth, height: img.naturalHeight, alt: img.alt
+    src: new URL(img.currentSrc).pathname, url: img.currentSrc, width: img.naturalWidth, height: img.naturalHeight, alt: img.alt
   })));
   for (let i = 0; i < images.length; i++) {
     const expected=view[i===0?'before':'after']||'products/'+product.id+'/'+(i===0?'before':'after')+'-'+view.id+'.png';
-    assert.equal(images[i].src, new URL(expected, url()).pathname, product.id + ' / ' + view.id + ' image URL');
+    const expectedURL = archiveRevision && expected.startsWith('products/')
+      ? new URL('https://raw.githubusercontent.com/susuky/productive-ui/' + archiveRevision + '/docs/cases/' + expected)
+      : new URL(expected, url());
+    assert.equal(images[i].url, expectedURL.href, product.id + ' / ' + view.id + ' image URL');
     const dimensions = view[(i === 0 ? 'before' : 'after') + 'Dimensions'] || view;
     assert.deepEqual([images[i].width, images[i].height], [dimensions.width, dimensions.height]);
     assert.ok(images[i].alt.includes(product.title));

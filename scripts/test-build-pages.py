@@ -74,6 +74,11 @@ const evidence='../../../evidence/sample/';</script>
     put("docs/arena/data.js", 'window.ARENA_RESULTS=[{screenshots:{desktop:"images/prior/desktop.png",mobile:"images/transfer/current.webp"}}];')
     original_run = {"id":"prior","screenshots":{"desktop":"images/prior/desktop.png"},"activeScreenshots":{"mobile":"images/transfer/current.webp"},"summary":{"passed":7,"total":9}}
     put("docs/arena/runs/prior.json", json.dumps(original_run))
+    put("docs/cases/index.html", '<script type="module" src="product-data.js"></script>')
+    case_data = 'export const cases=[{views:[{before:"products/example/before.png",after:"products/example/after.png"}]}];'
+    put("docs/cases/product-data.js", case_data)
+    put("docs/cases/products/example/before.png", b"original product before")
+    put("docs/cases/products/example/after.png", b"original product after")
     out = root / "published"
     process = subprocess.run([sys.executable, str(root / "scripts/build-pages.py"), "--destination", str(out), "--revision", "fixture-revision-318"], text=True, capture_output=True)
     assert process.returncode == 0, process.stderr
@@ -137,6 +142,13 @@ const evidence='../../../evidence/sample/';</script>
     assert public_run["summary"] == original_run["summary"]
     assert json.loads((docs / "arena/runs/prior.json").read_text()) == original_run
     checks.append("all Arena captures stay in Git; HTML, runtime data and downloadable records point to their fixed revision")
+    for phase in ("before", "after"):
+        relative = "cases/products/example/" + phase + ".png"
+        assert not (out / relative).exists()
+        assert (docs / relative).read_bytes() == ("original product " + phase).encode()
+        assert raw + "docs/" + relative in (out / "cases/product-data.js").read_text()
+    assert (docs / "cases/product-data.js").read_text() == case_data
+    checks.append("product comparison captures stay in Git; browser module points to original before/after images at a fixed revision")
     actual = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
     assert actual == report["publishedBytes"]
     checks.append("reported publishedBytes equals actual emitted files")

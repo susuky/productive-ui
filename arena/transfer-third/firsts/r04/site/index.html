@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f0">
+  <title>週末備餐</title>
+  <link rel="icon" href="./pot.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./samples.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap bar">
+    <h1><img src="./pot.svg" width="45" height="45" alt="">週末備餐</h1>
+    <span id="saved" role="status"></span>
+    <div class="files">
+      <button type="button" id="open" aria-label="開啟工作檔 JSON"><i data-icon="folder"></i>開啟工作檔</button>
+      <button type="button" id="save" aria-label="下載工作檔 JSON"><i data-icon="save"></i>下載工作檔</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="left">
+    <section class="panel" id="meal" aria-labelledby="meal-title">
+      <div class="heading">
+        <h2 id="meal-title">這次備餐<span id="meal-count" class="count"></span></h2>
+        <button id="undo" type="button" class="link" hidden><i data-icon="undo"></i>復原移除</button>
+        <a href="#shopping" class="jump" id="go-list" hidden>購物清單<i data-icon="down"></i></a>
+      </div>
+      <div id="plan"></div>
+    </section>
+    <section id="recipes" aria-label="食譜簿">
+      <div class="heading">
+        <h2 id="book-title">食譜簿</h2>
+        <div class="switch" role="group" aria-label="食譜來源">
+          <button id="mine" type="button">我的</button>
+          <button id="example" type="button">範例</button>
+        </div>
+        <button id="add" type="button" class="primary" aria-label="匯入食譜 JSON"><i data-icon="import"></i>匯入食譜<span>JSON</span></button>
+      </div>
+      <div id="catalog" class="panel"></div>
+    </section>
+  </div>
+  <section id="shopping" class="panel shopping" aria-labelledby="shopping-title">
+    <div class="heading">
+      <h2 id="shopping-title"><i data-icon="basket"></i>購物清單<span id="shop-count" class="count"></span></h2>
+      <button id="csv" type="button" class="secondary"><i data-icon="save"></i>下載 CSV</button>
+    </div>
+    <div id="list"></div>
+    <a href="#meal" class="jump" id="go-meal" hidden><i data-icon="up"></i>回到備餐</a>
+  </section>
+</main>
+<input type="file" hidden id="recipe-files" accept=".json,application/json" multiple aria-label="選擇食譜 JSON">
+<input type="file" hidden id="work-file" accept=".json,application/json" aria-label="選擇工作檔 JSON">
+<div id="notice" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+import {run,sample,saved,key} from './harness.mjs'
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+import {auditInterface} from '../guide/scripts/audit-interface.mjs'
+import AxeBuilder from '@axe-core/playwright'
+const stage=process.argv[2]
+const shot=(p,id)=>p.screenshot({path:'output/'+stage+'-'+id+'.png'})
+const geom=()=>Object.fromEntries(['#note','#save','#room','.tile[aria-pressed=true]'].map(q=>{let rect=document.querySelector(q)?.getBoundingClientRect();return [q,rect&&[rect.x,rect.y,rect.width,rect.bottom].map(Math.round)]}))
+await run(async({page,url})=>{
+ const p=await page(320,568)
+ await p.goto(url+'site/')
+ await p.locator('#file').setInputFiles(sample)
+ await p.waitForFunction(()=>document.getElementById('name').textContent==='交誼廳')
+ await p.tap('#note')
+ await p.setViewportSize({width:320,height:310})
+ await p.waitForTimeout(100)
+ console.log('reduced viewport',await p.evaluate(geom))
+ assert.ok((await p.evaluate(geom))['#save'][3]<=310)
+ await shot(p,'keyboard')
+ await p.locator('#note').press('End')
+ await p.keyboard.insertText(' ✓')
+ await p.tap('#save')
+ await p.setViewportSize({width:320,height:568})
+ await p.waitForTimeout(100)
+ assert.match((await saved(p)).rooms.at(-1).note,/✓/)
+ console.log('after save',await p.evaluate(geom))
+ await p.selectOption('#floor','all')
+ for(const [width,height] of [[320,480],[360,640],[375,667],[390,660],[390,844],[412,732],[440,900],[768,1024],[900,700],[1024,768],[1101,768],[1280,720],[1440,900],[320,480]]){
+   await p.setViewportSize({width,height})
+   await p.waitForTimeout(60)
+   const bounds=await p.evaluate(geom)
+   const result=await p.evaluate(()=>[document.documentElement.scrollWidth,window.scrollY,document.querySelector('header').clientHeight])
+   console.log(width,height,'scrollwidth,scrollY,header',result,'save',bounds['#save'][3],'tile',bounds['.tile[aria-pressed=true]'])
+   assert.ok(result[0]<=width)
+   if(width<=880) assert.ok(bounds['.tile[aria-pressed=true]'][0]>=0&&bounds['.tile[aria-pressed=true]'][0]+bounds['.tile[aria-pressed=true]'][2]<=width)
+   assert.ok(bounds['#save'][3]<=height)
+ }
+ await p.evaluate(()=>{document.querySelector('#note').focus();document.querySelector('#note').setSelectionRange(2,4)})
+ await p.setViewportSize({width:1280,height:720})
+ await p.setViewportSize({width:320,height:480})
+ assert.deepEqual(await p.evaluate(()=>[document.activeElement.id,document.activeElement.selectionStart,document.activeElement.selectionEnd]),['note',2,4])
+ for(let i=0;i<14;i++){
+   await p.tap('#next')
+   const state=await saved(p)
+   assert.equal(state.selectedId,state.rooms[i].id)
+   const bounds=await p.evaluate(geom)
+   assert.ok(bounds['#save'][3]<=480&&bounds['.tile[aria-pressed=true]'][0]>=0)
+   assert.equal(await p.evaluate(()=>window.scrollY),0)
+ }
+ console.log('PASS 14 consecutive room changes, active tile visible, no vertical scrolling')
+ await p.selectOption('#filter','待檢')
+ await p.selectOption('#floor','3F')
+ await p.tap('input[value="待修"]')
+ await p.tap('#save')
+ const issues=async label=>{
+  const audit=await p.evaluate(auditInterface)
+  const axe=await new AxeBuilder({page:p}).analyze()
+  console.log(label,'rendered',audit.findings,'axe',axe.violations.map(v=>v.id))
+  assert.equal(audit.findings.length,0)
+  assert.equal(axe.violations.length,0)
+ }
+ await issues('off-filter')
+ await p.tap('#undo')
+ await issues('restored')
+ await p.selectOption('#filter','待修')
+ await p.tap('input[value="完成"]')
+ await p.tap('#save')
+ await issues('no matches with selected room')
+ await p.tap('#reset')
+ await p.selectOption('#floor','3F')
+ await p.selectOption('#filter','待修')
+ await issues('empty')
+})

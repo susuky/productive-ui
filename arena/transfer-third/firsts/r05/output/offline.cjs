@@ -1,0 +1,35 @@
+const path=require('node:path')
+const fs=require('node:fs')
+const {pathToFileURL}=require('node:url')
+const assert=require('node:assert/strict')
+require('./runner.cjs')(async(p,url,browser)=>{
+ const expected=JSON.parse(fs.readFileSync('output/final-phone.work.json'))
+ const remote=[]
+ const ctx=await browser.newContext({viewport:{width:320,height:568},hasTouch:true})
+ await ctx.route('**/*',r=>{
+   const target=new URL(r.request().url())
+   if (['file:','blob:','data:'].includes(target.protocol)||target.origin===new URL(url).origin) return r.continue()
+   remote.push(target.href)
+   return r.abort()
+ })
+ const page=await ctx.newPage()
+ const errors=[]
+ page.setDefaultTimeout(3000)
+ page.on('pageerror',e=>errors.push(e.message))
+ for(const entry of [url,pathToFileURL(path.resolve('site/index.html')).href]){
+   await page.goto(entry)
+   await page.locator('#workFile').setInputFiles('output/final-phone.work.json')
+   await page.waitForTimeout(160)
+   assert.equal(await page.locator('#target .val').textContent(),'8')
+   assert.equal(await page.locator('#note').inputValue(),expected.bookmarks[0].note)
+   await page.locator('#filesButton').tap()
+   const d=page.waitForEvent('download')
+   await page.locator('#download').tap()
+   assert.deepEqual(JSON.parse(fs.readFileSync(await (await d).path())),expected.document)
+   console.log('PASS '+entry.split(':')[0]+': work import and native raw JSON download')
+ }
+ await ctx.close()
+ assert.deepEqual(errors,[])
+ assert.deepEqual(remote,[])
+ console.log('PASS zero external requests, zero page errors')
+})

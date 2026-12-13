@@ -1,0 +1,57 @@
+--- roundtrip
+PASS two same-title entries, notes, collapse and jump
+after Tab branches[1].stops[1].books[1].copies 2
+PASS native Tree edit, Undo, Redo
+PASS exact clean JSON + portable document, paths and notes
+320 geometry [
+  [ '#field', 14, 99, 80.625, 122.75, 67, 67 ],
+  [ '#value', 89.625, 99, 133.34375, 122.75, 44, 44 ],
+  [ '#path', 14, 148.890625, 306, 165.6875, 292, 292 ],
+  [ '#context', 14, 126.75, 306, 146.890625, 292, 292 ],
+  [ '#noteText', 14, 174.6875, 306, 238.6875, 290, 290 ],
+  [
+    '.picked .jsoneditor-value',
+    211.21875,
+    422.6875,
+    249.21875,
+    444.6875,
+    36,
+    36
+  ]
+]
+PASS phone import, edit, jump, remove, undo removal, remove again and export
+PASS independent desktop re-import and exact JSON
+No page errors or external requests.
+--- custom
+PASS JSON load, native search/next, numeric key/string indexes, null, booleans, leading zeros, last unbookmarked selection, multiline Unicode note
+PASS Code editing, Tree return, jump directly from Code
+PASS bad work import retains document and notes, scalar and array JSON roots, new file resets bookmarks
+No page errors or external requests.
+--- long
+PASS long mobile note starts at line one, work import in Code returns to selected Tree value
+No page errors or external requests.
+--- mobile
+tap shelf shelf "03"
+tap reserved reserved false
+tap checkbox reserved true
+tap books books [2]
+tap index [0] {3}
+320 [[320,320],[320,320],[320,320],[292,292],[49,49],[117,117]]
+350 [[350,350],[350,350],[350,350],[322,322],[79,79],[147,147]]
+390 [[390,390],[390,390],[390,390],[362,362],[119,119],[187,187]]
+430 [[430,430],[430,430],[430,430],[402,402],[159,159],[227,227]]
+495 [[495,495],[495,495],[495,495],[467,467],[224,224],[292,292]]
+499 [[499,499],[499,499],[499,499],[471,471],[89,89],[296,296]]
+512 [[512,512],[512,512],[512,512],[484,484],[89,89],[309,309]]
+640 [[640,640],[640,640],[640,640],[612,612],[89,89],[437,437]]
+760 [[760,760],[760,760],[760,760],[732,732],[92,92],[557,557]]
+762 [[762,762],[436,436],[325,325],[289,289],[92,92],[243,243]]
+800 [[800,800],[474,474],[325,325],[289,289],[96,96],[281,281]]
+900 [[900,900],[574,574],[325,325],[289,289],[107,107],[381,381]]
+912 [[912,912],[586,586],[325,325],[289,289],[108,108],[274,274]]
+1050 [[1050,1050],[700,700],[349,349],[301,301],[124,124],[315,315]]
+1280 [[1280,1280],[883,883],[396,396],[348,348],[149,149],[545,545]]
+1440 [[1440,1440],[994,994],[445,445],[397,397],[166,166],[705,705]]
+1660 [[1660,1660],[1200,1200],[459,459],[411,411],[191,191],[925,925]]
+No page errors or external requests.
+2026-12-13T02:41:56Z

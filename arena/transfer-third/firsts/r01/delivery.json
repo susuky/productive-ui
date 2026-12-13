@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-13T02:27:12Z",
+  "endedAt": "2026-12-13T02:41:47Z",
+  "observedWorkingSeconds": 875,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "checks": [
+    "Measured the original after sample import at 320x568. Note top was y=562 and Save top y=654. In the final build the bottom of Save is y=516 at 320x568 and y=445 at 320x480.",
+    "Passed Node syntax checks on site/ledger.js and site/offline.js.",
+    "Passed output/journey.mjs. Compared original and new native downloads and imported states in independent sessions including all fourteen ordered records, stable IDs, both lounges, hidden rooms, combined filters, off-filter selection and undo. Verified localStorage continuity and an unchanged save preserving prior undo.",
+    "Passed offline HTTP reload after initial load and cold offline file URL import, status-only edit, save, download and reload. Verified full multiline Unicode, whitespace, CRLF, leading zero and unknown room metadata preservation.",
+    "Passed filtered navigation, empty selection, restoration, keyboard, draft return, failed storage write followed by retry and invalid file handling. Corrected an initial test expectation for the sample’s three pending 3F rooms.",
+    "Passed output/edges.mjs. All fourteen consecutive next-room taps at 320x480 kept the active room visible with zero page scroll. At a simulated 320x310 keyboard viewport the Save bottom moved from y=445 to y=277.",
+    "Passed output/views.mjs. Checked initial and imported layouts at eight viewport sizes and 200 percent text with root enlarged and fixed. Fixed heading order and button names. Final rendered audit found zero issues across 16 states and axe reported zero violations across 8 states including empty and restored views.",
+    "Temporary headless browsers and loopback servers closed. Evidence is in output/edges-final.log, output/journey-final.log, output/views-final.log, output/final-views.json and final-prefixed screenshots and downloads."
+  ],
+  "interventions": [
+    "An image-view call was interrupted by a turn abort. The last runner clock before it was 2026-12-13T02:28:08Z and the first after resumption was 2026-12-13T02:30:43Z. A coordination message instructed continuation of this same run. Pause duration was not observed, so no estimated pause was subtracted. No observed queue duration."
+  ]
+}
