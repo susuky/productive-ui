@@ -70,8 +70,10 @@ const evidence='../../../evidence/sample/';</script>
         put("docs/arena/candidates/" + run + "/storage-api.js", storage_fixture.read_bytes())
     put("docs/arena/images/prior/desktop.png", b"historical screenshot")
     put("docs/arena/images/transfer/current.webp", b"current screenshot")
-    put("docs/arena/index.html", '<img src="images/prior/desktop.png"><img src="images/transfer/current.webp"><script src="data.js"></script>')
+    put("docs/arena/index.html", '<img src="images/prior/desktop.png"><img src="images/transfer/current.webp"><script src="data.js"></script><script src="v08/batch-data.js"></script>')
     put("docs/arena/data.js", 'window.ARENA_RESULTS=[{screenshots:{desktop:"images/prior/desktop.png",mobile:"images/transfer/current.webp"}}];')
+    initial_entries = 'window.ARENA_ENTRIES={a:{desktop:"images/prior/desktop.png",mobile:"images/transfer/current.webp"}};'
+    put("docs/arena/v08/batch-data.js", initial_entries)
     original_run = {"id":"prior","screenshots":{"desktop":"images/prior/desktop.png"},"activeScreenshots":{"mobile":"images/transfer/current.webp"},"summary":{"passed":7,"total":9}}
     put("docs/arena/runs/prior.json", json.dumps(original_run))
     put("docs/cases/index.html", '<script type="module" src="product-data.js"></script>')
@@ -136,6 +138,10 @@ const evidence='../../../evidence/sample/';</script>
     assert current_url in (out / "arena/data.js").read_text()
     assert historical_url in (out / "arena/index.html").read_text()
     assert historical_url in (out / "arena/data.js").read_text()
+    initial = (out / "arena/v08/batch-data.js").read_text()
+    assert historical_url in initial and current_url in initial
+    assert (docs / "arena/v08/batch-data.js").read_text() == initial_entries
+    checks.append("initial Queue previews resolve from the Arena page, including batch data stored in its v08 subdirectory")
     public_run = json.loads((out / "arena/runs/prior.json").read_text())
     assert public_run["screenshots"]["desktop"] == historical_url
     assert public_run["activeScreenshots"]["mobile"] == current_url
