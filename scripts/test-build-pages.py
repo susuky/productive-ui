@@ -43,7 +43,10 @@ const evidence='../../../evidence/sample/';</script>
     put("docs/reviews/proof/index.html", html)
     for name in ("desktop.png", "mobile.jpg", "portrait.webp", "css-inline.png", "css-file.png", "dynamic.png"):
         put("docs/reviews/proof/shots/" + name, b"original image bytes:" + name.encode())
-    put("docs/assets/proof.css", "main{background:url(../reviews/proof/shots/css-file.png)}")
+    put("docs/assets/proof.css", "main{background:url(../reviews/proof/shots/css-file.png)}\n/*# sourceMappingURL=proof.css.map */")
+    generated_map = json.dumps({"version":3,"sources":["original.js"],"sourcesContent":["const original = 1;"],"names":[],"mappings":""})
+    put("docs/assets/proof.css.map", generated_map)
+    put("docs/assets/main.mjs.map", generated_map)
     native = json.dumps({"longBody": "長文原稿\n" * 180000, "filename": "shots/desktop.png", "media": data}, ensure_ascii=False)
     put("docs/reviews/proof/exports/native.json", native)
     put("docs/reviews/proof/exports/events.jsonl", "original event\n" * 100000)
@@ -54,7 +57,7 @@ const evidence='../../../evidence/sample/';</script>
     markdown = '![Desktop](shots/desktop.png "Full original")\n[Native](exports/native.json)\n[wide]: shots/portrait.webp "Original"\n<img src="shots/mobile.jpg">\n' + chr(96)*3 + '\n![Code](shots/desktop.png)\n' + chr(96)*3 + '\n'
     put("docs/reviews/proof/README.md", markdown)
     put("docs/demo/index.html", '<script type="module" src="../assets/main.mjs"></script>')
-    put("docs/assets/main.mjs", "import './module.mjs'; fetch('../reviews/proof/runtime/input.json');")
+    put("docs/assets/main.mjs", "import './module.mjs'; fetch('../reviews/proof/runtime/input.json');\n//# sourceMappingURL=main.mjs.map")
     put("docs/assets/module.mjs", "export const photo='../reviews/proof/runtime/module.png';")
     put("docs/reviews/proof/runtime/input.json", json.dumps({"long": "x" * 1100000, "photo": "data-photo.png"}))
     put("docs/reviews/proof/runtime/data-photo.png", b"runtime JSON photo")
@@ -155,6 +158,12 @@ const evidence='../../../evidence/sample/';</script>
         assert raw + "docs/" + relative in (out / "cases/product-data.js").read_text()
     assert (docs / "cases/product-data.js").read_text() == case_data
     checks.append("product comparison captures stay in Git; browser module points to original before/after images at a fixed revision")
+    for file in ("proof.css.map", "main.mjs.map"):
+        assert not (out / "assets" / file).exists()
+        assert (docs / "assets" / file).read_text() == generated_map
+    assert raw + "docs/assets/proof.css.map" in (out / "assets/proof.css").read_text()
+    assert raw + "docs/assets/main.mjs.map" in (out / "assets/main.mjs").read_text()
+    checks.append("generated JS and CSS maps stay in Git; browser debugging comments resolve to the exact revision")
     actual = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
     assert actual == report["publishedBytes"]
     checks.append("reported publishedBytes equals actual emitted files")
