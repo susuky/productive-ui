@@ -1,0 +1,113 @@
+{
+  "pages": [
+    {
+      "index": 1,
+      "rendered_svg": ".artifacts/joint-iteration/export-diagram-review/repair/inputs/wide.svg",
+      "sequence": {
+        "participants": [
+          {
+            "id": "R",
+            "native_record": {
+              "description": "預約讀者"
+            }
+          },
+          {
+            "id": "B",
+            "native_record": {
+              "description": "竹風書房借閱櫃台"
+            }
+          },
+          {
+            "id": "L",
+            "native_record": {
+              "description": "館際調閱中心"
+            }
+          }
+        ],
+        "events": [
+          {
+            "index": 0,
+            "kind": "SOLID",
+            "native_record": {
+              "from": "R",
+              "to": "B",
+              "message": "預約《沿岸散步》\n預計週五到館取書"
+            }
+          },
+          {
+            "index": 1,
+            "kind": "ALT_START",
+            "native_record": {
+              "from": null,
+              "to": null,
+              "message": "館內有書"
+            }
+          },
+          {
+            "index": 2,
+            "kind": "OPT_START",
+            "native_record": {
+              "from": null,
+              "to": null,
+              "message": "已訂閱到館通知"
+            }
+          },
+          {
+            "index": 3,
+            "kind": "DOTTED",
+            "native_record": {
+              "from": "B",
+              "to": "R",
+              "message": "確認保留至週五 18:00\n到館時請出示借閱證"
+            }
+          },
+          {
+            "index": 4,
+            "kind": "OPT_END",
+            "native_record": {
+              "from": null,
+              "to": null,
+              "message": ""
+            }
+          },
+          {
+            "index": 5,
+            "kind": "ALT_ELSE",
+            "native_record": {
+              "from": null,
+              "to": null,
+              "message": "館內缺書"
+            }
+          },
+          {
+            "index": 6,
+            "kind": "SOLID",
+            "native_record": {
+              "from": "B",
+              "to": "L",
+              "message": "申請調閱\n優先調撥新竹館藏"
+            }
+          },
+          {
+            "index": 7,
+            "kind": "DOTTED",
+            "native_record": {
+              "from": "L",
+              "to": "B",
+              "message": "已排入等候名單"
+            }
+          },
+          {
+            "index": 8,
+            "kind": "ALT_END",
+            "native_record": {
+              "from": null,
+              "to": null,
+              "message": ""
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

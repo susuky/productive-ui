@@ -1,0 +1,40 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    [
+      231,
+      238,
+      232
+    ],
+    [
++     240,
++     244,
++     248
+-     23,
+-     60,
+-     53
+    ],
+    [
++     240,
+      244,
++     248
+-     230,
+-     207
+    ]
+  ]
+
+    at file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/export-diagram-review/repair/regression/scripts/export-diagram.test.mjs:85:14 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ [ 231, 238, 232 ], [ 240, 244, 248 ], [ 240, 244, 248 ] ],
+  expected: [ [ 231, 238, 232 ], [ 23, 60, 53 ], [ 244, 230, 207 ] ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

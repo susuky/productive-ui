@@ -1,0 +1,75 @@
+
+> productive-ui@0.8.0 test:diagram
+> python3 scripts/read-diagram.test.py -v && python3 scripts/read-editorial-diagram.test.py -v && node scripts/export-diagram.test.mjs
+
+test_cli_partial_exit_and_json_are_consistent (__main__.SourceSemantics.test_cli_partial_exit_and_json_are_consistent) ... ok
+test_compressed_drawio_and_explicit_page_selection (__main__.SourceSemantics.test_compressed_drawio_and_explicit_page_selection) ... ok
+test_drawio_original_text_ids_relations_and_groups (__main__.SourceSemantics.test_drawio_original_text_ids_relations_and_groups) ... ok
+test_excalidraw_duplicate_id_is_an_error (__main__.SourceSemantics.test_excalidraw_duplicate_id_is_an_error) ... ok
+test_excalidraw_every_original_field_is_retained (__main__.SourceSemantics.test_excalidraw_every_original_field_is_retained) ... ok
+test_failed_native_model_has_no_zero_issue_verdict (__main__.SourceSemantics.test_failed_native_model_has_no_zero_issue_verdict) ... ok
+test_malformed_xml_is_an_error (__main__.SourceSemantics.test_malformed_xml_is_an_error) ... ok
+test_missing_binding_is_a_finding_without_fake_geometry (__main__.SourceSemantics.test_missing_binding_is_a_finding_without_fake_geometry) ... ok
+test_missing_drawio_target_keeps_original_reference (__main__.SourceSemantics.test_missing_drawio_target_keeps_original_reference) ... ok
+test_source_geometry_never_masquerades_as_native_measurement (__main__.SourceSemantics.test_source_geometry_never_masquerades_as_native_measurement) ... ok
+test_unknown_excalidraw_type_is_explicit_and_keeps_content (__main__.SourceSemantics.test_unknown_excalidraw_type_is_explicit_and_keeps_content) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.051s
+
+OK
+test_html_without_relationship_model_reports_partial (__main__.EditorialBrowserReview.test_html_without_relationship_model_reports_partial) ... ok
+test_svg_complete_authored_graph_and_actual_geometry (__main__.EditorialBrowserReview.test_svg_complete_authored_graph_and_actual_geometry) ... ok
+test_svg_real_defects_reach_existing_checks (__main__.EditorialBrowserReview.test_svg_real_defects_reach_existing_checks) ... ok
+test_unannotated_html_mapping_and_transformed_routes (__main__.EditorialBrowserReview.test_unannotated_html_mapping_and_transformed_routes) ... ok
+test_unmatched_node_selector_is_unmeasured (__main__.EditorialBrowserReview.test_unmatched_node_selector_is_unmeasured) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.280s
+
+OK
+{
+  "directory": "/home/nvidia/ping/productive-ui/.artifacts/export-diagram-nWXC1x",
+  "cases": [
+    {
+      "mode": "native",
+      "outputs": [
+        "index.html",
+        "styles.css",
+        "diagram.svg",
+        "figure.png"
+      ],
+      "result": "passed"
+    },
+    {
+      "mode": "rendered",
+      "outputs": [
+        "index.html",
+        "styles.css",
+        "diagram.svg",
+        "figure.png"
+      ],
+      "result": "passed"
+    },
+    {
+      "mode": "repeat-1000",
+      "outputs": [
+        "index.html",
+        "diagram.css",
+        "diagram.svg",
+        "figure.png"
+      ],
+      "result": "passed"
+    },
+    {
+      "mode": "repeat-1280",
+      "outputs": [
+        "index.html",
+        "diagram.css",
+        "diagram.svg",
+        "figure.png"
+      ],
+      "result": "passed"
+    }
+  ]
+}

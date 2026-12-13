@@ -11,7 +11,7 @@
     "test:queue": "node -e \"process.env.QUEUE_CANDIDATE='docs/arena/candidates/queue-productive-ui-v08-1/index.html'; process.env.QUEUE_REPORT||='docs/reviews/v08/showcase/queue-journeys/verification.json'; process.env.QUEUE_EVIDENCE_PREFIX||='docs/reviews/v08/showcase/queue-journeys/'; import('./docs/arena/notes/queue-v07-verify.mjs')\"",
     "test:audit": "node scripts/verify-audit-cli.mjs && node skills/productive-ui/scripts/text-enlargement.test.mjs && node scripts/verify-independent-audit.mjs",
     "test:export": "python3 scripts/export-design-system.test.py",
-    "test:diagram": "python3 scripts/read-diagram.test.py -v && python3 scripts/read-editorial-diagram.test.py -v",
+    "test:diagram": "python3 scripts/read-diagram.test.py -v && python3 scripts/read-editorial-diagram.test.py -v && node scripts/export-diagram.test.mjs",
     "check:local": "bash scripts/check-local.sh",
     "test:work": "node scripts/verify-work-continuity.mjs && node scripts/work-products/film-test.mjs && node scripts/work-products/caption-text-test.mjs && node scripts/work-products/player-test.mjs && node scripts/work-products/fair-test.mjs && python3 scripts/work-products/check-bill.py && node scripts/work-products/geom-test.mjs && node scripts/work-products/court-test.mjs && node scripts/work-products/mend-test.mjs && node scripts/work-products/frame-quote-test.mjs && node scripts/work-products/work-menu-test.mjs"
   },
