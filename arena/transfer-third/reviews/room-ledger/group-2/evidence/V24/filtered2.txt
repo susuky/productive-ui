@@ -1,0 +1,45 @@
+- banner:
+  - heading "旅館巡房" [level=1]
+  - button "復原"
+  - button "匯入"
+  - button "匯出"
+- main:
+  - region "房況總覽":
+    - heading "房況總覽" [level=2]
+    - text: 2 / 14 間
+    - combobox "樓層":
+      - option "全部樓層"
+      - option "2F" [selected]
+      - option "3F"
+    - combobox "狀態":
+      - option "全部狀態"
+      - option "待檢"
+      - option "待修" [selected]
+      - option "完成"
+    - heading "2F 待修 2 間" [level=3]:
+      - strong: 2F
+      - text: 待修 2 間
+    - button "選取 2F 203": 203 衣櫃把手鬆動 待修
+    - button "選取 2F 交誼廳": 交誼廳 西窗卡住 待修
+  - region "巡檢紀錄":
+    - heading "巡檢紀錄" [level=2]
+    - text: 第 2 間，共 2 間
+    - heading "2F 交誼廳" [level=2]:
+      - text: 2F
+      - strong: 交誼廳
+    - text: 巡檢狀態
+    - status
+    - radiogroup "巡檢狀態":
+      - radio "待檢"
+      - text: 待檢
+      - radio "待修" [checked]
+      - text: 待修
+      - radio "完成"
+      - text: 完成
+    - text: 備註
+    - textbox "備註":
+      - /placeholder: 輸入巡房備註…
+      - text: 西窗卡住
+    - button "上一間"
+    - button "儲存"
+    - button "下一間"

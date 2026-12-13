@@ -1,0 +1,51 @@
+- banner:
+  - heading "旅館巡房" [level=1]
+  - button "復原" [disabled]
+  - button "匯入"
+  - button "匯出"
+- main:
+  - region "房況總覽":
+    - combobox "樓層":
+      - option "全部樓層" [selected]
+      - option "2F"
+      - option "3F"
+    - combobox "狀態":
+      - option "全部狀態" [selected]
+      - option "待檢"
+      - option "待修"
+      - option "完成"
+    - button "選房"
+    - button "選取 2F 201": 2F 201 完成
+    - button "選取 2F 202": 2F 202 待檢
+    - button "選取 2F 203": 2F 203 待修
+    - button "選取 2F 204": 2F 204 待檢
+    - button "選取 2F 205": 2F 205 完成
+    - button "選取 2F 206": 2F 206 待檢
+    - button "選取 2F 交誼廳": 2F 交誼廳 待修
+    - button "選取 3F 301": 3F 301 待檢
+    - button "選取 3F 302": 3F 302 完成
+    - button "選取 3F 303": 3F 303 待檢
+    - button "選取 3F 304": 3F 304 待修
+    - button "選取 3F 305": 3F 305 完成
+    - button "選取 3F 306": 3F 306 待檢
+    - button "選取 3F 交誼廳": 3F 交誼廳 待檢
+  - region "巡檢紀錄":
+    - heading "2F 201" [level=2]:
+      - text: 2F
+      - strong: "201"
+    - text: 巡檢狀態
+    - status
+    - radiogroup "巡檢狀態":
+      - radio "待檢"
+      - text: 待檢
+      - radio "待修"
+      - text: 待修
+      - radio "完成" [checked]
+      - text: 完成
+    - text: 備註
+    - textbox "備註":
+      - /placeholder: 輸入巡房備註…
+      - text: 已換床單
+    - button "上一間"
+    - button "儲存"
+    - button "下一間"
