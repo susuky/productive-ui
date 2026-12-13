@@ -1,0 +1,48 @@
+const {start,dirs,run,inputs,viewports,prepare,names}=require('./common.cjs')
+run(async b=>{
+ for(const a of ['P05','P01']){
+ const s=await start(b,a,...viewports[0])
+ const {page,button,state,shot,adjust,move,hit,csv,five,portable,get}=s
+ try{
+ await prepare(s)
+ await state('initial')
+ await csv('initial')
+ await adjust('forward',3)
+ await state('at-three')
+ await csv('at-three')
+ await adjust('reverse',1)
+ await state('at-one')
+ await csv('at-one')
+ await move('remove',page.getByRole('button',{name:/^移除.*香菇豆腐/}))
+ await state('removed')
+ await csv('removed')
+ await move('undo',button('復原'))
+ await state('restored')
+ await csv('restored')
+ const original=await get(page.getByRole('button',{name:/^下載.*蔥花蛋拌飯.*JSON/}),'original.json')
+ const fresh=await start(b,a,...viewports[0],'reimport')
+ await fresh.send(fresh.button(five?'匯入食譜 JSON':'匯入食譜'),[original])
+ await fresh.shot('reimported')
+ await fresh.hit(fresh.page.getByRole('button',{name:/^加入.*蔥花蛋拌飯/}))
+ await fresh.state('original')
+ await fresh.portable('reimported-work')
+ await fresh.context.close()
+ const select=t=>page.getByRole('button',{name:new RegExp((five?'^':'^切換到 ')+t+' [0-9]+ 份$')})
+ await move('switch to chicken',select(names[0]))
+ await state('other',names[0])
+ await move('switch back',select(names[1]))
+ await state('returned')
+ await adjust('switch-input',3)
+ await state('switch-three')
+ await move('step minus',button('減少一份'))
+ await move('step minus',button('減少一份'))
+ await state('before-reload')
+ await page.reload()
+ await state('reloaded')
+ await portable('work')
+ console.log(a,'desktop complete')
+ }catch(e){console.log(a,e.message);s.note('script-error',e.stack);await shot('runner-error')}
+ finally{await s.context.close()}
+ }
+})
+

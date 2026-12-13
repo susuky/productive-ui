@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f2e8">
+  <title>週末備餐</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./kitchen.css">
+  <script defer src="./examples.js"></script>
+  <script defer src="./art.js"></script>
+  <script defer src="./kitchen.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="bar">
+      <h1><img alt="" src="./mark.svg" width="44" height="44">週末備餐</h1>
+      <span id="saveStatus" role="status"></span>
+      <button id="openWork" aria-label="開啟工作檔 JSON" title="開啟工作檔 JSON"><i data-icon="folder"></i><span>開啟工作檔</span></button>
+      <button id="saveWork" class="outline" aria-label="另存工作檔 JSON" title="另存工作檔 JSON"><i data-icon="download"></i><span>另存<span class="wide">工作檔</span></span></button>
+    </div>
+  </header>
+  <input type="file" id="recipesFile" accept=".json,application/json" aria-label="匯入食譜 JSON" multiple hidden>
+  <input type="file" id="workFile" accept=".json,application/json" aria-label="開啟工作檔 JSON" hidden>
+  <main>
+    <div id="saveWarning" role="alert" hidden>無法自動儲存，請先另存工作檔。<button id="retry">重試</button></div>
+    <div id="notice" role="status" hidden></div>
+    <section id="menu" aria-labelledby="menuTitle">
+      <div class="sectionHead">
+        <h2 id="menuTitle">挑選食譜</h2>
+        <button id="pick" class="outline" hidden><i data-icon="book"></i>挑選食譜</button>
+        <button class="accent" data-action="import" title="匯入食譜 JSON，可一次選多個檔案"><i data-icon="upload"></i>匯入食譜</button>
+      </div>
+      <div id="undoArea" hidden></div>
+      <div id="focus"></div>
+      <div id="others"></div>
+      <div id="shelf"></div>
+      <div id="announcer" class="sr" role="status"></div>
+    </section>
+    <section class="paper" aria-labelledby="shoppingTitle">
+      <div class="receiptHead">
+        <h2 id="shoppingTitle"><i data-icon="basket"></i>購物清單</h2>
+        <span id="tally"></span>
+        <button id="csv" class="primary"><i data-icon="download"></i>下載 CSV</button>
+      </div>
+      <div id="groceries"></div>
+    </section>
+  </main>
+  <dialog id="picker" aria-labelledby="pickTitle">
+    <div class="dialogHead">
+      <h2 id="pickTitle">挑選食譜</h2>
+      <button class="round" data-action="dismiss" aria-label="關閉"><i data-icon="close"></i></button>
+    </div>
+    <div id="pickNotice" role="status" hidden></div>
+    <div id="choices"></div>
+    <div class="dialogFoot">
+      <button class="outline" data-action="import" title="匯入食譜 JSON，可一次選多個檔案"><i data-icon="upload"></i>匯入食譜</button>
+      <button class="primary" data-action="dismiss" id="done">完成</button>
+    </div>
+  </dialog>
+  <dialog id="replace" aria-labelledby="replaceTitle">
+    <h2 id="replaceTitle">開啟工作檔？</h2>
+    <p id="replaceInfo"></p>
+    <div class="dialogFoot">
+      <button data-action="cancelOpen">取消</button>
+      <button class="primary" id="confirmOpen">開啟並取代</button>
+    </div>
+  </dialog>
+</body>
+</html>

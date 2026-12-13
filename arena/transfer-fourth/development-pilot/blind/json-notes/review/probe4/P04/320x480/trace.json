@@ -1,0 +1,85 @@
+[
+  {
+    "event": "opened 載入 JSON",
+    "data": "judging-input.json"
+  },
+  {
+    "event": "first contact",
+    "data": {
+      "after": {
+        "role": "div",
+        "editable": true,
+        "visible": true,
+        "value": "4",
+        "selection": ""
+      }
+    }
+  },
+  {
+    "event": "typed",
+    "data": {
+      "after": {
+        "role": "div",
+        "editable": true,
+        "visible": true,
+        "value": "7",
+        "selection": ""
+      }
+    }
+  },
+  {
+    "event": "mode Code",
+    "data": "- banner:\n- strong: judging-input.json\n- button \"檔案\":\n- text: 檔案\n- button \"書籤 0\":\n- text: 書籤 0\n- main:\n- button \"Format JSON data, with proper indentation and line feeds (Ctrl+I)\"\n- button \"Compact JSON data, remove all whitespaces (Ctrl+Shift+I)\"\n- button \"排序\"\n- button \"Filter, sort, or transform contents\"\n- 'button \"Repair JSON: fix quotes and escape characters, remove comments and JSONP notation, turn JavaScript objects into JSON.\"'\n- button \"復原\" [disabled]\n- button \"重做\" [disabled]\n- button \"Code ▾\"\n- text: \"{ \\\"onDuty\\\": \\\" 詠 芯 \\\", \\\"route\\\": \\\" 春 日 巡 迴 書 車 📚 \\\", \\\"branches\\\": [ { \\\"id\\\": \\\"east\\\", \\\"name\\\": \\\" 東 區 \\\", \\\"stops\\\": [ { \\\"name\\\": \\\" 活 動 中 心 \\\", \\\"books\\\": [ { \\\"title\\\": \\\" 海 邊 的 信 \\\" , \\\"copies\\\": 3, \\\"shelf\\\": \\\"03\\\", \\\"reserved\\\": false Ln:1Col:1\"\n- complementary \"欄位與書籤\":\n- region \"目前欄位\":\n- text: copies\n- strong: \"7\"\n- text: 西區 › 活動中心 › 夜班手記 $.branches[1].stops[1].books[0].copies"
+  },
+  {
+    "event": "mode Tree",
+    "data": "- banner:\n- strong: judging-input.json\n- button \"檔案\":\n- text: 檔案\n- button \"書籤 0\":\n- text: 書籤 0\n- main:\n- button \"全部展開\"\n- button \"全部收合\"\n- button \"排序\"\n- button \"Filter, sort, or transform contents\"\n- button \"復原\" [disabled]\n- button \"重做\" [disabled]\n- button \"Tree ▾\"\n- button\n- textbox \"搜尋欄位與值\":\n- /placeholder: 搜尋\n- text: object►branches►1►stops►1►books►0►copies\n- complementary \"欄位與書籤\":\n- region \"目前欄位\":\n- text: copies\n- strong: \"7\"\n- button \"加入書籤\":\n- text: 加入書籤\n- text: 西區 › 活動中心 › 夜班手記 $.branches[1].stops[1].books[0].copies"
+  },
+  {
+    "event": "target 7",
+    "data": {
+      "focus": {
+        "role": "div",
+        "editable": true,
+        "visible": true,
+        "value": "7",
+        "selection": ""
+      },
+      "current": "- region \"目前欄位\":\n  - text: copies\n  - strong: \"7\"\n  - button \"加入書籤\":\n    - img\n    - text: 加入書籤\n  - text: 西區 › 活動中心 › 夜班手記 $.branches[1].stops[1].books[0].copies"
+    }
+  },
+  {
+    "event": "note 西區留兩本",
+    "data": "- region \"目前欄位\":\n  - text: copies\n  - strong: \"7\"\n  - button \"移除書籤\" [pressed]:\n    - img\n    - text: 移除書籤\n  - text: 西區 › 活動中心 › 夜班手記 $.branches[1].stops[1].books[0].copies 筆記\n  - textbox \"筆記\":\n    - /placeholder: 寫下筆記…\n    - text: 西區留兩本"
+  },
+  {
+    "event": "target 1",
+    "data": {
+      "focus": {
+        "role": "div",
+        "editable": true,
+        "visible": true,
+        "value": "1",
+        "selection": ""
+      },
+      "current": "- region \"目前欄位\":\n  - text: copies\n  - strong: \"1\"\n  - button \"加入書籤\":\n    - img\n    - text: 加入書籤\n  - text: 東區 › 活動中心 › 夜班手記 $.branches[0].stops[0].books[1].copies"
+    }
+  },
+  {
+    "event": "note 東區只展示",
+    "data": "- region \"目前欄位\":\n  - text: copies\n  - strong: \"1\"\n  - button \"移除書籤\" [pressed]:\n    - img\n    - text: 移除書籤\n  - text: 東區 › 活動中心 › 夜班手記 $.branches[0].stops[0].books[1].copies 筆記\n  - textbox \"筆記\":\n    - /placeholder: 寫下筆記…\n    - text: 東區只展示"
+  },
+  {
+    "event": "list",
+    "data": {
+      "focus": {
+        "role": "button",
+        "editable": false,
+        "visible": true,
+        "value": "",
+        "selection": ""
+      },
+      "ui": "- banner:\n- strong: judging-input.json\n- button \"檔案\":\n- text: 檔案\n- button \"書籤 2\" [expanded]:\n- text: 書籤 2\n- main:\n- complementary \"欄位與書籤\":\n- region \"欄位書籤\":\n- heading \"欄位書籤\" [level=2]\n- button \"返回文件\":\n- text: 返回文件\n- button \"西區 › 活動中心 夜班手記 copies 7 $.branches[1].stops[1].books[0].copies 西區留兩本\":\n- text: 西區 › 活動中心 夜班手記 copies\n- strong: \"7\"\n- text: $.branches[1].stops[1].books[0].copies 西區留兩本\n- button \"東區 › 活動中心 夜班手記 copies 1 $.branches[0].stops[0].books[1].copies 東區只展示\":\n- text: 東區 › 活動中心 夜班手記 copies\n- strong: \"1\"\n- text: $.branches[0].stops[0].books[1].copies 東區只展示"
+    }
+  }
+]

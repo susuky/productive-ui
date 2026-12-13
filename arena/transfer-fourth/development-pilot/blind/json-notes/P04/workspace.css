@@ -1,0 +1,168 @@
+:root {
+  font: 15px/1.5 system-ui, "Noto Sans TC", sans-serif;
+  color: #192940;
+  --accent: #205bc4;
+  --dark: #154799;
+  --muted: #53647c;
+  --line: #dbe2ed;
+  --wash: #edf4ff;
+  --code: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+[hidden], .symbols { display: none !important }
+body, h2 { margin: 0 }
+body { height: 100vh; height: 100dvh; display: flex; flex-direction: column }
+button, textarea { font: inherit; color: inherit }
+header *, aside *, #error * { box-sizing: border-box }
+svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round }
+header button, aside button, #dismiss {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: none; border: 0; padding: 0 11px; min-height: 36px; font-size: 14px;
+  font-weight: 550; white-space: nowrap; cursor: pointer; border-radius: 6px;
+}
+button:focus-visible, textarea:focus-visible { outline: 3px solid #437ee3; outline-offset: 1px }
+header { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--line); position: relative; z-index: 3 }
+.logo { width: 31px; height: 31px; color: var(--accent) }
+#filename { flex: 1; font-size: 16px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+#commands { display: flex; align-items: center; gap: 2px }
+.line { height: 19px; width: 1px; background: var(--line); margin: 0 7px }
+header button { color: #344663 }
+header button:hover, aside button:hover { background: #edf1f7 }
+#export { color: var(--dark) }
+#toggle { border: 1px solid var(--line) }
+#toggle[aria-expanded=true] { color: var(--dark); background: var(--wash); border-color: #c5d9fb }
+#toggle[aria-expanded=true] svg { fill: currentColor }
+#count { padding: 0 5px; border-radius: 5px; background: #1e59be14; min-width: 20px; font-size: 13px; line-height: 20px; font-variant-numeric: tabular-nums }
+#files, #back, #done { display: none }
+#error { background: #fff2ec; color: #932d14; padding: 0 12px 0 16px; display: flex; align-items: center; gap: 10px }
+#message { flex: 1; overflow-wrap: anywhere; font-size: 14px; max-height: 20vh; overflow: auto }
+main { flex: 1; display: flex; min-height: 0 }
+#editor { min-width: 0; min-height: 0; flex: 1 }
+aside { width: clamp(348px, 30vw, 450px); min-width: 0; display: flex; flex-direction: column; border-left: 1px solid var(--line); box-sizing: border-box }
+#selected { padding: 16px 18px 18px; background: #f5f8fe; border-bottom: 1px solid var(--line); overflow: auto; flex: none; max-height: 65%; box-sizing: border-box }
+.record, .field, .list-heading { display: flex; align-items: center; gap: 12px }
+.record { justify-content: space-between }
+.field { flex-wrap: wrap; gap: 2px 12px; min-width: 0; font-family: var(--code); overflow-wrap: anywhere }
+#key { font-size: 17px }
+#value { font-size: 21px; line-height: 1.35; white-space: pre-wrap; max-height: 4.1em; overflow: auto }
+[data-type=number] { color: #ae3a1f }
+[data-type=string] { color: #08704c; font-size: 16px !important }
+[data-type=boolean], [data-type=null] { color: #75439c }
+[data-type=missing] { color: #a23222; font-size: 14px !important }
+#bookmark { background: var(--accent); color: #fff; flex: none }
+#bookmark:hover { background: var(--dark) }
+#bookmark[aria-pressed=true] { background: transparent; padding-inline: 6px; color: var(--dark); font-size: 13px }
+#bookmark[aria-pressed=true] svg { fill: currentColor }
+#bookmark[aria-pressed=true]:hover { background: #e5edfb }
+#context, .identity { font-weight: 580; line-height: 1.55; overflow-wrap: anywhere }
+#context:not(:empty) { margin-top: 7px }
+.path { color: var(--muted); font: 12.5px/1.55 var(--code); overflow-wrap: anywhere; white-space: pre-wrap; margin-top: 3px }
+#draft { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: 13px; gap: 6px }
+label { font-weight: 600; font-size: 14px }
+textarea { border: 1px solid #b7c6dd; width: 100%; resize: vertical; padding: 9px 11px; border-radius: 6px; min-height: 65px; max-height: 28vh; background: #fff; grid-column: 1 / -1; grid-row: 2; display: block; line-height: 1.5 }
+textarea::placeholder { color: #67778f }
+textarea:focus { border-color: var(--accent); outline: 2px solid #3770da36; outline-offset: 0 }
+#library { min-height: 0; flex: 1; display: flex; flex-direction: column }
+.list-heading { justify-content: space-between; padding: 15px 18px 10px }
+h2 { font-size: 16px }
+#empty { padding: 3px 18px; font-size: 14px; color: var(--muted) }
+#list { overflow: auto; overscroll-behavior: contain }
+.item { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; text-align: left; border-top: 1px solid #e5eaf2; padding: 14px 18px; border-radius: 0; white-space: normal; position: relative }
+.item:focus-visible { outline-offset: -3px }
+.item[aria-current=true] { background: var(--wash); box-shadow: inset 4px 0 var(--accent) }
+.item[aria-current=true] .identity { color: var(--dark) }
+.item small { display: block; font: 13px/1.55 system-ui, sans-serif; color: var(--muted) }
+.amount { font: bold 20px/1.3 var(--code); text-align: right; max-width: 9rem; overflow-wrap: anywhere }
+.amount small { font: 13px/1.5 var(--code); overflow-wrap: anywhere }
+.item .path, .preview { grid-column: 1/-1; margin: 0 }
+.preview, .amount strong { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: pre-wrap; overflow-wrap: anywhere }
+.preview { font-weight: 400; color: #334962; font-size: 14px; margin-top: 3px }
+#selected:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px }
+#editor .jsoneditor { border: 0 }
+#editor .jsoneditor-menu { background-color: var(--accent); border: 0 }
+#editor .jsoneditor-menu > button:not(:disabled) { opacity: 1 }
+#editor .jsoneditor-menu > .jsoneditor-modes > button { font-weight: bold; opacity: 1; background-color: #0002 }
+#editor .jsoneditor-search .jsoneditor-frame { border-radius: 4px }
+#editor .jsoneditor-navigation-bar { background: #f4f6fa; color: var(--muted); border-color: var(--line) }
+#editor .jsoneditor-treepath-element { font-size: 13px }
+#editor .jsoneditor-field, #editor .jsoneditor-value, #editor .jsoneditor-readonly { font-family: var(--code); font-size: 14px }
+#editor .jsoneditor-number { color: #ae3a1f }
+#editor .jsoneditor-string { color: #08704c }
+#editor .jsoneditor-boolean, #editor .jsoneditor-null { color: #75439c }
+#editor table.jsoneditor-tree > tbody > tr > td { padding-block: 2px }
+#editor tr[data-current] { background-color: #e7f0ff; box-shadow: inset 3px 0 var(--accent) }
+#editor tr[data-current] .jsoneditor-field { font-weight: bold }
+#editor tr[data-bookmarked] .jsoneditor-values td:first-child { position: relative }
+#editor tr[data-bookmarked] .jsoneditor-values td:first-child:before {
+  content: ""; position: absolute; width: 10px; height: 15px; left: 7px; top: 4px;
+  background: var(--accent); pointer-events: none; clip-path: polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);
+}
+#editor tr[data-bookmarked].jsoneditor-expandable .jsoneditor-values td:first-child:before { left: -8px; width: 7px }
+#editor .jsoneditor-menu button:focus-visible { outline: 2px solid white; outline-offset: -1px }
+#editor div.jsoneditor-tree button:focus-visible { outline: 2px solid var(--accent) }
+
+@media (min-width: 861px) {
+  body.folded aside { display: none }
+}
+@media (max-width: 860px) {
+  header { padding: 3px 9px; gap: 6px }
+  header button, aside button { min-height: 44px }
+  #filename { font-size: 14px }
+  .item { padding-inline: 13px }
+  .path { font-size: 12px }
+  .logo { width: 26px; height: 26px }
+  #files { display: inline-flex; padding: 0 6px; gap: 2px }
+  #files svg { width: 15px }
+  #toggle { padding: 0 7px; gap: 4px; border: 0 }
+  #commands { display: none; position: absolute; top: calc(100% - 3px); right: 10px; min-width: 185px; background: white; padding: 5px; border: 1px solid var(--line); box-shadow: 0 5px 20px #122b5430; flex-direction: column; align-items: stretch; border-radius: 9px }
+  #files[aria-expanded=true] + #commands { display: flex }
+  #commands button { justify-content: start; gap: 12px; font-size: 15px }
+  .line { height: 1px; width: auto; margin: 2px 7px }
+  main { flex-direction: column }
+  aside { width: 100%; max-height: 49%; border: 0 }
+  #library, body.browsing #selected, body.browsing #editor { display: none }
+  body.browsing aside { flex: 1; max-height: none }
+  body.browsing #library { display: flex }
+  #back { display: flex; color: var(--dark) }
+  .list-heading { padding: 4px 12px 4px 16px }
+  #selected { padding: 7px 13px 12px; border: 0; border-top: 1px solid #c1d1eb; max-height: 49dvh }
+  #context:not(:empty) { margin: 0; font-size: 14px }
+  #location { margin: 2px 0 0 }
+  #draft { margin-top: 7px; gap: 4px }
+  textarea { font-size: 16px; resize: none; padding: 7px 9px; height: 88px }
+  #draft:focus-within #done { display: flex; color: var(--dark); min-height: 44px; margin: -10px 0 }
+  #editor .jsoneditor-values { margin-left: min(calc(var(--level, 0) * 10px), 22vw) !important }
+  #editor table.jsoneditor-tree > tbody > tr > td { padding-block: 4px }
+  #editor .jsoneditor-field, #editor .jsoneditor-value, #editor .jsoneditor-readonly { font-size: 15px; line-height: 19px }
+  #editor .jsoneditor-field { min-width: min(5ch, 18vw) }
+  #editor .jsoneditor-poweredBy { display: none }
+}
+@media (max-width: 860px) and (min-height: 441px) and (max-height: 500px) {
+  #selected { padding-block: 3px 6px }
+  #draft { margin-top: 4px }
+  textarea { height: 80px; padding-block: 3px }
+}
+@media (max-width: 355px) {
+  header { gap: 4px; padding-inline: 6px }
+  #filename { font-size: 13px }
+  #toggle { padding-inline: 5px }
+}
+@media (max-width: 615px) {
+  #editor .jsoneditor-search:not(:focus-within) :is(.jsoneditor-next,.jsoneditor-previous,.jsoneditor-results) { display: none }
+  #editor .jsoneditor-search:not(:focus-within) input { width: clamp(16px, calc(100vw - 292px), 120px) }
+  #editor .jsoneditor-search:focus-within { background: var(--accent); padding-left: 5px }
+  #editor .jsoneditor-search input { font-size: 16px }
+}
+@media (max-width: 860px) and (max-height: 440px) {
+  body:has(#note:focus, #editor [contenteditable=true]:focus) header { display: none }
+  #editor:has([contenteditable=true]:focus) + aside #location { display: none }
+  #editor:has([contenteditable=true]:focus) + aside #draft { grid-template-columns: auto minmax(0,1fr); gap: 8px; margin-top: 5px }
+  #editor:has([contenteditable=true]:focus) + aside #note { grid-column: 2; grid-row: 1; min-height: 38px; height: 38px; padding-block: 5px }
+  aside:has(#note:focus), #selected:has(#note:focus) { max-height: 85dvh }
+  #selected:has(#note:focus) #location { display: none }
+  #selected:has(#note:focus) #draft { margin-top: 4px }
+  #selected:has(#note:focus) textarea { height: 74px }
+}
+@media (max-width: 420px) {
+  #editor .jsoneditor-treepath-element { font-size: 12px; margin-inline: 0 }
+  #editor .jsoneditor-treepath-seperator { font-size: 10px }
+}
