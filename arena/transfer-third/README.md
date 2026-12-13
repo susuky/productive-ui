@@ -6,10 +6,20 @@
 
 功能採用條件已逐項固定：每個領域的每個核心檢查，候選三次的通過數均須至少達到正式版。匿名視覺對 Oil UI 至少 6/9 勝，整體對正式版至少 6/9 勝且每領域至少一勝。Host 實際 Token 與費用維持 null。
 
-**36 份首次交付已固定，匿名審查進行中。** 首次交付、匿名判決、身分揭露及採用決策依協議保存；九組判斷固定後才計算本輪勝率與採用結論。第二輪拒絕採用的完整結果見 [前輪研究](../transfer-second/README.md)。
+**36 份首次交付與九組匿名審查已完成，候選未獲採用。** 原始判決固定後才揭露身分與計算勝率，獨立審查重算採用條件。第二輪拒絕採用的完整結果見 [前輪研究](../transfer-second/README.md)。
 
 ## 在新 checkout 重播
 
 全部匿名判決固定、身分公開後，使用 `prepare-replay.py TASK --output NEW_DIRECTORY` 建立新的重播目錄，再依各組 `review.md` 或 `replay.sh` 執行。輸出目錄請放在已安裝本專案依賴的 checkout 內，原始下載、截圖及判決保留於 `reviews/`。
 
-準備器只在新副本調整兩支早期審查腳本的 ll1 專用 Playwright／Chrome 路徑，使用目前安裝的 Playwright 與預設 Chromium；需要指定瀏覽器時可設 `CHROMIUM_PATH`。原始審查腳本保持不變。這兩條重播路徑已在新目錄實際啟動瀏覽器並開啟 JSONEditor、巡房交班成品。
+準備器只在新副本調整三支早期審查腳本的 ll1 專用 Playwright／Chrome 路徑，使用目前安裝的 Playwright 與預設 Chromium；指定瀏覽器的變數列於下方。原始審查腳本保持不變。三條路徑皆已在新副本操作匯入及原生下載，另重播備餐完整手機接續流程，見獨立重播紀錄。
+
+每組的重播命令位於新目錄的 `review/group-N/review.md`；終端列出的 `replay.sh` 是該組提供單一腳本時的捷徑。備餐第三組的原始 downloads、operations 與 parsed.json 會在新副本移至 `recorded/`，新的執行從空白輸出開始，解析時使用本次下載。原公開證據維持原位置。
+
+## 採用決定與後續研究
+
+九組匿名判決已揭露。[獨立審查](adoption-review/review.md) 決定保留正式版：候選對 Oil UI 視覺 6/9，對正式版整體 3/9。兩版各通過 108/108 固定核心檢查。[重算資料](results.json) 保留分題、平手與實際分母。
+
+[後續因果研究](follow-up/report.zh-TW.md) 另在兩份候選重現快速重試造成 JSON 欄位名稱損毀，未回寫原九組判決。[獨立重播](adoption-review/replay.md) 保存 14 份新下載與其核對結果。
+
+指定自備 Chromium 時，JSON group-2 副本使用環境變數 CHROMIUM；JSON group-1 與 Room Ledger group-1 副本使用 CHROMIUM_PATH。未指定時使用 Playwright 預設安裝的 Chromium。

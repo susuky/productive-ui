@@ -1,0 +1,190 @@
+{
+  "decision": "reject",
+  "reviewedAt": "2026-12-13T07:23:13.034Z",
+  "reviewer": "third_adoption_reviewer",
+  "gates": {
+    "visual": {
+      "pair": [
+        "candidate",
+        "oil-ui"
+      ],
+      "passThreshold": 6,
+      "byTask": {
+        "kitchen-batch": {
+          "wins": 3,
+          "ties": 0,
+          "losses": 0
+        },
+        "room-ledger": {
+          "wins": 1,
+          "ties": 0,
+          "losses": 2
+        },
+        "json-notes": {
+          "wins": 2,
+          "ties": 0,
+          "losses": 1
+        }
+      },
+      "pooled": {
+        "wins": 6,
+        "ties": 0,
+        "losses": 3
+      },
+      "passed": true,
+      "minimumWins": 6,
+      "plannedPairs": 9
+    },
+    "overall": {
+      "pair": [
+        "candidate",
+        "release"
+      ],
+      "passThreshold": 6,
+      "byTask": {
+        "kitchen-batch": {
+          "wins": 2,
+          "ties": 0,
+          "losses": 1
+        },
+        "room-ledger": {
+          "wins": 1,
+          "ties": 0,
+          "losses": 2
+        },
+        "json-notes": {
+          "wins": 0,
+          "ties": 0,
+          "losses": 3
+        }
+      },
+      "pooled": {
+        "wins": 3,
+        "ties": 0,
+        "losses": 6
+      },
+      "passed": false,
+      "minimumWins": 6,
+      "plannedPairs": 9,
+      "minimumWinsPerTask": 1
+    },
+    "coreFunction": {
+      "passed": true,
+      "checksCompared": 36,
+      "attemptsPerCheck": 3,
+      "regressions": {
+        "kitchen-batch": [],
+        "room-ledger": [],
+        "json-notes": []
+      }
+    },
+    "taskFunctionTotals": {
+      "passed": true,
+      "byTask": {
+        "kitchen-batch": {
+          "candidate": 36,
+          "release": 36,
+          "lowerChecks": []
+        },
+        "room-ledger": {
+          "candidate": 36,
+          "release": 36,
+          "lowerChecks": []
+        },
+        "json-notes": {
+          "candidate": 36,
+          "release": 36,
+          "lowerChecks": []
+        }
+      },
+      "candidate": 108,
+      "release": 108,
+      "plannedPerCondition": 108
+    },
+    "majorDataLoss": {
+      "passed": true,
+      "newMajorDataLossOrCorruptionObserved": false,
+      "reviewedOriginalDownloads": 654,
+      "evidence": [
+        {
+          "record": "kitchen-batch3.json",
+          "source": "reviews/kitchen-batch/group-3/downloads/run1/V33-320x480/receiving/購物清單.csv",
+          "observation": "All 13 expected shopping entries, quantities and units after adding the recipe on the receiving phone."
+        },
+        {
+          "record": "room-ledger2.json",
+          "source": "reviews/room-ledger/group-2/downloads/V31/320x480-desktop-undo.json",
+          "observation": "All 14 entries retained in order. Undo affected room 306, preserving the edited 3F lounge and hidden 2F entries."
+        },
+        {
+          "record": "json-notes3.json",
+          "source": "reviews/json-notes/group-3/tap2/V19-320x480-back.json",
+          "observation": "Two region-specific notes, west 8, east 1 and ordered typed values survived handoff."
+        },
+        {
+          "record": "json-notes3.json",
+          "source": "reviews/json-notes/group-3/tap2/V19-1440x900-raw-final.json",
+          "observation": "The desktop round trip preserved shelf strings 4 and 04, booleans, null and extraStops."
+        }
+      ],
+      "scope": "Original nine frozen evaluations and their 654 downloads only. Later retry evidence is reported separately in followUpRisk."
+    }
+  },
+  "publicSummary": "Keep the current release. The candidate won six of nine visual comparisons against Oil UI and three of nine overall comparisons against the release, losing all three JSON notes comparisons overall. Both versions passed all 108 fixed core checks. A separate follow-up reproduced data corruption in two candidate builds when rapid retries changed a JSON field name instead of its value. Actual token and cost data were unavailable, leaving the 20% efficiency target unmet.",
+  "evidence": [
+    "adoption-review/review.md",
+    "adoption-review/anonymous-observations.md",
+    "adoption-review/anonymous-9.json",
+    "adoption-review/independent-counts.json",
+    "adoption-review/comparison.json",
+    "adoption-review/time-records.json",
+    "adoption-review/replay.md",
+    "adoption-review/replay-preparation.log",
+    "adoption-review/replay-comparison.log",
+    "adoption-review/sample-replay.log",
+    "adoption-review/kitchen-replay-parsed.json",
+    "adoption-review/kitchen-replay.log",
+    "adoption-review/touch-1/V28-observed.json",
+    "adoption-review/touch-1/V29-observed.json",
+    "adoption-review/kitchen-batch1.json",
+    "adoption-review/kitchen-batch2.json",
+    "adoption-review/kitchen-batch3.json",
+    "adoption-review/room-ledger1.json",
+    "adoption-review/room-ledger2.json",
+    "adoption-review/room-ledger3.json",
+    "adoption-review/json-notes1.json",
+    "adoption-review/json-notes2.json",
+    "adoption-review/json-notes3.json",
+    "adoption-review/follow-up.json"
+  ],
+  "efficiencyGate": "unmet",
+  "actualTotalTokens": null,
+  "costUSD": null,
+  "newReplayDownloads": [
+    "adoption-review/replay-native/json-V16.json",
+    "adoption-review/replay-native/json-V25.json",
+    "adoption-review/replay-native/room-V15.json",
+    "adoption-review/replay-v10/downloads/run1/V10-1440x900/backToOne/週末備餐-購物清單.csv",
+    "adoption-review/replay-v10/downloads/run1/V10-1440x900/eggRiceThree/週末備餐-購物清單.csv",
+    "adoption-review/replay-v10/downloads/run1/V10-1440x900/initialTotals/週末備餐-購物清單.csv",
+    "adoption-review/replay-v10/downloads/run1/V10-1440x900/recipe/蔥花蛋拌飯.json",
+    "adoption-review/replay-v10/downloads/run1/V10-1440x900/undo/週末備餐-購物清單.csv",
+    "adoption-review/replay-v10/downloads/run1/V10-1440x900/withoutSoup/週末備餐-購物清單.csv",
+    "adoption-review/replay-v10/downloads/run1/V10-1440x900/work/週末備餐-工作檔.json",
+    "adoption-review/replay-v10/downloads/run1/V10-320x480/receiving/週末備餐-購物清單.csv",
+    "adoption-review/replay-v10/downloads/run1/V10-320x568/receiving/週末備餐-購物清單.csv",
+    "adoption-review/replay-v10/downloads/run1/V10-390x640/receiving/週末備餐-購物清單.csv",
+    "adoption-review/replay-v10/downloads/run1/V10-390x844/receiving/週末備餐-購物清單.csv"
+  ],
+  "followUpRisk": {
+    "majorDataCorruptionObserved": true,
+    "affectedOriginalCandidates": [
+      "r20/V14",
+      "r30/V19"
+    ],
+    "description": "In both original candidates, quick retries after a bookmark jump renamed copies to 8 and kept the old number 7 in a native JSON download. With an extra 950 ms before the second tap both downloads correctly contained copies equal to 8. This independently supports rejection.",
+    "evidence": "adoption-review/follow-up.json",
+    "countedInFrozenStudy": false
+  },
+  "independentOriginal": "adoption-review/decision.json"
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>書車資料 · JSONEditor</title>
+  <link rel="stylesheet" href="vendor/jsoneditor/dist/jsoneditor.min.css">
+  <link rel="stylesheet" href="bookmarks.css">
+  <script defer src="vendor/jsoneditor/dist/jsoneditor.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M5 21a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h15v14H5a2 2 0 0 0 0 4h15v-4M9 3v9l3-2 3 2V3"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v1M3 19l3-8h16l-3 9H5q-2 0-2-1Z"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3M12 3v12m-5-5 5 5 5-5"/></symbol>
+    <symbol id="in" viewBox="0 0 24 24"><path d="M12 3h7a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-7M3 12h12m-5-5 5 5-5 5"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M12 3H5a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h7M9 12h12m-5-5 5 5-5 5"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="fold" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="locate" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+  </svg>
+  <header>
+    <span class="brand"><svg aria-hidden="true"><use href="#book"/></svg></span>
+    <strong id="filename">bookmobile.json</strong>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <input type="file" id="work-file" accept=".json,application/json" hidden>
+    <div id="file-slot">
+      <div id="file-actions">
+        <button id="open"><svg aria-hidden="true"><use href="#folder"/></svg>載入 JSON</button>
+        <button id="download"><svg aria-hidden="true"><use href="#down"/></svg>下載 JSON</button>
+        <span class="divider"></span>
+        <button id="import-work"><svg aria-hidden="true"><use href="#in"/></svg>匯入工作檔</button>
+        <button id="export-work" class="primary"><svg aria-hidden="true"><use href="#out"/></svg>匯出工作檔</button>
+      </div>
+    </div>
+    <button id="show-list" aria-haspopup="dialog" aria-controls="sheet"><svg aria-hidden="true"><use href="#flag"/></svg>書籤 <span class="count">0</span></button>
+    <button id="show-files" class="primary" aria-haspopup="dialog" aria-controls="sheet">檔案<svg aria-hidden="true"><use href="#fold"/></svg></button>
+  </header>
+  <div id="error" hidden>
+    <span id="message" role="alert"></span>
+    <button id="dismiss-error" aria-label="關閉錯誤訊息"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <main>
+    <section id="editor" aria-label="JSON 編輯器"></section>
+    <aside aria-label="欄位與書籤">
+      <section id="current" aria-label="選取欄位">
+        <div class="selection-line">
+          <button id="locate-field" title="在 Tree 中定位" aria-label="在 Tree 中定位選取欄位">
+            <svg aria-hidden="true"><use href="#locate"/></svg>
+            <code id="field-name"></code>
+          </button>
+          <code id="field-value"></code>
+          <button id="toggle" class="primary"><svg aria-hidden="true"><use href="#flag"/></svg><span>加入書籤</span></button>
+        </div>
+        <div id="context"></div>
+        <code id="path"></code>
+        <div id="memo" hidden>
+          <label for="note">筆記</label>
+          <span id="edited" role="status"></span>
+          <textarea id="note" aria-label="書籤筆記" placeholder="輸入這個欄位的筆記…" rows="3"></textarea>
+        </div>
+      </section>
+      <div id="list-slot">
+        <section id="list-pane" aria-label="書籤清單">
+          <div class="list-heading">
+            <h2><svg aria-hidden="true"><use href="#flag"/></svg>書籤 <span class="count">0</span></h2>
+          </div>
+          <div id="bookmarks"></div>
+          <p id="empty">在 Tree 點選欄位，再按「加入書籤」。</p>
+        </section>
+      </div>
+    </aside>
+  </main>
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-heading">
+      <h2 id="sheet-title"></h2>
+      <button id="close-sheet" aria-label="關閉"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="sheet-body"></div>
+  </dialog>
+  <div id="notice" hidden>
+    <span role="status">已移除書籤</span>
+    <button id="undo-remove">復原</button>
+  </div>
+</body>
+</html>

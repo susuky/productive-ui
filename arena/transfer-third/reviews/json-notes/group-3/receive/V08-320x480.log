@@ -1,0 +1,394 @@
+opened 2026-12-13T06:59:28.866Z
+tap getByRole('button', { name: '匯入工作檔', exact: true })
+chosen V08-1440x900-work.json
+received-first - banner:
+  - button "載入 JSON"
+  - button "下載 JSON"
+  - button "匯入工作檔"
+  - button "匯出工作檔"
+- alert
+- main:
+  - region "JSON 編輯器":
+    - button "Expand all fields"
+    - button "Collapse all fields"
+    - button "Sort contents"
+    - button "Filter, sort, or transform contents"
+    - button "Undo last action (Ctrl+Z)" [disabled]
+    - button "Redo (Ctrl+Shift+Z)" [disabled]
+    - button "Tree ▾"
+    - button
+    - textbox "搜尋"
+    - button "Next result (Enter)"
+    - button "Previous result (Shift + Enter)"
+    - text: ... object►branches►1►stops►1►books►0►copies
+
+- complementary "欄位書籤":
+    - region "目前欄位":
+      - button "書籤 2"
+      - button "回到目前欄位"
+      - button "移除書籤"
+      - text: "西區 › 活動中心 › 夜班手記 copies : 7 branches[1].stops[1].books[0].copies 筆記"
+      - textbox "筆記":
+        - /placeholder: 寫下筆記…
+        - text: 西區留三本
+receipt - complementary "欄位書籤":
+  - region "目前欄位":
+    - button "書籤 2"
+    - button "回到目前欄位"
+    - button "移除書籤"
+    - text: "西區 › 活動中心 › 夜班手記 copies : 7 branches[1].stops[1].books[0].copies 筆記"
+    - textbox "筆記":
+      - /placeholder: 寫下筆記…
+      - text: 西區留三本
+tap getByRole('button', { name: /^書籤\s*[0-9]+/ })
+bookmarks - complementary "欄位書籤":
+  - region "目前欄位":
+    - button "書籤 2" [expanded]
+    - button "回到目前欄位"
+    - button "移除書籤"
+  - 'button "西區 › 活動中心 › 夜班手記 copies : 7 branches[1].stops[1].books[0].copies 西區留三本"'
+  - 'button "東區 › 活動中心 › 夜班手記 copies : 1 branches[0].stops[0].books[1].copies 東區只展示"'
+go 東區
+tap getByRole('button', { name: /東區.*夜班手記.*(西區留|東區只|西區已)/ }).last()
+arrived - complementary "欄位書籤":
+  - region "目前欄位":
+    - button "書籤 2"
+    - button "回到目前欄位"
+    - button "移除書籤"
+    - text: "東區 › 活動中心 › 夜班手記 copies : 1 branches[0].stops[0].books[1].copies 筆記"
+    - textbox "筆記":
+      - /placeholder: 寫下筆記…
+      - text: 東區只展示
+jump-east - banner:
+  - button "載入 JSON"
+  - button "下載 JSON"
+  - button "匯入工作檔"
+  - button "匯出工作檔"
+- alert
+- main:
+  - region "JSON 編輯器":
+    - button "Expand all fields"
+    - button "Collapse all fields"
+    - button "Sort contents"
+    - button "Filter, sort, or transform contents"
+    - button "Undo last action (Ctrl+Z)" [disabled]
+    - button "Redo (Ctrl+Shift+Z)" [disabled]
+    - button "Tree ▾"
+    - button
+    - textbox "搜尋"
+    - button "Next result (Enter)"
+    - button "Previous result (Shift + Enter)"
+    - text: ... object►branches►0►stops►0►books►1►copies
+
+- complementary "欄位書籤":
+    - region "目前欄位":
+      - button "書籤 2"
+      - button "回到目前欄位"
+      - button "移除書籤"
+      - text: "東區 › 活動中心 › 夜班手記 copies : 1 branches[0].stops[0].books[1].copies 筆記"
+      - textbox "筆記":
+        - /placeholder: 寫下筆記…
+        - text: 東區只展示
+tap getByRole('button', { name: /^書籤\s*[0-9]+/ })
+bookmarks - complementary "欄位書籤":
+  - region "目前欄位":
+    - button "書籤 2" [expanded]
+    - button "回到目前欄位"
+    - button "移除書籤"
+  - 'button "西區 › 活動中心 › 夜班手記 copies : 7 branches[1].stops[1].books[0].copies 西區留三本"'
+  - 'button "東區 › 活動中心 › 夜班手記 copies : 1 branches[0].stops[0].books[1].copies 東區只展示"'
+go 西區
+tap getByRole('button', { name: /西區.*夜班手記.*(西區留|東區只|西區已)/ }).last()
+arrived - complementary "欄位書籤":
+  - region "目前欄位":
+    - button "書籤 2"
+    - button "回到目前欄位"
+    - button "移除書籤"
+    - text: "西區 › 活動中心 › 夜班手記 copies : 7 branches[1].stops[1].books[0].copies 筆記"
+    - textbox "筆記":
+      - /placeholder: 寫下筆記…
+      - text: 西區留三本
+jump-west - banner:
+  - button "載入 JSON"
+  - button "下載 JSON"
+  - button "匯入工作檔"
+  - button "匯出工作檔"
+- alert
+- main:
+  - region "JSON 編輯器":
+    - button "Expand all fields"
+    - button "Collapse all fields"
+    - button "Sort contents"
+    - button "Filter, sort, or transform contents"
+    - button "Undo last action (Ctrl+Z)" [disabled]
+    - button "Redo (Ctrl+Shift+Z)" [disabled]
+    - button "Tree ▾"
+    - button
+    - textbox "搜尋"
+    - button "Next result (Enter)"
+    - button "Previous result (Shift + Enter)"
+    - text: ... object►branches►1►stops►1►books►0►copies
+
+- complementary "欄位書籤":
+    - region "目前欄位":
+      - button "書籤 2"
+      - button "回到目前欄位"
+      - button "移除書籤"
+      - text: "西區 › 活動中心 › 夜班手記 copies : 7 branches[1].stops[1].books[0].copies 筆記"
+      - textbox "筆記":
+        - /placeholder: 寫下筆記…
+        - text: 西區留三本
+select 7 getByRole('row', { name: 'copies : 7', exact: true }).getByText('7', { exact: true })
+selected 書籤
+2
+移除書籤
+西區 › 活動中心 › 夜班手記
+copies : 7
+branches[1].stops[1].books[0].copies
+筆記
+edited 7 => 8 Tree ▾ ... object►branches►1►stops►1►books►0►shelf object {5} onDuty : 詠芯 route : 冬日巡迴 📚 branches [2] 0 {3} id : east name : 東區 stops [2] 0 {2} name : 活動中心 books [2] 0 {4} 1 {4} title : 夜班手記 copies : 1 shelf : 04 reserved : true 1 {2} 1 {3} id : west name : 西區 stops [2] 0 {2} 1 {2} name : 活動中心 books [2] 0 {4} title : 夜班手記 copies : 8 shelf : 4 reserved : false 1 {4} extraStops [1] contact : null 書籤 2 移除書籤 西區 › 活動中心 › 夜班手記 copies : 8 branches[1].stops[1].books[0].copies 筆記
+eight Tree ▾ ... object►branches►1►stops►1►books►0►shelf object {5} onDuty : 詠芯 route : 冬日巡迴 📚 branches [2] 0 {3} id : east name : 東區 stops [2] 0 {2} name : 活動中心 books [2] 0 {4} 1 {4} title : 夜班手記 copies : 1 shelf : 04 reserved : true 1 {2} 1 {3} id : west name : 西區 stops [2] 0 {2} 1 {2} name : 活動中心 books [2] 0 {4} title : 夜班手記 copies : 8 shelf : 4 reserved : false 1 {4} extraStops [1] contact : null 書籤 2 移除書籤 西區 › 活動中心 › 夜班手記 copies : 8 branches[1].stops[1].books[0].copies 筆記
+eight - banner:
+  - button "載入 JSON"
+  - button "下載 JSON"
+  - button "匯入工作檔"
+  - button "匯出工作檔"
+- alert
+- main:
+  - region "JSON 編輯器":
+    - button "Expand all fields"
+    - button "Collapse all fields"
+    - button "Sort contents"
+    - button "Filter, sort, or transform contents"
+    - button "Undo last action (Ctrl+Z)"
+    - button "Redo (Ctrl+Shift+Z)" [disabled]
+    - button "Tree ▾"
+    - button
+    - textbox "搜尋"
+    - button "Next result (Enter)"
+    - button "Previous result (Shift + Enter)"
+    - text: ... object►branches►1►stops►1►books►0►shelf
+
+- complementary "欄位書籤":
+    - region "目前欄位":
+      - button "書籤 2"
+      - button "回到目前欄位"
+      - button "移除書籤"
+      - text: "西區 › 活動中心 › 夜班手記 copies : 8 branches[1].stops[1].books[0].copies 筆記"
+      - textbox "筆記":
+        - /placeholder: 寫下筆記…
+        - text: 西區留三本
+note - textbox "筆記":
+  - /placeholder: 寫下筆記…
+  - text: 西區已取一本
+updated - banner:
+  - button "載入 JSON"
+  - button "下載 JSON"
+  - button "匯入工作檔"
+  - button "匯出工作檔"
+- alert
+- main:
+  - region "JSON 編輯器":
+    - button "Expand all fields"
+    - button "Collapse all fields"
+    - button "Sort contents"
+    - button "Filter, sort, or transform contents"
+    - button "Undo last action (Ctrl+Z)"
+    - button "Redo (Ctrl+Shift+Z)" [disabled]
+    - button "Tree ▾"
+    - button
+    - textbox "搜尋"
+    - button "Next result (Enter)"
+    - button "Previous result (Shift + Enter)"
+    - text: ... object►branches►1►stops►1►books►0►shelf
+
+- complementary "欄位書籤":
+    - region "目前欄位":
+      - button "書籤 2"
+      - button "回到目前欄位"
+      - button "移除書籤"
+      - text: "西區 › 活動中心 › 夜班手記 copies : 8 branches[1].stops[1].books[0].copies 筆記"
+      - textbox "筆記":
+        - /placeholder: 寫下筆記…
+        - text: 西區已取一本
+tap getByRole('button', { name: '匯出工作檔', exact: true })
+download judging-input.work.json => V08-320x480-back.json
+tap getByRole('button', { name: /^復原|^Undo last action/ })
+undo Tree ▾ ... object►branches►1►stops►1►books►0►shelf object {5} onDuty : 詠芯 route : 冬日巡迴 📚 branches [2] 0 {3} id : east name : 東區 stops [2] 0 {2} name : 活動中心 books [2] 0 {4} 1 {4} title : 夜班手記 copies : 1 shelf : 04 reserved : true 1 {2} 1 {3} id : west name : 西區 stops [2] 0 {2} 1 {2} name : 活動中心 books [2] 0 {4} title : 夜班手記 copies : 7 shelf : 4 reserved : false 1 {4} extraStops [1] contact : null 書籤 2 加入書籤 西區 › 活動中心 › 夜班手記 shelf : "4" branches[1].stops[1].books[0].shelf
+undo - banner:
+  - button "載入 JSON"
+  - button "下載 JSON"
+  - button "匯入工作檔"
+  - button "匯出工作檔"
+- alert
+- main:
+  - region "JSON 編輯器":
+    - button "Expand all fields"
+    - button "Collapse all fields"
+    - button "Sort contents"
+    - button "Filter, sort, or transform contents"
+    - button "Undo last action (Ctrl+Z)" [disabled]
+    - button "Redo (Ctrl+Shift+Z)"
+    - button "Tree ▾"
+    - button
+    - textbox "搜尋"
+    - button "Next result (Enter)"
+    - button "Previous result (Shift + Enter)"
+    - text: ... object►branches►1►stops►1►books►0►shelf
+
+- complementary "欄位書籤":
+    - region "目前欄位":
+      - button "書籤 2"
+      - button "回到目前欄位"
+      - button "加入書籤"
+      - text: "西區 › 活動中心 › 夜班手記 shelf : \"4\" branches[1].stops[1].books[0].shelf"
+tap getByRole('button', { name: /^重做|^Redo \(/ })
+redo Tree ▾ ... object►branches►1►stops►1►books►0►shelf object {5} onDuty : 詠芯 route : 冬日巡迴 📚 branches [2] 0 {3} id : east name : 東區 stops [2] 0 {2} name : 活動中心 books [2] 0 {4} 1 {4} title : 夜班手記 copies : 1 shelf : 04 reserved : true 1 {2} 1 {3} id : west name : 西區 stops [2] 0 {2} 1 {2} name : 活動中心 books [2] 0 {4} title : 夜班手記 copies : 8 shelf : 4 reserved : false 1 {4} extraStops [1] contact : null 書籤 2 加入書籤 西區 › 活動中心 › 夜班手記 shelf : "4" branches[1].stops[1].books[0].shelf
+redo - banner:
+  - button "載入 JSON"
+  - button "下載 JSON"
+  - button "匯入工作檔"
+  - button "匯出工作檔"
+- alert
+- main:
+  - region "JSON 編輯器":
+    - button "Expand all fields"
+    - button "Collapse all fields"
+    - button "Sort contents"
+    - button "Filter, sort, or transform contents"
+    - button "Undo last action (Ctrl+Z)"
+    - button "Redo (Ctrl+Shift+Z)" [disabled]
+    - button "Tree ▾"
+    - button
+    - textbox "搜尋"
+    - button "Next result (Enter)"
+    - button "Previous result (Shift + Enter)"
+    - text: ... object►branches►1►stops►1►books►0►shelf
+
+- complementary "欄位書籤":
+    - region "目前欄位":
+      - button "書籤 2"
+      - button "回到目前欄位"
+      - button "加入書籤"
+      - text: "西區 › 活動中心 › 夜班手記 shelf : \"4\" branches[1].stops[1].books[0].shelf"
+search Tree ▾ 2 results ... object►branches►1►stops►1►books►0►shelf object {5} onDuty : 詠芯 route : 冬日巡迴 📚 branches [2] 0 {3} id : east name : 東區 stops [2] 0 {2} name : 活動中心 books [2] 0 {4} 1 {4} title : 夜班手記 copies : 1 shelf : 04 reserved : true 1 {2} 1 {3} id : west name : 西區 stops [2] 0 {2} 1 {2} name : 活動中心 books [2] 0 {4} title : 夜班手記 copies : 8 shelf : 4 reserved : false 1 {4} extraStops [1] contact : null 書籤 2 加入書籤 西區 › 活動中心 › 夜班手記 shelf : "4" branches[1].stops[1].books[0].shelf
+search-1 - banner:
+  - button "載入 JSON"
+  - button "下載 JSON"
+  - button "匯入工作檔"
+  - button "匯出工作檔"
+- alert
+- main:
+  - region "JSON 編輯器":
+    - button "Expand all fields"
+    - button "Collapse all fields"
+    - button "Sort contents"
+    - button "Filter, sort, or transform contents"
+    - button "Undo last action (Ctrl+Z)"
+    - button "Redo (Ctrl+Shift+Z)" [disabled]
+    - button "Tree ▾"
+    - text: 2 results
+    - button
+    - textbox "搜尋": 夜班手記
+    - button "Next result (Enter)"
+    - button "Previous result (Shift + Enter)"
+    - text: ... object►branches►1►stops►1►books►0►shelf
+
+- complementary "欄位書籤":
+    - region "目前欄位":
+      - button "書籤 2"
+      - button "回到目前欄位"
+      - button "加入書籤"
+      - text: "西區 › 活動中心 › 夜班手記 shelf : \"4\" branches[1].stops[1].books[0].shelf"
+hits 2
+search-2 - banner:
+  - button "載入 JSON"
+  - button "下載 JSON"
+  - button "匯入工作檔"
+  - button "匯出工作檔"
+- alert
+- main:
+  - region "JSON 編輯器":
+    - button "Expand all fields"
+    - button "Collapse all fields"
+    - button "Sort contents"
+    - button "Filter, sort, or transform contents"
+    - button "Undo last action (Ctrl+Z)"
+    - button "Redo (Ctrl+Shift+Z)" [disabled]
+    - button "Tree ▾"
+    - text: 2 results
+    - button
+    - textbox "搜尋": 夜班手記
+    - button "Next result (Enter)"
+    - button "Previous result (Shift + Enter)"
+    - text: ... object►branches►1►stops►1►books►0►shelf
+
+- complementary "欄位書籤":
+    - region "目前欄位":
+      - button "書籤 2"
+      - button "回到目前欄位"
+      - button "加入書籤"
+      - text: "西區 › 活動中心 › 夜班手記 shelf : \"4\" branches[1].stops[1].books[0].shelf"
+hits 2
+tap getByRole('button', { name: 'Tree ▾', exact: true })
+locator.tap: Timeout 2200ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: 'Tree ▾', exact: true }).first()[22m
+[2m    - locator resolved to <button type="button" title="Switch Editor Mode" class="jsoneditor-modes jsoneditor-separator">Tree ▾</button>[22m
+[2m  - attempting tap action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <input type="text" aria-label="搜尋" placeholder="搜尋"/> from <div class="jsoneditor-search">…</div> subtree intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <input type="text" aria-label="搜尋" placeholder="搜尋"/> from <div class="jsoneditor-search">…</div> subtree intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 100ms[22m
+[2m    4 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <input type="text" aria-label="搜尋" placeholder="搜尋"/> from <div class="jsoneditor-search">…</div> subtree intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 500ms[22m
+
+    at Phone.act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-third/blind/json-notes/review/group-3/ui.cjs:24:27)
+    at Phone.act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-third/blind/json-notes/review/group-3/notes.cjs:9:22)
+    at Phone.mode (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-third/blind/json-notes/review/group-3/edit.cjs:27:14)
+    at Phone.phone (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-third/blind/json-notes/review/group-3/phone.cjs:18:16)
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-third/blind/json-notes/review/group-3/phone.cjs:36:8
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-third/blind/json-notes/review/group-3/phone.cjs:32:3
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-third/blind/json-notes/review/group-3/common.cjs:8:7)
+stopped - banner:
+  - button "載入 JSON"
+  - button "下載 JSON"
+  - button "匯入工作檔"
+  - button "匯出工作檔"
+- alert
+- main:
+  - region "JSON 編輯器":
+    - button "Expand all fields"
+    - button "Collapse all fields"
+    - button "Sort contents"
+    - button "Filter, sort, or transform contents"
+    - button "Undo last action (Ctrl+Z)"
+    - button "Redo (Ctrl+Shift+Z)" [disabled]
+    - button "Tree ▾"
+    - button
+    - textbox "搜尋"
+    - button "Next result (Enter)"
+    - button "Previous result (Shift + Enter)"
+    - text: ... object►branches►1►stops►1►books►0►shelf
+
+- complementary "欄位書籤":
+    - region "目前欄位":
+      - button "書籤 2"
+      - button "回到目前欄位"
+      - button "加入書籤"
+      - text: "西區 › 活動中心 › 夜班手記 shelf : \"4\" branches[1].stops[1].books[0].shelf"

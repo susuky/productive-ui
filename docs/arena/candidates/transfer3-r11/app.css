@@ -1,0 +1,337 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #152744;
+  --muted: #506480;
+  --stroke: #d4dfea;
+  --blue: #2455c7;
+  --navy: #1845aa;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font: 100%/1.5 system-ui, "Noto Sans CJK TC", sans-serif;
+  color: var(--ink);
+  background: white;
+}
+body { margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column }
+[hidden] { display: none !important }
+.symbols { position: absolute; width: 0; height: 0; overflow: hidden }
+button, textarea { color: inherit; font: inherit }
+button { cursor: pointer; touch-action: manipulation }
+button:disabled { cursor: default }
+:where(header,aside,#library,#message) button {
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 11px;
+  min-height: 38px;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+:where(header,aside,#library,#message) button:not(:disabled):hover { background: #ecf2fc; color: #133f9d }
+:where(header,aside,#library,#message) button:focus-visible, #note:focus-visible {
+  outline: 3px solid #1261e8;
+  outline-offset: -3px;
+}
+:where(header,aside,#library,#message) svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.9;
+  flex: none;
+}
+header {
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 5;
+  background: #fff;
+}
+h1,h2 { margin: 0; font-size: 1rem }
+h1 { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; flex: 1 }
+.files, .actions { display: flex; align-items: center; gap: 4px; white-space: nowrap }
+.files + .files { border-left: 1px solid var(--stroke); padding-left: 10px }
+header .choice { display: none }
+header .primary { background: var(--blue); color: white; padding-inline: 15px }
+header .primary:hover:not(:disabled) { background: var(--navy); color: white }
+header .primary:focus-visible { outline-color: #ffcb7d }
+#message { background: #ffeae5; color: #8c2b0b; font-size: .9rem; display: flex; align-items: center; padding: 2px 12px; gap: 8px }
+#message.done { background: #edf5ff; color: var(--navy) }
+#message button { flex: none }
+#status { min-width: 0; flex: 1; overflow-wrap: anywhere; max-height: 20dvh; overflow: auto }
+main { flex: 1; display: grid; grid-template-columns: minmax(0,1fr) clamp(345px,30%,450px); min-height: 0 }
+main > * { min-height: 0; min-width: 0 }
+#editor { position: relative; min-width: 0; container-type: inline-size }
+
+/* The original Tree and Code menus retain their controls and shortcuts. */
+#editor > .jsoneditor { border: 0; display: flex; flex-direction: column }
+#editor .jsoneditor-outer { padding: 0; margin: 0; min-height: 0; flex: 1; height: auto }
+#editor .jsoneditor-statusbar { flex-shrink: 0 }
+#editor .jsoneditor-menu {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--blue);
+  border: 0;
+  height: auto;
+  min-height: 46px;
+  padding: 5px 9px;
+  gap: 1px;
+  flex-shrink: 0;
+}
+#editor .jsoneditor-menu > button, #editor .jsoneditor-menu > .jsoneditor-modes > button {
+  border: 5px solid transparent;
+  background-clip: padding-box;
+  border-radius: 6px;
+  height: 34px;
+  width: 34px;
+  margin: 0;
+  opacity: 1;
+}
+#editor .jsoneditor-menu > button:disabled { opacity: .55 }
+#editor .jsoneditor-menu > button.jsoneditor-separator { margin-left: 10px }
+#editor .jsoneditor-menu > .jsoneditor-modes > button {
+  background: #ffffff24;
+  width: auto;
+  min-height: 34px;
+  height: auto;
+  margin-left: 10px;
+  padding: 2px 5px;
+  font-weight: 600;
+}
+#editor .jsoneditor-menu > .jsoneditor-modes > button:hover { background: #ffffff42 }
+#editor .jsoneditor-menu button:focus-visible { outline: 2px solid #fff; outline-offset: -2px }
+#editor .jsoneditor-search {
+  margin-left: auto;
+  position: static;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+}
+#editor .jsoneditor-frame {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 6px;
+  padding: 2px 4px;
+  min-width: 0;
+  border: 0;
+}
+#editor .jsoneditor-frame:focus-within { box-shadow: 0 0 0 2px #ffca62 }
+#editor .jsoneditor-search input { min-width: 0; width: min(17cqi,205px); flex: 1; font-size: .875rem; line-height: 1.5 }
+#editor .jsoneditor-search button { min-width: 24px; border-left: 4px solid transparent; background-clip: padding-box; flex-shrink: 0; filter: brightness(.45) }
+#editor .jsoneditor-search button:focus-visible { outline-color: #111 }
+#editor .jsoneditor-results { color: white; min-width: 0; font-size: .8125rem; white-space: normal }
+#editor .jsoneditor-navigation-bar { height: max(31px,1.95em); flex: none; line-height: max(30px,1.9em); background: #f1f5fb; color: #465974; border-bottom: 1px solid var(--stroke); padding-inline: 7px; overflow-x: auto; scrollbar-width: thin }
+#editor .jsoneditor-treepath { white-space: nowrap; width: max-content; min-width: 100% }
+#editor div.jsoneditor-tree { overscroll-behavior: contain; scrollbar-color: #bfccdc transparent }
+#editor div.jsoneditor-tree-inner { padding: 5px 0 8px }
+#editor table.jsoneditor-tree > tbody > tr > td { vertical-align: middle }
+#editor td.jsoneditor-tree { vertical-align: middle }
+#editor div.jsoneditor-tree .jsoneditor-values {
+  margin-left: min(calc(var(--depth,0) * 19px), 38cqi) !important;
+  min-height: 29px;
+}
+#editor .jsoneditor-tree :is(.jsoneditor-value,.jsoneditor-readonly,.jsoneditor-field) {
+  font-family: var(--mono);
+  font-size: .9rem;
+  line-height: 1.45;
+  padding: 2px 3px;
+  margin: 1px 0;
+  border-radius: 4px;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+#editor .jsoneditor-tree .jsoneditor-field { color: #19324d; min-width: 3ch }
+#editor .jsoneditor-tree .jsoneditor-readonly,
+#editor .jsoneditor-tree :is(.jsoneditor-object,.jsoneditor-array,.jsoneditor-null) { color: #59677b }
+#editor .jsoneditor-tree .jsoneditor-number { color: #ac3622 }
+#editor .jsoneditor-tree .jsoneditor-string { color: #007248 }
+#editor .jsoneditor-tree .jsoneditor-boolean { color: #643aba }
+#editor .jsoneditor-tree [contenteditable=true]:focus { background-color: #fff; border-color: var(--blue); outline: 1px solid var(--blue) }
+#editor .jsoneditor-tree button:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px }
+#editor .jsoneditor-tree .jsoneditor-dragarea, #editor .jsoneditor-tree .jsoneditor-contextmenu-button { opacity: .62; filter: brightness(.65) }
+#editor tr:hover > td > button { opacity: 1 }
+#editor table.jsoneditor-tree > tbody > tr:hover { background-color: #f1f6ff }
+#editor table.jsoneditor-tree > tbody > tr[data-active] { background: #e2edff; box-shadow: inset 4px 0 0 var(--blue) }
+#editor tr[data-active] :is(.jsoneditor-field,.jsoneditor-value) { font-weight: 700 }
+#editor tr[data-saved] .jsoneditor-values > tbody > tr > td:last-child {
+  padding-inline-end: 21px;
+  background: url("tab.svg") center right 3px no-repeat;
+}
+#editor .jsoneditor-tree input[type=checkbox] { accent-color: var(--blue); width: 16px; height: 16px; margin: 5px 3px }
+@container (max-width: 625px) {
+  #editor .jsoneditor-menu { padding: 4px; justify-content: space-between; gap: 0 }
+  #editor .jsoneditor-menu > button.jsoneditor-separator { margin-left: 0 }
+  #editor .jsoneditor-menu > .jsoneditor-modes > button { margin-left: 1px }
+  #editor .jsoneditor-search { flex-basis: 100%; margin-top: 3px }
+  #editor .jsoneditor-search .jsoneditor-frame { flex: 1 }
+  #editor .jsoneditor-search input { font-size: 1rem }
+  #editor div.jsoneditor-tree .jsoneditor-values { margin-left: min(calc(var(--depth,0) * 8px), 20cqi) !important; min-height: 32px }
+  #editor .jsoneditor-tree :is(.jsoneditor-value,.jsoneditor-readonly,.jsoneditor-field) { padding-inline: 2px }
+  #editor .jsoneditor-tree .jsoneditor-field { min-width: min-content; max-width: 34cqi }
+  #editor .jsoneditor-navigation-bar { height: max(27px,1.95em); line-height: max(26px,1.9em); font-size: .8125rem; scrollbar-width: none }
+}
+
+/* Current location, note, and destinations. */
+aside { container-type: inline-size; display: flex; flex-direction: column; border-left: 1px solid var(--stroke); background: #f7f9fd }
+#current { flex: none; max-height: 72%; overflow: auto; background: white; border-bottom: 1px solid var(--stroke) }
+.tools { display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 4px 12px 4px 18px; background: var(--navy); color: #fff }
+.tools h2 { display: flex; align-items: center; gap: 8px; font-size: .9375rem }
+#toggle { min-height: 34px; padding: 4px 9px; background: #fff; color: #193e98; white-space: nowrap }
+#toggle:hover { background: #ecf2ff }
+#toggle:disabled { opacity: .7 }
+#toggle.saved { background: transparent; color: #fff; border-color: #ffffff73 }
+#toggle.saved:hover { background: #ffffff22 }
+#toggle.saved svg { fill: #ffbf4e; stroke: #ffbf4e }
+#toggle.saved:focus-visible { outline-color: #fff }
+#identity { padding: 17px 19px }
+.context { font-size: .875rem; font-weight: 600; overflow-wrap: anywhere; color: #374e71 }
+.context i { font-style: normal; margin: 0 .5em; color: #506480 }
+.context:empty { display: none }
+.pair { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15em .45em; font: 700 1.375rem/1.4 var(--mono); margin: 7px 0; overflow-wrap: anywhere }
+.pair > * { min-width: 0; white-space: pre-wrap }
+.pair > span { color: #506480 }
+[data-kind="number"] { color: #a3361a }
+[data-kind="string"] { color: #006e48 }
+[data-kind="boolean"] { color: #5d36a8 }
+[data-kind="object"] { color: var(--muted) }
+[data-kind="undefined"] { color: #9d321b }
+.path { color: var(--muted); font: .8125rem/1.5 var(--mono); overflow-wrap: anywhere; white-space: pre-wrap }
+#pad { padding: 0 18px 17px }
+#pad label { display: flex; align-items: center; gap: 5px; color: #735018; font-size: .875rem; font-weight: 600; margin-bottom: 6px }
+#pad svg { width: 15px; height: 15px }
+#note {
+  display: block;
+  width: 100%;
+  min-height: 70px;
+  background: #fffaeb;
+  border: 1px solid #e3cb91;
+  border-radius: 7px;
+  padding: 9px 11px;
+  font-size: 1rem;
+  line-height: 1.55;
+  resize: vertical;
+  color: #402f15;
+  scroll-margin-block: 10px;
+}
+#note::placeholder { color: #79643d }
+#rail, #library { min-height: 0; display: flex; flex-direction: column; flex: 1 }
+#library .switch { display: flex; align-items: stretch; padding-inline: 12px; gap: 10px; border-bottom: 1px solid var(--stroke); flex: none }
+#library .switch button { border-radius: 0; color: var(--muted); padding-inline: 6px; min-height: 47px; gap: 6px }
+#library .switch button[aria-pressed=true] { color: var(--navy); box-shadow: inset 0 -3px var(--blue) }
+.switch span { font-weight: 700; font-size: .8125rem; font-variant-numeric: tabular-nums; background: #e6ebf3; padding-inline: 7px; border-radius: 5px }
+.switch [aria-pressed=true] span { background: #dbe8ff }
+#items { flex: 1; overflow: auto; overscroll-behavior: contain; padding-bottom: 16px }
+#items p { margin: 24px 19px; font-size: .9rem; color: var(--muted) }
+#library .item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--stroke);
+  border-radius: 0;
+  padding: 12px 18px 13px;
+  overflow-wrap: anywhere;
+  font-weight: 400;
+}
+#library .item[aria-current=true] { background-color: #e5efff; box-shadow: inset 4px 0 var(--blue) }
+#library .item:hover { background-color: #edf3ff }
+.item .context { font-size: .875rem; margin-bottom: 4px }
+.item .pair { font-size: 1rem; line-height: 1.4; margin-block: 2px; gap: 5px }
+.item .path { font-size: .75rem }
+.item .preview { display: block; color: #735018; margin-top: 6px; white-space: pre-wrap }
+.item svg.flag { stroke: #a86400; fill: #ffc357; width: 16px; height: 16px; float: right; margin-left: 6px }
+#show-list,#library #close { display: none }
+#sheet { width: min(100%,480px); max-width: 100%; margin: auto auto 0; border: 0; padding: 0; background: #f7f9fd; color: var(--ink); border-radius: 16px 16px 0 0; max-height: 90dvh }
+#sheet::backdrop { background: #0d214a66 }
+#sheet #library { max-height: 89dvh; min-height: 35dvh }
+#sheet #close { display: inline-flex; margin-left: auto; min-width: 36px }
+@media(max-width: 900px) {
+  header { padding: 6px 10px; gap: 6px }
+  header img { width: 26px; height: 29px }
+  h1 { font-size: .9375rem }
+  header .choice { display: inline-flex; gap: 3px; padding: 7px 9px; min-height: 38px; color: var(--navy); border-color: var(--stroke) }
+  header .work .choice { background: var(--blue); color: white; border-color: var(--blue) }
+  header .work .choice:focus-visible { outline-color: #ffcc67 }
+  .choice svg { width: 14px; height: 14px }
+  .files + .files { border: 0; padding-left: 0 }
+  .actions { display: none; position: absolute; top: calc(100% - 3px); right: 7px; padding: 5px; background: white; border: 1px solid var(--stroke); border-radius: 9px; box-shadow: 0 8px 22px #0a2c5626; max-width: calc(100vw - 14px) }
+  .choice[aria-expanded=true] + .actions { display: grid }
+  .actions button { min-height: 44px; justify-content: flex-start; white-space: normal }
+  header .actions .primary { background: white; color: var(--navy); padding-inline: 11px }
+}
+@media(max-width: 785px) {
+  main { display: flex; flex-direction: column }
+  #editor { flex: 1 }
+  aside { border: 0; flex: none; max-height: 45%; background: white; border-top: 2px solid var(--blue); box-shadow: 0 -4px 12px #102a520c; position: relative }
+  #current { max-height: none; min-height: 0; padding: 9px 12px 10px; border-bottom: 0; flex: auto }
+  .tools { float: right; flex-direction: column; align-items: stretch; margin: 0 0 2px 6px; padding: 0; background: none; gap: 5px; min-height: 0; max-width: 48% }
+  .tools h2, #rail { display: none }
+  #show-list, #toggle { border: 1px solid #c3d3ec; display: inline-flex; min-height: 36px; color: var(--navy); font-size: .8125rem; padding: 4px 7px; gap: 4px; white-space: normal }
+  #toggle { background: var(--blue); border-color: var(--blue); color: white }
+  #toggle:hover { color: #fff; background: var(--navy) }
+  #toggle:focus-visible { outline-color: #ffcd68 }
+  #toggle.saved { color: #65400f; background: #fff6d9; border-color: #e5c376 }
+  #toggle.saved svg { fill: #ffc052; stroke: #93600a }
+  #toggle.saved:focus-visible { outline-color: var(--blue) }
+  #toggle.saved:hover { color: #604313; background: #ffedbe }
+  #identity { padding: 0 }
+  .context { font-size: .8125rem }
+  .context i { margin: 0 .32em }
+  .pair { font-size: 1.125rem; margin: 2px 0 3px; gap: .2em }
+  #identity .path { font-size: .75rem }
+  #pad { clear: both; padding: 6px 0 0; position: relative }
+  #pad label { position: absolute; top: 14px; left: 9px; font-size: .8125rem; gap: 3px }
+  #note { min-height: 68px; height: 4.25rem; padding: 6px 8px 7px 63px; resize: none; line-height: 1.5 }
+  #library .switch { gap: 3px; padding-inline: 6px; flex-wrap: wrap }
+}
+@media(max-width: 410px) {
+  header { gap: 5px; padding-inline: 7px }
+  h1 { font-size: .875rem }
+  header .choice { padding-inline: 6px; gap: 2px }
+  header img { width: 21px; height: 25px }
+}
+@media(max-height: 435px) and (max-width: 785px) {
+  #current { padding-block: 5px }
+  #editor .jsoneditor-navigation-bar { display: none }
+  aside:focus-within { max-height: 53% }
+}
+
+#editor .jsoneditor-tree td.jsoneditor-separator { color: #506480 }
+#editor .jsoneditor-treepath { height: auto }
+@container (max-width: 15em) {
+  #editor div.jsoneditor-tree .jsoneditor-values { margin-left: min(calc(var(--depth,0) * 3px), 9cqi) !important }
+  #editor .jsoneditor-tree .jsoneditor-field { max-width: 44cqi }
+}
+@media(max-width: 785px) {
+  @container (max-width: 15em) {
+    #current {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) 48px;
+      grid-template-rows: repeat(4, max-content);
+      padding: 4px 9px;
+      align-items: start;
+      gap: 1px 4px;
+    }
+    .tools { grid-area: 1/2/3; max-width: none; margin: 0; gap: 2px }
+    #show-list, #toggle { min-height: 40px; gap: 0; font-size: 0 !important; white-space: nowrap }
+    #show-list svg, #toggle svg { width: 23px; height: 23px }
+    #show-list span, #toggle span, #pad label {
+      position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+    }
+    #identity { display: contents }
+    #context { grid-area: 1/1; line-height: 1.16 !important; white-space: nowrap; overflow: auto; scrollbar-width: none }
+    #pair { grid-area: 2/1; line-height: 1.14 !important; margin-block: 0 }
+    #identity .path { grid-area: 4/1/5/3 }
+    #pad { grid-area: 3/1/4/3; padding: 2px 0 0 }
+    #note { height: 2.1em; padding: 5px 8px; min-height: 0 }
+  }
+}

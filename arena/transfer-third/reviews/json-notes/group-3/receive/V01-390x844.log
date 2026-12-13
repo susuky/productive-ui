@@ -1,0 +1,384 @@
+opened 2026-12-13T06:58:47.484Z
+tap getByRole('button', { name: '工作檔', exact: true })
+menu - banner:
+  - heading "JSONEditor" [level=1]
+  - strong: bookmobile.json
+  - button "載入 JSON":
+    - img
+  - button "下載 JSON":
+    - img
+  - button "工作檔" [expanded]:
+    - text: 工作檔
+    - img
+  - button "匯入工作檔":
+    - img
+    - text: 匯入工作檔
+  - button "匯出工作檔":
+    - img
+    - text: 匯出工作檔
+- alert
+
+tap getByRole('button', { name: '匯入工作檔', exact: true })
+chosen V01-1440x900-work.json
+received-first - banner:
+  - heading "JSONEditor" [level=1]
+  - strong: judging-input.json
+  - button "載入 JSON":
+    - img
+  - button "下載 JSON":
+    - img
+  - button "工作檔":
+    - text: 工作檔
+    - img
+- alert
+- main:
+  - region "JSON 編輯器":
+    - button "全部展開"
+    - button "全部收合"
+    - button "排序"
+    - button "篩選與轉換"
+    - button "復原" [disabled]
+    - button "重做" [disabled]
+    - button "Tree ▾"
+    - button "搜尋"
+    - textbox "搜尋欄位或值"
+    - button "下一筆"
+    - button "上一筆"
+    - text: object►branches►1►stops►1►books►0►copies
+
+- complementary "欄位書籤":
+    - button "書籤 2":
+      - img
+      - text: 書籤 2
+      - img
+    - button "移除書籤":
+      - img
+      - text: 移除書籤
+    - button "西區 › 活動中心 夜班手記 copies 7 branches[1].stops[1].books[0].copies":
+      - text: 西區 › 活動中心
+      - strong: 夜班手記
+      - code: copies
+      - code: "7"
+      - img
+      - code: branches[1].stops[1].books[0].copies
+    - text: 書籤筆記
+    - textbox "書籤筆記":
+      - /placeholder: 寫下這個欄位的筆記…
+      - text: 西區留三本
+receipt - complementary "欄位書籤":
+  - button "書籤 2":
+    - img
+    - text: 書籤 2
+    - img
+  - button "移除書籤":
+    - img
+    - text: 移除書籤
+  - button "西區 › 活動中心 夜班手記 copies 7 branches[1].stops[1].books[0].copies":
+    - text: 西區 › 活動中心
+    - strong: 夜班手記
+    - code: copies
+    - code: "7"
+    - img
+    - code: branches[1].stops[1].books[0].copies
+  - text: 書籤筆記
+  - textbox "書籤筆記":
+    - /placeholder: 寫下這個欄位的筆記…
+    - text: 西區留三本
+tap getByRole('button', { name: /^書籤\s*[0-9]+/ })
+bookmarks - complementary "欄位書籤":
+  - button "書籤 2" [pressed]
+  - button "同名欄位 7"
+  - button "關閉書籤清單":
+    - img
+  - button "西區 › 活動中心 夜班手記 copies 7 branches[1].stops[1].books[0].copies 西區留三本":
+    - text: 西區 › 活動中心
+    - strong: 夜班手記
+    - code: copies
+    - code: "7"
+    - code: branches[1].stops[1].books[0].copies
+    - text: 西區留三本
+  - button "東區 › 活動中心 夜班手記 copies 1 branches[0].stops[0].books[1].copies 東區只展示":
+    - text: 東區 › 活動中心
+    - strong: 夜班手記
+    - code: copies
+    - code: "1"
+    - code: branches[0].stops[0].books[1].copies
+    - text: 東區只展示
+go 東區
+tap getByRole('button', { name: /東區.*夜班手記.*(西區留|東區只|西區已)/ }).last()
+arrived - complementary "欄位書籤":
+  - button "書籤 2":
+    - img
+    - text: 書籤 2
+    - img
+  - button "移除書籤":
+    - img
+    - text: 移除書籤
+  - button "東區 › 活動中心 夜班手記 copies 1 branches[0].stops[0].books[1].copies":
+    - text: 東區 › 活動中心
+    - strong: 夜班手記
+    - code: copies
+    - code: "1"
+    - img
+    - code: branches[0].stops[0].books[1].copies
+  - text: 書籤筆記
+  - textbox "書籤筆記":
+    - /placeholder: 寫下這個欄位的筆記…
+    - text: 東區只展示
+jump-east - banner:
+  - heading "JSONEditor" [level=1]
+  - strong: judging-input.json
+  - button "載入 JSON":
+    - img
+  - button "下載 JSON":
+    - img
+  - button "工作檔":
+    - text: 工作檔
+    - img
+- alert
+- main:
+  - region "JSON 編輯器":
+    - button "全部展開"
+    - button "全部收合"
+    - button "排序"
+    - button "篩選與轉換"
+    - button "復原" [disabled]
+    - button "重做" [disabled]
+    - button "Tree ▾"
+    - button "搜尋"
+    - textbox "搜尋欄位或值"
+    - button "下一筆"
+    - button "上一筆"
+    - text: object►branches►0►stops►0►books►1►copies
+
+- complementary "欄位書籤":
+    - button "書籤 2":
+      - img
+      - text: 書籤 2
+      - img
+    - button "移除書籤":
+      - img
+      - text: 移除書籤
+    - button "東區 › 活動中心 夜班手記 copies 1 branches[0].stops[0].books[1].copies":
+      - text: 東區 › 活動中心
+      - strong: 夜班手記
+      - code: copies
+      - code: "1"
+      - img
+      - code: branches[0].stops[0].books[1].copies
+    - text: 書籤筆記
+    - textbox "書籤筆記":
+      - /placeholder: 寫下這個欄位的筆記…
+      - text: 東區只展示
+tap getByRole('button', { name: /^書籤\s*[0-9]+/ })
+bookmarks - complementary "欄位書籤":
+  - button "書籤 2" [pressed]
+  - button "同名欄位 7"
+  - button "關閉書籤清單":
+    - img
+  - button "西區 › 活動中心 夜班手記 copies 7 branches[1].stops[1].books[0].copies 西區留三本":
+    - text: 西區 › 活動中心
+    - strong: 夜班手記
+    - code: copies
+    - code: "7"
+    - code: branches[1].stops[1].books[0].copies
+    - text: 西區留三本
+  - button "東區 › 活動中心 夜班手記 copies 1 branches[0].stops[0].books[1].copies 東區只展示":
+    - text: 東區 › 活動中心
+    - strong: 夜班手記
+    - code: copies
+    - code: "1"
+    - code: branches[0].stops[0].books[1].copies
+    - text: 東區只展示
+go 西區
+tap getByRole('button', { name: /西區.*夜班手記.*(西區留|東區只|西區已)/ }).last()
+arrived - complementary "欄位書籤":
+  - button "書籤 2":
+    - img
+    - text: 書籤 2
+    - img
+  - button "移除書籤":
+    - img
+    - text: 移除書籤
+  - button "西區 › 活動中心 夜班手記 copies 7 branches[1].stops[1].books[0].copies":
+    - text: 西區 › 活動中心
+    - strong: 夜班手記
+    - code: copies
+    - code: "7"
+    - img
+    - code: branches[1].stops[1].books[0].copies
+  - text: 書籤筆記
+  - textbox "書籤筆記":
+    - /placeholder: 寫下這個欄位的筆記…
+    - text: 西區留三本
+jump-west - banner:
+  - heading "JSONEditor" [level=1]
+  - strong: judging-input.json
+  - button "載入 JSON":
+    - img
+  - button "下載 JSON":
+    - img
+  - button "工作檔":
+    - text: 工作檔
+    - img
+- alert
+- main:
+  - region "JSON 編輯器":
+    - button "全部展開"
+    - button "全部收合"
+    - button "排序"
+    - button "篩選與轉換"
+    - button "復原" [disabled]
+    - button "重做" [disabled]
+    - button "Tree ▾"
+    - button "搜尋"
+    - textbox "搜尋欄位或值"
+    - button "下一筆"
+    - button "上一筆"
+    - text: object►branches►1►stops►1►books►0►copies
+
+- complementary "欄位書籤":
+    - button "書籤 2":
+      - img
+      - text: 書籤 2
+      - img
+    - button "移除書籤":
+      - img
+      - text: 移除書籤
+    - button "西區 › 活動中心 夜班手記 copies 7 branches[1].stops[1].books[0].copies":
+      - text: 西區 › 活動中心
+      - strong: 夜班手記
+      - code: copies
+      - code: "7"
+      - img
+      - code: branches[1].stops[1].books[0].copies
+    - text: 書籤筆記
+    - textbox "書籤筆記":
+      - /placeholder: 寫下這個欄位的筆記…
+      - text: 西區留三本
+select 7 getByRole('row', { name: 'copies : 7', exact: true }).getByText('7', { exact: true })
+selected 書籤
+2
+移除書籤
+西區 › 活動中心
+夜班手記
+copies
+7
+branches[1].stops[1].books[0].copies
+書籤筆記
+edited 7 => 8 Tree ▾ object►branches►1►stops►1►books►0►shelf object {5} onDuty : 詠芯 route : 冬日巡迴 📚 branches [2] 0 {3} id : east name : 東區 stops [2] 0 {2} name : 活動中心 books [2] 0 {4} 1 {4} title : 夜班手記 copies : 1 shelf : 04 reserved : true 1 {2} 1 {3} id : west name : 西區 stops [2] 0 {2} 1 {2} name : 活動中心 books [2] 0 {4} title : 夜班手記 copies : 8 shelf : 4 reserved : false 1 {4} extraStops [1] contact : null 書籤 2 移除書籤 西區 › 活動中心 夜班手記 copies 8 branches[1].stops[1].books[0].copies 書籤筆記
+eight Tree ▾ object►branches►1►stops►1►books►0►shelf object {5} onDuty : 詠芯 route : 冬日巡迴 📚 branches [2] 0 {3} id : east name : 東區 stops [2] 0 {2} name : 活動中心 books [2] 0 {4} 1 {4} title : 夜班手記 copies : 1 shelf : 04 reserved : true 1 {2} 1 {3} id : west name : 西區 stops [2] 0 {2} 1 {2} name : 活動中心 books [2] 0 {4} title : 夜班手記 copies : 8 shelf : 4 reserved : false 1 {4} extraStops [1] contact : null 書籤 2 移除書籤 西區 › 活動中心 夜班手記 copies 8 branches[1].stops[1].books[0].copies 書籤筆記
+eight - banner:
+  - heading "JSONEditor" [level=1]
+  - strong: judging-input.json
+  - button "載入 JSON":
+    - img
+  - button "下載 JSON":
+    - img
+  - button "工作檔":
+    - text: 工作檔
+    - img
+- alert
+- main:
+  - region "JSON 編輯器":
+    - button "全部展開"
+    - button "全部收合"
+    - button "排序"
+    - button "篩選與轉換"
+    - button "復原"
+    - button "重做" [disabled]
+    - button "Tree ▾"
+    - button "搜尋"
+    - textbox "搜尋欄位或值"
+    - button "下一筆"
+    - button "上一筆"
+    - text: object►branches►1►stops►1►books►0►shelf
+
+- complementary "欄位書籤":
+    - button "書籤 2":
+      - img
+      - text: 書籤 2
+      - img
+    - button "移除書籤":
+      - img
+      - text: 移除書籤
+    - button "西區 › 活動中心 夜班手記 copies 8 branches[1].stops[1].books[0].copies":
+      - text: 西區 › 活動中心
+      - strong: 夜班手記
+      - code: copies
+      - code: "8"
+      - img
+      - code: branches[1].stops[1].books[0].copies
+    - text: 書籤筆記
+    - textbox "書籤筆記":
+      - /placeholder: 寫下這個欄位的筆記…
+      - text: 西區留三本
+note - textbox "書籤筆記":
+  - /placeholder: 寫下這個欄位的筆記…
+  - text: 西區已取一本
+updated - banner:
+  - heading "JSONEditor" [level=1]
+  - strong: judging-input.json
+  - button "載入 JSON":
+    - img
+  - button "下載 JSON":
+    - img
+  - button "工作檔":
+    - text: 工作檔
+    - img
+- alert
+- main:
+  - region "JSON 編輯器":
+    - button "全部展開"
+    - button "全部收合"
+    - button "排序"
+    - button "篩選與轉換"
+    - button "復原"
+    - button "重做" [disabled]
+    - button "Tree ▾"
+    - button "搜尋"
+    - textbox "搜尋欄位或值"
+    - button "下一筆"
+    - button "上一筆"
+    - text: object►branches►1►stops►1►books►0►shelf
+
+- complementary "欄位書籤":
+    - button "書籤 2":
+      - img
+      - text: 書籤 2
+      - img
+    - button "移除書籤":
+      - img
+      - text: 移除書籤
+    - button "西區 › 活動中心 夜班手記 copies 8 branches[1].stops[1].books[0].copies":
+      - text: 西區 › 活動中心
+      - strong: 夜班手記
+      - code: copies
+      - code: "8"
+      - img
+      - code: branches[1].stops[1].books[0].copies
+    - text: 書籤筆記
+    - textbox "書籤筆記":
+      - /placeholder: 寫下這個欄位的筆記…
+      - text: 西區已取一本
+tap getByRole('button', { name: '工作檔', exact: true })
+menu - banner:
+  - heading "JSONEditor" [level=1]
+  - strong: judging-input.json
+  - button "載入 JSON":
+    - img
+  - button "下載 JSON":
+    - img
+  - button "工作檔" [expanded]:
+    - text: 工作檔
+    - img
+  - button "匯入工作檔":
+    - img
+    - text: 匯入工作檔
+  - button "匯出工作檔":
+    - img
+    - text: 匯出工作檔
+- alert
+
+tap getByRole('button', { name: '匯出工作檔', exact: true })
+download judging-input.work.json => V01-390x844-back.json

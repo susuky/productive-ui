@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FBFAF4">
+  <title>週末備餐</title>
+  <link rel="icon" href="tomato.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="examples.js"></script>
+  <script defer src="draw.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <h1><img src="tomato.svg" width="43" height="43" alt="">週末備餐</h1>
+      <span id="status"></span>
+      <div class="tools">
+        <button data-act="open"><i data-icon="folder"></i>開啟工作檔</button>
+        <button data-act="export" hidden><i data-icon="download"></i>另存工作檔</button>
+      </div>
+    </div>
+  </header>
+  <input id="files" type="file" multiple accept=".json,application/json" hidden aria-label="匯入食譜 JSON">
+  <input id="work" type="file" accept=".json,application/json" hidden aria-label="開啟 JSON 工作檔">
+  <main class="wrap">
+    <p id="warning" hidden></p>
+    <div id="start">
+      <section class="drop" aria-labelledby="drop-title">
+        <img src="basket.svg" alt="" class="basket">
+        <div class="intro">
+          <h2 id="drop-title">匯入食譜</h2>
+          <p>每個 JSON 檔放一道菜，可一次選取多個檔案。</p>
+          <div class="actions">
+            <button class="primary large" data-act="import"><i data-icon="upload"></i>選擇食譜 JSON</button>
+            <span class="drag-note">或拖曳檔案到這裡</span>
+          </div>
+        </div>
+      </section>
+      <div class="section-head">
+        <h2>範例食譜</h2>
+        <button class="soft" data-act="examples"><i data-icon="plus"></i>載入全部範例</button>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </div>
+    <div id="workspace" hidden>
+      <nav aria-label="備餐工具">
+        <button data-act="switch" data-view="library">食譜庫</button>
+        <button data-act="switch" data-view="plan">本次備餐<span id="planned-count"></span></button>
+        <button data-act="switch" data-view="shop">購物清單</button>
+      </nav>
+      <div class="columns">
+        <section id="library" aria-labelledby="library-heading"></section>
+        <section id="plan" aria-labelledby="plan-heading"></section>
+        <section id="shop" aria-labelledby="shop-heading"></section>
+      </div>
+    </div>
+  </main>
+  <dialog id="preview" aria-labelledby="preview-title"></dialog>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <div id="drag" hidden><i data-icon="upload"></i>放開以匯入 JSON</div>
+</body>
+</html>

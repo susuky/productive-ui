@@ -13,6 +13,7 @@ def portable_review_scripts(review):
     """Adapt recorded machine paths only in a fresh replay copy."""
     replacements = {
         "require('/home/nvidia/ping/productive-ui/node_modules/playwright')": "require('playwright')",
+        "executablePath:process.env.CHROMIUM || path.join(require('node:os').homedir(),'.cache/ms-playwright/chromium-1255/chrome-linux64/chrome')": "executablePath:process.env.CHROMIUM || undefined",
         "executablePath:'/home/nvidia/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome'": "executablePath:process.env.CHROMIUM_PATH||undefined",
     }
     adapted = []
@@ -25,6 +26,22 @@ def portable_review_scripts(review):
             script.write_text(updated)
             adapted.append(str(script.relative_to(review)))
     return adapted
+
+
+def prepare_fresh_outputs(task, review):
+    """Keep kitchen group 3's saved run separate from a new replay."""
+    if task != "kitchen-batch":
+        return []
+    group = review / "group-3"
+    moved = []
+    for name in ["downloads", "operations", "parsed.json"]:
+        source = group / name
+        if source.exists():
+            recorded = group / "recorded"
+            recorded.mkdir(exist_ok=True)
+            shutil.move(str(source), recorded / name)
+            moved.append(str((recorded / name).relative_to(review)))
+    return moved
 
 
 def stage(task, dest, mapping):
@@ -69,6 +86,8 @@ if __name__ == "__main__":
         shutil.copytree(observations, args.output / "review")
         for adapted in portable_review_scripts(args.output / "review"):
             print("Replay path adapted:", adapted)
+        for saved in prepare_fresh_outputs(args.task, args.output / "review"):
+            print("Original observation retained:", saved)
     stage(args.task, args.output, mapping)
     judging = public / "judging" / args.task
     if judging.is_dir():
@@ -76,5 +95,7 @@ if __name__ == "__main__":
             if file.is_file():
                 shutil.copy2(file, args.output / file.name)
     print(args.output)
+    for report in sorted((args.output / "review").glob("group-*/review.md")):
+        print("Review instructions: " + str(report))
     for script in sorted(args.output.rglob("replay.sh")):
-        print("bash " + str(script))
+        print("Replay shortcut: bash " + str(script))

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf9f3">
+  <title>週末備餐</title>
+  <link rel="icon" href="./pan.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./samples.js" defer></script>
+  <script src="./art.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="bar wrap">
+      <div class="brand"><img src="./pan.svg" alt="">週末備餐</div>
+      <span id="saved" role="status"></span>
+      <div class="work">
+        <button id="open" type="button" class="btn ghost" aria-label="開啟工作檔" title="開啟工作檔 JSON"><span data-i="folder"></span><span class="full">開啟工作檔</span><span class="short">開啟</span></button>
+        <button id="save" type="button" class="btn outline" aria-label="匯出工作檔" title="匯出所有食譜和備餐安排為工作檔 JSON"><span data-i="save"></span><span class="full">匯出工作檔</span><span class="short">匯出</span></button>
+      </div>
+      <input type="file" accept=".json,application/json" id="openFile" aria-label="開啟工作檔 JSON" hidden>
+      <input type="file" accept=".json,application/json" multiple id="importFiles" aria-label="匯入食譜 JSON" hidden>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="start" hidden>
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>這週，想煮什麼？</h1>
+          <p>挑幾道菜、調好份數，購物清單就準備好了。</p>
+          <button class="btn primary" data-action="import"><span data-i="upload"></span>匯入食譜</button>
+          <span class="hint">也可以拖入多個食譜 JSON 檔</span>
+        </div>
+        <img class="hero-art" src="./market.svg" alt="">
+      </div>
+      <div class="sample-heading"><h2>從範例食譜開始</h2><button class="btn ghost" data-action="all"><span data-i="plus"></span>全部加入備餐</button></div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+    <section id="desk" hidden>
+      <nav id="tabs" aria-label="備餐工具">
+        <button data-tab="book">食譜庫<span></span></button>
+        <button data-tab="plan">本次備餐<span></span></button>
+        <button data-tab="list">購物清單<span></span></button>
+      </nav>
+      <div class="columns">
+        <section class="pane book" id="book">
+          <div class="section-title"><h2><span data-i="book"></span>食譜庫<span class="count" id="bookCount"></span></h2><button class="btn primary small" data-action="import"><span data-i="upload"></span>匯入食譜</button></div>
+          <div id="recipes"></div>
+          <details id="examples"><summary>範例食譜<span data-i="chevron"></span></summary><div id="more"></div></details>
+        </section>
+        <section class="pane plan" id="plan">
+          <div class="section-title"><h2><span data-i="pot"></span>本次備餐<span class="count" id="planCount"></span></h2><button class="btn ghost small undo" id="undo" data-action="undo" hidden><span data-i="undo"></span>復原移除</button></div>
+          <div id="dishes"></div>
+          <div id="details"></div>
+        </section>
+        <section class="pane list" id="list">
+          <div class="section-title"><h2><span data-i="basket"></span>購物清單<span class="count" id="listCount"></span></h2><button class="btn light small" data-action="csv" id="csv"><span data-i="download"></span>下載 CSV</button></div>
+          <div id="shopping"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <dialog id="recipeDialog" aria-labelledby="recipeTitle"></dialog>
+  <div class="drop" hidden>放開以匯入 JSON</div>
+  <div class="toast" role="status" hidden></div>
+</body>
+</html>

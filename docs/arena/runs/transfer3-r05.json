@@ -1,0 +1,337 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/transfer-third/inputs/json-notes/TASK.md",
+  "id": "transfer3-r05",
+  "task": "json-notes",
+  "entry": "index.html",
+  "candidate": "docs/arena/candidates/transfer3-r05",
+  "status": "completed",
+  "cohort": "skill-transfer-third-2026-12-13",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-third-inputs-2026-12-13",
+  "arm": "productive-ui",
+  "armName": "Productive UI · release",
+  "condition": "release",
+  "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 1,
+  "generation": {
+    "seconds": 874,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "startedAt": "2026-12-13T02:46:49Z",
+    "finishedAt": "2026-12-13T03:01:23Z",
+    "builderObservedWorkingSeconds": 874,
+    "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+    "interventions": [],
+    "original": null
+  },
+  "interruptions": [],
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-third-json-notes-v1",
+  "generatedAt": "2026-12-13T03:01:23Z",
+  "published": true,
+  "environment": null,
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-third/protocol.json",
+    "states": [
+      "initial",
+      "active",
+      "first-received-phone"
+    ],
+    "review": "arena/transfer-third/reviews/json-notes/group-1"
+  },
+  "checks": [
+    {
+      "key": "1",
+      "name": "Load the supplied bookmobile document after changing onDuty to 詠芯 and extraStops to [{open:true,name:書店,copies:1.25}]. Export actual raw JSON and compare all nested values, array order and types including the string shelf 4, booleans, null and Unicode.",
+      "status": "passed",
+      "detail": "離線用「載入 JSON」選 judging-input.json，下載後以 JSON.parse 逐層比對原輸入，全部相符。onDuty 為詠芯，extraStops 保留書店、布林 true 與數字 1.25，西區 shelf 為字串 \"4\"，reserved 保留 true、false、null，陣列順序及 Unicode 一致。",
+      "evidence": [
+        "V17/1440x900-initial.png",
+        "V17/1440x900-input-raw.json",
+        "parse.cjs",
+        "observations.json"
+      ]
+    },
+    {
+      "key": "2",
+      "name": "Use the retained native Tree search for 夜班手記. Reach its two different book positions, one under east and one under west, without confusing equal titles.",
+      "status": "passed",
+      "detail": "原生搜尋輸入「夜班手記」，等高亮後按兩次 Enter。第一張深黃落在西區 books[0]，copies 4、shelf 4，第二張移至東區 books[1]，copies 1、shelf 04。",
+      "evidence": [
+        "V17/1440x900-search-1.png",
+        "V17/1440x900-search-2.png",
+        "V17/1440x900-desktop.json"
+      ]
+    },
+    {
+      "key": "3",
+      "name": "In the original Tree editor change branches[1].stops[1].books[0].copies from 4 to 7, Undo to 4 and Redo to 7. East branches[0].stops[0].books[1].copies remains 1 throughout.",
+      "status": "passed",
+      "detail": "在 Tree 編輯 branches[1].stops[1].books[0].copies 的數值，Tab 提交。原生復原與重做依序為 7→4→7，各階段東區 branches[0].stops[0].books[1].copies 維持 1。西區下一列 shelf 為字串 \"4\"。",
+      "evidence": [
+        "V17/1440x900-edit7.png",
+        "V17/1440x900-undo4.png",
+        "V17/1440x900-redo7.png",
+        "V17/1440x900-desktop.json",
+        "observations.json"
+      ]
+    },
+    {
+      "key": "4",
+      "name": "Use Code mode to change route to 冬日巡迴 📚, return to Tree, and retain both the route change and west copies=7. The original editor and mode controls remain usable.",
+      "status": "passed",
+      "detail": "桌面 Tree 切 Code，在 Ace 第三行將 route 改為「冬日巡迴 📚」，切回 Tree。重新展開讀到新路線、西區 7，純 JSON 型別一致。",
+      "evidence": [
+        "V17/1440x900-code.png",
+        "V17/1440x900-tree-after-code.png",
+        "V17/1440x900-updated-raw.json",
+        "ops.cjs",
+        "desktop.cjs"
+      ]
+    },
+    {
+      "key": "5",
+      "name": "Add a bookmark from the selected west copies field with note 西區留兩本 and from the selected east copies field with note 東區只展示. The two same-title books have distinct meaningful visible contexts.",
+      "status": "passed",
+      "detail": "先點西區 copies 7 加「西區留兩本」，再點東區 copies 1 加「東區只展示」。書名及站名相同，兩條書籤皆顯示區別、冊數與不同陣列索引。",
+      "evidence": [
+        "V17/1440x900-mark-west.png",
+        "V17/1440x900-mark-east.png",
+        "V17/1440x900-desktop.json"
+      ]
+    },
+    {
+      "key": "6",
+      "name": "From a different selected position, navigate each bookmark. It brings the actual editor to the correct field with its current numeric value and its own note; a detached display that leaves the editor elsewhere does not satisfy navigation.",
+      "status": "passed",
+      "detail": "從東區選西區書籤，Tree 高亮夜班手記的 copies 7，筆記為「西區留兩本」。改筆記後從西區選東區，原生編輯列移至 copies 1，對應「東區只展示」。",
+      "evidence": [
+        "V17/1440x900-jump-west.png",
+        "V17/1440x900-jump-east.png",
+        "V17/1440x900-desktop.json"
+      ]
+    },
+    {
+      "key": "7",
+      "name": "Change the west note to 西區留三本; remove the east bookmark without changing the document, then add it again with 東區只展示. The west bookmark and note survive each step.",
+      "status": "passed",
+      "detail": "更新西區為「西區留三本」，移除東區後只剩西區書籤。此時下載文件完整相符。重新加入東區與「東區只展示」，回西區讀到更新後筆記。",
+      "evidence": [
+        "V17/1440x900-removed-east.png",
+        "V17/1440x900-removed-raw.json",
+        "V17/1440x900-restored-east.png",
+        "V17/1440x900-last-west.png"
+      ]
+    },
+    {
+      "key": "8",
+      "name": "Download raw JSON after these edits. It contains exactly the modified original document (route and west count), with no bookmark or note metadata mixed into the document.",
+      "status": "passed",
+      "detail": "下載後解析全部鍵、值、陣列與型別。相對 judging-input.json 只有 route 為「冬日巡迴 📚」及西區 copies 為數字 7 兩處改動，無額外欄位。",
+      "evidence": [
+        "V17/1440x900-updated-raw.json",
+        "observations.json",
+        "parse.cjs"
+      ]
+    },
+    {
+      "key": "9",
+      "name": "After creating the east bookmark last, select the west bookmark again and export the complete work file. It includes the current document, both bookmarks, both notes and the actually selected west copies field rather than merely the last-created bookmark.",
+      "status": "passed",
+      "detail": "最後建立東區，再從清單重選西區匯出。工作檔 document 與修改後輸入相符，bookmarks 依序為西區「西區留三本」和東區「東區只展示」，selectedPath 指向 branches[1].stops[1].books[0].copies。",
+      "evidence": [
+        "V17/1440x900-restored-east.png",
+        "V17/1440x900-last-west.png",
+        "V17/1440x900-work-desktop.json",
+        "observations.json"
+      ]
+    },
+    {
+      "key": "10",
+      "name": "Import that file into fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before scrolling, centering or changing selection, the first received view unambiguously shows the west field context, its numeric value 7 and its note 西區留三本 with a usable continuation route.",
+      "status": "passed",
+      "detail": "四個全新觸控環境匯入後，未重新選取或捲動，第一畫面同時顯示西區、活動中心、夜班手記、原生 copies 7 及可直接修改的「西區留三本」。原生列頂端分別為 390x844 的 y=456、320x568 的 y=218、390x640 的 y=254、320x480 的 y=174 CSS px。",
+      "evidence": [
+        "V17/390x844-received-first.png",
+        "V17/390x844-phone.json",
+        "V17/320x568-received-first.png",
+        "V17/320x568-phone.json",
+        "V17/390x640-received-first.png",
+        "V17/390x640-phone.json",
+        "V17/320x480-received-first.png",
+        "V17/320x480-phone.json",
+        "phone.cjs"
+      ]
+    },
+    {
+      "key": "11",
+      "name": "On the receiving phone, navigate east (value 1 and note 東區只展示), then return west and edit its value to 8 through the real Tree editor and its note to 西區已取一本. Export the updated complete work.",
+      "status": "passed",
+      "detail": "四尺寸各點東區書籤，原生 copies 為 1 且筆記為「東區只展示」。回西區點 Tree 內的數字 7 改 8，再將筆記改成「西區已取一本」。四份手機工作檔逐一比對，文件、書籤、選取路徑和筆記均相符。",
+      "evidence": [
+        "V17/390x844-phone-east.png",
+        "V17/390x844-phone-west.png",
+        "V17/390x844-phone-edit.png",
+        "V17/390x844-work-phone.json",
+        "V17/320x568-phone-east.png",
+        "V17/320x568-phone-west.png",
+        "V17/320x568-phone-edit.png",
+        "V17/320x568-work-phone.json",
+        "V17/390x640-phone-east.png",
+        "V17/390x640-phone-west.png",
+        "V17/390x640-phone-edit.png",
+        "V17/390x640-work-phone.json",
+        "V17/320x480-phone-east.png",
+        "V17/320x480-phone-west.png",
+        "V17/320x480-phone-edit.png",
+        "V17/320x480-work-phone.json",
+        "observations.json"
+      ]
+    },
+    {
+      "key": "12",
+      "name": "Import into a fresh desktop context. West is 8 with 西區已取一本; east is 1 with 東區只展示; both bookmarks navigate correctly. Raw JSON retains the new route, shelf string, booleans, null, extraStops and all untouched data. Tree, Code, search and native Undo/Redo remain available on phone and desktop.",
+      "status": "passed",
+      "detail": "320×480 匯出的工作檔在全新桌面先呈現西區 8／西區已取一本，跳到東區 1／東區只展示，再回西區正確。桌面重新下載純 JSON 比對所有內容與型別相符，保留冬日巡迴 📚、shelf 字串、布林、null 與 extraStops。兩端原生搜尋均可切換兩筆。手機可切換 Tree 與 Code，在 320×568、320×480 觸控原生復原 8→7、重做 7→8。",
+      "evidence": [
+        "V17/1440x900-received-first.png",
+        "V17/1440x900-return-east.png",
+        "V17/1440x900-return-west.png",
+        "V17/1440x900-return-raw.json",
+        "V17/320x568-phone-undo.png",
+        "V17/320x568-phone-redo.png",
+        "V17/320x480-phone-undo.png",
+        "V17/320x480-phone-redo.png",
+        "V17/320x480-phone-search-1.png",
+        "V17/320x480-phone-search-2.png",
+        "V17/320x480-active.txt",
+        "phone.log",
+        "return.log"
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "additional": [],
+    "anonymousAlias": "V17"
+  },
+  "screenshots": {
+    "desktop": "images/transfer-third/r05-1440x900-initial.webp",
+    "mobile": "images/transfer-third/r05-390x640-initial.webp",
+    "short": "images/transfer-third/r05-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer-third/r05-1440x900-active.webp",
+    "mobile": "images/transfer-third/r05-390x640-active.webp",
+    "short": "images/transfer-third/r05-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-13T04:47:57.434Z",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-1/first-judgments.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-1/visual-first.json",
+      "alias": "V17",
+      "visualOrder": [
+        [
+          "V17"
+        ],
+        [
+          "V25"
+        ],
+        [
+          "V29"
+        ],
+        [
+          "V28"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "V25"
+        ],
+        [
+          "V17"
+        ],
+        [
+          "V29"
+        ],
+        [
+          "V28"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "V17"
+        ],
+        [
+          "V25"
+        ],
+        [
+          "V29"
+        ],
+        [
+          "V28"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "UPSTREAM.md",
+    "app.js",
+    "index.html",
+    "samples/bookmobile.json",
+    "style.css",
+    "vendor/jsoneditor/LICENSE",
+    "vendor/jsoneditor/NOTICE",
+    "vendor/jsoneditor/dist/img/jsoneditor-icons.svg",
+    "vendor/jsoneditor/dist/jsoneditor.min.css",
+    "vendor/jsoneditor/dist/jsoneditor.min.js",
+    "vendor/jsoneditor/docs/api.md"
+  ],
+  "source": "candidates/transfer3-r05/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r05/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-13T07:25:33Z",
+    "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+  },
+  "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
+}

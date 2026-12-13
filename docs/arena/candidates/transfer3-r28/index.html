@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fcfaf4">
+<title>週末備餐</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./kitchen.css">
+<script src="./samples.js" defer></script>
+<script src="./art.js" defer></script>
+<script src="./kitchen.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="shell toolbar">
+    <h1><span id="mark"></span>週末備餐</h1>
+    <span id="storage" role="status"></span>
+    <div class="file-actions">
+      <button id="open" title="用工作檔取代目前的食譜與菜單" data-icon="folder">開啟工作檔</button>
+      <button id="save" data-icon="save">另存工作檔</button>
+    </div>
+    <input type="file" id="workspace" accept=".json,application/json" hidden aria-label="開啟工作檔 JSON">
+  </div>
+</header>
+<main class="shell">
+  <section id="menu" aria-label="本次菜單"></section>
+  <section id="collection" aria-labelledby="library-title">
+    <div class="section-head">
+      <h2 id="library-title">食譜庫</h2>
+      <button class="primary" id="import" data-icon="upload">匯入食譜<span class="suffix"> JSON</span></button>
+      <input type="file" id="recipes" accept=".json,application/json" multiple hidden aria-label="匯入食譜 JSON">
+    </div>
+    <div id="shelf"></div>
+  </section>
+  <aside id="shopping" aria-label="購物清單" tabindex="-1">
+    <div class="list-head">
+      <h2><span class="basket" data-icon="bag"></span>購物清單</h2>
+      <span id="item-count"></span>
+      <button class="plain up" data-icon="up" data-action="top" aria-label="回到菜單"></button>
+    </div>
+    <div id="items"></div>
+    <div class="export"><button id="csv" data-icon="download">下載 CSV</button></div>
+  </aside>
+</main>
+<dialog id="detail" aria-labelledby="detail-title"></dialog>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
