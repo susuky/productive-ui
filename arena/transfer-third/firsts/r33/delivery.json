@@ -1,0 +1,17 @@
+{
+  "startedAt": "2026-12-13T06:20:40Z",
+  "endedAt": "2026-12-13T06:34:23Z",
+  "observedWorkingSeconds": 823,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "checks": [
+    "首次預覽啟動失敗。Chromium 的暫存 socket 路徑過長。縮短同一暫存目錄的參照後重跑成功。保留 output/preview-first.log 和 output/preview-retry.log。",
+    "首次模擬手機鍵盤將可用高度縮至 300px 時，失焦使按鈕移位，點按儲存未生效。修正後在 300、370、420px 可用高度重測，儲存與還原畫面通過。保留 output/compact-first.log、output/first-keyboard-after.png 和 output/compact-final.log。",
+    "Playwright 與 Chromium 實測巢狀 HTTP 路徑。1366×768 桌機同時顯示 14 間，分層選取同名交誼廳、修改、儲存、重新載入及單次復原皆通過。見 output/final-desktop.png 和 output/final-desktop-selected.png。",
+    "手機觸控模擬 320×568 在頁面載入後關閉網路，匯入舊版實際下載檔，首屏可見 3F 交誼廳、待檢、兩行備註和操作鍵。儲存並前進、依篩選循環、上一間和跨層移動皆通過。見 output/final-mobile-first-view.png 和 output/final-mobile-next.png。",
+    "舊版與新版互相匯入實際下載的 JSON 及讀取既存 room-ledger/v1 localStorage 通過。含篩選外的選房、隱藏房間、樓層和狀態篩選、復原資料、Unicode、多行與空白、無符合結果及空選房。見 output/final-legacy-source.json、output/final-handover.json、output/final-return-from-old.json 和 output/workflow-final.log，9 組流程全數通過，無外部請求或頁面錯誤。",
+    "另測 4 層 48 間自訂 ID、前導零、CRLF、狀態單獨修改與復原。7 個直式及 3 個橫式尺寸檢查編輯區、觸控範圍與頁面寬度，全部通過。見 output/continuity-landscape.log。"
+  ],
+  "interventions": []
+}

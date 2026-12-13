@@ -1,0 +1,20 @@
+{
+  "startedAt": "2026-12-13T06:25:22Z",
+  "endedAt": "2026-12-13T06:39:49Z",
+  "observedWorkingSeconds": 867,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "checks": [
+    "首輪 320 × 568 兩種實際資料排版對照保存在 output/design-a.png 和 output/design-b.png。採用單道份數在前、購物清單緊接其後的版面。",
+    "初測記錄保留在 output/first-preview.log。蛋黃插圖的 SVG 路徑有一段缺少座標，已修正。output/a1.json 記錄初次的操作目標尺寸及朗讀名稱問題，已放大控制項並修正朗讀文字。",
+    "桌機 Chromium 1366 × 850 於子目錄載入後離線，依序用選檔器匯入 4 份食譜，加入 3 道並分別改為 3、2、1 份，移除後重載與鍵盤復原，清單 12 列逐項比對通過。見 output/final.log 與 output/final-desktop-ready.png。",
+    "實際下載原食譜 JSON 並逐欄比對香菇豆腐蛋花湯原方 4 份，下載完整工作檔並核對 4 份食譜、3 道安排、各自份數與選取菜色，通過。檔案為 output/final-original.json 和 output/final-work.json。",
+    "全新 320 × 568 手機模擬環境從離線本機入口開啟電腦工作檔，零捲動首屏顯示湯品、1 份、加減與 CSV 下載。觸控改成 3 份，重載、切菜、再匯出，在另一個全新 390 × 768 環境開啟、移除和復原，再加入未安排的菜，皆通過。見 output/final-small-received.png 與 output/final-phone-received.png。",
+    "原生下載並解析 output/final-desktop.csv 及 output/final-mobile.csv。兩份 UTF-8 表頭與各 12 個項目的名稱、種類、單位和數量比對通過。改量後新鮮香菇 120 g、新鮮香菇 6 個、乾燥香菇 9 g、雞蛋 5.5 個、白胡椒粉 0.375 g。",
+    "清除一般 HTTP 快取，關閉瀏覽器和伺服器，用原設定檔離線重開相同帶查詢參數的子目錄網址，確認由 Service Worker 回應。改份數再重載並下載 CSV，與預期相同。見 output/cold2.log。",
+    "模擬本機寫入失敗、重試後重載、錯誤檔案、零份數、最後一道移除及復原、同名同種但不同 itemId、重複小數、含逗號與引號及換行的 CSV 欄位，均通過。output/extra2.log 保留首次新增識別碼斷言時同時計入食材明細的測試錯誤，限定清單範圍後見 output/extra3.log。",
+    "output/a3.json 保存最終桌機與手機檢查，320、390、1366 像素及手機選菜、未安排、展開明細狀態的 axe 檢查無違規。含根字體與固定根字體的 200% 文字測試，渲染稽核均無異常，檢查的欄位無水平溢出。"
+  ],
+  "interventions": []
+}
