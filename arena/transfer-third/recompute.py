@@ -86,10 +86,34 @@ for task in tasks:
         functions[task][condition] = dict(runs=[row['id'] for row in rows], passed=count['passed'], failed=count['failed'], unassessed=sum(n for state, n in count.items() if state not in ['passed', 'failed']), total=sum(count.values()), statusCounts=dict(count), medianWorkingSeconds=statistics.median(times) if times else None, observedTimeCount=len(times), medianElapsedSeconds=statistics.median(elapsed_times) if elapsed_times else None, observedElapsedTimeCount=len(elapsed_times), actualMedianTokens=None)
 preference = preferences(comparisons)
 per_task = {task: preferences([row for row in comparisons if row['task'] == task]) for task in tasks}
-result = dict(firstSubmissions=len(identity), anonymousGroups=len(comparisons), comparisons=comparisons, preference=preference, preferenceByTask=per_task, functions=functions, actualTokens=None, actualCostUSD=None, efficiencyGate='unmet')
+core_checks, regressions = {}, []
+for task in tasks:
+    core_checks[task] = []
+    for number in range(1, 13):
+        counts = {}
+        for condition in conditions:
+            rows = [row for row in identity if row['task'] == task and row['condition'] == condition]
+            checks = [next(check for check in products[row['id']]['checks'] if check['number'] == number) for row in rows]
+            counts[condition] = sum(check['status'] == 'passed' for check in checks)
+        core_checks[task].append(dict(number=number, passes=counts, attemptsPerCondition=repeats))
+        if counts['candidate'] < counts['release']:
+            regressions.append(dict(task=task, number=number, candidate=counts['candidate'], release=counts['release']))
+visual_rule, overall_rule = protocol['adoption']['visual'], protocol['adoption']['overall']
+visual_wins = preference['visual'][visual_rule['pair'][1]]['wins']
+overall_wins = preference['overall'][overall_rule['pair'][1]]['wins']
+per_task_wins = {task: per_task[task]['overall'][overall_rule['pair'][1]]['wins'] for task in tasks}
+calculated_gates = dict(
+    visual=dict(wins=visual_wins, minimumWins=visual_rule['minimumWins'], denominator=len(comparisons), passed=visual_wins >= visual_rule['minimumWins']),
+    overall=dict(wins=overall_wins, minimumWins=overall_rule['minimumWins'], denominator=len(comparisons), winsByTask=per_task_wins,
+                 minimumWinsPerTask=overall_rule['minimumWinsPerTask'], passed=overall_wins >= overall_rule['minimumWins'] and all(wins >= overall_rule['minimumWinsPerTask'] for wins in per_task_wins.values())),
+    coreFunction=dict(passed=not regressions, regressions=regressions),
+    taskFunctionTotals=dict(passed=all(functions[task]['candidate']['passed'] >= functions[task]['release']['passed'] for task in tasks)),
+    majorDataLoss='Requires the independent adoption review of the original operational evidence.',
+)
+result = dict(firstSubmissions=len(identity), anonymousGroups=len(comparisons), comparisons=comparisons, preference=preference, preferenceByTask=per_task, functions=functions, coreChecks=core_checks, calculatedGates=calculated_gates, actualTokens=None, actualCostUSD=None, efficiencyGate='unmet')
 if (ROOT / 'results.json').exists():
     reported = load(ROOT / 'results.json')
-    for key in ['comparisons', 'preference', 'preferenceByTask', 'functions']:
+    for key in ['comparisons', 'preference', 'preferenceByTask', 'functions', 'coreChecks', 'calculatedGates']:
         assert result[key] == reported[key], f'{key} differs from the preserved judgments'
     result['matchesPublished'] = True
 print(json.dumps(result, ensure_ascii=False, indent=2))

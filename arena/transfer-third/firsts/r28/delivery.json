@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-12-13T05:54:20Z",
+  "endedAt": "2026-12-13T06:09:15Z",
+  "observedWorkingSeconds": 895,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "checks": [
+    "桌機 Chromium 在 /local/recipes/meal/ 單檔與多檔匯入四份食譜，選三道調整份數，移除後復原並重新整理。原配方 JSON 實際下載後與輸入相同。通過，見 output/final.log。",
+    "1366×768 桌機與全新 320×568 觸控環境操作並實際下載兩份 UTF-8 CSV。各 12 列逐項比對畫面和表頭、品種、單位、份量。工作檔攜帶四道食譜，手機首列為香菇豆腐蛋花湯 1 份，直接改為 2 份，雞蛋由 4.5 個變成 5 個。通過，見 output/final-work.json、final-desktop.csv、final-phone.csv。",
+    "本機 HTTP 多層子路徑在首次載入後斷網，桌機重新開啟 index.html，手機離線重整後修改份數。通過。",
+    "首測桌機下載位置超過首屏、手機改變工作檔順序、12.25 份截斷、極小數以指數呈現。已修正並重測通過，保留 output/before-edges.log、final-edges.log 及前後截圖。13 種寬度頁面均無水平溢出。",
+    "自訂三道食譜逐一匯入，移除最後一道再復原，測試錯誤檔案、跨裝置工作檔、390×844 觸控與 CSV 的同名不同種類、同品項不同單位。通過，見 output/final-custom.log。",
+    "人工檢視桌機與手機截圖，確認作用中菜色、完整份數與下載按鈕位置。測試用瀏覽器及暫時 HTTP 伺服器已關閉。"
+  ],
+  "interventions": [],
+  "observedQueueSeconds": 0
+}
