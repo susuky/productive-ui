@@ -128,6 +128,7 @@ for row in identity:
                           majorDataLoss=product.get("majorDataLoss"),
                           additional=product.get("additional", product.get("supplementary", [])),
                           additionalTransfer=product.get("additionalTransfer"),
+                          additionalRegression=product.get("additionalRegression"),
                           reviewNotes=WEB + folder + "/review.md"),
         screenshots=shots["initial"], activeScreenshots=shots["active"],
         visualVotes=[dict(kind="independent-ai-review", model=protocol["model"],
