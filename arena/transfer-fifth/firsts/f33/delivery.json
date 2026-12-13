@@ -1,0 +1,19 @@
+{
+  "startedAt": "2026-12-13T18:20:33Z",
+  "endedAt": "2026-12-13T18:36:36Z",
+  "observedWorkingSeconds": 963,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "app/dist/editor/index.html",
+  "httpRoot": "app/dist/editor",
+  "checks": [
+    "Built all workspaces with npm run build --offline and verified the static browser-fs-access module. Standard passed for changed JS. Five relevant unit suites passed, 85 tests.",
+    "Chromium 1280x800 keyboard palette controls, 390x640 and 320x480 touch. Open harbor.svg, select two sails, create and name palette, correct invalid HEX, save, apply, undo and redo via editor buttons. One history step changed both fills and restored original distinct fills. Sun unchanged. Edit, export JSON, reload, save SVG, open downloads in a fresh browser context, import palette and apply again. All three passed. See output/final-journey.mjs.log and output/v5-*.",
+    "Desktop additional pass in output/z4.log checked selection capture, reorder, add, remove, two palettes, switching, cancellation, simulated storage failure and retry, malformed file rejection, mixed fill opacity, paths, stroke, no-op history, Ctrl+Z / Ctrl+Shift+Z, stock palette and Shift-click, rectangle drawing and Save As.",
+    "Final 320 touch rectangle drag, unsaved form resize at 390, 700, 701, 1080, 1081 and 320 widths, and near-edge Save tap passed in output/final-touch.mjs.log.",
+    "Rendered and axe checks at all three sizes on the palette toggle, open form and active swatches found no violations. Axe marked contrast of the two 320px form footer buttons incomplete. 200% text at 320 with enlarged and fixed root passed rendered checks and 25/25 pointer samples on Save and toggle. Long native select text truncates at this magnification. Tested browser download path, not OS file pickers or a screen reader.",
+    "Retained test failures in output. Initial Chromium socket path exceeded the limit, corrected with a shorter in-run alias. Reproduced upstream double history and off-screen selection. Earlier tests exposed duplicate touch Undo, hidden text field focus, recursive value getter, enlarged page overflow, shortcut collision and rectangle touch interception. Fixed and replayed. Earlier probe scripts included a syntax error and a hidden rectangle menu item locator, corrected in the test harness. Exceeded soft target to retest the touch tool. No queue time deducted."
+  ],
+  "interventions": []
+}

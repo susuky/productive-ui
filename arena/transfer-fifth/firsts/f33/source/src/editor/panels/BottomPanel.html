@@ -1,0 +1,113 @@
+<div id="tools_bottom">
+    <!-- Zoom buttons -->
+    <se-zoom id="zoom" src="zoom.svg" title="Change zoom level" inputsize="40px">
+      <se-text value="1000" text="1000%"></se-text>
+      <se-text value="400" text="400%"></se-text>
+      <se-text value="200" text="200%"></se-text>
+      <se-text value="100" text="100%"></se-text>
+      <se-text value="50" text="50%"></se-text>
+      <se-text value="25" text="25%"></se-text>
+      <se-text value="canvas" text="tools.fit_to_canvas"></se-text>
+      <se-text value="selection" text="tools.fit_to_sel"></se-text>
+      <se-text value="layer" text="tools.fit_to_layer_content"></se-text>
+      <se-text value="content" text="tools.fit_to_all"></se-text>
+    </se-zoom>
+    <se-colorpicker id="fill_color" src="fill.svg" label="properties.fill_color" type="fill"></se-colorpicker>
+    <se-colorpicker id="stroke_color" src="stroke.svg" label="properties.stroke_color" type="stroke"></se-colorpicker>
+    <se-spin-input id="stroke_width" min=0 max=99 step=1 title="properties.stroke_width" label=""></se-spin-input>
+    <se-select id="stroke_style" title="properties.stroke_style" label="" width="22px" height="22px"
+      options="&#8212;,...,- -,- .,- .."
+      values="none::2,2::5,5::5,2,2,2::5,2,2,2,2,2">     
+    </se-select>
+    <se-list id="stroke_linejoin" title="properties.linejoin_miter" label="" width="22px" height="22px">
+      <se-list-item id="linejoin_miter" value="miter" src="linejoin_miter.svg" title="properties.linejoin_miter" img-height="22px"></se-list-item>
+      <se-list-item id="linejoin_round" value="round" src="linejoin_round.svg" title="properties.linejoin_round" img-height="22px"></se-list-item>
+      <se-list-item id="linejoin_bevel" value="bevel" src="linejoin_bevel.svg" title="properties.linejoin_bevel" img-height="22px"></se-list-item>
+    </se-list>
+    <se-list id="stroke_linecap" title="properties.linecap_butt" label="" width="22px" height="22px">
+      <se-list-item id="linecap_butt" value="butt" src="linecap_butt.svg" title="properties.linecap_butt" img-height="22px"></se-list-item>
+      <se-list-item id="linecap_square" value="square" src="linecap_square.svg" title="properties.linecap_square" img-height="22px"></se-list-item>
+      <se-list-item id="linecap_round" value="round" src="linecap_round.svg" title="properties.linecap_round" img-height="22px"></se-list-item>
+    </se-list>
+    <se-spin-input size="3" id="opacity" min=0 max=100 step=5 title="properties.opacity" src="opacity.svg"></se-spin-input>
+    <button type="button" id="palettes_toggle" aria-controls="palettes_panel"
+      aria-expanded="false" title="Color palettes (Alt + P)" aria-keyshortcuts="Alt+P">
+      <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true">
+        <g stroke="#263942" stroke-width="1.2">
+          <rect x="3" y="14" width="19" height="8" rx="2" fill="#51c6ba"/>
+          <rect x="3" y="14" width="19" height="8" rx="2" fill="#fc8b67" transform="rotate(-43 7 18)"/>
+          <rect x="3" y="2" width="8" height="20" rx="2" fill="#ffd155"/>
+        </g><circle cx="7" cy="18" r="1.6" fill="#263942"/>
+      </svg>
+      Palettes
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8l5-5 5 5"/></svg>
+    </button>
+    <se-palette id="palette"></se-palette>
+  </div>
+<section id="palettes_panel" class="se-palettes" aria-label="Color palettes" hidden>
+  <div class="pal-line">
+    <h2 id="palettes_title">Palettes</h2>
+    <select id="palette_choice" aria-label="Current palette"></select>
+    <button type="button" id="palette_edit" title="Edit palette" aria-label="Edit palette">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>
+    </button>
+    <button type="button" id="palette_export" title="Export palette as JSON" aria-label="Export palette">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+    </button>
+    <button type="button" id="palettes_close" title="Close palettes" aria-label="Close palettes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div id="palette_colors" role="group" aria-label="Fill colors"></div>
+  <div class="pal-line pal-actions">
+    <span id="palette_target" role="status"></span>
+    <button type="button" id="palette_new" aria-label="New palette">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+      <span>New palette</span>
+    </button>
+    <button type="button" id="palette_import" aria-label="Import palette" title="Import a JSON palette">Import</button>
+    <input type="file" id="palette_file" accept=".json,application/json" hidden>
+  </div>
+  <p id="palette_message" role="status"></p>
+</section>
+
+<dialog id="palette_dialog" class="se-palettes" aria-labelledby="palette_heading">
+  <form id="palette_form" novalidate>
+    <h2 id="palette_heading">New palette</h2>
+    <div class="pal-fields">
+      <label for="palette_name">Palette name</label>
+      <input type="text" id="palette_name" autocomplete="off" required autofocus>
+      <div class="pal-line pal-legend">
+        <strong>Colors · HEX</strong>
+        <button type="button" id="palette_capture">Use selection</button>
+      </div>
+      <div id="palette_rows"></div>
+      <button type="button" id="palette_add">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+        Add color
+      </button>
+    </div>
+    <div class="pal-foot">
+      <p id="palette_error" role="alert"></p>
+      <div class="pal-line">
+        <button id="palette_cancel" type="button">Cancel</button>
+        <button id="palette_save" type="submit" class="pal-primary">Save palette</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+<template id="palette_color_row">
+  <div class="pal-line pal-row">
+    <input type="color" value="#168677">
+    <input type="text" placeholder="#168677" spellcheck="false" autocapitalize="characters" autocomplete="off" required>
+    <button type="button" class="pal-up" title="Move color up">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>
+    </button>
+    <button type="button" class="pal-down" title="Move color down">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+    </button>
+    <button type="button" class="pal-remove" title="Remove color">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></svg>
+    </button>
+  </div>
+</template>
