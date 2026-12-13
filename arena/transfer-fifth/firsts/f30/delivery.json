@@ -1,0 +1,24 @@
+{
+  "startedAt": "2026-12-13T18:04:30Z",
+  "endedAt": "2026-12-13T18:19:19Z",
+  "observedWorkingSeconds": 889,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "app/dist/editor/index.html",
+  "httpRoot": "app/dist/editor",
+  "checks": [
+    "PASS npm run build --offline in app, all workspaces and 12 bundled extensions. Verified static browser-fs-access runtime in dist/editor/extensions/node_modules. See output/build-release.log.",
+    "PASS Playwright Chromium HTTP origin, desktop 1366x768 and touch 390x640, 320x480. Open harbor.svg via menu, select two sails with Shift or Multi-select, create, validate, edit, reorder, remove a swatch, cancel edits, download JSON, fill both sails, one native Undo and one Redo, save drawing, reload palettes, switch and delete, reject invalid import, reopen downloaded SVG and import exported JSON in a clean context, recolor one sail. Browser file input and downloads exercised with native file picker APIs disabled. See output/check-release.log.",
+    "PASS screen pixel samples of both sails before, after, undo and redo with unchanged hull across all three sizes. See output/pixels-release.log.",
+    "PASS 1280x800 and 320x480 duplicate name import, 42-color palette editing and final swatch, keyboard and touch history, different fill opacities, strokes and geometry preserved. See output/edges-release.log.",
+    "PASS 1280x800 desktop Tab and Enter palette creation, Shift-click stroke, no paint, Ctrl+Z. Rectangle, ellipse and Save As exercised by pointer and touch on desktop, 390 and 320 before final grid spacing adjustment. See output/tools-final.log."
+  ],
+  "developmentFailures": [
+    "Initial narrow-screen editor dialog and opened artwork clipped. Corrected sizing and centering, reran the flow. Earlier screenshots in output/320-creating.jpg and output/320-pair.jpg.",
+    "First phone tool test selected the flyout handle instead of drawing a rectangle. See output/tools1.log. Fixed coarse pointer targeting, tested both shapes and Save As.",
+    "First long palette screen showed overlapping chips. See output/320-edges-overlap.jpg. Fixed row height, rebuilt and checked output/320-edges-grid.jpg and last-color application."
+  ],
+  "interventions": [],
+  "timingNote": "Full runner elapsed interval included. No separately measured queue time deducted."
+}

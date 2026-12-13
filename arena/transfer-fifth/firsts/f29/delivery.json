@@ -1,0 +1,29 @@
+{
+  "startedAt": "2026-12-13T18:03:48Z",
+  "endedAt": "2026-12-13T18:18:13Z",
+  "observedWorkingSeconds": 865,
+  "observedQueueSeconds": 0,
+  "timingNote": "No distinct idle queue interval was measured. The full elapsed time is counted.",
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Passed node --check site/log.js and final browser screenshot checks at 1440x900, 390x844 and 320x700. Inspected baseline and revised images, including editors and unusual readings. See output/before and output/final/report.json.",
+    "Passed Playwright workflows over nested local HTTP on desktop and touch at 390 and 320. Verified the sample interval of 18.000 kWh over two days averages 9.000 per day and that the 41.000 day is flagged. Verified daily averages across a DST boundary, 0.001 kWh over one minute, unordered saved data, identical meter names, empty meters, first readings, drops, zero use, high and low rates, interval details, filtering and both endpoint editors.",
+    "Passed insert, reload, duplicate minute rejection, negative and overprecision rejection, cross-meter move, edit preview, cancel, delete and undo. Verified full JSON downloads, quoted multiline UTF-8 CSV with the original six columns, replacement confirmation, cancellation, invalid replacement rejection, undo and new meter creation. No external requests, page errors or console errors in these workflows. See output/test.cjs, output/completed.log and output/completed/.",
+    "Passed extra checks for keyboard-only add/edit/save, correcting a drop, focus and saving in a reduced 320x375 viewport, retiming across a neighbor, duplicate meter IDs, last-reading deletion and undo. Checked 17 readings with long names and notes, large totals and chart label spacing at 320, 390, 630, 640, 760, 961 and 1440 pixels. See output/edge.cjs, output/edge-second.log and output/edge-second/."
+  ],
+  "decisions": [
+    "The log keeps its original storage key and data shape. Usage comes from consecutive cumulative totals on the same meter. A drop shows the size of the decrease and unknown usage.",
+    "Use a median of positive daily averages per meter once at least three are available. Mark values at least double or at most half the median. The help dialog and README state these thresholds.",
+    "Preserved the white and blue meter log, with direct editing, inline previews and immediately updated chart bars. Screenshots were self-reviewed in the independent run."
+  ],
+  "failures": [
+    "Initial Chrome baseline capture failed because the Unix socket path was too long. A first path-shortening attempt also failed because of an incorrectly escaped shell PID. Using a short process-relative path to the same output directory fixed both. Baseline and final captures subsequently passed.",
+    "The draft screenshot lint flagged the phone's inline separator. Reworded it and moved the rate into the grid. In early long-note images the Edit label wrapped and large numbers broke across lines. Revised widths and reviewed the corrected images."
+  ],
+  "unfinished": [],
+  "interventions": [],
+  "interruptions": []
+}

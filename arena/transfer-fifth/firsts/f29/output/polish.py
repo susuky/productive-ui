@@ -1,0 +1,55 @@
+from pathlib import Path
+f=Path('site/log.js')
+s=f.read_text()
+s=s.replace("const phone = matchMedia('(max-width: 630px)')", "const narrowChart = matchMedia('(max-width: 960px)')").replace('phone.', 'narrowChart.')
+s=s.replace("const perDay = n => n > 0 && n < .0005 ? '<0.001' : total(n)", "const perDay = n => n > 0 && n < .0005 ? '<0.001' : total(Math.round(n * 1000) / 1000)")
+s=s.replace("const label = { high:'High', low:'Low', drop:'Total fell', flat:'No change' }[i.kind]", """const label = { high:'High', low:'Low', drop:'Total fell', flat:'No change' }[i.kind]""")
+s=s.replace("const amount = element('strong', '', (i.kind === 'drop' ? '−' : '') + total(Math.abs(i.used)))", "const amount = element('strong', '', i.kind === 'drop' ? 'Check' : total(i.used))")
+s=s.replace("""      const length = element('span', 'length', duration(i.minutes))
+      if (i.rate !== null) length.append(element('span', 'mobile-rate', ' · ' + perDay(i.rate) + '/day'))""","""      const length = element('span', 'length', i.kind === 'drop' ?
+        'Down ' + total(-i.used) + ' kWh' : duration(i.minutes))
+      if (i.rate !== null) length.append(element('span', 'mobile-rate', ' at ' + perDay(i.rate) + '/day'))""")
+s=s.replace("daily.textContent = i.rate === null ? '—' : perDay(i.rate)", "daily.append(element('span', 'rate', i.rate === null ? '—' : perDay(i.rate)))")
+s=s.replace("""    const tr = entries.insertRow()
+    tr.className""", """    const tr = entries.insertRow()
+    tr.dataset.id = r.id
+    tr.className""")
+s=s.replace("""  change({ ...book, meters, readings }, meterId, 'Reading saved.')
+}""","""  change({ ...book, meters, readings }, meterId, 'Reading saved.')
+  const saved = Array.from(byId('entries').rows).find(tr => tr.dataset.id === id)
+  saved.classList.add('saved')
+  saved.querySelector('.edit').focus({preventScroll: true})
+  saved.scrollIntoView({block:'nearest'})
+}""")
+s=s.replace("""  editor.showModal()
+  editor.scrollTop = 0""", """  editor.showModal()
+  editor.scrollTop = 0
+  if (target.value && matchMedia('(pointer: fine)').matches) {
+    byId('total').focus()
+    byId('total').select()
+  }""")
+s=s.replace("""    const n = i.rate >= 100 ? Math.round(i.rate) : i.rate < 0.1 && i.rate > 0 ? '<0.1' : +i.rate.toFixed(1)
+      column.append(element('span', 'bar-label', String(n)))""", """    const n = i.rate >= 100 ? Math.round(i.rate) : i.rate < 0.1 && i.rate > 0 ? '<0.1' : +i.rate.toFixed(1)
+      if (n < 1000 || n === '<0.1') column.append(element('span', 'bar-label', String(n)))""")
+f.write_text(s)
+f=Path('site/log.css')
+s=f.read_text()
+s=s.replace('td.usage .length { display: block; font-size: .81rem; }','td.usage .length { display: block; font-size: .81rem; }\n.reading.drop .length { color: var(--danger); }')
+s=s.replace('button.view:hover strong { text-decoration: underline; }', '''button.view:hover strong { text-decoration: underline; }
+.reading.saved { outline: 2px solid #4580ae; outline-offset: -2px; scroll-margin-block: 48px; }
+.reading.saved:not(:focus-within) { outline: none; }''')
+s=s.replace('grid-template-columns: 1fr 1fr 1fr 44px;', 'grid-template-columns: repeat(3, minmax(0,1fr)) 44px;')
+s=s.replace('td.amount, td.usage, td:first-child { align-self: start; }','''td.amount, td:first-child { align-self: start; }
+  td:first-child { grid-row: 1 / 3; grid-column: 1; }
+  td.amount { grid-row: 1; grid-column: 2; }''')
+s=s.replace('td.usage { padding: 0; display: flex; justify-content: flex-end; }','td.usage { display: contents; }')
+s=s.replace('td.usage .muted { font-size: .8rem; }','td.usage .muted { font-size: .8rem; grid-column: 3; grid-row: 1 / 3; }')
+s=s.replace('button.view { padding: 0; margin: -10px 0 -10px 0;', 'button.view { grid-column: 3; grid-row: 1; padding: 0; margin: -11px 0 -11px 0;')
+s=s.replace('button.view svg { display: none; }','''button.view strong { overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: #a8c3d7; text-underline-offset: 3px; }
+  button.view svg { display: none; }''')
+s=s.replace('.edit-cell { grid-column: 4; grid-row: 1;', '.edit-cell { grid-column: 4; grid-row: 1 / 3;')
+s=s.replace('td.usage .length { position: absolute; right: 49px; top: 35px;', 'td.usage .length { grid-column: 2 / 4; grid-row: 2;')
+s=s.replace('td.average { display: none; }','td.average, .rate { display: none; }')
+s=s.replace('grid-column: 1 / -1; font-size: 0; padding: 0;', 'grid-column: 1 / -1; padding: 0;')
+s=s.replace('grid-template-columns: 1.14fr 1fr .95fr 44px;', 'grid-template-columns: minmax(0,1.14fr) minmax(0,1fr) minmax(0,.95fr) 44px;')
+f.write_text(s)

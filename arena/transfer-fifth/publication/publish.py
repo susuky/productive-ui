@@ -145,6 +145,8 @@ for row in identity:
                           additional=product.get("additional", product.get("supplementary", [])),
                           additionalTransfer=product.get("additionalTransfer"),
                           additionalRegression=product.get("additionalRegression"),
+                          keyboardEvidence=product.get("keyboardEvidence"),
+                          importFlow=product.get("importFlow"),
                           reviewNotes=WEB + folder + "/review.md"),
         screenshots=shots["initial"], activeScreenshots=shots["active"],
         visualVotes=[dict(kind="independent-ai-review", model=protocol["model"],

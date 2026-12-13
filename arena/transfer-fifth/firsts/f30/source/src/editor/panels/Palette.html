@@ -1,0 +1,205 @@
+<style>
+  :host {
+    --ink: #192937;
+    --line: #ccd4dd;
+    --accent: #17558c;
+    --tone: #eaf2fa;
+    color: var(--ink);
+    font: 14px/1.35 system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box }
+  [hidden] { display: none !important }
+  button, select, input {
+    background: white;
+    padding: 0 11px;
+    min-height: 39px;
+    border: 1px solid var(--line);
+    color: inherit;
+    font: inherit;
+    border-radius: 7px;
+    min-width: 0;
+  }
+  button, select, input[type=color] { cursor: pointer; touch-action: manipulation }
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-weight: 580;
+    white-space: nowrap;
+  }
+  button:hover { background: var(--tone) }
+  button:active { background: #dae5f3 }
+  button:disabled { opacity: .34; cursor: default }
+  :focus-visible { outline: 3px solid #1982d8; outline-offset: 1px; z-index: 1 }
+  .row { display: flex; align-items: center; gap: 8px }
+  .icon { width: 40px; flex: none; padding: 0; border: 0; background: transparent }
+  .danger { color: #b3282d }
+  .danger:hover { background: #fff0f0 }
+  .primary { background: var(--accent); color: white; border-color: transparent }
+  .primary:hover { background: #103e69 }
+  .grow { flex: 1 1 auto; min-width: 0 }
+  svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor;
+    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+  #open {
+    min-height: 34px; font-size: 13px; border-color: transparent; margin: 0 5px;
+    padding: 0 10px; background: #f6f8fb; color: #192937;
+  }
+  #open:hover { background: #dbeeff }
+  #open:focus-visible, #js-se-palette button:focus-visible { outline-color: #ffcb48 }
+  #open svg { width: 20px; height: 20px }
+  #js-se-palette {
+    display: flex; padding: 5px 4px; overflow-x: auto; gap: 2px; scrollbar-width: thin;
+    scrollbar-color: #9eafbe transparent; min-width: 0;
+  }
+  .square {
+    position: relative; min-height: 0; background: var(--color); outline-offset: 1px;
+    border: 1px solid rgb(0 0 0 / 12%); height: 100%; padding: 0;
+  }
+  .square[data-rgb=none] {
+    background: linear-gradient(-45deg, white 47%, #cc3035 47% 53%, white 53%);
+  }
+  #js-se-palette .square {
+    flex: 0 0 20px; height: 26px; border: 1px solid rgb(255 255 255 / 24%); border-radius: 3px;
+  }
+  .square:hover { box-shadow: 0 0 0 2px #fff, 0 0 0 3px #163e60; z-index: 1; background-color: var(--color) }
+  .square[aria-pressed=true]::after {
+    content: ''; position: absolute; width: 10px; height: 10px; border-radius: 50%;
+    border: 2px solid white; background: #1a2f40; box-shadow: 0 0 1px 1px #0004;
+  }
+  dialog {
+    position: fixed; inset: auto 12px 53px auto; margin: 0; width: 95vw;
+    max-width: 366px; max-height: 84dvh; padding: 0;
+    color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 12px 44px #0e1a2d45, 0 2px 5px #0e1a2d17; overflow: hidden;
+  }
+  dialog::backdrop { background: #12243711 }
+  dialog[open], #library, form { display: flex; flex-direction: column; min-height: 0 }
+  header, footer { padding: 9px 14px; flex: none }
+  header { border-bottom: 1px solid #e4e9ef }
+  h2 { margin: 0; font: 650 17px/1.2 system-ui,sans-serif }
+  #close { margin-right: -7px }
+  .choose { padding: 12px 14px 6px }
+  select { font-weight: 600; width: 100%; background: #f3f6fa }
+  #swatches {
+    padding: 9px 14px 14px; overflow-y: auto;
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px;
+    grid-auto-rows: clamp(36px, 11vw, 42px); align-content: start;
+  }
+  #swatches .square { height: 100% }
+  footer { border-top: 1px solid #e4e9ef; background: #f7f9fb }
+  #target { color: #475e73; font-size: 12px; font-weight: 580 }
+  footer button { padding: 0 9px; font-size: 13px }
+  #feedback { padding: 8px 14px; background: #e5f6ee; color: #125942; font-size: 13px }
+  #feedback:empty { display: none }
+  #feedback[role=alert] { background: #fff0e7; color: #912c0d }
+  #name { width: 100%; margin-top: 5px }
+  .details { padding: 12px 14px 0; font-size: 13px; font-weight: 580 }
+  .details input { font-size: 15px; font-weight: 450 }
+  #colors { padding: 8px 14px 12px; min-height: 0; overflow: auto }
+  #colors .row { gap: 5px; padding: 4px 0 }
+  input[type=color] { height: 40px; width: 42px; flex: none; padding: 2px }
+  input[type=color]::-webkit-color-swatch-wrapper { padding: 0 }
+  input[type=color]::-webkit-color-swatch { border: 0; border-radius: 5px }
+  .hex { font: 15px ui-monospace, monospace; padding: 0 8px }
+  [aria-invalid=true] { border-color: #c9412b }
+  .move { width: 33px }
+  #add { margin-top: 6px; width: 100%; color: var(--accent); border-style: dashed }
+  #confirm { padding: 14px; overflow-wrap: anywhere }
+  #confirm p { margin: 0 0 16px }
+  #confirm .row { justify-content: flex-end }
+  #remove { background: #b3282d; color: white; border: 0 }
+  @media (max-width: 640px) {
+    #js-se-palette { display: none }
+    #open { min-height: 40px; margin: 0; padding: 0 9px }
+    dialog { inset: auto 8px 8px auto; max-height: 96dvh }
+    dialog::backdrop { background: #12243730 }
+    input, select, .details input, .hex { font-size: 16px }
+    #swatches { gap: 5px }
+    #swatches.custom { grid-template-columns: repeat(5, 1fr); gap: 8px }
+    #colors .row { gap: 3px }
+    #target { max-width: 88px }
+    footer button { padding: 0 8px }
+  }
+  @media (max-height: 410px) {
+    dialog { inset: auto 8px 8px auto; max-height: 96dvh }
+    header, footer, .details { padding-block: 4px }
+  }
+</style>
+<button id="open" class="palette_expand_btn" aria-haspopup="dialog">
+  <svg aria-hidden="true" viewBox="0 0 24 24" stroke="none" style="stroke:none">
+    <rect width="10" height="10" x="1" y="1" rx="3" fill="#EA7752"/>
+    <rect width="10" height="10" x="13" y="1" rx="3" fill="#EEB32B"/>
+    <rect width="10" height="10" x="1" y="13" rx="3" fill="#288A80"/>
+    <rect width="10" height="10" x="13" y="13" rx="3" fill="#496ACA"/>
+  </svg>
+  Palettes
+</button>
+<div id="js-se-palette" role="group" aria-label="Quick colors"></div>
+<dialog id="palette_popup" aria-labelledby="heading">
+  <header class="row">
+    <h2 class="grow" id="heading">Palettes</h2>
+    <button id="new" class="primary" aria-label="New palette">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>New
+    </button>
+    <button id="close" class="icon" aria-label="Close palettes" title="Close">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+  <div id="feedback" role="status"></div>
+  <section id="library">
+    <div class="choose row">
+      <select id="active" class="grow" aria-label="Palette"></select>
+      <button id="edit" aria-label="Edit palette">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16L16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4"/></svg>Edit
+      </button>
+    </div>
+    <div id="swatches" role="group" aria-label="Apply a color"></div>
+    <footer class="row">
+      <span id="target" class="grow"></span>
+      <button id="import" title="Import palette from JSON">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 15V3M7 8l5-5 5 5"/></svg>Import
+      </button>
+      <input type="file" id="file" aria-label="Import palette" accept="application/json,.json" hidden>
+      <button id="export" title="Export palette as JSON">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12M7 10l5 5 5-5"/></svg>Export
+      </button>
+    </footer>
+  </section>
+  <form id="editor" hidden novalidate>
+    <label class="details">Palette name<input id="name" placeholder="Name your palette" autocomplete="off"></label>
+    <div id="colors">
+      <div id="entries"></div>
+      <button type="button" id="add">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Add color
+      </button>
+    </div>
+    <footer class="row">
+      <button type="button" id="delete" class="icon danger" aria-label="Delete palette" title="Delete palette">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7M14 10v7"/></svg>
+      </button>
+      <span class="grow"></span>
+      <button type="button" id="cancel">Cancel</button>
+      <button type="submit" class="primary" id="save">Save palette</button>
+    </footer>
+  </form>
+  <section id="confirm" hidden>
+    <p></p>
+    <div class="row"><button id="keep">Cancel</button><button id="remove">Delete palette</button></div>
+  </section>
+</dialog>
+<template id="color-row">
+  <div class="row">
+    <input type="color">
+    <input class="hex grow" placeholder="#RRGGBB" autocomplete="off" spellcheck="false">
+    <button class="icon move up" type="button" title="Move up">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
+    </button>
+    <button class="icon move down" type="button" title="Move down">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <button class="icon danger" type="button" title="Remove color">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</template>
