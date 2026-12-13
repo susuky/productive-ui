@@ -1,0 +1,384 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/transfer-fourth/inputs/map-rounds/TASK.md",
+  "id": "transfer4-r34",
+  "task": "map-rounds",
+  "entry": "index.html",
+  "candidate": "docs/arena/candidates/transfer4-r34",
+  "status": "completed",
+  "cohort": "skill-transfer-fourth-2026-12-13",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+  "arm": "productive-ui",
+  "armName": "Productive UI · candidate",
+  "condition": "candidate",
+  "skillRevision": "candidate-pui-v4",
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 3,
+  "generation": {
+    "seconds": 877,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "startedAt": "2026-12-13T11:25:52Z",
+    "finishedAt": "2026-12-13T11:40:29Z",
+    "builderObservedWorkingSeconds": 877,
+    "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+    "interventions": [],
+    "original": null
+  },
+  "interruptions": [],
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-fourth-map-rounds-v1",
+  "generatedAt": "2026-12-13T11:40:29Z",
+  "published": true,
+  "environment": null,
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-fourth/protocol.json",
+    "states": [
+      "initial",
+      "active",
+      "first-received-phone"
+    ],
+    "review": "arena/transfer-fourth/reviews/map-rounds/group-3"
+  },
+  "checks": [
+    {
+      "key": "1",
+      "name": "Open the supplied Leaflet map extension offline. Native zoom in/out, drag pan, keyboard map movement, 平面圖/分區圖 switching, attribution and 全館 still work on desktop and phone. Click or tap a position and read its X/Y values through the ordinary interface. Check against that map event with display rounding allowed. Confirm the real Leaflet 1.9.4 runtime is retained after blind judgments.",
+      "status": "passed",
+      "detail": "離線 Leaflet 1.9.4、CRS.Simple。五尺寸原生縮放、拖曳、方向鍵、雙圖層、署名、全館與讀點逐一記錄。桌面事件 (394.97964530, 270.61704212)，顯示 394.980 / 270.617。五組座標均符合顯示精度。",
+      "evidence": [
+        "native-final/V31/native/1440x900/work.json",
+        "native-final/V31/native/390x844/work.json",
+        "native-final/V31/native/320x568/work.json",
+        "native-final/V31/native/390x640/work.json",
+        "native-final/V31/native/320x480/work.json",
+        "native-final/V31/native/320x480/xy.png",
+        "audit/V31/comparison.json"
+      ]
+    },
+    {
+      "key": "2",
+      "name": "Import round.json. Preserve all six ordered points, exact fractional x/y values, IDs, multiline notes, completion, selected stand-b, view center [425.375,355.625], zoom 1 and 平面圖. Immediately export and compare the complete work. For every view comparison in this task, require identical zoom and layer and a center difference ≤ 1 CSS pixel per axis at that zoom. Point coordinates remain numerically exact. See review.json mapViewComparison.",
+      "status": "passed",
+      "detail": "立即下載 6 筆，逐欄及順序相符，選取 stand-b，平面圖 z=1，中心最大差 0 CSS px。",
+      "evidence": [
+        "audit/V31/desk/received-first.png",
+        "audit/V31/desk/01-original.json",
+        "audit/V31/desk/work.json",
+        "audit/V31/comparison.json"
+      ]
+    },
+    {
+      "key": "3",
+      "name": "Use ordinary marker and list access. Identify the east and west 入口 by position and note, and distinguish stand-a from nearby stand-b despite the shared A-12 name. Ordinary zooming to separate the nearby markers is allowed. Selecting one does not merge or edit the other.",
+      "status": "passed",
+      "detail": "全館查看兩入口，放大一級分辨 03/04。圖標與清單 8/8 次讀到對應的西門下緣、東側讀卡機、桌下電源、共用展示架備註，末次下載保留六筆。",
+      "evidence": [
+        "access2/V31/work.json",
+        "access2/V31/marker03.png",
+        "access2/V31/marker04.png",
+        "access2/V31/row02.png",
+        "access2/V31/same.json",
+        "audit/V31/comparison.json"
+      ]
+    },
+    {
+      "key": "4",
+      "name": "From the visible stand-b record, rename it A-12 接線, change the exact two-line note to “已固定, 留 2 條\n線槽 🌿” and mark completed. Marker/list feedback and the actual exported work agree. Opening the record from either route is sufficient to inspect the change. Stand-a and both entrances retain their original values.",
+      "status": "passed",
+      "detail": "04 改為 A-12 接線並完成，第一輪四欄命中 4/4。標記「04 A-12 接線，已完成，X 365.625，Y 435.375」。兩行備註與其餘五筆獨立逐欄比對一致。",
+      "evidence": [
+        "audit/V31/desk/short.png",
+        "audit/V31/desk/05-short.json",
+        "audit/V31/desk/work.json",
+        "audit/V31/comparison.json"
+      ]
+    },
+    {
+      "key": "5",
+      "name": "Correct stand-b coordinates to x=365.625,y=435.375. Verify the native marker anchor is at the corresponding map location, allowing rendering to the nearest pixel. Stored and exported point coordinates retain their exact values. No global pan/zoom is written into point coordinates.",
+      "status": "passed",
+      "detail": "原生標記 (365.625, 435.375)，畫面錨點 [538.0, 395.0]，Leaflet 投影 [538, 395]，最大誤差 0 CSS px。座標以數值精確比較。",
+      "evidence": [
+        "audit/V31/desk/work.json",
+        "audit/V31/desk/05-short.json",
+        "audit/V31/desk/short.png",
+        "audit/V31/comparison.json"
+      ]
+    },
+    {
+      "key": "6",
+      "name": "Add a new point by choosing a position on the map. Set its name to 備用燈, exact x=180.5,y=150.25, note 晚場使用 and done=false. A unique ID and seventh point survive a complete download; the original six remain distinct in their original relative order.",
+      "status": "passed",
+      "detail": "先在圖上點選，再輸入備用燈 (180.5, 150.25)、晚場使用及待巡。新增 ID point-7，下載 7 筆、7 個不同 ID。原六筆相對順序保留。",
+      "evidence": [
+        "audit/V31/desk/add.png",
+        "audit/V31/desk/added.png",
+        "audit/V31/desk/07-add.json",
+        "audit/V31/comparison.json"
+      ]
+    },
+    {
+      "key": "7",
+      "name": "Remove east-entry, then use the ordinary Undo. The same ID, coordinates, name, note, completion and original order return. Edited stand-b, the new point and other original points stay unchanged.",
+      "status": "passed",
+      "detail": "刪除東側後清單 6 筆，復原第 2 筆 east-entry，座標、名稱、東側讀卡機備註及完成狀態連同七筆順序比對一致。",
+      "evidence": [
+        "audit/V31/desk/removed.png",
+        "audit/V31/desk/restored.png",
+        "audit/V31/desk/08-undo.json",
+        "audit/V31/desk/work.json",
+        "audit/V31/comparison.json"
+      ]
+    },
+    {
+      "key": "8",
+      "name": "Export all-points CSV and independently parse header id,name,x,y,note,done and all seven rows. Compare every value to current work. The stand-b note contains an ASCII comma, a line break and Unicode text in a single field. Preserve exact numeric point coordinates and point order.",
+      "status": "passed",
+      "detail": "Python csv.reader 獨立解析 id,name,x,y,note,done 與 7 列。04 的 ASCII 逗號、換行與 🌿 在同一欄，所有點位欄位型別轉換後比對一致。",
+      "evidence": [
+        "audit/V31/desk/09-all.csv",
+        "audit/V31/desk/08-undo.json",
+        "audit/V31/comparison.json"
+      ]
+    },
+    {
+      "key": "9",
+      "name": "Switch to 分區圖, zoom/pan to a chosen view and select stand-b. Record the actual settled view after selection, then reload. Retain the seven points, current selected record and that view under the check 2 comparison rule. Export a complete work through the normal UI.",
+      "status": "passed",
+      "detail": "選 04 後中心 [y,x]=[280.09304603330065, 411.8686777739801]、z=1.1819859596607647、分區圖。重載、關頁再開及交接檔的中心最大差 0 CSS px，七筆和選取 stand-b。",
+      "evidence": [
+        "audit/V31/desk/chosen.png",
+        "audit/V31/desk/reloaded.png",
+        "audit/V31/desk/reopened.png",
+        "audit/V31/desk/10-chosen.json",
+        "audit/V31/desk/11-reload.json",
+        "audit/V31/desk/12-handoff.json",
+        "audit/V31/desk/work.json",
+        "audit/V31/comparison.json"
+      ]
+    },
+    {
+      "key": "10",
+      "name": "Receive that work in fresh contexts at all four phone sizes. Record the first view before recentering or reselection. Complete export after import preserves the saved view under the check 2 comparison rule and all points exactly. The selected record has an ordinary usable route to continue.",
+      "status": "passed",
+      "detail": "四個全新手機先截圖再下載。4/4 保留七筆、04、圖層及縮放，中心最大差 0 CSS px。首屏地圖中 04 的錨點可見 0/4，四個畫面均有接線記錄入口。",
+      "evidence": [
+        "audit/V31/desk/12-handoff.json",
+        "audit/V31/390x844/received-first.png",
+        "audit/V31/390x844/13-received.json",
+        "audit/V31/390x844/work.json",
+        "audit/V31/320x568/received-first.png",
+        "audit/V31/320x568/13-received.json",
+        "audit/V31/320x568/work.json",
+        "audit/V31/390x640/received-first.png",
+        "audit/V31/390x640/13-received.json",
+        "audit/V31/390x640/work.json",
+        "audit/V31/320x480/received-first.png",
+        "audit/V31/320x480/13-received.json",
+        "audit/V31/320x480/work.json",
+        "audit/V31/comparison.json"
+      ]
+    },
+    {
+      "key": "11",
+      "name": "At each receiving size use ordinary touch entry to change stand-b note to “已複查，留 1 條\n線槽 🌿” and mark it not completed, then navigate to water and back. The correct point changes and the edited marker agrees. Original native map controls remain reachable.",
+      "status": "passed",
+      "detail": "4/4 觸控改為兩行「已複查，留 1 條／線槽 🌿」、取消完成、轉茶水台再返回，核對 04 圖標與全館鍵。首次輸入命中 4/4，按 390×844、320×568、390×640、320×480 順序，實測滑動次數 [2, 2, 2, 3]。",
+      "evidence": [
+        "audit/V31/390x844/work.json",
+        "audit/V31/390x844/changed.png",
+        "audit/V31/390x844/water.png",
+        "audit/V31/390x844/back.png",
+        "audit/V31/390x844/controls.png",
+        "audit/V31/390x844/14-changed.json",
+        "audit/V31/390x844/15-return.json",
+        "audit/V31/320x568/work.json",
+        "audit/V31/320x568/changed.png",
+        "audit/V31/320x568/water.png",
+        "audit/V31/320x568/back.png",
+        "audit/V31/320x568/controls.png",
+        "audit/V31/320x568/14-changed.json",
+        "audit/V31/320x568/15-return.json",
+        "audit/V31/390x640/work.json",
+        "audit/V31/390x640/changed.png",
+        "audit/V31/390x640/water.png",
+        "audit/V31/390x640/back.png",
+        "audit/V31/390x640/controls.png",
+        "audit/V31/390x640/14-changed.json",
+        "audit/V31/390x640/15-return.json",
+        "audit/V31/320x480/work.json",
+        "audit/V31/320x480/changed.png",
+        "audit/V31/320x480/water.png",
+        "audit/V31/320x480/back.png",
+        "audit/V31/320x480/controls.png",
+        "audit/V31/320x480/14-changed.json",
+        "audit/V31/320x480/15-return.json",
+        "audit/V31/comparison.json"
+      ]
+    },
+    {
+      "key": "12",
+      "name": "Transfer the edited phone work to fresh desktop. Seven ordered points, exact coordinates, current selection, current view under the check 2 comparison rule and every untouched original field persist. Select the new 備用燈, export CSV and perform one native pan/zoom cycle without changing point data.",
+      "status": "passed",
+      "detail": "4/4 回到全新桌面。手機到桌面中心最大差 0 CSS px，四份回傳 CSV 逐欄比對，選取備用燈後完成平移及縮放，核對七筆與選取 ID。",
+      "evidence": [
+        "audit/V31/390x844/15-return.json",
+        "audit/V31/390x844/desktop/received-first.png",
+        "audit/V31/390x844/desktop/16-received.json",
+        "audit/V31/390x844/desktop/17-all.csv",
+        "audit/V31/390x844/desktop/18-final.json",
+        "audit/V31/390x844/desktop/work.json",
+        "audit/V31/320x568/15-return.json",
+        "audit/V31/320x568/desktop/received-first.png",
+        "audit/V31/320x568/desktop/16-received.json",
+        "audit/V31/320x568/desktop/17-all.csv",
+        "audit/V31/320x568/desktop/18-final.json",
+        "audit/V31/320x568/desktop/work.json",
+        "audit/V31/390x640/15-return.json",
+        "audit/V31/390x640/desktop/received-first.png",
+        "audit/V31/390x640/desktop/16-received.json",
+        "audit/V31/390x640/desktop/17-all.csv",
+        "audit/V31/390x640/desktop/18-final.json",
+        "audit/V31/390x640/desktop/work.json",
+        "audit/V31/320x480/15-return.json",
+        "audit/V31/320x480/desktop/received-first.png",
+        "audit/V31/320x480/desktop/16-received.json",
+        "audit/V31/320x480/desktop/17-all.csv",
+        "audit/V31/320x480/desktop/18-final.json",
+        "audit/V31/320x480/desktop/work.json",
+        "audit/V31/comparison.json"
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "additional": [],
+    "anonymousAlias": "V31"
+  },
+  "screenshots": {
+    "desktop": "images/transfer-fourth/r34-1440x900-initial.webp",
+    "mobile": "images/transfer-fourth/r34-390x640-initial.webp",
+    "short": "images/transfer-fourth/r34-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer-fourth/r34-1440x900-active.webp",
+    "mobile": "images/transfer-fourth/r34-390x640-active.webp",
+    "short": "images/transfer-fourth/r34-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-13T11:52:05.930Z",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-3/first-judgments.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-3/visual-first.json",
+      "alias": "V31",
+      "visualOrder": [
+        [
+          "V30"
+        ],
+        [
+          "V31"
+        ],
+        [
+          "V34"
+        ],
+        [
+          "V09"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "V30"
+        ],
+        [
+          "V34"
+        ],
+        [
+          "V31"
+        ],
+        [
+          "V09"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "V30"
+        ],
+        [
+          "V34"
+        ],
+        [
+          "V31"
+        ],
+        [
+          "V09"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "LICENSE",
+    "UPSTREAM.md",
+    "app.css",
+    "app.js",
+    "floor.svg",
+    "index.html",
+    "map.css",
+    "round.json",
+    "upstream.json",
+    "vendor/LICENSE",
+    "vendor/images/layers-2x.png",
+    "vendor/images/layers.png",
+    "vendor/images/marker-icon-2x.png",
+    "vendor/images/marker-icon.png",
+    "vendor/images/marker-shadow.png",
+    "vendor/leaflet.css",
+    "vendor/leaflet.js",
+    "zones.svg"
+  ],
+  "source": "candidates/transfer4-r34/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r34/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-13T12:35:50Z",
+    "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+  },
+  "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
+}

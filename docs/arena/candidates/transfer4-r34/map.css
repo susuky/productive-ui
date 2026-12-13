@@ -1,0 +1,89 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root {
+  --ink:#1d3336;--text:#536967;--accent:#07675e;--bright:#107b69;--line:#dce5e1;
+  --shadow:0 2px 6px #19372a12,0 0 0 1px #344f451c;
+  --font:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif
+}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;font:1rem/1.46 var(--font);color:var(--ink);font-variant-numeric:tabular-nums;background:white}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1{font-size:1.32rem;letter-spacing:.035em}
+h2{font-size:1.2rem}h3{font-size:1.04rem}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:8px 14px;border-radius:9px;line-height:1.35;font-weight:600;font-size:.9375rem}
+button:hover{background:#eff5f2}
+button:active{background:#dbe9e4}
+:focus-visible,#map :focus-visible,#map:focus-visible{outline:3px solid #2074cd;outline-offset:2px}
+#map:focus-visible{outline-offset:-4px}
+i[data-icon],.icon{display:inline-flex;align-items:center;pointer-events:none;flex:none}
+.icon{width:19px;height:19px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.primary{background:var(--accent);color:white}
+.primary:hover{background:#034d49}
+.outline{border:1px solid #a0b3ae;background:white}
+.quiet{color:var(--accent)}
+.topbar{display:flex;align-items:center;padding:13px 24px;border-bottom:1px solid #cdd9d4;gap:18px;position:relative;z-index:10;background:white;flex-wrap:wrap}
+.brand,.files,#storage,.row{display:flex;align-items:center}
+.brand{gap:12px}
+.subtitle{padding-left:16px;border-left:1px solid #cdd8d5;color:var(--text);font-size:.97rem;margin-left:4px}
+#storage{margin-left:auto;gap:6px;font-size:.8125rem;color:var(--text)}
+#storage .icon{color:var(--accent);width:17px}
+#storage button{padding:5px;color:#9b3423;font-size:.875rem}
+.files{gap:10px;position:relative}
+#export{gap:0}
+#export [data-icon=download]{margin-right:6px}
+#export [data-icon=down]{margin-left:5px}
+#export [data-icon=down] svg{width:15px}
+#choices{position:absolute;right:0;top:calc(100% + 6px);width:min(18rem,94vw);background:white;padding:6px;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 26px #19352d21;max-height:75dvh;overflow:auto}
+#choices button{width:100%;text-align:left;justify-content:flex-start;gap:12px;padding:13px 12px}
+#choices .icon{color:var(--accent);width:22px;height:22px}
+#choices b{color:var(--accent);font-size:.87em}
+#choices small{display:block;margin-top:4px;color:var(--text);font-weight:400;font-size:.81rem}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,28vw,430px);flex:1;min-height:0}
+#canvas{position:relative;isolation:isolate;min-height:0;min-width:0}
+#map{position:absolute;inset:0;z-index:0;background-color:#eeece5;background-image:radial-gradient(#c9ccc0 .85px,transparent 1px);background-size:16px 16px;font:normal .94rem/1.4 var(--font)}
+#map .leaflet-image-layer{filter:drop-shadow(0 3px 10px #273e3314)}
+#home,#map .leaflet-control-layers,#map .leaflet-bar,#pick,#location{background:white;box-shadow:var(--shadow);border:none;border-radius:10px;color:var(--ink)}
+#home,#pick,#location{position:absolute;z-index:1}
+#home{top:16px;right:16px;min-height:46px}
+#home:hover{background:#f7faf8}
+#map .leaflet-control-layers{margin:16px;padding:4px;font-size:.9rem}
+#map .leaflet-control-layers-base{display:flex}
+#map .leaflet-control-layers label{position:relative;font-size:inherit;cursor:pointer}
+#map .leaflet-control-layers label span{display:flex;min-height:38px;align-items:center;padding:5px 14px;font-weight:600;color:var(--text);border-radius:7px}
+#map .leaflet-control-layers input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#map .leaflet-control-layers input:checked+span{background:#d9eee6;color:#075b51}
+#map .leaflet-control-layers input:focus-visible+span{outline:3px solid #2074cd}
+#map .leaflet-bar{margin:74px 16px 0 0}
+#map .leaflet-bar a{color:var(--ink);width:44px;height:44px;display:grid;place-items:center;line-height:1;border-bottom-color:var(--line)}
+#map .leaflet-bar a:first-child{border-radius:10px 10px 0 0}
+#map .leaflet-bar a:last-child{border-radius:0 0 10px 10px}
+#map .leaflet-bar a.leaflet-disabled{color:#637375;background:#ebefeb}
+#map .leaflet-control-attribution{font-size:.75rem;color:#4b5e57;line-height:24px;padding:0 7px;border-top-left-radius:6px}
+#map .leaflet-control-attribution a{color:#085f6b;display:inline-block}
+#location,#pick{bottom:26px;left:16px;display:flex;align-items:center;padding:4px;gap:4px;max-width:calc(100% - 32px);flex-wrap:wrap}
+#location button,#pick button{min-height:40px;font-size:.87rem}
+#position{font-size:.86rem;font-weight:600;padding:0 9px;overflow-wrap:anywhere}
+#clear{width:40px;padding:0}
+#here{color:var(--accent)}
+#canvas.picking #map{cursor:crosshair}
+#canvas.picking:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:19px;height:19px;border:2px solid white;border-radius:50%;box-shadow:0 0 0 2px var(--accent);background:var(--accent);pointer-events:none}
+.point-marker{display:grid;place-items:center;background:none;border:0}
+.badge{border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;font-size:.82rem;font-weight:750;background:#fbece3;color:#8d3917;flex:none}
+.done .badge{color:var(--accent);background:#d9efe6}
+.point-marker .badge{background:#ac481e;color:white;width:34px;height:34px;border:2px solid white;box-shadow:0 1px 5px #3e342e50;position:relative;z-index:1}
+.point-marker.done .badge{background:var(--accent);color:white}
+.point-marker.done .tick{position:absolute;bottom:-4px;right:-5px;border-radius:50%;background:white;color:var(--accent);box-shadow:0 1px 4px #0002}
+.point-marker .tick .icon{display:block;width:16px;height:16px;stroke-width:3}
+.point-marker.active .badge{outline:3px solid var(--ink);outline-offset:1px}
+.point-marker:hover .badge{box-shadow:0 0 0 6px #234a4333}
+.point-marker .stem{position:absolute;left:22px;top:22px;pointer-events:none;overflow:visible;width:1px;height:1px}
+.cursor-pin{background:#fff;border-radius:50%;border:4px solid #176860;box-shadow:0 0 0 5px #12645238;pointer-events:none}
+#map .point-marker .stem {z-index:0}
+#map .leaflet-control-layers-expanded {padding:4px}
+#map .leaflet-control-layers label > span {padding:0}
+#map .leaflet-control-layers label span span {padding:5px 14px}
+#map .leaflet-control-layers label {margin:0;line-height:1.3}
+#map .leaflet-control-layers-list {padding:0;margin:0}
+#map .leaflet-control-layers input {width:14px;left:1px}

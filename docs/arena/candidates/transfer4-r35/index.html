@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>校正曲線工作台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./responsive.css">
+<script defer src="./analysis.js"></script>
+<script defer src="./charts.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#006e63"/><path d="m7 27 22-18" stroke="#dcfff7" stroke-width="2.1" stroke-linecap="round"/><g fill="#91edcd"><circle cx="10" cy="16" r="2.35"/><circle cx="19" cy="24" r="2.35"/></g><circle cx="22" cy="14.8" r="3.3" fill="white" stroke="#006e63" stroke-width="1.6"/></svg>
+  <h1>校正曲線工作台</h1>
+ </div>
+ <div class="project">
+  <button id="rename" title="重新命名分析"><b id="name"></b><i data-icon="pen"></i></button>
+  <div id="local" role="status">已存於本機</div>
+ </div>
+ <nav aria-label="工作檔">
+  <button id="help" title="使用說明" aria-label="使用說明"><i data-icon="help"></i></button>
+  <button id="undo" disabled aria-label="復原"><i data-icon="undo"></i></button>
+  <button id="redo" disabled aria-label="重做"><i data-icon="undo"></i></button>
+  <span class="sep"></span>
+  <button id="new" aria-label="新增分析"><i data-icon="plus"></i><span>新增分析</span></button>
+  <button id="open" aria-label="開啟工作檔"><i data-icon="folder"></i><span>開啟工作檔</span></button>
+  <button id="save" class="primary" aria-label="儲存工作檔"><i data-icon="save"></i><span>儲存工作檔</span></button>
+ </nav>
+</header>
+<main>
+ <article id="graphs">
+  <div class="top">
+   <h2><i data-icon="chart"></i>校正曲線</h2>
+   <div class="legend"><span><b class="line"></b>擬合線</span><span><b class="dot"></b>標準品</span><button id="showUnknown" aria-pressed="true" title="顯示或隱藏未知樣本"><b class="diamond"></b>未知樣本</button></div>
+  </div>
+  <div class="stats">
+   <div><span>線性擬合方程式</span><strong id="equation">—</strong></div>
+   <div><span>決定係數 R²</span><strong id="rsq">—</strong></div>
+  </div>
+  <div class="plothead">響應值 (AU)</div>
+  <div id="fit" class="plot" role="group" aria-label="濃度與響應值擬合圖"></div>
+  <div class="top residuals">
+   <h2><i data-icon="res"></i>殘差圖</h2>
+   <span id="largest"></span>
+  </div>
+  <div class="plothead">殘差 (AU)</div>
+  <div id="residual" class="plot" role="group" aria-label="量測響應值減去擬合響應值"></div>
+ </article>
+ <article id="standards" class="sheet">
+ <div class="top">
+  <h2><b class="dot"></b>標準品<span id="standardCount" class="count"></span></h2>
+  <div class="tools">
+   <button data-import="standards" aria-label="匯入標準品 CSV"><i data-icon="up"></i>匯入 CSV</button>
+   <button data-export="standards"  aria-label="匯出標準品 CSV"><i data-icon="down"></i>匯出 CSV</button>
+  </div>
+ </div>
+ <div class="scroll">
+  <table aria-label="標準品">
+   <colgroup><col class="include"><col class="id"><col><col class="conc"><col class="observed"><col class="err"></colgroup>
+   <thead><tr><th class="include">納入</th><th class="id">ID</th><th>名稱</th><th class="num">濃度<small>mg/L</small></th><th class="num measured"><i data-icon="pen"></i>響應值<small>AU</small></th><th class="num">殘差<small>AU</small></th></tr></thead>
+   <tbody></tbody>
+  </table>
+  <div class="empty" hidden><strong>拖曳標準品 CSV 到這裡</strong><code>id,label,concentration,response,included</code><a href="./samples/standards.csv" download>下載範例</a></div>
+ </div>
+</article>
+<input type="file" hidden accept=".csv,text/csv" id="standardsFile">
+ <article id="unknowns" class="sheet">
+ <div class="top">
+  <h2><b class="diamond"></b>未知樣本<span id="unknownCount" class="count"></span></h2>
+  <div class="tools">
+   <button data-import="unknowns" aria-label="匯入未知樣本 CSV"><i data-icon="up"></i>匯入 CSV</button>
+   <button data-export="unknowns" class="accent" aria-label="匯出未知樣本結果 CSV"><i data-icon="down"></i>匯出結果</button>
+  </div>
+ </div>
+ <div class="scroll">
+  <table aria-label="未知樣本">
+   <colgroup><col class="uid"><col><col class="observed"><col class="result"></colgroup>
+   <thead><tr><th>ID</th><th>名稱</th><th class="num measured"><i data-icon="pen"></i>響應值<small>AU</small></th><th class="num">濃度<small>mg/L</small></th></tr></thead>
+   <tbody></tbody>
+  </table>
+  <div class="empty" hidden><strong>拖曳未知樣本 CSV 到這裡</strong><code>id,label,response</code><a href="./samples/unknowns.csv" download>下載範例</a></div>
+ </div>
+</article>
+<input type="file" hidden accept=".csv,text/csv" id="unknownsFile">
+</main>
+<input type="file" hidden accept=".json,application/json" id="workFile">
+<div id="tip" role="tooltip" hidden></div>
+<div id="notice" role="status" hidden><span></span><button aria-label="關閉訊息"><i data-icon="close"></i></button></div>
+<dialog id="action">
+ <form>
+  <div class="top"><h2></h2><button type="button" class="dismiss" aria-label="關閉"><i data-icon="close"></i></button></div>
+  <label>分析名稱<input id="workName" type="text" maxlength="100" required autocomplete="off"></label>
+  <p id="newInfo">建立後會取代本機目前的分析。若要保留這份資料，請先儲存工作檔。</p>
+  <footer><button type="button" id="demo">載入範例</button><button class="dismiss" type="button">取消</button><button class="primary" type="submit"></button></footer>
+ </form>
+</dialog>
+<dialog id="guide">
+ <div class="top"><h2>使用說明</h2><button class="dismiss" aria-label="關閉"><i data-icon="close"></i></button></div>
+ <section>
+  <h3>匯入量測資料</h3><p>新增空白分析後，在各表匯入 UTF-8 CSV，或把檔案拖到表格。匯入會取代該表，ID 必須唯一。響應值單位為 AU，濃度單位為 mg/L。</p>
+  <p><a href="./samples/standards.csv" download>標準品範例</a>　included 填 true 或 false</p><code>id,label,concentration,response,included</code>
+  <p><a href="./samples/unknowns.csv" download>未知樣本範例</a></p><code>id,label,response</code>
+  <h3>檢查擬合</h3><p>點選圖上的標準品或切換「納入」即可排除或還原。以納入點做最小平方法線性迴歸，自由估計截距。殘差為量測響應值減去擬合值，橘色標出絕對殘差最大值。</p>
+  <p>未知濃度 =（響應值 − 截距）÷ 斜率。超出納入標準品濃度範圍的結果會標示「外推」。點圖例的「未知樣本」可隱藏或顯示樣本點。</p>
+  <h3>修正與保存</h3><p>編輯響應值後按 Enter 套用，Esc 取消。用 Ctrl / ⌘ + Z 復原，或點修正值旁的箭頭還原原始量測值。</p>
+  <p>目前的分析會自動存於此瀏覽器。按「儲存工作檔」下載 JSON，可在另一部裝置開啟。「匯出結果」下載未知樣本濃度 CSV。</p>
+ </section>
+</dialog>
+</body>
+</html>

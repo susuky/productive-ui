@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calibra · 校正曲線工作台</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="workspace.css">
+<script defer src="analysis.js"></script>
+<script defer src="workspace.js"></script>
+<script defer src="plot.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img alt="" src="mark.svg" width="32" height="32">Calibra</div>
+  <div class="fileline">
+    <button id="rename" title="重新命名分析"><span id="name"></span><i data-icon="edit"></i></button>
+    <span id="saved" role="status"></span>
+  </div>
+  <nav class="actions" aria-label="分析工具">
+    <button id="undo" class="icon" title="復原 (Ctrl+Z)" aria-label="復原"><i data-icon="undo"></i></button>
+    <button id="redo" class="icon" title="重做 (Ctrl+Shift+Z)" aria-label="重做"><i data-icon="redo"></i></button>
+    <span class="divider"></span>
+    <button id="new"><i data-icon="plus"></i>新增分析</button>
+    <button id="open"><i data-icon="open"></i>開啟工作檔</button>
+    <button id="save"><i data-icon="save"></i>儲存工作檔</button>
+  </nav>
+</header>
+<input type="file" id="workfile" aria-label="開啟工作檔 JSON" accept=".json,application/json" hidden>
+<input type="file" id="stdfile" aria-label="匯入標準品 CSV" accept=".csv,text/csv" hidden>
+<input type="file" id="unkfile" aria-label="匯入未知樣本 CSV" accept=".csv,text/csv" hidden>
+<main>
+<section class="plot surface" aria-labelledby="title">
+  <div class="sectionhead">
+    <h1 id="title">校正曲線</h1>
+    <button id="about" class="text small">線性擬合<i data-icon="info"></i></button>
+    <div class="legend"><span><b class="dot"></b>實測值</span><span><b class="stroke"></b>擬合線</span><span id="exkey" hidden><b class="cross">×</b>已排除</span></div>
+  </div>
+  <div id="stats" aria-live="polite"></div>
+  <div class="charthead"><span>響應 (AU)</span><span class="hint"><i data-icon="cursor"></i>點選資料點可排除或納回</span></div>
+  <div id="curve" class="chart"></div>
+  <div class="charthead resid"><h2>殘差圖 <small>AU</small></h2><span id="resInfo"></span></div>
+  <div id="deviations" class="chart"></div>
+  <div class="axis">濃度 (mg/L)</div>
+  <div id="tooltip" hidden></div>
+</section>
+<div class="data">
+  <section class="surface std" aria-labelledby="standardsHead">
+    <div class="sectionhead">
+      <h2 id="standardsHead">標準品</h2><span class="count" id="countstd"></span>
+      <div class="local">
+        <button id="addstd" aria-label="新增標準品" title="新增標準品" class="icon"><i data-icon="plus"></i></button>
+        <button id="importstd" title="匯入標準品 CSV"><i data-icon="up"></i>匯入 CSV</button>
+        <button id="exportstd" title="匯出標準品 CSV"><i data-icon="down"></i>匯出 CSV</button>
+      </div>
+    </div>
+    <div class="scroller" id="stdscroll">
+    <table id="standards" aria-label="標準品">
+      <colgroup><col class="include"><col class="ident"><col><col class="conc"><col class="resp"><col class="errorcol"></colgroup>
+      <thead><tr>
+        <th class="center">納入</th><th class="idcol">ID</th><th>名稱</th>
+        <th>濃度 <span>mg/L</span></th><th>響應 <span>AU</span></th><th>殘差 <span>AU</span></th>
+      </tr></thead><tbody></tbody>
+    </table>
+    </div>
+    <div id="emptyStd" class="empty" hidden>
+      <span>標準品 CSV 欄位</span>
+      <span>id, label, concentration, response, included</span>
+      <a href="samples/standards.csv" download>下載範例</a>
+    </div>
+  </section>
+  <section class="surface unk" aria-labelledby="unknownsHead">
+    <div class="sectionhead">
+      <h2 id="unknownsHead">未知樣本</h2><span class="count" id="countunk"></span>
+      <div class="local">
+        <button id="addunk" aria-label="新增未知樣本" title="新增未知樣本" class="icon"><i data-icon="plus"></i></button>
+        <button id="importunk" title="匯入未知樣本 CSV"><i data-icon="up"></i>匯入 CSV</button>
+        <button id="exportunk" class="primary" title="匯出未知樣本結果 CSV"><i data-icon="down"></i>匯出結果</button>
+      </div>
+    </div>
+    <div class="scroller" id="unkscroll">
+    <table id="unknowns" aria-label="未知樣本">
+      <colgroup><col class="unkid"><col><col class="unkresp"><col class="result"></colgroup>
+      <thead><tr>
+        <th class="idcol">ID</th><th>名稱</th><th>響應 <span>AU</span></th><th>推算濃度 <span>mg/L</span></th>
+      </tr></thead><tbody></tbody>
+    </table>
+    </div>
+    <div id="emptyUnk" class="empty" hidden>
+      <span>未知樣本 CSV 欄位</span>
+      <span>id, label, response</span>
+      <a href="samples/unknowns.csv" download>下載範例</a>
+    </div>
+  </section>
+</div>
+</main>
+<dialog id="dialog" aria-labelledby="modalTitle">
+<form id="dialogForm">
+  <div class="dhead"><h2 id="modalTitle"></h2><button type="button" class="icon" id="close" aria-label="關閉"><i data-icon="close"></i></button></div>
+  <div id="detail"></div>
+  <p role="alert" id="problem" hidden></p>
+  <div class="foot">
+    <button id="extra" type="button" hidden></button>
+    <button id="cancel" type="button">取消</button>
+    <button id="confirm" class="primary" type="submit">確定</button>
+  </div>
+</form>
+</dialog>
+<div id="flash" role="status" hidden></div>
+</body>
+</html>

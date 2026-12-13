@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>活動報到台</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="icon" href="data:,">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="ticket" viewBox="0 0 24 24"><path d="M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6z"/><path d="m7 12 2 2 4-4m4-4v1m0 4v2m0 4v1"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h9a7 7 0 0 1 7 7v1"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2.5 18V5a1 1 0 0 1 1-1H9l3 3h8a1 1 0 0 1 1 1v3M2.5 19 5 11h17L20 19z"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M3 14v5a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 14v5a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-5"/></symbol>
+    <symbol id="table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.2 15.2 5.3 5.3"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><path d="M4 3h16v12l-6 6H4zM14 21v-6h6M8 8h8m-8 4h4"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="M4 15 16 3l5 5-12 12-6 1zM13 6l5 5"/></symbol>
+  </svg>
+
+  <main>
+    <section id="welcome" aria-labelledby="startTitle" hidden>
+      <div class="welcomeCard">
+        <div class="art">
+          <svg aria-hidden="true" viewBox="0 0 352 222" fill="none">
+            <circle cx="187" cy="120" r="95" fill="#1d5156"/>
+            <g transform="rotate(12 167 111)">
+              <path fill="#ffcf64" d="M56 49q0-9 9-9h206q9 0 9 9v40a10 10 0 0 0 0 20v40q0 9-9 9H65q-9 0-9-9v-40a10 10 0 0 0 0-20z"/>
+              <path stroke="#815612" stroke-dasharray="4 5" stroke-width="2" d="M212 40v118"/>
+            </g>
+            <g transform="rotate(-10 172 124)">
+              <path fill="#f8fcf5" d="M60 68q0-9 9-9h214q9 0 9 9v44a10 10 0 0 0 0 20v44q0 9-9 9H69q-9 0-9-9v-44a10 10 0 0 0 0-20z"/>
+              <path fill="#c2efe0" d="M60 68q0-9 9-9h49v126H69q-9 0-9-9v-44a10 10 0 0 0 0-20z"/>
+              <path stroke="#458a81" stroke-dasharray="4 5" stroke-width="2" d="M118 59v126"/>
+              <path stroke="#124b50" stroke-width="3" d="M81 82h16m-16 7h16m-16 4h16m-16 8h16m-16 11h16m-16 6h16m-16 13h16m-16 4h16m-16 5h16m-16 11h16m-16 6h16"/>
+              <path stroke="#124b50" stroke-width="6" d="M81 106h16m-16 18h16m-16 22h16m-16 17h16"/>
+              <path stroke="#184449" stroke-width="8" stroke-linecap="round" d="M143 91h48"/>
+              <path stroke="#a6c5bf" stroke-linecap="round" stroke-width="5" d="M143 111h98m-98 12h69"/>
+              <path fill="#13a488" d="M138 145h54v17h-54z"/>
+              <circle cx="259" cy="154" r="34" fill="#007866" stroke="#f8fcf5" stroke-width="5"/>
+              <path d="m245 153 10 10 18-19" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <path d="m42 65 3 10 10 3-10 3-3 10-3-10-10-3 10-3zM289 14l4 12 11 3-11 4-4 11-4-11-11-4 11-3z" fill="#ffcf64"/>
+          </svg>
+        </div>
+        <div class="intro">
+          <h1 id="startTitle">活動報到台</h1>
+          <p>匯入 JSON 活動檔，接續報到進度。</p>
+          <div id="startActions">
+            <div id="loadActions">
+              <button id="import" class="primary"><svg aria-hidden="true"><use href="#up"/></svg>匯入活動</button>
+              <button id="sample" class="secondary"><svg aria-hidden="true"><use href="#ticket"/></svg>開啟示範活動</button>
+              <p id="fileError" class="error" role="alert" hidden></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="desk" hidden>
+      <header id="bar">
+        <div class="shell top">
+          <div class="logo"><svg aria-hidden="true"><use href="#ticket"/></svg></div>
+          <div class="event">
+            <h1 id="eventName"></h1>
+            <div class="count"><span id="progress"></span><span class="meter"><i></i></span></div>
+          </div>
+          <button type="button" id="undo">
+            <svg aria-hidden="true"><use href="#back"/></svg>
+            <span><strong id="undoLabel">復原</strong><span id="target"></span></span>
+          </button>
+          <button id="files" aria-haspopup="dialog" aria-label="活動檔案與匯出"><svg aria-hidden="true"><use href="#folder"/></svg>檔案</button>
+        </div>
+      </header>
+      <p id="storageError" class="shell error" role="alert" hidden></p>
+      <div class="shell layout">
+        <section class="list" aria-label="來賓名單">
+          <div class="filters">
+            <div class="find">
+              <div class="search">
+                <svg aria-hidden="true"><use href="#search"/></svg>
+                <input id="query" type="search" aria-label="搜尋姓名、單位或票號" placeholder="搜尋姓名、單位或票號" autocomplete="off" enterkeyhint="search">
+                <button id="clear" aria-label="清除搜尋" hidden><svg aria-hidden="true"><use href="#close"/></svg></button>
+              </div>
+              <div class="session">
+                <svg aria-hidden="true"><use href="#clock"/></svg>
+                <select id="session" aria-label="場次"></select>
+                <svg aria-hidden="true"><use href="#chevron"/></svg>
+              </div>
+            </div>
+            <div id="status" role="group" aria-label="報到狀態">
+              <button data-status="all">全部 <span></span></button>
+              <button data-status="waiting">未報到 <span></span></button>
+              <button data-status="done">已報到 <span></span></button>
+            </div>
+          </div>
+          <p id="summary" class="sr" role="status"></p>
+          <ul id="rows"></ul>
+          <div id="noResults" hidden>
+            <svg aria-hidden="true"><use href="#search"/></svg>
+            <h2 id="noTitle"></h2>
+            <button id="reset" class="secondary">清除篩選</button>
+          </div>
+        </section>
+        <aside id="inspector" aria-label="來賓資料">
+          <div id="choose">
+            <svg aria-hidden="true"><use href="#ticket"/></svg>
+            <p>選擇來賓，查看或編輯資料</p>
+          </div>
+          <form id="editor" hidden>
+            <div class="pass">
+              <div class="passTop">
+                <span id="ticketNo" class="code"></span>
+                <span id="when"></span>
+                <button id="cancel" type="button" aria-label="關閉來賓資料"><svg aria-hidden="true"><use href="#close"/></svg></button>
+              </div>
+              <h2 id="person"></h2>
+              <div id="context"></div>
+              <p id="outside" hidden>這位來賓在目前的篩選範圍外</p>
+            </div>
+            <div class="editBody">
+              <label class="check"><input type="checkbox" id="checked">已報到</label>
+              <label class="notes" for="notes">備註</label>
+              <textarea id="notes" rows="4" placeholder="輸入來賓備註"></textarea>
+            </div>
+            <div class="actions">
+              <p id="saveError" class="error" role="alert" hidden></p>
+              <button type="button" id="revert">取消修改</button>
+              <button type="submit" class="primary" id="save"><svg aria-hidden="true"><use href="#tick"/></svg>儲存</button>
+            </div>
+          </form>
+        </aside>
+      </div>
+    </div>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <p id="message" class="sr" role="status"></p>
+  </main>
+
+  <dialog id="mobile" aria-labelledby="person"></dialog>
+  <dialog id="library" aria-labelledby="fileTitle">
+    <div class="heading"><h2 id="fileTitle">活動檔案</h2><button id="dismiss" aria-label="關閉檔案選單" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <button id="export" class="download">
+      <svg aria-hidden="true"><use href="#down"/></svg>
+      <span>下載活動 <b>JSON</b><small id="whole"></small></span>
+    </button>
+    <button id="csv" class="download">
+      <svg aria-hidden="true"><use href="#table"/></svg>
+      <span>匯出目前名單 <b>CSV</b><small id="scope"></small></span>
+    </button>
+    <div id="switcher"></div>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirmTitle" aria-describedby="reason">
+    <h2 id="confirmTitle"></h2>
+    <p id="reason"></p>
+    <p id="replaceError" class="error" role="alert" hidden></p>
+    <div class="confirmActions"><button id="stay" class="secondary" autofocus>取消</button><button id="proceed" class="primary"></button></div>
+  </dialog>
+</body>
+</html>
