@@ -1,0 +1,126 @@
+{
+  "format": "shoebench-1",
+  "records": [
+    {
+      "customer": "Ada Lin",
+      "phone": "0900000000",
+      "shoe": "Brown boots; worn right heel.",
+      "repair": "Replace both heels",
+      "quote": "850",
+      "amountReceived": "850",
+      "pickup": "2026-12-20T14:30",
+      "notes": "",
+      "photos": [],
+      "id": "job-1",
+      "number": 1,
+      "stage": "notified",
+      "createdAt": "2026-12-13T01:52:25.017Z",
+      "updatedAt": "2026-12-13T01:52:25.755Z",
+      "history": [
+        {
+          "at": "2026-12-13T01:52:25.017Z",
+          "type": "create",
+          "text": "接件"
+        },
+        {
+          "at": "2026-12-13T01:52:25.205Z",
+          "type": "payment",
+          "text": "收款 NT$ 650 · 累計 NT$ 850",
+          "from": {
+            "quote": "850",
+            "amountReceived": "200"
+          },
+          "to": {
+            "quote": "850",
+            "amountReceived": "850"
+          },
+          "received": "650",
+          "undoneAt": "2026-12-13T01:52:25.270Z"
+        },
+        {
+          "at": "2026-12-13T01:52:25.270Z",
+          "type": "payment-undo",
+          "text": "撤回收款 NT$ 650",
+          "from": {
+            "quote": "850",
+            "amountReceived": "850"
+          },
+          "to": {
+            "quote": "850",
+            "amountReceived": "200"
+          }
+        },
+        {
+          "at": "2026-12-13T01:52:25.337Z",
+          "type": "payment",
+          "text": "重做收款 · 已收 NT$ 850 · 尚欠 NT$ 0",
+          "from": {
+            "quote": "850",
+            "amountReceived": "200"
+          },
+          "to": {
+            "quote": "850",
+            "amountReceived": "850"
+          },
+          "received": "650",
+          "redoOf": "2026-12-13T01:52:25.205Z"
+        },
+        {
+          "type": "stage",
+          "at": "2026-12-13T01:52:25.403Z",
+          "text": "維修完成",
+          "from": "repair",
+          "to": "ready",
+          "field": "finishedAt",
+          "previousValue": null
+        },
+        {
+          "type": "stage",
+          "at": "2026-12-13T01:52:25.469Z",
+          "text": "已通知客人",
+          "from": "ready",
+          "to": "notified",
+          "field": "notifiedAt",
+          "previousValue": null
+        },
+        {
+          "type": "stage",
+          "at": "2026-12-13T01:52:25.520Z",
+          "text": "客人已取件",
+          "from": "notified",
+          "to": "collected",
+          "field": "collectedAt",
+          "previousValue": null,
+          "undoneAt": "2026-12-13T01:52:25.755Z"
+        },
+        {
+          "at": "2026-12-13T01:52:25.755Z",
+          "type": "stage-undo",
+          "text": "撤回進度 · 已取件",
+          "from": "collected",
+          "to": "notified",
+          "targetAt": "2026-12-13T01:52:25.520Z"
+        }
+      ],
+      "finishedAt": "2026-12-13T01:52:25.403Z",
+      "notifiedAt": "2026-12-13T01:52:25.469Z",
+      "redoStages": [
+        {
+          "eventIndex": 6,
+          "from": "notified",
+          "to": "collected",
+          "field": "collectedAt",
+          "value": "2026-12-13T01:52:25.520Z",
+          "at": "2026-12-13T01:52:25.755Z"
+        }
+      ]
+    }
+  ],
+  "drafts": {},
+  "nextNumber": 2,
+  "view": {
+    "filter": "notified",
+    "query": "",
+    "selected": "job-1"
+  }
+}

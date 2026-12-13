@@ -1,0 +1,552 @@
+{
+  "recommendation": "do-not-adopt",
+  "candidate": "candidate-pui-v2",
+  "conclusion": "暫留正式版。圖形筆記兩次跨裝置交接無法直接讀取選定節點。移轉資料完整，重新置中可恢復閱讀。",
+  "allRequired": true,
+  "allPassed": false,
+  "gates": {
+    "visual": {
+      "passed": true,
+      "opponent": "oil-ui",
+      "minimumWins": 6,
+      "wins": 7,
+      "ties": 0,
+      "losses": 2,
+      "plannedPairs": 9,
+      "winsByTask": {
+        "heat-sheet": 1,
+        "label-sheet": 3,
+        "graph-notes": 3
+      }
+    },
+    "overall": {
+      "passed": true,
+      "opponent": "release",
+      "minimumWins": 6,
+      "wins": 6,
+      "ties": 0,
+      "losses": 3,
+      "plannedPairs": 9,
+      "minimumWinsPerTask": 1,
+      "winsByTask": {
+        "heat-sheet": 2,
+        "label-sheet": 2,
+        "graph-notes": 2
+      }
+    },
+    "function": {
+      "passed": false,
+      "rule": "Candidate must match or exceed the release on fixed core functionality with no new major data loss or corruption.",
+      "coreParity": false,
+      "newMajorDataLossOrCorruptionObserved": false,
+      "interpretation": "協議未指定各功能的抵銷方法。依原需求與固定第 8 項，接收者應可直接讀取原選定位置。候選在兩組實際退步，其他項目加總改善無法補回這項核心用途。",
+      "candidatePassed": 98,
+      "releasePassed": 94,
+      "checksPerCondition": 108,
+      "matched": {
+        "bothPassed": 92,
+        "bothFailed": 8,
+        "onlyCandidatePassed": 6,
+        "onlyReleasePassed": 2
+      },
+      "regression": {
+        "task": "graph-notes",
+        "check": 8,
+        "candidatePassed": 1,
+        "releasePassed": 3,
+        "pairs": 3,
+        "severity": "可手動恢復的跨裝置閱讀位置退步",
+        "examples": [
+          {
+            "group": 2,
+            "candidate": "Q11",
+            "release": "Q31",
+            "observation": "320 寬節點左緣 −95.8 px，中心約 −13.9 px。390 寬節點左緣 −60.8 px。兩種寬度都裁切標籤，Q31 可直接閱讀。",
+            "evidence": [
+              "reviews/graph-notes/group-2/Q11/320x480/receive-other/received.json",
+              "reviews/graph-notes/group-2/Q11/390x844/receive/confirmed.json",
+              "reviews/graph-notes/group-2/received-small.png",
+              "reviews/graph-notes/group-2/Q11/1440x900/desktop/handoff.json",
+              "reviews/graph-notes/group-2/Q11/390x844/receive/corrected.json"
+            ]
+          },
+          {
+            "group": 3,
+            "candidate": "Q34",
+            "release": "Q36",
+            "observation": "390×844 的圖上標籤位於 x = −136.3 至 −2.2 px，手動置中才可讀取。Q36 開啟即見目標。",
+            "evidence": [
+              "reviews/graph-notes/group-3/compat/Q34/file-390.json",
+              "reviews/graph-notes/group-3/compat/Q34/file-390-settled.png",
+              "reviews/graph-notes/group-3/compat/Q34/file-390-centered.png",
+              "reviews/graph-notes/group-3/compat/Q36/file-390-settled.png",
+              "reviews/graph-notes/group-3/journey/Q34/transfer.json",
+              "reviews/graph-notes/group-3/compat/Q34/file-390-echo-transfer.json"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "audit": {
+    "firstSubmissions": 36,
+    "anonymousGroups": 9,
+    "distinctReviewerLabels": 9,
+    "fourDistinctConditionsPerGroup": true,
+    "matchedPreassignedOrder": true,
+    "visualOrdersPreserved": 9,
+    "visualReasonsPreserved": 9,
+    "orderedJudgments": 9,
+    "functionFileUTCSource": "functions.json 沿用的原始寫入時間",
+    "revealFileCreatedUTC": "2026-12-13T01:57:55.559Z",
+    "statusCounts": {
+      "passed": 384,
+      "failed": 48,
+      "blocked": 0
+    },
+    "checks": 432,
+    "recompute": "python3 arena/transfer-second/recompute.py",
+    "groups": [
+      {
+        "task": "heat-sheet",
+        "group": 1,
+        "order": [
+          "Q08",
+          "Q06",
+          "Q10",
+          "Q03"
+        ],
+        "aliases": {
+          "candidate": "Q08",
+          "oil-ui": "Q06",
+          "release": "Q10",
+          "no-skill": "Q03"
+        },
+        "visualUTC": "2026-12-12T22:48:54.057486+00:00",
+        "firstJudgmentsUTC": "2026-12-12T22:52:54.885072+00:00",
+        "functionFileUTC": "2026-12-12T22:58:13.923+00:00"
+      },
+      {
+        "task": "heat-sheet",
+        "group": 2,
+        "order": [
+          "Q18",
+          "Q35",
+          "Q09",
+          "Q14"
+        ],
+        "aliases": {
+          "oil-ui": "Q18",
+          "release": "Q35",
+          "candidate": "Q09",
+          "no-skill": "Q14"
+        },
+        "visualUTC": "2026-12-13T00:21:11.937Z",
+        "firstJudgmentsUTC": "2026-12-13T00:23:29.841Z",
+        "functionFileUTC": "2026-12-13T00:28:40.877+00:00"
+      },
+      {
+        "task": "heat-sheet",
+        "group": 3,
+        "order": [
+          "Q20",
+          "Q23",
+          "Q17",
+          "Q24"
+        ],
+        "aliases": {
+          "candidate": "Q20",
+          "release": "Q23",
+          "no-skill": "Q17",
+          "oil-ui": "Q24"
+        },
+        "visualUTC": "2026-12-13T01:42:17.848Z",
+        "firstJudgmentsUTC": "2026-12-13T01:44:51.742Z",
+        "functionFileUTC": "2026-12-13T01:51:36.472+00:00"
+      },
+      {
+        "task": "label-sheet",
+        "group": 1,
+        "order": [
+          "Q07",
+          "Q05",
+          "Q30",
+          "Q04"
+        ],
+        "aliases": {
+          "candidate": "Q07",
+          "no-skill": "Q05",
+          "release": "Q30",
+          "oil-ui": "Q04"
+        },
+        "visualUTC": "2026-12-12T23:06:04.903Z",
+        "firstJudgmentsUTC": "2026-12-12T23:09:02.485Z",
+        "functionFileUTC": "2026-12-12T23:19:47.026+00:00"
+      },
+      {
+        "task": "label-sheet",
+        "group": 2,
+        "order": [
+          "Q16",
+          "Q19",
+          "Q13",
+          "Q15"
+        ],
+        "aliases": {
+          "release": "Q16",
+          "candidate": "Q19",
+          "oil-ui": "Q13",
+          "no-skill": "Q15"
+        },
+        "visualUTC": "2026-12-13T00:05:38.343Z",
+        "firstJudgmentsUTC": "2026-12-13T00:07:39.031Z",
+        "functionFileUTC": "2026-12-13T00:15:09.031+00:00"
+      },
+      {
+        "task": "label-sheet",
+        "group": 3,
+        "order": [
+          "Q21",
+          "Q25",
+          "Q02",
+          "Q01"
+        ],
+        "aliases": {
+          "oil-ui": "Q21",
+          "candidate": "Q25",
+          "release": "Q02",
+          "no-skill": "Q01"
+        },
+        "visualUTC": "2026-12-13T01:37:55.903Z",
+        "firstJudgmentsUTC": "2026-12-13T01:44:19.765Z",
+        "functionFileUTC": "2026-12-13T01:50:37.108+00:00"
+      },
+      {
+        "task": "graph-notes",
+        "group": 1,
+        "order": [
+          "Q12",
+          "Q27",
+          "Q22",
+          "Q32"
+        ],
+        "aliases": {
+          "oil-ui": "Q12",
+          "no-skill": "Q27",
+          "release": "Q22",
+          "candidate": "Q32"
+        },
+        "visualUTC": "2026-12-12T22:27:18.448Z",
+        "firstJudgmentsUTC": "2026-12-12T22:31:45.388Z",
+        "functionFileUTC": "2026-12-12T22:42:44.854+00:00"
+      },
+      {
+        "task": "graph-notes",
+        "group": 2,
+        "order": [
+          "Q11",
+          "Q28",
+          "Q26",
+          "Q31"
+        ],
+        "aliases": {
+          "candidate": "Q11",
+          "no-skill": "Q28",
+          "oil-ui": "Q26",
+          "release": "Q31"
+        },
+        "visualUTC": "2026-12-13T00:10:25.062Z",
+        "firstJudgmentsUTC": "2026-12-13T00:16:03.981Z",
+        "functionFileUTC": "2026-12-13T00:24:08.370+00:00"
+      },
+      {
+        "task": "graph-notes",
+        "group": 3,
+        "order": [
+          "Q29",
+          "Q34",
+          "Q33",
+          "Q36"
+        ],
+        "aliases": {
+          "no-skill": "Q29",
+          "candidate": "Q34",
+          "oil-ui": "Q33",
+          "release": "Q36"
+        },
+        "visualUTC": "2026-12-13T01:41:01.496Z",
+        "firstJudgmentsUTC": "2026-12-13T01:47:02.263Z",
+        "functionFileUTC": "2026-12-13T01:55:36.077+00:00"
+      }
+    ]
+  },
+  "functionCountsNote": "passedPerCheck 依固定第 1 至 12 項排列，各以 3 次為分母。failures 列出雙方每組所有失敗編號。",
+  "byTask": {
+    "heat-sheet": {
+      "passedPerCheck": {
+        "candidate": [
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          1
+        ],
+        "release": [
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          1
+        ]
+      },
+      "passedOf36": {
+        "candidate": 31,
+        "release": 31
+      },
+      "failures": [
+        {
+          "group": 1,
+          "candidate": {
+            "alias": "Q08",
+            "failed": [
+              1
+            ]
+          },
+          "release": {
+            "alias": "Q10",
+            "failed": [
+              1
+            ]
+          }
+        },
+        {
+          "group": 2,
+          "candidate": {
+            "alias": "Q09",
+            "failed": [
+              1,
+              12
+            ]
+          },
+          "release": {
+            "alias": "Q35",
+            "failed": [
+              1,
+              12
+            ]
+          }
+        },
+        {
+          "group": 3,
+          "candidate": {
+            "alias": "Q20",
+            "failed": [
+              1,
+              12
+            ]
+          },
+          "release": {
+            "alias": "Q23",
+            "failed": [
+              1,
+              12
+            ]
+          }
+        }
+      ]
+    },
+    "label-sheet": {
+      "passedPerCheck": {
+        "candidate": [
+          3,
+          3,
+          3,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "release": [
+          3,
+          3,
+          1,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "passedOf36": {
+        "candidate": 33,
+        "release": 31
+      },
+      "failures": [
+        {
+          "group": 1,
+          "candidate": {
+            "alias": "Q07",
+            "failed": [
+              4
+            ]
+          },
+          "release": {
+            "alias": "Q30",
+            "failed": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "group": 2,
+          "candidate": {
+            "alias": "Q19",
+            "failed": [
+              4
+            ]
+          },
+          "release": {
+            "alias": "Q16",
+            "failed": [
+              4
+            ]
+          }
+        },
+        {
+          "group": 3,
+          "candidate": {
+            "alias": "Q25",
+            "failed": [
+              4
+            ]
+          },
+          "release": {
+            "alias": "Q02",
+            "failed": [
+              3,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    "graph-notes": {
+      "passedPerCheck": {
+        "candidate": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          1,
+          3,
+          3,
+          3,
+          3
+        ],
+        "release": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          3,
+          1,
+          2
+        ]
+      },
+      "passedOf36": {
+        "candidate": 34,
+        "release": 32
+      },
+      "failures": [
+        {
+          "group": 1,
+          "candidate": {
+            "alias": "Q32",
+            "failed": []
+          },
+          "release": {
+            "alias": "Q22",
+            "failed": [
+              6,
+              11,
+              12
+            ]
+          }
+        },
+        {
+          "group": 2,
+          "candidate": {
+            "alias": "Q11",
+            "failed": [
+              8
+            ]
+          },
+          "release": {
+            "alias": "Q31",
+            "failed": []
+          }
+        },
+        {
+          "group": 3,
+          "candidate": {
+            "alias": "Q34",
+            "failed": [
+              8
+            ]
+          },
+          "release": {
+            "alias": "Q36",
+            "failed": [
+              11
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "transferFindings": {
+    "heat-sheet": "六份原生工作檔移轉後續改、撤銷，原始 20 筆與兩項現況相符。兩版都拒收原始 CSV。第 1 組以原生存檔重載通過第 12 項，第 2、3 組的新場與新增報名失敗。",
+    "label-sheet": "六份手機再匯出專案均保留兩頁 14 張、87.5 mm 及其餘欄位。兩版皆缺直接縮放。正式版 Q30、Q02 提交後需回捲核對位置。",
+    "graph-notes": "六份 DOT、註解、筆記與節點 ID 均保留，手機續編皆通過。第 1 組 Q32、Q22 在較短畫面有遮擋，原判第 8 項皆通過。正式版 Q22 另有布局切換、短畫面續編缺陷，Q22、Q36 簡報編輯切換失效。"
+  },
+  "efficiency": {
+    "separateTarget": true,
+    "targetMedianTokenReduction": 0.2,
+    "actualTokens": null,
+    "actualCostUSD": null,
+    "status": "unmet",
+    "impact": "Host 未提供實量，無法判定同品質節省幅度。工時未用作替代。"
+  }
+}

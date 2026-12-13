@@ -1,0 +1,130 @@
+[
+  [
+    "tap",
+    "getByText('Project', { exact: true }).first()"
+  ],
+  [
+    "tap",
+    "getByRole('button', { name: /Import JSON/ })"
+  ],
+  [
+    "filechooser",
+    "tests2/Q07/front.json"
+  ],
+  [
+    "tap",
+    "getByText('Project', { exact: true }).first()"
+  ],
+  [
+    "tap",
+    "getByRole('button', { name: /Export JSON/ })"
+  ],
+  [
+    "download",
+    [
+      "Open studio.json",
+      "tests2/Q07/imported.json"
+    ]
+  ],
+  [
+    "compare before editing",
+    {
+      "same": true,
+      "pages": [
+        [
+          "Front",
+          [
+            "studio-20",
+            "studio-21",
+            "host",
+            "crew",
+            "artist",
+            "info",
+            "cafe",
+            "guest",
+            "workshop"
+          ]
+        ],
+        [
+          "Spare",
+          [
+            "entry",
+            "exit",
+            "ticket",
+            "desk",
+            "staff"
+          ]
+        ]
+      ]
+    }
+  ],
+  [
+    "tap",
+    "getByRole('button', { name: /^Guest/ })"
+  ],
+  [
+    "input",
+    [
+      "Width",
+      86.5,
+      "86.5"
+    ]
+  ],
+  [
+    "tap",
+    "getByText('Project', { exact: true }).first()"
+  ],
+  [
+    "tap",
+    "getByRole('button', { name: /Export JSON/ })"
+  ],
+  [
+    "download",
+    [
+      "Open studio.json",
+      "tests2/Q07/phone-edit.json"
+    ]
+  ],
+  [
+    "tap",
+    "getByRole('button', { name: 'Undo', exact: true })"
+  ],
+  [
+    "tap",
+    "getByText('Project', { exact: true }).first()"
+  ],
+  [
+    "tap",
+    "getByRole('button', { name: /Export JSON/ })"
+  ],
+  [
+    "download",
+    [
+      "Open studio.json",
+      "tests2/Q07/phone-undo.json"
+    ]
+  ],
+  [
+    "tap",
+    "getByRole('button', { name: 'Save', exact: true })"
+  ],
+  [
+    "reopen",
+    "same browser context, new tab"
+  ],
+  [
+    "tap",
+    "getByText('Project', { exact: true }).first()"
+  ],
+  [
+    "tap",
+    "getByRole('button', { name: /Export JSON/ })"
+  ],
+  [
+    "download",
+    [
+      "Open studio.json",
+      "tests2/Q07/phone-reopened.json"
+    ]
+  ]
+]

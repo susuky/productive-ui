@@ -1,0 +1,89 @@
+- banner:
+  - heading "Graphviz Online" [level=1]:
+    - link "Graphviz Online":
+      - /url: https://github.com/dreampuf/GraphvizOnline
+  - button "Editor" [pressed]
+  - button "Open DOT or graph notes file": Open
+  - link "Download SVG":
+    - /url: blob:http://127.0.0.1:44639/96293c76-88a6-4f32-a54f-2d405b86a057
+    - text: Download
+  - button "Share"
+- main:
+  - region "DOT source":
+    - strong: exhibit.dot
+    - button "Download DOT"
+    - textbox "Edit DOT source"
+    - text: "digraph exhibit { graph [rankdir=LR] // 保 留 展 覽 交 接 註 記 · preserve me intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Copy review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label=\"revise\"] print_queue -> install intake -> review_access review_access -> install install -> open open -> archive } Ln 29 Col 1 DOT"
+  - separator "Editor width"
+  - region "Graph preview":
+    - text: Engine
+    - combobox "Engine":
+      - option "circo"
+      - option "dot" [selected]
+      - option "fdp"
+      - option "nop"
+      - option "nop2"
+      - option "neato"
+      - option "sfdp"
+      - option "twopi"
+      - option "osage"
+      - option "patchwork"
+    - text: Format
+    - combobox "Format":
+      - option "svg" [selected]
+      - option "png"
+      - option "json"
+      - option "xdot"
+      - option "plain"
+      - option "ps"
+    - checkbox "Raw output"
+    - text: Raw output 8 nodes · 9 edges
+    - img:
+      - text: Design Access
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Review · review_access · Access": Review
+      - button "Copy review · review_design · Design" [pressed]: Copy review
+      - button "Print queue · print_queue · Design": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Zoom out": −
+    - button "Fit graph"
+    - button "Zoom in": +
+    - button "Center selected node"
+    - region "Selected node":
+      - button "Back to previous node"
+      - strong: Copy review
+      - code: review_design
+      - combobox "Select node by label or DOT ID":
+        - option "Intake · intake"
+        - option "Draft · draft"
+        - option "● Copy review · review_design · Design" [selected]
+        - option "Print queue · print_queue · Design"
+        - option "● Review · review_access · Access"
+        - option "Install · install"
+        - option "Open · open"
+        - option "Archive · archive"
+      - group "Trace distance":
+        - button "Direct" [pressed]
+        - button "All paths"
+      - button "Incoming 2"
+      - button "Draft draft":
+        - text: Draft
+        - code: draft
+      - button "↻ Print queue · revise print_queue":
+        - text: ↻ Print queue · revise
+        - code: print_queue
+      - button "Outgoing 1"
+      - button "↻ Print queue print_queue":
+        - text: ↻ Print queue
+        - code: print_queue
+      - text: Node note
+      - status: Saved
+      - button "Undo note edit" [disabled]
+      - button "Redo note edit" [disabled]
+      - textbox "Note for review_design":
+        - /placeholder: Add a note for review_design…
+        - text: 繁中：記得第二輪。 Keep the print proof with the draft.

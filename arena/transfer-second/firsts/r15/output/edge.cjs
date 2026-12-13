@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),fs=require('fs');
+require('./run.cjs')(async(b,url)=>{
+ const p=await b.newPage({viewport:{width:320,height:568},isMobile:true,hasTouch:true});p.setDefaultTimeout(2500);
+ await p.goto(url+'site/');await p.waitForSelector('#list button');
+ await p.locator('#list button').last().tap();
+ assert.equal(await p.inputValue('#text'),'Print workshop');
+ await p.locator('#text').fill('Workshop · 末');await p.locator('#text').press('Enter');
+ await p.tap('#move button:last-child');assert.equal(await p.inputValue('[name=x]'),'13');
+ await p.tap('#undo');assert.equal(await p.inputValue('[name=x]'),'12');assert.equal(await p.inputValue('#text'),'Workshop · 末');
+ await p.evaluate(()=>{Storage.prototype.setItem=function(){throw new Error('full')}});
+ await p.tap('#save');assert.match(await p.locator('#toast').textContent(),/Storage unavailable/);
+ await p.tap('summary');const dl=p.waitForEvent('download');await p.tap('#export');
+ const d=await dl;await d.saveAs('output/recovery.json');
+ const j=JSON.parse(fs.readFileSync('output/recovery.json'));
+ assert.equal(j.pages[0].stickers.at(-1).text,'Workshop · 末');
+ assert.deepEqual(j.pages[1],JSON.parse(fs.readFileSync('input/sample.json')).pages[1]);
+ await p.locator('#pages button').last().tap();await p.locator('#pages button').first().tap();
+ assert.equal(await p.inputValue('#text'),'Workshop · 末');
+ await p.screenshot({path:'output/edge.jpg',quality:86});
+ console.log('320×568 last sticker selection, edit, nudge and undo, simulated storage failure, recovery JSON and selection on return passed.');
+});

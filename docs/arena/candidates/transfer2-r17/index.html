@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riverside Club Meet · Heat Sheet</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div id="screen">
+<header><div class="wrap bar">
+<div class="brand"><img src="mark.svg" alt="">Heat Sheet</div>
+<div class="actions">
+<button id="files"><i data-icon="file"></i><span><span class="wide">Meet </span>Files</span></button>
+<button id="print" class="primary"><i data-icon="print"></i><span>Print<span class="wide"> sheets</span></span></button>
+</div>
+</div></header>
+<main class="wrap">
+<div class="heading">
+<div><h1>Riverside Club Meet</h1>
+<div class="details"><i data-icon="date"></i><time datetime="2027-03-20">Sat, Mar 20, 2027</time><span id="saved" role="status"></span></div>
+</div>
+<div class="actions operations">
+<button id="entries"><i data-icon="list"></i>Entries</button>
+<button id="reseed"><i data-icon="seed"></i>Reseed</button>
+</div>
+</div>
+<div id="unsaved" role="alert" hidden>Changes are in memory only. Export a meet file to keep a copy. <button id="retry">Retry save</button></div>
+<div class="toolbar">
+<nav id="events" aria-label="Events"></nav>
+<div class="actions history">
+<button id="undo"><i data-icon="undo"></i><span class="wide">Undo</span></button>
+<button id="redo" aria-label="Redo"><i data-icon="redo"></i></button>
+</div>
+</div>
+<div id="swapbar" hidden></div>
+<div id="heats"></div>
+<div class="foot"><div id="feedback" role="status"></div><button id="rules"><i data-icon="info"></i>Seeding rules</button></div>
+</main>
+</div>
+<dialog id="dialog" aria-labelledby="dialogtitle"></dialog>
+<div id="paper"></div>
+</body>
+</html>

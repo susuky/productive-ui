@@ -1,0 +1,48 @@
+{
+  "root": "svg",
+  "nodes": [
+    [
+      "intake",
+      "Intake"
+    ],
+    [
+      "draft",
+      "Draft"
+    ],
+    [
+      "review_access",
+      "Review"
+    ],
+    [
+      "review_design",
+      "Copy review"
+    ],
+    [
+      "print_queue",
+      "Print queue"
+    ],
+    [
+      "install",
+      "Install"
+    ],
+    [
+      "open",
+      "Open"
+    ],
+    [
+      "archive",
+      "Archive"
+    ]
+  ],
+  "edges": [
+    "intake->draft",
+    "intake->review_access",
+    "draft->review_design",
+    "review_design->print_queue",
+    "print_queue->review_design",
+    "print_queue->install",
+    "review_access->install",
+    "install->open",
+    "open->archive"
+  ]
+}

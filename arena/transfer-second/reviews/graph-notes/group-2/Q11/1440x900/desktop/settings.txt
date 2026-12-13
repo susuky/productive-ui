@@ -1,0 +1,386 @@
+- banner:
+  - text: Graphviz Online
+  - button "Editor" [pressed]
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - link "Graphviz Online on GitHub":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+  - link "Download":
+    - /url: data:image/svg+xml;charset=utf-8,…
+  - button "Share"
+- main "Graph workspace":
+  - complementary "DOT editor":
+    - text: exhibit.dot 28 lines
+    - button "Download DOT source"
+    - textbox "DOT source": "digraph exhibit { // Proof 02 – 保留"
+    - text: "digraph exhibit { // Proof 02 – 保 留 graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Copy review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label=\"revise\"] print_queue -> install intake -> review_access review_access -> install install -> open open -> archive }"
+    - status: ● Rendered
+    - text: Ln 1, Col 1 DOT
+  - separator "Editor width"
+  - region "Graph and notes":
+    - button "Find node"
+    - text: exhibit 8 nodes · 9 edges
+    - button "Notes 2"
+    - img:
+      - text: Design Access
+      - button "Intake intake": Intake
+      - button "Draft draft": Draft
+      - button "Review review_access · 1 notes": Review
+      - button "Copy review review_design · 1 notes" [pressed]: Copy review
+      - button "Print queue print_queue": Print queue
+      - text: revise
+      - button "Install install": Install
+      - button "Open open": Open
+      - button "Archive archive": Archive
+    - button "Zoom out"
+    - button "133%"
+    - button "Zoom in"
+    - button "Fit graph"
+    - button "Center selected node"
+    - region "Selected node":
+      - button "Previous node"
+      - button "Next node" [disabled]
+      - heading "Copy review" [level=1]
+      - code: review_design
+      - text: Design
+      - button "Find in DOT"
+      - button "Clear selection"
+      - heading "Connections" [level=2]
+      - combobox "Trace direction":
+        - option "Both ways"
+        - option "Upstream" [selected]
+        - option "Downstream"
+      - combobox "Trace depth":
+        - option "Direct" [selected]
+        - option "2 hops"
+        - option "3 hops"
+        - option "All hops"
+      - heading "Incoming 2" [level=3]
+      - button "Draft draft":
+        - text: Draft
+        - code: draft
+      - button "Print queue print_queue revise · ↺ Loop":
+        - text: Print queue
+        - code: print_queue
+        - text: revise · ↺ Loop
+      - heading "Notes 1" [level=2]
+      - status
+      - paragraph: 繁中：記得第二輪。 Keep the print proof with the draft.
+      - button "Edit note on review_design"
+      - button "Delete note on review_design"
+      - textbox "Note on review_design":
+        - /placeholder: Write a note on review_design…
+      - button "Save note" [disabled]
+- table:
+  - row "Mode Dot":
+    - cell "Mode"
+    - cell "Dot":
+      - combobox "Mode":
+        - option "ABAP"
+        - option "ABC"
+        - option "ActionScript"
+        - option "ADA"
+        - option "Apache Conf"
+        - option "AsciiDoc"
+        - option "ASL"
+        - option "Assembly x86"
+        - option "AutoHotKey"
+        - option "BatchFile"
+        - option "Bro"
+        - option "C and C++"
+        - option "C9Search"
+        - option "Cirru"
+        - option "Clojure"
+        - option "Cobol"
+        - option "CoffeeScript"
+        - option "ColdFusion"
+        - option "C#"
+        - option "Csound Document"
+        - option "Csound"
+        - option "Csound Score"
+        - option "CSS"
+        - option "Curly"
+        - option "D"
+        - option "Dart"
+        - option "Diff"
+        - option "Dockerfile"
+        - option "Dot" [selected]
+        - option "Drools"
+        - option "Edifact"
+        - option "Eiffel"
+        - option "EJS"
+        - option "Elixir"
+        - option "Elm"
+        - option "Erlang"
+        - option "Forth"
+        - option "Fortran"
+        - option "FSharp"
+        - option "FreeMarker"
+        - option "Gcode"
+        - option "Gherkin"
+        - option "Gitignore"
+        - option "Glsl"
+        - option "Gobstones"
+        - option "Go"
+        - option "GraphQLSchema"
+        - option "Groovy"
+        - option "HAML"
+        - option "Handlebars"
+        - option "Haskell"
+        - option "Haskell Cabal"
+        - option "haXe"
+        - option "Hjson"
+        - option "HTML"
+        - option "HTML (Elixir)"
+        - option "HTML (Ruby)"
+        - option "INI"
+        - option "Io"
+        - option "Jack"
+        - option "Jade"
+        - option "Java"
+        - option "JavaScript"
+        - option "JSON"
+        - option "JSONiq"
+        - option "JSP"
+        - option "JSSM"
+        - option "JSX"
+        - option "Julia"
+        - option "Kotlin"
+        - option "LaTeX"
+        - option "LESS"
+        - option "Liquid"
+        - option "Lisp"
+        - option "LiveScript"
+        - option "LogiQL"
+        - option "LSL"
+        - option "Lua"
+        - option "LuaPage"
+        - option "Lucene"
+        - option "Makefile"
+        - option "Markdown"
+        - option "Mask"
+        - option "MATLAB"
+        - option "Maze"
+        - option "MEL"
+        - option "MIXAL"
+        - option "MUSHCode"
+        - option "MySQL"
+        - option "Nix"
+        - option "NSIS"
+        - option "Objective-C"
+        - option "OCaml"
+        - option "Pascal"
+        - option "Perl"
+        - option "pgSQL"
+        - option "PHP (Blade Template)"
+        - option "PHP"
+        - option "Puppet"
+        - option "Pig"
+        - option "Powershell"
+        - option "Praat"
+        - option "Prolog"
+        - option "Properties"
+        - option "Protobuf"
+        - option "Python"
+        - option "R"
+        - option "Razor"
+        - option "RDoc"
+        - option "Red"
+        - option "RHTML"
+        - option "RST"
+        - option "Ruby"
+        - option "Rust"
+        - option "SASS"
+        - option "SCAD"
+        - option "Scala"
+        - option "Scheme"
+        - option "SCSS"
+        - option "SH"
+        - option "SJS"
+        - option "Slim"
+        - option "Smarty"
+        - option "snippets"
+        - option "Soy Template"
+        - option "Space"
+        - option "SQL"
+        - option "SQLServer"
+        - option "Stylus"
+        - option "SVG"
+        - option "Swift"
+        - option "Tcl"
+        - option "Terraform"
+        - option "Tex"
+        - option "Text"
+        - option "Textile"
+        - option "Toml"
+        - option "TSX"
+        - option "Twig"
+        - option "Typescript"
+        - option "Vala"
+        - option "VBScript"
+        - option "Velocity"
+        - option "Verilog"
+        - option "VHDL"
+        - option "Wollok"
+        - option "XML"
+        - option "XQuery"
+        - option "YAML"
+        - option "Django"
+  - row "Theme Twilight":
+    - cell "Theme"
+    - cell "Twilight":
+      - combobox "Theme"
+  - row "Keybinding Ace Vim Emacs":
+    - cell "Keybinding"
+    - cell "Ace Vim Emacs":
+      - button "Ace"
+      - button "Vim"
+      - button "Emacs"
+  - row "Font Size 12px 24px":
+    - cell "Font Size"
+    - cell "12px 24px":
+      - spinbutton: "14"
+      - button "12px"
+      - button "24px"
+  - row "Soft Wrap Off View margin 40":
+    - cell "Soft Wrap"
+    - cell "Off View margin 40":
+      - button "Off"
+      - button "View"
+      - button "margin"
+      - button "40"
+  - row "Cursor Style Ace":
+    - cell "Cursor Style"
+    - cell "Ace":
+      - combobox "Cursor Style":
+        - option "Ace" [selected]
+        - option "Slim"
+        - option "Smooth"
+        - option "Smooth And Slim"
+        - option "Wide"
+  - row "Folding Mark begin":
+    - cell "Folding"
+    - cell "Mark begin":
+      - combobox "Folding":
+        - option "Manual"
+        - option "Mark begin" [selected]
+        - option "Mark begin and end"
+  - row "Soft Tabs Persistent Scrollbar Show Print Margin":
+    - cell "Soft Tabs"
+    - cell "Soft Tabs Persistent Scrollbar Show Print Margin":
+      - checkbox "Soft Tabs Persistent Scrollbar Show Print Margin" [checked]
+      - spinbutton: "4"
+  - row "Overscroll None Half Full":
+    - cell "Overscroll"
+    - cell "None Half Full":
+      - button "None"
+      - button "Half"
+      - button "Full"
+  - row "Atomic soft tabs Enable Behaviours Full Line Selection Highlight Active Line Show Invisibles Show Indent Guides Persistent Scrollbar Animate scrolling Show Gutter Show Line Numbers Relative Line Numbers Fixed Gutter Width Show Print Margin Indented Soft Wrap Highlight selected word Fade Fold Widgets Use textarea for IME Merge Undo Deltas Timed Read-only Copy without selection":
+    - cell "Atomic soft tabs Enable Behaviours Full Line Selection Highlight Active Line Show Invisibles Show Indent Guides Persistent Scrollbar Animate scrolling Show Gutter Show Line Numbers Relative Line Numbers Fixed Gutter Width Show Print Margin Indented Soft Wrap Highlight selected word Fade Fold Widgets Use textarea for IME Merge Undo Deltas Timed Read-only Copy without selection":
+      - table:
+        - row "Atomic soft tabs":
+          - cell "Atomic soft tabs"
+          - cell "Atomic soft tabs":
+            - checkbox "Atomic soft tabs"
+        - row "Enable Behaviours":
+          - cell "Enable Behaviours"
+          - cell "Enable Behaviours":
+            - checkbox "Enable Behaviours" [checked]
+        - row "Full Line Selection":
+          - cell "Full Line Selection"
+          - cell "Full Line Selection":
+            - checkbox "Full Line Selection" [checked]
+        - row "Highlight Active Line":
+          - cell "Highlight Active Line"
+          - cell "Highlight Active Line":
+            - checkbox "Highlight Active Line" [checked]
+        - row "Show Invisibles":
+          - cell "Show Invisibles"
+          - cell "Show Invisibles":
+            - checkbox "Show Invisibles"
+        - row "Show Indent Guides":
+          - cell "Show Indent Guides"
+          - cell "Show Indent Guides":
+            - checkbox "Show Indent Guides" [checked]
+        - row "Persistent Scrollbar":
+          - cell "Persistent Scrollbar"
+          - cell:
+            - checkbox
+            - checkbox
+        - row "Animate scrolling":
+          - cell "Animate scrolling"
+          - cell "Animate scrolling":
+            - checkbox "Animate scrolling"
+        - row "Show Gutter":
+          - cell "Show Gutter"
+          - cell "Show Gutter":
+            - checkbox "Show Gutter" [checked]
+        - row "Show Line Numbers":
+          - cell "Show Line Numbers"
+          - cell "Show Line Numbers":
+            - checkbox "Show Line Numbers" [checked]
+        - row "Relative Line Numbers":
+          - cell "Relative Line Numbers"
+          - cell "Relative Line Numbers":
+            - checkbox "Relative Line Numbers"
+        - row "Fixed Gutter Width":
+          - cell "Fixed Gutter Width"
+          - cell "Fixed Gutter Width":
+            - checkbox "Fixed Gutter Width"
+        - row "Show Print Margin":
+          - cell "Show Print Margin"
+          - cell:
+            - checkbox
+            - spinbutton: "80"
+        - row "Indented Soft Wrap":
+          - cell "Indented Soft Wrap"
+          - cell "Indented Soft Wrap":
+            - checkbox "Indented Soft Wrap" [checked]
+        - row "Highlight selected word":
+          - cell "Highlight selected word"
+          - cell "Highlight selected word":
+            - checkbox "Highlight selected word" [checked]
+        - row "Fade Fold Widgets":
+          - cell "Fade Fold Widgets"
+          - cell "Fade Fold Widgets":
+            - checkbox "Fade Fold Widgets"
+        - row "Use textarea for IME":
+          - cell "Use textarea for IME"
+          - cell "Use textarea for IME":
+            - checkbox "Use textarea for IME" [checked]
+        - row "Merge Undo Deltas Timed":
+          - cell "Merge Undo Deltas"
+          - cell "Timed":
+            - combobox "Merge Undo Deltas":
+              - option "Always"
+              - option "Never"
+              - option "Timed" [selected]
+        - row "Read-only":
+          - cell "Read-only"
+          - cell "Read-only":
+            - checkbox "Read-only"
+        - row "Copy without selection":
+          - cell "Copy without selection"
+          - cell "Copy without selection":
+            - checkbox "Copy without selection"

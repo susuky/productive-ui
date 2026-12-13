@@ -63,6 +63,8 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 [Arena](https://susuky.github.io/productive-ui/arena/)提供有來源的 skill 比較、標明日期的實測與盲評入口。每個試驗保留任務、skill 版本、模型及工具條件、實際功能結果、失敗與畫面。
 
+[第二輪 36 份首次成品研究](https://susuky.github.io/productive-ui/arena/transfer-second-study.html)涵蓋泳賽編組、標籤修訂及 Graphviz 閱讀筆記。候選對 Oil UI 的視覺偏好 **7/9**、對正式版的整體選擇 **6/9**，功能 **98/108 對 94/108**。**本輪候選未採用**：圖形筆記的手機閱讀位置交接由 3/3 降至 1/3。[獨立決策與原始證據](arena/transfer-second/)。
+
 [36 份首次成品的 Skill 遷移研究](https://susuky.github.io/productive-ui/arena/transfer-study.html)比較正式版、候選版、Oil UI 與未安裝 Skill，任務涵蓋稀釋配方、陶作庫存及 Markdown 編輯器擴充。候選版對 Oil UI 的視覺偏好為 **6/9**，對正式版為 **1/9**，對未安裝 Skill 為 **4/9**；**本輪候選未採用**。候選與正式版各通過 101/102 個原訂功能檢查，全部首次成品與匯出失敗均保留。[重算原始判決](arena/transfer-cohort/)。
 
 [三個領域的同條件比較](https://susuky.github.io/productive-ui/arena/fourth-study.html)涵蓋桌球計分器、麵包店取貨，以及 Nayuki QR 產生器的擴充。使用 gpt-6.3-astra/max 與相同試驗條件，三位全新 agent reviewer 匿名評比 Productive UI 與 Anthropic Frontend Design；Productive UI 在 **9 組視覺比較中獲選 7 組**，在 **9 組操作便利性比較中獲選 8 組**。研究保留全部 18 份首次提交、原始檢查、揭露身分前儲存的判決與先前各輪結果。

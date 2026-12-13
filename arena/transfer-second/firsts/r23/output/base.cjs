@@ -1,0 +1,21 @@
+const fs = require('fs')
+require('./serve.cjs')(async (b,u)=>{
+ const p=await b.newPage({viewport:{width:1366,height:768}})
+ p.setDefaultTimeout(5000)
+ p.on("pageerror",e=>console.error(e))
+ await p.goto(u+'#'+encodeURIComponent(fs.readFileSync('input/exhibit.dot','utf8')))
+ await p.waitForSelector('.node')
+ console.log(await p.evaluate(async()=>{
+ const v=await Viz.instance(), d=GraphvizOnline.editor.getValue()
+ const json=JSON.parse(v.render(d,{format:'json'}).output)
+ return [document.querySelector('#download').download,document.querySelector('.node').outerHTML,document.querySelector('.edge').outerHTML,json.objects.map(({_gvid,label,name,nodes})=>({_gvid,label,name,nodes})),json.edges.map(({_gvid,head,tail,label})=>({_gvid,head,tail,label})),v.render(d,{format:'json0'}).output.slice(0,2000)]
+ }))
+ await p.screenshot({path:'output/original.png'})
+ await p.selectOption('#engine select','circo')
+ await p.waitForTimeout(450)
+ console.log('circo',await p.locator('.node').count())
+ await p.click('#toggle-btn')
+ await p.setViewportSize({width:320,height:568})
+ await p.waitForTimeout(450)
+ await p.screenshot({path:'output/original-small.png'})
+},'input/product')

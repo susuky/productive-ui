@@ -1,0 +1,81 @@
+- banner:
+  - text: Graphviz
+  - button "Editor"
+  - button "Layout and output settings"
+  - link "Download":
+    - /url: data:image/svg+xml;charset=utf-8,…
+  - button "Share"
+- main "Graph workspace":
+  - region "Graph and notes":
+    - button "Find node"
+    - text: exhibit
+    - button "Notes 2"
+    - img:
+      - text: Design Access
+      - button "Intake intake": Intake
+      - button "Draft draft": Draft
+      - button "Review review_access · 1 notes" [pressed]: Review
+      - button "Copy review review_design · 1 notes": Copy review
+      - button "Print queue print_queue": Print queue
+      - text: revise
+      - button "Install install": Install
+      - button "Open open": Open
+      - button "Archive archive": Archive
+    - button "Zoom out"
+    - button "133%"
+    - button "Zoom in"
+    - button "Fit graph"
+    - button "Center selected node"
+    - region "Selected node":
+      - button "Previous node"
+      - button "Next node" [disabled]
+      - heading "Review" [level=1]
+      - code: review_access
+      - button "Find in DOT"
+      - button "Clear selection"
+      - heading "Connections" [level=2]
+      - button "Write a note"
+      - combobox "Trace direction":
+        - option "Both ways"
+        - option "Upstream" [selected]
+        - option "Downstream"
+      - combobox "Trace depth":
+        - option "Direct" [selected]
+        - option "2 hops"
+        - option "3 hops"
+        - option "All hops"
+      - heading "Incoming 1" [level=3]
+      - button "Intake intake":
+        - text: Intake
+        - code: intake
+      - heading "Notes 1" [level=2]
+      - status: Saved locally
+      - paragraph: "Access review: leave the reading route clear. 保留另一位讀者的備註。 手機更正 · 03"
+      - button "Edit note on review_access"
+      - button "Delete note on review_access"
+      - textbox "Note on review_access":
+        - /placeholder: Write a note on review_access…
+      - button "Save note" [disabled]
+- dialog "Share graph":
+  - heading "Share graph" [level=2]
+  - button "Close dialog"
+  - paragraph: exhibit.dot · 2 notes · 0 drafts
+  - group "Include in link":
+    - text: Include in link
+    - radio "Workspace" [checked]
+    - text: Workspace
+    - radio "DOT only"
+    - text: DOT only
+  - paragraph: Includes notes, drafts, selection and zoom.
+  - textbox "Share URL": http://127.0.0.1:43297/Q11/index.html?engine=dot#workspace=N4IgLgngDgpiBcIDiAnAhlAFgNwJYC8ACAeQDsAbXUmQgdwHsUBrAZyjQGM4AaEbGFC1z1SCAIy8AJvTAIQk3AHN0WQjAAemXACNcYQsEIB6I4QAKKevQBmhAAwAmQoGQCQoF35QJquAHVKFCyjExCAG10UiYFFABeABkAJQBdHz8qMDQmGmDyNG0YciivEABJUjSMwqTfQkl0a30snLyCkAARWrAK5MIWAFdtANUOch6WMAEAfUkYIUVfYC6-bNz8wpbppVJChcIUGDwYWkn12ZClpsKAYXooCB293APOqr8oFFTxgEcemG-TxpWQBZUoQvj8YE8-ABfLq9foqIJDEZjFDjThcFgsAzbM4AgCCHHRLC2zzu+0OaOmmIay2acXujxAlShXSoozQ5HIfxphRKbI5EMI1xgvmp5xAxFgm0ZXTQKA4Wn4XLFuLlCvB0s2VVS6RoAFoAHzVdpdGpoOqEA2kh6HKYzTV+XZko52i2G17vUHfLru0qfb6-S2O63OjZKgFBljqpmEH1gP1g12EVlpfla0o6xNBg6ogmUrpZ8m5jGJ5Ps8gs0h8zmWoX2wWSxOy+W4fg+aGiXikGTTBDBUC4SRyUhiADsAE4R2IHHYRwBWMdiADMi91YhAnfoUzkBZzhPX4A0skQ+MJVoO8EI5BgaEVYEwNF2aAUpEUO3oPTGhCG15QADofJ4gBnyoAAHKALLygAB0YAoAGACFugCZCoA3FGAEAMPiANJGgD6VoAL2aAMbWhAAO32IuICQtw-aDogw7jpO05zgAbMuI66nY+5dluiA7raGz7mM6hHiAgCCfoAtHKAFj-gAYUYA6fqADTegAxcoAVPHIaQADSMAwFAhB3jQsYxpYNh0HoQTqUaZpgL+REJFI7QsL2ZkgJGV4cGMZEgDuFIYlx6C4OQvZOfSNrHB2ICxvG3z7uxfn7oFno8N5TocbMIU+bulLxTFYW8M5RaWdZowqQgI5SLguz2cIoiIFQ+5TFAd5yGuvBkggoD4OIv6Lg4NEABx0bOs4ACyLrODizjR3UOLw6gIN1ji-mO03TWIs6LmIE2Lm1vAQAgY6zlNM0TmObWtTRNELsRIDCooVBwIg0iyLw1iMAAtmgvEsNgighWgtAINY7KRrwHA9IIjD1U59AffAdi-fQwx3SVi7dcdLAcJYHIIODJ0KGAjAABIDlMJVgCg3y8LQA5VYgLUAKREUAA
+  - button "Copy link"
+  - status
+  - separator
+  - heading "Workspace file" [level=3]
+  - paragraph: Move the graph, notes, drafts and current view to another device.
+  - button "Export workspace"
+  - button "Import workspace"
+  - alert
+- status:
+  - text: Note updated
+  - button "Undo"

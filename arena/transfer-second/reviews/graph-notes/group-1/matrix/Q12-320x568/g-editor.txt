@@ -1,0 +1,176 @@
+- banner:
+  - button "Toggle DOT editor":
+    - img
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Raw"
+  - text: Raw
+  - link "Download graph":
+    - /url: data:image/svg+xml;charset=utf-8,…
+    - img
+  - button "Share"
+- strong: exhibit.dot
+- text: Rendered
+- button "Graph →"
+- textbox
+- text: "digraph exhibit { graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label =\"Review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label =\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design"
+- main:
+  - text: 8 nodes · 9 edges
+  - button "Zoom out": −
+  - button "Fit graph":
+    - img
+  - button "Zoom in": +
+  - img:
+    - text: Design Access
+    - button "Intake · intake": Intake
+    - button "Draft · draft": Draft
+    - button "Review · review_access": Review
+    - button "Review · review_design" [pressed]: Review
+    - button "Print queue · print_queue": Print queue
+    - text: revise
+    - button "Install · install": Install
+    - button "Open · open": Open
+    - button "Archive · archive": Archive
+  - region "Graph notes":
+    - navigation:
+      - button "Nodes" [pressed]
+      - button "Notes 1"
+      - button "Clear selection": ×
+    - strong: Review
+    - code: review_design
+    - combobox "Trace distance":
+      - option "Direct" [selected]
+      - option "2 hops"
+      - option "All paths"
+    - heading "↙ Incoming · 2" [level=3]:
+      - button "↙ Incoming · 2"
+    - button "Draft draft":
+      - strong: Draft
+      - code: draft
+    - button "Print queue print_queue":
+      - strong: Print queue
+      - code: print_queue
+    - heading "↗ Outgoing · 1" [level=3]:
+      - button "↗ Outgoing · 1"
+    - button "Print queue print_queue":
+      - strong: Print queue
+      - code: print_queue
+    - text: Node note
+    - status: Saved
+    - button "Delete"
+    - textbox "Node note":
+      - /placeholder: Add a note…
+      - text: 繁中：記得第二輪。 Keep the print proof with the draft. ✓
+- status
+
+circo
+dot
+fdp
+nop
+nop2
+neato
+sfdp
+twopi
+osage
+patchwork
+svg
+png
+json
+xdot
+plain
+ps
+Raw
+Share
+exhibit.dot
+Rendered
+Graph →
+ 0
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+digraph exhibit {
+  graph [rankdir=LR]
+  intake [label="Intake"]
+  draft [label="Draft"]
+  subgraph cluster_design {
+    label="Design"
+    review_design [label
+        ="Review"]
+    print_queue [label="Print 
+        queue"]
+  }
+  subgraph cluster_access {
+    label="Access"
+    review_access [label
+        ="Review"]
+  }
+  install [label="Install"]
+  open [label="Open"]
+  archive [label="Archive"]
+  intake -> draft
+  draft -> review_design
+8 nodes · 9 edges
+−
++
+Design
+Access
+Intake
+Draft
+Review
+Review
+Print queue
+revise
+Install
+Open
+Archive
+Nodes
+Notes
+1
+×
+Review
+review_design
+Direct
+2 hops
+All paths
+Incoming · 2
+Draft
+draft
+Print queue
+print_queue
+Outgoing · 1
+Print queue
+print_queue
+Node note
+Saved
+Delete

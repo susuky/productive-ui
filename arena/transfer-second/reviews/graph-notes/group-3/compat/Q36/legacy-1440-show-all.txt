@@ -1,0 +1,59 @@
+- banner:
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - link "Download":
+    - /url: blob:http://127.0.0.1:45047/4aa3b7c0-e6d3-4575-9e98-3cd39feab6b8
+  - button "Share"
+- main:
+  - region "Graph preview":
+    - button "Previous node" [disabled]: ←
+    - combobox "Select a node":
+      - option "Select node · 8" [selected]
+      - option "Intake · intake"
+      - option "Draft · draft"
+      - option "Copy review · review_design"
+      - option "Print queue · print_queue"
+      - option "Review · review_access"
+      - option "Install · install"
+      - option "Open · open"
+      - option "Archive · archive"
+    - combobox "Trace connections":
+      - option "Both ways" [selected]
+      - option "Upstream"
+      - option "Downstream"
+    - checkbox "All hops"
+    - text: All hops
+    - img:
+      - text: Design Access
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Review · review_access": Review
+      - button "Copy review · review_design": Copy review
+      - button "Print queue · print_queue": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Zoom out": −
+    - button "Fit"
+    - button "Zoom in": +

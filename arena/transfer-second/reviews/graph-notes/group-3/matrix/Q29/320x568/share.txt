@@ -1,0 +1,94 @@
+- banner:
+  - text: Graphviz
+  - button "Toggle editor": Editor
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - button "Open file"
+  - link "Download graph":
+    - /url: blob:http://127.0.0.1:34323/3311ca9d-42f2-439b-a544-94c816989d31
+  - button "Share"
+- main:
+  - region "Graph":
+    - img:
+      - text: Design Access
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Review · review_access": Review
+      - button "Review · review_design" [pressed]: Review
+      - button "Print queue · print_queue": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Center selected node"
+    - button "Zoom out"
+    - button "Fit graph"
+    - button "Zoom in"
+    - button "Previous node"
+    - button "Next node" [disabled]
+    - combobox "Select node":
+      - option "Select a node"
+      - option "Intake · intake"
+      - option "Draft · draft"
+      - option "Review · review_design" [selected]
+      - option "Print queue · print_queue"
+      - option "Review · review_access"
+      - option "Install · install"
+      - option "Open · open"
+      - option "Archive · archive"
+    - checkbox "All steps"
+    - text: All steps
+    - button "Notes 1"
+    - button "Clear selection"
+    - button "Incoming 2"
+    - button "Draft draft":
+      - text: Draft
+      - code: draft
+    - button "Print queue revise print_queue":
+      - text: Print queue
+      - emphasis: revise
+      - code: print_queue
+    - button "Outgoing 1"
+    - button "Print queue print_queue":
+      - text: Print queue
+      - code: print_queue
+    - text: Note
+    - code: review_design
+    - status: Saved
+    - button "Delete note"
+    - textbox "Node note":
+      - /placeholder: Add a note…
+      - text: 繁中：記得第二輪。 Keep the print proof with the draft.
+- dialog "Share workspace":
+  - heading "Share workspace" [level=2]
+  - button "Close share"
+  - paragraph: exhibit.dot · 1 note · review_design
+  - checkbox "Include notes and reading position" [checked]
+  - text: Include notes and reading position
+  - textbox "Share URL": http://127.0.0.1:34323/Q29/index.html?engine=dot&format=svg#workspace=N4IgbgpgTgzglgewHYgFwEYA0IAmCAuaucA5lAIYAOAFgAQQAe1cARnPrcADpK21lU6AbQpIA1jjhQAvABkASgF0efOEnzkxEWkIA25FhF3SuIAJLrNEU8t60cFAGYc9BoyZAARJ-hsraMACuLAI0tADGuoEw+NAA+jgQ8CS83HZ8+obGpp5JpEim-nxQEGBwEADuCXkpOpnupvKl5RV+6bSUUGr4cQCOgRADdW7ZIAAKXeq0-YPWILZ8AL7+QSEUYZHRsVBx5OHhSTCcRbT1owCC+4eF7SVllbtXMEeuWR5N963z-st2ajHkXS6YZvUwWAFAtp8BCUCC8V4NEAAeVhBW+dnIUHCzEgIMR5yxOLmtn83SstAAtAA+ew+fwOcjOSk0u4tarJAp2VkPRIc5kdSY9GYDfydbp9AZDam0blVXn5PGjVkwYmiwUS2b8-4aSF-Sxafmyx4HZ7+I17E1HaXawG6UlICHA6UwuH+F28aWY7FwSA8X4gbBIAhJNCgI3ylJEQCCfoBaOUAWP+ADCjAOn6gBpvQAxcoAqeMAQAw8ADSEAglFo+Go2jFU06CAQjloFXYdBL2gZzgAdCBFtgVboIOFYjgiOGaihsJISr3EChUCAWARqAGQLaAMqxSgwNCOQEq7BwkhqCBEPCEbCOBBQAC25EIU5gYBI84oFXXm4g2E+oZAAC8q2e0AAGFsAJxAcBAEACy-gAzABACsEHQbB2AMGg4EQS2v7ob+6AAEzoAAHPB0FYVhoHYAAnmgAEAGxoRhv5YQBdEAOyUXhWEdiAECSPgp7vuEgSwDxqBhggj6oL+2DhAgURnpOv7sTA4RQFJugACowmgFLYRJylUCq-aoPgUADNgdY4CWaBIIEQLsYZ5BwLoaBCCAg4cvO5ZCpK+7YC5+TzNglAIPA+ATmgbFAA
+  - button "Copy link"
+  - link "Workspace (.json)":
+    - /url: blob:http://127.0.0.1:34323/ee16187e-0ac0-46f1-95b4-824b894f0b5a
+  - link "DOT file":
+    - /url: blob:http://127.0.0.1:34323/87212636-6232-4993-b0d3-875e6c352167
+  - text: Open the JSON file with Open on another device.

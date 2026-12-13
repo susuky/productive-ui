@@ -1,0 +1,34 @@
+[
+  [ 'intake->draft', 'edge up' ],
+  [ 'intake->review_access', 'edge inactive' ],
+  [ 'draft->review_design', 'edge up' ],
+  [ 'review_design->print_queue', 'edge down' ],
+  [ 'print_queue->review_design', 'edge up' ],
+  [ 'print_queue->install', 'edge down' ],
+  [ 'review_access->install', 'edge inactive' ],
+  [ 'install->open', 'edge down' ],
+  [ 'open->archive', 'edge down' ]
+]
+PASS cycle: 3 upstream, 4 downstream edges
+PASS directed edges
+PASS separate Review IDs
+PASS back + Unicode multiline note
+PASS direct inputs
+{ zoom: 1.100000023841858, x: 0.5, y: 0.5 } true
+PASS exact DOT + notes in downloaded review
+PASS fresh mobile context opens review link with selection, note, depth, zoom
+PASS mobile notes index
+PASS mobile JSON import
+PASS mobile editor
+PASS engine change keeps selected note
+PASS download png
+PASS download json
+PASS download plain
+PASS download xdot
+PASS download ps
+PASS download svg
+PASS raw SVG and back
+PASS invalid DOT, repair and label edit
+PASS renamed ID does not inherit previous note
+PASS missing ID kept in notes index
+PASS returning ID recovers note

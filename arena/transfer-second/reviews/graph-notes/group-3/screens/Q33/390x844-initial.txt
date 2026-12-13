@@ -1,0 +1,74 @@
+- banner:
+  - button "Editor"
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - link "Download output":
+    - /url: data:image/svg+xml;charset=utf-8,…
+    - img
+  - button "Open workspace or DOT":
+    - img
+  - button "Share":
+    - img
+- main:
+  - region "Graph":
+    - img:
+      - text: Design Access
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Review · review_access": Review
+      - button "Review · review_design": Review
+      - button "Print queue · print_queue": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Zoom out": −
+    - button "Fit"
+    - button "Zoom in": +
+    - region "Node inspector":
+      - button "Nodes 8" [pressed]
+      - button "Notes 0"
+      - searchbox "Find a node by label or ID"
+      - button "Intake intake":
+        - text: Intake
+        - code: intake
+      - button "Draft draft":
+        - text: Draft
+        - code: draft
+      - button "Review Design · review_design":
+        - text: Review
+        - code: Design · review_design
+      - button "Print queue Design · print_queue":
+        - text: Print queue
+        - code: Design · print_queue
+      - button "Review Access · review_access":
+        - text: Review
+        - code: Access · review_access
+      - button "Install install":
+        - text: Install
+        - code: install
+      - button "Open open":
+        - text: Open
+        - code: open
+      - button "Archive archive":
+        - text: Archive
+        - code: archive
+- status: Workspace opened

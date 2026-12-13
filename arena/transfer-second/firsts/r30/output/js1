@@ -1,0 +1,268 @@
+
+  // Save center in graph coordinates, zoom relative to the fitted diagram.
+  function position(){
+    if(!camera) return view
+    const {realZoom,width,height,viewBox:box}=camera.getSizes()
+    if(!width||!height||!realZoom) return view
+    const pan=camera.getPan()
+    return {zoom:realZoom/Math.min(width/box.width,height/box.height),
+      x:(width/2-pan.x)/realZoom, y:(height/2-pan.y)/realZoom}
+  }
+  function restore(pos) {
+    if(!camera || !pos) return
+    camera.fit()
+    camera.zoom(camera.getZoom()*pos.zoom)
+    const {realZoom,width,height}=camera.getSizes()
+    camera.pan({x:width/2-pos.x*realZoom,y:height/2-pos.y*realZoom})
+  }
+  function resize(){
+    if(!camera || !reviewer.clientWidth || !reviewer.clientHeight) return
+    const pos=position()
+    camera.resize()
+    restore(pos)
+  }
+  function reveal(id) {
+    if(!camera) return
+    const el=nodes.get(id)?.el
+    if(!el) return
+    const box=el.getBoundingClientRect(), bounds=svg.getBoundingClientRect()
+    const x=box.left+box.width/2-bounds.left, y=box.top+box.height/2-bounds.top
+    if(box.height<30) camera.zoomAtPoint(camera.getZoom()*34/Math.max(box.height,1),{x,y})
+    if(box.height<30 || box.left<bounds.left || box.right>bounds.right || box.top<bounds.top || box.bottom>bounds.bottom)
+      camera.panBy({x:bounds.width/2-x,y:bounds.height/2-y})
+  }
+  function enablePan(){
+    let timer
+    camera=svgPanZoom(svg,{
+      fit:true,center:true,minZoom:.08,maxZoom:100,zoomScaleSensitivity:.35,
+      onUpdatedCTM(){ clearTimeout(timer);timer=setTimeout(persist,180) },
+      customEventsHandler:{
+        haltEventListeners:['touchstart','touchmove','touchend','touchleave','touchcancel'],
+        init({instance,svgElement}){
+          const h=this.hammer=Hammer(svgElement,{inputClass:Hammer.TouchInput})
+          h.get('pinch').set({enable:true})
+          h.on('doubletap',()=>instance.zoomIn())
+          let x=0,y=0,zoom=1
+          h.on('panstart panmove',e=>{
+            if(e.type==='panstart') x=y=0
+            instance.panBy({x:e.deltaX-x,y:e.deltaY-y})
+            x=e.deltaX;y=e.deltaY
+          })
+          h.on('pinchstart pinchmove',e=>{
+            if(e.type==='pinchstart') zoom=instance.getZoom()
+            const rect=svgElement.getBoundingClientRect()
+            instance.zoomAtPoint(zoom*e.scale,{x:e.center.x-rect.left,y:e.center.y-rect.top})
+          })
+        },
+        destroy(){this.hammer.destroy()}
+      }
+    })
+  }
+  $('plus').onclick=()=>camera?.zoomIn()
+  $('minus').onclick=()=>camera?.zoomOut()
+  $('fit').onclick=()=>camera?.fit().center()
+  function choose(id) {
+    selected=id
+    draw()
+    reveal(id)
+    persist()
+  }
+  function marker(node) {
+    const el=node.el
+    if(!el) return
+    let badge=el.querySelector('.note-dot')
+    const has=notes.get(node.id)?.length>0
+    if(has && !badge) {
+      const box=el.getBBox()
+      badge=document.createElementNS('http://www.w3.org/2000/svg','circle')
+      badge.setAttribute('cx',box.x+box.width*.9)
+      badge.setAttribute('cy',box.y+box.height*.13)
+      badge.setAttribute('r','4.5')
+      badge.classList.add('note-dot')
+      el.append(badge)
+    } else if(!has) badge?.remove()
+  }
+  function trace(key){
+    const start=nodes.get(selected)
+    const links=new Set(), found=new Map()
+    if(!start || (direction!=='both' && direction!==key)) return {links,found}
+    const max=$('depth').value==='all'?Infinity:Number($('depth').value)
+    const visited=new Set([selected])
+    const queue=[[start,0]]
+    for(let index=0;index<queue.length;index++){
+      const [node,depth]=queue[index]
+      if(depth>=max) continue
+      for(const [other,edge] of node[key]){
+        links.add(edge)
+        if(other===start && depth>0) continue
+        if(!found.has(other.id)) found.set(other.id,{node:other,depth:depth+1,labels:new Set()})
+        if(edge.label && depth===0) found.get(other.id).labels.add(edge.label)
+        if(visited.has(other.id)) continue
+        visited.add(other.id)
+        queue.push([other,depth+1])
+      }
+    }
+    return {links,found}
+  }
+  function highlight(){
+    const incoming=trace('incoming'), outgoing=trace('outgoing')
+    const mark=(el,left,right,active=false)=>{
+      if(!el) return
+      el.classList.toggle('upstream',left)
+      el.classList.toggle('downstream',right)
+      el.classList.toggle('picked',active)
+      el.classList.toggle('muted',nodes.has(selected) && !active && !left && !right)
+    }
+    for(const [id,node] of nodes){
+      marker(node)
+      mark(node.el,incoming.found.has(id),outgoing.found.has(id),selected===id)
+      node.el?.setAttribute('aria-pressed',String(selected===id))
+    }
+    for(const edge of edges) mark(edge.el,incoming.links.has(edge),outgoing.links.has(edge))
+    if(selected===null) return
+    $('neighbors').replaceChildren()
+    for(const [key,result] of Object.entries({incoming,outgoing})){
+      $(key).textContent=(key==='incoming'?'Incoming ':'Outgoing ')+result.found.size
+      if(direction!==key && direction!=='both') {
+        $(key).textContent=key==='incoming'?'Incoming':'Outgoing'
+        continue
+      }
+      const col=elem('div',null,key)
+      for(const {node,depth,labels} of result.found.values()){
+        const row=nodeButton(node)
+        row.prepend(elem('span',key==='incoming'?'←':'→','arrow'))
+        if(depth>1) row.append(elem('small',depth+' hops'))
+        else if(labels.size) row.append(elem('small',[...labels].join(', ')))
+        col.append(row)
+      }
+      if(!result.found.size) col.append(elem('p','No '+key+' links'))
+      $('neighbors').append(col)
+    }
+  }
+  function nodeButton(node) {
+    const button=elem('button',null,'node-row')
+    const name=elem('span',null,'name')
+    name.append(elem('b',node.label))
+    const info=[node.group,node.id].filter(t=>t && t!==node.label)
+    if(info.length) name.append(elem('code',info.join(' · ')))
+    button.append(name)
+    const count=notes.get(node.id)?.length
+    if(count) button.append(elem('span',String(count),'indicator'))
+    button.title=node.id
+    button.onclick=()=>choose(node.id)
+    return button
+  }
+  function browse(){
+    $('total').textContent=nodes.size
+    $('noted').textContent=Array.from(notes.values()).reduce((n,list)=>n+list.length,0)
+    $('nodes-tab').setAttribute('aria-pressed',String(!filterNotes))
+    $('notes-tab').setAttribute('aria-pressed',String(filterNotes))
+    const query=$('search').value.toLocaleLowerCase().trim()
+    const list=$('results')
+    list.replaceChildren()
+    const all=new Set([...nodes.keys(),...notes.keys(),...drafts.keys()])
+    for(const id of all){
+      const node=nodes.get(id)||{id,label:id,group:'Removed from DOT'}
+      const items=notes.get(id)||[]
+      if(filterNotes && !items.length && !drafts.has(id)) continue
+      if(![node.label,node.group,id,...items].join(' ').toLocaleLowerCase().includes(query)) continue
+      const row=nodeButton(node)
+      if(filterNotes) row.querySelector('.name').append(elem('span',items.at(-1)||drafts.get(id),'excerpt'))
+      list.append(row)
+    }
+    if(!list.childElementCount) list.append(elem('p',query?'No matches':filterNotes?'Select a node to write its first note.':'No nodes in this graph.'))
+  }
+  $('search').oninput=()=>{browse();persist()}
+  $('search').onkeydown=e=>{if(e.key==='Enter') $('results').querySelector('button')?.click()}
+  for(const key of ['nodes-tab','notes-tab']) $(key).onclick=()=>{
+    filterNotes=key==='notes-tab'
+    browse();persist()
+  }
+  function draw(){
+    const chosen=selected!==null
+    $('browse').hidden=chosen
+    $('selection').hidden=!chosen
+    if(!chosen) browse()
+    else {
+      const node=nodes.get(selected)
+      $('current').replaceChildren(elem('b',node?.label||selected),elem('code',[node?.group || (node?'':'Removed from DOT'),selected].filter(Boolean).join(' · ')))
+      $('current').title=selected
+      for(const key of ['incoming','outgoing','both']) $(key).setAttribute('aria-pressed',String(direction===key))
+      renderNotes()
+      document.querySelector('.details').scrollTop=0
+    }
+    highlight()
+  }
+  $('back').onclick=()=>choose(null)
+  $('clear').onclick=()=>{
+    direction='both';$('depth').value='1';filterNotes=false;$('search').value=''
+    camera?.fit().center()
+    choose(null)
+  }
+  for(const key of ['incoming','outgoing','both']) $(key).onclick=()=>{
+    direction=key
+    for(const option of ['incoming','outgoing','both']) $(option).setAttribute('aria-pressed',String(option===key))
+    highlight();persist()
+  }
+  $('depth').onchange=()=>{highlight();persist()}
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && !document.querySelector('dialog[open]') && !editor.isFocused()){
+      if(editIndex!==null) renderNotes()
+      else if(selected!==null) choose(null)
+    }
+  })
+  const note=$('note'), submit=$('compose').querySelector('[type=submit]')
+  function renderNotes(){
+    editIndex=null
+    const list=notes.get(selected)||[]
+    $('note-count').textContent=list.length
+    note.value=drafts.get(selected)||''
+    note.placeholder='Note for '+selected+'…'
+    submit.disabled=!note.value.trim()
+    submit.textContent='Save note'
+    $('cancel').hidden=true
+    $('notes').replaceChildren()
+    list.forEach((text,i)=>{
+      const item=elem('article')
+      const edit=elem('button','Edit'), remove=elem('button','Delete')
+      edit.onclick=()=>{
+        editIndex=i
+        note.value=text
+        note.focus()
+        note.select()
+        submit.textContent='Save changes'
+        submit.disabled=false
+        $('cancel').hidden=false
+      }
+      remove.onclick=()=>{
+        list.splice(i,1)
+        if(!list.length) notes.delete(selected)
+        renderNotes();highlight();persist()
+      }
+      item.append(elem('p',text),edit,remove)
+      $('notes').append(item)
+    })
+    $('journal').scrollTop=0
+  }
+  note.oninput=()=>{
+    submit.disabled=!note.value.trim()
+    if(editIndex!==null) return
+    if(note.value) drafts.set(selected,note.value)
+    else drafts.delete(selected)
+    persist()
+  }
+  note.onkeydown=e=>{
+    if(e.key==='Enter' && (e.ctrlKey||e.metaKey)){e.preventDefault();$('compose').requestSubmit()}
+  }
+  $('cancel').onclick=renderNotes
+  $('compose').onsubmit=e=>{
+    e.preventDefault()
+    if(selected===null || !note.value.trim()) return
+    const list=notes.get(selected)||[]
+    if(editIndex===null){ list.unshift(note.value);drafts.delete(selected) }
+    else list[editIndex]=note.value
+    notes.set(selected,list)
+    note.blur()
+    renderNotes();highlight();persist()
+    message('Note saved on '+selected)
+  }

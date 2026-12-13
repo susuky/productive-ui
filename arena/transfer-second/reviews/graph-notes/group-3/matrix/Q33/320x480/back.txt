@@ -1,0 +1,74 @@
+- banner:
+  - button "Editor"
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - link "Download output":
+    - /url: data:image/svg+xml;charset=utf-8,…
+    - img
+  - button "Open workspace or DOT":
+    - img
+  - button "Share":
+    - img
+- main:
+  - region "Graph":
+    - img:
+      - text: Design Access
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Review · review_access": Review
+      - button "Review · review_design" [pressed]: Review
+      - button "Print queue · print_queue": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Zoom out": −
+    - button "Fit"
+    - button "Zoom in": +
+    - region "Node inspector":
+      - button "All nodes":
+        - img
+      - heading "Review Design · review_design" [level=2]:
+        - text: Review
+        - code: Design · review_design
+      - combobox "Trace depth":
+        - option "Direct" [selected]
+        - option "2 hops"
+        - option "All paths"
+      - button "Clear selection": ×
+      - button "Incoming 2"
+      - button "Outgoing 1"
+      - button "Both" [pressed]
+      - button "← Draft draft":
+        - text: ← Draft
+        - code: draft
+      - button "← Print queue Design · print_queue revise":
+        - text: ← Print queue
+        - code: Design · print_queue
+        - text: revise
+      - button "→ Print queue Design · print_queue":
+        - text: → Print queue
+        - code: Design · print_queue
+      - text: Notes 0
+      - button "Save note" [disabled]
+      - textbox "Notes 0":
+        - /placeholder: Note for review_design…
+- status

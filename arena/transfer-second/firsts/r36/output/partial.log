@@ -1,0 +1,33 @@
+PASS 7 active / 1 scratched: one unseeded in the slow heat, six in the final heat
+Browser and server closed 2026-12-13T01:36:02.554Z
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   '003',
++   '005',
++   '002',
++   '001',
+    '013',
+-   '001',
+-   '002',
+-   '005',
+-   '003',
+    '014'
+  ]
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/runs/r36/output/partial.cjs:13:9
+    at async module.exports (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/runs/r36/output/host.cjs:25:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ '003', '005', '002', '001', '013', '014' ],
+  expected: [ '013', '001', '002', '005', '003', '014' ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

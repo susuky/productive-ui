@@ -1,0 +1,126 @@
+import {run} from './run.mjs'
+import {readFile} from 'node:fs/promises'
+import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+const sample=JSON.parse(await readFile('input/sample.json'))
+const expected=structuredClone(sample)
+const errors=[]
+const field=k=>'#edit [name="'+k+'"]'
+const edit=async (p,k,v)=>{await p.fill(field(k),String(v));await p.press(field(k),'Enter')}
+const val=(p,k)=>p.inputValue(field(k))
+const pageSelect=(p,n)=>p.locator('#pages button').nth(n).tap()
+const row=(p,n)=>p.locator('#list button').nth(n)
+async function ready(p){
+ p.on('pageerror',e=>{errors.push(e);console.error(e)})
+ p.setDefaultTimeout(3000)
+ await p.waitForSelector('#list button')
+}
+async function dl(p,id,name){
+ const [file]=await Promise.all([p.waitForEvent('download'),p.click(id)])
+ await file.saveAs('output/'+name)
+ return readFile('output/'+name,'utf8')
+}
+async function transfer(p,file){
+ await p.click('summary')
+ const [chooser]=await Promise.all([p.waitForEvent('filechooser'),p.click('#import')])
+ await chooser.setFiles(file)
+}
+await run(async (b,base)=>{
+ const url=base+'site/'
+ const p=await b.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true})
+ await p.goto(url);await ready(p)
+ await row(p,1).locator('.detail').tap()
+ assert.equal(await val(p,'date'),'2027-03-21')
+ const original=sample.pages[0].stickers[1]
+ await edit(p,'x',102)
+ assert.equal(await p.innerText('#status'),'Ready to print')
+ await p.locator('#nudge button').first().tap()
+ assert.match(await p.innerText('#warning'),/Overlaps #1 Studio pass/)
+ await p.screenshot({path:'output/warning.png',fullPage:true})
+ await p.tap('#undo');assert.equal(await val(p,'x'),'102')
+ await p.tap('#redo');assert.equal(await val(p,'x'),'101')
+ await p.tap('#undo')
+ await p.tap('#undo');assert.equal(await val(p,'x'),'108')
+ await p.tap('#right')
+ assert.equal(await val(p,'rotation'),'90')
+ assert.match(await p.innerText('#warning'),/Outside/)
+ await p.tap('#undo')
+ console.log('PASS duplicate names, edge contact, overlap, rotated bounds, tap nudge, sequential undo/redo')
+ const client=await p.context().newCDPSession(p)
+ const box=await p.locator('#paper [data-id=studio-21]').boundingBox()
+ const dispatch=(type,offset)=>client.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:box.x+20+offset,y:box.y+20}]})
+ await dispatch('touchStart',0);await dispatch('touchMove',2);await dispatch('touchEnd')
+ assert.equal(await val(p,'x'),'108')
+ await dispatch('touchStart',0);await dispatch('touchMove',8);await dispatch('touchMove',13);await dispatch('touchEnd')
+ assert(+await val(p,'x')>110)
+ await p.tap('#undo')
+ assert.equal(await val(p,'x'),'108')
+ console.log('PASS touch drag, tap tolerance, one-step drag undo')
+ const target=expected.pages[0].stickers[1]
+ Object.assign(target,{text:'Late pass & Co',date:'2027-04-12',x:107.25,y:12.75,width:88.125,height:49.875,rotation:2.15})
+ for(const k of ['text','date','x','y','width','height','rotation'])await edit(p,k,target[k])
+ await pageSelect(p,1)
+ await row(p,4).tap()
+ assert.equal(await val(p,'text'),'Volunteer')
+ await edit(p,'text','Night crew')
+ expected.pages[1].stickers[4].text='Night crew'
+ await pageSelect(p,0)
+ assert.equal(await val(p,'text'),target.text)
+ await p.tap('#save')
+ await p.reload(); await p.waitForSelector('#list button')
+ assert.equal(await val(p,'text'),target.text)
+ await pageSelect(p,1);await row(p,4).tap();assert.equal(await val(p,'text'),'Night crew')
+ await p.keyboard.press('Control+s')
+ await p.reload(); await p.waitForSelector('#list button')
+ assert.equal(await val(p,'text'),'Night crew')
+ await p.click('summary')
+ await p.screenshot({path:'output/menu.png'})
+ const exported=JSON.parse(await dl(p,'#export','desk.json'))
+ assert.deepEqual(exported,expected)
+ console.log('PASS 7 edits, page return, local save, Ctrl+S and reload, native JSON download, all 14 records')
+ const desk=await b.newPage({viewport:{width:1366,height:840}})
+ await desk.goto(url);await ready(desk)
+ await transfer(desk,'output/desk.json')
+ await desk.waitForFunction(()=>document.querySelector('#toast').textContent.includes('Imported'))
+ await row(desk,1).click()
+ assert.equal(await val(desk,'text'),target.text)
+ await desk.click('#undo')
+ assert.equal(await val(desk,'date'),'2027-03-20')
+ await desk.click('#redo')
+ await desk.click('#save')
+ await desk.reload();await desk.waitForSelector('#list button')
+ await desk.click('summary')
+ assert.deepEqual(JSON.parse(await dl(desk,'#export','return.json')),expected)
+ console.log('PASS independent client import, undo/redo import, re-save and exact project equality after reload')
+ for(const [i,page] of expected.pages.entries()){
+  await desk.locator('#pages button').nth(i).click()
+  const file=await dl(desk,'#download',page.name+'.svg')
+  const svg=await desk.evaluate(data=>{
+    const root=new DOMParser().parseFromString(data,'image/svg+xml').documentElement
+    return [root.getAttribute('width'),root.getAttribute('height'),root.getAttribute('viewBox'),[...root.children].map(g=>[g.getAttribute('transform'),g.firstChild.getAttribute('fill'),...Array.from(g.querySelectorAll('text'),n=>n.textContent)])]
+  },file)
+  assert.deepEqual(svg,['210mm','297mm','0 0 210 297',page.stickers.map(s=>['translate('+s.x+' '+s.y+') rotate('+s.rotation+' '+s.width/2+' '+s.height/2+')',s.color,s.text,s.date].filter(Boolean))])
+  const path='output/'+page.name+'.pdf'
+  await desk.pdf({path,preferCSSPageSize:true,printBackground:true})
+  const info=execFileSync('pdfinfo',[path],{encoding:'utf8'})
+  console.log(info.split('\n').filter(line=>/Pages:|Page size/.test(line)))
+  assert.match(info,/Pages:\s+1\s/)
+  assert.match(info,/\(A4\)/)
+  const proof=await desk.evaluate(()=>[...document.querySelectorAll('#output svg>g')].map(g=>[...g.querySelectorAll('text')].map(el=>el.textContent)))
+  assert.deepEqual(proof,page.stickers.map(s=>[s.text,s.date].filter(Boolean)))
+  assert.equal(await desk.locator('#output [data-id],#output [stroke-dasharray]').count(),0)
+  console.log('PASS native SVG + single A4 PDF',page.name)
+ }
+ await transfer(desk,{name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{"version":1,"pages":[]}')})
+ await desk.waitForFunction(()=>document.querySelector('#toast').textContent.includes('Choose'))
+ assert.equal(await val(desk,'text'),'Welcome')
+ await desk.evaluate(()=>{Storage.prototype.setItem=()=>{throw Error('Full')}})
+ await edit(desk,'text','Retain me')
+ await desk.click('#save')
+ assert.match(await desk.innerText('#toast'),/unavailable/)
+ assert.equal(await val(desk,'text'),'Retain me')
+ await desk.keyboard.press('Control+z')
+ assert.equal(await val(desk,'text'),'Welcome')
+ assert.deepEqual(errors,[])
+ console.log('PASS malformed import and failed save preserve work, Ctrl+Z, no page errors')
+})

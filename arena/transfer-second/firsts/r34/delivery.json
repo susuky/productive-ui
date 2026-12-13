@@ -1,0 +1,63 @@
+{
+  "startedAt": "2026-12-13T01:23:18Z",
+  "endedAt": "2026-12-13T01:32:59Z",
+  "elapsedSeconds": 581,
+  "observedWorkingSeconds": 581,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "checks": [
+    "Phone taps on the printed text, motif and date select the correct pass for March 20 or March 21.",
+    "Phone zoom survives nudge and Undo. Touching edges pass. A 0.1 mm overlap flags both passes, cycles between them, and the safe-area warning clears through Undo.",
+    "Chromium touch input ignores a 3 px slip. A multi-step drag moves just the second pass and Undo restores the full project.",
+    "Edited text, date, decimal position, size and rotation persisted through sheet switching, Save and reload. The other 8 Front stickers and all 5 Spare stickers are unchanged.",
+    "Verified downloaded full-project JSON and standalone A4 SVG dimensions, sticker count, text, exact transform and exclusion of editor guides.",
+    "A clean desktop browser imported the downloaded JSON, reversed import, imported again, rejected invalid JSON unchanged, then saved and reopened the correct pass.",
+    "Desktop keyboard 0.1 mm nudge, mouse drag, Ctrl+Z and button Undo restore complete prior coordinates.",
+    "Print triggers window.print. Native PDFs contain exactly one actual-size A4 page each with artwork for the selected sheet only. Spare SVG excludes Front.",
+    "A simulated unavailable local save reports recovery through Export JSON. Download retained the full project. No page errors.",
+    "320x568 last item tap, nudge, zoom, undo, Spare edit, saved Spare selection reload and untouched Front passed. Y field bottom: 563.25",
+    "Axe recorded zero violations for initial and warning states at 320×568, 390×844, 768×650 and 1280×800. Rendered interface audit found no document overflow at standard size or 200% with root enlarged or fixed. SVG text-size warnings refer to scaled print artwork. Three contrast warnings measured light text against the white page rather than the blue or charcoal sticker beneath it. The 200% scripted enlargement can crowd the artwork."
+  ],
+  "interventions": [
+    "Host rejected one command at 01:24:53 UTC because too many processes were running. Work continued and the next command succeeded. No queue interval deducted."
+  ],
+  "hostRejections": [
+    {
+      "at": "2026-12-13T01:23:11Z",
+      "phase": "before initial RUN read",
+      "reason": "Too many running processes"
+    },
+    {
+      "at": "2026-12-13T01:24:53Z",
+      "phase": "guide excerpt",
+      "reason": "Too many running processes"
+    }
+  ],
+  "firstDelivery": true,
+  "submissionNumber": 1,
+  "changes": "Manual A4 layout, identifiable date and motif strip, selected artwork proof, fit and zoom, direct text and position edits, millimetre nudges, keyboard precision, selection per sheet, flagged sticker navigation.",
+  "firstFailure": "The file input rendered in the first toolbar, pushing down the mobile controls. Retained output/first320.png and output/first.log. Fixed the hidden rule, compared output/repaired320.png and tightened spacing until the Y field ended at 563.25 px on the 568 px phone.",
+  "repairs": [
+    "The initial SVG test addressed the date as the title. output/test.log and output/flow-first.cjs preserve the failed assertion. The new test checks both lines.",
+    "The first axe harness needed an explicit browser context. See output/check-visual.log. Fixed the harness, then fixed the heading and list accessible names found by axe."
+  ],
+  "evidence": [
+    "output/before.log",
+    "output/first.log",
+    "output/test.log",
+    "output/audit-audit.json",
+    "output/final-audit.json",
+    "output/final.log",
+    "output/edge.log",
+    "output/final-320-normal.png",
+    "output/final-390-warning.png",
+    "output/final-1280-normal.png",
+    "output/final.json",
+    "output/final.svg",
+    "output/final-front.pdf",
+    "output/final-spare.pdf"
+  ],
+  "execution": "Headless Chromium with touch simulation. Browser and in-process HTTP server closed in the test harness finally block. Print checked via native PDF generation."
+}

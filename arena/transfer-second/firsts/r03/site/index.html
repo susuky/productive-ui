@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+  <title>Graphviz Online</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+<header id="options">
+  <a id="github-link" title="Graphviz Online on GitHub" href="https://github.com/dreampuf/GraphvizOnline" target="_blank" rel="noopener">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 16 23 6v20L7 16Z" stroke="#315df2" stroke-width="2.5"/><circle cx="7" cy="16" r="5.5" fill="#203b91"/><circle cx="23" cy="6" r="5.5" fill="#315df2"/><circle cx="23" cy="26" r="5.5" fill="#0a9889"/></svg>
+    <span>Graphviz <b>Online</b></span>
+  </a>
+  <button id="toggle-btn" data-icon="code" title="Toggle DOT editor">DOT</button>
+  <button id="settings" data-icon="sliders" title="Layout and output" aria-expanded="false" aria-controls="settingsPane"></button>
+  <div id="settingsPane"><label id="engine">
+        <span>Engine</span>
+        <select aria-label="Engine">
+          <option>circo</option>
+          <option selected="">dot</option>
+          <option>fdp</option>
+          <option>nop</option>
+          <option>nop2</option>
+          <option>neato</option>
+          <option>sfdp</option>
+          <option>twopi</option>
+          <option>osage</option>
+          <option>patchwork</option>
+        </select>
+      </label>
+
+      <label id="format">
+        <span>Format</span>
+        <select aria-label="Format">
+          <option selected="">svg</option>
+          <option>png</option>
+          <option>json</option>
+          <option>xdot</option>
+          <option>plain</option>
+          <option>ps</option>
+        </select>
+      </label>
+
+      <label id="raw" class="disabled">
+        <input type="checkbox" aria-label="Show raw output" disabled=""> Raw
+      </label>
+
+      </div>
+  <div class="spacer"></div>
+  <a title="Download rendered graph" id="download" data-icon="download"><span>Download</span></a>
+  <button id="workspace" data-icon="folder" title="Open or export workspace"><span>Workspace</span></button>
+  <button id="share" data-icon="share" class="primary">Share</button>
+</header>
+<main>
+  <h1 class="sr">Graphviz Online</h1>
+  <section id="editor-pane" aria-label="DOT source">
+    <div class="filebar"><i data-icon="file"></i><b id="filename">exhibit.dot</b><span class="spacer"></span><button title="Hide editor" id="hideEditor" data-icon="collapse"></button></div>
+    <pre id="editor">digraph exhibit {
+  graph [rankdir=LR]
+  intake [label="Intake"]
+  draft [label="Draft"]
+  subgraph cluster_design {
+    label="Design"
+    review_design [label="Review"]
+    print_queue [label="Print queue"]
+  }
+  subgraph cluster_access {
+    label="Access"
+    review_access [label="Review"]
+  }
+  install [label="Install"]
+  open [label="Open"]
+  archive [label="Archive"]
+
+  intake -> draft
+  draft -> review_design
+  review_design -> print_queue
+  print_queue -> review_design [label="revise"]
+  print_queue -> install
+  intake -> review_access
+  review_access -> install
+  install -> open
+  open -> archive
+}
+</pre>
+    <div id="editorfoot"><span id="status" role="status"></span><span class="spacer"></span><span id="cursor"></span></div>
+  </section>
+  <div id="splitter" role="separator" aria-label="Resize editor" tabindex="0" aria-orientation="vertical" aria-valuenow="33" aria-valuemin="10" aria-valuemax="90"></div>
+  <section id="review-pane" aria-label="Graph">
+    <div id="canvas">
+      <div class="tools">
+        <button id="find" data-icon="search" title="Find a node by name or ID">Find node <kbd>/</kbd></button>
+        <button id="notes" data-icon="note">Notes <b id="count">0</b></button>
+      </div>
+      <div id="review"></div>
+      <div id="error" role="alert" hidden></div>
+      <div class="canvasfoot">
+        <span id="stats"></span>
+        <div id="zoom" class="group">
+          <button id="minus" title="Zoom out" data-icon="minus"></button>
+          <button id="percent" title="Reset zoom">100%</button>
+          <button id="plus" title="Zoom in" data-icon="plus"></button>
+          <button id="fit" title="Fit graph" data-icon="fit"></button>
+        </div>
+      </div>
+    </div>
+    <section id="inspector" aria-label="Node details" hidden>
+      <div class="nodebar">
+        <div class="group">
+          <button id="back" title="Previous node" data-icon="left"></button>
+          <button id="forward" title="Next visited node" data-icon="right"></button>
+        </div>
+        <button id="locate" title="Center selected node"><i></i><strong id="label"></strong><code id="nodeId"></code><span id="cluster"></span></button>
+        <button id="source" data-icon="code" title="Find ID in DOT"></button>
+        <button id="close" data-icon="close" title="Close node details"></button>
+      </div>
+      <div id="details">
+        <section id="links">
+          <div class="heading"><b>Connections</b>
+            <div id="depth" class="group"><button id="direct">Direct</button><button id="all">All steps</button></div>
+          </div>
+          <div class="columns">
+            <div class="incoming"><button class="direction" id="incoming" data-icon="enter">Incoming <span></span></button><div id="before"></div></div>
+            <div class="outgoing"><button class="direction" id="outgoing" data-icon="leave">Outgoing <span></span></button><div id="after"></div></div>
+          </div>
+        </section>
+        <section id="memo">
+          <div class="heading"><label for="note"><i data-icon="note"></i>Node note</label><button id="retry" hidden>Retry</button><small id="saved" role="status"></small><button id="undo" title="Undo note change" data-icon="undo"></button><button id="clear" title="Delete note" data-icon="trash"></button></div>
+          <textarea id="note" placeholder="Write a note…" rows="4"></textarea>
+        </section>
+      </div>
+    </section>
+  </section>
+</main>
+<dialog id="picker" aria-labelledby="pickerTitle">
+ <div class="title"><h2 id="pickerTitle">Find node</h2><button data-icon="close" title="Close" data-close></button></div>
+ <input id="query" type="search" aria-label="Search nodes" placeholder="Search name, ID or group…" autocomplete="off">
+ <div id="results"></div>
+</dialog>
+<dialog id="exchange" aria-labelledby="exchangeTitle">
+ <div class="title"><h2 id="exchangeTitle">Workspace</h2><button data-icon="close" title="Close" data-close></button></div>
+ <div id="files">
+  <p>Take the DOT source, notes, selected node and view to another device.</p>
+  <button id="export" class="primary" data-icon="download">Export workspace (.json)</button>
+  <button id="import" data-icon="folder">Open workspace or DOT</button><input type="file" id="file" accept=".json,.dot,.gv" hidden>
+  <button id="dot" data-icon="file">Download DOT source</button>
+  <div id="confirm" hidden><p id="summary"></p><button id="replace" class="primary">Open and replace current workspace</button></div>
+  <p id="fileError" role="alert" hidden></p>
+ </div>
+ <div id="sharing">
+  <div class="group"><button id="whole">Workspace</button><button id="plain">Graph only</button></div>
+  <p id="scope"></p>
+  <input id="shareurl" aria-label="Share URL" readonly>
+  <button id="copy" class="primary" data-icon="copy">Copy link</button>
+  <button id="fileShare" data-icon="download">Export workspace file</button>
+ </div>
+</dialog>
+  <script src="ace/ace.js" type="text/javascript" charset="utf-8"></script>
+  <script src="lz-string.min.js"
+    integrity="sha512-qtX0GLM3qX8rxJN1gyDfcnMFFrKvixfoEOwbBib9VafR5vbChV5LeE5wSI/x+IlCkTY5ZFddFDCCfaVJJNnuKQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="viz-global.js"></script>
+  <script src="svg-pan-zoom.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="hammer.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="icons.js"></script>
+  <script src="main.js" type="text/javascript" charset="utf-8"></script>
+</body>
+
+</html>

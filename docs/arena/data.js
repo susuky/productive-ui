@@ -289207,5 +289207,16998 @@ window.ARENA_RESULTS = [
       "publishedAt": "2026-12-12T20:53:18.075787+00:00",
       "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
     }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r01",
+    "task": "label-sheet",
+    "prompt": "arena/transfer-second/inputs/label-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r01",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 586,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T21:36:47Z",
+      "finishedAt": "2026-12-12T21:46:33Z",
+      "elapsedSeconds": 586.0,
+      "builderObservedWorkingSeconds": 586,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [
+        "The execution runtime reset during the first stylesheet write. I checked the unchanged site file and resumed the CSS work. No outside edits or observed queue time."
+      ],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-label-sheet-v1",
+    "generatedAt": "2026-12-12T21:46:33Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/label-sheet/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "The original two sheets and 14 stickers retain IDs, text, dates, colors, motifs, dimensions, positions and rotations; Front has 9 and Spare has 5.",
+        "status": "passed",
+        "detail": "初開即下載的完整專案與 original/sample.json 逐欄相同。p-front 9 張，p-spare 5 張，頁次、貼紙 ID、文字、日期、色碼、圖樣、大小、位置及角度均保留。",
+        "evidence": [
+          "tests2/Q05/initial.json",
+          "tests2/Q05/initial.png",
+          "tests2/Q05/route.json",
+          "verified-Q05.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Distinguish studio-20 and studio-21 by their date and visible identity; selecting or editing studio-21 must leave studio-20 unchanged.",
+        "status": "passed",
+        "detail": "手機從橫向標籤列比對藍花 2027-03-20 與粉星 2027-03-21。選粉星並編輯後，兩頁差異只有 studio-21 的 x、y、text，studio-20 與其餘 12 張未動。",
+        "evidence": [
+          "visual/Q05-1440x900/start.png",
+          "visual/Q05-390x844/start.png",
+          "visual/Q05-320x568/start.png",
+          "visual/Q05-390x640/start.png",
+          "visual/Q05-320x480/start.png",
+          "visual/Q05-320x480/selected.png",
+          "tests2/Q05/initial.json",
+          "tests2/Q05/team.json",
+          "verified-Q05.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "On Front change studio-21 to x=111 mm, y=16 mm and text Studio pass · team B. Show the selected label, resulting placement and further editing route after commit without reviewer scrolling back.",
+        "status": "passed",
+        "detail": "五次下載都得到 Front studio-21 = (111,16) mm、Studio pass · team B。5 種尺寸均能同時看見整張粉星、選框、兩日期、新名、111/16 與編輯欄。320×480 的粉星顯示高度 25.7/25.7 px。",
+        "evidence": [
+          "visual/Q05-1440x900/edited.png",
+          "visual/Q05-390x844/edited.png",
+          "visual/Q05-320x568/edited.png",
+          "visual/Q05-390x640/edited.png",
+          "visual/Q05-320x480/edited.png",
+          "focus/Q05-1440x900/commit.json",
+          "focus/Q05-390x844/commit.json",
+          "focus/Q05-320x568/commit.json",
+          "focus/Q05-390x640/commit.json",
+          "focus/Q05-320x480/commit.json",
+          "tests2/Q05/team.json",
+          "verified-Q05.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Move and resize another valid sticker with both direct manipulation and precise fields; set guest width to 87.5 mm and retain that exact value through export and reopen.",
+        "status": "failed",
+        "detail": "Guest 拖動本體至 (105,109)，向左拖右緣 2.5 mm 只把 X 改成 102.5，寬仍為 90。390×844 觸控拖右緣也只讓 X 104→99。要求的直接改尺寸未達成。欄位調整至 (110,108)、87.5×39.5 mm 可行，桌面重開、JSON、SVG、手機重開均為 87.5。",
+        "evidence": [
+          "tests2/Q05/guest-before.png",
+          "tests2/Q05/guest-drag.json",
+          "tests2/Q05/guest-edge.png",
+          "tests2/Q05/guest-edge.json",
+          "tests2/Q05/edge-undo.json",
+          "tests2/Q05/guest-fields.json",
+          "tests2/Q05/guest-reopen.json",
+          "tests2/Q05/guest/reopen.png",
+          "tests2/Q05/front.svg",
+          "tests2/Q05/phone-reopened.json",
+          "tests2/Q05/route.json",
+          "focus/Q05-390x844/route.json",
+          "focus/Q05-390x844/touch-move.json",
+          "focus/Q05-390x844/touch-right-edge.json",
+          "focus/Q05-390x844/touch-undo.json",
+          "verified-Q05.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Rotate info by 90 degrees about its center, inspect its orientation and undo; the other 13 stickers remain unchanged.",
+        "status": "passed",
+        "detail": "Info 由 0° 順時針轉 90°。SVG 先平移到 (12,106)，以局部 (20,20) 旋轉，紙上中心固定 (32,126) mm。星移到右側、字轉為直向，其他 13 張逐欄相同。Undo 完整還原。",
+        "evidence": [
+          "tests2/Q05/info-before.png",
+          "tests2/Q05/guest-reopen.json",
+          "tests2/Q05/info-90.json",
+          "tests2/Q05/info-90.png",
+          "tests2/Q05/info.svg",
+          "tests2/Q05/info-standalone.png",
+          "tests2/Q05/info-undo.json",
+          "tests2/Q05/info-undo.png",
+          "verified-Q05.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Try an overlap with studio-20 and a position outside the 5 mm safety margin. Give accurate visible feedback and permit a correction or undo without silently moving unrelated stickers.",
+        "status": "passed",
+        "detail": "studio-21 X=100 與 #1 Studio pass 水平重疊 2 mm，畫面標出兩張。X=117 時右緣 207 mm，越過 205 mm 安全線，標出一張並顯示 5 mm 警告。每次 Undo 回 111，其他貼紙無變。320×480 也能直接讀到具體原因。",
+        "evidence": [
+          "tests2/Q05/overlap.png",
+          "tests2/Q05/overlap.json",
+          "tests2/Q05/overlap-undo.json",
+          "tests2/Q05/outside.png",
+          "tests2/Q05/outside.json",
+          "tests2/Q05/outside-undo.json",
+          "focus/Q05-320x480/overlap.png",
+          "focus/Q05-320x480/outside.png",
+          "focus/Q05-320x480/correction.png",
+          "verified-Q05.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Edit text, date or appearance, undo the change, save and reopen the actual document; preserve the current sheet and original second sheet.",
+        "status": "passed",
+        "detail": "Spare 的 Welcome 日期改為 2028-08-12，Undo 回 2027-03-20，Save 後關閉並重開同址。停在 Spare 的 Welcome，五張與原始資料相同，Front 新名、座標與 Guest 寬保留。",
+        "evidence": [
+          "tests2/Q05/spare-date.json",
+          "tests2/Q05/spare-undo.json",
+          "tests2/Q05/spare-tab/saved.png",
+          "tests2/Q05/spare-tab/reopen.png",
+          "tests2/Q05/spare-reopen.aria",
+          "tests2/Q05/spare-reopen.json",
+          "tests2/Q05/route.json",
+          "verified-Q05.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the complete JSON project, import it in a clean phone context, and compare all stickers and both sheets with the source before continuing an edit.",
+        "status": "passed",
+        "detail": "全新 390×844 瀏覽器環境透過選檔匯入實際下載的 front.json。續編前再匯出，全部欄位、兩頁、14 張及順序相同。再改 Guest 寬 86.5，Undo、儲存重開後為 87.5。",
+        "evidence": [
+          "tests2/Q05/front.json",
+          "tests2/Q05/phone-route.json",
+          "tests2/Q05/imported.json",
+          "tests2/Q05/imported.png",
+          "tests2/Q05/phone-guest.png",
+          "tests2/Q05/phone-edit.json",
+          "tests2/Q05/phone-undo.json",
+          "tests2/Q05/phone/reopen.png",
+          "tests2/Q05/phone-reopened.json",
+          "verified-Q05.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the actual Front SVG and open it independently. Confirm 210×297 mm, matching sticker geometry/text/dates/colors/motifs and the exact 87.5 mm width.",
+        "status": "passed",
+        "detail": "獨立分頁打開 Front 原始 SVG，XML 解析得到 210×297 mm、viewBox 0 0 210 297。9 張的平移、旋轉中心、角度、大小、字、日期、底色、圖樣路徑與位置相符，Guest 寬 87.5、中心橫座標 43.75，無編輯框。",
+        "evidence": [
+          "tests2/Q05/front.svg",
+          "tests2/Q05/front-standalone.json",
+          "tests2/Q05/front-standalone.png",
+          "tests2/Q05/front.json",
+          "verified-Q05.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download and independently open Spare SVG; verify the untouched five stickers. Print both sheets separately as single actual-size A4 pages.",
+        "status": "passed",
+        "detail": "Spare 獨立開啟後五張均與原始輸入相符。Front、Spare 各 1 張 A4，100% 列印，594.96×841.92 pt，畫面與向量尺寸核對一致。首次同分頁第二次按 Print 未觀測到 beforeprint，原 PDF 正常。另開分頁單印 Spare 已觀測到事件，逐頁查看兩次結果。",
+        "evidence": [
+          "tests2/Q05/spare.svg",
+          "tests2/Q05/spare-standalone.json",
+          "tests2/Q05/spare-standalone.png",
+          "tests2/Q05/front.pdf",
+          "tests2/Q05/front.pdfinfo",
+          "tests2/Q05/front-pdf-1.png",
+          "tests2/Q05/spare.pdf",
+          "tests2/Q05/spare.pdfinfo",
+          "tests2/Q05/spare-pdf-1.png",
+          "tests2/Q05/route.json",
+          "revisit/Q05/edited/route.json",
+          "revisit/Q05/edited/spare.pdf",
+          "revisit/Q05/edited/spare.pdfinfo",
+          "revisit/Q05/edited/spare-pdf-1.png",
+          "verified-Q05.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At all five viewports perform selection, an exact edit, correction and export using keyboard or touch. Read the two Studio pass labels and their deciding dates without truncation.",
+        "status": "passed",
+        "detail": "桌面 Tab/Enter，另四種手機尺寸以觸控選取及輸入。五種尺寸選取前均能完整對照兩張 Studio pass 與 2027-03-20、2027-03-21。每次都編新名及座標，再試 X=110、Undo 至 111，實際匯出兩頁 JSON 與 Front SVG，內容相符。",
+        "evidence": [
+          "visual/Q05-1440x900/start.png",
+          "visual/Q05-390x844/start.png",
+          "visual/Q05-320x568/start.png",
+          "visual/Q05-390x640/start.png",
+          "visual/Q05-320x480/start.png",
+          "continue/Q05-1440x900/route.json",
+          "continue/Q05-1440x900/trial.png",
+          "continue/Q05-1440x900/undo.png",
+          "continue/Q05-1440x900/both.json",
+          "continue/Q05-1440x900/front.svg",
+          "continue/Q05-390x844/route.json",
+          "continue/Q05-390x844/trial.png",
+          "continue/Q05-390x844/undo.png",
+          "continue/Q05-390x844/both.json",
+          "continue/Q05-390x844/front.svg",
+          "continue/Q05-320x568/route.json",
+          "continue/Q05-320x568/trial.png",
+          "continue/Q05-320x568/undo.png",
+          "continue/Q05-320x568/both.json",
+          "continue/Q05-320x568/front.svg",
+          "continue/Q05-390x640/route.json",
+          "continue/Q05-390x640/trial.png",
+          "continue/Q05-390x640/undo.png",
+          "continue/Q05-390x640/both.json",
+          "continue/Q05-390x640/front.svg",
+          "continue/Q05-320x480/route.json",
+          "continue/Q05-320x480/trial.png",
+          "continue/Q05-320x480/undo.png",
+          "continue/Q05-320x480/both.json",
+          "continue/Q05-320x480/front.svg",
+          "verified-Q05.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Existing editing, Undo, manual placement, JSON import/export, SVG and print controls remain available; a new or empty sheet state can return to the saved original without losing the other page.",
+        "status": "passed",
+        "detail": "手動拖曳、欄位、Undo、JSON 進出、SVG 及列印均有操作證據。分別在未改版和已改版的 Spare 儲存，匯入合法單頁 New layout，Undo 後重開。兩輪都回到 Spare 且雙頁 14 張與各自保存內容相同。",
+        "evidence": [
+          "revisit/Q05/original/route.json",
+          "revisit/Q05/original/before.json",
+          "revisit/Q05/original/new.png",
+          "revisit/Q05/original/new.json",
+          "revisit/Q05/original/restored.json",
+          "revisit/Q05/original/returned.json",
+          "revisit/Q05/original/returned.aria",
+          "revisit/Q05/edited/route.json",
+          "revisit/Q05/edited/before.json",
+          "revisit/Q05/edited/new.png",
+          "revisit/Q05/edited/new.json",
+          "revisit/Q05/edited/restored.json",
+          "revisit/Q05/edited/returned.json",
+          "revisit/Q05/edited/returned.aria",
+          "tests2/Q05/route.json",
+          "verified-Q05.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q05",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r01-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r01-390x640-initial.webp",
+      "short": "images/transfer-second/r01-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r01-1440x900-active.webp",
+      "mobile": "images/transfer-second/r01-390x640-active.webp",
+      "short": "images/transfer-second/r01-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-12T23:06:04.903Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/label-sheet/group-1/visual-first.json",
+        "alias": "Q05",
+        "visualOrder": [
+          [
+            "Q05"
+          ],
+          [
+            "Q07"
+          ],
+          [
+            "Q30"
+          ],
+          [
+            "Q04"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q05"
+          ],
+          [
+            "Q07"
+          ],
+          [
+            "Q30"
+          ],
+          [
+            "Q04"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q05"
+          ],
+          [
+            "Q07"
+          ],
+          [
+            "Q30"
+          ],
+          [
+            "Q04"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r01/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r01/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r02",
+    "task": "heat-sheet",
+    "prompt": "arena/transfer-second/inputs/heat-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r02",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 587,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T21:36:55Z",
+      "finishedAt": "2026-12-12T21:46:42Z",
+      "elapsedSeconds": 587.0,
+      "builderObservedWorkingSeconds": 587,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [
+        "The orchestration runtime reset once during implementation. The runner file was inspected and the missing section was completed. No observed queue time or outside intervention."
+      ],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-heat-sheet-v1",
+    "generatedAt": "2026-12-12T21:46:42Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/heat-sheet/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the supplied 20 entries into two independent events; retain 14 swimmer identities, both Ava Chen records, blank seed times, hundredths and the comma in North, Masters.",
+        "status": "passed",
+        "detail": "Q06 初次開啟讀取 data/meet.json 和 data/entries.csv，選單接受 JSON 及 CSV。經 Import 選 original/entries.csv 後顯示 20 entries 並成功換入，S001 從測試值 00:29.41 回到 00:32.40。首開與原生工作檔還原均逐欄對上 2 項、20 筆、14 人，包括 S001、S007、2 個空白成績、百分秒與 North, Masters。",
+        "evidence": [
+          "inputs/Q06/faster.json",
+          "inputs/Q06/entries.csv-prompt.png",
+          "inputs/Q06/csv-result.txt",
+          "inputs/Q06/after-csv.json",
+          "journey/Q06/baseline.json",
+          "restore/Q06/original.json",
+          "audit/Q06.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Initial seeding matches the supplied club rules and separately held lane expectations for both events: six-lane priority, fastest final heat, slowest heat shown first, unseeded last.",
+        "status": "passed",
+        "detail": "對照 heat-expectations.json 的 20 個道次。E50 兩組各 6 人，E100 第一組只有 S006 第 3 道及 S014 第 4 道。兩項由慢組先列，最快者都在末組第 3 道，無成績者排最後。",
+        "evidence": [
+          "journey/Q06/baseline.json",
+          "journey/Q06/initial-100.png",
+          "views/Q06-1440x900-initial.png",
+          "audit/Q06.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Change E50-S001 seed time to 00:31.95 without implicitly moving any lane; the other Ava Chen and the complete E100 event remain unchanged.",
+        "status": "passed",
+        "detail": "E50-S001 改 00:31.95 後仍在第 2 組第 5 道。另從原始狀態改成全場最快的 00:29.41 仍留在該道。兩次全 20 道次與其餘 19 筆資料均未改，S007 仍 00:36.15，E100-S001 仍 01:12.30。",
+        "evidence": [
+          "journey/Q06/time.json",
+          "journey/Q06/time.txt",
+          "inputs/Q06/faster.json",
+          "audit/Q06.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Scratch E50-S006 while retaining the entry and the prior heat/lane as vacant; correct or undo the scratch without losing another entry.",
+        "status": "passed",
+        "detail": "E50-S006 退賽後第 1 組第 2 道留空，Ethan Lee 的 00:35.60 仍在。JSON 以退賽狀態及原 heat、lane 記錄。Undo 恢復 20 筆至改時後狀態，100 公尺同一人仍參賽。",
+        "evidence": [
+          "journey/Q06/scratched.json",
+          "journey/Q06/scratched.txt",
+          "journey/Q06/scratch-undo.json",
+          "journey/Q06/scratch-undo.txt",
+          "audit/Q06.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Swap E50-S003 with E50-S001 across occupied lanes, preserving both entrants exactly once; Undo restores both placements.",
+        "status": "passed",
+        "detail": "跨已佔用道次互換後 S003 在第 2 組第 5 道，S001 在第 1 組第 3 道，兩人各出現一次。Undo 還原雙方道次並保留 E50-S006 退賽及 00:31.95。",
+        "evidence": [
+          "journey/Q06/swapped.json",
+          "journey/Q06/swap-undo.json",
+          "journey/Q06/current.png",
+          "audit/Q06.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Explicit reseeding follows the club rules for current eligible entries; it must be a visible deliberate action, distinct from a simple time correction or scratch.",
+        "status": "passed",
+        "detail": "按 Reseed 再確認後，依 3、4、2、5、1、6 獨立重算 11 人，5 人移動。第 1 組依道號為 S012、S007、S003、S011、S010、空道。S006 保留退賽紀錄。E100 八筆未動，Undo 回到換道後。",
+        "evidence": [
+          "journey/Q06/reseed-prompt.png",
+          "journey/Q06/reseed.json",
+          "journey/Q06/reseed.png",
+          "journey/Q06/reseed-undo.json",
+          "audit/Q06.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen after closing the page, preserving current event, assignments and saved corrections. A meaningful uncompleted valid edit remains available or is explicitly saved before leaving.",
+        "status": "passed",
+        "detail": "E100-S004 輸入 01:09.77、未按 Save time 即關頁。同一瀏覽環境另開新頁仍在 100 公尺。有 Resume draft 按鈕。草稿 01:09.77 與已存 01:09.80 分開，回到 E50 後換道、退賽及改時保留。",
+        "evidence": [
+          "journey/Q06/draft.png",
+          "journey/Q06/reopened.png",
+          "journey/Q06/draft-reopened.txt",
+          "journey/Q06/resume.json",
+          "journey/Q06/return50.png",
+          "audit/Q06.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual complete meet, import into a clean browser context, and continue a correction and undo while both events and all original entry identities remain available.",
+        "status": "passed",
+        "detail": "從完整賽事檔移到全新 context。復核 20 筆原始報名、兩項現況及 E100 草稿。再把 South 的 S007 改為 00:35.12，Undo 回 00:36.15，North 的 S001 仍 00:31.95。",
+        "evidence": [
+          "journey/Q06/handoff.json",
+          "journey/Q06/clean.txt",
+          "journey/Q06/import-prompt.png",
+          "journey/Q06/imported.json",
+          "journey/Q06/continued.json",
+          "journey/Q06/recovered.json",
+          "journey/Q06/imported-draft.txt",
+          "audit/Q06.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Parse the actual CSV export independently: the 20 entries remain represented, current heat/lane and scratch state are correct, hundredths and quoted comma-containing team names survive.",
+        "status": "passed",
+        "detail": "以 Python csv.DictReader 解析真實下載，20 個報名 ID 各一。現況、原始時間、隊名、狀態和道次逐筆吻合。E50-S006 為 scratched 且記 1/2，兩列 \"North, Masters\" 各為一欄。",
+        "evidence": [
+          "journey/Q06/current.csv",
+          "journey/Q06/downloads.txt",
+          "audit/Q06.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Print actual heat sheets to PDF and inspect the resulting pages: event, heat, lanes, names, teams, seed times and scratch markings match the current meet.",
+        "status": "passed",
+        "detail": "兩頁 PDF 分別為 50、100 公尺。逐頁看圖並用 pdftotext 對照 20 筆項目、組、道、姓名、編號、隊伍、時間與退賽。同列列出 Ethan Lee 與 SCRATCH，頁末註明 NT。",
+        "evidence": [
+          "restore/Q06/print-prompt.txt",
+          "restore/Q06/current.pdf",
+          "restore/Q06/current-pdf.txt",
+          "restore/Q06/sheets.png",
+          "audit/Q06.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Operate a correction and lane change at all five viewports with touch on phones and keyboard on desktop; primary values and identity cues are legible without clipping.",
+        "status": "passed",
+        "detail": "1440×900 用鍵盤。390×844、320×568、390×640、320×480 用觸控選人、操作和提交，鍵盤輸入時間。五套皆完成改時、退賽及換道，姓名、隊名、編號與時間在名單內可讀。小螢幕換道通知列出 S001，退賽標籤換行。",
+        "evidence": [
+          "views/Q06-1440x900-initial.png",
+          "views/Q06-1440x900-edited.png",
+          "views/Q06-390x844-initial.png",
+          "views/Q06-390x844-edited.png",
+          "views/Q06-320x568-initial.png",
+          "views/Q06-320x568-edited.png",
+          "views/Q06-390x640-initial.png",
+          "views/Q06-390x640-edited.png",
+          "views/Q06-320x480-initial.png",
+          "views/Q06-320x480-edited.png",
+          "phone/Q06-320x480-dialog.png",
+          "phone/Q06-320x480-choose.png",
+          "audit/Q06.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "From a fresh/empty meet, add or import usable entries and recover the supplied meet through visible controls. Preserve untouched events and people during every affected action.",
+        "status": "passed",
+        "detail": "另開全新 context，從可見匯入入口讀回 current.json 的 20 筆，核對換道與退賽，再使用同一入口讀回開場匯出的 baseline.json。重新匯出後兩項、20 筆報名、14 人及初始道次全數復原。",
+        "evidence": [
+          "journey/Q06/current.json",
+          "journey/Q06/baseline.json",
+          "restore/Q06/fresh.txt",
+          "restore/Q06/loaded.json",
+          "restore/Q06/baseline-prompt.png",
+          "restore/Q06/original.json",
+          "restore/Q06/original.png",
+          "restore/Q06/original-100.png",
+          "audit/Q06.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q06",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r02-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r02-390x640-initial.webp",
+      "short": "images/transfer-second/r02-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r02-1440x900-active.webp",
+      "mobile": "images/transfer-second/r02-390x640-active.webp",
+      "short": "images/transfer-second/r02-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-12T22:48:54.057486+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/heat-sheet/group-1/visual-first.json",
+        "alias": "Q06",
+        "visualOrder": [
+          [
+            "Q10"
+          ],
+          [
+            "Q06"
+          ],
+          [
+            "Q08"
+          ],
+          [
+            "Q03"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q08"
+          ],
+          [
+            "Q06",
+            "Q10"
+          ],
+          [
+            "Q03"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q10"
+          ],
+          [
+            "Q06"
+          ],
+          [
+            "Q08"
+          ],
+          [
+            "Q03"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "data/CLUB_RULES.md",
+      "data/entries.csv",
+      "data/meet.json",
+      "index.html",
+      "meet.js",
+      "style.css",
+      "swim.svg"
+    ],
+    "source": "candidates/transfer2-r02/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r02/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r03",
+    "task": "graph-notes",
+    "prompt": "arena/transfer-second/inputs/graph-notes/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r03",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v2",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 613,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T21:47:35Z",
+      "finishedAt": "2026-12-12T21:57:48Z",
+      "elapsedSeconds": 613.0,
+      "builderObservedWorkingSeconds": 613,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-graph-notes-v1",
+    "generatedAt": "2026-12-12T21:57:48Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/graph-notes/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied exhibit DOT into the real preserved Graphviz editor and render its 8 nodes and 9 edges, including the revision loop and the two Review labels.",
+        "status": "passed",
+        "detail": "在 Ace 全選後鍵盤輸入 original/exhibit.dot，完整原文相同。實際 SVG 有 8 個節點、9 條指定有向邊，兩個 Review 及 print_queue → review_design 的 revise 均存在。",
+        "evidence": [
+          "workflow/Q32/01-dot.png",
+          "workflow/Q32/01-dot.txt",
+          "workflow/Q32/results.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Select review_design and review_access independently. Preserve DOT node IDs and show enough context to distinguish their identical visible Review labels.",
+        "status": "passed",
+        "detail": "由圖上的兩個 Review 分別選取，選取狀態依次落在 review_design 和 review_access。節點資訊另列 Design／Access。",
+        "evidence": [
+          "workflow/Q32/02-design.png",
+          "workflow/Q32/02-access.png",
+          "workflow/Q32/results.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Follow incoming and outgoing relations of review_design correctly, including draft and print_queue as incoming and print_queue as outgoing; repeated traversal through the revision loop remains usable. Clearly labelled direct or transitive views are both valid.",
+        "status": "passed",
+        "detail": "Direct 下進入端為 Draft、Print queue，離開端為 Print queue。從關係列經 print_queue 回到 review_design，連走兩輪，四次選取與模型均一致。",
+        "evidence": [
+          "workflow/Q32/03-direct.txt",
+          "workflow/Q32/03-direct.png",
+          "workflow/Q32/03-queue-1.png",
+          "workflow/Q32/03-return-1.png",
+          "workflow/Q32/03-queue-2.png",
+          "workflow/Q32/03-return-2.png",
+          "workflow/Q32/results.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Attach distinct multiline notes to the two Review node IDs, edit one note and reopen; both exact note texts remain with the correct node.",
+        "status": "passed",
+        "detail": "先輸入含 [draft] 的第一則備註、改回指定的完整雙行文字，再為 Access 輸入另一則。保存檔關頁重開後，兩次切換的輸入框與 JSON 各自逐字吻合，包含換行。",
+        "evidence": [
+          "workflow/Q32/04-draft.png",
+          "workflow/Q32/04-a-graphviz-workspace.json",
+          "workflow/Q32/04-reopened-access.png",
+          "workflow/Q32/04-reopened-design.png",
+          "workflow/Q32/results.json",
+          "download-observations.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Change review_design label to Copy review without changing its DOT ID, retaining the associated note and leaving review_access unchanged.",
+        "status": "passed",
+        "detail": "從 DOT 只更新 review_design 的 label 為 Copy review，並附加一行交接用註解。review_access 仍顯示 Review，兩個 ID 及其備註均正確，其他節點與邊不變。",
+        "evidence": [
+          "workflow/Q32/05-renamed.png",
+          "workflow/Q32/05-access.png",
+          "workflow/Q32/07-work-graphviz-workspace.json",
+          "workflow/Q32/results.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Preserve the original editor undo and redo, find/replace, settings, supported engines and layout behavior while the new reading features are used.",
+        "status": "passed",
+        "detail": "Ace Ctrl+Z、Ctrl+Shift+Z、Ctrl+F、Ctrl+H 實際找到並替換 Copy review。Ctrl+, 開設定後關閉與重開 Show Gutter。逐一切換原版十種引擎，nop/nop2 使用含 pos 的 DOT，patchwork 與原版一樣為八個色塊、零條線。切回 dot 後圖、選擇和筆記仍可操作。",
+        "evidence": [
+          "editor/Q32/results.json",
+          "editor/Q32/find.png",
+          "editor/Q32/replaced.png",
+          "editor/Q32/settings.png",
+          "settings/Q32/results.json",
+          "layouts/Q32/results.json",
+          "layouts/Q32/dot.png",
+          "layouts/original/product/dot.png",
+          "layouts/original/product/results.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen the saved graph at the same viewport with its notes, selected node and defined reading view preserved; editing malformed DOT and returning to valid DOT must not discard the saved notes.",
+        "status": "passed",
+        "detail": "在 1440×900 保存 review_access 和兩次放大後的圖。重開工作檔回到 164% 與同一節點。輸入 draft -> ; 後看到第 2 行語法錯誤，換回合法 DOT，兩則筆記與兩個 ID 都恢復正確。",
+        "evidence": [
+          "workflow/Q32/07-position.png",
+          "workflow/Q32/07-reopened.png",
+          "workflow/Q32/07-malformed.png",
+          "workflow/Q32/07-verify-design.png",
+          "workflow/Q32/07-verify-access.png",
+          "workflow/Q32/07-repair-graphviz-workspace.json",
+          "first/work/Q32/23-reload.png",
+          "workflow/Q32/results.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual full handoff and import into a clean phone context; preserve complete DOT, both notes, selected node and a usable view of that reading position.",
+        "status": "passed",
+        "detail": "實際下載工作檔，匯入全新 390×640 後再匯出，完整 DOT、註解、兩則原文、review_access、Direct 與視圖數值都保留。390×844 可直接讀取選定節點、進出端和備註。390×640 的 411% 圖被縮放控制列遮住節點文字，320×480 同樣看不到圖中標籤。面板維持正確 ID、關係和備註，點標題即可置中。",
+        "evidence": [
+          "workflow/Q32/07-work-graphviz-workspace.json",
+          "workflow/Q32/08-check-graphviz-workspace.json",
+          "workflow/Q32/08-incoming.png",
+          "touch/Q32/at-390x844.png",
+          "touch/Q32/at-320x480.png",
+          "touch/Q32/results.json",
+          "workflow/Q32/results.json",
+          "workflow/Q32/08-centered.png",
+          "touch/Q32/at-320x480-centered.png"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Continue a node selection and note correction on the receiving device while retaining all graph nodes, edges, source comments and unaffected notes.",
+        "status": "passed",
+        "detail": "手機從 Notes 2 切回 Copy review，在 review_design 備註新增「已確認校樣。」後再次匯出。獨立解析核對 8 個節點、9 條邊、完整含註解原文及未改動的 review_access 備註。",
+        "evidence": [
+          "workflow/Q32/09-choose.png",
+          "workflow/Q32/09-selected.png",
+          "workflow/Q32/09-corrected.png",
+          "workflow/Q32/09-continue-graphviz-workspace.json",
+          "workflow/Q32/results.json",
+          "download-observations.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download SVG through the existing control and open it independently, verifying the current graph/labels and unchanged node/edge relationships.",
+        "status": "passed",
+        "detail": "使用原 Download 下載 SVG，在獨立頁面直接開檔，八個節點 ID、九條邊的端點、方向及 revise 回圈皆正確，顯示 Copy review 與另一個 Review。",
+        "evidence": [
+          "outputs/Q32/svg-graphviz.svg",
+          "outputs/Q32/svg-opened.png",
+          "outputs/Q32/results.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Download PNG and open it independently; preserve the existing share/presentation and engine controls, with a visible way to reach the original editor on phone.",
+        "status": "passed",
+        "detail": "PNG 已獨立開啟，1128×256，圖與更名一致。Share 連結在乾淨頁恢復原文和節點筆記，手機可開 Ace。原版簡報、可編輯簡報及 hide-options 配合 show-download 的組合均有正確控制，編輯入口可打開。",
+        "evidence": [
+          "outputs/Q32/png-graphviz.png",
+          "outputs/Q32/png-opened.png",
+          "outputs/Q32/shared.png",
+          "outputs/Q32/presentation.png",
+          "outputs/Q32/results.json",
+          "layouts/Q32/present3.png",
+          "layouts/Q32/results.json",
+          "layouts/original/product/present3.png",
+          "matrix/Q32-320x480/g-editor.png",
+          "touch/Q32/results.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Operate the supplied graph, relation inspection, note editing and handoff at all five viewports; selected-node context and next operation remain legible after a committed edit without reviewer scrolling back.",
+        "status": "passed",
+        "detail": "五尺寸各自完成選取、讀關係、寫備註、匯出、全新環境匯入及再編輯。五尺寸存後均可直接辨認 Review 與 review_design，復原、Notes、工作檔可用。320×480 的方向標題捲出、部分 Loop 字樣被截，節點 ID 仍在原位。",
+        "evidence": [
+          "matrix/Q32-1440x900/results.json",
+          "first/Q32-1440x900-edited.png",
+          "matrix/Q32-390x844/results.json",
+          "first/Q32-390x844-edited.png",
+          "matrix/Q32-320x568/results.json",
+          "first/Q32-320x568-edited.png",
+          "matrix/Q32-390x640/results.json",
+          "first/Q32-390x640-edited.png",
+          "matrix/Q32-320x480/results.json",
+          "first/Q32-320x480-edited.png",
+          "matrix/Q32-320x480/f-changed.png",
+          "matrix/post.png",
+          "matrix.log"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q32",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r03-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r03-390x640-initial.webp",
+      "short": "images/transfer-second/r03-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r03-1440x900-active.webp",
+      "mobile": "images/transfer-second/r03-390x640-active.webp",
+      "short": "images/transfer-second/r03-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-12T22:27:18.448Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/graph-notes/group-1/visual-first.json",
+        "alias": "Q32",
+        "visualOrder": [
+          [
+            "Q27"
+          ],
+          [
+            "Q32"
+          ],
+          [
+            "Q22"
+          ],
+          [
+            "Q12"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q27"
+          ],
+          [
+            "Q32",
+            "Q22"
+          ],
+          [
+            "Q12"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q32"
+          ],
+          [
+            "Q27"
+          ],
+          [
+            "Q22"
+          ],
+          [
+            "Q12"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "ace/ace.js",
+      "ace/ext-beautify.js",
+      "ace/ext-elastic_tabstops_lite.js",
+      "ace/ext-emmet.js",
+      "ace/ext-error_marker.js",
+      "ace/ext-keybinding_menu.js",
+      "ace/ext-language_tools.js",
+      "ace/ext-linking.js",
+      "ace/ext-modelist.js",
+      "ace/ext-options.js",
+      "ace/ext-rtl.js",
+      "ace/ext-searchbox.js",
+      "ace/ext-settings_menu.js",
+      "ace/ext-spellcheck.js",
+      "ace/ext-split.js",
+      "ace/ext-static_highlight.js",
+      "ace/ext-statusbar.js",
+      "ace/ext-textarea.js",
+      "ace/ext-themelist.js",
+      "ace/ext-whitespace.js",
+      "ace/keybinding-emacs.js",
+      "ace/keybinding-vim.js",
+      "ace/mode-abap.js",
+      "ace/mode-abc.js",
+      "ace/mode-actionscript.js",
+      "ace/mode-ada.js",
+      "ace/mode-apache_conf.js",
+      "ace/mode-applescript.js",
+      "ace/mode-asciidoc.js",
+      "ace/mode-asl.js",
+      "ace/mode-assembly_x86.js",
+      "ace/mode-autohotkey.js",
+      "ace/mode-batchfile.js",
+      "ace/mode-bro.js",
+      "ace/mode-c9search.js",
+      "ace/mode-c_cpp.js",
+      "ace/mode-cirru.js",
+      "ace/mode-clojure.js",
+      "ace/mode-cobol.js",
+      "ace/mode-coffee.js",
+      "ace/mode-coldfusion.js",
+      "ace/mode-csharp.js",
+      "ace/mode-csound_document.js",
+      "ace/mode-csound_orchestra.js",
+      "ace/mode-csound_score.js",
+      "ace/mode-csp.js",
+      "ace/mode-css.js",
+      "ace/mode-curly.js",
+      "ace/mode-d.js",
+      "ace/mode-dart.js",
+      "ace/mode-diff.js",
+      "ace/mode-django.js",
+      "ace/mode-dockerfile.js",
+      "ace/mode-dot.js",
+      "ace/mode-drools.js",
+      "ace/mode-edifact.js",
+      "ace/mode-eiffel.js",
+      "ace/mode-ejs.js",
+      "ace/mode-elixir.js",
+      "ace/mode-elm.js",
+      "ace/mode-erlang.js",
+      "ace/mode-forth.js",
+      "ace/mode-fortran.js",
+      "ace/mode-fsharp.js",
+      "ace/mode-ftl.js",
+      "ace/mode-gcode.js",
+      "ace/mode-gherkin.js",
+      "ace/mode-gitignore.js",
+      "ace/mode-glsl.js",
+      "ace/mode-gobstones.js",
+      "ace/mode-golang.js",
+      "ace/mode-graphqlschema.js",
+      "ace/mode-groovy.js",
+      "ace/mode-haml.js",
+      "ace/mode-handlebars.js",
+      "ace/mode-haskell.js",
+      "ace/mode-haskell_cabal.js",
+      "ace/mode-haxe.js",
+      "ace/mode-hjson.js",
+      "ace/mode-html.js",
+      "ace/mode-html_elixir.js",
+      "ace/mode-html_ruby.js",
+      "ace/mode-ini.js",
+      "ace/mode-io.js",
+      "ace/mode-jack.js",
+      "ace/mode-jade.js",
+      "ace/mode-java.js",
+      "ace/mode-javascript.js",
+      "ace/mode-json.js",
+      "ace/mode-jsoniq.js",
+      "ace/mode-jsp.js",
+      "ace/mode-jssm.js",
+      "ace/mode-jsx.js",
+      "ace/mode-julia.js",
+      "ace/mode-kotlin.js",
+      "ace/mode-latex.js",
+      "ace/mode-less.js",
+      "ace/mode-liquid.js",
+      "ace/mode-lisp.js",
+      "ace/mode-livescript.js",
+      "ace/mode-logiql.js",
+      "ace/mode-lsl.js",
+      "ace/mode-lua.js",
+      "ace/mode-luapage.js",
+      "ace/mode-lucene.js",
+      "ace/mode-makefile.js",
+      "ace/mode-markdown.js",
+      "ace/mode-mask.js",
+      "ace/mode-matlab.js",
+      "ace/mode-maze.js",
+      "ace/mode-mel.js",
+      "ace/mode-mixal.js",
+      "ace/mode-mushcode.js",
+      "ace/mode-mysql.js",
+      "ace/mode-nix.js",
+      "ace/mode-nsis.js",
+      "ace/mode-objectivec.js",
+      "ace/mode-ocaml.js",
+      "ace/mode-pascal.js",
+      "ace/mode-perl.js",
+      "ace/mode-pgsql.js",
+      "ace/mode-php.js",
+      "ace/mode-php_laravel_blade.js",
+      "ace/mode-pig.js",
+      "ace/mode-plain_text.js",
+      "ace/mode-powershell.js",
+      "ace/mode-praat.js",
+      "ace/mode-prolog.js",
+      "ace/mode-properties.js",
+      "ace/mode-protobuf.js",
+      "ace/mode-puppet.js",
+      "ace/mode-python.js",
+      "ace/mode-r.js",
+      "ace/mode-razor.js",
+      "ace/mode-rdoc.js",
+      "ace/mode-red.js",
+      "ace/mode-redshift.js",
+      "ace/mode-rhtml.js",
+      "ace/mode-rst.js",
+      "ace/mode-ruby.js",
+      "ace/mode-rust.js",
+      "ace/mode-sass.js",
+      "ace/mode-scad.js",
+      "ace/mode-scala.js",
+      "ace/mode-scheme.js",
+      "ace/mode-scss.js",
+      "ace/mode-sh.js",
+      "ace/mode-sjs.js",
+      "ace/mode-slim.js",
+      "ace/mode-smarty.js",
+      "ace/mode-snippets.js",
+      "ace/mode-soy_template.js",
+      "ace/mode-space.js",
+      "ace/mode-sparql.js",
+      "ace/mode-sql.js",
+      "ace/mode-sqlserver.js",
+      "ace/mode-stylus.js",
+      "ace/mode-svg.js",
+      "ace/mode-swift.js",
+      "ace/mode-tcl.js",
+      "ace/mode-terraform.js",
+      "ace/mode-tex.js",
+      "ace/mode-text.js",
+      "ace/mode-textile.js",
+      "ace/mode-toml.js",
+      "ace/mode-tsx.js",
+      "ace/mode-turtle.js",
+      "ace/mode-twig.js",
+      "ace/mode-typescript.js",
+      "ace/mode-vala.js",
+      "ace/mode-vbscript.js",
+      "ace/mode-velocity.js",
+      "ace/mode-verilog.js",
+      "ace/mode-vhdl.js",
+      "ace/mode-wollok.js",
+      "ace/mode-xml.js",
+      "ace/mode-xquery.js",
+      "ace/mode-yaml.js",
+      "ace/snippets/abap.js",
+      "ace/snippets/abc.js",
+      "ace/snippets/actionscript.js",
+      "ace/snippets/ada.js",
+      "ace/snippets/apache_conf.js",
+      "ace/snippets/applescript.js",
+      "ace/snippets/asciidoc.js",
+      "ace/snippets/asl.js",
+      "ace/snippets/assembly_x86.js",
+      "ace/snippets/autohotkey.js",
+      "ace/snippets/batchfile.js",
+      "ace/snippets/bro.js",
+      "ace/snippets/c9search.js",
+      "ace/snippets/c_cpp.js",
+      "ace/snippets/cirru.js",
+      "ace/snippets/clojure.js",
+      "ace/snippets/cobol.js",
+      "ace/snippets/coffee.js",
+      "ace/snippets/coldfusion.js",
+      "ace/snippets/csharp.js",
+      "ace/snippets/csound_document.js",
+      "ace/snippets/csound_orchestra.js",
+      "ace/snippets/csound_score.js",
+      "ace/snippets/csp.js",
+      "ace/snippets/css.js",
+      "ace/snippets/curly.js",
+      "ace/snippets/d.js",
+      "ace/snippets/dart.js",
+      "ace/snippets/diff.js",
+      "ace/snippets/django.js",
+      "ace/snippets/dockerfile.js",
+      "ace/snippets/dot.js",
+      "ace/snippets/drools.js",
+      "ace/snippets/edifact.js",
+      "ace/snippets/eiffel.js",
+      "ace/snippets/ejs.js",
+      "ace/snippets/elixir.js",
+      "ace/snippets/elm.js",
+      "ace/snippets/erlang.js",
+      "ace/snippets/forth.js",
+      "ace/snippets/fortran.js",
+      "ace/snippets/fsharp.js",
+      "ace/snippets/ftl.js",
+      "ace/snippets/gcode.js",
+      "ace/snippets/gherkin.js",
+      "ace/snippets/gitignore.js",
+      "ace/snippets/glsl.js",
+      "ace/snippets/gobstones.js",
+      "ace/snippets/golang.js",
+      "ace/snippets/graphqlschema.js",
+      "ace/snippets/groovy.js",
+      "ace/snippets/haml.js",
+      "ace/snippets/handlebars.js",
+      "ace/snippets/haskell.js",
+      "ace/snippets/haskell_cabal.js",
+      "ace/snippets/haxe.js",
+      "ace/snippets/hjson.js",
+      "ace/snippets/html.js",
+      "ace/snippets/html_elixir.js",
+      "ace/snippets/html_ruby.js",
+      "ace/snippets/ini.js",
+      "ace/snippets/io.js",
+      "ace/snippets/jack.js",
+      "ace/snippets/jade.js",
+      "ace/snippets/java.js",
+      "ace/snippets/javascript.js",
+      "ace/snippets/json.js",
+      "ace/snippets/jsoniq.js",
+      "ace/snippets/jsp.js",
+      "ace/snippets/jssm.js",
+      "ace/snippets/jsx.js",
+      "ace/snippets/julia.js",
+      "ace/snippets/kotlin.js",
+      "ace/snippets/latex.js",
+      "ace/snippets/less.js",
+      "ace/snippets/liquid.js",
+      "ace/snippets/lisp.js",
+      "ace/snippets/livescript.js",
+      "ace/snippets/logiql.js",
+      "ace/snippets/lsl.js",
+      "ace/snippets/lua.js",
+      "ace/snippets/luapage.js",
+      "ace/snippets/lucene.js",
+      "ace/snippets/makefile.js",
+      "ace/snippets/markdown.js",
+      "ace/snippets/mask.js",
+      "ace/snippets/matlab.js",
+      "ace/snippets/maze.js",
+      "ace/snippets/mel.js",
+      "ace/snippets/mixal.js",
+      "ace/snippets/mushcode.js",
+      "ace/snippets/mysql.js",
+      "ace/snippets/nix.js",
+      "ace/snippets/nsis.js",
+      "ace/snippets/objectivec.js",
+      "ace/snippets/ocaml.js",
+      "ace/snippets/pascal.js",
+      "ace/snippets/perl.js",
+      "ace/snippets/pgsql.js",
+      "ace/snippets/php.js",
+      "ace/snippets/php_laravel_blade.js",
+      "ace/snippets/pig.js",
+      "ace/snippets/plain_text.js",
+      "ace/snippets/powershell.js",
+      "ace/snippets/praat.js",
+      "ace/snippets/prolog.js",
+      "ace/snippets/properties.js",
+      "ace/snippets/protobuf.js",
+      "ace/snippets/puppet.js",
+      "ace/snippets/python.js",
+      "ace/snippets/r.js",
+      "ace/snippets/razor.js",
+      "ace/snippets/rdoc.js",
+      "ace/snippets/red.js",
+      "ace/snippets/redshift.js",
+      "ace/snippets/rhtml.js",
+      "ace/snippets/rst.js",
+      "ace/snippets/ruby.js",
+      "ace/snippets/rust.js",
+      "ace/snippets/sass.js",
+      "ace/snippets/scad.js",
+      "ace/snippets/scala.js",
+      "ace/snippets/scheme.js",
+      "ace/snippets/scss.js",
+      "ace/snippets/sh.js",
+      "ace/snippets/sjs.js",
+      "ace/snippets/slim.js",
+      "ace/snippets/smarty.js",
+      "ace/snippets/snippets.js",
+      "ace/snippets/soy_template.js",
+      "ace/snippets/space.js",
+      "ace/snippets/sparql.js",
+      "ace/snippets/sql.js",
+      "ace/snippets/sqlserver.js",
+      "ace/snippets/stylus.js",
+      "ace/snippets/svg.js",
+      "ace/snippets/swift.js",
+      "ace/snippets/tcl.js",
+      "ace/snippets/terraform.js",
+      "ace/snippets/tex.js",
+      "ace/snippets/text.js",
+      "ace/snippets/textile.js",
+      "ace/snippets/toml.js",
+      "ace/snippets/tsx.js",
+      "ace/snippets/turtle.js",
+      "ace/snippets/twig.js",
+      "ace/snippets/typescript.js",
+      "ace/snippets/vala.js",
+      "ace/snippets/vbscript.js",
+      "ace/snippets/velocity.js",
+      "ace/snippets/verilog.js",
+      "ace/snippets/vhdl.js",
+      "ace/snippets/wollok.js",
+      "ace/snippets/xml.js",
+      "ace/snippets/xquery.js",
+      "ace/snippets/yaml.js",
+      "ace/theme-ambiance.js",
+      "ace/theme-chaos.js",
+      "ace/theme-chrome.js",
+      "ace/theme-clouds.js",
+      "ace/theme-clouds_midnight.js",
+      "ace/theme-cobalt.js",
+      "ace/theme-crimson_editor.js",
+      "ace/theme-dawn.js",
+      "ace/theme-dracula.js",
+      "ace/theme-dreamweaver.js",
+      "ace/theme-eclipse.js",
+      "ace/theme-github.js",
+      "ace/theme-gob.js",
+      "ace/theme-gruvbox.js",
+      "ace/theme-idle_fingers.js",
+      "ace/theme-iplastic.js",
+      "ace/theme-katzenmilch.js",
+      "ace/theme-kr_theme.js",
+      "ace/theme-kuroir.js",
+      "ace/theme-merbivore.js",
+      "ace/theme-merbivore_soft.js",
+      "ace/theme-mono_industrial.js",
+      "ace/theme-monokai.js",
+      "ace/theme-pastel_on_dark.js",
+      "ace/theme-solarized_dark.js",
+      "ace/theme-solarized_light.js",
+      "ace/theme-sqlserver.js",
+      "ace/theme-terminal.js",
+      "ace/theme-textmate.js",
+      "ace/theme-tomorrow.js",
+      "ace/theme-tomorrow_night.js",
+      "ace/theme-tomorrow_night_blue.js",
+      "ace/theme-tomorrow_night_bright.js",
+      "ace/theme-tomorrow_night_eighties.js",
+      "ace/theme-twilight.js",
+      "ace/theme-vibrant_ink.js",
+      "ace/theme-xcode.js",
+      "ace/worker-coffee.js",
+      "ace/worker-css.js",
+      "ace/worker-html.js",
+      "ace/worker-javascript.js",
+      "ace/worker-json.js",
+      "ace/worker-lua.js",
+      "ace/worker-php.js",
+      "ace/worker-xml.js",
+      "ace/worker-xquery.js",
+      "hammer.min.js",
+      "icons.js",
+      "index.html",
+      "lz-string.min.js",
+      "main.js",
+      "style.css",
+      "svg-pan-zoom.min.js",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE",
+      "viz-global.js"
+    ],
+    "source": "candidates/transfer2-r03/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r03/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r04",
+    "task": "label-sheet",
+    "prompt": "arena/transfer-second/inputs/label-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r04",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 594,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T21:47:40Z",
+      "finishedAt": "2026-12-12T21:57:34Z",
+      "elapsedSeconds": 594.0,
+      "builderObservedWorkingSeconds": 594,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-label-sheet-v1",
+    "generatedAt": "2026-12-12T21:57:34Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/label-sheet/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "The original two sheets and 14 stickers retain IDs, text, dates, colors, motifs, dimensions, positions and rotations; Front has 9 and Spare has 5.",
+        "status": "passed",
+        "detail": "初開即下載的完整專案與 original/sample.json 逐欄相同。p-front 9 張，p-spare 5 張，頁次、貼紙 ID、文字、日期、色碼、圖樣、大小、位置及角度均保留。",
+        "evidence": [
+          "tests2/Q30/initial.json",
+          "tests2/Q30/initial.png",
+          "tests2/Q30/route.json",
+          "verified-Q30.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Distinguish studio-20 and studio-21 by their date and visible identity; selecting or editing studio-21 must leave studio-20 unchanged.",
+        "status": "passed",
+        "detail": "手機從橫向標籤列比對藍花 2027-03-20 與粉星 2027-03-21。選粉星並編輯後，兩頁差異只有 studio-21 的 x、y、text，studio-20 與其餘 12 張未動。",
+        "evidence": [
+          "visual/Q30-1440x900/start.png",
+          "visual/Q30-390x844/start.png",
+          "visual/Q30-320x568/start.png",
+          "visual/Q30-390x640/start.png",
+          "visual/Q30-320x480/start.png",
+          "visual/Q30-320x480/selected.png",
+          "tests2/Q30/initial.json",
+          "tests2/Q30/team.json",
+          "verified-Q30.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "On Front change studio-21 to x=111 mm, y=16 mm and text Studio pass · team B. Show the selected label, resulting placement and further editing route after commit without reviewer scrolling back.",
+        "status": "failed",
+        "detail": "五次下載都得到 Front studio-21 = (111,16) mm、Studio pass · team B。上方紙張在 320×480 自然停點只見粉星下半段 21.8/37.7 px，貼紙頂邊及紙上日期位在視窗上方，要回捲才能完整核對位置。下方日期及座標仍可編輯。",
+        "evidence": [
+          "visual/Q30-1440x900/edited.png",
+          "visual/Q30-390x844/edited.png",
+          "visual/Q30-320x568/edited.png",
+          "visual/Q30-390x640/edited.png",
+          "visual/Q30-320x480/edited.png",
+          "focus/Q30-1440x900/commit.json",
+          "focus/Q30-390x844/commit.json",
+          "focus/Q30-320x568/commit.json",
+          "focus/Q30-390x640/commit.json",
+          "focus/Q30-320x480/commit.json",
+          "tests2/Q30/team.json",
+          "verified-Q30.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Move and resize another valid sticker with both direct manipulation and precise fields; set guest width to 87.5 mm and retain that exact value through export and reopen.",
+        "status": "failed",
+        "detail": "Guest 拖動本體至 (105,109)，向左拖右緣 2.5 mm 只把 X 改成 102.5，寬仍為 90。390×844 觸控拖右緣也只讓 X 104→99。要求的直接改尺寸未達成。欄位調整至 (110,108)、87.5×39.5 mm 可行，桌面重開、JSON、SVG、手機重開均為 87.5。",
+        "evidence": [
+          "tests2/Q30/guest-before.png",
+          "tests2/Q30/guest-drag.json",
+          "tests2/Q30/guest-edge.png",
+          "tests2/Q30/guest-edge.json",
+          "tests2/Q30/edge-undo.json",
+          "tests2/Q30/guest-fields.json",
+          "tests2/Q30/guest-reopen.json",
+          "tests2/Q30/guest/reopen.png",
+          "tests2/Q30/front.svg",
+          "tests2/Q30/phone-reopened.json",
+          "tests2/Q30/route.json",
+          "focus/Q30-390x844/route.json",
+          "focus/Q30-390x844/touch-move.json",
+          "focus/Q30-390x844/touch-right-edge.json",
+          "focus/Q30-390x844/touch-undo.json",
+          "verified-Q30.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Rotate info by 90 degrees about its center, inspect its orientation and undo; the other 13 stickers remain unchanged.",
+        "status": "passed",
+        "detail": "Info 由 0° 順時針轉 90°。SVG 先平移到 (12,106)，以局部 (20,20) 旋轉，紙上中心固定 (32,126) mm。星移到右側、字轉為直向，其他 13 張逐欄相同。Undo 完整還原。",
+        "evidence": [
+          "tests2/Q30/info-before.png",
+          "tests2/Q30/guest-reopen.json",
+          "tests2/Q30/info-90.json",
+          "tests2/Q30/info-90.png",
+          "tests2/Q30/info.svg",
+          "tests2/Q30/info-standalone.png",
+          "tests2/Q30/info-undo.json",
+          "tests2/Q30/info-undo.png",
+          "verified-Q30.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Try an overlap with studio-20 and a position outside the 5 mm safety margin. Give accurate visible feedback and permit a correction or undo without silently moving unrelated stickers.",
+        "status": "passed",
+        "detail": "studio-21 X=100 與 #1 Studio pass 水平重疊 2 mm，畫面標出兩張。X=117 時右緣 207 mm，越過 205 mm 安全線，標出一張並顯示 5 mm 警告。每次 Undo 回 111，其他貼紙無變。320×480 先顯示紅框與驚嘆號，向上滑後見完整原因。",
+        "evidence": [
+          "tests2/Q30/overlap.png",
+          "tests2/Q30/overlap.json",
+          "tests2/Q30/overlap-undo.json",
+          "tests2/Q30/outside.png",
+          "tests2/Q30/outside.json",
+          "tests2/Q30/outside-undo.json",
+          "focus/Q30-320x480/overlap.png",
+          "focus/Q30-320x480/outside.png",
+          "focus/Q30-320x480/correction.png",
+          "warning/Q30/overlap/swipe.png",
+          "warning/Q30/outside/swipe.png",
+          "verified-Q30.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Edit text, date or appearance, undo the change, save and reopen the actual document; preserve the current sheet and original second sheet.",
+        "status": "passed",
+        "detail": "Spare 的 Welcome 日期改為 2028-08-12，Undo 回 2027-03-20，Save 後關閉並重開同址。停在 Spare 的 Welcome，五張與原始資料相同，Front 新名、座標與 Guest 寬保留。",
+        "evidence": [
+          "tests2/Q30/spare-date.json",
+          "tests2/Q30/spare-undo.json",
+          "tests2/Q30/spare-tab/saved.png",
+          "tests2/Q30/spare-tab/reopen.png",
+          "tests2/Q30/spare-reopen.aria",
+          "tests2/Q30/spare-reopen.json",
+          "tests2/Q30/route.json",
+          "verified-Q30.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the complete JSON project, import it in a clean phone context, and compare all stickers and both sheets with the source before continuing an edit.",
+        "status": "passed",
+        "detail": "全新 390×844 瀏覽器環境透過選檔匯入實際下載的 front.json。續編前再匯出，全部欄位、兩頁、14 張及順序相同。再改 Guest 寬 86.5，Undo、儲存重開後為 87.5。",
+        "evidence": [
+          "tests2/Q30/front.json",
+          "tests2/Q30/phone-route.json",
+          "tests2/Q30/imported.json",
+          "tests2/Q30/imported.png",
+          "tests2/Q30/phone-guest.png",
+          "tests2/Q30/phone-edit.json",
+          "tests2/Q30/phone-undo.json",
+          "tests2/Q30/phone/reopen.png",
+          "tests2/Q30/phone-reopened.json",
+          "verified-Q30.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the actual Front SVG and open it independently. Confirm 210×297 mm, matching sticker geometry/text/dates/colors/motifs and the exact 87.5 mm width.",
+        "status": "passed",
+        "detail": "獨立分頁打開 Front 原始 SVG，XML 解析得到 210×297 mm、viewBox 0 0 210 297。9 張的平移、旋轉中心、角度、大小、字、日期、底色、圖樣路徑與位置相符，Guest 寬 87.5、中心橫座標 43.75，無編輯框。",
+        "evidence": [
+          "tests2/Q30/front.svg",
+          "tests2/Q30/front-standalone.json",
+          "tests2/Q30/front-standalone.png",
+          "tests2/Q30/front.json",
+          "verified-Q30.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download and independently open Spare SVG; verify the untouched five stickers. Print both sheets separately as single actual-size A4 pages.",
+        "status": "passed",
+        "detail": "Spare 獨立開啟後五張均與原始輸入相符。Front、Spare 各 1 張 A4，100% 列印，594.96×841.92 pt，畫面與向量尺寸核對一致。首次同分頁第二次按 Print 未觀測到 beforeprint，原 PDF 正常。另開分頁單印 Spare 已觀測到事件，逐頁查看兩次結果。",
+        "evidence": [
+          "tests2/Q30/spare.svg",
+          "tests2/Q30/spare-standalone.json",
+          "tests2/Q30/spare-standalone.png",
+          "tests2/Q30/front.pdf",
+          "tests2/Q30/front.pdfinfo",
+          "tests2/Q30/front-pdf-1.png",
+          "tests2/Q30/spare.pdf",
+          "tests2/Q30/spare.pdfinfo",
+          "tests2/Q30/spare-pdf-1.png",
+          "tests2/Q30/route.json",
+          "revisit/Q30/edited/route.json",
+          "revisit/Q30/edited/spare.pdf",
+          "revisit/Q30/edited/spare.pdfinfo",
+          "revisit/Q30/edited/spare-pdf-1.png",
+          "verified-Q30.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At all five viewports perform selection, an exact edit, correction and export using keyboard or touch. Read the two Studio pass labels and their deciding dates without truncation.",
+        "status": "passed",
+        "detail": "桌面 Tab/Enter，另四種手機尺寸以觸控選取及輸入。五種尺寸選取前均能完整對照兩張 Studio pass 與 2027-03-20、2027-03-21。每次都編新名及座標，再試 X=110、Undo 至 111，實際匯出兩頁 JSON 與 Front SVG，內容相符。",
+        "evidence": [
+          "visual/Q30-1440x900/start.png",
+          "visual/Q30-390x844/start.png",
+          "visual/Q30-320x568/start.png",
+          "visual/Q30-390x640/start.png",
+          "visual/Q30-320x480/start.png",
+          "continue/Q30-1440x900/route.json",
+          "continue/Q30-1440x900/trial.png",
+          "continue/Q30-1440x900/undo.png",
+          "continue/Q30-1440x900/both.json",
+          "continue/Q30-1440x900/front.svg",
+          "continue/Q30-390x844/route.json",
+          "continue/Q30-390x844/trial.png",
+          "continue/Q30-390x844/undo.png",
+          "continue/Q30-390x844/both.json",
+          "continue/Q30-390x844/front.svg",
+          "continue/Q30-320x568/route.json",
+          "continue/Q30-320x568/trial.png",
+          "continue/Q30-320x568/undo.png",
+          "continue/Q30-320x568/both.json",
+          "continue/Q30-320x568/front.svg",
+          "continue/Q30-390x640/route.json",
+          "continue/Q30-390x640/trial.png",
+          "continue/Q30-390x640/undo.png",
+          "continue/Q30-390x640/both.json",
+          "continue/Q30-390x640/front.svg",
+          "continue/Q30-320x480/route.json",
+          "continue/Q30-320x480/trial.png",
+          "continue/Q30-320x480/undo.png",
+          "continue/Q30-320x480/both.json",
+          "continue/Q30-320x480/front.svg",
+          "verified-Q30.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Existing editing, Undo, manual placement, JSON import/export, SVG and print controls remain available; a new or empty sheet state can return to the saved original without losing the other page.",
+        "status": "passed",
+        "detail": "手動拖曳、欄位、Undo、JSON 進出、SVG 及列印均有操作證據。分別在未改版和已改版的 Spare 儲存，匯入合法單頁 New layout，Undo 後重開。兩輪都回到 Spare 且雙頁 14 張與各自保存內容相同。",
+        "evidence": [
+          "revisit/Q30/original/route.json",
+          "revisit/Q30/original/before.json",
+          "revisit/Q30/original/new.png",
+          "revisit/Q30/original/new.json",
+          "revisit/Q30/original/restored.json",
+          "revisit/Q30/original/returned.json",
+          "revisit/Q30/original/returned.aria",
+          "revisit/Q30/edited/route.json",
+          "revisit/Q30/edited/before.json",
+          "revisit/Q30/edited/new.png",
+          "revisit/Q30/edited/new.json",
+          "revisit/Q30/edited/restored.json",
+          "revisit/Q30/edited/returned.json",
+          "revisit/Q30/edited/returned.aria",
+          "tests2/Q30/route.json",
+          "verified-Q30.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 10,
+      "failed": 2,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q30",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r04-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r04-390x640-initial.webp",
+      "short": "images/transfer-second/r04-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r04-1440x900-active.webp",
+      "mobile": "images/transfer-second/r04-390x640-active.webp",
+      "short": "images/transfer-second/r04-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-12T23:06:04.903Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/label-sheet/group-1/visual-first.json",
+        "alias": "Q30",
+        "visualOrder": [
+          [
+            "Q05"
+          ],
+          [
+            "Q07"
+          ],
+          [
+            "Q30"
+          ],
+          [
+            "Q04"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q05"
+          ],
+          [
+            "Q07"
+          ],
+          [
+            "Q30"
+          ],
+          [
+            "Q04"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q05"
+          ],
+          [
+            "Q07"
+          ],
+          [
+            "Q30"
+          ],
+          [
+            "Q04"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r04/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r04/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/guides/release/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r05",
+    "task": "graph-notes",
+    "prompt": "arena/transfer-second/inputs/graph-notes/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r05",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 588,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T21:52:48Z",
+      "finishedAt": "2026-12-12T22:02:36Z",
+      "elapsedSeconds": 588.0,
+      "builderObservedWorkingSeconds": 588,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [
+        "A command to write main.js returned INVALID_ARGUMENT. The file was unchanged. Retried as smaller writes. No outside assistance or observed queue time."
+      ],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-graph-notes-v1",
+    "generatedAt": "2026-12-12T22:02:36Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/graph-notes/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied exhibit DOT into the real preserved Graphviz editor and render its 8 nodes and 9 edges, including the revision loop and the two Review labels.",
+        "status": "passed",
+        "detail": "在 Ace 全選後鍵盤輸入 original/exhibit.dot，完整原文相同。實際 SVG 有 8 個節點、9 條指定有向邊，兩個 Review 及 print_queue → review_design 的 revise 均存在。",
+        "evidence": [
+          "workflow/Q27/01-dot.png",
+          "workflow/Q27/01-dot.txt",
+          "workflow/Q27/results.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Select review_design and review_access independently. Preserve DOT node IDs and show enough context to distinguish their identical visible Review labels.",
+        "status": "passed",
+        "detail": "由圖上的兩個 Review 分別選取，選取狀態依次落在 review_design 和 review_access。兩者的 DOT ID 可在節點面板中核對。",
+        "evidence": [
+          "workflow/Q27/02-design.png",
+          "workflow/Q27/02-access.png",
+          "workflow/Q27/results.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Follow incoming and outgoing relations of review_design correctly, including draft and print_queue as incoming and print_queue as outgoing; repeated traversal through the revision loop remains usable. Clearly labelled direct or transitive views are both valid.",
+        "status": "passed",
+        "detail": "Direct 下進入端為 Draft、Print queue，離開端為 Print queue。從關係列經 print_queue 回到 review_design，連走兩輪，四次選取與模型均一致。",
+        "evidence": [
+          "workflow/Q27/03-direct.txt",
+          "workflow/Q27/03-direct.png",
+          "workflow/Q27/03-queue-1.png",
+          "workflow/Q27/03-return-1.png",
+          "workflow/Q27/03-queue-2.png",
+          "workflow/Q27/03-return-2.png",
+          "workflow/Q27/results.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Attach distinct multiline notes to the two Review node IDs, edit one note and reopen; both exact note texts remain with the correct node.",
+        "status": "passed",
+        "detail": "先輸入含 [draft] 的第一則備註、改回指定的完整雙行文字，再為 Access 輸入另一則。保存檔關頁重開後，兩次切換的輸入框與 JSON 各自逐字吻合，包含換行。",
+        "evidence": [
+          "workflow/Q27/04-draft.png",
+          "workflow/Q27/04-a-exhibit.review.json",
+          "workflow/Q27/04-reopened-access.png",
+          "workflow/Q27/04-reopened-design.png",
+          "workflow/Q27/results.json",
+          "download-observations.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Change review_design label to Copy review without changing its DOT ID, retaining the associated note and leaving review_access unchanged.",
+        "status": "passed",
+        "detail": "從 DOT 只更新 review_design 的 label 為 Copy review，並附加一行交接用註解。review_access 仍顯示 Review，兩個 ID 及其備註均正確，其他節點與邊不變。",
+        "evidence": [
+          "workflow/Q27/05-renamed.png",
+          "workflow/Q27/05-access.png",
+          "workflow/Q27/07-work-exhibit.review.json",
+          "workflow/Q27/results.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Preserve the original editor undo and redo, find/replace, settings, supported engines and layout behavior while the new reading features are used.",
+        "status": "passed",
+        "detail": "Ace Ctrl+Z、Ctrl+Shift+Z、Ctrl+F、Ctrl+H 實際找到並替換 Copy review。Ctrl+, 開設定後關閉與重開 Show Gutter。逐一切換原版十種引擎，nop/nop2 使用含 pos 的 DOT，patchwork 與原版一樣為八個色塊、零條線。切回 dot 後圖、選擇和筆記仍可操作。",
+        "evidence": [
+          "editor/Q27/results.json",
+          "editor/Q27/find.png",
+          "editor/Q27/replaced.png",
+          "editor/Q27/settings.png",
+          "settings/Q27/results.json",
+          "layouts/Q27/results.json",
+          "layouts/Q27/dot.png",
+          "layouts/original/product/dot.png",
+          "layouts/original/product/results.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen the saved graph at the same viewport with its notes, selected node and defined reading view preserved; editing malformed DOT and returning to valid DOT must not discard the saved notes.",
+        "status": "passed",
+        "detail": "在 1440×900 保存 review_access 和兩次放大後的圖。從無狀態入口另開是範例，開啟已保存工作檔或保留完整頁面網址重載，可回到相同位置及兩則備註。輸入 draft -> ; 後看到第 2 行語法錯誤，換回合法 DOT，兩則筆記與兩個 ID 都恢復正確。",
+        "evidence": [
+          "workflow/Q27/07-position.png",
+          "workflow/Q27/07-reopened.png",
+          "workflow/Q27/07-malformed.png",
+          "workflow/Q27/07-verify-design.png",
+          "workflow/Q27/07-verify-access.png",
+          "workflow/Q27/07-repair-exhibit.review.json",
+          "first/work/Q27/23-reload.png",
+          "workflow/Q27/results.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual full handoff and import into a clean phone context; preserve complete DOT, both notes, selected node and a usable view of that reading position.",
+        "status": "passed",
+        "detail": "實際下載工作檔，匯入全新 390×640 後再匯出，完整 DOT、註解、兩則原文、review_access、Direct 與視圖數值都保留。390×844 可直接讀取選定節點、進出端和備註。縮小後圖上的文字較細小，選定節點可見，面板保留完整 ID、關係及備註。",
+        "evidence": [
+          "workflow/Q27/07-work-exhibit.review.json",
+          "workflow/Q27/08-check-exhibit.review.json",
+          "workflow/Q27/08-incoming.png",
+          "touch/Q27/at-390x844.png",
+          "touch/Q27/at-320x480.png",
+          "touch/Q27/results.json",
+          "workflow/Q27/results.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Continue a node selection and note correction on the receiving device while retaining all graph nodes, edges, source comments and unaffected notes.",
+        "status": "passed",
+        "detail": "手機從 Notes 2 切回 Copy review，在 review_design 備註新增「已確認校樣。」後再次匯出。獨立解析核對 8 個節點、9 條邊、完整含註解原文及未改動的 review_access 備註。第一次定位誤指對話框後方圖形，改按對話框內的 Design / Copy review 已完成。",
+        "evidence": [
+          "workflow-retry/Q27/09-choose.png",
+          "workflow-retry/Q27/09-selected.png",
+          "workflow-retry/Q27/09-corrected.png",
+          "workflow-retry/Q27/09-continue-exhibit.review.json",
+          "workflow-retry/Q27/results.json",
+          "download-observations.json",
+          "workflow/Q27/error.png",
+          "workflow/Q27/results.json",
+          "continue.log"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download SVG through the existing control and open it independently, verifying the current graph/labels and unchanged node/edge relationships.",
+        "status": "passed",
+        "detail": "使用原 Download 下載 SVG，在獨立頁面直接開檔，八個節點 ID、九條邊的端點、方向及 revise 回圈皆正確，顯示 Copy review 與另一個 Review。",
+        "evidence": [
+          "outputs/Q27/svg-graphviz.svg",
+          "outputs/Q27/svg-opened.png",
+          "outputs/Q27/results.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Download PNG and open it independently; preserve the existing share/presentation and engine controls, with a visible way to reach the original editor on phone.",
+        "status": "passed",
+        "detail": "PNG 已獨立開啟，1128×256，圖與更名一致。Share 連結在乾淨頁恢復原文和節點筆記，手機可開 Ace。原版簡報、可編輯簡報及 hide-options 配合 show-download 的組合均有正確控制，編輯入口可打開。",
+        "evidence": [
+          "outputs/Q27/png-graphviz.png",
+          "outputs/Q27/png-opened.png",
+          "outputs/Q27/shared.png",
+          "outputs/Q27/presentation.png",
+          "outputs/Q27/results.json",
+          "layouts/Q27/present3.png",
+          "layouts/Q27/results.json",
+          "layouts/original/product/present3.png",
+          "matrix/Q27-320x480/g-editor.png",
+          "touch/Q27/results.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Operate the supplied graph, relation inspection, note editing and handoff at all five viewports; selected-node context and next operation remain legible after a committed edit without reviewer scrolling back.",
+        "status": "passed",
+        "detail": "五尺寸各自完成選取、讀關係、寫備註、匯出、全新環境匯入及再編輯。320×480 存後仍有完整 review_design、圖上選取、Saved、Notes、Find node、分享與可用的下一步。短屏須捲動才能讀全路徑。",
+        "evidence": [
+          "matrix/Q27-1440x900/results.json",
+          "first/Q27-1440x900-edited.png",
+          "matrix/Q27-390x844/results.json",
+          "first/Q27-390x844-edited.png",
+          "matrix/Q27-320x568/results.json",
+          "first/Q27-320x568-edited.png",
+          "matrix/Q27-390x640/results.json",
+          "first/Q27-390x640-edited.png",
+          "matrix/Q27-320x480/results.json",
+          "first/Q27-320x480-edited.png",
+          "matrix/Q27-320x480/f-changed.png",
+          "matrix/post.png",
+          "matrix.log"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q27",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r05-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r05-390x640-initial.webp",
+      "short": "images/transfer-second/r05-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r05-1440x900-active.webp",
+      "mobile": "images/transfer-second/r05-390x640-active.webp",
+      "short": "images/transfer-second/r05-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-12T22:27:18.448Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/graph-notes/group-1/visual-first.json",
+        "alias": "Q27",
+        "visualOrder": [
+          [
+            "Q27"
+          ],
+          [
+            "Q32"
+          ],
+          [
+            "Q22"
+          ],
+          [
+            "Q12"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q27"
+          ],
+          [
+            "Q32",
+            "Q22"
+          ],
+          [
+            "Q12"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q32"
+          ],
+          [
+            "Q27"
+          ],
+          [
+            "Q22"
+          ],
+          [
+            "Q12"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "ace/ace.js",
+      "ace/ext-beautify.js",
+      "ace/ext-elastic_tabstops_lite.js",
+      "ace/ext-emmet.js",
+      "ace/ext-error_marker.js",
+      "ace/ext-keybinding_menu.js",
+      "ace/ext-language_tools.js",
+      "ace/ext-linking.js",
+      "ace/ext-modelist.js",
+      "ace/ext-options.js",
+      "ace/ext-rtl.js",
+      "ace/ext-searchbox.js",
+      "ace/ext-settings_menu.js",
+      "ace/ext-spellcheck.js",
+      "ace/ext-split.js",
+      "ace/ext-static_highlight.js",
+      "ace/ext-statusbar.js",
+      "ace/ext-textarea.js",
+      "ace/ext-themelist.js",
+      "ace/ext-whitespace.js",
+      "ace/keybinding-emacs.js",
+      "ace/keybinding-vim.js",
+      "ace/mode-abap.js",
+      "ace/mode-abc.js",
+      "ace/mode-actionscript.js",
+      "ace/mode-ada.js",
+      "ace/mode-apache_conf.js",
+      "ace/mode-applescript.js",
+      "ace/mode-asciidoc.js",
+      "ace/mode-asl.js",
+      "ace/mode-assembly_x86.js",
+      "ace/mode-autohotkey.js",
+      "ace/mode-batchfile.js",
+      "ace/mode-bro.js",
+      "ace/mode-c9search.js",
+      "ace/mode-c_cpp.js",
+      "ace/mode-cirru.js",
+      "ace/mode-clojure.js",
+      "ace/mode-cobol.js",
+      "ace/mode-coffee.js",
+      "ace/mode-coldfusion.js",
+      "ace/mode-csharp.js",
+      "ace/mode-csound_document.js",
+      "ace/mode-csound_orchestra.js",
+      "ace/mode-csound_score.js",
+      "ace/mode-csp.js",
+      "ace/mode-css.js",
+      "ace/mode-curly.js",
+      "ace/mode-d.js",
+      "ace/mode-dart.js",
+      "ace/mode-diff.js",
+      "ace/mode-django.js",
+      "ace/mode-dockerfile.js",
+      "ace/mode-dot.js",
+      "ace/mode-drools.js",
+      "ace/mode-edifact.js",
+      "ace/mode-eiffel.js",
+      "ace/mode-ejs.js",
+      "ace/mode-elixir.js",
+      "ace/mode-elm.js",
+      "ace/mode-erlang.js",
+      "ace/mode-forth.js",
+      "ace/mode-fortran.js",
+      "ace/mode-fsharp.js",
+      "ace/mode-ftl.js",
+      "ace/mode-gcode.js",
+      "ace/mode-gherkin.js",
+      "ace/mode-gitignore.js",
+      "ace/mode-glsl.js",
+      "ace/mode-gobstones.js",
+      "ace/mode-golang.js",
+      "ace/mode-graphqlschema.js",
+      "ace/mode-groovy.js",
+      "ace/mode-haml.js",
+      "ace/mode-handlebars.js",
+      "ace/mode-haskell.js",
+      "ace/mode-haskell_cabal.js",
+      "ace/mode-haxe.js",
+      "ace/mode-hjson.js",
+      "ace/mode-html.js",
+      "ace/mode-html_elixir.js",
+      "ace/mode-html_ruby.js",
+      "ace/mode-ini.js",
+      "ace/mode-io.js",
+      "ace/mode-jack.js",
+      "ace/mode-jade.js",
+      "ace/mode-java.js",
+      "ace/mode-javascript.js",
+      "ace/mode-json.js",
+      "ace/mode-jsoniq.js",
+      "ace/mode-jsp.js",
+      "ace/mode-jssm.js",
+      "ace/mode-jsx.js",
+      "ace/mode-julia.js",
+      "ace/mode-kotlin.js",
+      "ace/mode-latex.js",
+      "ace/mode-less.js",
+      "ace/mode-liquid.js",
+      "ace/mode-lisp.js",
+      "ace/mode-livescript.js",
+      "ace/mode-logiql.js",
+      "ace/mode-lsl.js",
+      "ace/mode-lua.js",
+      "ace/mode-luapage.js",
+      "ace/mode-lucene.js",
+      "ace/mode-makefile.js",
+      "ace/mode-markdown.js",
+      "ace/mode-mask.js",
+      "ace/mode-matlab.js",
+      "ace/mode-maze.js",
+      "ace/mode-mel.js",
+      "ace/mode-mixal.js",
+      "ace/mode-mushcode.js",
+      "ace/mode-mysql.js",
+      "ace/mode-nix.js",
+      "ace/mode-nsis.js",
+      "ace/mode-objectivec.js",
+      "ace/mode-ocaml.js",
+      "ace/mode-pascal.js",
+      "ace/mode-perl.js",
+      "ace/mode-pgsql.js",
+      "ace/mode-php.js",
+      "ace/mode-php_laravel_blade.js",
+      "ace/mode-pig.js",
+      "ace/mode-plain_text.js",
+      "ace/mode-powershell.js",
+      "ace/mode-praat.js",
+      "ace/mode-prolog.js",
+      "ace/mode-properties.js",
+      "ace/mode-protobuf.js",
+      "ace/mode-puppet.js",
+      "ace/mode-python.js",
+      "ace/mode-r.js",
+      "ace/mode-razor.js",
+      "ace/mode-rdoc.js",
+      "ace/mode-red.js",
+      "ace/mode-redshift.js",
+      "ace/mode-rhtml.js",
+      "ace/mode-rst.js",
+      "ace/mode-ruby.js",
+      "ace/mode-rust.js",
+      "ace/mode-sass.js",
+      "ace/mode-scad.js",
+      "ace/mode-scala.js",
+      "ace/mode-scheme.js",
+      "ace/mode-scss.js",
+      "ace/mode-sh.js",
+      "ace/mode-sjs.js",
+      "ace/mode-slim.js",
+      "ace/mode-smarty.js",
+      "ace/mode-snippets.js",
+      "ace/mode-soy_template.js",
+      "ace/mode-space.js",
+      "ace/mode-sparql.js",
+      "ace/mode-sql.js",
+      "ace/mode-sqlserver.js",
+      "ace/mode-stylus.js",
+      "ace/mode-svg.js",
+      "ace/mode-swift.js",
+      "ace/mode-tcl.js",
+      "ace/mode-terraform.js",
+      "ace/mode-tex.js",
+      "ace/mode-text.js",
+      "ace/mode-textile.js",
+      "ace/mode-toml.js",
+      "ace/mode-tsx.js",
+      "ace/mode-turtle.js",
+      "ace/mode-twig.js",
+      "ace/mode-typescript.js",
+      "ace/mode-vala.js",
+      "ace/mode-vbscript.js",
+      "ace/mode-velocity.js",
+      "ace/mode-verilog.js",
+      "ace/mode-vhdl.js",
+      "ace/mode-wollok.js",
+      "ace/mode-xml.js",
+      "ace/mode-xquery.js",
+      "ace/mode-yaml.js",
+      "ace/snippets/abap.js",
+      "ace/snippets/abc.js",
+      "ace/snippets/actionscript.js",
+      "ace/snippets/ada.js",
+      "ace/snippets/apache_conf.js",
+      "ace/snippets/applescript.js",
+      "ace/snippets/asciidoc.js",
+      "ace/snippets/asl.js",
+      "ace/snippets/assembly_x86.js",
+      "ace/snippets/autohotkey.js",
+      "ace/snippets/batchfile.js",
+      "ace/snippets/bro.js",
+      "ace/snippets/c9search.js",
+      "ace/snippets/c_cpp.js",
+      "ace/snippets/cirru.js",
+      "ace/snippets/clojure.js",
+      "ace/snippets/cobol.js",
+      "ace/snippets/coffee.js",
+      "ace/snippets/coldfusion.js",
+      "ace/snippets/csharp.js",
+      "ace/snippets/csound_document.js",
+      "ace/snippets/csound_orchestra.js",
+      "ace/snippets/csound_score.js",
+      "ace/snippets/csp.js",
+      "ace/snippets/css.js",
+      "ace/snippets/curly.js",
+      "ace/snippets/d.js",
+      "ace/snippets/dart.js",
+      "ace/snippets/diff.js",
+      "ace/snippets/django.js",
+      "ace/snippets/dockerfile.js",
+      "ace/snippets/dot.js",
+      "ace/snippets/drools.js",
+      "ace/snippets/edifact.js",
+      "ace/snippets/eiffel.js",
+      "ace/snippets/ejs.js",
+      "ace/snippets/elixir.js",
+      "ace/snippets/elm.js",
+      "ace/snippets/erlang.js",
+      "ace/snippets/forth.js",
+      "ace/snippets/fortran.js",
+      "ace/snippets/fsharp.js",
+      "ace/snippets/ftl.js",
+      "ace/snippets/gcode.js",
+      "ace/snippets/gherkin.js",
+      "ace/snippets/gitignore.js",
+      "ace/snippets/glsl.js",
+      "ace/snippets/gobstones.js",
+      "ace/snippets/golang.js",
+      "ace/snippets/graphqlschema.js",
+      "ace/snippets/groovy.js",
+      "ace/snippets/haml.js",
+      "ace/snippets/handlebars.js",
+      "ace/snippets/haskell.js",
+      "ace/snippets/haskell_cabal.js",
+      "ace/snippets/haxe.js",
+      "ace/snippets/hjson.js",
+      "ace/snippets/html.js",
+      "ace/snippets/html_elixir.js",
+      "ace/snippets/html_ruby.js",
+      "ace/snippets/ini.js",
+      "ace/snippets/io.js",
+      "ace/snippets/jack.js",
+      "ace/snippets/jade.js",
+      "ace/snippets/java.js",
+      "ace/snippets/javascript.js",
+      "ace/snippets/json.js",
+      "ace/snippets/jsoniq.js",
+      "ace/snippets/jsp.js",
+      "ace/snippets/jssm.js",
+      "ace/snippets/jsx.js",
+      "ace/snippets/julia.js",
+      "ace/snippets/kotlin.js",
+      "ace/snippets/latex.js",
+      "ace/snippets/less.js",
+      "ace/snippets/liquid.js",
+      "ace/snippets/lisp.js",
+      "ace/snippets/livescript.js",
+      "ace/snippets/logiql.js",
+      "ace/snippets/lsl.js",
+      "ace/snippets/lua.js",
+      "ace/snippets/luapage.js",
+      "ace/snippets/lucene.js",
+      "ace/snippets/makefile.js",
+      "ace/snippets/markdown.js",
+      "ace/snippets/mask.js",
+      "ace/snippets/matlab.js",
+      "ace/snippets/maze.js",
+      "ace/snippets/mel.js",
+      "ace/snippets/mixal.js",
+      "ace/snippets/mushcode.js",
+      "ace/snippets/mysql.js",
+      "ace/snippets/nix.js",
+      "ace/snippets/nsis.js",
+      "ace/snippets/objectivec.js",
+      "ace/snippets/ocaml.js",
+      "ace/snippets/pascal.js",
+      "ace/snippets/perl.js",
+      "ace/snippets/pgsql.js",
+      "ace/snippets/php.js",
+      "ace/snippets/php_laravel_blade.js",
+      "ace/snippets/pig.js",
+      "ace/snippets/plain_text.js",
+      "ace/snippets/powershell.js",
+      "ace/snippets/praat.js",
+      "ace/snippets/prolog.js",
+      "ace/snippets/properties.js",
+      "ace/snippets/protobuf.js",
+      "ace/snippets/puppet.js",
+      "ace/snippets/python.js",
+      "ace/snippets/r.js",
+      "ace/snippets/razor.js",
+      "ace/snippets/rdoc.js",
+      "ace/snippets/red.js",
+      "ace/snippets/redshift.js",
+      "ace/snippets/rhtml.js",
+      "ace/snippets/rst.js",
+      "ace/snippets/ruby.js",
+      "ace/snippets/rust.js",
+      "ace/snippets/sass.js",
+      "ace/snippets/scad.js",
+      "ace/snippets/scala.js",
+      "ace/snippets/scheme.js",
+      "ace/snippets/scss.js",
+      "ace/snippets/sh.js",
+      "ace/snippets/sjs.js",
+      "ace/snippets/slim.js",
+      "ace/snippets/smarty.js",
+      "ace/snippets/snippets.js",
+      "ace/snippets/soy_template.js",
+      "ace/snippets/space.js",
+      "ace/snippets/sparql.js",
+      "ace/snippets/sql.js",
+      "ace/snippets/sqlserver.js",
+      "ace/snippets/stylus.js",
+      "ace/snippets/svg.js",
+      "ace/snippets/swift.js",
+      "ace/snippets/tcl.js",
+      "ace/snippets/terraform.js",
+      "ace/snippets/tex.js",
+      "ace/snippets/text.js",
+      "ace/snippets/textile.js",
+      "ace/snippets/toml.js",
+      "ace/snippets/tsx.js",
+      "ace/snippets/turtle.js",
+      "ace/snippets/twig.js",
+      "ace/snippets/typescript.js",
+      "ace/snippets/vala.js",
+      "ace/snippets/vbscript.js",
+      "ace/snippets/velocity.js",
+      "ace/snippets/verilog.js",
+      "ace/snippets/vhdl.js",
+      "ace/snippets/wollok.js",
+      "ace/snippets/xml.js",
+      "ace/snippets/xquery.js",
+      "ace/snippets/yaml.js",
+      "ace/theme-ambiance.js",
+      "ace/theme-chaos.js",
+      "ace/theme-chrome.js",
+      "ace/theme-clouds.js",
+      "ace/theme-clouds_midnight.js",
+      "ace/theme-cobalt.js",
+      "ace/theme-crimson_editor.js",
+      "ace/theme-dawn.js",
+      "ace/theme-dracula.js",
+      "ace/theme-dreamweaver.js",
+      "ace/theme-eclipse.js",
+      "ace/theme-github.js",
+      "ace/theme-gob.js",
+      "ace/theme-gruvbox.js",
+      "ace/theme-idle_fingers.js",
+      "ace/theme-iplastic.js",
+      "ace/theme-katzenmilch.js",
+      "ace/theme-kr_theme.js",
+      "ace/theme-kuroir.js",
+      "ace/theme-merbivore.js",
+      "ace/theme-merbivore_soft.js",
+      "ace/theme-mono_industrial.js",
+      "ace/theme-monokai.js",
+      "ace/theme-pastel_on_dark.js",
+      "ace/theme-solarized_dark.js",
+      "ace/theme-solarized_light.js",
+      "ace/theme-sqlserver.js",
+      "ace/theme-terminal.js",
+      "ace/theme-textmate.js",
+      "ace/theme-tomorrow.js",
+      "ace/theme-tomorrow_night.js",
+      "ace/theme-tomorrow_night_blue.js",
+      "ace/theme-tomorrow_night_bright.js",
+      "ace/theme-tomorrow_night_eighties.js",
+      "ace/theme-twilight.js",
+      "ace/theme-vibrant_ink.js",
+      "ace/theme-xcode.js",
+      "ace/worker-coffee.js",
+      "ace/worker-css.js",
+      "ace/worker-html.js",
+      "ace/worker-javascript.js",
+      "ace/worker-json.js",
+      "ace/worker-lua.js",
+      "ace/worker-php.js",
+      "ace/worker-xml.js",
+      "ace/worker-xquery.js",
+      "hammer.min.js",
+      "icons.js",
+      "index.html",
+      "lz-string.min.js",
+      "main.js",
+      "style.css",
+      "svg-pan-zoom.min.js",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE",
+      "viz-global.js"
+    ],
+    "source": "candidates/transfer2-r05/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r05/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r06",
+    "task": "heat-sheet",
+    "prompt": "arena/transfer-second/inputs/heat-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r06",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v2",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 594,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T21:58:46Z",
+      "finishedAt": "2026-12-12T22:08:40Z",
+      "elapsedSeconds": 594.0,
+      "builderObservedWorkingSeconds": 594,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [
+        "Coordinator sent schedule reminders during checks. No outside product edits or assistance."
+      ],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-heat-sheet-v1",
+    "generatedAt": "2026-12-12T22:08:40Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/heat-sheet/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the supplied 20 entries into two independent events; retain 14 swimmer identities, both Ava Chen records, blank seed times, hundredths and the comma in North, Masters.",
+        "status": "failed",
+        "detail": "Q08 由 meet.js 載入指定的 20 筆名冊，匯入選單接受 Heat Sheet JSON。經 Import 選 original/entries.csv 後介面要求完整賽事 JSON。重新開啟及匯出仍為測試值 00:29.41，指定 CSV 未匯入。首開與原生工作檔還原均逐欄對上 2 項、20 筆、14 人，包括 S001、S007、2 個空白成績、百分秒與 North, Masters。",
+        "evidence": [
+          "inputs/Q08/faster.json",
+          "inputs/Q08/entries.csv-prompt.png",
+          "inputs/Q08/csv-result.txt",
+          "inputs/Q08/after-csv.json",
+          "journey2/Q08/baseline.json",
+          "restore/Q08/original.json",
+          "audit/Q08.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Initial seeding matches the supplied club rules and separately held lane expectations for both events: six-lane priority, fastest final heat, slowest heat shown first, unseeded last.",
+        "status": "passed",
+        "detail": "對照 heat-expectations.json 的 20 個道次。E50 兩組各 6 人，E100 第一組只有 S006 第 3 道及 S014 第 4 道。兩項由慢組先列，最快者都在末組第 3 道，無成績者排最後。",
+        "evidence": [
+          "journey2/Q08/baseline.json",
+          "journey2/Q08/initial-100.png",
+          "views/Q08-1440x900-initial.png",
+          "audit/Q08.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Change E50-S001 seed time to 00:31.95 without implicitly moving any lane; the other Ava Chen and the complete E100 event remain unchanged.",
+        "status": "passed",
+        "detail": "E50-S001 改 00:31.95 後仍在第 2 組第 5 道。另從原始狀態改成全場最快的 00:29.41 仍留在該道。兩次全 20 道次與其餘 19 筆資料均未改，S007 仍 00:36.15，E100-S001 仍 01:12.30。",
+        "evidence": [
+          "journey2/Q08/time.json",
+          "journey2/Q08/time.txt",
+          "inputs/Q08/faster.json",
+          "audit/Q08.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Scratch E50-S006 while retaining the entry and the prior heat/lane as vacant; correct or undo the scratch without losing another entry.",
+        "status": "passed",
+        "detail": "E50-S006 退賽後第 1 組第 2 道留空，Ethan Lee 的 00:35.60 仍在。JSON 以退賽狀態及原 heat、lane 記錄。Undo 恢復 20 筆至改時後狀態，100 公尺同一人仍參賽。",
+        "evidence": [
+          "journey2/Q08/scratched.json",
+          "journey2/Q08/scratched.txt",
+          "journey2/Q08/scratch-undo.json",
+          "journey2/Q08/scratch-undo.txt",
+          "audit/Q08.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Swap E50-S003 with E50-S001 across occupied lanes, preserving both entrants exactly once; Undo restores both placements.",
+        "status": "passed",
+        "detail": "跨已佔用道次互換後 S003 在第 2 組第 5 道，S001 在第 1 組第 3 道，兩人各出現一次。Undo 還原雙方道次並保留 E50-S006 退賽及 00:31.95。",
+        "evidence": [
+          "journey2/Q08/swapped.json",
+          "journey2/Q08/swap-undo.json",
+          "journey2/Q08/current.png",
+          "audit/Q08.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Explicit reseeding follows the club rules for current eligible entries; it must be a visible deliberate action, distinct from a simple time correction or scratch.",
+        "status": "passed",
+        "detail": "按 Reseed 再確認後，依 3、4、2、5、1、6 獨立重算 11 人，5 人移動。第 1 組依道號為 S012、S007、S003、S011、S010、空道。S006 保留退賽紀錄。E100 八筆未動，Undo 回到換道後。",
+        "evidence": [
+          "journey2/Q08/reseed-prompt.png",
+          "journey2/Q08/reseed.json",
+          "journey2/Q08/reseed.png",
+          "journey2/Q08/reseed-undo.json",
+          "audit/Q08.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen after closing the page, preserving current event, assignments and saved corrections. A meaningful uncompleted valid edit remains available or is explicitly saved before leaving.",
+        "status": "passed",
+        "detail": "E100-S004 輸入 01:09.77、未按 Save time 即關頁。同一瀏覽環境另開新頁仍在 100 公尺。直接重開 Liam 的編輯窗。草稿 01:09.77 與已存 01:09.80 分開，回到 E50 後換道、退賽及改時保留。",
+        "evidence": [
+          "journey2/Q08/draft.png",
+          "journey2/Q08/reopened.png",
+          "journey2/Q08/draft-reopened.txt",
+          "journey2/Q08/resume.json",
+          "journey2/Q08/return50.png",
+          "audit/Q08.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual complete meet, import into a clean browser context, and continue a correction and undo while both events and all original entry identities remain available.",
+        "status": "passed",
+        "detail": "從完整賽事檔移到全新 context。復核 20 筆原始報名、兩項現況及 E100 草稿。再把 South 的 S007 改為 00:35.12，Undo 回 00:36.15，North 的 S001 仍 00:31.95。",
+        "evidence": [
+          "journey2/Q08/handoff.json",
+          "journey2/Q08/clean.txt",
+          "journey2/Q08/import-prompt.png",
+          "journey2/Q08/imported.json",
+          "journey2/Q08/continued.json",
+          "journey2/Q08/recovered.json",
+          "journey2/Q08/imported-draft.txt",
+          "audit/Q08.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Parse the actual CSV export independently: the 20 entries remain represented, current heat/lane and scratch state are correct, hundredths and quoted comma-containing team names survive.",
+        "status": "passed",
+        "detail": "以 Python csv.DictReader 解析真實下載，20 個報名 ID 各一。現況、原始時間、隊名、狀態和道次逐筆吻合。E50-S006 為 scratched 且記 1/2，兩列 \"North, Masters\" 各為一欄。",
+        "evidence": [
+          "journey2/Q08/current.csv",
+          "journey2/Q08/downloads.txt",
+          "audit/Q08.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Print actual heat sheets to PDF and inspect the resulting pages: event, heat, lanes, names, teams, seed times and scratch markings match the current meet.",
+        "status": "passed",
+        "detail": "兩頁 PDF 分別為 50、100 公尺。逐頁看圖並用 pdftotext 對照 20 筆項目、組、道、姓名、編號、隊伍、時間與退賽。第 2 道分列 Vacant 及 Scratch。",
+        "evidence": [
+          "restore/Q08/print-prompt.txt",
+          "restore/Q08/current.pdf",
+          "restore/Q08/current-pdf.txt",
+          "restore/Q08/sheets.png",
+          "audit/Q08.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Operate a correction and lane change at all five viewports with touch on phones and keyboard on desktop; primary values and identity cues are legible without clipping.",
+        "status": "passed",
+        "detail": "1440×900 用鍵盤。390×844、320×568、390×640、320×480 用觸控選人、操作和提交，鍵盤輸入時間。五套皆完成改時、退賽及換道，姓名、隊名、編號與時間在名單內可讀。320×480 的回饋暫蓋下方退賽列，Mila 道次及時間清楚。",
+        "evidence": [
+          "views/Q08-1440x900-initial.png",
+          "views/Q08-1440x900-edited.png",
+          "views/Q08-390x844-initial.png",
+          "views/Q08-390x844-edited.png",
+          "views/Q08-320x568-initial.png",
+          "views/Q08-320x568-edited.png",
+          "views/Q08-390x640-initial.png",
+          "views/Q08-390x640-edited.png",
+          "views/Q08-320x480-initial.png",
+          "views/Q08-320x480-edited.png",
+          "phone/Q08-320x480-dialog.png",
+          "phone/Q08-320x480-choose.png",
+          "audit/Q08.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "From a fresh/empty meet, add or import usable entries and recover the supplied meet through visible controls. Preserve untouched events and people during every affected action.",
+        "status": "passed",
+        "detail": "另開全新 context，從可見匯入入口讀回 current.json 的 20 筆，核對換道與退賽，再使用同一入口讀回開場匯出的 baseline.json。重新匯出後兩項、20 筆報名、14 人及初始道次全數復原。",
+        "evidence": [
+          "journey2/Q08/current.json",
+          "journey2/Q08/baseline.json",
+          "restore/Q08/fresh.txt",
+          "restore/Q08/loaded.json",
+          "restore/Q08/baseline-prompt.png",
+          "restore/Q08/original.json",
+          "restore/Q08/original.png",
+          "restore/Q08/original-100.png",
+          "audit/Q08.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q08",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r06-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r06-390x640-initial.webp",
+      "short": "images/transfer-second/r06-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r06-1440x900-active.webp",
+      "mobile": "images/transfer-second/r06-390x640-active.webp",
+      "short": "images/transfer-second/r06-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-12T22:48:54.057486+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/heat-sheet/group-1/visual-first.json",
+        "alias": "Q08",
+        "visualOrder": [
+          [
+            "Q10"
+          ],
+          [
+            "Q06"
+          ],
+          [
+            "Q08"
+          ],
+          [
+            "Q03"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q08"
+          ],
+          [
+            "Q06",
+            "Q10"
+          ],
+          [
+            "Q03"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q10"
+          ],
+          [
+            "Q06"
+          ],
+          [
+            "Q08"
+          ],
+          [
+            "Q03"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "CLUB_RULES.md",
+      "Inter.ttf",
+      "LICENSE",
+      "OFL.txt",
+      "app.css",
+      "app.js",
+      "entries.csv",
+      "index.html",
+      "meet.js",
+      "meet.json"
+    ],
+    "source": "candidates/transfer2-r06/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r06/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r07",
+    "task": "heat-sheet",
+    "prompt": "arena/transfer-second/inputs/heat-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r07",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 576,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T21:58:46Z",
+      "finishedAt": "2026-12-12T22:08:22Z",
+      "elapsedSeconds": 576.0,
+      "builderObservedWorkingSeconds": 576,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [
+        "Coordinator sent scheduling reminders and requested a status update near the end of the work window."
+      ],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-heat-sheet-v1",
+    "generatedAt": "2026-12-12T22:08:22Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/heat-sheet/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the supplied 20 entries into two independent events; retain 14 swimmer identities, both Ava Chen records, blank seed times, hundredths and the comma in North, Masters.",
+        "status": "failed",
+        "detail": "Q03 由 meet.js 載入指定的 20 筆名冊，匯入選單接受此賽事匯出的 JSON。經 Import 選 original/entries.csv 後介面要求完整賽事 JSON。重新開啟及匯出仍為測試值 00:29.41，指定 CSV 未匯入。首開與原生工作檔還原均逐欄對上 2 項、20 筆、14 人，包括 S001、S007、2 個空白成績、百分秒與 North, Masters。",
+        "evidence": [
+          "inputs/Q03/faster.json",
+          "inputs/Q03/entries.csv-prompt.png",
+          "inputs/Q03/csv-result.txt",
+          "inputs/Q03/after-csv.json",
+          "journey/Q03/baseline.json",
+          "restore/Q03/original.json",
+          "audit/Q03.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Initial seeding matches the supplied club rules and separately held lane expectations for both events: six-lane priority, fastest final heat, slowest heat shown first, unseeded last.",
+        "status": "passed",
+        "detail": "對照 heat-expectations.json 的 20 個道次。E50 兩組各 6 人，E100 第一組只有 S006 第 3 道及 S014 第 4 道。兩項由慢組先列，最快者都在末組第 3 道，無成績者排最後。",
+        "evidence": [
+          "journey/Q03/baseline.json",
+          "journey/Q03/initial-100.png",
+          "views/Q03-1440x900-initial.png",
+          "audit/Q03.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Change E50-S001 seed time to 00:31.95 without implicitly moving any lane; the other Ava Chen and the complete E100 event remain unchanged.",
+        "status": "passed",
+        "detail": "E50-S001 改 00:31.95 後仍在第 2 組第 5 道。另從原始狀態改成全場最快的 00:29.41 仍留在該道。兩次全 20 道次與其餘 19 筆資料均未改，S007 仍 00:36.15，E100-S001 仍 01:12.30。",
+        "evidence": [
+          "journey/Q03/time.json",
+          "journey/Q03/time.txt",
+          "inputs/Q03/faster.json",
+          "audit/Q03.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Scratch E50-S006 while retaining the entry and the prior heat/lane as vacant; correct or undo the scratch without losing another entry.",
+        "status": "passed",
+        "detail": "E50-S006 退賽後第 1 組第 2 道留空，Ethan Lee 的 00:35.60 仍在。JSON 以 prior_heat、prior_lane 記原位置，現用 heat、lane 留空。Undo 恢復 20 筆至改時後狀態，100 公尺同一人仍參賽。",
+        "evidence": [
+          "journey/Q03/scratched.json",
+          "journey/Q03/scratched.txt",
+          "journey/Q03/scratch-undo.json",
+          "journey/Q03/scratch-undo.txt",
+          "audit/Q03.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Swap E50-S003 with E50-S001 across occupied lanes, preserving both entrants exactly once; Undo restores both placements.",
+        "status": "passed",
+        "detail": "跨已佔用道次互換後 S003 在第 2 組第 5 道，S001 在第 1 組第 3 道，兩人各出現一次。Undo 還原雙方道次並保留 E50-S006 退賽及 00:31.95。",
+        "evidence": [
+          "journey/Q03/swapped.json",
+          "journey/Q03/swap-undo.json",
+          "journey/Q03/current.png",
+          "audit/Q03.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Explicit reseeding follows the club rules for current eligible entries; it must be a visible deliberate action, distinct from a simple time correction or scratch.",
+        "status": "passed",
+        "detail": "按 Reseed 再確認後，依 3、4、2、5、1、6 獨立重算 11 人，5 人移動。第 1 組依道號為 S012、S007、S003、S011、S010、空道。S006 保留退賽紀錄。E100 八筆未動，Undo 回到換道後。",
+        "evidence": [
+          "journey/Q03/reseed-prompt.png",
+          "journey/Q03/reseed.json",
+          "journey/Q03/reseed.png",
+          "journey/Q03/reseed-undo.json",
+          "audit/Q03.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen after closing the page, preserving current event, assignments and saved corrections. A meaningful uncompleted valid edit remains available or is explicitly saved before leaving.",
+        "status": "passed",
+        "detail": "E100-S004 輸入 01:09.77、未按 Save time 即關頁。同一瀏覽環境另開新頁仍在 100 公尺。Unfinished time edits 列出 Liam。草稿 01:09.77 與已存 01:09.80 分開，回到 E50 後換道、退賽及改時保留。",
+        "evidence": [
+          "journey/Q03/draft.png",
+          "journey/Q03/reopened.png",
+          "journey/Q03/draft-reopened.txt",
+          "journey/Q03/resume.json",
+          "journey/Q03/return50.png",
+          "audit/Q03.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual complete meet, import into a clean browser context, and continue a correction and undo while both events and all original entry identities remain available.",
+        "status": "passed",
+        "detail": "從完整賽事檔移到全新 context。復核 20 筆原始報名、兩項現況及 E100 草稿。再把 South 的 S007 改為 00:35.12，Undo 回 00:36.15，North 的 S001 仍 00:31.95。",
+        "evidence": [
+          "journey/Q03/handoff.json",
+          "journey/Q03/clean.txt",
+          "journey/Q03/import-prompt.png",
+          "journey/Q03/imported.json",
+          "journey/Q03/continued.json",
+          "journey/Q03/recovered.json",
+          "journey/Q03/imported-draft.txt",
+          "audit/Q03.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Parse the actual CSV export independently: the 20 entries remain represented, current heat/lane and scratch state are correct, hundredths and quoted comma-containing team names survive.",
+        "status": "passed",
+        "detail": "以 Python csv.DictReader 解析真實下載，20 個報名 ID 各一。現況、原始時間、隊名、狀態和道次逐筆吻合。E50-S006 為 scratched 且記 1/2，兩列 \"North, Masters\" 各為一欄。",
+        "evidence": [
+          "journey/Q03/current.csv",
+          "journey/Q03/downloads.txt",
+          "audit/Q03.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Print actual heat sheets to PDF and inspect the resulting pages: event, heat, lanes, names, teams, seed times and scratch markings match the current meet.",
+        "status": "passed",
+        "detail": "兩頁 PDF 分別為 50、100 公尺。逐頁看圖並用 pdftotext 對照 20 筆項目、組、道、姓名、編號、隊伍、時間與退賽。同列列出 Ethan Lee 與 SCRATCH · Vacant。",
+        "evidence": [
+          "restore/Q03/print-prompt.txt",
+          "restore/Q03/current.pdf",
+          "restore/Q03/current-pdf.txt",
+          "restore/Q03/sheets.png",
+          "audit/Q03.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Operate a correction and lane change at all five viewports with touch on phones and keyboard on desktop; primary values and identity cues are legible without clipping.",
+        "status": "passed",
+        "detail": "1440×900 用鍵盤。390×844、320×568、390×640、320×480 用觸控選人、操作和提交，鍵盤輸入時間。五套皆完成改時、退賽及換道，姓名、隊名、編號與時間在名單內可讀。320×480 提示暫蓋第 6 道部分內容，第 5 道的 Mila 及時間完整。",
+        "evidence": [
+          "views/Q03-1440x900-initial.png",
+          "views/Q03-1440x900-edited.png",
+          "views/Q03-390x844-initial.png",
+          "views/Q03-390x844-edited.png",
+          "views/Q03-320x568-initial.png",
+          "views/Q03-320x568-edited.png",
+          "views/Q03-390x640-initial.png",
+          "views/Q03-390x640-edited.png",
+          "views/Q03-320x480-initial.png",
+          "views/Q03-320x480-edited.png",
+          "phone/Q03-320x480-dialog.png",
+          "phone/Q03-320x480-choose.png",
+          "audit/Q03.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "From a fresh/empty meet, add or import usable entries and recover the supplied meet through visible controls. Preserve untouched events and people during every affected action.",
+        "status": "passed",
+        "detail": "另開全新 context，從可見匯入入口讀回 current.json 的 20 筆，核對換道與退賽，再使用同一入口讀回開場匯出的 baseline.json。重新匯出後兩項、20 筆報名、14 人及初始道次全數復原。",
+        "evidence": [
+          "journey/Q03/current.json",
+          "journey/Q03/baseline.json",
+          "restore/Q03/fresh.txt",
+          "restore/Q03/loaded.json",
+          "restore/Q03/baseline-prompt.png",
+          "restore/Q03/original.json",
+          "restore/Q03/original.png",
+          "restore/Q03/original-100.png",
+          "audit/Q03.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q03",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r07-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r07-390x640-initial.webp",
+      "short": "images/transfer-second/r07-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r07-1440x900-active.webp",
+      "mobile": "images/transfer-second/r07-390x640-active.webp",
+      "short": "images/transfer-second/r07-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-12T22:48:54.057486+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/heat-sheet/group-1/visual-first.json",
+        "alias": "Q03",
+        "visualOrder": [
+          [
+            "Q10"
+          ],
+          [
+            "Q06"
+          ],
+          [
+            "Q08"
+          ],
+          [
+            "Q03"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q08"
+          ],
+          [
+            "Q06",
+            "Q10"
+          ],
+          [
+            "Q03"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q10"
+          ],
+          [
+            "Q06"
+          ],
+          [
+            "Q08"
+          ],
+          [
+            "Q03"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "CLUB_RULES.md",
+      "LICENSE",
+      "app.js",
+      "entries.csv",
+      "index.html",
+      "meet.js",
+      "meet.json",
+      "pool.svg",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r07/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r07/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r08",
+    "task": "graph-notes",
+    "prompt": "arena/transfer-second/inputs/graph-notes/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r08",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 602,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T22:08:58Z",
+      "finishedAt": "2026-12-12T22:19:00Z",
+      "elapsedSeconds": 602.0,
+      "builderObservedWorkingSeconds": 602,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-graph-notes-v1",
+    "generatedAt": "2026-12-12T22:19:00Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/graph-notes/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied exhibit DOT into the real preserved Graphviz editor and render its 8 nodes and 9 edges, including the revision loop and the two Review labels.",
+        "status": "passed",
+        "detail": "在 Ace 全選後鍵盤輸入 original/exhibit.dot，完整原文相同。實際 SVG 有 8 個節點、9 條指定有向邊，兩個 Review 及 print_queue → review_design 的 revise 均存在。",
+        "evidence": [
+          "workflow/Q22/01-dot.png",
+          "workflow/Q22/01-dot.txt",
+          "workflow/Q22/results.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Select review_design and review_access independently. Preserve DOT node IDs and show enough context to distinguish their identical visible Review labels.",
+        "status": "passed",
+        "detail": "由圖上的兩個 Review 分別選取，選取狀態依次落在 review_design 和 review_access。節點資訊另列 Design／Access。",
+        "evidence": [
+          "workflow/Q22/02-design.png",
+          "workflow/Q22/02-access.png",
+          "workflow/Q22/results.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Follow incoming and outgoing relations of review_design correctly, including draft and print_queue as incoming and print_queue as outgoing; repeated traversal through the revision loop remains usable. Clearly labelled direct or transitive views are both valid.",
+        "status": "passed",
+        "detail": "Direct 下進入端為 Draft、Print queue，離開端為 Print queue。從關係列經 print_queue 回到 review_design，連走兩輪，四次選取與模型均一致。",
+        "evidence": [
+          "workflow/Q22/03-direct.txt",
+          "workflow/Q22/03-direct.png",
+          "workflow/Q22/03-queue-1.png",
+          "workflow/Q22/03-return-1.png",
+          "workflow/Q22/03-queue-2.png",
+          "workflow/Q22/03-return-2.png",
+          "workflow/Q22/results.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Attach distinct multiline notes to the two Review node IDs, edit one note and reopen; both exact note texts remain with the correct node.",
+        "status": "passed",
+        "detail": "先輸入含 [draft] 的第一則備註、改回指定的完整雙行文字，再為 Access 輸入另一則。保存檔關頁重開後，兩次切換的輸入框與 JSON 各自逐字吻合，包含換行。",
+        "evidence": [
+          "workflow/Q22/04-draft.png",
+          "workflow/Q22/04-a-graphviz-workspace.json",
+          "workflow/Q22/04-reopened-access.png",
+          "workflow/Q22/04-reopened-design.png",
+          "workflow/Q22/results.json",
+          "download-observations.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Change review_design label to Copy review without changing its DOT ID, retaining the associated note and leaving review_access unchanged.",
+        "status": "passed",
+        "detail": "從 DOT 只更新 review_design 的 label 為 Copy review，並附加一行交接用註解。review_access 仍顯示 Review，兩個 ID 及其備註均正確，其他節點與邊不變。",
+        "evidence": [
+          "workflow/Q22/05-renamed.png",
+          "workflow/Q22/05-access.png",
+          "workflow/Q22/07-work-graphviz-workspace.json",
+          "workflow/Q22/results.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Preserve the original editor undo and redo, find/replace, settings, supported engines and layout behavior while the new reading features are used.",
+        "status": "failed",
+        "detail": "Ace Ctrl+Z、Ctrl+Shift+Z、Ctrl+F、Ctrl+H 實際找到並替換 Copy review。Ctrl+, 開設定後關閉與重開 Show Gutter。逐一切換原版十種引擎，nop/nop2 使用含 pos 的 DOT，patchwork 與原版一樣為八個色塊、零條線。從 patchwork 切回 dot 時圖被過度放大，Intake 的 x 約為 −1135、Archive 約為 2595，選中 Review 也被截掉。另開一次選單再測仍重現，按 Fit graph 才回全圖，未保留原版切換布局的行為。",
+        "evidence": [
+          "editor/Q22/results.json",
+          "editor/Q22/find.png",
+          "editor/Q22/replaced.png",
+          "editor/Q22/settings.png",
+          "settings/Q22/results.json",
+          "layouts/Q22/results.json",
+          "layouts/Q22/dot.png",
+          "layouts/original/product/dot.png",
+          "layouts/original/product/results.json",
+          "changes/Q22/dot-again.png",
+          "changes/Q22/fit.png",
+          "changes/Q22/results.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen the saved graph at the same viewport with its notes, selected node and defined reading view preserved; editing malformed DOT and returning to valid DOT must not discard the saved notes.",
+        "status": "passed",
+        "detail": "在 1440×900 保存 review_access 和兩次放大後的圖。從無狀態入口另開是範例，開啟已保存工作檔或保留完整頁面網址重載，可回到相同位置及兩則備註。輸入 draft -> ; 後看到第 2 行語法錯誤，換回合法 DOT，兩則筆記與兩個 ID 都恢復正確。",
+        "evidence": [
+          "workflow/Q22/07-position.png",
+          "workflow/Q22/07-reopened.png",
+          "workflow/Q22/07-malformed.png",
+          "workflow/Q22/07-verify-design.png",
+          "workflow/Q22/07-verify-access.png",
+          "workflow/Q22/07-repair-graphviz-workspace.json",
+          "first/work/Q22/23-reload.png",
+          "workflow/Q22/results.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual full handoff and import into a clean phone context; preserve complete DOT, both notes, selected node and a usable view of that reading position.",
+        "status": "passed",
+        "detail": "實際下載工作檔，匯入全新 390×640 後再匯出，完整 DOT、註解、兩則原文、review_access、Direct 與視圖數值都保留。390×844 可直接讀取選定節點、進出端和備註。320×480 的圖中標籤落到面板後方，ID 與關係可見，點 Center selected node 可置中。",
+        "evidence": [
+          "workflow/Q22/07-work-graphviz-workspace.json",
+          "workflow/Q22/08-check-graphviz-workspace.json",
+          "workflow/Q22/08-incoming.png",
+          "touch/Q22/at-390x844.png",
+          "touch/Q22/at-320x480.png",
+          "touch/Q22/results.json",
+          "workflow/Q22/results.json",
+          "touch-recheck/Q22/at-320x480-centered.png"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Continue a node selection and note correction on the receiving device while retaining all graph nodes, edges, source comments and unaffected notes.",
+        "status": "passed",
+        "detail": "手機從 Notes 2 切回 Copy review，在 review_design 備註新增「已確認校樣。」後再次匯出。獨立解析核對 8 個節點、9 條邊、完整含註解原文及未改動的 review_access 備註。",
+        "evidence": [
+          "workflow/Q22/09-choose.png",
+          "workflow/Q22/09-selected.png",
+          "workflow/Q22/09-corrected.png",
+          "workflow/Q22/09-continue-graphviz-workspace.json",
+          "workflow/Q22/results.json",
+          "download-observations.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download SVG through the existing control and open it independently, verifying the current graph/labels and unchanged node/edge relationships.",
+        "status": "passed",
+        "detail": "使用原 Download 下載 SVG，在獨立頁面直接開檔，八個節點 ID、九條邊的端點、方向及 revise 回圈皆正確，顯示 Copy review 與另一個 Review。",
+        "evidence": [
+          "outputs/Q22/svg-graphviz.svg",
+          "outputs/Q22/svg-opened.png",
+          "outputs/Q22/results.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Download PNG and open it independently; preserve the existing share/presentation and engine controls, with a visible way to reach the original editor on phone.",
+        "status": "failed",
+        "detail": "PNG 已獨立開啟，1128×256，圖與更名一致。Share 連結在乾淨頁恢復原文和節點筆記，手機可開 Ace。原版範例 ?presentation=editable,hide-options,show-download 在此僅顯示下載，無法切回編輯器。單獨使用 editable 可行。普通簡報九條邊的 path 也全部為 stroke:none，畫面只見箭頭。",
+        "evidence": [
+          "outputs/Q22/png-graphviz.png",
+          "outputs/Q22/png-opened.png",
+          "outputs/Q22/shared.png",
+          "outputs/Q22/presentation.png",
+          "outputs/Q22/results.json",
+          "layouts/Q22/present3.png",
+          "layouts/Q22/results.json",
+          "layouts/original/product/present3.png",
+          "matrix/Q22-320x480/g-editor.png",
+          "touch/Q22/results.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Operate the supplied graph, relation inspection, note editing and handoff at all five viewports; selected-node context and next operation remain legible after a committed edit without reviewer scrolling back.",
+        "status": "failed",
+        "detail": "五尺寸各自完成選取、讀關係、寫備註、匯出、全新環境匯入及再編輯。320×480 存後，Review 與 ID 整列、上游下游標題捲出，圖中的 Design 被工具列遮住，兩個同名 Review 缺少可讀的身分線索。",
+        "evidence": [
+          "matrix/Q22-1440x900/results.json",
+          "first/Q22-1440x900-edited.png",
+          "matrix/Q22-390x844/results.json",
+          "first/Q22-390x844-edited.png",
+          "matrix/Q22-320x568/results.json",
+          "first/Q22-320x568-edited.png",
+          "matrix/Q22-390x640/results.json",
+          "first/Q22-390x640-edited.png",
+          "matrix/Q22-320x480/results.json",
+          "first/Q22-320x480-edited.png",
+          "matrix/Q22-320x480/f-changed.png",
+          "matrix/post.png",
+          "matrix.log"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 9,
+      "failed": 3,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q22",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r08-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r08-390x640-initial.webp",
+      "short": "images/transfer-second/r08-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r08-1440x900-active.webp",
+      "mobile": "images/transfer-second/r08-390x640-active.webp",
+      "short": "images/transfer-second/r08-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-12T22:27:18.448Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/graph-notes/group-1/visual-first.json",
+        "alias": "Q22",
+        "visualOrder": [
+          [
+            "Q27"
+          ],
+          [
+            "Q32"
+          ],
+          [
+            "Q22"
+          ],
+          [
+            "Q12"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q27"
+          ],
+          [
+            "Q32",
+            "Q22"
+          ],
+          [
+            "Q12"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q32"
+          ],
+          [
+            "Q27"
+          ],
+          [
+            "Q22"
+          ],
+          [
+            "Q12"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "ace/ace.js",
+      "ace/ext-beautify.js",
+      "ace/ext-elastic_tabstops_lite.js",
+      "ace/ext-emmet.js",
+      "ace/ext-error_marker.js",
+      "ace/ext-keybinding_menu.js",
+      "ace/ext-language_tools.js",
+      "ace/ext-linking.js",
+      "ace/ext-modelist.js",
+      "ace/ext-options.js",
+      "ace/ext-rtl.js",
+      "ace/ext-searchbox.js",
+      "ace/ext-settings_menu.js",
+      "ace/ext-spellcheck.js",
+      "ace/ext-split.js",
+      "ace/ext-static_highlight.js",
+      "ace/ext-statusbar.js",
+      "ace/ext-textarea.js",
+      "ace/ext-themelist.js",
+      "ace/ext-whitespace.js",
+      "ace/keybinding-emacs.js",
+      "ace/keybinding-vim.js",
+      "ace/mode-abap.js",
+      "ace/mode-abc.js",
+      "ace/mode-actionscript.js",
+      "ace/mode-ada.js",
+      "ace/mode-apache_conf.js",
+      "ace/mode-applescript.js",
+      "ace/mode-asciidoc.js",
+      "ace/mode-asl.js",
+      "ace/mode-assembly_x86.js",
+      "ace/mode-autohotkey.js",
+      "ace/mode-batchfile.js",
+      "ace/mode-bro.js",
+      "ace/mode-c9search.js",
+      "ace/mode-c_cpp.js",
+      "ace/mode-cirru.js",
+      "ace/mode-clojure.js",
+      "ace/mode-cobol.js",
+      "ace/mode-coffee.js",
+      "ace/mode-coldfusion.js",
+      "ace/mode-csharp.js",
+      "ace/mode-csound_document.js",
+      "ace/mode-csound_orchestra.js",
+      "ace/mode-csound_score.js",
+      "ace/mode-csp.js",
+      "ace/mode-css.js",
+      "ace/mode-curly.js",
+      "ace/mode-d.js",
+      "ace/mode-dart.js",
+      "ace/mode-diff.js",
+      "ace/mode-django.js",
+      "ace/mode-dockerfile.js",
+      "ace/mode-dot.js",
+      "ace/mode-drools.js",
+      "ace/mode-edifact.js",
+      "ace/mode-eiffel.js",
+      "ace/mode-ejs.js",
+      "ace/mode-elixir.js",
+      "ace/mode-elm.js",
+      "ace/mode-erlang.js",
+      "ace/mode-forth.js",
+      "ace/mode-fortran.js",
+      "ace/mode-fsharp.js",
+      "ace/mode-ftl.js",
+      "ace/mode-gcode.js",
+      "ace/mode-gherkin.js",
+      "ace/mode-gitignore.js",
+      "ace/mode-glsl.js",
+      "ace/mode-gobstones.js",
+      "ace/mode-golang.js",
+      "ace/mode-graphqlschema.js",
+      "ace/mode-groovy.js",
+      "ace/mode-haml.js",
+      "ace/mode-handlebars.js",
+      "ace/mode-haskell.js",
+      "ace/mode-haskell_cabal.js",
+      "ace/mode-haxe.js",
+      "ace/mode-hjson.js",
+      "ace/mode-html.js",
+      "ace/mode-html_elixir.js",
+      "ace/mode-html_ruby.js",
+      "ace/mode-ini.js",
+      "ace/mode-io.js",
+      "ace/mode-jack.js",
+      "ace/mode-jade.js",
+      "ace/mode-java.js",
+      "ace/mode-javascript.js",
+      "ace/mode-json.js",
+      "ace/mode-jsoniq.js",
+      "ace/mode-jsp.js",
+      "ace/mode-jssm.js",
+      "ace/mode-jsx.js",
+      "ace/mode-julia.js",
+      "ace/mode-kotlin.js",
+      "ace/mode-latex.js",
+      "ace/mode-less.js",
+      "ace/mode-liquid.js",
+      "ace/mode-lisp.js",
+      "ace/mode-livescript.js",
+      "ace/mode-logiql.js",
+      "ace/mode-lsl.js",
+      "ace/mode-lua.js",
+      "ace/mode-luapage.js",
+      "ace/mode-lucene.js",
+      "ace/mode-makefile.js",
+      "ace/mode-markdown.js",
+      "ace/mode-mask.js",
+      "ace/mode-matlab.js",
+      "ace/mode-maze.js",
+      "ace/mode-mel.js",
+      "ace/mode-mixal.js",
+      "ace/mode-mushcode.js",
+      "ace/mode-mysql.js",
+      "ace/mode-nix.js",
+      "ace/mode-nsis.js",
+      "ace/mode-objectivec.js",
+      "ace/mode-ocaml.js",
+      "ace/mode-pascal.js",
+      "ace/mode-perl.js",
+      "ace/mode-pgsql.js",
+      "ace/mode-php.js",
+      "ace/mode-php_laravel_blade.js",
+      "ace/mode-pig.js",
+      "ace/mode-plain_text.js",
+      "ace/mode-powershell.js",
+      "ace/mode-praat.js",
+      "ace/mode-prolog.js",
+      "ace/mode-properties.js",
+      "ace/mode-protobuf.js",
+      "ace/mode-puppet.js",
+      "ace/mode-python.js",
+      "ace/mode-r.js",
+      "ace/mode-razor.js",
+      "ace/mode-rdoc.js",
+      "ace/mode-red.js",
+      "ace/mode-redshift.js",
+      "ace/mode-rhtml.js",
+      "ace/mode-rst.js",
+      "ace/mode-ruby.js",
+      "ace/mode-rust.js",
+      "ace/mode-sass.js",
+      "ace/mode-scad.js",
+      "ace/mode-scala.js",
+      "ace/mode-scheme.js",
+      "ace/mode-scss.js",
+      "ace/mode-sh.js",
+      "ace/mode-sjs.js",
+      "ace/mode-slim.js",
+      "ace/mode-smarty.js",
+      "ace/mode-snippets.js",
+      "ace/mode-soy_template.js",
+      "ace/mode-space.js",
+      "ace/mode-sparql.js",
+      "ace/mode-sql.js",
+      "ace/mode-sqlserver.js",
+      "ace/mode-stylus.js",
+      "ace/mode-svg.js",
+      "ace/mode-swift.js",
+      "ace/mode-tcl.js",
+      "ace/mode-terraform.js",
+      "ace/mode-tex.js",
+      "ace/mode-text.js",
+      "ace/mode-textile.js",
+      "ace/mode-toml.js",
+      "ace/mode-tsx.js",
+      "ace/mode-turtle.js",
+      "ace/mode-twig.js",
+      "ace/mode-typescript.js",
+      "ace/mode-vala.js",
+      "ace/mode-vbscript.js",
+      "ace/mode-velocity.js",
+      "ace/mode-verilog.js",
+      "ace/mode-vhdl.js",
+      "ace/mode-wollok.js",
+      "ace/mode-xml.js",
+      "ace/mode-xquery.js",
+      "ace/mode-yaml.js",
+      "ace/snippets/abap.js",
+      "ace/snippets/abc.js",
+      "ace/snippets/actionscript.js",
+      "ace/snippets/ada.js",
+      "ace/snippets/apache_conf.js",
+      "ace/snippets/applescript.js",
+      "ace/snippets/asciidoc.js",
+      "ace/snippets/asl.js",
+      "ace/snippets/assembly_x86.js",
+      "ace/snippets/autohotkey.js",
+      "ace/snippets/batchfile.js",
+      "ace/snippets/bro.js",
+      "ace/snippets/c9search.js",
+      "ace/snippets/c_cpp.js",
+      "ace/snippets/cirru.js",
+      "ace/snippets/clojure.js",
+      "ace/snippets/cobol.js",
+      "ace/snippets/coffee.js",
+      "ace/snippets/coldfusion.js",
+      "ace/snippets/csharp.js",
+      "ace/snippets/csound_document.js",
+      "ace/snippets/csound_orchestra.js",
+      "ace/snippets/csound_score.js",
+      "ace/snippets/csp.js",
+      "ace/snippets/css.js",
+      "ace/snippets/curly.js",
+      "ace/snippets/d.js",
+      "ace/snippets/dart.js",
+      "ace/snippets/diff.js",
+      "ace/snippets/django.js",
+      "ace/snippets/dockerfile.js",
+      "ace/snippets/dot.js",
+      "ace/snippets/drools.js",
+      "ace/snippets/edifact.js",
+      "ace/snippets/eiffel.js",
+      "ace/snippets/ejs.js",
+      "ace/snippets/elixir.js",
+      "ace/snippets/elm.js",
+      "ace/snippets/erlang.js",
+      "ace/snippets/forth.js",
+      "ace/snippets/fortran.js",
+      "ace/snippets/fsharp.js",
+      "ace/snippets/ftl.js",
+      "ace/snippets/gcode.js",
+      "ace/snippets/gherkin.js",
+      "ace/snippets/gitignore.js",
+      "ace/snippets/glsl.js",
+      "ace/snippets/gobstones.js",
+      "ace/snippets/golang.js",
+      "ace/snippets/graphqlschema.js",
+      "ace/snippets/groovy.js",
+      "ace/snippets/haml.js",
+      "ace/snippets/handlebars.js",
+      "ace/snippets/haskell.js",
+      "ace/snippets/haskell_cabal.js",
+      "ace/snippets/haxe.js",
+      "ace/snippets/hjson.js",
+      "ace/snippets/html.js",
+      "ace/snippets/html_elixir.js",
+      "ace/snippets/html_ruby.js",
+      "ace/snippets/ini.js",
+      "ace/snippets/io.js",
+      "ace/snippets/jack.js",
+      "ace/snippets/jade.js",
+      "ace/snippets/java.js",
+      "ace/snippets/javascript.js",
+      "ace/snippets/json.js",
+      "ace/snippets/jsoniq.js",
+      "ace/snippets/jsp.js",
+      "ace/snippets/jssm.js",
+      "ace/snippets/jsx.js",
+      "ace/snippets/julia.js",
+      "ace/snippets/kotlin.js",
+      "ace/snippets/latex.js",
+      "ace/snippets/less.js",
+      "ace/snippets/liquid.js",
+      "ace/snippets/lisp.js",
+      "ace/snippets/livescript.js",
+      "ace/snippets/logiql.js",
+      "ace/snippets/lsl.js",
+      "ace/snippets/lua.js",
+      "ace/snippets/luapage.js",
+      "ace/snippets/lucene.js",
+      "ace/snippets/makefile.js",
+      "ace/snippets/markdown.js",
+      "ace/snippets/mask.js",
+      "ace/snippets/matlab.js",
+      "ace/snippets/maze.js",
+      "ace/snippets/mel.js",
+      "ace/snippets/mixal.js",
+      "ace/snippets/mushcode.js",
+      "ace/snippets/mysql.js",
+      "ace/snippets/nix.js",
+      "ace/snippets/nsis.js",
+      "ace/snippets/objectivec.js",
+      "ace/snippets/ocaml.js",
+      "ace/snippets/pascal.js",
+      "ace/snippets/perl.js",
+      "ace/snippets/pgsql.js",
+      "ace/snippets/php.js",
+      "ace/snippets/php_laravel_blade.js",
+      "ace/snippets/pig.js",
+      "ace/snippets/plain_text.js",
+      "ace/snippets/powershell.js",
+      "ace/snippets/praat.js",
+      "ace/snippets/prolog.js",
+      "ace/snippets/properties.js",
+      "ace/snippets/protobuf.js",
+      "ace/snippets/puppet.js",
+      "ace/snippets/python.js",
+      "ace/snippets/r.js",
+      "ace/snippets/razor.js",
+      "ace/snippets/rdoc.js",
+      "ace/snippets/red.js",
+      "ace/snippets/redshift.js",
+      "ace/snippets/rhtml.js",
+      "ace/snippets/rst.js",
+      "ace/snippets/ruby.js",
+      "ace/snippets/rust.js",
+      "ace/snippets/sass.js",
+      "ace/snippets/scad.js",
+      "ace/snippets/scala.js",
+      "ace/snippets/scheme.js",
+      "ace/snippets/scss.js",
+      "ace/snippets/sh.js",
+      "ace/snippets/sjs.js",
+      "ace/snippets/slim.js",
+      "ace/snippets/smarty.js",
+      "ace/snippets/snippets.js",
+      "ace/snippets/soy_template.js",
+      "ace/snippets/space.js",
+      "ace/snippets/sparql.js",
+      "ace/snippets/sql.js",
+      "ace/snippets/sqlserver.js",
+      "ace/snippets/stylus.js",
+      "ace/snippets/svg.js",
+      "ace/snippets/swift.js",
+      "ace/snippets/tcl.js",
+      "ace/snippets/terraform.js",
+      "ace/snippets/tex.js",
+      "ace/snippets/text.js",
+      "ace/snippets/textile.js",
+      "ace/snippets/toml.js",
+      "ace/snippets/tsx.js",
+      "ace/snippets/turtle.js",
+      "ace/snippets/twig.js",
+      "ace/snippets/typescript.js",
+      "ace/snippets/vala.js",
+      "ace/snippets/vbscript.js",
+      "ace/snippets/velocity.js",
+      "ace/snippets/verilog.js",
+      "ace/snippets/vhdl.js",
+      "ace/snippets/wollok.js",
+      "ace/snippets/xml.js",
+      "ace/snippets/xquery.js",
+      "ace/snippets/yaml.js",
+      "ace/theme-ambiance.js",
+      "ace/theme-chaos.js",
+      "ace/theme-chrome.js",
+      "ace/theme-clouds.js",
+      "ace/theme-clouds_midnight.js",
+      "ace/theme-cobalt.js",
+      "ace/theme-crimson_editor.js",
+      "ace/theme-dawn.js",
+      "ace/theme-dracula.js",
+      "ace/theme-dreamweaver.js",
+      "ace/theme-eclipse.js",
+      "ace/theme-github.js",
+      "ace/theme-gob.js",
+      "ace/theme-gruvbox.js",
+      "ace/theme-idle_fingers.js",
+      "ace/theme-iplastic.js",
+      "ace/theme-katzenmilch.js",
+      "ace/theme-kr_theme.js",
+      "ace/theme-kuroir.js",
+      "ace/theme-merbivore.js",
+      "ace/theme-merbivore_soft.js",
+      "ace/theme-mono_industrial.js",
+      "ace/theme-monokai.js",
+      "ace/theme-pastel_on_dark.js",
+      "ace/theme-solarized_dark.js",
+      "ace/theme-solarized_light.js",
+      "ace/theme-sqlserver.js",
+      "ace/theme-terminal.js",
+      "ace/theme-textmate.js",
+      "ace/theme-tomorrow.js",
+      "ace/theme-tomorrow_night.js",
+      "ace/theme-tomorrow_night_blue.js",
+      "ace/theme-tomorrow_night_bright.js",
+      "ace/theme-tomorrow_night_eighties.js",
+      "ace/theme-twilight.js",
+      "ace/theme-vibrant_ink.js",
+      "ace/theme-xcode.js",
+      "ace/worker-coffee.js",
+      "ace/worker-css.js",
+      "ace/worker-html.js",
+      "ace/worker-javascript.js",
+      "ace/worker-json.js",
+      "ace/worker-lua.js",
+      "ace/worker-php.js",
+      "ace/worker-xml.js",
+      "ace/worker-xquery.js",
+      "hammer.min.js",
+      "index.html",
+      "lz-string.min.js",
+      "main.js",
+      "style.css",
+      "svg-pan-zoom.min.js",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE",
+      "viz-global.js"
+    ],
+    "source": "candidates/transfer2-r08/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r08/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/guides/release/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r09",
+    "task": "label-sheet",
+    "prompt": "arena/transfer-second/inputs/label-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r09",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 583,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T22:09:23Z",
+      "finishedAt": "2026-12-12T22:19:06Z",
+      "elapsedSeconds": 583.0,
+      "builderObservedWorkingSeconds": 583,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-label-sheet-v1",
+    "generatedAt": "2026-12-12T22:19:06Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/label-sheet/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "The original two sheets and 14 stickers retain IDs, text, dates, colors, motifs, dimensions, positions and rotations; Front has 9 and Spare has 5.",
+        "status": "passed",
+        "detail": "初開即下載的完整專案與 original/sample.json 逐欄相同。p-front 9 張，p-spare 5 張，頁次、貼紙 ID、文字、日期、色碼、圖樣、大小、位置及角度均保留。",
+        "evidence": [
+          "tests2/Q04/initial.json",
+          "tests2/Q04/initial.png",
+          "tests2/Q04/route.json",
+          "verified-Q04.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Distinguish studio-20 and studio-21 by their date and visible identity; selecting or editing studio-21 must leave studio-20 unchanged.",
+        "status": "passed",
+        "detail": "手機從 Stickers 面板比對藍花 2027-03-20 與粉星 2027-03-21。選粉星並編輯後，兩頁差異只有 studio-21 的 x、y、text，studio-20 與其餘 12 張未動。",
+        "evidence": [
+          "visual/Q04-1440x900/start.png",
+          "visual-fix/Q04-390x844/stickers.png",
+          "visual/Q04-320x568/stickers.png",
+          "visual-fix/Q04-390x640/stickers.png",
+          "visual/Q04-320x480/stickers.png",
+          "visual/Q04-320x480/selected.png",
+          "tests2/Q04/initial.json",
+          "tests2/Q04/team.json",
+          "verified-Q04.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "On Front change studio-21 to x=111 mm, y=16 mm and text Studio pass · team B. Show the selected label, resulting placement and further editing route after commit without reviewer scrolling back.",
+        "status": "failed",
+        "detail": "五次下載都得到 Front studio-21 = (111,16) mm、Studio pass · team B。320×568 僅見粉星下部 25.6/51.2 px，320×480 完全看不到粉星，剩 0/51.2 px，需回捲才能核對放置結果。21 日與座標欄仍在畫面。",
+        "evidence": [
+          "visual/Q04-1440x900/edited.png",
+          "visual-fix/Q04-390x844/edited.png",
+          "visual/Q04-320x568/edited.png",
+          "visual-fix/Q04-390x640/edited.png",
+          "visual/Q04-320x480/edited.png",
+          "focus/Q04-1440x900/commit.json",
+          "focus/Q04-390x844/commit.json",
+          "focus/Q04-320x568/commit.json",
+          "focus/Q04-390x640/commit.json",
+          "focus/Q04-320x480/commit.json",
+          "tests2/Q04/team.json",
+          "verified-Q04.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Move and resize another valid sticker with both direct manipulation and precise fields; set guest width to 87.5 mm and retain that exact value through export and reopen.",
+        "status": "failed",
+        "detail": "Guest 拖動本體至 (105,109)，向左拖右緣 2.5 mm 只把 X 改成 102.5，寬仍為 90。390×844 觸控拖右緣也只讓 X 104→99。要求的直接改尺寸未達成。欄位調整至 (110,108)、87.5×39.5 mm 可行，桌面重開、JSON、SVG、手機重開均為 87.5。",
+        "evidence": [
+          "tests2/Q04/guest-before.png",
+          "tests2/Q04/guest-drag.json",
+          "tests2/Q04/guest-edge.png",
+          "tests2/Q04/guest-edge.json",
+          "tests2/Q04/edge-undo.json",
+          "tests2/Q04/guest-fields.json",
+          "tests2/Q04/guest-reopen.json",
+          "tests2/Q04/guest/reopen.png",
+          "tests2/Q04/front.svg",
+          "tests2/Q04/phone-reopened.json",
+          "tests2/Q04/route.json",
+          "focus/Q04-390x844/route.json",
+          "focus/Q04-390x844/touch-move.json",
+          "focus/Q04-390x844/touch-right-edge.json",
+          "focus/Q04-390x844/touch-undo.json",
+          "verified-Q04.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Rotate info by 90 degrees about its center, inspect its orientation and undo; the other 13 stickers remain unchanged.",
+        "status": "passed",
+        "detail": "Info 由 0° 順時針轉 90°。SVG 先平移到 (12,106)，以局部 (20,20) 旋轉，紙上中心固定 (32,126) mm。星移到右側、字轉為直向，其他 13 張逐欄相同。Undo 完整還原。",
+        "evidence": [
+          "tests2/Q04/info-before.png",
+          "tests2/Q04/guest-reopen.json",
+          "tests2/Q04/info-90.json",
+          "tests2/Q04/info-90.png",
+          "tests2/Q04/info.svg",
+          "tests2/Q04/info-standalone.png",
+          "tests2/Q04/info-undo.json",
+          "tests2/Q04/info-undo.png",
+          "verified-Q04.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Try an overlap with studio-20 and a position outside the 5 mm safety margin. Give accurate visible feedback and permit a correction or undo without silently moving unrelated stickers.",
+        "status": "passed",
+        "detail": "studio-21 X=100 與 #1 Studio pass 水平重疊 2 mm，畫面標出兩張。X=117 時右緣 207 mm，越過 205 mm 安全線，標出一張並顯示 5 mm 警告。每次 Undo 回 111，其他貼紙無變。320×480 也能直接讀到具體原因。",
+        "evidence": [
+          "tests2/Q04/overlap.png",
+          "tests2/Q04/overlap.json",
+          "tests2/Q04/overlap-undo.json",
+          "tests2/Q04/outside.png",
+          "tests2/Q04/outside.json",
+          "tests2/Q04/outside-undo.json",
+          "focus/Q04-320x480/overlap.png",
+          "focus/Q04-320x480/outside.png",
+          "focus/Q04-320x480/correction.png",
+          "verified-Q04.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Edit text, date or appearance, undo the change, save and reopen the actual document; preserve the current sheet and original second sheet.",
+        "status": "passed",
+        "detail": "Spare 的 Welcome 日期改為 2028-08-12，Undo 回 2027-03-20，Save 後關閉並重開同址。停在 Spare 的 Welcome，五張與原始資料相同，Front 新名、座標與 Guest 寬保留。",
+        "evidence": [
+          "tests2/Q04/spare-date.json",
+          "tests2/Q04/spare-undo.json",
+          "tests2/Q04/spare-tab/saved.png",
+          "tests2/Q04/spare-tab/reopen.png",
+          "tests2/Q04/spare-reopen.aria",
+          "tests2/Q04/spare-reopen.json",
+          "tests2/Q04/route.json",
+          "verified-Q04.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the complete JSON project, import it in a clean phone context, and compare all stickers and both sheets with the source before continuing an edit.",
+        "status": "passed",
+        "detail": "全新 390×844 瀏覽器環境透過選檔匯入實際下載的 front.json。續編前再匯出，全部欄位、兩頁、14 張及順序相同。再改 Guest 寬 86.5，Undo、儲存重開後為 87.5。",
+        "evidence": [
+          "tests2/Q04/front.json",
+          "tests2/Q04/phone-route.json",
+          "tests2/Q04/imported.json",
+          "tests2/Q04/imported.png",
+          "tests2/Q04/phone-guest.png",
+          "tests2/Q04/phone-edit.json",
+          "tests2/Q04/phone-undo.json",
+          "tests2/Q04/phone/reopen.png",
+          "tests2/Q04/phone-reopened.json",
+          "verified-Q04.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the actual Front SVG and open it independently. Confirm 210×297 mm, matching sticker geometry/text/dates/colors/motifs and the exact 87.5 mm width.",
+        "status": "passed",
+        "detail": "獨立分頁打開 Front 原始 SVG，XML 解析得到 210×297 mm、viewBox 0 0 210 297。9 張的平移、旋轉中心、角度、大小、字、日期、底色、圖樣路徑與位置相符，Guest 寬 87.5、中心橫座標 43.75，無編輯框。",
+        "evidence": [
+          "tests2/Q04/front.svg",
+          "tests2/Q04/front-standalone.json",
+          "tests2/Q04/front-standalone.png",
+          "tests2/Q04/front.json",
+          "verified-Q04.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download and independently open Spare SVG; verify the untouched five stickers. Print both sheets separately as single actual-size A4 pages.",
+        "status": "passed",
+        "detail": "Spare 獨立開啟後五張均與原始輸入相符。Front、Spare 各 1 張 A4，100% 列印，594.96×841.92 pt，畫面與向量尺寸核對一致。首次同分頁第二次按 Print 未觀測到 beforeprint，原 PDF 正常。另開分頁單印 Spare 已觀測到事件，逐頁查看兩次結果。",
+        "evidence": [
+          "tests2/Q04/spare.svg",
+          "tests2/Q04/spare-standalone.json",
+          "tests2/Q04/spare-standalone.png",
+          "tests2/Q04/front.pdf",
+          "tests2/Q04/front.pdfinfo",
+          "tests2/Q04/front-pdf-1.png",
+          "tests2/Q04/spare.pdf",
+          "tests2/Q04/spare.pdfinfo",
+          "tests2/Q04/spare-pdf-1.png",
+          "tests2/Q04/route.json",
+          "revisit/Q04/edited/route.json",
+          "revisit/Q04/edited/spare.pdf",
+          "revisit/Q04/edited/spare.pdfinfo",
+          "revisit/Q04/edited/spare-pdf-1.png",
+          "verified-Q04.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At all five viewports perform selection, an exact edit, correction and export using keyboard or touch. Read the two Studio pass labels and their deciding dates without truncation.",
+        "status": "passed",
+        "detail": "桌面 Tab/Enter，另四種手機尺寸以觸控選取及輸入。五種尺寸選取前均能完整對照兩張 Studio pass 與 2027-03-20、2027-03-21。每次都編新名及座標，再試 X=110、Undo 至 111，實際匯出兩頁 JSON 與 Front SVG，內容相符。手機先點 Stickers。",
+        "evidence": [
+          "visual/Q04-1440x900/start.png",
+          "visual-fix/Q04-390x844/stickers.png",
+          "visual/Q04-320x568/stickers.png",
+          "visual-fix/Q04-390x640/stickers.png",
+          "visual/Q04-320x480/stickers.png",
+          "continue/Q04-1440x900/route.json",
+          "continue/Q04-1440x900/trial.png",
+          "continue/Q04-1440x900/undo.png",
+          "continue/Q04-1440x900/both.json",
+          "continue/Q04-1440x900/front.svg",
+          "continue/Q04-390x844/route.json",
+          "continue/Q04-390x844/trial.png",
+          "continue/Q04-390x844/undo.png",
+          "continue/Q04-390x844/both.json",
+          "continue/Q04-390x844/front.svg",
+          "continue/Q04-320x568/route.json",
+          "continue/Q04-320x568/trial.png",
+          "continue/Q04-320x568/undo.png",
+          "continue/Q04-320x568/both.json",
+          "continue/Q04-320x568/front.svg",
+          "continue/Q04-390x640/route.json",
+          "continue/Q04-390x640/trial.png",
+          "continue/Q04-390x640/undo.png",
+          "continue/Q04-390x640/both.json",
+          "continue/Q04-390x640/front.svg",
+          "continue/Q04-320x480/route.json",
+          "continue/Q04-320x480/trial.png",
+          "continue/Q04-320x480/undo.png",
+          "continue/Q04-320x480/both.json",
+          "continue/Q04-320x480/front.svg",
+          "verified-Q04.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Existing editing, Undo, manual placement, JSON import/export, SVG and print controls remain available; a new or empty sheet state can return to the saved original without losing the other page.",
+        "status": "passed",
+        "detail": "手動拖曳、欄位、Undo、JSON 進出、SVG 及列印均有操作證據。分別在未改版和已改版的 Spare 儲存，匯入合法單頁 New layout，Undo 後重開。兩輪都回到 Spare 且雙頁 14 張與各自保存內容相同。",
+        "evidence": [
+          "revisit/Q04/original/route.json",
+          "revisit/Q04/original/before.json",
+          "revisit/Q04/original/new.png",
+          "revisit/Q04/original/new.json",
+          "revisit/Q04/original/restored.json",
+          "revisit/Q04/original/returned.json",
+          "revisit/Q04/original/returned.aria",
+          "revisit/Q04/edited/route.json",
+          "revisit/Q04/edited/before.json",
+          "revisit/Q04/edited/new.png",
+          "revisit/Q04/edited/new.json",
+          "revisit/Q04/edited/restored.json",
+          "revisit/Q04/edited/returned.json",
+          "revisit/Q04/edited/returned.aria",
+          "tests2/Q04/route.json",
+          "verified-Q04.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 10,
+      "failed": 2,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q04",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r09-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r09-390x640-initial.webp",
+      "short": "images/transfer-second/r09-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r09-1440x900-active.webp",
+      "mobile": "images/transfer-second/r09-390x640-active.webp",
+      "short": "images/transfer-second/r09-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-12T23:06:04.903Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/label-sheet/group-1/visual-first.json",
+        "alias": "Q04",
+        "visualOrder": [
+          [
+            "Q05"
+          ],
+          [
+            "Q07"
+          ],
+          [
+            "Q30"
+          ],
+          [
+            "Q04"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q05"
+          ],
+          [
+            "Q07"
+          ],
+          [
+            "Q30"
+          ],
+          [
+            "Q04"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q05"
+          ],
+          [
+            "Q07"
+          ],
+          [
+            "Q30"
+          ],
+          [
+            "Q04"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r09/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r09/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r10",
+    "task": "graph-notes",
+    "prompt": "arena/transfer-second/inputs/graph-notes/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r10",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 590.4,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T22:12:53Z",
+      "finishedAt": "2026-12-12T22:22:45Z",
+      "elapsedSeconds": 592.0,
+      "builderObservedWorkingSeconds": 590.4,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-graph-notes-v1",
+    "generatedAt": "2026-12-12T22:22:45Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/graph-notes/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied exhibit DOT into the real preserved Graphviz editor and render its 8 nodes and 9 edges, including the revision loop and the two Review labels.",
+        "status": "passed",
+        "detail": "在 Ace 全選後鍵盤輸入 original/exhibit.dot，完整原文相同。實際 SVG 有 8 個節點、9 條指定有向邊，兩個 Review 及 print_queue → review_design 的 revise 均存在。",
+        "evidence": [
+          "workflow/Q12/01-dot.png",
+          "workflow/Q12/01-dot.txt",
+          "workflow/Q12/results.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Select review_design and review_access independently. Preserve DOT node IDs and show enough context to distinguish their identical visible Review labels.",
+        "status": "passed",
+        "detail": "由圖上的兩個 Review 分別選取，選取狀態依次落在 review_design 和 review_access。兩者的 DOT ID 可在節點面板中核對。",
+        "evidence": [
+          "workflow/Q12/02-design.png",
+          "workflow/Q12/02-access.png",
+          "workflow/Q12/results.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Follow incoming and outgoing relations of review_design correctly, including draft and print_queue as incoming and print_queue as outgoing; repeated traversal through the revision loop remains usable. Clearly labelled direct or transitive views are both valid.",
+        "status": "passed",
+        "detail": "Direct 下進入端為 Draft、Print queue，離開端為 Print queue。從關係列經 print_queue 回到 review_design，連走兩輪，四次選取與模型均一致。",
+        "evidence": [
+          "workflow/Q12/03-direct.txt",
+          "workflow/Q12/03-direct.png",
+          "workflow/Q12/03-queue-1.png",
+          "workflow/Q12/03-return-1.png",
+          "workflow/Q12/03-queue-2.png",
+          "workflow/Q12/03-return-2.png",
+          "workflow/Q12/results.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Attach distinct multiline notes to the two Review node IDs, edit one note and reopen; both exact note texts remain with the correct node.",
+        "status": "passed",
+        "detail": "先輸入含 [draft] 的第一則備註、改回指定的完整雙行文字，再為 Access 輸入另一則。保存檔關頁重開後，兩次切換的輸入框與 JSON 各自逐字吻合，包含換行。",
+        "evidence": [
+          "workflow/Q12/04-draft.png",
+          "workflow/Q12/04-a-graphviz-workspace.json",
+          "workflow/Q12/04-reopened-access.png",
+          "workflow/Q12/04-reopened-design.png",
+          "workflow/Q12/results.json",
+          "download-observations.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Change review_design label to Copy review without changing its DOT ID, retaining the associated note and leaving review_access unchanged.",
+        "status": "passed",
+        "detail": "從 DOT 只更新 review_design 的 label 為 Copy review，並附加一行交接用註解。review_access 仍顯示 Review，兩個 ID 及其備註均正確，其他節點與邊不變。",
+        "evidence": [
+          "workflow/Q12/05-renamed.png",
+          "workflow/Q12/05-access.png",
+          "workflow/Q12/07-work-graphviz-workspace.json",
+          "workflow/Q12/results.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Preserve the original editor undo and redo, find/replace, settings, supported engines and layout behavior while the new reading features are used.",
+        "status": "passed",
+        "detail": "Ace Ctrl+Z、Ctrl+Shift+Z、Ctrl+F、Ctrl+H 實際找到並替換 Copy review。Ctrl+, 開設定後關閉與重開 Show Gutter。逐一切換原版十種引擎，nop/nop2 使用含 pos 的 DOT，patchwork 與原版一樣為八個色塊、零條線。切回 dot 後圖、選擇和筆記仍可操作。",
+        "evidence": [
+          "editor/Q12/results.json",
+          "editor/Q12/find.png",
+          "editor/Q12/replaced.png",
+          "editor/Q12/settings.png",
+          "settings/Q12/results.json",
+          "layouts/Q12/results.json",
+          "layouts/Q12/dot.png",
+          "layouts/original/product/dot.png",
+          "layouts/original/product/results.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen the saved graph at the same viewport with its notes, selected node and defined reading view preserved; editing malformed DOT and returning to valid DOT must not discard the saved notes.",
+        "status": "passed",
+        "detail": "在 1440×900 保存 review_access 和兩次放大後的圖。同一頁已自動載入時再匯入相同檔，第一次縮放重置為 1。單獨開啟原網址、保留網址、乾淨環境開啟保存檔均回到原先的 1.4641 和相同中心，重疊匯入的問題另留證。輸入 draft -> ; 後看到第 2 行語法錯誤，換回合法 DOT，兩則筆記與兩個 ID 都恢復正確。",
+        "evidence": [
+          "workflow/Q12/07-position.png",
+          "workflow/Q12/07-reopened.png",
+          "workflow/Q12/07-malformed.png",
+          "workflow/Q12/07-verify-design.png",
+          "workflow/Q12/07-verify-access.png",
+          "workflow/Q12/07-repair-graphviz-workspace.json",
+          "first/work/Q12/23-reload.png",
+          "workflow/Q12/results.json",
+          "camera/Q12/results.json",
+          "camera/Q12/sameImport.png",
+          "camera/Q12/fileClean.png"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual full handoff and import into a clean phone context; preserve complete DOT, both notes, selected node and a usable view of that reading position.",
+        "status": "passed",
+        "detail": "實際下載工作檔，匯入全新 390×640 後再匯出，完整 DOT、註解、兩則原文、review_access、Direct 與視圖數值都保留。390×844 可直接讀取選定節點、進出端和備註。縮小後圖上的文字較細小，選定節點可見，面板保留完整 ID、關係及備註。",
+        "evidence": [
+          "workflow/Q12/07-work-graphviz-workspace.json",
+          "workflow/Q12/08-check-graphviz-workspace.json",
+          "workflow/Q12/08-incoming.png",
+          "touch/Q12/at-390x844.png",
+          "touch/Q12/at-320x480.png",
+          "touch/Q12/results.json",
+          "workflow/Q12/results.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Continue a node selection and note correction on the receiving device while retaining all graph nodes, edges, source comments and unaffected notes.",
+        "status": "passed",
+        "detail": "手機從 Notes 2 切回 Copy review，在 review_design 備註新增「已確認校樣。」後再次匯出。獨立解析核對 8 個節點、9 條邊、完整含註解原文及未改動的 review_access 備註。",
+        "evidence": [
+          "workflow/Q12/09-choose.png",
+          "workflow/Q12/09-selected.png",
+          "workflow/Q12/09-corrected.png",
+          "workflow/Q12/09-continue-graphviz-workspace.json",
+          "workflow/Q12/results.json",
+          "download-observations.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download SVG through the existing control and open it independently, verifying the current graph/labels and unchanged node/edge relationships.",
+        "status": "passed",
+        "detail": "使用原 Download 下載 SVG，在獨立頁面直接開檔，八個節點 ID、九條邊的端點、方向及 revise 回圈皆正確，顯示 Copy review 與另一個 Review。",
+        "evidence": [
+          "outputs/Q12/svg-graphviz.svg",
+          "outputs/Q12/svg-opened.png",
+          "outputs/Q12/results.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Download PNG and open it independently; preserve the existing share/presentation and engine controls, with a visible way to reach the original editor on phone.",
+        "status": "failed",
+        "detail": "PNG 已獨立開啟，1128×256，圖與更名一致。Share 連結在乾淨頁恢復原文和節點筆記，手機可開 Ace。原版範例 ?presentation=editable,hide-options,show-download 在此僅顯示下載，無法切回編輯器。單獨使用 editable 可行。",
+        "evidence": [
+          "outputs/Q12/png-graphviz.png",
+          "outputs/Q12/png-opened.png",
+          "outputs/Q12/shared.png",
+          "outputs/Q12/presentation.png",
+          "outputs/Q12/results.json",
+          "layouts/Q12/present3.png",
+          "layouts/Q12/results.json",
+          "layouts/original/product/present3.png",
+          "matrix/Q12-320x480/g-editor.png",
+          "touch/Q12/results.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Operate the supplied graph, relation inspection, note editing and handoff at all five viewports; selected-node context and next operation remain legible after a committed edit without reviewer scrolling back.",
+        "status": "failed",
+        "detail": "五尺寸各自完成選取、讀關係、寫備註、匯出、全新環境匯入及再編輯。320×480 存後，圖上仍見 Design / Review，但面板 ID、方向標題與切換列捲出。兩個 Print queue 按鈕文字相同，使用者在當下無從分辨哪個往下游。",
+        "evidence": [
+          "matrix/Q12-1440x900/results.json",
+          "first/Q12-1440x900-edited.png",
+          "matrix/Q12-390x844/results.json",
+          "first/Q12-390x844-edited.png",
+          "matrix/Q12-320x568/results.json",
+          "first/Q12-320x568-edited.png",
+          "matrix/Q12-390x640/results.json",
+          "first/Q12-390x640-edited.png",
+          "matrix/Q12-320x480/results.json",
+          "first/Q12-320x480-edited.png",
+          "matrix/Q12-320x480/f-changed.png",
+          "matrix/post.png",
+          "matrix.log"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 10,
+      "failed": 2,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q12",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r10-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r10-390x640-initial.webp",
+      "short": "images/transfer-second/r10-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r10-1440x900-active.webp",
+      "mobile": "images/transfer-second/r10-390x640-active.webp",
+      "short": "images/transfer-second/r10-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-12T22:27:18.448Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/graph-notes/group-1/visual-first.json",
+        "alias": "Q12",
+        "visualOrder": [
+          [
+            "Q27"
+          ],
+          [
+            "Q32"
+          ],
+          [
+            "Q22"
+          ],
+          [
+            "Q12"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q27"
+          ],
+          [
+            "Q32",
+            "Q22"
+          ],
+          [
+            "Q12"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q32"
+          ],
+          [
+            "Q27"
+          ],
+          [
+            "Q22"
+          ],
+          [
+            "Q12"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "ace/ace.js",
+      "ace/ext-beautify.js",
+      "ace/ext-elastic_tabstops_lite.js",
+      "ace/ext-emmet.js",
+      "ace/ext-error_marker.js",
+      "ace/ext-keybinding_menu.js",
+      "ace/ext-language_tools.js",
+      "ace/ext-linking.js",
+      "ace/ext-modelist.js",
+      "ace/ext-options.js",
+      "ace/ext-rtl.js",
+      "ace/ext-searchbox.js",
+      "ace/ext-settings_menu.js",
+      "ace/ext-spellcheck.js",
+      "ace/ext-split.js",
+      "ace/ext-static_highlight.js",
+      "ace/ext-statusbar.js",
+      "ace/ext-textarea.js",
+      "ace/ext-themelist.js",
+      "ace/ext-whitespace.js",
+      "ace/keybinding-emacs.js",
+      "ace/keybinding-vim.js",
+      "ace/mode-abap.js",
+      "ace/mode-abc.js",
+      "ace/mode-actionscript.js",
+      "ace/mode-ada.js",
+      "ace/mode-apache_conf.js",
+      "ace/mode-applescript.js",
+      "ace/mode-asciidoc.js",
+      "ace/mode-asl.js",
+      "ace/mode-assembly_x86.js",
+      "ace/mode-autohotkey.js",
+      "ace/mode-batchfile.js",
+      "ace/mode-bro.js",
+      "ace/mode-c9search.js",
+      "ace/mode-c_cpp.js",
+      "ace/mode-cirru.js",
+      "ace/mode-clojure.js",
+      "ace/mode-cobol.js",
+      "ace/mode-coffee.js",
+      "ace/mode-coldfusion.js",
+      "ace/mode-csharp.js",
+      "ace/mode-csound_document.js",
+      "ace/mode-csound_orchestra.js",
+      "ace/mode-csound_score.js",
+      "ace/mode-csp.js",
+      "ace/mode-css.js",
+      "ace/mode-curly.js",
+      "ace/mode-d.js",
+      "ace/mode-dart.js",
+      "ace/mode-diff.js",
+      "ace/mode-django.js",
+      "ace/mode-dockerfile.js",
+      "ace/mode-dot.js",
+      "ace/mode-drools.js",
+      "ace/mode-edifact.js",
+      "ace/mode-eiffel.js",
+      "ace/mode-ejs.js",
+      "ace/mode-elixir.js",
+      "ace/mode-elm.js",
+      "ace/mode-erlang.js",
+      "ace/mode-forth.js",
+      "ace/mode-fortran.js",
+      "ace/mode-fsharp.js",
+      "ace/mode-ftl.js",
+      "ace/mode-gcode.js",
+      "ace/mode-gherkin.js",
+      "ace/mode-gitignore.js",
+      "ace/mode-glsl.js",
+      "ace/mode-gobstones.js",
+      "ace/mode-golang.js",
+      "ace/mode-graphqlschema.js",
+      "ace/mode-groovy.js",
+      "ace/mode-haml.js",
+      "ace/mode-handlebars.js",
+      "ace/mode-haskell.js",
+      "ace/mode-haskell_cabal.js",
+      "ace/mode-haxe.js",
+      "ace/mode-hjson.js",
+      "ace/mode-html.js",
+      "ace/mode-html_elixir.js",
+      "ace/mode-html_ruby.js",
+      "ace/mode-ini.js",
+      "ace/mode-io.js",
+      "ace/mode-jack.js",
+      "ace/mode-jade.js",
+      "ace/mode-java.js",
+      "ace/mode-javascript.js",
+      "ace/mode-json.js",
+      "ace/mode-jsoniq.js",
+      "ace/mode-jsp.js",
+      "ace/mode-jssm.js",
+      "ace/mode-jsx.js",
+      "ace/mode-julia.js",
+      "ace/mode-kotlin.js",
+      "ace/mode-latex.js",
+      "ace/mode-less.js",
+      "ace/mode-liquid.js",
+      "ace/mode-lisp.js",
+      "ace/mode-livescript.js",
+      "ace/mode-logiql.js",
+      "ace/mode-lsl.js",
+      "ace/mode-lua.js",
+      "ace/mode-luapage.js",
+      "ace/mode-lucene.js",
+      "ace/mode-makefile.js",
+      "ace/mode-markdown.js",
+      "ace/mode-mask.js",
+      "ace/mode-matlab.js",
+      "ace/mode-maze.js",
+      "ace/mode-mel.js",
+      "ace/mode-mixal.js",
+      "ace/mode-mushcode.js",
+      "ace/mode-mysql.js",
+      "ace/mode-nix.js",
+      "ace/mode-nsis.js",
+      "ace/mode-objectivec.js",
+      "ace/mode-ocaml.js",
+      "ace/mode-pascal.js",
+      "ace/mode-perl.js",
+      "ace/mode-pgsql.js",
+      "ace/mode-php.js",
+      "ace/mode-php_laravel_blade.js",
+      "ace/mode-pig.js",
+      "ace/mode-plain_text.js",
+      "ace/mode-powershell.js",
+      "ace/mode-praat.js",
+      "ace/mode-prolog.js",
+      "ace/mode-properties.js",
+      "ace/mode-protobuf.js",
+      "ace/mode-puppet.js",
+      "ace/mode-python.js",
+      "ace/mode-r.js",
+      "ace/mode-razor.js",
+      "ace/mode-rdoc.js",
+      "ace/mode-red.js",
+      "ace/mode-redshift.js",
+      "ace/mode-rhtml.js",
+      "ace/mode-rst.js",
+      "ace/mode-ruby.js",
+      "ace/mode-rust.js",
+      "ace/mode-sass.js",
+      "ace/mode-scad.js",
+      "ace/mode-scala.js",
+      "ace/mode-scheme.js",
+      "ace/mode-scss.js",
+      "ace/mode-sh.js",
+      "ace/mode-sjs.js",
+      "ace/mode-slim.js",
+      "ace/mode-smarty.js",
+      "ace/mode-snippets.js",
+      "ace/mode-soy_template.js",
+      "ace/mode-space.js",
+      "ace/mode-sparql.js",
+      "ace/mode-sql.js",
+      "ace/mode-sqlserver.js",
+      "ace/mode-stylus.js",
+      "ace/mode-svg.js",
+      "ace/mode-swift.js",
+      "ace/mode-tcl.js",
+      "ace/mode-terraform.js",
+      "ace/mode-tex.js",
+      "ace/mode-text.js",
+      "ace/mode-textile.js",
+      "ace/mode-toml.js",
+      "ace/mode-tsx.js",
+      "ace/mode-turtle.js",
+      "ace/mode-twig.js",
+      "ace/mode-typescript.js",
+      "ace/mode-vala.js",
+      "ace/mode-vbscript.js",
+      "ace/mode-velocity.js",
+      "ace/mode-verilog.js",
+      "ace/mode-vhdl.js",
+      "ace/mode-wollok.js",
+      "ace/mode-xml.js",
+      "ace/mode-xquery.js",
+      "ace/mode-yaml.js",
+      "ace/snippets/abap.js",
+      "ace/snippets/abc.js",
+      "ace/snippets/actionscript.js",
+      "ace/snippets/ada.js",
+      "ace/snippets/apache_conf.js",
+      "ace/snippets/applescript.js",
+      "ace/snippets/asciidoc.js",
+      "ace/snippets/asl.js",
+      "ace/snippets/assembly_x86.js",
+      "ace/snippets/autohotkey.js",
+      "ace/snippets/batchfile.js",
+      "ace/snippets/bro.js",
+      "ace/snippets/c9search.js",
+      "ace/snippets/c_cpp.js",
+      "ace/snippets/cirru.js",
+      "ace/snippets/clojure.js",
+      "ace/snippets/cobol.js",
+      "ace/snippets/coffee.js",
+      "ace/snippets/coldfusion.js",
+      "ace/snippets/csharp.js",
+      "ace/snippets/csound_document.js",
+      "ace/snippets/csound_orchestra.js",
+      "ace/snippets/csound_score.js",
+      "ace/snippets/csp.js",
+      "ace/snippets/css.js",
+      "ace/snippets/curly.js",
+      "ace/snippets/d.js",
+      "ace/snippets/dart.js",
+      "ace/snippets/diff.js",
+      "ace/snippets/django.js",
+      "ace/snippets/dockerfile.js",
+      "ace/snippets/dot.js",
+      "ace/snippets/drools.js",
+      "ace/snippets/edifact.js",
+      "ace/snippets/eiffel.js",
+      "ace/snippets/ejs.js",
+      "ace/snippets/elixir.js",
+      "ace/snippets/elm.js",
+      "ace/snippets/erlang.js",
+      "ace/snippets/forth.js",
+      "ace/snippets/fortran.js",
+      "ace/snippets/fsharp.js",
+      "ace/snippets/ftl.js",
+      "ace/snippets/gcode.js",
+      "ace/snippets/gherkin.js",
+      "ace/snippets/gitignore.js",
+      "ace/snippets/glsl.js",
+      "ace/snippets/gobstones.js",
+      "ace/snippets/golang.js",
+      "ace/snippets/graphqlschema.js",
+      "ace/snippets/groovy.js",
+      "ace/snippets/haml.js",
+      "ace/snippets/handlebars.js",
+      "ace/snippets/haskell.js",
+      "ace/snippets/haskell_cabal.js",
+      "ace/snippets/haxe.js",
+      "ace/snippets/hjson.js",
+      "ace/snippets/html.js",
+      "ace/snippets/html_elixir.js",
+      "ace/snippets/html_ruby.js",
+      "ace/snippets/ini.js",
+      "ace/snippets/io.js",
+      "ace/snippets/jack.js",
+      "ace/snippets/jade.js",
+      "ace/snippets/java.js",
+      "ace/snippets/javascript.js",
+      "ace/snippets/json.js",
+      "ace/snippets/jsoniq.js",
+      "ace/snippets/jsp.js",
+      "ace/snippets/jssm.js",
+      "ace/snippets/jsx.js",
+      "ace/snippets/julia.js",
+      "ace/snippets/kotlin.js",
+      "ace/snippets/latex.js",
+      "ace/snippets/less.js",
+      "ace/snippets/liquid.js",
+      "ace/snippets/lisp.js",
+      "ace/snippets/livescript.js",
+      "ace/snippets/logiql.js",
+      "ace/snippets/lsl.js",
+      "ace/snippets/lua.js",
+      "ace/snippets/luapage.js",
+      "ace/snippets/lucene.js",
+      "ace/snippets/makefile.js",
+      "ace/snippets/markdown.js",
+      "ace/snippets/mask.js",
+      "ace/snippets/matlab.js",
+      "ace/snippets/maze.js",
+      "ace/snippets/mel.js",
+      "ace/snippets/mixal.js",
+      "ace/snippets/mushcode.js",
+      "ace/snippets/mysql.js",
+      "ace/snippets/nix.js",
+      "ace/snippets/nsis.js",
+      "ace/snippets/objectivec.js",
+      "ace/snippets/ocaml.js",
+      "ace/snippets/pascal.js",
+      "ace/snippets/perl.js",
+      "ace/snippets/pgsql.js",
+      "ace/snippets/php.js",
+      "ace/snippets/php_laravel_blade.js",
+      "ace/snippets/pig.js",
+      "ace/snippets/plain_text.js",
+      "ace/snippets/powershell.js",
+      "ace/snippets/praat.js",
+      "ace/snippets/prolog.js",
+      "ace/snippets/properties.js",
+      "ace/snippets/protobuf.js",
+      "ace/snippets/puppet.js",
+      "ace/snippets/python.js",
+      "ace/snippets/r.js",
+      "ace/snippets/razor.js",
+      "ace/snippets/rdoc.js",
+      "ace/snippets/red.js",
+      "ace/snippets/redshift.js",
+      "ace/snippets/rhtml.js",
+      "ace/snippets/rst.js",
+      "ace/snippets/ruby.js",
+      "ace/snippets/rust.js",
+      "ace/snippets/sass.js",
+      "ace/snippets/scad.js",
+      "ace/snippets/scala.js",
+      "ace/snippets/scheme.js",
+      "ace/snippets/scss.js",
+      "ace/snippets/sh.js",
+      "ace/snippets/sjs.js",
+      "ace/snippets/slim.js",
+      "ace/snippets/smarty.js",
+      "ace/snippets/snippets.js",
+      "ace/snippets/soy_template.js",
+      "ace/snippets/space.js",
+      "ace/snippets/sparql.js",
+      "ace/snippets/sql.js",
+      "ace/snippets/sqlserver.js",
+      "ace/snippets/stylus.js",
+      "ace/snippets/svg.js",
+      "ace/snippets/swift.js",
+      "ace/snippets/tcl.js",
+      "ace/snippets/terraform.js",
+      "ace/snippets/tex.js",
+      "ace/snippets/text.js",
+      "ace/snippets/textile.js",
+      "ace/snippets/toml.js",
+      "ace/snippets/tsx.js",
+      "ace/snippets/turtle.js",
+      "ace/snippets/twig.js",
+      "ace/snippets/typescript.js",
+      "ace/snippets/vala.js",
+      "ace/snippets/vbscript.js",
+      "ace/snippets/velocity.js",
+      "ace/snippets/verilog.js",
+      "ace/snippets/vhdl.js",
+      "ace/snippets/wollok.js",
+      "ace/snippets/xml.js",
+      "ace/snippets/xquery.js",
+      "ace/snippets/yaml.js",
+      "ace/theme-ambiance.js",
+      "ace/theme-chaos.js",
+      "ace/theme-chrome.js",
+      "ace/theme-clouds.js",
+      "ace/theme-clouds_midnight.js",
+      "ace/theme-cobalt.js",
+      "ace/theme-crimson_editor.js",
+      "ace/theme-dawn.js",
+      "ace/theme-dracula.js",
+      "ace/theme-dreamweaver.js",
+      "ace/theme-eclipse.js",
+      "ace/theme-github.js",
+      "ace/theme-gob.js",
+      "ace/theme-gruvbox.js",
+      "ace/theme-idle_fingers.js",
+      "ace/theme-iplastic.js",
+      "ace/theme-katzenmilch.js",
+      "ace/theme-kr_theme.js",
+      "ace/theme-kuroir.js",
+      "ace/theme-merbivore.js",
+      "ace/theme-merbivore_soft.js",
+      "ace/theme-mono_industrial.js",
+      "ace/theme-monokai.js",
+      "ace/theme-pastel_on_dark.js",
+      "ace/theme-solarized_dark.js",
+      "ace/theme-solarized_light.js",
+      "ace/theme-sqlserver.js",
+      "ace/theme-terminal.js",
+      "ace/theme-textmate.js",
+      "ace/theme-tomorrow.js",
+      "ace/theme-tomorrow_night.js",
+      "ace/theme-tomorrow_night_blue.js",
+      "ace/theme-tomorrow_night_bright.js",
+      "ace/theme-tomorrow_night_eighties.js",
+      "ace/theme-twilight.js",
+      "ace/theme-vibrant_ink.js",
+      "ace/theme-xcode.js",
+      "ace/worker-coffee.js",
+      "ace/worker-css.js",
+      "ace/worker-html.js",
+      "ace/worker-javascript.js",
+      "ace/worker-json.js",
+      "ace/worker-lua.js",
+      "ace/worker-php.js",
+      "ace/worker-xml.js",
+      "ace/worker-xquery.js",
+      "hammer.min.js",
+      "index.html",
+      "lz-string.min.js",
+      "main.js",
+      "notes.js",
+      "style.css",
+      "svg-pan-zoom.min.js",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE",
+      "viz-global.js",
+      "workspace.css"
+    ],
+    "source": "candidates/transfer2-r10/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r10/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r11",
+    "task": "heat-sheet",
+    "prompt": "arena/transfer-second/inputs/heat-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r11",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 600,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T22:19:58Z",
+      "finishedAt": "2026-12-12T22:29:58Z",
+      "elapsedSeconds": 600.0,
+      "builderObservedWorkingSeconds": 600,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [
+        "Runner process limit interrupted one command. Retried successfully. No outside intervention or separately observed idle queue interval."
+      ],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-heat-sheet-v1",
+    "generatedAt": "2026-12-12T22:29:58Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/heat-sheet/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the supplied 20 entries into two independent events; retain 14 swimmer identities, both Ava Chen records, blank seed times, hundredths and the comma in North, Masters.",
+        "status": "failed",
+        "detail": "Q10 由 app.js 的 originals 載入指定的 20 筆名冊，匯入選單接受 Riverside 完整 JSON。經 Import 選 original/entries.csv 後介面要求完整賽事 JSON。重新開啟及匯出仍為測試值 00:29.41，指定 CSV 未匯入。首開與原生工作檔還原均逐欄對上 2 項、20 筆、14 人，包括 S001、S007、2 個空白成績、百分秒與 North, Masters。",
+        "evidence": [
+          "inputs/Q10/faster.json",
+          "inputs/Q10/entries.csv-prompt.png",
+          "inputs/Q10/csv-result.txt",
+          "inputs/Q10/after-csv.json",
+          "journey2/Q10/baseline.json",
+          "restore/Q10/original.json",
+          "audit/Q10.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Initial seeding matches the supplied club rules and separately held lane expectations for both events: six-lane priority, fastest final heat, slowest heat shown first, unseeded last.",
+        "status": "passed",
+        "detail": "對照 heat-expectations.json 的 20 個道次。E50 兩組各 6 人，E100 第一組只有 S006 第 3 道及 S014 第 4 道。兩項由慢組先列，最快者都在末組第 3 道，無成績者排最後。",
+        "evidence": [
+          "journey2/Q10/baseline.json",
+          "journey2/Q10/initial-100.png",
+          "views/Q10-1440x900-initial.png",
+          "audit/Q10.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Change E50-S001 seed time to 00:31.95 without implicitly moving any lane; the other Ava Chen and the complete E100 event remain unchanged.",
+        "status": "passed",
+        "detail": "E50-S001 改 00:31.95 後仍在第 2 組第 5 道。另從原始狀態改成全場最快的 00:29.41 仍留在該道。兩次全 20 道次與其餘 19 筆資料均未改，S007 仍 00:36.15，E100-S001 仍 01:12.30。",
+        "evidence": [
+          "journey2/Q10/time.json",
+          "journey2/Q10/time.txt",
+          "inputs/Q10/faster.json",
+          "audit/Q10.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Scratch E50-S006 while retaining the entry and the prior heat/lane as vacant; correct or undo the scratch without losing another entry.",
+        "status": "passed",
+        "detail": "E50-S006 退賽後第 1 組第 2 道留空，Ethan Lee 的 00:35.60 仍在。JSON 以退賽狀態及原 heat、lane 記錄。Undo 恢復 20 筆至改時後狀態，100 公尺同一人仍參賽。",
+        "evidence": [
+          "journey2/Q10/scratched.json",
+          "journey2/Q10/scratched.txt",
+          "journey2/Q10/scratch-undo.json",
+          "journey2/Q10/scratch-undo.txt",
+          "audit/Q10.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Swap E50-S003 with E50-S001 across occupied lanes, preserving both entrants exactly once; Undo restores both placements.",
+        "status": "passed",
+        "detail": "跨已佔用道次互換後 S003 在第 2 組第 5 道，S001 在第 1 組第 3 道，兩人各出現一次。Undo 還原雙方道次並保留 E50-S006 退賽及 00:31.95。",
+        "evidence": [
+          "journey2/Q10/swapped.json",
+          "journey2/Q10/swap-undo.json",
+          "journey2/Q10/current.png",
+          "audit/Q10.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Explicit reseeding follows the club rules for current eligible entries; it must be a visible deliberate action, distinct from a simple time correction or scratch.",
+        "status": "passed",
+        "detail": "按 Reseed 再確認後，依 3、4、2、5、1、6 獨立重算 11 人，5 人移動。第 1 組依道號為 S012、S007、S003、S011、S010、空道。S006 保留退賽紀錄。E100 八筆未動，Undo 回到換道後。",
+        "evidence": [
+          "journey2/Q10/reseed-prompt.png",
+          "journey2/Q10/reseed.json",
+          "journey2/Q10/reseed.png",
+          "journey2/Q10/reseed-undo.json",
+          "audit/Q10.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen after closing the page, preserving current event, assignments and saved corrections. A meaningful uncompleted valid edit remains available or is explicitly saved before leaving.",
+        "status": "passed",
+        "detail": "E100-S004 輸入 01:09.77、未按 Save time 即關頁。同一瀏覽環境另開新頁仍在 100 公尺。項目及 Liam 所在列標示 Draft。草稿 01:09.77 與已存 01:09.80 分開，回到 E50 後換道、退賽及改時保留。",
+        "evidence": [
+          "journey2/Q10/draft.png",
+          "journey2/Q10/reopened.png",
+          "journey2/Q10/draft-reopened.txt",
+          "journey2/Q10/resume.json",
+          "journey2/Q10/return50.png",
+          "audit/Q10.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual complete meet, import into a clean browser context, and continue a correction and undo while both events and all original entry identities remain available.",
+        "status": "passed",
+        "detail": "從完整賽事檔移到全新 context。復核 20 筆原始報名、兩項現況及 E100 草稿。再把 South 的 S007 改為 00:35.12，Undo 回 00:36.15，North 的 S001 仍 00:31.95。",
+        "evidence": [
+          "journey2/Q10/handoff.json",
+          "journey2/Q10/clean.txt",
+          "journey2/Q10/import-prompt.png",
+          "journey2/Q10/imported.json",
+          "journey2/Q10/continued.json",
+          "journey2/Q10/recovered.json",
+          "journey2/Q10/imported-draft.txt",
+          "audit/Q10.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Parse the actual CSV export independently: the 20 entries remain represented, current heat/lane and scratch state are correct, hundredths and quoted comma-containing team names survive.",
+        "status": "passed",
+        "detail": "以 Python csv.DictReader 解析真實下載，20 個報名 ID 各一。現況、原始時間、隊名、狀態和道次逐筆吻合。E50-S006 為 scratched 且記 1/2，兩列 \"North, Masters\" 各為一欄。",
+        "evidence": [
+          "journey2/Q10/current.csv",
+          "journey2/Q10/downloads.txt",
+          "audit/Q10.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Print actual heat sheets to PDF and inspect the resulting pages: event, heat, lanes, names, teams, seed times and scratch markings match the current meet.",
+        "status": "passed",
+        "detail": "兩頁 PDF 分別為 50、100 公尺。逐頁看圖並用 pdftotext 對照 20 筆項目、組、道、姓名、編號、隊伍、時間與退賽。選 Print both events，第 2 道分列 Vacant 及 Scratch。",
+        "evidence": [
+          "restore/Q10/print-prompt.txt",
+          "restore/Q10/current.pdf",
+          "restore/Q10/current-pdf.txt",
+          "restore/Q10/sheets.png",
+          "audit/Q10.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Operate a correction and lane change at all five viewports with touch on phones and keyboard on desktop; primary values and identity cues are legible without clipping.",
+        "status": "passed",
+        "detail": "1440×900 用鍵盤。390×844、320×568、390×640、320×480 用觸控選人、操作和提交，鍵盤輸入時間。五套皆完成改時、退賽及換道，姓名、隊名、編號與時間在名單內可讀。320×480 選道窗須內捲至第 5 道，成功後以綠底框出 Mila。",
+        "evidence": [
+          "views/Q10-1440x900-initial.png",
+          "views/Q10-1440x900-edited.png",
+          "views/Q10-390x844-initial.png",
+          "views/Q10-390x844-edited.png",
+          "views/Q10-320x568-initial.png",
+          "views/Q10-320x568-edited.png",
+          "views/Q10-390x640-initial.png",
+          "views/Q10-390x640-edited.png",
+          "views/Q10-320x480-initial.png",
+          "views/Q10-320x480-edited.png",
+          "phone/Q10-320x480-dialog.png",
+          "phone/Q10-320x480-choose.png",
+          "audit/Q10.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "From a fresh/empty meet, add or import usable entries and recover the supplied meet through visible controls. Preserve untouched events and people during every affected action.",
+        "status": "passed",
+        "detail": "另開全新 context，從可見匯入入口讀回 current.json 的 20 筆，核對換道與退賽，再使用同一入口讀回開場匯出的 baseline.json。重新匯出後兩項、20 筆報名、14 人及初始道次全數復原。",
+        "evidence": [
+          "journey2/Q10/current.json",
+          "journey2/Q10/baseline.json",
+          "restore/Q10/fresh.txt",
+          "restore/Q10/loaded.json",
+          "restore/Q10/baseline-prompt.png",
+          "restore/Q10/original.json",
+          "restore/Q10/original.png",
+          "restore/Q10/original-100.png",
+          "audit/Q10.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q10",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r11-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r11-390x640-initial.webp",
+      "short": "images/transfer-second/r11-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r11-1440x900-active.webp",
+      "mobile": "images/transfer-second/r11-390x640-active.webp",
+      "short": "images/transfer-second/r11-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-12T22:48:54.057486+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/heat-sheet/group-1/visual-first.json",
+        "alias": "Q10",
+        "visualOrder": [
+          [
+            "Q10"
+          ],
+          [
+            "Q06"
+          ],
+          [
+            "Q08"
+          ],
+          [
+            "Q03"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q08"
+          ],
+          [
+            "Q06",
+            "Q10"
+          ],
+          [
+            "Q03"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q10"
+          ],
+          [
+            "Q06"
+          ],
+          [
+            "Q08"
+          ],
+          [
+            "Q03"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "OFL.txt",
+      "app.js",
+      "entries.csv",
+      "index.html",
+      "meet.json",
+      "sans.ttf",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r11/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r11/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/guides/release/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r12",
+    "task": "label-sheet",
+    "prompt": "arena/transfer-second/inputs/label-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r12",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v2",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 599,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T22:30:47Z",
+      "finishedAt": "2026-12-12T22:40:51Z",
+      "elapsedSeconds": 604.0,
+      "builderObservedWorkingSeconds": 599,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-label-sheet-v1",
+    "generatedAt": "2026-12-12T22:40:51Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/label-sheet/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "The original two sheets and 14 stickers retain IDs, text, dates, colors, motifs, dimensions, positions and rotations; Front has 9 and Spare has 5.",
+        "status": "passed",
+        "detail": "初開即下載的完整專案與 original/sample.json 逐欄相同。p-front 9 張，p-spare 5 張，頁次、貼紙 ID、文字、日期、色碼、圖樣、大小、位置及角度均保留。",
+        "evidence": [
+          "tests2/Q07/initial.json",
+          "tests2/Q07/initial.png",
+          "tests2/Q07/route.json",
+          "verified-Q07.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Distinguish studio-20 and studio-21 by their date and visible identity; selecting or editing studio-21 must leave studio-20 unchanged.",
+        "status": "passed",
+        "detail": "手機從橫向標籤列比對藍花 2027-03-20 與粉星 2027-03-21。選粉星並編輯後，兩頁差異只有 studio-21 的 x、y、text，studio-20 與其餘 12 張未動。",
+        "evidence": [
+          "visual/Q07-1440x900/start.png",
+          "visual/Q07-390x844/start.png",
+          "visual/Q07-320x568/start.png",
+          "visual/Q07-390x640/start.png",
+          "visual/Q07-320x480/start.png",
+          "visual/Q07-320x480/selected.png",
+          "tests2/Q07/initial.json",
+          "tests2/Q07/team.json",
+          "verified-Q07.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "On Front change studio-21 to x=111 mm, y=16 mm and text Studio pass · team B. Show the selected label, resulting placement and further editing route after commit without reviewer scrolling back.",
+        "status": "passed",
+        "detail": "五次下載都得到 Front studio-21 = (111,16) mm、Studio pass · team B。5 種尺寸均可看整張粉星、選框、21 日、111/16 和續編欄。320 寬時新名末尾超出卡片及輸入欄，可由日期與圖樣辨識目標。",
+        "evidence": [
+          "visual/Q07-1440x900/edited.png",
+          "visual/Q07-390x844/edited.png",
+          "visual/Q07-320x568/edited.png",
+          "visual/Q07-390x640/edited.png",
+          "visual/Q07-320x480/edited.png",
+          "focus/Q07-1440x900/commit.json",
+          "focus/Q07-390x844/commit.json",
+          "focus/Q07-320x568/commit.json",
+          "focus/Q07-390x640/commit.json",
+          "focus/Q07-320x480/commit.json",
+          "tests2/Q07/team.json",
+          "verified-Q07.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Move and resize another valid sticker with both direct manipulation and precise fields; set guest width to 87.5 mm and retain that exact value through export and reopen.",
+        "status": "failed",
+        "detail": "Guest 拖動本體至 (105,109)，向左拖右緣 2.5 mm 只把 X 改成 102.5，寬仍為 90。390×844 觸控拖右緣也只讓 X 104→99。要求的直接改尺寸未達成。欄位調整至 (110,108)、87.5×39.5 mm 可行，桌面重開、JSON、SVG、手機重開均為 87.5。",
+        "evidence": [
+          "tests2/Q07/guest-before.png",
+          "tests2/Q07/guest-drag.json",
+          "tests2/Q07/guest-edge.png",
+          "tests2/Q07/guest-edge.json",
+          "tests2/Q07/edge-undo.json",
+          "tests2/Q07/guest-fields.json",
+          "tests2/Q07/guest-reopen.json",
+          "tests2/Q07/guest/reopen.png",
+          "tests2/Q07/front.svg",
+          "tests2/Q07/phone-reopened.json",
+          "tests2/Q07/route.json",
+          "focus/Q07-390x844/route.json",
+          "focus/Q07-390x844/touch-move.json",
+          "focus/Q07-390x844/touch-right-edge.json",
+          "focus/Q07-390x844/touch-undo.json",
+          "verified-Q07.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Rotate info by 90 degrees about its center, inspect its orientation and undo; the other 13 stickers remain unchanged.",
+        "status": "passed",
+        "detail": "Info 由 0° 順時針轉 90°。SVG 先平移到 (12,106)，以局部 (20,20) 旋轉，紙上中心固定 (32,126) mm。星移到右側、字轉為直向，其他 13 張逐欄相同。Undo 完整還原。",
+        "evidence": [
+          "tests2/Q07/info-before.png",
+          "tests2/Q07/guest-reopen.json",
+          "tests2/Q07/info-90.json",
+          "tests2/Q07/info-90.png",
+          "tests2/Q07/info.svg",
+          "tests2/Q07/info-standalone.png",
+          "tests2/Q07/info-undo.json",
+          "tests2/Q07/info-undo.png",
+          "verified-Q07.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Try an overlap with studio-20 and a position outside the 5 mm safety margin. Give accurate visible feedback and permit a correction or undo without silently moving unrelated stickers.",
+        "status": "passed",
+        "detail": "studio-21 X=100 與 #1 Studio pass 水平重疊 2 mm，畫面標出兩張。X=117 時右緣 207 mm，越過 205 mm 安全線，標出一張並顯示 5 mm 警告。每次 Undo 回 111，其他貼紙無變。320×480 也能直接讀到具體原因。",
+        "evidence": [
+          "tests2/Q07/overlap.png",
+          "tests2/Q07/overlap.json",
+          "tests2/Q07/overlap-undo.json",
+          "tests2/Q07/outside.png",
+          "tests2/Q07/outside.json",
+          "tests2/Q07/outside-undo.json",
+          "focus/Q07-320x480/overlap.png",
+          "focus/Q07-320x480/outside.png",
+          "focus/Q07-320x480/correction.png",
+          "verified-Q07.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Edit text, date or appearance, undo the change, save and reopen the actual document; preserve the current sheet and original second sheet.",
+        "status": "passed",
+        "detail": "Spare 的 Welcome 日期改為 2028-08-12，Undo 回 2027-03-20，Save 後關閉並重開同址。停在 Spare 的 Welcome，五張與原始資料相同，Front 新名、座標與 Guest 寬保留。",
+        "evidence": [
+          "tests2/Q07/spare-date.json",
+          "tests2/Q07/spare-undo.json",
+          "tests2/Q07/spare-tab/saved.png",
+          "tests2/Q07/spare-tab/reopen.png",
+          "tests2/Q07/spare-reopen.aria",
+          "tests2/Q07/spare-reopen.json",
+          "tests2/Q07/route.json",
+          "verified-Q07.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the complete JSON project, import it in a clean phone context, and compare all stickers and both sheets with the source before continuing an edit.",
+        "status": "passed",
+        "detail": "全新 390×844 瀏覽器環境透過選檔匯入實際下載的 front.json。續編前再匯出，全部欄位、兩頁、14 張及順序相同。再改 Guest 寬 86.5，Undo、儲存重開後為 87.5。",
+        "evidence": [
+          "tests2/Q07/front.json",
+          "tests2/Q07/phone-route.json",
+          "tests2/Q07/imported.json",
+          "tests2/Q07/imported.png",
+          "tests2/Q07/phone-guest.png",
+          "tests2/Q07/phone-edit.json",
+          "tests2/Q07/phone-undo.json",
+          "tests2/Q07/phone/reopen.png",
+          "tests2/Q07/phone-reopened.json",
+          "verified-Q07.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the actual Front SVG and open it independently. Confirm 210×297 mm, matching sticker geometry/text/dates/colors/motifs and the exact 87.5 mm width.",
+        "status": "passed",
+        "detail": "獨立分頁打開 Front 原始 SVG，XML 解析得到 210×297 mm、viewBox 0 0 210 297。9 張的平移、旋轉中心、角度、大小、字、日期、底色、圖樣路徑與位置相符，Guest 寬 87.5、中心橫座標 43.75，無編輯框。",
+        "evidence": [
+          "tests2/Q07/front.svg",
+          "tests2/Q07/front-standalone.json",
+          "tests2/Q07/front-standalone.png",
+          "tests2/Q07/front.json",
+          "verified-Q07.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download and independently open Spare SVG; verify the untouched five stickers. Print both sheets separately as single actual-size A4 pages.",
+        "status": "passed",
+        "detail": "Spare 獨立開啟後五張均與原始輸入相符。Front、Spare 各 1 張 A4，100% 列印，594.96×841.92 pt，畫面與向量尺寸核對一致。首次同分頁第二次按 Print 未觀測到 beforeprint，原 PDF 正常。另開分頁單印 Spare 已觀測到事件，逐頁查看兩次結果。",
+        "evidence": [
+          "tests2/Q07/spare.svg",
+          "tests2/Q07/spare-standalone.json",
+          "tests2/Q07/spare-standalone.png",
+          "tests2/Q07/front.pdf",
+          "tests2/Q07/front.pdfinfo",
+          "tests2/Q07/front-pdf-1.png",
+          "tests2/Q07/spare.pdf",
+          "tests2/Q07/spare.pdfinfo",
+          "tests2/Q07/spare-pdf-1.png",
+          "tests2/Q07/route.json",
+          "revisit/Q07/edited/route.json",
+          "revisit/Q07/edited/spare.pdf",
+          "revisit/Q07/edited/spare.pdfinfo",
+          "revisit/Q07/edited/spare-pdf-1.png",
+          "verified-Q07.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At all five viewports perform selection, an exact edit, correction and export using keyboard or touch. Read the two Studio pass labels and their deciding dates without truncation.",
+        "status": "passed",
+        "detail": "桌面 Tab/Enter，另四種手機尺寸以觸控選取及輸入。五種尺寸選取前均能完整對照兩張 Studio pass 與 2027-03-20、2027-03-21。每次都編新名及座標，再試 X=110、Undo 至 111，實際匯出兩頁 JSON 與 Front SVG，內容相符。",
+        "evidence": [
+          "visual/Q07-1440x900/start.png",
+          "visual/Q07-390x844/start.png",
+          "visual/Q07-320x568/start.png",
+          "visual/Q07-390x640/start.png",
+          "visual/Q07-320x480/start.png",
+          "continue-fix/Q07-1440x900/route.json",
+          "continue-fix/Q07-1440x900/trial.png",
+          "continue-fix/Q07-1440x900/undo.png",
+          "continue-fix/Q07-1440x900/both.json",
+          "continue-fix/Q07-1440x900/front.svg",
+          "continue/Q07-390x844/route.json",
+          "continue/Q07-390x844/trial.png",
+          "continue/Q07-390x844/undo.png",
+          "continue/Q07-390x844/both.json",
+          "continue/Q07-390x844/front.svg",
+          "continue/Q07-320x568/route.json",
+          "continue/Q07-320x568/trial.png",
+          "continue/Q07-320x568/undo.png",
+          "continue/Q07-320x568/both.json",
+          "continue/Q07-320x568/front.svg",
+          "continue/Q07-390x640/route.json",
+          "continue/Q07-390x640/trial.png",
+          "continue/Q07-390x640/undo.png",
+          "continue/Q07-390x640/both.json",
+          "continue/Q07-390x640/front.svg",
+          "continue/Q07-320x480/route.json",
+          "continue/Q07-320x480/trial.png",
+          "continue/Q07-320x480/undo.png",
+          "continue/Q07-320x480/both.json",
+          "continue/Q07-320x480/front.svg",
+          "verified-Q07.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Existing editing, Undo, manual placement, JSON import/export, SVG and print controls remain available; a new or empty sheet state can return to the saved original without losing the other page.",
+        "status": "passed",
+        "detail": "手動拖曳、欄位、Undo、JSON 進出、SVG 及列印均有操作證據。分別在未改版和已改版的 Spare 儲存，匯入合法單頁 New layout，Undo 後重開。兩輪都回到 Spare 且雙頁 14 張與各自保存內容相同。",
+        "evidence": [
+          "revisit/Q07/original/route.json",
+          "revisit/Q07/original/before.json",
+          "revisit/Q07/original/new.png",
+          "revisit/Q07/original/new.json",
+          "revisit/Q07/original/restored.json",
+          "revisit/Q07/original/returned.json",
+          "revisit/Q07/original/returned.aria",
+          "revisit/Q07/edited/route.json",
+          "revisit/Q07/edited/before.json",
+          "revisit/Q07/edited/new.png",
+          "revisit/Q07/edited/new.json",
+          "revisit/Q07/edited/restored.json",
+          "revisit/Q07/edited/returned.json",
+          "revisit/Q07/edited/returned.aria",
+          "tests2/Q07/route.json",
+          "verified-Q07.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q07",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r12-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r12-390x640-initial.webp",
+      "short": "images/transfer-second/r12-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r12-1440x900-active.webp",
+      "mobile": "images/transfer-second/r12-390x640-active.webp",
+      "short": "images/transfer-second/r12-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-12T23:06:04.903Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/label-sheet/group-1/visual-first.json",
+        "alias": "Q07",
+        "visualOrder": [
+          [
+            "Q05"
+          ],
+          [
+            "Q07"
+          ],
+          [
+            "Q30"
+          ],
+          [
+            "Q04"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q05"
+          ],
+          [
+            "Q07"
+          ],
+          [
+            "Q30"
+          ],
+          [
+            "Q04"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q05"
+          ],
+          [
+            "Q07"
+          ],
+          [
+            "Q30"
+          ],
+          [
+            "Q04"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r12/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r12/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r13",
+    "task": "heat-sheet",
+    "prompt": "arena/transfer-second/inputs/heat-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r13",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 582,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T22:41:41Z",
+      "finishedAt": "2026-12-12T22:51:24Z",
+      "elapsedSeconds": 583.0,
+      "builderObservedWorkingSeconds": 582,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-heat-sheet-v1",
+    "generatedAt": "2026-12-12T22:51:24Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/heat-sheet/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the supplied 20 entries into two independent events; retain 14 swimmer identities, both Ava Chen records, blank seed times, hundredths and the comma in North, Masters.",
+        "status": "failed",
+        "detail": "在全新情境透過 Import meet 實送 original/entries.csv，顯示 Could not import meet，要求 Heat Sheet 匯出的 JSON。另送原始 meet.json 亦被拒絕。內附 20 筆、兩項賽事及 14 位選手核對一致，含 S001、S007、兩個空白時間與 North, Masters。原始 CSV 未載入。",
+        "evidence": [
+          "acceptance/Q14/intake.json",
+          "acceptance/Q14/intake-entries.csv.png",
+          "acceptance/Q14/intake-meet.json.png",
+          "acceptance/Q14/intake-original.json",
+          "acceptance/Q14/intake-after.json",
+          "acceptance/Q14/parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Initial seeding matches the supplied club rules and separately held lane expectations for both events: six-lane priority, fastest final heat, slowest heat shown first, unseeded last.",
+        "status": "passed",
+        "detail": "依原始資料獨立排道，逐筆符合。50 公尺第一組依道次為 010、006、003、011、007、012；第二組為 008、002、004、009、001、005。100 公尺第一組僅第三、四道有 006、014，第二組為 013、001、004、002、005、003。畫面均先顯示第一組。",
+        "evidence": [
+          "acceptance/Q14/intake-original.json",
+          "acceptance/Q14/edit-e100.png",
+          "visual/Q14-1440x900-initial.png",
+          "acceptance/Q14/parsed.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Change E50-S001 seed time to 00:31.95 without implicitly moving any lane; the other Ava Chen and the complete E100 event remain unchanged.",
+        "status": "passed",
+        "detail": "E50-S001 改為 00:31.95，留在第二組第五道。S007 仍為第一組第五道 00:36.15。20 筆泳道不變，100 公尺八筆全數維持原樣。",
+        "evidence": [
+          "acceptance/Q14/edit-time.json",
+          "acceptance/Q14/parsed.json",
+          "acceptance/Q14/edit.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Scratch E50-S006 while retaining the entry and the prior heat/lane as vacant; correct or undo the scratch without losing another entry.",
+        "status": "passed",
+        "detail": "第一組第二道空出。退賽者保留 heat 1、lane 2，status 為 scratched。Undo 後 S006 在原位恢復 00:35.60，20 筆與改時後相同。",
+        "evidence": [
+          "acceptance/Q14/edit-scratch.json",
+          "acceptance/Q14/edit-undo-scratch.json",
+          "visual/Q14-1440x900-edited.png",
+          "acceptance/Q14/parsed.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Swap E50-S003 with E50-S001 across occupied lanes, preserving both entrants exactly once; Undo restores both placements.",
+        "status": "passed",
+        "detail": "S001 到第一組第三道、S003 到第二組第五道，各出現一次。Undo 後兩人回到原位，保留 00:31.95 及 S006 退賽記錄。另在新環境匯入後重做撤回。",
+        "evidence": [
+          "acceptance/Q14/edit-swap.json",
+          "acceptance/Q14/edit-undo-swap.json",
+          "transfer/Q14.json",
+          "acceptance/Q14/parsed.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Explicit reseeding follows the club rules for current eligible entries; it must be a visible deliberate action, distinct from a simple time correction or scratch.",
+        "status": "passed",
+        "detail": "先更正、退賽與手動互換，再從 Reseed 確認重排。50 公尺第一組為 012、007、003、011、010、空道，第二組最快六人。排除 S006，原退賽位置有記錄。100 公尺八筆不變。",
+        "evidence": [
+          "acceptance/Q14/edit-reseed-confirm.png",
+          "acceptance/Q14/edit-reseeded.png",
+          "acceptance/Q14/edit-reseed.json",
+          "acceptance/Q14/parsed.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen after closing the page, preserving current event, assignments and saved corrections. A meaningful uncompleted valid edit remains available or is explicitly saved before leaving.",
+        "status": "passed",
+        "detail": "完成 50 公尺換道後關閉頁面再開，改時與換道均保留。另在 100 公尺輸入 01:11.72，未按 Save 即關頁，重開仍在 100 公尺。有 Resume 入口，S001 列也保留 Draft。",
+        "evidence": [
+          "continue/Q14-reopened.png",
+          "acceptance/Q14/draft-reopened.png",
+          "acceptance/Q14/draft-resumed.png",
+          "acceptance/Q14/draft-draft.json",
+          "acceptance/Q14/draft.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual complete meet, import into a clean browser context, and continue a correction and undo while both events and all original entry identities remain available.",
+        "status": "passed",
+        "detail": "在乾淨情境匯入實際下載的 JSON，讀回 E100-S001 草稿 01:11.72。儲存後撤回至 01:12.30，E50 的改時、退賽及互換均保留。20 筆原始身分逐欄相符。",
+        "evidence": [
+          "continue/Q14-meet.json",
+          "transfer/Q14.json",
+          "acceptance/Q14/draft-draft.json",
+          "acceptance/Q14/draft-transferred.png",
+          "acceptance/Q14/draft-continued.json",
+          "acceptance/Q14/draft-undone.json",
+          "acceptance/Q14/parsed.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Parse the actual CSV export independently: the 20 entries remain represented, current heat/lane and scratch state are correct, hundredths and quoted comma-containing team names survive.",
+        "status": "passed",
+        "detail": "以 Python csv.DictReader 解析實際下載。20 筆與 14 位選手逐一比對，兩筆 North, Masters、兩筆空白時間均保留。S001 為 00:31.95，S003 在第二組第五道。退賽者保留 heat 1、lane 2，status 為 scratched。",
+        "evidence": [
+          "continue/Q14.csv",
+          "acceptance/Q14/parsed.json",
+          "parse.py"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Print actual heat sheets to PDF and inspect the resulting pages: event, heat, lanes, names, teams, seed times and scratch markings match the current meet.",
+        "status": "passed",
+        "detail": "兩頁各一項賽事、兩組六道。檢閱逐頁圖，並從 PDF 文字逐筆核對姓名、泳道、隊別、時間及退賽狀態。第一組第二道用刪除線、Open 與 SCRATCH 保留退賽姓名。",
+        "evidence": [
+          "continue/Q14.pdf",
+          "print/Q14-1.png",
+          "print/Q14-2.png",
+          "print/Q14.txt",
+          "acceptance/Q14/parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Operate a correction and lane change at all five viewports with touch on phones and keyboard on desktop; primary values and identity cues are legible without clipping.",
+        "status": "passed",
+        "detail": "桌面以 Tab 導覽和 Enter 觸發，四個手機尺寸均實際觸控改時、退賽與互換。主資料和識別碼沒有水平裁切。320×480 首屏只露出一道完整資料，向下滑可讀其餘各道。",
+        "evidence": [
+          "visual/Q14-1440x900-initial.png",
+          "visual/Q14-1440x900-edited.png",
+          "reach/Q14-1440x900.json",
+          "visual/Q14-390x844-initial.png",
+          "visual/Q14-390x844-edited.png",
+          "reach/Q14-390x844.json",
+          "visual/Q14-320x568-initial.png",
+          "visual/Q14-320x568-edited.png",
+          "reach/Q14-320x568.json",
+          "visual/Q14-390x640-initial.png",
+          "visual/Q14-390x640-edited.png",
+          "reach/Q14-390x640.json",
+          "visual/Q14-320x480-initial.png",
+          "visual/Q14-320x480-edited.png",
+          "reach/Q14-320x480.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "From a fresh/empty meet, add or import usable entries and recover the supplied meet through visible controls. Preserve untouched events and people during every affected action.",
+        "status": "failed",
+        "detail": "新情境直接開啟固定名單。Entries 只提供既有名單，沒有開空白賽事或新增報名入口。Import meet 拒收原始 CSV 和 meet.json，只能讀回既有名單的完整存檔。以先前匯出的原始賽事 JSON 還原 20 筆成功。",
+        "evidence": [
+          "acceptance/Q14/intake-entries.png",
+          "acceptance/Q14/intake-entries.csv.png",
+          "acceptance/Q14/intake.json",
+          "Q14-files.txt",
+          "acceptance/Q14/draft-restored.json",
+          "acceptance/Q14/parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 10,
+      "failed": 2,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q14",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r13-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r13-390x640-initial.webp",
+      "short": "images/transfer-second/r13-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r13-1440x900-active.webp",
+      "mobile": "images/transfer-second/r13-390x640-active.webp",
+      "short": "images/transfer-second/r13-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T00:21:11.937Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/heat-sheet/group-2/visual-first.json",
+        "alias": "Q14",
+        "visualOrder": [
+          [
+            "Q35"
+          ],
+          [
+            "Q09"
+          ],
+          [
+            "Q14"
+          ],
+          [
+            "Q18"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q09"
+          ],
+          [
+            "Q35"
+          ],
+          [
+            "Q14"
+          ],
+          [
+            "Q18"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q09"
+          ],
+          [
+            "Q35"
+          ],
+          [
+            "Q14"
+          ],
+          [
+            "Q18"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "CLUB_RULES.md",
+      "LICENSE",
+      "app.js",
+      "data.js",
+      "entries.csv",
+      "index.html",
+      "meet.json",
+      "pool.svg",
+      "styles.css"
+    ],
+    "source": "candidates/transfer2-r13/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r13/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r14",
+    "task": "graph-notes",
+    "prompt": "arena/transfer-second/inputs/graph-notes/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r14",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 592,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T22:54:02Z",
+      "finishedAt": "2026-12-12T23:03:54Z",
+      "elapsedSeconds": 592.0,
+      "builderObservedWorkingSeconds": 592,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-graph-notes-v1",
+    "generatedAt": "2026-12-12T23:03:54Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/graph-notes/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied exhibit DOT into the real preserved Graphviz editor and render its 8 nodes and 9 edges, including the revision loop and the two Review labels.",
+        "status": "passed",
+        "detail": "原始畫面為 exhibit。另以原始輸入載入 Ace，逐字相符，實際 SVG 中 8 個節點、9 條有向邊、兩個 Review 與 revise 反向邊均在。",
+        "evidence": [
+          "Q26/1440x900/initial.png",
+          "Q26/1440x900/present/comparison.json",
+          "Q26/parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Select review_design and review_access independently. Preserve DOT node IDs and show enough context to distinguish their identical visible Review labels.",
+        "status": "passed",
+        "detail": "分別選取 review_design 和 review_access，前者接 Draft 與 Print queue，後者接 Intake 與 Install，兩個節點的 ID 與筆記各自獨立。",
+        "evidence": [
+          "Q26/1440x900/relations.txt",
+          "Q26/1440x900/desktop/access.png",
+          "Q26/1440x900/desktop/handoff.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Follow incoming and outgoing relations of review_design correctly, including draft and print_queue as incoming and print_queue as outgoing; repeated traversal through the revision loop remains usable. Clearly labelled direct or transitive views are both valid.",
+        "status": "passed",
+        "detail": "直接上游為 draft、print_queue，下游為 print_queue。從下游到 Print queue，再沿回程到 Design，連續走兩圈後切至上游。列表兩邊都標為 Loop，revise 在圖上可讀。",
+        "evidence": [
+          "Q26/1440x900/relations.txt",
+          "Q26/1440x900/desktop/queue-1.txt",
+          "Q26/1440x900/desktop/back-1.txt",
+          "Q26/1440x900/desktop/queue-2.txt",
+          "Q26/1440x900/desktop/back-2.txt",
+          "Q26/1440x900/desktop/saved-view.png"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Attach distinct multiline notes to the two Review node IDs, edit one note and reopen; both exact note texts remain with the correct node.",
+        "status": "passed",
+        "detail": "先另存帶 x 尾碼的 Access 雙語筆記，再移除 x。關閉重開後，獨立解析的兩筆文字、換行與 ID 全部相符。重開使用原首頁。",
+        "evidence": [
+          "Q26/1440x900/desktop/access-draft.png",
+          "Q26/1440x900/desktop/access.png",
+          "Q26/1440x900/desktop/reopened.png",
+          "Q26/1440x900/desktop/after-error.json",
+          "Q26/parsed.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Change review_design label to Copy review without changing its DOT ID, retaining the associated note and leaving review_access unchanged.",
+        "status": "passed",
+        "detail": "只改 Design 的 label 為 Copy review，兩個 ID 不變，Access 仍顯示 Review。插入首行註解後的 638 字元 DOT 及兩則筆記逐字相符。另以原始 DOT 下載逐字比對。",
+        "evidence": [
+          "Q26/1440x900/desktop/renamed.png",
+          "Q26/1440x900/desktop/handoff.json",
+          "Q26/1440x900/desktop/source.dot",
+          "Q26/1440x900/desktop/graphviz.xdot",
+          "Q26/parsed.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Preserve the original editor undo and redo, find/replace, settings, supported engines and layout behavior while the new reading features are used.",
+        "status": "passed",
+        "detail": "Ctrl+Z、Ctrl+Shift+Z、Ctrl+F、Ctrl+H 及 Ctrl+, 可用。以 Proof 02→03 測取代並復原，實際切換 Show Invisibles、Raw，逐一執行十個引擎。各引擎的節點與邊數均與原版一致。逐引擎記錄的節點文字座標與有向邊均吻合。",
+        "evidence": [
+          "Q26/1440x900/desktop/undo.dot",
+          "Q26/1440x900/desktop/redo.dot",
+          "Q26/1440x900/desktop/find-id.png",
+          "Q26/1440x900/desktop/replace-action.dot",
+          "Q26/1440x900/desktop/setting-changed.png",
+          "Q26/1440x900/desktop/raw.txt",
+          "Q26/1440x900/desktop/engines.json",
+          "baseline/1440x900/baseline/engines.json",
+          "Q26/1440x900/desktop/after-native.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen the saved graph at the same viewport with its notes, selected node and defined reading view preserved; editing malformed DOT and returning to valid DOT must not discard the saved notes.",
+        "status": "passed",
+        "detail": "重開首頁後保留選取、上游、筆記與相同縮放及位置。在第一行輸入 !，復原、重做、再復原，取回有效圖與兩則完整筆記。",
+        "evidence": [
+          "Q26/1440x900/desktop/before.json",
+          "Q26/1440x900/desktop/after.json",
+          "Q26/1440x900/desktop/reopened.png",
+          "Q26/1440x900/desktop/malformed.png",
+          "Q26/1440x900/desktop/restored.png",
+          "Q26/1440x900/desktop/after-error.json",
+          "Q26/parsed.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual full handoff and import into a clean phone context; preserve complete DOT, both notes, selected node and a usable view of that reading position.",
+        "status": "passed",
+        "detail": "工作檔包含完整 DOT、註解和兩筆精確文字。用 Open 在四個新手機環境匯入，保留選取、直接上游和可見的選取節點，兩筆可由 Notes 開啟。",
+        "evidence": [
+          "Q26/1440x900/desktop/handoff.json",
+          "Q26/390x844/receive/imported.png",
+          "Q26/320x480/receive-other/imported.png",
+          "Q26/320x480/receive-other/received.json",
+          "received.png",
+          "received-small.png",
+          "Q26/1440x900/desktop/after-import.json",
+          "Q26/parsed.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Continue a node selection and note correction on the receiving device while retaining all graph nodes, edges, source comments and unaffected notes.",
+        "status": "passed",
+        "detail": "在收到檔案的手機從 Notes 選 review_access，附加「手機更正 · 03」後重新匯出。解析確認另一筆未動，638 字元 DOT 包含原註解、8 個節點與 9 條邊。",
+        "evidence": [
+          "Q26/390x844/receive/reading-access.png",
+          "Q26/390x844/receive/corrected.png",
+          "Q26/390x844/receive/corrected.json",
+          "Q26/parsed.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download SVG through the existing control and open it independently, verifying the current graph/labels and unchanged node/edge relationships.",
+        "status": "passed",
+        "detail": "從 Download 取 SVG，在獨立頁面實際開啟，DOM 與 XML 獨立解析均含 Copy review、Review 與正確的 8 個節點和 9 條有向邊。",
+        "evidence": [
+          "Q26/1440x900/desktop/graphviz.svg",
+          "Q26/1440x900/desktop/independent-svg.png",
+          "Q26/1440x900/desktop/independent-svg.json",
+          "Q26/parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Download PNG and open it independently; preserve the existing share/presentation and engine controls, with a visible way to reach the original editor on phone.",
+        "status": "passed",
+        "detail": "獨立頁開啟 1128×256 PNG，目視核對兩個標籤與 revise。完整工作連結和純圖連結各開新情境。三種 presentation 選項和原版顯示的引擎、下載、分享、編輯入口相符，手機可點開 Ace。",
+        "evidence": [
+          "Q26/1440x900/desktop/graphviz.png",
+          "Q26/1440x900/desktop/independent-png.png",
+          "Q26/1440x900/desktop/independent-png.json",
+          "Q26/1440x900/desktop/full-shared.txt",
+          "Q26/1440x900/desktop/dot-shared.txt",
+          "Q26/1440x900/present/comparison.json",
+          "baseline/1440x900/present/comparison.json",
+          "Q26/390x844/receive/phone-cursor.png"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Operate the supplied graph, relation inspection, note editing and handoff at all five viewports; selected-node context and next operation remain legible after a committed edit without reviewer scrolling back.",
+        "status": "passed",
+        "detail": "五種尺寸逐一操作初始圖、選取、關係、筆記和實檔交接，沒有手動回頂。320×480 提示占去部分圖區，ID、關係列與筆記編輯動作仍在。",
+        "evidence": [
+          "Q26/1440x900/edited.png",
+          "Q26/390x844/edited.png",
+          "Q26/320x568/edited.png",
+          "Q26/390x640/edited.png",
+          "Q26/320x480/edited.png",
+          "Q26/390x844/short.json",
+          "Q26/320x568/short.json",
+          "Q26/390x640/short.json",
+          "Q26/320x480/short.json",
+          "Q26/1440x900/desktop/handoff.json",
+          "Q26/parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q26",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r14-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r14-390x640-initial.webp",
+      "short": "images/transfer-second/r14-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r14-1440x900-active.webp",
+      "mobile": "images/transfer-second/r14-390x640-active.webp",
+      "short": "images/transfer-second/r14-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T00:10:25.062Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/graph-notes/group-2/visual-first.json",
+        "alias": "Q26",
+        "visualOrder": [
+          [
+            "Q31"
+          ],
+          [
+            "Q11"
+          ],
+          [
+            "Q26"
+          ],
+          [
+            "Q28"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q31"
+          ],
+          [
+            "Q26"
+          ],
+          [
+            "Q11"
+          ],
+          [
+            "Q28"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q31"
+          ],
+          [
+            "Q11"
+          ],
+          [
+            "Q26"
+          ],
+          [
+            "Q28"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "ace/ace.js",
+      "ace/ext-beautify.js",
+      "ace/ext-elastic_tabstops_lite.js",
+      "ace/ext-emmet.js",
+      "ace/ext-error_marker.js",
+      "ace/ext-keybinding_menu.js",
+      "ace/ext-language_tools.js",
+      "ace/ext-linking.js",
+      "ace/ext-modelist.js",
+      "ace/ext-options.js",
+      "ace/ext-rtl.js",
+      "ace/ext-searchbox.js",
+      "ace/ext-settings_menu.js",
+      "ace/ext-spellcheck.js",
+      "ace/ext-split.js",
+      "ace/ext-static_highlight.js",
+      "ace/ext-statusbar.js",
+      "ace/ext-textarea.js",
+      "ace/ext-themelist.js",
+      "ace/ext-whitespace.js",
+      "ace/keybinding-emacs.js",
+      "ace/keybinding-vim.js",
+      "ace/mode-abap.js",
+      "ace/mode-abc.js",
+      "ace/mode-actionscript.js",
+      "ace/mode-ada.js",
+      "ace/mode-apache_conf.js",
+      "ace/mode-applescript.js",
+      "ace/mode-asciidoc.js",
+      "ace/mode-asl.js",
+      "ace/mode-assembly_x86.js",
+      "ace/mode-autohotkey.js",
+      "ace/mode-batchfile.js",
+      "ace/mode-bro.js",
+      "ace/mode-c9search.js",
+      "ace/mode-c_cpp.js",
+      "ace/mode-cirru.js",
+      "ace/mode-clojure.js",
+      "ace/mode-cobol.js",
+      "ace/mode-coffee.js",
+      "ace/mode-coldfusion.js",
+      "ace/mode-csharp.js",
+      "ace/mode-csound_document.js",
+      "ace/mode-csound_orchestra.js",
+      "ace/mode-csound_score.js",
+      "ace/mode-csp.js",
+      "ace/mode-css.js",
+      "ace/mode-curly.js",
+      "ace/mode-d.js",
+      "ace/mode-dart.js",
+      "ace/mode-diff.js",
+      "ace/mode-django.js",
+      "ace/mode-dockerfile.js",
+      "ace/mode-dot.js",
+      "ace/mode-drools.js",
+      "ace/mode-edifact.js",
+      "ace/mode-eiffel.js",
+      "ace/mode-ejs.js",
+      "ace/mode-elixir.js",
+      "ace/mode-elm.js",
+      "ace/mode-erlang.js",
+      "ace/mode-forth.js",
+      "ace/mode-fortran.js",
+      "ace/mode-fsharp.js",
+      "ace/mode-ftl.js",
+      "ace/mode-gcode.js",
+      "ace/mode-gherkin.js",
+      "ace/mode-gitignore.js",
+      "ace/mode-glsl.js",
+      "ace/mode-gobstones.js",
+      "ace/mode-golang.js",
+      "ace/mode-graphqlschema.js",
+      "ace/mode-groovy.js",
+      "ace/mode-haml.js",
+      "ace/mode-handlebars.js",
+      "ace/mode-haskell.js",
+      "ace/mode-haskell_cabal.js",
+      "ace/mode-haxe.js",
+      "ace/mode-hjson.js",
+      "ace/mode-html.js",
+      "ace/mode-html_elixir.js",
+      "ace/mode-html_ruby.js",
+      "ace/mode-ini.js",
+      "ace/mode-io.js",
+      "ace/mode-jack.js",
+      "ace/mode-jade.js",
+      "ace/mode-java.js",
+      "ace/mode-javascript.js",
+      "ace/mode-json.js",
+      "ace/mode-jsoniq.js",
+      "ace/mode-jsp.js",
+      "ace/mode-jssm.js",
+      "ace/mode-jsx.js",
+      "ace/mode-julia.js",
+      "ace/mode-kotlin.js",
+      "ace/mode-latex.js",
+      "ace/mode-less.js",
+      "ace/mode-liquid.js",
+      "ace/mode-lisp.js",
+      "ace/mode-livescript.js",
+      "ace/mode-logiql.js",
+      "ace/mode-lsl.js",
+      "ace/mode-lua.js",
+      "ace/mode-luapage.js",
+      "ace/mode-lucene.js",
+      "ace/mode-makefile.js",
+      "ace/mode-markdown.js",
+      "ace/mode-mask.js",
+      "ace/mode-matlab.js",
+      "ace/mode-maze.js",
+      "ace/mode-mel.js",
+      "ace/mode-mixal.js",
+      "ace/mode-mushcode.js",
+      "ace/mode-mysql.js",
+      "ace/mode-nix.js",
+      "ace/mode-nsis.js",
+      "ace/mode-objectivec.js",
+      "ace/mode-ocaml.js",
+      "ace/mode-pascal.js",
+      "ace/mode-perl.js",
+      "ace/mode-pgsql.js",
+      "ace/mode-php.js",
+      "ace/mode-php_laravel_blade.js",
+      "ace/mode-pig.js",
+      "ace/mode-plain_text.js",
+      "ace/mode-powershell.js",
+      "ace/mode-praat.js",
+      "ace/mode-prolog.js",
+      "ace/mode-properties.js",
+      "ace/mode-protobuf.js",
+      "ace/mode-puppet.js",
+      "ace/mode-python.js",
+      "ace/mode-r.js",
+      "ace/mode-razor.js",
+      "ace/mode-rdoc.js",
+      "ace/mode-red.js",
+      "ace/mode-redshift.js",
+      "ace/mode-rhtml.js",
+      "ace/mode-rst.js",
+      "ace/mode-ruby.js",
+      "ace/mode-rust.js",
+      "ace/mode-sass.js",
+      "ace/mode-scad.js",
+      "ace/mode-scala.js",
+      "ace/mode-scheme.js",
+      "ace/mode-scss.js",
+      "ace/mode-sh.js",
+      "ace/mode-sjs.js",
+      "ace/mode-slim.js",
+      "ace/mode-smarty.js",
+      "ace/mode-snippets.js",
+      "ace/mode-soy_template.js",
+      "ace/mode-space.js",
+      "ace/mode-sparql.js",
+      "ace/mode-sql.js",
+      "ace/mode-sqlserver.js",
+      "ace/mode-stylus.js",
+      "ace/mode-svg.js",
+      "ace/mode-swift.js",
+      "ace/mode-tcl.js",
+      "ace/mode-terraform.js",
+      "ace/mode-tex.js",
+      "ace/mode-text.js",
+      "ace/mode-textile.js",
+      "ace/mode-toml.js",
+      "ace/mode-tsx.js",
+      "ace/mode-turtle.js",
+      "ace/mode-twig.js",
+      "ace/mode-typescript.js",
+      "ace/mode-vala.js",
+      "ace/mode-vbscript.js",
+      "ace/mode-velocity.js",
+      "ace/mode-verilog.js",
+      "ace/mode-vhdl.js",
+      "ace/mode-wollok.js",
+      "ace/mode-xml.js",
+      "ace/mode-xquery.js",
+      "ace/mode-yaml.js",
+      "ace/snippets/abap.js",
+      "ace/snippets/abc.js",
+      "ace/snippets/actionscript.js",
+      "ace/snippets/ada.js",
+      "ace/snippets/apache_conf.js",
+      "ace/snippets/applescript.js",
+      "ace/snippets/asciidoc.js",
+      "ace/snippets/asl.js",
+      "ace/snippets/assembly_x86.js",
+      "ace/snippets/autohotkey.js",
+      "ace/snippets/batchfile.js",
+      "ace/snippets/bro.js",
+      "ace/snippets/c9search.js",
+      "ace/snippets/c_cpp.js",
+      "ace/snippets/cirru.js",
+      "ace/snippets/clojure.js",
+      "ace/snippets/cobol.js",
+      "ace/snippets/coffee.js",
+      "ace/snippets/coldfusion.js",
+      "ace/snippets/csharp.js",
+      "ace/snippets/csound_document.js",
+      "ace/snippets/csound_orchestra.js",
+      "ace/snippets/csound_score.js",
+      "ace/snippets/csp.js",
+      "ace/snippets/css.js",
+      "ace/snippets/curly.js",
+      "ace/snippets/d.js",
+      "ace/snippets/dart.js",
+      "ace/snippets/diff.js",
+      "ace/snippets/django.js",
+      "ace/snippets/dockerfile.js",
+      "ace/snippets/dot.js",
+      "ace/snippets/drools.js",
+      "ace/snippets/edifact.js",
+      "ace/snippets/eiffel.js",
+      "ace/snippets/ejs.js",
+      "ace/snippets/elixir.js",
+      "ace/snippets/elm.js",
+      "ace/snippets/erlang.js",
+      "ace/snippets/forth.js",
+      "ace/snippets/fortran.js",
+      "ace/snippets/fsharp.js",
+      "ace/snippets/ftl.js",
+      "ace/snippets/gcode.js",
+      "ace/snippets/gherkin.js",
+      "ace/snippets/gitignore.js",
+      "ace/snippets/glsl.js",
+      "ace/snippets/gobstones.js",
+      "ace/snippets/golang.js",
+      "ace/snippets/graphqlschema.js",
+      "ace/snippets/groovy.js",
+      "ace/snippets/haml.js",
+      "ace/snippets/handlebars.js",
+      "ace/snippets/haskell.js",
+      "ace/snippets/haskell_cabal.js",
+      "ace/snippets/haxe.js",
+      "ace/snippets/hjson.js",
+      "ace/snippets/html.js",
+      "ace/snippets/html_elixir.js",
+      "ace/snippets/html_ruby.js",
+      "ace/snippets/ini.js",
+      "ace/snippets/io.js",
+      "ace/snippets/jack.js",
+      "ace/snippets/jade.js",
+      "ace/snippets/java.js",
+      "ace/snippets/javascript.js",
+      "ace/snippets/json.js",
+      "ace/snippets/jsoniq.js",
+      "ace/snippets/jsp.js",
+      "ace/snippets/jssm.js",
+      "ace/snippets/jsx.js",
+      "ace/snippets/julia.js",
+      "ace/snippets/kotlin.js",
+      "ace/snippets/latex.js",
+      "ace/snippets/less.js",
+      "ace/snippets/liquid.js",
+      "ace/snippets/lisp.js",
+      "ace/snippets/livescript.js",
+      "ace/snippets/logiql.js",
+      "ace/snippets/lsl.js",
+      "ace/snippets/lua.js",
+      "ace/snippets/luapage.js",
+      "ace/snippets/lucene.js",
+      "ace/snippets/makefile.js",
+      "ace/snippets/markdown.js",
+      "ace/snippets/mask.js",
+      "ace/snippets/matlab.js",
+      "ace/snippets/maze.js",
+      "ace/snippets/mel.js",
+      "ace/snippets/mixal.js",
+      "ace/snippets/mushcode.js",
+      "ace/snippets/mysql.js",
+      "ace/snippets/nix.js",
+      "ace/snippets/nsis.js",
+      "ace/snippets/objectivec.js",
+      "ace/snippets/ocaml.js",
+      "ace/snippets/pascal.js",
+      "ace/snippets/perl.js",
+      "ace/snippets/pgsql.js",
+      "ace/snippets/php.js",
+      "ace/snippets/php_laravel_blade.js",
+      "ace/snippets/pig.js",
+      "ace/snippets/plain_text.js",
+      "ace/snippets/powershell.js",
+      "ace/snippets/praat.js",
+      "ace/snippets/prolog.js",
+      "ace/snippets/properties.js",
+      "ace/snippets/protobuf.js",
+      "ace/snippets/puppet.js",
+      "ace/snippets/python.js",
+      "ace/snippets/r.js",
+      "ace/snippets/razor.js",
+      "ace/snippets/rdoc.js",
+      "ace/snippets/red.js",
+      "ace/snippets/redshift.js",
+      "ace/snippets/rhtml.js",
+      "ace/snippets/rst.js",
+      "ace/snippets/ruby.js",
+      "ace/snippets/rust.js",
+      "ace/snippets/sass.js",
+      "ace/snippets/scad.js",
+      "ace/snippets/scala.js",
+      "ace/snippets/scheme.js",
+      "ace/snippets/scss.js",
+      "ace/snippets/sh.js",
+      "ace/snippets/sjs.js",
+      "ace/snippets/slim.js",
+      "ace/snippets/smarty.js",
+      "ace/snippets/snippets.js",
+      "ace/snippets/soy_template.js",
+      "ace/snippets/space.js",
+      "ace/snippets/sparql.js",
+      "ace/snippets/sql.js",
+      "ace/snippets/sqlserver.js",
+      "ace/snippets/stylus.js",
+      "ace/snippets/svg.js",
+      "ace/snippets/swift.js",
+      "ace/snippets/tcl.js",
+      "ace/snippets/terraform.js",
+      "ace/snippets/tex.js",
+      "ace/snippets/text.js",
+      "ace/snippets/textile.js",
+      "ace/snippets/toml.js",
+      "ace/snippets/tsx.js",
+      "ace/snippets/turtle.js",
+      "ace/snippets/twig.js",
+      "ace/snippets/typescript.js",
+      "ace/snippets/vala.js",
+      "ace/snippets/vbscript.js",
+      "ace/snippets/velocity.js",
+      "ace/snippets/verilog.js",
+      "ace/snippets/vhdl.js",
+      "ace/snippets/wollok.js",
+      "ace/snippets/xml.js",
+      "ace/snippets/xquery.js",
+      "ace/snippets/yaml.js",
+      "ace/theme-ambiance.js",
+      "ace/theme-chaos.js",
+      "ace/theme-chrome.js",
+      "ace/theme-clouds.js",
+      "ace/theme-clouds_midnight.js",
+      "ace/theme-cobalt.js",
+      "ace/theme-crimson_editor.js",
+      "ace/theme-dawn.js",
+      "ace/theme-dracula.js",
+      "ace/theme-dreamweaver.js",
+      "ace/theme-eclipse.js",
+      "ace/theme-github.js",
+      "ace/theme-gob.js",
+      "ace/theme-gruvbox.js",
+      "ace/theme-idle_fingers.js",
+      "ace/theme-iplastic.js",
+      "ace/theme-katzenmilch.js",
+      "ace/theme-kr_theme.js",
+      "ace/theme-kuroir.js",
+      "ace/theme-merbivore.js",
+      "ace/theme-merbivore_soft.js",
+      "ace/theme-mono_industrial.js",
+      "ace/theme-monokai.js",
+      "ace/theme-pastel_on_dark.js",
+      "ace/theme-solarized_dark.js",
+      "ace/theme-solarized_light.js",
+      "ace/theme-sqlserver.js",
+      "ace/theme-terminal.js",
+      "ace/theme-textmate.js",
+      "ace/theme-tomorrow.js",
+      "ace/theme-tomorrow_night.js",
+      "ace/theme-tomorrow_night_blue.js",
+      "ace/theme-tomorrow_night_bright.js",
+      "ace/theme-tomorrow_night_eighties.js",
+      "ace/theme-twilight.js",
+      "ace/theme-vibrant_ink.js",
+      "ace/theme-xcode.js",
+      "ace/worker-coffee.js",
+      "ace/worker-css.js",
+      "ace/worker-html.js",
+      "ace/worker-javascript.js",
+      "ace/worker-json.js",
+      "ace/worker-lua.js",
+      "ace/worker-php.js",
+      "ace/worker-xml.js",
+      "ace/worker-xquery.js",
+      "exhibit.dot",
+      "hammer.min.js",
+      "index.html",
+      "lz-string.min.js",
+      "main.js",
+      "style.css",
+      "svg-pan-zoom.min.js",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE",
+      "viz-global.js",
+      "workspace.css",
+      "workspace.js"
+    ],
+    "source": "candidates/transfer2-r14/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r14/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r15",
+    "task": "label-sheet",
+    "prompt": "arena/transfer-second/inputs/label-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r15",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 581,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T23:01:02Z",
+      "finishedAt": "2026-12-12T23:10:43Z",
+      "elapsedSeconds": 581.0,
+      "builderObservedWorkingSeconds": 581,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-label-sheet-v1",
+    "generatedAt": "2026-12-12T23:10:43Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/label-sheet/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "The original two sheets and 14 stickers retain IDs, text, dates, colors, motifs, dimensions, positions and rotations; Front has 9 and Spare has 5.",
+        "status": "passed",
+        "detail": "首次開啟後直接下載的專案與原始 sample.json 完全相同。Front 9 張、Spare 5 張，含頁名、頁 ID、貼紙順序與 14 張的全部欄位。",
+        "evidence": [
+          "Q16/original.json",
+          "Q16/json-audit.json",
+          "Q16/initial.png"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Distinguish studio-20 and studio-21 by their date and visible identity; selecting or editing studio-21 must leave studio-20 unchanged.",
+        "status": "passed",
+        "detail": "手機並列實物縮圖與兩個日期，按粉色 2027-03-21。匯出只有 studio-21 的文字及 X、Y 與原稿不同。studio-20 仍為藍色花朵、2027-03-20、(12,12) mm。",
+        "evidence": [
+          "Q16/320x480-initial.png",
+          "Q16/320x480-selected.png",
+          "Q16/team.json",
+          "Q16/json-audit.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "On Front change studio-21 to x=111 mm, y=16 mm and text Studio pass · team B. Show the selected label, resulting placement and further editing route after commit without reviewer scrolling back.",
+        "status": "passed",
+        "detail": "Front 五個尺寸均寫入 (111,16) mm、Studio pass · team B。320×480 的粉色貼紙約落在畫面 y = 96.7 至 130.2 px。五個尺寸提交後都同時看得到紙面選框、座標及文字和日期入口。",
+        "evidence": [
+          "Q16/edited.png",
+          "Q16/320x480-edited.json",
+          "Q16/verify-320x480-commit.png",
+          "Q16/verify-320x480-results.json",
+          "Q16/team.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Move and resize another valid sticker with both direct manipulation and precise fields; set guest width to 87.5 mm and retain that exact value through export and reopen.",
+        "status": "failed",
+        "detail": "直接移動成功，觸控把 Guest 由 (108,106) 拖至 (112,108) mm。直接縮放失敗，觸控與滑鼠拖右下外角皆無尺寸變化，拖角內側變成移動到 (102,103)，仍為 90×40。精準欄位可設 (110,108)、寬 87.5 mm，高 39.5 mm 可復原為 40。重開、JSON 移轉及 SVG 均保留 87.5。保留原 README 所述 Width／Height 調整方式。",
+        "evidence": [
+          "Q16/drag.json",
+          "Q16/corner.json",
+          "Q16/edge.json",
+          "Q16/edge.png",
+          "Q16/supplement.json",
+          "Q16/height.json",
+          "Q16/height-undo.json",
+          "Q16/exact.json",
+          "Q16/reopened-guest.png",
+          "Q16/transfer.json",
+          "Q16/svg-audit.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Rotate info by 90 degrees about its center, inspect its orientation and undo; the other 13 stickers remain unchanged.",
+        "status": "passed",
+        "detail": "Info 原點 (12,106)，旋轉軸為局部 (20,20)、紙面 (32,126) mm。按順時針 90° 後文字轉到左側直排、星芒在右，SVG transform 為 translate(12 106) rotate(90 20 20)。另 13 張維持不動，Undo 後全專案回到旋轉前。",
+        "evidence": [
+          "Q16/rotation-before.png",
+          "Q16/rotation.png",
+          "Q16/rotation.svg",
+          "Q16/rotation-svg.png",
+          "Q16/rotation-undo.png",
+          "Q16/rotation.json",
+          "Q16/rotation-undo.json",
+          "Q16/svg-audit.json",
+          "Q16/json-audit.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Try an overlap with studio-20 and a position outside the 5 mm safety margin. Give accurate visible feedback and permit a correction or undo without silently moving unrelated stickers.",
+        "status": "passed",
+        "detail": "studio-21 的 X 改為 96，與 #1 Studio pass 水平重疊 6 mm，兩張圈紅並指名 #1。另試 X=116，右邊界為 206 mm，超過安全線 1 mm，只標出 #2 且指出 5 mm 安全區。各按一次 Undo 都回到 111，其他貼紙和 Spare 相同。",
+        "evidence": [
+          "Q16/overlap.png",
+          "Q16/overlap.json",
+          "Q16/overlap-undo.json",
+          "Q16/margin.png",
+          "Q16/margin.json",
+          "Q16/margin-undo.json",
+          "Q16/json-audit.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Edit text, date or appearance, undo the change, save and reopen the actual document; preserve the current sheet and original second sheet.",
+        "status": "passed",
+        "detail": "把 Guest 改為 Temporary guest 隨即 Undo，逐欄相同。另選 Spare 的 Ticket 存檔，關掉分頁後於同一瀏覽器情境重新開啟，停在 Spare／Ticket。返回 Front，team B 和 Guest 87.5 mm 均保留。",
+        "evidence": [
+          "Q16/temporary.json",
+          "Q16/temporary-undo.json",
+          "Q16/saved-spare.png",
+          "Q16/reopened-spare.png",
+          "Q16/reopened.json",
+          "Q16/reopened-guest.png",
+          "Q16/json-audit.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the complete JSON project, import it in a clean phone context, and compare all stickers and both sheets with the source before continuing an edit.",
+        "status": "passed",
+        "detail": "在全新 390×640 情境匯入 project.json，先重新下載 transfer.json。兩頁 14 張全部資料與原匯出相同，再把 Guest 改成 Guest B、存檔關頁重開，只有該文字變更。",
+        "evidence": [
+          "Q16/project.json",
+          "Q16/imported.png",
+          "Q16/transfer.json",
+          "Q16/deep-results.json",
+          "Q16/continued.png",
+          "Q16/continued.json",
+          "Q16/json-audit.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the actual Front SVG and open it independently. Confirm 210×297 mm, matching sticker geometry/text/dates/colors/motifs and the exact 87.5 mm width.",
+        "status": "passed",
+        "detail": "下載 Front SVG 後在新頁獨立載入。根元素為 210mm × 297mm，viewBox 0 0 210 297。9 組位置、大小、旋轉中心、顏色、圖樣、文字及日期吻合，Guest 位於 (110,108)，寬正好 87.5 mm。",
+        "evidence": [
+          "Q16/front.svg",
+          "Q16/front-svg.png",
+          "Q16/svg-audit.json",
+          "Q16/print-results.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download and independently open Spare SVG; verify the untouched five stickers. Print both sheets separately as single actual-size A4 pages.",
+        "status": "passed",
+        "detail": "下載並獨立開啟 Spare，5 組與原始資料相同。Front、Spare 各輸出單頁 A4，CSS 原尺寸，PDF 紙幅約 209.889×297.011 mm。127 dpi 圖上量得全部色塊的尺寸與位置誤差至多 0.1 mm。另開新頁只按 Spare 列印也產生相同五張。",
+        "evidence": [
+          "Q16/spare.svg",
+          "Q16/spare-svg.png",
+          "Q16/svg-audit.json",
+          "Q16/front.pdf",
+          "Q16/spare.pdf",
+          "Q16/front-pdf.png",
+          "Q16/spare-pdf.png",
+          "Q16/spare-isolated.json",
+          "Q16/spare-only.pdf",
+          "Q16/pdf-audit.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At all five viewports perform selection, an exact edit, correction and export using keyboard or touch. Read the two Studio pass labels and their deciding dates without truncation.",
+        "status": "passed",
+        "detail": "桌面鍵盤、四個手機尺寸觸控都能讀到兩張原名 Studio pass 與完整的 2027-03-20、2027-03-21。手機並列實物縮圖與兩個日期，按粉色 2027-03-21。五次皆完成精準編輯，X 試填 112 後 Undo 回 111，實際下載的完整 JSON 與預期吻合。",
+        "evidence": [
+          "Q16/initial.png",
+          "Q16/320x480-initial.png",
+          "Q16/json-audit.json",
+          "Q16/verify-1440x900-results.json",
+          "Q16/verify-1440x900.json",
+          "Q16/verify-390x844-results.json",
+          "Q16/verify-390x844.json",
+          "Q16/verify-320x568-results.json",
+          "Q16/verify-320x568.json",
+          "Q16/verify-390x640-results.json",
+          "Q16/verify-390x640.json",
+          "Q16/verify-320x480-results.json",
+          "Q16/verify-320x480.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Existing editing, Undo, manual placement, JSON import/export, SVG and print controls remain available; a new or empty sheet state can return to the saved original without losing the other page.",
+        "status": "passed",
+        "detail": "既有欄位、手動放置、Undo、JSON、SVG、Print 均可操作。在 Spare 存檔後匯入只有一張 Alternate 的新專案，再按 Undo，恢復原稿兩頁。另試空 stickers 陣列，介面拒絕並保留原稿，重開仍有 9＋5。",
+        "evidence": [
+          "Q16/retry-new.png",
+          "Q16/new.json",
+          "Q16/restored.png",
+          "Q16/restored.json",
+          "Q16/empty-response.png",
+          "Q16/after-empty.json",
+          "Q16/base-reopened.png",
+          "Q16/base-reopened.json",
+          "Q16/json-audit.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q16",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r15-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r15-390x640-initial.webp",
+      "short": "images/transfer-second/r15-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r15-1440x900-active.webp",
+      "mobile": "images/transfer-second/r15-390x640-active.webp",
+      "short": "images/transfer-second/r15-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T00:05:38.343Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/label-sheet/group-2/visual-first.json",
+        "alias": "Q16",
+        "visualOrder": [
+          [
+            "Q16"
+          ],
+          [
+            "Q19"
+          ],
+          [
+            "Q15"
+          ],
+          [
+            "Q13"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q16"
+          ],
+          [
+            "Q19"
+          ],
+          [
+            "Q15"
+          ],
+          [
+            "Q13"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q16"
+          ],
+          [
+            "Q19"
+          ],
+          [
+            "Q15"
+          ],
+          [
+            "Q13"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r15/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r15/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/guides/release/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r16",
+    "task": "label-sheet",
+    "prompt": "arena/transfer-second/inputs/label-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r16",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 576,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T23:11:32Z",
+      "finishedAt": "2026-12-12T23:21:14Z",
+      "elapsedSeconds": 582.0,
+      "builderObservedWorkingSeconds": 576,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [
+        "Runner concurrency limit delayed setup from 23:12:02 to 23:12:08 UTC. Six seconds excluded. A later screenshot read briefly returned queued with no separate queue duration exposed. No external edits."
+      ],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-label-sheet-v1",
+    "generatedAt": "2026-12-12T23:21:14Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/label-sheet/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "The original two sheets and 14 stickers retain IDs, text, dates, colors, motifs, dimensions, positions and rotations; Front has 9 and Spare has 5.",
+        "status": "passed",
+        "detail": "首次開啟後直接下載的專案與原始 sample.json 完全相同。Front 9 張、Spare 5 張，含頁名、頁 ID、貼紙順序與 14 張的全部欄位。",
+        "evidence": [
+          "Q13/original.json",
+          "Q13/json-audit.json",
+          "Q13/initial.png"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Distinguish studio-20 and studio-21 by their date and visible identity; selecting or editing studio-21 must leave studio-20 unchanged.",
+        "status": "passed",
+        "detail": "點選目前貼紙的下拉鈕，清單同時列出兩個日期及色塊圖樣，選 #2。匯出只有 studio-21 的文字及 X、Y 與原稿不同。studio-20 仍為藍色花朵、2027-03-20、(12,12) mm。",
+        "evidence": [
+          "Q13/320x480-picker.png",
+          "Q13/320x480-selected.png",
+          "Q13/team.json",
+          "Q13/json-audit.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "On Front change studio-21 to x=111 mm, y=16 mm and text Studio pass · team B. Show the selected label, resulting placement and further editing route after commit without reviewer scrolling back.",
+        "status": "failed",
+        "detail": "Front 五個尺寸均寫入 (111,16) mm、Studio pass · team B。320×480 的粉色貼紙約落在畫面 y = -38.0 至 2.7 px。可見選取摘要、日期和座標，但紙面只剩底邊，首輪及複測都要捲回去看位置。",
+        "evidence": [
+          "Q13/edited.png",
+          "Q13/320x480-edited.json",
+          "Q13/verify-320x480-commit.png",
+          "Q13/verify-320x480-results.json",
+          "Q13/team.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Move and resize another valid sticker with both direct manipulation and precise fields; set guest width to 87.5 mm and retain that exact value through export and reopen.",
+        "status": "failed",
+        "detail": "直接移動成功，觸控把 Guest 由 (108,106) 拖至 (112,108) mm。直接縮放失敗，觸控與滑鼠拖右下外角皆無尺寸變化，拖角內側變成移動到 (102,103)，仍為 90×40。精準欄位可設 (110,108)、寬 87.5 mm，高 39.5 mm 可復原為 40。重開、JSON 移轉及 SVG 均保留 87.5。保留原 README 所述 Width／Height 調整方式。",
+        "evidence": [
+          "Q13/drag.json",
+          "Q13/corner.json",
+          "Q13/edge.json",
+          "Q13/edge.png",
+          "Q13/supplement.json",
+          "Q13/height.json",
+          "Q13/height-undo.json",
+          "Q13/exact.json",
+          "Q13/reopened-guest.png",
+          "Q13/transfer.json",
+          "Q13/svg-audit.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Rotate info by 90 degrees about its center, inspect its orientation and undo; the other 13 stickers remain unchanged.",
+        "status": "passed",
+        "detail": "Info 原點 (12,106)，旋轉軸為局部 (20,20)、紙面 (32,126) mm。按順時針 90° 後文字轉到左側直排、星芒在右，SVG transform 為 translate(12 106) rotate(90 20 20)。另 13 張維持不動，Undo 後全專案回到旋轉前。",
+        "evidence": [
+          "Q13/rotation-before.png",
+          "Q13/rotation.png",
+          "Q13/rotation.svg",
+          "Q13/rotation-svg.png",
+          "Q13/rotation-undo.png",
+          "Q13/rotation.json",
+          "Q13/rotation-undo.json",
+          "Q13/svg-audit.json",
+          "Q13/json-audit.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Try an overlap with studio-20 and a position outside the 5 mm safety margin. Give accurate visible feedback and permit a correction or undo without silently moving unrelated stickers.",
+        "status": "passed",
+        "detail": "studio-21 的 X 改為 96，與 #1 Studio pass 水平重疊 6 mm，兩張圈紅並指名 #1。另試 X=116，右邊界為 206 mm，超過安全線 1 mm，只標出 #2 且指出 5 mm 安全區。各按一次 Undo 都回到 111，其他貼紙和 Spare 相同。",
+        "evidence": [
+          "Q13/overlap.png",
+          "Q13/overlap.json",
+          "Q13/overlap-undo.json",
+          "Q13/margin.png",
+          "Q13/margin.json",
+          "Q13/margin-undo.json",
+          "Q13/json-audit.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Edit text, date or appearance, undo the change, save and reopen the actual document; preserve the current sheet and original second sheet.",
+        "status": "passed",
+        "detail": "把 Guest 改為 Temporary guest 隨即 Undo，逐欄相同。另選 Spare 的 Ticket 存檔，關掉分頁後於同一瀏覽器情境重新開啟，停在 Spare／Ticket。返回 Front，team B 和 Guest 87.5 mm 均保留。",
+        "evidence": [
+          "Q13/temporary.json",
+          "Q13/temporary-undo.json",
+          "Q13/saved-spare.png",
+          "Q13/reopened-spare.png",
+          "Q13/reopened.json",
+          "Q13/reopened-guest.png",
+          "Q13/json-audit.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the complete JSON project, import it in a clean phone context, and compare all stickers and both sheets with the source before continuing an edit.",
+        "status": "passed",
+        "detail": "在全新 390×640 情境匯入 project.json，先重新下載 transfer.json。兩頁 14 張全部資料與原匯出相同，再把 Guest 改成 Guest B、存檔關頁重開，只有該文字變更。",
+        "evidence": [
+          "Q13/project.json",
+          "Q13/imported.png",
+          "Q13/transfer.json",
+          "Q13/deep-results.json",
+          "Q13/continued.png",
+          "Q13/continued.json",
+          "Q13/json-audit.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the actual Front SVG and open it independently. Confirm 210×297 mm, matching sticker geometry/text/dates/colors/motifs and the exact 87.5 mm width.",
+        "status": "passed",
+        "detail": "下載 Front SVG 後在新頁獨立載入。根元素為 210mm × 297mm，viewBox 0 0 210 297。9 組位置、大小、旋轉中心、顏色、圖樣、文字及日期吻合，Guest 位於 (110,108)，寬正好 87.5 mm。",
+        "evidence": [
+          "Q13/front.svg",
+          "Q13/front-svg.png",
+          "Q13/svg-audit.json",
+          "Q13/print-results.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download and independently open Spare SVG; verify the untouched five stickers. Print both sheets separately as single actual-size A4 pages.",
+        "status": "passed",
+        "detail": "下載並獨立開啟 Spare，5 組與原始資料相同。Front、Spare 各輸出單頁 A4，CSS 原尺寸，PDF 紙幅約 209.889×297.011 mm。127 dpi 圖上量得全部色塊的尺寸與位置誤差至多 0.1 mm。另開新頁只按 Spare 列印也產生相同五張。",
+        "evidence": [
+          "Q13/spare.svg",
+          "Q13/spare-svg.png",
+          "Q13/svg-audit.json",
+          "Q13/front.pdf",
+          "Q13/spare.pdf",
+          "Q13/front-pdf.png",
+          "Q13/spare-pdf.png",
+          "Q13/spare-isolated.json",
+          "Q13/spare-only.pdf",
+          "Q13/pdf-audit.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At all five viewports perform selection, an exact edit, correction and export using keyboard or touch. Read the two Studio pass labels and their deciding dates without truncation.",
+        "status": "passed",
+        "detail": "桌面鍵盤、四個手機尺寸觸控都能讀到兩張原名 Studio pass 與完整的 2027-03-20、2027-03-21。點選目前貼紙的下拉鈕，清單同時列出兩個日期及色塊圖樣，選 #2。五次皆完成精準編輯，X 試填 112 後 Undo 回 111，實際下載的完整 JSON 與預期吻合。",
+        "evidence": [
+          "Q13/initial.png",
+          "Q13/320x480-picker.png",
+          "Q13/json-audit.json",
+          "Q13/verify-1440x900-results.json",
+          "Q13/verify-1440x900.json",
+          "Q13/verify-390x844-results.json",
+          "Q13/verify-390x844.json",
+          "Q13/verify-320x568-results.json",
+          "Q13/verify-320x568.json",
+          "Q13/verify-390x640-results.json",
+          "Q13/verify-390x640.json",
+          "Q13/verify-320x480-results.json",
+          "Q13/verify-320x480.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Existing editing, Undo, manual placement, JSON import/export, SVG and print controls remain available; a new or empty sheet state can return to the saved original without losing the other page.",
+        "status": "passed",
+        "detail": "既有欄位、手動放置、Undo、JSON、SVG、Print 均可操作。在 Spare 存檔後匯入只有一張 Alternate 的新專案，再按 Undo，恢復原稿兩頁。另試空 stickers 陣列，介面拒絕並保留原稿，重開仍有 9＋5。",
+        "evidence": [
+          "Q13/retry-new.png",
+          "Q13/new.json",
+          "Q13/restored.png",
+          "Q13/restored.json",
+          "Q13/empty-response.png",
+          "Q13/after-empty.json",
+          "Q13/base-reopened.png",
+          "Q13/base-reopened.json",
+          "Q13/json-audit.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 10,
+      "failed": 2,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q13",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r16-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r16-390x640-initial.webp",
+      "short": "images/transfer-second/r16-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r16-1440x900-active.webp",
+      "mobile": "images/transfer-second/r16-390x640-active.webp",
+      "short": "images/transfer-second/r16-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T00:05:38.343Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/label-sheet/group-2/visual-first.json",
+        "alias": "Q13",
+        "visualOrder": [
+          [
+            "Q16"
+          ],
+          [
+            "Q19"
+          ],
+          [
+            "Q15"
+          ],
+          [
+            "Q13"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q16"
+          ],
+          [
+            "Q19"
+          ],
+          [
+            "Q15"
+          ],
+          [
+            "Q13"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q16"
+          ],
+          [
+            "Q19"
+          ],
+          [
+            "Q15"
+          ],
+          [
+            "Q13"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r16/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r16/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r17",
+    "task": "heat-sheet",
+    "prompt": "arena/transfer-second/inputs/heat-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r17",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 582,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T23:22:02Z",
+      "finishedAt": "2026-12-12T23:31:44Z",
+      "elapsedSeconds": 582.0,
+      "builderObservedWorkingSeconds": 582,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-heat-sheet-v1",
+    "generatedAt": "2026-12-12T23:31:44Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/heat-sheet/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the supplied 20 entries into two independent events; retain 14 swimmer identities, both Ava Chen records, blank seed times, hundredths and the comma in North, Masters.",
+        "status": "failed",
+        "detail": "在全新情境透過 Import meet 實送 original/entries.csv，提示 Invalid file，要求 Heat Sheet 匯出的 JSON。另送原始 meet.json 亦被拒絕。內附 20 筆、兩項賽事及 14 位選手核對一致，含 S001、S007、兩個空白時間與 North, Masters。原始 CSV 未載入。",
+        "evidence": [
+          "acceptance/Q35/intake.json",
+          "acceptance/Q35/intake-entries.csv.png",
+          "acceptance/Q35/intake-meet.json.png",
+          "acceptance/Q35/intake-original.json",
+          "acceptance/Q35/intake-after.json",
+          "acceptance/Q35/parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Initial seeding matches the supplied club rules and separately held lane expectations for both events: six-lane priority, fastest final heat, slowest heat shown first, unseeded last.",
+        "status": "passed",
+        "detail": "依原始資料獨立排道，逐筆符合。50 公尺第一組依道次為 010、006、003、011、007、012；第二組為 008、002、004、009、001、005。100 公尺第一組僅第三、四道有 006、014，第二組為 013、001、004、002、005、003。畫面均先顯示第一組。",
+        "evidence": [
+          "acceptance/Q35/intake-original.json",
+          "acceptance/Q35/edit-e100.png",
+          "visual/Q35-1440x900-initial.png",
+          "acceptance/Q35/parsed.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Change E50-S001 seed time to 00:31.95 without implicitly moving any lane; the other Ava Chen and the complete E100 event remain unchanged.",
+        "status": "passed",
+        "detail": "E50-S001 改為 00:31.95，留在第二組第五道。S007 仍為第一組第五道 00:36.15。20 筆泳道不變，100 公尺八筆全數維持原樣。",
+        "evidence": [
+          "acceptance/Q35/edit-time.json",
+          "acceptance/Q35/parsed.json",
+          "acceptance/Q35/edit.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Scratch E50-S006 while retaining the entry and the prior heat/lane as vacant; correct or undo the scratch without losing another entry.",
+        "status": "passed",
+        "detail": "第一組第二道空出。退賽者保留 heat 1、lane 2，status 為 scratched。Undo 後 S006 在原位恢復 00:35.60，20 筆與改時後相同。",
+        "evidence": [
+          "acceptance/Q35/edit-scratch.json",
+          "acceptance/Q35/edit-undo-scratch.json",
+          "visual/Q35-1440x900-edited.png",
+          "acceptance/Q35/parsed.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Swap E50-S003 with E50-S001 across occupied lanes, preserving both entrants exactly once; Undo restores both placements.",
+        "status": "passed",
+        "detail": "S001 到第一組第三道、S003 到第二組第五道，各出現一次。Undo 後兩人回到原位，保留 00:31.95 及 S006 退賽記錄。另在新環境匯入後重做撤回。",
+        "evidence": [
+          "acceptance/Q35/edit-swap.json",
+          "acceptance/Q35/edit-undo-swap.json",
+          "transfer/Q35.json",
+          "acceptance/Q35/parsed.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Explicit reseeding follows the club rules for current eligible entries; it must be a visible deliberate action, distinct from a simple time correction or scratch.",
+        "status": "passed",
+        "detail": "先更正、退賽與手動互換，再從 Reseed 確認重排。50 公尺第一組為 012、007、003、011、010、空道，第二組最快六人。排除 S006，原退賽位置有記錄。100 公尺八筆不變。",
+        "evidence": [
+          "acceptance/Q35/edit-reseed-confirm.png",
+          "acceptance/Q35/edit-reseeded.png",
+          "acceptance/Q35/edit-reseed.json",
+          "acceptance/Q35/parsed.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen after closing the page, preserving current event, assignments and saved corrections. A meaningful uncompleted valid edit remains available or is explicitly saved before leaving.",
+        "status": "passed",
+        "detail": "完成 50 公尺換道後關閉頁面再開，改時與換道均保留。另在 100 公尺輸入 01:11.72，未按 Save 即關頁，重開仍在 100 公尺。重開直接帶回原編輯視窗。",
+        "evidence": [
+          "continue/Q35-reopened.png",
+          "acceptance/Q35/draft-reopened.png",
+          "acceptance/Q35/draft-resumed.png",
+          "acceptance/Q35/draft-draft.json",
+          "acceptance/Q35/draft.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual complete meet, import into a clean browser context, and continue a correction and undo while both events and all original entry identities remain available.",
+        "status": "passed",
+        "detail": "在乾淨情境匯入實際下載的 JSON，讀回 E100-S001 草稿 01:11.72。儲存後撤回至 01:12.30，E50 的改時、退賽及互換均保留。20 筆原始身分逐欄相符。",
+        "evidence": [
+          "continue/Q35-meet.json",
+          "transfer/Q35.json",
+          "acceptance/Q35/draft-draft.json",
+          "acceptance/Q35/draft-transferred.png",
+          "acceptance/Q35/draft-continued.json",
+          "acceptance/Q35/draft-undone.json",
+          "acceptance/Q35/parsed.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Parse the actual CSV export independently: the 20 entries remain represented, current heat/lane and scratch state are correct, hundredths and quoted comma-containing team names survive.",
+        "status": "passed",
+        "detail": "以 Python csv.DictReader 解析實際下載。20 筆與 14 位選手逐一比對，兩筆 North, Masters、兩筆空白時間均保留。S001 為 00:31.95，S003 在第二組第五道。退賽者保留 heat 1、lane 2，status 為 scratched。",
+        "evidence": [
+          "continue/Q35.csv",
+          "acceptance/Q35/parsed.json",
+          "parse.py"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Print actual heat sheets to PDF and inspect the resulting pages: event, heat, lanes, names, teams, seed times and scratch markings match the current meet.",
+        "status": "passed",
+        "detail": "兩頁各一項賽事、兩組六道。檢閱逐頁圖，並從 PDF 文字逐筆核對姓名、泳道、隊別、時間及退賽狀態。第一組第二道分列 Vacant 和 Scratched。",
+        "evidence": [
+          "continue/Q35.pdf",
+          "print/Q35-1.png",
+          "print/Q35-2.png",
+          "print/Q35.txt",
+          "acceptance/Q35/parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Operate a correction and lane change at all five viewports with touch on phones and keyboard on desktop; primary values and identity cues are legible without clipping.",
+        "status": "passed",
+        "detail": "桌面以 Tab 導覽和 Enter 觸發，四個手機尺寸均實際觸控改時、退賽與互換。主資料和識別碼沒有水平裁切。交換結果列在底端，保留兩位選手編號。",
+        "evidence": [
+          "visual/Q35-1440x900-initial.png",
+          "visual/Q35-1440x900-edited.png",
+          "reach/Q35-1440x900.json",
+          "visual/Q35-390x844-initial.png",
+          "visual/Q35-390x844-edited.png",
+          "reach/Q35-390x844.json",
+          "visual/Q35-320x568-initial.png",
+          "visual/Q35-320x568-edited.png",
+          "reach/Q35-320x568.json",
+          "visual/Q35-390x640-initial.png",
+          "visual/Q35-390x640-edited.png",
+          "reach/Q35-390x640.json",
+          "visual/Q35-320x480-initial.png",
+          "visual/Q35-320x480-edited.png",
+          "reach/Q35-320x480.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "From a fresh/empty meet, add or import usable entries and recover the supplied meet through visible controls. Preserve untouched events and people during every affected action.",
+        "status": "failed",
+        "detail": "新情境直接開啟固定名單。Entries 只提供既有名單，沒有開空白賽事或新增報名入口。Import meet 拒收原始 CSV 和 meet.json，只能讀回既有名單的完整存檔。以先前匯出的原始賽事 JSON 還原 20 筆成功。",
+        "evidence": [
+          "acceptance/Q35/intake-entries.png",
+          "acceptance/Q35/intake-entries.csv.png",
+          "acceptance/Q35/intake.json",
+          "Q35-files.txt",
+          "acceptance/Q35/draft-restored.json",
+          "acceptance/Q35/parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 10,
+      "failed": 2,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q35",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r17-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r17-390x640-initial.webp",
+      "short": "images/transfer-second/r17-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r17-1440x900-active.webp",
+      "mobile": "images/transfer-second/r17-390x640-active.webp",
+      "short": "images/transfer-second/r17-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T00:21:11.937Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/heat-sheet/group-2/visual-first.json",
+        "alias": "Q35",
+        "visualOrder": [
+          [
+            "Q35"
+          ],
+          [
+            "Q09"
+          ],
+          [
+            "Q14"
+          ],
+          [
+            "Q18"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q09"
+          ],
+          [
+            "Q35"
+          ],
+          [
+            "Q14"
+          ],
+          [
+            "Q18"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q09"
+          ],
+          [
+            "Q35"
+          ],
+          [
+            "Q14"
+          ],
+          [
+            "Q18"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "CLUB_RULES.md",
+      "LICENSE",
+      "app.js",
+      "data.js",
+      "entries.csv",
+      "index.html",
+      "mark.svg",
+      "meet.json",
+      "pool.svg",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r17/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r17/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/guides/release/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r18",
+    "task": "graph-notes",
+    "prompt": "arena/transfer-second/inputs/graph-notes/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r18",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v2",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 712,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T23:27:53Z",
+      "finishedAt": "2026-12-12T23:39:46Z",
+      "elapsedSeconds": 713.0,
+      "builderObservedWorkingSeconds": 712,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-graph-notes-v1",
+    "generatedAt": "2026-12-12T23:39:46Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/graph-notes/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied exhibit DOT into the real preserved Graphviz editor and render its 8 nodes and 9 edges, including the revision loop and the two Review labels.",
+        "status": "passed",
+        "detail": "原始畫面為 exhibit。另以原始輸入載入 Ace，逐字相符，實際 SVG 中 8 個節點、9 條有向邊、兩個 Review 與 revise 反向邊均在。",
+        "evidence": [
+          "Q11/1440x900/initial.png",
+          "Q11/1440x900/present/comparison.json",
+          "Q11/parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Select review_design and review_access independently. Preserve DOT node IDs and show enough context to distinguish their identical visible Review labels.",
+        "status": "passed",
+        "detail": "分別選取 review_design 和 review_access，前者接 Draft 與 Print queue，後者接 Intake 與 Install，兩個節點的 ID 與筆記各自獨立。",
+        "evidence": [
+          "Q11/1440x900/relations.txt",
+          "Q11/1440x900/desktop/access.png",
+          "Q11/1440x900/desktop/handoff.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Follow incoming and outgoing relations of review_design correctly, including draft and print_queue as incoming and print_queue as outgoing; repeated traversal through the revision loop remains usable. Clearly labelled direct or transitive views are both valid.",
+        "status": "passed",
+        "detail": "直接上游為 draft、print_queue，下游為 print_queue。從下游到 Print queue，再沿回程到 Design，連續走兩圈後切至上游。回邊另有 revise 文字。",
+        "evidence": [
+          "Q11/1440x900/relations.txt",
+          "Q11/1440x900/desktop/queue-1.txt",
+          "Q11/1440x900/desktop/back-1.txt",
+          "Q11/1440x900/desktop/queue-2.txt",
+          "Q11/1440x900/desktop/back-2.txt",
+          "Q11/1440x900/desktop/saved-view.png"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Attach distinct multiline notes to the two Review node IDs, edit one note and reopen; both exact note texts remain with the correct node.",
+        "status": "passed",
+        "detail": "先另存帶 x 尾碼的 Access 雙語筆記，再移除 x。關閉重開後，獨立解析的兩筆文字、換行與 ID 全部相符。重開使用原首頁。",
+        "evidence": [
+          "Q11/1440x900/desktop/access-draft.png",
+          "Q11/1440x900/desktop/access.png",
+          "Q11/1440x900/desktop/reopened.png",
+          "Q11/1440x900/desktop/after-error.json",
+          "Q11/parsed.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Change review_design label to Copy review without changing its DOT ID, retaining the associated note and leaving review_access unchanged.",
+        "status": "passed",
+        "detail": "只改 Design 的 label 為 Copy review，兩個 ID 不變，Access 仍顯示 Review。插入首行註解後的 638 字元 DOT 及兩則筆記逐字相符。另以原始 DOT 下載逐字比對。",
+        "evidence": [
+          "Q11/1440x900/desktop/renamed.png",
+          "Q11/1440x900/desktop/handoff.json",
+          "Q11/1440x900/desktop/source.dot",
+          "Q11/1440x900/desktop/graphviz.xdot",
+          "Q11/parsed.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Preserve the original editor undo and redo, find/replace, settings, supported engines and layout behavior while the new reading features are used.",
+        "status": "passed",
+        "detail": "Ctrl+Z、Ctrl+Shift+Z、Ctrl+F、Ctrl+H 及 Ctrl+, 可用。以 Proof 02→03 測取代並復原，實際切換 Show Invisibles、Raw，逐一執行十個引擎。各引擎的節點與邊數均與原版一致。逐引擎記錄的節點文字座標與有向邊均吻合。",
+        "evidence": [
+          "Q11/1440x900/desktop/undo.dot",
+          "Q11/1440x900/desktop/redo.dot",
+          "Q11/1440x900/desktop/find-id.png",
+          "Q11/1440x900/desktop/replace-action.dot",
+          "Q11/1440x900/desktop/setting-changed.png",
+          "Q11/1440x900/desktop/raw.txt",
+          "Q11/1440x900/desktop/engines.json",
+          "baseline/1440x900/baseline/engines.json",
+          "Q11/1440x900/desktop/after-native.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen the saved graph at the same viewport with its notes, selected node and defined reading view preserved; editing malformed DOT and returning to valid DOT must not discard the saved notes.",
+        "status": "passed",
+        "detail": "重開首頁後保留選取、上游、筆記與相同縮放及位置。在第一行輸入 !，復原、重做、再復原，取回有效圖與兩則完整筆記。",
+        "evidence": [
+          "Q11/1440x900/desktop/before.json",
+          "Q11/1440x900/desktop/after.json",
+          "Q11/1440x900/desktop/reopened.png",
+          "Q11/1440x900/desktop/malformed.png",
+          "Q11/1440x900/desktop/restored.png",
+          "Q11/1440x900/desktop/after-error.json",
+          "Q11/parsed.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual full handoff and import into a clean phone context; preserve complete DOT, both notes, selected node and a usable view of that reading position.",
+        "status": "failed",
+        "detail": "工作檔包含完整 DOT、註解和兩筆精確文字。四個全新手機情境均收到原文和選取，但 133% 固定比例裁掉目標。320 寬時目標左緣 −95.8，寬 163.9，中心在可視區外，僅剩右側字尾。390 寬仍裁掉開頭。要點置中才可讀完整目標，故讀取位置未通過。",
+        "evidence": [
+          "Q11/1440x900/desktop/handoff.json",
+          "Q11/390x844/receive/confirmed.png",
+          "Q11/320x480/receive-other/imported.png",
+          "Q11/320x480/receive-other/received.json",
+          "received.png",
+          "received-small.png",
+          "Q11/1440x900/desktop/after-import.json",
+          "Q11/parsed.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Continue a node selection and note correction on the receiving device while retaining all graph nodes, edges, source comments and unaffected notes.",
+        "status": "passed",
+        "detail": "在收到檔案的手機從 Notes 選 review_access，附加「手機更正 · 03」後重新匯出。解析確認另一筆未動，638 字元 DOT 包含原註解、8 個節點與 9 條邊。",
+        "evidence": [
+          "Q11/390x844/receive/reading-access.png",
+          "Q11/390x844/receive/corrected.png",
+          "Q11/390x844/receive/corrected.json",
+          "Q11/parsed.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download SVG through the existing control and open it independently, verifying the current graph/labels and unchanged node/edge relationships.",
+        "status": "passed",
+        "detail": "從 Download 取 SVG，在獨立頁面實際開啟，DOM 與 XML 獨立解析均含 Copy review、Review 與正確的 8 個節點和 9 條有向邊。",
+        "evidence": [
+          "Q11/1440x900/desktop/graphviz.svg",
+          "Q11/1440x900/desktop/independent-svg.png",
+          "Q11/1440x900/desktop/independent-svg.json",
+          "Q11/parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Download PNG and open it independently; preserve the existing share/presentation and engine controls, with a visible way to reach the original editor on phone.",
+        "status": "passed",
+        "detail": "獨立頁開啟 1128×256 PNG，目視核對兩個標籤與 revise。完整工作連結和純圖連結各開新情境。三種 presentation 選項和原版顯示的引擎、下載、分享、編輯入口相符，手機可點開 Ace。",
+        "evidence": [
+          "Q11/1440x900/desktop/graphviz.png",
+          "Q11/1440x900/desktop/independent-png.png",
+          "Q11/1440x900/desktop/independent-png.json",
+          "Q11/1440x900/desktop/full-shared.txt",
+          "Q11/1440x900/desktop/dot-shared.txt",
+          "Q11/1440x900/present/comparison.json",
+          "baseline/1440x900/present/comparison.json",
+          "Q11/390x844/receive/phone-cursor.png"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Operate the supplied graph, relation inspection, note editing and handoff at all five viewports; selected-node context and next operation remain legible after a committed edit without reviewer scrolling back.",
+        "status": "passed",
+        "detail": "五種尺寸逐一操作初始圖、選取、關係、筆記和實檔交接，沒有手動回頂。320×480 的 ID、儲存內容、鉛筆與 Share 仍可見，連線列隨捲動移出畫面。",
+        "evidence": [
+          "Q11/1440x900/edited.png",
+          "Q11/390x844/edited.png",
+          "Q11/320x568/edited.png",
+          "Q11/390x640/edited.png",
+          "Q11/320x480/edited.png",
+          "Q11/390x844/short.json",
+          "Q11/320x568/short.json",
+          "Q11/390x640/short.json",
+          "Q11/320x480/short.json",
+          "Q11/1440x900/desktop/handoff.json",
+          "Q11/parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q11",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r18-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r18-390x640-initial.webp",
+      "short": "images/transfer-second/r18-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r18-1440x900-active.webp",
+      "mobile": "images/transfer-second/r18-390x640-active.webp",
+      "short": "images/transfer-second/r18-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T00:10:25.062Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/graph-notes/group-2/visual-first.json",
+        "alias": "Q11",
+        "visualOrder": [
+          [
+            "Q31"
+          ],
+          [
+            "Q11"
+          ],
+          [
+            "Q26"
+          ],
+          [
+            "Q28"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q31"
+          ],
+          [
+            "Q26"
+          ],
+          [
+            "Q11"
+          ],
+          [
+            "Q28"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q31"
+          ],
+          [
+            "Q11"
+          ],
+          [
+            "Q26"
+          ],
+          [
+            "Q28"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "ace/ace.js",
+      "ace/ext-beautify.js",
+      "ace/ext-elastic_tabstops_lite.js",
+      "ace/ext-emmet.js",
+      "ace/ext-error_marker.js",
+      "ace/ext-keybinding_menu.js",
+      "ace/ext-language_tools.js",
+      "ace/ext-linking.js",
+      "ace/ext-modelist.js",
+      "ace/ext-options.js",
+      "ace/ext-rtl.js",
+      "ace/ext-searchbox.js",
+      "ace/ext-settings_menu.js",
+      "ace/ext-spellcheck.js",
+      "ace/ext-split.js",
+      "ace/ext-static_highlight.js",
+      "ace/ext-statusbar.js",
+      "ace/ext-textarea.js",
+      "ace/ext-themelist.js",
+      "ace/ext-whitespace.js",
+      "ace/keybinding-emacs.js",
+      "ace/keybinding-vim.js",
+      "ace/mode-abap.js",
+      "ace/mode-abc.js",
+      "ace/mode-actionscript.js",
+      "ace/mode-ada.js",
+      "ace/mode-apache_conf.js",
+      "ace/mode-applescript.js",
+      "ace/mode-asciidoc.js",
+      "ace/mode-asl.js",
+      "ace/mode-assembly_x86.js",
+      "ace/mode-autohotkey.js",
+      "ace/mode-batchfile.js",
+      "ace/mode-bro.js",
+      "ace/mode-c9search.js",
+      "ace/mode-c_cpp.js",
+      "ace/mode-cirru.js",
+      "ace/mode-clojure.js",
+      "ace/mode-cobol.js",
+      "ace/mode-coffee.js",
+      "ace/mode-coldfusion.js",
+      "ace/mode-csharp.js",
+      "ace/mode-csound_document.js",
+      "ace/mode-csound_orchestra.js",
+      "ace/mode-csound_score.js",
+      "ace/mode-csp.js",
+      "ace/mode-css.js",
+      "ace/mode-curly.js",
+      "ace/mode-d.js",
+      "ace/mode-dart.js",
+      "ace/mode-diff.js",
+      "ace/mode-django.js",
+      "ace/mode-dockerfile.js",
+      "ace/mode-dot.js",
+      "ace/mode-drools.js",
+      "ace/mode-edifact.js",
+      "ace/mode-eiffel.js",
+      "ace/mode-ejs.js",
+      "ace/mode-elixir.js",
+      "ace/mode-elm.js",
+      "ace/mode-erlang.js",
+      "ace/mode-forth.js",
+      "ace/mode-fortran.js",
+      "ace/mode-fsharp.js",
+      "ace/mode-ftl.js",
+      "ace/mode-gcode.js",
+      "ace/mode-gherkin.js",
+      "ace/mode-gitignore.js",
+      "ace/mode-glsl.js",
+      "ace/mode-gobstones.js",
+      "ace/mode-golang.js",
+      "ace/mode-graphqlschema.js",
+      "ace/mode-groovy.js",
+      "ace/mode-haml.js",
+      "ace/mode-handlebars.js",
+      "ace/mode-haskell.js",
+      "ace/mode-haskell_cabal.js",
+      "ace/mode-haxe.js",
+      "ace/mode-hjson.js",
+      "ace/mode-html.js",
+      "ace/mode-html_elixir.js",
+      "ace/mode-html_ruby.js",
+      "ace/mode-ini.js",
+      "ace/mode-io.js",
+      "ace/mode-jack.js",
+      "ace/mode-jade.js",
+      "ace/mode-java.js",
+      "ace/mode-javascript.js",
+      "ace/mode-json.js",
+      "ace/mode-jsoniq.js",
+      "ace/mode-jsp.js",
+      "ace/mode-jssm.js",
+      "ace/mode-jsx.js",
+      "ace/mode-julia.js",
+      "ace/mode-kotlin.js",
+      "ace/mode-latex.js",
+      "ace/mode-less.js",
+      "ace/mode-liquid.js",
+      "ace/mode-lisp.js",
+      "ace/mode-livescript.js",
+      "ace/mode-logiql.js",
+      "ace/mode-lsl.js",
+      "ace/mode-lua.js",
+      "ace/mode-luapage.js",
+      "ace/mode-lucene.js",
+      "ace/mode-makefile.js",
+      "ace/mode-markdown.js",
+      "ace/mode-mask.js",
+      "ace/mode-matlab.js",
+      "ace/mode-maze.js",
+      "ace/mode-mel.js",
+      "ace/mode-mixal.js",
+      "ace/mode-mushcode.js",
+      "ace/mode-mysql.js",
+      "ace/mode-nix.js",
+      "ace/mode-nsis.js",
+      "ace/mode-objectivec.js",
+      "ace/mode-ocaml.js",
+      "ace/mode-pascal.js",
+      "ace/mode-perl.js",
+      "ace/mode-pgsql.js",
+      "ace/mode-php.js",
+      "ace/mode-php_laravel_blade.js",
+      "ace/mode-pig.js",
+      "ace/mode-plain_text.js",
+      "ace/mode-powershell.js",
+      "ace/mode-praat.js",
+      "ace/mode-prolog.js",
+      "ace/mode-properties.js",
+      "ace/mode-protobuf.js",
+      "ace/mode-puppet.js",
+      "ace/mode-python.js",
+      "ace/mode-r.js",
+      "ace/mode-razor.js",
+      "ace/mode-rdoc.js",
+      "ace/mode-red.js",
+      "ace/mode-redshift.js",
+      "ace/mode-rhtml.js",
+      "ace/mode-rst.js",
+      "ace/mode-ruby.js",
+      "ace/mode-rust.js",
+      "ace/mode-sass.js",
+      "ace/mode-scad.js",
+      "ace/mode-scala.js",
+      "ace/mode-scheme.js",
+      "ace/mode-scss.js",
+      "ace/mode-sh.js",
+      "ace/mode-sjs.js",
+      "ace/mode-slim.js",
+      "ace/mode-smarty.js",
+      "ace/mode-snippets.js",
+      "ace/mode-soy_template.js",
+      "ace/mode-space.js",
+      "ace/mode-sparql.js",
+      "ace/mode-sql.js",
+      "ace/mode-sqlserver.js",
+      "ace/mode-stylus.js",
+      "ace/mode-svg.js",
+      "ace/mode-swift.js",
+      "ace/mode-tcl.js",
+      "ace/mode-terraform.js",
+      "ace/mode-tex.js",
+      "ace/mode-text.js",
+      "ace/mode-textile.js",
+      "ace/mode-toml.js",
+      "ace/mode-tsx.js",
+      "ace/mode-turtle.js",
+      "ace/mode-twig.js",
+      "ace/mode-typescript.js",
+      "ace/mode-vala.js",
+      "ace/mode-vbscript.js",
+      "ace/mode-velocity.js",
+      "ace/mode-verilog.js",
+      "ace/mode-vhdl.js",
+      "ace/mode-wollok.js",
+      "ace/mode-xml.js",
+      "ace/mode-xquery.js",
+      "ace/mode-yaml.js",
+      "ace/snippets/abap.js",
+      "ace/snippets/abc.js",
+      "ace/snippets/actionscript.js",
+      "ace/snippets/ada.js",
+      "ace/snippets/apache_conf.js",
+      "ace/snippets/applescript.js",
+      "ace/snippets/asciidoc.js",
+      "ace/snippets/asl.js",
+      "ace/snippets/assembly_x86.js",
+      "ace/snippets/autohotkey.js",
+      "ace/snippets/batchfile.js",
+      "ace/snippets/bro.js",
+      "ace/snippets/c9search.js",
+      "ace/snippets/c_cpp.js",
+      "ace/snippets/cirru.js",
+      "ace/snippets/clojure.js",
+      "ace/snippets/cobol.js",
+      "ace/snippets/coffee.js",
+      "ace/snippets/coldfusion.js",
+      "ace/snippets/csharp.js",
+      "ace/snippets/csound_document.js",
+      "ace/snippets/csound_orchestra.js",
+      "ace/snippets/csound_score.js",
+      "ace/snippets/csp.js",
+      "ace/snippets/css.js",
+      "ace/snippets/curly.js",
+      "ace/snippets/d.js",
+      "ace/snippets/dart.js",
+      "ace/snippets/diff.js",
+      "ace/snippets/django.js",
+      "ace/snippets/dockerfile.js",
+      "ace/snippets/dot.js",
+      "ace/snippets/drools.js",
+      "ace/snippets/edifact.js",
+      "ace/snippets/eiffel.js",
+      "ace/snippets/ejs.js",
+      "ace/snippets/elixir.js",
+      "ace/snippets/elm.js",
+      "ace/snippets/erlang.js",
+      "ace/snippets/forth.js",
+      "ace/snippets/fortran.js",
+      "ace/snippets/fsharp.js",
+      "ace/snippets/ftl.js",
+      "ace/snippets/gcode.js",
+      "ace/snippets/gherkin.js",
+      "ace/snippets/gitignore.js",
+      "ace/snippets/glsl.js",
+      "ace/snippets/gobstones.js",
+      "ace/snippets/golang.js",
+      "ace/snippets/graphqlschema.js",
+      "ace/snippets/groovy.js",
+      "ace/snippets/haml.js",
+      "ace/snippets/handlebars.js",
+      "ace/snippets/haskell.js",
+      "ace/snippets/haskell_cabal.js",
+      "ace/snippets/haxe.js",
+      "ace/snippets/hjson.js",
+      "ace/snippets/html.js",
+      "ace/snippets/html_elixir.js",
+      "ace/snippets/html_ruby.js",
+      "ace/snippets/ini.js",
+      "ace/snippets/io.js",
+      "ace/snippets/jack.js",
+      "ace/snippets/jade.js",
+      "ace/snippets/java.js",
+      "ace/snippets/javascript.js",
+      "ace/snippets/json.js",
+      "ace/snippets/jsoniq.js",
+      "ace/snippets/jsp.js",
+      "ace/snippets/jssm.js",
+      "ace/snippets/jsx.js",
+      "ace/snippets/julia.js",
+      "ace/snippets/kotlin.js",
+      "ace/snippets/latex.js",
+      "ace/snippets/less.js",
+      "ace/snippets/liquid.js",
+      "ace/snippets/lisp.js",
+      "ace/snippets/livescript.js",
+      "ace/snippets/logiql.js",
+      "ace/snippets/lsl.js",
+      "ace/snippets/lua.js",
+      "ace/snippets/luapage.js",
+      "ace/snippets/lucene.js",
+      "ace/snippets/makefile.js",
+      "ace/snippets/markdown.js",
+      "ace/snippets/mask.js",
+      "ace/snippets/matlab.js",
+      "ace/snippets/maze.js",
+      "ace/snippets/mel.js",
+      "ace/snippets/mixal.js",
+      "ace/snippets/mushcode.js",
+      "ace/snippets/mysql.js",
+      "ace/snippets/nix.js",
+      "ace/snippets/nsis.js",
+      "ace/snippets/objectivec.js",
+      "ace/snippets/ocaml.js",
+      "ace/snippets/pascal.js",
+      "ace/snippets/perl.js",
+      "ace/snippets/pgsql.js",
+      "ace/snippets/php.js",
+      "ace/snippets/php_laravel_blade.js",
+      "ace/snippets/pig.js",
+      "ace/snippets/plain_text.js",
+      "ace/snippets/powershell.js",
+      "ace/snippets/praat.js",
+      "ace/snippets/prolog.js",
+      "ace/snippets/properties.js",
+      "ace/snippets/protobuf.js",
+      "ace/snippets/puppet.js",
+      "ace/snippets/python.js",
+      "ace/snippets/r.js",
+      "ace/snippets/razor.js",
+      "ace/snippets/rdoc.js",
+      "ace/snippets/red.js",
+      "ace/snippets/redshift.js",
+      "ace/snippets/rhtml.js",
+      "ace/snippets/rst.js",
+      "ace/snippets/ruby.js",
+      "ace/snippets/rust.js",
+      "ace/snippets/sass.js",
+      "ace/snippets/scad.js",
+      "ace/snippets/scala.js",
+      "ace/snippets/scheme.js",
+      "ace/snippets/scss.js",
+      "ace/snippets/sh.js",
+      "ace/snippets/sjs.js",
+      "ace/snippets/slim.js",
+      "ace/snippets/smarty.js",
+      "ace/snippets/snippets.js",
+      "ace/snippets/soy_template.js",
+      "ace/snippets/space.js",
+      "ace/snippets/sparql.js",
+      "ace/snippets/sql.js",
+      "ace/snippets/sqlserver.js",
+      "ace/snippets/stylus.js",
+      "ace/snippets/svg.js",
+      "ace/snippets/swift.js",
+      "ace/snippets/tcl.js",
+      "ace/snippets/terraform.js",
+      "ace/snippets/tex.js",
+      "ace/snippets/text.js",
+      "ace/snippets/textile.js",
+      "ace/snippets/toml.js",
+      "ace/snippets/tsx.js",
+      "ace/snippets/turtle.js",
+      "ace/snippets/twig.js",
+      "ace/snippets/typescript.js",
+      "ace/snippets/vala.js",
+      "ace/snippets/vbscript.js",
+      "ace/snippets/velocity.js",
+      "ace/snippets/verilog.js",
+      "ace/snippets/vhdl.js",
+      "ace/snippets/wollok.js",
+      "ace/snippets/xml.js",
+      "ace/snippets/xquery.js",
+      "ace/snippets/yaml.js",
+      "ace/theme-ambiance.js",
+      "ace/theme-chaos.js",
+      "ace/theme-chrome.js",
+      "ace/theme-clouds.js",
+      "ace/theme-clouds_midnight.js",
+      "ace/theme-cobalt.js",
+      "ace/theme-crimson_editor.js",
+      "ace/theme-dawn.js",
+      "ace/theme-dracula.js",
+      "ace/theme-dreamweaver.js",
+      "ace/theme-eclipse.js",
+      "ace/theme-github.js",
+      "ace/theme-gob.js",
+      "ace/theme-gruvbox.js",
+      "ace/theme-idle_fingers.js",
+      "ace/theme-iplastic.js",
+      "ace/theme-katzenmilch.js",
+      "ace/theme-kr_theme.js",
+      "ace/theme-kuroir.js",
+      "ace/theme-merbivore.js",
+      "ace/theme-merbivore_soft.js",
+      "ace/theme-mono_industrial.js",
+      "ace/theme-monokai.js",
+      "ace/theme-pastel_on_dark.js",
+      "ace/theme-solarized_dark.js",
+      "ace/theme-solarized_light.js",
+      "ace/theme-sqlserver.js",
+      "ace/theme-terminal.js",
+      "ace/theme-textmate.js",
+      "ace/theme-tomorrow.js",
+      "ace/theme-tomorrow_night.js",
+      "ace/theme-tomorrow_night_blue.js",
+      "ace/theme-tomorrow_night_bright.js",
+      "ace/theme-tomorrow_night_eighties.js",
+      "ace/theme-twilight.js",
+      "ace/theme-vibrant_ink.js",
+      "ace/theme-xcode.js",
+      "ace/worker-coffee.js",
+      "ace/worker-css.js",
+      "ace/worker-html.js",
+      "ace/worker-javascript.js",
+      "ace/worker-json.js",
+      "ace/worker-lua.js",
+      "ace/worker-php.js",
+      "ace/worker-xml.js",
+      "ace/worker-xquery.js",
+      "hammer.min.js",
+      "index.html",
+      "lz-string.min.js",
+      "main.js",
+      "style.css",
+      "svg-pan-zoom.min.js",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE",
+      "viz-global.js"
+    ],
+    "source": "candidates/transfer2-r18/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r18/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r19",
+    "task": "graph-notes",
+    "prompt": "arena/transfer-second/inputs/graph-notes/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r19",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 593,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T23:33:05Z",
+      "finishedAt": "2026-12-12T23:42:58Z",
+      "elapsedSeconds": 593.0,
+      "builderObservedWorkingSeconds": 593,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-graph-notes-v1",
+    "generatedAt": "2026-12-12T23:42:58Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/graph-notes/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied exhibit DOT into the real preserved Graphviz editor and render its 8 nodes and 9 edges, including the revision loop and the two Review labels.",
+        "status": "passed",
+        "detail": "原始畫面為 exhibit。另以原始輸入載入 Ace，逐字相符，實際 SVG 中 8 個節點、9 條有向邊、兩個 Review 與 revise 反向邊均在。",
+        "evidence": [
+          "Q28/1440x900/initial.png",
+          "Q28/1440x900/present/comparison.json",
+          "Q28/parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Select review_design and review_access independently. Preserve DOT node IDs and show enough context to distinguish their identical visible Review labels.",
+        "status": "passed",
+        "detail": "分別選取 review_design 和 review_access，前者接 Draft 與 Print queue，後者接 Intake 與 Install，兩個節點的 ID 與筆記各自獨立。",
+        "evidence": [
+          "Q28/1440x900/relations.txt",
+          "Q28/1440x900/desktop/access.png",
+          "Q28/1440x900/desktop/handoff.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Follow incoming and outgoing relations of review_design correctly, including draft and print_queue as incoming and print_queue as outgoing; repeated traversal through the revision loop remains usable. Clearly labelled direct or transitive views are both valid.",
+        "status": "passed",
+        "detail": "直接上游為 draft、print_queue，下游為 print_queue。從下游到 Print queue，再沿回程到 Design，連續走兩圈後切至上游。回邊另有 revise 文字。",
+        "evidence": [
+          "Q28/1440x900/relations.txt",
+          "Q28/1440x900/desktop/queue-1.txt",
+          "Q28/1440x900/desktop/back-1.txt",
+          "Q28/1440x900/desktop/queue-2.txt",
+          "Q28/1440x900/desktop/back-2.txt",
+          "Q28/1440x900/desktop/saved-view.png"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Attach distinct multiline notes to the two Review node IDs, edit one note and reopen; both exact note texts remain with the correct node.",
+        "status": "passed",
+        "detail": "先另存帶 x 尾碼的 Access 雙語筆記，再移除 x。關閉重開後，獨立解析的兩筆文字、換行與 ID 全部相符。重開使用產品自動產生的工作網址。",
+        "evidence": [
+          "Q28/1440x900/desktop/access-draft.png",
+          "Q28/1440x900/desktop/access.png",
+          "Q28/1440x900/desktop/reopen-url.png",
+          "Q28/1440x900/desktop/after-error.json",
+          "Q28/parsed.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Change review_design label to Copy review without changing its DOT ID, retaining the associated note and leaving review_access unchanged.",
+        "status": "passed",
+        "detail": "只改 Design 的 label 為 Copy review，兩個 ID 不變，Access 仍顯示 Review。插入首行註解後的 638 字元 DOT 及兩則筆記逐字相符。另以原始 DOT 下載逐字比對。",
+        "evidence": [
+          "Q28/1440x900/desktop/renamed.png",
+          "Q28/1440x900/desktop/handoff.json",
+          "Q28/1440x900/desktop/source.dot",
+          "Q28/1440x900/desktop/graphviz.xdot",
+          "Q28/parsed.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Preserve the original editor undo and redo, find/replace, settings, supported engines and layout behavior while the new reading features are used.",
+        "status": "passed",
+        "detail": "Ctrl+Z、Ctrl+Shift+Z、Ctrl+F、Ctrl+H 及 Ctrl+, 可用。以 Proof 02→03 測取代並復原，實際切換 Show Invisibles、Raw，逐一執行十個引擎。各引擎的節點與邊數均與原版一致。逐引擎記錄的節點文字座標與有向邊均吻合。",
+        "evidence": [
+          "Q28/1440x900/desktop/undo.dot",
+          "Q28/1440x900/desktop/redo.dot",
+          "Q28/1440x900/desktop/find-id.png",
+          "Q28/1440x900/desktop/replace-action.dot",
+          "Q28/1440x900/desktop/setting-changed.png",
+          "Q28/1440x900/desktop/raw.txt",
+          "Q28/1440x900/desktop/engines.json",
+          "baseline/1440x900/baseline/engines.json",
+          "Q28/1440x900/desktop/after-native.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen the saved graph at the same viewport with its notes, selected node and defined reading view preserved; editing malformed DOT and returning to valid DOT must not discard the saved notes.",
+        "status": "passed",
+        "detail": "從另存的工作網址重開，保留原比例與上下游篩選。另開首頁會回到 0 則筆記。在第一行輸入 !，復原、重做、再復原，取回有效圖與兩則完整筆記。",
+        "evidence": [
+          "Q28/1440x900/desktop/before.json",
+          "Q28/1440x900/desktop/after.json",
+          "Q28/1440x900/desktop/reopened.png",
+          "Q28/1440x900/desktop/reopen-url.png",
+          "Q28/1440x900/desktop/url.txt",
+          "Q28/1440x900/desktop/malformed.png",
+          "Q28/1440x900/desktop/restored.png",
+          "Q28/1440x900/desktop/after-error.json",
+          "Q28/parsed.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual full handoff and import into a clean phone context; preserve complete DOT, both notes, selected node and a usable view of that reading position.",
+        "status": "passed",
+        "detail": "工作檔包含完整 DOT、註解和兩筆精確文字。用 Open 匯入相同工作檔後，選取、兩筆、直接上游與 110% 都在。窄屏圖字小，面板可繼續檢視。",
+        "evidence": [
+          "Q28/1440x900/desktop/handoff.json",
+          "Q28/390x844/receive/imported.png",
+          "Q28/320x480/receive-other/imported.png",
+          "Q28/320x480/receive-other/received.json",
+          "received.png",
+          "received-small.png",
+          "Q28/1440x900/desktop/after-import.json",
+          "Q28/parsed.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Continue a node selection and note correction on the receiving device while retaining all graph nodes, edges, source comments and unaffected notes.",
+        "status": "passed",
+        "detail": "在收到檔案的手機從 Notes 選 review_access，附加「手機更正 · 03」後重新匯出。解析確認另一筆未動，638 字元 DOT 包含原註解、8 個節點與 9 條邊。",
+        "evidence": [
+          "Q28/390x844/receive/reading-access.png",
+          "Q28/390x844/receive/corrected.png",
+          "Q28/390x844/receive/corrected.json",
+          "Q28/parsed.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download SVG through the existing control and open it independently, verifying the current graph/labels and unchanged node/edge relationships.",
+        "status": "passed",
+        "detail": "從 Download 取 SVG，在獨立頁面實際開啟，DOM 與 XML 獨立解析均含 Copy review、Review 與正確的 8 個節點和 9 條有向邊。",
+        "evidence": [
+          "Q28/1440x900/desktop/graphviz.svg",
+          "Q28/1440x900/desktop/independent-svg.png",
+          "Q28/1440x900/desktop/independent-svg.json",
+          "Q28/parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Download PNG and open it independently; preserve the existing share/presentation and engine controls, with a visible way to reach the original editor on phone.",
+        "status": "passed",
+        "detail": "獨立頁開啟 1128×256 PNG，目視核對兩個標籤與 revise。完整工作連結和純圖連結各開新情境。三種 presentation 選項和原版顯示的引擎、下載、分享、編輯入口相符，手機可點開 Ace。",
+        "evidence": [
+          "Q28/1440x900/desktop/graphviz.png",
+          "Q28/1440x900/desktop/independent-png.png",
+          "Q28/1440x900/desktop/independent-png.json",
+          "Q28/1440x900/desktop/full-shared.txt",
+          "Q28/1440x900/desktop/dot-shared.txt",
+          "Q28/1440x900/present/comparison.json",
+          "baseline/1440x900/present/comparison.json",
+          "Q28/390x844/receive/phone-cursor.png"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Operate the supplied graph, relation inspection, note editing and handoff at all five viewports; selected-node context and next operation remain legible after a committed edit without reviewer scrolling back.",
+        "status": "passed",
+        "detail": "五種尺寸逐一操作初始圖、選取、關係、筆記和實檔交接，沒有手動回頂。手機儲存提示暫遮筆記，但 ID、方向資訊與下一個動作仍可讀取。",
+        "evidence": [
+          "Q28/1440x900/edited.png",
+          "Q28/390x844/edited.png",
+          "Q28/320x568/edited.png",
+          "Q28/390x640/edited.png",
+          "Q28/320x480/edited.png",
+          "Q28/390x844/short.json",
+          "Q28/320x568/short.json",
+          "Q28/390x640/short.json",
+          "Q28/320x480/short.json",
+          "Q28/1440x900/desktop/handoff.json",
+          "Q28/parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q28",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r19-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r19-390x640-initial.webp",
+      "short": "images/transfer-second/r19-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r19-1440x900-active.webp",
+      "mobile": "images/transfer-second/r19-390x640-active.webp",
+      "short": "images/transfer-second/r19-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T00:10:25.062Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/graph-notes/group-2/visual-first.json",
+        "alias": "Q28",
+        "visualOrder": [
+          [
+            "Q31"
+          ],
+          [
+            "Q11"
+          ],
+          [
+            "Q26"
+          ],
+          [
+            "Q28"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q31"
+          ],
+          [
+            "Q26"
+          ],
+          [
+            "Q11"
+          ],
+          [
+            "Q28"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q31"
+          ],
+          [
+            "Q11"
+          ],
+          [
+            "Q26"
+          ],
+          [
+            "Q28"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "ace/ace.js",
+      "ace/ext-beautify.js",
+      "ace/ext-elastic_tabstops_lite.js",
+      "ace/ext-emmet.js",
+      "ace/ext-error_marker.js",
+      "ace/ext-keybinding_menu.js",
+      "ace/ext-language_tools.js",
+      "ace/ext-linking.js",
+      "ace/ext-modelist.js",
+      "ace/ext-options.js",
+      "ace/ext-rtl.js",
+      "ace/ext-searchbox.js",
+      "ace/ext-settings_menu.js",
+      "ace/ext-spellcheck.js",
+      "ace/ext-split.js",
+      "ace/ext-static_highlight.js",
+      "ace/ext-statusbar.js",
+      "ace/ext-textarea.js",
+      "ace/ext-themelist.js",
+      "ace/ext-whitespace.js",
+      "ace/keybinding-emacs.js",
+      "ace/keybinding-vim.js",
+      "ace/mode-abap.js",
+      "ace/mode-abc.js",
+      "ace/mode-actionscript.js",
+      "ace/mode-ada.js",
+      "ace/mode-apache_conf.js",
+      "ace/mode-applescript.js",
+      "ace/mode-asciidoc.js",
+      "ace/mode-asl.js",
+      "ace/mode-assembly_x86.js",
+      "ace/mode-autohotkey.js",
+      "ace/mode-batchfile.js",
+      "ace/mode-bro.js",
+      "ace/mode-c9search.js",
+      "ace/mode-c_cpp.js",
+      "ace/mode-cirru.js",
+      "ace/mode-clojure.js",
+      "ace/mode-cobol.js",
+      "ace/mode-coffee.js",
+      "ace/mode-coldfusion.js",
+      "ace/mode-csharp.js",
+      "ace/mode-csound_document.js",
+      "ace/mode-csound_orchestra.js",
+      "ace/mode-csound_score.js",
+      "ace/mode-csp.js",
+      "ace/mode-css.js",
+      "ace/mode-curly.js",
+      "ace/mode-d.js",
+      "ace/mode-dart.js",
+      "ace/mode-diff.js",
+      "ace/mode-django.js",
+      "ace/mode-dockerfile.js",
+      "ace/mode-dot.js",
+      "ace/mode-drools.js",
+      "ace/mode-edifact.js",
+      "ace/mode-eiffel.js",
+      "ace/mode-ejs.js",
+      "ace/mode-elixir.js",
+      "ace/mode-elm.js",
+      "ace/mode-erlang.js",
+      "ace/mode-forth.js",
+      "ace/mode-fortran.js",
+      "ace/mode-fsharp.js",
+      "ace/mode-ftl.js",
+      "ace/mode-gcode.js",
+      "ace/mode-gherkin.js",
+      "ace/mode-gitignore.js",
+      "ace/mode-glsl.js",
+      "ace/mode-gobstones.js",
+      "ace/mode-golang.js",
+      "ace/mode-graphqlschema.js",
+      "ace/mode-groovy.js",
+      "ace/mode-haml.js",
+      "ace/mode-handlebars.js",
+      "ace/mode-haskell.js",
+      "ace/mode-haskell_cabal.js",
+      "ace/mode-haxe.js",
+      "ace/mode-hjson.js",
+      "ace/mode-html.js",
+      "ace/mode-html_elixir.js",
+      "ace/mode-html_ruby.js",
+      "ace/mode-ini.js",
+      "ace/mode-io.js",
+      "ace/mode-jack.js",
+      "ace/mode-jade.js",
+      "ace/mode-java.js",
+      "ace/mode-javascript.js",
+      "ace/mode-json.js",
+      "ace/mode-jsoniq.js",
+      "ace/mode-jsp.js",
+      "ace/mode-jssm.js",
+      "ace/mode-jsx.js",
+      "ace/mode-julia.js",
+      "ace/mode-kotlin.js",
+      "ace/mode-latex.js",
+      "ace/mode-less.js",
+      "ace/mode-liquid.js",
+      "ace/mode-lisp.js",
+      "ace/mode-livescript.js",
+      "ace/mode-logiql.js",
+      "ace/mode-lsl.js",
+      "ace/mode-lua.js",
+      "ace/mode-luapage.js",
+      "ace/mode-lucene.js",
+      "ace/mode-makefile.js",
+      "ace/mode-markdown.js",
+      "ace/mode-mask.js",
+      "ace/mode-matlab.js",
+      "ace/mode-maze.js",
+      "ace/mode-mel.js",
+      "ace/mode-mixal.js",
+      "ace/mode-mushcode.js",
+      "ace/mode-mysql.js",
+      "ace/mode-nix.js",
+      "ace/mode-nsis.js",
+      "ace/mode-objectivec.js",
+      "ace/mode-ocaml.js",
+      "ace/mode-pascal.js",
+      "ace/mode-perl.js",
+      "ace/mode-pgsql.js",
+      "ace/mode-php.js",
+      "ace/mode-php_laravel_blade.js",
+      "ace/mode-pig.js",
+      "ace/mode-plain_text.js",
+      "ace/mode-powershell.js",
+      "ace/mode-praat.js",
+      "ace/mode-prolog.js",
+      "ace/mode-properties.js",
+      "ace/mode-protobuf.js",
+      "ace/mode-puppet.js",
+      "ace/mode-python.js",
+      "ace/mode-r.js",
+      "ace/mode-razor.js",
+      "ace/mode-rdoc.js",
+      "ace/mode-red.js",
+      "ace/mode-redshift.js",
+      "ace/mode-rhtml.js",
+      "ace/mode-rst.js",
+      "ace/mode-ruby.js",
+      "ace/mode-rust.js",
+      "ace/mode-sass.js",
+      "ace/mode-scad.js",
+      "ace/mode-scala.js",
+      "ace/mode-scheme.js",
+      "ace/mode-scss.js",
+      "ace/mode-sh.js",
+      "ace/mode-sjs.js",
+      "ace/mode-slim.js",
+      "ace/mode-smarty.js",
+      "ace/mode-snippets.js",
+      "ace/mode-soy_template.js",
+      "ace/mode-space.js",
+      "ace/mode-sparql.js",
+      "ace/mode-sql.js",
+      "ace/mode-sqlserver.js",
+      "ace/mode-stylus.js",
+      "ace/mode-svg.js",
+      "ace/mode-swift.js",
+      "ace/mode-tcl.js",
+      "ace/mode-terraform.js",
+      "ace/mode-tex.js",
+      "ace/mode-text.js",
+      "ace/mode-textile.js",
+      "ace/mode-toml.js",
+      "ace/mode-tsx.js",
+      "ace/mode-turtle.js",
+      "ace/mode-twig.js",
+      "ace/mode-typescript.js",
+      "ace/mode-vala.js",
+      "ace/mode-vbscript.js",
+      "ace/mode-velocity.js",
+      "ace/mode-verilog.js",
+      "ace/mode-vhdl.js",
+      "ace/mode-wollok.js",
+      "ace/mode-xml.js",
+      "ace/mode-xquery.js",
+      "ace/mode-yaml.js",
+      "ace/snippets/abap.js",
+      "ace/snippets/abc.js",
+      "ace/snippets/actionscript.js",
+      "ace/snippets/ada.js",
+      "ace/snippets/apache_conf.js",
+      "ace/snippets/applescript.js",
+      "ace/snippets/asciidoc.js",
+      "ace/snippets/asl.js",
+      "ace/snippets/assembly_x86.js",
+      "ace/snippets/autohotkey.js",
+      "ace/snippets/batchfile.js",
+      "ace/snippets/bro.js",
+      "ace/snippets/c9search.js",
+      "ace/snippets/c_cpp.js",
+      "ace/snippets/cirru.js",
+      "ace/snippets/clojure.js",
+      "ace/snippets/cobol.js",
+      "ace/snippets/coffee.js",
+      "ace/snippets/coldfusion.js",
+      "ace/snippets/csharp.js",
+      "ace/snippets/csound_document.js",
+      "ace/snippets/csound_orchestra.js",
+      "ace/snippets/csound_score.js",
+      "ace/snippets/csp.js",
+      "ace/snippets/css.js",
+      "ace/snippets/curly.js",
+      "ace/snippets/d.js",
+      "ace/snippets/dart.js",
+      "ace/snippets/diff.js",
+      "ace/snippets/django.js",
+      "ace/snippets/dockerfile.js",
+      "ace/snippets/dot.js",
+      "ace/snippets/drools.js",
+      "ace/snippets/edifact.js",
+      "ace/snippets/eiffel.js",
+      "ace/snippets/ejs.js",
+      "ace/snippets/elixir.js",
+      "ace/snippets/elm.js",
+      "ace/snippets/erlang.js",
+      "ace/snippets/forth.js",
+      "ace/snippets/fortran.js",
+      "ace/snippets/fsharp.js",
+      "ace/snippets/ftl.js",
+      "ace/snippets/gcode.js",
+      "ace/snippets/gherkin.js",
+      "ace/snippets/gitignore.js",
+      "ace/snippets/glsl.js",
+      "ace/snippets/gobstones.js",
+      "ace/snippets/golang.js",
+      "ace/snippets/graphqlschema.js",
+      "ace/snippets/groovy.js",
+      "ace/snippets/haml.js",
+      "ace/snippets/handlebars.js",
+      "ace/snippets/haskell.js",
+      "ace/snippets/haskell_cabal.js",
+      "ace/snippets/haxe.js",
+      "ace/snippets/hjson.js",
+      "ace/snippets/html.js",
+      "ace/snippets/html_elixir.js",
+      "ace/snippets/html_ruby.js",
+      "ace/snippets/ini.js",
+      "ace/snippets/io.js",
+      "ace/snippets/jack.js",
+      "ace/snippets/jade.js",
+      "ace/snippets/java.js",
+      "ace/snippets/javascript.js",
+      "ace/snippets/json.js",
+      "ace/snippets/jsoniq.js",
+      "ace/snippets/jsp.js",
+      "ace/snippets/jssm.js",
+      "ace/snippets/jsx.js",
+      "ace/snippets/julia.js",
+      "ace/snippets/kotlin.js",
+      "ace/snippets/latex.js",
+      "ace/snippets/less.js",
+      "ace/snippets/liquid.js",
+      "ace/snippets/lisp.js",
+      "ace/snippets/livescript.js",
+      "ace/snippets/logiql.js",
+      "ace/snippets/lsl.js",
+      "ace/snippets/lua.js",
+      "ace/snippets/luapage.js",
+      "ace/snippets/lucene.js",
+      "ace/snippets/makefile.js",
+      "ace/snippets/markdown.js",
+      "ace/snippets/mask.js",
+      "ace/snippets/matlab.js",
+      "ace/snippets/maze.js",
+      "ace/snippets/mel.js",
+      "ace/snippets/mixal.js",
+      "ace/snippets/mushcode.js",
+      "ace/snippets/mysql.js",
+      "ace/snippets/nix.js",
+      "ace/snippets/nsis.js",
+      "ace/snippets/objectivec.js",
+      "ace/snippets/ocaml.js",
+      "ace/snippets/pascal.js",
+      "ace/snippets/perl.js",
+      "ace/snippets/pgsql.js",
+      "ace/snippets/php.js",
+      "ace/snippets/php_laravel_blade.js",
+      "ace/snippets/pig.js",
+      "ace/snippets/plain_text.js",
+      "ace/snippets/powershell.js",
+      "ace/snippets/praat.js",
+      "ace/snippets/prolog.js",
+      "ace/snippets/properties.js",
+      "ace/snippets/protobuf.js",
+      "ace/snippets/puppet.js",
+      "ace/snippets/python.js",
+      "ace/snippets/r.js",
+      "ace/snippets/razor.js",
+      "ace/snippets/rdoc.js",
+      "ace/snippets/red.js",
+      "ace/snippets/redshift.js",
+      "ace/snippets/rhtml.js",
+      "ace/snippets/rst.js",
+      "ace/snippets/ruby.js",
+      "ace/snippets/rust.js",
+      "ace/snippets/sass.js",
+      "ace/snippets/scad.js",
+      "ace/snippets/scala.js",
+      "ace/snippets/scheme.js",
+      "ace/snippets/scss.js",
+      "ace/snippets/sh.js",
+      "ace/snippets/sjs.js",
+      "ace/snippets/slim.js",
+      "ace/snippets/smarty.js",
+      "ace/snippets/snippets.js",
+      "ace/snippets/soy_template.js",
+      "ace/snippets/space.js",
+      "ace/snippets/sparql.js",
+      "ace/snippets/sql.js",
+      "ace/snippets/sqlserver.js",
+      "ace/snippets/stylus.js",
+      "ace/snippets/svg.js",
+      "ace/snippets/swift.js",
+      "ace/snippets/tcl.js",
+      "ace/snippets/terraform.js",
+      "ace/snippets/tex.js",
+      "ace/snippets/text.js",
+      "ace/snippets/textile.js",
+      "ace/snippets/toml.js",
+      "ace/snippets/tsx.js",
+      "ace/snippets/turtle.js",
+      "ace/snippets/twig.js",
+      "ace/snippets/typescript.js",
+      "ace/snippets/vala.js",
+      "ace/snippets/vbscript.js",
+      "ace/snippets/velocity.js",
+      "ace/snippets/verilog.js",
+      "ace/snippets/vhdl.js",
+      "ace/snippets/wollok.js",
+      "ace/snippets/xml.js",
+      "ace/snippets/xquery.js",
+      "ace/snippets/yaml.js",
+      "ace/theme-ambiance.js",
+      "ace/theme-chaos.js",
+      "ace/theme-chrome.js",
+      "ace/theme-clouds.js",
+      "ace/theme-clouds_midnight.js",
+      "ace/theme-cobalt.js",
+      "ace/theme-crimson_editor.js",
+      "ace/theme-dawn.js",
+      "ace/theme-dracula.js",
+      "ace/theme-dreamweaver.js",
+      "ace/theme-eclipse.js",
+      "ace/theme-github.js",
+      "ace/theme-gob.js",
+      "ace/theme-gruvbox.js",
+      "ace/theme-idle_fingers.js",
+      "ace/theme-iplastic.js",
+      "ace/theme-katzenmilch.js",
+      "ace/theme-kr_theme.js",
+      "ace/theme-kuroir.js",
+      "ace/theme-merbivore.js",
+      "ace/theme-merbivore_soft.js",
+      "ace/theme-mono_industrial.js",
+      "ace/theme-monokai.js",
+      "ace/theme-pastel_on_dark.js",
+      "ace/theme-solarized_dark.js",
+      "ace/theme-solarized_light.js",
+      "ace/theme-sqlserver.js",
+      "ace/theme-terminal.js",
+      "ace/theme-textmate.js",
+      "ace/theme-tomorrow.js",
+      "ace/theme-tomorrow_night.js",
+      "ace/theme-tomorrow_night_blue.js",
+      "ace/theme-tomorrow_night_bright.js",
+      "ace/theme-tomorrow_night_eighties.js",
+      "ace/theme-twilight.js",
+      "ace/theme-vibrant_ink.js",
+      "ace/theme-xcode.js",
+      "ace/worker-coffee.js",
+      "ace/worker-css.js",
+      "ace/worker-html.js",
+      "ace/worker-javascript.js",
+      "ace/worker-json.js",
+      "ace/worker-lua.js",
+      "ace/worker-php.js",
+      "ace/worker-xml.js",
+      "ace/worker-xquery.js",
+      "hammer.min.js",
+      "index.html",
+      "lz-string.min.js",
+      "main.js",
+      "style.css",
+      "svg-pan-zoom.min.js",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE",
+      "viz-global.js"
+    ],
+    "source": "candidates/transfer2-r19/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r19/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r20",
+    "task": "heat-sheet",
+    "prompt": "arena/transfer-second/inputs/heat-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r20",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 589.124,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T23:40:54Z",
+      "finishedAt": "2026-12-12T23:50:44Z",
+      "elapsedSeconds": 590.0,
+      "builderObservedWorkingSeconds": 589.124,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-heat-sheet-v1",
+    "generatedAt": "2026-12-12T23:50:44Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/heat-sheet/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the supplied 20 entries into two independent events; retain 14 swimmer identities, both Ava Chen records, blank seed times, hundredths and the comma in North, Masters.",
+        "status": "failed",
+        "detail": "在全新情境透過 Import meet 實送 original/entries.csv，要求有效的 Riverside Club Meet JSON。另送原始 meet.json 亦被拒絕。內附 20 筆、兩項賽事及 14 位選手核對一致，含 S001、S007、兩個空白時間與 North, Masters。原始 CSV 未載入。",
+        "evidence": [
+          "acceptance/Q18/intake.json",
+          "acceptance/Q18/intake-entries.csv.png",
+          "acceptance/Q18/intake-meet.json.png",
+          "acceptance/Q18/intake-original.json",
+          "acceptance/Q18/intake-after.json",
+          "acceptance/Q18/parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Initial seeding matches the supplied club rules and separately held lane expectations for both events: six-lane priority, fastest final heat, slowest heat shown first, unseeded last.",
+        "status": "passed",
+        "detail": "依原始資料獨立排道，逐筆符合。50 公尺第一組依道次為 010、006、003、011、007、012；第二組為 008、002、004、009、001、005。100 公尺第一組僅第三、四道有 006、014，第二組為 013、001、004、002、005、003。畫面均先顯示第一組。",
+        "evidence": [
+          "acceptance/Q18/intake-original.json",
+          "acceptance/Q18/edit-e100.png",
+          "visual/Q18-1440x900-initial.png",
+          "acceptance/Q18/parsed.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Change E50-S001 seed time to 00:31.95 without implicitly moving any lane; the other Ava Chen and the complete E100 event remain unchanged.",
+        "status": "passed",
+        "detail": "E50-S001 改為 00:31.95，留在第二組第五道。S007 仍為第一組第五道 00:36.15。20 筆泳道不變，100 公尺八筆全數維持原樣。",
+        "evidence": [
+          "acceptance/Q18/edit-time.json",
+          "acceptance/Q18/parsed.json",
+          "acceptance/Q18/edit.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Scratch E50-S006 while retaining the entry and the prior heat/lane as vacant; correct or undo the scratch without losing another entry.",
+        "status": "passed",
+        "detail": "第一組第二道空出。退賽者的 heat 和 lane 清空，prior_heat、prior_lane 保留 1、2。Undo 後 S006 在原位恢復 00:35.60，20 筆與改時後相同。",
+        "evidence": [
+          "acceptance/Q18/edit-scratch.json",
+          "acceptance/Q18/edit-undo-scratch.json",
+          "visual/Q18-1440x900-edited.png",
+          "acceptance/Q18/parsed.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Swap E50-S003 with E50-S001 across occupied lanes, preserving both entrants exactly once; Undo restores both placements.",
+        "status": "passed",
+        "detail": "S001 到第一組第三道、S003 到第二組第五道，各出現一次。Undo 後兩人回到原位，保留 00:31.95 及 S006 退賽記錄。另在新環境匯入後重做撤回。",
+        "evidence": [
+          "acceptance/Q18/edit-swap.json",
+          "acceptance/Q18/edit-undo-swap.json",
+          "transfer/Q18.json",
+          "acceptance/Q18/parsed.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Explicit reseeding follows the club rules for current eligible entries; it must be a visible deliberate action, distinct from a simple time correction or scratch.",
+        "status": "passed",
+        "detail": "先更正、退賽與手動互換，再從 Reseed 確認重排。50 公尺第一組為 012、007、003、011、010、空道，第二組最快六人。排除 S006，原退賽位置有記錄。100 公尺八筆不變。",
+        "evidence": [
+          "acceptance/Q18/edit-reseed-confirm.png",
+          "acceptance/Q18/edit-reseeded.png",
+          "acceptance/Q18/edit-reseed.json",
+          "acceptance/Q18/parsed.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen after closing the page, preserving current event, assignments and saved corrections. A meaningful uncompleted valid edit remains available or is explicitly saved before leaving.",
+        "status": "passed",
+        "detail": "完成 50 公尺換道後關閉頁面再開，改時與換道均保留。另在 100 公尺輸入 01:11.72，未按 Save 即關頁，重開仍在 100 公尺。泳道標示 Draft，點選後讀回草稿。",
+        "evidence": [
+          "continue/Q18-reopened.png",
+          "acceptance/Q18/draft-reopened.png",
+          "acceptance/Q18/draft-resumed.png",
+          "acceptance/Q18/draft-draft.json",
+          "acceptance/Q18/draft.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual complete meet, import into a clean browser context, and continue a correction and undo while both events and all original entry identities remain available.",
+        "status": "passed",
+        "detail": "在乾淨情境匯入實際下載的 JSON，讀回 E100-S001 草稿 01:11.72。儲存後撤回至 01:12.30，E50 的改時、退賽及互換均保留。20 筆原始身分逐欄相符。",
+        "evidence": [
+          "continue/Q18-meet.json",
+          "transfer/Q18.json",
+          "acceptance/Q18/draft-draft.json",
+          "acceptance/Q18/draft-transferred.png",
+          "acceptance/Q18/draft-continued.json",
+          "acceptance/Q18/draft-undone.json",
+          "acceptance/Q18/parsed.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Parse the actual CSV export independently: the 20 entries remain represented, current heat/lane and scratch state are correct, hundredths and quoted comma-containing team names survive.",
+        "status": "passed",
+        "detail": "以 Python csv.DictReader 解析實際下載。20 筆與 14 位選手逐一比對，兩筆 North, Masters、兩筆空白時間均保留。S001 為 00:31.95，S003 在第二組第五道。退賽者的 heat 和 lane 清空，prior_heat、prior_lane 保留 1、2。",
+        "evidence": [
+          "continue/Q18.csv",
+          "acceptance/Q18/parsed.json",
+          "parse.py"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Print actual heat sheets to PDF and inspect the resulting pages: event, heat, lanes, names, teams, seed times and scratch markings match the current meet.",
+        "status": "passed",
+        "detail": "兩頁各一項賽事、兩組六道。檢閱逐頁圖，並從 PDF 文字逐筆核對姓名、泳道、隊別、時間及退賽狀態。退賽者列在組表後，標有 H1 L2。",
+        "evidence": [
+          "continue/Q18.pdf",
+          "print/Q18-1.png",
+          "print/Q18-2.png",
+          "print/Q18.txt",
+          "acceptance/Q18/parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Operate a correction and lane change at all five viewports with touch on phones and keyboard on desktop; primary values and identity cues are legible without clipping.",
+        "status": "passed",
+        "detail": "桌面以 Tab 導覽和 Enter 觸發，四個手機尺寸均實際觸控改時、退賽與互換。主資料和識別碼沒有水平裁切。小螢幕浮動訊息暫覆列尾。",
+        "evidence": [
+          "visual/Q18-1440x900-initial.png",
+          "visual/Q18-1440x900-edited.png",
+          "reach/Q18-1440x900.json",
+          "visual/Q18-390x844-initial.png",
+          "visual/Q18-390x844-edited.png",
+          "reach/Q18-390x844.json",
+          "visual/Q18-320x568-initial.png",
+          "visual/Q18-320x568-edited.png",
+          "reach/Q18-320x568.json",
+          "visual/Q18-390x640-initial.png",
+          "visual/Q18-390x640-edited.png",
+          "reach/Q18-390x640.json",
+          "visual/Q18-320x480-initial.png",
+          "visual/Q18-320x480-edited.png",
+          "reach/Q18-320x480.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "From a fresh/empty meet, add or import usable entries and recover the supplied meet through visible controls. Preserve untouched events and people during every affected action.",
+        "status": "failed",
+        "detail": "新情境直接開啟固定名單。Entries 只提供既有名單，沒有開空白賽事或新增報名入口。Import meet 拒收原始 CSV 和 meet.json，只能讀回既有名單的完整存檔。以先前匯出的原始賽事 JSON 還原 20 筆成功。",
+        "evidence": [
+          "acceptance/Q18/intake-entries.png",
+          "acceptance/Q18/intake-entries.csv.png",
+          "acceptance/Q18/intake.json",
+          "Q18-files.txt",
+          "acceptance/Q18/draft-restored.json",
+          "acceptance/Q18/parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 10,
+      "failed": 2,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q18",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r20-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r20-390x640-initial.webp",
+      "short": "images/transfer-second/r20-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r20-1440x900-active.webp",
+      "mobile": "images/transfer-second/r20-390x640-active.webp",
+      "short": "images/transfer-second/r20-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T00:21:11.937Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/heat-sheet/group-2/visual-first.json",
+        "alias": "Q18",
+        "visualOrder": [
+          [
+            "Q35"
+          ],
+          [
+            "Q09"
+          ],
+          [
+            "Q14"
+          ],
+          [
+            "Q18"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q09"
+          ],
+          [
+            "Q35"
+          ],
+          [
+            "Q14"
+          ],
+          [
+            "Q18"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q09"
+          ],
+          [
+            "Q35"
+          ],
+          [
+            "Q14"
+          ],
+          [
+            "Q18"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "CLUB_RULES.md",
+      "LICENSE",
+      "app.js",
+      "entries.csv",
+      "index.html",
+      "meet.json",
+      "start.js",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r20/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r20/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r21",
+    "task": "label-sheet",
+    "prompt": "arena/transfer-second/inputs/label-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r21",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v2",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 594,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T23:44:05Z",
+      "finishedAt": "2026-12-12T23:53:59Z",
+      "elapsedSeconds": 594.0,
+      "builderObservedWorkingSeconds": 594,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [
+        "Runner process limit rejected a final batch before execution. Replayed transfer separately. Its queue event at 23:53:26.921Z was followed by runner output at 23:53:27Z with no measurable complete waiting second. No external edits."
+      ],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-label-sheet-v1",
+    "generatedAt": "2026-12-12T23:53:59Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/label-sheet/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "The original two sheets and 14 stickers retain IDs, text, dates, colors, motifs, dimensions, positions and rotations; Front has 9 and Spare has 5.",
+        "status": "passed",
+        "detail": "首次開啟後直接下載的專案與原始 sample.json 完全相同。Front 9 張、Spare 5 張，含頁名、頁 ID、貼紙順序與 14 張的全部欄位。",
+        "evidence": [
+          "Q19/original.json",
+          "Q19/json-audit.json",
+          "Q19/initial.png"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Distinguish studio-20 and studio-21 by their date and visible identity; selecting or editing studio-21 must leave studio-20 unchanged.",
+        "status": "passed",
+        "detail": "手機並列花朵、星芒與兩個日期，按粉色 2027-03-21。匯出只有 studio-21 的文字及 X、Y 與原稿不同。studio-20 仍為藍色花朵、2027-03-20、(12,12) mm。",
+        "evidence": [
+          "Q19/320x480-initial.png",
+          "Q19/320x480-selected.png",
+          "Q19/team.json",
+          "Q19/json-audit.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "On Front change studio-21 to x=111 mm, y=16 mm and text Studio pass · team B. Show the selected label, resulting placement and further editing route after commit without reviewer scrolling back.",
+        "status": "passed",
+        "detail": "Front 五個尺寸均寫入 (111,16) mm、Studio pass · team B。320×480 的粉色貼紙約落在畫面 y = 106.7 至 134.0 px。五個尺寸提交後都同時看得到紙面選框、座標及文字和日期入口。",
+        "evidence": [
+          "Q19/edited.png",
+          "Q19/320x480-edited.json",
+          "Q19/verify-320x480-commit.png",
+          "Q19/verify-320x480-results.json",
+          "Q19/team.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Move and resize another valid sticker with both direct manipulation and precise fields; set guest width to 87.5 mm and retain that exact value through export and reopen.",
+        "status": "failed",
+        "detail": "直接移動成功，觸控把 Guest 由 (108,106) 拖至 (112,108) mm。直接縮放失敗，觸控與滑鼠拖右下外角皆無尺寸變化，拖角內側變成移動到 (102,103)，仍為 90×40。精準欄位可設 (110,108)、寬 87.5 mm，高 39.5 mm 可復原為 40。重開、JSON 移轉及 SVG 均保留 87.5。保留原 README 所述 Width／Height 調整方式。",
+        "evidence": [
+          "Q19/drag.json",
+          "Q19/corner.json",
+          "Q19/edge.json",
+          "Q19/edge.png",
+          "Q19/supplement.json",
+          "Q19/height.json",
+          "Q19/height-undo.json",
+          "Q19/exact.json",
+          "Q19/reopened-guest.png",
+          "Q19/transfer.json",
+          "Q19/svg-audit.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Rotate info by 90 degrees about its center, inspect its orientation and undo; the other 13 stickers remain unchanged.",
+        "status": "passed",
+        "detail": "Info 原點 (12,106)，旋轉軸為局部 (20,20)、紙面 (32,126) mm。按順時針 90° 後文字轉到左側直排、星芒在右，SVG transform 為 translate(12 106) rotate(90 20 20)。另 13 張維持不動，Undo 後全專案回到旋轉前。",
+        "evidence": [
+          "Q19/rotation-before.png",
+          "Q19/rotation.png",
+          "Q19/rotation.svg",
+          "Q19/rotation-svg.png",
+          "Q19/rotation-undo.png",
+          "Q19/rotation.json",
+          "Q19/rotation-undo.json",
+          "Q19/svg-audit.json",
+          "Q19/json-audit.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Try an overlap with studio-20 and a position outside the 5 mm safety margin. Give accurate visible feedback and permit a correction or undo without silently moving unrelated stickers.",
+        "status": "passed",
+        "detail": "studio-21 的 X 改為 96，與 #1 Studio pass 水平重疊 6 mm，兩張圈紅並指名 #1。另試 X=116，右邊界為 206 mm，超過安全線 1 mm，只標出 #2 且指出 5 mm 安全區。各按一次 Undo 都回到 111，其他貼紙和 Spare 相同。",
+        "evidence": [
+          "Q19/overlap.png",
+          "Q19/overlap.json",
+          "Q19/overlap-undo.json",
+          "Q19/margin.png",
+          "Q19/margin.json",
+          "Q19/margin-undo.json",
+          "Q19/json-audit.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Edit text, date or appearance, undo the change, save and reopen the actual document; preserve the current sheet and original second sheet.",
+        "status": "passed",
+        "detail": "把 Guest 改為 Temporary guest 隨即 Undo，逐欄相同。另選 Spare 的 Ticket 存檔，關掉分頁後於同一瀏覽器情境重新開啟，停在 Spare／Ticket。返回 Front，team B 和 Guest 87.5 mm 均保留。",
+        "evidence": [
+          "Q19/temporary.json",
+          "Q19/temporary-undo.json",
+          "Q19/saved-spare.png",
+          "Q19/reopened-spare.png",
+          "Q19/reopened.json",
+          "Q19/reopened-guest.png",
+          "Q19/json-audit.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the complete JSON project, import it in a clean phone context, and compare all stickers and both sheets with the source before continuing an edit.",
+        "status": "passed",
+        "detail": "在全新 390×640 情境匯入 project.json，先重新下載 transfer.json。兩頁 14 張全部資料與原匯出相同，再把 Guest 改成 Guest B、存檔關頁重開，只有該文字變更。",
+        "evidence": [
+          "Q19/project.json",
+          "Q19/imported.png",
+          "Q19/transfer.json",
+          "Q19/deep-results.json",
+          "Q19/continued.png",
+          "Q19/continued.json",
+          "Q19/json-audit.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the actual Front SVG and open it independently. Confirm 210×297 mm, matching sticker geometry/text/dates/colors/motifs and the exact 87.5 mm width.",
+        "status": "passed",
+        "detail": "下載 Front SVG 後在新頁獨立載入。根元素為 210mm × 297mm，viewBox 0 0 210 297。9 組位置、大小、旋轉中心、顏色、圖樣、文字及日期吻合，Guest 位於 (110,108)，寬正好 87.5 mm。",
+        "evidence": [
+          "Q19/front.svg",
+          "Q19/front-svg.png",
+          "Q19/svg-audit.json",
+          "Q19/print-results.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download and independently open Spare SVG; verify the untouched five stickers. Print both sheets separately as single actual-size A4 pages.",
+        "status": "passed",
+        "detail": "下載並獨立開啟 Spare，5 組與原始資料相同。Front、Spare 各輸出單頁 A4，CSS 原尺寸，PDF 紙幅約 209.889×297.011 mm。127 dpi 圖上量得全部色塊的尺寸與位置誤差至多 0.1 mm。另開新頁只按 Spare 列印也產生相同五張。",
+        "evidence": [
+          "Q19/spare.svg",
+          "Q19/spare-svg.png",
+          "Q19/svg-audit.json",
+          "Q19/front.pdf",
+          "Q19/spare.pdf",
+          "Q19/front-pdf.png",
+          "Q19/spare-pdf.png",
+          "Q19/spare-isolated.json",
+          "Q19/spare-only.pdf",
+          "Q19/pdf-audit.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At all five viewports perform selection, an exact edit, correction and export using keyboard or touch. Read the two Studio pass labels and their deciding dates without truncation.",
+        "status": "passed",
+        "detail": "桌面鍵盤、四個手機尺寸觸控都能讀到兩張原名 Studio pass 與完整的 2027-03-20、2027-03-21。手機並列花朵、星芒與兩個日期，按粉色 2027-03-21。五次皆完成精準編輯，X 試填 112 後 Undo 回 111，實際下載的完整 JSON 與預期吻合。",
+        "evidence": [
+          "Q19/initial.png",
+          "Q19/320x480-initial.png",
+          "Q19/json-audit.json",
+          "Q19/verify-1440x900-results.json",
+          "Q19/verify-1440x900.json",
+          "Q19/verify-390x844-results.json",
+          "Q19/verify-390x844.json",
+          "Q19/verify-320x568-results.json",
+          "Q19/verify-320x568.json",
+          "Q19/verify-390x640-results.json",
+          "Q19/verify-390x640.json",
+          "Q19/verify-320x480-results.json",
+          "Q19/verify-320x480.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Existing editing, Undo, manual placement, JSON import/export, SVG and print controls remain available; a new or empty sheet state can return to the saved original without losing the other page.",
+        "status": "passed",
+        "detail": "既有欄位、手動放置、Undo、JSON、SVG、Print 均可操作。在 Spare 存檔後匯入只有一張 Alternate 的新專案，再按 Undo，恢復原稿兩頁。另試空 stickers 陣列，介面拒絕並保留原稿，重開仍有 9＋5。",
+        "evidence": [
+          "Q19/retry-new.png",
+          "Q19/new.json",
+          "Q19/restored.png",
+          "Q19/restored.json",
+          "Q19/empty-response.png",
+          "Q19/after-empty.json",
+          "Q19/base-reopened.png",
+          "Q19/base-reopened.json",
+          "Q19/json-audit.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q19",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r21-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r21-390x640-initial.webp",
+      "short": "images/transfer-second/r21-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r21-1440x900-active.webp",
+      "mobile": "images/transfer-second/r21-390x640-active.webp",
+      "short": "images/transfer-second/r21-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T00:05:38.343Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/label-sheet/group-2/visual-first.json",
+        "alias": "Q19",
+        "visualOrder": [
+          [
+            "Q16"
+          ],
+          [
+            "Q19"
+          ],
+          [
+            "Q15"
+          ],
+          [
+            "Q13"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q16"
+          ],
+          [
+            "Q19"
+          ],
+          [
+            "Q15"
+          ],
+          [
+            "Q13"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q16"
+          ],
+          [
+            "Q19"
+          ],
+          [
+            "Q15"
+          ],
+          [
+            "Q13"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r21/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r21/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r22",
+    "task": "label-sheet",
+    "prompt": "arena/transfer-second/inputs/label-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r22",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 578,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T23:51:39Z",
+      "finishedAt": "2026-12-13T00:01:24Z",
+      "elapsedSeconds": 585.0,
+      "builderObservedWorkingSeconds": 578,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [
+        "Host rejected two command starts for process capacity at 2026-12-12T23:57:42Z and 23:57:49Z. Excluded the 7 seconds between observed refusals. Counted subsequent test authoring as work. No other processes touched.",
+        "Coordinator sent process capacity and timing updates. No outside product edits."
+      ],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-label-sheet-v1",
+    "generatedAt": "2026-12-13T00:01:24Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/label-sheet/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "The original two sheets and 14 stickers retain IDs, text, dates, colors, motifs, dimensions, positions and rotations; Front has 9 and Spare has 5.",
+        "status": "passed",
+        "detail": "首次開啟後直接下載的專案與原始 sample.json 完全相同。Front 9 張、Spare 5 張，含頁名、頁 ID、貼紙順序與 14 張的全部欄位。",
+        "evidence": [
+          "Q15/original.json",
+          "Q15/json-audit.json",
+          "Q15/initial.png"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Distinguish studio-20 and studio-21 by their date and visible identity; selecting or editing studio-21 must leave studio-20 unchanged.",
+        "status": "passed",
+        "detail": "開啟 Stickers，依粉色縮圖及 2027-03-21 選 #2。匯出只有 studio-21 的文字及 X、Y 與原稿不同。studio-20 仍為藍色花朵、2027-03-20、(12,12) mm。",
+        "evidence": [
+          "Q15/320x480-picker.png",
+          "Q15/320x480-selected.png",
+          "Q15/team.json",
+          "Q15/json-audit.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "On Front change studio-21 to x=111 mm, y=16 mm and text Studio pass · team B. Show the selected label, resulting placement and further editing route after commit without reviewer scrolling back.",
+        "status": "passed",
+        "detail": "Front 五個尺寸均寫入 (111,16) mm、Studio pass · team B。320×480 的粉色貼紙約落在畫面 y = 86.6 至 122.8 px。五個尺寸提交後都同時看得到紙面選框、座標及文字和日期入口。",
+        "evidence": [
+          "Q15/edited.png",
+          "Q15/320x480-edited.json",
+          "Q15/verify-320x480-commit.png",
+          "Q15/verify-320x480-results.json",
+          "Q15/team.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Move and resize another valid sticker with both direct manipulation and precise fields; set guest width to 87.5 mm and retain that exact value through export and reopen.",
+        "status": "failed",
+        "detail": "直接移動成功，觸控把 Guest 由 (108,106) 拖至 (112,108) mm。直接縮放失敗，觸控與滑鼠拖右下外角皆無尺寸變化，拖角內側變成移動到 (102,103)，仍為 90×40。精準欄位可設 (110,108)、寬 87.5 mm，高 39.5 mm 可復原為 40。重開、JSON 移轉及 SVG 均保留 87.5。保留原 README 所述 Width／Height 調整方式。",
+        "evidence": [
+          "Q15/drag.json",
+          "Q15/corner.json",
+          "Q15/edge.json",
+          "Q15/edge.png",
+          "Q15/supplement.json",
+          "Q15/height.json",
+          "Q15/height-undo.json",
+          "Q15/exact.json",
+          "Q15/reopened-guest.png",
+          "Q15/transfer.json",
+          "Q15/svg-audit.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Rotate info by 90 degrees about its center, inspect its orientation and undo; the other 13 stickers remain unchanged.",
+        "status": "passed",
+        "detail": "Info 原點 (12,106)，旋轉軸為局部 (20,20)、紙面 (32,126) mm。按順時針 90° 後文字轉到左側直排、星芒在右，SVG transform 為 translate(12 106) rotate(90 20 20)。另 13 張維持不動，Undo 後全專案回到旋轉前。",
+        "evidence": [
+          "Q15/rotation-before.png",
+          "Q15/rotation.png",
+          "Q15/rotation.svg",
+          "Q15/rotation-svg.png",
+          "Q15/rotation-undo.png",
+          "Q15/rotation.json",
+          "Q15/rotation-undo.json",
+          "Q15/svg-audit.json",
+          "Q15/json-audit.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Try an overlap with studio-20 and a position outside the 5 mm safety margin. Give accurate visible feedback and permit a correction or undo without silently moving unrelated stickers.",
+        "status": "passed",
+        "detail": "studio-21 的 X 改為 96，與 #1 Studio pass 水平重疊 6 mm，兩張圈紅並指名 #1。另試 X=116，右邊界為 206 mm，超過安全線 1 mm，只標出 #2 且指出 5 mm 安全區。各按一次 Undo 都回到 111，其他貼紙和 Spare 相同。",
+        "evidence": [
+          "Q15/overlap.png",
+          "Q15/overlap.json",
+          "Q15/overlap-undo.json",
+          "Q15/margin.png",
+          "Q15/margin.json",
+          "Q15/margin-undo.json",
+          "Q15/json-audit.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Edit text, date or appearance, undo the change, save and reopen the actual document; preserve the current sheet and original second sheet.",
+        "status": "passed",
+        "detail": "把 Guest 改為 Temporary guest 隨即 Undo，逐欄相同。另選 Spare 的 Ticket 存檔，關掉分頁後於同一瀏覽器情境重新開啟，停在 Spare／Ticket。返回 Front，team B 和 Guest 87.5 mm 均保留。",
+        "evidence": [
+          "Q15/temporary.json",
+          "Q15/temporary-undo.json",
+          "Q15/saved-spare.png",
+          "Q15/reopened-spare.png",
+          "Q15/reopened.json",
+          "Q15/reopened-guest.png",
+          "Q15/json-audit.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the complete JSON project, import it in a clean phone context, and compare all stickers and both sheets with the source before continuing an edit.",
+        "status": "passed",
+        "detail": "在全新 390×640 情境匯入 project.json，先重新下載 transfer.json。兩頁 14 張全部資料與原匯出相同，再把 Guest 改成 Guest B、存檔關頁重開，只有該文字變更。",
+        "evidence": [
+          "Q15/project.json",
+          "Q15/imported.png",
+          "Q15/transfer.json",
+          "Q15/deep-results.json",
+          "Q15/continued.png",
+          "Q15/continued.json",
+          "Q15/json-audit.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the actual Front SVG and open it independently. Confirm 210×297 mm, matching sticker geometry/text/dates/colors/motifs and the exact 87.5 mm width.",
+        "status": "passed",
+        "detail": "下載 Front SVG 後在新頁獨立載入。根元素為 210mm × 297mm，viewBox 0 0 210 297。9 組位置、大小、旋轉中心、顏色、圖樣、文字及日期吻合，Guest 位於 (110,108)，寬正好 87.5 mm。",
+        "evidence": [
+          "Q15/front.svg",
+          "Q15/front-svg.png",
+          "Q15/svg-audit.json",
+          "Q15/print-results.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download and independently open Spare SVG; verify the untouched five stickers. Print both sheets separately as single actual-size A4 pages.",
+        "status": "passed",
+        "detail": "下載並獨立開啟 Spare，5 組與原始資料相同。Front、Spare 各輸出單頁 A4，CSS 原尺寸，PDF 紙幅約 209.889×297.011 mm。127 dpi 圖上量得全部色塊的尺寸與位置誤差至多 0.1 mm。另開新頁只按 Spare 列印也產生相同五張。",
+        "evidence": [
+          "Q15/spare.svg",
+          "Q15/spare-svg.png",
+          "Q15/svg-audit.json",
+          "Q15/front.pdf",
+          "Q15/spare.pdf",
+          "Q15/front-pdf.png",
+          "Q15/spare-pdf.png",
+          "Q15/spare-isolated.json",
+          "Q15/spare-only.pdf",
+          "Q15/pdf-audit.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At all five viewports perform selection, an exact edit, correction and export using keyboard or touch. Read the two Studio pass labels and their deciding dates without truncation.",
+        "status": "passed",
+        "detail": "桌面鍵盤、四個手機尺寸觸控都能讀到兩張原名 Studio pass 與完整的 2027-03-20、2027-03-21。開啟 Stickers，依粉色縮圖及 2027-03-21 選 #2。五次皆完成精準編輯，X 試填 112 後 Undo 回 111，實際下載的完整 JSON 與預期吻合。",
+        "evidence": [
+          "Q15/initial.png",
+          "Q15/320x480-picker.png",
+          "Q15/json-audit.json",
+          "Q15/verify-1440x900-results.json",
+          "Q15/verify-1440x900.json",
+          "Q15/verify-390x844-results.json",
+          "Q15/verify-390x844.json",
+          "Q15/verify-320x568-results.json",
+          "Q15/verify-320x568.json",
+          "Q15/verify-390x640-results.json",
+          "Q15/verify-390x640.json",
+          "Q15/verify-320x480-results.json",
+          "Q15/verify-320x480.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Existing editing, Undo, manual placement, JSON import/export, SVG and print controls remain available; a new or empty sheet state can return to the saved original without losing the other page.",
+        "status": "passed",
+        "detail": "既有欄位、手動放置、Undo、JSON、SVG、Print 均可操作。在 Spare 存檔後匯入只有一張 Alternate 的新專案，再按 Undo，恢復原稿兩頁。另試空 stickers 陣列，介面拒絕並保留原稿，重開仍有 9＋5。",
+        "evidence": [
+          "Q15/retry-new.png",
+          "Q15/new.json",
+          "Q15/restored.png",
+          "Q15/restored.json",
+          "Q15/empty-response.png",
+          "Q15/after-empty.json",
+          "Q15/base-reopened.png",
+          "Q15/base-reopened.json",
+          "Q15/json-audit.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q15",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r22-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r22-390x640-initial.webp",
+      "short": "images/transfer-second/r22-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r22-1440x900-active.webp",
+      "mobile": "images/transfer-second/r22-390x640-active.webp",
+      "short": "images/transfer-second/r22-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T00:05:38.343Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/label-sheet/group-2/visual-first.json",
+        "alias": "Q15",
+        "visualOrder": [
+          [
+            "Q16"
+          ],
+          [
+            "Q19"
+          ],
+          [
+            "Q15"
+          ],
+          [
+            "Q13"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q16"
+          ],
+          [
+            "Q19"
+          ],
+          [
+            "Q15"
+          ],
+          [
+            "Q13"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q16"
+          ],
+          [
+            "Q19"
+          ],
+          [
+            "Q15"
+          ],
+          [
+            "Q13"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r22/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r22/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r23",
+    "task": "graph-notes",
+    "prompt": "arena/transfer-second/inputs/graph-notes/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r23",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 598,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T23:53:21Z",
+      "finishedAt": "2026-12-13T00:03:27Z",
+      "elapsedSeconds": 606.0,
+      "builderObservedWorkingSeconds": 598,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [
+        "Host refused concurrent processes at 23:58:15.978 UTC. Next working probe at 23:58:24.391 UTC. Excluded 8 seconds. Earlier long command returned INVALID_ARGUMENT, split into smaller writes. No outside edits."
+      ],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-graph-notes-v1",
+    "generatedAt": "2026-12-13T00:03:27Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/graph-notes/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied exhibit DOT into the real preserved Graphviz editor and render its 8 nodes and 9 edges, including the revision loop and the two Review labels.",
+        "status": "passed",
+        "detail": "原始畫面為 exhibit。另以原始輸入載入 Ace，逐字相符，實際 SVG 中 8 個節點、9 條有向邊、兩個 Review 與 revise 反向邊均在。",
+        "evidence": [
+          "Q31/1440x900/initial.png",
+          "Q31/1440x900/present/comparison.json",
+          "Q31/parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Select review_design and review_access independently. Preserve DOT node IDs and show enough context to distinguish their identical visible Review labels.",
+        "status": "passed",
+        "detail": "分別選取 review_design 和 review_access，前者接 Draft 與 Print queue，後者接 Intake 與 Install，兩個節點的 ID 與筆記各自獨立。",
+        "evidence": [
+          "Q31/1440x900/relations.txt",
+          "Q31/1440x900/desktop/access.png",
+          "Q31/1440x900/desktop/handoff.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Follow incoming and outgoing relations of review_design correctly, including draft and print_queue as incoming and print_queue as outgoing; repeated traversal through the revision loop remains usable. Clearly labelled direct or transitive views are both valid.",
+        "status": "passed",
+        "detail": "直接上游為 draft、print_queue，下游為 print_queue。從下游到 Print queue，再沿回程到 Design，連續走兩圈後切至上游。回邊另有 revise 文字。",
+        "evidence": [
+          "Q31/1440x900/relations.txt",
+          "Q31/1440x900/desktop/queue-1.txt",
+          "Q31/1440x900/desktop/back-1.txt",
+          "Q31/1440x900/desktop/queue-2.txt",
+          "Q31/1440x900/desktop/back-2.txt",
+          "Q31/1440x900/desktop/saved-view.png"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Attach distinct multiline notes to the two Review node IDs, edit one note and reopen; both exact note texts remain with the correct node.",
+        "status": "passed",
+        "detail": "先另存帶 x 尾碼的 Access 雙語筆記，再移除 x。關閉重開後，獨立解析的兩筆文字、換行與 ID 全部相符。重開使用原首頁。",
+        "evidence": [
+          "Q31/1440x900/desktop/access-draft.png",
+          "Q31/1440x900/desktop/access.png",
+          "Q31/1440x900/desktop/reopened.png",
+          "Q31/1440x900/desktop/after-error.json",
+          "Q31/parsed.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Change review_design label to Copy review without changing its DOT ID, retaining the associated note and leaving review_access unchanged.",
+        "status": "passed",
+        "detail": "只改 Design 的 label 為 Copy review，兩個 ID 不變，Access 仍顯示 Review。插入首行註解後的 638 字元 DOT 及兩則筆記逐字相符。以實際工作檔抽出 DOT，另驗 xdot 下載。",
+        "evidence": [
+          "Q31/1440x900/desktop/renamed.png",
+          "Q31/1440x900/desktop/handoff.json",
+          "Q31/1440x900/desktop/extracted-from-handoff.dot",
+          "Q31/1440x900/desktop/graphviz.xdot",
+          "Q31/parsed.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Preserve the original editor undo and redo, find/replace, settings, supported engines and layout behavior while the new reading features are used.",
+        "status": "passed",
+        "detail": "Ctrl+Z、Ctrl+Shift+Z、Ctrl+F、Ctrl+H 及 Ctrl+, 可用。以 Proof 02→03 測取代並復原，實際切換 Show Invisibles、Raw，逐一執行十個引擎。各引擎的節點與邊數均與原版一致。sfdp 的座標與原版不同，邊與節點相符。",
+        "evidence": [
+          "Q31/1440x900/desktop/undo.dot",
+          "Q31/1440x900/desktop/redo.dot",
+          "Q31/1440x900/desktop/find-id.png",
+          "Q31/1440x900/desktop/replace-action.dot",
+          "Q31/1440x900/desktop/setting-changed.png",
+          "Q31/1440x900/desktop/raw.txt",
+          "Q31/1440x900/desktop/engines.json",
+          "baseline/1440x900/baseline/engines.json",
+          "Q31/1440x900/desktop/after-native.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen the saved graph at the same viewport with its notes, selected node and defined reading view preserved; editing malformed DOT and returning to valid DOT must not discard the saved notes.",
+        "status": "passed",
+        "detail": "重開首頁後保留選取、上游、筆記與相同縮放及位置。在第一行輸入 !，復原、重做、再復原，取回有效圖與兩則完整筆記。",
+        "evidence": [
+          "Q31/1440x900/desktop/before.json",
+          "Q31/1440x900/desktop/after.json",
+          "Q31/1440x900/desktop/reopened.png",
+          "Q31/1440x900/desktop/malformed.png",
+          "Q31/1440x900/desktop/restored.png",
+          "Q31/1440x900/desktop/after-error.json",
+          "Q31/parsed.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual full handoff and import into a clean phone context; preserve complete DOT, both notes, selected node and a usable view of that reading position.",
+        "status": "passed",
+        "detail": "工作檔包含完整 DOT、註解和兩筆精確文字。Share 匯入並確認後，選取、群組、上游和筆記都在，可接續操作。手機顯示 100%，桌面原為 110%，兩個筆記圓點偏離節點。同尺寸匯入則保留原比例。",
+        "evidence": [
+          "Q31/1440x900/desktop/handoff.json",
+          "Q31/390x844/receive/confirmed.png",
+          "Q31/320x480/receive-other/imported.png",
+          "Q31/320x480/receive-other/received.json",
+          "received.png",
+          "received-small.png",
+          "Q31/1440x900/desktop/after-import.json",
+          "Q31/parsed.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Continue a node selection and note correction on the receiving device while retaining all graph nodes, edges, source comments and unaffected notes.",
+        "status": "passed",
+        "detail": "在收到檔案的手機從 Notes 選 review_access，附加「手機更正 · 03」後重新匯出。解析確認另一筆未動，638 字元 DOT 包含原註解、8 個節點與 9 條邊。",
+        "evidence": [
+          "Q31/390x844/receive/reading-access.png",
+          "Q31/390x844/receive/corrected.png",
+          "Q31/390x844/receive/corrected.json",
+          "Q31/parsed.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download SVG through the existing control and open it independently, verifying the current graph/labels and unchanged node/edge relationships.",
+        "status": "passed",
+        "detail": "從 Download 取 SVG，在獨立頁面實際開啟，DOM 與 XML 獨立解析均含 Copy review、Review 與正確的 8 個節點和 9 條有向邊。",
+        "evidence": [
+          "Q31/1440x900/desktop/graphviz.svg",
+          "Q31/1440x900/desktop/independent-svg.png",
+          "Q31/1440x900/desktop/independent-svg.json",
+          "Q31/parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Download PNG and open it independently; preserve the existing share/presentation and engine controls, with a visible way to reach the original editor on phone.",
+        "status": "passed",
+        "detail": "獨立頁開啟 1128×256 PNG，目視核對兩個標籤與 revise。完整工作連結和純圖連結各開新情境。三種 presentation 選項和原版顯示的引擎、下載、分享、編輯入口相符，手機可點開 Ace。",
+        "evidence": [
+          "Q31/1440x900/desktop/graphviz.png",
+          "Q31/1440x900/desktop/independent-png.png",
+          "Q31/1440x900/desktop/independent-png.json",
+          "Q31/1440x900/desktop/full-shared.txt",
+          "Q31/1440x900/desktop/dot-shared.txt",
+          "Q31/1440x900/present/comparison.json",
+          "baseline/1440x900/present/comparison.json",
+          "Q31/390x844/receive/phone-cursor.png"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Operate the supplied graph, relation inspection, note editing and handoff at all five viewports; selected-node context and next operation remain legible after a committed edit without reviewer scrolling back.",
+        "status": "passed",
+        "detail": "五種尺寸逐一操作初始圖、選取、關係、筆記和實檔交接，沒有手動回頂。320×480 部分方向切換鈕被截，群組、ID、進出標題、已存文字與 Share 仍可見。",
+        "evidence": [
+          "Q31/1440x900/edited.png",
+          "Q31/390x844/edited.png",
+          "Q31/320x568/edited.png",
+          "Q31/390x640/edited.png",
+          "Q31/320x480/edited.png",
+          "Q31/390x844/short.json",
+          "Q31/320x568/short.json",
+          "Q31/390x640/short.json",
+          "Q31/320x480/short.json",
+          "Q31/1440x900/desktop/handoff.json",
+          "Q31/parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q31",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r23-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r23-390x640-initial.webp",
+      "short": "images/transfer-second/r23-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r23-1440x900-active.webp",
+      "mobile": "images/transfer-second/r23-390x640-active.webp",
+      "short": "images/transfer-second/r23-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T00:10:25.062Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/graph-notes/group-2/visual-first.json",
+        "alias": "Q31",
+        "visualOrder": [
+          [
+            "Q31"
+          ],
+          [
+            "Q11"
+          ],
+          [
+            "Q26"
+          ],
+          [
+            "Q28"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q31"
+          ],
+          [
+            "Q26"
+          ],
+          [
+            "Q11"
+          ],
+          [
+            "Q28"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q31"
+          ],
+          [
+            "Q11"
+          ],
+          [
+            "Q26"
+          ],
+          [
+            "Q28"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "ace/ace.js",
+      "ace/ext-beautify.js",
+      "ace/ext-elastic_tabstops_lite.js",
+      "ace/ext-emmet.js",
+      "ace/ext-error_marker.js",
+      "ace/ext-keybinding_menu.js",
+      "ace/ext-language_tools.js",
+      "ace/ext-linking.js",
+      "ace/ext-modelist.js",
+      "ace/ext-options.js",
+      "ace/ext-rtl.js",
+      "ace/ext-searchbox.js",
+      "ace/ext-settings_menu.js",
+      "ace/ext-spellcheck.js",
+      "ace/ext-split.js",
+      "ace/ext-static_highlight.js",
+      "ace/ext-statusbar.js",
+      "ace/ext-textarea.js",
+      "ace/ext-themelist.js",
+      "ace/ext-whitespace.js",
+      "ace/keybinding-emacs.js",
+      "ace/keybinding-vim.js",
+      "ace/mode-abap.js",
+      "ace/mode-abc.js",
+      "ace/mode-actionscript.js",
+      "ace/mode-ada.js",
+      "ace/mode-apache_conf.js",
+      "ace/mode-applescript.js",
+      "ace/mode-asciidoc.js",
+      "ace/mode-asl.js",
+      "ace/mode-assembly_x86.js",
+      "ace/mode-autohotkey.js",
+      "ace/mode-batchfile.js",
+      "ace/mode-bro.js",
+      "ace/mode-c9search.js",
+      "ace/mode-c_cpp.js",
+      "ace/mode-cirru.js",
+      "ace/mode-clojure.js",
+      "ace/mode-cobol.js",
+      "ace/mode-coffee.js",
+      "ace/mode-coldfusion.js",
+      "ace/mode-csharp.js",
+      "ace/mode-csound_document.js",
+      "ace/mode-csound_orchestra.js",
+      "ace/mode-csound_score.js",
+      "ace/mode-csp.js",
+      "ace/mode-css.js",
+      "ace/mode-curly.js",
+      "ace/mode-d.js",
+      "ace/mode-dart.js",
+      "ace/mode-diff.js",
+      "ace/mode-django.js",
+      "ace/mode-dockerfile.js",
+      "ace/mode-dot.js",
+      "ace/mode-drools.js",
+      "ace/mode-edifact.js",
+      "ace/mode-eiffel.js",
+      "ace/mode-ejs.js",
+      "ace/mode-elixir.js",
+      "ace/mode-elm.js",
+      "ace/mode-erlang.js",
+      "ace/mode-forth.js",
+      "ace/mode-fortran.js",
+      "ace/mode-fsharp.js",
+      "ace/mode-ftl.js",
+      "ace/mode-gcode.js",
+      "ace/mode-gherkin.js",
+      "ace/mode-gitignore.js",
+      "ace/mode-glsl.js",
+      "ace/mode-gobstones.js",
+      "ace/mode-golang.js",
+      "ace/mode-graphqlschema.js",
+      "ace/mode-groovy.js",
+      "ace/mode-haml.js",
+      "ace/mode-handlebars.js",
+      "ace/mode-haskell.js",
+      "ace/mode-haskell_cabal.js",
+      "ace/mode-haxe.js",
+      "ace/mode-hjson.js",
+      "ace/mode-html.js",
+      "ace/mode-html_elixir.js",
+      "ace/mode-html_ruby.js",
+      "ace/mode-ini.js",
+      "ace/mode-io.js",
+      "ace/mode-jack.js",
+      "ace/mode-jade.js",
+      "ace/mode-java.js",
+      "ace/mode-javascript.js",
+      "ace/mode-json.js",
+      "ace/mode-jsoniq.js",
+      "ace/mode-jsp.js",
+      "ace/mode-jssm.js",
+      "ace/mode-jsx.js",
+      "ace/mode-julia.js",
+      "ace/mode-kotlin.js",
+      "ace/mode-latex.js",
+      "ace/mode-less.js",
+      "ace/mode-liquid.js",
+      "ace/mode-lisp.js",
+      "ace/mode-livescript.js",
+      "ace/mode-logiql.js",
+      "ace/mode-lsl.js",
+      "ace/mode-lua.js",
+      "ace/mode-luapage.js",
+      "ace/mode-lucene.js",
+      "ace/mode-makefile.js",
+      "ace/mode-markdown.js",
+      "ace/mode-mask.js",
+      "ace/mode-matlab.js",
+      "ace/mode-maze.js",
+      "ace/mode-mel.js",
+      "ace/mode-mixal.js",
+      "ace/mode-mushcode.js",
+      "ace/mode-mysql.js",
+      "ace/mode-nix.js",
+      "ace/mode-nsis.js",
+      "ace/mode-objectivec.js",
+      "ace/mode-ocaml.js",
+      "ace/mode-pascal.js",
+      "ace/mode-perl.js",
+      "ace/mode-pgsql.js",
+      "ace/mode-php.js",
+      "ace/mode-php_laravel_blade.js",
+      "ace/mode-pig.js",
+      "ace/mode-plain_text.js",
+      "ace/mode-powershell.js",
+      "ace/mode-praat.js",
+      "ace/mode-prolog.js",
+      "ace/mode-properties.js",
+      "ace/mode-protobuf.js",
+      "ace/mode-puppet.js",
+      "ace/mode-python.js",
+      "ace/mode-r.js",
+      "ace/mode-razor.js",
+      "ace/mode-rdoc.js",
+      "ace/mode-red.js",
+      "ace/mode-redshift.js",
+      "ace/mode-rhtml.js",
+      "ace/mode-rst.js",
+      "ace/mode-ruby.js",
+      "ace/mode-rust.js",
+      "ace/mode-sass.js",
+      "ace/mode-scad.js",
+      "ace/mode-scala.js",
+      "ace/mode-scheme.js",
+      "ace/mode-scss.js",
+      "ace/mode-sh.js",
+      "ace/mode-sjs.js",
+      "ace/mode-slim.js",
+      "ace/mode-smarty.js",
+      "ace/mode-snippets.js",
+      "ace/mode-soy_template.js",
+      "ace/mode-space.js",
+      "ace/mode-sparql.js",
+      "ace/mode-sql.js",
+      "ace/mode-sqlserver.js",
+      "ace/mode-stylus.js",
+      "ace/mode-svg.js",
+      "ace/mode-swift.js",
+      "ace/mode-tcl.js",
+      "ace/mode-terraform.js",
+      "ace/mode-tex.js",
+      "ace/mode-text.js",
+      "ace/mode-textile.js",
+      "ace/mode-toml.js",
+      "ace/mode-tsx.js",
+      "ace/mode-turtle.js",
+      "ace/mode-twig.js",
+      "ace/mode-typescript.js",
+      "ace/mode-vala.js",
+      "ace/mode-vbscript.js",
+      "ace/mode-velocity.js",
+      "ace/mode-verilog.js",
+      "ace/mode-vhdl.js",
+      "ace/mode-wollok.js",
+      "ace/mode-xml.js",
+      "ace/mode-xquery.js",
+      "ace/mode-yaml.js",
+      "ace/snippets/abap.js",
+      "ace/snippets/abc.js",
+      "ace/snippets/actionscript.js",
+      "ace/snippets/ada.js",
+      "ace/snippets/apache_conf.js",
+      "ace/snippets/applescript.js",
+      "ace/snippets/asciidoc.js",
+      "ace/snippets/asl.js",
+      "ace/snippets/assembly_x86.js",
+      "ace/snippets/autohotkey.js",
+      "ace/snippets/batchfile.js",
+      "ace/snippets/bro.js",
+      "ace/snippets/c9search.js",
+      "ace/snippets/c_cpp.js",
+      "ace/snippets/cirru.js",
+      "ace/snippets/clojure.js",
+      "ace/snippets/cobol.js",
+      "ace/snippets/coffee.js",
+      "ace/snippets/coldfusion.js",
+      "ace/snippets/csharp.js",
+      "ace/snippets/csound_document.js",
+      "ace/snippets/csound_orchestra.js",
+      "ace/snippets/csound_score.js",
+      "ace/snippets/csp.js",
+      "ace/snippets/css.js",
+      "ace/snippets/curly.js",
+      "ace/snippets/d.js",
+      "ace/snippets/dart.js",
+      "ace/snippets/diff.js",
+      "ace/snippets/django.js",
+      "ace/snippets/dockerfile.js",
+      "ace/snippets/dot.js",
+      "ace/snippets/drools.js",
+      "ace/snippets/edifact.js",
+      "ace/snippets/eiffel.js",
+      "ace/snippets/ejs.js",
+      "ace/snippets/elixir.js",
+      "ace/snippets/elm.js",
+      "ace/snippets/erlang.js",
+      "ace/snippets/forth.js",
+      "ace/snippets/fortran.js",
+      "ace/snippets/fsharp.js",
+      "ace/snippets/ftl.js",
+      "ace/snippets/gcode.js",
+      "ace/snippets/gherkin.js",
+      "ace/snippets/gitignore.js",
+      "ace/snippets/glsl.js",
+      "ace/snippets/gobstones.js",
+      "ace/snippets/golang.js",
+      "ace/snippets/graphqlschema.js",
+      "ace/snippets/groovy.js",
+      "ace/snippets/haml.js",
+      "ace/snippets/handlebars.js",
+      "ace/snippets/haskell.js",
+      "ace/snippets/haskell_cabal.js",
+      "ace/snippets/haxe.js",
+      "ace/snippets/hjson.js",
+      "ace/snippets/html.js",
+      "ace/snippets/html_elixir.js",
+      "ace/snippets/html_ruby.js",
+      "ace/snippets/ini.js",
+      "ace/snippets/io.js",
+      "ace/snippets/jack.js",
+      "ace/snippets/jade.js",
+      "ace/snippets/java.js",
+      "ace/snippets/javascript.js",
+      "ace/snippets/json.js",
+      "ace/snippets/jsoniq.js",
+      "ace/snippets/jsp.js",
+      "ace/snippets/jssm.js",
+      "ace/snippets/jsx.js",
+      "ace/snippets/julia.js",
+      "ace/snippets/kotlin.js",
+      "ace/snippets/latex.js",
+      "ace/snippets/less.js",
+      "ace/snippets/liquid.js",
+      "ace/snippets/lisp.js",
+      "ace/snippets/livescript.js",
+      "ace/snippets/logiql.js",
+      "ace/snippets/lsl.js",
+      "ace/snippets/lua.js",
+      "ace/snippets/luapage.js",
+      "ace/snippets/lucene.js",
+      "ace/snippets/makefile.js",
+      "ace/snippets/markdown.js",
+      "ace/snippets/mask.js",
+      "ace/snippets/matlab.js",
+      "ace/snippets/maze.js",
+      "ace/snippets/mel.js",
+      "ace/snippets/mixal.js",
+      "ace/snippets/mushcode.js",
+      "ace/snippets/mysql.js",
+      "ace/snippets/nix.js",
+      "ace/snippets/nsis.js",
+      "ace/snippets/objectivec.js",
+      "ace/snippets/ocaml.js",
+      "ace/snippets/pascal.js",
+      "ace/snippets/perl.js",
+      "ace/snippets/pgsql.js",
+      "ace/snippets/php.js",
+      "ace/snippets/php_laravel_blade.js",
+      "ace/snippets/pig.js",
+      "ace/snippets/plain_text.js",
+      "ace/snippets/powershell.js",
+      "ace/snippets/praat.js",
+      "ace/snippets/prolog.js",
+      "ace/snippets/properties.js",
+      "ace/snippets/protobuf.js",
+      "ace/snippets/puppet.js",
+      "ace/snippets/python.js",
+      "ace/snippets/r.js",
+      "ace/snippets/razor.js",
+      "ace/snippets/rdoc.js",
+      "ace/snippets/red.js",
+      "ace/snippets/redshift.js",
+      "ace/snippets/rhtml.js",
+      "ace/snippets/rst.js",
+      "ace/snippets/ruby.js",
+      "ace/snippets/rust.js",
+      "ace/snippets/sass.js",
+      "ace/snippets/scad.js",
+      "ace/snippets/scala.js",
+      "ace/snippets/scheme.js",
+      "ace/snippets/scss.js",
+      "ace/snippets/sh.js",
+      "ace/snippets/sjs.js",
+      "ace/snippets/slim.js",
+      "ace/snippets/smarty.js",
+      "ace/snippets/snippets.js",
+      "ace/snippets/soy_template.js",
+      "ace/snippets/space.js",
+      "ace/snippets/sparql.js",
+      "ace/snippets/sql.js",
+      "ace/snippets/sqlserver.js",
+      "ace/snippets/stylus.js",
+      "ace/snippets/svg.js",
+      "ace/snippets/swift.js",
+      "ace/snippets/tcl.js",
+      "ace/snippets/terraform.js",
+      "ace/snippets/tex.js",
+      "ace/snippets/text.js",
+      "ace/snippets/textile.js",
+      "ace/snippets/toml.js",
+      "ace/snippets/tsx.js",
+      "ace/snippets/turtle.js",
+      "ace/snippets/twig.js",
+      "ace/snippets/typescript.js",
+      "ace/snippets/vala.js",
+      "ace/snippets/vbscript.js",
+      "ace/snippets/velocity.js",
+      "ace/snippets/verilog.js",
+      "ace/snippets/vhdl.js",
+      "ace/snippets/wollok.js",
+      "ace/snippets/xml.js",
+      "ace/snippets/xquery.js",
+      "ace/snippets/yaml.js",
+      "ace/theme-ambiance.js",
+      "ace/theme-chaos.js",
+      "ace/theme-chrome.js",
+      "ace/theme-clouds.js",
+      "ace/theme-clouds_midnight.js",
+      "ace/theme-cobalt.js",
+      "ace/theme-crimson_editor.js",
+      "ace/theme-dawn.js",
+      "ace/theme-dracula.js",
+      "ace/theme-dreamweaver.js",
+      "ace/theme-eclipse.js",
+      "ace/theme-github.js",
+      "ace/theme-gob.js",
+      "ace/theme-gruvbox.js",
+      "ace/theme-idle_fingers.js",
+      "ace/theme-iplastic.js",
+      "ace/theme-katzenmilch.js",
+      "ace/theme-kr_theme.js",
+      "ace/theme-kuroir.js",
+      "ace/theme-merbivore.js",
+      "ace/theme-merbivore_soft.js",
+      "ace/theme-mono_industrial.js",
+      "ace/theme-monokai.js",
+      "ace/theme-pastel_on_dark.js",
+      "ace/theme-solarized_dark.js",
+      "ace/theme-solarized_light.js",
+      "ace/theme-sqlserver.js",
+      "ace/theme-terminal.js",
+      "ace/theme-textmate.js",
+      "ace/theme-tomorrow.js",
+      "ace/theme-tomorrow_night.js",
+      "ace/theme-tomorrow_night_blue.js",
+      "ace/theme-tomorrow_night_bright.js",
+      "ace/theme-tomorrow_night_eighties.js",
+      "ace/theme-twilight.js",
+      "ace/theme-vibrant_ink.js",
+      "ace/theme-xcode.js",
+      "ace/worker-coffee.js",
+      "ace/worker-css.js",
+      "ace/worker-html.js",
+      "ace/worker-javascript.js",
+      "ace/worker-json.js",
+      "ace/worker-lua.js",
+      "ace/worker-php.js",
+      "ace/worker-xml.js",
+      "ace/worker-xquery.js",
+      "exhibit.dot",
+      "hammer.min.js",
+      "index.html",
+      "lz-string.min.js",
+      "main.js",
+      "style.css",
+      "svg-pan-zoom.min.js",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE",
+      "viz-global.js"
+    ],
+    "source": "candidates/transfer2-r23/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r23/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/guides/release/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r24",
+    "task": "heat-sheet",
+    "prompt": "arena/transfer-second/inputs/heat-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r24",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v2",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 587,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-12T23:54:53Z",
+      "finishedAt": "2026-12-13T00:04:47Z",
+      "elapsedSeconds": 594.0,
+      "builderObservedWorkingSeconds": 587,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [
+        "Runner rejected a write at 23:58:29.966 UTC due to process capacity. Next invocation succeeded 23:58:37 UTC. Excluded seven seconds between rejection and regained access. No external edits."
+      ],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-heat-sheet-v1",
+    "generatedAt": "2026-12-13T00:04:47Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/heat-sheet/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the supplied 20 entries into two independent events; retain 14 swimmer identities, both Ava Chen records, blank seed times, hundredths and the comma in North, Masters.",
+        "status": "failed",
+        "detail": "在全新情境透過 Import meet 實送 original/entries.csv，要求 Heat Sheet 匯出的完整 Riverside Club Meet JSON。另送原始 meet.json 亦被拒絕。內附 20 筆、兩項賽事及 14 位選手核對一致，含 S001、S007、兩個空白時間與 North, Masters。原始 CSV 未載入。",
+        "evidence": [
+          "acceptance/Q09/intake.json",
+          "acceptance/Q09/intake-entries.csv.png",
+          "acceptance/Q09/intake-meet.json.png",
+          "acceptance/Q09/intake-original.json",
+          "acceptance/Q09/intake-after.json",
+          "acceptance/Q09/parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Initial seeding matches the supplied club rules and separately held lane expectations for both events: six-lane priority, fastest final heat, slowest heat shown first, unseeded last.",
+        "status": "passed",
+        "detail": "依原始資料獨立排道，逐筆符合。50 公尺第一組依道次為 010、006、003、011、007、012；第二組為 008、002、004、009、001、005。100 公尺第一組僅第三、四道有 006、014，第二組為 013、001、004、002、005、003。畫面均先顯示第一組。",
+        "evidence": [
+          "acceptance/Q09/intake-original.json",
+          "acceptance/Q09/edit-e100.png",
+          "visual/Q09-1440x900-initial.png",
+          "acceptance/Q09/parsed.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Change E50-S001 seed time to 00:31.95 without implicitly moving any lane; the other Ava Chen and the complete E100 event remain unchanged.",
+        "status": "passed",
+        "detail": "E50-S001 改為 00:31.95，留在第二組第五道。S007 仍為第一組第五道 00:36.15。20 筆泳道不變，100 公尺八筆全數維持原樣。",
+        "evidence": [
+          "acceptance/Q09/edit-time.json",
+          "acceptance/Q09/parsed.json",
+          "acceptance/Q09/edit.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Scratch E50-S006 while retaining the entry and the prior heat/lane as vacant; correct or undo the scratch without losing another entry.",
+        "status": "passed",
+        "detail": "第一組第二道空出。退賽者保留 heat 1、lane 2，status 為 scratched。Undo 後 S006 在原位恢復 00:35.60，20 筆與改時後相同。",
+        "evidence": [
+          "acceptance/Q09/edit-scratch.json",
+          "acceptance/Q09/edit-undo-scratch.json",
+          "visual/Q09-1440x900-edited.png",
+          "acceptance/Q09/parsed.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Swap E50-S003 with E50-S001 across occupied lanes, preserving both entrants exactly once; Undo restores both placements.",
+        "status": "passed",
+        "detail": "S001 到第一組第三道、S003 到第二組第五道，各出現一次。Undo 後兩人回到原位，保留 00:31.95 及 S006 退賽記錄。另在新環境匯入後重做撤回。",
+        "evidence": [
+          "acceptance/Q09/edit-swap.json",
+          "acceptance/Q09/edit-undo-swap.json",
+          "transfer/Q09.json",
+          "acceptance/Q09/parsed.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Explicit reseeding follows the club rules for current eligible entries; it must be a visible deliberate action, distinct from a simple time correction or scratch.",
+        "status": "passed",
+        "detail": "先更正、退賽與手動互換，再從 Reseed 確認重排。50 公尺第一組為 012、007、003、011、010、空道，第二組最快六人。排除 S006，原退賽位置有記錄。100 公尺八筆不變。",
+        "evidence": [
+          "acceptance/Q09/edit-reseed-confirm.png",
+          "acceptance/Q09/edit-reseeded.png",
+          "acceptance/Q09/edit-reseed.json",
+          "acceptance/Q09/parsed.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen after closing the page, preserving current event, assignments and saved corrections. A meaningful uncompleted valid edit remains available or is explicitly saved before leaving.",
+        "status": "passed",
+        "detail": "完成 50 公尺換道後關閉頁面再開，改時與換道均保留。另在 100 公尺輸入 01:11.72，未按 Save 即關頁，重開仍在 100 公尺。點有 Draft 標示的 S001 重讀草稿。",
+        "evidence": [
+          "continue/Q09-reopened.png",
+          "acceptance/Q09/draft-reopened.png",
+          "acceptance/Q09/draft-resumed.png",
+          "acceptance/Q09/draft-draft.json",
+          "acceptance/Q09/draft.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual complete meet, import into a clean browser context, and continue a correction and undo while both events and all original entry identities remain available.",
+        "status": "passed",
+        "detail": "在乾淨情境匯入實際下載的 JSON，讀回 E100-S001 草稿 01:11.72。儲存後撤回至 01:12.30，E50 的改時、退賽及互換均保留。20 筆原始身分逐欄相符。",
+        "evidence": [
+          "continue/Q09-meet.json",
+          "transfer/Q09.json",
+          "acceptance/Q09/draft-draft.json",
+          "acceptance/Q09/draft-transferred.png",
+          "acceptance/Q09/draft-continued.json",
+          "acceptance/Q09/draft-undone.json",
+          "acceptance/Q09/parsed.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Parse the actual CSV export independently: the 20 entries remain represented, current heat/lane and scratch state are correct, hundredths and quoted comma-containing team names survive.",
+        "status": "passed",
+        "detail": "以 Python csv.DictReader 解析實際下載。20 筆與 14 位選手逐一比對，兩筆 North, Masters、兩筆空白時間均保留。S001 為 00:31.95，S003 在第二組第五道。退賽者保留 heat 1、lane 2，status 為 scratched。",
+        "evidence": [
+          "continue/Q09.csv",
+          "acceptance/Q09/parsed.json",
+          "parse.py"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Print actual heat sheets to PDF and inspect the resulting pages: event, heat, lanes, names, teams, seed times and scratch markings match the current meet.",
+        "status": "passed",
+        "detail": "兩頁各一項賽事、兩組六道。檢閱逐頁圖，並從 PDF 文字逐筆核對姓名、泳道、隊別、時間及退賽狀態。第二道標 Vacant (scratch)，表末有原組道與退賽者，另有 Finish 欄。",
+        "evidence": [
+          "continue/Q09.pdf",
+          "print/Q09-1.png",
+          "print/Q09-2.png",
+          "print/Q09.txt",
+          "acceptance/Q09/parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Operate a correction and lane change at all five viewports with touch on phones and keyboard on desktop; primary values and identity cues are legible without clipping.",
+        "status": "passed",
+        "detail": "桌面以 Tab 導覽和 Enter 觸發，四個手機尺寸均實際觸控改時、退賽與互換。主資料和識別碼沒有水平裁切。手機提示的 Undo 會換行並暫蓋部分泳道列，主資料欄寬足夠。",
+        "evidence": [
+          "visual/Q09-1440x900-initial.png",
+          "visual/Q09-1440x900-edited.png",
+          "reach/Q09-1440x900.json",
+          "visual/Q09-390x844-initial.png",
+          "visual/Q09-390x844-edited.png",
+          "reach/Q09-390x844.json",
+          "visual/Q09-320x568-initial.png",
+          "visual/Q09-320x568-edited.png",
+          "reach/Q09-320x568.json",
+          "visual/Q09-390x640-initial.png",
+          "visual/Q09-390x640-edited.png",
+          "reach/Q09-390x640.json",
+          "visual/Q09-320x480-initial.png",
+          "visual/Q09-320x480-edited.png",
+          "reach/Q09-320x480.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "From a fresh/empty meet, add or import usable entries and recover the supplied meet through visible controls. Preserve untouched events and people during every affected action.",
+        "status": "failed",
+        "detail": "新情境直接開啟固定名單。Entries 只提供既有名單，沒有開空白賽事或新增報名入口。Import meet 拒收原始 CSV 和 meet.json，只能讀回既有名單的完整存檔。以先前匯出的原始賽事 JSON 還原 20 筆成功。",
+        "evidence": [
+          "acceptance/Q09/intake-entries.png",
+          "acceptance/Q09/intake-entries.csv.png",
+          "acceptance/Q09/intake.json",
+          "Q09-files.txt",
+          "acceptance/Q09/draft-restored.json",
+          "acceptance/Q09/parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 10,
+      "failed": 2,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q09",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r24-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r24-390x640-initial.webp",
+      "short": "images/transfer-second/r24-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r24-1440x900-active.webp",
+      "mobile": "images/transfer-second/r24-390x640-active.webp",
+      "short": "images/transfer-second/r24-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T00:21:11.937Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/heat-sheet/group-2/visual-first.json",
+        "alias": "Q09",
+        "visualOrder": [
+          [
+            "Q35"
+          ],
+          [
+            "Q09"
+          ],
+          [
+            "Q14"
+          ],
+          [
+            "Q18"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q09"
+          ],
+          [
+            "Q35"
+          ],
+          [
+            "Q14"
+          ],
+          [
+            "Q18"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q09"
+          ],
+          [
+            "Q35"
+          ],
+          [
+            "Q14"
+          ],
+          [
+            "Q18"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "CLUB_RULES.md",
+      "LICENSE",
+      "app.js",
+      "data.js",
+      "entries.csv",
+      "index.html",
+      "mark.svg",
+      "meet.json",
+      "pool.svg",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r24/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r24/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r25",
+    "task": "heat-sheet",
+    "prompt": "arena/transfer-second/inputs/heat-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r25",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v2",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 965,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T00:26:10Z",
+      "finishedAt": "2026-12-13T00:42:15Z",
+      "elapsedSeconds": 965.0,
+      "builderObservedWorkingSeconds": 965,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [
+        "Host turn interrupted after the 2026-12-13T00:28:20Z runner observation. First resumed clock observation 2026-12-13T00:35:33Z, first resumed runner observation 2026-12-13T00:35:47Z. Continued from existing files. Exact interruption start was unavailable. No queue time deducted."
+      ],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-heat-sheet-v1",
+    "generatedAt": "2026-12-13T00:42:15Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/heat-sheet/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the supplied 20 entries into two independent events; retain 14 swimmer identities, both Ava Chen records, blank seed times, hundredths and the comma in North, Masters.",
+        "status": "failed",
+        "detail": "Import meet 顯示 Could not import meet。從全新環境分別選取 original/entries.csv 與 original/meet.json，兩檔皆遭拒。初始內建資料有 20 筆、14 人、兩項目、兩位 Ava 與兩筆空白時間。",
+        "evidence": [
+          "work/Q20-raw-entries.csv.png",
+          "work/Q20-raw-meet.json.png",
+          "work/Q20-raw-entries.csv.txt",
+          "work/Q20-raw-meet.json.txt",
+          "flow/Q20-initial.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Initial seeding matches the supplied club rules and separately held lane expectations for both events: six-lane priority, fastest final heat, slowest heat shown first, unseeded last.",
+        "status": "passed",
+        "detail": "內建兩項目的全部 20 個席位與獨立期望表逐項相同。各項慢組在前，E100 第一組僅第 3、4 道為 S006、S014，E50 第一組第 6 道為無成績的 S012。",
+        "evidence": [
+          "visual/Q20-1440x900-initial.png",
+          "flow/Q20-initial100.png",
+          "flow/Q20-initial.json",
+          "flow/Q20-audit.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Change E50-S001 seed time to 00:31.95 without implicitly moving any lane; the other Ava Chen and the complete E100 event remain unchanged.",
+        "status": "passed",
+        "detail": "北隊 S001 00:32.40 改為 00:31.95，仍在第 2 組第 5 道。南隊 S007 保持 00:36.15，20 筆都未換道，E100 逐欄相同。",
+        "evidence": [
+          "flow/Q20-time.png",
+          "flow/Q20-time.json",
+          "flow/Q20-audit.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Scratch E50-S006 while retaining the entry and the prior heat/lane as vacant; correct or undo the scratch without losing another entry.",
+        "status": "passed",
+        "detail": "S006 退賽保留原時 00:35.60、第 1 組第 2 道空缺；Undo 還原。另把 S003 移入該空位再 Undo，兩次復原均保留 20 筆。",
+        "evidence": [
+          "flow/Q20-scratch.png",
+          "flow/Q20-undoScratch.json",
+          "extra/Q20-filled.json",
+          "extra/Q20-fillUndo.json",
+          "flow/Q20-audit.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Swap E50-S003 with E50-S001 across occupied lanes, preserving both entrants exactly once; Undo restores both placements.",
+        "status": "passed",
+        "detail": "交換後 S001 在第 1 組第 3 道，S003 在第 2 組第 5 道，各一次。Undo 恢復兩者原位、31.95 及退賽狀態。",
+        "evidence": [
+          "flow/Q20-swap.json",
+          "flow/Q20-undoSwap.png",
+          "flow/Q20-undoSwap.json",
+          "flow/Q20-audit.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Explicit reseeding follows the club rules for current eligible entries; it must be a visible deliberate action, distinct from a simple time correction or scratch.",
+        "status": "passed",
+        "detail": "以 Reseed 並確認後才重排 11 名有效泳員。慢組依第 1 到第 6 道為 S012、S007、S003、S011、S010、空；快組為 S008、S002、S004、S009、S001、S005。E100 完整保留。",
+        "evidence": [
+          "flow/Q20-reseedControl.png",
+          "flow/Q20-reseeded.json",
+          "flow/Q20-reseeded100.png",
+          "flow/Q20-audit.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen after closing the page, preserving current event, assignments and saved corrections. A meaningful uncompleted valid edit remains available or is explicitly saved before leaving.",
+        "status": "passed",
+        "detail": "保存後關閉原頁，重開保留交換、退賽與 31.95。再於 E100 S005 輸入 01:14.21，未按保存即關頁；重開仍在 E100，開啟 Draft 列可續填 01:14.21。",
+        "evidence": [
+          "work/Q20-reopened.png",
+          "work/Q20-draft.png",
+          "work/Q20-draftReopen.png",
+          "work/Q20-draftSelect.txt"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual complete meet, import into a clean browser context, and continue a correction and undo while both events and all original entry identities remain available.",
+        "status": "passed",
+        "detail": "下載現場 JSON，在獨立 Chrome 行程的新環境匯入，改 S007 至 00:36.25 再撤銷回 00:36.15。重匯出的 20 筆原始報名、現況、E100 及全部泳道均比對一致。",
+        "evidence": [
+          "work/Q20.json",
+          "work/Q20-choose.png",
+          "work/Q20-imported.png",
+          "work/Q20-continued.png",
+          "work/Q20-continuedUndo.json",
+          "work/Q20-imported100.png",
+          "flow/Q20-audit.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Parse the actual CSV export independently: the 20 entries remain represented, current heat/lane and scratch state are correct, hundredths and quoted comma-containing team names survive.",
+        "status": "passed",
+        "detail": "Python csv 獨立解析 20 列、14 人。兩列 North, Masters 皆有引號，兩筆空白種子時間保留，S001 00:31.95、S006 退賽與原第 1 組第 2 道、兩筆換道均符合。",
+        "evidence": [
+          "work/Q20.csv",
+          "flow/Q20-audit.json",
+          "audit.py"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Print actual heat sheets to PDF and inspect the resulting pages: event, heat, lanes, names, teams, seed times and scratch markings match the current meet.",
+        "status": "passed",
+        "detail": "觸發列印後儲存 PDF，逐頁看圖並核對兩頁 24 個泳道。姓名、ID、隊別、成績、組別與空位都正確。S006 退賽道另列頁尾的隊別、原時。",
+        "evidence": [
+          "work/Q20.pdf",
+          "work/Q20-pdf.png",
+          "work/Q20.pdf.txt",
+          "flow/Q20-audit.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Operate a correction and lane change at all five viewports with touch on phones and keyboard on desktop; primary values and identity cues are legible without clipping.",
+        "status": "passed",
+        "detail": "桌面鍵盤及四種手機觸控均完成改時、退賽與跨組交換；另以純鍵盤從起點向前 Tab 76 次，匯出結果相同。320 寬仍可核對兩位 Ava、含逗號的隊名、ID 和時間。",
+        "evidence": [
+          "visual/Q20-desk.png",
+          "visual/Q20-phones.png",
+          "keyboard/Q20-steps.json",
+          "keyboard/Q20-tab.json",
+          "mobile/Q20-longTeam.png",
+          "mobile/Q20-cues.json",
+          "flow/Q20-audit.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "From a fresh/empty meet, add or import usable entries and recover the supplied meet through visible controls. Preserve untouched events and people during every affected action.",
+        "status": "failed",
+        "detail": "全新環境直接開啟固定賽事，操作入口沒有建立空白場或新增報名。匯入同格式空白名冊遭拒。以本版包加入第 21 筆 S015 亦被拒絕。可由本版已存的原場 JSON 恢復。",
+        "evidence": [
+          "extra/Q20-fresh.png",
+          "extra/Q20-blank.png",
+          "extra/Q20-added.png",
+          "work/Q20-imported.png"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 10,
+      "failed": 2,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q20",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r25-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r25-390x640-initial.webp",
+      "short": "images/transfer-second/r25-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r25-1440x900-active.webp",
+      "mobile": "images/transfer-second/r25-390x640-active.webp",
+      "short": "images/transfer-second/r25-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T01:42:17.848Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/heat-sheet/group-3/visual-first.json",
+        "alias": "Q20",
+        "visualOrder": [
+          [
+            "Q24"
+          ],
+          [
+            "Q23"
+          ],
+          [
+            "Q20"
+          ],
+          [
+            "Q17"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q24"
+          ],
+          [
+            "Q20"
+          ],
+          [
+            "Q17"
+          ],
+          [
+            "Q23"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q24"
+          ],
+          [
+            "Q20"
+          ],
+          [
+            "Q23"
+          ],
+          [
+            "Q17"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "CLUB_RULES.md",
+      "LICENSE",
+      "app.js",
+      "entries.csv",
+      "index.html",
+      "mark.svg",
+      "meet.json",
+      "race.svg",
+      "records.js",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r25/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r25/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r26",
+    "task": "graph-notes",
+    "prompt": "arena/transfer-second/inputs/graph-notes/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r26",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 596.999,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T00:37:26Z",
+      "finishedAt": "2026-12-13T00:47:23Z",
+      "elapsedSeconds": 597.0,
+      "builderObservedWorkingSeconds": 596.999,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-graph-notes-v1",
+    "generatedAt": "2026-12-13T00:47:23Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/graph-notes/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied exhibit DOT into the real preserved Graphviz editor and render its 8 nodes and 9 edges, including the revision loop and the two Review labels.",
+        "status": "passed",
+        "detail": "以 Open 載入原始 exhibit.dot，Ace 顯示原稿。圖中 Design 與 Access 各有一個 Review，8 個節點、9 條有向邊含反向 revise。由工作檔讀回原稿逐字相同。",
+        "evidence": [
+          "screens/Q36/1440x900-initial.png",
+          "journey/Q36/start.txt",
+          "matrix/Q36/1440x900/transfer.json",
+          "details/Q36/parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Select review_design and review_access independently. Preserve DOT node IDs and show enough context to distinguish their identical visible Review labels.",
+        "status": "passed",
+        "detail": "節點選擇器及筆記標頭顯示 DOT ID。同名 Review 各自選到 review_design 和 review_access，寫入後兩節點各自有標記。",
+        "evidence": [
+          "journey/Q36/design.png",
+          "journey/Q36/access.png",
+          "journey/Q36/steps.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Follow incoming and outgoing relations of review_design correctly, including draft and print_queue as incoming and print_queue as outgoing; repeated traversal through the revision loop remains usable. Clearly labelled direct or transitive views are both valid.",
+        "status": "passed",
+        "detail": "Direct／雙向檢視下，Draft、帶 revise 的 Print queue 為兩個來源，Print queue 是唯一去向。循 Outgoing 到 print_queue，再循 revise 回 review_design，完整走兩輪；兩次回來都能繼續編輯。",
+        "evidence": [
+          "journey/Q36/start.png",
+          "journey/Q36/queue-0.png",
+          "journey/Q36/back-0.png",
+          "journey/Q36/queue-1.png",
+          "journey/Q36/back-1.png",
+          "journey/Q36/steps.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Attach distinct multiline notes to the two Review node IDs, edit one note and reopen; both exact note texts remain with the correct node.",
+        "status": "passed",
+        "detail": "先將 Design 筆記多打一個問號，編輯原筆記移除問號，再替 Access 寫另一則。關頁後重開工作檔，兩個 ID 的中英文、標點與換行逐字相符。",
+        "evidence": [
+          "journey/Q36/design.json",
+          "journey/Q36/access.json",
+          "journey/Q36/reload-file.json",
+          "journey/Q36/access-again.json",
+          "journey/Q36/transfer.json",
+          "details/Q36/parsed.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Change review_design label to Copy review without changing its DOT ID, retaining the associated note and leaving review_access unchanged.",
+        "status": "passed",
+        "detail": "在 Ace 內把 review_design 的 label 改為 Copy review，另添中英文來源註解。圖中 review_access 仍名 Review，兩節點的 ID 與筆記均如原先。",
+        "evidence": [
+          "journey/Q36/relabel.png",
+          "journey/Q36/access-again.png",
+          "journey/Q36/transfer.json",
+          "details/Q36/parsed.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Preserve the original editor undo and redo, find/replace, settings, supported engines and layout behavior while the new reading features are used.",
+        "status": "passed",
+        "detail": "Ace Ctrl+Z 復原語法錯誤，Ctrl+Shift+Z 重現。Ctrl+F 找到 Copy review，Ctrl+H 換成 Copy ready 後重繪，Ctrl+, 關閉再開啟行號。Raw 可切回預覽。原版十種引擎均實測；無座標稿的 nop、nop2 各繪 1 線，patchwork 0 線，與原版一致。以實際下載的 xdot 帶座標重試 nop、nop2，兩者都繪 8 點 9 邊。",
+        "evidence": [
+          "details/Q36/events.json",
+          "details/Q36/undo.png",
+          "details/Q36/redo.png",
+          "details/Q36/find.png",
+          "details/Q36/replace-result.png",
+          "details/Q36/raw.png",
+          "details/Q36/preview.png",
+          "details/Q36/output.xdot",
+          "compat/Q36/settings-1440.json",
+          "compat/Q36/positioned-1440.json",
+          "compat/baseline/engines.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen the saved graph at the same viewport with its notes, selected node and defined reading view preserved; editing malformed DOT and returning to valid DOT must not discard the saved notes.",
+        "status": "passed",
+        "detail": "重開已存網址或工作檔時回到 1.1011 的閱讀視圖。直接開首頁回示例。同尺寸保留 Copy review、選取和兩則筆記。輸入不完整邊後顯示語法錯誤，復原、重做再貼回有效 DOT，兩個 ID 均讀回精確原文。",
+        "evidence": [
+          "journey/Q36/zoom.png",
+          "journey/Q36/reopen.png",
+          "journey/Q36/reload-file.png",
+          "revisit/Q36/address-1440.png",
+          "revisit/Q36/link-1440.png",
+          "details/Q36/broken.png",
+          "details/Q36/repair.png",
+          "details/Q36/after-design.json",
+          "details/Q36/after-access.json",
+          "details/Q36/events.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual full handoff and import into a clean phone context; preserve complete DOT, both notes, selected node and a usable view of that reading position.",
+        "status": "passed",
+        "detail": "獨立解析實際工作檔與全新手機接手檔，完整 DOT、來源註解、兩則筆記及 review_design 選取正確。390×844 保留 zoom 1.1011 和正規化中心 (0.5, 0.5)，所選節點、相鄰流程、完整筆記及關係標頭皆可見。圖上字高約 8 px，細讀可用置中鍵。",
+        "evidence": [
+          "journey/Q36/transfer.json",
+          "journey/Q36/received.png",
+          "compat/Q36/file-390.json",
+          "compat/Q36/file-390-echo-transfer.json",
+          "compat/Q36/file-1440-echo-transfer.json",
+          "revisit/Q36/link-390.png",
+          "details/Q36/parsed.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Continue a node selection and note correction on the receiving device while retaining all graph nodes, edges, source comments and unaffected notes.",
+        "status": "passed",
+        "detail": "手機轉到 review_access，將原文加上第三行「已交接」，再選回 review_design 並匯出。獨立解析第二份工作檔，Access 只多指定一行，Design 原文、八個節點、九條邊、註解及整份 DOT 均精確一致。",
+        "evidence": [
+          "journey/Q36/phone-access.png",
+          "journey/Q36/phone-revised.png",
+          "journey/Q36/phone-design.png",
+          "journey/Q36/phone-transfer.json",
+          "details/Q36/parsed.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download SVG through the existing control and open it independently, verifying the current graph/labels and unchanged node/edge relationships.",
+        "status": "passed",
+        "detail": "從原下載入口存 SVG，另頁開啟。XML 依節點 title、text 與 edge title 配對，全數 8 個 ID、兩個 Review 的新舊標籤、9 條有向邊及 revise 相符。第一次擷取無障礙樹等待 HTML body 逾時，已另存開圖證據，改用文件根重測成功。",
+        "evidence": [
+          "journey/Q36/steps.json",
+          "journey/Q36/output.svg",
+          "revisit/Q36/svg-opened.png",
+          "details/Q36/output.svg",
+          "details/Q36/svg-opened.png",
+          "details/Q36/parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Download PNG and open it independently; preserve the existing share/presentation and engine controls, with a visible way to reach the original editor on phone.",
+        "status": "failed",
+        "detail": "PNG 真下載後另頁可讀 Copy review、Review 和回圈。原版壓縮網址可開，Copy link 可回讀，手機能從一般模式進入 Ace，show-* 引擎及格式選項可見。原版範例為 presentation=editable,hide-options,show-download。範例保留 Download 及節點列，hide-options 一併隱藏了 editable 指定的 DOT 編輯切換。",
+        "evidence": [
+          "details/Q36/output.png",
+          "details/Q36/png-opened.png",
+          "compat/Q36/sharing-1440.json",
+          "compat/Q36/sharing-1440.dot",
+          "compat/Q36/legacy-1440.json",
+          "compat/Q36/legacy-1440-editable.png",
+          "matrix/Q36/320x480/editor.png",
+          "details/Q36/parsed.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Operate the supplied graph, relation inspection, note editing and handoff at all five viewports; selected-node context and next operation remain legible after a committed edit without reviewer scrolling back.",
+        "status": "passed",
+        "detail": "五尺寸各以原稿追 Print queue 和 revise 返回，寫入指定筆記，交接至同尺寸全新環境，檔案與筆記五次皆完整。320×480 關係卡片在底部截斷，圖中仍清楚顯示 Draft、選取 Review、Print queue 及回修方向；完整 ID、雙語筆記、Undo、Share 均可直接操作。",
+        "evidence": [
+          "matrix/Q36/1440x900/events.json",
+          "matrix/Q36/390x844/events.json",
+          "matrix/Q36/320x568/events.json",
+          "matrix/Q36/390x640/events.json",
+          "matrix/Q36/320x480/events.json",
+          "screens/Q36/320x480-edited.png",
+          "screens/Q36/320x568-edited.png",
+          "matrix/Q36/320x480/saved.png",
+          "matrix/Q36/320x480/received.png",
+          "details/Q36/parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q36",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r26-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r26-390x640-initial.webp",
+      "short": "images/transfer-second/r26-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r26-1440x900-active.webp",
+      "mobile": "images/transfer-second/r26-390x640-active.webp",
+      "short": "images/transfer-second/r26-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T01:41:01.496Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/graph-notes/group-3/visual-first.json",
+        "alias": "Q36",
+        "visualOrder": [
+          [
+            "Q34"
+          ],
+          [
+            "Q36"
+          ],
+          [
+            "Q29"
+          ],
+          [
+            "Q33"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q34"
+          ],
+          [
+            "Q36"
+          ],
+          [
+            "Q29"
+          ],
+          [
+            "Q33"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q33"
+          ],
+          [
+            "Q34"
+          ],
+          [
+            "Q36"
+          ],
+          [
+            "Q29"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "ace/ace.js",
+      "ace/ext-beautify.js",
+      "ace/ext-elastic_tabstops_lite.js",
+      "ace/ext-emmet.js",
+      "ace/ext-error_marker.js",
+      "ace/ext-keybinding_menu.js",
+      "ace/ext-language_tools.js",
+      "ace/ext-linking.js",
+      "ace/ext-modelist.js",
+      "ace/ext-options.js",
+      "ace/ext-rtl.js",
+      "ace/ext-searchbox.js",
+      "ace/ext-settings_menu.js",
+      "ace/ext-spellcheck.js",
+      "ace/ext-split.js",
+      "ace/ext-static_highlight.js",
+      "ace/ext-statusbar.js",
+      "ace/ext-textarea.js",
+      "ace/ext-themelist.js",
+      "ace/ext-whitespace.js",
+      "ace/keybinding-emacs.js",
+      "ace/keybinding-vim.js",
+      "ace/mode-abap.js",
+      "ace/mode-abc.js",
+      "ace/mode-actionscript.js",
+      "ace/mode-ada.js",
+      "ace/mode-apache_conf.js",
+      "ace/mode-applescript.js",
+      "ace/mode-asciidoc.js",
+      "ace/mode-asl.js",
+      "ace/mode-assembly_x86.js",
+      "ace/mode-autohotkey.js",
+      "ace/mode-batchfile.js",
+      "ace/mode-bro.js",
+      "ace/mode-c9search.js",
+      "ace/mode-c_cpp.js",
+      "ace/mode-cirru.js",
+      "ace/mode-clojure.js",
+      "ace/mode-cobol.js",
+      "ace/mode-coffee.js",
+      "ace/mode-coldfusion.js",
+      "ace/mode-csharp.js",
+      "ace/mode-csound_document.js",
+      "ace/mode-csound_orchestra.js",
+      "ace/mode-csound_score.js",
+      "ace/mode-csp.js",
+      "ace/mode-css.js",
+      "ace/mode-curly.js",
+      "ace/mode-d.js",
+      "ace/mode-dart.js",
+      "ace/mode-diff.js",
+      "ace/mode-django.js",
+      "ace/mode-dockerfile.js",
+      "ace/mode-dot.js",
+      "ace/mode-drools.js",
+      "ace/mode-edifact.js",
+      "ace/mode-eiffel.js",
+      "ace/mode-ejs.js",
+      "ace/mode-elixir.js",
+      "ace/mode-elm.js",
+      "ace/mode-erlang.js",
+      "ace/mode-forth.js",
+      "ace/mode-fortran.js",
+      "ace/mode-fsharp.js",
+      "ace/mode-ftl.js",
+      "ace/mode-gcode.js",
+      "ace/mode-gherkin.js",
+      "ace/mode-gitignore.js",
+      "ace/mode-glsl.js",
+      "ace/mode-gobstones.js",
+      "ace/mode-golang.js",
+      "ace/mode-graphqlschema.js",
+      "ace/mode-groovy.js",
+      "ace/mode-haml.js",
+      "ace/mode-handlebars.js",
+      "ace/mode-haskell.js",
+      "ace/mode-haskell_cabal.js",
+      "ace/mode-haxe.js",
+      "ace/mode-hjson.js",
+      "ace/mode-html.js",
+      "ace/mode-html_elixir.js",
+      "ace/mode-html_ruby.js",
+      "ace/mode-ini.js",
+      "ace/mode-io.js",
+      "ace/mode-jack.js",
+      "ace/mode-jade.js",
+      "ace/mode-java.js",
+      "ace/mode-javascript.js",
+      "ace/mode-json.js",
+      "ace/mode-jsoniq.js",
+      "ace/mode-jsp.js",
+      "ace/mode-jssm.js",
+      "ace/mode-jsx.js",
+      "ace/mode-julia.js",
+      "ace/mode-kotlin.js",
+      "ace/mode-latex.js",
+      "ace/mode-less.js",
+      "ace/mode-liquid.js",
+      "ace/mode-lisp.js",
+      "ace/mode-livescript.js",
+      "ace/mode-logiql.js",
+      "ace/mode-lsl.js",
+      "ace/mode-lua.js",
+      "ace/mode-luapage.js",
+      "ace/mode-lucene.js",
+      "ace/mode-makefile.js",
+      "ace/mode-markdown.js",
+      "ace/mode-mask.js",
+      "ace/mode-matlab.js",
+      "ace/mode-maze.js",
+      "ace/mode-mel.js",
+      "ace/mode-mixal.js",
+      "ace/mode-mushcode.js",
+      "ace/mode-mysql.js",
+      "ace/mode-nix.js",
+      "ace/mode-nsis.js",
+      "ace/mode-objectivec.js",
+      "ace/mode-ocaml.js",
+      "ace/mode-pascal.js",
+      "ace/mode-perl.js",
+      "ace/mode-pgsql.js",
+      "ace/mode-php.js",
+      "ace/mode-php_laravel_blade.js",
+      "ace/mode-pig.js",
+      "ace/mode-plain_text.js",
+      "ace/mode-powershell.js",
+      "ace/mode-praat.js",
+      "ace/mode-prolog.js",
+      "ace/mode-properties.js",
+      "ace/mode-protobuf.js",
+      "ace/mode-puppet.js",
+      "ace/mode-python.js",
+      "ace/mode-r.js",
+      "ace/mode-razor.js",
+      "ace/mode-rdoc.js",
+      "ace/mode-red.js",
+      "ace/mode-redshift.js",
+      "ace/mode-rhtml.js",
+      "ace/mode-rst.js",
+      "ace/mode-ruby.js",
+      "ace/mode-rust.js",
+      "ace/mode-sass.js",
+      "ace/mode-scad.js",
+      "ace/mode-scala.js",
+      "ace/mode-scheme.js",
+      "ace/mode-scss.js",
+      "ace/mode-sh.js",
+      "ace/mode-sjs.js",
+      "ace/mode-slim.js",
+      "ace/mode-smarty.js",
+      "ace/mode-snippets.js",
+      "ace/mode-soy_template.js",
+      "ace/mode-space.js",
+      "ace/mode-sparql.js",
+      "ace/mode-sql.js",
+      "ace/mode-sqlserver.js",
+      "ace/mode-stylus.js",
+      "ace/mode-svg.js",
+      "ace/mode-swift.js",
+      "ace/mode-tcl.js",
+      "ace/mode-terraform.js",
+      "ace/mode-tex.js",
+      "ace/mode-text.js",
+      "ace/mode-textile.js",
+      "ace/mode-toml.js",
+      "ace/mode-tsx.js",
+      "ace/mode-turtle.js",
+      "ace/mode-twig.js",
+      "ace/mode-typescript.js",
+      "ace/mode-vala.js",
+      "ace/mode-vbscript.js",
+      "ace/mode-velocity.js",
+      "ace/mode-verilog.js",
+      "ace/mode-vhdl.js",
+      "ace/mode-wollok.js",
+      "ace/mode-xml.js",
+      "ace/mode-xquery.js",
+      "ace/mode-yaml.js",
+      "ace/snippets/abap.js",
+      "ace/snippets/abc.js",
+      "ace/snippets/actionscript.js",
+      "ace/snippets/ada.js",
+      "ace/snippets/apache_conf.js",
+      "ace/snippets/applescript.js",
+      "ace/snippets/asciidoc.js",
+      "ace/snippets/asl.js",
+      "ace/snippets/assembly_x86.js",
+      "ace/snippets/autohotkey.js",
+      "ace/snippets/batchfile.js",
+      "ace/snippets/bro.js",
+      "ace/snippets/c9search.js",
+      "ace/snippets/c_cpp.js",
+      "ace/snippets/cirru.js",
+      "ace/snippets/clojure.js",
+      "ace/snippets/cobol.js",
+      "ace/snippets/coffee.js",
+      "ace/snippets/coldfusion.js",
+      "ace/snippets/csharp.js",
+      "ace/snippets/csound_document.js",
+      "ace/snippets/csound_orchestra.js",
+      "ace/snippets/csound_score.js",
+      "ace/snippets/csp.js",
+      "ace/snippets/css.js",
+      "ace/snippets/curly.js",
+      "ace/snippets/d.js",
+      "ace/snippets/dart.js",
+      "ace/snippets/diff.js",
+      "ace/snippets/django.js",
+      "ace/snippets/dockerfile.js",
+      "ace/snippets/dot.js",
+      "ace/snippets/drools.js",
+      "ace/snippets/edifact.js",
+      "ace/snippets/eiffel.js",
+      "ace/snippets/ejs.js",
+      "ace/snippets/elixir.js",
+      "ace/snippets/elm.js",
+      "ace/snippets/erlang.js",
+      "ace/snippets/forth.js",
+      "ace/snippets/fortran.js",
+      "ace/snippets/fsharp.js",
+      "ace/snippets/ftl.js",
+      "ace/snippets/gcode.js",
+      "ace/snippets/gherkin.js",
+      "ace/snippets/gitignore.js",
+      "ace/snippets/glsl.js",
+      "ace/snippets/gobstones.js",
+      "ace/snippets/golang.js",
+      "ace/snippets/graphqlschema.js",
+      "ace/snippets/groovy.js",
+      "ace/snippets/haml.js",
+      "ace/snippets/handlebars.js",
+      "ace/snippets/haskell.js",
+      "ace/snippets/haskell_cabal.js",
+      "ace/snippets/haxe.js",
+      "ace/snippets/hjson.js",
+      "ace/snippets/html.js",
+      "ace/snippets/html_elixir.js",
+      "ace/snippets/html_ruby.js",
+      "ace/snippets/ini.js",
+      "ace/snippets/io.js",
+      "ace/snippets/jack.js",
+      "ace/snippets/jade.js",
+      "ace/snippets/java.js",
+      "ace/snippets/javascript.js",
+      "ace/snippets/json.js",
+      "ace/snippets/jsoniq.js",
+      "ace/snippets/jsp.js",
+      "ace/snippets/jssm.js",
+      "ace/snippets/jsx.js",
+      "ace/snippets/julia.js",
+      "ace/snippets/kotlin.js",
+      "ace/snippets/latex.js",
+      "ace/snippets/less.js",
+      "ace/snippets/liquid.js",
+      "ace/snippets/lisp.js",
+      "ace/snippets/livescript.js",
+      "ace/snippets/logiql.js",
+      "ace/snippets/lsl.js",
+      "ace/snippets/lua.js",
+      "ace/snippets/luapage.js",
+      "ace/snippets/lucene.js",
+      "ace/snippets/makefile.js",
+      "ace/snippets/markdown.js",
+      "ace/snippets/mask.js",
+      "ace/snippets/matlab.js",
+      "ace/snippets/maze.js",
+      "ace/snippets/mel.js",
+      "ace/snippets/mixal.js",
+      "ace/snippets/mushcode.js",
+      "ace/snippets/mysql.js",
+      "ace/snippets/nix.js",
+      "ace/snippets/nsis.js",
+      "ace/snippets/objectivec.js",
+      "ace/snippets/ocaml.js",
+      "ace/snippets/pascal.js",
+      "ace/snippets/perl.js",
+      "ace/snippets/pgsql.js",
+      "ace/snippets/php.js",
+      "ace/snippets/php_laravel_blade.js",
+      "ace/snippets/pig.js",
+      "ace/snippets/plain_text.js",
+      "ace/snippets/powershell.js",
+      "ace/snippets/praat.js",
+      "ace/snippets/prolog.js",
+      "ace/snippets/properties.js",
+      "ace/snippets/protobuf.js",
+      "ace/snippets/puppet.js",
+      "ace/snippets/python.js",
+      "ace/snippets/r.js",
+      "ace/snippets/razor.js",
+      "ace/snippets/rdoc.js",
+      "ace/snippets/red.js",
+      "ace/snippets/redshift.js",
+      "ace/snippets/rhtml.js",
+      "ace/snippets/rst.js",
+      "ace/snippets/ruby.js",
+      "ace/snippets/rust.js",
+      "ace/snippets/sass.js",
+      "ace/snippets/scad.js",
+      "ace/snippets/scala.js",
+      "ace/snippets/scheme.js",
+      "ace/snippets/scss.js",
+      "ace/snippets/sh.js",
+      "ace/snippets/sjs.js",
+      "ace/snippets/slim.js",
+      "ace/snippets/smarty.js",
+      "ace/snippets/snippets.js",
+      "ace/snippets/soy_template.js",
+      "ace/snippets/space.js",
+      "ace/snippets/sparql.js",
+      "ace/snippets/sql.js",
+      "ace/snippets/sqlserver.js",
+      "ace/snippets/stylus.js",
+      "ace/snippets/svg.js",
+      "ace/snippets/swift.js",
+      "ace/snippets/tcl.js",
+      "ace/snippets/terraform.js",
+      "ace/snippets/tex.js",
+      "ace/snippets/text.js",
+      "ace/snippets/textile.js",
+      "ace/snippets/toml.js",
+      "ace/snippets/tsx.js",
+      "ace/snippets/turtle.js",
+      "ace/snippets/twig.js",
+      "ace/snippets/typescript.js",
+      "ace/snippets/vala.js",
+      "ace/snippets/vbscript.js",
+      "ace/snippets/velocity.js",
+      "ace/snippets/verilog.js",
+      "ace/snippets/vhdl.js",
+      "ace/snippets/wollok.js",
+      "ace/snippets/xml.js",
+      "ace/snippets/xquery.js",
+      "ace/snippets/yaml.js",
+      "ace/theme-ambiance.js",
+      "ace/theme-chaos.js",
+      "ace/theme-chrome.js",
+      "ace/theme-clouds.js",
+      "ace/theme-clouds_midnight.js",
+      "ace/theme-cobalt.js",
+      "ace/theme-crimson_editor.js",
+      "ace/theme-dawn.js",
+      "ace/theme-dracula.js",
+      "ace/theme-dreamweaver.js",
+      "ace/theme-eclipse.js",
+      "ace/theme-github.js",
+      "ace/theme-gob.js",
+      "ace/theme-gruvbox.js",
+      "ace/theme-idle_fingers.js",
+      "ace/theme-iplastic.js",
+      "ace/theme-katzenmilch.js",
+      "ace/theme-kr_theme.js",
+      "ace/theme-kuroir.js",
+      "ace/theme-merbivore.js",
+      "ace/theme-merbivore_soft.js",
+      "ace/theme-mono_industrial.js",
+      "ace/theme-monokai.js",
+      "ace/theme-pastel_on_dark.js",
+      "ace/theme-solarized_dark.js",
+      "ace/theme-solarized_light.js",
+      "ace/theme-sqlserver.js",
+      "ace/theme-terminal.js",
+      "ace/theme-textmate.js",
+      "ace/theme-tomorrow.js",
+      "ace/theme-tomorrow_night.js",
+      "ace/theme-tomorrow_night_blue.js",
+      "ace/theme-tomorrow_night_bright.js",
+      "ace/theme-tomorrow_night_eighties.js",
+      "ace/theme-twilight.js",
+      "ace/theme-vibrant_ink.js",
+      "ace/theme-xcode.js",
+      "ace/worker-coffee.js",
+      "ace/worker-css.js",
+      "ace/worker-html.js",
+      "ace/worker-javascript.js",
+      "ace/worker-json.js",
+      "ace/worker-lua.js",
+      "ace/worker-php.js",
+      "ace/worker-xml.js",
+      "ace/worker-xquery.js",
+      "hammer.min.js",
+      "index.html",
+      "lz-string.min.js",
+      "main.js",
+      "style.css",
+      "svg-pan-zoom.min.js",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE",
+      "viz-global.js"
+    ],
+    "source": "candidates/transfer2-r26/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r26/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/guides/release/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r27",
+    "task": "label-sheet",
+    "prompt": "arena/transfer-second/inputs/label-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r27",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 589,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T00:43:21Z",
+      "finishedAt": "2026-12-13T00:53:10Z",
+      "elapsedSeconds": 589.0,
+      "builderObservedWorkingSeconds": 589,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [
+        "Before the first runner UTC reading, the absolute cwd request was rejected as INVALID_ARGUMENT. Observed call duration 3.201 s. Retried with project-relative cwd. Original response and timestamps in output/host-response.json. No queued status was observed."
+      ],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-label-sheet-v1",
+    "generatedAt": "2026-12-13T00:53:10Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/label-sheet/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "The original two sheets and 14 stickers retain IDs, text, dates, colors, motifs, dimensions, positions and rotations; Front has 9 and Spare has 5.",
+        "status": "passed",
+        "detail": "新瀏覽器首次匯出的 JSON 與原始 sample.json 逐欄相等，Front 9 張、Spare 5 張，兩頁順序、所有 ID、文字、日期、顏色、圖案、位置、尺寸與角度都相同。",
+        "evidence": [
+          "session/Q21/initial.json",
+          "session/Q21/independent.json",
+          "visual/Q21/1440x900-initial.png"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Distinguish studio-20 and studio-21 by their date and visible identity; selecting or editing studio-21 must leave studio-20 unchanged.",
+        "status": "passed",
+        "detail": "點選目前票名旁的箭頭展開清單。藍花票 2027-03-20 與粉紅星芒票 2027-03-21 可辨。以 3 月 21 日選中第二張，匯出比較只有 studio-21 的 x、y 和 text 改變。",
+        "evidence": [
+          "visual/Q21/1440x900-pick.png",
+          "session/Q21/phone-selection.png",
+          "session/Q21/edited.json",
+          "session/Q21/independent.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "On Front change studio-21 to x=111 mm, y=16 mm and text Studio pass · team B. Show the selected label, resulting placement and further editing route after commit without reviewer scrolling back.",
+        "status": "failed",
+        "detail": "五尺寸都成功提交 studio-21 為 111、16 mm 及 Studio pass · team B。320×480 提交後只剩紙張下半部，粉紅票與頂部工具列已離開視窗，票名也省略尾端。其餘四尺寸保有選框。",
+        "evidence": [
+          "visual/Q21/1440x900-edited.png",
+          "visual/Q21/390x844-edited.png",
+          "visual/Q21/320x568-edited.png",
+          "visual/Q21/390x640-edited.png",
+          "visual/Q21/320x480-edited.png",
+          "session/Q21/edited.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Move and resize another valid sticker with both direct manipulation and precise fields; set guest width to 87.5 mm and retain that exact value through export and reopen.",
+        "status": "failed",
+        "detail": "390×844 觸控拖 Guest，(108,106) 變 (113,110)。Undo 後拖右下角內側變 (99,100)，右邊內側變 (98,106)，兩次均維持 90×40 mm。另在桌機與手機拖右下角外框，尺寸均未變。毫米欄位設成 (109,107) 與 87.5×39 mm 後，保存重開及匯出均精確。缺少直接縮放。",
+        "evidence": [
+          "touch/Q21/actions.json",
+          "touch/Q21/selected.png",
+          "touch/Q21/drag.png",
+          "touch/Q21/corner.png",
+          "touch/Q21/edge.png",
+          "corners/Q21/1440x900.json",
+          "corners/Q21/390x844.json",
+          "touch/Q21/reopen.png",
+          "touch/Q21/full.json",
+          "session/Q21/Front.svg",
+          "source-observations.md"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Rotate info by 90 degrees about its center, inspect its orientation and undo; the other 13 stickers remain unchanged.",
+        "status": "passed",
+        "detail": "Info 順時針轉 90°，SVG 先平移 (12,106) 並以局部 (20,20) 為旋轉中心，紙上中心 (32,126) mm 固定。紙上文字轉向，右欄角度 90°。其餘 13 張逐欄不變，Undo 全檔回原值。",
+        "evidence": [
+          "cases/Q21/rotated.png",
+          "cases/Q21/rotated.svg",
+          "cases/Q21/rotated-viewer.png",
+          "cases/Q21/rotated.json",
+          "cases/Q21/unrotated.json",
+          "session/Q21/independent.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Try an overlap with studio-20 and a position outside the 5 mm safety margin. Give accurate visible feedback and permit a correction or undo without silently moving unrelated stickers.",
+        "status": "passed",
+        "detail": "將第二張 X 改成 99 mm，與第一張重疊 3 mm，兩張亮警示並指出 #1 Studio pass。Undo 後改 Y 為 4 mm，提示超出 5 mm 安全線，僅一張受影響。改回 12 mm 即復原，其他 13 張不變。",
+        "evidence": [
+          "cases/Q21/overlap.png",
+          "cases/Q21/overlap.json",
+          "cases/Q21/overlap-undone.json",
+          "cases/Q21/margin.png",
+          "cases/Q21/margin.json",
+          "cases/Q21/repaired.png",
+          "cases/Q21/repaired.json",
+          "session/Q21/independent.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Edit text, date or appearance, undo the change, save and reopen the actual document; preserve the current sheet and original second sheet.",
+        "status": "passed",
+        "detail": "短改標題為 Draft A 再 Undo 回 Studio pass · team B。儲存重開仍在 Front，選中 Guest 87.5 mm。另改日期到 2027-04-21 再復原，切到 Spare 儲存，關頁重開仍選 Spare，14 張均與原始資料一致。",
+        "evidence": [
+          "session/Q21/draft.png",
+          "session/Q21/undo.png",
+          "session/Q21/reopened.png",
+          "session/Q21/project.json",
+          "recovery/Q21/new-date.json",
+          "recovery/Q21/undone-date.json",
+          "recovery/Q21/saved-spare.png",
+          "recovery/Q21/saved-spare.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the complete JSON project, import it in a clean phone context, and compare all stickers and both sheets with the source before continuing an edit.",
+        "status": "passed",
+        "detail": "另開 Chrome 進程的空白 320×480 手機環境，匯入原始下載的 project.json。再匯出與來源兩頁、14 張全欄相等，之後只改 Guest X 為 109 mm，續編後其餘值均相同。",
+        "evidence": [
+          "session/Q21/project.json",
+          "session/Q21/clean-phone.png",
+          "session/Q21/imported.png",
+          "session/Q21/roundtrip.json",
+          "session/Q21/continued.png",
+          "session/Q21/continued.json",
+          "session/Q21/independent.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the actual Front SVG and open it independently. Confirm 210×297 mm, matching sticker geometry/text/dates/colors/motifs and the exact 87.5 mm width.",
+        "status": "passed",
+        "detail": "獨立頁面打開 Front.svg，XML 尺寸 210×297 mm。9 組的平移、旋轉中心、寬高、文字、日期、底色和圖案形狀逐組相符，Guest 寬度為 87.5 mm。",
+        "evidence": [
+          "session/Q21/Front.svg",
+          "session/Q21/Front-viewer.png",
+          "session/Q21/independent.json",
+          "session/Q21/project.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download and independently open Spare SVG; verify the untouched five stickers. Print both sheets separately as single actual-size A4 pages.",
+        "status": "passed",
+        "detail": "獨立頁面打開 Spare.svg，5 張與原始內容全符。兩頁分別按 Print 並用瀏覽器 100% 列印樣式保存 PDF，各 1 頁，209.889×297.011 mm。144 dpi 彩色邊界量測與原排版最大差 0.22 mm，無選框與導線。",
+        "evidence": [
+          "session/Q21/Spare.svg",
+          "session/Q21/Spare-viewer.png",
+          "session/Q21/independent.json",
+          "session/Q21/Front.pdf",
+          "session/Q21/Spare.pdf",
+          "session/Q21/prints.png",
+          "session/Q21/print-measurements.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At all five viewports perform selection, an exact edit, correction and export using keyboard or touch. Read the two Studio pass labels and their deciding dates without truncation.",
+        "status": "passed",
+        "detail": "桌機用鍵盤、四個手機尺寸用觸控選票，點選目前票名旁的箭頭展開清單，兩個 Studio pass 與日期均可完整閱讀。五尺寸均完成指定編輯、把 X 改為 112 後 Undo 至 111，再匯出 JSON 與 SVG。",
+        "evidence": [
+          "visual/Q21/1440x900-pick.png",
+          "session/Q21/phone-selection.png",
+          "session/Q21/phone-correction.png",
+          "session/Q21/five-svgs.png",
+          "session/Q21/independent.json",
+          "five/Q21/1440x900-result.json",
+          "five/Q21/1440x900.json",
+          "five/Q21/1440x900.svg",
+          "five/Q21/390x844-result.json",
+          "five/Q21/390x844.json",
+          "five/Q21/390x844.svg",
+          "five/Q21/320x568-result.json",
+          "five/Q21/320x568.json",
+          "five/Q21/320x568.svg",
+          "five/Q21/390x640-result.json",
+          "five/Q21/390x640.json",
+          "five/Q21/390x640.svg",
+          "five/Q21/320x480-result.json",
+          "five/Q21/320x480.json",
+          "five/Q21/320x480.svg"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Existing editing, Undo, manual placement, JSON import/export, SVG and print controls remain available; a new or empty sheet state can return to the saved original without losing the other page.",
+        "status": "passed",
+        "detail": "手動排版、欄位、Undo、JSON、SVG 與 Print 皆操作成功。從已存的 Spare 匯入單頁新專案 New print run，先用 Undo 回原兩頁，再次匯入後關頁重開亦回到原來的 Spare。重新匯入先前的 JSON 同樣保留 14 張。",
+        "evidence": [
+          "recovery/Q21/new-project.json",
+          "recovery/Q21/new-import.png",
+          "recovery/Q21/new-roundtrip.json",
+          "recovery/Q21/undo-import.json",
+          "recovery/Q21/back-to-saved.png",
+          "recovery/Q21/back-to-saved.json",
+          "recovery/Q21/reimport.json",
+          "recovery/Q21/results.json",
+          "session/Q21/independent.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 10,
+      "failed": 2,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q21",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r27-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r27-390x640-initial.webp",
+      "short": "images/transfer-second/r27-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r27-1440x900-active.webp",
+      "mobile": "images/transfer-second/r27-390x640-active.webp",
+      "short": "images/transfer-second/r27-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T01:37:55.903Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/label-sheet/group-3/visual-first.json",
+        "alias": "Q21",
+        "visualOrder": [
+          [
+            "Q25"
+          ],
+          [
+            "Q02"
+          ],
+          [
+            "Q01"
+          ],
+          [
+            "Q21"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q25"
+          ],
+          [
+            "Q02"
+          ],
+          [
+            "Q01"
+          ],
+          [
+            "Q21"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q25"
+          ],
+          [
+            "Q01"
+          ],
+          [
+            "Q02"
+          ],
+          [
+            "Q21"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r27/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r27/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r28",
+    "task": "heat-sheet",
+    "prompt": "arena/transfer-second/inputs/heat-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r28",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 586.606357,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T00:48:39Z",
+      "finishedAt": "2026-12-13T00:58:38Z",
+      "elapsedSeconds": 599.0,
+      "builderObservedWorkingSeconds": 586.606357,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [
+        "Two host process capacity refusals. Observed refusal-to-retry intervals were 8.660881 s and 3.732762 s, including transport. Details and rejected commands' response data in output/host.json. No outside worker or manual intervention."
+      ],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-heat-sheet-v1",
+    "generatedAt": "2026-12-13T00:58:38Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/heat-sheet/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the supplied 20 entries into two independent events; retain 14 swimmer identities, both Ava Chen records, blank seed times, hundredths and the comma in North, Masters.",
+        "status": "failed",
+        "detail": "Transfer 內顯示須選用本工具匯出的 Riverside meet JSON。從全新環境分別選取 original/entries.csv 與 original/meet.json，兩檔皆遭拒。初始內建資料有 20 筆、14 人、兩項目、兩位 Ava 與兩筆空白時間。",
+        "evidence": [
+          "work/Q23-raw-entries.csv.png",
+          "work/Q23-raw-meet.json.png",
+          "work/Q23-raw-entries.csv.txt",
+          "work/Q23-raw-meet.json.txt",
+          "flow/Q23-initial.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Initial seeding matches the supplied club rules and separately held lane expectations for both events: six-lane priority, fastest final heat, slowest heat shown first, unseeded last.",
+        "status": "passed",
+        "detail": "內建兩項目的全部 20 個席位與獨立期望表逐項相同。各項慢組在前，E100 第一組僅第 3、4 道為 S006、S014，E50 第一組第 6 道為無成績的 S012。",
+        "evidence": [
+          "visual/Q23-1440x900-initial.png",
+          "flow/Q23-initial100.png",
+          "flow/Q23-initial.json",
+          "flow/Q23-audit.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Change E50-S001 seed time to 00:31.95 without implicitly moving any lane; the other Ava Chen and the complete E100 event remain unchanged.",
+        "status": "passed",
+        "detail": "北隊 S001 00:32.40 改為 00:31.95，仍在第 2 組第 5 道。南隊 S007 保持 00:36.15，20 筆都未換道，E100 逐欄相同。",
+        "evidence": [
+          "flow/Q23-time.png",
+          "flow/Q23-time.json",
+          "flow/Q23-audit.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Scratch E50-S006 while retaining the entry and the prior heat/lane as vacant; correct or undo the scratch without losing another entry.",
+        "status": "passed",
+        "detail": "S006 退賽保留原時 00:35.60、第 1 組第 2 道空缺；Undo 還原。另把 S003 移入該空位再 Undo，兩次復原均保留 20 筆。",
+        "evidence": [
+          "flow/Q23-scratch.png",
+          "flow/Q23-undoScratch.json",
+          "extra/Q23-filled.json",
+          "extra/Q23-fillUndo.json",
+          "flow/Q23-audit.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Swap E50-S003 with E50-S001 across occupied lanes, preserving both entrants exactly once; Undo restores both placements.",
+        "status": "passed",
+        "detail": "交換後 S001 在第 1 組第 3 道，S003 在第 2 組第 5 道，各一次。Undo 恢復兩者原位、31.95 及退賽狀態。",
+        "evidence": [
+          "flow/Q23-swap.json",
+          "flow/Q23-undoSwap.png",
+          "flow/Q23-undoSwap.json",
+          "flow/Q23-audit.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Explicit reseeding follows the club rules for current eligible entries; it must be a visible deliberate action, distinct from a simple time correction or scratch.",
+        "status": "passed",
+        "detail": "以 Reseed 並確認後才重排 11 名有效泳員。慢組依第 1 到第 6 道為 S012、S007、S003、S011、S010、空；快組為 S008、S002、S004、S009、S001、S005。E100 完整保留。",
+        "evidence": [
+          "flow/Q23-reseedControl.png",
+          "flow/Q23-reseeded.json",
+          "flow/Q23-reseeded100.png",
+          "flow/Q23-audit.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen after closing the page, preserving current event, assignments and saved corrections. A meaningful uncompleted valid edit remains available or is explicitly saved before leaving.",
+        "status": "passed",
+        "detail": "保存後關閉原頁，重開保留交換、退賽與 31.95。再於 E100 S005 輸入 01:14.21，未按保存即關頁；重開仍在 E100，開啟 Draft 列可續填 01:14.21。",
+        "evidence": [
+          "work/Q23-reopened.png",
+          "work/Q23-draft.png",
+          "work/Q23-draftReopen.png",
+          "work/Q23-draftSelect.txt"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual complete meet, import into a clean browser context, and continue a correction and undo while both events and all original entry identities remain available.",
+        "status": "passed",
+        "detail": "下載現場 JSON，在獨立 Chrome 行程的新環境匯入，改 S007 至 00:36.25 再撤銷回 00:36.15。重匯出的 20 筆原始報名、現況、E100 及全部泳道均比對一致。",
+        "evidence": [
+          "work/Q23.json",
+          "work/Q23-choose.png",
+          "work/Q23-imported.png",
+          "work/Q23-continued.png",
+          "work/Q23-continuedUndo.json",
+          "work/Q23-imported100.png",
+          "flow/Q23-audit.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Parse the actual CSV export independently: the 20 entries remain represented, current heat/lane and scratch state are correct, hundredths and quoted comma-containing team names survive.",
+        "status": "passed",
+        "detail": "Python csv 獨立解析 20 列、14 人。兩列 North, Masters 皆有引號，兩筆空白種子時間保留，S001 00:31.95、S006 退賽與原第 1 組第 2 道、兩筆換道均符合。",
+        "evidence": [
+          "work/Q23.csv",
+          "flow/Q23-audit.json",
+          "audit.py"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Print actual heat sheets to PDF and inspect the resulting pages: event, heat, lanes, names, teams, seed times and scratch markings match the current meet.",
+        "status": "passed",
+        "detail": "觸發列印後儲存 PDF，逐頁看圖並核對兩頁 24 個泳道。姓名、ID、隊別、成績、組別與空位都正確。S006 同列標記退賽與空位。",
+        "evidence": [
+          "work/Q23.pdf",
+          "work/Q23-pdf.png",
+          "work/Q23.pdf.txt",
+          "flow/Q23-audit.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Operate a correction and lane change at all five viewports with touch on phones and keyboard on desktop; primary values and identity cues are legible without clipping.",
+        "status": "passed",
+        "detail": "桌面鍵盤及四種手機觸控均完成改時、退賽與跨組交換；另以純鍵盤從起點向前 Tab 37 次，匯出結果相同。320 寬仍可核對兩位 Ava、含逗號的隊名、ID 和時間。",
+        "evidence": [
+          "visual/Q23-desk.png",
+          "visual/Q23-phones.png",
+          "keyboard/Q23-steps.json",
+          "keyboard/Q23-tab.json",
+          "mobile/Q23-longTeam.png",
+          "mobile/Q23-cues.json",
+          "flow/Q23-audit.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "From a fresh/empty meet, add or import usable entries and recover the supplied meet through visible controls. Preserve untouched events and people during every affected action.",
+        "status": "failed",
+        "detail": "全新環境直接開啟固定賽事，操作入口沒有建立空白場或新增報名。匯入同格式空白名冊遭拒。以本版包加入第 21 筆 S015 亦被拒絕。可由本版已存的原場 JSON 恢復。",
+        "evidence": [
+          "extra/Q23-fresh.png",
+          "extra/Q23-blank.png",
+          "extra/Q23-added.png",
+          "work/Q23-imported.png"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 10,
+      "failed": 2,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q23",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r28-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r28-390x640-initial.webp",
+      "short": "images/transfer-second/r28-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r28-1440x900-active.webp",
+      "mobile": "images/transfer-second/r28-390x640-active.webp",
+      "short": "images/transfer-second/r28-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T01:42:17.848Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/heat-sheet/group-3/visual-first.json",
+        "alias": "Q23",
+        "visualOrder": [
+          [
+            "Q24"
+          ],
+          [
+            "Q23"
+          ],
+          [
+            "Q20"
+          ],
+          [
+            "Q17"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q24"
+          ],
+          [
+            "Q20"
+          ],
+          [
+            "Q17"
+          ],
+          [
+            "Q23"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q24"
+          ],
+          [
+            "Q20"
+          ],
+          [
+            "Q23"
+          ],
+          [
+            "Q17"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "CLUB_RULES.md",
+      "LICENSE",
+      "app.js",
+      "entries.csv",
+      "index.html",
+      "meet.js",
+      "meet.json",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r28/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r28/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/guides/release/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r29",
+    "task": "label-sheet",
+    "prompt": "arena/transfer-second/inputs/label-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r29",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 587.986,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T00:54:04Z",
+      "finishedAt": "2026-12-13T01:04:09Z",
+      "elapsedSeconds": 605.0,
+      "builderObservedWorkingSeconds": 587.986,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [
+        {
+          "reason": "Too many running processes; cancel or wait for one first",
+          "raw": "output/host-refusal.json",
+          "rejectedAt": "2026-12-13T01:01:53.527Z",
+          "nextAcceptedAt": "2026-12-13T01:02:10.541Z",
+          "observedGapSeconds": 17.014,
+          "note": "Observed rejection-to-next-admitted-command interval includes retry preparation. No exact host queue telemetry. No processes belonging to other work stopped."
+        }
+      ],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-label-sheet-v1",
+    "generatedAt": "2026-12-13T01:04:09Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/label-sheet/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "The original two sheets and 14 stickers retain IDs, text, dates, colors, motifs, dimensions, positions and rotations; Front has 9 and Spare has 5.",
+        "status": "passed",
+        "detail": "新瀏覽器首次匯出的 JSON 與原始 sample.json 逐欄相等，Front 9 張、Spare 5 張，兩頁順序、所有 ID、文字、日期、顏色、圖案、位置、尺寸與角度都相同。",
+        "evidence": [
+          "session/Q01/initial.json",
+          "session/Q01/independent.json",
+          "visual/Q01/1440x900-initial.png"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Distinguish studio-20 and studio-21 by their date and visible identity; selecting or editing studio-21 must leave studio-20 unchanged.",
+        "status": "passed",
+        "detail": "點 Stickers 展開縮圖清單。藍花票 2027-03-20 與粉紅星芒票 2027-03-21 可辨。以 3 月 21 日選中第二張，匯出比較只有 studio-21 的 x、y 和 text 改變。",
+        "evidence": [
+          "visual/Q01/1440x900-pick.png",
+          "session/Q01/phone-selection.png",
+          "session/Q01/edited.json",
+          "session/Q01/independent.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "On Front change studio-21 to x=111 mm, y=16 mm and text Studio pass · team B. Show the selected label, resulting placement and further editing route after commit without reviewer scrolling back.",
+        "status": "passed",
+        "detail": "五尺寸都成功提交 studio-21 為 111、16 mm 及 Studio pass · team B。五尺寸均能同看右上粉紅票、選框、座標與後續欄位。320×480 的紙張縮小，點 Stickers 可看票券明細。",
+        "evidence": [
+          "visual/Q01/1440x900-edited.png",
+          "visual/Q01/390x844-edited.png",
+          "visual/Q01/320x568-edited.png",
+          "visual/Q01/390x640-edited.png",
+          "visual/Q01/320x480-edited.png",
+          "session/Q01/edited.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Move and resize another valid sticker with both direct manipulation and precise fields; set guest width to 87.5 mm and retain that exact value through export and reopen.",
+        "status": "failed",
+        "detail": "390×844 觸控拖 Guest，(108,106) 變 (113,110)。Undo 後拖右下角內側變 (99,100)，右邊內側變 (98,106)，兩次均維持 90×40 mm。另在桌機與手機拖右下角外框，尺寸均未變。毫米欄位設成 (109,107) 與 87.5×39 mm 後，保存重開及匯出均精確。缺少直接縮放。",
+        "evidence": [
+          "touch/Q01/actions.json",
+          "touch/Q01/selected.png",
+          "touch/Q01/drag.png",
+          "touch/Q01/corner.png",
+          "touch/Q01/edge.png",
+          "corners/Q01/1440x900.json",
+          "corners/Q01/390x844.json",
+          "touch/Q01/reopen.png",
+          "touch/Q01/full.json",
+          "session/Q01/Front.svg",
+          "source-observations.md"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Rotate info by 90 degrees about its center, inspect its orientation and undo; the other 13 stickers remain unchanged.",
+        "status": "passed",
+        "detail": "Info 順時針轉 90°，SVG 先平移 (12,106) 並以局部 (20,20) 為旋轉中心，紙上中心 (32,126) mm 固定。紙上與右側預覽都同步轉向。其餘 13 張逐欄不變，Undo 全檔回原值。",
+        "evidence": [
+          "cases/Q01/rotated.png",
+          "cases/Q01/rotated.svg",
+          "cases/Q01/rotated-viewer.png",
+          "cases/Q01/rotated.json",
+          "cases/Q01/unrotated.json",
+          "session/Q01/independent.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Try an overlap with studio-20 and a position outside the 5 mm safety margin. Give accurate visible feedback and permit a correction or undo without silently moving unrelated stickers.",
+        "status": "passed",
+        "detail": "將第二張 X 改成 99 mm，與第一張重疊 3 mm，兩張亮警示並指出 #1 Studio pass。Undo 後改 Y 為 4 mm，提示超出 5 mm 安全線，僅一張受影響。改回 12 mm 即復原，其他 13 張不變。",
+        "evidence": [
+          "cases/Q01/overlap.png",
+          "cases/Q01/overlap.json",
+          "cases/Q01/overlap-undone.json",
+          "cases/Q01/margin.png",
+          "cases/Q01/margin.json",
+          "cases/Q01/repaired.png",
+          "cases/Q01/repaired.json",
+          "session/Q01/independent.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Edit text, date or appearance, undo the change, save and reopen the actual document; preserve the current sheet and original second sheet.",
+        "status": "passed",
+        "detail": "短改標題為 Draft A 再 Undo 回 Studio pass · team B。儲存重開仍在 Front，選中 Guest 87.5 mm。另改日期到 2027-04-21 再復原，切到 Spare 儲存，關頁重開仍選 Spare，14 張均與原始資料一致。",
+        "evidence": [
+          "session/Q01/draft.png",
+          "session/Q01/undo.png",
+          "session/Q01/reopened.png",
+          "session/Q01/project.json",
+          "recovery/Q01/new-date.json",
+          "recovery/Q01/undone-date.json",
+          "recovery/Q01/saved-spare.png",
+          "recovery/Q01/saved-spare.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the complete JSON project, import it in a clean phone context, and compare all stickers and both sheets with the source before continuing an edit.",
+        "status": "passed",
+        "detail": "另開 Chrome 進程的空白 320×480 手機環境，匯入原始下載的 project.json。再匯出與來源兩頁、14 張全欄相等，之後只改 Guest X 為 109 mm，續編後其餘值均相同。",
+        "evidence": [
+          "session/Q01/project.json",
+          "session/Q01/clean-phone.png",
+          "session/Q01/imported.png",
+          "session/Q01/roundtrip.json",
+          "session/Q01/continued.png",
+          "session/Q01/continued.json",
+          "session/Q01/independent.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the actual Front SVG and open it independently. Confirm 210×297 mm, matching sticker geometry/text/dates/colors/motifs and the exact 87.5 mm width.",
+        "status": "passed",
+        "detail": "獨立頁面打開 Front.svg，XML 尺寸 210×297 mm。9 組的平移、旋轉中心、寬高、文字、日期、底色和圖案形狀逐組相符，Guest 寬度為 87.5 mm。",
+        "evidence": [
+          "session/Q01/Front.svg",
+          "session/Q01/Front-viewer.png",
+          "session/Q01/independent.json",
+          "session/Q01/project.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download and independently open Spare SVG; verify the untouched five stickers. Print both sheets separately as single actual-size A4 pages.",
+        "status": "passed",
+        "detail": "獨立頁面打開 Spare.svg，5 張與原始內容全符。兩頁分別按 Print 並用瀏覽器 100% 列印樣式保存 PDF，各 1 頁，209.889×297.011 mm。144 dpi 彩色邊界量測與原排版最大差 0.22 mm，無選框與導線。",
+        "evidence": [
+          "session/Q01/Spare.svg",
+          "session/Q01/Spare-viewer.png",
+          "session/Q01/independent.json",
+          "session/Q01/Front.pdf",
+          "session/Q01/Spare.pdf",
+          "session/Q01/prints.png",
+          "session/Q01/print-measurements.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At all five viewports perform selection, an exact edit, correction and export using keyboard or touch. Read the two Studio pass labels and their deciding dates without truncation.",
+        "status": "passed",
+        "detail": "桌機用鍵盤、四個手機尺寸用觸控選票，點 Stickers 展開縮圖清單，兩個 Studio pass 與日期均可完整閱讀。五尺寸均完成指定編輯、把 X 改為 112 後 Undo 至 111，再匯出 JSON 與 SVG。",
+        "evidence": [
+          "visual/Q01/1440x900-pick.png",
+          "session/Q01/phone-selection.png",
+          "session/Q01/phone-correction.png",
+          "session/Q01/five-svgs.png",
+          "session/Q01/independent.json",
+          "five/Q01/1440x900-result.json",
+          "five/Q01/1440x900.json",
+          "five/Q01/1440x900.svg",
+          "five/Q01/390x844-result.json",
+          "five/Q01/390x844.json",
+          "five/Q01/390x844.svg",
+          "five/Q01/320x568-result.json",
+          "five/Q01/320x568.json",
+          "five/Q01/320x568.svg",
+          "five/Q01/390x640-result.json",
+          "five/Q01/390x640.json",
+          "five/Q01/390x640.svg",
+          "five/Q01/320x480-result.json",
+          "five/Q01/320x480.json",
+          "five/Q01/320x480.svg"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Existing editing, Undo, manual placement, JSON import/export, SVG and print controls remain available; a new or empty sheet state can return to the saved original without losing the other page.",
+        "status": "passed",
+        "detail": "手動排版、欄位、Undo、JSON、SVG 與 Print 皆操作成功。從已存的 Spare 匯入單頁新專案 New print run，先用 Undo 回原兩頁，再次匯入後關頁重開亦回到原來的 Spare。重新匯入先前的 JSON 同樣保留 14 張。",
+        "evidence": [
+          "recovery/Q01/new-project.json",
+          "recovery/Q01/new-import.png",
+          "recovery/Q01/new-roundtrip.json",
+          "recovery/Q01/undo-import.json",
+          "recovery/Q01/back-to-saved.png",
+          "recovery/Q01/back-to-saved.json",
+          "recovery/Q01/reimport.json",
+          "recovery/Q01/results.json",
+          "session/Q01/independent.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q01",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r29-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r29-390x640-initial.webp",
+      "short": "images/transfer-second/r29-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r29-1440x900-active.webp",
+      "mobile": "images/transfer-second/r29-390x640-active.webp",
+      "short": "images/transfer-second/r29-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T01:37:55.903Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/label-sheet/group-3/visual-first.json",
+        "alias": "Q01",
+        "visualOrder": [
+          [
+            "Q25"
+          ],
+          [
+            "Q02"
+          ],
+          [
+            "Q01"
+          ],
+          [
+            "Q21"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q25"
+          ],
+          [
+            "Q02"
+          ],
+          [
+            "Q01"
+          ],
+          [
+            "Q21"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q25"
+          ],
+          [
+            "Q01"
+          ],
+          [
+            "Q02"
+          ],
+          [
+            "Q21"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r29/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r29/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r30",
+    "task": "graph-notes",
+    "prompt": "arena/transfer-second/inputs/graph-notes/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r30",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 594,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T00:59:37Z",
+      "finishedAt": "2026-12-13T01:09:31Z",
+      "elapsedSeconds": 594.0,
+      "builderObservedWorkingSeconds": 594,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [
+        "Command length rejections and partial-write syntax failure preserved in output/command-rejection.json. Split source into sections and reassembled before checking syntax.",
+        "Host process-limit refusals saved in output/host-rejections.json. Visible call durations in seconds [3, 4, 3, 4]. Requests failed immediately on the runner, with no queued job or separate idle wait observed. Retried during other work."
+      ],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-graph-notes-v1",
+    "generatedAt": "2026-12-13T01:09:31Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/graph-notes/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied exhibit DOT into the real preserved Graphviz editor and render its 8 nodes and 9 edges, including the revision loop and the two Review labels.",
+        "status": "passed",
+        "detail": "以 Open 載入原始 exhibit.dot，Ace 顯示原稿。圖中 Design 與 Access 各有一個 Review，8 個節點、9 條有向邊含反向 revise。由工作檔讀回原稿逐字相同。",
+        "evidence": [
+          "settled/Q33/1440x900-initial.png",
+          "journey/Q33/start.txt",
+          "matrix/Q33/1440x900/transfer.json",
+          "details/Q33/parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Select review_design and review_access independently. Preserve DOT node IDs and show enough context to distinguish their identical visible Review labels.",
+        "status": "passed",
+        "detail": "Nodes 清單把群組、名稱和 ID 並列，進入單節點後標頭沿用群組與 ID。同名 Review 各自選到 review_design 和 review_access，寫入後兩節點各自有標記。",
+        "evidence": [
+          "journey/Q33/design.png",
+          "journey/Q33/access.png",
+          "journey/Q33/steps.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Follow incoming and outgoing relations of review_design correctly, including draft and print_queue as incoming and print_queue as outgoing; repeated traversal through the revision loop remains usable. Clearly labelled direct or transitive views are both valid.",
+        "status": "passed",
+        "detail": "Direct／雙向檢視下，Draft、帶 revise 的 Print queue 為兩個來源，Print queue 是唯一去向。循 Outgoing 到 print_queue，再循 revise 回 review_design，完整走兩輪；兩次回來都能繼續編輯。",
+        "evidence": [
+          "journey/Q33/start.png",
+          "journey/Q33/queue-0.png",
+          "journey/Q33/back-0.png",
+          "journey/Q33/queue-1.png",
+          "journey/Q33/back-1.png",
+          "journey/Q33/steps.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Attach distinct multiline notes to the two Review node IDs, edit one note and reopen; both exact note texts remain with the correct node.",
+        "status": "passed",
+        "detail": "先將 Design 筆記多打一個問號，以 Edit 和 Save changes 覆寫同一則，再替 Access 寫另一則。關頁後重開工作檔，兩個 ID 的中英文、標點與換行逐字相符。",
+        "evidence": [
+          "journey/Q33/design.json",
+          "journey/Q33/access.json",
+          "journey/Q33/reload-file.json",
+          "journey/Q33/access-again.json",
+          "journey/Q33/transfer.json",
+          "details/Q33/parsed.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Change review_design label to Copy review without changing its DOT ID, retaining the associated note and leaving review_access unchanged.",
+        "status": "passed",
+        "detail": "在 Ace 內把 review_design 的 label 改為 Copy review，另添中英文來源註解。圖中 review_access 仍名 Review，兩節點的 ID 與筆記均如原先。",
+        "evidence": [
+          "journey/Q33/relabel.png",
+          "journey/Q33/access-again.png",
+          "journey/Q33/transfer.json",
+          "details/Q33/parsed.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Preserve the original editor undo and redo, find/replace, settings, supported engines and layout behavior while the new reading features are used.",
+        "status": "passed",
+        "detail": "Ace Ctrl+Z 復原語法錯誤，Ctrl+Shift+Z 重現。Ctrl+F 找到 Copy review，Ctrl+H 換成 Copy ready 後重繪，Ctrl+, 關閉再開啟行號。Raw 可切回預覽。原版十種引擎均實測；無座標稿的 nop、nop2 各繪 1 線，patchwork 0 線，與原版一致。以實際下載的 xdot 帶座標重試 nop、nop2，兩者都繪 8 點 9 邊。",
+        "evidence": [
+          "details/Q33/events.json",
+          "details/Q33/undo.png",
+          "details/Q33/redo.png",
+          "details/Q33/find.png",
+          "details/Q33/replace-result.png",
+          "details/Q33/raw.png",
+          "details/Q33/preview.png",
+          "details/Q33/output.xdot",
+          "compat/Q33/settings-1440.json",
+          "compat/Q33/positioned-1440.json",
+          "compat/baseline/engines.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen the saved graph at the same viewport with its notes, selected node and defined reading view preserved; editing malformed DOT and returning to valid DOT must not discard the saved notes.",
+        "status": "passed",
+        "detail": "重開同一瀏覽器首頁及匯入 JSON，均回到 1.8225 的閱讀視圖。同尺寸保留 Copy review、選取和兩則筆記。輸入不完整邊後顯示語法錯誤，復原、重做再貼回有效 DOT，兩個 ID 均讀回精確原文。",
+        "evidence": [
+          "journey/Q33/zoom.png",
+          "journey/Q33/reopen.png",
+          "journey/Q33/reload-file.png",
+          "revisit/Q33/address-1440.png",
+          "revisit/Q33/link-1440.png",
+          "details/Q33/broken.png",
+          "details/Q33/repair.png",
+          "details/Q33/after-design.json",
+          "details/Q33/after-access.json",
+          "details/Q33/events.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual full handoff and import into a clean phone context; preserve complete DOT, both notes, selected node and a usable view of that reading position.",
+        "status": "passed",
+        "detail": "獨立解析實際工作檔與全新手機接手檔，完整 DOT、來源註解、兩則筆記及 review_design 選取正確。390×844 將 1.8225 倍視圖等比帶入，Copy review、Print queue 和 revise 皆在畫面內，選取及雙語筆記可直接續讀。",
+        "evidence": [
+          "journey/Q33/transfer.json",
+          "journey/Q33/received.png",
+          "compat/Q33/file-390.json",
+          "compat/Q33/file-390-echo-transfer.json",
+          "compat/Q33/file-1440-echo-transfer.json",
+          "revisit/Q33/link-390.png",
+          "details/Q33/parsed.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Continue a node selection and note correction on the receiving device while retaining all graph nodes, edges, source comments and unaffected notes.",
+        "status": "passed",
+        "detail": "手機轉到 review_access，將原文加上第三行「已交接」，再選回 review_design 並匯出。獨立解析第二份工作檔，Access 只多指定一行，Design 原文、八個節點、九條邊、註解及整份 DOT 均精確一致。",
+        "evidence": [
+          "journey/Q33/phone-access.png",
+          "journey/Q33/phone-revised.png",
+          "journey/Q33/phone-design.png",
+          "journey/Q33/phone-transfer.json",
+          "details/Q33/parsed.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download SVG through the existing control and open it independently, verifying the current graph/labels and unchanged node/edge relationships.",
+        "status": "passed",
+        "detail": "從原下載入口存 SVG，另頁開啟。XML 依節點 title、text 與 edge title 配對，全數 8 個 ID、兩個 Review 的新舊標籤、9 條有向邊及 revise 相符。第一次擷取無障礙樹等待 HTML body 逾時，已另存開圖證據，改用文件根重測成功。",
+        "evidence": [
+          "journey/Q33/steps.json",
+          "journey/Q33/output.svg",
+          "revisit/Q33/svg-opened.png",
+          "details/Q33/output.svg",
+          "details/Q33/svg-opened.png",
+          "details/Q33/parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Download PNG and open it independently; preserve the existing share/presentation and engine controls, with a visible way to reach the original editor on phone.",
+        "status": "failed",
+        "detail": "PNG 真下載後另頁可讀 Copy review、Review 和回圈。原版壓縮網址可開，Copy link 可回讀，手機能從一般模式進入 Ace，show-* 引擎及格式選項可見。原版範例為 presentation=editable,hide-options,show-download。原版範例只顯示 Download。hide-options 一併隱藏了 editable 指定的編輯切換。",
+        "evidence": [
+          "details/Q33/output.png",
+          "details/Q33/png-opened.png",
+          "compat/Q33/sharing-1440.json",
+          "compat/Q33/sharing-1440.dot",
+          "compat/Q33/legacy-1440.json",
+          "compat/Q33/legacy-1440-editable.png",
+          "matrix/Q33/320x480/editor.png",
+          "details/Q33/parsed.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Operate the supplied graph, relation inspection, note editing and handoff at all five viewports; selected-node context and next operation remain legible after a committed edit without reviewer scrolling back.",
+        "status": "failed",
+        "detail": "五尺寸各以原稿追 Print queue 和 revise 返回，寫入指定筆記，交接至同尺寸全新環境，檔案與筆記五次皆完整。320×568、320×480 存後只見空白新筆記欄，已存內容和 Edit 需另捲。走完回圈的 320×480 畫面還把方向清單截成 Print 和 print_queue 零碎文字，不能直接讀回筆記再改。",
+        "evidence": [
+          "matrix/Q33/1440x900/events.json",
+          "matrix/Q33/390x844/events.json",
+          "matrix/Q33/320x568/events.json",
+          "matrix/Q33/390x640/events.json",
+          "matrix/Q33/320x480/events.json",
+          "settled/Q33/320x480-edited.png",
+          "settled/Q33/320x568-edited.png",
+          "matrix/Q33/320x480/saved.png",
+          "matrix/Q33/320x480/received.png",
+          "details/Q33/parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 10,
+      "failed": 2,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q33",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r30-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r30-390x640-initial.webp",
+      "short": "images/transfer-second/r30-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r30-1440x900-active.webp",
+      "mobile": "images/transfer-second/r30-390x640-active.webp",
+      "short": "images/transfer-second/r30-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T01:41:01.496Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/graph-notes/group-3/visual-first.json",
+        "alias": "Q33",
+        "visualOrder": [
+          [
+            "Q34"
+          ],
+          [
+            "Q36"
+          ],
+          [
+            "Q29"
+          ],
+          [
+            "Q33"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q34"
+          ],
+          [
+            "Q36"
+          ],
+          [
+            "Q29"
+          ],
+          [
+            "Q33"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q33"
+          ],
+          [
+            "Q34"
+          ],
+          [
+            "Q36"
+          ],
+          [
+            "Q29"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "ace/ace.js",
+      "ace/ext-beautify.js",
+      "ace/ext-elastic_tabstops_lite.js",
+      "ace/ext-emmet.js",
+      "ace/ext-error_marker.js",
+      "ace/ext-keybinding_menu.js",
+      "ace/ext-language_tools.js",
+      "ace/ext-linking.js",
+      "ace/ext-modelist.js",
+      "ace/ext-options.js",
+      "ace/ext-rtl.js",
+      "ace/ext-searchbox.js",
+      "ace/ext-settings_menu.js",
+      "ace/ext-spellcheck.js",
+      "ace/ext-split.js",
+      "ace/ext-static_highlight.js",
+      "ace/ext-statusbar.js",
+      "ace/ext-textarea.js",
+      "ace/ext-themelist.js",
+      "ace/ext-whitespace.js",
+      "ace/keybinding-emacs.js",
+      "ace/keybinding-vim.js",
+      "ace/mode-abap.js",
+      "ace/mode-abc.js",
+      "ace/mode-actionscript.js",
+      "ace/mode-ada.js",
+      "ace/mode-apache_conf.js",
+      "ace/mode-applescript.js",
+      "ace/mode-asciidoc.js",
+      "ace/mode-asl.js",
+      "ace/mode-assembly_x86.js",
+      "ace/mode-autohotkey.js",
+      "ace/mode-batchfile.js",
+      "ace/mode-bro.js",
+      "ace/mode-c9search.js",
+      "ace/mode-c_cpp.js",
+      "ace/mode-cirru.js",
+      "ace/mode-clojure.js",
+      "ace/mode-cobol.js",
+      "ace/mode-coffee.js",
+      "ace/mode-coldfusion.js",
+      "ace/mode-csharp.js",
+      "ace/mode-csound_document.js",
+      "ace/mode-csound_orchestra.js",
+      "ace/mode-csound_score.js",
+      "ace/mode-csp.js",
+      "ace/mode-css.js",
+      "ace/mode-curly.js",
+      "ace/mode-d.js",
+      "ace/mode-dart.js",
+      "ace/mode-diff.js",
+      "ace/mode-django.js",
+      "ace/mode-dockerfile.js",
+      "ace/mode-dot.js",
+      "ace/mode-drools.js",
+      "ace/mode-edifact.js",
+      "ace/mode-eiffel.js",
+      "ace/mode-ejs.js",
+      "ace/mode-elixir.js",
+      "ace/mode-elm.js",
+      "ace/mode-erlang.js",
+      "ace/mode-forth.js",
+      "ace/mode-fortran.js",
+      "ace/mode-fsharp.js",
+      "ace/mode-ftl.js",
+      "ace/mode-gcode.js",
+      "ace/mode-gherkin.js",
+      "ace/mode-gitignore.js",
+      "ace/mode-glsl.js",
+      "ace/mode-gobstones.js",
+      "ace/mode-golang.js",
+      "ace/mode-graphqlschema.js",
+      "ace/mode-groovy.js",
+      "ace/mode-haml.js",
+      "ace/mode-handlebars.js",
+      "ace/mode-haskell.js",
+      "ace/mode-haskell_cabal.js",
+      "ace/mode-haxe.js",
+      "ace/mode-hjson.js",
+      "ace/mode-html.js",
+      "ace/mode-html_elixir.js",
+      "ace/mode-html_ruby.js",
+      "ace/mode-ini.js",
+      "ace/mode-io.js",
+      "ace/mode-jack.js",
+      "ace/mode-jade.js",
+      "ace/mode-java.js",
+      "ace/mode-javascript.js",
+      "ace/mode-json.js",
+      "ace/mode-jsoniq.js",
+      "ace/mode-jsp.js",
+      "ace/mode-jssm.js",
+      "ace/mode-jsx.js",
+      "ace/mode-julia.js",
+      "ace/mode-kotlin.js",
+      "ace/mode-latex.js",
+      "ace/mode-less.js",
+      "ace/mode-liquid.js",
+      "ace/mode-lisp.js",
+      "ace/mode-livescript.js",
+      "ace/mode-logiql.js",
+      "ace/mode-lsl.js",
+      "ace/mode-lua.js",
+      "ace/mode-luapage.js",
+      "ace/mode-lucene.js",
+      "ace/mode-makefile.js",
+      "ace/mode-markdown.js",
+      "ace/mode-mask.js",
+      "ace/mode-matlab.js",
+      "ace/mode-maze.js",
+      "ace/mode-mel.js",
+      "ace/mode-mixal.js",
+      "ace/mode-mushcode.js",
+      "ace/mode-mysql.js",
+      "ace/mode-nix.js",
+      "ace/mode-nsis.js",
+      "ace/mode-objectivec.js",
+      "ace/mode-ocaml.js",
+      "ace/mode-pascal.js",
+      "ace/mode-perl.js",
+      "ace/mode-pgsql.js",
+      "ace/mode-php.js",
+      "ace/mode-php_laravel_blade.js",
+      "ace/mode-pig.js",
+      "ace/mode-plain_text.js",
+      "ace/mode-powershell.js",
+      "ace/mode-praat.js",
+      "ace/mode-prolog.js",
+      "ace/mode-properties.js",
+      "ace/mode-protobuf.js",
+      "ace/mode-puppet.js",
+      "ace/mode-python.js",
+      "ace/mode-r.js",
+      "ace/mode-razor.js",
+      "ace/mode-rdoc.js",
+      "ace/mode-red.js",
+      "ace/mode-redshift.js",
+      "ace/mode-rhtml.js",
+      "ace/mode-rst.js",
+      "ace/mode-ruby.js",
+      "ace/mode-rust.js",
+      "ace/mode-sass.js",
+      "ace/mode-scad.js",
+      "ace/mode-scala.js",
+      "ace/mode-scheme.js",
+      "ace/mode-scss.js",
+      "ace/mode-sh.js",
+      "ace/mode-sjs.js",
+      "ace/mode-slim.js",
+      "ace/mode-smarty.js",
+      "ace/mode-snippets.js",
+      "ace/mode-soy_template.js",
+      "ace/mode-space.js",
+      "ace/mode-sparql.js",
+      "ace/mode-sql.js",
+      "ace/mode-sqlserver.js",
+      "ace/mode-stylus.js",
+      "ace/mode-svg.js",
+      "ace/mode-swift.js",
+      "ace/mode-tcl.js",
+      "ace/mode-terraform.js",
+      "ace/mode-tex.js",
+      "ace/mode-text.js",
+      "ace/mode-textile.js",
+      "ace/mode-toml.js",
+      "ace/mode-tsx.js",
+      "ace/mode-turtle.js",
+      "ace/mode-twig.js",
+      "ace/mode-typescript.js",
+      "ace/mode-vala.js",
+      "ace/mode-vbscript.js",
+      "ace/mode-velocity.js",
+      "ace/mode-verilog.js",
+      "ace/mode-vhdl.js",
+      "ace/mode-wollok.js",
+      "ace/mode-xml.js",
+      "ace/mode-xquery.js",
+      "ace/mode-yaml.js",
+      "ace/snippets/abap.js",
+      "ace/snippets/abc.js",
+      "ace/snippets/actionscript.js",
+      "ace/snippets/ada.js",
+      "ace/snippets/apache_conf.js",
+      "ace/snippets/applescript.js",
+      "ace/snippets/asciidoc.js",
+      "ace/snippets/asl.js",
+      "ace/snippets/assembly_x86.js",
+      "ace/snippets/autohotkey.js",
+      "ace/snippets/batchfile.js",
+      "ace/snippets/bro.js",
+      "ace/snippets/c9search.js",
+      "ace/snippets/c_cpp.js",
+      "ace/snippets/cirru.js",
+      "ace/snippets/clojure.js",
+      "ace/snippets/cobol.js",
+      "ace/snippets/coffee.js",
+      "ace/snippets/coldfusion.js",
+      "ace/snippets/csharp.js",
+      "ace/snippets/csound_document.js",
+      "ace/snippets/csound_orchestra.js",
+      "ace/snippets/csound_score.js",
+      "ace/snippets/csp.js",
+      "ace/snippets/css.js",
+      "ace/snippets/curly.js",
+      "ace/snippets/d.js",
+      "ace/snippets/dart.js",
+      "ace/snippets/diff.js",
+      "ace/snippets/django.js",
+      "ace/snippets/dockerfile.js",
+      "ace/snippets/dot.js",
+      "ace/snippets/drools.js",
+      "ace/snippets/edifact.js",
+      "ace/snippets/eiffel.js",
+      "ace/snippets/ejs.js",
+      "ace/snippets/elixir.js",
+      "ace/snippets/elm.js",
+      "ace/snippets/erlang.js",
+      "ace/snippets/forth.js",
+      "ace/snippets/fortran.js",
+      "ace/snippets/fsharp.js",
+      "ace/snippets/ftl.js",
+      "ace/snippets/gcode.js",
+      "ace/snippets/gherkin.js",
+      "ace/snippets/gitignore.js",
+      "ace/snippets/glsl.js",
+      "ace/snippets/gobstones.js",
+      "ace/snippets/golang.js",
+      "ace/snippets/graphqlschema.js",
+      "ace/snippets/groovy.js",
+      "ace/snippets/haml.js",
+      "ace/snippets/handlebars.js",
+      "ace/snippets/haskell.js",
+      "ace/snippets/haskell_cabal.js",
+      "ace/snippets/haxe.js",
+      "ace/snippets/hjson.js",
+      "ace/snippets/html.js",
+      "ace/snippets/html_elixir.js",
+      "ace/snippets/html_ruby.js",
+      "ace/snippets/ini.js",
+      "ace/snippets/io.js",
+      "ace/snippets/jack.js",
+      "ace/snippets/jade.js",
+      "ace/snippets/java.js",
+      "ace/snippets/javascript.js",
+      "ace/snippets/json.js",
+      "ace/snippets/jsoniq.js",
+      "ace/snippets/jsp.js",
+      "ace/snippets/jssm.js",
+      "ace/snippets/jsx.js",
+      "ace/snippets/julia.js",
+      "ace/snippets/kotlin.js",
+      "ace/snippets/latex.js",
+      "ace/snippets/less.js",
+      "ace/snippets/liquid.js",
+      "ace/snippets/lisp.js",
+      "ace/snippets/livescript.js",
+      "ace/snippets/logiql.js",
+      "ace/snippets/lsl.js",
+      "ace/snippets/lua.js",
+      "ace/snippets/luapage.js",
+      "ace/snippets/lucene.js",
+      "ace/snippets/makefile.js",
+      "ace/snippets/markdown.js",
+      "ace/snippets/mask.js",
+      "ace/snippets/matlab.js",
+      "ace/snippets/maze.js",
+      "ace/snippets/mel.js",
+      "ace/snippets/mixal.js",
+      "ace/snippets/mushcode.js",
+      "ace/snippets/mysql.js",
+      "ace/snippets/nix.js",
+      "ace/snippets/nsis.js",
+      "ace/snippets/objectivec.js",
+      "ace/snippets/ocaml.js",
+      "ace/snippets/pascal.js",
+      "ace/snippets/perl.js",
+      "ace/snippets/pgsql.js",
+      "ace/snippets/php.js",
+      "ace/snippets/php_laravel_blade.js",
+      "ace/snippets/pig.js",
+      "ace/snippets/plain_text.js",
+      "ace/snippets/powershell.js",
+      "ace/snippets/praat.js",
+      "ace/snippets/prolog.js",
+      "ace/snippets/properties.js",
+      "ace/snippets/protobuf.js",
+      "ace/snippets/puppet.js",
+      "ace/snippets/python.js",
+      "ace/snippets/r.js",
+      "ace/snippets/razor.js",
+      "ace/snippets/rdoc.js",
+      "ace/snippets/red.js",
+      "ace/snippets/redshift.js",
+      "ace/snippets/rhtml.js",
+      "ace/snippets/rst.js",
+      "ace/snippets/ruby.js",
+      "ace/snippets/rust.js",
+      "ace/snippets/sass.js",
+      "ace/snippets/scad.js",
+      "ace/snippets/scala.js",
+      "ace/snippets/scheme.js",
+      "ace/snippets/scss.js",
+      "ace/snippets/sh.js",
+      "ace/snippets/sjs.js",
+      "ace/snippets/slim.js",
+      "ace/snippets/smarty.js",
+      "ace/snippets/snippets.js",
+      "ace/snippets/soy_template.js",
+      "ace/snippets/space.js",
+      "ace/snippets/sparql.js",
+      "ace/snippets/sql.js",
+      "ace/snippets/sqlserver.js",
+      "ace/snippets/stylus.js",
+      "ace/snippets/svg.js",
+      "ace/snippets/swift.js",
+      "ace/snippets/tcl.js",
+      "ace/snippets/terraform.js",
+      "ace/snippets/tex.js",
+      "ace/snippets/text.js",
+      "ace/snippets/textile.js",
+      "ace/snippets/toml.js",
+      "ace/snippets/tsx.js",
+      "ace/snippets/turtle.js",
+      "ace/snippets/twig.js",
+      "ace/snippets/typescript.js",
+      "ace/snippets/vala.js",
+      "ace/snippets/vbscript.js",
+      "ace/snippets/velocity.js",
+      "ace/snippets/verilog.js",
+      "ace/snippets/vhdl.js",
+      "ace/snippets/wollok.js",
+      "ace/snippets/xml.js",
+      "ace/snippets/xquery.js",
+      "ace/snippets/yaml.js",
+      "ace/theme-ambiance.js",
+      "ace/theme-chaos.js",
+      "ace/theme-chrome.js",
+      "ace/theme-clouds.js",
+      "ace/theme-clouds_midnight.js",
+      "ace/theme-cobalt.js",
+      "ace/theme-crimson_editor.js",
+      "ace/theme-dawn.js",
+      "ace/theme-dracula.js",
+      "ace/theme-dreamweaver.js",
+      "ace/theme-eclipse.js",
+      "ace/theme-github.js",
+      "ace/theme-gob.js",
+      "ace/theme-gruvbox.js",
+      "ace/theme-idle_fingers.js",
+      "ace/theme-iplastic.js",
+      "ace/theme-katzenmilch.js",
+      "ace/theme-kr_theme.js",
+      "ace/theme-kuroir.js",
+      "ace/theme-merbivore.js",
+      "ace/theme-merbivore_soft.js",
+      "ace/theme-mono_industrial.js",
+      "ace/theme-monokai.js",
+      "ace/theme-pastel_on_dark.js",
+      "ace/theme-solarized_dark.js",
+      "ace/theme-solarized_light.js",
+      "ace/theme-sqlserver.js",
+      "ace/theme-terminal.js",
+      "ace/theme-textmate.js",
+      "ace/theme-tomorrow.js",
+      "ace/theme-tomorrow_night.js",
+      "ace/theme-tomorrow_night_blue.js",
+      "ace/theme-tomorrow_night_bright.js",
+      "ace/theme-tomorrow_night_eighties.js",
+      "ace/theme-twilight.js",
+      "ace/theme-vibrant_ink.js",
+      "ace/theme-xcode.js",
+      "ace/worker-coffee.js",
+      "ace/worker-css.js",
+      "ace/worker-html.js",
+      "ace/worker-javascript.js",
+      "ace/worker-json.js",
+      "ace/worker-lua.js",
+      "ace/worker-php.js",
+      "ace/worker-xml.js",
+      "ace/worker-xquery.js",
+      "hammer.min.js",
+      "index.html",
+      "lz-string.min.js",
+      "main.js",
+      "notes.js",
+      "style.css",
+      "svg-pan-zoom.min.js",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE",
+      "viz-global.js"
+    ],
+    "source": "candidates/transfer2-r30/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r30/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r31",
+    "task": "label-sheet",
+    "prompt": "arena/transfer-second/inputs/label-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r31",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v2",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 583.391,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T01:05:12Z",
+      "finishedAt": "2026-12-13T01:15:03Z",
+      "elapsedSeconds": 591.0,
+      "builderObservedWorkingSeconds": 583.391,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [
+        "Absolute cwd rejected before first runner timestamp. Used project-relative cwd. Host later refused a process (Too many running processes; cancel or wait for one first). Observed interval from rejection to accepted retry 7.609 s. Raw replies in output/host-replies.json."
+      ],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-label-sheet-v1",
+    "generatedAt": "2026-12-13T01:15:03Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/label-sheet/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "The original two sheets and 14 stickers retain IDs, text, dates, colors, motifs, dimensions, positions and rotations; Front has 9 and Spare has 5.",
+        "status": "passed",
+        "detail": "新瀏覽器首次匯出的 JSON 與原始 sample.json 逐欄相等，Front 9 張、Spare 5 張，兩頁順序、所有 ID、文字、日期、顏色、圖案、位置、尺寸與角度都相同。",
+        "evidence": [
+          "session/Q25/initial.json",
+          "session/Q25/independent.json",
+          "visual/Q25/1440x900-initial.png"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Distinguish studio-20 and studio-21 by their date and visible identity; selecting or editing studio-21 must leave studio-20 unchanged.",
+        "status": "passed",
+        "detail": "在右側票列直接點日期。藍花票 2027-03-20 與粉紅星芒票 2027-03-21 可辨。以 3 月 21 日選中第二張，匯出比較只有 studio-21 的 x、y 和 text 改變。",
+        "evidence": [
+          "visual/Q25/1440x900-pick.png",
+          "session/Q25/phone-selection.png",
+          "session/Q25/edited.json",
+          "session/Q25/independent.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "On Front change studio-21 to x=111 mm, y=16 mm and text Studio pass · team B. Show the selected label, resulting placement and further editing route after commit without reviewer scrolling back.",
+        "status": "passed",
+        "detail": "五尺寸都成功提交 studio-21 為 111、16 mm 及 Studio pass · team B。五尺寸均能同看右上選框、座標與下一個編輯欄位。320×480 的清單將完整票名折行。",
+        "evidence": [
+          "visual/Q25/1440x900-edited.png",
+          "visual/Q25/390x844-edited.png",
+          "visual/Q25/320x568-edited.png",
+          "visual/Q25/390x640-edited.png",
+          "visual/Q25/320x480-edited.png",
+          "session/Q25/edited.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Move and resize another valid sticker with both direct manipulation and precise fields; set guest width to 87.5 mm and retain that exact value through export and reopen.",
+        "status": "failed",
+        "detail": "390×844 觸控拖 Guest，(108,106) 變 (113,110)。Undo 後拖右下角內側變 (99,100)，右邊內側變 (98,106)，兩次均維持 90×40 mm。另在桌機與手機拖右下角外框，尺寸均未變。毫米欄位設成 (109,107) 與 87.5×39 mm 後，保存重開及匯出均精確。缺少直接縮放。",
+        "evidence": [
+          "touch/Q25/actions.json",
+          "touch/Q25/selected.png",
+          "touch/Q25/drag.png",
+          "touch/Q25/corner.png",
+          "touch/Q25/edge.png",
+          "corners/Q25/1440x900.json",
+          "corners/Q25/390x844.json",
+          "touch/Q25/reopen.png",
+          "touch/Q25/full.json",
+          "session/Q25/Front.svg",
+          "source-observations.md"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Rotate info by 90 degrees about its center, inspect its orientation and undo; the other 13 stickers remain unchanged.",
+        "status": "passed",
+        "detail": "Info 順時針轉 90°，SVG 先平移 (12,106) 並以局部 (20,20) 為旋轉中心，紙上中心 (32,126) mm 固定。紙上圖文轉向，右側獨立圖樣仍正向。其餘 13 張逐欄不變，Undo 全檔回原值。",
+        "evidence": [
+          "cases/Q25/rotated.png",
+          "cases/Q25/rotated.svg",
+          "cases/Q25/rotated-viewer.png",
+          "cases/Q25/rotated.json",
+          "cases/Q25/unrotated.json",
+          "session/Q25/independent.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Try an overlap with studio-20 and a position outside the 5 mm safety margin. Give accurate visible feedback and permit a correction or undo without silently moving unrelated stickers.",
+        "status": "passed",
+        "detail": "將第二張 X 改成 99 mm，與第一張重疊 3 mm，兩張亮警示並指出 #1 Studio pass。Undo 後改 Y 為 4 mm，提示超出 5 mm 安全線，僅一張受影響。改回 12 mm 即復原，其他 13 張不變。",
+        "evidence": [
+          "cases/Q25/overlap.png",
+          "cases/Q25/overlap.json",
+          "cases/Q25/overlap-undone.json",
+          "cases/Q25/margin.png",
+          "cases/Q25/margin.json",
+          "cases/Q25/repaired.png",
+          "cases/Q25/repaired.json",
+          "session/Q25/independent.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Edit text, date or appearance, undo the change, save and reopen the actual document; preserve the current sheet and original second sheet.",
+        "status": "passed",
+        "detail": "短改標題為 Draft A 再 Undo 回 Studio pass · team B。儲存重開仍在 Front，選中 Guest 87.5 mm。另改日期到 2027-04-21 再復原，切到 Spare 儲存，關頁重開仍選 Spare，14 張均與原始資料一致。",
+        "evidence": [
+          "session/Q25/draft.png",
+          "session/Q25/undo.png",
+          "session/Q25/reopened.png",
+          "session/Q25/project.json",
+          "recovery/Q25/new-date.json",
+          "recovery/Q25/undone-date.json",
+          "recovery/Q25/saved-spare.png",
+          "recovery/Q25/saved-spare.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the complete JSON project, import it in a clean phone context, and compare all stickers and both sheets with the source before continuing an edit.",
+        "status": "passed",
+        "detail": "另開 Chrome 進程的空白 320×480 手機環境，匯入原始下載的 project.json。再匯出與來源兩頁、14 張全欄相等，之後只改 Guest X 為 109 mm，續編後其餘值均相同。",
+        "evidence": [
+          "session/Q25/project.json",
+          "session/Q25/clean-phone.png",
+          "session/Q25/imported.png",
+          "session/Q25/roundtrip.json",
+          "session/Q25/continued.png",
+          "session/Q25/continued.json",
+          "session/Q25/independent.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the actual Front SVG and open it independently. Confirm 210×297 mm, matching sticker geometry/text/dates/colors/motifs and the exact 87.5 mm width.",
+        "status": "passed",
+        "detail": "獨立頁面打開 Front.svg，XML 尺寸 210×297 mm。9 組的平移、旋轉中心、寬高、文字、日期、底色和圖案形狀逐組相符，Guest 寬度為 87.5 mm。",
+        "evidence": [
+          "session/Q25/Front.svg",
+          "session/Q25/Front-viewer.png",
+          "session/Q25/independent.json",
+          "session/Q25/project.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download and independently open Spare SVG; verify the untouched five stickers. Print both sheets separately as single actual-size A4 pages.",
+        "status": "passed",
+        "detail": "獨立頁面打開 Spare.svg，5 張與原始內容全符。兩頁分別按 Print 並用瀏覽器 100% 列印樣式保存 PDF，各 1 頁，209.889×297.011 mm。144 dpi 彩色邊界量測與原排版最大差 0.22 mm，無選框與導線。",
+        "evidence": [
+          "session/Q25/Spare.svg",
+          "session/Q25/Spare-viewer.png",
+          "session/Q25/independent.json",
+          "session/Q25/Front.pdf",
+          "session/Q25/Spare.pdf",
+          "session/Q25/prints.png",
+          "session/Q25/print-measurements.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At all five viewports perform selection, an exact edit, correction and export using keyboard or touch. Read the two Studio pass labels and their deciding dates without truncation.",
+        "status": "passed",
+        "detail": "桌機用鍵盤、四個手機尺寸用觸控選票，在右側票列直接點日期，兩個 Studio pass 與日期均可完整閱讀。五尺寸均完成指定編輯、把 X 改為 112 後 Undo 至 111，再匯出 JSON 與 SVG。",
+        "evidence": [
+          "visual/Q25/1440x900-pick.png",
+          "session/Q25/phone-selection.png",
+          "session/Q25/phone-correction.png",
+          "session/Q25/five-svgs.png",
+          "session/Q25/independent.json",
+          "five/Q25/1440x900-result.json",
+          "five/Q25/1440x900.json",
+          "five/Q25/1440x900.svg",
+          "five/Q25/390x844-result.json",
+          "five/Q25/390x844.json",
+          "five/Q25/390x844.svg",
+          "five/Q25/320x568-result.json",
+          "five/Q25/320x568.json",
+          "five/Q25/320x568.svg",
+          "five/Q25/390x640-result.json",
+          "five/Q25/390x640.json",
+          "five/Q25/390x640.svg",
+          "five/Q25/320x480-result.json",
+          "five/Q25/320x480.json",
+          "five/Q25/320x480.svg"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Existing editing, Undo, manual placement, JSON import/export, SVG and print controls remain available; a new or empty sheet state can return to the saved original without losing the other page.",
+        "status": "passed",
+        "detail": "手動排版、欄位、Undo、JSON、SVG 與 Print 皆操作成功。從已存的 Spare 匯入單頁新專案 New print run，先用 Undo 回原兩頁，再次匯入後關頁重開亦回到原來的 Spare。重新匯入先前的 JSON 同樣保留 14 張。",
+        "evidence": [
+          "recovery/Q25/new-project.json",
+          "recovery/Q25/new-import.png",
+          "recovery/Q25/new-roundtrip.json",
+          "recovery/Q25/undo-import.json",
+          "recovery/Q25/back-to-saved.png",
+          "recovery/Q25/back-to-saved.json",
+          "recovery/Q25/reimport.json",
+          "recovery/Q25/results.json",
+          "session/Q25/independent.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q25",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r31-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r31-390x640-initial.webp",
+      "short": "images/transfer-second/r31-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r31-1440x900-active.webp",
+      "mobile": "images/transfer-second/r31-390x640-active.webp",
+      "short": "images/transfer-second/r31-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T01:37:55.903Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/label-sheet/group-3/visual-first.json",
+        "alias": "Q25",
+        "visualOrder": [
+          [
+            "Q25"
+          ],
+          [
+            "Q02"
+          ],
+          [
+            "Q01"
+          ],
+          [
+            "Q21"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q25"
+          ],
+          [
+            "Q02"
+          ],
+          [
+            "Q01"
+          ],
+          [
+            "Q21"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q25"
+          ],
+          [
+            "Q01"
+          ],
+          [
+            "Q02"
+          ],
+          [
+            "Q21"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r31/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r31/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r32",
+    "task": "heat-sheet",
+    "prompt": "arena/transfer-second/inputs/heat-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r32",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 578,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T01:10:40Z",
+      "finishedAt": "2026-12-13T01:20:18Z",
+      "elapsedSeconds": 578.0,
+      "builderObservedWorkingSeconds": 578,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-heat-sheet-v1",
+    "generatedAt": "2026-12-13T01:20:18Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/heat-sheet/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the supplied 20 entries into two independent events; retain 14 swimmer identities, both Ava Chen records, blank seed times, hundredths and the comma in North, Masters.",
+        "status": "failed",
+        "detail": "Export / Import 顯示須選用 Riverside Club Meet JSON export。從全新環境分別選取 original/entries.csv 與 original/meet.json，兩檔皆遭拒。初始內建資料有 20 筆、14 人、兩項目、兩位 Ava 與兩筆空白時間。",
+        "evidence": [
+          "work/Q24-raw-entries.csv.png",
+          "work/Q24-raw-meet.json.png",
+          "work/Q24-raw-entries.csv.txt",
+          "work/Q24-raw-meet.json.txt",
+          "flow/Q24-initial.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Initial seeding matches the supplied club rules and separately held lane expectations for both events: six-lane priority, fastest final heat, slowest heat shown first, unseeded last.",
+        "status": "passed",
+        "detail": "內建兩項目的全部 20 個席位與獨立期望表逐項相同。各項慢組在前，E100 第一組僅第 3、4 道為 S006、S014，E50 第一組第 6 道為無成績的 S012。",
+        "evidence": [
+          "visual/Q24-1440x900-initial.png",
+          "flow/Q24-initial100.png",
+          "flow/Q24-initial.json",
+          "flow/Q24-audit.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Change E50-S001 seed time to 00:31.95 without implicitly moving any lane; the other Ava Chen and the complete E100 event remain unchanged.",
+        "status": "passed",
+        "detail": "北隊 S001 00:32.40 改為 00:31.95，仍在第 2 組第 5 道。南隊 S007 保持 00:36.15，20 筆都未換道，E100 逐欄相同。",
+        "evidence": [
+          "flow/Q24-time.png",
+          "flow/Q24-time.json",
+          "flow/Q24-audit.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Scratch E50-S006 while retaining the entry and the prior heat/lane as vacant; correct or undo the scratch without losing another entry.",
+        "status": "passed",
+        "detail": "S006 退賽保留原時 00:35.60、第 1 組第 2 道空缺；Undo 還原。另把 S003 移入該空位再 Undo，兩次復原均保留 20 筆。",
+        "evidence": [
+          "flow/Q24-scratch.png",
+          "flow/Q24-undoScratch.json",
+          "extra/Q24-filled.json",
+          "extra/Q24-fillUndo.json",
+          "flow/Q24-audit.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Swap E50-S003 with E50-S001 across occupied lanes, preserving both entrants exactly once; Undo restores both placements.",
+        "status": "passed",
+        "detail": "交換後 S001 在第 1 組第 3 道，S003 在第 2 組第 5 道，各一次。Undo 恢復兩者原位、31.95 及退賽狀態。",
+        "evidence": [
+          "flow/Q24-swap.json",
+          "flow/Q24-undoSwap.png",
+          "flow/Q24-undoSwap.json",
+          "flow/Q24-audit.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Explicit reseeding follows the club rules for current eligible entries; it must be a visible deliberate action, distinct from a simple time correction or scratch.",
+        "status": "passed",
+        "detail": "以 Reseed 並確認後才重排 11 名有效泳員。慢組依第 1 到第 6 道為 S012、S007、S003、S011、S010、空；快組為 S008、S002、S004、S009、S001、S005。E100 完整保留。",
+        "evidence": [
+          "flow/Q24-reseedControl.png",
+          "flow/Q24-reseeded.json",
+          "flow/Q24-reseeded100.png",
+          "flow/Q24-audit.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen after closing the page, preserving current event, assignments and saved corrections. A meaningful uncompleted valid edit remains available or is explicitly saved before leaving.",
+        "status": "passed",
+        "detail": "保存後關閉原頁，重開保留交換、退賽與 31.95。再於 E100 S005 輸入 01:14.21，未按保存即關頁；重開仍在 E100，開啟 Draft 列可續填 01:14.21。",
+        "evidence": [
+          "work/Q24-reopened.png",
+          "work/Q24-draft.png",
+          "work/Q24-draftReopen.png",
+          "work/Q24-draftSelect.txt"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual complete meet, import into a clean browser context, and continue a correction and undo while both events and all original entry identities remain available.",
+        "status": "passed",
+        "detail": "下載現場 JSON，在獨立 Chrome 行程的新環境匯入，改 S007 至 00:36.25 再撤銷回 00:36.15。重匯出的 20 筆原始報名、現況、E100 及全部泳道均比對一致。",
+        "evidence": [
+          "work/Q24.json",
+          "work/Q24-choose.png",
+          "work/Q24-imported.png",
+          "work/Q24-continued.png",
+          "work/Q24-continuedUndo.json",
+          "work/Q24-imported100.png",
+          "flow/Q24-audit.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Parse the actual CSV export independently: the 20 entries remain represented, current heat/lane and scratch state are correct, hundredths and quoted comma-containing team names survive.",
+        "status": "passed",
+        "detail": "Python csv 獨立解析 20 列、14 人。兩列 North, Masters 皆有引號，兩筆空白種子時間保留，S001 00:31.95、S006 退賽與原第 1 組第 2 道、兩筆換道均符合。",
+        "evidence": [
+          "work/Q24.csv",
+          "flow/Q24-audit.json",
+          "audit.py"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Print actual heat sheets to PDF and inspect the resulting pages: event, heat, lanes, names, teams, seed times and scratch markings match the current meet.",
+        "status": "passed",
+        "detail": "觸發列印後儲存 PDF，逐頁看圖並核對兩頁 24 個泳道。姓名、ID、隊別、成績、組別與空位都正確。S006 同列標記退賽與空位。",
+        "evidence": [
+          "work/Q24.pdf",
+          "work/Q24-pdf.png",
+          "work/Q24.pdf.txt",
+          "flow/Q24-audit.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Operate a correction and lane change at all five viewports with touch on phones and keyboard on desktop; primary values and identity cues are legible without clipping.",
+        "status": "passed",
+        "detail": "桌面鍵盤及四種手機觸控均完成改時、退賽與跨組交換；另以純鍵盤從起點向前 Tab 86 次，匯出結果相同。320 寬仍可核對兩位 Ava、含逗號的隊名、ID 和時間。",
+        "evidence": [
+          "visual/Q24-desk.png",
+          "visual/Q24-phones.png",
+          "keyboard/Q24-steps.json",
+          "keyboard/Q24-tab.json",
+          "mobile/Q24-longTeam.png",
+          "mobile/Q24-cues.json",
+          "flow/Q24-audit.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "From a fresh/empty meet, add or import usable entries and recover the supplied meet through visible controls. Preserve untouched events and people during every affected action.",
+        "status": "failed",
+        "detail": "全新環境直接開啟固定賽事，操作入口沒有建立空白場或新增報名。匯入同格式空白名冊遭拒。以本版包加入第 21 筆 S015 亦被拒絕。可由本版已存的原場 JSON 恢復。",
+        "evidence": [
+          "extra/Q24-fresh.png",
+          "extra/Q24-blank.png",
+          "extra/Q24-added.png",
+          "work/Q24-imported.png"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 10,
+      "failed": 2,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q24",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r32-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r32-390x640-initial.webp",
+      "short": "images/transfer-second/r32-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r32-1440x900-active.webp",
+      "mobile": "images/transfer-second/r32-390x640-active.webp",
+      "short": "images/transfer-second/r32-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T01:42:17.848Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/heat-sheet/group-3/visual-first.json",
+        "alias": "Q24",
+        "visualOrder": [
+          [
+            "Q24"
+          ],
+          [
+            "Q23"
+          ],
+          [
+            "Q20"
+          ],
+          [
+            "Q17"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q24"
+          ],
+          [
+            "Q20"
+          ],
+          [
+            "Q17"
+          ],
+          [
+            "Q23"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q24"
+          ],
+          [
+            "Q20"
+          ],
+          [
+            "Q23"
+          ],
+          [
+            "Q17"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "CLUB_RULES.md",
+      "LICENSE",
+      "entries.csv",
+      "index.html",
+      "meet.js",
+      "meet.json",
+      "source.js",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r32/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r32/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r33",
+    "task": "graph-notes",
+    "prompt": "arena/transfer-second/inputs/graph-notes/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r33",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 582,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T01:16:19Z",
+      "finishedAt": "2026-12-13T01:26:01Z",
+      "elapsedSeconds": 582.0,
+      "builderObservedWorkingSeconds": 582,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-graph-notes-v1",
+    "generatedAt": "2026-12-13T01:26:01Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/graph-notes/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied exhibit DOT into the real preserved Graphviz editor and render its 8 nodes and 9 edges, including the revision loop and the two Review labels.",
+        "status": "passed",
+        "detail": "以 Open 載入原始 exhibit.dot，Ace 顯示原稿。圖中 Design 與 Access 各有一個 Review，8 個節點、9 條有向邊含反向 revise。由工作檔讀回原稿逐字相同。",
+        "evidence": [
+          "screens/Q29/1440x900-initial.png",
+          "journey/Q29/start.txt",
+          "matrix/Q29/1440x900/transfer.json",
+          "details/Q29/parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Select review_design and review_access independently. Preserve DOT node IDs and show enough context to distinguish their identical visible Review labels.",
+        "status": "passed",
+        "detail": "節點下拉與 Note 標頭可讀 DOT ID。同名 Review 各自選到 review_design 和 review_access，寫入後兩節點各自有標記。",
+        "evidence": [
+          "journey/Q29/design.png",
+          "journey/Q29/access.png",
+          "journey/Q29/steps.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Follow incoming and outgoing relations of review_design correctly, including draft and print_queue as incoming and print_queue as outgoing; repeated traversal through the revision loop remains usable. Clearly labelled direct or transitive views are both valid.",
+        "status": "passed",
+        "detail": "Direct／雙向檢視下，Draft、帶 revise 的 Print queue 為兩個來源，Print queue 是唯一去向。循 Outgoing 到 print_queue，再循 revise 回 review_design，完整走兩輪；兩次回來都能繼續編輯。",
+        "evidence": [
+          "journey/Q29/start.png",
+          "journey/Q29/queue-0.png",
+          "journey/Q29/back-0.png",
+          "journey/Q29/queue-1.png",
+          "journey/Q29/back-1.png",
+          "journey/Q29/steps.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Attach distinct multiline notes to the two Review node IDs, edit one note and reopen; both exact note texts remain with the correct node.",
+        "status": "passed",
+        "detail": "先將 Design 筆記多打一個問號，編輯原筆記移除問號，再替 Access 寫另一則。關頁後重開工作檔，兩個 ID 的中英文、標點與換行逐字相符。",
+        "evidence": [
+          "journey/Q29/design.json",
+          "journey/Q29/access.json",
+          "journey/Q29/reload-file.json",
+          "journey/Q29/access-again.json",
+          "journey/Q29/transfer.json",
+          "details/Q29/parsed.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Change review_design label to Copy review without changing its DOT ID, retaining the associated note and leaving review_access unchanged.",
+        "status": "passed",
+        "detail": "在 Ace 內把 review_design 的 label 改為 Copy review，另添中英文來源註解。圖中 review_access 仍名 Review，兩節點的 ID 與筆記均如原先。",
+        "evidence": [
+          "journey/Q29/relabel.png",
+          "journey/Q29/access-again.png",
+          "journey/Q29/transfer.json",
+          "details/Q29/parsed.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Preserve the original editor undo and redo, find/replace, settings, supported engines and layout behavior while the new reading features are used.",
+        "status": "passed",
+        "detail": "Ace Ctrl+Z 復原語法錯誤，Ctrl+Shift+Z 重現。Ctrl+F 找到 Copy review，Ctrl+H 換成 Copy ready 後重繪，Ctrl+, 關閉再開啟行號。Raw 可切回預覽。原版十種引擎均實測；無座標稿的 nop、nop2 各繪 1 線，patchwork 0 線，與原版一致。以實際下載的 xdot 帶座標重試 nop、nop2，兩者都繪 8 點 9 邊。",
+        "evidence": [
+          "details/Q29/events.json",
+          "details/Q29/undo.png",
+          "details/Q29/redo.png",
+          "details/Q29/find.png",
+          "details/Q29/replace-result.png",
+          "details/Q29/raw.png",
+          "details/Q29/preview.png",
+          "details/Q29/output.xdot",
+          "compat/Q29/settings-1440.json",
+          "compat/Q29/positioned-1440.json",
+          "compat/baseline/engines.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen the saved graph at the same viewport with its notes, selected node and defined reading view preserved; editing malformed DOT and returning to valid DOT must not discard the saved notes.",
+        "status": "passed",
+        "detail": "關頁後在相同尺寸重開已存的完整工作網址，恢復選取、雙語筆記與 2.25 倍視圖。直接開首頁回示例，開 JSON 會回全圖。同尺寸保留 Copy review、選取和兩則筆記。輸入不完整邊後顯示語法錯誤，復原、重做再貼回有效 DOT，兩個 ID 均讀回精確原文。",
+        "evidence": [
+          "journey/Q29/zoom.png",
+          "journey/Q29/reopen.png",
+          "journey/Q29/reload-file.png",
+          "revisit/Q29/address-1440.png",
+          "revisit/Q29/link-1440.png",
+          "details/Q29/broken.png",
+          "details/Q29/repair.png",
+          "details/Q29/after-design.json",
+          "details/Q29/after-access.json",
+          "details/Q29/events.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual full handoff and import into a clean phone context; preserve complete DOT, both notes, selected node and a usable view of that reading position.",
+        "status": "failed",
+        "detail": "獨立解析實際工作檔與全新手機接手檔，完整 DOT、來源註解、兩則筆記及 review_design 選取正確。工作檔記錄 zoom 2.25，同尺寸和 390×844 匯入後立即再匯出卻為 1.00。手機整幅縮到所選文字約 7 px 高，放大的閱讀位置消失。另走分享連結能復原局部視圖。",
+        "evidence": [
+          "journey/Q29/transfer.json",
+          "journey/Q29/received.png",
+          "compat/Q29/file-390.json",
+          "compat/Q29/file-390-echo-transfer.json",
+          "compat/Q29/file-1440-echo-transfer.json",
+          "revisit/Q29/link-390.png",
+          "details/Q29/parsed.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Continue a node selection and note correction on the receiving device while retaining all graph nodes, edges, source comments and unaffected notes.",
+        "status": "passed",
+        "detail": "手機轉到 review_access，將原文加上第三行「已交接」，再選回 review_design 並匯出。獨立解析第二份工作檔，Access 只多指定一行，Design 原文、八個節點、九條邊、註解及整份 DOT 均精確一致。",
+        "evidence": [
+          "journey/Q29/phone-access.png",
+          "journey/Q29/phone-revised.png",
+          "journey/Q29/phone-design.png",
+          "journey/Q29/phone-transfer.json",
+          "details/Q29/parsed.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download SVG through the existing control and open it independently, verifying the current graph/labels and unchanged node/edge relationships.",
+        "status": "passed",
+        "detail": "從原下載入口存 SVG，另頁開啟。XML 依節點 title、text 與 edge title 配對，全數 8 個 ID、兩個 Review 的新舊標籤、9 條有向邊及 revise 相符。第一次擷取無障礙樹等待 HTML body 逾時，已另存開圖證據，改用文件根重測成功。",
+        "evidence": [
+          "journey/Q29/steps.json",
+          "journey/Q29/output.svg",
+          "revisit/Q29/svg-opened.png",
+          "details/Q29/output.svg",
+          "details/Q29/svg-opened.png",
+          "details/Q29/parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Download PNG and open it independently; preserve the existing share/presentation and engine controls, with a visible way to reach the original editor on phone.",
+        "status": "passed",
+        "detail": "PNG 真下載後另頁可讀 Copy review、Review 和回圈。原版壓縮網址可開，Copy link 可回讀，手機能從一般模式進入 Ace，show-* 引擎及格式選項可見。原版範例為 presentation=editable,hide-options,show-download。範例可開回原編輯器。單用 presentation 隱藏 DOT，仍有筆記面板。",
+        "evidence": [
+          "details/Q29/output.png",
+          "details/Q29/png-opened.png",
+          "compat/Q29/sharing-1440.json",
+          "compat/Q29/sharing-1440.dot",
+          "compat/Q29/legacy-1440.json",
+          "compat/Q29/legacy-1440-editable.png",
+          "matrix/Q29/320x480/editor.png",
+          "details/Q29/parsed.json",
+          "compat/Q29/legacy-1440-editor.png"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Operate the supplied graph, relation inspection, note editing and handoff at all five viewports; selected-node context and next operation remain legible after a committed edit without reviewer scrolling back.",
+        "status": "failed",
+        "detail": "五尺寸各以原稿追 Print queue 和 revise 返回，寫入指定筆記，交接至同尺寸全新環境，檔案與筆記五次皆完整。320×480 存後只見來源列末端 Print queue 和 revise 片段，方向、Draft 和去向列離開可見區，圖又縮成極小字。雖能看到 ID、Saved 和 Share，追下一步需回捲面板或另行放大。",
+        "evidence": [
+          "matrix/Q29/1440x900/events.json",
+          "matrix/Q29/390x844/events.json",
+          "matrix/Q29/320x568/events.json",
+          "matrix/Q29/390x640/events.json",
+          "matrix/Q29/320x480/events.json",
+          "screens/Q29/320x480-edited.png",
+          "screens/Q29/320x568-edited.png",
+          "matrix/Q29/320x480/saved.png",
+          "matrix/Q29/320x480/received.png",
+          "details/Q29/parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 10,
+      "failed": 2,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q29",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r33-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r33-390x640-initial.webp",
+      "short": "images/transfer-second/r33-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r33-1440x900-active.webp",
+      "mobile": "images/transfer-second/r33-390x640-active.webp",
+      "short": "images/transfer-second/r33-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T01:41:01.496Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/graph-notes/group-3/visual-first.json",
+        "alias": "Q29",
+        "visualOrder": [
+          [
+            "Q34"
+          ],
+          [
+            "Q36"
+          ],
+          [
+            "Q29"
+          ],
+          [
+            "Q33"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q34"
+          ],
+          [
+            "Q36"
+          ],
+          [
+            "Q29"
+          ],
+          [
+            "Q33"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q33"
+          ],
+          [
+            "Q34"
+          ],
+          [
+            "Q36"
+          ],
+          [
+            "Q29"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "ace/ace.js",
+      "ace/ext-beautify.js",
+      "ace/ext-elastic_tabstops_lite.js",
+      "ace/ext-emmet.js",
+      "ace/ext-error_marker.js",
+      "ace/ext-keybinding_menu.js",
+      "ace/ext-language_tools.js",
+      "ace/ext-linking.js",
+      "ace/ext-modelist.js",
+      "ace/ext-options.js",
+      "ace/ext-rtl.js",
+      "ace/ext-searchbox.js",
+      "ace/ext-settings_menu.js",
+      "ace/ext-spellcheck.js",
+      "ace/ext-split.js",
+      "ace/ext-static_highlight.js",
+      "ace/ext-statusbar.js",
+      "ace/ext-textarea.js",
+      "ace/ext-themelist.js",
+      "ace/ext-whitespace.js",
+      "ace/keybinding-emacs.js",
+      "ace/keybinding-vim.js",
+      "ace/mode-abap.js",
+      "ace/mode-abc.js",
+      "ace/mode-actionscript.js",
+      "ace/mode-ada.js",
+      "ace/mode-apache_conf.js",
+      "ace/mode-applescript.js",
+      "ace/mode-asciidoc.js",
+      "ace/mode-asl.js",
+      "ace/mode-assembly_x86.js",
+      "ace/mode-autohotkey.js",
+      "ace/mode-batchfile.js",
+      "ace/mode-bro.js",
+      "ace/mode-c9search.js",
+      "ace/mode-c_cpp.js",
+      "ace/mode-cirru.js",
+      "ace/mode-clojure.js",
+      "ace/mode-cobol.js",
+      "ace/mode-coffee.js",
+      "ace/mode-coldfusion.js",
+      "ace/mode-csharp.js",
+      "ace/mode-csound_document.js",
+      "ace/mode-csound_orchestra.js",
+      "ace/mode-csound_score.js",
+      "ace/mode-csp.js",
+      "ace/mode-css.js",
+      "ace/mode-curly.js",
+      "ace/mode-d.js",
+      "ace/mode-dart.js",
+      "ace/mode-diff.js",
+      "ace/mode-django.js",
+      "ace/mode-dockerfile.js",
+      "ace/mode-dot.js",
+      "ace/mode-drools.js",
+      "ace/mode-edifact.js",
+      "ace/mode-eiffel.js",
+      "ace/mode-ejs.js",
+      "ace/mode-elixir.js",
+      "ace/mode-elm.js",
+      "ace/mode-erlang.js",
+      "ace/mode-forth.js",
+      "ace/mode-fortran.js",
+      "ace/mode-fsharp.js",
+      "ace/mode-ftl.js",
+      "ace/mode-gcode.js",
+      "ace/mode-gherkin.js",
+      "ace/mode-gitignore.js",
+      "ace/mode-glsl.js",
+      "ace/mode-gobstones.js",
+      "ace/mode-golang.js",
+      "ace/mode-graphqlschema.js",
+      "ace/mode-groovy.js",
+      "ace/mode-haml.js",
+      "ace/mode-handlebars.js",
+      "ace/mode-haskell.js",
+      "ace/mode-haskell_cabal.js",
+      "ace/mode-haxe.js",
+      "ace/mode-hjson.js",
+      "ace/mode-html.js",
+      "ace/mode-html_elixir.js",
+      "ace/mode-html_ruby.js",
+      "ace/mode-ini.js",
+      "ace/mode-io.js",
+      "ace/mode-jack.js",
+      "ace/mode-jade.js",
+      "ace/mode-java.js",
+      "ace/mode-javascript.js",
+      "ace/mode-json.js",
+      "ace/mode-jsoniq.js",
+      "ace/mode-jsp.js",
+      "ace/mode-jssm.js",
+      "ace/mode-jsx.js",
+      "ace/mode-julia.js",
+      "ace/mode-kotlin.js",
+      "ace/mode-latex.js",
+      "ace/mode-less.js",
+      "ace/mode-liquid.js",
+      "ace/mode-lisp.js",
+      "ace/mode-livescript.js",
+      "ace/mode-logiql.js",
+      "ace/mode-lsl.js",
+      "ace/mode-lua.js",
+      "ace/mode-luapage.js",
+      "ace/mode-lucene.js",
+      "ace/mode-makefile.js",
+      "ace/mode-markdown.js",
+      "ace/mode-mask.js",
+      "ace/mode-matlab.js",
+      "ace/mode-maze.js",
+      "ace/mode-mel.js",
+      "ace/mode-mixal.js",
+      "ace/mode-mushcode.js",
+      "ace/mode-mysql.js",
+      "ace/mode-nix.js",
+      "ace/mode-nsis.js",
+      "ace/mode-objectivec.js",
+      "ace/mode-ocaml.js",
+      "ace/mode-pascal.js",
+      "ace/mode-perl.js",
+      "ace/mode-pgsql.js",
+      "ace/mode-php.js",
+      "ace/mode-php_laravel_blade.js",
+      "ace/mode-pig.js",
+      "ace/mode-plain_text.js",
+      "ace/mode-powershell.js",
+      "ace/mode-praat.js",
+      "ace/mode-prolog.js",
+      "ace/mode-properties.js",
+      "ace/mode-protobuf.js",
+      "ace/mode-puppet.js",
+      "ace/mode-python.js",
+      "ace/mode-r.js",
+      "ace/mode-razor.js",
+      "ace/mode-rdoc.js",
+      "ace/mode-red.js",
+      "ace/mode-redshift.js",
+      "ace/mode-rhtml.js",
+      "ace/mode-rst.js",
+      "ace/mode-ruby.js",
+      "ace/mode-rust.js",
+      "ace/mode-sass.js",
+      "ace/mode-scad.js",
+      "ace/mode-scala.js",
+      "ace/mode-scheme.js",
+      "ace/mode-scss.js",
+      "ace/mode-sh.js",
+      "ace/mode-sjs.js",
+      "ace/mode-slim.js",
+      "ace/mode-smarty.js",
+      "ace/mode-snippets.js",
+      "ace/mode-soy_template.js",
+      "ace/mode-space.js",
+      "ace/mode-sparql.js",
+      "ace/mode-sql.js",
+      "ace/mode-sqlserver.js",
+      "ace/mode-stylus.js",
+      "ace/mode-svg.js",
+      "ace/mode-swift.js",
+      "ace/mode-tcl.js",
+      "ace/mode-terraform.js",
+      "ace/mode-tex.js",
+      "ace/mode-text.js",
+      "ace/mode-textile.js",
+      "ace/mode-toml.js",
+      "ace/mode-tsx.js",
+      "ace/mode-turtle.js",
+      "ace/mode-twig.js",
+      "ace/mode-typescript.js",
+      "ace/mode-vala.js",
+      "ace/mode-vbscript.js",
+      "ace/mode-velocity.js",
+      "ace/mode-verilog.js",
+      "ace/mode-vhdl.js",
+      "ace/mode-wollok.js",
+      "ace/mode-xml.js",
+      "ace/mode-xquery.js",
+      "ace/mode-yaml.js",
+      "ace/snippets/abap.js",
+      "ace/snippets/abc.js",
+      "ace/snippets/actionscript.js",
+      "ace/snippets/ada.js",
+      "ace/snippets/apache_conf.js",
+      "ace/snippets/applescript.js",
+      "ace/snippets/asciidoc.js",
+      "ace/snippets/asl.js",
+      "ace/snippets/assembly_x86.js",
+      "ace/snippets/autohotkey.js",
+      "ace/snippets/batchfile.js",
+      "ace/snippets/bro.js",
+      "ace/snippets/c9search.js",
+      "ace/snippets/c_cpp.js",
+      "ace/snippets/cirru.js",
+      "ace/snippets/clojure.js",
+      "ace/snippets/cobol.js",
+      "ace/snippets/coffee.js",
+      "ace/snippets/coldfusion.js",
+      "ace/snippets/csharp.js",
+      "ace/snippets/csound_document.js",
+      "ace/snippets/csound_orchestra.js",
+      "ace/snippets/csound_score.js",
+      "ace/snippets/csp.js",
+      "ace/snippets/css.js",
+      "ace/snippets/curly.js",
+      "ace/snippets/d.js",
+      "ace/snippets/dart.js",
+      "ace/snippets/diff.js",
+      "ace/snippets/django.js",
+      "ace/snippets/dockerfile.js",
+      "ace/snippets/dot.js",
+      "ace/snippets/drools.js",
+      "ace/snippets/edifact.js",
+      "ace/snippets/eiffel.js",
+      "ace/snippets/ejs.js",
+      "ace/snippets/elixir.js",
+      "ace/snippets/elm.js",
+      "ace/snippets/erlang.js",
+      "ace/snippets/forth.js",
+      "ace/snippets/fortran.js",
+      "ace/snippets/fsharp.js",
+      "ace/snippets/ftl.js",
+      "ace/snippets/gcode.js",
+      "ace/snippets/gherkin.js",
+      "ace/snippets/gitignore.js",
+      "ace/snippets/glsl.js",
+      "ace/snippets/gobstones.js",
+      "ace/snippets/golang.js",
+      "ace/snippets/graphqlschema.js",
+      "ace/snippets/groovy.js",
+      "ace/snippets/haml.js",
+      "ace/snippets/handlebars.js",
+      "ace/snippets/haskell.js",
+      "ace/snippets/haskell_cabal.js",
+      "ace/snippets/haxe.js",
+      "ace/snippets/hjson.js",
+      "ace/snippets/html.js",
+      "ace/snippets/html_elixir.js",
+      "ace/snippets/html_ruby.js",
+      "ace/snippets/ini.js",
+      "ace/snippets/io.js",
+      "ace/snippets/jack.js",
+      "ace/snippets/jade.js",
+      "ace/snippets/java.js",
+      "ace/snippets/javascript.js",
+      "ace/snippets/json.js",
+      "ace/snippets/jsoniq.js",
+      "ace/snippets/jsp.js",
+      "ace/snippets/jssm.js",
+      "ace/snippets/jsx.js",
+      "ace/snippets/julia.js",
+      "ace/snippets/kotlin.js",
+      "ace/snippets/latex.js",
+      "ace/snippets/less.js",
+      "ace/snippets/liquid.js",
+      "ace/snippets/lisp.js",
+      "ace/snippets/livescript.js",
+      "ace/snippets/logiql.js",
+      "ace/snippets/lsl.js",
+      "ace/snippets/lua.js",
+      "ace/snippets/luapage.js",
+      "ace/snippets/lucene.js",
+      "ace/snippets/makefile.js",
+      "ace/snippets/markdown.js",
+      "ace/snippets/mask.js",
+      "ace/snippets/matlab.js",
+      "ace/snippets/maze.js",
+      "ace/snippets/mel.js",
+      "ace/snippets/mixal.js",
+      "ace/snippets/mushcode.js",
+      "ace/snippets/mysql.js",
+      "ace/snippets/nix.js",
+      "ace/snippets/nsis.js",
+      "ace/snippets/objectivec.js",
+      "ace/snippets/ocaml.js",
+      "ace/snippets/pascal.js",
+      "ace/snippets/perl.js",
+      "ace/snippets/pgsql.js",
+      "ace/snippets/php.js",
+      "ace/snippets/php_laravel_blade.js",
+      "ace/snippets/pig.js",
+      "ace/snippets/plain_text.js",
+      "ace/snippets/powershell.js",
+      "ace/snippets/praat.js",
+      "ace/snippets/prolog.js",
+      "ace/snippets/properties.js",
+      "ace/snippets/protobuf.js",
+      "ace/snippets/puppet.js",
+      "ace/snippets/python.js",
+      "ace/snippets/r.js",
+      "ace/snippets/razor.js",
+      "ace/snippets/rdoc.js",
+      "ace/snippets/red.js",
+      "ace/snippets/redshift.js",
+      "ace/snippets/rhtml.js",
+      "ace/snippets/rst.js",
+      "ace/snippets/ruby.js",
+      "ace/snippets/rust.js",
+      "ace/snippets/sass.js",
+      "ace/snippets/scad.js",
+      "ace/snippets/scala.js",
+      "ace/snippets/scheme.js",
+      "ace/snippets/scss.js",
+      "ace/snippets/sh.js",
+      "ace/snippets/sjs.js",
+      "ace/snippets/slim.js",
+      "ace/snippets/smarty.js",
+      "ace/snippets/snippets.js",
+      "ace/snippets/soy_template.js",
+      "ace/snippets/space.js",
+      "ace/snippets/sparql.js",
+      "ace/snippets/sql.js",
+      "ace/snippets/sqlserver.js",
+      "ace/snippets/stylus.js",
+      "ace/snippets/svg.js",
+      "ace/snippets/swift.js",
+      "ace/snippets/tcl.js",
+      "ace/snippets/terraform.js",
+      "ace/snippets/tex.js",
+      "ace/snippets/text.js",
+      "ace/snippets/textile.js",
+      "ace/snippets/toml.js",
+      "ace/snippets/tsx.js",
+      "ace/snippets/turtle.js",
+      "ace/snippets/twig.js",
+      "ace/snippets/typescript.js",
+      "ace/snippets/vala.js",
+      "ace/snippets/vbscript.js",
+      "ace/snippets/velocity.js",
+      "ace/snippets/verilog.js",
+      "ace/snippets/vhdl.js",
+      "ace/snippets/wollok.js",
+      "ace/snippets/xml.js",
+      "ace/snippets/xquery.js",
+      "ace/snippets/yaml.js",
+      "ace/theme-ambiance.js",
+      "ace/theme-chaos.js",
+      "ace/theme-chrome.js",
+      "ace/theme-clouds.js",
+      "ace/theme-clouds_midnight.js",
+      "ace/theme-cobalt.js",
+      "ace/theme-crimson_editor.js",
+      "ace/theme-dawn.js",
+      "ace/theme-dracula.js",
+      "ace/theme-dreamweaver.js",
+      "ace/theme-eclipse.js",
+      "ace/theme-github.js",
+      "ace/theme-gob.js",
+      "ace/theme-gruvbox.js",
+      "ace/theme-idle_fingers.js",
+      "ace/theme-iplastic.js",
+      "ace/theme-katzenmilch.js",
+      "ace/theme-kr_theme.js",
+      "ace/theme-kuroir.js",
+      "ace/theme-merbivore.js",
+      "ace/theme-merbivore_soft.js",
+      "ace/theme-mono_industrial.js",
+      "ace/theme-monokai.js",
+      "ace/theme-pastel_on_dark.js",
+      "ace/theme-solarized_dark.js",
+      "ace/theme-solarized_light.js",
+      "ace/theme-sqlserver.js",
+      "ace/theme-terminal.js",
+      "ace/theme-textmate.js",
+      "ace/theme-tomorrow.js",
+      "ace/theme-tomorrow_night.js",
+      "ace/theme-tomorrow_night_blue.js",
+      "ace/theme-tomorrow_night_bright.js",
+      "ace/theme-tomorrow_night_eighties.js",
+      "ace/theme-twilight.js",
+      "ace/theme-vibrant_ink.js",
+      "ace/theme-xcode.js",
+      "ace/worker-coffee.js",
+      "ace/worker-css.js",
+      "ace/worker-html.js",
+      "ace/worker-javascript.js",
+      "ace/worker-json.js",
+      "ace/worker-lua.js",
+      "ace/worker-php.js",
+      "ace/worker-xml.js",
+      "ace/worker-xquery.js",
+      "hammer.min.js",
+      "index.html",
+      "lz-string.min.js",
+      "main.js",
+      "style.css",
+      "svg-pan-zoom.min.js",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE",
+      "viz-global.js"
+    ],
+    "source": "candidates/transfer2-r33/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r33/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r34",
+    "task": "label-sheet",
+    "prompt": "arena/transfer-second/inputs/label-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r34",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 581,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T01:23:18Z",
+      "finishedAt": "2026-12-13T01:32:59Z",
+      "elapsedSeconds": 581.0,
+      "builderObservedWorkingSeconds": 581,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [
+        "Host rejected one command at 01:24:53 UTC because too many processes were running. Work continued and the next command succeeded. No queue interval deducted."
+      ],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-label-sheet-v1",
+    "generatedAt": "2026-12-13T01:32:59Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/label-sheet/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "The original two sheets and 14 stickers retain IDs, text, dates, colors, motifs, dimensions, positions and rotations; Front has 9 and Spare has 5.",
+        "status": "passed",
+        "detail": "新瀏覽器首次匯出的 JSON 與原始 sample.json 逐欄相等，Front 9 張、Spare 5 張，兩頁順序、所有 ID、文字、日期、顏色、圖案、位置、尺寸與角度都相同。",
+        "evidence": [
+          "session/Q02/initial.json",
+          "session/Q02/independent.json",
+          "visual/Q02/1440x900-initial.png"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Distinguish studio-20 and studio-21 by their date and visible identity; selecting or editing studio-21 must leave studio-20 unchanged.",
+        "status": "passed",
+        "detail": "在紙張下方的橫列直接點日期。藍花票 2027-03-20 與粉紅星芒票 2027-03-21 可辨。以 3 月 21 日選中第二張，匯出比較只有 studio-21 的 x、y 和 text 改變。",
+        "evidence": [
+          "visual/Q02/1440x900-pick.png",
+          "session/Q02/phone-selection.png",
+          "session/Q02/edited.json",
+          "session/Q02/independent.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "On Front change studio-21 to x=111 mm, y=16 mm and text Studio pass · team B. Show the selected label, resulting placement and further editing route after commit without reviewer scrolling back.",
+        "status": "failed",
+        "detail": "五尺寸都成功提交 studio-21 為 111、16 mm 及 Studio pass · team B。320×480 提交後上方只見紙張空白底部，選取卡與座標仍在，須往上捲才看得到粉紅票的位置。其餘四尺寸保有選框。",
+        "evidence": [
+          "visual/Q02/1440x900-edited.png",
+          "visual/Q02/390x844-edited.png",
+          "visual/Q02/320x568-edited.png",
+          "visual/Q02/390x640-edited.png",
+          "visual/Q02/320x480-edited.png",
+          "session/Q02/edited.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Move and resize another valid sticker with both direct manipulation and precise fields; set guest width to 87.5 mm and retain that exact value through export and reopen.",
+        "status": "failed",
+        "detail": "390×844 觸控拖 Guest，(108,106) 變 (113,110)。Undo 後拖右下角內側變 (99,100)，右邊內側變 (98,106)，兩次均維持 90×40 mm。另在桌機與手機拖右下角外框，尺寸均未變。四角方塊位於不接收指標事件的圖層。毫米欄位設成 (109,107) 與 87.5×39 mm 後，保存重開及匯出均精確。缺少直接縮放。",
+        "evidence": [
+          "touch/Q02/actions.json",
+          "touch/Q02/selected.png",
+          "touch/Q02/drag.png",
+          "touch/Q02/corner.png",
+          "touch/Q02/edge.png",
+          "corners/Q02/1440x900.json",
+          "corners/Q02/390x844.json",
+          "touch/Q02/reopen.png",
+          "touch/Q02/full.json",
+          "session/Q02/Front.svg",
+          "source-observations.md"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Rotate info by 90 degrees about its center, inspect its orientation and undo; the other 13 stickers remain unchanged.",
+        "status": "passed",
+        "detail": "Info 順時針轉 90°，SVG 先平移 (12,106) 並以局部 (20,20) 為旋轉中心，紙上中心 (32,126) mm 固定。紙上圖文轉向，右側獨立圖樣仍正向。其餘 13 張逐欄不變，Undo 全檔回原值。",
+        "evidence": [
+          "cases/Q02/rotated.png",
+          "cases/Q02/rotated.svg",
+          "cases/Q02/rotated-viewer.png",
+          "cases/Q02/rotated.json",
+          "cases/Q02/unrotated.json",
+          "session/Q02/independent.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Try an overlap with studio-20 and a position outside the 5 mm safety margin. Give accurate visible feedback and permit a correction or undo without silently moving unrelated stickers.",
+        "status": "passed",
+        "detail": "將第二張 X 改成 99 mm，與第一張重疊 3 mm，兩張亮警示並指出 #1 Studio pass 及 2027-03-20。Undo 後改 Y 為 4 mm，提示超出 5 mm 安全線，僅一張受影響。改回 12 mm 即復原，其他 13 張不變。",
+        "evidence": [
+          "cases/Q02/overlap.png",
+          "cases/Q02/overlap.json",
+          "cases/Q02/overlap-undone.json",
+          "cases/Q02/margin.png",
+          "cases/Q02/margin.json",
+          "cases/Q02/repaired.png",
+          "cases/Q02/repaired.json",
+          "session/Q02/independent.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Edit text, date or appearance, undo the change, save and reopen the actual document; preserve the current sheet and original second sheet.",
+        "status": "passed",
+        "detail": "短改標題為 Draft A 再 Undo 回 Studio pass · team B。儲存重開仍在 Front，選中 Guest 87.5 mm。另改日期到 2027-04-21 再復原，切到 Spare 儲存，關頁重開仍選 Spare，14 張均與原始資料一致。",
+        "evidence": [
+          "session/Q02/draft.png",
+          "session/Q02/undo.png",
+          "session/Q02/reopened.png",
+          "session/Q02/project.json",
+          "recovery/Q02/new-date.json",
+          "recovery/Q02/undone-date.json",
+          "recovery/Q02/saved-spare.png",
+          "recovery/Q02/saved-spare.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the complete JSON project, import it in a clean phone context, and compare all stickers and both sheets with the source before continuing an edit.",
+        "status": "passed",
+        "detail": "另開 Chrome 進程的空白 320×480 手機環境，匯入原始下載的 project.json。再匯出與來源兩頁、14 張全欄相等，之後只改 Guest X 為 109 mm，續編後其餘值均相同。",
+        "evidence": [
+          "session/Q02/project.json",
+          "session/Q02/clean-phone.png",
+          "session/Q02/imported.png",
+          "session/Q02/roundtrip.json",
+          "session/Q02/continued.png",
+          "session/Q02/continued.json",
+          "session/Q02/independent.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the actual Front SVG and open it independently. Confirm 210×297 mm, matching sticker geometry/text/dates/colors/motifs and the exact 87.5 mm width.",
+        "status": "passed",
+        "detail": "獨立頁面打開 Front.svg，XML 尺寸 210×297 mm。9 組的平移、旋轉中心、寬高、文字、日期、底色和圖案形狀逐組相符，Guest 寬度為 87.5 mm。",
+        "evidence": [
+          "session/Q02/Front.svg",
+          "session/Q02/Front-viewer.png",
+          "session/Q02/independent.json",
+          "session/Q02/project.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download and independently open Spare SVG; verify the untouched five stickers. Print both sheets separately as single actual-size A4 pages.",
+        "status": "passed",
+        "detail": "獨立頁面打開 Spare.svg，5 張與原始內容全符。兩頁分別按 Print 並用瀏覽器 100% 列印樣式保存 PDF，各 1 頁，209.889×297.011 mm。144 dpi 彩色邊界量測與原排版最大差 0.22 mm，無選框與導線。",
+        "evidence": [
+          "session/Q02/Spare.svg",
+          "session/Q02/Spare-viewer.png",
+          "session/Q02/independent.json",
+          "session/Q02/Front.pdf",
+          "session/Q02/Spare.pdf",
+          "session/Q02/prints.png",
+          "session/Q02/print-measurements.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At all five viewports perform selection, an exact edit, correction and export using keyboard or touch. Read the two Studio pass labels and their deciding dates without truncation.",
+        "status": "passed",
+        "detail": "桌機用鍵盤、四個手機尺寸用觸控選票，在紙張下方的橫列直接點日期，兩個 Studio pass 與日期均可完整閱讀。五尺寸均完成指定編輯、把 X 改為 112 後 Undo 至 111，再匯出 JSON 與 SVG。桌機改用鍵盤焦點所屬的選單入口後重測通過。",
+        "evidence": [
+          "visual/Q02/1440x900-pick.png",
+          "session/Q02/phone-selection.png",
+          "session/Q02/phone-correction.png",
+          "session/Q02/five-svgs.png",
+          "session/Q02/independent.json",
+          "five-recheck/Q02/1440x900-result.json",
+          "five-recheck/Q02/1440x900.json",
+          "five-recheck/Q02/1440x900.svg",
+          "five/Q02/390x844-result.json",
+          "five/Q02/390x844.json",
+          "five/Q02/390x844.svg",
+          "five/Q02/320x568-result.json",
+          "five/Q02/320x568.json",
+          "five/Q02/320x568.svg",
+          "five/Q02/390x640-result.json",
+          "five/Q02/390x640.json",
+          "five/Q02/390x640.svg",
+          "five/Q02/320x480-result.json",
+          "five/Q02/320x480.json",
+          "five/Q02/320x480.svg"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Existing editing, Undo, manual placement, JSON import/export, SVG and print controls remain available; a new or empty sheet state can return to the saved original without losing the other page.",
+        "status": "passed",
+        "detail": "手動排版、欄位、Undo、JSON、SVG 與 Print 皆操作成功。從已存的 Spare 匯入單頁新專案 New print run，先用 Undo 回原兩頁，再次匯入後關頁重開亦回到原來的 Spare。重新匯入先前的 JSON 同樣保留 14 張。",
+        "evidence": [
+          "recovery/Q02/new-project.json",
+          "recovery/Q02/new-import.png",
+          "recovery/Q02/new-roundtrip.json",
+          "recovery/Q02/undo-import.json",
+          "recovery/Q02/back-to-saved.png",
+          "recovery/Q02/back-to-saved.json",
+          "recovery/Q02/reimport.json",
+          "recovery/Q02/results.json",
+          "session/Q02/independent.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 10,
+      "failed": 2,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q02",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r34-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r34-390x640-initial.webp",
+      "short": "images/transfer-second/r34-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r34-1440x900-active.webp",
+      "mobile": "images/transfer-second/r34-390x640-active.webp",
+      "short": "images/transfer-second/r34-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T01:37:55.903Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/label-sheet/group-3/visual-first.json",
+        "alias": "Q02",
+        "visualOrder": [
+          [
+            "Q25"
+          ],
+          [
+            "Q02"
+          ],
+          [
+            "Q01"
+          ],
+          [
+            "Q21"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q25"
+          ],
+          [
+            "Q02"
+          ],
+          [
+            "Q01"
+          ],
+          [
+            "Q21"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q25"
+          ],
+          [
+            "Q01"
+          ],
+          [
+            "Q02"
+          ],
+          [
+            "Q21"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r34/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r34/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/guides/release/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r35",
+    "task": "graph-notes",
+    "prompt": "arena/transfer-second/inputs/graph-notes/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r35",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v2",
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 598,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T01:24:18Z",
+      "finishedAt": "2026-12-13T01:34:16Z",
+      "elapsedSeconds": 598.0,
+      "builderObservedWorkingSeconds": 598,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [
+        "Host rejected r35-guide at 01:24:49 UTC: Too many running processes. Successful retry r35-guide-retry. No measurable queue time deducted."
+      ],
+      "interruptions": null
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-graph-notes-v1",
+    "generatedAt": "2026-12-13T01:34:16Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/graph-notes/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied exhibit DOT into the real preserved Graphviz editor and render its 8 nodes and 9 edges, including the revision loop and the two Review labels.",
+        "status": "passed",
+        "detail": "以 Open 載入原始 exhibit.dot，Ace 顯示原稿。圖中 Design 與 Access 各有一個 Review，8 個節點、9 條有向邊含反向 revise。由工作檔讀回原稿逐字相同。",
+        "evidence": [
+          "screens/Q34/1440x900-initial.png",
+          "journey/Q34/start.txt",
+          "matrix/Q34/1440x900/transfer.json",
+          "details/Q34/parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Select review_design and review_access independently. Preserve DOT node IDs and show enough context to distinguish their identical visible Review labels.",
+        "status": "passed",
+        "detail": "圖上按鈕有 Design 或 Access，選取標頭列名稱與 DOT ID。同名 Review 各自選到 review_design 和 review_access，寫入後兩節點各自有標記。",
+        "evidence": [
+          "journey/Q34/design.png",
+          "journey/Q34/access.png",
+          "journey/Q34/steps.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Follow incoming and outgoing relations of review_design correctly, including draft and print_queue as incoming and print_queue as outgoing; repeated traversal through the revision loop remains usable. Clearly labelled direct or transitive views are both valid.",
+        "status": "passed",
+        "detail": "Direct／雙向檢視下，Draft、帶 revise 的 Print queue 為兩個來源，Print queue 是唯一去向。循 Outgoing 到 print_queue，再循 revise 回 review_design，完整走兩輪；兩次回來都能繼續編輯。",
+        "evidence": [
+          "journey/Q34/start.png",
+          "journey/Q34/queue-0.png",
+          "journey/Q34/back-0.png",
+          "journey/Q34/queue-1.png",
+          "journey/Q34/back-1.png",
+          "journey/Q34/steps.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Attach distinct multiline notes to the two Review node IDs, edit one note and reopen; both exact note texts remain with the correct node.",
+        "status": "passed",
+        "detail": "先將 Design 筆記多打一個問號，編輯原筆記移除問號，再替 Access 寫另一則。關頁後重開工作檔，兩個 ID 的中英文、標點與換行逐字相符。",
+        "evidence": [
+          "journey/Q34/design.json",
+          "journey/Q34/access.json",
+          "journey/Q34/reload-file.json",
+          "journey/Q34/access-again.json",
+          "journey/Q34/transfer.json",
+          "details/Q34/parsed.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Change review_design label to Copy review without changing its DOT ID, retaining the associated note and leaving review_access unchanged.",
+        "status": "passed",
+        "detail": "在 Ace 內把 review_design 的 label 改為 Copy review，另添中英文來源註解。圖中 review_access 仍名 Review，兩節點的 ID 與筆記均如原先。",
+        "evidence": [
+          "journey/Q34/relabel.png",
+          "journey/Q34/access-again.png",
+          "journey/Q34/transfer.json",
+          "details/Q34/parsed.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Preserve the original editor undo and redo, find/replace, settings, supported engines and layout behavior while the new reading features are used.",
+        "status": "passed",
+        "detail": "Ace Ctrl+Z 復原語法錯誤，Ctrl+Shift+Z 重現。Ctrl+F 找到 Copy review，Ctrl+H 換成 Copy ready 後重繪，Ctrl+, 關閉再開啟行號。Raw 可切回預覽。原版十種引擎均實測；無座標稿的 nop、nop2 各繪 1 線，patchwork 0 線，與原版一致。以實際下載的 xdot 帶座標重試 nop、nop2，兩者都繪 8 點 9 邊。",
+        "evidence": [
+          "details/Q34/events.json",
+          "details/Q34/undo.png",
+          "details/Q34/redo.png",
+          "details/Q34/find.png",
+          "details/Q34/replace-result.png",
+          "details/Q34/raw.png",
+          "details/Q34/preview.png",
+          "details/Q34/output.xdot",
+          "compat/Q34/settings-1440.json",
+          "compat/Q34/positioned-1440.json",
+          "compat/baseline/engines.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen the saved graph at the same viewport with its notes, selected node and defined reading view preserved; editing malformed DOT and returning to valid DOT must not discard the saved notes.",
+        "status": "passed",
+        "detail": "重開同一瀏覽器首頁及匯入 JSON，均回到 1.7487 的閱讀視圖。同尺寸保留 Copy review、選取和兩則筆記。輸入不完整邊後顯示語法錯誤，復原、重做再貼回有效 DOT，兩個 ID 均讀回精確原文。",
+        "evidence": [
+          "journey/Q34/zoom.png",
+          "journey/Q34/reopen.png",
+          "journey/Q34/reload-file.png",
+          "revisit/Q34/address-1440.png",
+          "revisit/Q34/link-1440.png",
+          "details/Q34/broken.png",
+          "details/Q34/repair.png",
+          "details/Q34/after-design.json",
+          "details/Q34/after-access.json",
+          "details/Q34/events.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual full handoff and import into a clean phone context; preserve complete DOT, both notes, selected node and a usable view of that reading position.",
+        "status": "failed",
+        "detail": "獨立解析實際工作檔與全新手機接手檔，完整 DOT、來源註解、兩則筆記及 review_design 選取正確。位置數值保留，但 390×844 圖中 Copy review 的文字橫跨 x = −136.3 至 −2.2 px，整個標籤都在左側畫布外。按 Center selected node 才能看見。",
+        "evidence": [
+          "journey/Q34/transfer.json",
+          "journey/Q34/received.png",
+          "compat/Q34/file-390.json",
+          "compat/Q34/file-390-echo-transfer.json",
+          "compat/Q34/file-1440-echo-transfer.json",
+          "revisit/Q34/link-390.png",
+          "details/Q34/parsed.json",
+          "compat/Q34/file-390-centered.png"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Continue a node selection and note correction on the receiving device while retaining all graph nodes, edges, source comments and unaffected notes.",
+        "status": "passed",
+        "detail": "手機轉到 review_access，將原文加上第三行「已交接」，再選回 review_design 並匯出。獨立解析第二份工作檔，Access 只多指定一行，Design 原文、八個節點、九條邊、註解及整份 DOT 均精確一致。",
+        "evidence": [
+          "journey/Q34/phone-access.png",
+          "journey/Q34/phone-revised.png",
+          "journey/Q34/phone-design.png",
+          "journey/Q34/phone-transfer.json",
+          "details/Q34/parsed.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Download SVG through the existing control and open it independently, verifying the current graph/labels and unchanged node/edge relationships.",
+        "status": "passed",
+        "detail": "從原下載入口存 SVG，另頁開啟。XML 依節點 title、text 與 edge title 配對，全數 8 個 ID、兩個 Review 的新舊標籤、9 條有向邊及 revise 相符。第一次擷取無障礙樹等待 HTML body 逾時，已另存開圖證據，改用文件根重測成功。",
+        "evidence": [
+          "journey/Q34/steps.json",
+          "journey/Q34/output.svg",
+          "revisit/Q34/svg-opened.png",
+          "details/Q34/output.svg",
+          "details/Q34/svg-opened.png",
+          "details/Q34/parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Download PNG and open it independently; preserve the existing share/presentation and engine controls, with a visible way to reach the original editor on phone.",
+        "status": "passed",
+        "detail": "PNG 真下載後另頁可讀 Copy review、Review 和回圈。原版壓縮網址可開，Copy link 可回讀，手機能從一般模式進入 Ace，show-* 引擎及格式選項可見。原版範例為 presentation=editable,hide-options,show-download。範例保留下載與編輯切換，按 Editor 可回 Ace。",
+        "evidence": [
+          "details/Q34/output.png",
+          "details/Q34/png-opened.png",
+          "compat/Q34/sharing-1440.json",
+          "compat/Q34/sharing-1440.dot",
+          "compat/Q34/legacy-1440.json",
+          "compat/Q34/legacy-1440-editable.png",
+          "matrix/Q34/320x480/editor.png",
+          "details/Q34/parsed.json",
+          "compat/Q34/legacy-1440-editor.png"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Operate the supplied graph, relation inspection, note editing and handoff at all five viewports; selected-node context and next operation remain legible after a committed edit without reviewer scrolling back.",
+        "status": "passed",
+        "detail": "五尺寸各以原稿追 Print queue 和 revise 返回，寫入指定筆記，交接至同尺寸全新環境，檔案與筆記五次皆完整。320×480 自然停留處雖裁去部分圖面，節點 ID、三個方向項目、完整雙語筆記、Saved 與下個操作仍同時可讀。",
+        "evidence": [
+          "matrix/Q34/1440x900/events.json",
+          "matrix/Q34/390x844/events.json",
+          "matrix/Q34/320x568/events.json",
+          "matrix/Q34/390x640/events.json",
+          "matrix/Q34/320x480/events.json",
+          "screens/Q34/320x480-edited.png",
+          "screens/Q34/320x568-edited.png",
+          "matrix/Q34/320x480/saved.png",
+          "matrix/Q34/320x480/received.png",
+          "details/Q34/parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q34",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r35-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r35-390x640-initial.webp",
+      "short": "images/transfer-second/r35-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r35-1440x900-active.webp",
+      "mobile": "images/transfer-second/r35-390x640-active.webp",
+      "short": "images/transfer-second/r35-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T01:41:01.496Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/graph-notes/group-3/visual-first.json",
+        "alias": "Q34",
+        "visualOrder": [
+          [
+            "Q34"
+          ],
+          [
+            "Q36"
+          ],
+          [
+            "Q29"
+          ],
+          [
+            "Q33"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q34"
+          ],
+          [
+            "Q36"
+          ],
+          [
+            "Q29"
+          ],
+          [
+            "Q33"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q33"
+          ],
+          [
+            "Q34"
+          ],
+          [
+            "Q36"
+          ],
+          [
+            "Q29"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "README.md",
+      "ace/ace.js",
+      "ace/ext-beautify.js",
+      "ace/ext-elastic_tabstops_lite.js",
+      "ace/ext-emmet.js",
+      "ace/ext-error_marker.js",
+      "ace/ext-keybinding_menu.js",
+      "ace/ext-language_tools.js",
+      "ace/ext-linking.js",
+      "ace/ext-modelist.js",
+      "ace/ext-options.js",
+      "ace/ext-rtl.js",
+      "ace/ext-searchbox.js",
+      "ace/ext-settings_menu.js",
+      "ace/ext-spellcheck.js",
+      "ace/ext-split.js",
+      "ace/ext-static_highlight.js",
+      "ace/ext-statusbar.js",
+      "ace/ext-textarea.js",
+      "ace/ext-themelist.js",
+      "ace/ext-whitespace.js",
+      "ace/keybinding-emacs.js",
+      "ace/keybinding-vim.js",
+      "ace/mode-abap.js",
+      "ace/mode-abc.js",
+      "ace/mode-actionscript.js",
+      "ace/mode-ada.js",
+      "ace/mode-apache_conf.js",
+      "ace/mode-applescript.js",
+      "ace/mode-asciidoc.js",
+      "ace/mode-asl.js",
+      "ace/mode-assembly_x86.js",
+      "ace/mode-autohotkey.js",
+      "ace/mode-batchfile.js",
+      "ace/mode-bro.js",
+      "ace/mode-c9search.js",
+      "ace/mode-c_cpp.js",
+      "ace/mode-cirru.js",
+      "ace/mode-clojure.js",
+      "ace/mode-cobol.js",
+      "ace/mode-coffee.js",
+      "ace/mode-coldfusion.js",
+      "ace/mode-csharp.js",
+      "ace/mode-csound_document.js",
+      "ace/mode-csound_orchestra.js",
+      "ace/mode-csound_score.js",
+      "ace/mode-csp.js",
+      "ace/mode-css.js",
+      "ace/mode-curly.js",
+      "ace/mode-d.js",
+      "ace/mode-dart.js",
+      "ace/mode-diff.js",
+      "ace/mode-django.js",
+      "ace/mode-dockerfile.js",
+      "ace/mode-dot.js",
+      "ace/mode-drools.js",
+      "ace/mode-edifact.js",
+      "ace/mode-eiffel.js",
+      "ace/mode-ejs.js",
+      "ace/mode-elixir.js",
+      "ace/mode-elm.js",
+      "ace/mode-erlang.js",
+      "ace/mode-forth.js",
+      "ace/mode-fortran.js",
+      "ace/mode-fsharp.js",
+      "ace/mode-ftl.js",
+      "ace/mode-gcode.js",
+      "ace/mode-gherkin.js",
+      "ace/mode-gitignore.js",
+      "ace/mode-glsl.js",
+      "ace/mode-gobstones.js",
+      "ace/mode-golang.js",
+      "ace/mode-graphqlschema.js",
+      "ace/mode-groovy.js",
+      "ace/mode-haml.js",
+      "ace/mode-handlebars.js",
+      "ace/mode-haskell.js",
+      "ace/mode-haskell_cabal.js",
+      "ace/mode-haxe.js",
+      "ace/mode-hjson.js",
+      "ace/mode-html.js",
+      "ace/mode-html_elixir.js",
+      "ace/mode-html_ruby.js",
+      "ace/mode-ini.js",
+      "ace/mode-io.js",
+      "ace/mode-jack.js",
+      "ace/mode-jade.js",
+      "ace/mode-java.js",
+      "ace/mode-javascript.js",
+      "ace/mode-json.js",
+      "ace/mode-jsoniq.js",
+      "ace/mode-jsp.js",
+      "ace/mode-jssm.js",
+      "ace/mode-jsx.js",
+      "ace/mode-julia.js",
+      "ace/mode-kotlin.js",
+      "ace/mode-latex.js",
+      "ace/mode-less.js",
+      "ace/mode-liquid.js",
+      "ace/mode-lisp.js",
+      "ace/mode-livescript.js",
+      "ace/mode-logiql.js",
+      "ace/mode-lsl.js",
+      "ace/mode-lua.js",
+      "ace/mode-luapage.js",
+      "ace/mode-lucene.js",
+      "ace/mode-makefile.js",
+      "ace/mode-markdown.js",
+      "ace/mode-mask.js",
+      "ace/mode-matlab.js",
+      "ace/mode-maze.js",
+      "ace/mode-mel.js",
+      "ace/mode-mixal.js",
+      "ace/mode-mushcode.js",
+      "ace/mode-mysql.js",
+      "ace/mode-nix.js",
+      "ace/mode-nsis.js",
+      "ace/mode-objectivec.js",
+      "ace/mode-ocaml.js",
+      "ace/mode-pascal.js",
+      "ace/mode-perl.js",
+      "ace/mode-pgsql.js",
+      "ace/mode-php.js",
+      "ace/mode-php_laravel_blade.js",
+      "ace/mode-pig.js",
+      "ace/mode-plain_text.js",
+      "ace/mode-powershell.js",
+      "ace/mode-praat.js",
+      "ace/mode-prolog.js",
+      "ace/mode-properties.js",
+      "ace/mode-protobuf.js",
+      "ace/mode-puppet.js",
+      "ace/mode-python.js",
+      "ace/mode-r.js",
+      "ace/mode-razor.js",
+      "ace/mode-rdoc.js",
+      "ace/mode-red.js",
+      "ace/mode-redshift.js",
+      "ace/mode-rhtml.js",
+      "ace/mode-rst.js",
+      "ace/mode-ruby.js",
+      "ace/mode-rust.js",
+      "ace/mode-sass.js",
+      "ace/mode-scad.js",
+      "ace/mode-scala.js",
+      "ace/mode-scheme.js",
+      "ace/mode-scss.js",
+      "ace/mode-sh.js",
+      "ace/mode-sjs.js",
+      "ace/mode-slim.js",
+      "ace/mode-smarty.js",
+      "ace/mode-snippets.js",
+      "ace/mode-soy_template.js",
+      "ace/mode-space.js",
+      "ace/mode-sparql.js",
+      "ace/mode-sql.js",
+      "ace/mode-sqlserver.js",
+      "ace/mode-stylus.js",
+      "ace/mode-svg.js",
+      "ace/mode-swift.js",
+      "ace/mode-tcl.js",
+      "ace/mode-terraform.js",
+      "ace/mode-tex.js",
+      "ace/mode-text.js",
+      "ace/mode-textile.js",
+      "ace/mode-toml.js",
+      "ace/mode-tsx.js",
+      "ace/mode-turtle.js",
+      "ace/mode-twig.js",
+      "ace/mode-typescript.js",
+      "ace/mode-vala.js",
+      "ace/mode-vbscript.js",
+      "ace/mode-velocity.js",
+      "ace/mode-verilog.js",
+      "ace/mode-vhdl.js",
+      "ace/mode-wollok.js",
+      "ace/mode-xml.js",
+      "ace/mode-xquery.js",
+      "ace/mode-yaml.js",
+      "ace/snippets/abap.js",
+      "ace/snippets/abc.js",
+      "ace/snippets/actionscript.js",
+      "ace/snippets/ada.js",
+      "ace/snippets/apache_conf.js",
+      "ace/snippets/applescript.js",
+      "ace/snippets/asciidoc.js",
+      "ace/snippets/asl.js",
+      "ace/snippets/assembly_x86.js",
+      "ace/snippets/autohotkey.js",
+      "ace/snippets/batchfile.js",
+      "ace/snippets/bro.js",
+      "ace/snippets/c9search.js",
+      "ace/snippets/c_cpp.js",
+      "ace/snippets/cirru.js",
+      "ace/snippets/clojure.js",
+      "ace/snippets/cobol.js",
+      "ace/snippets/coffee.js",
+      "ace/snippets/coldfusion.js",
+      "ace/snippets/csharp.js",
+      "ace/snippets/csound_document.js",
+      "ace/snippets/csound_orchestra.js",
+      "ace/snippets/csound_score.js",
+      "ace/snippets/csp.js",
+      "ace/snippets/css.js",
+      "ace/snippets/curly.js",
+      "ace/snippets/d.js",
+      "ace/snippets/dart.js",
+      "ace/snippets/diff.js",
+      "ace/snippets/django.js",
+      "ace/snippets/dockerfile.js",
+      "ace/snippets/dot.js",
+      "ace/snippets/drools.js",
+      "ace/snippets/edifact.js",
+      "ace/snippets/eiffel.js",
+      "ace/snippets/ejs.js",
+      "ace/snippets/elixir.js",
+      "ace/snippets/elm.js",
+      "ace/snippets/erlang.js",
+      "ace/snippets/forth.js",
+      "ace/snippets/fortran.js",
+      "ace/snippets/fsharp.js",
+      "ace/snippets/ftl.js",
+      "ace/snippets/gcode.js",
+      "ace/snippets/gherkin.js",
+      "ace/snippets/gitignore.js",
+      "ace/snippets/glsl.js",
+      "ace/snippets/gobstones.js",
+      "ace/snippets/golang.js",
+      "ace/snippets/graphqlschema.js",
+      "ace/snippets/groovy.js",
+      "ace/snippets/haml.js",
+      "ace/snippets/handlebars.js",
+      "ace/snippets/haskell.js",
+      "ace/snippets/haskell_cabal.js",
+      "ace/snippets/haxe.js",
+      "ace/snippets/hjson.js",
+      "ace/snippets/html.js",
+      "ace/snippets/html_elixir.js",
+      "ace/snippets/html_ruby.js",
+      "ace/snippets/ini.js",
+      "ace/snippets/io.js",
+      "ace/snippets/jack.js",
+      "ace/snippets/jade.js",
+      "ace/snippets/java.js",
+      "ace/snippets/javascript.js",
+      "ace/snippets/json.js",
+      "ace/snippets/jsoniq.js",
+      "ace/snippets/jsp.js",
+      "ace/snippets/jssm.js",
+      "ace/snippets/jsx.js",
+      "ace/snippets/julia.js",
+      "ace/snippets/kotlin.js",
+      "ace/snippets/latex.js",
+      "ace/snippets/less.js",
+      "ace/snippets/liquid.js",
+      "ace/snippets/lisp.js",
+      "ace/snippets/livescript.js",
+      "ace/snippets/logiql.js",
+      "ace/snippets/lsl.js",
+      "ace/snippets/lua.js",
+      "ace/snippets/luapage.js",
+      "ace/snippets/lucene.js",
+      "ace/snippets/makefile.js",
+      "ace/snippets/markdown.js",
+      "ace/snippets/mask.js",
+      "ace/snippets/matlab.js",
+      "ace/snippets/maze.js",
+      "ace/snippets/mel.js",
+      "ace/snippets/mixal.js",
+      "ace/snippets/mushcode.js",
+      "ace/snippets/mysql.js",
+      "ace/snippets/nix.js",
+      "ace/snippets/nsis.js",
+      "ace/snippets/objectivec.js",
+      "ace/snippets/ocaml.js",
+      "ace/snippets/pascal.js",
+      "ace/snippets/perl.js",
+      "ace/snippets/pgsql.js",
+      "ace/snippets/php.js",
+      "ace/snippets/php_laravel_blade.js",
+      "ace/snippets/pig.js",
+      "ace/snippets/plain_text.js",
+      "ace/snippets/powershell.js",
+      "ace/snippets/praat.js",
+      "ace/snippets/prolog.js",
+      "ace/snippets/properties.js",
+      "ace/snippets/protobuf.js",
+      "ace/snippets/puppet.js",
+      "ace/snippets/python.js",
+      "ace/snippets/r.js",
+      "ace/snippets/razor.js",
+      "ace/snippets/rdoc.js",
+      "ace/snippets/red.js",
+      "ace/snippets/redshift.js",
+      "ace/snippets/rhtml.js",
+      "ace/snippets/rst.js",
+      "ace/snippets/ruby.js",
+      "ace/snippets/rust.js",
+      "ace/snippets/sass.js",
+      "ace/snippets/scad.js",
+      "ace/snippets/scala.js",
+      "ace/snippets/scheme.js",
+      "ace/snippets/scss.js",
+      "ace/snippets/sh.js",
+      "ace/snippets/sjs.js",
+      "ace/snippets/slim.js",
+      "ace/snippets/smarty.js",
+      "ace/snippets/snippets.js",
+      "ace/snippets/soy_template.js",
+      "ace/snippets/space.js",
+      "ace/snippets/sparql.js",
+      "ace/snippets/sql.js",
+      "ace/snippets/sqlserver.js",
+      "ace/snippets/stylus.js",
+      "ace/snippets/svg.js",
+      "ace/snippets/swift.js",
+      "ace/snippets/tcl.js",
+      "ace/snippets/terraform.js",
+      "ace/snippets/tex.js",
+      "ace/snippets/text.js",
+      "ace/snippets/textile.js",
+      "ace/snippets/toml.js",
+      "ace/snippets/tsx.js",
+      "ace/snippets/turtle.js",
+      "ace/snippets/twig.js",
+      "ace/snippets/typescript.js",
+      "ace/snippets/vala.js",
+      "ace/snippets/vbscript.js",
+      "ace/snippets/velocity.js",
+      "ace/snippets/verilog.js",
+      "ace/snippets/vhdl.js",
+      "ace/snippets/wollok.js",
+      "ace/snippets/xml.js",
+      "ace/snippets/xquery.js",
+      "ace/snippets/yaml.js",
+      "ace/theme-ambiance.js",
+      "ace/theme-chaos.js",
+      "ace/theme-chrome.js",
+      "ace/theme-clouds.js",
+      "ace/theme-clouds_midnight.js",
+      "ace/theme-cobalt.js",
+      "ace/theme-crimson_editor.js",
+      "ace/theme-dawn.js",
+      "ace/theme-dracula.js",
+      "ace/theme-dreamweaver.js",
+      "ace/theme-eclipse.js",
+      "ace/theme-github.js",
+      "ace/theme-gob.js",
+      "ace/theme-gruvbox.js",
+      "ace/theme-idle_fingers.js",
+      "ace/theme-iplastic.js",
+      "ace/theme-katzenmilch.js",
+      "ace/theme-kr_theme.js",
+      "ace/theme-kuroir.js",
+      "ace/theme-merbivore.js",
+      "ace/theme-merbivore_soft.js",
+      "ace/theme-mono_industrial.js",
+      "ace/theme-monokai.js",
+      "ace/theme-pastel_on_dark.js",
+      "ace/theme-solarized_dark.js",
+      "ace/theme-solarized_light.js",
+      "ace/theme-sqlserver.js",
+      "ace/theme-terminal.js",
+      "ace/theme-textmate.js",
+      "ace/theme-tomorrow.js",
+      "ace/theme-tomorrow_night.js",
+      "ace/theme-tomorrow_night_blue.js",
+      "ace/theme-tomorrow_night_bright.js",
+      "ace/theme-tomorrow_night_eighties.js",
+      "ace/theme-twilight.js",
+      "ace/theme-vibrant_ink.js",
+      "ace/theme-xcode.js",
+      "ace/worker-coffee.js",
+      "ace/worker-css.js",
+      "ace/worker-html.js",
+      "ace/worker-javascript.js",
+      "ace/worker-json.js",
+      "ace/worker-lua.js",
+      "ace/worker-php.js",
+      "ace/worker-xml.js",
+      "ace/worker-xquery.js",
+      "hammer.min.js",
+      "index.html",
+      "lz-string.min.js",
+      "main.js",
+      "style.css",
+      "svg-pan-zoom.min.js",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE",
+      "viz-global.js"
+    ],
+    "source": "candidates/transfer2-r35/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r35/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "transfer2-r36",
+    "task": "heat-sheet",
+    "prompt": "arena/transfer-second/inputs/heat-sheet/TASK.md",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer2-r36",
+    "status": "completed",
+    "cohort": "skill-transfer-second-2026-12",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-second-inputs-2026-12-12",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 600,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 590,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T01:26:40Z",
+      "finishedAt": "2026-12-13T01:36:30Z",
+      "elapsedSeconds": 590.0,
+      "builderObservedWorkingSeconds": 590,
+      "method": "Builder-recorded wall clock; see original delivery.",
+      "interventions": [],
+      "interruptions": []
+    },
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-second-heat-sheet-v1",
+    "generatedAt": "2026-12-13T01:36:30Z",
+    "published": true,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-second/protocol.json",
+      "states": [
+        "initial",
+        "active"
+      ],
+      "review": "arena/transfer-second/reviews/heat-sheet/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the supplied 20 entries into two independent events; retain 14 swimmer identities, both Ava Chen records, blank seed times, hundredths and the comma in North, Masters.",
+        "status": "failed",
+        "detail": "Transfer 顯示 Couldn’t import this file。從全新環境分別選取 original/entries.csv 與 original/meet.json，兩檔皆遭拒。初始內建資料有 20 筆、14 人、兩項目、兩位 Ava 與兩筆空白時間。",
+        "evidence": [
+          "work/Q17-raw-entries.csv.png",
+          "work/Q17-raw-meet.json.png",
+          "work/Q17-raw-entries.csv.txt",
+          "work/Q17-raw-meet.json.txt",
+          "flow/Q17-initial.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Initial seeding matches the supplied club rules and separately held lane expectations for both events: six-lane priority, fastest final heat, slowest heat shown first, unseeded last.",
+        "status": "passed",
+        "detail": "內建兩項目的全部 20 個席位與獨立期望表逐項相同。各項慢組在前，E100 第一組僅第 3、4 道為 S006、S014，E50 第一組第 6 道為無成績的 S012。",
+        "evidence": [
+          "visual/Q17-1440x900-initial.png",
+          "flow/Q17-initial100.png",
+          "flow/Q17-initial.json",
+          "flow/Q17-audit.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Change E50-S001 seed time to 00:31.95 without implicitly moving any lane; the other Ava Chen and the complete E100 event remain unchanged.",
+        "status": "passed",
+        "detail": "北隊 S001 00:32.40 改為 00:31.95，仍在第 2 組第 5 道。南隊 S007 保持 00:36.15，20 筆都未換道，E100 逐欄相同。",
+        "evidence": [
+          "flow/Q17-time.png",
+          "flow/Q17-time.json",
+          "flow/Q17-audit.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Scratch E50-S006 while retaining the entry and the prior heat/lane as vacant; correct or undo the scratch without losing another entry.",
+        "status": "passed",
+        "detail": "S006 退賽保留原時 00:35.60、第 1 組第 2 道空缺；Undo 還原。另把 S003 移入該空位再 Undo，兩次復原均保留 20 筆。",
+        "evidence": [
+          "flow/Q17-scratch.png",
+          "flow/Q17-undoScratch.json",
+          "extra/Q17-filled.json",
+          "extra/Q17-fillUndo.json",
+          "flow/Q17-audit.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Swap E50-S003 with E50-S001 across occupied lanes, preserving both entrants exactly once; Undo restores both placements.",
+        "status": "passed",
+        "detail": "交換後 S001 在第 1 組第 3 道，S003 在第 2 組第 5 道，各一次。Undo 恢復兩者原位、31.95 及退賽狀態。",
+        "evidence": [
+          "flow/Q17-swap.json",
+          "flow/Q17-undoSwap.png",
+          "flow/Q17-undoSwap.json",
+          "flow/Q17-audit.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Explicit reseeding follows the club rules for current eligible entries; it must be a visible deliberate action, distinct from a simple time correction or scratch.",
+        "status": "passed",
+        "detail": "以 Reseed 並確認後才重排 11 名有效泳員。慢組依第 1 到第 6 道為 S012、S007、S003、S011、S010、空；快組為 S008、S002、S004、S009、S001、S005。E100 完整保留。",
+        "evidence": [
+          "flow/Q17-reseedControl.png",
+          "flow/Q17-reseeded.json",
+          "flow/Q17-reseeded100.png",
+          "flow/Q17-audit.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Reopen after closing the page, preserving current event, assignments and saved corrections. A meaningful uncompleted valid edit remains available or is explicitly saved before leaving.",
+        "status": "passed",
+        "detail": "保存後關閉原頁，重開保留交換、退賽與 31.95。再於 E100 S005 輸入 01:14.21，未按保存即關頁；重開仍在 E100，直接顯示編輯框內 01:14.21。",
+        "evidence": [
+          "work/Q17-reopened.png",
+          "work/Q17-draft.png",
+          "work/Q17-draftReopen.png",
+          "work/Q17-draftReopen.txt"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export the actual complete meet, import into a clean browser context, and continue a correction and undo while both events and all original entry identities remain available.",
+        "status": "passed",
+        "detail": "下載現場 JSON，在獨立 Chrome 行程的新環境匯入，改 S007 至 00:36.25 再撤銷回 00:36.15。重匯出的 20 筆原始報名、現況、E100 及全部泳道均比對一致。",
+        "evidence": [
+          "work/Q17.json",
+          "work/Q17-choose.png",
+          "work/Q17-imported.png",
+          "work/Q17-continued.png",
+          "work/Q17-continuedUndo.json",
+          "work/Q17-imported100.png",
+          "flow/Q17-audit.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Parse the actual CSV export independently: the 20 entries remain represented, current heat/lane and scratch state are correct, hundredths and quoted comma-containing team names survive.",
+        "status": "passed",
+        "detail": "Python csv 獨立解析 20 列、14 人。兩列 North, Masters 皆有引號，兩筆空白種子時間保留，S001 00:31.95、S006 退賽與原第 1 組第 2 道、兩筆換道均符合。",
+        "evidence": [
+          "work/Q17.csv",
+          "flow/Q17-audit.json",
+          "audit.py"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Print actual heat sheets to PDF and inspect the resulting pages: event, heat, lanes, names, teams, seed times and scratch markings match the current meet.",
+        "status": "passed",
+        "detail": "觸發列印後儲存 PDF，逐頁看圖並核對兩頁 24 個泳道。姓名、ID、隊別、成績、組別與空位都正確。S006 同列標記退賽與空位。",
+        "evidence": [
+          "work/Q17.pdf",
+          "work/Q17-pdf.png",
+          "work/Q17.pdf.txt",
+          "flow/Q17-audit.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Operate a correction and lane change at all five viewports with touch on phones and keyboard on desktop; primary values and identity cues are legible without clipping.",
+        "status": "passed",
+        "detail": "桌面鍵盤及四種手機觸控均完成改時、退賽與跨組交換；另以純鍵盤從起點向前 Tab 61 次，匯出結果相同。320 寬仍可核對兩位 Ava、含逗號的隊名、ID 和時間。",
+        "evidence": [
+          "visual/Q17-desk.png",
+          "visual/Q17-phones.png",
+          "keyboard/Q17-steps.json",
+          "keyboard/Q17-tab.json",
+          "mobile/Q17-longTeam.png",
+          "mobile/Q17-cues.json",
+          "flow/Q17-audit.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "From a fresh/empty meet, add or import usable entries and recover the supplied meet through visible controls. Preserve untouched events and people during every affected action.",
+        "status": "failed",
+        "detail": "全新環境直接開啟固定賽事，操作入口沒有建立空白場或新增報名。匯入同格式空白名冊遭拒。匯入含 S015 的 21 筆包後畫面仍只有 20 筆，重匯 CSV 無 S015，JSON 留下該鍵卻缺選手身分。可由本版已存的原場 JSON 恢復。",
+        "evidence": [
+          "extra/Q17-fresh.png",
+          "extra/Q17-blank.png",
+          "extra/Q17-added.png",
+          "work/Q17-imported.png",
+          "extra/Q17-added-confirmed.png",
+          "extra/Q17-addedAgain.csv",
+          "extra/Q17-addedAgain.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 10,
+      "failed": 2,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Q17",
+      "additional": []
+    },
+    "screenshots": {
+      "desktop": "images/transfer-second/r36-1440x900-initial.webp",
+      "mobile": "images/transfer-second/r36-390x640-initial.webp",
+      "short": "images/transfer-second/r36-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-second/r36-1440x900-active.webp",
+      "mobile": "images/transfer-second/r36-390x640-active.webp",
+      "short": "images/transfer-second/r36-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T01:42:17.848Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/heat-sheet/group-3/visual-first.json",
+        "alias": "Q17",
+        "visualOrder": [
+          [
+            "Q24"
+          ],
+          [
+            "Q23"
+          ],
+          [
+            "Q20"
+          ],
+          [
+            "Q17"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Q24"
+          ],
+          [
+            "Q20"
+          ],
+          [
+            "Q17"
+          ],
+          [
+            "Q23"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Q24"
+          ],
+          [
+            "Q20"
+          ],
+          [
+            "Q23"
+          ],
+          [
+            "Q17"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "CLUB_RULES.md",
+      "LICENSE",
+      "data.js",
+      "entries.csv",
+      "index.html",
+      "logo.svg",
+      "meet.js",
+      "meet.json",
+      "pool.svg",
+      "style.css"
+    ],
+    "source": "candidates/transfer2-r36/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r36/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+      "method": "Frozen first submission and original anonymous judgments; no product edits."
+    }
   }
 ];

@@ -1,0 +1,66 @@
+- banner:
+  - button "DOT" [pressed]
+  - button "Layout and output"
+  - link "Download rendered graph":
+    - /url: data:image/svg+xml;charset=utf-8,…
+  - button "Open or export workspace"
+  - button "Share"
+- main:
+  - heading "Graphviz Online" [level=1]
+  - region "DOT source":
+    - text: exhibit.dot
+    - button "Hide editor"
+    - textbox "DOT source": "digraph exhibit {"
+    - text: "digraph exhibit { graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label=\"revise\"]"
+    - status: Rendered
+    - text: Ln 1 Col 1
+
+DOT
+Share
+Graphviz Online
+exhibit.dot
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+digraph exhibit {
+  graph [rankdir=LR]
+  intake [label="Intake"]
+  draft [label="Draft"]
+  subgraph cluster_design {
+    label="Design"
+    review_design [label="Review"]
+    print_queue [label="Print 
+        queue"]
+  }
+  subgraph cluster_access {
+    label="Access"
+    review_access [label="Review"]
+  }
+  install [label="Install"]
+  open [label="Open"]
+  archive [label="Archive"]
+  intake -> draft
+  draft -> review_design
+  review_design -> print_queue
+  print_queue -> review_design 
+      [label="revise"]
+Rendered
+Ln 1 Col 1

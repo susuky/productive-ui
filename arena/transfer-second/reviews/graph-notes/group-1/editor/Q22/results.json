@@ -1,0 +1,1515 @@
+{
+  "start": {
+    "nodes": [
+      {
+        "id": "intake",
+        "aria": "Intake · intake",
+        "name": "Intake",
+        "box": {
+          "x": 307.59307861328125,
+          "y": 358.55169677734375,
+          "width": 105.88394165039062,
+          "height": 54.206817626953125,
+          "top": 358.55169677734375,
+          "right": 413.4770202636719,
+          "bottom": 412.7585144042969,
+          "left": 307.59307861328125
+        },
+        "selected": "false"
+      },
+      {
+        "id": "draft",
+        "aria": "Draft · draft",
+        "name": "Draft",
+        "box": {
+          "x": 469.2046203613281,
+          "y": 292.2989501953125,
+          "width": 94.59085083007812,
+          "height": 54.206787109375,
+          "top": 292.2989501953125,
+          "right": 563.7954711914062,
+          "bottom": 346.5057373046875,
+          "left": 469.2046203613281
+        },
+        "selected": "false"
+      },
+      {
+        "id": "review_access",
+        "aria": "Review · Access · review_access",
+        "name": "Review",
+        "box": {
+          "x": 928.908447265625,
+          "y": 401.0137023925781,
+          "width": 122.085693359375,
+          "height": 58.422882080078125,
+          "top": 401.0137023925781,
+          "right": 1050.994140625,
+          "bottom": 459.43658447265625,
+          "left": 928.908447265625
+        },
+        "selected": "true"
+      },
+      {
+        "id": "review_design",
+        "aria": "Copy review · Design · review_design",
+        "name": "Copy review",
+        "box": {
+          "x": 619.508056640625,
+          "y": 273.025390625,
+          "width": 182.64678955078125,
+          "height": 58.42291259765625,
+          "top": 273.025390625,
+          "right": 802.1548461914062,
+          "bottom": 331.44830322265625,
+          "left": 619.508056640625
+        },
+        "selected": "false"
+      },
+      {
+        "id": "print_queue",
+        "aria": "Print queue · Design · print_queue",
+        "name": "Print queue",
+        "box": {
+          "x": 906.6986694335938,
+          "y": 277.24151611328125,
+          "width": 166.50518798828125,
+          "height": 54.206787109375,
+          "top": 277.24151611328125,
+          "right": 1073.203857421875,
+          "bottom": 331.44830322265625,
+          "left": 906.6986694335938
+        },
+        "selected": "false"
+      },
+      {
+        "id": "install",
+        "aria": "Install · install",
+        "name": "Install",
+        "box": {
+          "x": 1128.931640625,
+          "y": 329.94256591796875,
+          "width": 105.9140625,
+          "height": 54.206787109375,
+          "top": 329.94256591796875,
+          "right": 1234.845703125,
+          "bottom": 384.14935302734375,
+          "left": 1128.931640625
+        },
+        "selected": "false"
+      },
+      {
+        "id": "open",
+        "aria": "Open · open",
+        "name": "Open",
+        "box": {
+          "x": 1290.55810546875,
+          "y": 329.94256591796875,
+          "width": 96.217041015625,
+          "height": 54.206787109375,
+          "top": 329.94256591796875,
+          "right": 1386.775146484375,
+          "bottom": 384.14935302734375,
+          "left": 1290.55810546875
+        },
+        "selected": "false"
+      },
+      {
+        "id": "archive",
+        "aria": "Archive · archive",
+        "name": "Archive",
+        "box": {
+          "x": 1442.502685546875,
+          "y": 329.94256591796875,
+          "width": 126.904296875,
+          "height": 54.206787109375,
+          "top": 329.94256591796875,
+          "right": 1569.406982421875,
+          "bottom": 384.14935302734375,
+          "left": 1442.502685546875
+        },
+        "selected": "false"
+      }
+    ],
+    "edges": [
+      {
+        "id": "intake->draft"
+      },
+      {
+        "id": "intake->review_access"
+      },
+      {
+        "id": "draft->review_design"
+      },
+      {
+        "id": "review_design->print_queue"
+      },
+      {
+        "id": "print_queue->review_design",
+        "label": "revise"
+      },
+      {
+        "id": "print_queue->install"
+      },
+      {
+        "id": "review_access->install"
+      },
+      {
+        "id": "install->open"
+      },
+      {
+        "id": "open->archive"
+      }
+    ],
+    "note": "Access review: leave the reading route clear.\n保留另一位讀者的備註。",
+    "focus": null,
+    "focusBox": {
+      "x": 1333.28125,
+      "y": 10,
+      "width": 88.71875,
+      "height": 36,
+      "top": 10,
+      "right": 1422,
+      "bottom": 46,
+      "left": 1333.28125
+    },
+    "scroll": [
+      0,
+      0
+    ],
+    "w": 1440,
+    "h": 900,
+    "exactDesign": false,
+    "exactAccess": true,
+    "edgeSet": true,
+    "nodeSet": true,
+    "source": "digraph exhibit {\n  // Exhibit reading route — 保留校樣 2026\n  graph [rankdir=LR]\n  intake [label=\"Intake\"]\n  draft [label=\"Draft\"]\n  subgraph cluster_design {\n    label=\"Design\"\n    review_design [label=\"Copy review\"]\n    print_queue [label=\"Print queue\"]\n  }\n  subgraph cluster_access {\n    label=\"Access\"\n    review_access [label=\"Review\"]\n  }\n  install [label=\"Install\"]\n  open [label=\"Open\"]\n  archive [label=\"Archive\"]\n\n  intake -> draft\n  draft -> review_design\n  review_design -> print_queue\n  print_queue -> review_design [label=\"revise\"]\n  print_queue -> install\n  intake -> review_access\n  review_access -> install\n  install -> open\n  open -> archive\n}\n",
+    "exactOriginal": false,
+    "exactRename": false,
+    "exactComment": true,
+    "summary": "- button \"Review · Access · review_access\" [pressed]: Review - button \"Notes 2\" - text: 8 nodes · 9 edges - code: review_access - status: Saved - textbox \"Note for review_access\": - text: \"Access review: leave the reading route clear. 保留另一位讀者的備註。\""
+  },
+  "insert": {
+    "nodes": [
+      {
+        "id": "intake",
+        "aria": "Intake · intake",
+        "name": "Intake",
+        "box": {
+          "x": 441.7423400878906,
+          "y": 355.67022705078125,
+          "width": 83.36990356445312,
+          "height": 42.680816650390625,
+          "top": 355.67022705078125,
+          "right": 525.1122436523438,
+          "bottom": 398.3510437011719,
+          "left": 441.7423400878906
+        },
+        "selected": "false"
+      },
+      {
+        "id": "draft",
+        "aria": "Draft · draft",
+        "name": "Draft",
+        "box": {
+          "x": 568.9905395507812,
+          "y": 303.5047302246094,
+          "width": 74.47808837890625,
+          "height": 42.68084716796875,
+          "top": 303.5047302246094,
+          "right": 643.4686279296875,
+          "bottom": 346.1855773925781,
+          "left": 568.9905395507812
+        },
+        "selected": "false"
+      },
+      {
+        "id": "review_access",
+        "aria": "Review · Access · review_access",
+        "name": "Review",
+        "box": {
+          "x": 930.9478759765625,
+          "y": 389.1035461425781,
+          "width": 96.1268310546875,
+          "height": 46.000457763671875,
+          "top": 389.1035461425781,
+          "right": 1027.07470703125,
+          "bottom": 435.10400390625,
+          "left": 930.9478759765625
+        },
+        "selected": "true"
+      },
+      {
+        "id": "review_design",
+        "aria": "Copy review · Design · review_design",
+        "name": "Copy review",
+        "box": {
+          "x": 687.3350219726562,
+          "y": 288.3293151855469,
+          "width": 143.810791015625,
+          "height": 46.000457763671875,
+          "top": 288.3293151855469,
+          "right": 831.1458129882812,
+          "bottom": 334.32977294921875,
+          "left": 687.3350219726562
+        },
+        "selected": "false"
+      },
+      {
+        "id": "print_queue",
+        "aria": "Print queue · Design · print_queue",
+        "name": "Print queue",
+        "box": {
+          "x": 913.4605712890625,
+          "y": 291.64892578125,
+          "width": 131.101318359375,
+          "height": 42.68084716796875,
+          "top": 291.64892578125,
+          "right": 1044.5618896484375,
+          "bottom": 334.32977294921875,
+          "left": 913.4605712890625
+        },
+        "selected": "false"
+      },
+      {
+        "id": "install",
+        "aria": "Install · install",
+        "name": "Install",
+        "box": {
+          "x": 1088.440185546875,
+          "y": 333.14422607421875,
+          "width": 83.3936767578125,
+          "height": 42.680816650390625,
+          "top": 333.14422607421875,
+          "right": 1171.8338623046875,
+          "bottom": 375.8250427246094,
+          "left": 1088.440185546875
+        },
+        "selected": "false"
+      },
+      {
+        "id": "open",
+        "aria": "Open · open",
+        "name": "Open",
+        "box": {
+          "x": 1215.7001953125,
+          "y": 333.14422607421875,
+          "width": 75.758544921875,
+          "height": 42.680816650390625,
+          "top": 333.14422607421875,
+          "right": 1291.458740234375,
+          "bottom": 375.8250427246094,
+          "left": 1215.7001953125
+        },
+        "selected": "false"
+      },
+      {
+        "id": "archive",
+        "aria": "Archive · archive",
+        "name": "Archive",
+        "box": {
+          "x": 1335.3369140625,
+          "y": 333.14422607421875,
+          "width": 99.920654296875,
+          "height": 42.680816650390625,
+          "top": 333.14422607421875,
+          "right": 1435.257568359375,
+          "bottom": 375.8250427246094,
+          "left": 1335.3369140625
+        },
+        "selected": "false"
+      }
+    ],
+    "edges": [
+      {
+        "id": "intake->draft"
+      },
+      {
+        "id": "intake->review_access"
+      },
+      {
+        "id": "draft->review_design"
+      },
+      {
+        "id": "review_design->print_queue"
+      },
+      {
+        "id": "print_queue->review_design",
+        "label": "revise"
+      },
+      {
+        "id": "print_queue->install"
+      },
+      {
+        "id": "review_access->install"
+      },
+      {
+        "id": "install->open"
+      },
+      {
+        "id": "open->archive"
+      }
+    ],
+    "note": "Access review: leave the reading route clear.\n保留另一位讀者的備註。",
+    "focus": "DOT source",
+    "focusBox": {
+      "x": 216,
+      "y": 745.21875,
+      "width": 2,
+      "height": 1,
+      "top": 745.21875,
+      "right": 218,
+      "bottom": 746.21875,
+      "left": 216
+    },
+    "scroll": [
+      0,
+      0
+    ],
+    "w": 1440,
+    "h": 900,
+    "exactDesign": false,
+    "exactAccess": true,
+    "edgeSet": true,
+    "nodeSet": true,
+    "source": "digraph exhibit {\n  // Exhibit reading route — 保留校樣 2026\n  graph [rankdir=LR]\n  intake [label=\"Intake\"]\n  draft [label=\"Draft\"]\n  subgraph cluster_design {\n    label=\"Design\"\n    review_design [label=\"Copy review\"]\n    print_queue [label=\"Print queue\"]\n  }\n  subgraph cluster_access {\n    label=\"Access\"\n    review_access [label=\"Review\"]\n  }\n  install [label=\"Install\"]\n  open [label=\"Open\"]\n  archive [label=\"Archive\"]\n\n  intake -> draft\n  draft -> review_design\n  review_design -> print_queue\n  print_queue -> review_design [label=\"revise\"]\n  print_queue -> install\n  intake -> review_access\n  review_access -> install\n  install -> open\n  open -> archive\n}\n\n// undo verification",
+    "exactOriginal": false,
+    "exactRename": false,
+    "exactComment": false,
+    "summary": "- button \"Review · Access · review_access\" [pressed]: Review - button \"Notes 2\" - text: 8 nodes · 9 edges - code: review_access - status: Saved - textbox \"Note for review_access\": - text: \"Access review: leave the reading route clear. 保留另一位讀者的備註。\""
+  },
+  "undo": {
+    "nodes": [
+      {
+        "id": "intake",
+        "aria": "Intake · intake",
+        "name": "Intake",
+        "box": {
+          "x": 441.7423400878906,
+          "y": 355.67022705078125,
+          "width": 83.36996459960938,
+          "height": 42.68084716796875,
+          "top": 355.67022705078125,
+          "right": 525.1123046875,
+          "bottom": 398.35107421875,
+          "left": 441.7423400878906
+        },
+        "selected": "false"
+      },
+      {
+        "id": "draft",
+        "aria": "Draft · draft",
+        "name": "Draft",
+        "box": {
+          "x": 568.9906005859375,
+          "y": 303.5047302246094,
+          "width": 74.47802734375,
+          "height": 42.680877685546875,
+          "top": 303.5047302246094,
+          "right": 643.4686279296875,
+          "bottom": 346.18560791015625,
+          "left": 568.9906005859375
+        },
+        "selected": "false"
+      },
+      {
+        "id": "review_access",
+        "aria": "Review · Access · review_access",
+        "name": "Review",
+        "box": {
+          "x": 930.9478759765625,
+          "y": 389.1035461425781,
+          "width": 96.1268310546875,
+          "height": 46.00048828125,
+          "top": 389.1035461425781,
+          "right": 1027.07470703125,
+          "bottom": 435.1040344238281,
+          "left": 930.9478759765625
+        },
+        "selected": "true"
+      },
+      {
+        "id": "review_design",
+        "aria": "Copy review · Design · review_design",
+        "name": "Copy review",
+        "box": {
+          "x": 687.3350830078125,
+          "y": 288.3293151855469,
+          "width": 143.810791015625,
+          "height": 46.000457763671875,
+          "top": 288.3293151855469,
+          "right": 831.1458740234375,
+          "bottom": 334.32977294921875,
+          "left": 687.3350830078125
+        },
+        "selected": "false"
+      },
+      {
+        "id": "print_queue",
+        "aria": "Print queue · Design · print_queue",
+        "name": "Print queue",
+        "box": {
+          "x": 913.4605712890625,
+          "y": 291.64892578125,
+          "width": 131.1014404296875,
+          "height": 42.68084716796875,
+          "top": 291.64892578125,
+          "right": 1044.56201171875,
+          "bottom": 334.32977294921875,
+          "left": 913.4605712890625
+        },
+        "selected": "false"
+      },
+      {
+        "id": "install",
+        "aria": "Install · install",
+        "name": "Install",
+        "box": {
+          "x": 1088.440185546875,
+          "y": 333.14422607421875,
+          "width": 83.393798828125,
+          "height": 42.68084716796875,
+          "top": 333.14422607421875,
+          "right": 1171.833984375,
+          "bottom": 375.8250732421875,
+          "left": 1088.440185546875
+        },
+        "selected": "false"
+      },
+      {
+        "id": "open",
+        "aria": "Open · open",
+        "name": "Open",
+        "box": {
+          "x": 1215.7003173828125,
+          "y": 333.14422607421875,
+          "width": 75.758544921875,
+          "height": 42.68084716796875,
+          "top": 333.14422607421875,
+          "right": 1291.4588623046875,
+          "bottom": 375.8250732421875,
+          "left": 1215.7003173828125
+        },
+        "selected": "false"
+      },
+      {
+        "id": "archive",
+        "aria": "Archive · archive",
+        "name": "Archive",
+        "box": {
+          "x": 1335.3370361328125,
+          "y": 333.14422607421875,
+          "width": 99.920654296875,
+          "height": 42.68084716796875,
+          "top": 333.14422607421875,
+          "right": 1435.2576904296875,
+          "bottom": 375.8250732421875,
+          "left": 1335.3370361328125
+        },
+        "selected": "false"
+      }
+    ],
+    "edges": [
+      {
+        "id": "intake->draft"
+      },
+      {
+        "id": "intake->review_access"
+      },
+      {
+        "id": "draft->review_design"
+      },
+      {
+        "id": "review_design->print_queue"
+      },
+      {
+        "id": "print_queue->review_design",
+        "label": "revise"
+      },
+      {
+        "id": "print_queue->install"
+      },
+      {
+        "id": "review_access->install"
+      },
+      {
+        "id": "install->open"
+      },
+      {
+        "id": "open->archive"
+      }
+    ],
+    "note": "Access review: leave the reading route clear.\n保留另一位讀者的備註。",
+    "focus": "DOT source",
+    "focusBox": {
+      "x": 60,
+      "y": 723.21875,
+      "width": 2,
+      "height": 1,
+      "top": 723.21875,
+      "right": 62,
+      "bottom": 724.21875,
+      "left": 60
+    },
+    "scroll": [
+      0,
+      0
+    ],
+    "w": 1440,
+    "h": 900,
+    "exactDesign": false,
+    "exactAccess": true,
+    "edgeSet": true,
+    "nodeSet": true,
+    "source": "digraph exhibit {\n  // Exhibit reading route — 保留校樣 2026\n  graph [rankdir=LR]\n  intake [label=\"Intake\"]\n  draft [label=\"Draft\"]\n  subgraph cluster_design {\n    label=\"Design\"\n    review_design [label=\"Copy review\"]\n    print_queue [label=\"Print queue\"]\n  }\n  subgraph cluster_access {\n    label=\"Access\"\n    review_access [label=\"Review\"]\n  }\n  install [label=\"Install\"]\n  open [label=\"Open\"]\n  archive [label=\"Archive\"]\n\n  intake -> draft\n  draft -> review_design\n  review_design -> print_queue\n  print_queue -> review_design [label=\"revise\"]\n  print_queue -> install\n  intake -> review_access\n  review_access -> install\n  install -> open\n  open -> archive\n}\n",
+    "exactOriginal": false,
+    "exactRename": false,
+    "exactComment": true,
+    "summary": "- button \"Review · Access · review_access\" [pressed]: Review - button \"Notes 2\" - text: 8 nodes · 9 edges - code: review_access - status: Saved - textbox \"Note for review_access\": - text: \"Access review: leave the reading route clear. 保留另一位讀者的備註。\""
+  },
+  "redo": {
+    "nodes": [
+      {
+        "id": "intake",
+        "aria": "Intake · intake",
+        "name": "Intake",
+        "box": {
+          "x": 441.7423095703125,
+          "y": 355.67022705078125,
+          "width": 83.36993408203125,
+          "height": 42.68084716796875,
+          "top": 355.67022705078125,
+          "right": 525.1122436523438,
+          "bottom": 398.35107421875,
+          "left": 441.7423095703125
+        },
+        "selected": "false"
+      },
+      {
+        "id": "draft",
+        "aria": "Draft · draft",
+        "name": "Draft",
+        "box": {
+          "x": 568.9905395507812,
+          "y": 303.5047302246094,
+          "width": 74.47808837890625,
+          "height": 42.68084716796875,
+          "top": 303.5047302246094,
+          "right": 643.4686279296875,
+          "bottom": 346.1855773925781,
+          "left": 568.9905395507812
+        },
+        "selected": "false"
+      },
+      {
+        "id": "review_access",
+        "aria": "Review · Access · review_access",
+        "name": "Review",
+        "box": {
+          "x": 930.9478759765625,
+          "y": 389.1035461425781,
+          "width": 96.1268310546875,
+          "height": 46.000457763671875,
+          "top": 389.1035461425781,
+          "right": 1027.07470703125,
+          "bottom": 435.10400390625,
+          "left": 930.9478759765625
+        },
+        "selected": "true"
+      },
+      {
+        "id": "review_design",
+        "aria": "Copy review · Design · review_design",
+        "name": "Copy review",
+        "box": {
+          "x": 687.3350219726562,
+          "y": 288.3293151855469,
+          "width": 143.810791015625,
+          "height": 46.000457763671875,
+          "top": 288.3293151855469,
+          "right": 831.1458129882812,
+          "bottom": 334.32977294921875,
+          "left": 687.3350219726562
+        },
+        "selected": "false"
+      },
+      {
+        "id": "print_queue",
+        "aria": "Print queue · Design · print_queue",
+        "name": "Print queue",
+        "box": {
+          "x": 913.4605712890625,
+          "y": 291.64892578125,
+          "width": 131.1014404296875,
+          "height": 42.68084716796875,
+          "top": 291.64892578125,
+          "right": 1044.56201171875,
+          "bottom": 334.32977294921875,
+          "left": 913.4605712890625
+        },
+        "selected": "false"
+      },
+      {
+        "id": "install",
+        "aria": "Install · install",
+        "name": "Install",
+        "box": {
+          "x": 1088.440185546875,
+          "y": 333.14422607421875,
+          "width": 83.393798828125,
+          "height": 42.68084716796875,
+          "top": 333.14422607421875,
+          "right": 1171.833984375,
+          "bottom": 375.8250732421875,
+          "left": 1088.440185546875
+        },
+        "selected": "false"
+      },
+      {
+        "id": "open",
+        "aria": "Open · open",
+        "name": "Open",
+        "box": {
+          "x": 1215.7001953125,
+          "y": 333.14422607421875,
+          "width": 75.758544921875,
+          "height": 42.68084716796875,
+          "top": 333.14422607421875,
+          "right": 1291.458740234375,
+          "bottom": 375.8250732421875,
+          "left": 1215.7001953125
+        },
+        "selected": "false"
+      },
+      {
+        "id": "archive",
+        "aria": "Archive · archive",
+        "name": "Archive",
+        "box": {
+          "x": 1335.3370361328125,
+          "y": 333.14422607421875,
+          "width": 99.920654296875,
+          "height": 42.68084716796875,
+          "top": 333.14422607421875,
+          "right": 1435.2576904296875,
+          "bottom": 375.8250732421875,
+          "left": 1335.3370361328125
+        },
+        "selected": "false"
+      }
+    ],
+    "edges": [
+      {
+        "id": "intake->draft"
+      },
+      {
+        "id": "intake->review_access"
+      },
+      {
+        "id": "draft->review_design"
+      },
+      {
+        "id": "review_design->print_queue"
+      },
+      {
+        "id": "print_queue->review_design",
+        "label": "revise"
+      },
+      {
+        "id": "print_queue->install"
+      },
+      {
+        "id": "review_access->install"
+      },
+      {
+        "id": "install->open"
+      },
+      {
+        "id": "open->archive"
+      }
+    ],
+    "note": "Access review: leave the reading route clear.\n保留另一位讀者的備註。",
+    "focus": "DOT source",
+    "focusBox": {
+      "x": 216,
+      "y": 745.21875,
+      "width": 2,
+      "height": 1,
+      "top": 745.21875,
+      "right": 218,
+      "bottom": 746.21875,
+      "left": 216
+    },
+    "scroll": [
+      0,
+      0
+    ],
+    "w": 1440,
+    "h": 900,
+    "exactDesign": false,
+    "exactAccess": true,
+    "edgeSet": true,
+    "nodeSet": true,
+    "source": "digraph exhibit {\n  // Exhibit reading route — 保留校樣 2026\n  graph [rankdir=LR]\n  intake [label=\"Intake\"]\n  draft [label=\"Draft\"]\n  subgraph cluster_design {\n    label=\"Design\"\n    review_design [label=\"Copy review\"]\n    print_queue [label=\"Print queue\"]\n  }\n  subgraph cluster_access {\n    label=\"Access\"\n    review_access [label=\"Review\"]\n  }\n  install [label=\"Install\"]\n  open [label=\"Open\"]\n  archive [label=\"Archive\"]\n\n  intake -> draft\n  draft -> review_design\n  review_design -> print_queue\n  print_queue -> review_design [label=\"revise\"]\n  print_queue -> install\n  intake -> review_access\n  review_access -> install\n  install -> open\n  open -> archive\n}\n\n// undo verification",
+    "exactOriginal": false,
+    "exactRename": false,
+    "exactComment": false,
+    "summary": "- button \"Review · Access · review_access\" [pressed]: Review - button \"Notes 2\" - text: 8 nodes · 9 edges - code: review_access - status: Saved - textbox \"Note for review_access\": - text: \"Access review: leave the reading route clear. 保留另一位讀者的備註。\""
+  },
+  "find": {
+    "nodes": [
+      {
+        "id": "intake",
+        "aria": "Intake · intake",
+        "name": "Intake",
+        "box": {
+          "x": 441.7423095703125,
+          "y": 355.67022705078125,
+          "width": 83.36993408203125,
+          "height": 42.68084716796875,
+          "top": 355.67022705078125,
+          "right": 525.1122436523438,
+          "bottom": 398.35107421875,
+          "left": 441.7423095703125
+        },
+        "selected": "false"
+      },
+      {
+        "id": "draft",
+        "aria": "Draft · draft",
+        "name": "Draft",
+        "box": {
+          "x": 568.9905395507812,
+          "y": 303.5047302246094,
+          "width": 74.47808837890625,
+          "height": 42.68084716796875,
+          "top": 303.5047302246094,
+          "right": 643.4686279296875,
+          "bottom": 346.1855773925781,
+          "left": 568.9905395507812
+        },
+        "selected": "false"
+      },
+      {
+        "id": "review_access",
+        "aria": "Review · Access · review_access",
+        "name": "Review",
+        "box": {
+          "x": 930.9478759765625,
+          "y": 389.1035461425781,
+          "width": 96.1268310546875,
+          "height": 46.000457763671875,
+          "top": 389.1035461425781,
+          "right": 1027.07470703125,
+          "bottom": 435.10400390625,
+          "left": 930.9478759765625
+        },
+        "selected": "true"
+      },
+      {
+        "id": "review_design",
+        "aria": "Copy review · Design · review_design",
+        "name": "Copy review",
+        "box": {
+          "x": 687.3350219726562,
+          "y": 288.3293151855469,
+          "width": 143.810791015625,
+          "height": 46.000457763671875,
+          "top": 288.3293151855469,
+          "right": 831.1458129882812,
+          "bottom": 334.32977294921875,
+          "left": 687.3350219726562
+        },
+        "selected": "false"
+      },
+      {
+        "id": "print_queue",
+        "aria": "Print queue · Design · print_queue",
+        "name": "Print queue",
+        "box": {
+          "x": 913.4605712890625,
+          "y": 291.64892578125,
+          "width": 131.1014404296875,
+          "height": 42.68084716796875,
+          "top": 291.64892578125,
+          "right": 1044.56201171875,
+          "bottom": 334.32977294921875,
+          "left": 913.4605712890625
+        },
+        "selected": "false"
+      },
+      {
+        "id": "install",
+        "aria": "Install · install",
+        "name": "Install",
+        "box": {
+          "x": 1088.440185546875,
+          "y": 333.14422607421875,
+          "width": 83.393798828125,
+          "height": 42.68084716796875,
+          "top": 333.14422607421875,
+          "right": 1171.833984375,
+          "bottom": 375.8250732421875,
+          "left": 1088.440185546875
+        },
+        "selected": "false"
+      },
+      {
+        "id": "open",
+        "aria": "Open · open",
+        "name": "Open",
+        "box": {
+          "x": 1215.7001953125,
+          "y": 333.14422607421875,
+          "width": 75.758544921875,
+          "height": 42.68084716796875,
+          "top": 333.14422607421875,
+          "right": 1291.458740234375,
+          "bottom": 375.8250732421875,
+          "left": 1215.7001953125
+        },
+        "selected": "false"
+      },
+      {
+        "id": "archive",
+        "aria": "Archive · archive",
+        "name": "Archive",
+        "box": {
+          "x": 1335.3370361328125,
+          "y": 333.14422607421875,
+          "width": 99.920654296875,
+          "height": 42.68084716796875,
+          "top": 333.14422607421875,
+          "right": 1435.2576904296875,
+          "bottom": 375.8250732421875,
+          "left": 1335.3370361328125
+        },
+        "selected": "false"
+      }
+    ],
+    "edges": [
+      {
+        "id": "intake->draft"
+      },
+      {
+        "id": "intake->review_access"
+      },
+      {
+        "id": "draft->review_design"
+      },
+      {
+        "id": "review_design->print_queue"
+      },
+      {
+        "id": "print_queue->review_design",
+        "label": "revise"
+      },
+      {
+        "id": "print_queue->install"
+      },
+      {
+        "id": "review_access->install"
+      },
+      {
+        "id": "install->open"
+      },
+      {
+        "id": "open->archive"
+      }
+    ],
+    "note": "Access review: leave the reading route clear.\n保留另一位讀者的備註。",
+    "focus": null,
+    "focusBox": {
+      "x": 120.140625,
+      "y": 103.21875,
+      "width": 193,
+      "height": 38.6875,
+      "top": 103.21875,
+      "right": 313.140625,
+      "bottom": 141.90625,
+      "left": 120.140625
+    },
+    "scroll": [
+      0,
+      0
+    ],
+    "w": 1440,
+    "h": 900,
+    "exactDesign": false,
+    "exactAccess": true,
+    "edgeSet": true,
+    "nodeSet": true,
+    "source": "digraph exhibit {\n  // Exhibit reading route — 保留校樣 2026\n  graph [rankdir=LR]\n  intake [label=\"Intake\"]\n  draft [label=\"Draft\"]\n  subgraph cluster_design {\n    label=\"Design\"\n    review_design [label=\"Copy review\"]\n    print_queue [label=\"Print queue\"]\n  }\n  subgraph cluster_access {\n    label=\"Access\"\n    review_access [label=\"Review\"]\n  }\n  install [label=\"Install\"]\n  open [label=\"Open\"]\n  archive [label=\"Archive\"]\n\n  intake -> draft\n  draft -> review_design\n  review_design -> print_queue\n  print_queue -> review_design [label=\"revise\"]\n  print_queue -> install\n  intake -> review_access\n  review_access -> install\n  install -> open\n  open -> archive\n}\n",
+    "exactOriginal": false,
+    "exactRename": false,
+    "exactComment": true,
+    "summary": "- button \"Review · Access · review_access\" [pressed]: Review - button \"Notes 2\" - text: 8 nodes · 9 edges - code: review_access - status: Saved - textbox \"Note for review_access\": - text: \"Access review: leave the reading route clear. 保留另一位讀者的備註。\""
+  },
+  "replace-ui": {
+    "nodes": [
+      {
+        "id": "intake",
+        "aria": "Intake · intake",
+        "name": "Intake",
+        "box": {
+          "x": 441.7423095703125,
+          "y": 355.67022705078125,
+          "width": 83.36993408203125,
+          "height": 42.68084716796875,
+          "top": 355.67022705078125,
+          "right": 525.1122436523438,
+          "bottom": 398.35107421875,
+          "left": 441.7423095703125
+        },
+        "selected": "false"
+      },
+      {
+        "id": "draft",
+        "aria": "Draft · draft",
+        "name": "Draft",
+        "box": {
+          "x": 568.9905395507812,
+          "y": 303.5047302246094,
+          "width": 74.47808837890625,
+          "height": 42.68084716796875,
+          "top": 303.5047302246094,
+          "right": 643.4686279296875,
+          "bottom": 346.1855773925781,
+          "left": 568.9905395507812
+        },
+        "selected": "false"
+      },
+      {
+        "id": "review_access",
+        "aria": "Review · Access · review_access",
+        "name": "Review",
+        "box": {
+          "x": 930.9478759765625,
+          "y": 389.1035461425781,
+          "width": 96.1268310546875,
+          "height": 46.000457763671875,
+          "top": 389.1035461425781,
+          "right": 1027.07470703125,
+          "bottom": 435.10400390625,
+          "left": 930.9478759765625
+        },
+        "selected": "true"
+      },
+      {
+        "id": "review_design",
+        "aria": "Copy review · Design · review_design",
+        "name": "Copy review",
+        "box": {
+          "x": 687.3350219726562,
+          "y": 288.3293151855469,
+          "width": 143.810791015625,
+          "height": 46.000457763671875,
+          "top": 288.3293151855469,
+          "right": 831.1458129882812,
+          "bottom": 334.32977294921875,
+          "left": 687.3350219726562
+        },
+        "selected": "false"
+      },
+      {
+        "id": "print_queue",
+        "aria": "Print queue · Design · print_queue",
+        "name": "Print queue",
+        "box": {
+          "x": 913.4605712890625,
+          "y": 291.64892578125,
+          "width": 131.1014404296875,
+          "height": 42.68084716796875,
+          "top": 291.64892578125,
+          "right": 1044.56201171875,
+          "bottom": 334.32977294921875,
+          "left": 913.4605712890625
+        },
+        "selected": "false"
+      },
+      {
+        "id": "install",
+        "aria": "Install · install",
+        "name": "Install",
+        "box": {
+          "x": 1088.440185546875,
+          "y": 333.14422607421875,
+          "width": 83.393798828125,
+          "height": 42.68084716796875,
+          "top": 333.14422607421875,
+          "right": 1171.833984375,
+          "bottom": 375.8250732421875,
+          "left": 1088.440185546875
+        },
+        "selected": "false"
+      },
+      {
+        "id": "open",
+        "aria": "Open · open",
+        "name": "Open",
+        "box": {
+          "x": 1215.7001953125,
+          "y": 333.14422607421875,
+          "width": 75.758544921875,
+          "height": 42.68084716796875,
+          "top": 333.14422607421875,
+          "right": 1291.458740234375,
+          "bottom": 375.8250732421875,
+          "left": 1215.7001953125
+        },
+        "selected": "false"
+      },
+      {
+        "id": "archive",
+        "aria": "Archive · archive",
+        "name": "Archive",
+        "box": {
+          "x": 1335.3370361328125,
+          "y": 333.14422607421875,
+          "width": 99.920654296875,
+          "height": 42.68084716796875,
+          "top": 333.14422607421875,
+          "right": 1435.2576904296875,
+          "bottom": 375.8250732421875,
+          "left": 1335.3370361328125
+        },
+        "selected": "false"
+      }
+    ],
+    "edges": [
+      {
+        "id": "intake->draft"
+      },
+      {
+        "id": "intake->review_access"
+      },
+      {
+        "id": "draft->review_design"
+      },
+      {
+        "id": "review_design->print_queue"
+      },
+      {
+        "id": "print_queue->review_design",
+        "label": "revise"
+      },
+      {
+        "id": "print_queue->install"
+      },
+      {
+        "id": "review_access->install"
+      },
+      {
+        "id": "install->open"
+      },
+      {
+        "id": "open->archive"
+      }
+    ],
+    "note": "Access review: leave the reading route clear.\n保留另一位讀者的備註。",
+    "focus": null,
+    "focusBox": {
+      "x": 120.140625,
+      "y": 103.21875,
+      "width": 193,
+      "height": 38.6875,
+      "top": 103.21875,
+      "right": 313.140625,
+      "bottom": 141.90625,
+      "left": 120.140625
+    },
+    "scroll": [
+      0,
+      0
+    ],
+    "w": 1440,
+    "h": 900,
+    "exactDesign": false,
+    "exactAccess": true,
+    "edgeSet": true,
+    "nodeSet": true,
+    "source": "digraph exhibit {\n  // Exhibit reading route — 保留校樣 2026\n  graph [rankdir=LR]\n  intake [label=\"Intake\"]\n  draft [label=\"Draft\"]\n  subgraph cluster_design {\n    label=\"Design\"\n    review_design [label=\"Copy review\"]\n    print_queue [label=\"Print queue\"]\n  }\n  subgraph cluster_access {\n    label=\"Access\"\n    review_access [label=\"Review\"]\n  }\n  install [label=\"Install\"]\n  open [label=\"Open\"]\n  archive [label=\"Archive\"]\n\n  intake -> draft\n  draft -> review_design\n  review_design -> print_queue\n  print_queue -> review_design [label=\"revise\"]\n  print_queue -> install\n  intake -> review_access\n  review_access -> install\n  install -> open\n  open -> archive\n}\n",
+    "exactOriginal": false,
+    "exactRename": false,
+    "exactComment": true,
+    "summary": "- button \"Review · Access · review_access\" [pressed]: Review - button \"Notes 2\" - text: 8 nodes · 9 edges - code: review_access - status: Saved - textbox \"Note for review_access\": - text: \"Access review: leave the reading route clear. 保留另一位讀者的備註。\""
+  },
+  "replaced": {
+    "nodes": [
+      {
+        "id": "intake",
+        "aria": "Intake · intake",
+        "name": "Intake",
+        "box": {
+          "x": 437,
+          "y": 355.67022705078125,
+          "width": 83.36993408203125,
+          "height": 42.68084716796875,
+          "top": 355.67022705078125,
+          "right": 520.3699340820312,
+          "bottom": 398.35107421875,
+          "left": 437
+        },
+        "selected": "false"
+      },
+      {
+        "id": "draft",
+        "aria": "Draft · draft",
+        "name": "Draft",
+        "box": {
+          "x": 564.2482299804688,
+          "y": 303.5047302246094,
+          "width": 74.47808837890625,
+          "height": 42.68084716796875,
+          "top": 303.5047302246094,
+          "right": 638.726318359375,
+          "bottom": 346.1855773925781,
+          "left": 564.2482299804688
+        },
+        "selected": "false"
+      },
+      {
+        "id": "review_access",
+        "aria": "Review · Access · review_access",
+        "name": "Review",
+        "box": {
+          "x": 935.1092529296875,
+          "y": 389.1035461425781,
+          "width": 96.126708984375,
+          "height": 46.00048828125,
+          "top": 389.1035461425781,
+          "right": 1031.2359619140625,
+          "bottom": 435.1040344238281,
+          "left": 935.1092529296875
+        },
+        "selected": "true"
+      },
+      {
+        "id": "review_design",
+        "aria": "Copy verified · Design · review_design",
+        "name": "Copy verified",
+        "box": {
+          "x": 682.6046142578125,
+          "y": 288.3293151855469,
+          "width": 152.70263671875,
+          "height": 46.000457763671875,
+          "top": 288.3293151855469,
+          "right": 835.3072509765625,
+          "bottom": 334.32977294921875,
+          "left": 682.6046142578125
+        },
+        "selected": "false"
+      },
+      {
+        "id": "print_queue",
+        "aria": "Print queue · Design · print_queue",
+        "name": "Print queue",
+        "box": {
+          "x": 917.6219482421875,
+          "y": 291.64892578125,
+          "width": 131.101318359375,
+          "height": 42.68084716796875,
+          "top": 291.64892578125,
+          "right": 1048.7232666015625,
+          "bottom": 334.32977294921875,
+          "left": 917.6219482421875
+        },
+        "selected": "false"
+      },
+      {
+        "id": "install",
+        "aria": "Install · install",
+        "name": "Install",
+        "box": {
+          "x": 1092.58984375,
+          "y": 333.14422607421875,
+          "width": 83.3935546875,
+          "height": 42.68084716796875,
+          "top": 333.14422607421875,
+          "right": 1175.9833984375,
+          "bottom": 375.8250732421875,
+          "left": 1092.58984375
+        },
+        "selected": "false"
+      },
+      {
+        "id": "open",
+        "aria": "Open · open",
+        "name": "Open",
+        "box": {
+          "x": 1219.8616943359375,
+          "y": 333.14422607421875,
+          "width": 75.7584228515625,
+          "height": 42.68084716796875,
+          "top": 333.14422607421875,
+          "right": 1295.6201171875,
+          "bottom": 375.8250732421875,
+          "left": 1219.8616943359375
+        },
+        "selected": "false"
+      },
+      {
+        "id": "archive",
+        "aria": "Archive · archive",
+        "name": "Archive",
+        "box": {
+          "x": 1339.486572265625,
+          "y": 333.14422607421875,
+          "width": 99.920654296875,
+          "height": 42.68084716796875,
+          "top": 333.14422607421875,
+          "right": 1439.4072265625,
+          "bottom": 375.8250732421875,
+          "left": 1339.486572265625
+        },
+        "selected": "false"
+      }
+    ],
+    "edges": [
+      {
+        "id": "intake->draft"
+      },
+      {
+        "id": "intake->review_access"
+      },
+      {
+        "id": "draft->review_design"
+      },
+      {
+        "id": "review_design->print_queue"
+      },
+      {
+        "id": "print_queue->review_design",
+        "label": "revise"
+      },
+      {
+        "id": "print_queue->install"
+      },
+      {
+        "id": "review_access->install"
+      },
+      {
+        "id": "install->open"
+      },
+      {
+        "id": "open->archive"
+      }
+    ],
+    "note": "Access review: leave the reading route clear.\n保留另一位讀者的備註。",
+    "focus": null,
+    "focusBox": {
+      "x": 120.140625,
+      "y": 145.90625,
+      "width": 193,
+      "height": 38.6875,
+      "top": 145.90625,
+      "right": 313.140625,
+      "bottom": 184.59375,
+      "left": 120.140625
+    },
+    "scroll": [
+      0,
+      0
+    ],
+    "w": 1440,
+    "h": 900,
+    "exactDesign": false,
+    "exactAccess": true,
+    "edgeSet": true,
+    "nodeSet": true,
+    "source": "digraph exhibit {\n  // Exhibit reading route — 保留校樣 2026\n  graph [rankdir=LR]\n  intake [label=\"Intake\"]\n  draft [label=\"Draft\"]\n  subgraph cluster_design {\n    label=\"Design\"\n    review_design [label=\"Copy verified\"]\n    print_queue [label=\"Print queue\"]\n  }\n  subgraph cluster_access {\n    label=\"Access\"\n    review_access [label=\"Review\"]\n  }\n  install [label=\"Install\"]\n  open [label=\"Open\"]\n  archive [label=\"Archive\"]\n\n  intake -> draft\n  draft -> review_design\n  review_design -> print_queue\n  print_queue -> review_design [label=\"revise\"]\n  print_queue -> install\n  intake -> review_access\n  review_access -> install\n  install -> open\n  open -> archive\n}\n",
+    "exactOriginal": false,
+    "exactRename": false,
+    "exactComment": false,
+    "summary": "- button \"Review · Access · review_access\" [pressed]: Review - button \"Notes 2\" - text: 8 nodes · 9 edges - code: review_access - status: Saved - textbox \"Note for review_access\": - text: \"Access review: leave the reading route clear. 保留另一位讀者的備註。\""
+  },
+  "settings": {
+    "nodes": [
+      {
+        "id": "intake",
+        "aria": "Intake · intake",
+        "name": "Intake",
+        "box": {
+          "x": 437,
+          "y": 355.67022705078125,
+          "width": 83.36993408203125,
+          "height": 42.68084716796875,
+          "top": 355.67022705078125,
+          "right": 520.3699340820312,
+          "bottom": 398.35107421875,
+          "left": 437
+        },
+        "selected": "false"
+      },
+      {
+        "id": "draft",
+        "aria": "Draft · draft",
+        "name": "Draft",
+        "box": {
+          "x": 564.2482299804688,
+          "y": 303.5047302246094,
+          "width": 74.47808837890625,
+          "height": 42.68084716796875,
+          "top": 303.5047302246094,
+          "right": 638.726318359375,
+          "bottom": 346.1855773925781,
+          "left": 564.2482299804688
+        },
+        "selected": "false"
+      },
+      {
+        "id": "review_access",
+        "aria": "Review · Access · review_access",
+        "name": "Review",
+        "box": {
+          "x": 935.1092529296875,
+          "y": 389.1035461425781,
+          "width": 96.126708984375,
+          "height": 46.00048828125,
+          "top": 389.1035461425781,
+          "right": 1031.2359619140625,
+          "bottom": 435.1040344238281,
+          "left": 935.1092529296875
+        },
+        "selected": "true"
+      },
+      {
+        "id": "review_design",
+        "aria": "Copy verified · Design · review_design",
+        "name": "Copy verified",
+        "box": {
+          "x": 682.6046142578125,
+          "y": 288.3293151855469,
+          "width": 152.70263671875,
+          "height": 46.000457763671875,
+          "top": 288.3293151855469,
+          "right": 835.3072509765625,
+          "bottom": 334.32977294921875,
+          "left": 682.6046142578125
+        },
+        "selected": "false"
+      },
+      {
+        "id": "print_queue",
+        "aria": "Print queue · Design · print_queue",
+        "name": "Print queue",
+        "box": {
+          "x": 917.6219482421875,
+          "y": 291.64892578125,
+          "width": 131.101318359375,
+          "height": 42.68084716796875,
+          "top": 291.64892578125,
+          "right": 1048.7232666015625,
+          "bottom": 334.32977294921875,
+          "left": 917.6219482421875
+        },
+        "selected": "false"
+      },
+      {
+        "id": "install",
+        "aria": "Install · install",
+        "name": "Install",
+        "box": {
+          "x": 1092.58984375,
+          "y": 333.14422607421875,
+          "width": 83.3935546875,
+          "height": 42.68084716796875,
+          "top": 333.14422607421875,
+          "right": 1175.9833984375,
+          "bottom": 375.8250732421875,
+          "left": 1092.58984375
+        },
+        "selected": "false"
+      },
+      {
+        "id": "open",
+        "aria": "Open · open",
+        "name": "Open",
+        "box": {
+          "x": 1219.8616943359375,
+          "y": 333.14422607421875,
+          "width": 75.7584228515625,
+          "height": 42.68084716796875,
+          "top": 333.14422607421875,
+          "right": 1295.6201171875,
+          "bottom": 375.8250732421875,
+          "left": 1219.8616943359375
+        },
+        "selected": "false"
+      },
+      {
+        "id": "archive",
+        "aria": "Archive · archive",
+        "name": "Archive",
+        "box": {
+          "x": 1339.486572265625,
+          "y": 333.14422607421875,
+          "width": 99.920654296875,
+          "height": 42.68084716796875,
+          "top": 333.14422607421875,
+          "right": 1439.4072265625,
+          "bottom": 375.8250732421875,
+          "left": 1339.486572265625
+        },
+        "selected": "false"
+      }
+    ],
+    "edges": [
+      {
+        "id": "intake->draft"
+      },
+      {
+        "id": "intake->review_access"
+      },
+      {
+        "id": "draft->review_design"
+      },
+      {
+        "id": "review_design->print_queue"
+      },
+      {
+        "id": "print_queue->review_design",
+        "label": "revise"
+      },
+      {
+        "id": "print_queue->install"
+      },
+      {
+        "id": "review_access->install"
+      },
+      {
+        "id": "install->open"
+      },
+      {
+        "id": "open->archive"
+      }
+    ],
+    "note": "Access review: leave the reading route clear.\n保留另一位讀者的備註。",
+    "focus": null,
+    "focusBox": {
+      "x": 1209,
+      "y": 17,
+      "width": 194,
+      "height": 36,
+      "top": 17,
+      "right": 1403,
+      "bottom": 53,
+      "left": 1209
+    },
+    "scroll": [
+      0,
+      0
+    ],
+    "w": 1440,
+    "h": 900,
+    "exactDesign": false,
+    "exactAccess": true,
+    "edgeSet": true,
+    "nodeSet": true,
+    "source": "digraph exhibit {\n  // Exhibit reading route — 保留校樣 2026\n  graph [rankdir=LR]\n  intake [label=\"Intake\"]\n  draft [label=\"Draft\"]\n  subgraph cluster_design {\n    label=\"Design\"\n    review_design [label=\"Copy verified\"]\n    print_queue [label=\"Print queue\"]\n  }\n  subgraph cluster_access {\n    label=\"Access\"\n    review_access [label=\"Review\"]\n  }\n  install [label=\"Install\"]\n  open [label=\"Open\"]\n  archive [label=\"Archive\"]\n\n  intake -> draft\n  draft -> review_design\n  review_design -> print_queue\n  print_queue -> review_design [label=\"revise\"]\n  print_queue -> install\n  intake -> review_access\n  review_access -> install\n  install -> open\n  open -> archive\n}\n",
+    "exactOriginal": false,
+    "exactRename": false,
+    "exactComment": false,
+    "summary": "- button \"Review · Access · review_access\" [pressed]: Review - button \"Notes 2\" - text: 8 nodes · 9 edges - code: review_access - status: Saved - textbox \"Note for review_access\": - text: \"Access review: leave the reading route clear. 保留另一位讀者的備註。\""
+  },
+  "settingsDetails": "\nAce\nVim\nEmacs\n\nFont Size\t\n12px\n24px\n\nSoft Wrap\t\nOff\nView\nmargin\n40\n\nCursor Style\t\nAce\nSlim\nSmooth\nSmooth And Slim\nWide\n\nFolding\t\nManual\nMark begin\nMark begin and end\n\nSoft Tabs\t\nOverscroll\t\nNone\nHalf\nFull\n\n\nAtomic soft tabs\t\nEnable Behaviours\t\nFull Line Selection\t\nHighlight Active Line\t\nShow Invisibles\t\nShow Indent Guides\t\nPersistent Scrollbar\t\nAnimate scrolling\t\nShow Gutter\t\nShow Line Numbers\t\nRelative Line Numbers\t\nFixed Gutter Width\t\nShow Print Margin\t\nIndented Soft Wrap\t\nHighlight selected word\t\nFade Fold Widgets\t\nUse textarea for IME\t\nMerge Undo Deltas\t\nAlways\nNever\nTimed\n\nRead-only\t\nCopy without selection\t"
+}

@@ -1,0 +1,43 @@
+const {run,assert,fs}=require('./run.cjs');
+run(async build=>{
+  const p=await build(360,740,true);
+  const data=JSON.parse(fs.readFileSync('site/sample.json'));
+  const first=data.pages[0].stickers[0], second=data.pages[0].stickers[1];
+  second.date=first.date;second.x=first.x;second.y=first.y;
+  data.pages[1].stickers[0].id=first.id;
+  const load=async()=>{
+    await p.locator('summary').tap();
+    const [pick]=await Promise.all([p.waitForEvent('filechooser'),p.locator('#import').tap()]);
+    await pick.setFiles({name:'new.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
+    await p.getByText('Project imported',{exact:true}).waitFor();
+  };
+  await load();
+  await p.locator('#show-list').tap();
+  await p.locator('#list button').nth(0).tap();
+  await p.locator('[name=x]').fill('5');
+  await p.locator('[name=y]').fill('232.5');
+  await p.locator('#text').fill('Recovered');
+  await p.locator('#text').press('Enter');
+  await p.locator('#save').tap();
+  const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('paperform:'+location.pathname)));
+  Object.assign(first,{x:5,y:232.5,text:'Recovered'});
+  assert.deepEqual(saved.project,data);
+  console.log('PASS select obscured same-name/date sticker from drawer. Shared ID on another page left untouched.');
+  await p.reload();await p.waitForSelector('#paper [data-id]');
+  await p.evaluate(()=>{
+    for(let i=0;i<81;i++)document.querySelector('[data-axis=x][data-step="1"]').click();
+    for(let i=0;i<80;i++)document.querySelector('#undo').click();
+  });
+  assert.equal(await p.locator('#x').inputValue(),'6');
+  assert.ok(await p.locator('#undo').isDisabled());
+  console.log('PASS 80 edit undo limit, saved earlier project survives reload.');
+  await p.locator('#date').fill('');
+  await p.locator('#text').fill('');
+  await p.locator('#text').press('Enter');
+  assert.equal(await p.locator('#preview text').count(),0);
+  await p.locator('#undo').tap();
+  await p.locator('#undo').tap();
+  assert.equal(await p.locator('#preview text').count(),2);
+  console.log('PASS blank printed strings and undo');
+  await p.close();
+});

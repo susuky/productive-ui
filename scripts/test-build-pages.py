@@ -125,15 +125,18 @@ const evidence='../../../evidence/sample/';</script>
     historical_url = raw + "docs/arena/images/prior/desktop.png"
     assert not (out / "arena/images/prior/desktop.png").exists()
     assert (docs / "arena/images/prior/desktop.png").read_bytes() == b"historical screenshot"
-    assert (out / "arena/images/transfer/current.webp").read_bytes() == b"current screenshot"
+    assert not (out / "arena/images/transfer/current.webp").exists()
+    current_url = raw + "docs/arena/images/transfer/current.webp"
+    assert current_url in (out / "arena/index.html").read_text()
+    assert current_url in (out / "arena/data.js").read_text()
     assert historical_url in (out / "arena/index.html").read_text()
     assert historical_url in (out / "arena/data.js").read_text()
     public_run = json.loads((out / "arena/runs/prior.json").read_text())
     assert public_run["screenshots"]["desktop"] == historical_url
-    assert public_run["activeScreenshots"]["mobile"] == "images/transfer/current.webp"
+    assert public_run["activeScreenshots"]["mobile"] == current_url
     assert public_run["summary"] == original_run["summary"]
     assert json.loads((docs / "arena/runs/prior.json").read_text()) == original_run
-    checks.append("historical Arena images stay in Git; HTML, runtime data and downloadable records point to their fixed revision while current previews stay local")
+    checks.append("all Arena captures stay in Git; HTML, runtime data and downloadable records point to their fixed revision")
     actual = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
     assert actual == report["publishedBytes"]
     checks.append("reported publishedBytes equals actual emitted files")

@@ -1,0 +1,15 @@
+- banner:
+  - heading "Graphviz" [level=1]:
+    - link "Graphviz":
+      - /url: https://github.com/dreampuf/GraphvizOnline
+  - button "Graph" [pressed]
+  - button "Open DOT or graph notes file"
+  - link "Download SVG":
+    - /url: blob:http://127.0.0.1:34323/2f726679-009f-49c0-820d-b9e8038285bd
+  - button "Share"
+- main:
+  - region "DOT source":
+    - strong: exhibit.dot
+    - button "Download DOT"
+    - textbox "Edit DOT source": "digraph exhibit {"
+    - text: "digraph exhibit { graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label=\"revise\"] Ln 1 Col 3 DOT"

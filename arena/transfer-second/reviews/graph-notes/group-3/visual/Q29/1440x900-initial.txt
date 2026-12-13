@@ -1,0 +1,95 @@
+- banner:
+  - text: Graphviz Online
+  - button "Toggle editor" [pressed]: Editor
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - button "Open file": Open
+  - link "Download graph":
+    - /url: blob:http://127.0.0.1:37747/80e94b33-37b9-465a-a7e8-30dbfcd241c7
+    - text: Download
+  - button "Share"
+  - link "GitHub":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+- main:
+  - region "DOT editor":
+    - strong: ‹/›
+    - text: exhibit.dot
+    - status: 8 nodes · 9 edges
+    - textbox
+    - text: "digraph exhibit { graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label=\"revise\"] print_queue -> install intake -> review_access review_access -> install install -> open open -> archive }"
+  - region "Graph":
+    - img:
+      - text: Design Access
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Review · review_access": Review
+      - button "Review · review_design" [pressed]: Review
+      - button "Print queue · print_queue": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Center selected node"
+    - button "Zoom out"
+    - button "Fit graph"
+    - button "Zoom in"
+    - button "Previous node" [disabled]
+    - button "Next node" [disabled]
+    - combobox "Select node":
+      - option "Select a node"
+      - option "Intake · intake"
+      - option "Draft · draft"
+      - option "Review · review_design" [selected]
+      - option "Print queue · print_queue"
+      - option "Review · review_access"
+      - option "Install · install"
+      - option "Open · open"
+      - option "Archive · archive"
+    - checkbox "All steps"
+    - text: All steps
+    - button "Notes 0"
+    - button "Clear selection"
+    - button "Incoming 2"
+    - button "Draft draft":
+      - text: Draft
+      - code: draft
+    - button "Print queue revise print_queue":
+      - text: Print queue
+      - emphasis: revise
+      - code: print_queue
+    - button "Outgoing 1"
+    - button "Print queue print_queue":
+      - text: Print queue
+      - code: print_queue
+    - text: Note
+    - code: review_design
+    - status
+    - button "Delete note" [disabled]
+    - textbox "Node note":
+      - /placeholder: Add a note…
+- dialog "Open file":
+  - heading "Open file" [level=2]
+  - button "Close import"
+  - paragraph: exhibit.dot · 0 notes. This replaces the current DOT and notes.
+  - button "Cancel"
+  - button "Open workspace"

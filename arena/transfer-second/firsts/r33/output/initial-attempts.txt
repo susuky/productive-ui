@@ -1,0 +1,44 @@
+First command using an absolute cwd was rejected. Raw response preserved in host-first-response.json. No wait/queue event reported. Project-relative path worked. Runner clock when RUN.md was read: 2026-12-13T01:16:19.011811616Z.
+Optional guide lookup: find: ‘guide’: No such file or directory
+Node-only Viz probe:
+/home/nvidia/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome true
+[]
+[stdin]:3
+viz.instance().then(v=>{for(const source of [fs.readFileSync('input/exhibit.dot','utf8'),'digraph { "a->b" [id="foo",label="hey"]; "c d":n -> "a->b" [label="foo"]; "c d":n -> "a->b" }']){const obj=JSON.parse(v.renderString(source,{format:'json0'}));console.log(JSON.stringify(obj));console.log(v.renderString(source,{format:'svg'}).slice(0,1750))}})
+    ^
+
+TypeError: viz.instance is not a function
+    at [stdin]:3:5
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [stdin]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_stdin:51:5
+    at Socket.<anonymous> (node:internal/process/execution:205:5)
+    at Socket.emit (node:events:521:24)
+
+Node.js v24.15.0
+/usr/bin/google-chrome
+2026-12-13T01:16:38.203985606Z
+
+Initial browser probe:
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: TypeError: Viz.instance is not a function
+    at eval (eval at evaluate (:370:30), <anonymous>:1:35)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/runs/r33/output/probe.cjs:3:24 {
+  log: []
+}
+
+Node.js v24.15.0
+2026-12-13T01:16:49.414045828Z
+
+Browser probe recovered using a valid document base. See probe.cjs.
+Long combined build write first response: {"error_code":"INVALID_ARGUMENT"}. Split the script and styles into two individual commands successfully.
+Original browser test in attempt-13.txt, visual inspection identified SVG ordering mismatch. fix.py pairs edges with the exact Graphviz titles and improves phone zoom.

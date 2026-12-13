@@ -1,0 +1,89 @@
+- banner:
+  - text: Graphviz Online
+  - button "Toggle editor" [pressed]: Editor
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot"
+    - option "fdp"
+    - option "nop"
+    - option "nop2" [selected]
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - button "Open file": Open
+  - link "Download graph":
+    - /url: blob:http://127.0.0.1:45047/35312e57-af39-4319-b81e-9e3b3ae83d35
+    - text: Download
+  - button "Share"
+  - link "GitHub":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+- main:
+  - region "DOT editor":
+    - strong: ‹/›
+    - text: exhibit.dot
+    - status: 8 nodes · 9 edges
+    - textbox
+    - text: "intake -> review_access [_draw_=\"c 7 -#000000 B 4 70.21 62.46 143.3 57.02 315.59 44.18 401.55 37.77 \", _hdraw_=\"S 5 -solid c 7 -#000000 C 7 -#000000 P 3 401.62 41.28 411.33 37.04 401.1 34.3 \", pos=\"e,412.84,36.931 70.208,62.463 143.3,57.016 315.59,44.178 401.55,37.772\"]; draft -> review_design [_draw_=\"c 7 -#000000 B 4 170.18 111.4 178.51 112.05 187.91 112.79 197.48 113.54 \", _hdraw_=\"S 5 -solid c 7 -#000000 C 7 -#000000 P 3 196.99 117.02 207.23 114.31 197.53 110.04 \", pos=\"e,208.74,114.43 170.18,111.4 178.51,112.05 187.91,112.79 197.48,113.54\"]; install [_draw_=\"c 7 -#000000 e 580.64 84 35.17 18 \", _ldraw_=\"F 14 11 -Times-Roman c 7 -#000000 T 580.64 79.8 0 34.99 7 -Install \", height=0.5, label=Install, pos=\"580.64,84\", width=0.97706]; print_queue -> install [_draw_=\"c 7 -#000000 B 4 495.95 107.35 509.54 103.55 524.61 99.35 538.17 95.57 \", _hdraw_=\"S 5 -solid c 7 -#000000 C 7 -#000000 P 3 539 98.97 547.69 92.91 537.12 92.23 \", pos=\"e,549.15,92.505 495.95,107.35 509.54,103.55 524.61,99.351 538.17,95.566\"]; review_access -> install [_draw_=\"c 7 -#000000 B 4 484.22 45.98 501.47 52.85 523.3 61.55 541.72 68.89 \", _hdraw_=\"S 5 -solid c 7 -#000000 C 7 -#000000 P 3 540.4 72.13 550.99 72.58 543 65.63 \", pos=\"e,552.4,73.144 484.22,45.976 501.47,52.851 523.3,61.549 541.72,68.89\"]; open [_draw_=\"c 7 -#000000 e 684.76 84 31.95 18 \", _ldraw_=\"F 14 11 -Times-Roman c 7 -#000000 T 684.76 79.8 0 30.32 4 -Open \", height=0.5, label=Open, pos=\"684.76,84\", width=0.8876]; install -> open [_draw_=\"c 7 -#000000 B 4 616.21 84 624.16 84 632.7 84 640.94 84 \", _hdraw_=\"S 5 -solid c 7 -#000000 C 7 -#000000 P 3 640.8 87.5 650.8 84 640.8 80.5 \", pos=\"e,652.31,84 616.21,84 624.16,84 632.7,84 640.94,84\"]; archive [_draw_=\"c 7 -#000000 e 795.86 84 42.14 18 \", _ldraw_=\"F 14 11 -Times-Roman c 7 -#000000 T 795.86 79.8 0 45.09 7 -Archive \", height=0.5, label=Archive, pos=\"795.86,84\", width=1.1705]; open -> archive [_draw_=\"c 7 -#000000 B 4 717.02 84 724.82 84 733.39 84 741.91 84 \", _hdraw_=\"S 5 -solid c 7 -#000000 C 7 -#000000 P 3 741.9 87.5 751.9 84 741.9 80.5 \", pos=\"e,753.42,84 717.02,84 724.82,84 733.39,84 741.91,84\"]; }"
+  - region "Graph":
+    - img:
+      - text: Design Access
+      - button "Copy review · review_design" [pressed]: Copy review
+      - button "Print queue · print_queue": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Review · review_access": Review
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Center selected node"
+    - button "Zoom out"
+    - button "Fit graph"
+    - button "Zoom in"
+    - button "Previous node" [disabled]
+    - button "Next node" [disabled]
+    - combobox "Select node":
+      - option "Select a node"
+      - option "Copy review · review_design" [selected]
+      - option "Print queue · print_queue"
+      - option "Review · review_access"
+      - option "Intake · intake"
+      - option "Draft · draft"
+      - option "Install · install"
+      - option "Open · open"
+      - option "Archive · archive"
+    - checkbox "All steps"
+    - text: All steps
+    - button "Notes 0"
+    - button "Clear selection"
+    - button "Incoming 2"
+    - button "Print queue revise print_queue":
+      - text: Print queue
+      - emphasis: revise
+      - code: print_queue
+    - button "Draft draft":
+      - text: Draft
+      - code: draft
+    - button "Outgoing 1"
+    - button "Print queue print_queue":
+      - text: Print queue
+      - code: print_queue
+    - text: Note
+    - code: review_design
+    - status
+    - button "Delete note" [disabled]
+    - textbox "Node note":
+      - /placeholder: Add a note…

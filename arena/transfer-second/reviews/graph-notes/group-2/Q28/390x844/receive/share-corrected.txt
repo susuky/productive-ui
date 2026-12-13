@@ -1,0 +1,85 @@
+- banner:
+  - button "DOT"
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - button "Open workspace or DOT"
+  - link "Download graph":
+    - /url: data:image/svg+xml;charset=utf-8,…
+  - button "Share"
+- main:
+  - region "Graph workspace":
+    - strong: exhibit
+    - searchbox "Find a node by label or DOT ID"
+    - button "Notes": Notes 2
+    - img:
+      - text: Design Access
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Review · review_access" [pressed]: Review
+      - button "Copy review · review_design": Copy review
+      - button "Print queue · print_queue": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Zoom out"
+    - button "Fit graph": 241%
+    - button "Zoom in"
+    - button "Center on selected node"
+    - region "Graph details":
+      - button "Previous node"
+      - button "Next node" [disabled]
+      - heading "Review" [level=2]
+      - code: review_access
+      - button "Clear selection"
+      - group "Trace direction":
+        - button "Both"
+        - button "Upstream" [pressed]
+        - button "Downstream"
+      - combobox "Trace depth":
+        - option "Direct" [selected]
+        - option "2 hops"
+        - option "3 hops"
+        - option "All hops"
+      - heading "Incoming · 1" [level=3]
+      - button "Intake intake":
+        - strong: Intake
+        - text: intake
+      - text: Node note Saved
+      - button "Delete note"
+      - textbox "Node note":
+        - /placeholder: Write a note…
+        - text: "Access review: leave the reading route clear. 保留另一位讀者的備註。 手機更正 · 03"
+      - button "Save note"
+- status: Saved · review_access
+- dialog:
+  - heading "Share graph" [level=2]
+  - button "Close share dialog"
+  - radio "Workspace" [checked]
+  - text: Workspace
+  - radio "Graph only"
+  - text: Graph only
+  - paragraph: Includes DOT, 2 notes, selection, trace and view.
+  - textbox "Share URL": http://127.0.0.1:43297/Q28/index.html?engine=dot#workspace=N4IgbgpgTgzglgewHYgFwEYA0IAmCAuaucA5lAIYAOAFgAQQAe1cARnPrcLQPTe0AKUBAgBmtAAwAmWoGQCWoF35QJquAHSS1aZKnQDaFJAGsccKAF4AMgCUAuqvVwk+cvoi1tAG3IsIbk8pABJBycIPxs1WhwKEQ53T29fEAARKPxQ21oYAFcWTRpaAGM3TJh8aAB9HAh4EjVgdPUPLx8-RKrSJD962igIMDgIAHcKtprXRvi-AGEESgBPbt7+gbTw9Uooe3wygEdMiD2xuOaQQU3aXf2QkDD1AF90rJyKPMLi0qgy8nz8qphOLvGxwAgt9fp1Vgs+oNPqCYH9Yk0EhZFoMVnd0vYSuQ3G5Doi-IEsTi0bQZhA1AiJiAAPKUckk8hQfLMSB4qlApksq5hDFBZy0AC0AD4Iil0pFyNFBSKelChpVqh1wrKlsNFdLaOtNjs9nt0lqHDrLhqVdCFe02ccVTBufqNoaLgdhbRMY5ieFNsETSihl8fnD0qbfbC-s7Xdi3LyibjnWSleo4xrGcy4JBVPcUNhySR7BAiHhCNgRAgoABbciEVAgGBgEggbAUAZoETYm3YJAEKpoUBBtXtIiAQT9ALRygCx-wAYUYB0-UANN6AGLlAFTxgCAGVQAaQgEEotHw1BcBo462EYgG7DoW5cEuiADp6yBe37fkQQf6-kHULQ3BByKzTwtyEYkCRugQTJSgKd9GQvVQlEAM+VAAA5QBZeUAAOjAFAAwAQt0ATIVAG4opckEAaSNAH0rQAXs0AY2taAAdokABmEBbmwG133yUocCIW8Q2vIwegYxAUCrew2PXLciHQa85UoEtK1AAAvYRSzQSQLwAFnEAA2eT0AAVgAdnEcQAE50EkeSNLUpTsAYNB5M0i90C08R0G0-SdJ0yQKLU7BZlkgAOCiLw0jzdMkKRJGchz5JokAICMfAS1pclm1bCBsGYEoS3c1BtBvH0+xqa9dyNPZr17c1suwXLHTzBtMqKzMMrlGEnwKyqRmqlj6qsdtOxgakkDcVKWzcNsQAuKBUpAa83DgEp7DrVA+ptW4gA
+  - button "Copy link"
+  - separator
+  - button "Download workspace (.json)"
+  - button "Open workspace"

@@ -1,0 +1,86 @@
+- banner:
+  - link "Graphviz Online on GitHub":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+    - text: Graphviz Online
+  - button "Toggle DOT editor" [pressed]: </> DOT
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot"
+    - option "fdp"
+    - option "nop" [selected]
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - link "Download":
+    - /url: blob:http://127.0.0.1:45047/94fe5071-d96a-4e2a-8964-8b9eef3a5c85
+  - button "Open project"
+  - button "Share"
+- main:
+  - textbox "DOT source"
+  - text: "print_queue -> install [_draw_=\"c 7 -#000000 B 4 495.95 107.35 509.54 103.55 524.61 99.35 538 .17 95.57 \", _hdraw_=\"S 5 -solid c 7 -#000000 C 7 -#000000 P 3 539 98.97 547.69 92.91 537.12 92.23 \", pos=\"e,549.15,92.505 495.95,107.35 509.54,103 .55 524.61,99.351 538.17,95.566\"]; review_access -> install [_draw_=\"c 7 -#000000 B 4 484.22 45.98 501.47 52.85 523.3 61.55 541 .72 68.89 \", _hdraw_=\"S 5 -solid c 7 -#000000 C 7 -#000000 P 3 540.4 72.13 550.99 72.58 543 65.63 \", pos=\"e,552.4,73.144 484.22,45.976 501.47,52 .851 523.3,61.549 541.72,68.89\"]; open [_draw_=\"c 7 -#000000 e 684.76 84 31.95 18 \", _ldraw_=\"F 14 11 -Times-Roman c 7 -#000000 T 684.76 79.8 0 30.32 4 -Open \", height=0.5, label=Open, pos=\"684.76,84\", width=0.8876]; install -> open [_draw_=\"c 7 -#000000 B 4 616.21 84 624.16 84 632.7 84 640.94 84 \", _hdraw_=\"S 5 -solid c 7 -#000000 C 7 -#000000 P 3 640.8 87.5 650.8 84 640.8 80.5 \", pos=\"e,652.31,84 616.21,84 624.16,84 632.7,84 640.94,84\"]; archive [_draw_=\"c 7 -#000000 e 795.86 84 42.14 18 \", _ldraw_=\"F 14 11 -Times-Roman c 7 -#000000 T 795.86 79.8 0 45.09 7 -Archive \", height=0.5, label=Archive, pos=\"795.86,84\", width=1.1705]; open -> archive [_draw_=\"c 7 -#000000 B 4 717.02 84 724.82 84 733.39 84 741.91 84 \", _hdraw_=\"S 5 -solid c 7 -#000000 C 7 -#000000 P 3 741.9 87.5 751.9 84 741.9 80.5 \", pos=\"e,753.42,84 717.02,84 724.82,84 733.39,84 741.91,84\"]; }"
+  - region "Graph preview":
+    - button "Previous node" [disabled]: ←
+    - combobox "Select a node":
+      - option "Select node · 8"
+      - option "Copy review · review_design" [selected]
+      - option "Print queue · print_queue"
+      - option "Review · review_access"
+      - option "Intake · intake"
+      - option "Draft · draft"
+      - option "Install · install"
+      - option "Open · open"
+      - option "Archive · archive"
+    - combobox "Trace connections":
+      - option "Both ways" [selected]
+      - option "Upstream"
+      - option "Downstream"
+    - checkbox "All hops"
+    - text: All hops
+    - img:
+      - text: Design Access
+      - button "Copy review · review_design" [pressed]: Copy review
+      - button "Print queue · print_queue": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Review · review_access": Review
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Zoom out": −
+    - button "Fit"
+    - button "Zoom in": +
+    - region "Node details":
+      - heading "Incoming 2" [level=2]
+      - button "← Print queue print_queue · revise":
+        - text: ← Print queue
+        - code: print_queue · revise
+      - button "← Draft draft":
+        - text: ← Draft
+        - code: draft
+      - heading "Copy review" [level=1]
+      - code: review_design
+      - button "Center on node": ◎
+      - button "Clear selection": ×
+      - textbox "Note for review_design":
+        - /placeholder: Note for review_design…
+      - status
+      - button "Save note" [disabled]
+      - heading "Outgoing 1" [level=2]
+      - button "→ Print queue print_queue":
+        - text: → Print queue
+        - code: print_queue

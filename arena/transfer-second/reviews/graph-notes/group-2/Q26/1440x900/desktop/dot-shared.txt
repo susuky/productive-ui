@@ -1,0 +1,87 @@
+- banner:
+  - text: Graphviz Online
+  - button "DOT" [pressed]
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Raw SVG"
+  - text: Raw SVG
+  - link "Download":
+    - /url: data:image/svg+xml;charset=utf-8,…
+  - link "Graphviz Online on GitHub":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+  - button "Open"
+  - button "Share"
+- main:
+  - strong: exhibit.dot
+  - text: Ln 1, Col 1
+  - textbox: "digraph exhibit { // Proof 02 – 保留"
+  - text: "digraph exhibit { // Proof 02 – 保 留 graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Copy review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label=\"revise\"] print_queue -> install intake -> review_access review_access -> install install -> open open -> archive } ⋮"
+  - button "Find node /"
+  - text: 8 nodes · 9 edges
+  - button "Notes 0"
+  - img:
+    - text: Design Access
+    - button "Intake · intake": Intake
+    - button "Draft · draft": Draft
+    - button "Review · review_access": Review
+    - button "Copy review · review_design": Copy review
+    - button "Print queue · print_queue": Print queue
+    - text: revise
+    - button "Install · install": Install
+    - button "Open · open": Open
+    - button "Archive · archive": Archive
+  - button "Zoom out": −
+  - button "Fit graph"
+  - button "Zoom in": +
+  - region "Node list":
+    - text: Node DOT ID In Out Note
+    - button "Intake intake 0 2 —":
+      - text: Intake
+      - code: intake
+      - text: 0 2 —
+    - button "Draft draft 1 1 —":
+      - text: Draft
+      - code: draft
+      - text: 1 1 —
+    - button "Copy review review_design 2 1 —":
+      - text: Copy review
+      - code: review_design
+      - text: 2 1 —
+    - button "Print queue print_queue 1 2 —":
+      - text: Print queue
+      - code: print_queue
+      - text: 1 2 —
+    - button "Review review_access 1 1 —":
+      - text: Review
+      - code: review_access
+      - text: 1 1 —
+    - button "Install install 2 1 —":
+      - text: Install
+      - code: install
+      - text: 2 1 —
+    - button "Open open 1 1 —":
+      - text: Open
+      - code: open
+      - text: 1 1 —
+    - button "Archive archive 1 0 —":
+      - text: Archive
+      - code: archive
+      - text: 1 0 —

@@ -1,0 +1,67 @@
+- banner:
+  - heading "Graphviz Online" [level=1]
+  - link "Graphviz Online on GitHub":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+    - img
+    - text: Graphviz
+  - button "DOT" [expanded]
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Raw SVG"
+  - text: Raw SVG
+  - link "Download output":
+    - /url: blob:http://127.0.0.1:43297/a8612b1e-201a-48b4-9580-beb307e07060
+    - img
+    - text: Download
+  - button "Share":
+    - img
+    - text: Share
+- complementary:
+  - text: exhibit.dot
+  - status: Ready
+  - textbox "DOT source"
+  - text: "digraph exhibit { graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label =\"revise\"] print_queue -> install intake -> review_access review_access -> install install -> open open -> archive }"
+- main:
+  - button "Find node":
+    - img
+    - text: Find node
+  - text: 8 nodes · 9 edges
+  - button "Notes 0":
+    - img
+    - text: Notes 0
+  - region "Graph":
+    - img:
+      - text: Design Access
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Review · Access · review_access": Review
+      - button "Review · Design · review_design": Review
+      - button "Print queue · Design · print_queue": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Zoom out": −
+    - status: 100%
+    - button "Zoom in": +
+    - button "Fit whole graph":
+      - img
+      - text: Fit

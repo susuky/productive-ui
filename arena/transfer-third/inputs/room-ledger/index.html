@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅館巡房</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0 auto; padding: 12px; max-width: 760px; font: 16px/1.5 system-ui, sans-serif; color: #182032 }
+header, .filters, #details > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+h1, h2 { font-size: 1.2rem; margin: 0.25em 0; margin-right: auto }
+button, select, textarea { font: inherit; padding: 5px 9px; color: inherit }
+button { cursor: pointer }
+button:disabled { color: #888; cursor: default }
+.filters { padding-block: 10px }
+table { border-spacing: 0; width: 100%; text-align: left }
+td, th { padding: 4px; border-bottom: 1px solid #d3d8e0 }
+th { background: #edf1f7 }
+tr[aria-selected=true] { background: #dceaff }
+#details { margin-top: 16px; border: 1px solid #bbc4d2; padding: 10px }
+textarea { width: 100%; display: block; margin-block: 4px 8px }
+#message { font-size: 14px }
+</style>
+<script defer src="ledger.js"></script>
+</head>
+<body>
+<header>
+  <h1>旅館巡房</h1>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <button id="open">匯入</button>
+  <button id="export">匯出</button>
+  <button id="undo">復原</button>
+</header>
+<main>
+  <div class="filters">
+    <label>樓層 <select id="floor"></select></label>
+    <label>狀態 <select id="filter"></select></label>
+    <span id="count"></span>
+  </div>
+  <table>
+    <thead><tr><th>樓層</th><th>房間</th><th>狀態</th><th>操作</th></tr></thead>
+    <tbody id="list"></tbody>
+  </table>
+  <p id="empty" hidden>沒有符合條件的房間</p>
+  <form id="details">
+    <div><h2 id="room"></h2><label>巡檢狀態 <select id="status"></select></label></div>
+    <label>備註<textarea id="note" rows="3"></textarea></label>
+    <button type="submit">儲存</button>
+  </form>
+  <p id="message" role="status"></p>
+</main>
+</body>
+</html>

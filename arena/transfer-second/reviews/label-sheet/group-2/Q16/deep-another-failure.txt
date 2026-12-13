@@ -1,0 +1,64 @@
+- banner:
+  - heading "Paperform sticker editor" [level=1]
+  - group:
+    - text: Another page
+    - img
+  - navigation "Project tools":
+    - button "Undo":
+      - img
+    - button "Redo" [disabled]:
+      - img
+    - button "Save"
+    - button "SVG"
+    - button "Print":
+      - img
+- main:
+  - region "Page preview":
+    - group "Pages":
+      - button "New page" [pressed]
+    - status: ✓Ready
+    - group "Magnification":
+      - button "Zoom out" [disabled]:
+        - img
+      - button "Fit sheet to view": Fit
+      - button "Zoom in":
+        - img
+    - region "Sticker sheet. Arrow keys move the selection by 1 mm. Hold Shift for 0.1 mm.":
+      - group "A4 sticker sheet":
+        - img "#1 Alternate": Alternate
+  - region "Stickers on this page":
+    - button "Alternate 60 × 30 mm" [pressed]
+  - region "Sticker properties":
+    - status
+    - text: Text
+    - textbox "Text":
+      - /placeholder: Untitled
+      - text: Alternate
+    - text: Printed date
+    - textbox "Printed date":
+      - /placeholder: Optional
+    - group "Position mm":
+      - text: Position mm X
+      - spinbutton "X mm": "12"
+      - text: mm Y
+      - spinbutton "Y mm": "69"
+      - text: mm
+    - group "Size mm":
+      - text: Size mm Width
+      - spinbutton "Width mm": "60"
+      - text: mm Height
+      - spinbutton "Height mm": "30"
+      - text: mm
+    - group "Rotation °":
+      - text: Rotation °
+      - spinbutton "Rotation in degrees": "0"
+      - button "Rotate left 90°":
+        - img
+      - button "Rotate right 90°":
+        - img
+    - group "Move 1 mm":
+      - text: Move 1 mm
+      - button "Move left 1 mm"
+      - button "Move up 1 mm"
+      - button "Move down 1 mm"
+      - button "Move right 1 mm"

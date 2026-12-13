@@ -1,0 +1,49 @@
+{
+  "type": "Graphviz Online workspace",
+  "version": 1,
+  "dot": "digraph exhibit {\n  graph [rankdir=LR]\n  intake [label=\"Intake\"]\n  draft [label=\"Draft\"]\n  subgraph cluster_design {\n    label=\"Design\"\n    review_design [label=\"Review\"]\n    print_queue [label=\"Print queue\"]\n  }\n  subgraph cluster_access {\n    label=\"Access\"\n    review_access [label=\"Review\"]\n  }\n  install [label=\"Install\"]\n  open [label=\"Open\"]\n  archive [label=\"Archive\"]\n\n  intake -> draft\n  draft -> review_design\n  review_design -> print_queue\n  print_queue -> review_design [label=\"revise\"]\n  print_queue -> install\n  intake -> review_access\n  review_access -> install\n  install -> open\n  open -> archive\n}\n",
+  "notes": [
+    {
+      "id": "n1797118777373-1",
+      "node": "review_access",
+      "text": "Access note"
+    },
+    {
+      "id": "n1797118777261-0",
+      "node": "review_design",
+      "text": "設計 — 7\n<Review>"
+    }
+  ],
+  "drafts": [
+    [
+      "review_access",
+      {
+        "text": "Access draft",
+        "edit": null
+      }
+    ]
+  ],
+  "selected": "review_access",
+  "trail": [
+    "review_design",
+    "review_access"
+  ],
+  "step": 1,
+  "direction": "both",
+  "depth": "all",
+  "view": {
+    "z": 1.2566000043078622,
+    "x": 403.00000000000006,
+    "y": 96
+  },
+  "engine": "dot",
+  "format": "svg",
+  "raw": false,
+  "cursor": {
+    "row": 0,
+    "column": 0
+  },
+  "scroll": 0,
+  "editorHidden": false,
+  "width": "32%"
+}

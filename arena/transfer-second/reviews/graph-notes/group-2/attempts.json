@@ -1,0 +1,46 @@
+[
+  {
+    "first": "臨時伺服器起初拒絕 /Q11/ 和 /Q11/index.html/。",
+    "repair": "改用明確 index.html，第一批載入附空值查詢 ?/，乾淨重跑和匯入皆直接用 index.html。",
+    "evidence": [
+      "transcript.log"
+    ]
+  },
+  {
+    "first": "Q11 送出後輸入欄清空，初測輸入值比對為 false。有筆記的節點按鈕加上 · 1 notes，原本只找 ID 結尾的正則式逾時。",
+    "repair": "讀取已存段落與匯出 JSON，依可見角色容許筆記數字尾碼。",
+    "evidence": [
+      "Q11/1440x900/edited.txt",
+      "Q11/1440x900/failed-close-reopen.txt",
+      "Q11/parsed.json"
+    ]
+  },
+  {
+    "first": "初次桌面改名插入 Copy 字首，得到 Copy Review。Q28 開首頁回到預設圖，初次下載為零筆記。",
+    "repair": "保留第一批檔案。四款以全新情境選 R 改為 Copy r，精確得到 Copy review。先下載再關頁。另開 Q28 自動產生的工作網址可完整復原。",
+    "evidence": [
+      "Q28/1440x900/renamed.txt",
+      "Q28/1440x900/handoff.json",
+      "Q28/1440x900/desktop/renamed.txt",
+      "Q28/1440x900/desktop/reopen-url.png"
+    ]
+  },
+  {
+    "first": "Q11 匯入後的筆記列表按鈕只含標籤與 ID，按內文比對逾時。Q11 和 Q31 選檔後有二次確認。",
+    "repair": "按 Replace workspace。Q11 改以 All notes 對話框中的 review_access 角色選取。",
+    "evidence": [
+      "Q11/390x844/receive/failed-phone-correct.txt",
+      "Q11/390x844/receive/corrected.json",
+      "Q31/390x844/receive/imported.png"
+    ]
+  },
+  {
+    "first": "四款獨立 SVG 頁面都沒有 HTML body，讀 body 的初測逾時。",
+    "repair": "重新開啟同一批已下載檔，以 SVG 根節點讀出標籤及有向邊，截圖並另用 XML 解析。",
+    "evidence": [
+      "transcript.log",
+      "svg-all.png",
+      "parse.py"
+    ]
+  }
+]

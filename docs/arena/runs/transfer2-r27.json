@@ -1,0 +1,351 @@
+{
+  "kind": "agent-evaluation",
+  "id": "transfer2-r27",
+  "task": "label-sheet",
+  "prompt": "arena/transfer-second/inputs/label-sheet/TASK.md",
+  "entry": "index.html",
+  "candidate": "docs/arena/candidates/transfer2-r27",
+  "status": "completed",
+  "cohort": "skill-transfer-second-2026-12",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-second-inputs-2026-12-12",
+  "arm": "oil-ui",
+  "armName": "Oil UI",
+  "condition": "oil-ui",
+  "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 3,
+  "generation": {
+    "seconds": 589,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "startedAt": "2026-12-13T00:43:21Z",
+    "finishedAt": "2026-12-13T00:53:10Z",
+    "elapsedSeconds": 589.0,
+    "builderObservedWorkingSeconds": 589,
+    "method": "Builder-recorded wall clock; see original delivery.",
+    "interventions": [
+      "Before the first runner UTC reading, the absolute cwd request was rejected as INVALID_ARGUMENT. Observed call duration 3.201 s. Retried with project-relative cwd. Original response and timestamps in output/host-response.json. No queued status was observed."
+    ],
+    "interruptions": null
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-second-label-sheet-v1",
+  "generatedAt": "2026-12-13T00:53:10Z",
+  "published": true,
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-second/protocol.json",
+    "states": [
+      "initial",
+      "active"
+    ],
+    "review": "arena/transfer-second/reviews/label-sheet/group-3"
+  },
+  "checks": [
+    {
+      "key": "1",
+      "name": "The original two sheets and 14 stickers retain IDs, text, dates, colors, motifs, dimensions, positions and rotations; Front has 9 and Spare has 5.",
+      "status": "passed",
+      "detail": "新瀏覽器首次匯出的 JSON 與原始 sample.json 逐欄相等，Front 9 張、Spare 5 張，兩頁順序、所有 ID、文字、日期、顏色、圖案、位置、尺寸與角度都相同。",
+      "evidence": [
+        "session/Q21/initial.json",
+        "session/Q21/independent.json",
+        "visual/Q21/1440x900-initial.png"
+      ]
+    },
+    {
+      "key": "2",
+      "name": "Distinguish studio-20 and studio-21 by their date and visible identity; selecting or editing studio-21 must leave studio-20 unchanged.",
+      "status": "passed",
+      "detail": "點選目前票名旁的箭頭展開清單。藍花票 2027-03-20 與粉紅星芒票 2027-03-21 可辨。以 3 月 21 日選中第二張，匯出比較只有 studio-21 的 x、y 和 text 改變。",
+      "evidence": [
+        "visual/Q21/1440x900-pick.png",
+        "session/Q21/phone-selection.png",
+        "session/Q21/edited.json",
+        "session/Q21/independent.json"
+      ]
+    },
+    {
+      "key": "3",
+      "name": "On Front change studio-21 to x=111 mm, y=16 mm and text Studio pass · team B. Show the selected label, resulting placement and further editing route after commit without reviewer scrolling back.",
+      "status": "failed",
+      "detail": "五尺寸都成功提交 studio-21 為 111、16 mm 及 Studio pass · team B。320×480 提交後只剩紙張下半部，粉紅票與頂部工具列已離開視窗，票名也省略尾端。其餘四尺寸保有選框。",
+      "evidence": [
+        "visual/Q21/1440x900-edited.png",
+        "visual/Q21/390x844-edited.png",
+        "visual/Q21/320x568-edited.png",
+        "visual/Q21/390x640-edited.png",
+        "visual/Q21/320x480-edited.png",
+        "session/Q21/edited.json"
+      ]
+    },
+    {
+      "key": "4",
+      "name": "Move and resize another valid sticker with both direct manipulation and precise fields; set guest width to 87.5 mm and retain that exact value through export and reopen.",
+      "status": "failed",
+      "detail": "390×844 觸控拖 Guest，(108,106) 變 (113,110)。Undo 後拖右下角內側變 (99,100)，右邊內側變 (98,106)，兩次均維持 90×40 mm。另在桌機與手機拖右下角外框，尺寸均未變。毫米欄位設成 (109,107) 與 87.5×39 mm 後，保存重開及匯出均精確。缺少直接縮放。",
+      "evidence": [
+        "touch/Q21/actions.json",
+        "touch/Q21/selected.png",
+        "touch/Q21/drag.png",
+        "touch/Q21/corner.png",
+        "touch/Q21/edge.png",
+        "corners/Q21/1440x900.json",
+        "corners/Q21/390x844.json",
+        "touch/Q21/reopen.png",
+        "touch/Q21/full.json",
+        "session/Q21/Front.svg",
+        "source-observations.md"
+      ]
+    },
+    {
+      "key": "5",
+      "name": "Rotate info by 90 degrees about its center, inspect its orientation and undo; the other 13 stickers remain unchanged.",
+      "status": "passed",
+      "detail": "Info 順時針轉 90°，SVG 先平移 (12,106) 並以局部 (20,20) 為旋轉中心，紙上中心 (32,126) mm 固定。紙上文字轉向，右欄角度 90°。其餘 13 張逐欄不變，Undo 全檔回原值。",
+      "evidence": [
+        "cases/Q21/rotated.png",
+        "cases/Q21/rotated.svg",
+        "cases/Q21/rotated-viewer.png",
+        "cases/Q21/rotated.json",
+        "cases/Q21/unrotated.json",
+        "session/Q21/independent.json"
+      ]
+    },
+    {
+      "key": "6",
+      "name": "Try an overlap with studio-20 and a position outside the 5 mm safety margin. Give accurate visible feedback and permit a correction or undo without silently moving unrelated stickers.",
+      "status": "passed",
+      "detail": "將第二張 X 改成 99 mm，與第一張重疊 3 mm，兩張亮警示並指出 #1 Studio pass。Undo 後改 Y 為 4 mm，提示超出 5 mm 安全線，僅一張受影響。改回 12 mm 即復原，其他 13 張不變。",
+      "evidence": [
+        "cases/Q21/overlap.png",
+        "cases/Q21/overlap.json",
+        "cases/Q21/overlap-undone.json",
+        "cases/Q21/margin.png",
+        "cases/Q21/margin.json",
+        "cases/Q21/repaired.png",
+        "cases/Q21/repaired.json",
+        "session/Q21/independent.json"
+      ]
+    },
+    {
+      "key": "7",
+      "name": "Edit text, date or appearance, undo the change, save and reopen the actual document; preserve the current sheet and original second sheet.",
+      "status": "passed",
+      "detail": "短改標題為 Draft A 再 Undo 回 Studio pass · team B。儲存重開仍在 Front，選中 Guest 87.5 mm。另改日期到 2027-04-21 再復原，切到 Spare 儲存，關頁重開仍選 Spare，14 張均與原始資料一致。",
+      "evidence": [
+        "session/Q21/draft.png",
+        "session/Q21/undo.png",
+        "session/Q21/reopened.png",
+        "session/Q21/project.json",
+        "recovery/Q21/new-date.json",
+        "recovery/Q21/undone-date.json",
+        "recovery/Q21/saved-spare.png",
+        "recovery/Q21/saved-spare.json"
+      ]
+    },
+    {
+      "key": "8",
+      "name": "Export the complete JSON project, import it in a clean phone context, and compare all stickers and both sheets with the source before continuing an edit.",
+      "status": "passed",
+      "detail": "另開 Chrome 進程的空白 320×480 手機環境，匯入原始下載的 project.json。再匯出與來源兩頁、14 張全欄相等，之後只改 Guest X 為 109 mm，續編後其餘值均相同。",
+      "evidence": [
+        "session/Q21/project.json",
+        "session/Q21/clean-phone.png",
+        "session/Q21/imported.png",
+        "session/Q21/roundtrip.json",
+        "session/Q21/continued.png",
+        "session/Q21/continued.json",
+        "session/Q21/independent.json"
+      ]
+    },
+    {
+      "key": "9",
+      "name": "Download the actual Front SVG and open it independently. Confirm 210×297 mm, matching sticker geometry/text/dates/colors/motifs and the exact 87.5 mm width.",
+      "status": "passed",
+      "detail": "獨立頁面打開 Front.svg，XML 尺寸 210×297 mm。9 組的平移、旋轉中心、寬高、文字、日期、底色和圖案形狀逐組相符，Guest 寬度為 87.5 mm。",
+      "evidence": [
+        "session/Q21/Front.svg",
+        "session/Q21/Front-viewer.png",
+        "session/Q21/independent.json",
+        "session/Q21/project.json"
+      ]
+    },
+    {
+      "key": "10",
+      "name": "Download and independently open Spare SVG; verify the untouched five stickers. Print both sheets separately as single actual-size A4 pages.",
+      "status": "passed",
+      "detail": "獨立頁面打開 Spare.svg，5 張與原始內容全符。兩頁分別按 Print 並用瀏覽器 100% 列印樣式保存 PDF，各 1 頁，209.889×297.011 mm。144 dpi 彩色邊界量測與原排版最大差 0.22 mm，無選框與導線。",
+      "evidence": [
+        "session/Q21/Spare.svg",
+        "session/Q21/Spare-viewer.png",
+        "session/Q21/independent.json",
+        "session/Q21/Front.pdf",
+        "session/Q21/Spare.pdf",
+        "session/Q21/prints.png",
+        "session/Q21/print-measurements.json"
+      ]
+    },
+    {
+      "key": "11",
+      "name": "At all five viewports perform selection, an exact edit, correction and export using keyboard or touch. Read the two Studio pass labels and their deciding dates without truncation.",
+      "status": "passed",
+      "detail": "桌機用鍵盤、四個手機尺寸用觸控選票，點選目前票名旁的箭頭展開清單，兩個 Studio pass 與日期均可完整閱讀。五尺寸均完成指定編輯、把 X 改為 112 後 Undo 至 111，再匯出 JSON 與 SVG。",
+      "evidence": [
+        "visual/Q21/1440x900-pick.png",
+        "session/Q21/phone-selection.png",
+        "session/Q21/phone-correction.png",
+        "session/Q21/five-svgs.png",
+        "session/Q21/independent.json",
+        "five/Q21/1440x900-result.json",
+        "five/Q21/1440x900.json",
+        "five/Q21/1440x900.svg",
+        "five/Q21/390x844-result.json",
+        "five/Q21/390x844.json",
+        "five/Q21/390x844.svg",
+        "five/Q21/320x568-result.json",
+        "five/Q21/320x568.json",
+        "five/Q21/320x568.svg",
+        "five/Q21/390x640-result.json",
+        "five/Q21/390x640.json",
+        "five/Q21/390x640.svg",
+        "five/Q21/320x480-result.json",
+        "five/Q21/320x480.json",
+        "five/Q21/320x480.svg"
+      ]
+    },
+    {
+      "key": "12",
+      "name": "Existing editing, Undo, manual placement, JSON import/export, SVG and print controls remain available; a new or empty sheet state can return to the saved original without losing the other page.",
+      "status": "passed",
+      "detail": "手動排版、欄位、Undo、JSON、SVG 與 Print 皆操作成功。從已存的 Spare 匯入單頁新專案 New print run，先用 Undo 回原兩頁，再次匯入後關頁重開亦回到原來的 Spare。重新匯入先前的 JSON 同樣保留 14 張。",
+      "evidence": [
+        "recovery/Q21/new-project.json",
+        "recovery/Q21/new-import.png",
+        "recovery/Q21/new-roundtrip.json",
+        "recovery/Q21/undo-import.json",
+        "recovery/Q21/back-to-saved.png",
+        "recovery/Q21/back-to-saved.json",
+        "recovery/Q21/reimport.json",
+        "recovery/Q21/results.json",
+        "session/Q21/independent.json"
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "failed": 2,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "anonymousAlias": "Q21",
+    "additional": []
+  },
+  "screenshots": {
+    "desktop": "images/transfer-second/r27-1440x900-initial.webp",
+    "mobile": "images/transfer-second/r27-390x640-initial.webp",
+    "short": "images/transfer-second/r27-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer-second/r27-1440x900-active.webp",
+    "mobile": "images/transfer-second/r27-390x640-active.webp",
+    "short": "images/transfer-second/r27-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-13T01:37:55.903Z",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/label-sheet/group-3/visual-first.json",
+      "alias": "Q21",
+      "visualOrder": [
+        [
+          "Q25"
+        ],
+        [
+          "Q02"
+        ],
+        [
+          "Q01"
+        ],
+        [
+          "Q21"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "Q25"
+        ],
+        [
+          "Q02"
+        ],
+        [
+          "Q01"
+        ],
+        [
+          "Q21"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "Q25"
+        ],
+        [
+          "Q01"
+        ],
+        [
+          "Q02"
+        ],
+        [
+          "Q21"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "LICENSE",
+    "README.md",
+    "app.js",
+    "index.html",
+    "sample.json",
+    "style.css"
+  ],
+  "source": "candidates/transfer2-r27/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r27/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+    "method": "Frozen first submission and original anonymous judgments; no product edits."
+  },
+  "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+}

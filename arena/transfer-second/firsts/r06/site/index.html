@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heat Sheet · Riverside Club Meet</title>
+<link rel="stylesheet" href="app.css">
+<script defer src="meet.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap tools">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 52 42"><circle cx="39" cy="16" r="6" fill="#1562ed"/><path d="M3 26 21 14 15 10 5 16 1 11 15 2 35 15 26 25 18 21 10 27Z" fill="#1562ed"/><path d="M2 31Q8 36 14 31T26 31T38 31T50 31" stroke="#099db7" fill="none" stroke-width="4"/></svg>Heat Sheet</div>
+<div id="state"></div>
+<button data-cmd="undo" class="plain" aria-label="Undo" disabled></button><button data-cmd="redo" class="plain" aria-label="Redo" disabled></button>
+<div class="separator"></div>
+<button data-cmd="files" aria-label="Meet files" title="Meet files"></button>
+<button data-cmd="print" class="primary" aria-label="Print sheets" title="Print heat sheets"></button>
+</div></header>
+<div id="failure" role="alert" hidden>Changes are in memory only. <button data-cmd="retry">Retry save</button> <button data-cmd="export">Export meet</button></div>
+<main class="wrap">
+<div class="subject"><div><h1>Riverside Club Meet</h1><div class="details" id="details"></div></div><button data-cmd="find" aria-label="Find swimmer" title="Find swimmer"></button></div>
+<div class="switch"><nav aria-label="Events" id="events"></nav><button data-cmd="reseed" class="plain" aria-label="Reseed event" title="Reseed event"></button></div>
+<div id="move" hidden></div>
+<div id="pool"></div><div id="out"></div>
+</main>
+<dialog aria-labelledby="caption"></dialog><div id="flash" role="status" aria-live="polite"></div>
+<div id="sheets"></div>
+</body>
+</html>

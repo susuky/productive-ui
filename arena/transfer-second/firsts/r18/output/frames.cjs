@@ -1,0 +1,8 @@
+const fs=require('fs');require('./walk.cjs')(async(b,u)=>{
+const p=await b.newPage({viewport:{width:320,height:568},isMobile:true,deviceScaleFactor:1});await p.goto(u+'?raw='+encodeURIComponent(fs.readFileSync('input/exhibit.dot','utf8')));await p.waitForSelector('g.node')
+await p.evaluate(()=>{
+let svg=document.querySelector('g.graph').cloneNode(true);let frame=document.createElement('div');frame.innerHTML='<meta name="viewport" content="width=device-width,initial-scale=1"><header>Graphviz Online　　　　　Share</header><section>exhibit　　　　　8 nodes　 Notes</section><div id="fig"><svg viewBox="0 0 820 210"></svg></div><main><strong>Review</strong>　<code>review_design</code><hr><b>↘ In</b>　 Draft　　 Print queue ↺ <hr><b>↗ Out</b>　 Print queue<hr><textarea placeholder="Add a note…"></textarea></main>';document.body.replaceChildren(frame);document.querySelector('#fig svg').append(svg);svg.querySelectorAll('g.node').forEach(g=>{if(g.querySelector('title').textContent==='review_design'){g.querySelector('ellipse').setAttribute('fill','#086951');g.querySelector('text').setAttribute('fill','white')}})
+})
+await p.addStyleTag({content:'body{font:14px/1.5 Arial;color:#133340}header,section,main{padding:12px}header{background:#152935;color:white}section{border-bottom:1px solid #ddd}strong{font-size:20px}#fig{height:230px;display:flex;align-items:center;background:#f4f8f9}svg{width:100%}hr{border:0;border-top:1px solid #ddd;margin:12px 0}textarea{width:95%;height:48px}'})
+await p.screenshot({path:'output/wide.png'});await p.addStyleTag({content:'#fig svg{width:255%;flex:none;transform:translate(-13.5%)}b{color:#087266}'});await p.screenshot({path:'output/close.png'})
+})

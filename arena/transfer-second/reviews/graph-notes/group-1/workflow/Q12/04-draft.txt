@@ -1,0 +1,206 @@
+- banner:
+  - img
+  - text: Graphviz Online
+  - button "Toggle DOT editor":
+    - img
+    - text: Editor
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Raw"
+  - text: Raw
+  - link "Download graph":
+    - /url: data:image/svg+xml;charset=utf-8,…
+    - img
+    - text: Download
+  - button "Share":
+    - img
+    - text: Share
+  - link "Graphviz Online on GitHub":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+- strong: exhibit.dot
+- text: Rendered
+- textbox
+- text: "digraph exhibit { graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label=\"revise\"] print_queue -> install intake -> review_access review_access -> install install -> open open -> archive }"
+- main:
+  - text: 8 nodes · 9 edges
+  - button "Zoom out": −
+  - button "Fit graph":
+    - img
+  - button "Zoom in": +
+  - img:
+    - text: Design Access
+    - button "Intake · intake": Intake
+    - button "Draft · draft": Draft
+    - button "Review · review_access": Review
+    - button "Review · review_design" [pressed]: Review
+    - button "Print queue · print_queue": Print queue
+    - text: revise
+    - button "Install · install": Install
+    - button "Open · open": Open
+    - button "Archive · archive": Archive
+  - region "Graph notes":
+    - navigation:
+      - button "Nodes" [pressed]
+      - button "Notes 1"
+      - button "Previous node": ←
+      - button "Clear selection": ×
+    - strong: Review
+    - code: review_design
+    - combobox "Trace distance":
+      - option "Direct" [selected]
+      - option "2 hops"
+      - option "All paths"
+    - heading "↙ Incoming · 2" [level=3]:
+      - button "↙ Incoming · 2"
+    - button "Draft draft":
+      - strong: Draft
+      - code: draft
+    - button "Print queue print_queue":
+      - strong: Print queue
+      - code: print_queue
+    - heading "↗ Outgoing · 1" [level=3]:
+      - button "↗ Outgoing · 1"
+    - button "Print queue print_queue":
+      - strong: Print queue
+      - code: print_queue
+    - text: Node note
+    - status: Saved
+    - button "Delete"
+    - textbox "Node note":
+      - /placeholder: Add a note…
+      - text: 繁中：記得第二輪。 Keep the print proof with the draft. [draft]
+- status
+
+Graphviz
+Online
+Editor
+Engine
+circo
+dot
+fdp
+nop
+nop2
+neato
+sfdp
+twopi
+osage
+patchwork
+Format
+svg
+png
+json
+xdot
+plain
+ps
+Raw
+Download
+Share
+exhibit.dot
+Rendered
+ 0
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+digraph exhibit {
+  graph [rankdir=LR]
+  intake [label="Intake"]
+  draft [label="Draft"]
+  subgraph cluster_design {
+    label="Design"
+    review_design [label="Review"]
+    print_queue [label="Print queue"]
+  }
+  subgraph cluster_access {
+    label="Access"
+    review_access [label="Review"]
+  }
+  install [label="Install"]
+  open [label="Open"]
+  archive [label="Archive"]
+  intake -> draft
+  draft -> review_design
+  review_design -> print_queue
+  print_queue -> review_design [label="revise"]
+  print_queue -> install
+  intake -> review_access
+  review_access -> install
+  install -> open
+  open -> archive
+}
+8 nodes · 9 edges
+−
++
+Design
+Access
+Intake
+Draft
+Review
+Review
+Print queue
+revise
+Install
+Open
+Archive
+Nodes
+Notes
+1
+←
+×
+Review
+review_design
+Direct
+2 hops
+All paths
+Incoming · 2
+Draft
+draft
+Print queue
+print_queue
+Outgoing · 1
+Print queue
+print_queue
+Node note
+Saved
+Delete

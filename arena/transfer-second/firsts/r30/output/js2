@@ -1,0 +1,74 @@
+
+  function saveFile(data,type,name){
+    const link=elem('a')
+    link.download=name
+    link.href=URL.createObjectURL(new Blob([data],{type}))
+    document.body.append(link)
+    link.click()
+    link.remove()
+    setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+  }
+  $('save-dot').onclick=()=>saveFile(editor.getValue(),'text/plain;charset=utf-8',$('filename').textContent)
+  function shareLink() {
+    const url=new URL(location.href)
+    url.hash=''
+    url.search=''
+    url.searchParams.set('engine',engineEl.value)
+    if(formatEl.value!=='svg') url.searchParams.set('format',formatEl.value)
+    if($('include-notes').checked){
+      url.searchParams.set('workspace',LZString.compressToEncodedURIComponent(JSON.stringify(snapshot())))
+    } else {
+      url.searchParams.set('compressed',LZString.compressToEncodedURIComponent(editor.getValue()))
+    }
+    const presentation=new URLSearchParams(location.search).get('presentation')
+    if(presentation!==null) url.searchParams.set('presentation',presentation)
+    $('shareurl').value=url.href
+    $('copy').textContent='Copy link'
+  }
+  $('share').onclick=async()=>{
+    if(dot!==editor.getValue()) await renderGraph()
+    if(!valid) return
+    shareLink()
+    $('sharing').showModal()
+  }
+  $('include-notes').onchange=shareLink
+  $('shareurl').onclick=()=>$('shareurl').select()
+  $('copy').onclick=async()=>{
+    $('shareurl').select()
+    try{
+      await navigator.clipboard.writeText($('shareurl').value)
+      $('copy').textContent='Copied'
+    }catch{
+      $('copy').textContent=document.execCommand('copy')?'Copied':'Select & copy'
+    }
+  }
+  $('export').onclick=()=>saveFile(JSON.stringify(snapshot(),null,2),'application/json','graph-workspace.json')
+  $('open-file').onclick=()=>{
+    $('file').value=''
+    $('problem').textContent=''
+    $('import').disabled=true
+    $('importing').showModal()
+  }
+  $('file').onchange=async()=>{
+    const file=$('file').files[0]
+    $('import').disabled=true
+    pending=null
+    $('problem').textContent=''
+    if(!file) return
+    try{
+      const source=await file.text()
+      const state=/\.(dot|gv|txt)$/i.test(file.name)?{version:1,dot:source,notes:{},engine:'dot',format:'svg'}:JSON.parse(source)
+      pending=validate(state,await vizPromise)
+      $('problem').textContent='Opening will replace this workspace. '+Object.keys(pending.notes).length+' nodes with notes in this file.'
+      $('import').disabled=false
+    }catch(err){$('problem').textContent='Cannot open file. '+err.message}
+  }
+  $('import').onclick=()=>{
+    if(!pending) return
+    $('importing').close()
+    $('include-notes').checked=true
+    useState(pending)
+    message('Workspace opened')
+  }
+  return {start,parse,unmount,mount,error,updateURL,resize}
+}

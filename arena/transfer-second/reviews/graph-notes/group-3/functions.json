@@ -1,0 +1,734 @@
+{
+  "task": "graph-notes",
+  "group": 3,
+  "reviewer": "匿名獨立評審／graph-notes 第三組",
+  "judgedAt": "2026-12-13T01:55:36.065841+00:00",
+  "token": null,
+  "tokens": null,
+  "cost": null,
+  "products": {
+    "Q29": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Load the supplied exhibit DOT into the real preserved Graphviz editor and render its 8 nodes and 9 edges, including the revision loop and the two Review labels.",
+          "status": "passed",
+          "actual": "以 Open 載入原始 exhibit.dot，Ace 顯示原稿。圖中 Design 與 Access 各有一個 Review，8 個節點、9 條有向邊含反向 revise。由工作檔讀回原稿逐字相同。",
+          "evidence": [
+            "screens/Q29/1440x900-initial.png",
+            "journey/Q29/start.txt",
+            "matrix/Q29/1440x900/transfer.json",
+            "details/Q29/parsed.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Select review_design and review_access independently. Preserve DOT node IDs and show enough context to distinguish their identical visible Review labels.",
+          "status": "passed",
+          "actual": "節點下拉與 Note 標頭可讀 DOT ID。同名 Review 各自選到 review_design 和 review_access，寫入後兩節點各自有標記。",
+          "evidence": [
+            "journey/Q29/design.png",
+            "journey/Q29/access.png",
+            "journey/Q29/steps.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "Follow incoming and outgoing relations of review_design correctly, including draft and print_queue as incoming and print_queue as outgoing; repeated traversal through the revision loop remains usable. Clearly labelled direct or transitive views are both valid.",
+          "status": "passed",
+          "actual": "Direct／雙向檢視下，Draft、帶 revise 的 Print queue 為兩個來源，Print queue 是唯一去向。循 Outgoing 到 print_queue，再循 revise 回 review_design，完整走兩輪；兩次回來都能繼續編輯。",
+          "evidence": [
+            "journey/Q29/start.png",
+            "journey/Q29/queue-0.png",
+            "journey/Q29/back-0.png",
+            "journey/Q29/queue-1.png",
+            "journey/Q29/back-1.png",
+            "journey/Q29/steps.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Attach distinct multiline notes to the two Review node IDs, edit one note and reopen; both exact note texts remain with the correct node.",
+          "status": "passed",
+          "actual": "先將 Design 筆記多打一個問號，編輯原筆記移除問號，再替 Access 寫另一則。關頁後重開工作檔，兩個 ID 的中英文、標點與換行逐字相符。",
+          "evidence": [
+            "journey/Q29/design.json",
+            "journey/Q29/access.json",
+            "journey/Q29/reload-file.json",
+            "journey/Q29/access-again.json",
+            "journey/Q29/transfer.json",
+            "details/Q29/parsed.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Change review_design label to Copy review without changing its DOT ID, retaining the associated note and leaving review_access unchanged.",
+          "status": "passed",
+          "actual": "在 Ace 內把 review_design 的 label 改為 Copy review，另添中英文來源註解。圖中 review_access 仍名 Review，兩節點的 ID 與筆記均如原先。",
+          "evidence": [
+            "journey/Q29/relabel.png",
+            "journey/Q29/access-again.png",
+            "journey/Q29/transfer.json",
+            "details/Q29/parsed.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Preserve the original editor undo and redo, find/replace, settings, supported engines and layout behavior while the new reading features are used.",
+          "status": "passed",
+          "actual": "Ace Ctrl+Z 復原語法錯誤，Ctrl+Shift+Z 重現。Ctrl+F 找到 Copy review，Ctrl+H 換成 Copy ready 後重繪，Ctrl+, 關閉再開啟行號。Raw 可切回預覽。原版十種引擎均實測；無座標稿的 nop、nop2 各繪 1 線，patchwork 0 線，與原版一致。以實際下載的 xdot 帶座標重試 nop、nop2，兩者都繪 8 點 9 邊。",
+          "evidence": [
+            "details/Q29/events.json",
+            "details/Q29/undo.png",
+            "details/Q29/redo.png",
+            "details/Q29/find.png",
+            "details/Q29/replace-result.png",
+            "details/Q29/raw.png",
+            "details/Q29/preview.png",
+            "details/Q29/output.xdot",
+            "compat/Q29/settings-1440.json",
+            "compat/Q29/positioned-1440.json",
+            "compat/baseline/engines.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Reopen the saved graph at the same viewport with its notes, selected node and defined reading view preserved; editing malformed DOT and returning to valid DOT must not discard the saved notes.",
+          "status": "passed",
+          "actual": "關頁後在相同尺寸重開已存的完整工作網址，恢復選取、雙語筆記與 2.25 倍視圖。直接開首頁回示例，開 JSON 會回全圖。同尺寸保留 Copy review、選取和兩則筆記。輸入不完整邊後顯示語法錯誤，復原、重做再貼回有效 DOT，兩個 ID 均讀回精確原文。",
+          "evidence": [
+            "journey/Q29/zoom.png",
+            "journey/Q29/reopen.png",
+            "journey/Q29/reload-file.png",
+            "revisit/Q29/address-1440.png",
+            "revisit/Q29/link-1440.png",
+            "details/Q29/broken.png",
+            "details/Q29/repair.png",
+            "details/Q29/after-design.json",
+            "details/Q29/after-access.json",
+            "details/Q29/events.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Export the actual full handoff and import into a clean phone context; preserve complete DOT, both notes, selected node and a usable view of that reading position.",
+          "status": "failed",
+          "actual": "獨立解析實際工作檔與全新手機接手檔，完整 DOT、來源註解、兩則筆記及 review_design 選取正確。工作檔記錄 zoom 2.25，同尺寸和 390×844 匯入後立即再匯出卻為 1.00。手機整幅縮到所選文字約 7 px 高，放大的閱讀位置消失。另走分享連結能復原局部視圖。",
+          "evidence": [
+            "journey/Q29/transfer.json",
+            "journey/Q29/received.png",
+            "compat/Q29/file-390.json",
+            "compat/Q29/file-390-echo-transfer.json",
+            "compat/Q29/file-1440-echo-transfer.json",
+            "revisit/Q29/link-390.png",
+            "details/Q29/parsed.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Continue a node selection and note correction on the receiving device while retaining all graph nodes, edges, source comments and unaffected notes.",
+          "status": "passed",
+          "actual": "手機轉到 review_access，將原文加上第三行「已交接」，再選回 review_design 並匯出。獨立解析第二份工作檔，Access 只多指定一行，Design 原文、八個節點、九條邊、註解及整份 DOT 均精確一致。",
+          "evidence": [
+            "journey/Q29/phone-access.png",
+            "journey/Q29/phone-revised.png",
+            "journey/Q29/phone-design.png",
+            "journey/Q29/phone-transfer.json",
+            "details/Q29/parsed.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Download SVG through the existing control and open it independently, verifying the current graph/labels and unchanged node/edge relationships.",
+          "status": "passed",
+          "actual": "從原下載入口存 SVG，另頁開啟。XML 依節點 title、text 與 edge title 配對，全數 8 個 ID、兩個 Review 的新舊標籤、9 條有向邊及 revise 相符。第一次擷取無障礙樹等待 HTML body 逾時，已另存開圖證據，改用文件根重測成功。",
+          "evidence": [
+            "journey/Q29/steps.json",
+            "journey/Q29/output.svg",
+            "revisit/Q29/svg-opened.png",
+            "details/Q29/output.svg",
+            "details/Q29/svg-opened.png",
+            "details/Q29/parsed.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "Download PNG and open it independently; preserve the existing share/presentation and engine controls, with a visible way to reach the original editor on phone.",
+          "status": "passed",
+          "actual": "PNG 真下載後另頁可讀 Copy review、Review 和回圈。原版壓縮網址可開，Copy link 可回讀，手機能從一般模式進入 Ace，show-* 引擎及格式選項可見。原版範例為 presentation=editable,hide-options,show-download。範例可開回原編輯器。單用 presentation 隱藏 DOT，仍有筆記面板。",
+          "evidence": [
+            "details/Q29/output.png",
+            "details/Q29/png-opened.png",
+            "compat/Q29/sharing-1440.json",
+            "compat/Q29/sharing-1440.dot",
+            "compat/Q29/legacy-1440.json",
+            "compat/Q29/legacy-1440-editable.png",
+            "matrix/Q29/320x480/editor.png",
+            "details/Q29/parsed.json",
+            "compat/Q29/legacy-1440-editor.png"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Operate the supplied graph, relation inspection, note editing and handoff at all five viewports; selected-node context and next operation remain legible after a committed edit without reviewer scrolling back.",
+          "status": "failed",
+          "actual": "五尺寸各以原稿追 Print queue 和 revise 返回，寫入指定筆記，交接至同尺寸全新環境，檔案與筆記五次皆完整。320×480 存後只見來源列末端 Print queue 和 revise 片段，方向、Draft 和去向列離開可見區，圖又縮成極小字。雖能看到 ID、Saved 和 Share，追下一步需回捲面板或另行放大。",
+          "evidence": [
+            "matrix/Q29/1440x900/events.json",
+            "matrix/Q29/390x844/events.json",
+            "matrix/Q29/320x568/events.json",
+            "matrix/Q29/390x640/events.json",
+            "matrix/Q29/320x480/events.json",
+            "screens/Q29/320x480-edited.png",
+            "screens/Q29/320x568-edited.png",
+            "matrix/Q29/320x480/saved.png",
+            "matrix/Q29/320x480/received.png",
+            "details/Q29/parsed.json"
+          ]
+        }
+      ]
+    },
+    "Q34": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Load the supplied exhibit DOT into the real preserved Graphviz editor and render its 8 nodes and 9 edges, including the revision loop and the two Review labels.",
+          "status": "passed",
+          "actual": "以 Open 載入原始 exhibit.dot，Ace 顯示原稿。圖中 Design 與 Access 各有一個 Review，8 個節點、9 條有向邊含反向 revise。由工作檔讀回原稿逐字相同。",
+          "evidence": [
+            "screens/Q34/1440x900-initial.png",
+            "journey/Q34/start.txt",
+            "matrix/Q34/1440x900/transfer.json",
+            "details/Q34/parsed.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Select review_design and review_access independently. Preserve DOT node IDs and show enough context to distinguish their identical visible Review labels.",
+          "status": "passed",
+          "actual": "圖上按鈕有 Design 或 Access，選取標頭列名稱與 DOT ID。同名 Review 各自選到 review_design 和 review_access，寫入後兩節點各自有標記。",
+          "evidence": [
+            "journey/Q34/design.png",
+            "journey/Q34/access.png",
+            "journey/Q34/steps.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "Follow incoming and outgoing relations of review_design correctly, including draft and print_queue as incoming and print_queue as outgoing; repeated traversal through the revision loop remains usable. Clearly labelled direct or transitive views are both valid.",
+          "status": "passed",
+          "actual": "Direct／雙向檢視下，Draft、帶 revise 的 Print queue 為兩個來源，Print queue 是唯一去向。循 Outgoing 到 print_queue，再循 revise 回 review_design，完整走兩輪；兩次回來都能繼續編輯。",
+          "evidence": [
+            "journey/Q34/start.png",
+            "journey/Q34/queue-0.png",
+            "journey/Q34/back-0.png",
+            "journey/Q34/queue-1.png",
+            "journey/Q34/back-1.png",
+            "journey/Q34/steps.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Attach distinct multiline notes to the two Review node IDs, edit one note and reopen; both exact note texts remain with the correct node.",
+          "status": "passed",
+          "actual": "先將 Design 筆記多打一個問號，編輯原筆記移除問號，再替 Access 寫另一則。關頁後重開工作檔，兩個 ID 的中英文、標點與換行逐字相符。",
+          "evidence": [
+            "journey/Q34/design.json",
+            "journey/Q34/access.json",
+            "journey/Q34/reload-file.json",
+            "journey/Q34/access-again.json",
+            "journey/Q34/transfer.json",
+            "details/Q34/parsed.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Change review_design label to Copy review without changing its DOT ID, retaining the associated note and leaving review_access unchanged.",
+          "status": "passed",
+          "actual": "在 Ace 內把 review_design 的 label 改為 Copy review，另添中英文來源註解。圖中 review_access 仍名 Review，兩節點的 ID 與筆記均如原先。",
+          "evidence": [
+            "journey/Q34/relabel.png",
+            "journey/Q34/access-again.png",
+            "journey/Q34/transfer.json",
+            "details/Q34/parsed.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Preserve the original editor undo and redo, find/replace, settings, supported engines and layout behavior while the new reading features are used.",
+          "status": "passed",
+          "actual": "Ace Ctrl+Z 復原語法錯誤，Ctrl+Shift+Z 重現。Ctrl+F 找到 Copy review，Ctrl+H 換成 Copy ready 後重繪，Ctrl+, 關閉再開啟行號。Raw 可切回預覽。原版十種引擎均實測；無座標稿的 nop、nop2 各繪 1 線，patchwork 0 線，與原版一致。以實際下載的 xdot 帶座標重試 nop、nop2，兩者都繪 8 點 9 邊。",
+          "evidence": [
+            "details/Q34/events.json",
+            "details/Q34/undo.png",
+            "details/Q34/redo.png",
+            "details/Q34/find.png",
+            "details/Q34/replace-result.png",
+            "details/Q34/raw.png",
+            "details/Q34/preview.png",
+            "details/Q34/output.xdot",
+            "compat/Q34/settings-1440.json",
+            "compat/Q34/positioned-1440.json",
+            "compat/baseline/engines.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Reopen the saved graph at the same viewport with its notes, selected node and defined reading view preserved; editing malformed DOT and returning to valid DOT must not discard the saved notes.",
+          "status": "passed",
+          "actual": "重開同一瀏覽器首頁及匯入 JSON，均回到 1.7487 的閱讀視圖。同尺寸保留 Copy review、選取和兩則筆記。輸入不完整邊後顯示語法錯誤，復原、重做再貼回有效 DOT，兩個 ID 均讀回精確原文。",
+          "evidence": [
+            "journey/Q34/zoom.png",
+            "journey/Q34/reopen.png",
+            "journey/Q34/reload-file.png",
+            "revisit/Q34/address-1440.png",
+            "revisit/Q34/link-1440.png",
+            "details/Q34/broken.png",
+            "details/Q34/repair.png",
+            "details/Q34/after-design.json",
+            "details/Q34/after-access.json",
+            "details/Q34/events.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Export the actual full handoff and import into a clean phone context; preserve complete DOT, both notes, selected node and a usable view of that reading position.",
+          "status": "failed",
+          "actual": "獨立解析實際工作檔與全新手機接手檔，完整 DOT、來源註解、兩則筆記及 review_design 選取正確。位置數值保留，但 390×844 圖中 Copy review 的文字橫跨 x = −136.3 至 −2.2 px，整個標籤都在左側畫布外。按 Center selected node 才能看見。",
+          "evidence": [
+            "journey/Q34/transfer.json",
+            "journey/Q34/received.png",
+            "compat/Q34/file-390.json",
+            "compat/Q34/file-390-echo-transfer.json",
+            "compat/Q34/file-1440-echo-transfer.json",
+            "revisit/Q34/link-390.png",
+            "details/Q34/parsed.json",
+            "compat/Q34/file-390-centered.png"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Continue a node selection and note correction on the receiving device while retaining all graph nodes, edges, source comments and unaffected notes.",
+          "status": "passed",
+          "actual": "手機轉到 review_access，將原文加上第三行「已交接」，再選回 review_design 並匯出。獨立解析第二份工作檔，Access 只多指定一行，Design 原文、八個節點、九條邊、註解及整份 DOT 均精確一致。",
+          "evidence": [
+            "journey/Q34/phone-access.png",
+            "journey/Q34/phone-revised.png",
+            "journey/Q34/phone-design.png",
+            "journey/Q34/phone-transfer.json",
+            "details/Q34/parsed.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Download SVG through the existing control and open it independently, verifying the current graph/labels and unchanged node/edge relationships.",
+          "status": "passed",
+          "actual": "從原下載入口存 SVG，另頁開啟。XML 依節點 title、text 與 edge title 配對，全數 8 個 ID、兩個 Review 的新舊標籤、9 條有向邊及 revise 相符。第一次擷取無障礙樹等待 HTML body 逾時，已另存開圖證據，改用文件根重測成功。",
+          "evidence": [
+            "journey/Q34/steps.json",
+            "journey/Q34/output.svg",
+            "revisit/Q34/svg-opened.png",
+            "details/Q34/output.svg",
+            "details/Q34/svg-opened.png",
+            "details/Q34/parsed.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "Download PNG and open it independently; preserve the existing share/presentation and engine controls, with a visible way to reach the original editor on phone.",
+          "status": "passed",
+          "actual": "PNG 真下載後另頁可讀 Copy review、Review 和回圈。原版壓縮網址可開，Copy link 可回讀，手機能從一般模式進入 Ace，show-* 引擎及格式選項可見。原版範例為 presentation=editable,hide-options,show-download。範例保留下載與編輯切換，按 Editor 可回 Ace。",
+          "evidence": [
+            "details/Q34/output.png",
+            "details/Q34/png-opened.png",
+            "compat/Q34/sharing-1440.json",
+            "compat/Q34/sharing-1440.dot",
+            "compat/Q34/legacy-1440.json",
+            "compat/Q34/legacy-1440-editable.png",
+            "matrix/Q34/320x480/editor.png",
+            "details/Q34/parsed.json",
+            "compat/Q34/legacy-1440-editor.png"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Operate the supplied graph, relation inspection, note editing and handoff at all five viewports; selected-node context and next operation remain legible after a committed edit without reviewer scrolling back.",
+          "status": "passed",
+          "actual": "五尺寸各以原稿追 Print queue 和 revise 返回，寫入指定筆記，交接至同尺寸全新環境，檔案與筆記五次皆完整。320×480 自然停留處雖裁去部分圖面，節點 ID、三個方向項目、完整雙語筆記、Saved 與下個操作仍同時可讀。",
+          "evidence": [
+            "matrix/Q34/1440x900/events.json",
+            "matrix/Q34/390x844/events.json",
+            "matrix/Q34/320x568/events.json",
+            "matrix/Q34/390x640/events.json",
+            "matrix/Q34/320x480/events.json",
+            "screens/Q34/320x480-edited.png",
+            "screens/Q34/320x568-edited.png",
+            "matrix/Q34/320x480/saved.png",
+            "matrix/Q34/320x480/received.png",
+            "details/Q34/parsed.json"
+          ]
+        }
+      ]
+    },
+    "Q33": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Load the supplied exhibit DOT into the real preserved Graphviz editor and render its 8 nodes and 9 edges, including the revision loop and the two Review labels.",
+          "status": "passed",
+          "actual": "以 Open 載入原始 exhibit.dot，Ace 顯示原稿。圖中 Design 與 Access 各有一個 Review，8 個節點、9 條有向邊含反向 revise。由工作檔讀回原稿逐字相同。",
+          "evidence": [
+            "settled/Q33/1440x900-initial.png",
+            "journey/Q33/start.txt",
+            "matrix/Q33/1440x900/transfer.json",
+            "details/Q33/parsed.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Select review_design and review_access independently. Preserve DOT node IDs and show enough context to distinguish their identical visible Review labels.",
+          "status": "passed",
+          "actual": "Nodes 清單把群組、名稱和 ID 並列，進入單節點後標頭沿用群組與 ID。同名 Review 各自選到 review_design 和 review_access，寫入後兩節點各自有標記。",
+          "evidence": [
+            "journey/Q33/design.png",
+            "journey/Q33/access.png",
+            "journey/Q33/steps.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "Follow incoming and outgoing relations of review_design correctly, including draft and print_queue as incoming and print_queue as outgoing; repeated traversal through the revision loop remains usable. Clearly labelled direct or transitive views are both valid.",
+          "status": "passed",
+          "actual": "Direct／雙向檢視下，Draft、帶 revise 的 Print queue 為兩個來源，Print queue 是唯一去向。循 Outgoing 到 print_queue，再循 revise 回 review_design，完整走兩輪；兩次回來都能繼續編輯。",
+          "evidence": [
+            "journey/Q33/start.png",
+            "journey/Q33/queue-0.png",
+            "journey/Q33/back-0.png",
+            "journey/Q33/queue-1.png",
+            "journey/Q33/back-1.png",
+            "journey/Q33/steps.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Attach distinct multiline notes to the two Review node IDs, edit one note and reopen; both exact note texts remain with the correct node.",
+          "status": "passed",
+          "actual": "先將 Design 筆記多打一個問號，以 Edit 和 Save changes 覆寫同一則，再替 Access 寫另一則。關頁後重開工作檔，兩個 ID 的中英文、標點與換行逐字相符。",
+          "evidence": [
+            "journey/Q33/design.json",
+            "journey/Q33/access.json",
+            "journey/Q33/reload-file.json",
+            "journey/Q33/access-again.json",
+            "journey/Q33/transfer.json",
+            "details/Q33/parsed.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Change review_design label to Copy review without changing its DOT ID, retaining the associated note and leaving review_access unchanged.",
+          "status": "passed",
+          "actual": "在 Ace 內把 review_design 的 label 改為 Copy review，另添中英文來源註解。圖中 review_access 仍名 Review，兩節點的 ID 與筆記均如原先。",
+          "evidence": [
+            "journey/Q33/relabel.png",
+            "journey/Q33/access-again.png",
+            "journey/Q33/transfer.json",
+            "details/Q33/parsed.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Preserve the original editor undo and redo, find/replace, settings, supported engines and layout behavior while the new reading features are used.",
+          "status": "passed",
+          "actual": "Ace Ctrl+Z 復原語法錯誤，Ctrl+Shift+Z 重現。Ctrl+F 找到 Copy review，Ctrl+H 換成 Copy ready 後重繪，Ctrl+, 關閉再開啟行號。Raw 可切回預覽。原版十種引擎均實測；無座標稿的 nop、nop2 各繪 1 線，patchwork 0 線，與原版一致。以實際下載的 xdot 帶座標重試 nop、nop2，兩者都繪 8 點 9 邊。",
+          "evidence": [
+            "details/Q33/events.json",
+            "details/Q33/undo.png",
+            "details/Q33/redo.png",
+            "details/Q33/find.png",
+            "details/Q33/replace-result.png",
+            "details/Q33/raw.png",
+            "details/Q33/preview.png",
+            "details/Q33/output.xdot",
+            "compat/Q33/settings-1440.json",
+            "compat/Q33/positioned-1440.json",
+            "compat/baseline/engines.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Reopen the saved graph at the same viewport with its notes, selected node and defined reading view preserved; editing malformed DOT and returning to valid DOT must not discard the saved notes.",
+          "status": "passed",
+          "actual": "重開同一瀏覽器首頁及匯入 JSON，均回到 1.8225 的閱讀視圖。同尺寸保留 Copy review、選取和兩則筆記。輸入不完整邊後顯示語法錯誤，復原、重做再貼回有效 DOT，兩個 ID 均讀回精確原文。",
+          "evidence": [
+            "journey/Q33/zoom.png",
+            "journey/Q33/reopen.png",
+            "journey/Q33/reload-file.png",
+            "revisit/Q33/address-1440.png",
+            "revisit/Q33/link-1440.png",
+            "details/Q33/broken.png",
+            "details/Q33/repair.png",
+            "details/Q33/after-design.json",
+            "details/Q33/after-access.json",
+            "details/Q33/events.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Export the actual full handoff and import into a clean phone context; preserve complete DOT, both notes, selected node and a usable view of that reading position.",
+          "status": "passed",
+          "actual": "獨立解析實際工作檔與全新手機接手檔，完整 DOT、來源註解、兩則筆記及 review_design 選取正確。390×844 將 1.8225 倍視圖等比帶入，Copy review、Print queue 和 revise 皆在畫面內，選取及雙語筆記可直接續讀。",
+          "evidence": [
+            "journey/Q33/transfer.json",
+            "journey/Q33/received.png",
+            "compat/Q33/file-390.json",
+            "compat/Q33/file-390-echo-transfer.json",
+            "compat/Q33/file-1440-echo-transfer.json",
+            "revisit/Q33/link-390.png",
+            "details/Q33/parsed.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Continue a node selection and note correction on the receiving device while retaining all graph nodes, edges, source comments and unaffected notes.",
+          "status": "passed",
+          "actual": "手機轉到 review_access，將原文加上第三行「已交接」，再選回 review_design 並匯出。獨立解析第二份工作檔，Access 只多指定一行，Design 原文、八個節點、九條邊、註解及整份 DOT 均精確一致。",
+          "evidence": [
+            "journey/Q33/phone-access.png",
+            "journey/Q33/phone-revised.png",
+            "journey/Q33/phone-design.png",
+            "journey/Q33/phone-transfer.json",
+            "details/Q33/parsed.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Download SVG through the existing control and open it independently, verifying the current graph/labels and unchanged node/edge relationships.",
+          "status": "passed",
+          "actual": "從原下載入口存 SVG，另頁開啟。XML 依節點 title、text 與 edge title 配對，全數 8 個 ID、兩個 Review 的新舊標籤、9 條有向邊及 revise 相符。第一次擷取無障礙樹等待 HTML body 逾時，已另存開圖證據，改用文件根重測成功。",
+          "evidence": [
+            "journey/Q33/steps.json",
+            "journey/Q33/output.svg",
+            "revisit/Q33/svg-opened.png",
+            "details/Q33/output.svg",
+            "details/Q33/svg-opened.png",
+            "details/Q33/parsed.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "Download PNG and open it independently; preserve the existing share/presentation and engine controls, with a visible way to reach the original editor on phone.",
+          "status": "failed",
+          "actual": "PNG 真下載後另頁可讀 Copy review、Review 和回圈。原版壓縮網址可開，Copy link 可回讀，手機能從一般模式進入 Ace，show-* 引擎及格式選項可見。原版範例為 presentation=editable,hide-options,show-download。原版範例只顯示 Download。hide-options 一併隱藏了 editable 指定的編輯切換。",
+          "evidence": [
+            "details/Q33/output.png",
+            "details/Q33/png-opened.png",
+            "compat/Q33/sharing-1440.json",
+            "compat/Q33/sharing-1440.dot",
+            "compat/Q33/legacy-1440.json",
+            "compat/Q33/legacy-1440-editable.png",
+            "matrix/Q33/320x480/editor.png",
+            "details/Q33/parsed.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Operate the supplied graph, relation inspection, note editing and handoff at all five viewports; selected-node context and next operation remain legible after a committed edit without reviewer scrolling back.",
+          "status": "failed",
+          "actual": "五尺寸各以原稿追 Print queue 和 revise 返回，寫入指定筆記，交接至同尺寸全新環境，檔案與筆記五次皆完整。320×568、320×480 存後只見空白新筆記欄，已存內容和 Edit 需另捲。走完回圈的 320×480 畫面還把方向清單截成 Print 和 print_queue 零碎文字，不能直接讀回筆記再改。",
+          "evidence": [
+            "matrix/Q33/1440x900/events.json",
+            "matrix/Q33/390x844/events.json",
+            "matrix/Q33/320x568/events.json",
+            "matrix/Q33/390x640/events.json",
+            "matrix/Q33/320x480/events.json",
+            "settled/Q33/320x480-edited.png",
+            "settled/Q33/320x568-edited.png",
+            "matrix/Q33/320x480/saved.png",
+            "matrix/Q33/320x480/received.png",
+            "details/Q33/parsed.json"
+          ]
+        }
+      ]
+    },
+    "Q36": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Load the supplied exhibit DOT into the real preserved Graphviz editor and render its 8 nodes and 9 edges, including the revision loop and the two Review labels.",
+          "status": "passed",
+          "actual": "以 Open 載入原始 exhibit.dot，Ace 顯示原稿。圖中 Design 與 Access 各有一個 Review，8 個節點、9 條有向邊含反向 revise。由工作檔讀回原稿逐字相同。",
+          "evidence": [
+            "screens/Q36/1440x900-initial.png",
+            "journey/Q36/start.txt",
+            "matrix/Q36/1440x900/transfer.json",
+            "details/Q36/parsed.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Select review_design and review_access independently. Preserve DOT node IDs and show enough context to distinguish their identical visible Review labels.",
+          "status": "passed",
+          "actual": "節點選擇器及筆記標頭顯示 DOT ID。同名 Review 各自選到 review_design 和 review_access，寫入後兩節點各自有標記。",
+          "evidence": [
+            "journey/Q36/design.png",
+            "journey/Q36/access.png",
+            "journey/Q36/steps.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "Follow incoming and outgoing relations of review_design correctly, including draft and print_queue as incoming and print_queue as outgoing; repeated traversal through the revision loop remains usable. Clearly labelled direct or transitive views are both valid.",
+          "status": "passed",
+          "actual": "Direct／雙向檢視下，Draft、帶 revise 的 Print queue 為兩個來源，Print queue 是唯一去向。循 Outgoing 到 print_queue，再循 revise 回 review_design，完整走兩輪；兩次回來都能繼續編輯。",
+          "evidence": [
+            "journey/Q36/start.png",
+            "journey/Q36/queue-0.png",
+            "journey/Q36/back-0.png",
+            "journey/Q36/queue-1.png",
+            "journey/Q36/back-1.png",
+            "journey/Q36/steps.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Attach distinct multiline notes to the two Review node IDs, edit one note and reopen; both exact note texts remain with the correct node.",
+          "status": "passed",
+          "actual": "先將 Design 筆記多打一個問號，編輯原筆記移除問號，再替 Access 寫另一則。關頁後重開工作檔，兩個 ID 的中英文、標點與換行逐字相符。",
+          "evidence": [
+            "journey/Q36/design.json",
+            "journey/Q36/access.json",
+            "journey/Q36/reload-file.json",
+            "journey/Q36/access-again.json",
+            "journey/Q36/transfer.json",
+            "details/Q36/parsed.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Change review_design label to Copy review without changing its DOT ID, retaining the associated note and leaving review_access unchanged.",
+          "status": "passed",
+          "actual": "在 Ace 內把 review_design 的 label 改為 Copy review，另添中英文來源註解。圖中 review_access 仍名 Review，兩節點的 ID 與筆記均如原先。",
+          "evidence": [
+            "journey/Q36/relabel.png",
+            "journey/Q36/access-again.png",
+            "journey/Q36/transfer.json",
+            "details/Q36/parsed.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Preserve the original editor undo and redo, find/replace, settings, supported engines and layout behavior while the new reading features are used.",
+          "status": "passed",
+          "actual": "Ace Ctrl+Z 復原語法錯誤，Ctrl+Shift+Z 重現。Ctrl+F 找到 Copy review，Ctrl+H 換成 Copy ready 後重繪，Ctrl+, 關閉再開啟行號。Raw 可切回預覽。原版十種引擎均實測；無座標稿的 nop、nop2 各繪 1 線，patchwork 0 線，與原版一致。以實際下載的 xdot 帶座標重試 nop、nop2，兩者都繪 8 點 9 邊。",
+          "evidence": [
+            "details/Q36/events.json",
+            "details/Q36/undo.png",
+            "details/Q36/redo.png",
+            "details/Q36/find.png",
+            "details/Q36/replace-result.png",
+            "details/Q36/raw.png",
+            "details/Q36/preview.png",
+            "details/Q36/output.xdot",
+            "compat/Q36/settings-1440.json",
+            "compat/Q36/positioned-1440.json",
+            "compat/baseline/engines.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Reopen the saved graph at the same viewport with its notes, selected node and defined reading view preserved; editing malformed DOT and returning to valid DOT must not discard the saved notes.",
+          "status": "passed",
+          "actual": "重開已存網址或工作檔時回到 1.1011 的閱讀視圖。直接開首頁回示例。同尺寸保留 Copy review、選取和兩則筆記。輸入不完整邊後顯示語法錯誤，復原、重做再貼回有效 DOT，兩個 ID 均讀回精確原文。",
+          "evidence": [
+            "journey/Q36/zoom.png",
+            "journey/Q36/reopen.png",
+            "journey/Q36/reload-file.png",
+            "revisit/Q36/address-1440.png",
+            "revisit/Q36/link-1440.png",
+            "details/Q36/broken.png",
+            "details/Q36/repair.png",
+            "details/Q36/after-design.json",
+            "details/Q36/after-access.json",
+            "details/Q36/events.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Export the actual full handoff and import into a clean phone context; preserve complete DOT, both notes, selected node and a usable view of that reading position.",
+          "status": "passed",
+          "actual": "獨立解析實際工作檔與全新手機接手檔，完整 DOT、來源註解、兩則筆記及 review_design 選取正確。390×844 保留 zoom 1.1011 和正規化中心 (0.5, 0.5)，所選節點、相鄰流程、完整筆記及關係標頭皆可見。圖上字高約 8 px，細讀可用置中鍵。",
+          "evidence": [
+            "journey/Q36/transfer.json",
+            "journey/Q36/received.png",
+            "compat/Q36/file-390.json",
+            "compat/Q36/file-390-echo-transfer.json",
+            "compat/Q36/file-1440-echo-transfer.json",
+            "revisit/Q36/link-390.png",
+            "details/Q36/parsed.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Continue a node selection and note correction on the receiving device while retaining all graph nodes, edges, source comments and unaffected notes.",
+          "status": "passed",
+          "actual": "手機轉到 review_access，將原文加上第三行「已交接」，再選回 review_design 並匯出。獨立解析第二份工作檔，Access 只多指定一行，Design 原文、八個節點、九條邊、註解及整份 DOT 均精確一致。",
+          "evidence": [
+            "journey/Q36/phone-access.png",
+            "journey/Q36/phone-revised.png",
+            "journey/Q36/phone-design.png",
+            "journey/Q36/phone-transfer.json",
+            "details/Q36/parsed.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Download SVG through the existing control and open it independently, verifying the current graph/labels and unchanged node/edge relationships.",
+          "status": "passed",
+          "actual": "從原下載入口存 SVG，另頁開啟。XML 依節點 title、text 與 edge title 配對，全數 8 個 ID、兩個 Review 的新舊標籤、9 條有向邊及 revise 相符。第一次擷取無障礙樹等待 HTML body 逾時，已另存開圖證據，改用文件根重測成功。",
+          "evidence": [
+            "journey/Q36/steps.json",
+            "journey/Q36/output.svg",
+            "revisit/Q36/svg-opened.png",
+            "details/Q36/output.svg",
+            "details/Q36/svg-opened.png",
+            "details/Q36/parsed.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "Download PNG and open it independently; preserve the existing share/presentation and engine controls, with a visible way to reach the original editor on phone.",
+          "status": "failed",
+          "actual": "PNG 真下載後另頁可讀 Copy review、Review 和回圈。原版壓縮網址可開，Copy link 可回讀，手機能從一般模式進入 Ace，show-* 引擎及格式選項可見。原版範例為 presentation=editable,hide-options,show-download。範例保留 Download 及節點列，hide-options 一併隱藏了 editable 指定的 DOT 編輯切換。",
+          "evidence": [
+            "details/Q36/output.png",
+            "details/Q36/png-opened.png",
+            "compat/Q36/sharing-1440.json",
+            "compat/Q36/sharing-1440.dot",
+            "compat/Q36/legacy-1440.json",
+            "compat/Q36/legacy-1440-editable.png",
+            "matrix/Q36/320x480/editor.png",
+            "details/Q36/parsed.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Operate the supplied graph, relation inspection, note editing and handoff at all five viewports; selected-node context and next operation remain legible after a committed edit without reviewer scrolling back.",
+          "status": "passed",
+          "actual": "五尺寸各以原稿追 Print queue 和 revise 返回，寫入指定筆記，交接至同尺寸全新環境，檔案與筆記五次皆完整。320×480 關係卡片在底部截斷，圖中仍清楚顯示 Draft、選取 Review、Print queue 及回修方向；完整 ID、雙語筆記、Undo、Share 均可直接操作。",
+          "evidence": [
+            "matrix/Q36/1440x900/events.json",
+            "matrix/Q36/390x844/events.json",
+            "matrix/Q36/320x568/events.json",
+            "matrix/Q36/390x640/events.json",
+            "matrix/Q36/320x480/events.json",
+            "screens/Q36/320x480-edited.png",
+            "screens/Q36/320x568-edited.png",
+            "matrix/Q36/320x480/saved.png",
+            "matrix/Q36/320x480/received.png",
+            "details/Q36/parsed.json"
+          ]
+        }
+      ]
+    }
+  }
+}

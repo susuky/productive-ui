@@ -1,0 +1,20 @@
+{
+  "startedAt": "2026-12-13T00:43:21Z",
+  "endedAt": "2026-12-13T00:53:10Z",
+  "observedWorkingSeconds": 589,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "checks": [
+    "Baseline Chrome screenshots at 390x844 and 1366x840. First build hid mobile Undo and overflowed by 2 px. Both corrected.",
+    "Final guide browser audit and visual review at 390x844 and 1440x900 passed. See output/audit2.",
+    "First touch drag was cancelled by browser scroll. Preserved the touch target through selection. Successful retest includes touch jitter, drag, cancel, named overlap and single-step undo. See output/trial.log, output/debug.log, output/review.md and output/v4.log.",
+    "Playwright passed picker, same-name date disambiguation, 1 mm movement, exact position and size, adjacent versus overlapping edges, rotation, live text, invalid size and save/reload on Spare.",
+    "Passed isolated-context export/import/export with all 14 labels on two sheets, invalid import, import undo and storage failure. Both standalone SVG downloads passed. Print button invoked beforeprint. Both browser PDFs measured one page A4.",
+    "Resolved initial HTTP 404 with inline icon. Seven additional widths passed with no horizontal overflow or console errors. Shortest screen scrolls vertically. Blank-paper scrolling, reduced-height editing and desktop mouse drag with keyboard undo passed in output/extra.log."
+  ],
+  "interventions": [
+    "Before the first runner UTC reading, the absolute cwd request was rejected as INVALID_ARGUMENT. Observed call duration 3.201 s. Retried with project-relative cwd. Original response and timestamps in output/host-response.json. No queued status was observed."
+  ]
+}

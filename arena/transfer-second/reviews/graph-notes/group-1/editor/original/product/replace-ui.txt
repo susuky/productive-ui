@@ -1,0 +1,127 @@
+- button "◀"
+- textbox: review_design [label="Copy review"]
+- text: "digraph exhibit { // Exhibit reading route — 保 留 校 樣 2026 graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Copy review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label=\"revise\"] print_queue -> install intake -> review_access review_access -> install install -> open open -> archive }"
+- textbox "Search for": Copy review
+- text: All
+- textbox "Replace with"
+- text: "Replace All - 1 of 1 .*Aa\\bS ⋮ Engine:"
+- combobox "Engine:":
+  - option "circo"
+  - option "dot" [selected]
+  - option "fdp"
+  - option "nop"
+  - option "nop2"
+  - option "neato"
+  - option "sfdp"
+  - option "twopi"
+  - option "osage"
+  - option "patchwork"
+- text: "Format:"
+- combobox "Format:":
+  - option "svg" [selected]
+  - option "png"
+  - option "json"
+  - option "xdot"
+  - option "plain"
+  - option "ps"
+- checkbox "Show raw output"
+- text: Show raw output
+- link "Download":
+  - /url: data:image/svg+xml;charset=utf-8,…
+- button "Share"
+- link:
+  - /url: https://github.com/dreampuf/GraphvizOnline
+- img: Design Access Intake Draft Review Copy review Print queue revise Install Open Archive
+
+ 0
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+digraph exhibit {
+  // Exhibit reading route — 保留校樣 2026
+  graph [rankdir=LR]
+  intake [label="Intake"]
+  draft [label="Draft"]
+  subgraph cluster_design {
+    label="Design"
+    review_design [label="Copy review"]
+    print_queue [label="Print queue"]
+  }
+  subgraph cluster_access {
+    label="Access"
+    review_access [label="Review"]
+  }
+  install [label="Install"]
+  open [label="Open"]
+  archive [label="Archive"]
+  intake -> draft
+  draft -> review_design
+  review_design -> print_queue
+  print_queue -> review_design [label="revise"]
+  print_queue -> install
+  intake -> review_access
+  review_access -> install
+  install -> open
+  open -> archive
+}
+All
+ReplaceAll
+-
+1 of 1
+.*Aa\bS
+Engine:
+circo
+dot
+fdp
+nop
+nop2
+neato
+sfdp
+twopi
+osage
+patchwork
+Format:
+svg
+png
+json
+xdot
+plain
+ps
+Show raw output
+Download
+Design
+Access
+Intake
+Draft
+Review
+Copy review
+Print queue
+revise
+Install
+Open
+Archive

@@ -1,0 +1,84 @@
+esign -> print_queue
+  print_queue -> review_design [label="revise"]
+  print_queue -> install
+  intake -> review_access
+  review_access -> install
+  install -> open
+  open -> archive
+}
+Design
+Access
+Intake
+Draft
+Review
+Review
+Print queue
+revise
+Install
+Open
+Archive
+−
+Fit
++
+Nodes
+8
+Notes
+0
+Intake
+intake
+Draft
+draft
+Review
+Design · review_design
+Print queue
+Design · print_queue
+Review
+Access · review_access
+Install
+install
+Open
+open
+Archive
+archive
+initial graph and 8 nodes
+Review
+Design · review_design
+Direct
+2 hops
+All paths
+×
+Incoming 2
+Outgoing 1
+Both
+←
+Draft
+draft
+←
+Print queue
+Design · print_queue
+revise
+→
+Print queue
+Design · print_queue
+Notes 0
+Save note
+cycle traversal and directed adjacency
+isolated notes and reload
+workspace { zoom: 1.350000023841858, x: 403, y: 96 } review_access all {
+  review_design: [ 'First review — 確認 <tag>' ],
+  review_access: [ 'Access review' ]
+}
+invalid workspace held
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 2
+
+    at module.exports (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/runs/r30/output/test.cjs:57:9)
+    at async Server.<anonymous> (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/runs/r30/output/run.cjs:35:9) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 2,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

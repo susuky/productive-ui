@@ -1,0 +1,49 @@
+Phone taps on the printed text, motif and date select the correct pass for March 20 or March 21.
+Phone zoom survives nudge and Undo. Touching edges pass. A 0.1 mm overlap flags both passes, cycles between them, and the safe-area warning clears through Undo.
+Chromium touch input ignores a 3 px slip. A multi-step drag moves just the second pass and Undo restores the full project.
+Edited text, date, decimal position, size and rotation persisted through sheet switching, Save and reload. The other 8 Front stickers and all 5 Spare stickers are unchanged.
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    '210mm',
+    '297mm',
+    '0 0 210 297',
+    9,
+    'translate(109.125 12.25) rotate(-3.25 44.125 24.875)',
++   '2027-03-28',
+-   'Pink pass 繁體 & <A>',
+    0
+  ]
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/runs/r34/output/flow.cjs:101:9
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/runs/r34/output/run.cjs:23:4) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    '210mm',
+    '297mm',
+    '0 0 210 297',
+    9,
+    'translate(109.125 12.25) rotate(-3.25 44.125 24.875)',
+    '2027-03-28',
+    0
+  ],
+  expected: [
+    '210mm',
+    '297mm',
+    '0 0 210 297',
+    9,
+    'translate(109.125 12.25) rotate(-3.25 44.125 24.875)',
+    'Pink pass 繁體 & <A>',
+    0
+  ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

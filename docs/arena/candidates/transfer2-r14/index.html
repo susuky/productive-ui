@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>Graphviz Online</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="workspace.css">
+</head>
+
+<body>
+  <header>
+    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <path d="M6 7L21 13 6 22V7"/><g fill="white"><circle cx="6" cy="6" r="4"/><circle cx="6" cy="22" r="4"/><circle cx="21" cy="14" r="5" fill="currentColor"/></g></svg>Graphviz <span>Online</span></div>
+    <div id="editor-toggle"><button id="toggle-btn" title="Toggle DOT editor" aria-controls="editor-pane"><i data-icon="code"></i>DOT</button></div>
+    <button id="tools" aria-expanded="false"><i data-icon="settings"></i>Layout</button>
+    <div id="options">
+      <label id="engine">
+        Engine
+        <select>
+          <option>circo</option>
+          <option selected="">dot</option>
+          <option>fdp</option>
+          <option>nop</option>
+          <option>nop2</option>
+          <option>neato</option>
+          <option>sfdp</option>
+          <option>twopi</option>
+          <option>osage</option>
+          <option>patchwork</option>
+        </select>
+      </label>
+
+      <label id="format">
+        Format
+        <select>
+          <option selected="">svg</option>
+          <option>png</option>
+          <option>json</option>
+          <option>xdot</option>
+          <option>plain</option>
+          <option>ps</option>
+        </select>
+      </label>
+
+      <label id="raw" class="disabled">
+        <input type="checkbox" disabled=""> Raw SVG
+      </label>
+
+
+      <label><a href="#" id="download"><i data-icon="download"></i>Download</a></label>
+      <div><a id="github-link" aria-label="Graphviz Online on GitHub" href="https://github.com/dreampuf/GraphvizOnline"></a></div>
+    </div>
+    <div class="file-actions"><button id="open-file"><i data-icon="folder"></i>Open</button>
+      <input hidden id="import" type="file" accept=".json,.dot,.gv,text/plain,application/json">
+      <button id="share" class="primary"><i data-icon="share"></i>Share</button>
+    </div>
+  </header>
+  <main>
+    <div id="editor-pane">
+      <div class="source-head"><strong id="filename">exhibit.dot</strong><span id="location"></span></div>
+      <pre id="editor">digraph exhibit {
+  graph [rankdir=LR]
+  intake [label="Intake"]
+  draft [label="Draft"]
+  subgraph cluster_design {
+    label="Design"
+    review_design [label="Review"]
+    print_queue [label="Print queue"]
+  }
+  subgraph cluster_access {
+    label="Access"
+    review_access [label="Review"]
+  }
+  install [label="Install"]
+  open [label="Open"]
+  archive [label="Archive"]
+
+  intake -&gt; draft
+  draft -&gt; review_design
+  review_design -&gt; print_queue
+  print_queue -&gt; review_design [label="revise"]
+  print_queue -&gt; install
+  intake -&gt; review_access
+  review_access -&gt; install
+  install -&gt; open
+  open -&gt; archive
+}
+</pre>
+    </div>
+    <div id="splitter"></div>
+    <div id="review-pane">
+      <div class="bar">
+        <button id="choose" aria-haspopup="dialog"><i data-icon="search"></i><span>Find node</span><kbd>/</kbd></button>
+        <span id="stats"></span>
+        <button id="notes-open"><i data-icon="note"></i>Notes <span id="note-count">0</span></button>
+      </div>
+      <div id="canvas">
+        <div id="review"><div id="error" role="alert"></div></div>
+        <div id="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="fit" title="Fit graph" aria-label="Fit graph"><i data-icon="fit"></i></button><button id="plus" aria-label="Zoom in">+</button></div>
+        <button id="to-svg" hidden>View interactive SVG</button>
+      </div>
+      <section id="index" aria-label="Node list"></section>
+      <section hidden id="inspector" aria-label="Node inspector">
+        <div class="panel-head">
+          <button id="back" aria-label="Previous node"><i data-icon="back"></i></button>
+          <button id="forward" aria-label="Next node"><i data-icon="forward"></i></button>
+          <div id="identity" aria-live="polite"></div>
+          <button id="clear" aria-label="Clear selection" title="Clear selection (Escape)"><i data-icon="close"></i></button>
+        </div>
+        <div id="panel-body">
+          <div id="relations">
+            <div class="row">
+              <div class="segmented" id="direction"><button data-direction="both">Both</button><button data-direction="up">Upstream</button><button data-direction="down">Downstream</button></div>
+              <select id="depth" aria-label="Trace depth"><option value="direct">Direct</option><option value="all">All paths</option></select>
+            </div>
+            <div id="lists"></div>
+          </div>
+          <div id="writing">
+            <div class="row"><label for="note">Node note</label><small id="saved" role="status"></small><button id="remove">Delete</button><button id="save">Save note</button></div>
+            <textarea id="note" placeholder="Write a note for this node…" spellcheck="true"></textarea>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="status" role="status"></div>
+  <dialog id="picker">
+    <div class="row"><h2 id="picker-heading">Find node</h2><button data-close aria-label="Close"><i data-icon="close"></i></button></div>
+    <input id="query" type="search" placeholder="Search labels, DOT IDs or notes" aria-label="Search nodes and notes">
+    <div id="matches"></div>
+  </dialog>
+  <dialog id="sharing">
+    <div class="row"><h2>Share graph</h2><button data-close aria-label="Close"><i data-icon="close"></i></button></div>
+    <div class="segmented" id="share-mode"><button data-mode="workspace" aria-pressed="true">With notes &amp; view</button><button data-mode="dot" aria-pressed="false">DOT only</button></div>
+    <p id="summary"></p>
+    <div class="row"><input id="shareurl" readonly aria-label="Share URL"><button id="copy" class="primary">Copy link</button></div>
+    <button id="export"><i data-icon="download"></i><span>Download workspace (.json)</span></button>
+    <button id="shorten" hidden>Get short URL via is.gd</button>
+    <p id="notice" role="alert"></p>
+  </dialog>
+  <script src="ace/ace.js" type="text/javascript" charset="utf-8"></script>
+  <script src="lz-string.min.js"
+    integrity="sha512-qtX0GLM3qX8rxJN1gyDfcnMFFrKvixfoEOwbBib9VafR5vbChV5LeE5wSI/x+IlCkTY5ZFddFDCCfaVJJNnuKQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="viz-global.js"></script>
+  <script src="svg-pan-zoom.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="hammer.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="workspace.js"></script>
+  <script src="main.js" type="text/javascript" charset="utf-8"></script>
+</body>
+
+</html>

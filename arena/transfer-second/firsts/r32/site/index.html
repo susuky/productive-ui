@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Riverside Club Meet · Heat sheets</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="source.js"></script>
+<script defer src="meet.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10q7 0 7 8"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></symbol>
+<symbol id="transfer" viewBox="0 0 24 24"><path d="M7 19V4M2 9l5-5 5 5M17 5v15m-5-5 5 5 5-5"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 4v6h-6M4 20v-6h6M4 9a8.3 8.3 0 0 1 16 1M20 15a8.3 8.3 0 0 1-16-1"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 7h17l-4-4m5 14H4l4 4"/></symbol>
+<symbol id="pencil" viewBox="0 0 24 24"><path d="m15 5 4 4m-16 12 5-1L21 7a2.9 2.9 0 0 0-4-4L4 16z"/></symbol>
+<symbol id="scratch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 15v5h16v-5"/></symbol>
+</svg>
+<header>
+<div class="wrap top">
+<div class="identity">
+<svg class="mark" aria-hidden="true" viewBox="0 0 56 47"><circle cx="42" cy="15" r="6" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11 21 4l15 13-12 11m7-15L16 26" /><path d="M3 27q6 5 12 0t12 0 12 0 12 0M3 38q6 5 12 0t12 0 12 0 12 0"/></g></svg>
+<div><h1>Riverside Club Meet</h1><time datetime="2027-03-20">Saturday, March 20, 2027</time></div>
+</div>
+<div class="actions">
+<span id="saved" role="status"></span>
+<button id="back" disabled><svg><use href="#undo"/></svg>Undo</button>
+<button id="files"><svg><use href="#transfer"/></svg>Export / Import</button>
+<button id="paper"><svg><use href="#print"/></svg>Print<span class="wide"> heat sheets</span></button>
+</div>
+</div>
+</header>
+<main class="wrap">
+<div class="bar">
+<nav id="events" aria-label="Events"></nav>
+<div class="utility"><button id="entries"><svg><use href="#list"/></svg>Entries</button><button id="seed"><svg><use href="#refresh"/></svg>Reseed</button></div>
+</div>
+<section id="sheets" aria-label="Heat sheets"></section>
+<section id="extras"></section>
+</main>
+<dialog aria-labelledby="heading" id="panel"></dialog>
+<div id="message" role="status"></div>
+<div id="printed"></div>
+</body>
+</html>

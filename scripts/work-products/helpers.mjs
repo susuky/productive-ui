@@ -28,6 +28,7 @@ export async function open(name,width=1440,height=900){
  const ctx=await browser.newContext({viewport:{width,height},hasTouch:width<600})
  const p=await ctx.newPage()
  p.setDefaultTimeout(3500)
+ p.setDefaultNavigationTimeout(30000)
  p.on('pageerror',e=>{console.log(e.message);errors.push(e.message)})
  await p.goto(productOrigin+'/apps/'+name+'/')
  await p.evaluate(async()=>{await document.fonts.ready;await navigator.serviceWorker.ready})
