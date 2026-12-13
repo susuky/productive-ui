@@ -1,0 +1,52 @@
+const assert=require('node:assert/strict')
+const run=require('./browser.cjs')
+const make=(id,rate,i)=>({id:'meter-'+id+'-'+i,meterId:id,at:new Date(Date.UTC(2024,1,27+i,15,11)).toISOString().slice(0,16),kWh:rate,note:''})
+const series=(id,values)=>values.map((r,i)=>make(id,r,i))
+const seed=async(p,data)=>{
+  await p.evaluate(d=>localStorage.setItem('meter-log-v1',JSON.stringify(d)),data)
+  await p.reload()
+}
+run(async open=>{
+  const p=await open(320,600)
+  const meters=['A','B','C','D'].map(id=>({name:'Studio',id}))
+  const readings=[
+    ...series('A',[0,10,20,30,50,55,75.001]),
+    ...series('B',[0,1,1000,1001]),
+    ...series('C',[0,0.001,0.003,0.004,0.012]),
+    ...series('D',[100,200,300,400,500,600,610,620,630,640,665])
+  ]
+  const localized={meters,readings}
+  await seed(p,localized)
+  const flags=()=>p.locator('#entries tr').evaluateAll(rows=>rows.map(row=>row.className))
+  assert.deepEqual(await flags(),['high','','','','','',''])
+  await p.tap('#help')
+  assert.match(await p.innerText('#method'),/median/)
+  await p.tap('#method [data-close]')
+  await p.selectOption('#meter','B')
+  assert.deepEqual(await flags(),['','','',''])
+  await p.selectOption('#meter','C')
+  assert.deepEqual(await flags(),['high','','','',''])
+  await p.selectOption('#meter','D')
+  await p.tap('.column:last-child')
+  assert.match(await p.innerText('#details'),/10.000 kWh\/day \(median of the previous 7 positive intervals\)/)
+  await p.tap('#detail [data-close]')
+  console.log('PASS exact thresholds, leap-day, .001 kWh, minimum history, 7-positive rolling median, mobile help & bar')
+  await p.tap('#filesButton')
+  const [chooser]=await Promise.all([p.waitForEvent('filechooser'),p.tap('#open')])
+  const many=series('A',Array(1050).fill(1.001))
+  await chooser.setFiles({name:'readings.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({meters,readings:many}))})
+  await p.tap('#replace [value=replace]')
+  await p.waitForFunction(()=>document.querySelector('#count').textContent==='1050')
+  assert.equal(await p.innerText('#flagCount'),'1049')
+  const info=await p.evaluate(()=>[document.body.scrollWidth,innerWidth,...Array.from(document.querySelectorAll('.historyTools > *')).map(n=>[n.textContent.trim(),n.getBoundingClientRect().x,n.offsetWidth])])
+  console.log('Long list layout',JSON.stringify(info))
+  await p.screenshot({path:'output/many-320.png'})
+  assert.equal(info[0],info[1])
+  await p.locator('#entries tr').last().locator('button').tap()
+  await p.tap('#remove')
+  await p.tap('#undo')
+  await p.waitForFunction(()=>document.querySelector('#count').textContent==='1050')
+  assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('meter-log-v1')).readings),many)
+  console.log('PASS native mobile JSON picker, 1,050 entries, last-row delete/undo, no page overflow')
+  await p.close()
+})

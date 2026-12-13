@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-13T15:24:46Z",
+  "endedAt": "2026-12-13T15:38:39Z",
+  "observedWorkingSeconds": 833,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Passed node --check site/log.js. Headless Chromium loaded site at a nested local HTTP path. No external requests or uncaught page errors in the completed test runs.",
+    "Passed all 8 output/verify.cjs scenarios on the final version. Checked original sample, unsorted same-name meters, first reading, flat and falling totals, DST property time, minute to multi-day intervals, daily normalization, high/low flags, filtered navigation and empty logs.",
+    "Passed keyboard and touch edits, interval detail endpoint editing, both adjacent previews, insert, duplicate rejection, reorder, move, delete, undo, cancel, reload, new meters, invalid totals, JSON validation/confirmation/cancel/undo, and exact six-column UTF-8 CSV with quotes and newlines.",
+    "Passed output/edge.cjs. Checked exact cutoffs, leap day, 0.001 kWh, minimum history, rolling median, help, chart navigation, mobile JSON file picker and deleting then restoring the oldest of 1050 readings.",
+    "Passed output/stress.cjs. Checked layout with long names and IDs, multiline notes and large rates at 320, 390, 500, 680, 791, 820, 960, 1076 and 1440 CSS px, including details and editor at 320 and 390. output/views.cjs captured sample layouts at 320, 390, 800, 950 and 1360. Final log in output/final-checks.txt."
+  ],
+  "failures": [
+    "Initial test helper assumed an interval button on the first reading. Two checks failed in output/verify-first.txt. Fixed the helper and reran successfully.",
+    "Initial narrow-screen stress check found overlapping large chart labels and a 9px toolbar overhang. See output/stress-first.txt and output/initial-stress-*.png. Fixed chart label formatting, toolbar spacing and long meter heading layout. Final checks passed.",
+    "A parallel screenshot review helper expected immediate image content from a queued request. Retrieved the final 320px view by following job status. No separable queue duration was available, so all elapsed time is counted as work."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": []
+}
