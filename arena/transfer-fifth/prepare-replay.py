@@ -80,4 +80,18 @@ if __name__ == "__main__":
             name = "group-" + str(group["group"])
             if (reviews / name).exists():
                 shutil.copytree(reviews / name, args.output / "review" / name)
-    print(json.dumps({"output": str(args.output), "groups": groups}))
+    adjusted = []
+    if args.task == "svg-palettes":
+        old_base = "path.resolve(base,'../../../../../arena/transfer-fifth/inputs/svg-palettes/app/dist/editor')"
+        new_base = "path.join(base,'original/app/dist/editor')"
+        for group in groups:
+            folder = args.output / "review" / ("group-" + str(group["group"]))
+            for name in ("baseline.cjs", "focus.cjs"):
+                target = folder / name
+                if target.exists():
+                    content = target.read_text()
+                    if old_base in content:
+                        target.write_text(content.replace(old_base, new_base))
+                        adjusted.append(str(target.relative_to(args.output)))
+    print(json.dumps({"output": str(args.output), "groups": groups,
+                      "baselinePathAdjustedInPreparedCopies": adjusted}))
