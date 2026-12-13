@@ -1,0 +1,595 @@
+--- a/docs/apps/mend/assets/app.js
++++ b/docs/apps/mend/assets/app.js
+@@ -5,9 +5,7 @@
+ const PEOPLE=[{id:'p1',name:'Priya Shah',initials:'PS',skill:'Electronics & small appliances'},{id:'p2',name:'Tom Bennett',initials:'TB',skill:'Cycles & mechanical repairs'},{id:'p3',name:'Marta Silva',initials:'MS',skill:'Textiles & sewing'},{id:'p4',name:'Elliot Green',initials:'EG',skill:'Woodwork & general repairs'}];
+ const SEED=[{"id":"s1","title":"Toasters & kettles","category":"Electrical","station":"Workbench 1","start":"09:30","end":"10:45","volunteers":["p1"],"notes":"Bring the multimeter and spare fuses."},{"id":"s2","title":"Clothes worth keeping","category":"Textiles","station":"Sewing corner","start":"10:00","end":"11:30","volunteers":["p3","p1"],"notes":"Two sewing machines ready. Hand-sewing kits on the shelf."},{"id":"s3","title":"Bikes back on the road","category":"Cycles","station":"Courtyard","start":"11:00","end":"12:30","volunteers":["p2"],"notes":"Punctures, brakes and gear checks."},{"id":"s4","title":"Chairs, stools & small fixes","category":"Woodwork","station":"Workbench 2","start":"12:30","end":"13:45","volunteers":["p4"],"notes":"Elliot will bring two clamps. Keep the oak stool for the 13:15 collection."},{"id":"s5","title":"Lamps & little electronics","category":"Electrical","station":"Workbench 1","start":"13:30","end":"14:45","volunteers":["p1","p4"],"notes":"Replacement plugs are in the green parts box."},{"id":"s6","title":"Last fixes & a second look","category":"Mixed repairs","station":"Main table","start":"14:45","end":"16:00","volunteers":["p2","p3","p4"],"notes":"Finish open repairs and leave a handover note for next month."}];
+ const INITIAL_HISTORY=[[{"id":"s1","title":"Toasters & kettles","category":"Electrical","station":"Workbench 1","start":"09:30","end":"10:45","volunteers":["p1"],"notes":"Bring the multimeter and spare fuses."},{"id":"s2","title":"Clothes worth keeping","category":"Textiles","station":"Sewing corner","start":"10:00","end":"11:30","volunteers":["p3","p1"],"notes":"Two sewing machines ready. Hand-sewing kits on the shelf."},{"id":"s3","title":"Bikes back on the road","category":"Cycles","station":"Courtyard","start":"11:00","end":"12:30","volunteers":["p2"],"notes":"Punctures, brakes and gear checks."},{"id":"s4","title":"Chairs, stools & small fixes","category":"Woodwork","station":"Workbench 2","start":"12:30","end":"13:45","volunteers":[],"notes":"Wood glue, clamps and a selection of screws."},{"id":"s5","title":"Lamps & little electronics","category":"Electrical","station":"Workbench 1","start":"13:30","end":"14:45","volunteers":["p1","p4"],"notes":"Replacement plugs are in the green parts box."},{"id":"s6","title":"Last fixes & a second look","category":"Mixed repairs","station":"Main table","start":"14:45","end":"16:00","volunteers":["p2","p3","p4"],"notes":"Finish open repairs and leave a handover note for next month."}]];
+-const KEY='mend-saturday-plan-v1';let sessions=structuredClone(SEED),history=structuredClone(INITIAL_HISTORY),selected=null,overlapsOnly=new URLSearchParams(location.search).get('overlaps')==='1',storageError=false,loadedSaved=false,lastChange=null;const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+-function readSaved(){try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved?.sessions?.length===6){sessions=saved.sessions;history=saved.history||[];loadedSaved=true}}catch(e){storageError=true}}
+-readSaved();
++const KEY='mend-saturday-plan-v1';let sessions=structuredClone(SEED),history=structuredClone(INITIAL_HISTORY),selected=null,overlapsOnly=new URLSearchParams(location.search).get('overlaps')==='1',storageError=false,lastChange=null;const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const viewParams=new URLSearchParams(location.search);
+ const openNotes=new Set((viewParams.get('notes')||'').split(',').filter(id=>sessions.some(s=>s.id===id)));
+ function rememberView(){
+@@ -19,7 +17,6 @@
+   window.history.replaceState(null,'',location.pathname+(query?'?'+query:'')+location.hash);
+ }
+ function conflicts(s,all=sessions){return all.filter(o=>o.id!==s.id&&s.start<o.end&&o.start<s.end).flatMap(o=>s.volunteers.filter(p=>o.volunteers.includes(p)).map(p=>({person:PEOPLE.find(x=>x.id===p),session:o})))}
+-function save(){try{localStorage.setItem(KEY,JSON.stringify({sessions,history}));storageError=false;updateSaveStatus();return true}catch(e){storageError=true;updateSaveStatus();$('#summary').textContent='Could not save.';return false}}
+ function peopleHTML(ids){return ids.length?ids.map(id=>{let p=PEOPLE.find(x=>x.id===id);return `<span class="person" data-person="${p.id}"><span class="avatar" aria-hidden="true">${p.initials}</span>${p.name}</span>`}).join(''):'<span class="unassigned">Needs a volunteer</span>'}
+ function render(){
+   const count=sessions.flatMap(s=>conflicts(s)).length/2;
+@@ -29,8 +26,8 @@
+   $('#coverage').innerHTML='<strong>'+covered+'/6</strong> covered';
+   $('#coverage').classList.toggle('understaffed',covered<6);
+   updateSaveStatus();
+-  $('#summary').textContent=storageError||draftStorageError?'Could not save. Your draft is kept.':sessions.filter(s=>!s.volunteers.length).length+' unstaffed · '+count+' '+(count===1?'overlap':'overlaps')+(draftIds().size?'':' · All changes saved');
+-  if(!storageError&&!draftStorageError&&lastChange)$('#summary').textContent=lastChange.message+' · Undo available';
++  $('#summary').textContent=storageError?'Could not save. Your draft is kept.':sessions.filter(s=>!s.volunteers.length).length+' unstaffed · '+count+' '+(count===1?'overlap':'overlaps')+(draftIds().size?'':' · All changes saved');
++  if(!storageError&&lastChange)$('#summary').textContent=lastChange.message+' · Undo available';
+   $('#undo').disabled=!history.length;
+   $('#day-time').textContent=clockText([...sessions].map(s=>s.start).sort()[0])+'–'+clockText([...sessions].map(s=>s.end).sort().at(-1));
+   const filter=$('#filter').value;
+@@ -55,7 +52,7 @@
+ const minutes = value => {const [h,m]=value.split(':').map(Number);return h*60+m};
+ const timeText = value => String(Math.floor(value/60)).padStart(2,'0')+':'+String(value%60).padStart(2,'0');
+ function editorDraft(){
+-  return {...sessions.find(s=>s.id===selected),start:$('#start').value,end:$('#end').value,
++  return {...sessions.find(s=>s.id===selected),...Object.fromEntries(EDIT_FIELDS.map(name=>[name,$('#'+name).value])),
+     volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};
+ }
+ function nearestOpenSlot(draft){
+@@ -117,15 +114,24 @@
+ const DRAFT_KEY='mend-session-drafts-v1',NOTE_DRAFT_KEY='mend-note-drafts-v1';
+ const EDIT_FIELDS=['title','station','start','end','notes'];
+ const sessionDrafts=new Map(),noteDrafts=new Map();
+-let draftStorageError=false,editorBase=null;
++let editorBase=null;
++// A resumed value belongs to this form only until it is withdrawn or replaced.
++// Never adopt a new draft from another tab in an already open editor.
++let inherited=new Set();
++function sameField(a,b){
++  return Array.isArray(a)?Array.isArray(b)&&a.length===b.length&&a.every(id=>b.includes(id)):a===b;
++}
++function followsSaved(name,value,base,draft,committed){
++  if(!inherited.has(name))return sameField(value,base)||sameField(value,committed);
++  if(sameField(value,draft))return false;
++  inherited.delete(name);
++  return true;
++}
+ function changedFields(draft,saved){
+   const changes={};
+   for(const name of EDIT_FIELDS)if(name in draft&&draft[name]!==saved[name])changes[name]=draft[name];
+-  if(draft.volunteers&&(draft.volunteers.length!==saved.volunteers.length||draft.volunteers.some(id=>!saved.volunteers.includes(id))))changes.volunteers=draft.volunteers;
++  if(draft.volunteers&&!sameField(draft.volunteers,saved.volunteers))changes.volunteers=draft.volunteers;
+   return changes;
+-}
+-function readDrafts(){
+-  setDrafts(JSON.parse(localStorage.getItem(DRAFT_KEY)||'[]'),JSON.parse(localStorage.getItem(NOTE_DRAFT_KEY)||'[]'));
+ }
+ function setDrafts(edits,notes){
+   sessionDrafts.clear();noteDrafts.clear();
+@@ -137,58 +143,102 @@
+     const saved=sessions.find(s=>s.id===id);if(saved&&note!==saved.notes)noteDrafts.set(id,note);
+   }
+ }
+-function migrateDrafts(){
+-  // Each old tab contributes its own unfinished records when it upgrades.
+-  for(const key of [DRAFT_KEY,NOTE_DRAFT_KEY]){
+-    const previous=sessionStorage.getItem(key);if(previous===null)continue;
+-    const current=new Map(JSON.parse(localStorage.getItem(key)||'[]'));
+-    for(const [id,value] of JSON.parse(previous))current.set(id,key===DRAFT_KEY?{...current.get(id),...value}:value);
+-    localStorage.setItem(key,JSON.stringify([...current]));sessionStorage.removeItem(key);
+-  }
+-  readDrafts();
+-}
+-// A tab can unload between asking for the lock and receiving it. Hand off
+-// only the commands still in flight, so a reload or another tab can finish them.
+-const pending=new Set(),pendingPrefix=KEY+'-pending-';
++// One transaction reads and updates the rota, its history and both draft editors.
++// Other tabs receive a notification, then read the same committed workspace.
++const pending=new Set(),updates=new BroadcastChannel(KEY);
++const opening=indexedDB.open(KEY,1);
++let db;
++opening.onupgradeneeded=()=>opening.result.createObjectStore('workspace');
++function workspaceData(){
++  return {sessions,history,sessionDrafts:[...sessionDrafts],noteDrafts:[...noteDrafts]};
++}
++function loadWorkspace(data){
++  sessions=data.sessions;history=data.history;
++  setDrafts(data.sessionDrafts,data.noteDrafts);
++}
++function migrateWorkspace(first){
++  const moved=[];
++  function take(storage,key){
++    const raw=storage.getItem(key);
++    if(raw===null)return;
++    const value=JSON.parse(raw);
++    moved.push([storage,key]);
++    return value;
++  }
++  if(first){
++    const saved=take(localStorage,KEY);
++    if(saved?.sessions?.length===6){sessions=saved.sessions;history=saved.history||[]}
++    setDrafts(take(localStorage,DRAFT_KEY)||[],take(localStorage,NOTE_DRAFT_KEY)||[]);
++  }
++  for(const [id,draft] of take(sessionStorage,DRAFT_KEY)||[])sessionDrafts.set(id,{...sessionDrafts.get(id),...draft});
++  for(const [id,text] of take(sessionStorage,NOTE_DRAFT_KEY)||[])noteDrafts.set(id,text);
++  return moved;
++}
++// During pagehide an asynchronous transaction can be cancelled. Hand off only
++// the queued commands synchronously, as in the previous localStorage version.
++const pendingPrefix=KEY+'-pending-';
+ addEventListener('pagehide',()=>{
+   if(!pending.size)return;
+   localStorage.setItem(pendingPrefix+crypto.randomUUID(),JSON.stringify([...pending]));
+   pending.clear();
+ });
+-function finishPending(key){
+-  const commands=JSON.parse(localStorage.getItem(key)||'[]');
+-  for(const command of commands)applyChange(command);
+-  localStorage.removeItem(key);
+-}
+-// Read the current schedule and drafts inside the same lock as the write.
+-function withWorkspace(work){
+-  function run(){
+-    readSaved();
+-    try{readDrafts()}catch{}
+-    work();
+-  }
+-  return navigator.locks?navigator.locks.request(KEY,run):run();
++function withWorkspace(done,command,initial=false){
++  if(!db){opening.addEventListener('success',()=>withWorkspace(done,command,initial),{once:true});return}
++  const tx=db.transaction('workspace','readwrite'),store=tx.objectStore('workspace');
++  const read=store.get('current');
++  let before,result,changed=false,moved=[],saved=false;
++  read.onsuccess=()=>{
++    const state=read.result;
++    before=state;
++    if(state)loadWorkspace(state);
++    if(initial)moved=migrateWorkspace(!state);
++    const apply=item=>{
++      const previous=sessions;
++      const outcome=applyChange(item);
++      if(sessions!==previous)saved=true;
++      setDrafts([...sessionDrafts],[...noteDrafts]);
++      changed=true;
++      return outcome;
++    };
++    for(const key of Object.keys(localStorage)){
++      if(!key.startsWith(pendingPrefix))continue;
++      for(const item of JSON.parse(localStorage.getItem(key)))apply(item);
++      moved.push([localStorage,key]);
++    }
++    if(command&&pending.delete(command))result=apply(command);
++    if(!state||changed||moved.length)store.put(workspaceData(),'current');
++    tx.commit();
++  };
++  tx.oncomplete=()=>{
++    for(const [storage,key] of moved)storage.removeItem(key);
++    storageError=false;
++    if(changed||moved.length)updates.postMessage(saved?sessions:null);
++    if(command)updateSaveStatus();
++    done?.(result);
++  };
++  tx.onabort=()=>{
++    if(before)loadWorkspace(before);
++    storageError=true;
++    if(command){pending.delete(command);done?.(false)}
++    render();
++  };
+ }
+ function changeWorkspace(command,done){
+   pending.add(command);
+-  withWorkspace(()=>{
+-    if(!pending.delete(command))return;
+-    const result=applyChange(command);
+-    if(done)done(result);
+-  });
++  withWorkspace(done,command);
+ }
+ function onSave(selector,submit){
+   const form=$(selector);
+   form.addEventListener('submit',event=>{
+     event.preventDefault();
+     if(event.isComposing)return;
+-    readSaved();refreshOpenEditors(sessions);
+-    submit(form);
++    refreshOpenEditors();
++    submit();
+   });
+ }
+ function draftIds(){return new Set([...sessionDrafts.keys(),...noteDrafts.keys()])}
+ function updateSaveStatus(){
+-  const count=sessionDrafts.size+noteDrafts.size,status=$('#save-status'),failed=storageError||draftStorageError;
++  const count=sessionDrafts.size+noteDrafts.size,status=$('#save-status'),failed=storageError;
+   const full=document.createElement('span'),short=document.createElement('span');
+   full.className='save-full';short.className='save-short';
+   full.textContent=failed?'Changes not saved':count?count+' '+(count===1?'draft':'drafts')+' to finish':'Saved on this device';
+@@ -209,31 +259,37 @@
+   status.dataset.short=failed?'Not saved':count?count+' '+(count===1?'draft':'drafts'):'Saved';
+   status.dataset.state=failed?'error':count?'draft':'saved';
+ }
+-function storeDrafts(){
+-  // Keep only unfinished fields in both editors, including when a remote save matches a draft.
+-  setDrafts([...sessionDrafts],[...noteDrafts]);
+-  try{
+-    localStorage.setItem(DRAFT_KEY,JSON.stringify([...sessionDrafts]));
+-    localStorage.setItem(NOTE_DRAFT_KEY,JSON.stringify([...noteDrafts]));
+-    draftStorageError=false;updateSaveStatus();return true;
+-  }catch{draftStorageError=true;updateSaveStatus();return false}
+-}
+ function applyChange(command){
+   const {type,id,value}=command;
+   const current=sessions.find(s=>s.id===id);
+   if(type==='sessionDraft'||type==='noteDraft'){
+     const drafts=type==='sessionDraft'?sessionDrafts:noteDrafts;
+-    if(value===undefined)drafts.delete(id);
+-    else drafts.set(id,value);
+-    return storeDrafts();
+-  }
+-  const before=sessions,beforeHistory=history;
++    if(type==='sessionDraft'&&command.discard){
++      const draft=drafts.get(id);
++      for(const [name,previous] of Object.entries(command.discard)){
++        if(sameField(draft?.[name],previous))delete draft[name];
++      }
++    }else if(type==='noteDraft'&&'discard' in command){
++      if(drafts.get(id)===command.discard)drafts.delete(id);
++    }else if(value===undefined)drafts.delete(id);
++    else drafts.set(id,type==='sessionDraft'?{...drafts.get(id),...value}:value);
++    return true;
++  }
++  const before=sessions;
+   if(type==='open'){
+     sessions=value.sessions;history=value.history;
+   }else if(type==='undo'){
+     if(!history.length)return;
+     sessions=history.at(-1);history=history.slice(0,-1);
+   }else{
++    // A queued save can outlive a withdrawal or miss an intervening commit.
++    const previous=history.at(-1)?.find(s=>s.id===id);
++    for(const name of Object.keys(value||{})){
++      const draft=type==='note'?noteDrafts.get(id):sessionDrafts.get(id)?.[name];
++      const changedElsewhere=command.base&&!sameField(command.base[name],current[name]);
++      const completed=changedElsewhere&&draft===undefined&&sameField(value[name],previous?.[name]);
++      if(completed||(command.inherited?.includes(name)&&!sameField(value[name],draft)))delete value[name];
++    }
+     const updated={...current,...value};
+     if(type==='assign'){
+       const {person,cover}=command;
+@@ -249,13 +305,11 @@
+         updated[name]=value[name].trim();
+       }
+     }
+-    if(!Object.keys(changedFields(updated,current)).length){storeDrafts();return}
++    if(!Object.keys(changedFields(updated,current)).length)return;
+     sessions=sessions.map(s=>s.id===id?updated:s);
+     history=[...history,before].slice(-20);
+   }
+-  if(!save()){sessions=before;history=beforeHistory;return false}
+   if(type==='open')setDrafts(value.sessionDrafts,value.noteDrafts);
+-  storeDrafts();
+   return true;
+ }
+ function rememberDraft(type,id,value,message){
+@@ -263,24 +317,32 @@
+     if(!stored)$(message).textContent='Draft kept here. This device could not store it for a reload.';
+   });
+ }
+-function refreshOpenEditors(incoming){
++// A delayed notification can confirm that our edit was saved. Only display
++// values from the latest transaction, even after several edits in another tab.
++function refreshOpenEditors(committed){
+   if($('#editor').open&&editorBase){
+-    const next=incoming.find(s=>s.id===selected);
++    const next=sessions.find(s=>s.id===selected),saved=committed?.find(s=>s.id===selected);
+     if(next){
+       const checked=[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value);
+-      const unchanged=checked.length===editorBase.volunteers.length&&checked.every(id=>editorBase.volunteers.includes(id));
+-      for(const name of EDIT_FIELDS){const field=$('#'+name);if(field.value===editorBase[name])field.value=next[name]}
+-      if(unchanged)for(const field of document.querySelectorAll('[name=volunteer]'))field.checked=next.volunteers.includes(field.value);
++      const draft=sessionDrafts.get(selected)||{};
++      const oldStart=$('#start').value,oldEnd=$('#end').value;
++      for(const name of EDIT_FIELDS){
++        const field=$('#'+name);
++        if(followsSaved(name,field.value,editorBase[name],draft[name],saved?.[name]))field.value=next[name];
++      }
++      if(followsSaved('volunteers',checked,editorBase.volunteers,draft.volunteers,saved?.volunteers)){
++        for(const field of document.querySelectorAll('[name=volunteer]'))field.checked=next.volunteers.includes(field.value);
++      }
+       editorBase=structuredClone(next);
+       $('#editor-heading').textContent=$('#title').value||next.title;
+       $('#editor-kicker').textContent=$('#station').value;
+-      availability();
++      if(oldStart!==$('#start').value||oldEnd!==$('#end').value)choices();else availability();
+     }
+   }
+   if($('#note-editor').open){
+-    const next=incoming.find(s=>s.id===noteSelected);
++    const next=sessions.find(s=>s.id===noteSelected),saved=committed?.find(s=>s.id===noteSelected);
+     if(next){
+-      if($('#note-text').value===noteBase)$('#note-text').value=next.notes;
++      if(followsSaved('notes',$('#note-text').value,noteBase,noteDrafts.get(noteSelected),saved?.notes))$('#note-text').value=next.notes;
+       noteBase=next.notes;
+       $('#note-heading').textContent=next.title;
+       $('#note-context').textContent=clockText(next.start)+'–'+clockText(next.end)+' · '+next.station;
+@@ -288,24 +350,25 @@
+   }
+ }
+ addEventListener('storage',event=>{
+-  if(event.storageArea!==localStorage)return;
+-  if(event.key?.startsWith(pendingPrefix)&&event.newValue){
+-    withWorkspace(()=>{finishPending(event.key);refreshOpenEditors(sessions);render()});return;
+-  }
+-  if(![KEY,DRAFT_KEY,NOTE_DRAFT_KEY].includes(event.key))return;
+-  try{if(event.key===KEY){readSaved();const update=JSON.parse(event.newValue||'null');refreshOpenEditors(update?.sessions||sessions);lastChange=null}readDrafts();updateSaveStatus();if(!$('#editor').open&&!$('#note-editor').open)render()}catch{}
+-});
+-function rememberEditorDraft(){
++  if(event.key?.startsWith(pendingPrefix)&&event.newValue)withWorkspace(()=>{refreshOpenEditors();render()});
++});
++updates.onmessage=event=>withWorkspace(()=>{
++  if(event.data)lastChange=null;
++  if(event.data||inherited.size)refreshOpenEditors(event.data);
++  updateSaveStatus();
++  if(!$('#editor').open&&!$('#note-editor').open)render();
++});
++function rememberEditorDraft(event){
+   if(!selected)return;
+-  const draft=Object.fromEntries(EDIT_FIELDS.map(name=>[name,$('#'+name).value]));
+-  draft.volunteers=[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value);
+-  const changes=changedFields(draft,editorBase||sessions.find(s=>s.id===selected));
++  const fields=event?[event.target.name==='volunteer'?'volunteers':event.target.id]:['start','end'];
++  const draft=editorDraft(),patch=Object.fromEntries(fields.map(name=>[name,draft[name]]));
+   $('#editor-heading').textContent=draft.title||sessions.find(s=>s.id===selected).title;
+-  rememberDraft('sessionDraft',selected,Object.keys(changes).length?changes:undefined,'#form-message');
++  for(const name of fields)inherited.delete(name);
++  rememberDraft('sessionDraft',selected,patch,'#form-message');
+ }
+ function openEditor(id,resume=false){
+-  readSaved();try{readDrafts()}catch{}
+   selected=id;const saved=sessions.find(s=>s.id===id),draft=sessionDrafts.get(id)||{},s={...saved,...draft};editorBase=structuredClone(saved);
++  inherited=new Set(Object.keys(draft));
+   for(const name of EDIT_FIELDS)$('#'+name).value=s[name];
+   $('#editor-heading').textContent=s.title||saved.title;
+   $('#editor-kicker').textContent=s.station;
+@@ -317,8 +380,8 @@
+   if(resumeField){const field=$('#'+resumeField);field.focus();field.scrollIntoView({block:'center'})}
+   else $('#editor-heading').focus();
+ }
++// A later blur fires change again and can overwrite another tab's newer draft.
+ $('#session-form').addEventListener('input',rememberEditorDraft);
+-$('#session-form').addEventListener('change',rememberEditorDraft);
+ $('#edit-session-name').onclick=()=>{
+   $('#session-details').open=true;const field=$('#title');
+   field.focus();field.select();field.scrollIntoView({block:'center'});
+@@ -359,14 +422,12 @@
+   if(b){const id=b.dataset.edit;openEditor(id,sessionDrafts.has(id))}
+ });
+ $('#close-editor').onclick=()=>withWorkspace(closeEditor);
+-$('#cancel-edit').onclick=()=>changeWorkspace({type:'sessionDraft',id:selected},closeEditor);
++$('#cancel-edit').onclick=()=>changeWorkspace({type:'sessionDraft',id:selected,discard:changedFields(editorDraft(),editorBase)},closeEditor);
+ $('#editor').addEventListener('cancel',e=>{e.preventDefault();withWorkspace(closeEditor)});
+ for(const input of [$('#start'),$('#end')])input.addEventListener('input',choices);
+-onSave('#session-form',element=>{
+-  const data=Object.fromEntries(new FormData(element));
+-  const form={...Object.fromEntries(EDIT_FIELDS.map(k=>[k,data[k]])),volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};
+-  const changes=changedFields(form,editorBase||sessions.find(s=>s.id===selected));
+-  changeWorkspace({type:'session',id:selected,value:changes},result=>{
++onSave('#session-form',()=>{
++  const changes=changedFields(editorDraft(),editorBase);
++  changeWorkspace({type:'session',id:selected,base:editorBase,value:changes,inherited:[...inherited]},result=>{
+     if(result===false){$('#form-message').textContent='Could not save.';$('#session-form button[type=submit]').textContent='Retry';return}
+     if(result?.fields){showTimeState({...sessions.find(s=>s.id===selected),...changes});$('#'+result.fields[0]).focus();return}
+     if(result)lastChange={ids:[selected],message:'Saved '+sessions.find(s=>s.id===selected).title};
+@@ -383,20 +444,20 @@
+   });
+ };
+ function download(content,type,name){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('.export').open=false}
+-$('#export-csv').onclick=()=>{readSaved();const cell=s=>'"'+String(s).replaceAll('"','""')+'"';const rows=[['Date','Start','End','Session','Workbench','Volunteers','Notes','Overlaps'],...[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>['2026-12-05',s.start,s.end,s.title,s.station,s.volunteers.map(id=>PEOPLE.find(p=>p.id===id).name).join('; '),s.notes,conflicts(s).map(c=>c.person.name+' / '+c.session.title).join('; ')])];download('﻿'+rows.map(r=>r.map(cell).join(',')).join(String.fromCharCode(13,10)),'text/csv;charset=utf-8','mend-saturday-rota.csv')};
+-$('#export-html').onclick=()=>{readSaved();const rows=[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>`<article><time>${clockText(s.start)}–${clockText(s.end)}</time><div><h2>${esc(s.title)}</h2><p>${esc(s.station)}</p><strong>${s.volunteers.map(id=>esc(PEOPLE.find(p=>p.id===id).name)).join(' · ')||'Needs a volunteer'}</strong><p>${esc(s.notes)}</p>${conflicts(s).length?`<p class="warning">Overlap: ${conflicts(s).map(c=>esc(c.person.name)+' also on '+esc(c.session.title)).join('; ')}</p>`:''}</div></article>`).join('');download(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mend — Saturday rota</title><style>body{max-width:850px;margin:30px auto;padding:0 20px;background:#f3f1e9;color:#243b32;font:16px/1.5 Arial,sans-serif}h1{font:42px/1.15 Georgia,serif;margin:10px 0}h1 span{font:20px Arial,sans-serif;color:#627065}header>p:first-child{font-size:12px;letter-spacing:1.2px}article{display:grid;grid-template-columns:130px 1fr;gap:20px;border-top:1px solid #b9c5b9;padding:24px 0;break-inside:avoid}h2{font-size:20px;margin:0}p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}time{font-weight:bold}.warning{color:#8a3c1b}@media(max-width:500px){article{grid-template-columns:1fr;gap:7px}h1{font-size:30px}h1 span{font-size:17px}body{margin:20px auto}article{padding:20px 0}}</style><header><p>MEND · SATURDAY ROTA</p><h1>5 December <span>2026</span></h1><p>Oakfield Community Hall · ${esc($('#day-time').textContent)}</p></header>${rows}<footer>Shared from Mend · ${new Date().toLocaleDateString('en-GB')}</footer></html>`,'text/html;charset=utf-8','mend-saturday-rota.html')};$('#print').onclick=()=>{$('.export').open=false;window.print()};
++$('#export-csv').onclick=()=>withWorkspace(()=>{const cell=s=>'"'+String(s).replaceAll('"','""')+'"';const rows=[['Date','Start','End','Session','Workbench','Volunteers','Notes','Overlaps'],...[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>['2026-12-05',s.start,s.end,s.title,s.station,s.volunteers.map(id=>PEOPLE.find(p=>p.id===id).name).join('; '),s.notes,conflicts(s).map(c=>c.person.name+' / '+c.session.title).join('; ')])];download('﻿'+rows.map(r=>r.map(cell).join(',')).join(String.fromCharCode(13,10)),'text/csv;charset=utf-8','mend-saturday-rota.csv')});
++$('#export-html').onclick=()=>withWorkspace(()=>{const rows=[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>`<article><time>${clockText(s.start)}–${clockText(s.end)}</time><div><h2>${esc(s.title)}</h2><p>${esc(s.station)}</p><strong>${s.volunteers.map(id=>esc(PEOPLE.find(p=>p.id===id).name)).join(' · ')||'Needs a volunteer'}</strong><p>${esc(s.notes)}</p>${conflicts(s).length?`<p class="warning">Overlap: ${conflicts(s).map(c=>esc(c.person.name)+' also on '+esc(c.session.title)).join('; ')}</p>`:''}</div></article>`).join('');download(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mend — Saturday rota</title><style>body{max-width:850px;margin:30px auto;padding:0 20px;background:#f3f1e9;color:#243b32;font:16px/1.5 Arial,sans-serif}h1{font:42px/1.15 Georgia,serif;margin:10px 0}h1 span{font:20px Arial,sans-serif;color:#627065}header>p:first-child{font-size:12px;letter-spacing:1.2px}article{display:grid;grid-template-columns:130px 1fr;gap:20px;border-top:1px solid #b9c5b9;padding:24px 0;break-inside:avoid}h2{font-size:20px;margin:0}p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}time{font-weight:bold}.warning{color:#8a3c1b}@media(max-width:500px){article{grid-template-columns:1fr;gap:7px}h1{font-size:30px}h1 span{font-size:17px}body{margin:20px auto}article{padding:20px 0}}</style><header><p>MEND · SATURDAY ROTA</p><h1>5 December <span>2026</span></h1><p>Oakfield Community Hall · ${esc($('#day-time').textContent)}</p></header>${rows}<footer>Shared from Mend · ${new Date().toLocaleDateString('en-GB')}</footer></html>`,'text/html;charset=utf-8','mend-saturday-rota.html')});$('#print').onclick=()=>{$('.export').open=false;window.print()};
+ 
+ $('#session-form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.isComposing)e.preventDefault()});
+ 
+ /* The list remains the reading surface; this editor is the direct handover path. */
+ let noteSelected=null,noteBase=null;
+ function openNoteEditor(id){
+-  readSaved();try{readDrafts()}catch{}
+   noteSelected=id;
+   const s=sessions.find(x=>x.id===id);noteBase=s.notes;
+   $('#note-heading').textContent=s.title;
+   $('#note-context').textContent=clockText(s.start)+'–'+clockText(s.end)+' · '+s.station;
+-  $('#note-text').value=noteDrafts.has(id)?noteDrafts.get(id):s.notes;
++  inherited=new Set(noteDrafts.has(id)?['notes']:[]);
++  $('#note-text').value=noteDrafts.get(id)??s.notes;
+   $('#note-message').textContent='';$('#note-form button[type=submit]').textContent='Save note';
+   $('#note-editor').showModal();
+   $('#note-text').focus();
+@@ -412,14 +473,15 @@
+ }
+ $('#note-text').addEventListener('input',()=>{
+   const value=$('#note-text').value;
++  inherited.delete('notes');
+   rememberDraft('noteDraft',noteSelected,value===noteBase?undefined:value,'#note-message');
+ });
+ $('#close-note').onclick=()=>withWorkspace(closeNoteEditor);
+-$('#cancel-note').onclick=()=>changeWorkspace({type:'noteDraft',id:noteSelected},closeNoteEditor);
++$('#cancel-note').onclick=()=>changeWorkspace({type:'noteDraft',id:noteSelected,discard:$('#note-text').value},closeNoteEditor);
+ $('#note-editor').addEventListener('cancel',e=>{e.preventDefault();withWorkspace(closeNoteEditor)});
+ onSave('#note-form',()=>{
+   const value=$('#note-text').value;
+-  changeWorkspace({type:'note',id:noteSelected,value:value===noteBase?{}:{notes:value}},saved=>{
++  changeWorkspace({type:'note',id:noteSelected,base:{notes:noteBase},value:value===noteBase?{}:{notes:value},inherited:[...inherited]},saved=>{
+     if(saved===false){
+       $('#note-message').textContent='Could not save.';$('#note-form button[type=submit]').textContent='Retry';return;
+     }
+@@ -482,7 +544,7 @@
+   overlapFeedback();
+ }
+ function openOverlap(source, other, person) {
+-  readSaved();overlapCover.clear();
++  overlapCover.clear();
+   overlapPair = [source, other].sort((a,b)=>sessions.find(s=>s.id===a).start.localeCompare(sessions.find(s=>s.id===b).start));
+   overlapPerson = PEOPLE.find(p=>p.id===person); overlapSource = source;
+   const pair = overlapPair.map(id=>sessions.find(s=>s.id===id));
+@@ -537,14 +599,8 @@
+   });
+ });
+ 
+-withWorkspace(()=>{
+-  try{
+-    migrateDrafts();
+-    for(const key of Object.keys(localStorage))if(key.startsWith(pendingPrefix))finishPending(key);
+-  }catch{}
+-  if(!loadedSaved)save();
+-  render();
+-});
++opening.onsuccess=()=>{db=opening.result;withWorkspace(render,null,true)};
++opening.onerror=()=>{storageError=true;render()};
+ 
+ // Carry the editable schedule, drafts and undo history to another device.
+ function currentView(){return {volunteer:$('#filter').value,overlapsOnly,openNotes:[...openNotes]}}
+@@ -554,10 +610,9 @@
+   rememberView();
+ }
+ function workspaceDocument(){
+-  readSaved();try{readDrafts()}catch{}
+-  return {format:'mend-workspace',version:1,sessions,history,sessionDrafts:[...sessionDrafts],noteDrafts:[...noteDrafts],view:currentView()};
+-}
+-$('#export-workspace').onclick=()=>download(JSON.stringify(workspaceDocument(),null,2)+'\n','application/json','mend-workspace.json');
++  return {format:'mend-workspace',version:1,...workspaceData(),view:currentView()};
++}
++$('#export-workspace').onclick=()=>withWorkspace(()=>download(JSON.stringify(workspaceDocument(),null,2)+'\n','application/json','mend-workspace.json'));
+ $('#open-workspace').onclick=()=>{$('.export').open=false;$('#workspace-file').click()};
+ let incomingWorkspace=null;
+ $('#workspace-file').onchange=async()=>{
+--- a/docs/apps/mend/index.html
++++ b/docs/apps/mend/index.html
+@@ -129,7 +129,7 @@
+   </dialog>
+   <input id="workspace-file" type="file" accept=".json,application/json" hidden>
+   <dialog id="workspace-dialog" aria-labelledby="workspace-title"><div class="dialog-head"><h2 id="workspace-title">Open workspace</h2></div><div class="note-body"><p id="workspace-message" role="status"></p></div><div class="dialog-foot"><div><button id="workspace-cancel" type="button">Cancel</button><button id="workspace-open" type="button" class="primary" disabled>Open workspace</button></div></div></dialog>
+-  <script src="assets/app.js?v=shared-saves"></script>
++  <script src="assets/app.js?v=resumed-workspace"></script>
+ <noscript><style>.header-actions,.workspace{display:none}</style><p class="worked">Enable JavaScript to edit the rota. <a href="handover.html">Read the worked example</a> or <a href="sample.json" download>download the starting workspace</a>.</p></noscript>
+ </body>
+ </html>
+--- a/docs/apps/mend/README.md
++++ b/docs/apps/mend/README.md
+@@ -16,7 +16,7 @@
+ 
+ ## Hand over an editable schedule
+ 
+-1. Click a note, expanding **Notes** first on phones. **Save note** commits the change. Closing with **×** keeps a draft for **Resume**. **Discard** removes the note draft. In the session editor, **Discard** removes that editor’s unfinished changes and keeps a separately edited handover note; **×** and Escape keep it. Use the session’s **Edit** button to change its time while a note is unfinished. The draft count and note button resume the note. Editing Session notes keeps the independent handover draft. Saving either editor keeps different unfinished text in the other; matching text is already saved. Open editors then follow subsequent saved changes to that text. Drafts for different sessions remain available across tabs. On HTTPS or localhost, two tabs can save a time and a handover note at the same moment, even for the same session. Undo restores one saved change at a time, in reverse order. Saving a form that already matches the rota leaves Undo unchanged.
++1. Open **Edit** or select a note. On phones, expand **Notes** first. **×** keeps a draft for **Resume**. **Discard** withdraws the draft you see. **Save** or **Save note** commits your changes. On HTTPS or localhost, other tabs keep their own unfinished edits. **Undo** reverses one saved change at a time.
+ 2. To transfer the work, choose **Files → Save workspace (.json)** and send that file privately to the next organiser. It includes all six sessions, undo history, unfinished session and note drafts, the current filters and expanded notes.
+ 3. On the other phone, choose **Files → Open workspace…**, select the file, review the preview and confirm replacement. Tap the draft count at the top to resume even when a filter hides the session. Save the note, reload and choose **Show all sessions** if the draft was outside the filter. **Undo** restores the preceding saved state.
+ 
+@@ -26,6 +26,6 @@
+ 
+ ## Run locally
+ 
+-Serve the Productive UI docs directory over HTTP and open /apps/mend/. In a preview mounted at /productive-ui/ use /productive-ui/apps/mend/. MEND keeps the schedule, undo history and unfinished drafts in local storage. Reopen MEND in the same browser profile to resume. Use the same URL to restore the filters and expanded notes.
++Serve the Productive UI docs directory over HTTP and open /apps/mend/. In a preview mounted at /productive-ui/ use /productive-ui/apps/mend/. MEND keeps the schedule, undo history and unfinished drafts in IndexedDB in this browser. Reopen MEND in the same browser profile to resume. Use the same URL to restore the filters and expanded notes.
+ 
+ [MEND source by susuky](https://github.com/susuky/productive-ui/tree/main/docs/apps/mend) · [Application source](assets/app.js) · [Original request](../../studies/current-input/continuation/TASK.md) · [MIT license](LICENSE)
+--- a/scripts/work-products/mend-test.mjs
++++ b/scripts/work-products/mend-test.mjs
+@@ -28,7 +28,7 @@
+  await reopened.goto(savedUrl);
+  const path=await download(reopened,'Save workspace (.json)','edited.json'),data=JSON.parse(await readFile(path,'utf8'));
+  assert.deepEqual(data,reloaded);
+- const restoredBrowser=await browser.newContext({viewport:{width,height},hasTouch:width<600,storageState:await context.storageState()});
++ const restoredBrowser=await browser.newContext({viewport:{width,height},hasTouch:width<600,storageState:await context.storageState({indexedDB:true})});
+  const tab=await restoredBrowser.newPage();tab.setDefaultTimeout(7000);tab.on('pageerror',e=>r.errors.push(e.message));
+  await tab.goto(savedUrl);
+  await press(tab,'Resume 1 draft');
+@@ -169,6 +169,86 @@
+   assert.deepEqual(r.errors,[]);await c.close();
+   r.checks.push('Adjacent mouse and Enter submissions preserve both saves and both undo steps on the same or different sessions. Saving an already synced form adds no undo step.');
+  }
++ if(width===1440){
++  r.sharedSessionDrafts=[];
++  for(const action of ['close','save','discard','revert']){
++   const c=await browser.newContext({viewport:{width,height}}),pages=await Promise.all([0,1,2].map(()=>c.newPage())),[a,b,z]=pages;
++   for(const page of pages){page.setDefaultTimeout(7000);page.on('pageerror',e=>r.errors.push(e.message));await page.goto(url)}
++   const get=async suffix=>JSON.parse(await readFile(await download(z,'Save workspace (.json)','shared-fields-'+action+'-'+suffix+'.json'),'utf8'));
++   await Promise.all([press(a,'Edit Toasters & kettles'),press(b,'Edit Toasters & kettles')]);await b.locator('#session-details summary').click();
++   await a.getByLabel('Starts',{exact:true}).fill('09:14');await a.keyboard.press('Tab');
++   await b.getByLabel('Workbench',{exact:true}).fill('Bench B');await b.keyboard.press('Tab');
++   assert.deepEqual(await get('pending'),{...original,sessionDrafts:[['s1',{start:'09:14',station:'Bench B'}]]});
++   const expected=structuredClone(original),draft={start:'09:14',station:'Bench B'};
++   if(action==='save'){await press(b,'Save');expected.history.push(original.sessions);expected.sessions.find(s=>s.id==='s1').station='Bench B';delete draft.station}
++   if(action==='discard'){await press(a,'Discard');await a.getByRole('dialog').waitFor({state:'hidden'});delete draft.start}
++   if(action==='revert'){await a.getByLabel('Starts',{exact:true}).fill('09:30');await a.keyboard.press('Tab');delete draft.start}
++   for(const page of [a,b])if(await page.locator('#editor').isVisible()){await press(page,'Close editor and keep draft');await page.getByRole('dialog').waitFor({state:'hidden'})}
++   await z.reload();assert.deepEqual(await get('reopened'),{...expected,sessionDrafts:[['s1',draft]]});
++   await press(z,'Resume draft for Toasters & kettles');
++   assert.equal(await z.getByLabel('Starts',{exact:true}).inputValue(),draft.start||'09:30');
++   if(!await z.getByLabel('Workbench',{exact:true}).isVisible())await z.locator('#session-details summary').click();
++   assert.equal(await z.getByLabel('Workbench',{exact:true}).inputValue(),'Bench B');
++   await press(z,'Save');const final=structuredClone(expected);final.history.push(expected.sessions);Object.assign(final.sessions.find(s=>s.id==='s1'),draft);
++   assert.deepEqual(await get('saved'),final);r.sharedSessionDrafts.push({action,passed:true});await c.close();
++  }
++  r.checks.push('Different unfinished fields in two editors of the same session survive close, one save, one discard and returning a field to its original value.');
++  r.resumedFields=[];
++  for(const mode of ['discard','revert','edit-again','note-discard','note-edit-again','note-replace','retype','note-retype']){
++   const c=await browser.newContext({viewport:{width,height}}),pages=await Promise.all([0,1,2].map(()=>c.newPage())),[a,b,z]=pages;
++   for(const page of pages){page.setDefaultTimeout(7000);page.on('pageerror',e=>r.errors.push(e.message));await page.goto(url)}
++   const get=async suffix=>JSON.parse(await readFile(await download(z,'Save workspace (.json)','resumed-'+mode+'-'+suffix+'.json'),'utf8'));
++   const session=original.sessions.find(s=>s.id==='s1'),note=mode.startsWith('note-'),edited=mode.endsWith('edit-again')||mode==='note-replace';
++   const draft='HOLD\n交接',local='  桌 7\n  café  ',field=note?'Handover notes':'Session notes';
++   const enter=(page,label,value)=>page.getByLabel(label,{exact:true}).fill(value);
++   const text=page=>page.getByLabel(field,{exact:true});
++   if(mode.endsWith('retype')){
++    const current=structuredClone(original);
++    for(const notes of [draft,'FINAL']){
++     await press(b,'Edit notes for '+session.title);await enter(b,'Handover notes',notes);await press(b,'Save note');
++     current.history.push(structuredClone(current.sessions));current.sessions.find(s=>s.id===session.id).notes=notes;
++    }
++    await press(a,(note?'Edit notes for ':'Edit ')+session.title);
++    if(!note)await a.locator('#session-details summary').click();
++    assert.equal(await text(a).inputValue(),'FINAL');await text(a).fill(draft);
++    await press(b,'Resume 1 draft');assert.equal(await text(b).inputValue(),draft);await text(b).fill(local);
++    await press(b,'Discard');await b.getByRole('dialog').waitFor({state:'hidden'});
++    assert.deepEqual(await get('withdrawn'),current);assert.equal(await text(a).inputValue(),draft);
++    await press(a,note?'Save note':'Save');
++    const saved=structuredClone(current);saved.history.push(current.sessions);saved.sessions.find(s=>s.id===session.id).notes=draft;
++    assert.deepEqual(await get('saved'),saved);await press(a,'Undo last change');assert.deepEqual(await get('undo'),current);
++    r.resumedFields.push({mode,passed:true});await c.close();continue;
++   }
++   await press(a,(note?'Edit notes for ':'Edit ')+session.title);
++   if(!note){await enter(a,'Starts','09:15');await a.locator('#session-details summary').click()}
++   await text(a).fill(draft);
++   const pending=note?{noteDrafts:[['s1',draft]]}:{sessionDrafts:[['s1',{start:'09:15',notes:draft}]]};
++   assert.deepEqual(await get('first'),{...original,...pending});
++   await press(b,'Resume 1 draft');assert.equal(await text(b).inputValue(),draft);
++   if(!note){assert.equal(await b.locator('#start').inputValue(),'09:15');await enter(b,'Workbench','Bench B')}
++   if(mode==='note-replace'){
++    await press(a,'Close notes');await a.getByRole('dialog').waitFor({state:'hidden'});await press(a,'Resume 1 draft');
++   }
++   if(edited)await text(b).fill(local);
++   if(mode==='revert'){
++    await enter(a,'Starts',session.start);await text(a).fill(session.notes);await press(a,'Close editor and keep draft');
++   }else await press(a,'Discard');
++   await a.getByRole('dialog').waitFor({state:'hidden'});
++   const patch={...(!note?{station:'Bench B'}:{}),...(edited?{notes:local}:{})};
++   const remaining=note?{noteDrafts:edited?[['s1',local]]:[]}:{sessionDrafts:[['s1',patch]]};
++   assert.deepEqual(await get('withdrawn'),{...original,...remaining});
++   if(!note)assert.equal(await b.locator('#start').inputValue(),session.start);
++   assert.equal(await text(b).inputValue(),edited?local:session.notes);
++   await press(b,note?'Save note':'Save');
++   const expected=structuredClone(original);
++   if(Object.keys(patch).length){expected.history.push(original.sessions);Object.assign(expected.sessions.find(s=>s.id==='s1'),patch)}
++   await z.reload();assert.deepEqual(await get('saved'),expected);
++   if(Object.keys(patch).length){await press(b,'Undo last change');assert.deepEqual(await get('undo'),original)}
++   r.resumedFields.push({mode,passed:true});await c.close();
++  }
++  assert.deepEqual(r.errors,[]);
++  r.checks.push('Resumed fields follow a discard or a return to the saved value. Later input in the receiving tab stays in its draft and saves independently.');
++ }
+  if(width===320){
+   const title='Chairs, stools & small fixes',hold='HOLD / 保留獨立便箋';r.draftChoices=[];
+   const note=async p=>{if(!await p.getByRole('button',{name:'Edit notes for '+title,exact:true}).isVisible())await press(p,'Notes for '+title);await press(p,'Edit notes for '+title)};

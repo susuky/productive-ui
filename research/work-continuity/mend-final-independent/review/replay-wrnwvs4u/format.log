@@ -1,0 +1,383 @@
+candidate mend-workspace.json
+{
+  "format": "mend-workspace",
+  "version": 1,
+  "sessions": [
+    {
+      "id": "s1",
+      "title": "Toasters & kettles",
+      "category": "Electrical",
+      "station": "Workbench 1",
+      "start": "09:30",
+      "end": "10:45",
+      "volunteers": [
+        "p1"
+      ],
+      "notes": "Bring the multimeter and spare fuses."
+    },
+    {
+      "id": "s2",
+      "title": "Clothes worth keeping",
+      "category": "Textiles",
+      "station": "Sewing corner",
+      "start": "10:00",
+      "end": "11:30",
+      "volunteers": [
+        "p3",
+        "p1"
+      ],
+      "notes": "Two sewing machines ready. Hand-sewing kits on the shelf."
+    },
+    {
+      "id": "s3",
+      "title": "Bikes back on the road",
+      "category": "Cycles",
+      "station": "Courtyard",
+      "start": "11:00",
+      "end": "12:30",
+      "volunteers": [
+        "p2"
+      ],
+      "notes": "Punctures, brakes and gear checks."
+    },
+    {
+      "id": "s4",
+      "title": "Chairs, stools & small fixes",
+      "category": "Woodwork",
+      "station": "Workbench 2",
+      "start": "12:30",
+      "end": "13:45",
+      "volunteers": [
+        "p4"
+      ],
+      "notes": "Elliot will bring two clamps. Keep the oak stool for the 13:15 collection."
+    },
+    {
+      "id": "s5",
+      "title": "Lamps & little electronics",
+      "category": "Electrical",
+      "station": "Workbench 1",
+      "start": "13:30",
+      "end": "14:45",
+      "volunteers": [
+        "p1",
+        "p4"
+      ],
+      "notes": "Replacement plugs are in the green parts box."
+    },
+    {
+      "id": "s6",
+      "title": "Last fixes & a second look",
+      "category": "Mixed repairs",
+      "station": "Main table",
+      "start": "14:45",
+      "end": "16:00",
+      "volunteers": [
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "notes": "Finish open repairs and leave a handover note for next month."
+    }
+  ],
+  "history": [
+    [
+      {
+        "id": "s1",
+        "title": "Toasters & kettles",
+        "category": "Electrical",
+        "station": "Workbench 1",
+        "start": "09:30",
+        "end": "10:45",
+        "volunteers": [
+          "p1"
+        ],
+        "notes": "Bring the multimeter and spare fuses."
+      },
+      {
+        "id": "s2",
+        "title": "Clothes worth keeping",
+        "category": "Textiles",
+        "station": "Sewing corner",
+        "start": "10:00",
+        "end": "11:30",
+        "volunteers": [
+          "p3",
+          "p1"
+        ],
+        "notes": "Two sewing machines ready. Hand-sewing kits on the shelf."
+      },
+      {
+        "id": "s3",
+        "title": "Bikes back on the road",
+        "category": "Cycles",
+        "station": "Courtyard",
+        "start": "11:00",
+        "end": "12:30",
+        "volunteers": [
+          "p2"
+        ],
+        "notes": "Punctures, brakes and gear checks."
+      },
+      {
+        "id": "s4",
+        "title": "Chairs, stools & small fixes",
+        "category": "Woodwork",
+        "station": "Workbench 2",
+        "start": "12:30",
+        "end": "13:45",
+        "volunteers": [],
+        "notes": "Wood glue, clamps and a selection of screws."
+      },
+      {
+        "id": "s5",
+        "title": "Lamps & little electronics",
+        "category": "Electrical",
+        "station": "Workbench 1",
+        "start": "13:30",
+        "end": "14:45",
+        "volunteers": [
+          "p1",
+          "p4"
+        ],
+        "notes": "Replacement plugs are in the green parts box."
+      },
+      {
+        "id": "s6",
+        "title": "Last fixes & a second look",
+        "category": "Mixed repairs",
+        "station": "Main table",
+        "start": "14:45",
+        "end": "16:00",
+        "volunteers": [
+          "p2",
+          "p3",
+          "p4"
+        ],
+        "notes": "Finish open repairs and leave a handover note for next month."
+      }
+    ]
+  ],
+  "sessionDrafts": [],
+  "noteDrafts": [],
+  "view": {
+    "volunteer": "all",
+    "overlapsOnly": false,
+    "openNotes": []
+  }
+}
+
+candidate mend-saturday-rota.csv
+﻿"Date","Start","End","Session","Workbench","Volunteers","Notes","Overlaps"
+"2026-12-05","09:30","10:45","Toasters & kettles","Workbench 1","Priya Shah","Bring the multimeter and spare fuses.","Priya Shah / Clothes worth keeping"
+"2026-12-05","10:00","11:30","Clothes worth keeping","Sewing corner","Marta Silva; Priya Shah","Two sewing machines ready. Hand-sewing kits on the shelf.","Priya Shah / Toasters & kettles"
+"2026-12-05","11:00","12:30","Bikes back on the road","Courtyard","Tom Bennett","Punctures, brakes and gear checks.",""
+"2026-12-05","12:30","13:45","Chairs, stools & small fixes","Workbench 2","Elliot Green","Elliot will bring two clamps. Keep the oak stool for the 13:15 collection.","Elliot Green / Lamps & little electronics"
+"2026-12-05","13:30","14:45","Lamps & little electronics","Workbench 1","Priya Shah; Elliot Green","Replacement plugs are in the green parts box.","Elliot Green / Chairs, stools & small fixes"
+"2026-12-05","14:45","16:00","Last fixes & a second look","Main table","Tom Bennett; Marta Silva; Elliot Green","Finish open repairs and leave a handover note for next month.",""
+- dialog "Toasters & kettles":
+  - heading "Toasters & kettles" [level=2]
+  - button "Edit session name"
+  - button "Close editor and keep draft": ×
+  - text: Starts
+  - button "Move session to 11:30 AM–12:45 PM": Move 11:30 AM
+  - textbox "Starts": 09:30
+  - text: Ends
+  - textbox "Ends": 10:45
+  - group "Volunteers":
+    - text: Volunteers
+    - checkbox "Priya Shah · Busy 10:00 AM–11:30 AM" [checked]
+    - strong: Priya Shah
+    - text: Busy 10:00 AM–11:30 AM
+    - checkbox "Tom Bennett · Available"
+    - strong: Tom Bennett
+    - checkbox "Marta Silva · Busy 10:00 AM–11:30 AM"
+    - strong: Marta Silva
+    - text: Busy 10:00 AM–11:30 AM
+    - checkbox "Elliot Green · Available"
+    - strong: Elliot Green
+  - paragraph:
+    - strong: Priya
+    - text: is on
+    - strong: Clothes worth keeping
+    - text: ", 10:00 AM–11:30 AM."
+  - group:
+    - text: Session details & notes Session name
+    - textbox "Session name": Toasters & kettles
+    - text: Workbench
+    - textbox "Workbench": Workbench 1
+    - text: Session notes
+    - textbox "Session notes":
+      - /placeholder: Parts to bring, handover details…
+      - text: Bring the multimeter and spare fuses.
+  - button "Discard"
+  - button "Save"
+[
+  [ 'time', 'start', '09:30', 'start' ],
+  [ 'time', 'end', '10:45', 'end' ],
+  [ 'checkbox', 'volunteer', 'p1', '' ],
+  [ 'checkbox', 'volunteer', 'p2', '' ],
+  [ 'checkbox', 'volunteer', 'p3', '' ],
+  [ 'checkbox', 'volunteer', 'p4', '' ],
+  [ 'textarea', 'title', 'Toasters & kettles', 'title' ],
+  [ 'text', 'station', 'Workbench 1', 'station' ],
+  [
+    'textarea',
+    'notes',
+    'Bring the multimeter and spare fuses.',
+    'notes'
+  ]
+]
+
+      - text: 9:30 AM until 10:45 AM
+      - heading "Toasters & kettles" [level=3]
+      - paragraph: Workbench 1
+      - button "Resolve Priya Shah overlap between Toasters & kettles and Clothes worth keeping": Priya Shah Priya · 45 min overlap with Clothes worth keeping
+      - button "Resume draft for Toasters & kettles": Resume
+      - button "Edit notes for Toasters & kettles": Bring the multimeter and spare fuses.
+    - 
+       "station": "Workbench 1",
+        "start": "13:30",
+        "end": "14:45",
+        "volunteers": [
+          "p1",
+          "p4"
+        ],
+        "notes": "Replacement plugs are in the green parts box."
+      },
+      {
+        "id": "s6",
+        "title": "Last fixes & a second look",
+        "category": "Mixed repairs",
+        "station": "Main table",
+        "start": "14:45",
+        "end": "16:00",
+        "volunteers": [
+          "p2",
+          "p3",
+          "p4"
+        ],
+        "notes": "Finish open repairs and leave a handover note for next month."
+      }
+    ]
+  ],
+  "sessionDrafts": [
+    [
+      "s1",
+      {
+        "start": "09:42"
+      }
+    ]
+  ],
+  "noteDrafts": [],
+  "view": {
+    "volunteer": "all",
+    "overlapsOnly": false,
+    "openNotes": []
+  }
+}
+
+baseline mend-workspace.json
+baseline mend-saturday-rota.csv
+- dialog "Toasters & kettles":
+  - heading "Toasters & kettles" [level=2]
+  - button "Edit session name"
+  - button "Close editor and keep draft": ×
+  - text: Starts
+  - button "Move session to 11:30 AM–12:45 PM": Move 11:30 AM
+  - textbox "Starts": 09:30
+  - text: Ends
+  - textbox "Ends": 10:45
+  - group "Volunteers":
+    - text: Volunteers
+    - checkbox "Priya Shah · Busy 10:00 AM–11:30 AM" [checked]
+    - strong: Priya Shah
+    - text: Busy 10:00 AM–11:30 AM
+    - checkbox "Tom Bennett · Available"
+    - strong: Tom Bennett
+    - checkbox "Marta Silva · Busy 10:00 AM–11:30 AM"
+    - strong: Marta Silva
+    - text: Busy 10:00 AM–11:30 AM
+    - checkbox "Elliot Green · Available"
+    - strong: Elliot Green
+  - paragraph:
+    - strong: Priya
+    - text: is on
+    - strong: Clothes worth keeping
+    - text: ", 10:00 AM–11:30 AM."
+  - group:
+    - text: Session details & notes Session name
+    - textbox "Session name": Toasters & kettles
+    - text: Workbench
+    - textbox "Workbench": Workbench 1
+    - text: Session notes
+    - textbox "Session notes":
+      - /placeholder: Parts to bring, handover details…
+      - text: Bring the multimeter and spare fuses.
+  - button "Discard"
+  - button "Save"
+[
+  [ 'time', 'start', '09:30', 'start' ],
+  [ 'time', 'end', '10:45', 'end' ],
+  [ 'checkbox', 'volunteer', 'p1', '' ],
+  [ 'checkbox', 'volunteer', 'p2', '' ],
+  [ 'checkbox', 'volunteer', 'p3', '' ],
+  [ 'checkbox', 'volunteer', 'p4', '' ],
+  [ 'textarea', 'title', 'Toasters & kettles', 'title' ],
+  [ 'text', 'station', 'Workbench 1', 'station' ],
+  [
+    'textarea',
+    'notes',
+    'Bring the multimeter and spare fuses.',
+    'notes'
+  ]
+]
+
+      - text: 9:30 AM until 10:45 AM
+      - heading "Toasters & kettles" [level=3]
+      - paragraph: Workbench 1
+      - button "Resolve Priya Shah overlap between Toasters & kettles and Clothes worth keeping": Priya Shah Priya · 45 min overlap with Clothes worth keeping
+      - button "Resume draft for Toasters & kettles": Resume
+      - button "Edit notes for Toasters & kettles": Bring the multimeter and spare fuses.
+    - 
+       "station": "Workbench 1",
+        "start": "13:30",
+        "end": "14:45",
+        "volunteers": [
+          "p1",
+          "p4"
+        ],
+        "notes": "Replacement plugs are in the green parts box."
+      },
+      {
+        "id": "s6",
+        "title": "Last fixes & a second look",
+        "category": "Mixed repairs",
+        "station": "Main table",
+        "start": "14:45",
+        "end": "16:00",
+        "volunteers": [
+          "p2",
+          "p3",
+          "p4"
+        ],
+        "notes": "Finish open repairs and leave a handover note for next month."
+      }
+    ]
+  ],
+  "sessionDrafts": [
+    [
+      "s1",
+      {
+        "start": "09:42"
+      }
+    ]
+  ],
+  "noteDrafts": [],
+  "view": {
+    "volunteer": "all",
+    "overlapsOnly": false,
+    "openNotes": []
+  }
+}
+

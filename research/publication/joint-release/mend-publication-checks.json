@@ -1,0 +1,37 @@
+{
+  "recordedAt": "2026-12-13T01:25:10.942925+00:00",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "research/work-continuity/mend-final-independent/replay-public.py",
+        "--case",
+        "input"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 7.652862029965036,
+      "log": "mend-publication-checks/0.log"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.9970051640411839,
+      "log": "mend-publication-checks/1.log"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.04781400505453348,
+      "log": "mend-publication-checks/2.log"
+    }
+  ],
+  "tokens": null,
+  "cost": null
+}

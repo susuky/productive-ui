@@ -1,0 +1,306 @@
+--- a/docs/apps/mend/assets/app.js
++++ b/docs/apps/mend/assets/app.js
+@@ -55,7 +55,7 @@
+ const minutes = value => {const [h,m]=value.split(':').map(Number);return h*60+m};
+ const timeText = value => String(Math.floor(value/60)).padStart(2,'0')+':'+String(value%60).padStart(2,'0');
+ function editorDraft(){
+-  return {...sessions.find(s=>s.id===selected),start:$('#start').value,end:$('#end').value,
++  return {...sessions.find(s=>s.id===selected),...Object.fromEntries(EDIT_FIELDS.map(name=>[name,$('#'+name).value])),
+     volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};
+ }
+ function nearestOpenSlot(draft){
+@@ -114,18 +114,39 @@
+   }).join('');
+   availability();
+ }
+-const DRAFT_KEY='mend-session-drafts-v1',NOTE_DRAFT_KEY='mend-note-drafts-v1';
++const DRAFT_PREFIX='mend-drafts-v2/';
+ const EDIT_FIELDS=['title','station','start','end','notes'];
+ const sessionDrafts=new Map(),noteDrafts=new Map();
+ let draftStorageError=false,editorBase=null;
++// A resumed value belongs to this form only until it is withdrawn or replaced.
++// Never adopt a new draft from another tab in an already open editor.
++let inherited=new Set();
++function sameField(a,b){
++  return Array.isArray(a)?Array.isArray(b)&&a.length===b.length&&a.every(id=>b.includes(id)):a===b;
++}
++function followsSaved(name,value,base,draft){
++  if(!inherited.has(name))return sameField(value,base);
++  if(sameField(value,draft))return false;
++  inherited.delete(name);
++  return true;
++}
+ function changedFields(draft,saved){
+   const changes={};
+   for(const name of EDIT_FIELDS)if(name in draft&&draft[name]!==saved[name])changes[name]=draft[name];
+-  if(draft.volunteers&&(draft.volunteers.length!==saved.volunteers.length||draft.volunteers.some(id=>!saved.volunteers.includes(id))))changes.volunteers=draft.volunteers;
++  if(draft.volunteers&&!sameField(draft.volunteers,saved.volunteers))changes.volunteers=draft.volunteers;
+   return changes;
+ }
++// A tab can acquire the lock before its storage cache sees another tab's write.
++// Give each unfinished field its own key so typing never rewrites its neighbours.
+ function readDrafts(){
+-  setDrafts(JSON.parse(localStorage.getItem(DRAFT_KEY)||'[]'),JSON.parse(localStorage.getItem(NOTE_DRAFT_KEY)||'[]'));
++  const edits=new Map(),notes=new Map();
++  for(const key of Object.keys(localStorage)){
++    if(!key.startsWith(DRAFT_PREFIX))continue;
++    const [,id,name]=key.split('/'),value=JSON.parse(localStorage.getItem(key));
++    if(name==='handover')notes.set(id,value);
++    else edits.set(id,{...edits.get(id),[name]:value});
++  }
++  setDrafts(edits,notes);
+ }
+ function setDrafts(edits,notes){
+   sessionDrafts.clear();noteDrafts.clear();
+@@ -138,14 +159,16 @@
+   }
+ }
+ function migrateDrafts(){
+-  // Each old tab contributes its own unfinished records when it upgrades.
+-  for(const key of [DRAFT_KEY,NOTE_DRAFT_KEY]){
+-    const previous=sessionStorage.getItem(key);if(previous===null)continue;
+-    const current=new Map(JSON.parse(localStorage.getItem(key)||'[]'));
+-    for(const [id,value] of JSON.parse(previous))current.set(id,key===DRAFT_KEY?{...current.get(id),...value}:value);
+-    localStorage.setItem(key,JSON.stringify([...current]));sessionStorage.removeItem(key);
+-  }
+-  readDrafts();
++  for(const storage of [localStorage,sessionStorage]){
++    for(const key of ['mend-session-drafts-v1','mend-note-drafts-v1']){
++      const previous=storage.getItem(key);if(previous===null)continue;
++      for(const [id,value] of JSON.parse(previous)){
++        if(key==='mend-session-drafts-v1')sessionDrafts.set(id,{...sessionDrafts.get(id),...value});
++        else noteDrafts.set(id,value);
++      }
++      if(storeDrafts())storage.removeItem(key);
++    }
++  }
+ }
+ // A tab can unload between asking for the lock and receiving it. Hand off
+ // only the commands still in flight, so a reload or another tab can finish them.
+@@ -182,8 +205,8 @@
+   form.addEventListener('submit',event=>{
+     event.preventDefault();
+     if(event.isComposing)return;
+-    readSaved();refreshOpenEditors(sessions);
+-    submit(form);
++    readSaved();try{readDrafts()}catch{}refreshOpenEditors(sessions);
++    submit();
+   });
+ }
+ function draftIds(){return new Set([...sessionDrafts.keys(),...noteDrafts.keys()])}
+@@ -213,8 +236,18 @@
+   // Keep only unfinished fields in both editors, including when a remote save matches a draft.
+   setDrafts([...sessionDrafts],[...noteDrafts]);
+   try{
+-    localStorage.setItem(DRAFT_KEY,JSON.stringify([...sessionDrafts]));
+-    localStorage.setItem(NOTE_DRAFT_KEY,JSON.stringify([...noteDrafts]));
++    const fields=new Map();
++    for(const [id,draft] of sessionDrafts){
++      for(const [name,value] of Object.entries(draft))fields.set(DRAFT_PREFIX+id+'/'+name,value);
++    }
++    for(const [id,text] of noteDrafts)fields.set(DRAFT_PREFIX+id+'/handover',text);
++    for(const key of Object.keys(localStorage)){
++      if(key.startsWith(DRAFT_PREFIX)&&!fields.has(key))localStorage.removeItem(key);
++    }
++    for(const [key,value] of fields){
++      const next=JSON.stringify(value);
++      if(localStorage.getItem(key)!==next)localStorage.setItem(key,next);
++    }
+     draftStorageError=false;updateSaveStatus();return true;
+   }catch{draftStorageError=true;updateSaveStatus();return false}
+ }
+@@ -223,8 +256,15 @@
+   const current=sessions.find(s=>s.id===id);
+   if(type==='sessionDraft'||type==='noteDraft'){
+     const drafts=type==='sessionDraft'?sessionDrafts:noteDrafts;
+-    if(value===undefined)drafts.delete(id);
+-    else drafts.set(id,value);
++    if(type==='sessionDraft'&&command.discard){
++      const draft=drafts.get(id);
++      for(const [name,previous] of Object.entries(command.discard)){
++        if(sameField(draft?.[name],previous))delete draft[name];
++      }
++    }else if(type==='noteDraft'&&'discard' in command){
++      if(drafts.get(id)===command.discard)drafts.delete(id);
++    }else if(value===undefined)drafts.delete(id);
++    else drafts.set(id,type==='sessionDraft'?{...drafts.get(id),...value}:value);
+     return storeDrafts();
+   }
+   const before=sessions,beforeHistory=history;
+@@ -234,6 +274,11 @@
+     if(!history.length)return;
+     sessions=history.at(-1);history=history.slice(0,-1);
+   }else{
++    // Discard can win the lock after submit but before this save runs.
++    for(const name of command.inherited||[]){
++      const draft=type==='note'?noteDrafts.get(id):sessionDrafts.get(id)?.[name];
++      if(!sameField(value[name],draft))delete value[name];
++    }
+     const updated={...current,...value};
+     if(type==='assign'){
+       const {person,cover}=command;
+@@ -268,19 +313,25 @@
+     const next=incoming.find(s=>s.id===selected);
+     if(next){
+       const checked=[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value);
+-      const unchanged=checked.length===editorBase.volunteers.length&&checked.every(id=>editorBase.volunteers.includes(id));
+-      for(const name of EDIT_FIELDS){const field=$('#'+name);if(field.value===editorBase[name])field.value=next[name]}
+-      if(unchanged)for(const field of document.querySelectorAll('[name=volunteer]'))field.checked=next.volunteers.includes(field.value);
++      const draft=sessionDrafts.get(selected)||{};
++      const oldStart=$('#start').value,oldEnd=$('#end').value;
++      for(const name of EDIT_FIELDS){
++        const field=$('#'+name);
++        if(followsSaved(name,field.value,editorBase[name],draft[name]))field.value=next[name];
++      }
++      if(followsSaved('volunteers',checked,editorBase.volunteers,draft.volunteers)){
++        for(const field of document.querySelectorAll('[name=volunteer]'))field.checked=next.volunteers.includes(field.value);
++      }
+       editorBase=structuredClone(next);
+       $('#editor-heading').textContent=$('#title').value||next.title;
+       $('#editor-kicker').textContent=$('#station').value;
+-      availability();
++      if(oldStart!==$('#start').value||oldEnd!==$('#end').value)choices();else availability();
+     }
+   }
+   if($('#note-editor').open){
+     const next=incoming.find(s=>s.id===noteSelected);
+     if(next){
+-      if($('#note-text').value===noteBase)$('#note-text').value=next.notes;
++      if(followsSaved('notes',$('#note-text').value,noteBase,noteDrafts.get(noteSelected)))$('#note-text').value=next.notes;
+       noteBase=next.notes;
+       $('#note-heading').textContent=next.title;
+       $('#note-context').textContent=clockText(next.start)+'–'+clockText(next.end)+' · '+next.station;
+@@ -292,20 +343,28 @@
+   if(event.key?.startsWith(pendingPrefix)&&event.newValue){
+     withWorkspace(()=>{finishPending(event.key);refreshOpenEditors(sessions);render()});return;
+   }
+-  if(![KEY,DRAFT_KEY,NOTE_DRAFT_KEY].includes(event.key))return;
+-  try{if(event.key===KEY){readSaved();const update=JSON.parse(event.newValue||'null');refreshOpenEditors(update?.sessions||sessions);lastChange=null}readDrafts();updateSaveStatus();if(!$('#editor').open&&!$('#note-editor').open)render()}catch{}
+-});
+-function rememberEditorDraft(){
++  if(event.key!==KEY&&!event.key?.startsWith(DRAFT_PREFIX))return;
++  try{
++    const update=event.key===KEY?JSON.parse(event.newValue||'null'):null;
++    if(update){readSaved();lastChange=null}
++    readDrafts();
++    if(update||inherited.size)refreshOpenEditors(update?.sessions||sessions);
++    updateSaveStatus();
++    if(!$('#editor').open&&!$('#note-editor').open)render();
++  }catch{}
++});
++function rememberEditorDraft(event){
+   if(!selected)return;
+-  const draft=Object.fromEntries(EDIT_FIELDS.map(name=>[name,$('#'+name).value]));
+-  draft.volunteers=[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value);
+-  const changes=changedFields(draft,editorBase||sessions.find(s=>s.id===selected));
++  const fields=event?[event.target.name==='volunteer'?'volunteers':event.target.id]:['start','end'];
++  const draft=editorDraft(),patch=Object.fromEntries(fields.map(name=>[name,draft[name]]));
+   $('#editor-heading').textContent=draft.title||sessions.find(s=>s.id===selected).title;
+-  rememberDraft('sessionDraft',selected,Object.keys(changes).length?changes:undefined,'#form-message');
++  for(const name of fields)inherited.delete(name);
++  rememberDraft('sessionDraft',selected,patch,'#form-message');
+ }
+ function openEditor(id,resume=false){
+   readSaved();try{readDrafts()}catch{}
+   selected=id;const saved=sessions.find(s=>s.id===id),draft=sessionDrafts.get(id)||{},s={...saved,...draft};editorBase=structuredClone(saved);
++  inherited=new Set(Object.keys(draft));
+   for(const name of EDIT_FIELDS)$('#'+name).value=s[name];
+   $('#editor-heading').textContent=s.title||saved.title;
+   $('#editor-kicker').textContent=s.station;
+@@ -317,8 +376,8 @@
+   if(resumeField){const field=$('#'+resumeField);field.focus();field.scrollIntoView({block:'center'})}
+   else $('#editor-heading').focus();
+ }
++// A later blur fires change again and can overwrite another tab's newer draft.
+ $('#session-form').addEventListener('input',rememberEditorDraft);
+-$('#session-form').addEventListener('change',rememberEditorDraft);
+ $('#edit-session-name').onclick=()=>{
+   $('#session-details').open=true;const field=$('#title');
+   field.focus();field.select();field.scrollIntoView({block:'center'});
+@@ -359,14 +418,12 @@
+   if(b){const id=b.dataset.edit;openEditor(id,sessionDrafts.has(id))}
+ });
+ $('#close-editor').onclick=()=>withWorkspace(closeEditor);
+-$('#cancel-edit').onclick=()=>changeWorkspace({type:'sessionDraft',id:selected},closeEditor);
++$('#cancel-edit').onclick=()=>changeWorkspace({type:'sessionDraft',id:selected,discard:changedFields(editorDraft(),editorBase)},closeEditor);
+ $('#editor').addEventListener('cancel',e=>{e.preventDefault();withWorkspace(closeEditor)});
+ for(const input of [$('#start'),$('#end')])input.addEventListener('input',choices);
+-onSave('#session-form',element=>{
+-  const data=Object.fromEntries(new FormData(element));
+-  const form={...Object.fromEntries(EDIT_FIELDS.map(k=>[k,data[k]])),volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};
+-  const changes=changedFields(form,editorBase||sessions.find(s=>s.id===selected));
+-  changeWorkspace({type:'session',id:selected,value:changes},result=>{
++onSave('#session-form',()=>{
++  const changes=changedFields(editorDraft(),editorBase);
++  changeWorkspace({type:'session',id:selected,value:changes,inherited:[...inherited]},result=>{
+     if(result===false){$('#form-message').textContent='Could not save.';$('#session-form button[type=submit]').textContent='Retry';return}
+     if(result?.fields){showTimeState({...sessions.find(s=>s.id===selected),...changes});$('#'+result.fields[0]).focus();return}
+     if(result)lastChange={ids:[selected],message:'Saved '+sessions.find(s=>s.id===selected).title};
+@@ -383,7 +440,7 @@
+   });
+ };
+ function download(content,type,name){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('.export').open=false}
+-$('#export-csv').onclick=()=>{readSaved();const cell=s=>'"'+String(s).replaceAll('"','""')+'"';const rows=[['Date','Start','End','Session','Workbench','Volunteers','Notes','Overlaps'],...[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>['2026-12-05',s.start,s.end,s.title,s.station,s.volunteers.map(id=>PEOPLE.find(p=>p.id===id).name).join('; '),s.notes,conflicts(s).map(c=>c.person.name+' / '+c.session.title).join('; ')])];download('﻿'+rows.map(r=>r.map(cell).join(',')).join(String.fromCharCode(13,10)),'text/csv;charset=utf-8','mend-saturday-rota.csv')};
++$('#export-csv').onclick=()=>withWorkspace(()=>{readSaved();const cell=s=>'"'+String(s).replaceAll('"','""')+'"';const rows=[['Date','Start','End','Session','Workbench','Volunteers','Notes','Overlaps'],...[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>['2026-12-05',s.start,s.end,s.title,s.station,s.volunteers.map(id=>PEOPLE.find(p=>p.id===id).name).join('; '),s.notes,conflicts(s).map(c=>c.person.name+' / '+c.session.title).join('; ')])];download('﻿'+rows.map(r=>r.map(cell).join(',')).join(String.fromCharCode(13,10)),'text/csv;charset=utf-8','mend-saturday-rota.csv')});
+ $('#export-html').onclick=()=>{readSaved();const rows=[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>`<article><time>${clockText(s.start)}–${clockText(s.end)}</time><div><h2>${esc(s.title)}</h2><p>${esc(s.station)}</p><strong>${s.volunteers.map(id=>esc(PEOPLE.find(p=>p.id===id).name)).join(' · ')||'Needs a volunteer'}</strong><p>${esc(s.notes)}</p>${conflicts(s).length?`<p class="warning">Overlap: ${conflicts(s).map(c=>esc(c.person.name)+' also on '+esc(c.session.title)).join('; ')}</p>`:''}</div></article>`).join('');download(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mend — Saturday rota</title><style>body{max-width:850px;margin:30px auto;padding:0 20px;background:#f3f1e9;color:#243b32;font:16px/1.5 Arial,sans-serif}h1{font:42px/1.15 Georgia,serif;margin:10px 0}h1 span{font:20px Arial,sans-serif;color:#627065}header>p:first-child{font-size:12px;letter-spacing:1.2px}article{display:grid;grid-template-columns:130px 1fr;gap:20px;border-top:1px solid #b9c5b9;padding:24px 0;break-inside:avoid}h2{font-size:20px;margin:0}p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}time{font-weight:bold}.warning{color:#8a3c1b}@media(max-width:500px){article{grid-template-columns:1fr;gap:7px}h1{font-size:30px}h1 span{font-size:17px}body{margin:20px auto}article{padding:20px 0}}</style><header><p>MEND · SATURDAY ROTA</p><h1>5 December <span>2026</span></h1><p>Oakfield Community Hall · ${esc($('#day-time').textContent)}</p></header>${rows}<footer>Shared from Mend · ${new Date().toLocaleDateString('en-GB')}</footer></html>`,'text/html;charset=utf-8','mend-saturday-rota.html')};$('#print').onclick=()=>{$('.export').open=false;window.print()};
+ 
+ $('#session-form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.isComposing)e.preventDefault()});
+@@ -396,7 +453,8 @@
+   const s=sessions.find(x=>x.id===id);noteBase=s.notes;
+   $('#note-heading').textContent=s.title;
+   $('#note-context').textContent=clockText(s.start)+'–'+clockText(s.end)+' · '+s.station;
+-  $('#note-text').value=noteDrafts.has(id)?noteDrafts.get(id):s.notes;
++  inherited=new Set(noteDrafts.has(id)?['notes']:[]);
++  $('#note-text').value=noteDrafts.get(id)??s.notes;
+   $('#note-message').textContent='';$('#note-form button[type=submit]').textContent='Save note';
+   $('#note-editor').showModal();
+   $('#note-text').focus();
+@@ -412,14 +470,15 @@
+ }
+ $('#note-text').addEventListener('input',()=>{
+   const value=$('#note-text').value;
++  inherited.delete('notes');
+   rememberDraft('noteDraft',noteSelected,value===noteBase?undefined:value,'#note-message');
+ });
+ $('#close-note').onclick=()=>withWorkspace(closeNoteEditor);
+-$('#cancel-note').onclick=()=>changeWorkspace({type:'noteDraft',id:noteSelected},closeNoteEditor);
++$('#cancel-note').onclick=()=>changeWorkspace({type:'noteDraft',id:noteSelected,discard:$('#note-text').value},closeNoteEditor);
+ $('#note-editor').addEventListener('cancel',e=>{e.preventDefault();withWorkspace(closeNoteEditor)});
+ onSave('#note-form',()=>{
+   const value=$('#note-text').value;
+-  changeWorkspace({type:'note',id:noteSelected,value:value===noteBase?{}:{notes:value}},saved=>{
++  changeWorkspace({type:'note',id:noteSelected,value:value===noteBase?{}:{notes:value},inherited:[...inherited]},saved=>{
+     if(saved===false){
+       $('#note-message').textContent='Could not save.';$('#note-form button[type=submit]').textContent='Retry';return;
+     }
+@@ -557,7 +616,7 @@
+   readSaved();try{readDrafts()}catch{}
+   return {format:'mend-workspace',version:1,sessions,history,sessionDrafts:[...sessionDrafts],noteDrafts:[...noteDrafts],view:currentView()};
+ }
+-$('#export-workspace').onclick=()=>download(JSON.stringify(workspaceDocument(),null,2)+'\n','application/json','mend-workspace.json');
++$('#export-workspace').onclick=()=>withWorkspace(()=>download(JSON.stringify(workspaceDocument(),null,2)+'\n','application/json','mend-workspace.json'));
+ $('#open-workspace').onclick=()=>{$('.export').open=false;$('#workspace-file').click()};
+ let incomingWorkspace=null;
+ $('#workspace-file').onchange=async()=>{
+--- a/docs/apps/mend/index.html
++++ b/docs/apps/mend/index.html
+@@ -129,7 +129,7 @@
+   </dialog>
+   <input id="workspace-file" type="file" accept=".json,application/json" hidden>
+   <dialog id="workspace-dialog" aria-labelledby="workspace-title"><div class="dialog-head"><h2 id="workspace-title">Open workspace</h2></div><div class="note-body"><p id="workspace-message" role="status"></p></div><div class="dialog-foot"><div><button id="workspace-cancel" type="button">Cancel</button><button id="workspace-open" type="button" class="primary" disabled>Open workspace</button></div></div></dialog>
+-  <script src="assets/app.js?v=shared-saves"></script>
++  <script src="assets/app.js?v=draft-fields-v2"></script>
+ <noscript><style>.header-actions,.workspace{display:none}</style><p class="worked">Enable JavaScript to edit the rota. <a href="handover.html">Read the worked example</a> or <a href="sample.json" download>download the starting workspace</a>.</p></noscript>
+ </body>
+ </html>
+--- a/docs/apps/mend/README.md
++++ b/docs/apps/mend/README.md
+@@ -16,7 +16,7 @@
+ 
+ ## Hand over an editable schedule
+ 
+-1. Click a note, expanding **Notes** first on phones. **Save note** commits the change. Closing with **×** keeps a draft for **Resume**. **Discard** removes the note draft. In the session editor, **Discard** removes that editor’s unfinished changes and keeps a separately edited handover note; **×** and Escape keep it. Use the session’s **Edit** button to change its time while a note is unfinished. The draft count and note button resume the note. Editing Session notes keeps the independent handover draft. Saving either editor keeps different unfinished text in the other; matching text is already saved. Open editors then follow subsequent saved changes to that text. Drafts for different sessions remain available across tabs. On HTTPS or localhost, two tabs can save a time and a handover note at the same moment, even for the same session. Undo restores one saved change at a time, in reverse order. Saving a form that already matches the rota leaves Undo unchanged.
++1. Open **Edit** or select a note. On phones, expand **Notes** first. **×** keeps a draft for **Resume**. **Discard** withdraws the draft you see. **Save** or **Save note** commits your changes. On HTTPS or localhost, other tabs keep their own unfinished edits. **Undo** reverses one saved change at a time.
+ 2. To transfer the work, choose **Files → Save workspace (.json)** and send that file privately to the next organiser. It includes all six sessions, undo history, unfinished session and note drafts, the current filters and expanded notes.
+ 3. On the other phone, choose **Files → Open workspace…**, select the file, review the preview and confirm replacement. Tap the draft count at the top to resume even when a filter hides the session. Save the note, reload and choose **Show all sessions** if the draft was outside the filter. **Undo** restores the preceding saved state.
+ 

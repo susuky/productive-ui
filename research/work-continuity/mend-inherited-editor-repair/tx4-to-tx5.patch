@@ -1,0 +1,76 @@
+--- a/docs/apps/mend/assets/app.js
++++ b/docs/apps/mend/assets/app.js
+@@ -286,7 +286,8 @@
+     const previous=history.at(-1)?.find(s=>s.id===id);
+     for(const name of Object.keys(value||{})){
+       const draft=type==='note'?noteDrafts.get(id):sessionDrafts.get(id)?.[name];
+-      const completed=draft===undefined&&sameField(value[name],previous?.[name]);
++      const changedElsewhere=command.base&&!sameField(command.base[name],current[name]);
++      const completed=changedElsewhere&&draft===undefined&&sameField(value[name],previous?.[name]);
+       if(completed||(command.inherited?.includes(name)&&!sameField(value[name],draft)))delete value[name];
+     }
+     const updated={...current,...value};
+@@ -426,7 +427,7 @@
+ for(const input of [$('#start'),$('#end')])input.addEventListener('input',choices);
+ onSave('#session-form',()=>{
+   const changes=changedFields(editorDraft(),editorBase);
+-  changeWorkspace({type:'session',id:selected,value:changes,inherited:[...inherited]},result=>{
++  changeWorkspace({type:'session',id:selected,base:editorBase,value:changes,inherited:[...inherited]},result=>{
+     if(result===false){$('#form-message').textContent='Could not save.';$('#session-form button[type=submit]').textContent='Retry';return}
+     if(result?.fields){showTimeState({...sessions.find(s=>s.id===selected),...changes});$('#'+result.fields[0]).focus();return}
+     if(result)lastChange={ids:[selected],message:'Saved '+sessions.find(s=>s.id===selected).title};
+@@ -480,7 +481,7 @@
+ $('#note-editor').addEventListener('cancel',e=>{e.preventDefault();withWorkspace(closeNoteEditor)});
+ onSave('#note-form',()=>{
+   const value=$('#note-text').value;
+-  changeWorkspace({type:'note',id:noteSelected,value:value===noteBase?{}:{notes:value},inherited:[...inherited]},saved=>{
++  changeWorkspace({type:'note',id:noteSelected,base:{notes:noteBase},value:value===noteBase?{}:{notes:value},inherited:[...inherited]},saved=>{
+     if(saved===false){
+       $('#note-message').textContent='Could not save.';$('#note-form button[type=submit]').textContent='Retry';return;
+     }
+--- a/docs/apps/mend/index.html
++++ b/docs/apps/mend/index.html
+@@ -129,7 +129,7 @@
+   </dialog>
+   <input id="workspace-file" type="file" accept=".json,application/json" hidden>
+   <dialog id="workspace-dialog" aria-labelledby="workspace-title"><div class="dialog-head"><h2 id="workspace-title">Open workspace</h2></div><div class="note-body"><p id="workspace-message" role="status"></p></div><div class="dialog-foot"><div><button id="workspace-cancel" type="button">Cancel</button><button id="workspace-open" type="button" class="primary" disabled>Open workspace</button></div></div></dialog>
+-  <script src="assets/app.js?v=committed-fields"></script>
++  <script src="assets/app.js?v=resumed-workspace"></script>
+ <noscript><style>.header-actions,.workspace{display:none}</style><p class="worked">Enable JavaScript to edit the rota. <a href="handover.html">Read the worked example</a> or <a href="sample.json" download>download the starting workspace</a>.</p></noscript>
+ </body>
+ </html>
+--- a/scripts/work-products/mend-test.mjs
++++ b/scripts/work-products/mend-test.mjs
+@@ -194,7 +194,7 @@
+   }
+   r.checks.push('Different unfinished fields in two editors of the same session survive close, one save, one discard and returning a field to its original value.');
+   r.resumedFields=[];
+-  for(const mode of ['discard','revert','edit-again','note-discard','note-edit-again','note-replace']){
++  for(const mode of ['discard','revert','edit-again','note-discard','note-edit-again','note-replace','retype','note-retype']){
+    const c=await browser.newContext({viewport:{width,height}}),pages=await Promise.all([0,1,2].map(()=>c.newPage())),[a,b,z]=pages;
+    for(const page of pages){page.setDefaultTimeout(7000);page.on('pageerror',e=>r.errors.push(e.message));await page.goto(url)}
+    const get=async suffix=>JSON.parse(await readFile(await download(z,'Save workspace (.json)','resumed-'+mode+'-'+suffix+'.json'),'utf8'));
+@@ -202,6 +202,23 @@
+    const draft='HOLD\n交接',local='  桌 7\n  café  ',field=note?'Handover notes':'Session notes';
+    const enter=(page,label,value)=>page.getByLabel(label,{exact:true}).fill(value);
+    const text=page=>page.getByLabel(field,{exact:true});
++   if(mode.endsWith('retype')){
++    const current=structuredClone(original);
++    for(const notes of [draft,'FINAL']){
++     await press(b,'Edit notes for '+session.title);await enter(b,'Handover notes',notes);await press(b,'Save note');
++     current.history.push(structuredClone(current.sessions));current.sessions.find(s=>s.id===session.id).notes=notes;
++    }
++    await press(a,(note?'Edit notes for ':'Edit ')+session.title);
++    if(!note)await a.locator('#session-details summary').click();
++    assert.equal(await text(a).inputValue(),'FINAL');await text(a).fill(draft);
++    await press(b,'Resume 1 draft');assert.equal(await text(b).inputValue(),draft);await text(b).fill(local);
++    await press(b,'Discard');await b.getByRole('dialog').waitFor({state:'hidden'});
++    assert.deepEqual(await get('withdrawn'),current);assert.equal(await text(a).inputValue(),draft);
++    await press(a,note?'Save note':'Save');
++    const saved=structuredClone(current);saved.history.push(current.sessions);saved.sessions.find(s=>s.id===session.id).notes=draft;
++    assert.deepEqual(await get('saved'),saved);await press(a,'Undo last change');assert.deepEqual(await get('undo'),current);
++    r.resumedFields.push({mode,passed:true});await c.close();continue;
++   }
+    await press(a,(note?'Edit notes for ':'Edit ')+session.title);
+    if(!note){await enter(a,'Starts','09:15');await a.locator('#session-details summary').click()}
+    await text(a).fill(draft);

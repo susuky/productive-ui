@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#214f3a">
+  <title>Fix volunteer double bookings and hand over a repair café schedule | MEND</title>
+  <meta name="description" content="Work through two volunteer clashes in a six-session repair café. Keep every start time, arrange cover and resume the handover note on another phone using MEND.">
+  <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/mend/handover.html">
+  <meta property="og:title" content="Repair café volunteer scheduling and handover | MEND">
+  <meta property="og:description" content="Resolve two overlapping shifts and finish a draft on another phone. Includes the starting plan, the editable handover and a CSV.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://susuky.github.io/productive-ui/apps/mend/handover.html">
+  <meta property="og:image" content="https://susuky.github.io/productive-ui/apps/mend/mend.png">
+  <link rel="stylesheet" href="assets/style.css?v=handover">
+</head>
+<body>
+<main class="guide">
+  <nav aria-label="MEND"><a href="./"><b>MEND</b></a><a href="#phone">Next phone</a><a class="start" href="./?overlaps=1">Fix overlaps</a></nav>
+  <h1>Hand over a repair café schedule</h1>
+  <p>Use MEND when the team has already agreed on a rota and someone is due at two benches at once. This example keeps all six session times, clears two clashes and passes an unfinished note to the next organiser.</p>
+  <p>The event is fixed to 5 December 2026 at Oakfield Community Hall, with four named volunteers. You can edit each session’s time, name, workbench, assignments and notes. Changes stay in your browser. Pass one editable file between organisers.</p>
+  <div class="actions"><a href="sample.json" download>Starting workspace</a><a href="handover.json" download>Handover workspace</a><a href="rota.csv" download>Finished rota (CSV)</a></div>
+  <section id="overlaps">
+    <h2>Keep the times, change the crew</h2>
+    <p><a href="./?overlaps=1">Open Overlaps</a> in a fresh browser. Already have a schedule? Save it first under <strong>Files → Save workspace (.json)</strong>. To repeat this example, download the starting workspace and use <strong>Files → Open workspace…</strong> to load it.</p>
+    <ol>
+      <li>Select <strong>Priya · 45 min overlap</strong> (10:00–10:45). Keep Priya on <strong>Toasters &amp; kettles</strong> and choose <strong>Save assignment</strong>. Marta takes Clothes worth keeping alone.</li>
+      <li>Select <strong>Elliot · 15 min overlap</strong> (13:30–13:45). Keep Elliot on <strong>Chairs, stools &amp; small fixes</strong> and save. Priya stays on Lamps &amp; little electronics.</li>
+    </ol>
+    <div class="example"><strong>Check both numbers.</strong> Overlaps drops from 2 to 1 to 0. Coverage stays at 6/6, meaning at least one person per session. Choose <strong>Show all sessions</strong> and compare the <a href="rota.csv" download>six assignments in the CSV</a>. The two benches that lost a helper now have one person each.</div>
+    <p><strong>Need the full crew?</strong> In the starting rota, choose <strong>Edit</strong> on Clothes worth keeping, then <strong>Move</strong> to 10:45 and <strong>Save</strong>. Priya and Marta can both work until 12:15. Check the bench is free too. MEND checks the volunteers’ times.</p>
+    <p><strong>Need cover?</strong> Keeping Elliot on Lamps instead leaves Chairs empty. Choose an available person under <strong>Available cover</strong> before saving. Check their skills with them. Leaving it unassigned gives 5/6 covered even after both clashes clear.</p>
+  </section>
+  <section id="notes">
+    <h2>Leave a note for the next shift</h2>
+    <p>Tap <strong>Notes</strong> on a phone, then the note itself. On a wider screen, click the visible note. For Chairs, enter “Clamps at bench two. Collect the oak stool at 13:15.” Choose <strong>Save note</strong>.</p>
+    <p>On Last fixes &amp; a second look, type “Check the green box before closing.” Close with <strong>×</strong> to keep this as a draft. You can close the tab and resume in the same browser. <strong>Discard</strong> removes the note draft. In a session editor, <strong>Discard</strong> removes its draft and keeps a separately edited handover note; <strong>×</strong> keeps it. Turn <strong>Overlaps</strong> on again to match the example file.</p>
+  </section>
+  <section id="phone">
+    <h2>Continue on another phone</h2>
+    <ol>
+      <li>To transfer your work, choose <strong>Files → Save workspace (.json)</strong>. Send that file privately to the next organiser. It includes drafts and undo history. For practice, <a href="handover.json" download>download the worked handover</a>.</li>
+      <li>On the second phone, save the file to the device. <a href="./#files">Open MEND’s Files menu</a>, choose <strong>Open workspace…</strong> and select the JSON. Check the preview, then choose <strong>Open workspace</strong>. This replaces the receiving schedule and its history.</li>
+      <li>The worked file shows six covered sessions, zero overlaps and one draft. The saved filter shows <strong>No overlaps left</strong>. Tap <strong>1 draft</strong> at the top to go straight to Last fixes. Add “Box checked.” and choose <strong>Save note</strong>.</li>
+    </ol>
+    <div class="example">Reload and choose <strong>Show all sessions</strong> to read both notes. Try <strong>Undo</strong> to restore the previous saved note for Last fixes. Save a new JSON after your edits to pass them on. Each phone keeps its own copy.</div>
+    <p>For volunteers who only need to read the saved schedule, use <strong>Shareable schedule (.html)</strong>, <strong>Spreadsheet (.csv)</strong> or <strong>Print schedule</strong>. Finish drafts first. A link to the planner carries the view, while the workspace file carries the edits.</p>
+    <div class="actions"><a class="start" href="./#files">Open Files in MEND</a><a href="./">View all sessions</a></div>
+  </section>
+  <p class="byline">MEND by <a href="https://github.com/susuky/productive-ui/tree/main/docs/apps/mend">susuky · Productive UI</a> · <a href="README.md">Guide</a> · <a href="assets/app.js">Source</a> · <a href="LICENSE">MIT</a>. The example files were exported in Chromium using this six-session rota on 12 December 2026.</p>
+</main>
+</body>
+</html>

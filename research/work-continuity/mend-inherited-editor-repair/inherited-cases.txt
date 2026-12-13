@@ -1,0 +1,35 @@
+  r.resumedFields=[];
+  for(const mode of ['discard','revert','edit-again','note-discard','note-edit-again']){
+   const c=await browser.newContext({viewport:{width,height}}),pages=await Promise.all([0,1,2].map(()=>c.newPage())),[a,b,z]=pages;
+   for(const page of pages){page.setDefaultTimeout(7000);page.on('pageerror',e=>r.errors.push(e.message));await page.goto(url)}
+   const get=async suffix=>JSON.parse(await readFile(await download(z,'Save workspace (.json)','resumed-'+mode+'-'+suffix+'.json'),'utf8'));
+   const session=original.sessions.find(s=>s.id==='s1'),note=mode.startsWith('note-'),edited=mode.endsWith('edit-again');
+   const draft='HOLD\n交接',local='  桌 7\n  café  ',field=note?'Handover notes':'Session notes';
+   const enter=(page,label,value)=>page.getByLabel(label,{exact:true}).fill(value);
+   const text=page=>page.getByLabel(field,{exact:true});
+   await press(a,(note?'Edit notes for ':'Edit ')+session.title);
+   if(!note){await enter(a,'Starts','09:15');await a.locator('#session-details summary').click()}
+   await text(a).fill(draft);
+   const pending=note?{noteDrafts:[['s1',draft]]}:{sessionDrafts:[['s1',{start:'09:15',notes:draft}]]};
+   assert.deepEqual(await get('first'),{...original,...pending});
+   await press(b,'Resume 1 draft');assert.equal(await text(b).inputValue(),draft);
+   if(!note){assert.equal(await b.locator('#start').inputValue(),'09:15');await enter(b,'Workbench','Bench B')}
+   if(edited)await text(b).fill(local);
+   if(mode==='revert'){
+    await enter(a,'Starts',session.start);await text(a).fill(session.notes);await press(a,'Close editor and keep draft');
+   }else await press(a,'Discard');
+   await a.getByRole('dialog').waitFor({state:'hidden'});
+   const patch={...(!note?{station:'Bench B'}:{}),...(edited?{notes:local}:{})};
+   const remaining=note?{noteDrafts:edited?[['s1',local]]:[]}:{sessionDrafts:[['s1',patch]]};
+   assert.deepEqual(await get('withdrawn'),{...original,...remaining});
+   if(!note)assert.equal(await b.locator('#start').inputValue(),session.start);
+   assert.equal(await text(b).inputValue(),edited?local:session.notes);
+   await press(b,note?'Save note':'Save');
+   const expected=structuredClone(original);
+   if(Object.keys(patch).length){expected.history.push(original.sessions);Object.assign(expected.sessions.find(s=>s.id==='s1'),patch)}
+   await z.reload();assert.deepEqual(await get('saved'),expected);
+   if(Object.keys(patch).length){await press(b,'Undo last change');assert.deepEqual(await get('undo'),original)}
+   r.resumedFields.push({mode,passed:true});await c.close();
+  }
+  assert.deepEqual(r.errors,[]);
+  r.checks.push('Resumed fields follow a discard or a return to the saved value. Later input in the receiving tab stays in its draft and saves independently.');

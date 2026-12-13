@@ -1,0 +1,339 @@
+0 click   undefined
+0 input start 09:15 undefined
+0 change start 09:15 undefined
+2 storage undefined undefined [["s1",{"start":"09:15"}]]
+2 storage undefined undefined []
+1 storage undefined undefined [["s1",{"start":"09:15"}]]
+1 storage undefined undefined []
+0 click  undefined undefined
+0 input notes HOLD
+交接 undefined
+0 input notes HOLD
+交接 undefined
+0 input notes HOLD
+交接 undefined
+1 storage undefined undefined [["s1",{"start":"09:15","notes":"HOLD\n交接"}]]
+2 storage undefined undefined [["s1",{"start":"09:15","notes":"HOLD\n交接"}]]
+2 click  undefined undefined
+2 click export-workspace  undefined
+1 click  undefined undefined
+1 input station Bench B undefined
+2 storage undefined undefined [["s1",{"station":"Bench B","start":"09:15","notes":"HOLD\n交接"}]]
+0 storage undefined undefined [["s1",{"station":"Bench B","start":"09:15","notes":"HOLD\n交接"}]]
+1 change station Bench B undefined
+1 input notes   桌 7
+  café   undefined
+1 input notes   桌 7
+  café   undefined
+1 input notes   桌 7
+  café   undefined
+0 storage undefined undefined [["s1",{"station":"Bench B","start":"09:15","notes":"  桌 7\n  café  "}]]
+2 storage undefined undefined [["s1",{"station":"Bench B","start":"09:15","notes":"  桌 7\n  café  "}]]
+2 click  undefined undefined
+2 click export-workspace  undefined
+BEFORE [["s1",{"station":"Bench B","start":"09:15","notes":"  桌 7\n  café  "}]]
+0 change notes HOLD
+交接 undefined
+0 click cancel-edit  undefined
+2 storage undefined undefined [["s1",{"station":"Bench B","start":"09:15","notes":"HOLD\n交接"}]]
+1 storage undefined undefined [["s1",{"station":"Bench B","start":"09:15","notes":"HOLD\n交接"}]]
+1 storage undefined undefined [["s1",{"station":"Bench B"}]]
+2 storage undefined undefined [["s1",{"station":"Bench B"}]]
+2 click  undefined undefined
+2 click export-workspace  undefined
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    format: 'mend-workspace',
+    history: [
+      [
+        {
+...
+        {
+-         notes: '  桌 7\n  café  ',
+          station: 'Bench B'
+        }
+      ]
+    ],
+    sessions: [
+
+    at file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mend-inherited-editor-repair/probe.mjs:49:11 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    format: 'mend-workspace',
+    version: 1,
+    sessions: [
+      {
+        id: 's1',
+        title: 'Toasters & kettles',
+        category: 'Electrical',
+        station: 'Workbench 1',
+        start: '09:30',
+        end: '10:45',
+        volunteers: [ 'p1' ],
+        notes: 'Bring the multimeter and spare fuses.'
+      },
+      {
+        id: 's2',
+        title: 'Clothes worth keeping',
+        category: 'Textiles',
+        station: 'Sewing corner',
+        start: '10:00',
+        end: '11:30',
+        volunteers: [ 'p3', 'p1' ],
+        notes: 'Two sewing machines ready. Hand-sewing kits on the shelf.'
+      },
+      {
+        id: 's3',
+        title: 'Bikes back on the road',
+        category: 'Cycles',
+        station: 'Courtyard',
+        start: '11:00',
+        end: '12:30',
+        volunteers: [ 'p2' ],
+        notes: 'Punctures, brakes and gear checks.'
+      },
+      {
+        id: 's4',
+        title: 'Chairs, stools & small fixes',
+        category: 'Woodwork',
+        station: 'Workbench 2',
+        start: '12:30',
+        end: '13:45',
+        volunteers: [ 'p4' ],
+        notes: 'Elliot will bring two clamps. Keep the oak stool for the 13:15 collection.'
+      },
+      {
+        id: 's5',
+        title: 'Lamps & little electronics',
+        category: 'Electrical',
+        station: 'Workbench 1',
+        start: '13:30',
+        end: '14:45',
+        volunteers: [ 'p1', 'p4' ],
+        notes: 'Replacement plugs are in the green parts box.'
+      },
+      {
+        id: 's6',
+        title: 'Last fixes & a second look',
+        category: 'Mixed repairs',
+        station: 'Main table',
+        start: '14:45',
+        end: '16:00',
+        volunteers: [ 'p2', 'p3', 'p4' ],
+        notes: 'Finish open repairs and leave a handover note for next month.'
+      }
+    ],
+    history: [
+      [
+        {
+          id: 's1',
+          title: 'Toasters & kettles',
+          category: 'Electrical',
+          station: 'Workbench 1',
+          start: '09:30',
+          end: '10:45',
+          volunteers: [ 'p1' ],
+          notes: 'Bring the multimeter and spare fuses.'
+        },
+        {
+          id: 's2',
+          title: 'Clothes worth keeping',
+          category: 'Textiles',
+          station: 'Sewing corner',
+          start: '10:00',
+          end: '11:30',
+          volunteers: [ 'p3', 'p1' ],
+          notes: 'Two sewing machines ready. Hand-sewing kits on the shelf.'
+        },
+        {
+          id: 's3',
+          title: 'Bikes back on the road',
+          category: 'Cycles',
+          station: 'Courtyard',
+          start: '11:00',
+          end: '12:30',
+          volunteers: [ 'p2' ],
+          notes: 'Punctures, brakes and gear checks.'
+        },
+        {
+          id: 's4',
+          title: 'Chairs, stools & small fixes',
+          category: 'Woodwork',
+          station: 'Workbench 2',
+          start: '12:30',
+          end: '13:45',
+          volunteers: [],
+          notes: 'Wood glue, clamps and a selection of screws.'
+        },
+        {
+          id: 's5',
+          title: 'Lamps & little electronics',
+          category: 'Electrical',
+          station: 'Workbench 1',
+          start: '13:30',
+          end: '14:45',
+          volunteers: [ 'p1', 'p4' ],
+          notes: 'Replacement plugs are in the green parts box.'
+        },
+        {
+          id: 's6',
+          title: 'Last fixes & a second look',
+          category: 'Mixed repairs',
+          station: 'Main table',
+          start: '14:45',
+          end: '16:00',
+          volunteers: [ 'p2', 'p3', 'p4' ],
+          notes: 'Finish open repairs and leave a handover note for next month.'
+        }
+      ]
+    ],
+    sessionDrafts: [ [ 's1', { station: 'Bench B' } ] ],
+    noteDrafts: [],
+    view: { volunteer: 'all', overlapsOnly: false, openNotes: [] }
+  },
+  expected: {
+    format: 'mend-workspace',
+    version: 1,
+    sessions: [
+      {
+        id: 's1',
+        title: 'Toasters & kettles',
+        category: 'Electrical',
+        station: 'Workbench 1',
+        start: '09:30',
+        end: '10:45',
+        volunteers: [ 'p1' ],
+        notes: 'Bring the multimeter and spare fuses.'
+      },
+      {
+        id: 's2',
+        title: 'Clothes worth keeping',
+        category: 'Textiles',
+        station: 'Sewing corner',
+        start: '10:00',
+        end: '11:30',
+        volunteers: [ 'p3', 'p1' ],
+        notes: 'Two sewing machines ready. Hand-sewing kits on the shelf.'
+      },
+      {
+        id: 's3',
+        title: 'Bikes back on the road',
+        category: 'Cycles',
+        station: 'Courtyard',
+        start: '11:00',
+        end: '12:30',
+        volunteers: [ 'p2' ],
+        notes: 'Punctures, brakes and gear checks.'
+      },
+      {
+        id: 's4',
+        title: 'Chairs, stools & small fixes',
+        category: 'Woodwork',
+        station: 'Workbench 2',
+        start: '12:30',
+        end: '13:45',
+        volunteers: [ 'p4' ],
+        notes: 'Elliot will bring two clamps. Keep the oak stool for the 13:15 collection.'
+      },
+      {
+        id: 's5',
+        title: 'Lamps & little electronics',
+        category: 'Electrical',
+        station: 'Workbench 1',
+        start: '13:30',
+        end: '14:45',
+        volunteers: [ 'p1', 'p4' ],
+        notes: 'Replacement plugs are in the green parts box.'
+      },
+      {
+        id: 's6',
+        title: 'Last fixes & a second look',
+        category: 'Mixed repairs',
+        station: 'Main table',
+        start: '14:45',
+        end: '16:00',
+        volunteers: [ 'p2', 'p3', 'p4' ],
+        notes: 'Finish open repairs and leave a handover note for next month.'
+      }
+    ],
+    history: [
+      [
+        {
+          id: 's1',
+          title: 'Toasters & kettles',
+          category: 'Electrical',
+          station: 'Workbench 1',
+          start: '09:30',
+          end: '10:45',
+          volunteers: [ 'p1' ],
+          notes: 'Bring the multimeter and spare fuses.'
+        },
+        {
+          id: 's2',
+          title: 'Clothes worth keeping',
+          category: 'Textiles',
+          station: 'Sewing corner',
+          start: '10:00',
+          end: '11:30',
+          volunteers: [ 'p3', 'p1' ],
+          notes: 'Two sewing machines ready. Hand-sewing kits on the shelf.'
+        },
+        {
+          id: 's3',
+          title: 'Bikes back on the road',
+          category: 'Cycles',
+          station: 'Courtyard',
+          start: '11:00',
+          end: '12:30',
+          volunteers: [ 'p2' ],
+          notes: 'Punctures, brakes and gear checks.'
+        },
+        {
+          id: 's4',
+          title: 'Chairs, stools & small fixes',
+          category: 'Woodwork',
+          station: 'Workbench 2',
+          start: '12:30',
+          end: '13:45',
+          volunteers: [],
+          notes: 'Wood glue, clamps and a selection of screws.'
+        },
+        {
+          id: 's5',
+          title: 'Lamps & little electronics',
+          category: 'Electrical',
+          station: 'Workbench 1',
+          start: '13:30',
+          end: '14:45',
+          volunteers: [ 'p1', 'p4' ],
+          notes: 'Replacement plugs are in the green parts box.'
+        },
+        {
+          id: 's6',
+          title: 'Last fixes & a second look',
+          category: 'Mixed repairs',
+          station: 'Main table',
+          start: '14:45',
+          end: '16:00',
+          volunteers: [ 'p2', 'p3', 'p4' ],
+          notes: 'Finish open repairs and leave a handover note for next month.'
+        }
+      ]
+    ],
+    sessionDrafts: [ [ 's1', { station: 'Bench B', notes: '  桌 7\n  café  ' } ] ],
+    noteDrafts: [],
+    view: { volunteer: 'all', overlapsOnly: false, openNotes: [] }
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.15.0
