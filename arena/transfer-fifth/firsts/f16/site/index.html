@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stackline · Assembly clearance</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Assembly files">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 42 40"><path d="M0 8 21 0 42 8 21 16Z" fill="#0a8478"/><path d="m0 15 5-2 16 6 16-6 5 2v5l-21 8-21-8Z" fill="#13ab92"/><path d="m0 26 5-2 16 6 16-6 5 2v5l-21 8-21-8Z" fill="#10364a"/></svg><span>Stackline</span></div>
+<button data-do="files" data-icon="folder">Assemblies</button>
+<button data-do="import" data-icon="import">Import</button>
+<button data-do="export" data-icon="export" class="border">Export</button>
+</nav></header>
+<main class="wrap">
+<div id="problem" role="alert" hidden></div>
+<div class="titlebar">
+<div class="project">
+<div class="name"><h1 id="title"></h1><button data-do="rename" data-icon="edit" aria-label="Edit assembly details" title="Edit assembly details"></button></div>
+<div class="ident"><span id="code"></span><span id="saved"></span></div>
+</div>
+<div class="actions">
+<button id="undo" data-do="undo" data-icon="undo" aria-label="Undo"></button>
+<button id="redo" data-do="redo" data-icon="redo" aria-label="Redo"></button>
+<button data-do="compare" class="border" data-icon="compare">Compare</button>
+<button data-do="version" class="ink" data-icon="save">Save version</button>
+</div>
+</div>
+<div class="overview">
+<section class="panel instrument" aria-label="Gap analysis">
+<div class="between">
+<h2>Gap range</h2>
+<div id="units" role="group" aria-label="Gap display units">
+<button data-do="mm">mm</button><button data-do="µm">µm</button>
+</div>
+</div>
+<div id="gap"></div>
+</section>
+<section class="panel contributors">
+<div class="between"><h2>Range contributors</h2><span id="total"></span></div>
+<div id="rank"></div></section>
+</div>
+<section class="panel stack">
+<div class="between"><h2>Dimensions <span id="count"></span></h2>
+<button data-do="add" class="primary" data-icon="plus">Add dimension</button></div>
+<div class="head line" aria-hidden="true"><span>Part / ID</span><span>Direction</span><span>Nominal</span><span>Lower</span><span>Upper</span><span>Unit</span><span></span></div>
+<div id="parts"></div>
+</section>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="message" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
