@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-12-13T05:10:09Z",
+  "endedAt": "2026-12-13T05:24:42Z",
+  "observedWorkingSeconds": 873,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "checks": [
+    "Operated input/index.html before editing. On 320×568, the sample note began at y=561.78 and Save ended at y=691.78. See output/before.json, before.png and original-downloaded.json.",
+    "Compared output/frame-a.png and frame-b.png at 320×568. The compact floor grid kept seven room targets visible under the editor. Final entry ran under /hotel/hall/site/ and /hotel/hall/site/index.html.",
+    "The first accessibility pass reported 7 desktop name mismatches and a 585 px tall initial phone page. Native accessible button text and compact spacing fixed these. output/first-inspect.json and final-inspect.json show the change.",
+    "The first save test caught a message string persisted instead of the ledger. Passed the ledger into the write call, then compared the full object after save, reload and actual download. Retained output/walk-1-failure.txt and first-ledger.js. A later test observed selection before the dialog close event. Waiting for the actual selected room resolved that test. See walk-2.log and final.log.",
+    "Final mobile and desktop journey passed. At 320×568 the initial 14 rooms fit. 3F 交誼廳 and two lines of notes opened at scrollY 0, note top 181.30 and Save bottom 303.30. The original sample undo restored 3F 303. The user can advance from the last visible room to the first in the same filter.",
+    "Opened actual downloads in both directions between the revised and original versions, including legacy localStorage. Verified complete records, hidden 2F and 3F lounges by ID, notes with spaces, Unicode and blank lines, selected room, combined filters and undo. See output/final-to-legacy.json, final-from-legacy.json, final-outside.json and final.json.",
+    "Confirmed active selection after leaving a filter, empty results, null selection, unchanged-save undo, save-and-advance and keyboard focus. A second 16-room case preserved a third lounge, 001, leading whitespace and CRLF. See output/edge.json.",
+    "Invalid file and simulated localStorage write failure kept committed data. A retry saved the exact draft. With network disabled before file:// navigation, imported, edited, saved, reloaded and downloaded output/final-offline.json.",
+    "The first simulated 320×256 keyboard viewport hid Save. On the matched rerun its bottom was y=249.30. Verified an actual Save tap and next selection. 17 mobile targets passed all 25 inset hit points each. See output/first-touch.log, first-typing.png, final-touch.json and final-typing.png. Keyboard height was emulated in headless Chromium.",
+    "Inspected 320, 390, 960 and 1280 px initial and imported views, active and corrected states. Rendered audits and axe reported zero issues on final tested states. At 200% text with root enlarged and fixed, 320 px kept actions at y=542.48 without horizontal overflow. Additional arrival checks spanned 320×480 to 1440×900.",
+    "No observed queue time or human intervention. Browser instances and temporary HTTP servers closed by test harness after each journey."
+  ],
+  "interventions": []
+}
