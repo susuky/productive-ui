@@ -1,0 +1,165 @@
+PASS Tab from launch, map pan, Enter, modal focus and Escape
+PASS original import → fresh export identical with view and order
+PASS both nearby A-12 markers select the intended record
+PASS typo correction, multiline edit, keyboard save → locate → first Tab lands on edit → Enter correct record; zero retries
+PASS delete → update neighbor → reload → undo, exactly one original position restored
+PASS pan, zoom, Home, 分區圖 & exact center persisted {
+  center: [ 391.2587412587412, 395.45454545454544 ],
+  zoom: 0.9310526462825086,
+  layer: '分區圖'
+}
+PASS fresh touch client, unassisted first edge tap updates only selected point
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    format: 'map-rounds/v1',
+    points: [
+      {
+        done: true,
+...
+      center: [
++       425.34965034965035,
++       355.5944055944056
+-       391.2587412587412,
+-       395.45454545454544
+      ],
+      layer: '分區圖',
+      zoom: 0.9310526462825086
+    }
+  }
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fourth/runs/r12/output/roundtrip.cjs:93:61
+    at async module.exports (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fourth/runs/r12/output/browser.cjs:14:2) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    format: 'map-rounds/v1',
+    venue: '海風展館',
+    points: [
+      {
+        id: 'west-entry',
+        name: '入口',
+        x: 90.25,
+        y: 300.5,
+        note: '西側門片\n先檢查下緣',
+        done: true
+      },
+      {
+        id: 'east-entry',
+        name: '入口',
+        x: 809.75,
+        y: 300.5,
+        note: '東側讀卡機',
+        done: true
+      },
+      {
+        id: 'stand-a',
+        name: 'A-12',
+        x: 350.125,
+        y: 420.875,
+        note: '電源在桌下',
+        done: false
+      },
+      {
+        id: 'stand-b',
+        name: 'A-12 "備品",東側',
+        x: 355.625125,
+        y: 425.375125,
+        note: '手機接手\n複查完成',
+        done: false
+      },
+      {
+        id: 'water',
+        name: '茶水台',
+        x: 680.5,
+        y: 125.25,
+        note: '補 3 個杯子 🌿',
+        done: false
+      },
+      {
+        id: 'stage',
+        name: '講台',
+        x: 450.5,
+        y: 530.75,
+        note: '字幕投影',
+        done: true
+      }
+    ],
+    selectedId: 'stand-b',
+    view: {
+      center: [ 425.34965034965035, 355.5944055944056 ],
+      zoom: 0.9310526462825086,
+      layer: '分區圖'
+    }
+  },
+  expected: {
+    format: 'map-rounds/v1',
+    venue: '海風展館',
+    points: [
+      {
+        id: 'west-entry',
+        name: '入口',
+        x: 90.25,
+        y: 300.5,
+        note: '西側門片\n先檢查下緣',
+        done: true
+      },
+      {
+        id: 'east-entry',
+        name: '入口',
+        x: 809.75,
+        y: 300.5,
+        note: '東側讀卡機',
+        done: true
+      },
+      {
+        id: 'stand-a',
+        name: 'A-12',
+        x: 350.125,
+        y: 420.875,
+        note: '電源在桌下',
+        done: false
+      },
+      {
+        id: 'stand-b',
+        name: 'A-12 "備品",東側',
+        x: 355.625125,
+        y: 425.375125,
+        note: '手機接手\n複查完成',
+        done: false
+      },
+      {
+        id: 'water',
+        name: '茶水台',
+        x: 680.5,
+        y: 125.25,
+        note: '補 3 個杯子 🌿',
+        done: false
+      },
+      {
+        id: 'stage',
+        name: '講台',
+        x: 450.5,
+        y: 530.75,
+        note: '字幕投影',
+        done: true
+      }
+    ],
+    selectedId: 'stand-b',
+    view: {
+      center: [ 391.2587412587412, 395.45454545454544 ],
+      zoom: 0.9310526462825086,
+      layer: '分區圖'
+    }
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.15.0
