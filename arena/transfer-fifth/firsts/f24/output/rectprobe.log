@@ -1,0 +1,57 @@
+width 1280
+after undo [ 'select', 1 ]
+PASS mixed opacity and implicit restoration, stroke, neighbor Ctrl+Z/Y, shift stroke, no paint
+mode rect
+[
+  [
+    'rect',
+    'Error\n' +
+      '    at c.setMode (eval at evaluate (:370:30), <anonymous>:1:106)\n' +
+      '    at XA.clickRect (http://127.0.0.1:33185/Editor.js:69092:62)\n' +
+      '    at Ir.e (http://127.0.0.1:33185/Editor.js:20087:79)'
+  ]
+]
+after draw [
+  'select',
+  [ 'Change Source', 'fill #ff0000', 'Create rect' ],
+  3,
+  'd" fill="#F3B644" style="pointer-events: inherit;"></path><circle id="porthole" cx="126" cy="111" r="4" fill="#173949" style="pointer-events: inherit;"></circle><path id="foam" d="M22,132L52,132M66,132L151,132M169,132L187,132M109,144L153,144M38,144L77,144" fill="none" stroke="#F5E9D0" stroke-width="3" stroke-linecap="round" style="pointer-events: inherit;"></path><rect fill="none" stroke="#007fff" stroke-width="3" stroke-dasharray="null" stroke-linejoin="round" stroke-linecap="null" style="pointer-events:inherit" x="12" y="51.5" width="24" height="24" id="svg_1"></rect></g>'
+]
+after undo [ 'select', 2 ]
+PASS native Rectangle, drag, undo and redo
+width 320
+after undo [ 'select', 1 ]
+PASS mixed opacity and implicit restoration, stroke, neighbor touch
+mode select
+[]
+after draw [
+  'select',
+  [ 'Change Source', 'fill #ff0000', 'position' ],
+  3,
+  '56 z" stroke="#173949" stroke-width="3" stroke-linejoin="round" fill="#ff0000"></path><path id="hull" d="M 30 101 L 169 101 L 143 122 L 50 122 L 30 101 z" stroke="#173949" stroke-width="4" stroke-linejoin="round" fill="#F3B644" style="pointer-events: inherit;"></path><circle id="porthole" cx="126" cy="111" r="4" fill="#173949" style="pointer-events: inherit;"></circle><path id="foam" d="M22,132L52,132M66,132L151,132M169,132L187,132M109,144L153,144M38,144L77,144" fill="none" stroke="#F5E9D0" stroke-width="3" stroke-linecap="round" style="pointer-events: inherit;"></path></g>'
+]
+failed: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 2
+
+    at file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/runs/f24/output/rectprobe.mjs:60:9
+    at async run (file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/runs/f24/output/harness.mjs:28:20)
+    at async file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/runs/f24/output/rectprobe.mjs:6:1
+width 390
+after undo [ 'select', 1 ]
+PASS mixed opacity and implicit restoration, stroke, neighbor touch
+mode select
+[]
+after draw [
+  'select',
+  [ 'Change Source', 'fill #ff0000', 'position' ],
+  3,
+  '56 z" stroke="#173949" stroke-width="3" stroke-linejoin="round" fill="#ff0000"></path><path id="hull" d="M 30 101 L 169 101 L 143 122 L 50 122 L 30 101 z" stroke="#173949" stroke-width="4" stroke-linejoin="round" fill="#F3B644" style="pointer-events: inherit;"></path><circle id="porthole" cx="126" cy="111" r="4" fill="#173949" style="pointer-events: inherit;"></circle><path id="foam" d="M22,132L52,132M66,132L151,132M169,132L187,132M109,144L153,144M38,144L77,144" fill="none" stroke="#F5E9D0" stroke-width="3" stroke-linecap="round" style="pointer-events: inherit;"></path></g>'
+]
+failed: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 2
+
+    at file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/runs/f24/output/rectprobe.mjs:60:9
+    at async run (file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/runs/f24/output/harness.mjs:28:20)
+    at async file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/runs/f24/output/rectprobe.mjs:6:1

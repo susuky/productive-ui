@@ -1,0 +1,19 @@
+{
+  "startedAt": "2026-12-13T17:07:50Z",
+  "endedAt": "2026-12-13T17:22:47Z",
+  "observedWorkingSeconds": 897,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "app/dist/editor/index.html",
+  "httpRoot": "app/dist/editor",
+  "checks": [
+    "Original harbor.svg walkthrough reproduced the two-entry paint change and clipped phone artwork. See output/baseline.log and initial captures.",
+    "Final offline build of all workspaces and static extensions passed, including extensions/node_modules/browser-fs-access. Standard passed on changed JS. 629/629 Vitest tests passed across 47 files.",
+    "Playwright Chromium 1280x800, 390x640 and 320x480 passed. Original Open, click/Shift-click and touch Multi, native one-step Undo and Redo for two different fills, repeat no-op, opacity restoration, untouched neighbor, stroke and no paint, rectangle drag and history. Desktop keyboard Tab, arrows, Enter and Ctrl+Z/Y exercised.",
+    "Create, rename, edit, order, validate, switch, cancel, simulated storage quota failure and retry, reload, delete and cancel passed. JSON name and ordered colors matched exactly. SVG Save and Save As downloaded. Fresh browser contexts reopened downloaded SVGs, rejected malformed JSON and imported, saved and applied exported palettes across viewport sizes. File input and download route used.",
+    "Rendered audit reported zero findings on the final editor and axe reported zero violations on palette and history controls, in browse and edit at all three sizes. Tested both 200% text variants, with no palette horizontal overflow. At 320px with doubled text the native selector abbreviates longer names and the panel covers more of the artwork. See output/final-*.log.",
+    "Earlier failures retained in output. First build needed a raw HTML import and the first automated walk hit the old bundle. Fixed phone centering, selection loss after undo, two failing touch tests and a recursive se-text value accessor blocking axe. Retried Save As after the native menu settled and rectangle history after the creation animation. Corrected touch targeting on the flyout handle and replayed drag and undo."
+  ],
+  "interventions": []
+}
