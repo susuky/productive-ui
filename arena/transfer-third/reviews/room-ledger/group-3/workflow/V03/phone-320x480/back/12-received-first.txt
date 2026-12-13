@@ -1,0 +1,59 @@
+- banner:
+  - heading "旅館巡房" [level=1]
+  - text: 待檢 4 待修 3 完成 7
+  - button "復原"
+  - button "匯入"
+  - button "匯出"
+- main:
+  - region "房間總覽":
+    - heading "房間總覽" [level=2]
+    - text: 7 / 14 間
+    - combobox "樓層":
+      - option "全部樓層"
+      - option "2F"
+      - option "3F" [selected]
+    - combobox "狀態":
+      - option "全部狀態" [selected]
+      - option "待檢"
+      - option "待修"
+      - option "完成"
+    - heading "3F 7 間" [level=3]
+    - button "選取 3F 301":
+      - strong: "301"
+      - text: 待檢
+    - button "選取 3F 302":
+      - strong: "302"
+      - text: 完成
+    - button "選取 3F 303":
+      - strong: "303"
+      - text: 已補 2 瓶水 完成
+    - button "選取 3F 304":
+      - strong: "304"
+      - text: 抽風機異音 待修
+    - button "選取 3F 305":
+      - strong: "305"
+      - text: 完成
+    - button "選取 3F 306" [pressed]:
+      - strong: "306"
+      - text: 門窗正常 完成
+    - button "選取 3F 交誼廳":
+      - strong: 交誼廳
+      - text: 已補杯子 完成
+  - complementary "巡房紀錄":
+    - heading "3F 306" [level=2]
+    - status: 已匯入
+    - group "巡檢狀態":
+      - text: 巡檢狀態
+      - radio "待檢"
+      - text: 待檢
+      - radio "待修"
+      - text: 待修
+      - radio "完成" [checked]
+      - text: 完成
+    - text: 備註
+    - textbox "備註":
+      - /placeholder: 輸入巡房備註…
+      - text: 門窗正常
+    - button "上一間"
+    - button "儲存"
+    - button "下一間"

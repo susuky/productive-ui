@@ -1,0 +1,78 @@
+- banner:
+  - heading "旅館巡房" [level=1]
+  - button "匯入"
+  - button "匯出"
+  - button "復原"
+- main:
+  - text: 樓層
+  - combobox "樓層":
+    - option "全部"
+    - option "2F"
+    - option "3F" [selected]
+  - text: 狀態
+  - combobox "狀態":
+    - option "全部" [selected]
+    - option "待檢"
+    - option "待修"
+    - option "完成"
+  - text: 7 / 14
+  - table:
+    - rowgroup:
+      - row "樓層 房間 狀態 操作":
+        - columnheader "樓層"
+        - columnheader "房間"
+        - columnheader "狀態"
+        - columnheader "操作"
+    - rowgroup:
+      - row "3F 301 待檢 選取 3F 301":
+        - cell "3F"
+        - cell "301"
+        - cell "待檢"
+        - cell "選取 3F 301":
+          - button "選取 3F 301": 選取
+      - row "3F 302 完成 選取 3F 302":
+        - cell "3F"
+        - cell "302"
+        - cell "完成"
+        - cell "選取 3F 302":
+          - button "選取 3F 302": 選取
+      - row "3F 303 完成 選取 3F 303":
+        - cell "3F"
+        - cell "303"
+        - cell "完成"
+        - cell "選取 3F 303":
+          - button "選取 3F 303": 選取
+      - row "3F 304 待修 選取 3F 304":
+        - cell "3F"
+        - cell "304"
+        - cell "待修"
+        - cell "選取 3F 304":
+          - button "選取 3F 304": 選取
+      - row "3F 305 完成 選取 3F 305":
+        - cell "3F"
+        - cell "305"
+        - cell "完成"
+        - cell "選取 3F 305":
+          - button "選取 3F 305": 選取
+      - row "3F 306 待檢 選取 3F 306":
+        - cell "3F"
+        - cell "306"
+        - cell "待檢"
+        - cell "選取 3F 306":
+          - button "選取 3F 306": 選取
+      - row "3F 交誼廳 待修 選取 3F 交誼廳" [selected]:
+        - cell "3F"
+        - cell "交誼廳"
+        - cell "待修"
+        - cell "選取 3F 交誼廳":
+          - button "選取 3F 交誼廳": 選取
+  - heading "3F 交誼廳" [level=2]
+  - text: 巡檢狀態
+  - combobox "巡檢狀態":
+    - option "待檢"
+    - option "待修" [selected]
+    - option "完成"
+  - text: 備註
+  - textbox "備註": 補杯子，剩 3 個 窗邊 🌿
+  - button "儲存"
+  - status: 已匯入 08-reopened-download.json
