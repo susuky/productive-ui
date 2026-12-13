@@ -1,0 +1,38 @@
+import {walk} from './browser.mjs'
+import assert from 'node:assert/strict'
+await walk(async (page,url)=>{
+  const a=await page(390,730)
+  const b=await a.context().newPage()
+  b.setDefaultTimeout(2500)
+  await b.goto(url)
+  const edit=async(p,n,note)=>{
+    await p.locator('#entries .edit').nth(n).click()
+    await p.fill('#note',note)
+  }
+  const save=async p=>{await p.click("#entry .primary");await p.waitForFunction(()=> !document.getElementById("editor").open || !!document.getElementById("error").textContent)}
+  const getNotes=()=>a.evaluate(()=>JSON.parse(localStorage.getItem('meter-log-v1')).readings.slice(5,7).map(r=>r.note))
+  await edit(a,0,'latest in A')
+  await edit(b,1,'next in B')
+  await save(a)
+  await save(b)
+  assert.deepEqual(await getNotes(),['next in B','latest in A'])
+  console.log('PASS two pending edits across tabs kept both changes')
+  await b.click("#undo");await b.locator("#redo").waitFor()
+  assert.deepEqual(await getNotes(),['Car charged','latest in A'])
+  await edit(a,0,'changed in A')
+  await edit(b,0,'changed in B')
+  await save(a)
+  await save(b)
+  assert.equal(await b.locator('#editor').isVisible(),true)
+  assert.equal(await b.inputValue('#note'),'changed in B')
+  assert.deepEqual(await getNotes(),['Car charged','changed in A'])
+  console.log('PASS independent undo and concurrent change to same reading retains pending draft')
+  await b.click('#cancel')
+  await b.reload()
+  await edit(a,0,'concurrent in A')
+  await edit(b,1,'concurrent in B')
+  await Promise.all([save(a),save(b)])
+  await b.reload()
+  assert.deepEqual(await getNotes(),['concurrent in B','concurrent in A'])
+  console.log('PASS simultaneous edits to separate readings with immediate reload')
+})

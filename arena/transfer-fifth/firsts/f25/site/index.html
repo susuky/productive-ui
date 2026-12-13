@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#112d36">
+<title>Stackline · Assembly clearance</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="stylesheet" href="./style.css">
+<script src="./model.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header>
+ <div class="width flex top">
+  <div class="brand"><img src="./mark.svg" alt="" width="34" height="34"><span>Stackline</span></div>
+  <nav class="flex" aria-label="Assembly files">
+   <button id="files" aria-label="Open files, new or import" title="Open, create or import an assembly"><i data-icon="folder"></i>Files</button>
+   <button id="save" aria-label="Save version" title="Save a named version"><i data-icon="save"></i><span>Save<span class="wide"> version</span></span></button>
+   <button id="export" class="outline" aria-label="Export" title="Export data and results"><i data-icon="down"></i>Export</button>
+  </nav>
+ </div>
+</header>
+<main class="width">
+ <section class="heading flex" aria-label="Assembly">
+  <div class="identity">
+   <div class="flex name"><h1 id="name"></h1><button id="rename" class="square" aria-label="Edit assembly name" title="Rename assembly"><i data-icon="edit"></i></button></div>
+   <div class="meta flex"><span id="identifier"></span><span id="state" class="flex"></span></div>
+  </div>
+  <div class="flex actions">
+   <button id="undo" class="square" aria-label="Undo" title="Undo"><i data-icon="undo"></i></button>
+   <button id="redo" class="square" aria-label="Redo" title="Redo"><i data-icon="redo"></i></button>
+   <button id="compare" class="outline" aria-label="Compare versions" title="Compare or restore versions"><i data-icon="compare"></i>Compare</button>
+  </div>
+ </section>
+ <div id="saveError" role="alert" hidden>Local save failed. <button id="retry" class="outline">Retry</button> <button id="rescue">Download copy</button></div>
+ <section id="result" aria-label="Gap analysis"></section>
+ <section class="sheet" aria-labelledby="dimHeading">
+  <div class="flex sheetTop">
+   <h2 id="dimHeading">Dimensions <span id="count"></span></h2>
+   <button id="rank" aria-pressed="false" title="Sort by contribution" aria-label="Sort by contribution"><i data-icon="sort"></i><span class="wide">Rank by impact</span></button>
+   <button class="primary" id="add" aria-label="Add dimension"><i data-icon="plus"></i><span>Add<span class="wide"> dimension</span></span></button>
+  </div>
+  <div class="columns labels" aria-hidden="true"><span>Part</span><span>Nominal</span><span>Lower</span><span>Upper</span><span>Contribution</span></div>
+  <div id="parts"></div>
+ </section>
+ <div class="foot flex">
+  <button id="explain"><i data-icon="info"></i>How it’s calculated</button>
+  <span class="flex" id="offline"></span>
+ </div>
+</main>
+<dialog aria-labelledby="modalName" id="modal"></dialog>
+<div role="status" id="toast"></div>
+</body>
+</html>

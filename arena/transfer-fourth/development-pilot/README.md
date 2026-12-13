@@ -69,3 +69,5 @@ node review/parse.cjs replay
 ```
 
 首次原稿、匿名判斷和歷史失敗保持原樣。guide 的主檔以 GUIDE.md 保存，避免安裝器將歷史原型列為現行 Skill。公開索引於本次收尾補齊，原研究日期與原判均未改寫。
+
+[新目錄的可攜路徑驗證](portability/README.md)保留六成品重開與客房完整流程的實際新輸出。
