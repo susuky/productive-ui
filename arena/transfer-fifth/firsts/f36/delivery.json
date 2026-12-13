@@ -1,0 +1,20 @@
+{
+  "startedAt": "2026-12-13T18:46:40Z",
+  "endedAt": "2026-12-13T19:01:24Z",
+  "observedWorkingSeconds": 884,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "app/dist/editor/index.html",
+  "httpRoot": "app/dist/editor",
+  "checks": [
+    "Original editor reproduced double history entry and cropped selection at 320x480. First locator matched both palette copies, retried on the visible strip. Original evidence in output/baseline.log and output/baseline2.log.",
+    "Final npm run build --offline completed all workspaces and 12 extensions. Standard passed on changed JS. Vitest passed all 629 tests in 47 files. See output/build4.log, output/lint-final.log and output/units-final.log.",
+    "Playwright Chromium at 1366x768 with mouse and at 390x640 and 320x480 with touch. Opened harbor.svg, selected both sails, created, renamed, edited, saved and exported a three-color palette. Each fill added one undo step, repeated color added none, toolbar Undo restored both originals and Redo reapplied. Palette survived reload. Downloaded SVG reopened in clean contexts. Imported downloaded JSON preserved name, hex values and order, then filled one sail. XML compared fill and stroke across all 11 original objects in each download. See output/verified.log, output/verified-*.svg and output/verified-*.json.",
+    "Keyboard editing and navigation, invalid hex, write failure with retry, reorder, removal, duplicate names, switching, cancel, invalid and duplicate import, delete, Shift-click stroke, keyboard undo/redo and Save As passed. Drawing and filling a rectangle passed on desktop and 320 touch after fixing the initial touch hit on the flyout handle. See output/extended.log and output/review.log.",
+    "Explicit fill opacities 0.42 and 0.79 preserved on a separate test copy. Unchanged palette save kept redo available. See output/alpha.log.",
+    "Fixed initially visible deletion confirmation and enlarged hex field. First axe run hit a recursive se-text getter, then the runner required an explicit browser context. Both fixed. Final auditInterface for palette and axe for palette and history controls reported zero findings in default, saved and editing states at all three widths. At 200% text with root enlarged and fixed, panel width stayed within the viewport. 320px uses internal vertical scrolling. See output/review-audit.log and screenshots.",
+    "Checked HTTP file input and download flow in local Chromium with emulated phone viewports. Native operating system picker and physical phones were not exercised. All temporary servers and browsers closed. Runner polling was included in elapsed time because exact queue durations were not supplied."
+  ],
+  "interventions": []
+}
