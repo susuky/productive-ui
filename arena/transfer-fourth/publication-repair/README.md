@@ -17,3 +17,7 @@ Pages 既有十項檢查通過。Arena 改名後的第一輪測試仍定位 Open
 ## 實際正式部署
 
 修訂已由 7572d72432dc1cda9e05fbb95a4cfc380d35953e 發布，GitHub Actions 49114084032 的 build、deploy 均成功。五個實際 HTTP 核對確認新研究說明、入口、r12 metadata 與修正版 HTML／JavaScript，見 [正式部署](deployment.json)。新的獨立操作複驗接續保存。
+
+## 協調者正式站操作重跑
+
+協調者另將已獨立審查的巡點操作直接指向正式修正版 URL，以全新 Chromium 情境完成 1440、390、320 三尺寸 66/66，以及 320×480、390×640 的六次原失敗順序。原生編輯、下載、重開與新情境交接通過，短屏下載僅目標 water.note 更動。見 [root 正式站操作](root-live-map/summary.json)與其原生下載、腳本。這筆重跑與原 Reviewer 的本機獨立審查分開保留。
