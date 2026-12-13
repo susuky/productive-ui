@@ -1,0 +1,57 @@
+    <div id="navbar">
+      <nav id="navcontent" aria-label="Editor">
+        <a id="logo" href="https://github.com/jbt/markdown-editor" title="Check out the code on GitHub">
+          <span id="title"># Markdown Editor</span>
+        </a>
+        <button id="openbutton" title="Open from Disk" aria-label="Open from Disk" onclick="document.getElementById('fileInput').click()"><i aria-hidden="true" class="material-icons">open_in_browser</i><span>Open</span></button>
+        <input id="fileInput" type="file" hidden accept=".md,.mdown,.txt,.markdown,.json"/>
+        <button id="savebutton" title="Download" aria-label="Download" onclick="showMenu()"><i aria-hidden="true" class="material-icons">file_download</i><span>Download</span></button>
+        <button id="browsersavebutton" title="Browser Save (Experimental)" aria-label="Browser Save" onclick="saveInBrowser()"><i aria-hidden="true" class="material-icons">save</i><span>Browser Save</span></button>
+        <button id="versions-button" aria-haspopup="dialog" title="Save and compare versions"><i class="material-icons" aria-hidden="true">history</i>Versions</button>
+        <button id="readbutton" title="Reading Mode" aria-label="Reading Mode" aria-pressed="false" onclick="toggleReadMode(this)"><i class="material-icons" aria-hidden="true">chrome_reader_mode</i><span>Reading</span></button>
+        <button id="more" title="More tools" aria-label="More tools" aria-expanded="false" aria-controls="tools"><i aria-hidden="true" class="material-icons">more_vert</i></button>
+        <div id="tools">
+          <button id="sharebutton" title="Generate Shareable Link" aria-label="Generate Shareable Link" onclick="updateHash()"><i aria-hidden="true" class="material-icons">share</i><span>Share</span></button>
+          <button id="nightbutton" title="Night Mode" aria-label="Night Mode" aria-pressed="false" onclick="toggleNightMode(this)"><i aria-hidden="true" class="material-icons">invert_colors</i><span>Night mode</span></button>
+          <button id="spellbutton" title="Spell Check" aria-label="Spell Check" aria-pressed="true" class="selected" onclick="toggleSpellCheck(this)"><i aria-hidden="true" class="material-icons">spellcheck</i><span>Spell check</span></button>
+        </div>
+      </nav>
+    </div>
+    <dialog id="versions" aria-labelledby="versions-title">
+      <header>
+        <h2 id="versions-title">Versions</h2>
+        <button id="import-json" title="Import draft and versions from JSON" aria-label="Import JSON"><i class="material-icons" aria-hidden="true">file_upload</i>Import<span> JSON</span></button>
+        <input hidden type="file" id="transfer-file" accept=".json,application/json"/>
+        <button id="export-json" title="Export draft and versions as JSON" aria-label="Export JSON"><i class="material-icons" aria-hidden="true">file_download</i>Export<span> JSON</span></button>
+        <button id="close-versions" aria-label="Close versions" title="Close"><i aria-hidden="true" class="material-icons">close</i></button>
+      </header>
+      <form id="create-version">
+        <input id="version-name" type="text" placeholder="Version name" aria-label="Version name" autocomplete="off" enterkeyhint="done">
+        <button class="primary" type="submit">Save version</button>
+      </form>
+      <div id="version-error" role="alert" hidden></div>
+      <p id="empty-versions">Name your first version to keep a copy of this draft in this browser.</p>
+      <div id="version-workspace" hidden>
+        <div id="version-list" role="group" aria-label="Saved versions"></div>
+        <select id="version-picker" aria-label="Compare version"></select>
+        <section id="comparison" aria-label="Compare with current draft">
+          <div id="comparison-bar">
+            <strong id="direction"></strong>
+            <button id="restore">Restore version</button>
+          </div>
+          <div id="summary" role="status"></div>
+          <div id="changes" tabindex="0" aria-label="Line comparison"></div>
+        </section>
+      </div>
+    </dialog>
+    <dialog id="import-review" aria-labelledby="import-title">
+      <h2 id="import-title">Replace draft and versions?</h2>
+      <p id="import-description"></p>
+      <p id="import-preview"></p>
+      <p>Your Browser Save will stay unchanged.</p>
+      <footer>
+        <button id="cancel-import" autofocus>Cancel</button>
+        <button id="confirm-import" class="primary">Replace all</button>
+      </footer>
+    </dialog>
+    <div id="feedback" role="status"></div>

@@ -1,0 +1,229 @@
+dialog {
+    background: var(--paper);
+    color: var(--text);
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    box-sizing: border-box;
+    padding: 0;
+    max-width: calc(100% - 24px);
+    max-height: calc(100dvh - 24px);
+    box-shadow: 0 12px 54px #10172240;
+    font-size: .9375rem;
+}
+dialog::backdrop {background: rgb(12 19 27 / 45%)}
+dialog h2, dialog h3 {margin: 0; overflow-wrap: anywhere; line-height: 1.32}
+dialog h2 {font-size: 1.2rem}
+dialog button {min-height: 42px}
+dialog .primary {background: #155bb4; color: white; padding-inline: 16px}
+dialog .primary:enabled:hover {background: #0a4692}
+dialog .primary:focus-visible {outline-color: #ffe57d}
+dialog .primary:disabled {background: var(--hover); color: var(--muted)}
+#menu, #transfer {padding: 20px; width: 440px}
+#menu {width: 330px}
+#menu h2 {margin-bottom: 12px}
+#menu button:not(#close-menu) {display: flex; width: 100%; gap: 15px; justify-content: flex-start; min-height: 50px}
+#menu svg, #download-json i {width: 34px; height: 34px; font-size: 34px; flex: none; fill: currentColor}
+#menu #close-menu {position: absolute; top: 11px; right: 8px}
+#transfer-message {overflow-wrap: anywhere}
+.actions {display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end}
+#accept-transfer {background: #a22d39}
+#accept-transfer:hover {background: #852431}
+#versions {
+    width: min(1090px, 94vw);
+    height: min(730px, 91dvh);
+}
+#versions[open] {display: grid; grid-template-rows: auto minmax(0,1fr)}
+#versions.empty[open] {width: 470px; height: fit-content; overflow: auto; display: block}
+#versions header {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-wrap: wrap;
+    padding: 8px 10px 8px 20px;
+    border-bottom: 1px solid var(--edge);
+}
+#versions-title {margin-right: auto}
+#versions header button {font-size: .875rem; padding-inline: 9px}
+#versions header i {font-size: 21px}
+#export-json i, #import-json i {margin-right: 5px}
+#versions header button span {margin-left: .25em}
+#versions #versions-back {display: none}
+.versions-body {
+    display: grid;
+    grid-template-columns: minmax(270px,30%) minmax(0,1fr);
+    min-height: 0;
+}
+.library, .comparison {display: grid; grid-template-rows: auto minmax(0,1fr); min-height: 0; min-width: 0}
+.library {background: var(--subtle); border-right: 1px solid var(--edge)}
+#version-form {padding: 18px; border-bottom: 1px solid var(--edge)}
+#version-form label {display: block; font-weight: 600; margin-bottom: 6px; font-size: .875rem}
+.name-row {display: flex; gap: 8px}
+#version-name {
+    width: 100%;
+    min-width: 0;
+    padding: 6px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--input);
+    font-size: 1rem;
+    background: var(--paper);
+    color: var(--text);
+}
+#version-name::placeholder {color: var(--muted)}
+#name-error:not(:empty), #transfer-error:not(:empty) {font-size: .875rem; color: var(--danger); margin-top: 8px}
+#transfer-error:not(:empty) {margin-bottom: 12px}
+.scope {display: none}
+.empty .versions-body,.empty .library {display: block}
+.empty .comparison,.empty #saved-list {display: none}
+.empty .library, .empty #version-form {border: none; background: var(--paper)}
+.empty #version-form {padding: 22px 20px}
+.empty .scope {display: block; font-size: .875rem; color: var(--muted); margin: 14px 0 0}
+#saved-list {overflow: auto; overscroll-behavior: contain}
+.version-row {
+    width: 100%;
+    padding: 15px 12px 15px 16px;
+    display: flex;
+    align-items: start;
+    gap: 12px;
+    text-align: left;
+    border-radius: 0;
+    border-bottom: 1px solid var(--edge);
+}
+.version-row[aria-current=true] {background: var(--active); box-shadow: inset 4px 0 var(--accent)}
+.version-row[aria-current=true] .name {color: var(--accent)}
+.version-row .serial {font: 600 .8125rem/1.6 monospace; color: var(--muted); min-width: 2.2ch}
+.version-row i {align-self: center; color: var(--muted)}
+.details {flex: 1; min-width: 0}
+.name {overflow-wrap: anywhere; font-weight: 650}
+.snippet {
+    display: block;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    font: 400 .8rem/1.5 monospace;
+    margin-top: 5px;
+    color: var(--muted);
+}
+.compare-header {border-bottom: 1px solid var(--edge); padding: 12px 18px 10px}
+.compare-title, .summary {display: flex; gap: 12px; align-items: center; justify-content: space-between}
+.compare-title h3 {font-size: 1.1rem; max-height: 3.96em; overflow: auto}
+.summary {min-height: 34px; font-size: .875rem; color: var(--muted)}
+#counts b {margin-right: .35em; font: 600 1em/1.4 system-ui, sans-serif}
+#change-controls {display: flex}
+#change-controls button {min-width: 36px; min-height: 36px; padding: 0}
+#lines {
+    position: relative;
+    padding: 12px 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    font: .875rem/1.65 monospace;
+}
+.diff-row {
+    display: grid;
+    grid-template-columns: repeat(2, calc(var(--digits) + 1.25ch)) 3ch minmax(0,1fr);
+    padding: 2px 1.1ch 2px 0;
+}
+.diff-row code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: inherit;
+    tab-size: 4;
+    min-height: 1.65em;
+}
+.number, .sign {user-select: none; text-align: right}
+.sign {text-align: center}
+.same .number, .eol {color: var(--muted)}
+.eol {font-size: max(.875em, 12px); font-style: italic; margin-left: 1ch}
+.added {color: #11613b}
+.removed {color: #9b2631}
+.diff-row.added {background: #e3f8ec}
+.diff-row.removed {background: #ffedef}
+.diff-row mark {background: #abedc7; color: inherit; font-weight: 650}
+.removed mark {background: #ffc7ce}
+.nightmode .added {color: #aff3c8}
+.nightmode .removed {color: #ffb9c1}
+.nightmode .diff-row.added {background: #173b2b}
+.nightmode .diff-row.removed {background: #48262f}
+.nightmode .added mark {background: #1d523b}
+.nightmode .removed mark {background: #71323d}
+#feedback {
+    position: fixed;
+    z-index: 11;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100% - 32px);
+    background: #182533;
+    color: white;
+    border-radius: 8px;
+    padding: 8px 14px;
+    box-shadow: 0 3px 18px #0003;
+    width: max-content;
+    box-sizing: border-box;
+}
+#message {white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+#undo-version {min-height: 44px; color: #a4d3ff; padding: 0 8px}
+#undo-version:hover {background: #344359}
+@media (max-width: 720px) {
+    #versions:not(.empty) {
+        width: 100%;
+        max-width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        border: none;
+        border-radius: 0;
+    }
+    #versions header {padding: 4px 6px 4px 12px; gap: 0}
+    #versions-title {font-size: 1rem}
+    #versions header button {min-width: 44px; padding-inline: 7px; min-height: 44px}
+    #versions header #versions-close {padding: 0}
+    #versions header i {margin-right: 0}
+    #versions .versions-body {grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr)}
+    #versions:not(.detail) .comparison, #versions.detail .library {display: none}
+    #versions.detail #versions-back {display: inline-flex}
+    #versions.detail #export-json, #versions.detail #import-json {display: none}
+    #versions.detail header {padding-left: 2px}
+    .library {border-right: 0}
+    #version-form, .empty #version-form {padding: 12px 14px 14px}
+    #version-form label {margin-bottom: 3px}
+    dialog button, #change-controls button {min-width: 44px; min-height: 44px}
+    .compare-header {padding: 7px 12px 4px}
+    .compare-title h3 {font-size: 1rem; max-height: 2.64em}
+    .summary {gap: 4px; min-height: 32px; font-size: .8125rem}
+    .version-row {padding: 12px 14px}
+    #lines {font-size: .8125rem}
+    .diff-row {grid-template-columns: repeat(2,calc(var(--digits) + .6ch)) 2.1ch minmax(0,1fr)}
+    .version-row[aria-current=true] {box-shadow: none; background: transparent}
+    .version-row[aria-current=true] .name {color: var(--text)}
+}
+@media (max-width: 480px) {
+    #versions header #import-json i, #versions header #export-json i,
+    #versions header button span {display: none}
+    #versions header #export-json, #versions header #import-json {color: var(--accent)}
+}
+@media (max-height: 365px) {
+    #versions:not(.empty) {height: 100dvh; max-height: 100dvh; width: 100%; max-width: 100%; border-radius: 0}
+    #versions header {padding-block: 0}
+    #version-form {padding-block: 6px}
+    .compare-header {padding-block: 2px}
+    #versions.empty {max-height: 100dvh}
+}
+
+.spoken {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+@media (max-width: 480px) {
+    #version-form label {line-height: 1.2}
+    #chosen {overflow-wrap: anywhere}
+}
+
+.diff-row.at-change {box-shadow: inset 3px 0 currentColor}
+@media (max-width: 720px) {
+    .diff-row.at-change {box-shadow: inset 2px 0 currentColor}
+}

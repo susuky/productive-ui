@@ -1,0 +1,191 @@
+:root {
+    --toolbar: max(48px, 2.85rem);
+    --focus: #1163d4;
+    --accent: #155bb4;
+    --paper: #fff;
+    --text: #20262d;
+    --muted: #56636f;
+    --edge: #d9dfe5;
+    --subtle: #f5f7f9;
+    --active: #e7f0fe;
+    --hover: #eff3f7;
+    --input: #818e9c;
+    --danger: #ab2639;
+}
+body {
+    margin: 0;
+    background: #282828;
+    font: 0.9375rem/1.45 system-ui, sans-serif;
+}
+[hidden], .hidden, .view #in {display: none !important}
+button, input {font: inherit; box-sizing: border-box}
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 5px 12px;
+    color: inherit;
+    font-weight: 550;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    line-height: 1.3;
+}
+button:disabled {cursor: default}
+button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: -3px;
+}
+button:not(:disabled):hover {background: var(--hover)}
+button .material-icons {pointer-events: none}
+
+#navbar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    height: var(--toolbar);
+    background: #15181c;
+    color: #e3e7ea;
+    box-shadow: 0 1px 3px #0002;
+}
+#navcontent, #options:not([popover]) {display: flex; align-items: center}
+#navcontent {
+    height: 100%;
+    padding: 0 14px;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+#logo {
+    color: #f6f6f6;
+    font: 650 1.32rem/1.2 monospace;
+    text-decoration: none;
+    margin-right: 20px;
+    white-space: nowrap;
+}
+#navbar button {
+    flex: none;
+    padding: 0;
+    min-width: 44px;
+    min-height: 44px;
+    gap: 7px;
+    border-radius: 5px;
+    font-size: .9rem;
+}
+#navbar button:focus-visible,#logo:focus-visible {outline-color: #94c8ff}
+#navbar button:hover {background: #3b4149; color: white}
+#navbar button.selected {background: #dce1e6; color: #20262d}
+#navbar #versions-button {
+    padding: 0 10px;
+    border: 1px solid #667383;
+    min-height: 36px;
+    margin: 0 auto 0 8px;
+    color: white;
+}
+#versions-button .material-icons {font-size: 21px}
+#options:not([popover]) span, #navbar #morebutton {display: none}
+#options[popover] {
+    position: fixed;
+    inset: var(--toolbar) 4px auto auto;
+    margin: 0;
+    padding: 6px;
+    background: #15181c;
+    color: white;
+    border: none;
+    border-radius: 0 0 7px 7px;
+    box-shadow: 0 4px 18px #0004;
+}
+#options[popover] button {display: flex; width: 100%; padding: 0 12px; justify-content: flex-start}
+
+#in, #out {
+    position: fixed;
+    top: var(--toolbar);
+    bottom: 0;
+    overflow: auto;
+    box-sizing: border-box;
+}
+#in {left: 0; width: 50%; font-size: .9rem}
+.CodeMirror {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    line-height: 1.5;
+}
+.CodeMirror-scroll {padding: 24px; box-sizing: border-box}
+.CodeMirror pre {line-height: 1.5}
+.cm-header-1 {font-size: 1.75em}
+.cm-header-2 {font-size: 1.4em}
+.cm-header-3 {font-size: 1.2em}
+.cm-header-4, .cm-header-5, .cm-header-6 {font-size: 1.1em}
+.cm-quote {color: #47632a; font-style: italic}
+span.cm-error {background: #ac414222 !important}
+.cm-s-base16-light span.cm-variable-2 {color: #236683}
+.cm-s-base16-light span.cm-variable, .cm-s-base16-light span.cm-attribute,
+.cm-s-base16-light span.cm-property {color: #486229}
+.cm-s-base16-light span.cm-link, .cm-s-base16-light span.cm-atom,
+.cm-s-base16-light span.cm-number {color: #85537b}
+.cm-s-base16-light span.cm-string, .cm-s-base16-light span.cm-def {color: #8c511a}
+#out {
+    right: 0;
+    left: 50%;
+    padding: 24px 32px;
+    background: white;
+    border-left: 1px solid #c4cbd2;
+    overflow-wrap: anywhere;
+}
+#out a {color: #165ca9}
+#out.focused, .view #out {
+    left: 0;
+    width: min(100%, 920px);
+    margin: 0 auto;
+    border: 0;
+}
+.emoji {width: 1em; height: 1em; vertical-align: baseline}
+.nightmode {
+    --paper: #1d2329;
+    --text: #ecf0f6;
+    --muted: #bdc8d3;
+    --focus: #89bcff;
+    --edge: #404b57;
+    --subtle: #232a32;
+    --accent: #99c4ff;
+    --active: #243e5f;
+    --hover: #333e4a;
+    --danger: #ffadb5;
+    --input: #8596a7;
+}
+.nightmode #in, .nightmode #out {filter: invert(100%)}
+.nightmode #out img {filter: invert(100%); background: black}
+.no-spellcheck .cm-spell-error {background: none !important}
+@media screen and (max-width: 1024px) {
+    #logo {display: none}
+    #in {width: 100%}
+    #out {display: none}
+    #out.focused, .view #out {display: block}
+}
+@media screen and (max-width: 650px) {
+    #navcontent {gap: 0; padding: 0 2px; justify-content: space-between}
+    #navbar #morebutton {display: inline-flex}
+    #navbar #versions-button {padding: 0 6px; margin: 0; min-height: 44px}
+    .CodeMirror-scroll {padding: 14px 10px}
+    #in {font-size: 1rem}
+    .cm-header-1 {font-size: 1.45em}
+    #out {padding: 16px}
+}
+@media screen and (max-width: 380px) {
+    #versions-button .material-icons {display: none}
+    #navbar #versions-button {max-width: calc(100% - 220px); overflow-wrap: anywhere; font-size: .875rem}
+}
+@media print {
+    #in, #navbar, #feedback {display: none !important}
+    #out {
+        left: 0 !important;
+        top: 0 !important;
+        position: static !important;
+        border-width: 0 !important;
+        filter: invert(0%) !important;
+    }
+}
