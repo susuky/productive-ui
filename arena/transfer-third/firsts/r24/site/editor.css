@@ -1,0 +1,197 @@
+:root {
+  --ink:#16343d;
+  --muted:#4d646b;
+  --accent:#066d5c;
+  --line:#d5e1e1;
+  --mint:#e8f6f2;
+  --deep:#203e49;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font:16px/1.45 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;
+  background:#fff;
+  color:var(--ink)
+}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column}
+h1,h2,p{margin:0}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.symbols{position:absolute;width:0;height:0}
+header,header h1,#actions,.tools,h2,#message:not([hidden]){display:flex;align-items:center}
+header{padding:12px 22px;gap:16px;border-bottom:1px solid var(--line);justify-content:space-between}
+h1{font-size:1.04rem;font-weight:650;gap:12px;min-width:0}
+.logo{width:28px;height:32px;flex-shrink:0}
+#filename{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#actions{gap:6px;justify-content:space-between}
+#actions i{height:24px;width:1px;background:var(--line);margin:0 6px}
+#actions button,.tools button,h2,#message button{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+#actions button,.tools button,#message button{min-height:38px;font-size:.875rem;font-weight:550;padding:6px 12px;border-radius:7px;border:1px solid transparent;background:none}
+#actions button:hover,.tools button:hover{background:#e5efee}
+#actions button.primary,.tools button.primary{background:var(--accent);color:white}
+#actions button.primary:hover,.tools button.primary:hover{background:#005547}
+button:not(.jsoneditor-button) svg,h2 svg{width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;fill:none}
+button:focus-visible,textarea:focus-visible,#editor [contenteditable]:focus-visible{outline:3px solid #238880;outline-offset:1px}
+#message{padding:6px 16px;gap:8px;justify-content:space-between;overflow:auto;max-height:18vh;background:#fff2df;color:#8f3416;overflow-wrap:anywhere}
+#message button{font-size:1.25rem}
+#status{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+#workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(336px,32%,460px);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"editor current" "editor shelf";min-height:0;flex:1}
+#editor,#inspector,#shelf{min-width:0;min-height:0}
+#inspector,#shelf{border-left:1px solid var(--line);display:flex;flex-direction:column}
+#editor{grid-area:editor}
+#inspector{grid-area:current;background:#f2f9f7;padding:16px 20px 22px;overflow:auto;max-height:55dvh;box-sizing:border-box;border-bottom:1px solid #cbdeda}
+.tools{justify-content:space-between;gap:4px;flex-wrap:wrap}
+h2{font-size:.94rem;letter-spacing:.025em;font-weight:650}
+h2 svg{color:var(--accent)}
+.tools #show-list{display:none}
+.tools button.marked{color:var(--accent);border-color:#aacbc5;background:#fff}
+.marked svg,#shelf h2 svg{fill:currentColor}
+button:disabled{cursor:default}
+.tools button:disabled{opacity:.65}
+#target,.bookmark{display:block;text-align:left;padding:0;background:none;border:0;width:100%;overflow-wrap:anywhere;word-break:normal}
+#target{margin-top:17px;border-radius:5px}
+#target:enabled:hover .datum{box-shadow:0 1px var(--accent)}
+.identity{display:block;color:var(--muted);font-size:.89rem;line-height:1.5;white-space:pre-wrap}
+.identity .separator{color:var(--accent);margin:0 .5em;font-weight:650}
+.headline,.datum{display:flex;align-items:baseline;gap:10px}
+.headline{justify-content:space-between;flex-wrap:wrap;row-gap:1px}
+.subject{font-size:1.35rem;letter-spacing:.015em;font-weight:700;white-space:pre-wrap}
+.datum{flex-wrap:wrap;min-width:0;gap:8px;row-gap:0;max-width:100%;font:1rem/1.35 var(--mono)}
+.data-key{font-weight:550;color:#354f5a;white-space:pre-wrap}
+.data-value{font-size:1.2rem;color:var(--accent);white-space:pre-wrap;font-weight:700}
+.data-value.numeric{font-size:1.85rem}
+.path{display:block;color:var(--muted);font:.8rem/1.5 var(--mono);margin-top:5px;overflow-wrap:anywhere}
+.path .idx{font-weight:700;color:#075d50}
+#note-area{margin-top:18px}
+#note-area label{display:block;font-size:.855rem;margin:0 0 7px;font-weight:600}
+#note{font-size:1rem;display:block;box-sizing:border-box;width:100%;resize:vertical;min-height:60px;padding:10px 12px;border:1px solid #71938c;border-radius:7px;background:#fff;line-height:1.48}
+#note::placeholder{color:#637776}
+#shelf{grid-area:shelf;background:white}
+#shelf h2{justify-content:flex-start;flex-wrap:wrap;padding:18px 20px;gap:8px}
+.count{background:#e7f1ef;color:#14554f;line-height:1.5;min-width:1.5em;text-align:center;font-size:.85rem;border-radius:5px;font-weight:700}
+#empty{margin:6px 20px 16px;font-size:.9rem;line-height:1.65;color:var(--muted)}
+#bookmarks{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0}
+.bookmark{position:relative;padding:14px 20px;border-top:1px solid #e1e9e8}
+.bookmark .subject{font-size:1.04rem}
+.bookmark .data-value{font-size:1.1rem}
+.bookmark .data-value.numeric{font-size:1.42rem}
+.bookmark .data-key{font-size:.86rem}
+.bookmark .identity{font-size:.83rem}
+.bookmark:hover{background:#f3f8f7}
+.bookmark[aria-current]{background:var(--mint);box-shadow:inset 4px 0 var(--accent)}
+.bookmark:focus-visible{outline-offset:-4px}
+.bookmark .preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:.89rem;line-height:1.5;margin-top:7px;white-space:pre-wrap}
+.missing .data-value{font-family:inherit;color:#a44525;font-size:1rem}
+/* Keep JSONEditor's own toolbar and controls. Let the tree use the remaining height. */
+#editor>.jsoneditor{border:0;display:flex;flex-direction:column}
+#editor .jsoneditor>.jsoneditor-menu{height:auto;min-height:44px;box-sizing:border-box;display:flex;align-items:center;gap:3px;flex-wrap:wrap;padding:6px 10px;background:var(--deep);border:0;flex:none}
+#editor .jsoneditor-menu>button:enabled,#editor .jsoneditor-modes>button{opacity:1}
+#editor .jsoneditor-menu>button:disabled{opacity:.6}
+#editor .jsoneditor-menu>.jsoneditor-modes{order:-1}
+#editor .jsoneditor-menu>.jsoneditor-modes>button{margin-left:0;min-height:1.86em;border:1px solid #829ba1;border-radius:5px;padding:0 9px;font-size:14px;font-weight:600}
+#editor .jsoneditor-menu>button:focus-visible,#editor .jsoneditor-modes>button:focus-visible{outline:2px solid white}
+#editor .jsoneditor-menu .jsoneditor-search{position:static;margin:0 1px 0 auto;display:flex;align-items:center;max-width:100%}
+#editor .jsoneditor-search .jsoneditor-frame{border-radius:5px;display:flex;align-items:center;background:white;border-color:transparent}
+#editor .jsoneditor-search .jsoneditor-results{font:13px/1.3 system-ui;margin-right:7px}
+#editor .jsoneditor-search input{width:118px;font-size:14px;line-height:22px;min-width:0}
+#editor .jsoneditor-search button{width:24px;min-width:24px;filter:brightness(.45)}
+#editor .jsoneditor-search button.jsoneditor-refresh{background-position:-96px -73px}
+#editor .jsoneditor-search button.jsoneditor-next{background-position:-120px -73px}
+#editor .jsoneditor-search button.jsoneditor-previous{background-position:-144px -73px}
+#editor .jsoneditor-search .jsoneditor-frame:focus-within{outline:2px solid #67eed0;outline-offset:2px}
+#editor .jsoneditor-navigation-bar{height:2.3em;line-height:2.3;flex:none;color:#49616b;border-color:var(--line);background:#f3f6f7;font-size:13px;padding:0 8px}
+#editor .jsoneditor>.jsoneditor-outer{padding:0;margin:0;min-height:0;flex:1;height:auto}
+#editor .jsoneditor-statusbar{flex:none}
+#editor .jsoneditor-tree-inner{padding:8px 0 40px}
+#editor table.jsoneditor-tree>tbody>tr>td{vertical-align:middle}
+#editor table.jsoneditor-values{margin-left:min(calc(var(--depth,0) * 19px),27vw)!important}
+#editor .jsoneditor-values .jsoneditor-field,#editor .jsoneditor-values .jsoneditor-value,#editor .jsoneditor-values .jsoneditor-readonly{font:14px/21px var(--mono);padding:3px 4px;margin:0}
+#editor div.jsoneditor-field{color:#183b4b}
+#editor div.jsoneditor-value.jsoneditor-string{color:#086957}
+#editor div.jsoneditor-value.jsoneditor-number{color:#993d15;font-weight:600}
+#editor div.jsoneditor-value.jsoneditor-boolean{color:#824195}
+#editor div.jsoneditor-value.jsoneditor-null,#editor div.jsoneditor-readonly{color:#516570}
+#editor table.jsoneditor-tree>tbody>tr:hover{background-color:#f3f8f7}
+#editor table.jsoneditor-tree>tbody>tr[data-active],
+#editor table.jsoneditor-tree>tbody>tr[data-active]>td{background:#ddf3ee;box-shadow:none}
+#editor table.jsoneditor-tree>tbody>tr[data-active]>td:first-child{box-shadow:inset 4px 0 var(--accent)}
+#editor tr[data-saved] table.jsoneditor-values td:last-child{position:relative}
+#editor tr[data-saved] table.jsoneditor-values td:last-child::after{position:absolute;top:0;left:100%;content:"";background:var(--accent);clip-path:polygon(0 0,100% 0,100% 100%,50% 73%,0 100%);width:9px;height:13px;display:inline-block;margin:8px}
+#editor a.jsoneditor-poweredBy{margin-left:auto;font-size:12px}
+@media(max-width:970px){
+  header{padding:9px 12px}
+  #actions button{padding:6px 9px}
+  #actions button svg{display:none}
+  #inspector{padding:12px 15px 16px}
+  #editor .jsoneditor>.jsoneditor-menu{gap:0}
+  #editor table.jsoneditor-values{margin-left:min(calc(var(--depth,0) * 12px),18vw)!important}
+}
+@media(max-width:780px){
+  #workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"current" "editor"}
+  #shelf{grid-area:editor;display:none;z-index:2}
+  #workspace.showing #shelf{display:flex}
+  #workspace.showing #editor{visibility:hidden}
+  #inspector,#shelf{border-left:0}
+  #inspector{padding:7px 14px 12px;max-height:49dvh}
+  .tools h2,#shelf h2{display:none}
+  .tools #show-list{display:inline-flex;color:var(--accent);padding:4px 8px 4px 0}
+  .tools #show-list[aria-expanded="true"] .caret{transform:rotate(180deg)}
+  .tools button{min-height:35px;padding:5px 10px}
+  #target{margin-top:5px}
+  .identity{font-size:.85rem}
+  .subject{font-size:1.13rem}
+  .data-value.numeric{font-size:1.48rem}
+  .path{margin-top:2px;font-size:.78rem}
+  #note-area{margin-top:8px}
+  #note-area label{position:absolute;left:-10000px}
+  #note{padding:6px 9px;height:62px;min-height:54px;resize:none}
+  #empty{margin-top:16px}
+  #editor table.jsoneditor-values{margin-left:min(calc(var(--depth,0) * 9px),18vw)!important}
+  #editor .jsoneditor>.jsoneditor-menu{padding:4px 6px;min-height:38px}
+}
+@media(max-width:640px){
+  header h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  header{padding:5px 8px}
+  #actions{width:100%;gap:1px;flex-wrap:wrap}
+  #actions button{font-size:.84rem;padding:6px 7px;min-height:38px}
+  #actions i{margin:0 3px}
+  #editor .jsoneditor-menu .jsoneditor-search{width:100%;margin-top:3px}
+  #editor .jsoneditor-search input{width:100%;flex:1;font-size:16px}
+  #editor .jsoneditor-search .jsoneditor-frame{flex:1;min-width:0}
+  #editor .jsoneditor-search .jsoneditor-results:empty{display:none}
+  #editor a.jsoneditor-poweredBy{display:none}
+  #editor table.jsoneditor-values{margin-left:min(calc(var(--depth,0) * 7px),13vw)!important}
+  #editor .jsoneditor-values .jsoneditor-field,#editor .jsoneditor-values .jsoneditor-value,#editor .jsoneditor-values .jsoneditor-readonly{font-size:14px;padding:4px 3px}
+  #editor .jsoneditor-navigation-bar{height:2em;line-height:2;padding:0 2px}
+}
+@media(max-width:374px){
+  header{padding:4px}
+  #actions button{font-size:.795rem;padding:5px 4px}
+  #actions i{margin:0 1px}
+  #inspector{padding:6px 10px 10px}
+  #editor .jsoneditor>.jsoneditor-menu{padding:4px}
+  .path{font-size:.75rem}
+}
+@media(max-height:470px){
+  body{min-height:430px}
+  #inspector{max-height:215px}
+}
+
+#editor td.jsoneditor-separator{color:#50666c}
+#editor .jsoneditor-contextmenu .jsoneditor-menu li button.jsoneditor-selected{background:var(--accent)}
+#editor .jsoneditor-treepath .jsoneditor-treepath-show-all-btn{background:#f3f6f7;height:2em}
+#editor .jsoneditor-menu>button:disabled{opacity:.82;filter:brightness(2.8)}
+#note{min-height:3.84em}
+#editor .jsoneditor-menu>button:focus-visible{outline-offset:0}
+@media(max-width:780px){
+  #inspector .tools{gap:3px}
+  #inspector .tools button{padding-inline:6px;gap:4px}
+}
+#target:enabled .data-value{border-bottom:1px dashed #59988c}
+#target:enabled:hover .data-value{border-bottom-color:transparent}
+#editor .jsoneditor-menu>button.jsoneditor-undo:disabled,#editor .jsoneditor-menu>button.jsoneditor-redo:disabled{filter:brightness(3)}
+@media(max-width:374px){
+  #inspector .tools button{gap:3px;padding-inline:4px}
+}
+/* At enlarged type sizes, allow page scrolling so the tree stays operable. */
+@media(max-width:640px){
+  #workspace{min-height:23em}
+}
