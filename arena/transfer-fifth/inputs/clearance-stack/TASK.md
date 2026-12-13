@@ -1,0 +1,1 @@
+Build me an offline tool to check assembly clearance on my phone or computer using dimensions that add or subtract in mm or µm with separate upper and lower tolerances, see the possible gap and which parts affect it most, try and undo changes, compare versions, save and reopen my work, and take the data and results to another computer or a spreadsheet.

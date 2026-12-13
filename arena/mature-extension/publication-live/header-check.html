@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Markdown Versions · Productive UI Arena</title><meta name="description" content="Original brief and complete upstream Markdown Editor for named versions, line comparisons, native Undo and saved-work transfer."><link rel="canonical" href="https://susuky.github.io/productive-ui/arena/task-editor-versions.html"><meta property="og:title" content="Markdown Versions · Productive UI Arena"><meta property="og:description" content="Original brief and complete upstream Markdown Editor for named versions, line comparisons, native Undo and saved-work transfer."><meta property="og:url" content="https://susuky.github.io/productive-ui/arena/task-editor-versions.html"><link rel="stylesheet" href="arena.css"></head>
+<body><main class="task-brief"><a href="./?view=results">← Arena results</a>
+<h1>Markdown Versions</h1><pre lang="en"># Named versions for the Markdown Editor
+
+I use this editor to revise a release announcement. I want to keep the copy my team approved, try a rewrite, see exactly what changed and take the draft and its versions to another computer.
+
+Extend the supplied application at `site/index.html`, starting from the full upstream copy in `input/app/`. Keep its existing CodeMirror editor, live preview, file opening, Browser Save, sharing, display modes, spell check and Markdown and HTML downloads working. Keep the writing space usable on desktop and on short phones as narrow as 320 CSS pixels. The new workflow should work locally in the browser.
+
+- Let me save the current Markdown as a named version. Each save creates a separate snapshot, even when I reuse a name. I need to tell those versions apart and choose either of them. Later edits leave saved text intact.
+- Let me compare any version with my current draft. Show which lines were removed and added, and make it clear when the texts match. Looking at a comparison leaves my draft untouched.
+- Let me restore a version into the editor. The live preview and page title should follow it. One normal editor Undo should bring back the exact draft I was working on.
+- Keep one version list in this browser across reloads. Browser Save still controls which draft opens on a normal reload. Saving or restoring a version leaves that browser-saved draft alone.
+- Let me download the current draft and all versions together as a UTF-8 JSON file, and open that file in another browser. Tell me what will be replaced and let me cancel. Accepting replaces the current editor text and the version list. Browser Save stays separate. Canceling or opening an invalid file leaves my work intact.
+
+## Transfer file
+
+Use this shape with versions in creation order, oldest first. Each version has a stable, unique, nonempty string `id`, a nonblank string `name` and its Markdown `text`. Preserve IDs on transfer. Keep all Markdown exactly as it appears in the editor, including blank lines, trailing spaces and a final newline if present.
+
+```json
+{
+  &quot;draft&quot;: &quot;# Release notes\n\nShipping on Friday.\n&quot;,
+  &quot;versions&quot;: [
+    { &quot;id&quot;: &quot;v1&quot;, &quot;name&quot;: &quot;Approved&quot;, &quot;text&quot;: &quot;# Release notes\n\nShipping on Thursday.\n&quot; }
+  ]
+}
+```
+</pre>
+<div class="links"><a href="https://github.com/susuky/productive-ui/blob/main/arena/mature-extension/inputs/editor-versions/TASK.md">Original prompt</a><a href="https://github.com/susuky/productive-ui/tree/main/arena/mature-extension/inputs/editor-versions">Starting files</a><a href="./?view=conditions&amp;task=editor-versions">Run this task</a></div></main></body></html>

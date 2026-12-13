@@ -1,0 +1,1214 @@
+{
+  "name": "live-map-1440-55000",
+  "errors": [],
+  "checks": [
+    {
+      "what": "正式巡點入口",
+      "ok": true,
+      "actual": {
+        "status": 200,
+        "url": "https://susuky.github.io/productive-ui/arena/candidates/transfer4-r12-corrected/index.html"
+      }
+    },
+    {
+      "what": "載入中四個啟動控制皆停用、空清單收合鍵隱藏",
+      "ok": true,
+      "actual": {
+        "t": 1370.8999999985099,
+        "disabled": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "expand": false,
+        "hasMarkerMap": false,
+        "loaded": "loading"
+      }
+    },
+    {
+      "what": "第一次可用點按只開一次選檔器，四個控制已就緒",
+      "ok": true,
+      "actual": {
+        "ready": {
+          "t": 1843.8999999985099,
+          "disabled": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "expand": false,
+          "hasMarkerMap": true,
+          "loaded": "interactive"
+        },
+        "chooserCount": 1,
+        "started": true,
+        "finished": false
+      }
+    },
+    {
+      "what": "底圖尚未載完時已能匯入並下載整包",
+      "ok": true,
+      "actual": {
+        "started": true,
+        "finished": false,
+        "loaded": "interactive",
+        "imgReady": false,
+        "selected": "4"
+      }
+    },
+    {
+      "what": "全館視角能直接命中六個地圖標記",
+      "ok": true,
+      "actual": [
+        {
+          "i": 1,
+          "x": 514,
+          "y": 472,
+          "hit": "1"
+        },
+        {
+          "i": 2,
+          "x": 1315,
+          "y": 472,
+          "hit": "2"
+        },
+        {
+          "i": 3,
+          "x": 777,
+          "y": 338,
+          "hit": "3"
+        },
+        {
+          "i": 4,
+          "x": 836,
+          "y": 333,
+          "hit": "4"
+        },
+        {
+          "i": 5,
+          "x": 1171,
+          "y": 667,
+          "hit": "5"
+        },
+        {
+          "i": 6,
+          "x": 915,
+          "y": 216,
+          "hit": "6"
+        }
+      ]
+    },
+    {
+      "what": "六站高速連點，標記、清單及立即編輯均指向最後選站",
+      "ok": true,
+      "actual": {
+        "states": [
+          {
+            "marker": "6",
+            "list": "6",
+            "now": 2598.5
+          },
+          {
+            "marker": "3",
+            "list": "3",
+            "now": 2606.60000000149
+          },
+          {
+            "marker": "4",
+            "list": "4",
+            "now": 2614.60000000149
+          },
+          {
+            "marker": "2",
+            "list": "2",
+            "now": 2621.2999999970198
+          },
+          {
+            "marker": "1",
+            "list": "1",
+            "now": 2630.60000000149
+          },
+          {
+            "marker": "5",
+            "list": "5",
+            "now": 2637.89999999851
+          }
+        ],
+        "stateEdit": {
+          "title": "編輯巡點 · 5 號",
+          "open": true,
+          "note": "補 3 個杯子 🌿",
+          "now": 2663.1999999955297
+        },
+        "buttonEdit": {
+          "x": 313,
+          "y": 506
+        }
+      }
+    },
+    {
+      "what": "只改第 5 站備註，保留其餘欄位與順序",
+      "ok": true,
+      "actual": "water"
+    },
+    {
+      "what": "全新瀏覽器接手，重匯出連同選取、視角與座標完全一致",
+      "ok": true,
+      "actual": {
+        "empty": 0,
+        "receivedView": {
+          "center": [
+            314.3856143856144,
+            450
+          ],
+          "zoom": 0.15344506761895646,
+          "layer": "平面圖"
+        },
+        "sentView": {
+          "center": [
+            314.3856143856144,
+            450
+          ],
+          "zoom": 0.15344506761895646,
+          "layer": "平面圖"
+        }
+      }
+    },
+    {
+      "what": "地圖空白處雙擊放大，維持六站與原選站",
+      "ok": true,
+      "actual": {
+        "before": {
+          "center": [
+            314.3856143856144,
+            450
+          ],
+          "zoom": 0.15344506761895646,
+          "count": 6,
+          "selected": "5",
+          "open": false
+        },
+        "after": {
+          "center": [
+            262.53746253746255,
+            402.6272406933703
+          ],
+          "zoom": 1.1534450676189565,
+          "count": 6,
+          "selected": "5",
+          "open": false
+        }
+      }
+    },
+    {
+      "what": "拖曳空白處平移，站數與選取不變",
+      "ok": true,
+      "actual": {
+        "center": [
+          280.5194805194805,
+          339.6475260251142
+        ],
+        "zoom": 1.1534450676189565,
+        "count": 6,
+        "selected": "5",
+        "open": false
+      }
+    },
+    {
+      "what": "館外位置仍禁止新增",
+      "ok": true,
+      "actual": {
+        "visible": true,
+        "disabled": true,
+        "message": "館圖範圍外"
+      }
+    },
+    {
+      "what": "方向鍵移動地圖中心",
+      "ok": true,
+      "actual": {
+        "center": [
+          314.68531468531467,
+          521.928071928072
+        ],
+        "zoom": 0.15344506761895646,
+        "count": 6,
+        "selected": "5",
+        "open": false
+      }
+    },
+    {
+      "what": "地圖按 Enter 從中心新增",
+      "ok": true,
+      "actual": "新增巡點"
+    },
+    {
+      "what": "標記 Enter 移交編輯鍵，再按 Enter 開啟正確站別",
+      "ok": true,
+      "actual": {
+        "editFocused": "編輯 5 號 茶水台，X 680.5　Y 125.25",
+        "restored": "編輯巡點 · 5 號"
+      }
+    },
+    {
+      "what": "館內中心允許新增",
+      "ok": true
+    },
+    {
+      "what": "相鄰操作與取消後所有巡點資料保持一致",
+      "ok": true
+    }
+  ],
+  "start": "2026-12-13T14:51:27.688Z",
+  "contexts": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "responses": [
+        {
+          "url": "https://susuky.github.io/productive-ui/arena/candidates/transfer4-r12-corrected/index.html",
+          "status": 200,
+          "utc": "2026-12-13T14:51:28.213Z",
+          "lastModified": "Sun, 13 Dec 2026 14:47:21 GMT"
+        },
+        {
+          "url": "https://susuky.github.io/productive-ui/arena/candidates/transfer4-r12-corrected/app.css",
+          "status": 200,
+          "utc": "2026-12-13T14:51:28.539Z",
+          "lastModified": "Sun, 13 Dec 2026 14:47:21 GMT"
+        },
+        {
+          "url": "https://susuky.github.io/productive-ui/arena/candidates/transfer4-r12-corrected/app.js",
+          "status": 200,
+          "utc": "2026-12-13T14:51:28.949Z",
+          "lastModified": "Sun, 13 Dec 2026 14:47:21 GMT"
+        },
+        {
+          "url": "https://susuky.github.io/productive-ui/arena/candidates/transfer4-r12-corrected/vendor/leaflet.js",
+          "status": 200,
+          "utc": "2026-12-13T14:51:29.605Z",
+          "lastModified": "Sun, 13 Dec 2026 14:47:21 GMT"
+        },
+        {
+          "url": "https://susuky.github.io/productive-ui/arena/candidates/transfer4-r12-corrected/floor.svg",
+          "status": 200,
+          "utc": "2026-12-13T14:51:30.258Z",
+          "lastModified": "Sun, 13 Dec 2026 14:47:21 GMT"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "responses": [
+        {
+          "url": "https://susuky.github.io/productive-ui/arena/candidates/transfer4-r12-corrected/index.html",
+          "status": 200,
+          "utc": "2026-12-13T14:51:30.945Z",
+          "lastModified": "Sun, 13 Dec 2026 14:47:21 GMT"
+        },
+        {
+          "url": "https://susuky.github.io/productive-ui/arena/candidates/transfer4-r12-corrected/app.js",
+          "status": 200,
+          "utc": "2026-12-13T14:51:31.009Z",
+          "lastModified": "Sun, 13 Dec 2026 14:47:21 GMT"
+        },
+        {
+          "url": "https://susuky.github.io/productive-ui/arena/candidates/transfer4-r12-corrected/app.css",
+          "status": 200,
+          "utc": "2026-12-13T14:51:31.009Z",
+          "lastModified": "Sun, 13 Dec 2026 14:47:21 GMT"
+        },
+        {
+          "url": "https://susuky.github.io/productive-ui/arena/candidates/transfer4-r12-corrected/vendor/leaflet.js",
+          "status": 200,
+          "utc": "2026-12-13T14:51:31.063Z",
+          "lastModified": "Sun, 13 Dec 2026 14:47:21 GMT"
+        },
+        {
+          "url": "https://susuky.github.io/productive-ui/arena/candidates/transfer4-r12-corrected/floor.svg",
+          "status": 200,
+          "utc": "2026-12-13T14:51:31.147Z",
+          "lastModified": "Sun, 13 Dec 2026 14:47:21 GMT"
+        }
+      ]
+    }
+  ],
+  "url": "https://susuky.github.io/productive-ui/arena/candidates/transfer4-r12-corrected/index.html",
+  "conditions": {
+    "width": 1440,
+    "height": 900,
+    "mobile": false,
+    "latencyMs": 240,
+    "downloadBps": 55000
+  },
+  "firstPaintObservation": {
+    "t": 1075.1999999955297,
+    "disabled": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "expand": false,
+    "hasMarkerMap": false,
+    "loaded": "loading"
+  },
+  "startup": {
+    "fcpMs": 1020,
+    "early": {
+      "t": 1370.8999999985099,
+      "disabled": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "expand": false,
+      "hasMarkerMap": false,
+      "loaded": "loading"
+    },
+    "button": {
+      "x": 1096,
+      "y": 34
+    },
+    "attemptAfterFcp": 356.29999999701977,
+    "chooserCount": 0
+  },
+  "firstEnabled": {
+    "ready": {
+      "t": 1843.8999999985099,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "interactive"
+    },
+    "chooserCount": 1,
+    "started": true,
+    "finished": false
+  },
+  "downloads": [
+    {
+      "file": "live-map-1440-55000-pending-image.json",
+      "suggested": "海風展館-巡點交接.json"
+    },
+    {
+      "file": "live-map-1440-55000-sent.json",
+      "suggested": "海風展館-巡點交接.json"
+    },
+    {
+      "file": "live-map-1440-55000-received.json",
+      "suggested": "海風展館-巡點交接.json"
+    },
+    {
+      "file": "live-map-1440-55000-after-adjacent.json",
+      "suggested": "海風展館-巡點交接.json"
+    }
+  ],
+  "pendingImage": {
+    "started": true,
+    "finished": false,
+    "loaded": "interactive",
+    "imgReady": false,
+    "selected": "4"
+  },
+  "trustedEvents": [
+    {
+      "event": "pointerdown",
+      "target": "import",
+      "trusted": true,
+      "t": 1376.2999999970198,
+      "disabled": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "expand": false,
+      "hasMarkerMap": false,
+      "loaded": "loading"
+    },
+    {
+      "event": "DOMContentLoaded",
+      "trusted": true,
+      "t": 1837,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "interactive"
+    },
+    {
+      "event": "pointerdown",
+      "target": "import",
+      "trusted": true,
+      "t": 1859.6000000014901,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "interactive"
+    },
+    {
+      "event": "click",
+      "target": "import",
+      "trusted": true,
+      "t": 1860.1999999955297,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "interactive"
+    },
+    {
+      "event": "click",
+      "trusted": false,
+      "t": 1860.2999999970198,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "interactive"
+    },
+    {
+      "event": "pointerdown",
+      "target": "export",
+      "trusted": true,
+      "t": 2044.2999999970198,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "interactive"
+    },
+    {
+      "event": "click",
+      "target": "export",
+      "trusted": true,
+      "t": 2044.7999999970198,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "interactive"
+    },
+    {
+      "event": "pointerdown",
+      "target": "json",
+      "trusted": true,
+      "t": 2080.5,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "interactive"
+    },
+    {
+      "event": "click",
+      "target": "json",
+      "trusted": true,
+      "t": 2081.1999999955297,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "interactive"
+    },
+    {
+      "event": "load",
+      "trusted": true,
+      "t": 2475.10000000149,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "target": "home",
+      "trusted": true,
+      "t": 2510,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "target": "home",
+      "trusted": true,
+      "t": 2510.5,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "target": "6 號 講台，X 450.5　Y 530.75，已完成",
+      "trusted": true,
+      "t": 2592.60000000149,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "target": "6 號 講台，X 450.5　Y 530.75，已完成",
+      "trusted": true,
+      "t": 2594.60000000149,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "target": "3 號 A-12，X 350.125　Y 420.875，待巡",
+      "trusted": true,
+      "t": 2600,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "target": "3 號 A-12，X 350.125　Y 420.875，待巡",
+      "trusted": true,
+      "t": 2600.6999999955297,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "target": "4 號 A-12，X 355.625　Y 425.375，待巡",
+      "trusted": true,
+      "t": 2609.7999999970198,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "target": "4 號 A-12，X 355.625　Y 425.375，待巡",
+      "trusted": true,
+      "t": 2610.39999999851,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "target": "2 號 入口，X 809.75　Y 300.5，已完成",
+      "trusted": true,
+      "t": 2616.6999999955297,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "target": "2 號 入口，X 809.75　Y 300.5，已完成",
+      "trusted": true,
+      "t": 2618,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "target": "1 號 入口，X 90.25　Y 300.5，待巡",
+      "trusted": true,
+      "t": 2623.7999999970198,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "target": "1 號 入口，X 90.25　Y 300.5，待巡",
+      "trusted": true,
+      "t": 2624.89999999851,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "target": "5 號 茶水台，X 680.5　Y 125.25，待巡",
+      "trusted": true,
+      "t": 2632.60000000149,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "target": "5 號 茶水台，X 680.5　Y 125.25，待巡",
+      "trusted": true,
+      "t": 2633.60000000149,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "target": "編輯 5 號 茶水台，X 680.5　Y 125.25",
+      "trusted": true,
+      "t": 2648.7999999970198,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "target": "編輯 5 號 茶水台，X 680.5　Y 125.25",
+      "trusted": true,
+      "t": 2649.1999999955297,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "target": "save",
+      "trusted": true,
+      "t": 2778.39999999851,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "target": "save",
+      "trusted": true,
+      "t": 2782.2999999970198,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "target": "export",
+      "trusted": true,
+      "t": 2828.7999999970198,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "target": "export",
+      "trusted": true,
+      "t": 2828.89999999851,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "target": "json",
+      "trusted": true,
+      "t": 2877,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "target": "json",
+      "trusted": true,
+      "t": 2877.2999999970198,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "trusted": true,
+      "t": 3616.10000000149,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "trusted": true,
+      "t": 3648.2999999970198,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "trusted": true,
+      "t": 3681.5,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "trusted": true,
+      "t": 3716.2999999970198,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "trusted": true,
+      "t": 4174.19999999553,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "trusted": true,
+      "t": 4551.69999999553,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "target": "home",
+      "trusted": true,
+      "t": 4997.10000000149,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "target": "home",
+      "trusted": true,
+      "t": 4998,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "trusted": true,
+      "t": 5001.60000000149,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "trusted": true,
+      "t": 5002.5,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "target": "clearPosition",
+      "trusted": true,
+      "t": 5047.89999999851,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "target": "clearPosition",
+      "trusted": true,
+      "t": 5048.10000000149,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "target": "home",
+      "trusted": true,
+      "t": 5626.29999999702,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "target": "home",
+      "trusted": true,
+      "t": 5626.5,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "target": "編輯 5 號 茶水台，X 680.5　Y 125.25",
+      "trusted": true,
+      "t": 5637.60000000149,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "target": "add",
+      "trusted": true,
+      "t": 5677,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "target": "add",
+      "trusted": true,
+      "t": 5677.29999999702,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "target": "export",
+      "trusted": true,
+      "t": 5710.19999999553,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "target": "export",
+      "trusted": true,
+      "t": 5711,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "pointerdown",
+      "target": "json",
+      "trusted": true,
+      "t": 5743.89999999851,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    },
+    {
+      "event": "click",
+      "target": "json",
+      "trusted": true,
+      "t": 5744.19999999553,
+      "disabled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "expand": false,
+      "hasMarkerMap": true,
+      "loaded": "complete"
+    }
+  ],
+  "end": "2026-12-13T14:51:33.641Z",
+  "ok": true
+}

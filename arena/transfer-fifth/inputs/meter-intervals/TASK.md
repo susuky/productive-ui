@@ -1,0 +1,1 @@
+Improve my existing offline electricity log so I can tell how much each meter used between readings, spot unusual changes and correct mistakes easily on my phone or computer while keeping my saved data and everything the log already does.

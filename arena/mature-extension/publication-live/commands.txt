@@ -1,0 +1,28 @@
+A=.artifacts/joint-iteration/mature-extension/publication-live
+export A
+# Local server ran on loopback during the local tests. The independent scripts otherwise start in the repository root.
+python3 -u -m http.server 19367 --bind 127.0.0.1 --directory docs
+node "$A/first-look.mjs"
+node "$A/operate-first.mjs"
+bash "$A/prepare-local.sh" > "$A/cli-local.log"
+node "$A/apps-v1.mjs" apps-local-01 http://127.0.0.1:19367/arena/
+bash "$A/replay-new-original.sh" > "$A/replay.log"
+node "$A/apps.mjs" apps-local-02 http://127.0.0.1:19367/arena/
+bash "$A/prepare-public.sh" 1032a51638454c4a72ebc70d53c54e6be25cbfb7 > "$A/cli-public.log"
+python3 "$A/source.py"
+node "$A/visit.mjs" visit-local http://127.0.0.1:19367/arena/
+node "$A/apps.mjs" apps-live https://susuky.github.io/productive-ui/arena/
+node "$A/visit.mjs" visit-live https://susuky.github.io/productive-ui/arena/
+node "$A/queue.mjs" queue-initial https://susuky.github.io/productive-ui/arena/
+python3 "$A/links.py" visit-live 1032a51638454c4a72ebc70d53c54e6be25cbfb7
+python3 "$A/recount.py" visit-live
+bash "$A/published-replay.sh" fb7941b49983e83f712549ce09364893b4eb1b48 > "$A/published-replay.log"
+node "$A/copy.mjs" > "$A/copy-permitted.json"
+node "$A/upstream.mjs" > "$A/upstream.json"
+python3 "$A/summary.py" visit-live
+node "$A/queue.mjs" queue-final https://susuky.github.io/productive-ui/arena/
+python3 "$A/queue-links.py" queue-final
+node "$A/visit.mjs" visit-final https://susuky.github.io/productive-ui/arena/
+python3 "$A/links.py" visit-final fb7941b49983e83f712549ce09364893b4eb1b48
+python3 "$A/recount.py" visit-final
+python3 "$A/summary.py" visit-final

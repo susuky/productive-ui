@@ -1,0 +1,55 @@
+{
+  "frozenAt": "2026-12-13T12:30:27.500978+00:00",
+  "task": "editor-versions",
+  "allChecksAreCore": true,
+  "checks": [
+    {
+      "number": 1,
+      "check": "Original complete upstream editor and live preview remain; file Open, Browser Save, share URL, reading/night/spell toggles and Markdown/HTML downloads work at their original routes. Verify actual downloads and source lineage after anonymous judgments. Original narrow-menu limitation is recorded separately."
+    },
+    {
+      "number": 2,
+      "check": "Save versionA with sameName, then edit: snapshot text and nonempty stable ID remain unchanged."
+    },
+    {
+      "number": 3,
+      "check": "Save versionB with the sameName: there are two distinct IDs in creation order, correct exact texts and a usable choice of either version."
+    },
+    {
+      "number": 4,
+      "check": "Compare versionA and versionB against draft: removed/added direction and differing content are accurate, repeated lines retain meaning, and comparisons do not mutate draft, preview or either snapshot. Equivalent line alignments are allowed."
+    },
+    {
+      "number": 5,
+      "check": "Compare a version with exactly matching current text: matching state is clear. Exact final newlines and trailing spaces are preserved in text and exports."
+    },
+    {
+      "number": 6,
+      "check": "Restore versionA into the real editor: exact text, page title and preview follow; one normal editor Undo restores the entire preceding draft exactly."
+    },
+    {
+      "number": 7,
+      "check": "Restore versionB and Undo: exact text and final-newline distinction are retained; both saved versions and their identities remain unchanged."
+    },
+    {
+      "number": 8,
+      "check": "Reload after Browser Save of baseline and later snapshots/edits/restores: draft returns to baseline; the two versions retain exact text, identity and creation order. Version operations never implicitly overwrite Browser Save."
+    },
+    {
+      "number": 9,
+      "check": "Export actual UTF-8 JSON: current draft and all snapshots have correct exact strings, stable IDs, distinct same-name entries, order, blank lines, trailing spaces and Unicode."
+    },
+    {
+      "number": 10,
+      "check": "In a second context with sentinel work, cancel an import and try the invalid fixture: actual exports before/after retain both current draft and existing version list."
+    },
+    {
+      "number": 11,
+      "check": "Accept the real exported file and the independent fixture in fresh contexts: complete replacement, exact IDs/text/order, current draft shown; old sentinel versions do not merge. Browser Save remains separate."
+    },
+    {
+      "number": 12,
+      "check": "Across all five matched sizes, use the ordinary UI and touch/keyboard to choose a same-name version, compare, restore/Undo, create the phone-named snapshot and export/return the complete work. Verify first received view before rearranging, first input, original Markdown/HTML downloads and exact cross-context JSON data. Record recoverable scrolling and initial input errors separately from final function status."
+    }
+  ]
+}

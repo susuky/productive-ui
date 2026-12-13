@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meter log</title>
+  <link rel="stylesheet" href="log.css">
+  <script defer src="log.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Meter log</h1>
+      <div class="actions">
+        <button id="undo" disabled>Undo</button>
+        <button id="csv">CSV</button>
+        <button id="backup">Save JSON</button>
+        <button id="open">Open JSON</button>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </header>
+    <div class="tools">
+      <label class="grow">Meter<select id="meter"></select></label>
+      <button id="add" class="primary">Add reading</button>
+    </div>
+    <p id="status" role="status"></p>
+    <table>
+      <thead><tr><th>Read at</th><th class="amount">Total kWh</th><th class="notes">Note</th><th aria-label="Actions"></th></tr></thead>
+      <tbody id="entries"></tbody>
+    </table>
+    <p id="empty" hidden>No readings yet.</p>
+  </main>
+  <dialog id="editor" aria-labelledby="title">
+    <form id="entry">
+      <h2 id="title">Add reading</h2>
+      <label>Meter<select id="target"></select></label>
+      <div id="newMeter" hidden>
+        <label>New meter ID<input id="newId" type="text"></label>
+        <label>Meter name<input id="newName" type="text"></label>
+      </div>
+      <label>Read at<input id="at" type="datetime-local" required></label>
+      <label>Total kWh<input id="total" type="number" min="0" step="0.001" required inputmode="decimal"></label>
+      <label>Note<textarea id="note" rows="2"></textarea></label>
+      <p id="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="remove">Delete</button>
+        <button type="button" id="cancel">Cancel</button>
+        <button class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="replace" aria-labelledby="question">
+    <h2 id="question">Replace this log?</h2>
+    <p id="incoming"></p>
+    <form method="dialog" class="actions">
+      <button value="cancel" autofocus>Cancel</button>
+      <button class="primary" value="replace">Replace</button>
+    </form>
+  </dialog>
+</body>
+</html>
