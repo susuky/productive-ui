@@ -1,0 +1,5 @@
+# Ceramic shelf layout
+
+This working page records our ceramic pieces and the two shelves they are loaded on. Improve it so I can arrange the pieces directly on a shelf, move one to the other shelf and make precise corrections without losing our saved work.
+
+Keep every shelf, piece, size, ID and note, including the existing note editor, browser save and JSON handoff. Positions are the top-left footprint coordinates in millimetres. A piece fits only when its whole rectangular footprint stays inside the shelf, it does not overlap another piece on that shelf, and its height is within the shelf clearance. Touching edges is allowed. Don't rotate or resize the actual pieces. Show a failed placement beside the attempted action and leave the original arrangement intact. Provide a keyboard-accessible way to set shelf and coordinates as well as direct touch or pointer positioning. Undo must work after reopening, and a JSON export opened on another device must keep the arrangement, notes and ability to continue. Keep the whole shelf understandable at 390px and 320px, and preserve an empty-load flow.

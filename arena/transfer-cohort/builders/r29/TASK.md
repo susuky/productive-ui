@@ -1,0 +1,5 @@
+# A dilution desk
+
+I run a colour-mixing workshop and split one stock solution into mixtures for several tables. Make a useful offline tool from mixtures.json. I need to change a mixture's final concentration or volume, add or remove one, and see how much stock and water to measure for each and how much stock is left. Show a shortage clearly before I use the plan.
+
+Use additive volumes: stock volume = final volume × final concentration / stock concentration; water is the rest. Concentrations are percentages and all volumes are millilitres. Keep the displayed measurements to two decimal places without losing the entered precision. A final concentration can be zero and cannot exceed the stock concentration; stock concentration and final volumes must be positive. Keep names and notes, including identical mixture names. I want undo after reopening, local saving, JSON export/import to continue on another device and an itemized CSV. Support an empty workspace, keyboard and small phones. No account, network service or lab hardware is needed.
