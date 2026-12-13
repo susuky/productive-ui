@@ -66,6 +66,7 @@ function render({ updateURL = false, announce = false } = {}) {
   byId('reveal-control').hidden=mode!=='compare';
   byId('full-size-link').href=byId((mode==='before'?'before':'after')+'-link').href;
   byId('reveal-position').value=50;
+  byId('reveal-position').setAttribute('aria-valuetext','50 percent before, 50 percent after');
   shots.style.setProperty('--reveal','50%');
   byId('capture-note').textContent = view.note || product.capture;
   textList('changes', product.changes);

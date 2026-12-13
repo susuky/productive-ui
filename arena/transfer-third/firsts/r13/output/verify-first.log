@@ -1,0 +1,31 @@
+PASS Default register equals the original download, both floors and 14 rooms visible at 1280 x 800
+PASS Existing v1 localStorage loads directly and exports identically
+PASS 320 x 420 handoff visible, exact export, next and previous, edge tap, edit+move and undo with no page scroll
+PASS 320 x 480 handoff visible, exact export, next and previous, edge tap, edit+move and undo with no page scroll
+PASS 320 x 568 handoff visible, exact export, next and previous, edge tap, edit+move and undo with no page scroll
+PASS 375 x 667 handoff visible, exact export, next and previous, edge tap, edit+move and undo with no page scroll
+PASS 390 x 844 handoff visible, exact export, next and previous, edge tap, edit+move and undo with no page scroll
+PASS 412 x 915 handoff visible, exact export, next and previous, edge tap, edit+move and undo with no page scroll
+PASS Unchanged save keeps undo. Undo of imported hidden history restores different target. Redo after reload and unchanged save.
+PASS New to legacy import, legacy undo and export back to new. Ordered hidden records, multiline Unicode, whitespace, filters, excluded selected room and history exact
+PASS Filtered-out selection remains editable. Empty filter resets and shows all.
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'已換床單' !== '草稿寫一半'
+
+    at file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-third/runs/r13/output/verify.mjs:167:9
+    at async session (file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-third/runs/r13/output/session.mjs:17:5)
+    at async file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-third/runs/r13/output/verify.mjs:47:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '已換床單',
+  expected: '草稿寫一半',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

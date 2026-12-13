@@ -195,7 +195,10 @@ try {
   assert.equal(await divider.inputValue(),'1');
   await page.getByRole('button',{name:'After',exact:true}).click();
   assert.equal(await divider.isVisible(),false);
-  results.checks.push('Phone entry uses a phone capture; the same-position comparison works with keyboard Home, End, arrows and After mode.');
+  await page.getByRole('button',{name:'Compare',exact:true}).click();
+  assert.equal(await divider.inputValue(),'50');
+  assert.equal(await divider.getAttribute('aria-valuetext'),'50 percent before, 50 percent after');
+  results.checks.push('Phone entry uses a phone capture; keyboard Home, End and arrows update the divider; returning from After resets its value and spoken-value attribute together.');
   await page.setViewportSize({width:1440,height:1000});
   await page.goto(url()); await ready(page);
   for (let step = 0; step < 30; step++) {

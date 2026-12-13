@@ -1,0 +1,320 @@
+{
+  "標題": "Productive UI 歷史比較圖發布獨立審查",
+  "版本": "f7205c2e2b0a597d02d4397ae769b8fdf5b838bf",
+  "起始工作樹": "e046efe356970a5e1ef8c92989c3127876bbaef4",
+  "正式站": "https://susuky.github.io/productive-ui/cases/",
+  "PagesRun": 49062886816,
+  "結論": "發布容量與原圖遷移通過，互動驗收有兩項既有問題未修",
+  "status": "changes_requested",
+  "actual_tokens": null,
+  "actual_cost": null,
+  "tokens": null,
+  "cost": null,
+  "順序": "先獨立保存 first-findings.md，才讀作者歸檔報告。回看最初的截圖時補測端點，確認預設置中之外有 7 px 越界。首判原文保留。",
+  "未修問題": [
+    {
+      "名稱": "窄螢幕分隔把手越界",
+      "狀態": "未修",
+      "重現": [
+        "320 × 568 開啟 ?case=silver-room&view=narrow&mode=compare，390 × 844 開啟 ?case=atlas&view=hrv-phone-12&mode=compare",
+        "聚焦 #reveal-position，依次按 End、Home，量測頁寬、把手左右界、最大水平捲動。"
+      ],
+      "預期": "分隔線到兩端，焦點環與把手留在畫面，頁寬等於指定視窗寬。",
+      "實際": "Chrome 152 桌面窄窗 End 時 scrollWidth 327、397，最大水平捲動 7 px。手機模擬時 innerWidth 增為 327、397。Home 時兩個把手左界皆為 -7。1440 正常。",
+      "影響": "窄螢幕裁切把手與焦點環，桌面窄窗有額外水平捲動。",
+      "來源": "docs/cases/viewer.css 22–25。46 px 把手半寬 23 px，窄螢幕邊距 16 px。",
+      "建議": "保留真實分界與裁切位置，內移端點把手及焦點環。",
+      "證據": [
+        "edges-desktop.json",
+        "edges.json",
+        "edge-desktop-320-Home.png",
+        "edge-desktop-320-End.png",
+        "edge-desktop-390-End.png"
+      ]
+    },
+    {
+      "名稱": "模式重設時 ARIA 文字未同步",
+      "狀態": "未修",
+      "重現": [
+        "?case=atlas&view=hrv-phone-12&mode=compare",
+        "聚焦 #reveal-position 並按 End，選 Before 再選 Compare。",
+        "第 1、392、783 組均出現。"
+      ],
+      "預期": "數值、CSS 及文字均表示對半。",
+      "實際": [
+        {
+          "n": 1,
+          "width": 1440,
+          "moved": {
+            "value": "100",
+            "css": "100%",
+            "aria": "100 percent before, 0 percent after"
+          },
+          "reset": {
+            "value": "50",
+            "css": "50%",
+            "aria": "100 percent before, 0 percent after"
+          }
+        },
+        {
+          "n": 392,
+          "width": 390,
+          "moved": {
+            "value": "100",
+            "css": "100%",
+            "aria": "100 percent before, 0 percent after"
+          },
+          "reset": {
+            "value": "50",
+            "css": "50%",
+            "aria": "100 percent before, 0 percent after"
+          }
+        },
+        {
+          "n": 783,
+          "width": 320,
+          "moved": {
+            "value": "100",
+            "css": "100%",
+            "aria": "100 percent before, 0 percent after"
+          },
+          "reset": {
+            "value": "50",
+            "css": "50%",
+            "aria": "100 percent before, 0 percent after"
+          }
+        }
+      ],
+      "影響": "採用過時 aria-valuetext 的輔具可能取得錯誤比例。Chrome 152 和 Chromium 159 的無障礙樹此時均回報數值 50。未做語音測試。",
+      "來源": "docs/cases/products.js 68–69 重設數值與 CSS，121–124 只在 input 更新文字。",
+      "建議": "重設與輸入共用比例更新函式，同時維護值、位置、文字。",
+      "證據": [
+        "aria-links.json",
+        "aria-tree.json",
+        "aria-chromium-tree.json",
+        "compare-initial.png",
+        "compare-end.png",
+        "compare-reset.png",
+        "compare-reopen.png"
+      ]
+    }
+  ],
+  "容量": {
+    "預期": "發布 <1,000,000,000 bytes，checkout ≤32 GiB，只排除 .git 與 node_modules 後 ≤8 GiB，根分割區 <80%。",
+    "實際": {
+      "initial": {
+        "checkout": 15788400640,
+        "maintained": 6109347840,
+        "rootUsePercent": 72
+      },
+      "withBuild": {
+        "checkout": 16666050560,
+        "maintained": 6986997760,
+        "rootUsePercent": 72
+      },
+      "afterCleanup": {
+        "checkout": 15792586752,
+        "maintained": 6113533952,
+        "rootUsePercent": 72
+      },
+      "method": "du -sB1 . / du -sB1 --exclude=.git --exclude=node_modules . / df --output=pcent /",
+      "buildRemoved": true
+    },
+    "檔案數": 29750,
+    "發行位元組": 796472369,
+    "獨立逐檔加總": 796472369,
+    "差額": 203527631,
+    "建置測試通過": 15,
+    "建置測試範圍": {
+      "命令": "python3 -B scripts/test-build-pages.py --browser",
+      "標準發布測試": 10,
+      "原生瀏覽器測試": 5,
+      "項目": [
+        "同一預覽的分頁通知",
+        "重載後不同預覽資料隔離",
+        "AudioMass 屬性偏好",
+        "Cache 清理範圍",
+        "IndexedDB 草稿隔離"
+      ],
+      "逐項證據": "fixture.json"
+    }
+  },
+  "全量資料": {
+    "預期": "783 組資料、前後尺寸與檔案目的地相符，歷史原檔留在 Git，共用與非點陣資料保留發布。",
+    "實際": {
+      "revision": "f7205c2e2b0a597d02d4397ae769b8fdf5b838bf",
+      "site": "https://susuky.github.io/productive-ui/cases/",
+      "moduleBytes": 1114322,
+      "products": {
+        "atlas": {
+          "views": 425,
+          "raw": 680,
+          "shared": 170,
+          "distinct_sizes": 4
+        },
+        "kanso": {
+          "views": 334,
+          "raw": 476,
+          "shared": 192,
+          "distinct_sizes": 0
+        },
+        "markword": {
+          "views": 6,
+          "raw": 12,
+          "shared": 0,
+          "distinct_sizes": 0
+        },
+        "coursehub": {
+          "views": 3,
+          "raw": 6,
+          "shared": 0,
+          "distinct_sizes": 0
+        },
+        "system-design": {
+          "views": 6,
+          "raw": 12,
+          "shared": 0,
+          "distinct_sizes": 0
+        },
+        "dsa": {
+          "views": 6,
+          "raw": 12,
+          "shared": 0,
+          "distinct_sizes": 0
+        },
+        "silver-room": {
+          "views": 3,
+          "raw": 6,
+          "shared": 0,
+          "distinct_sizes": 0
+        }
+      },
+      "checked": {
+        "module_status": 1,
+        "public_module_identical": 1,
+        "same_ordered_products": 1,
+        "same_products_count": 1,
+        "views_total": 1,
+        "distinct_ids": 7,
+        "ordered_views": 7,
+        "same_view_metadata": 783,
+        "file_in_git_revision": 1566,
+        "file_in_checkout": 1566,
+        "removed_only_from_package": 1204,
+        "exact_build_url": 1566,
+        "exact_public_url": 1566,
+        "source_dimensions": 1566,
+        "source_pixels_decoded": 1566,
+        "shared_in_package": 362,
+        "case_evidence_retained": 111,
+        "case_evidence_in_revision": 111,
+        "git_evidence_in_revision": 431,
+        "complete_git_vs_checkout": 1,
+        "raster_only_in_repo": 2254,
+        "products_raster_bytes": 185921215,
+        "nonraster_retained": 1509,
+        "key_runtime": 11
+      },
+      "distinct_pinned_paths": 1177,
+      "distinct_local_paths": 362,
+      "distinct_evidence_links": 542,
+      "distinct_evidence_revisions": [
+        "f7205c2e2b0a597d02d4397ae769b8fdf5b838bf",
+        "672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73"
+      ],
+      "problems": []
+    },
+    "跨檔案改寫筆數": 1457,
+    "涉及發布檔": 31,
+    "未對應": []
+  },
+  "正式站操作": {
+    "預期": "三模式按鈕、圖層、標稱和自然尺寸、重開網址、完整原圖、共用資產正常。",
+    "實際": {
+      "distinctPairs": 28,
+      "extraPairs": 21,
+      "perWidth": {
+        "1440": 8,
+        "390": 11,
+        "320": 9
+      },
+      "rawEntries": 25,
+      "checks": 84,
+      "reopen": 17,
+      "open": 9
+    },
+    "瀏覽器": "152.0.7977.82",
+    "實測編號": [
+      1,
+      306,
+      426,
+      764,
+      767,
+      773,
+      779,
+      782,
+      213,
+      392,
+      425,
+      593,
+      655,
+      759,
+      760,
+      766,
+      769,
+      775,
+      781,
+      187,
+      393,
+      617,
+      717,
+      765,
+      768,
+      774,
+      780,
+      783
+    ],
+    "失配": [],
+    "請求紀錄": [
+      [
+        "request",
+        "https://raw.githubusercontent.com/susuky/productive-ui/f7205c2e2b0a597d02d4397ae769b8fdf5b838bf/docs/cases/products/training-atlas/v08/iteration-522/before-journal-1440.png",
+        "net::ERR_ABORTED"
+      ],
+      [
+        "request",
+        "https://raw.githubusercontent.com/susuky/productive-ui/f7205c2e2b0a597d02d4397ae769b8fdf5b838bf/docs/cases/products/training-atlas/v08/iteration-522/before-journal-1440.png",
+        "net::ERR_ABORTED"
+      ]
+    ],
+    "補測": "兩次窄螢幕起始桌面圖請求取消，實際手機圖正確，另實測桌面圖 HTTP 200，尺寸 1440 × 900。",
+    "正式站來源下載檢查": 10,
+    "跨頁圖片": 14,
+    "圖表": 3,
+    "證據": [
+      "public.json",
+      "linked.json",
+      "live-1440-1.png",
+      "live-390-392.png",
+      "live-320-783.png"
+    ]
+  },
+  "首判後的作者覆蓋核對": {
+    "實際": {
+      "revision": "f7205c2e2b0a597d02d4397ae769b8fdf5b838bf",
+      "metadata": 1566,
+      "views": 21,
+      "distinctViewKeys": 7,
+      "liveErrors": [],
+      "initialAttempt": "failed",
+      "shortRevision": "4fb7f5859",
+      "passedImages": 1566,
+      "viewerCount": 21,
+      "publishedShort": 796274217,
+      "extraCharacters": 198152,
+      "publishedLive": 796472369
+    },
+    "判斷": "短版號全圖載入及正式站全目的地核對有紀錄。21 次公開操作對應每產品首個畫面乘三寬，此輪另涵蓋 21 個相異畫面與實際原圖點擊。原腳本沒有檢查分隔端點和重設後的文字。"
+  },
+  "清理": "已刪除可重建站點，瀏覽器與暫時伺服器均已關閉。"
+}
