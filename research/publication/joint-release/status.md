@@ -11,6 +11,9 @@
 | Work 瀏覽與歷史產品比較 | 任務／介面分類、公開操作、7 個產品的 783 個歷史畫面通過 | [公開驗收](public-work/README.md) |
 | Productive UI 第二輪陌生任務 | 36 份首次交付、九組匿名判決保留；視覺對 Oil UI 7／9，手機交接核心項目退步，候選版不採用 | [研究](../../../arena/transfer-second/README.md) · [獨立採用審查](../../../arena/transfer-second/adoption-review.md) |
 | Productive UI 第三輪 | 36 份首次交付、九組匿名審查完成；視覺對 Oil UI 6／9、整體對正式版 3／9，候選未採用。候選與正式版各 108／108，所有條件合計 431／432；後續探索另重現兩份候選的欄位名稱損毀 | [原始結果與重算](../../../arena/transfer-third/README.md) · [獨立採用審查](../../../arena/transfer-third/adoption-review/review.md) · [因果重現](../../../arena/transfer-third/follow-up/report.zh-TW.md) |
+| Productive UI 第四輪 | 36 份首次交付、九組匿名判斷及獨立採用通過；對 Oil UI 視覺 8／9，對正式版整體 6／9、視覺 2／9；四條件共 432／432，原生輸出 1,850 份另獨立核對 | [研究與決定](../../../arena/transfer-fourth/README.md) · [新目錄完整重播](../../../arena/transfer-fourth/replay-independent/review.md) |
+| 圖稿匯出 | 品牌原稿重跑保留、寬圖 PNG 完整，新的獨立複驗及既有 diagram 測試通過；靜態 PNG 移除互動提示 | [失敗、修正與新審查](diagram-export/README.md) |
+| 完整檢查 | check:local 通過；其後圖稿細修及第四輪網站分別完成相關檢查，保留各次實際版本 | [完整紀錄](final-validation/README.md) |
 | AI Discoverability 評測 | 引用來源、品牌、部分排名及分母修正；既有三項驗證流程通過 | [評測案例](https://github.com/susuky/ai-discoverability/tree/main/examples/strategies/evaluator) · [最新檢查](https://github.com/susuky/ai-discoverability/tree/main/examples/publication/joint-2026-12-13) |
 | AI Discoverability 策略 | 第一輪失敗保留，第二輪候選對正式版及無 Skill 均為 2／3 匿名偏好、三項功能門檻通過，受測指令已發布 | [策略比較](https://github.com/susuky/ai-discoverability/tree/main/examples/strategy-benchmark/second) |
 | 曝光後測 | 原四產品固定搜尋 0／20、未登入 Gemini 推薦 0／9；GitHub 品牌查詢找到儲存庫。四個新工具與 13 個獨立代理回答各自保留 | [完整後測](https://github.com/susuky/ai-discoverability/tree/main/examples/strategies/after) |
@@ -18,10 +21,10 @@
 
 ## 正在收斂的項目
 
-- Productive UI [第一性原理開發試用](../../interaction-continuity/README.md)三個舊題完成：整體 2／3、視覺 1／3，兩版固定功能各 36／36。第四輪候選經獨立審查修訂，於 2026-12-13T08:01:24Z 凍結校正曲線、活動報到、Leaflet 巡點三題與四條件；36 份首次建構進行中，原採用門檻維持不變。見[凍結協議](../../../arena/transfer-fourth/protocol.json)。
+- 第四輪原巡點題的外部部分是 Leaflet 函式庫與自製應用。已於 2026-12-13T12:30:27Z 固定[成熟外部完整產品補充實驗](../../../arena/mature-extension/protocol.json)：完整 jbt/markdown-editor 新增具名版本、差異比較、還原與交接；四條件各三次、相同候選，獨立門檻先固定，正在建構。原第四輪九組分母保持原樣。
 - Productive UI 採用後正式 Skill 發布與三種普通需求的乾淨公開安裝驗收。
 - AI Discoverability [0.1.0 已正式發布](https://github.com/susuky/ai-discoverability/releases/tag/v0.1.0)，tag 與 main 同為 `5b4a174`。90 項測試、fixture、20 組歷史重播及公開乾淨安裝通過；新代理獨立核對來源與分母，原始失敗完整保留。最終三道 CI 成功，Git 乾淨，完整 checkout 約 200 MB。
-- 歷史產品截圖以確切 Git 版本提供；目前正式發布為 813,154,308 bytes。原 1,566 張目的地驗證保留，獨立審查所提兩項比較控制問題已修，新的 Reviewer 已通過完整公開操作；原始失敗與修正後證據均保留。
+- 歷史產品截圖以確切 Git 版本提供；上一個已驗證正式發布為 813,156,235 bytes。原 1,566 張目的地驗證保留，獨立審查所提兩項比較控制問題已修，新的 Reviewer 已通過完整公開操作；原始失敗與修正後證據均保留。
 - 兩個專案正式版本、最後獨立審查、遠端與部署核對、工作區及容量收尾。
 
 Host 未提供實際 Token 與成本，所有觀察保留 `null`；降低 20% 的效率門檻保持未完成。Google 第一名與長期 AI 推薦率沿用固定資料持續研究，完整觀察與有效分母已公開。

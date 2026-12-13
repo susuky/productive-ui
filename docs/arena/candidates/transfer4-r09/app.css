@@ -1,0 +1,236 @@
+:root {
+  --ink:#173434; --muted:#526967; --line:#d9e4e2;
+  --teal:#006560; --deep:#00504d; --mint:#e6f5ef; --rust:#a63820;
+  --orange:#f9ad54; --paper:#edf2f1; --text:Arial,"PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;
+  font-family:var(--text); color:var(--ink); background:white; font-size:16px;
+}
+* {box-sizing:border-box}
+html,body,h1,h2,h3,p {margin:0}
+body {min-height:100dvh; height:100dvh; display:flex; flex-direction:column; line-height:1.45}
+[hidden] {display:none!important}
+button,input,textarea {font:inherit; color:inherit}
+button {
+  min-height:40px; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  padding:8px 14px; border:1px solid #bacbc8; border-radius:9px;
+  background:white; font-size:.9375rem; font-weight:600; cursor:pointer; touch-action:manipulation;
+}
+button:hover {background:#f0f6f4}
+button:active {background:#deeeeb}
+.primary {border-color:var(--teal); background:var(--teal); color:white}
+.primary:hover,.primary:active {background:var(--deep)}
+:focus-visible, #map:focus-visible, .leaflet-container a:focus-visible {outline:3px solid #1577ad; outline-offset:2px}
+#map:focus-visible {outline-offset:-3px}
+svg.i {width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none; pointer-events:none}
+svg.small {width:15px}
+.sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(100%); white-space:nowrap}
+header,.files,h1,#saved,.row,.actions,#trash,.mapfoot,.coords,.tools,#zoom,.formTitle {display:flex; align-items:center; gap:10px}
+header {padding:15px 24px; border-bottom:1px solid #cddbd8; flex-wrap:wrap; gap:20px}
+h1,h2,h3 {line-height:1.35; font-weight:700}
+h1 {font-size:1.375rem; white-space:nowrap}
+h2 {font-size:1.25rem}
+h3 {font-size:1.0625rem}
+.files {margin-left:auto}
+#saved {color:var(--muted); font-size:.8125rem; gap:6px; padding-left:18px; border-left:1px solid var(--line)}
+#saved svg {width:17px}
+#formats {
+  position:fixed; margin:0; inset:var(--top,65px) 18px auto auto; padding:5px; border:1px solid var(--line);
+  border-radius:12px; box-shadow:0 9px 25px #18302f22; color:inherit; max-width:calc(100vw - 20px);
+}
+#formats button {width:100%; justify-content:space-between; gap:25px; border:0; min-height:46px; font-weight:500}
+#formats strong {color:var(--teal); font-size:.875rem}
+main {min-height:410px; flex:1; display:grid; grid-template-columns:clamp(355px,29vw,432px) minmax(0,1fr); grid-template-rows:minmax(0,1fr)}
+aside {grid-area:1/1; position:relative; display:flex; flex-direction:column; min-height:0; border-right:1px solid #c8d7d5; background:white; --gutter:22px}
+.summary {padding:21px var(--gutter) 17px; border-bottom:1px solid var(--line)}
+.row,.tools,.mapfoot {justify-content:space-between; flex-wrap:wrap}
+#progress {margin-top:17px; font-size:.875rem; color:var(--muted); font-variant-numeric:tabular-nums}
+#completed {font-weight:600; color:var(--teal)}
+#bar {margin-top:8px; background:#e3ebe8; height:6px; overflow:hidden; border-radius:6px}
+#bar>div {background:#0c8177; height:100%; border-radius:inherit}
+#records {overflow:auto; flex:1; overscroll-behavior:contain; position:relative}
+#empty {padding:clamp(36px,12vh,110px) var(--gutter) 32px; text-align:center}
+#empty h3 {margin-top:13px; font-size:1.1rem}
+#empty p {margin:8px 0 15px; font-size:.9375rem; color:var(--muted)}
+#example {border:none; color:var(--teal); padding:6px 10px; text-decoration:underline; text-underline-offset:4px}
+.record {display:flex; align-items:center; gap:3px; padding:0 calc(var(--gutter) - 5px) 0 0; border-bottom:1px solid var(--line)}
+.record.selected,#editor {background:#eff9f6; box-shadow:inset 4px 0 var(--teal)}
+.record:hover {background:#f4faf8}
+.open {flex:1; min-width:0; border:0; padding:16px 0 16px var(--gutter); background:transparent!important; justify-content:flex-start; align-items:flex-start; gap:13px; font-weight:400; text-align:left}
+.open:focus-visible {outline-offset:-4px}
+.details {flex:1; min-width:0; display:grid; gap:3px; overflow-wrap:anywhere}
+.details strong {font-size:1.0625rem; white-space:pre-wrap}
+.notes {font-size:.9375rem; color:#3d5855; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; white-space:pre-line}
+.notes:empty {display:none}
+.xy {color:var(--muted); font-size:.8125rem; font-variant-numeric:tabular-nums; margin-top:2px; word-spacing:2px}
+.number,.token {
+  background:var(--orange); color:#412912; flex:none; border-radius:50%; text-align:center;
+  display:inline-grid; place-items:center; width:31px; height:31px; font:bold .875rem/1 Arial,sans-serif;
+}
+.done .number,.done .token {color:white; background:#087669}
+.complete {display:inline-flex; align-items:center; gap:5px; cursor:pointer; min-height:44px; padding:5px; font-size:.8125rem; font-weight:600; color:#72501d}
+.complete:has(:checked) {color:var(--teal)}
+.complete input {appearance:none; border:1.7px solid #9b793f; border-radius:6px; background:white; width:24px; height:24px; margin:0; cursor:pointer; flex:none; display:grid; place-items:center}
+.complete input:checked {background:var(--teal); border-color:var(--teal)}
+.complete input:checked:after {content:""; width:10px; height:5px; border:solid white; border-width:0 0 2px 2px; transform:translateY(-1px) rotate(-45deg)}
+#editor {padding:10px var(--gutter) 17px; border-bottom:1px solid #b4d9d0; display:grid; gap:10px; min-width:0; grid-template-columns:minmax(0,1fr)}
+.formTitle {justify-content:flex-start; gap:9px}
+.formTitle .complete {margin-left:auto; margin-right:-5px}
+.field {min-width:0; display:grid; gap:4px; font-size:.875rem; font-weight:600; color:#385253}
+.field input,textarea {color:var(--ink); width:100%; min-width:0; border:1px solid #829a96; border-radius:7px; background:white; font-size:1rem; font-weight:400; padding:8px 10px; min-height:40px}
+.field :is(input,textarea)::placeholder {color:#617673}
+textarea {resize:vertical; line-height:1.45}
+.pair {display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(min(100%,7.6em),1fr))}
+input[type=number] {appearance:textfield; font-variant-numeric:tabular-nums}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button {-webkit-appearance:none; margin:0}
+.actions {justify-content:flex-end; flex-wrap:wrap; gap:8px; padding-top:3px}
+#remove {margin-right:auto; padding-inline:4px; color:var(--rust); border-color:transparent; background:none}
+#remove:hover {background:#f9ebe7}
+#trash,#failure,#message {font-size:.875rem; font-weight:500; padding:8px var(--gutter,18px); background:#fff3dd; color:#6e4613; overflow-wrap:anywhere}
+#trash {justify-content:space-between}
+#trash span {white-space:nowrap; text-overflow:ellipsis; min-width:0; overflow:hidden}
+#trash button,#failure button {border:0; background:transparent; white-space:nowrap; padding:3px 5px; flex:none; min-height:32px; color:var(--teal)}
+#failure,#message,#invalid {color:var(--rust); background:#fff1ea}
+#invalid {font-size:.875rem; padding:4px}
+dialog {padding:25px; border:0; border-radius:14px; color:inherit; max-width:min(410px,calc(100vw - 32px)); box-shadow:0 20px 80px #0d272d33}
+dialog::backdrop {background:#08252360}
+dialog p {margin:14px 0 20px; line-height:1.7}
+
+/* The map frame keeps native controls clear of the plan and of marker hit areas. */
+.atlas {
+  grid-area:1/2; min-width:0; display:grid; grid-template-rows:auto minmax(220px,1fr) auto;
+  background-color:var(--paper); background-image:radial-gradient(#c9d7d5 .85px,transparent .95px); background-size:18px 18px;
+}
+#map {background:transparent; min-width:0; cursor:crosshair; font-family:var(--text)}
+#map.leaflet-drag-target,#map:active {cursor:grabbing}
+.tools {padding:21px 23px 4px; gap:8px}
+#layers .leaflet-control,.tools .leaflet-bar,#home {
+  border:1px solid #c7d5d2; border-radius:10px; box-shadow:0 2px 4px #1c383411;
+  display:flex; align-items:stretch; background:white; margin:0; float:none; overflow:hidden;
+}
+#home {align-items:center; font-size:.9375rem; padding:8px 13px}
+#home:hover,.tools .leaflet-bar a:hover {background:#f4fbf8}
+#layers .leaflet-control-layers {padding:3px}
+#layers .leaflet-control-layers-base {display:flex}
+#layers label {cursor:pointer; position:relative; font-size:.9375rem; font-weight:500; line-height:1.4; margin:0}
+#layers .leaflet-control-layers-selector {position:absolute; opacity:0; inset:0; margin:0; width:100%; height:100%; cursor:pointer}
+#layers label span span {display:block; padding:7px 14px; color:var(--muted); border-radius:7px}
+#layers label:has(:checked) span span {background:var(--ink); color:white; font-weight:600}
+#layers label:has(:focus-visible) span span {outline:3px solid #1577ad; outline-offset:-3px}
+.tools .leaflet-bar a {font:normal 24px/1 Arial,sans-serif; display:grid; place-items:center; width:42px; height:42px; text-decoration:none; border:none; color:inherit; border-radius:0}
+.tools .leaflet-bar a+a {border-left:1px solid var(--line)}
+.tools .leaflet-bar a.leaflet-disabled {opacity:.45}
+.tools .leaflet-bar a:focus-visible {outline-offset:-4px}
+.mapfoot {gap:6px; padding:8px 24px 19px; color:var(--muted); font-size:.875rem; font-variant-numeric:tabular-nums}
+.coords {gap:6px; color:#395756}
+#credits {margin-left:auto}
+#credits .leaflet-control {padding:0; margin:0; background:transparent; color:var(--muted); font:normal .75rem/1.5 var(--text)}
+#credits a {color:#005b73}
+.leaflet-marker-icon.badge {border:none; background:transparent; display:grid; place-items:center}
+.token {
+  position:relative; border:2px solid white; width:35px; height:35px; font-size:.9375rem;
+  box-shadow:0 1px 2px #15393660,0 4px 10px #213c402c; pointer-events:none
+}
+.badge.done .token::after {
+  content:""; position:absolute; right:-4px; bottom:-2px; width:14px; height:14px; border-radius:50%;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3 3 7-7' fill='none' stroke='%23036560' stroke-width='2.5'/%3E%3C/svg%3E");
+}
+.badge.current .token {outline:3px solid #193d44; outline-offset:1px}
+.badge:hover .token {outline:3px solid #087669; outline-offset:1px}
+.badge:focus-visible {outline:3px solid #156598; outline-offset:4px}
+.badge .leader {position:absolute; overflow:visible; pointer-events:none; left:50%; top:50%; width:1px; height:1px; color:#304e50}
+.badge.new .token {color:white; background:#164846; font-size:1.4rem}
+.leaflet-tooltip {font:600 .875rem/1.4 var(--text); color:var(--ink); background:white; border:0; border-radius:6px; white-space:pre-wrap; max-width:240px; overflow-wrap:anywhere}
+@media (max-width:850px) {
+  main {grid-template-columns:332px minmax(0,1fr)}
+  aside {--gutter:16px}
+  .tools {padding:14px 12px 0}
+  .mapfoot {padding:6px 12px 14px}
+  #layers label span span {padding-inline:9px}
+}
+@media (max-width:730px) {
+  header {padding:10px 14px; gap:8px}
+  h1 {font-size:1.14rem; gap:8px} h1 svg {width:32px; height:32px}
+  #saved {display:none}
+  .files {gap:6px}
+  .files>button {padding:7px 10px; font-size:.875rem; gap:5px}
+  #formats {right:10px}
+  main {grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(228px,44%) minmax(256px,1fr); min-height:490px}
+  .atlas {grid-area:1/1; grid-template-rows:auto minmax(136px,1fr) auto; border-bottom:1px solid #c2d4d1}
+  aside {grid-area:2/1; border-right:0}
+  .summary {padding:11px var(--gutter) 10px}
+  h2 {font-size:1.125rem}
+  #progress {margin-top:7px; font-size:.8125rem}
+  #bar {margin-top:5px; height:4px}
+  .open {padding-block:12px; gap:10px}
+  #empty {padding:23px 12px 12px}
+  #empty svg {width:108px}
+  #empty h3 {margin-top:4px; font-size:1rem}
+  #empty p {font-size:.875rem; margin:5px 0}
+  .tools {padding:9px 10px 0; gap:4px}
+  .tools .leaflet-bar a {width:38px; height:38px}
+  #layers label {font-size:.875rem}
+  #layers label span span {padding:6px 9px}
+  #home {padding:6px 10px; font-size:.875rem; gap:4px}
+  #zoom {gap:6px}
+  .mapfoot {font-size:.75rem; padding:2px 10px 7px; gap:2px}
+  .coords svg {display:none}
+  .token {width:30px; height:30px; font-size:.8125rem}
+  #editor .actions {position:sticky; bottom:0; padding-block:8px; background:#eff9f6; border-top:1px solid #c8e1db}
+  #editor {padding-bottom:0}
+  #trash {padding-block:3px}
+}
+@media (max-width:380px) {
+  header {padding:8px 10px}
+  .files>button {padding-inline:8px}
+  .files .small {display:none}
+  .files svg {width:16px}
+  h1 {font-size:1.0625rem}
+  #home svg {display:none}
+  #layers label span span {padding-inline:8px}
+  .mapfoot {padding-inline:6px}
+  aside {--gutter:12px}
+}
+@media (max-height:660px) and (max-width:730px) {
+  #empty {padding-top:11px}
+  #empty svg {width:78px}
+  .summary {padding-block:7px}
+  .field {gap:2px}
+  #editor {gap:6px}
+}
+@media (max-height:535px) and (max-width:730px) {
+ main {grid-template-rows:245px minmax(370px,1fr)}
+}
+.badge .token {z-index:201}
+#layers .leaflet-control-layers-selector {width:24px}
+@media (max-width:730px) {
+  main {grid-template-rows:minmax(240px,44%) minmax(256px,1fr)}
+  #editor {padding:4px var(--gutter) 0; gap:6px}
+  .field {grid-template-columns:auto minmax(0,1fr); align-items:center; gap:7px}
+  .pair .field>span>span {display:none}
+  .field textarea {padding-block:6px}
+  #editor .actions {padding-block:5px}
+}
+@media (max-width:730px) and (max-height:730px) {
+  aside:has(#editor) .summary {position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(100%)}
+  aside:has(#editor) .summary button {display:none}
+  #map {min-height:150px}
+}
+#map .leaflet-image-layer {clip-path:inset(5.8% 6.15%); filter:saturate(1.23)}
+
+@media (max-width:730px){
+  main {grid-template-rows:minmax(max-content,44%) minmax(16.4em,1fr)}
+  .atlas {grid-template-rows:auto minmax(150px,1fr) auto}
+  #map {min-height:150px}
+  .mapfoot {min-width:0}
+  .number,.token {min-width:1.73em; min-height:1.73em}
+  .number {height:auto; aspect-ratio:1}
+  .pair .field input {padding-inline:6px}
+  .leaflet-bar a span {font-size:inherit}
+  #records:has(#editor) {scroll-padding-bottom:60px}
+}
+@media (max-width:730px) and (max-height:660px){
+  .open {padding-block:7px}
+  .details {gap:2px}
+  .xy {margin-top:0}
+  #progress {margin-top:4px}
+  #records {scrollbar-width:thin}
+}

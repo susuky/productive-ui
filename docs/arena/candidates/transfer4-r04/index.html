@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>校正曲線工作台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%231a56ce' width='32' height='32' rx='8'/%3E%3Cpath d='M6 24L26 8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap mast">
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#1D57CF"/>
+        <path d="M6 26 30 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <g fill="white" stroke="#1D57CF" stroke-width="1.6"><circle cx="10" cy="20.5" r="3.9"/><circle cx="18" cy="18.5" r="3.9"/><circle cx="26" cy="9.5" r="3.9"/></g>
+      </svg>
+      <div><h1>校正曲線<span class="wide">工作台</span></h1>
+        <div class="sub"><span id="source"></span><span id="saveState"></span></div>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="history">
+        <button id="undo" aria-label="復原" data-icon="undo"></button>
+        <button id="redo" aria-label="重做" data-icon="redo"></button>
+      </div>
+      <button id="fileBtn" aria-haspopup="dialog" data-icon="folder">檔案</button>
+      <button id="importBtn" aria-haspopup="dialog" data-icon="upload">匯入<span class="wide"> CSV</span></button>
+      <button id="saveBtn" class="desktop" data-icon="save">儲存工作檔</button>
+      <button id="exportBtn" class="primary" aria-haspopup="dialog" data-icon="download">匯出<span class="wide"> CSV</span></button>
+    </div>
+  </div>
+</header>
+<div id="storageError" role="alert" hidden></div>
+<nav class="jump" aria-label="前往分析區塊"><a href="#curve">曲線</a><a href="#standard">標準品</a><a href="#unknown">未知樣本</a><span id="mobileHistory"></span></nav>
+<main id="app" class="wrap">
+  <section id="curve" aria-labelledby="curveTitle">
+    <div class="sectionHead">
+      <h2 id="curveTitle">線性擬合</h2>
+      <div class="legend">
+        <span><i class="dot"></i>標準品</span>
+        <span><i class="line"></i>擬合線</span>
+        <span id="excluded" hidden><i class="cross">×</i>已排除</span>
+      </div>
+    </div>
+    <div id="equation"></div>
+    <div id="drawing"></div>
+    <div id="inspect">
+      <div id="identity"></div>
+      <div id="reading"></div>
+      <button id="toggle"></button>
+    </div>
+    <div id="begin" hidden>
+      <h3>建立校正曲線</h3>
+      <p>從兩筆以上、濃度不同的標準品開始。</p>
+      <button class="primary" id="startImport" data-icon="upload">匯入 CSV</button>
+      <button id="trySample">使用範例資料</button>
+    </div>
+  </section>
+  <div class="data">
+    <section id="standard" aria-labelledby="standardTitle">
+      <div class="sectionHead">
+        <h2 id="standardTitle">標準品</h2>
+        <span id="includedCount"></span>
+        <button id="largest" data-icon="locate" title="選取絕對殘差最大的納入點">最大殘差</button>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">納入</th><th scope="col">ID / 名稱</th><th scope="col">濃度 <small>mg/L</small></th><th scope="col">響應 <small>AU</small></th><th scope="col">殘差 <small>AU</small></th></tr></thead>
+          <tbody id="standards"></tbody>
+        </table>
+      </div>
+      <button class="addFile" id="addStandards" data-icon="upload" hidden>匯入標準品 CSV</button>
+    </section>
+    <section id="unknown" aria-labelledby="unknownTitle">
+      <div class="sectionHead">
+        <h2 id="unknownTitle">未知樣本</h2>
+        <span id="unknownCount"></span>
+        <button id="downloadResults" data-icon="download">匯出結果</button>
+      </div>
+      <p id="fitError" hidden></p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">ID / 名稱</th><th scope="col">響應 <small>AU</small></th><th scope="col">推算濃度 <small>mg/L</small></th></tr></thead>
+          <tbody id="unknowns"></tbody>
+        </table>
+      </div>
+      <button class="addFile" id="addUnknowns" data-icon="upload" hidden>匯入未知樣本 CSV</button>
+    </section>
+  </div>
+</main>
+<div class="sr" role="status" id="live"></div>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <form id="form" novalidate>
+    <div class="dialogHead">
+      <h2 id="dialogTitle"></h2>
+      <button id="close" type="button" data-icon="close" aria-label="關閉"></button>
+    </div>
+    <div id="content"></div>
+    <div id="actionError" role="alert" hidden></div>
+    <div class="actions">
+      <button type="button" id="cancel">取消</button>
+      <button class="primary" type="submit" id="confirm"></button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

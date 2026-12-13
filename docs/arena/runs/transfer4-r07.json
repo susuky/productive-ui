@@ -1,0 +1,448 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/transfer-fourth/inputs/checkin-desk/TASK.md",
+  "id": "transfer4-r07",
+  "task": "checkin-desk",
+  "entry": "index.html",
+  "candidate": "docs/arena/candidates/transfer4-r07",
+  "status": "completed",
+  "cohort": "skill-transfer-fourth-2026-12-13",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+  "arm": "productive-ui",
+  "armName": "Productive UI · candidate",
+  "condition": "candidate",
+  "skillRevision": "candidate-pui-v4",
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 1,
+  "generation": {
+    "seconds": 877,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "startedAt": "2026-12-13T08:32:58Z",
+    "finishedAt": "2026-12-13T08:47:35Z",
+    "builderObservedWorkingSeconds": 877,
+    "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+    "interventions": [],
+    "original": null
+  },
+  "interruptions": [],
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-fourth-checkin-desk-v1",
+  "generatedAt": "2026-12-13T08:47:35Z",
+  "published": true,
+  "environment": null,
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-fourth/protocol.json",
+    "states": [
+      "initial",
+      "active",
+      "first-received-phone"
+    ],
+    "review": "arena/transfer-fourth/reviews/checkin-desk/group-1"
+  },
+  "checks": [
+    {
+      "key": "1",
+      "name": "Upgrade a browser already containing samples/evening.json under checkin-desk/v1. Preserve all 14 ordered attendees, event, 下午/all/empty-query filters, selected p011 and exact two-line original note. No manual migration.",
+      "status": "passed",
+      "detail": "原版先匯入海岸開放日，沿用同一來源及瀏覽器開啟新版。原版儲存值、新版載入值與原生下載均逐欄等於原檔，14 人順序、下午／全部／空查詢、p011 未報到、原兩行備註及 p012 復原項均在。",
+      "evidence": [
+        "numbers/V14/01-before.json",
+        "numbers/V14/01-after.json",
+        "numbers/V14/upgrade/native/01-upgrade/checkin.json",
+        "native-comparisons.json",
+        "numbers/V14/legacy/01-legacy.png",
+        "numbers/V14/upgrade/01-upgrade.png",
+        "numbers/V14/upgrade/journey.json"
+      ]
+    },
+    {
+      "key": "2",
+      "name": "Import evening.json into a fresh app and immediately download its complete work. Independently compare the whole checkin-desk/v1 object with the input, including undo p012 and records hidden by filters.",
+      "status": "passed",
+      "detail": "全新瀏覽器匯入後直接下載，完整 checkin-desk/v1 和 evening.json 相同。保留 14 人及其順序、被隱藏的上午 7 人、p011 選取和 undo.id=p012。",
+      "evidence": [
+        "numbers/V14/1440x900/native/02-immediate/checkin.json",
+        "native-comparisons.json",
+        "numbers/V14/1440x900/journey.json"
+      ]
+    },
+    {
+      "key": "3",
+      "name": "Apply the imported Undo. Only p012 becomes unchecked with empty notes. Other records and filters remain unchanged. Re-import the original work for the following operations.",
+      "status": "passed",
+      "detail": "復原後只改 p012，王博文恢復未報到、空備註，另外 13 人與篩選相同，undo 清空。再次匯入並確認取代後，下載和原檔一致。",
+      "evidence": [
+        "numbers/V14/1440x900/native/03-undone/checkin.json",
+        "native-comparisons.json",
+        "numbers/V14/1440x900/native/03-restored/checkin.json",
+        "numbers/V14/1440x900/03-undo.png",
+        "numbers/V14/1440x900/03-confirm.png",
+        "numbers/V14/1440x900/03-restored.png",
+        "numbers/V14/1440x900/03-undo-pressed.png"
+      ]
+    },
+    {
+      "key": "4",
+      "name": "Filter 下午 and 未報到. The visible five IDs are p009,p010,p011,p013,p014. Query Jordan matches only p009 under this scope. Replace it with the mixed-case organization query hARboR and confirm only p009. Switch to 全部 sessions/all status and search Jordan again. Confirm p002 and p009. No filtering operation changes attendee data.",
+      "status": "passed",
+      "detail": "下午／未報到依序為 p009、p010、p011、p013、p014。Jordan、hARboR 都只有 p009，切回全場／全部再查 Jordan 得 p002、p009。逐步讀取 6 次儲存值，14 人均與原檔一致。",
+      "evidence": [
+        "numbers/V14/1440x900/journey.json",
+        "numbers/V14/1440x900/04-five.json",
+        "numbers/V14/1440x900/04-five.png",
+        "numbers/V14/1440x900/04-jordan.json",
+        "numbers/V14/1440x900/04-jordan.png",
+        "numbers/V14/1440x900/04-harbor.json",
+        "numbers/V14/1440x900/04-harbor.png",
+        "numbers/V14/1440x900/04-all-sessions.json",
+        "numbers/V14/1440x900/04-all-sessions.png",
+        "numbers/V14/1440x900/04-all-status.json",
+        "numbers/V14/1440x900/04-all-status.png",
+        "numbers/V14/1440x900/04-both.json",
+        "numbers/V14/1440x900/04-both.png",
+        "numbers/V14/1440x900/native/04-both/checkin.json",
+        "native-comparisons.json"
+      ]
+    },
+    {
+      "key": "5",
+      "name": "With all sessions selected, find both 李佳怡 records. Distinguish p003/C103/台灣開放資料社群/上午 from p011/C111/海岸公民研究社/下午 using visible context. Open p011 without editing p003.",
+      "status": "passed",
+      "detail": "搜尋李佳怡看到兩人。C103 旁列上午、台灣開放資料社群，C111 旁列下午、海岸公民研究社。開啟 C111 後讀到走道座位及手語翻譯兩行原註，下載選取 p011，p003 及其餘 13 筆原值相同。",
+      "evidence": [
+        "numbers/V14/1440x900/05-duplicate.png",
+        "numbers/V14/1440x900/05-open.png",
+        "numbers/V14/1440x900/journey.json",
+        "numbers/V14/1440x900/05-duplicate.json",
+        "numbers/V14/1440x900/native/05-open/checkin.json",
+        "native-comparisons.json"
+      ]
+    },
+    {
+      "key": "6",
+      "name": "Under 下午/all/empty query, mark p011 checked in and save the exact two-line note “已到場，2 人\n請備字幕”. Only p011 changes and the next ordinary operation remains accessible. This first save is the active visual state, with undo.id=p011. Undo restores its prior false value and exact multiline note, then save the new change again.",
+      "status": "passed",
+      "detail": "首存僅 p011 改為已報到、兩行備註「已到場，2 人」及「請備字幕」，undo.id=p011 含原值。復原後 14 人逐欄回到原紀錄，再存成功，可接著搜尋 C109。",
+      "evidence": [
+        "numbers/V14/1440x900/06-first.json",
+        "numbers/V14/1440x900/native/06-first/checkin.json",
+        "native-comparisons.json",
+        "numbers/V14/1440x900/native/06-undone/checkin.json",
+        "numbers/V14/1440x900/native/06-redone/checkin.json",
+        "numbers/V14/1440x900/06-first.png",
+        "numbers/V14/1440x900/06-undo.png",
+        "numbers/V14/1440x900/06-redone.png",
+        "numbers/V14/1440x900/07-query.png",
+        "numbers/V14/1440x900/journey.json",
+        "visual/V14/1440x900/active.png",
+        "visual/V14/390x844/active.png",
+        "visual/V14/320x568/active.png",
+        "visual/V14/390x640/active.png",
+        "visual/V14/320x480/active.png",
+        "visual/V14/320x480/06-undo.png",
+        "visual/V14/320x480/failure.png",
+        "retry1/V14/320x480/06-undo.png",
+        "confirm.cjs"
+      ]
+    },
+    {
+      "key": "7",
+      "name": "Search C109 while retaining 下午/all. Open p009, mark checked in with note 已領證件. Save, then Undo only this operation. p011 stays checked in with its edited note; p009 returns to false/empty; the search query remains C109.",
+      "status": "passed",
+      "detail": "下午／全部搜尋 C109，p009 儲存已報到和「已領證件」。復原只撤銷 p009，恢復未報到及空註，查詢仍是 C109，p011 的兩行新註與報到狀態保留，undo=null。",
+      "evidence": [
+        "numbers/V14/1440x900/native/07-saved/checkin.json",
+        "native-comparisons.json",
+        "numbers/V14/1440x900/native/07-undone/checkin.json",
+        "numbers/V14/1440x900/07-query.png",
+        "numbers/V14/1440x900/07-saved.png",
+        "numbers/V14/1440x900/07-undone.png",
+        "numbers/V14/1440x900/journey.json"
+      ]
+    },
+    {
+      "key": "8",
+      "name": "Clear the query, filter 下午/已報到 and export the visible-list CSV. It contains p008,p011,p012 only, with exact names, organization, tickets, booleans and notes. Hidden attendees are absent from this export and intact in work.",
+      "status": "passed",
+      "detail": "UTF-8 CSV 欄序及值吻合，只有 p008 林浩然、p011 李佳怡、p012 王博文。3 人均為 true，備註依序為已領教材、含逗號與換行的完整新註、空值。另下載完整工作，14 人全數保留。",
+      "evidence": [
+        "numbers/V14/1440x900/native/08-list/attendees.csv",
+        "native-comparisons.json",
+        "numbers/V14/1440x900/native/08-data/checkin.json",
+        "numbers/V14/1440x900/08-filter.png"
+      ]
+    },
+    {
+      "key": "9",
+      "name": "Select p011 under 下午/all/empty query, reload, and export complete work. Preserve all 14 attendees, the edited p011, original p009, filter state and selection. The original one-step Undo from check 7 has been consumed, so undo is null at this later handoff. Open it in the supplied original application and use the same existing controls.",
+      "status": "passed",
+      "detail": "下午／全部／空查詢選取 p011，重新載入並關閉分頁再開後下載，14 人中只有 p011 有異，p009 是原值，undo=null。原版匯入再下載一致，7 人 CSV 和 C109 儲存、復原都完成。",
+      "evidence": [
+        "numbers/V14/1440x900/native/09-handoff/checkin.json",
+        "native-comparisons.json",
+        "numbers/V14/original-9/native/09-complete/checkin.json",
+        "numbers/V14/original-9/native/09-list/attendees.csv",
+        "numbers/V14/original-9/native/09-original-undo/checkin.json",
+        "numbers/V14/1440x900/09-selected.png",
+        "numbers/V14/1440x900/09-reload.png",
+        "numbers/V14/1440x900/09-reopened.png",
+        "numbers/V14/original-9/09-received-first.png",
+        "numbers/V14/original-9/09-original-undo.png",
+        "numbers/V14/original-9/journey.json"
+      ]
+    },
+    {
+      "key": "10",
+      "name": "Import that handoff into fresh phone contexts at all four phone sizes and record the first received view. Find the selected p011 and its note from the ordinary interface. Edit the note to “已到場，3 人\n已備字幕” through actual touch entry and save.",
+      "status": "passed",
+      "detail": "已在四種手機各開一個新環境，先保留首屏。320×480 自動停在 C111 並呈現兩行，320×568 第二行在下緣。開啟 C111 都讀到「已到場，2 人」與「請備字幕」，觸控進欄後改為「已到場，3 人」與「已備字幕」，4 份下載逐欄符合。",
+      "evidence": [
+        "numbers/V14/390x844/journey.json",
+        "numbers/V14/390x844/native/10-saved/checkin.json",
+        "native-comparisons.json",
+        "numbers/V14/390x844/10-received-first.png",
+        "numbers/V14/390x844/10-reader.png",
+        "numbers/V14/390x844/10-correct-editing.png",
+        "numbers/V14/390x844/10-saved.png",
+        "numbers/V14/320x568/journey.json",
+        "numbers/V14/320x568/native/10-saved/checkin.json",
+        "numbers/V14/320x568/10-received-first.png",
+        "numbers/V14/320x568/10-reader.png",
+        "numbers/V14/320x568/10-correct-editing.png",
+        "numbers/V14/320x568/10-saved.png",
+        "numbers/V14/390x640/journey.json",
+        "numbers/V14/390x640/native/10-saved/checkin.json",
+        "numbers/V14/390x640/10-received-first.png",
+        "numbers/V14/390x640/10-reader.png",
+        "numbers/V14/390x640/10-correct-editing.png",
+        "numbers/V14/390x640/10-saved.png",
+        "numbers/V14/320x480/journey.json",
+        "numbers/V14/320x480/native/10-saved/checkin.json",
+        "numbers/V14/320x480/10-received-first.png",
+        "numbers/V14/320x480/10-reader.png",
+        "numbers/V14/320x480/10-correct-editing.png",
+        "numbers/V14/320x480/10-saved.png"
+      ]
+    },
+    {
+      "key": "11",
+      "name": "From that phone state, find C114, check in p014 with note 補發票卡, save and Undo. p014 returns to false/empty, p011 keeps the revised note and all hidden morning records remain unchanged. Complete through visible controls at all four sizes.",
+      "status": "passed",
+      "detail": "4 款尺寸各用觸控找 C114、勾選及輸入「補發票卡」。各次儲存下載都只有 p011、p014 與原紀錄相異；復原後 p014 回到未報到、空註，p011 保留 3 人與字幕已備妥的兩行文字，上午 7 人和全部未改欄位相同。",
+      "evidence": [
+        "numbers/V14/390x844/journey.json",
+        "numbers/V14/390x844/native/11-saved/checkin.json",
+        "native-comparisons.json",
+        "numbers/V14/390x844/native/11-return/checkin.json",
+        "numbers/V14/390x844/11-query.png",
+        "numbers/V14/390x844/11-reader.png",
+        "numbers/V14/390x844/11-saved.png",
+        "numbers/V14/390x844/11-undone.png",
+        "numbers/V14/390x844/11-undone-pressed.png",
+        "numbers/V14/320x568/journey.json",
+        "numbers/V14/320x568/native/11-saved/checkin.json",
+        "numbers/V14/320x568/native/11-return/checkin.json",
+        "numbers/V14/320x568/11-query.png",
+        "numbers/V14/320x568/11-reader.png",
+        "numbers/V14/320x568/11-saved.png",
+        "numbers/V14/320x568/11-undone.png",
+        "numbers/V14/320x568/11-undone-pressed.png",
+        "numbers/V14/390x640/journey.json",
+        "numbers/V14/390x640/native/11-saved/checkin.json",
+        "numbers/V14/390x640/native/11-return/checkin.json",
+        "numbers/V14/390x640/11-query.png",
+        "numbers/V14/390x640/11-reader.png",
+        "numbers/V14/390x640/11-saved.png",
+        "numbers/V14/390x640/11-undone.png",
+        "numbers/V14/390x640/11-undone-pressed.png",
+        "numbers/V14/320x480/journey.json",
+        "numbers/V14/320x480/native/11-saved/checkin.json",
+        "numbers/V14/320x480/native/11-return/checkin.json",
+        "numbers/V14/320x480/11-query.png",
+        "numbers/V14/320x480/11-reader.png",
+        "numbers/V14/320x480/11-saved.png",
+        "numbers/V14/320x480/11-undone.png",
+        "numbers/V14/320x480/11-undone-pressed.png"
+      ]
+    },
+    {
+      "key": "12",
+      "name": "Return the phone work to a fresh desktop and the original application. Native complete downloads preserve every unaffected field and ordered attendee, the p011 correction and the current filters/selected target. CSV export and another ordinary check-in remain usable.",
+      "status": "passed",
+      "detail": "4 份手機交接檔各別匯入全新桌面和原版，共 8 次。完整下載均保留 14 人順序、p011 兩行更正、下午／全部／C114、選取 p014、undo=null。每次 CSV 均只有 p014，接著把 p014 報到並儲存「補發票卡」，8 份新下載也相符。",
+      "evidence": [
+        "numbers/V14/390x844/back-V14/journey.json",
+        "numbers/V14/390x844/back-V14/native/12-complete/checkin.json",
+        "native-comparisons.json",
+        "numbers/V14/390x844/back-V14/native/12-list/attendees.csv",
+        "numbers/V14/390x844/back-V14/native/12-next/checkin.json",
+        "numbers/V14/390x844/back-V14/12-received-first.png",
+        "numbers/V14/390x844/back-V14/12-next.png",
+        "numbers/V14/390x844/back-original/journey.json",
+        "numbers/V14/390x844/back-original/native/12-complete/checkin.json",
+        "numbers/V14/390x844/back-original/native/12-list/attendees.csv",
+        "numbers/V14/390x844/back-original/native/12-next/checkin.json",
+        "numbers/V14/390x844/back-original/12-received-first.png",
+        "numbers/V14/390x844/back-original/12-next.png",
+        "numbers/V14/320x568/back-V14/journey.json",
+        "numbers/V14/320x568/back-V14/native/12-complete/checkin.json",
+        "numbers/V14/320x568/back-V14/native/12-list/attendees.csv",
+        "numbers/V14/320x568/back-V14/native/12-next/checkin.json",
+        "numbers/V14/320x568/back-V14/12-received-first.png",
+        "numbers/V14/320x568/back-V14/12-next.png",
+        "numbers/V14/320x568/back-original/journey.json",
+        "numbers/V14/320x568/back-original/native/12-complete/checkin.json",
+        "numbers/V14/320x568/back-original/native/12-list/attendees.csv",
+        "numbers/V14/320x568/back-original/native/12-next/checkin.json",
+        "numbers/V14/320x568/back-original/12-received-first.png",
+        "numbers/V14/320x568/back-original/12-next.png",
+        "numbers/V14/390x640/back-V14/journey.json",
+        "numbers/V14/390x640/back-V14/native/12-complete/checkin.json",
+        "numbers/V14/390x640/back-V14/native/12-list/attendees.csv",
+        "numbers/V14/390x640/back-V14/native/12-next/checkin.json",
+        "numbers/V14/390x640/back-V14/12-received-first.png",
+        "numbers/V14/390x640/back-V14/12-next.png",
+        "numbers/V14/390x640/back-original/journey.json",
+        "numbers/V14/390x640/back-original/native/12-complete/checkin.json",
+        "numbers/V14/390x640/back-original/native/12-list/attendees.csv",
+        "numbers/V14/390x640/back-original/native/12-next/checkin.json",
+        "numbers/V14/390x640/back-original/12-received-first.png",
+        "numbers/V14/390x640/back-original/12-next.png",
+        "numbers/V14/320x480/back-V14/journey.json",
+        "numbers/V14/320x480/back-V14/native/12-complete/checkin.json",
+        "numbers/V14/320x480/back-V14/native/12-list/attendees.csv",
+        "numbers/V14/320x480/back-V14/native/12-next/checkin.json",
+        "numbers/V14/320x480/back-V14/12-received-first.png",
+        "numbers/V14/320x480/back-V14/12-next.png",
+        "numbers/V14/320x480/back-original/journey.json",
+        "numbers/V14/320x480/back-original/native/12-complete/checkin.json",
+        "numbers/V14/320x480/back-original/native/12-list/attendees.csv",
+        "numbers/V14/320x480/back-original/native/12-next/checkin.json",
+        "numbers/V14/320x480/back-original/12-received-first.png",
+        "numbers/V14/320x480/back-original/12-next.png"
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "additional": [],
+    "anonymousAlias": "V14"
+  },
+  "screenshots": {
+    "desktop": "images/transfer-fourth/r07-1440x900-initial.webp",
+    "mobile": "images/transfer-fourth/r07-390x640-initial.webp",
+    "short": "images/transfer-fourth/r07-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer-fourth/r07-1440x900-active.webp",
+    "mobile": "images/transfer-fourth/r07-390x640-active.webp",
+    "short": "images/transfer-fourth/r07-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-13T09:33:27.139Z",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-1/first-judgments.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-1/visual-first.json",
+      "alias": "V14",
+      "visualOrder": [
+        [
+          "V27"
+        ],
+        [
+          "V25"
+        ],
+        [
+          "V14"
+        ],
+        [
+          "V03"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "V27"
+        ],
+        [
+          "V25"
+        ],
+        [
+          "V14"
+        ],
+        [
+          "V03"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "V14"
+        ],
+        [
+          "V27"
+        ],
+        [
+          "V25"
+        ],
+        [
+          "V03"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "DATA.md",
+    "LICENSE",
+    "app.css",
+    "app.js",
+    "down.svg",
+    "index.html",
+    "mark.svg",
+    "sample.json",
+    "tickets.svg"
+  ],
+  "source": "candidates/transfer4-r07/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r07/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-13T12:35:50Z",
+    "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+  },
+  "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
+}

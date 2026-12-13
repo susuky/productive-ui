@@ -18,6 +18,9 @@ const prompts={queue:'Find a blocked release, assign its owner, save, and return
  'seating-plan':'Seat the right guest, correct a swap and transfer the complete supper plan.',
  'night-rail':'Connect two trains across midnight and keep a usable saved journey.',
  'contrast-palette':'Compare shared colors across surfaces and export corrected results.',
+ 'curve-desk':'Fit a calibration curve, correct measurements and export precise sample results.',
+ 'checkin-desk':'Identify the right guest, record arrival and hand over the complete event.',
+ 'map-rounds':'Inspect exact venue points and continue in the original Leaflet map.',
  'kitchen-batch':'Plan meals, correct portions and continue with the complete shopping list.',
  'room-ledger':'Inspect the right room and hand over its status, notes and current position.',
  'json-notes':'Bookmark exact JSON fields, keep notes and continue in the original editor.',
@@ -36,7 +39,8 @@ const fourth=task=>['court-score','bakery-pickup','trail-signs'].includes(task);
 const transfer=task=>['dilution-desk','ceramic-shelves','markdown-workbench'].includes(task);
 const secondTransfer=task=>['heat-sheet','label-sheet','graph-notes'].includes(task);
 const thirdTransfer=task=>['kitchen-batch','room-ledger','json-notes'].includes(task);
-const domain=task=>thirdTransfer(task)||secondTransfer(task)||transfer(task)||fourth(task)||third(task)||confirmation(task)||['seed-library','studio-ledger','audio-regions'].includes(task);
+const fourthTransfer=task=>['curve-desk','checkin-desk','map-rounds'].includes(task);
+const domain=task=>fourthTransfer(task)||thirdTransfer(task)||secondTransfer(task)||transfer(task)||fourth(task)||third(task)||confirmation(task)||['seed-library','studio-ledger','audio-regions'].includes(task);
 const taskLink=task=>'task-'+(Object.hasOwn(prompts,task)?task:'queue')+'.html';
 function label(run){
  if(run.arm==='fixture-baseline')return 'Original fixture';
@@ -79,7 +83,7 @@ function render(run){
  const checks=(run.recheck?.checks||run.checks||[]).map(c=>'<tr><td class="'+(c.status==='passed'?'status-pass':c.status==='failed'?'status-fail':'')+'">'+esc(c.status)+'</td><td>'+esc(c.name)+(c.detail?'<small>'+esc(c.detail)+'</small>':'')+'</td></tr>').join('');
  const state=run.status==='dependency-unavailable'?'Service unavailable':'Generation failed';
  const verdict=run.followUp?.requiresRepair?'Needs repair':outcome?.failed?'Needs repair':outcome?.unassessed?'Partial review':'Passed';
- const method=thirdTransfer(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/protocol.json':secondTransfer(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/protocol.json':transfer(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/transfer-cohort/REVIEW.md':fourth(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/fourth-cohort/protocol.json':third(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/third-cohort/protocol.json':confirmation(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/confirmation/protocol.json':domain(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/domain-protocol.json':historicalIds.has(run.id)?'v08/protocol.md':'protocol.md';
+ const method=fourthTransfer(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/protocol.json':thirdTransfer(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/protocol.json':secondTransfer(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/protocol.json':transfer(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/transfer-cohort/REVIEW.md':fourth(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/fourth-cohort/protocol.json':third(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/third-cohort/protocol.json':confirmation(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/confirmation/protocol.json':domain(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/domain-protocol.json':historicalIds.has(run.id)?'v08/protocol.md':'protocol.md';
  const extra=domain(run.task)?['desktop','mobile','short'].map(k=>[k==='short'&&run.screenshots?.[k]?'<a href="'+esc(run.screenshots[k])+'">320 × 480</a>':'',run.activeScreenshots?.[k]?'<a href="'+esc(run.activeScreenshots[k])+'">'+({desktop:'Desktop',mobile:'Phone',short:'Short phone'})[k]+' after action</a>':''].join('')).join(''):'';
  const reviewLinks=(run.visualVotes||[]).filter(v=>v.evidence).map(v=>'<a href="'+esc(v.evidence)+'">Anonymous review</a>').join('');
  const score=outcome?'<strong>'+outcome.passed+' / '+outcome.total+'</strong><p>task checks'+(outcome.unassessed?' · '+outcome.unassessed+' unassessed':'')+'</p><span class="badge '+(outcome.failed||run.followUp?.requiresRepair?'failed':outcome.unassessed?'neutral':'')+'">'+verdict+'</span>':'<strong class="attempt-state">'+state+'</strong><p>No task score</p>';
@@ -161,7 +165,7 @@ function prepareCommand(update=true){
  const arm=$('#prepare-arm').value,task=$('#prepare-task').value,id=arm+'-'+task+'-1';
  $('#prepare-prompt').href=taskLink(task);
  $('#prepare-command').textContent='node scripts/arena-run.mjs prepare --task '+task+' --arm '+arm+' --id '+id+' --cohort '+task+'-local';
- $('#evaluate-command').textContent=thirdTransfer(task)?'cat arena/transfer-third/judging/'+task+'/REVIEW.md':secondTransfer(task)?'cat arena/transfer-second/judging/'+task+'/REVIEW.md':transfer(task)?'cat arena/transfer-cohort/REVIEW.md':'node scripts/arena-run.mjs evaluate --metadata .artifacts/arena/'+id+'/run.json';
+ $('#evaluate-command').textContent=fourthTransfer(task)?'cat arena/transfer-fourth/judging/'+task+'/REVIEW.md':thirdTransfer(task)?'cat arena/transfer-third/judging/'+task+'/REVIEW.md':secondTransfer(task)?'cat arena/transfer-second/judging/'+task+'/REVIEW.md':transfer(task)?'cat arena/transfer-cohort/REVIEW.md':'node scripts/arena-run.mjs evaluate --metadata .artifacts/arena/'+id+'/run.json';
  $('#copy-status').textContent='';
  if(update){const url=new URL(location.href);url.searchParams.set('arm',arm);url.searchParams.set('task',task);history.replaceState(null,'',url)}
 }

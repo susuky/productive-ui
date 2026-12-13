@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>海風展館 · 巡點記錄</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="2.8"/></symbol>
+ <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v6h16v-6"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 14v6h16v-6"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="fit" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5.6 5.6L20 6.8"/></symbol>
+ <symbol id="disk" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13.5" rx="2"/><path d="M9 21h6m-3 0v-3.5m-4-7 3 3 5-5.5"/></symbol>
+ <symbol id="trash-icon" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 3v5m0 8v5"/><circle cx="12" cy="12" r="7"/></symbol>
+ <symbol id="undo" viewBox="0 0 24 24"><path d="M3 9h11a6 6 0 0 1 0 12H8m0-17L3 9l5 5"/></symbol>
+</svg>
+<header>
+ <h1>
+  <svg width="39" height="39" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+   <rect width="40" height="40" rx="11" fill="#075957"/>
+   <g stroke="#fff" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M8 22V12l8-4 8 4 8-4v11M16 8v9m8-5v8"/>
+    <path d="M7.5 24Q14 20 20 24t12 0M7.5 30Q14 26 20 30t12 0" stroke="#a5f5dc"/>
+   </g>
+  </svg>
+  海風展館
+ </h1>
+ <div id="saved"><svg class="i" aria-hidden="true"><use href="#disk"/></svg><span>已儲存於本機</span></div>
+ <div class="files">
+  <input hidden type="file" id="file" accept="application/json,.json">
+  <button id="import" title="匯入 JSON 交接檔"><svg class="i" aria-hidden="true"><use href="#upload"/></svg>匯入</button>
+  <button id="export" popovertarget="formats" aria-label="匯出"><svg class="i" aria-hidden="true"><use href="#download"/></svg>匯出<svg class="i small" aria-hidden="true"><use href="#down"/></svg></button>
+  <div id="formats" popover>
+   <button id="json">匯出交接檔 <strong>JSON</strong></button>
+   <button id="csv">匯出全部巡點 <strong>CSV</strong></button>
+  </div>
+ </div>
+</header>
+<div id="failure" role="alert" hidden></div>
+<main>
+ <section class="atlas" aria-label="展館地圖">
+  <div class="tools">
+   <div id="layers"></div>
+   <div id="zoom">
+    <button id="home"><svg class="i" aria-hidden="true"><use href="#fit"/></svg>全館</button>
+   </div>
+  </div>
+  <div id="map" role="region" aria-label="展館平面圖" tabindex="0"></div>
+  <div class="mapfoot">
+   <div class="coords"><svg class="i" aria-hidden="true"><use href="#cross"/></svg><output id="position">點選地圖查看座標</output></div>
+   <div id="credits"></div>
+  </div>
+ </section>
+ <aside aria-label="巡點清單">
+  <div class="summary">
+   <div class="row">
+    <h2>巡點記錄</h2>
+    <button id="add" class="primary"><svg class="i" aria-hidden="true"><use href="#plus"/></svg>新增巡點</button>
+   </div>
+   <div id="progress" hidden>
+    <div class="row"><span id="completed"></span><span id="pending"></span></div>
+    <div id="bar"><div></div></div>
+   </div>
+  </div>
+  <div id="trash" hidden><span></span><button id="recover"><svg class="i" aria-hidden="true"><use href="#undo"/></svg>復原</button></div>
+  <div id="message" role="alert" hidden></div>
+  <div id="records">
+   <div id="empty">
+    <svg viewBox="0 0 170 125" width="158" aria-hidden="true" fill="none">
+     <g stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="82" cy="109" rx="64" ry="6" fill="#e4efee"/>
+      <g stroke="#39605f" stroke-width="2.3">
+       <path d="M19 98 31 39 71 28l34 15 36-10 10 58-45 15-39-16z" fill="#f6faf8"/>
+       <path d="M71 28 67 90l39 16-1-63z" fill="#d6ebe7"/>
+       <path d="m35 52 19-5m-20 12 12-3m71 37 18-6" stroke="#77a59c"/>
+       <path d="M43 79C42 47 75 58 76 74s32 18 35-13" stroke-dasharray="3 6"/>
+       <circle cx="43" cy="79" r="5" fill="#fff"/>
+       <path d="M132 32c0 15-21 34-21 34S90 47 90 32a21 21 0 0 1 42 0Z" stroke="#743e20" fill="#feb667"/>
+       <circle cx="111" cy="32" r="8" fill="#fff" stroke="#743e20"/>
+       <path d="M42 15v13m-6-6h12m104 40h11m-5-5v10" stroke="#79aea8"/>
+      </g>
+     </g>
+    </svg>
+    <h3>新增第一個巡點</h3>
+    <p>點選地圖上的位置，填入巡點名稱。</p>
+    <button id="example">開啟範例</button>
+   </div>
+   <div id="list"></div>
+  </div>
+ </aside>
+</main>
+<template id="row">
+ <div class="record">
+  <button class="open">
+   <span class="number"></span>
+   <span class="details"><strong></strong><span class="notes"></span><span class="xy"></span></span>
+  </button>
+  <label class="complete"><input type="checkbox"><span></span></label>
+ </div>
+</template>
+<template id="form">
+ <form id="editor" novalidate>
+  <div class="row formTitle">
+   <span class="number"></span><h3></h3>
+   <label class="complete"><input name="done" type="checkbox"><span></span></label>
+  </div>
+  <label class="field">名稱<input name="name" type="text" placeholder="輸入巡點名稱" required autocomplete="off"></label>
+  <div class="pair">
+   <label class="field"><span>X <span>座標</span></span><input name="x" type="number" step="any" inputmode="decimal" min="0" max="900" required></label>
+   <label class="field"><span>Y <span>座標</span></span><input name="y" type="number" step="any" inputmode="decimal" min="0" max="600" required></label>
+  </div>
+  <label class="field">備註<textarea name="note" rows="2" placeholder="加入備註"></textarea></label>
+  <div id="invalid" role="alert" hidden></div>
+  <div class="actions">
+   <button type="button" id="remove"><svg class="i" aria-hidden="true"><use href="#trash-icon"/></svg>刪除</button>
+   <button type="button" id="cancel">取消</button>
+   <button class="primary" type="submit" id="save">儲存</button>
+  </div>
+ </form>
+</template>
+<dialog aria-labelledby="confirm-title">
+ <form method="dialog">
+  <h2 id="confirm-title">匯入巡點記錄</h2>
+  <p id="question"></p>
+  <div class="actions"><button value="no">取消</button><button class="primary" value="yes">取代並匯入</button></div>
+ </form>
+</dialog>
+<div id="spoken" role="status" class="sr"></div>
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

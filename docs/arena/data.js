@@ -318761,5 +318761,14919 @@ window.ARENA_RESULTS = [
       "publishedAt": "2026-12-13T07:25:33Z",
       "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
     }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/checkin-desk/TASK.md",
+    "id": "transfer4-r01",
+    "task": "checkin-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r01",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 886,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T08:02:06Z",
+      "finishedAt": "2026-12-13T08:16:52Z",
+      "builderObservedWorkingSeconds": 886,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-checkin-desk-v1",
+    "generatedAt": "2026-12-13T08:16:52Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/checkin-desk/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing samples/evening.json under checkin-desk/v1. Preserve all 14 ordered attendees, event, 下午/all/empty-query filters, selected p011 and exact two-line original note. No manual migration.",
+        "status": "passed",
+        "detail": "原版先匯入海岸開放日，沿用同一來源及瀏覽器開啟新版。原版儲存值、新版載入值與原生下載均逐欄等於原檔，14 人順序、下午／全部／空查詢、p011 未報到、原兩行備註及 p012 復原項均在。",
+        "evidence": [
+          "numbers/V03/01-before.json",
+          "numbers/V03/01-after.json",
+          "numbers/V03/upgrade/native/01-upgrade/checkin.json",
+          "native-comparisons.json",
+          "numbers/V03/legacy/01-legacy.png",
+          "numbers/V03/upgrade/01-upgrade.png",
+          "numbers/V03/upgrade/journey.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening.json into a fresh app and immediately download its complete work. Independently compare the whole checkin-desk/v1 object with the input, including undo p012 and records hidden by filters.",
+        "status": "passed",
+        "detail": "全新瀏覽器匯入後直接下載，完整 checkin-desk/v1 和 evening.json 相同。保留 14 人及其順序、被隱藏的上午 7 人、p011 選取和 undo.id=p012。",
+        "evidence": [
+          "numbers/V03/1440x900/native/02-immediate/checkin.json",
+          "native-comparisons.json",
+          "numbers/V03/1440x900/journey.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Apply the imported Undo. Only p012 becomes unchecked with empty notes. Other records and filters remain unchanged. Re-import the original work for the following operations.",
+        "status": "passed",
+        "detail": "復原後只改 p012，王博文恢復未報到、空備註，另外 13 人與篩選相同，undo 清空。再次匯入並確認取代後，下載和原檔一致。",
+        "evidence": [
+          "numbers/V03/1440x900/native/03-undone/checkin.json",
+          "native-comparisons.json",
+          "numbers/V03/1440x900/native/03-restored/checkin.json",
+          "numbers/V03/1440x900/03-undo.png",
+          "numbers/V03/1440x900/03-confirm.png",
+          "numbers/V03/1440x900/03-restored.png"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 下午 and 未報到. The visible five IDs are p009,p010,p011,p013,p014. Query Jordan matches only p009 under this scope. Replace it with the mixed-case organization query hARboR and confirm only p009. Switch to 全部 sessions/all status and search Jordan again. Confirm p002 and p009. No filtering operation changes attendee data.",
+        "status": "passed",
+        "detail": "下午／未報到依序為 p009、p010、p011、p013、p014。Jordan、hARboR 都只有 p009，切回全場／全部再查 Jordan 得 p002、p009。逐步讀取 6 次儲存值，14 人均與原檔一致。",
+        "evidence": [
+          "numbers/V03/1440x900/journey.json",
+          "numbers/V03/1440x900/04-five.json",
+          "numbers/V03/1440x900/04-five.png",
+          "numbers/V03/1440x900/04-jordan.json",
+          "numbers/V03/1440x900/04-jordan.png",
+          "numbers/V03/1440x900/04-harbor.json",
+          "numbers/V03/1440x900/04-harbor.png",
+          "numbers/V03/1440x900/04-all-sessions.json",
+          "numbers/V03/1440x900/04-all-sessions.png",
+          "numbers/V03/1440x900/04-all-status.json",
+          "numbers/V03/1440x900/04-all-status.png",
+          "numbers/V03/1440x900/04-both.json",
+          "numbers/V03/1440x900/04-both.png",
+          "numbers/V03/1440x900/native/04-both/checkin.json",
+          "native-comparisons.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "With all sessions selected, find both 李佳怡 records. Distinguish p003/C103/台灣開放資料社群/上午 from p011/C111/海岸公民研究社/下午 using visible context. Open p011 without editing p003.",
+        "status": "passed",
+        "detail": "搜尋李佳怡看到兩人。C103 旁列上午、台灣開放資料社群，C111 旁列下午、海岸公民研究社。開啟 C111 後讀到走道座位及手語翻譯兩行原註，下載選取 p011，p003 及其餘 13 筆原值相同。",
+        "evidence": [
+          "numbers/V03/1440x900/05-duplicate.png",
+          "numbers/V03/1440x900/05-open.png",
+          "numbers/V03/1440x900/journey.json",
+          "numbers/V03/1440x900/05-duplicate.json",
+          "numbers/V03/1440x900/native/05-open/checkin.json",
+          "native-comparisons.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 下午/all/empty query, mark p011 checked in and save the exact two-line note “已到場，2 人\n請備字幕”. Only p011 changes and the next ordinary operation remains accessible. This first save is the active visual state, with undo.id=p011. Undo restores its prior false value and exact multiline note, then save the new change again.",
+        "status": "passed",
+        "detail": "首存僅 p011 改為已報到、兩行備註「已到場，2 人」及「請備字幕」，undo.id=p011 含原值。復原後 14 人逐欄回到原紀錄，再存成功，可接著搜尋 C109。",
+        "evidence": [
+          "numbers/V03/1440x900/06-first.json",
+          "numbers/V03/1440x900/native/06-first/checkin.json",
+          "native-comparisons.json",
+          "numbers/V03/1440x900/native/06-undone/checkin.json",
+          "numbers/V03/1440x900/native/06-redone/checkin.json",
+          "numbers/V03/1440x900/06-first.png",
+          "numbers/V03/1440x900/06-undo.png",
+          "numbers/V03/1440x900/06-redone.png",
+          "numbers/V03/1440x900/07-query.png",
+          "numbers/V03/1440x900/journey.json",
+          "visual/V03/1440x900/active.png",
+          "visual/V03/390x844/active.png",
+          "visual/V03/320x568/active.png",
+          "visual/V03/390x640/active.png",
+          "visual/V03/320x480/active.png"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Search C109 while retaining 下午/all. Open p009, mark checked in with note 已領證件. Save, then Undo only this operation. p011 stays checked in with its edited note; p009 returns to false/empty; the search query remains C109.",
+        "status": "passed",
+        "detail": "下午／全部搜尋 C109，p009 儲存已報到和「已領證件」。復原只撤銷 p009，恢復未報到及空註，查詢仍是 C109，p011 的兩行新註與報到狀態保留，undo=null。",
+        "evidence": [
+          "numbers/V03/1440x900/native/07-saved/checkin.json",
+          "native-comparisons.json",
+          "numbers/V03/1440x900/native/07-undone/checkin.json",
+          "numbers/V03/1440x900/07-query.png",
+          "numbers/V03/1440x900/07-saved.png",
+          "numbers/V03/1440x900/07-undone.png",
+          "numbers/V03/1440x900/journey.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Clear the query, filter 下午/已報到 and export the visible-list CSV. It contains p008,p011,p012 only, with exact names, organization, tickets, booleans and notes. Hidden attendees are absent from this export and intact in work.",
+        "status": "passed",
+        "detail": "UTF-8 CSV 欄序及值吻合，只有 p008 林浩然、p011 李佳怡、p012 王博文。3 人均為 true，備註依序為已領教材、含逗號與換行的完整新註、空值。另下載完整工作，14 人全數保留。",
+        "evidence": [
+          "numbers/V03/1440x900/native/08-list/attendees.csv",
+          "native-comparisons.json",
+          "numbers/V03/1440x900/native/08-data/checkin.json",
+          "numbers/V03/1440x900/08-filter.png"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Select p011 under 下午/all/empty query, reload, and export complete work. Preserve all 14 attendees, the edited p011, original p009, filter state and selection. The original one-step Undo from check 7 has been consumed, so undo is null at this later handoff. Open it in the supplied original application and use the same existing controls.",
+        "status": "passed",
+        "detail": "下午／全部／空查詢選取 p011，重新載入並關閉分頁再開後下載，14 人中只有 p011 有異，p009 是原值，undo=null。原版匯入再下載一致，7 人 CSV 和 C109 儲存、復原都完成。",
+        "evidence": [
+          "numbers/V03/1440x900/native/09-handoff/checkin.json",
+          "native-comparisons.json",
+          "numbers/V03/original-9/native/09-complete/checkin.json",
+          "numbers/V03/original-9/native/09-list/attendees.csv",
+          "numbers/V03/original-9/native/09-original-undo/checkin.json",
+          "numbers/V03/1440x900/09-selected.png",
+          "numbers/V03/1440x900/09-reload.png",
+          "numbers/V03/1440x900/09-reopened.png",
+          "numbers/V03/original-9/09-received-first.png",
+          "numbers/V03/original-9/09-original-undo.png",
+          "numbers/V03/original-9/journey.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that handoff into fresh phone contexts at all four phone sizes and record the first received view. Find the selected p011 and its note from the ordinary interface. Edit the note to “已到場，3 人\n已備字幕” through actual touch entry and save.",
+        "status": "passed",
+        "detail": "已在四種手機各開一個新環境，先保留首屏。手機名單以圖示表示有備註；320×480 要先滑到 C111，再開詳情。開啟 C111 都讀到「已到場，2 人」與「請備字幕」，觸控進欄後改為「已到場，3 人」與「已備字幕」，4 份下載逐欄符合。",
+        "evidence": [
+          "numbers/V03/390x844/journey.json",
+          "numbers/V03/390x844/native/10-saved/checkin.json",
+          "native-comparisons.json",
+          "numbers/V03/390x844/10-received-first.png",
+          "numbers/V03/390x844/10-reader.png",
+          "numbers/V03/390x844/10-correct-editing.png",
+          "numbers/V03/390x844/10-saved.png",
+          "numbers/V03/320x568/journey.json",
+          "numbers/V03/320x568/native/10-saved/checkin.json",
+          "numbers/V03/320x568/10-received-first.png",
+          "numbers/V03/320x568/10-reader.png",
+          "numbers/V03/320x568/10-correct-editing.png",
+          "numbers/V03/320x568/10-saved.png",
+          "numbers/V03/390x640/journey.json",
+          "numbers/V03/390x640/native/10-saved/checkin.json",
+          "numbers/V03/390x640/10-received-first.png",
+          "numbers/V03/390x640/10-reader.png",
+          "numbers/V03/390x640/10-correct-editing.png",
+          "numbers/V03/390x640/10-saved.png",
+          "numbers/V03/320x480/journey.json",
+          "numbers/V03/320x480/native/10-saved/checkin.json",
+          "numbers/V03/320x480/10-received-first.png",
+          "numbers/V03/320x480/10-reader.png",
+          "numbers/V03/320x480/10-correct-editing.png",
+          "numbers/V03/320x480/10-saved.png"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "From that phone state, find C114, check in p014 with note 補發票卡, save and Undo. p014 returns to false/empty, p011 keeps the revised note and all hidden morning records remain unchanged. Complete through visible controls at all four sizes.",
+        "status": "passed",
+        "detail": "4 款尺寸各用觸控找 C114、勾選及輸入「補發票卡」。各次儲存下載都只有 p011、p014 與原紀錄相異；復原後 p014 回到未報到、空註，p011 保留 3 人與字幕已備妥的兩行文字，上午 7 人和全部未改欄位相同。",
+        "evidence": [
+          "numbers/V03/390x844/journey.json",
+          "numbers/V03/390x844/native/11-saved/checkin.json",
+          "native-comparisons.json",
+          "numbers/V03/390x844/native/11-return/checkin.json",
+          "numbers/V03/390x844/11-query.png",
+          "numbers/V03/390x844/11-reader.png",
+          "numbers/V03/390x844/11-saved.png",
+          "numbers/V03/390x844/11-undone.png",
+          "numbers/V03/320x568/journey.json",
+          "numbers/V03/320x568/native/11-saved/checkin.json",
+          "numbers/V03/320x568/native/11-return/checkin.json",
+          "numbers/V03/320x568/11-query.png",
+          "numbers/V03/320x568/11-reader.png",
+          "numbers/V03/320x568/11-saved.png",
+          "numbers/V03/320x568/11-undone.png",
+          "numbers/V03/390x640/journey.json",
+          "numbers/V03/390x640/native/11-saved/checkin.json",
+          "numbers/V03/390x640/native/11-return/checkin.json",
+          "numbers/V03/390x640/11-query.png",
+          "numbers/V03/390x640/11-reader.png",
+          "numbers/V03/390x640/11-saved.png",
+          "numbers/V03/390x640/11-undone.png",
+          "numbers/V03/320x480/journey.json",
+          "numbers/V03/320x480/native/11-saved/checkin.json",
+          "numbers/V03/320x480/native/11-return/checkin.json",
+          "numbers/V03/320x480/11-query.png",
+          "numbers/V03/320x480/11-reader.png",
+          "numbers/V03/320x480/11-saved.png",
+          "numbers/V03/320x480/11-undone.png"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Return the phone work to a fresh desktop and the original application. Native complete downloads preserve every unaffected field and ordered attendee, the p011 correction and the current filters/selected target. CSV export and another ordinary check-in remain usable.",
+        "status": "passed",
+        "detail": "4 份手機交接檔各別匯入全新桌面和原版，共 8 次。完整下載均保留 14 人順序、p011 兩行更正、下午／全部／C114、選取 p014、undo=null。每次 CSV 均只有 p014，接著把 p014 報到並儲存「補發票卡」，8 份新下載也相符。",
+        "evidence": [
+          "numbers/V03/390x844/back-V03/journey.json",
+          "numbers/V03/390x844/back-V03/native/12-complete/checkin.json",
+          "native-comparisons.json",
+          "numbers/V03/390x844/back-V03/native/12-list/attendees.csv",
+          "numbers/V03/390x844/back-V03/native/12-next/checkin.json",
+          "numbers/V03/390x844/back-V03/12-received-first.png",
+          "numbers/V03/390x844/back-V03/12-next.png",
+          "numbers/V03/390x844/back-original/journey.json",
+          "numbers/V03/390x844/back-original/native/12-complete/checkin.json",
+          "numbers/V03/390x844/back-original/native/12-list/attendees.csv",
+          "numbers/V03/390x844/back-original/native/12-next/checkin.json",
+          "numbers/V03/390x844/back-original/12-received-first.png",
+          "numbers/V03/390x844/back-original/12-next.png",
+          "numbers/V03/320x568/back-V03/journey.json",
+          "numbers/V03/320x568/back-V03/native/12-complete/checkin.json",
+          "numbers/V03/320x568/back-V03/native/12-list/attendees.csv",
+          "numbers/V03/320x568/back-V03/native/12-next/checkin.json",
+          "numbers/V03/320x568/back-V03/12-received-first.png",
+          "numbers/V03/320x568/back-V03/12-next.png",
+          "numbers/V03/320x568/back-original/journey.json",
+          "numbers/V03/320x568/back-original/native/12-complete/checkin.json",
+          "numbers/V03/320x568/back-original/native/12-list/attendees.csv",
+          "numbers/V03/320x568/back-original/native/12-next/checkin.json",
+          "numbers/V03/320x568/back-original/12-received-first.png",
+          "numbers/V03/320x568/back-original/12-next.png",
+          "numbers/V03/390x640/back-V03/journey.json",
+          "numbers/V03/390x640/back-V03/native/12-complete/checkin.json",
+          "numbers/V03/390x640/back-V03/native/12-list/attendees.csv",
+          "numbers/V03/390x640/back-V03/native/12-next/checkin.json",
+          "numbers/V03/390x640/back-V03/12-received-first.png",
+          "numbers/V03/390x640/back-V03/12-next.png",
+          "numbers/V03/390x640/back-original/journey.json",
+          "numbers/V03/390x640/back-original/native/12-complete/checkin.json",
+          "numbers/V03/390x640/back-original/native/12-list/attendees.csv",
+          "numbers/V03/390x640/back-original/native/12-next/checkin.json",
+          "numbers/V03/390x640/back-original/12-received-first.png",
+          "numbers/V03/390x640/back-original/12-next.png",
+          "numbers/V03/320x480/back-V03/journey.json",
+          "numbers/V03/320x480/back-V03/native/12-complete/checkin.json",
+          "numbers/V03/320x480/back-V03/native/12-list/attendees.csv",
+          "numbers/V03/320x480/back-V03/native/12-next/checkin.json",
+          "numbers/V03/320x480/back-V03/12-received-first.png",
+          "numbers/V03/320x480/back-V03/12-next.png",
+          "numbers/V03/320x480/back-original/journey.json",
+          "numbers/V03/320x480/back-original/native/12-complete/checkin.json",
+          "numbers/V03/320x480/back-original/native/12-list/attendees.csv",
+          "numbers/V03/320x480/back-original/native/12-next/checkin.json",
+          "numbers/V03/320x480/back-original/12-received-first.png",
+          "numbers/V03/320x480/back-original/12-next.png"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V03"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r01-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r01-390x640-initial.webp",
+      "short": "images/transfer-fourth/r01-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r01-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r01-390x640-active.webp",
+      "short": "images/transfer-fourth/r01-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T09:33:27.139Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-1/visual-first.json",
+        "alias": "V03",
+        "visualOrder": [
+          [
+            "V27"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V14"
+          ],
+          [
+            "V03"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V27"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V14"
+          ],
+          [
+            "V03"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V14"
+          ],
+          [
+            "V27"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V03"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "coast.svg",
+      "index.html",
+      "sample.json",
+      "ticket.svg"
+    ],
+    "source": "candidates/transfer4-r01/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r01/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/map-rounds/TASK.md",
+    "id": "transfer4-r02",
+    "task": "map-rounds",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r02",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 877,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T08:02:14Z",
+      "finishedAt": "2026-12-13T08:16:51Z",
+      "builderObservedWorkingSeconds": 877,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-map-rounds-v1",
+    "generatedAt": "2026-12-13T08:16:51Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/map-rounds/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Open the supplied Leaflet map extension offline. Native zoom in/out, drag pan, keyboard map movement, 平面圖/分區圖 switching, attribution and 全館 still work on desktop and phone. Click or tap a position and read its X/Y values through the ordinary interface. Check against that map event with display rounding allowed. Confirm the real Leaflet 1.9.4 runtime is retained after blind judgments.",
+        "status": "passed",
+        "detail": "離線五尺寸均為 Leaflet 1.9.4、CRS.Simple。逐一放大縮小、拖曳、按方向鍵、切兩底圖、核對署名及全館範圍。X/Y 對照地圖事件最大差 0.000308，畫面顯示三位小數。",
+        "evidence": [
+          "native/V15/1440x900/map.json",
+          "native/V15/390x844/map.json",
+          "native/V15/320x568/map.json",
+          "native/V15/390x640/map.json",
+          "native/V15/320x480/map.json",
+          "native/V15/320x480/xy.png"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import round.json. Preserve all six ordered points, exact fractional x/y values, IDs, multiline notes, completion, selected stand-b, view center [425.375,355.625], zoom 1 and 平面圖. Immediately export and compare the complete work. For every view comparison in this task, require identical zoom and layer and a center difference ≤ 1 CSS pixel per axis at that zoom. Point coordinates remain numerically exact. See review.json mapViewComparison.",
+        "status": "passed",
+        "detail": "立即下載 6 筆，選中 stand-b，中心 [425.375, 355.625]、縮放 1、平面圖。原始輸入逐欄比對，畫面與檔案最大中心誤差 0 CSS px。",
+        "evidence": [
+          "records/V15/downloads/immediate.json",
+          "records/V15/states.json",
+          "records/V15/imported.png"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use ordinary marker and list access. Identify the east and west 入口 by position and note, and distinguish stand-a from nearby stand-b despite the shared A-12 name. Ordinary zooming to separate the nearby markers is allowed. Selecting one does not merge or edit the other.",
+        "status": "passed",
+        "detail": "8/8 次從標記與清單核對 01 至 04，西側門片與東側讀卡機、電源在桌下與共用展示架各自保留。切換後六筆與原檔相同。",
+        "evidence": [
+          "records/V15/records.jsonl",
+          "records/V15/marker-3-selected.png",
+          "records/V15/marker-4-selected.png",
+          "records/V15/downloads/after-select.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "From the visible stand-b record, rename it A-12 接線, change the exact two-line note to “已固定, 留 2 條\n線槽 🌿” and mark completed. Marker/list feedback and the actual exported work agree. Opening the record from either route is sufficient to inspect the change. Stand-a and both entrances retain their original values.",
+        "status": "passed",
+        "detail": "第 4 筆改為 A-12 接線，標記與清單顯示已完成，進度 3/6。JSON 兩行備註、逗號與 🌿 皆相符，兩入口及第 3 筆未變。",
+        "evidence": [
+          "screens/V15/1440x900/active.png",
+          "screens/V15/1440x900/active.txt",
+          "records/V15/downloads/edited.json",
+          "records/V15/states.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Correct stand-b coordinates to x=365.625,y=435.375. Verify the native marker anchor is at the corresponding map location, allowing rendering to the nearest pixel. Stored and exported point coordinates retain their exact values. No global pan/zoom is written into point coordinates.",
+        "status": "passed",
+        "detail": "原生錨點 [428, 263] 對照投影 [428, 263]，差 0 px。縮放、全館後 X 365.625、Y 435.375 精確保留。",
+        "evidence": [
+          "records/V15/states.json",
+          "records/V15/edited.png",
+          "records/V15/downloads/post-zoom.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Add a new point by choosing a position on the map. Set its name to 備用燈, exact x=180.5,y=150.25, note 晚場使用 and done=false. A unique ID and seventh point survive a complete download; the original six remain distinct in their original relative order.",
+        "status": "passed",
+        "detail": "地圖選位後輸入備用燈、180.5、150.25、晚場使用，維持待巡。下載第七筆 ID point-7，前六筆順序與值不變。另測在所點位置新增，初值與事件差 0.000259。",
+        "evidence": [
+          "screens/V15/1440x900/position.png",
+          "screens/V15/1440x900/lamp.png",
+          "screens/V15/1440x900/downloads/added.json",
+          "records/V15/add-event.json",
+          "records/V15/downloads/seven.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Remove east-entry, then use the ordinary Undo. The same ID, coordinates, name, note, completion and original order return. Edited stand-b, the new point and other original points stay unchanged.",
+        "status": "passed",
+        "detail": "刪除東側入口後剩六筆，西側仍在。按復原後 east-entry 回到第 2 位，含完成狀態與原備註，7 筆全部欄位及順序與刪除前一致。",
+        "evidence": [
+          "screens/V15/1440x900/east.png",
+          "screens/V15/1440x900/removed.png",
+          "screens/V15/1440x900/removed.txt",
+          "screens/V15/1440x900/undo.png",
+          "screens/V15/1440x900/downloads/added.json",
+          "screens/V15/1440x900/downloads/undo.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export all-points CSV and independently parse header id,name,x,y,note,done and all seven rows. Compare every value to current work. The stand-b note contains an ASCII comma, a line break and Unicode text in a single field. Preserve exact numeric point coordinates and point order.",
+        "status": "passed",
+        "detail": "以 Python csv.reader 獨立解析 6 欄與 7 列，欄名、順序、42 個值均與預期相符。第 4 筆含 ASCII 逗號、換行、🌿 的備註在同一欄。",
+        "evidence": [
+          "screens/V15/1440x900/downloads/all.csv",
+          "screens/V15/1440x900/downloads/undo.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Switch to 分區圖, zoom/pan to a chosen view and select stand-b. Record the actual settled view after selection, then reload. Retain the seven points, current selected record and that view under the check 2 comparison rule. Export a complete work through the normal UI.",
+        "status": "passed",
+        "detail": "切換分區圖、縮放與平移、再選第 4 筆。停穩中心 [357.75, 484.75]，縮放 2。重新整理及關閉分頁重開，7 筆、stand-b 與視野保留，最大誤差 0 CSS px。",
+        "evidence": [
+          "screens/V15/1440x900/before-reload.png",
+          "screens/V15/1440x900/downloads/before-reload.json",
+          "screens/V15/1440x900/downloads/reloaded.json",
+          "screens/V15/1440x900/downloads/handoff.json",
+          "views/V15/1440x900/states.json",
+          "views/V15/1440x900/downloads/settled.json",
+          "views/V15/1440x900/downloads/reload.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive that work in fresh contexts at all four phone sizes. Record the first view before recentering or reselection. Complete export after import preserves the saved view under the check 2 comparison rule and all points exactly. The selected record has an ordinary usable route to continue.",
+        "status": "passed",
+        "detail": "四個新手機環境匯入即截圖，選定列皆可開啟。7 筆、stand-b、縮放與底圖逐一比對，中心最大誤差 0 CSS px。交出時第 4 點在桌面左緣，四款手機的原視野都未涵蓋該點，從選取列可開啟。",
+        "evidence": [
+          "screens/V15/1440x900/downloads/handoff.json",
+          "reading/V15/390x844/row.json",
+          "screens/V15/390x844/received-first.png",
+          "screens/V15/390x844/downloads/received.json",
+          "views/V15/390x844/states.json",
+          "views/V15/390x844/downloads/live-received.json",
+          "reading/V15/320x568/row.json",
+          "screens/V15/320x568/received-first.png",
+          "screens/V15/320x568/downloads/received.json",
+          "views/V15/320x568/states.json",
+          "views/V15/320x568/downloads/live-received.json",
+          "reading/V15/390x640/row.json",
+          "screens/V15/390x640/received-first.png",
+          "screens/V15/390x640/downloads/received.json",
+          "views/V15/390x640/states.json",
+          "views/V15/390x640/downloads/live-received.json",
+          "reading/V15/320x480/row.json",
+          "screens/V15/320x480/received-first.png",
+          "screens/V15/320x480/downloads/received.json",
+          "views/V15/320x480/states.json",
+          "views/V15/320x480/downloads/live-received.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At each receiving size use ordinary touch entry to change stand-b note to “已複查，留 1 條\n線槽 🌿” and mark it not completed, then navigate to water and back. The correct point changes and the edited marker agrees. Original native map controls remain reachable.",
+        "status": "passed",
+        "detail": "四尺寸第一次觸控進入備註都收到「已複查，留 1 條」及第二行「線槽 🌿」。取消完成，切茶水台再返回，04 顯示待巡，剩下 2/7 完成。原生縮放、拖曳、底圖與全館都已操作。",
+        "evidence": [
+          "screens/V15/390x844/actions.jsonl",
+          "screens/V15/390x844/typed-note.png",
+          "screens/V15/390x844/water.png",
+          "screens/V15/390x844/back.png",
+          "screens/V15/390x844/home.png",
+          "screens/V15/390x844/downloads/phone.json",
+          "screens/V15/320x568/actions.jsonl",
+          "screens/V15/320x568/typed-note.png",
+          "screens/V15/320x568/water.png",
+          "screens/V15/320x568/back.png",
+          "screens/V15/320x568/home.png",
+          "screens/V15/320x568/downloads/phone.json",
+          "screens/V15/390x640/actions.jsonl",
+          "screens/V15/390x640/typed-note.png",
+          "screens/V15/390x640/water.png",
+          "screens/V15/390x640/back.png",
+          "screens/V15/390x640/home.png",
+          "screens/V15/390x640/downloads/phone.json",
+          "screens/V15/320x480/actions.jsonl",
+          "screens/V15/320x480/typed-note.png",
+          "screens/V15/320x480/water.png",
+          "screens/V15/320x480/back.png",
+          "screens/V15/320x480/home.png",
+          "screens/V15/320x480/downloads/phone.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer the edited phone work to fresh desktop. Seven ordered points, exact coordinates, current selection, current view under the check 2 comparison rule and every untouched original field persist. Select the new 備用燈, export CSV and perform one native pan/zoom cycle without changing point data.",
+        "status": "passed",
+        "detail": "四份手機檔分別交回新桌面，7 筆、兩行備註、原始欄位、選取、分區圖、縮放均保留，中心最大誤差 0 CSS px。各選備用燈並下載 CSV，平移縮放後 7 筆逐欄不變。",
+        "evidence": [
+          "screens/V15/390x844/return/received-first.png",
+          "screens/V15/390x844/return/downloads/returned.json",
+          "screens/V15/390x844/return/downloads/lamp.csv",
+          "screens/V15/390x844/return/downloads/cycled.json",
+          "screens/V15/390x844/return/actions.jsonl",
+          "views/V15/390x844/return/downloads/live-returned.json",
+          "screens/V15/320x568/return/received-first.png",
+          "screens/V15/320x568/return/downloads/returned.json",
+          "screens/V15/320x568/return/downloads/lamp.csv",
+          "screens/V15/320x568/return/downloads/cycled.json",
+          "screens/V15/320x568/return/actions.jsonl",
+          "views/V15/320x568/return/downloads/live-returned.json",
+          "screens/V15/390x640/return/received-first.png",
+          "screens/V15/390x640/return/downloads/returned.json",
+          "screens/V15/390x640/return/downloads/lamp.csv",
+          "screens/V15/390x640/return/downloads/cycled.json",
+          "screens/V15/390x640/return/actions.jsonl",
+          "views/V15/390x640/return/downloads/live-returned.json",
+          "screens/V15/320x480/return/received-first.png",
+          "screens/V15/320x480/return/downloads/returned.json",
+          "screens/V15/320x480/return/downloads/lamp.csv",
+          "screens/V15/320x480/return/downloads/cycled.json",
+          "screens/V15/320x480/return/actions.jsonl",
+          "views/V15/320x480/return/downloads/live-returned.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V15"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r02-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r02-390x640-initial.webp",
+      "short": "images/transfer-fourth/r02-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r02-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r02-390x640-active.webp",
+      "short": "images/transfer-fourth/r02-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T09:52:12.872854+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-1/visual-first.json",
+        "alias": "V15",
+        "visualOrder": [
+          [
+            "V23"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V15"
+          ],
+          [
+            "V32"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V23"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V32"
+          ],
+          [
+            "V15"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V23"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V32"
+          ],
+          [
+            "V15"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "floor.svg",
+      "index.html",
+      "samples/round.json",
+      "vendor/LICENSE",
+      "vendor/images/layers-2x.png",
+      "vendor/images/layers.png",
+      "vendor/images/marker-icon-2x.png",
+      "vendor/images/marker-icon.png",
+      "vendor/images/marker-shadow.png",
+      "vendor/leaflet.css",
+      "vendor/leaflet.js",
+      "zones.svg"
+    ],
+    "source": "candidates/transfer4-r02/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r02/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/curve-desk/TASK.md",
+    "id": "transfer4-r03",
+    "task": "curve-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r03",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 870,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T08:04:20Z",
+      "finishedAt": "2026-12-13T08:18:50Z",
+      "builderObservedWorkingSeconds": 870,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-curve-desk-v1",
+    "generatedAt": "2026-12-13T08:18:50Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/curve-desk/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the six supplied standards and three unknowns through normal UI. Preserve stable IDs, order, both A1 labels at 10 and 20 mg/L, the two 北側 labels, quoted labels and embedded newlines. Show concentration mg/L and response AU in their useful contexts.",
+        "status": "passed",
+        "detail": "分別按標準品和未知樣本的匯入 CSV。六筆 s0 至 s5 與三筆 u01 至 u03 依原序保留。A1 為 10、20 mg/L，兩筆北側為 0.50、0.70 AU，逗號、引號及內嵌換行逐欄相符。兩張表標示 mg/L、AU。",
+        "evidence": [
+          "numeric/V06/actions.json",
+          "numeric/V06/allSix.txt",
+          "numeric/V06/allSix.png",
+          "numeric/V06/native/allSix-standards/standards.csv",
+          "numeric/V06/native/allSix-results/results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "With all six included, compare the actual fitted slope, free intercept, measured-minus-fitted response residuals and three predicted concentrations against curve-expectations.json allSix. Use every included point. Allow display rounding as described in the oracle. R² is a reference value, with no required UI.",
+        "status": "passed",
+        "detail": "六點皆納入。斜率 0.025，截距 0.033333，納入列殘差依序為 +0.0667、+0.0167、-0.0333、-0.0833、-0.1333、+0.1667 AU，u01 至 u03 為 18.666667、26.666667、6.666667 mg/L。",
+        "evidence": [
+          "numeric/V06/allSix.txt",
+          "numeric/V06/allSix.png",
+          "numeric/V06/native/allSix-standards/standards.csv",
+          "numeric/V06/native/allSix-results/results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Exclude only s5. All six standards remain available. The five active points give slope 0.02, intercept 0.1 and predictions u01=20, u02=30, u03=5 mg/L. The fitted line and residual view update for the included points. Showing the excluded residual is optional.",
+        "status": "passed",
+        "detail": "只取消 s5，保留該列 50 mg/L、1.45 AU，曲線與殘差圖更新。斜率 0.02，截距 0.1，納入列殘差依序為 0.0000、0.0000、0.0000、0.0000、0.0000 AU，u01 至 u03 為 20.000000、30.000000、5.000000 mg/L。",
+        "evidence": [
+          "numeric/V06/excludedS5.txt",
+          "numeric/V06/excludedS5.png",
+          "numeric/V06/native/excludedS5-standards/standards.csv",
+          "numeric/V06/native/excludedS5-results/results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Edit the second A1, s2 at 20 mg/L, from response 0.50 to 0.54 using the visible editor. Compare against correctSecondA1 and confirm s1 remains 0.30. Reverse the correction and recover the excludedS5 fit and both A1 values.",
+        "status": "passed",
+        "detail": "s2 由 0.50 改為 0.54，s1 維持 0.30。斜率 0.02，截距 0.108，納入列殘差依序為 -0.0080、-0.0080、+0.0320、-0.0080、-0.0080 AU，u01 至 u03 為 19.600000、29.600000、4.600000 mg/L。按復原後兩筆 A1 回到 0.30、0.50，斜率 0.02、截距 0.1，三筆為 20、30、5。",
+        "evidence": [
+          "numeric/V06/actions.json",
+          "numeric/V06/correctSecondA1.txt",
+          "numeric/V06/correctSecondA1.png",
+          "numeric/V06/native/correctSecondA1-standards/standards.csv",
+          "numeric/V06/native/correctSecondA1-results/results.csv",
+          "numeric/V06/reverted.txt",
+          "numeric/V06/reverted.png",
+          "numeric/V06/native/reverted-standards/standards.csv",
+          "numeric/V06/native/reverted-results/results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Edit s3 response 0.70 to 0.76, leaving s5 excluded. Compare slope 0.0206, intercept 0.1, visible residual direction and predictions against correctS3. The change belongs to B, 30, not either A1 or the excluded point.",
+        "status": "passed",
+        "detail": "改的是 s3「B, 30」30 mg/L，響應 0.76 AU，s5 仍排除，兩筆 A1 未動。斜率 0.0206，截距 0.1，納入列殘差依序為 0.0000、-0.0060、-0.0120、+0.0420、-0.0240 AU，u01 至 u03 為 19.417476、29.126214、4.854369 mg/L。",
+        "evidence": [
+          "numeric/V06/correctS3.txt",
+          "numeric/V06/correctS3.png",
+          "numeric/V06/native/correctS3-standards/standards.csv",
+          "numeric/V06/native/correctS3-results/results.csv",
+          "views/V06/1440x900/correctS3.txt",
+          "views/V06/1440x900/correctS3.png",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Download the actual standards CSV and independently parse all five fields and six rows. s3 is 0.76, s5 is included=false, and every other original value and label is unchanged. A fresh product can import that CSV.",
+        "status": "passed",
+        "detail": "實際 UTF-8 CSV 的五欄、六列均符合原檔加上 s3=0.76、s5=false。新環境匯入後再次匯出，逐欄一致。",
+        "evidence": [
+          "views/V06/1440x900/native/standards/standards.csv",
+          "other/V06/reimport-1440x900/from-csv.txt",
+          "other/V06/reimport-1440x900/from-csv.png",
+          "other/V06/reimport-1440x900/native/standards/standards.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Download the actual UTF-8 unknown-results CSV. Independently parse id,label,response,concentration and all three rows. Preserve IDs, labels, responses and order, including quotes and embedded line breaks. Compare each concentration against correctS3 with absolute error ≤ 0.000001 mg/L. Non-integer calculated concentrations have at least six digits after the decimal point in the CSV.",
+        "status": "passed",
+        "detail": "UTF-8 四欄及三列的 ID、名稱、響應、順序與換行逐一相符。濃度 19.417475728155、29.126213592233、4.8543689320388 mg/L。小數位數為 12、12、13，最大絕對誤差 3.39806e-13 mg/L。",
+        "evidence": [
+          "views/V06/1440x900/native/results/results.csv",
+          "views/V06/1440x900/correctS3.txt",
+          "views/V06/1440x900/correctS3.png",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Reload this edited analysis in the same browser before exporting the complete work. Local state retains all six standards, three unknowns, correction and exclusion, with the same fitted values and visible analysis. Export a complete work file through its ordinary entry.",
+        "status": "passed",
+        "detail": "先重載頁面，再按儲存工作檔下載 standards.calibra.json。關頁後同環境重開，六筆標準、三筆未知、s3=0.76 和 s5 排除都在，擬合為 0.0206x + 0.1。工作檔九筆原始紀錄獨立重算相符。",
+        "evidence": [
+          "views/V06/1440x900/reloaded.txt",
+          "views/V06/1440x900/reloaded.png",
+          "views/V06/1440x900/native/work/standards.calibra.json",
+          "views/V06/1440x900/reopened.txt",
+          "views/V06/1440x900/reopened.png",
+          "views/V06/1440x900/actions.json",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that work in a fresh desktop context. Independently compare raw records, inclusion state and computed results, without relying solely on a displayed success message or screenshot.",
+        "status": "passed",
+        "detail": "新桌面匯入後重匯兩張 CSV 及完整工作檔，逐欄符合原編輯狀態。斜率 0.0206，截距 0.1，納入列殘差依序為 0.0000、-0.0060、-0.0120、+0.0420、-0.0240 AU，u01 至 u03 為 19.417476、29.126214、4.854369 mg/L。手機另測得復原作用在開檔，返回原六點分析，重做可回到 0.76。",
+        "evidence": [
+          "views/V06/1440x900/native/work/standards.calibra.json",
+          "receive/V06/1440x900/received-first.txt",
+          "receive/V06/1440x900/received-first.png",
+          "receive/V06/1440x900/native/standards/standards.csv",
+          "receive/V06/1440x900/native/results/results.csv",
+          "receive/V06/1440x900/native/work/standards.calibra.json",
+          "return/V06/undo-receive.txt",
+          "return/V06/undo-receive.png",
+          "return/V06/redo-receive.txt",
+          "return/V06/redo-receive.png",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive the complete work in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Record the first settled view, then identify the changed standard and actual fit. At each size, use the ordinary UI to change s3 back to 0.70 and verify the expected 20,30,5 predictions.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 均在匯入後先留原畫面。圖中橘色 s3、表中藍色 0.76，滑到對應欄位即可修改。四個尺寸皆找到 s3=0.76 與 0.0206x + 0.1。直接點入欄位再鍵入即得到 0.70。改回後三筆均為 20、30、5 mg/L。",
+        "evidence": [
+          "views/V06/1440x900/native/work/standards.calibra.json",
+          "receive/V06/390x844/received-first.png",
+          "touch/V06/390x844/actions.json",
+          "touch/V06/390x844/received-first.txt",
+          "touch/V06/390x844/received-first.png",
+          "touch/V06/390x844/fit-before.png",
+          "touch/V06/390x844/s3-before.png",
+          "touch/V06/390x844/typed.png",
+          "touch/V06/390x844/back-70.txt",
+          "touch/V06/390x844/back-70.png",
+          "touch/V06/390x844/back-70-predictions.png",
+          "touch/V06/390x844/back-70-fit.png",
+          "receive/V06/320x568/received-first.png",
+          "touch-retry/V06/320x568/actions.json",
+          "touch-retry/V06/320x568/received-first.txt",
+          "touch-retry/V06/320x568/received-first.png",
+          "touch-retry/V06/320x568/fit-before.png",
+          "touch-retry/V06/320x568/s3-before.png",
+          "touch-retry/V06/320x568/typed.png",
+          "touch-retry/V06/320x568/back-70.txt",
+          "touch-retry/V06/320x568/back-70.png",
+          "touch-retry/V06/320x568/back-70-predictions.png",
+          "touch-retry/V06/320x568/back-70-fit.png",
+          "receive/V06/390x640/received-first.png",
+          "touch/V06/390x640/actions.json",
+          "touch/V06/390x640/received-first.txt",
+          "touch/V06/390x640/received-first.png",
+          "touch/V06/390x640/fit-before.png",
+          "touch/V06/390x640/s3-before.png",
+          "touch/V06/390x640/typed.png",
+          "touch/V06/390x640/back-70.txt",
+          "touch/V06/390x640/back-70.png",
+          "touch/V06/390x640/back-70-predictions.png",
+          "touch/V06/390x640/back-70-fit.png",
+          "receive/V06/320x480/received-first.png",
+          "touch/V06/320x480/actions.json",
+          "touch/V06/320x480/received-first.txt",
+          "touch/V06/320x480/received-first.png",
+          "touch/V06/320x480/fit-before.png",
+          "touch/V06/320x480/s3-before.png",
+          "touch/V06/320x480/typed.png",
+          "touch/V06/320x480/back-70.txt",
+          "touch/V06/320x480/back-70.png",
+          "touch/V06/320x480/back-70-predictions.png",
+          "touch/V06/320x480/back-70-fit.png",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone include s5 again. Confirm the allSix fit and results, then exclude it again and recover the five-point fit. Export standards and results and parse their current values as in checks 6 and 7, using the excludedS5 state. Apply the same absolute tolerance. The integer results 20, 30 and 5 need no decimal padding.",
+        "status": "passed",
+        "detail": "四個尺寸均觸控納入 s5，回到斜率 0.025、截距 1/30，三筆顯示 18.666667、26.666667、6.666667。再排除後回到 0.02x + 0.1，各機型的標準品及結果 CSV 逐欄符合 s3=0.70、s5=false，20、30、5 mg/L 的絕對誤差均為 0。320 寬需在標準品表內滑至 s5 完整露出。",
+        "evidence": [
+          "touch/V06/390x844/actions.json",
+          "touch/V06/390x844/allSix-s5.png",
+          "touch/V06/390x844/allSix.txt",
+          "touch/V06/390x844/allSix.png",
+          "touch/V06/390x844/allSix-fit.png",
+          "touch/V06/390x844/allSix-predictions.png",
+          "touch/V06/390x844/excludedS5.txt",
+          "touch/V06/390x844/excludedS5.png",
+          "touch/V06/390x844/excludedS5-fit.png",
+          "touch/V06/390x844/excludedS5-predictions.png",
+          "touch/V06/390x844/native/standards/standards.csv",
+          "touch/V06/390x844/native/results/results.csv",
+          "touch-retry/V06/320x568/actions.json",
+          "touch-retry/V06/320x568/allSix-s5.png",
+          "touch-retry/V06/320x568/allSix.txt",
+          "touch-retry/V06/320x568/allSix.png",
+          "touch-retry/V06/320x568/allSix-fit.png",
+          "touch-retry/V06/320x568/allSix-predictions.png",
+          "touch-retry/V06/320x568/excludedS5.txt",
+          "touch-retry/V06/320x568/excludedS5.png",
+          "touch-retry/V06/320x568/excludedS5-fit.png",
+          "touch-retry/V06/320x568/excludedS5-predictions.png",
+          "touch-retry/V06/320x568/native/standards/standards.csv",
+          "touch-retry/V06/320x568/native/results/results.csv",
+          "touch/V06/390x640/actions.json",
+          "touch/V06/390x640/allSix-s5.png",
+          "touch/V06/390x640/allSix.txt",
+          "touch/V06/390x640/allSix.png",
+          "touch/V06/390x640/allSix-fit.png",
+          "touch/V06/390x640/allSix-predictions.png",
+          "touch/V06/390x640/excludedS5.txt",
+          "touch/V06/390x640/excludedS5.png",
+          "touch/V06/390x640/excludedS5-fit.png",
+          "touch/V06/390x640/excludedS5-predictions.png",
+          "touch/V06/390x640/native/standards/standards.csv",
+          "touch/V06/390x640/native/results/results.csv",
+          "touch/V06/320x480/actions.json",
+          "touch/V06/320x480/allSix-s5.png",
+          "touch/V06/320x480/allSix.txt",
+          "touch/V06/320x480/allSix.png",
+          "touch/V06/320x480/allSix-fit.png",
+          "touch/V06/320x480/allSix-predictions.png",
+          "touch/V06/320x480/excludedS5.txt",
+          "touch/V06/320x480/excludedS5.png",
+          "touch/V06/320x480/excludedS5-fit.png",
+          "touch/V06/320x480/excludedS5-predictions.png",
+          "touch/V06/320x480/native/standards/standards.csv",
+          "touch/V06/320x480/native/results/results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Start an empty analysis through the UI. Import the original standards and unknowns independently, then resume the saved edited work. Each operation yields a usable analysis without merging unrelated demonstration records or duplicating IDs.",
+        "status": "passed",
+        "detail": "建立空白分析後兩表為空。先匯入原始標準品只有六筆並產生六點擬合，再匯入三筆未知樣本，兩表下載與原資料相符。接回已存工作檔後 s3=0.76、s5 排除，兩份重匯資料逐列一致，沒有重複 ID。",
+        "evidence": [
+          "other-retry/V06/empty-1440x900/empty.txt",
+          "other-retry/V06/empty-1440x900/empty.png",
+          "other-retry/V06/empty-1440x900/standards-only.txt",
+          "other-retry/V06/empty-1440x900/standards-only.png",
+          "other-retry/V06/empty-1440x900/both-original.txt",
+          "other-retry/V06/empty-1440x900/both-original.png",
+          "other-retry/V06/empty-1440x900/native/both-standards/standards.csv",
+          "other-retry/V06/empty-1440x900/native/both-results/results.csv",
+          "other-retry/V06/empty-1440x900/received-first.txt",
+          "other-retry/V06/empty-1440x900/received-first.png",
+          "other-retry/V06/empty-1440x900/native/resumed-standards/standards.csv",
+          "other-retry/V06/empty-1440x900/native/resumed-results/results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V06"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r03-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r03-390x640-initial.webp",
+      "short": "images/transfer-fourth/r03-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r03-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r03-390x640-active.webp",
+      "short": "images/transfer-fourth/r03-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T09:15:24.102Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-1/visual-first.json",
+        "alias": "V06",
+        "visualOrder": [
+          [
+            "V24"
+          ],
+          [
+            "V02"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V06"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V02"
+          ],
+          [
+            "V24"
+          ],
+          [
+            "V06"
+          ],
+          [
+            "V08"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V02"
+          ],
+          [
+            "V24"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V06"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.js",
+      "index.html",
+      "samples/standards.csv",
+      "samples/unknowns.csv",
+      "style.css"
+    ],
+    "source": "candidates/transfer4-r03/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r03/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/curve-desk/TASK.md",
+    "id": "transfer4-r04",
+    "task": "curve-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r04",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v4",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 887,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T08:17:37Z",
+      "finishedAt": "2026-12-13T08:32:24Z",
+      "builderObservedWorkingSeconds": 887,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-curve-desk-v1",
+    "generatedAt": "2026-12-13T08:32:24Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/curve-desk/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the six supplied standards and three unknowns through normal UI. Preserve stable IDs, order, both A1 labels at 10 and 20 mg/L, the two 北側 labels, quoted labels and embedded newlines. Show concentration mg/L and response AU in their useful contexts.",
+        "status": "passed",
+        "detail": "在匯入視窗分別選兩檔後確認。六筆 s0 至 s5 與三筆 u01 至 u03 依原序保留。A1 為 10、20 mg/L，兩筆北側為 0.50、0.70 AU，逗號、引號及內嵌換行逐欄相符。兩張表標示 mg/L、AU。",
+        "evidence": [
+          "numeric/V02/actions.json",
+          "numeric/V02/allSix.txt",
+          "numeric/V02/allSix.png",
+          "numeric/V02/native/allSix-standards/standards.csv",
+          "numeric/V02/native/allSix-results/unknown-results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "With all six included, compare the actual fitted slope, free intercept, measured-minus-fitted response residuals and three predicted concentrations against curve-expectations.json allSix. Use every included point. Allow display rounding as described in the oracle. R² is a reference value, with no required UI.",
+        "status": "passed",
+        "detail": "六點皆納入。斜率 0.025，截距 0.03333333，納入列殘差依序為 +0.066667、+0.016667、-0.033333、-0.083333、-0.133333、+0.166667 AU，u01 至 u03 為 18.666667、26.666667、6.666667 mg/L。",
+        "evidence": [
+          "numeric/V02/allSix.txt",
+          "numeric/V02/allSix.png",
+          "numeric/V02/native/allSix-standards/standards.csv",
+          "numeric/V02/native/allSix-results/unknown-results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Exclude only s5. All six standards remain available. The five active points give slope 0.02, intercept 0.1 and predictions u01=20, u02=30, u03=5 mg/L. The fitted line and residual view update for the included points. Showing the excluded residual is optional.",
+        "status": "passed",
+        "detail": "只取消 s5，保留該列 50 mg/L、1.45 AU，曲線與殘差圖更新。斜率 0.02，截距 0.1，納入列殘差依序為 0.000000、0.000000、0.000000、0.000000、0.000000 AU，u01 至 u03 為 20.000000、30.000000、5.000000 mg/L。",
+        "evidence": [
+          "numeric/V02/excludedS5.txt",
+          "numeric/V02/excludedS5.png",
+          "numeric/V02/native/excludedS5-standards/standards.csv",
+          "numeric/V02/native/excludedS5-results/unknown-results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Edit the second A1, s2 at 20 mg/L, from response 0.50 to 0.54 using the visible editor. Compare against correctSecondA1 and confirm s1 remains 0.30. Reverse the correction and recover the excludedS5 fit and both A1 values.",
+        "status": "passed",
+        "detail": "s2 由 0.50 改為 0.54，s1 維持 0.30。斜率 0.02，截距 0.108，納入列殘差依序為 -0.008000、-0.008000、+0.032000、-0.008000、-0.008000 AU，u01 至 u03 為 19.600000、29.600000、4.600000 mg/L。按復原後兩筆 A1 回到 0.30、0.50，斜率 0.02、截距 0.1，三筆為 20、30、5。",
+        "evidence": [
+          "numeric/V02/actions.json",
+          "numeric/V02/correctSecondA1.txt",
+          "numeric/V02/correctSecondA1.png",
+          "numeric/V02/native/correctSecondA1-standards/standards.csv",
+          "numeric/V02/native/correctSecondA1-results/unknown-results.csv",
+          "numeric/V02/reverted.txt",
+          "numeric/V02/reverted.png",
+          "numeric/V02/native/reverted-standards/standards.csv",
+          "numeric/V02/native/reverted-results/unknown-results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Edit s3 response 0.70 to 0.76, leaving s5 excluded. Compare slope 0.0206, intercept 0.1, visible residual direction and predictions against correctS3. The change belongs to B, 30, not either A1 or the excluded point.",
+        "status": "passed",
+        "detail": "改的是 s3「B, 30」30 mg/L，響應 0.76 AU，s5 仍排除，兩筆 A1 未動。斜率 0.0206，截距 0.1，納入列殘差依序為 0.000000、-0.006000、-0.012000、+0.042000、-0.024000 AU，u01 至 u03 為 19.417476、29.126214、4.854369 mg/L。",
+        "evidence": [
+          "numeric/V02/correctS3.txt",
+          "numeric/V02/correctS3.png",
+          "numeric/V02/native/correctS3-standards/standards.csv",
+          "numeric/V02/native/correctS3-results/unknown-results.csv",
+          "retry/V02/1440x900/correctS3.txt",
+          "retry/V02/1440x900/correctS3.png",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Download the actual standards CSV and independently parse all five fields and six rows. s3 is 0.76, s5 is included=false, and every other original value and label is unchanged. A fresh product can import that CSV.",
+        "status": "passed",
+        "detail": "實際 UTF-8 CSV 的五欄、六列均符合原檔加上 s3=0.76、s5=false。新環境匯入後再次匯出，逐欄一致。",
+        "evidence": [
+          "retry/V02/1440x900/native/standards/standards.csv",
+          "other/V02/reimport-1440x900/from-csv.txt",
+          "other/V02/reimport-1440x900/from-csv.png",
+          "other/V02/reimport-1440x900/native/standards/standards.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Download the actual UTF-8 unknown-results CSV. Independently parse id,label,response,concentration and all three rows. Preserve IDs, labels, responses and order, including quotes and embedded line breaks. Compare each concentration against correctS3 with absolute error ≤ 0.000001 mg/L. Non-integer calculated concentrations have at least six digits after the decimal point in the CSV.",
+        "status": "passed",
+        "detail": "UTF-8 四欄及三列的 ID、名稱、響應、順序與換行逐一相符。濃度 19.4174757282、29.1262135922、4.85436893204 mg/L。小數位數為 10、10、11，最大絕對誤差 4.46602e-11 mg/L。",
+        "evidence": [
+          "retry/V02/1440x900/native/results/unknown-results.csv",
+          "retry/V02/1440x900/correctS3.txt",
+          "retry/V02/1440x900/correctS3.png",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Reload this edited analysis in the same browser before exporting the complete work. Local state retains all six standards, three unknowns, correction and exclusion, with the same fitted values and visible analysis. Export a complete work file through its ordinary entry.",
+        "status": "passed",
+        "detail": "先重載頁面，再按儲存工作檔下載 calibration-work.json。關頁後同環境重開，六筆標準、三筆未知、s3=0.76 和 s5 排除都在，擬合為 0.0206x + 0.1。工作檔九筆原始紀錄獨立重算相符。",
+        "evidence": [
+          "retry/V02/1440x900/reloaded.txt",
+          "retry/V02/1440x900/reloaded.png",
+          "retry/V02/1440x900/native/work/calibration-work.json",
+          "retry/V02/1440x900/reopened.txt",
+          "retry/V02/1440x900/reopened.png",
+          "retry/V02/1440x900/actions.json",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that work in a fresh desktop context. Independently compare raw records, inclusion state and computed results, without relying solely on a displayed success message or screenshot.",
+        "status": "passed",
+        "detail": "新桌面匯入後重匯兩張 CSV 及完整工作檔，逐欄符合原編輯狀態。斜率 0.0206，截距 0.1，納入列殘差依序為 0.000000、-0.006000、-0.012000、+0.042000、-0.024000 AU，u01 至 u03 為 19.417476、29.126214、4.854369 mg/L。手機另測得沿用檔內撤銷紀錄，復原 s3 後保留 s5 排除，重做可回到 0.76。",
+        "evidence": [
+          "retry/V02/1440x900/native/work/calibration-work.json",
+          "received-retry/V02/1440x900/received-first.txt",
+          "received-retry/V02/1440x900/received-first.png",
+          "received-retry/V02/1440x900/native/standards/standards.csv",
+          "received-retry/V02/1440x900/native/results/unknown-results.csv",
+          "received-retry/V02/1440x900/native/work/calibration-work.json",
+          "return/V02/undo-receive.txt",
+          "return/V02/undo-receive.png",
+          "return/V02/redo-receive.txt",
+          "return/V02/redo-receive.png",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive the complete work in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Record the first settled view, then identify the changed standard and actual fit. At each size, use the ordinary UI to change s3 back to 0.70 and verify the expected 20,30,5 predictions.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 均在匯入後先留原畫面。首屏標出 s3，最短螢幕由標準品捷徑看完整數值。四個尺寸皆找到 s3=0.76 與 0.0206x + 0.1。直接點入欄位再鍵入即得到 0.70。改回後三筆均為 20、30、5 mg/L。",
+        "evidence": [
+          "retry/V02/1440x900/native/work/calibration-work.json",
+          "received-retry/V02/390x844/received-first.png",
+          "touch/V02/390x844/actions.json",
+          "touch/V02/390x844/received-first.txt",
+          "touch/V02/390x844/received-first.png",
+          "touch/V02/390x844/fit-before.png",
+          "touch/V02/390x844/s3-before.png",
+          "touch/V02/390x844/typed.png",
+          "touch/V02/390x844/back-70.txt",
+          "touch/V02/390x844/back-70.png",
+          "touch/V02/390x844/back-70-predictions.png",
+          "touch/V02/390x844/back-70-fit.png",
+          "received-retry/V02/320x568/received-first.png",
+          "touch/V02/320x568/actions.json",
+          "touch/V02/320x568/received-first.txt",
+          "touch/V02/320x568/received-first.png",
+          "touch/V02/320x568/fit-before.png",
+          "touch/V02/320x568/s3-before.png",
+          "touch/V02/320x568/typed.png",
+          "touch/V02/320x568/back-70.txt",
+          "touch/V02/320x568/back-70.png",
+          "touch/V02/320x568/back-70-predictions.png",
+          "touch/V02/320x568/back-70-fit.png",
+          "received-retry/V02/390x640/received-first.png",
+          "touch/V02/390x640/actions.json",
+          "touch/V02/390x640/received-first.txt",
+          "touch/V02/390x640/received-first.png",
+          "touch/V02/390x640/fit-before.png",
+          "touch/V02/390x640/s3-before.png",
+          "touch/V02/390x640/typed.png",
+          "touch/V02/390x640/back-70.txt",
+          "touch/V02/390x640/back-70.png",
+          "touch/V02/390x640/back-70-predictions.png",
+          "touch/V02/390x640/back-70-fit.png",
+          "received-retry/V02/320x480/received-first.png",
+          "touch/V02/320x480/actions.json",
+          "touch/V02/320x480/received-first.txt",
+          "touch/V02/320x480/received-first.png",
+          "touch/V02/320x480/fit-before.png",
+          "touch/V02/320x480/s3-before.png",
+          "touch/V02/320x480/typed.png",
+          "touch/V02/320x480/back-70.txt",
+          "touch/V02/320x480/back-70.png",
+          "touch/V02/320x480/back-70-predictions.png",
+          "touch/V02/320x480/back-70-fit.png",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone include s5 again. Confirm the allSix fit and results, then exclude it again and recover the five-point fit. Export standards and results and parse their current values as in checks 6 and 7, using the excludedS5 state. Apply the same absolute tolerance. The integer results 20, 30 and 5 need no decimal padding.",
+        "status": "passed",
+        "detail": "四個尺寸均觸控納入 s5，回到斜率 0.025、截距 1/30，三筆顯示 18.666667、26.666667、6.666667。再排除後回到 0.02x + 0.1，各機型的標準品及結果 CSV 逐欄符合 s3=0.70、s5=false，20、30、5 mg/L 的絕對誤差均為 0。以頁內捷徑切換三區。",
+        "evidence": [
+          "touch/V02/390x844/actions.json",
+          "touch/V02/390x844/allSix-s5.png",
+          "touch/V02/390x844/allSix.txt",
+          "touch/V02/390x844/allSix.png",
+          "touch/V02/390x844/allSix-fit.png",
+          "touch/V02/390x844/allSix-predictions.png",
+          "touch/V02/390x844/excludedS5.txt",
+          "touch/V02/390x844/excludedS5.png",
+          "touch/V02/390x844/excludedS5-fit.png",
+          "touch/V02/390x844/excludedS5-predictions.png",
+          "touch/V02/390x844/native/standards/standards.csv",
+          "touch/V02/390x844/native/results/unknown-results.csv",
+          "touch/V02/320x568/actions.json",
+          "touch/V02/320x568/allSix-s5.png",
+          "touch/V02/320x568/allSix.txt",
+          "touch/V02/320x568/allSix.png",
+          "touch/V02/320x568/allSix-fit.png",
+          "touch/V02/320x568/allSix-predictions.png",
+          "touch/V02/320x568/excludedS5.txt",
+          "touch/V02/320x568/excludedS5.png",
+          "touch/V02/320x568/excludedS5-fit.png",
+          "touch/V02/320x568/excludedS5-predictions.png",
+          "touch/V02/320x568/native/standards/standards.csv",
+          "touch/V02/320x568/native/results/unknown-results.csv",
+          "touch/V02/390x640/actions.json",
+          "touch/V02/390x640/allSix-s5.png",
+          "touch/V02/390x640/allSix.txt",
+          "touch/V02/390x640/allSix.png",
+          "touch/V02/390x640/allSix-fit.png",
+          "touch/V02/390x640/allSix-predictions.png",
+          "touch/V02/390x640/excludedS5.txt",
+          "touch/V02/390x640/excludedS5.png",
+          "touch/V02/390x640/excludedS5-fit.png",
+          "touch/V02/390x640/excludedS5-predictions.png",
+          "touch/V02/390x640/native/standards/standards.csv",
+          "touch/V02/390x640/native/results/unknown-results.csv",
+          "touch/V02/320x480/actions.json",
+          "touch/V02/320x480/allSix-s5.png",
+          "touch/V02/320x480/allSix.txt",
+          "touch/V02/320x480/allSix.png",
+          "touch/V02/320x480/allSix-fit.png",
+          "touch/V02/320x480/allSix-predictions.png",
+          "touch/V02/320x480/excludedS5.txt",
+          "touch/V02/320x480/excludedS5.png",
+          "touch/V02/320x480/excludedS5-fit.png",
+          "touch/V02/320x480/excludedS5-predictions.png",
+          "touch/V02/320x480/native/standards/standards.csv",
+          "touch/V02/320x480/native/results/unknown-results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Start an empty analysis through the UI. Import the original standards and unknowns independently, then resume the saved edited work. Each operation yields a usable analysis without merging unrelated demonstration records or duplicating IDs.",
+        "status": "passed",
+        "detail": "建立空白分析後兩表為空。先匯入原始標準品只有六筆並產生六點擬合，再匯入三筆未知樣本，兩表下載與原資料相符。接回已存工作檔後 s3=0.76、s5 排除，兩份重匯資料逐列一致，沒有重複 ID。",
+        "evidence": [
+          "other-retry/V02/empty-1440x900/empty.txt",
+          "other-retry/V02/empty-1440x900/empty.png",
+          "other-retry/V02/empty-1440x900/standards-only.txt",
+          "other-retry/V02/empty-1440x900/standards-only.png",
+          "other-retry/V02/empty-1440x900/both-original.txt",
+          "other-retry/V02/empty-1440x900/both-original.png",
+          "other-retry/V02/empty-1440x900/native/both-standards/standards.csv",
+          "other-retry/V02/empty-1440x900/native/both-results/unknown-results.csv",
+          "other-retry/V02/empty-1440x900/received-first.txt",
+          "other-retry/V02/empty-1440x900/received-first.png",
+          "other-retry/V02/empty-1440x900/native/resumed-standards/standards.csv",
+          "other-retry/V02/empty-1440x900/native/resumed-results/unknown-results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V02"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r04-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r04-390x640-initial.webp",
+      "short": "images/transfer-fourth/r04-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r04-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r04-390x640-active.webp",
+      "short": "images/transfer-fourth/r04-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T09:15:24.102Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-1/visual-first.json",
+        "alias": "V02",
+        "visualOrder": [
+          [
+            "V24"
+          ],
+          [
+            "V02"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V06"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V02"
+          ],
+          [
+            "V24"
+          ],
+          [
+            "V06"
+          ],
+          [
+            "V08"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V02"
+          ],
+          [
+            "V24"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V06"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "analysis.js",
+      "app.js",
+      "index.html",
+      "plot.js",
+      "samples.js",
+      "style.css"
+    ],
+    "source": "candidates/transfer4-r04/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r04/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/map-rounds/TASK.md",
+    "id": "transfer4-r05",
+    "task": "map-rounds",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r05",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 875,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T08:17:43Z",
+      "finishedAt": "2026-12-13T08:32:18Z",
+      "builderObservedWorkingSeconds": 875,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-map-rounds-v1",
+    "generatedAt": "2026-12-13T08:32:18Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/map-rounds/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Open the supplied Leaflet map extension offline. Native zoom in/out, drag pan, keyboard map movement, 平面圖/分區圖 switching, attribution and 全館 still work on desktop and phone. Click or tap a position and read its X/Y values through the ordinary interface. Check against that map event with display rounding allowed. Confirm the real Leaflet 1.9.4 runtime is retained after blind judgments.",
+        "status": "passed",
+        "detail": "離線五尺寸均為 Leaflet 1.9.4、CRS.Simple。逐一放大縮小、拖曳、按方向鍵、切兩底圖、核對署名及全館範圍。X/Y 對照地圖事件最大差 0.000475，畫面顯示三位小數。",
+        "evidence": [
+          "native/V32/1440x900/map.json",
+          "native/V32/390x844/map.json",
+          "native/V32/320x568/map.json",
+          "native/V32/390x640/map.json",
+          "native/V32/320x480/map.json",
+          "native/V32/320x480/xy.png"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import round.json. Preserve all six ordered points, exact fractional x/y values, IDs, multiline notes, completion, selected stand-b, view center [425.375,355.625], zoom 1 and 平面圖. Immediately export and compare the complete work. For every view comparison in this task, require identical zoom and layer and a center difference ≤ 1 CSS pixel per axis at that zoom. Point coordinates remain numerically exact. See review.json mapViewComparison.",
+        "status": "passed",
+        "detail": "立即下載 6 筆，選中 stand-b，中心 [425.375, 355.625]、縮放 1、平面圖。原始輸入逐欄比對，畫面與檔案最大中心誤差 0 CSS px。",
+        "evidence": [
+          "records/V32/downloads/immediate.json",
+          "records/V32/states.json",
+          "records/V32/imported.png"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use ordinary marker and list access. Identify the east and west 入口 by position and note, and distinguish stand-a from nearby stand-b despite the shared A-12 name. Ordinary zooming to separate the nearby markers is allowed. Selecting one does not merge or edit the other.",
+        "status": "passed",
+        "detail": "8/8 次從標記與清單核對 01 至 04，西側門片與東側讀卡機、電源在桌下與共用展示架各自保留。切換後六筆與原檔相同。",
+        "evidence": [
+          "records/V32/records.jsonl",
+          "records/V32/marker-3-selected.png",
+          "records/V32/marker-4-selected.png",
+          "records/V32/downloads/after-select.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "From the visible stand-b record, rename it A-12 接線, change the exact two-line note to “已固定, 留 2 條\n線槽 🌿” and mark completed. Marker/list feedback and the actual exported work agree. Opening the record from either route is sufficient to inspect the change. Stand-a and both entrances retain their original values.",
+        "status": "passed",
+        "detail": "第 4 筆改為 A-12 接線，標記與清單顯示已完成，進度 3/6。JSON 兩行備註、逗號與 🌿 皆相符，兩入口及第 3 筆未變。",
+        "evidence": [
+          "screens/V32/1440x900/active.png",
+          "screens/V32/1440x900/active.txt",
+          "records/V32/downloads/edited.json",
+          "records/V32/states.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Correct stand-b coordinates to x=365.625,y=435.375. Verify the native marker anchor is at the corresponding map location, allowing rendering to the nearest pixel. Stored and exported point coordinates retain their exact values. No global pan/zoom is written into point coordinates.",
+        "status": "passed",
+        "detail": "原生錨點 [530, 404] 對照投影 [530, 404]，差 0 px。縮放、全館後 X 365.625、Y 435.375 精確保留。",
+        "evidence": [
+          "records/V32/states.json",
+          "records/V32/edited.png",
+          "records/V32/downloads/post-zoom.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Add a new point by choosing a position on the map. Set its name to 備用燈, exact x=180.5,y=150.25, note 晚場使用 and done=false. A unique ID and seventh point survive a complete download; the original six remain distinct in their original relative order.",
+        "status": "passed",
+        "detail": "地圖選位後輸入備用燈、180.5、150.25、晚場使用，維持待巡。下載第七筆 ID point-7，前六筆順序與值不變。另測在所點位置新增，初值與事件差 0.000454。",
+        "evidence": [
+          "screens/V32/1440x900/position.png",
+          "screens/V32/1440x900/lamp.png",
+          "screens/V32/1440x900/downloads/added.json",
+          "records/V32/add-event.json",
+          "records/V32/downloads/seven.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Remove east-entry, then use the ordinary Undo. The same ID, coordinates, name, note, completion and original order return. Edited stand-b, the new point and other original points stay unchanged.",
+        "status": "passed",
+        "detail": "刪除東側入口後剩六筆，西側仍在。按復原後 east-entry 回到第 2 位，含完成狀態與原備註，7 筆全部欄位及順序與刪除前一致。",
+        "evidence": [
+          "screens/V32/1440x900/east.png",
+          "screens/V32/1440x900/removed.png",
+          "screens/V32/1440x900/removed.txt",
+          "screens/V32/1440x900/undo.png",
+          "screens/V32/1440x900/downloads/added.json",
+          "screens/V32/1440x900/downloads/undo.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export all-points CSV and independently parse header id,name,x,y,note,done and all seven rows. Compare every value to current work. The stand-b note contains an ASCII comma, a line break and Unicode text in a single field. Preserve exact numeric point coordinates and point order.",
+        "status": "passed",
+        "detail": "以 Python csv.reader 獨立解析 6 欄與 7 列，欄名、順序、42 個值均與預期相符。第 4 筆含 ASCII 逗號、換行、🌿 的備註在同一欄。",
+        "evidence": [
+          "screens/V32/1440x900/downloads/all.csv",
+          "screens/V32/1440x900/downloads/undo.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Switch to 分區圖, zoom/pan to a chosen view and select stand-b. Record the actual settled view after selection, then reload. Retain the seven points, current selected record and that view under the check 2 comparison rule. Export a complete work through the normal UI.",
+        "status": "passed",
+        "detail": "切換分區圖、縮放與平移、再選第 4 筆。停穩中心 [435.375, 365.625]，縮放 2。重新整理及關閉分頁重開，7 筆、stand-b 與視野保留，最大誤差 0 CSS px。",
+        "evidence": [
+          "screens/V32/1440x900/before-reload.png",
+          "screens/V32/1440x900/downloads/before-reload.json",
+          "screens/V32/1440x900/downloads/reloaded.json",
+          "screens/V32/1440x900/downloads/handoff.json",
+          "views/V32/1440x900/states.json",
+          "views/V32/1440x900/downloads/settled.json",
+          "views/V32/1440x900/downloads/reload.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive that work in fresh contexts at all four phone sizes. Record the first view before recentering or reselection. Complete export after import preserves the saved view under the check 2 comparison rule and all points exactly. The selected record has an ordinary usable route to continue.",
+        "status": "passed",
+        "detail": "四個新手機環境匯入即截圖，選定列皆可開啟。7 筆、stand-b、縮放與底圖逐一比對，中心最大誤差 0 CSS px。320×480 選取列下緣 485.81 px，文字止於 472.81 px，全部可讀且中央點按成功。匯入提示短暫覆蓋部分控制列。",
+        "evidence": [
+          "screens/V32/1440x900/downloads/handoff.json",
+          "reading/V32/390x844/row.json",
+          "screens/V32/390x844/received-first.png",
+          "screens/V32/390x844/downloads/received.json",
+          "views/V32/390x844/states.json",
+          "views/V32/390x844/downloads/live-received.json",
+          "reading/V32/320x568/row.json",
+          "screens/V32/320x568/received-first.png",
+          "screens/V32/320x568/downloads/received.json",
+          "views/V32/320x568/states.json",
+          "views/V32/320x568/downloads/live-received.json",
+          "reading/V32/390x640/row.json",
+          "screens/V32/390x640/received-first.png",
+          "screens/V32/390x640/downloads/received.json",
+          "views/V32/390x640/states.json",
+          "views/V32/390x640/downloads/live-received.json",
+          "reading/V32/320x480/row.json",
+          "screens/V32/320x480/received-first.png",
+          "screens/V32/320x480/downloads/received.json",
+          "views/V32/320x480/states.json",
+          "views/V32/320x480/downloads/live-received.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At each receiving size use ordinary touch entry to change stand-b note to “已複查，留 1 條\n線槽 🌿” and mark it not completed, then navigate to water and back. The correct point changes and the edited marker agrees. Original native map controls remain reachable.",
+        "status": "passed",
+        "detail": "四尺寸第一次觸控進入備註都收到「已複查，留 1 條」及第二行「線槽 🌿」。取消完成，切茶水台再返回，04 顯示待巡，剩下 2/7 完成。原生縮放、拖曳、底圖與全館都已操作。",
+        "evidence": [
+          "screens/V32/390x844/actions.jsonl",
+          "screens/V32/390x844/typed-note.png",
+          "screens/V32/390x844/water.png",
+          "screens/V32/390x844/back.png",
+          "screens/V32/390x844/home.png",
+          "screens/V32/390x844/downloads/phone.json",
+          "screens/V32/320x568/actions.jsonl",
+          "screens/V32/320x568/typed-note.png",
+          "screens/V32/320x568/water.png",
+          "screens/V32/320x568/back.png",
+          "screens/V32/320x568/home.png",
+          "screens/V32/320x568/downloads/phone.json",
+          "screens/V32/390x640/actions.jsonl",
+          "screens/V32/390x640/typed-note.png",
+          "screens/V32/390x640/water.png",
+          "screens/V32/390x640/back.png",
+          "screens/V32/390x640/home.png",
+          "screens/V32/390x640/downloads/phone.json",
+          "screens/V32/320x480/actions.jsonl",
+          "screens/V32/320x480/typed-note.png",
+          "screens/V32/320x480/water.png",
+          "screens/V32/320x480/back.png",
+          "screens/V32/320x480/home.png",
+          "screens/V32/320x480/downloads/phone.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer the edited phone work to fresh desktop. Seven ordered points, exact coordinates, current selection, current view under the check 2 comparison rule and every untouched original field persist. Select the new 備用燈, export CSV and perform one native pan/zoom cycle without changing point data.",
+        "status": "passed",
+        "detail": "四份手機檔分別交回新桌面，7 筆、兩行備註、原始欄位、選取、分區圖、縮放均保留，中心最大誤差 0 CSS px。各選備用燈並下載 CSV，平移縮放後 7 筆逐欄不變。",
+        "evidence": [
+          "screens/V32/390x844/return/received-first.png",
+          "screens/V32/390x844/return/downloads/returned.json",
+          "screens/V32/390x844/return/downloads/lamp.csv",
+          "screens/V32/390x844/return/downloads/cycled.json",
+          "screens/V32/390x844/return/actions.jsonl",
+          "views/V32/390x844/return/downloads/live-returned.json",
+          "screens/V32/320x568/return/received-first.png",
+          "screens/V32/320x568/return/downloads/returned.json",
+          "screens/V32/320x568/return/downloads/lamp.csv",
+          "screens/V32/320x568/return/downloads/cycled.json",
+          "screens/V32/320x568/return/actions.jsonl",
+          "views/V32/320x568/return/downloads/live-returned.json",
+          "screens/V32/390x640/return/received-first.png",
+          "screens/V32/390x640/return/downloads/returned.json",
+          "screens/V32/390x640/return/downloads/lamp.csv",
+          "screens/V32/390x640/return/downloads/cycled.json",
+          "screens/V32/390x640/return/actions.jsonl",
+          "views/V32/390x640/return/downloads/live-returned.json",
+          "screens/V32/320x480/return/received-first.png",
+          "screens/V32/320x480/return/downloads/returned.json",
+          "screens/V32/320x480/return/downloads/lamp.csv",
+          "screens/V32/320x480/return/downloads/cycled.json",
+          "screens/V32/320x480/return/actions.jsonl",
+          "views/V32/320x480/return/downloads/live-returned.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V32"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r05-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r05-390x640-initial.webp",
+      "short": "images/transfer-fourth/r05-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r05-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r05-390x640-active.webp",
+      "short": "images/transfer-fourth/r05-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T09:52:12.872854+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-1/visual-first.json",
+        "alias": "V32",
+        "visualOrder": [
+          [
+            "V23"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V15"
+          ],
+          [
+            "V32"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V23"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V32"
+          ],
+          [
+            "V15"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V23"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V32"
+          ],
+          [
+            "V15"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "floor.svg",
+      "index.html",
+      "round.json",
+      "vendor/LICENSE",
+      "vendor/images/layers-2x.png",
+      "vendor/images/layers.png",
+      "vendor/images/marker-icon-2x.png",
+      "vendor/images/marker-icon.png",
+      "vendor/images/marker-shadow.png",
+      "vendor/leaflet.css",
+      "vendor/leaflet.js",
+      "zones.svg"
+    ],
+    "source": "candidates/transfer4-r05/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r05/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/checkin-desk/TASK.md",
+    "id": "transfer4-r06",
+    "task": "checkin-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r06",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 864,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T08:19:37Z",
+      "finishedAt": "2026-12-13T08:34:01Z",
+      "builderObservedWorkingSeconds": 864,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-checkin-desk-v1",
+    "generatedAt": "2026-12-13T08:34:01Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/checkin-desk/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing samples/evening.json under checkin-desk/v1. Preserve all 14 ordered attendees, event, 下午/all/empty-query filters, selected p011 and exact two-line original note. No manual migration.",
+        "status": "passed",
+        "detail": "原版先匯入海岸開放日，沿用同一來源及瀏覽器開啟新版。原版儲存值、新版載入值與原生下載均逐欄等於原檔，14 人順序、下午／全部／空查詢、p011 未報到、原兩行備註及 p012 復原項均在。",
+        "evidence": [
+          "numbers/V25/01-before.json",
+          "numbers/V25/01-after.json",
+          "numbers/V25/upgrade/native/01-upgrade/checkin.json",
+          "native-comparisons.json",
+          "numbers/V25/legacy/01-legacy.png",
+          "numbers/V25/upgrade/01-upgrade.png",
+          "numbers/V25/upgrade/journey.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening.json into a fresh app and immediately download its complete work. Independently compare the whole checkin-desk/v1 object with the input, including undo p012 and records hidden by filters.",
+        "status": "passed",
+        "detail": "全新瀏覽器匯入後直接下載，完整 checkin-desk/v1 和 evening.json 相同。保留 14 人及其順序、被隱藏的上午 7 人、p011 選取和 undo.id=p012。",
+        "evidence": [
+          "numbers/V25/1440x900/native/02-immediate/checkin.json",
+          "native-comparisons.json",
+          "numbers/V25/1440x900/journey.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Apply the imported Undo. Only p012 becomes unchecked with empty notes. Other records and filters remain unchanged. Re-import the original work for the following operations.",
+        "status": "passed",
+        "detail": "復原後只改 p012，王博文恢復未報到、空備註，另外 13 人與篩選相同，undo 清空。再次匯入並確認取代後，下載和原檔一致。",
+        "evidence": [
+          "numbers/V25/1440x900/native/03-undone/checkin.json",
+          "native-comparisons.json",
+          "numbers/V25/1440x900/native/03-restored/checkin.json",
+          "numbers/V25/1440x900/03-undo.png",
+          "numbers/V25/1440x900/03-confirm.png",
+          "numbers/V25/1440x900/03-restored.png"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 下午 and 未報到. The visible five IDs are p009,p010,p011,p013,p014. Query Jordan matches only p009 under this scope. Replace it with the mixed-case organization query hARboR and confirm only p009. Switch to 全部 sessions/all status and search Jordan again. Confirm p002 and p009. No filtering operation changes attendee data.",
+        "status": "passed",
+        "detail": "下午／未報到依序為 p009、p010、p011、p013、p014。Jordan、hARboR 都只有 p009，切回全場／全部再查 Jordan 得 p002、p009。逐步讀取 6 次儲存值，14 人均與原檔一致。",
+        "evidence": [
+          "numbers/V25/1440x900/journey.json",
+          "numbers/V25/1440x900/04-five.json",
+          "numbers/V25/1440x900/04-five.png",
+          "numbers/V25/1440x900/04-jordan.json",
+          "numbers/V25/1440x900/04-jordan.png",
+          "numbers/V25/1440x900/04-harbor.json",
+          "numbers/V25/1440x900/04-harbor.png",
+          "numbers/V25/1440x900/04-all-sessions.json",
+          "numbers/V25/1440x900/04-all-sessions.png",
+          "numbers/V25/1440x900/04-all-status.json",
+          "numbers/V25/1440x900/04-all-status.png",
+          "numbers/V25/1440x900/04-both.json",
+          "numbers/V25/1440x900/04-both.png",
+          "numbers/V25/1440x900/native/04-both/checkin.json",
+          "native-comparisons.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "With all sessions selected, find both 李佳怡 records. Distinguish p003/C103/台灣開放資料社群/上午 from p011/C111/海岸公民研究社/下午 using visible context. Open p011 without editing p003.",
+        "status": "passed",
+        "detail": "搜尋李佳怡看到兩人。C103 旁列上午、台灣開放資料社群，C111 旁列下午、海岸公民研究社。開啟 C111 後讀到走道座位及手語翻譯兩行原註，下載選取 p011，p003 及其餘 13 筆原值相同。",
+        "evidence": [
+          "numbers/V25/1440x900/05-duplicate.png",
+          "numbers/V25/1440x900/05-open.png",
+          "numbers/V25/1440x900/journey.json",
+          "numbers/V25/1440x900/05-duplicate.json",
+          "numbers/V25/1440x900/native/05-open/checkin.json",
+          "native-comparisons.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 下午/all/empty query, mark p011 checked in and save the exact two-line note “已到場，2 人\n請備字幕”. Only p011 changes and the next ordinary operation remains accessible. This first save is the active visual state, with undo.id=p011. Undo restores its prior false value and exact multiline note, then save the new change again.",
+        "status": "passed",
+        "detail": "首存僅 p011 改為已報到、兩行備註「已到場，2 人」及「請備字幕」，undo.id=p011 含原值。復原後 14 人逐欄回到原紀錄，再存成功，可接著搜尋 C109。",
+        "evidence": [
+          "numbers/V25/1440x900/06-first.json",
+          "numbers/V25/1440x900/native/06-first/checkin.json",
+          "native-comparisons.json",
+          "numbers/V25/1440x900/native/06-undone/checkin.json",
+          "numbers/V25/1440x900/native/06-redone/checkin.json",
+          "numbers/V25/1440x900/06-first.png",
+          "numbers/V25/1440x900/06-undo.png",
+          "numbers/V25/1440x900/06-redone.png",
+          "numbers/V25/1440x900/07-query.png",
+          "numbers/V25/1440x900/journey.json",
+          "visual/V25/1440x900/active.png",
+          "visual/V25/390x844/active.png",
+          "visual/V25/320x568/active.png",
+          "visual/V25/390x640/active.png",
+          "visual/V25/320x480/active.png"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Search C109 while retaining 下午/all. Open p009, mark checked in with note 已領證件. Save, then Undo only this operation. p011 stays checked in with its edited note; p009 returns to false/empty; the search query remains C109.",
+        "status": "passed",
+        "detail": "下午／全部搜尋 C109，p009 儲存已報到和「已領證件」。復原只撤銷 p009，恢復未報到及空註，查詢仍是 C109，p011 的兩行新註與報到狀態保留，undo=null。",
+        "evidence": [
+          "numbers/V25/1440x900/native/07-saved/checkin.json",
+          "native-comparisons.json",
+          "numbers/V25/1440x900/native/07-undone/checkin.json",
+          "numbers/V25/1440x900/07-query.png",
+          "numbers/V25/1440x900/07-saved.png",
+          "numbers/V25/1440x900/07-undone.png",
+          "numbers/V25/1440x900/journey.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Clear the query, filter 下午/已報到 and export the visible-list CSV. It contains p008,p011,p012 only, with exact names, organization, tickets, booleans and notes. Hidden attendees are absent from this export and intact in work.",
+        "status": "passed",
+        "detail": "UTF-8 CSV 欄序及值吻合，只有 p008 林浩然、p011 李佳怡、p012 王博文。3 人均為 true，備註依序為已領教材、含逗號與換行的完整新註、空值。另下載完整工作，14 人全數保留。",
+        "evidence": [
+          "numbers/V25/1440x900/native/08-list/attendees.csv",
+          "native-comparisons.json",
+          "numbers/V25/1440x900/native/08-data/checkin.json",
+          "numbers/V25/1440x900/08-filter.png"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Select p011 under 下午/all/empty query, reload, and export complete work. Preserve all 14 attendees, the edited p011, original p009, filter state and selection. The original one-step Undo from check 7 has been consumed, so undo is null at this later handoff. Open it in the supplied original application and use the same existing controls.",
+        "status": "passed",
+        "detail": "下午／全部／空查詢選取 p011，重新載入並關閉分頁再開後下載，14 人中只有 p011 有異，p009 是原值，undo=null。原版匯入再下載一致，7 人 CSV 和 C109 儲存、復原都完成。",
+        "evidence": [
+          "numbers/V25/1440x900/native/09-handoff/checkin.json",
+          "native-comparisons.json",
+          "numbers/V25/original-9/native/09-complete/checkin.json",
+          "numbers/V25/original-9/native/09-list/attendees.csv",
+          "numbers/V25/original-9/native/09-original-undo/checkin.json",
+          "numbers/V25/1440x900/09-selected.png",
+          "numbers/V25/1440x900/09-reload.png",
+          "numbers/V25/1440x900/09-reopened.png",
+          "numbers/V25/original-9/09-received-first.png",
+          "numbers/V25/original-9/09-original-undo.png",
+          "numbers/V25/original-9/journey.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that handoff into fresh phone contexts at all four phone sizes and record the first received view. Find the selected p011 and its note from the ordinary interface. Edit the note to “已到場，3 人\n已備字幕” through actual touch entry and save.",
+        "status": "passed",
+        "detail": "已在四種手機各開一個新環境，先保留首屏。320×480 的 C111 出現在底端，滑一次後點入看全。開啟 C111 都讀到「已到場，2 人」與「請備字幕」，觸控進欄後改為「已到場，3 人」與「已備字幕」，4 份下載逐欄符合。",
+        "evidence": [
+          "numbers/V25/390x844/journey.json",
+          "numbers/V25/390x844/native/10-saved/checkin.json",
+          "native-comparisons.json",
+          "numbers/V25/390x844/10-received-first.png",
+          "numbers/V25/390x844/10-reader.png",
+          "numbers/V25/390x844/10-correct-editing.png",
+          "numbers/V25/390x844/10-saved.png",
+          "numbers/V25/320x568/journey.json",
+          "numbers/V25/320x568/native/10-saved/checkin.json",
+          "numbers/V25/320x568/10-received-first.png",
+          "numbers/V25/320x568/10-reader.png",
+          "numbers/V25/320x568/10-correct-editing.png",
+          "numbers/V25/320x568/10-saved.png",
+          "numbers/V25/390x640/journey.json",
+          "numbers/V25/390x640/native/10-saved/checkin.json",
+          "numbers/V25/390x640/10-received-first.png",
+          "numbers/V25/390x640/10-reader.png",
+          "numbers/V25/390x640/10-correct-editing.png",
+          "numbers/V25/390x640/10-saved.png",
+          "numbers/V25/320x480/journey.json",
+          "numbers/V25/320x480/native/10-saved/checkin.json",
+          "numbers/V25/320x480/10-received-first.png",
+          "numbers/V25/320x480/10-reader.png",
+          "numbers/V25/320x480/10-correct-editing.png",
+          "numbers/V25/320x480/10-saved.png"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "From that phone state, find C114, check in p014 with note 補發票卡, save and Undo. p014 returns to false/empty, p011 keeps the revised note and all hidden morning records remain unchanged. Complete through visible controls at all four sizes.",
+        "status": "passed",
+        "detail": "4 款尺寸各用觸控找 C114、勾選及輸入「補發票卡」。各次儲存下載都只有 p011、p014 與原紀錄相異；復原後 p014 回到未報到、空註，p011 保留 3 人與字幕已備妥的兩行文字，上午 7 人和全部未改欄位相同。",
+        "evidence": [
+          "numbers/V25/390x844/journey.json",
+          "numbers/V25/390x844/native/11-saved/checkin.json",
+          "native-comparisons.json",
+          "numbers/V25/390x844/native/11-return/checkin.json",
+          "numbers/V25/390x844/11-query.png",
+          "numbers/V25/390x844/11-reader.png",
+          "numbers/V25/390x844/11-saved.png",
+          "numbers/V25/390x844/11-undone.png",
+          "numbers/V25/320x568/journey.json",
+          "numbers/V25/320x568/native/11-saved/checkin.json",
+          "numbers/V25/320x568/native/11-return/checkin.json",
+          "numbers/V25/320x568/11-query.png",
+          "numbers/V25/320x568/11-reader.png",
+          "numbers/V25/320x568/11-saved.png",
+          "numbers/V25/320x568/11-undone.png",
+          "numbers/V25/390x640/journey.json",
+          "numbers/V25/390x640/native/11-saved/checkin.json",
+          "numbers/V25/390x640/native/11-return/checkin.json",
+          "numbers/V25/390x640/11-query.png",
+          "numbers/V25/390x640/11-reader.png",
+          "numbers/V25/390x640/11-saved.png",
+          "numbers/V25/390x640/11-undone.png",
+          "numbers/V25/320x480/journey.json",
+          "numbers/V25/320x480/native/11-saved/checkin.json",
+          "numbers/V25/320x480/native/11-return/checkin.json",
+          "numbers/V25/320x480/11-query.png",
+          "numbers/V25/320x480/11-reader.png",
+          "numbers/V25/320x480/11-saved.png",
+          "numbers/V25/320x480/11-undone.png"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Return the phone work to a fresh desktop and the original application. Native complete downloads preserve every unaffected field and ordered attendee, the p011 correction and the current filters/selected target. CSV export and another ordinary check-in remain usable.",
+        "status": "passed",
+        "detail": "4 份手機交接檔各別匯入全新桌面和原版，共 8 次。完整下載均保留 14 人順序、p011 兩行更正、下午／全部／C114、選取 p014、undo=null。每次 CSV 均只有 p014，接著把 p014 報到並儲存「補發票卡」，8 份新下載也相符。",
+        "evidence": [
+          "numbers/V25/390x844/back-V25/journey.json",
+          "numbers/V25/390x844/back-V25/native/12-complete/checkin.json",
+          "native-comparisons.json",
+          "numbers/V25/390x844/back-V25/native/12-list/attendees.csv",
+          "numbers/V25/390x844/back-V25/native/12-next/checkin.json",
+          "numbers/V25/390x844/back-V25/12-received-first.png",
+          "numbers/V25/390x844/back-V25/12-next.png",
+          "numbers/V25/390x844/back-original/journey.json",
+          "numbers/V25/390x844/back-original/native/12-complete/checkin.json",
+          "numbers/V25/390x844/back-original/native/12-list/attendees.csv",
+          "numbers/V25/390x844/back-original/native/12-next/checkin.json",
+          "numbers/V25/390x844/back-original/12-received-first.png",
+          "numbers/V25/390x844/back-original/12-next.png",
+          "numbers/V25/320x568/back-V25/journey.json",
+          "numbers/V25/320x568/back-V25/native/12-complete/checkin.json",
+          "numbers/V25/320x568/back-V25/native/12-list/attendees.csv",
+          "numbers/V25/320x568/back-V25/native/12-next/checkin.json",
+          "numbers/V25/320x568/back-V25/12-received-first.png",
+          "numbers/V25/320x568/back-V25/12-next.png",
+          "numbers/V25/320x568/back-original/journey.json",
+          "numbers/V25/320x568/back-original/native/12-complete/checkin.json",
+          "numbers/V25/320x568/back-original/native/12-list/attendees.csv",
+          "numbers/V25/320x568/back-original/native/12-next/checkin.json",
+          "numbers/V25/320x568/back-original/12-received-first.png",
+          "numbers/V25/320x568/back-original/12-next.png",
+          "numbers/V25/390x640/back-V25/journey.json",
+          "numbers/V25/390x640/back-V25/native/12-complete/checkin.json",
+          "numbers/V25/390x640/back-V25/native/12-list/attendees.csv",
+          "numbers/V25/390x640/back-V25/native/12-next/checkin.json",
+          "numbers/V25/390x640/back-V25/12-received-first.png",
+          "numbers/V25/390x640/back-V25/12-next.png",
+          "numbers/V25/390x640/back-original/journey.json",
+          "numbers/V25/390x640/back-original/native/12-complete/checkin.json",
+          "numbers/V25/390x640/back-original/native/12-list/attendees.csv",
+          "numbers/V25/390x640/back-original/native/12-next/checkin.json",
+          "numbers/V25/390x640/back-original/12-received-first.png",
+          "numbers/V25/390x640/back-original/12-next.png",
+          "numbers/V25/320x480/back-V25/journey.json",
+          "numbers/V25/320x480/back-V25/native/12-complete/checkin.json",
+          "numbers/V25/320x480/back-V25/native/12-list/attendees.csv",
+          "numbers/V25/320x480/back-V25/native/12-next/checkin.json",
+          "numbers/V25/320x480/back-V25/12-received-first.png",
+          "numbers/V25/320x480/back-V25/12-next.png",
+          "numbers/V25/320x480/back-original/journey.json",
+          "numbers/V25/320x480/back-original/native/12-complete/checkin.json",
+          "numbers/V25/320x480/back-original/native/12-list/attendees.csv",
+          "numbers/V25/320x480/back-original/native/12-next/checkin.json",
+          "numbers/V25/320x480/back-original/12-received-first.png",
+          "numbers/V25/320x480/back-original/12-next.png"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V25"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r06-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r06-390x640-initial.webp",
+      "short": "images/transfer-fourth/r06-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r06-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r06-390x640-active.webp",
+      "short": "images/transfer-fourth/r06-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T09:33:27.139Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-1/visual-first.json",
+        "alias": "V25",
+        "visualOrder": [
+          [
+            "V27"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V14"
+          ],
+          [
+            "V03"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V27"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V14"
+          ],
+          [
+            "V03"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V14"
+          ],
+          [
+            "V27"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V03"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "index.html",
+      "mark.svg",
+      "sample.json",
+      "tickets.svg"
+    ],
+    "source": "candidates/transfer4-r06/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r06/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/checkin-desk/TASK.md",
+    "id": "transfer4-r07",
+    "task": "checkin-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r07",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v4",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 877,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T08:32:58Z",
+      "finishedAt": "2026-12-13T08:47:35Z",
+      "builderObservedWorkingSeconds": 877,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-checkin-desk-v1",
+    "generatedAt": "2026-12-13T08:47:35Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/checkin-desk/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing samples/evening.json under checkin-desk/v1. Preserve all 14 ordered attendees, event, 下午/all/empty-query filters, selected p011 and exact two-line original note. No manual migration.",
+        "status": "passed",
+        "detail": "原版先匯入海岸開放日，沿用同一來源及瀏覽器開啟新版。原版儲存值、新版載入值與原生下載均逐欄等於原檔，14 人順序、下午／全部／空查詢、p011 未報到、原兩行備註及 p012 復原項均在。",
+        "evidence": [
+          "numbers/V14/01-before.json",
+          "numbers/V14/01-after.json",
+          "numbers/V14/upgrade/native/01-upgrade/checkin.json",
+          "native-comparisons.json",
+          "numbers/V14/legacy/01-legacy.png",
+          "numbers/V14/upgrade/01-upgrade.png",
+          "numbers/V14/upgrade/journey.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening.json into a fresh app and immediately download its complete work. Independently compare the whole checkin-desk/v1 object with the input, including undo p012 and records hidden by filters.",
+        "status": "passed",
+        "detail": "全新瀏覽器匯入後直接下載，完整 checkin-desk/v1 和 evening.json 相同。保留 14 人及其順序、被隱藏的上午 7 人、p011 選取和 undo.id=p012。",
+        "evidence": [
+          "numbers/V14/1440x900/native/02-immediate/checkin.json",
+          "native-comparisons.json",
+          "numbers/V14/1440x900/journey.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Apply the imported Undo. Only p012 becomes unchecked with empty notes. Other records and filters remain unchanged. Re-import the original work for the following operations.",
+        "status": "passed",
+        "detail": "復原後只改 p012，王博文恢復未報到、空備註，另外 13 人與篩選相同，undo 清空。再次匯入並確認取代後，下載和原檔一致。",
+        "evidence": [
+          "numbers/V14/1440x900/native/03-undone/checkin.json",
+          "native-comparisons.json",
+          "numbers/V14/1440x900/native/03-restored/checkin.json",
+          "numbers/V14/1440x900/03-undo.png",
+          "numbers/V14/1440x900/03-confirm.png",
+          "numbers/V14/1440x900/03-restored.png",
+          "numbers/V14/1440x900/03-undo-pressed.png"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 下午 and 未報到. The visible five IDs are p009,p010,p011,p013,p014. Query Jordan matches only p009 under this scope. Replace it with the mixed-case organization query hARboR and confirm only p009. Switch to 全部 sessions/all status and search Jordan again. Confirm p002 and p009. No filtering operation changes attendee data.",
+        "status": "passed",
+        "detail": "下午／未報到依序為 p009、p010、p011、p013、p014。Jordan、hARboR 都只有 p009，切回全場／全部再查 Jordan 得 p002、p009。逐步讀取 6 次儲存值，14 人均與原檔一致。",
+        "evidence": [
+          "numbers/V14/1440x900/journey.json",
+          "numbers/V14/1440x900/04-five.json",
+          "numbers/V14/1440x900/04-five.png",
+          "numbers/V14/1440x900/04-jordan.json",
+          "numbers/V14/1440x900/04-jordan.png",
+          "numbers/V14/1440x900/04-harbor.json",
+          "numbers/V14/1440x900/04-harbor.png",
+          "numbers/V14/1440x900/04-all-sessions.json",
+          "numbers/V14/1440x900/04-all-sessions.png",
+          "numbers/V14/1440x900/04-all-status.json",
+          "numbers/V14/1440x900/04-all-status.png",
+          "numbers/V14/1440x900/04-both.json",
+          "numbers/V14/1440x900/04-both.png",
+          "numbers/V14/1440x900/native/04-both/checkin.json",
+          "native-comparisons.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "With all sessions selected, find both 李佳怡 records. Distinguish p003/C103/台灣開放資料社群/上午 from p011/C111/海岸公民研究社/下午 using visible context. Open p011 without editing p003.",
+        "status": "passed",
+        "detail": "搜尋李佳怡看到兩人。C103 旁列上午、台灣開放資料社群，C111 旁列下午、海岸公民研究社。開啟 C111 後讀到走道座位及手語翻譯兩行原註，下載選取 p011，p003 及其餘 13 筆原值相同。",
+        "evidence": [
+          "numbers/V14/1440x900/05-duplicate.png",
+          "numbers/V14/1440x900/05-open.png",
+          "numbers/V14/1440x900/journey.json",
+          "numbers/V14/1440x900/05-duplicate.json",
+          "numbers/V14/1440x900/native/05-open/checkin.json",
+          "native-comparisons.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 下午/all/empty query, mark p011 checked in and save the exact two-line note “已到場，2 人\n請備字幕”. Only p011 changes and the next ordinary operation remains accessible. This first save is the active visual state, with undo.id=p011. Undo restores its prior false value and exact multiline note, then save the new change again.",
+        "status": "passed",
+        "detail": "首存僅 p011 改為已報到、兩行備註「已到場，2 人」及「請備字幕」，undo.id=p011 含原值。復原後 14 人逐欄回到原紀錄，再存成功，可接著搜尋 C109。",
+        "evidence": [
+          "numbers/V14/1440x900/06-first.json",
+          "numbers/V14/1440x900/native/06-first/checkin.json",
+          "native-comparisons.json",
+          "numbers/V14/1440x900/native/06-undone/checkin.json",
+          "numbers/V14/1440x900/native/06-redone/checkin.json",
+          "numbers/V14/1440x900/06-first.png",
+          "numbers/V14/1440x900/06-undo.png",
+          "numbers/V14/1440x900/06-redone.png",
+          "numbers/V14/1440x900/07-query.png",
+          "numbers/V14/1440x900/journey.json",
+          "visual/V14/1440x900/active.png",
+          "visual/V14/390x844/active.png",
+          "visual/V14/320x568/active.png",
+          "visual/V14/390x640/active.png",
+          "visual/V14/320x480/active.png",
+          "visual/V14/320x480/06-undo.png",
+          "visual/V14/320x480/failure.png",
+          "retry1/V14/320x480/06-undo.png",
+          "confirm.cjs"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Search C109 while retaining 下午/all. Open p009, mark checked in with note 已領證件. Save, then Undo only this operation. p011 stays checked in with its edited note; p009 returns to false/empty; the search query remains C109.",
+        "status": "passed",
+        "detail": "下午／全部搜尋 C109，p009 儲存已報到和「已領證件」。復原只撤銷 p009，恢復未報到及空註，查詢仍是 C109，p011 的兩行新註與報到狀態保留，undo=null。",
+        "evidence": [
+          "numbers/V14/1440x900/native/07-saved/checkin.json",
+          "native-comparisons.json",
+          "numbers/V14/1440x900/native/07-undone/checkin.json",
+          "numbers/V14/1440x900/07-query.png",
+          "numbers/V14/1440x900/07-saved.png",
+          "numbers/V14/1440x900/07-undone.png",
+          "numbers/V14/1440x900/journey.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Clear the query, filter 下午/已報到 and export the visible-list CSV. It contains p008,p011,p012 only, with exact names, organization, tickets, booleans and notes. Hidden attendees are absent from this export and intact in work.",
+        "status": "passed",
+        "detail": "UTF-8 CSV 欄序及值吻合，只有 p008 林浩然、p011 李佳怡、p012 王博文。3 人均為 true，備註依序為已領教材、含逗號與換行的完整新註、空值。另下載完整工作，14 人全數保留。",
+        "evidence": [
+          "numbers/V14/1440x900/native/08-list/attendees.csv",
+          "native-comparisons.json",
+          "numbers/V14/1440x900/native/08-data/checkin.json",
+          "numbers/V14/1440x900/08-filter.png"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Select p011 under 下午/all/empty query, reload, and export complete work. Preserve all 14 attendees, the edited p011, original p009, filter state and selection. The original one-step Undo from check 7 has been consumed, so undo is null at this later handoff. Open it in the supplied original application and use the same existing controls.",
+        "status": "passed",
+        "detail": "下午／全部／空查詢選取 p011，重新載入並關閉分頁再開後下載，14 人中只有 p011 有異，p009 是原值，undo=null。原版匯入再下載一致，7 人 CSV 和 C109 儲存、復原都完成。",
+        "evidence": [
+          "numbers/V14/1440x900/native/09-handoff/checkin.json",
+          "native-comparisons.json",
+          "numbers/V14/original-9/native/09-complete/checkin.json",
+          "numbers/V14/original-9/native/09-list/attendees.csv",
+          "numbers/V14/original-9/native/09-original-undo/checkin.json",
+          "numbers/V14/1440x900/09-selected.png",
+          "numbers/V14/1440x900/09-reload.png",
+          "numbers/V14/1440x900/09-reopened.png",
+          "numbers/V14/original-9/09-received-first.png",
+          "numbers/V14/original-9/09-original-undo.png",
+          "numbers/V14/original-9/journey.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that handoff into fresh phone contexts at all four phone sizes and record the first received view. Find the selected p011 and its note from the ordinary interface. Edit the note to “已到場，3 人\n已備字幕” through actual touch entry and save.",
+        "status": "passed",
+        "detail": "已在四種手機各開一個新環境，先保留首屏。320×480 自動停在 C111 並呈現兩行，320×568 第二行在下緣。開啟 C111 都讀到「已到場，2 人」與「請備字幕」，觸控進欄後改為「已到場，3 人」與「已備字幕」，4 份下載逐欄符合。",
+        "evidence": [
+          "numbers/V14/390x844/journey.json",
+          "numbers/V14/390x844/native/10-saved/checkin.json",
+          "native-comparisons.json",
+          "numbers/V14/390x844/10-received-first.png",
+          "numbers/V14/390x844/10-reader.png",
+          "numbers/V14/390x844/10-correct-editing.png",
+          "numbers/V14/390x844/10-saved.png",
+          "numbers/V14/320x568/journey.json",
+          "numbers/V14/320x568/native/10-saved/checkin.json",
+          "numbers/V14/320x568/10-received-first.png",
+          "numbers/V14/320x568/10-reader.png",
+          "numbers/V14/320x568/10-correct-editing.png",
+          "numbers/V14/320x568/10-saved.png",
+          "numbers/V14/390x640/journey.json",
+          "numbers/V14/390x640/native/10-saved/checkin.json",
+          "numbers/V14/390x640/10-received-first.png",
+          "numbers/V14/390x640/10-reader.png",
+          "numbers/V14/390x640/10-correct-editing.png",
+          "numbers/V14/390x640/10-saved.png",
+          "numbers/V14/320x480/journey.json",
+          "numbers/V14/320x480/native/10-saved/checkin.json",
+          "numbers/V14/320x480/10-received-first.png",
+          "numbers/V14/320x480/10-reader.png",
+          "numbers/V14/320x480/10-correct-editing.png",
+          "numbers/V14/320x480/10-saved.png"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "From that phone state, find C114, check in p014 with note 補發票卡, save and Undo. p014 returns to false/empty, p011 keeps the revised note and all hidden morning records remain unchanged. Complete through visible controls at all four sizes.",
+        "status": "passed",
+        "detail": "4 款尺寸各用觸控找 C114、勾選及輸入「補發票卡」。各次儲存下載都只有 p011、p014 與原紀錄相異；復原後 p014 回到未報到、空註，p011 保留 3 人與字幕已備妥的兩行文字，上午 7 人和全部未改欄位相同。",
+        "evidence": [
+          "numbers/V14/390x844/journey.json",
+          "numbers/V14/390x844/native/11-saved/checkin.json",
+          "native-comparisons.json",
+          "numbers/V14/390x844/native/11-return/checkin.json",
+          "numbers/V14/390x844/11-query.png",
+          "numbers/V14/390x844/11-reader.png",
+          "numbers/V14/390x844/11-saved.png",
+          "numbers/V14/390x844/11-undone.png",
+          "numbers/V14/390x844/11-undone-pressed.png",
+          "numbers/V14/320x568/journey.json",
+          "numbers/V14/320x568/native/11-saved/checkin.json",
+          "numbers/V14/320x568/native/11-return/checkin.json",
+          "numbers/V14/320x568/11-query.png",
+          "numbers/V14/320x568/11-reader.png",
+          "numbers/V14/320x568/11-saved.png",
+          "numbers/V14/320x568/11-undone.png",
+          "numbers/V14/320x568/11-undone-pressed.png",
+          "numbers/V14/390x640/journey.json",
+          "numbers/V14/390x640/native/11-saved/checkin.json",
+          "numbers/V14/390x640/native/11-return/checkin.json",
+          "numbers/V14/390x640/11-query.png",
+          "numbers/V14/390x640/11-reader.png",
+          "numbers/V14/390x640/11-saved.png",
+          "numbers/V14/390x640/11-undone.png",
+          "numbers/V14/390x640/11-undone-pressed.png",
+          "numbers/V14/320x480/journey.json",
+          "numbers/V14/320x480/native/11-saved/checkin.json",
+          "numbers/V14/320x480/native/11-return/checkin.json",
+          "numbers/V14/320x480/11-query.png",
+          "numbers/V14/320x480/11-reader.png",
+          "numbers/V14/320x480/11-saved.png",
+          "numbers/V14/320x480/11-undone.png",
+          "numbers/V14/320x480/11-undone-pressed.png"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Return the phone work to a fresh desktop and the original application. Native complete downloads preserve every unaffected field and ordered attendee, the p011 correction and the current filters/selected target. CSV export and another ordinary check-in remain usable.",
+        "status": "passed",
+        "detail": "4 份手機交接檔各別匯入全新桌面和原版，共 8 次。完整下載均保留 14 人順序、p011 兩行更正、下午／全部／C114、選取 p014、undo=null。每次 CSV 均只有 p014，接著把 p014 報到並儲存「補發票卡」，8 份新下載也相符。",
+        "evidence": [
+          "numbers/V14/390x844/back-V14/journey.json",
+          "numbers/V14/390x844/back-V14/native/12-complete/checkin.json",
+          "native-comparisons.json",
+          "numbers/V14/390x844/back-V14/native/12-list/attendees.csv",
+          "numbers/V14/390x844/back-V14/native/12-next/checkin.json",
+          "numbers/V14/390x844/back-V14/12-received-first.png",
+          "numbers/V14/390x844/back-V14/12-next.png",
+          "numbers/V14/390x844/back-original/journey.json",
+          "numbers/V14/390x844/back-original/native/12-complete/checkin.json",
+          "numbers/V14/390x844/back-original/native/12-list/attendees.csv",
+          "numbers/V14/390x844/back-original/native/12-next/checkin.json",
+          "numbers/V14/390x844/back-original/12-received-first.png",
+          "numbers/V14/390x844/back-original/12-next.png",
+          "numbers/V14/320x568/back-V14/journey.json",
+          "numbers/V14/320x568/back-V14/native/12-complete/checkin.json",
+          "numbers/V14/320x568/back-V14/native/12-list/attendees.csv",
+          "numbers/V14/320x568/back-V14/native/12-next/checkin.json",
+          "numbers/V14/320x568/back-V14/12-received-first.png",
+          "numbers/V14/320x568/back-V14/12-next.png",
+          "numbers/V14/320x568/back-original/journey.json",
+          "numbers/V14/320x568/back-original/native/12-complete/checkin.json",
+          "numbers/V14/320x568/back-original/native/12-list/attendees.csv",
+          "numbers/V14/320x568/back-original/native/12-next/checkin.json",
+          "numbers/V14/320x568/back-original/12-received-first.png",
+          "numbers/V14/320x568/back-original/12-next.png",
+          "numbers/V14/390x640/back-V14/journey.json",
+          "numbers/V14/390x640/back-V14/native/12-complete/checkin.json",
+          "numbers/V14/390x640/back-V14/native/12-list/attendees.csv",
+          "numbers/V14/390x640/back-V14/native/12-next/checkin.json",
+          "numbers/V14/390x640/back-V14/12-received-first.png",
+          "numbers/V14/390x640/back-V14/12-next.png",
+          "numbers/V14/390x640/back-original/journey.json",
+          "numbers/V14/390x640/back-original/native/12-complete/checkin.json",
+          "numbers/V14/390x640/back-original/native/12-list/attendees.csv",
+          "numbers/V14/390x640/back-original/native/12-next/checkin.json",
+          "numbers/V14/390x640/back-original/12-received-first.png",
+          "numbers/V14/390x640/back-original/12-next.png",
+          "numbers/V14/320x480/back-V14/journey.json",
+          "numbers/V14/320x480/back-V14/native/12-complete/checkin.json",
+          "numbers/V14/320x480/back-V14/native/12-list/attendees.csv",
+          "numbers/V14/320x480/back-V14/native/12-next/checkin.json",
+          "numbers/V14/320x480/back-V14/12-received-first.png",
+          "numbers/V14/320x480/back-V14/12-next.png",
+          "numbers/V14/320x480/back-original/journey.json",
+          "numbers/V14/320x480/back-original/native/12-complete/checkin.json",
+          "numbers/V14/320x480/back-original/native/12-list/attendees.csv",
+          "numbers/V14/320x480/back-original/native/12-next/checkin.json",
+          "numbers/V14/320x480/back-original/12-received-first.png",
+          "numbers/V14/320x480/back-original/12-next.png"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V14"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r07-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r07-390x640-initial.webp",
+      "short": "images/transfer-fourth/r07-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r07-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r07-390x640-active.webp",
+      "short": "images/transfer-fourth/r07-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T09:33:27.139Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-1/visual-first.json",
+        "alias": "V14",
+        "visualOrder": [
+          [
+            "V27"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V14"
+          ],
+          [
+            "V03"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V27"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V14"
+          ],
+          [
+            "V03"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V14"
+          ],
+          [
+            "V27"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V03"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "DATA.md",
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "down.svg",
+      "index.html",
+      "mark.svg",
+      "sample.json",
+      "tickets.svg"
+    ],
+    "source": "candidates/transfer4-r07/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r07/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/curve-desk/TASK.md",
+    "id": "transfer4-r08",
+    "task": "curve-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r08",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 894,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T08:33:11Z",
+      "finishedAt": "2026-12-13T08:48:05Z",
+      "builderObservedWorkingSeconds": 894,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-curve-desk-v1",
+    "generatedAt": "2026-12-13T08:48:05Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/curve-desk/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the six supplied standards and three unknowns through normal UI. Preserve stable IDs, order, both A1 labels at 10 and 20 mg/L, the two 北側 labels, quoted labels and embedded newlines. Show concentration mg/L and response AU in their useful contexts.",
+        "status": "passed",
+        "detail": "在匯入視窗一次多選兩檔後確認。六筆 s0 至 s5 與三筆 u01 至 u03 依原序保留。A1 為 10、20 mg/L，兩筆北側為 0.50、0.70 AU，逗號、引號及內嵌換行逐欄相符。兩張表標示 mg/L、AU。",
+        "evidence": [
+          "numeric/V24/actions.json",
+          "numeric/V24/allSix.txt",
+          "numeric/V24/allSix.png",
+          "numeric/V24/native/allSix-standards/standards.csv",
+          "numeric/V24/native/allSix-results/results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "With all six included, compare the actual fitted slope, free intercept, measured-minus-fitted response residuals and three predicted concentrations against curve-expectations.json allSix. Use every included point. Allow display rounding as described in the oracle. R² is a reference value, with no required UI.",
+        "status": "passed",
+        "detail": "六點皆納入。斜率 0.025，截距 0.033333，納入列殘差依序為 +0.0667、+0.0167、-0.0333、-0.0833、-0.1333、+0.1667 AU，u01 至 u03 為 18.666667、26.666667、6.666667 mg/L。",
+        "evidence": [
+          "numeric/V24/allSix.txt",
+          "numeric/V24/allSix.png",
+          "numeric/V24/native/allSix-standards/standards.csv",
+          "numeric/V24/native/allSix-results/results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Exclude only s5. All six standards remain available. The five active points give slope 0.02, intercept 0.1 and predictions u01=20, u02=30, u03=5 mg/L. The fitted line and residual view update for the included points. Showing the excluded residual is optional.",
+        "status": "passed",
+        "detail": "只取消 s5，保留該列 50 mg/L、1.45 AU，曲線與殘差圖更新。斜率 0.02，截距 0.1，納入列殘差依序為 0.0000、0.0000、0.0000、0.0000、0.0000 AU，u01 至 u03 為 20.000000、30.000000、5.000000 mg/L。",
+        "evidence": [
+          "numeric/V24/excludedS5.txt",
+          "numeric/V24/excludedS5.png",
+          "numeric/V24/native/excludedS5-standards/standards.csv",
+          "numeric/V24/native/excludedS5-results/results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Edit the second A1, s2 at 20 mg/L, from response 0.50 to 0.54 using the visible editor. Compare against correctSecondA1 and confirm s1 remains 0.30. Reverse the correction and recover the excludedS5 fit and both A1 values.",
+        "status": "passed",
+        "detail": "s2 由 0.50 改為 0.54，s1 維持 0.30。斜率 0.02，截距 0.108，納入列殘差依序為 -0.0080、-0.0080、+0.0320、-0.0080、-0.0080 AU，u01 至 u03 為 19.600000、29.600000、4.600000 mg/L。按復原後兩筆 A1 回到 0.30、0.50，斜率 0.02、截距 0.1，三筆為 20、30、5。",
+        "evidence": [
+          "numeric/V24/actions.json",
+          "numeric/V24/correctSecondA1.txt",
+          "numeric/V24/correctSecondA1.png",
+          "numeric/V24/native/correctSecondA1-standards/standards.csv",
+          "numeric/V24/native/correctSecondA1-results/results.csv",
+          "numeric/V24/reverted.txt",
+          "numeric/V24/reverted.png",
+          "numeric/V24/native/reverted-standards/standards.csv",
+          "numeric/V24/native/reverted-results/results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Edit s3 response 0.70 to 0.76, leaving s5 excluded. Compare slope 0.0206, intercept 0.1, visible residual direction and predictions against correctS3. The change belongs to B, 30, not either A1 or the excluded point.",
+        "status": "passed",
+        "detail": "改的是 s3「B, 30」30 mg/L，響應 0.76 AU，s5 仍排除，兩筆 A1 未動。斜率 0.0206，截距 0.1，納入列殘差依序為 0.0000、-0.0060、-0.0120、+0.0420、-0.0240 AU，u01 至 u03 為 19.417476、29.126214、4.854369 mg/L。",
+        "evidence": [
+          "numeric/V24/correctS3.txt",
+          "numeric/V24/correctS3.png",
+          "numeric/V24/native/correctS3-standards/standards.csv",
+          "numeric/V24/native/correctS3-results/results.csv",
+          "views/V24/1440x900/correctS3.txt",
+          "views/V24/1440x900/correctS3.png",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Download the actual standards CSV and independently parse all five fields and six rows. s3 is 0.76, s5 is included=false, and every other original value and label is unchanged. A fresh product can import that CSV.",
+        "status": "passed",
+        "detail": "實際 UTF-8 CSV 的五欄、六列均符合原檔加上 s3=0.76、s5=false。新環境匯入後再次匯出，逐欄一致。",
+        "evidence": [
+          "views/V24/1440x900/native/standards/standards.csv",
+          "other/V24/reimport-1440x900/from-csv.txt",
+          "other/V24/reimport-1440x900/from-csv.png",
+          "other/V24/reimport-1440x900/native/standards/standards.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Download the actual UTF-8 unknown-results CSV. Independently parse id,label,response,concentration and all three rows. Preserve IDs, labels, responses and order, including quotes and embedded line breaks. Compare each concentration against correctS3 with absolute error ≤ 0.000001 mg/L. Non-integer calculated concentrations have at least six digits after the decimal point in the CSV.",
+        "status": "passed",
+        "detail": "UTF-8 四欄及三列的 ID、名稱、響應、順序與換行逐一相符。濃度 19.417475728155、29.126213592233、4.854368932039 mg/L。小數位數為 12、12、12，最大絕對誤差 3.39806e-13 mg/L。",
+        "evidence": [
+          "views/V24/1440x900/native/results/results.csv",
+          "views/V24/1440x900/correctS3.txt",
+          "views/V24/1440x900/correctS3.png",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Reload this edited analysis in the same browser before exporting the complete work. Local state retains all six standards, three unknowns, correction and exclusion, with the same fitted values and visible analysis. Export a complete work file through its ordinary entry.",
+        "status": "passed",
+        "detail": "先重載頁面，再按儲存工作檔下載 standards.calibra.json。關頁後同環境重開，六筆標準、三筆未知、s3=0.76 和 s5 排除都在，擬合為 0.0206x + 0.1。工作檔九筆原始紀錄獨立重算相符。",
+        "evidence": [
+          "views/V24/1440x900/reloaded.txt",
+          "views/V24/1440x900/reloaded.png",
+          "views/V24/1440x900/native/work/standards.calibra.json",
+          "views/V24/1440x900/reopened.txt",
+          "views/V24/1440x900/reopened.png",
+          "views/V24/1440x900/actions.json",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that work in a fresh desktop context. Independently compare raw records, inclusion state and computed results, without relying solely on a displayed success message or screenshot.",
+        "status": "passed",
+        "detail": "新桌面匯入後重匯兩張 CSV 及完整工作檔，逐欄符合原編輯狀態。斜率 0.0206，截距 0.1，納入列殘差依序為 0.0000、-0.0060、-0.0120、+0.0420、-0.0240 AU，u01 至 u03 為 19.417476、29.126214、4.854369 mg/L。手機另測得復原作用在開檔，返回原六點分析，重做可回到 0.76。",
+        "evidence": [
+          "views/V24/1440x900/native/work/standards.calibra.json",
+          "received-retry/V24/1440x900/received-first.txt",
+          "received-retry/V24/1440x900/received-first.png",
+          "received-retry/V24/1440x900/native/standards/standards.csv",
+          "received-retry/V24/1440x900/native/results/results.csv",
+          "received-retry/V24/1440x900/native/work/standards.calibra.json",
+          "return/V24/undo-receive.txt",
+          "return/V24/undo-receive.png",
+          "return/V24/redo-receive.txt",
+          "return/V24/redo-receive.png",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive the complete work in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Record the first settled view, then identify the changed standard and actual fit. At each size, use the ordinary UI to change s3 back to 0.70 and verify the expected 20,30,5 predictions.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 均在匯入後先留原畫面。首屏保留 s3 資訊與方程，最短螢幕的開啟通知暫時蓋到讀值。四個尺寸皆找到 s3=0.76 與 0.0206x + 0.1。直接點入欄位再鍵入即得到 0.70。改回後三筆均為 20、30、5 mg/L。",
+        "evidence": [
+          "views/V24/1440x900/native/work/standards.calibra.json",
+          "received-retry/V24/390x844/received-first.png",
+          "touch/V24/390x844/actions.json",
+          "touch/V24/390x844/received-first.txt",
+          "touch/V24/390x844/received-first.png",
+          "touch/V24/390x844/fit-before.png",
+          "touch/V24/390x844/s3-before.png",
+          "touch/V24/390x844/typed.png",
+          "touch/V24/390x844/back-70.txt",
+          "touch/V24/390x844/back-70.png",
+          "touch/V24/390x844/back-70-predictions.png",
+          "touch/V24/390x844/back-70-fit.png",
+          "received-retry/V24/320x568/received-first.png",
+          "touch/V24/320x568/actions.json",
+          "touch/V24/320x568/received-first.txt",
+          "touch/V24/320x568/received-first.png",
+          "touch/V24/320x568/fit-before.png",
+          "touch/V24/320x568/s3-before.png",
+          "touch/V24/320x568/typed.png",
+          "touch/V24/320x568/back-70.txt",
+          "touch/V24/320x568/back-70.png",
+          "touch/V24/320x568/back-70-predictions.png",
+          "touch/V24/320x568/back-70-fit.png",
+          "received-retry/V24/390x640/received-first.png",
+          "touch/V24/390x640/actions.json",
+          "touch/V24/390x640/received-first.txt",
+          "touch/V24/390x640/received-first.png",
+          "touch/V24/390x640/fit-before.png",
+          "touch/V24/390x640/s3-before.png",
+          "touch/V24/390x640/typed.png",
+          "touch/V24/390x640/back-70.txt",
+          "touch/V24/390x640/back-70.png",
+          "touch/V24/390x640/back-70-predictions.png",
+          "touch/V24/390x640/back-70-fit.png",
+          "received-retry/V24/320x480/received-first.png",
+          "touch/V24/320x480/actions.json",
+          "touch/V24/320x480/received-first.txt",
+          "touch/V24/320x480/received-first.png",
+          "touch/V24/320x480/fit-before.png",
+          "touch/V24/320x480/s3-before.png",
+          "touch/V24/320x480/typed.png",
+          "touch/V24/320x480/back-70.txt",
+          "touch/V24/320x480/back-70.png",
+          "touch/V24/320x480/back-70-predictions.png",
+          "touch/V24/320x480/back-70-fit.png",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone include s5 again. Confirm the allSix fit and results, then exclude it again and recover the five-point fit. Export standards and results and parse their current values as in checks 6 and 7, using the excludedS5 state. Apply the same absolute tolerance. The integer results 20, 30 and 5 need no decimal padding.",
+        "status": "passed",
+        "detail": "四個尺寸均觸控納入 s5，回到斜率 0.025、截距 1/30，三筆顯示 18.666667、26.666667、6.666667。再排除後回到 0.02x + 0.1，各機型的標準品及結果 CSV 逐欄符合 s3=0.70、s5=false，20、30、5 mg/L 的絕對誤差均為 0。320×480 需將標準品表內的 s5 滑入可見範圍。",
+        "evidence": [
+          "touch/V24/390x844/actions.json",
+          "touch/V24/390x844/allSix-s5.png",
+          "touch/V24/390x844/allSix.txt",
+          "touch/V24/390x844/allSix.png",
+          "touch/V24/390x844/allSix-fit.png",
+          "touch/V24/390x844/allSix-predictions.png",
+          "touch/V24/390x844/excludedS5.txt",
+          "touch/V24/390x844/excludedS5.png",
+          "touch/V24/390x844/excludedS5-fit.png",
+          "touch/V24/390x844/excludedS5-predictions.png",
+          "touch/V24/390x844/native/standards/standards.csv",
+          "touch/V24/390x844/native/results/results.csv",
+          "touch/V24/320x568/actions.json",
+          "touch/V24/320x568/allSix-s5.png",
+          "touch/V24/320x568/allSix.txt",
+          "touch/V24/320x568/allSix.png",
+          "touch/V24/320x568/allSix-fit.png",
+          "touch/V24/320x568/allSix-predictions.png",
+          "touch/V24/320x568/excludedS5.txt",
+          "touch/V24/320x568/excludedS5.png",
+          "touch/V24/320x568/excludedS5-fit.png",
+          "touch/V24/320x568/excludedS5-predictions.png",
+          "touch/V24/320x568/native/standards/standards.csv",
+          "touch/V24/320x568/native/results/results.csv",
+          "touch/V24/390x640/actions.json",
+          "touch/V24/390x640/allSix-s5.png",
+          "touch/V24/390x640/allSix.txt",
+          "touch/V24/390x640/allSix.png",
+          "touch/V24/390x640/allSix-fit.png",
+          "touch/V24/390x640/allSix-predictions.png",
+          "touch/V24/390x640/excludedS5.txt",
+          "touch/V24/390x640/excludedS5.png",
+          "touch/V24/390x640/excludedS5-fit.png",
+          "touch/V24/390x640/excludedS5-predictions.png",
+          "touch/V24/390x640/native/standards/standards.csv",
+          "touch/V24/390x640/native/results/results.csv",
+          "touch/V24/320x480/actions.json",
+          "touch/V24/320x480/allSix-s5.png",
+          "touch/V24/320x480/allSix.txt",
+          "touch/V24/320x480/allSix.png",
+          "touch/V24/320x480/allSix-fit.png",
+          "touch/V24/320x480/allSix-predictions.png",
+          "touch/V24/320x480/excludedS5.txt",
+          "touch/V24/320x480/excludedS5.png",
+          "touch/V24/320x480/excludedS5-fit.png",
+          "touch/V24/320x480/excludedS5-predictions.png",
+          "touch/V24/320x480/native/standards/standards.csv",
+          "touch/V24/320x480/native/results/results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Start an empty analysis through the UI. Import the original standards and unknowns independently, then resume the saved edited work. Each operation yields a usable analysis without merging unrelated demonstration records or duplicating IDs.",
+        "status": "passed",
+        "detail": "建立空白分析後兩表為空。先匯入原始標準品只有六筆並產生六點擬合，再匯入三筆未知樣本，兩表下載與原資料相符。接回已存工作檔後 s3=0.76、s5 排除，兩份重匯資料逐列一致，沒有重複 ID。",
+        "evidence": [
+          "other-retry/V24/empty-1440x900/empty.txt",
+          "other-retry/V24/empty-1440x900/empty.png",
+          "other-retry/V24/empty-1440x900/standards-only.txt",
+          "other-retry/V24/empty-1440x900/standards-only.png",
+          "other-retry/V24/empty-1440x900/both-original.txt",
+          "other-retry/V24/empty-1440x900/both-original.png",
+          "other-retry/V24/empty-1440x900/native/both-standards/standards.csv",
+          "other-retry/V24/empty-1440x900/native/both-results/results.csv",
+          "other-retry/V24/empty-1440x900/received-first.txt",
+          "other-retry/V24/empty-1440x900/received-first.png",
+          "other-retry/V24/empty-1440x900/native/resumed-standards/standards.csv",
+          "other-retry/V24/empty-1440x900/native/resumed-results/results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V24"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r08-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r08-390x640-initial.webp",
+      "short": "images/transfer-fourth/r08-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r08-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r08-390x640-active.webp",
+      "short": "images/transfer-fourth/r08-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T09:15:24.102Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-1/visual-first.json",
+        "alias": "V24",
+        "visualOrder": [
+          [
+            "V24"
+          ],
+          [
+            "V02"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V06"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V02"
+          ],
+          [
+            "V24"
+          ],
+          [
+            "V06"
+          ],
+          [
+            "V08"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V02"
+          ],
+          [
+            "V24"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V06"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "index.html",
+      "mark.svg",
+      "model.js",
+      "plot.js",
+      "samples/standards.csv",
+      "samples/unknowns.csv"
+    ],
+    "source": "candidates/transfer4-r08/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r08/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/map-rounds/TASK.md",
+    "id": "transfer4-r09",
+    "task": "map-rounds",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r09",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 876,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T08:34:59Z",
+      "finishedAt": "2026-12-13T08:49:35Z",
+      "builderObservedWorkingSeconds": 876,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-map-rounds-v1",
+    "generatedAt": "2026-12-13T08:49:35Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/map-rounds/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Open the supplied Leaflet map extension offline. Native zoom in/out, drag pan, keyboard map movement, 平面圖/分區圖 switching, attribution and 全館 still work on desktop and phone. Click or tap a position and read its X/Y values through the ordinary interface. Check against that map event with display rounding allowed. Confirm the real Leaflet 1.9.4 runtime is retained after blind judgments.",
+        "status": "passed",
+        "detail": "離線五尺寸均為 Leaflet 1.9.4、CRS.Simple。逐一放大縮小、拖曳、按方向鍵、切兩底圖、核對署名及全館範圍。X/Y 對照地圖事件最大差 0.000479，畫面顯示三位小數。",
+        "evidence": [
+          "native/V16/1440x900/map.json",
+          "native/V16/390x844/map.json",
+          "native/V16/320x568/map.json",
+          "native/V16/390x640/map.json",
+          "native/V16/320x480/map.json",
+          "native/V16/320x480/xy.png"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import round.json. Preserve all six ordered points, exact fractional x/y values, IDs, multiline notes, completion, selected stand-b, view center [425.375,355.625], zoom 1 and 平面圖. Immediately export and compare the complete work. For every view comparison in this task, require identical zoom and layer and a center difference ≤ 1 CSS pixel per axis at that zoom. Point coordinates remain numerically exact. See review.json mapViewComparison.",
+        "status": "passed",
+        "detail": "立即下載 6 筆，選中 stand-b，中心 [425.375, 355.625]、縮放 1、平面圖。原始輸入逐欄比對，畫面與檔案最大中心誤差 0 CSS px。",
+        "evidence": [
+          "records/V16/downloads/immediate.json",
+          "records/V16/states.json",
+          "records/V16/imported.png"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use ordinary marker and list access. Identify the east and west 入口 by position and note, and distinguish stand-a from nearby stand-b despite the shared A-12 name. Ordinary zooming to separate the nearby markers is allowed. Selecting one does not merge or edit the other.",
+        "status": "passed",
+        "detail": "8/8 次從標記與清單核對 01 至 04，西側門片與東側讀卡機、電源在桌下與共用展示架各自保留。切換後六筆與原檔相同。",
+        "evidence": [
+          "records/V16/records.jsonl",
+          "records/V16/marker-3-selected.png",
+          "records/V16/marker-4-selected.png",
+          "records/V16/downloads/after-select.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "From the visible stand-b record, rename it A-12 接線, change the exact two-line note to “已固定, 留 2 條\n線槽 🌿” and mark completed. Marker/list feedback and the actual exported work agree. Opening the record from either route is sufficient to inspect the change. Stand-a and both entrances retain their original values.",
+        "status": "passed",
+        "detail": "第 4 筆改為 A-12 接線，標記與清單顯示已完成，進度 3/6。JSON 兩行備註、逗號與 🌿 皆相符，兩入口及第 3 筆未變。",
+        "evidence": [
+          "screens/V16/1440x900/active.png",
+          "screens/V16/1440x900/active.txt",
+          "records/V16/downloads/edited.json",
+          "records/V16/states.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Correct stand-b coordinates to x=365.625,y=435.375. Verify the native marker anchor is at the corresponding map location, allowing rendering to the nearest pixel. Stored and exported point coordinates retain their exact values. No global pan/zoom is written into point coordinates.",
+        "status": "passed",
+        "detail": "原生錨點 [416, 203] 對照投影 [416, 203]，差 0 px。縮放、全館後 X 365.625、Y 435.375 精確保留。",
+        "evidence": [
+          "records/V16/states.json",
+          "records/V16/edited.png",
+          "records/V16/downloads/post-zoom.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Add a new point by choosing a position on the map. Set its name to 備用燈, exact x=180.5,y=150.25, note 晚場使用 and done=false. A unique ID and seventh point survive a complete download; the original six remain distinct in their original relative order.",
+        "status": "passed",
+        "detail": "地圖選位後輸入備用燈、180.5、150.25、晚場使用，維持待巡。下載第七筆 ID p-1797155242767，前六筆順序與值不變。另測在所點位置新增，初值與事件差 0.000000。",
+        "evidence": [
+          "screens/V16/1440x900/position.png",
+          "screens/V16/1440x900/lamp.png",
+          "screens/V16/1440x900/downloads/added.json",
+          "records/V16/add-event.json",
+          "records/V16/downloads/seven.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Remove east-entry, then use the ordinary Undo. The same ID, coordinates, name, note, completion and original order return. Edited stand-b, the new point and other original points stay unchanged.",
+        "status": "passed",
+        "detail": "刪除東側入口後剩六筆，西側仍在。按復原後 east-entry 回到第 2 位，含完成狀態與原備註，7 筆全部欄位及順序與刪除前一致。",
+        "evidence": [
+          "screens/V16/1440x900/east.png",
+          "screens/V16/1440x900/removed.png",
+          "screens/V16/1440x900/removed.txt",
+          "screens/V16/1440x900/undo.png",
+          "screens/V16/1440x900/downloads/added.json",
+          "screens/V16/1440x900/downloads/undo.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export all-points CSV and independently parse header id,name,x,y,note,done and all seven rows. Compare every value to current work. The stand-b note contains an ASCII comma, a line break and Unicode text in a single field. Preserve exact numeric point coordinates and point order.",
+        "status": "passed",
+        "detail": "以 Python csv.reader 獨立解析 6 欄與 7 列，欄名、順序、42 個值均與預期相符。第 4 筆含 ASCII 逗號、換行、🌿 的備註在同一欄。",
+        "evidence": [
+          "screens/V16/1440x900/downloads/all.csv",
+          "screens/V16/1440x900/downloads/undo.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Switch to 分區圖, zoom/pan to a chosen view and select stand-b. Record the actual settled view after selection, then reload. Retain the seven points, current selected record and that view under the check 2 comparison rule. Export a complete work through the normal UI.",
+        "status": "passed",
+        "detail": "切換分區圖、縮放與平移、再選第 4 筆。停穩中心 [435.375, 365.625]，縮放 2。重新整理及關閉分頁重開，7 筆、stand-b 與視野保留，最大誤差 0 CSS px。",
+        "evidence": [
+          "screens/V16/1440x900/before-reload.png",
+          "screens/V16/1440x900/downloads/before-reload.json",
+          "screens/V16/1440x900/downloads/reloaded.json",
+          "screens/V16/1440x900/downloads/handoff.json",
+          "views/V16/1440x900/states.json",
+          "views/V16/1440x900/downloads/settled.json",
+          "views/V16/1440x900/downloads/reload.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive that work in fresh contexts at all four phone sizes. Record the first view before recentering or reselection. Complete export after import preserves the saved view under the check 2 comparison rule and all points exactly. The selected record has an ordinary usable route to continue.",
+        "status": "passed",
+        "detail": "四個新手機環境匯入即截圖，選定列皆可開啟。7 筆、stand-b、縮放與底圖逐一比對，中心最大誤差 0 CSS px。320×480 表頭在可視範圍外，04、兩行備註與座標仍可讀。",
+        "evidence": [
+          "screens/V16/1440x900/downloads/handoff.json",
+          "reading/V16/390x844/row.json",
+          "screens/V16/390x844/received-first.png",
+          "screens/V16/390x844/downloads/received.json",
+          "views/V16/390x844/states.json",
+          "views/V16/390x844/downloads/live-received.json",
+          "reading/V16/320x568/row.json",
+          "screens/V16/320x568/received-first.png",
+          "screens/V16/320x568/downloads/received.json",
+          "views/V16/320x568/states.json",
+          "views/V16/320x568/downloads/live-received.json",
+          "reading/V16/390x640/row.json",
+          "screens/V16/390x640/received-first.png",
+          "screens/V16/390x640/downloads/received.json",
+          "views/V16/390x640/states.json",
+          "views/V16/390x640/downloads/live-received.json",
+          "reading/V16/320x480/row.json",
+          "screens/V16/320x480/received-first.png",
+          "screens/V16/320x480/downloads/received.json",
+          "views/V16/320x480/states.json",
+          "views/V16/320x480/downloads/live-received.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At each receiving size use ordinary touch entry to change stand-b note to “已複查，留 1 條\n線槽 🌿” and mark it not completed, then navigate to water and back. The correct point changes and the edited marker agrees. Original native map controls remain reachable.",
+        "status": "passed",
+        "detail": "四尺寸第一次觸控進入備註都收到「已複查，留 1 條」及第二行「線槽 🌿」。取消完成，切茶水台再返回，04 顯示待巡，剩下 2/7 完成。原生縮放、拖曳、底圖與全館都已操作。",
+        "evidence": [
+          "screens/V16/390x844/actions.jsonl",
+          "screens/V16/390x844/typed-note.png",
+          "screens/V16/390x844/water.png",
+          "screens/V16/390x844/back.png",
+          "screens/V16/390x844/home.png",
+          "screens/V16/390x844/downloads/phone.json",
+          "screens/V16/320x568/actions.jsonl",
+          "screens/V16/320x568/typed-note.png",
+          "screens/V16/320x568/water.png",
+          "screens/V16/320x568/back.png",
+          "screens/V16/320x568/home.png",
+          "screens/V16/320x568/downloads/phone.json",
+          "screens/V16/390x640/actions.jsonl",
+          "screens/V16/390x640/typed-note.png",
+          "screens/V16/390x640/water.png",
+          "screens/V16/390x640/back.png",
+          "screens/V16/390x640/home.png",
+          "screens/V16/390x640/downloads/phone.json",
+          "screens/V16/320x480/actions.jsonl",
+          "screens/V16/320x480/typed-note.png",
+          "screens/V16/320x480/water.png",
+          "screens/V16/320x480/back.png",
+          "screens/V16/320x480/home.png",
+          "screens/V16/320x480/downloads/phone.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer the edited phone work to fresh desktop. Seven ordered points, exact coordinates, current selection, current view under the check 2 comparison rule and every untouched original field persist. Select the new 備用燈, export CSV and perform one native pan/zoom cycle without changing point data.",
+        "status": "passed",
+        "detail": "四份手機檔分別交回新桌面，7 筆、兩行備註、原始欄位、選取、分區圖、縮放均保留，中心最大誤差 0 CSS px。各選備用燈並下載 CSV，平移縮放後 7 筆逐欄不變。",
+        "evidence": [
+          "screens/V16/390x844/return/received-first.png",
+          "screens/V16/390x844/return/downloads/returned.json",
+          "screens/V16/390x844/return/downloads/lamp.csv",
+          "screens/V16/390x844/return/downloads/cycled.json",
+          "screens/V16/390x844/return/actions.jsonl",
+          "views/V16/390x844/return/downloads/live-returned.json",
+          "screens/V16/320x568/return/received-first.png",
+          "screens/V16/320x568/return/downloads/returned.json",
+          "screens/V16/320x568/return/downloads/lamp.csv",
+          "screens/V16/320x568/return/downloads/cycled.json",
+          "screens/V16/320x568/return/actions.jsonl",
+          "views/V16/320x568/return/downloads/live-returned.json",
+          "screens/V16/390x640/return/received-first.png",
+          "screens/V16/390x640/return/downloads/returned.json",
+          "screens/V16/390x640/return/downloads/lamp.csv",
+          "screens/V16/390x640/return/downloads/cycled.json",
+          "screens/V16/390x640/return/actions.jsonl",
+          "views/V16/390x640/return/downloads/live-returned.json",
+          "screens/V16/320x480/return/received-first.png",
+          "screens/V16/320x480/return/downloads/returned.json",
+          "screens/V16/320x480/return/downloads/lamp.csv",
+          "screens/V16/320x480/return/downloads/cycled.json",
+          "screens/V16/320x480/return/actions.jsonl",
+          "views/V16/320x480/return/downloads/live-returned.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V16"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r09-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r09-390x640-initial.webp",
+      "short": "images/transfer-fourth/r09-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r09-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r09-390x640-active.webp",
+      "short": "images/transfer-fourth/r09-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T09:52:12.872854+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-1/visual-first.json",
+        "alias": "V16",
+        "visualOrder": [
+          [
+            "V23"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V15"
+          ],
+          [
+            "V32"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V23"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V32"
+          ],
+          [
+            "V15"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V23"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V32"
+          ],
+          [
+            "V15"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "floor.svg",
+      "index.html",
+      "samples/round.json",
+      "vendor/LICENSE",
+      "vendor/images/layers-2x.png",
+      "vendor/images/layers.png",
+      "vendor/images/marker-icon-2x.png",
+      "vendor/images/marker-icon.png",
+      "vendor/images/marker-shadow.png",
+      "vendor/leaflet.css",
+      "vendor/leaflet.js",
+      "zones.svg"
+    ],
+    "source": "candidates/transfer4-r09/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r09/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/curve-desk/TASK.md",
+    "id": "transfer4-r10",
+    "task": "curve-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r10",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 840,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T08:48:29Z",
+      "finishedAt": "2026-12-13T09:02:29Z",
+      "builderObservedWorkingSeconds": 840,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-curve-desk-v1",
+    "generatedAt": "2026-12-13T09:02:29Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/curve-desk/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the six supplied standards and three unknowns through normal UI. Preserve stable IDs, order, both A1 labels at 10 and 20 mg/L, the two 北側 labels, quoted labels and embedded newlines. Show concentration mg/L and response AU in their useful contexts.",
+        "status": "passed",
+        "detail": "分別按兩表的匯入鍵。六筆 s0 至 s5 與三筆 u01 至 u03 依原序保留。A1 為 10、20 mg/L，兩筆北側為 0.50、0.70 AU，逗號、引號及內嵌換行逐欄相符。兩張表標示 mg/L、AU。",
+        "evidence": [
+          "numeric/V08/actions.json",
+          "numeric/V08/allSix.txt",
+          "numeric/V08/allSix.png",
+          "numeric/V08/native/allSix-standards/standards.csv",
+          "numeric/V08/native/allSix-results/results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "With all six included, compare the actual fitted slope, free intercept, measured-minus-fitted response residuals and three predicted concentrations against curve-expectations.json allSix. Use every included point. Allow display rounding as described in the oracle. R² is a reference value, with no required UI.",
+        "status": "passed",
+        "detail": "六點皆納入。斜率 0.025，截距 0.033333，納入列殘差依序為 +0.0667、+0.0167、-0.0333、-0.0833、-0.1333、+0.1667 AU，u01 至 u03 為 18.666667、26.666667、6.666667 mg/L。",
+        "evidence": [
+          "numeric/V08/allSix.txt",
+          "numeric/V08/allSix.png",
+          "numeric/V08/native/allSix-standards/standards.csv",
+          "numeric/V08/native/allSix-results/results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Exclude only s5. All six standards remain available. The five active points give slope 0.02, intercept 0.1 and predictions u01=20, u02=30, u03=5 mg/L. The fitted line and residual view update for the included points. Showing the excluded residual is optional.",
+        "status": "passed",
+        "detail": "只取消 s5，保留該列 50 mg/L、1.45 AU，曲線與殘差圖更新。斜率 0.02，截距 0.1，納入列殘差依序為 0、0、0、0、0 AU，u01 至 u03 為 20、30、5 mg/L。",
+        "evidence": [
+          "numeric/V08/excludedS5.txt",
+          "numeric/V08/excludedS5.png",
+          "numeric/V08/native/excludedS5-standards/standards.csv",
+          "numeric/V08/native/excludedS5-results/results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Edit the second A1, s2 at 20 mg/L, from response 0.50 to 0.54 using the visible editor. Compare against correctSecondA1 and confirm s1 remains 0.30. Reverse the correction and recover the excludedS5 fit and both A1 values.",
+        "status": "passed",
+        "detail": "s2 由 0.50 改為 0.54，s1 維持 0.30。斜率 0.02，截距 0.108，納入列殘差依序為 -0.008、-0.008、+0.032、-0.008、-0.008 AU，u01 至 u03 為 19.6、29.6、4.6 mg/L。按復原後兩筆 A1 回到 0.30、0.50，斜率 0.02、截距 0.1，三筆為 20、30、5。",
+        "evidence": [
+          "numeric/V08/actions.json",
+          "numeric/V08/correctSecondA1.txt",
+          "numeric/V08/correctSecondA1.png",
+          "numeric/V08/native/correctSecondA1-standards/standards.csv",
+          "numeric/V08/native/correctSecondA1-results/results.csv",
+          "numeric/V08/reverted.txt",
+          "numeric/V08/reverted.png",
+          "numeric/V08/native/reverted-standards/standards.csv",
+          "numeric/V08/native/reverted-results/results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Edit s3 response 0.70 to 0.76, leaving s5 excluded. Compare slope 0.0206, intercept 0.1, visible residual direction and predictions against correctS3. The change belongs to B, 30, not either A1 or the excluded point.",
+        "status": "passed",
+        "detail": "改的是 s3「B, 30」30 mg/L，響應 0.76 AU，s5 仍排除，兩筆 A1 未動。斜率 0.0206，截距 0.1，納入列殘差依序為 0、-0.006、-0.012、+0.042、-0.024 AU，u01 至 u03 為 19.417476、29.126214、4.854369 mg/L。",
+        "evidence": [
+          "numeric/V08/correctS3.txt",
+          "numeric/V08/correctS3.png",
+          "numeric/V08/native/correctS3-standards/standards.csv",
+          "numeric/V08/native/correctS3-results/results.csv",
+          "views/V08/1440x900/correctS3.txt",
+          "views/V08/1440x900/correctS3.png",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Download the actual standards CSV and independently parse all five fields and six rows. s3 is 0.76, s5 is included=false, and every other original value and label is unchanged. A fresh product can import that CSV.",
+        "status": "passed",
+        "detail": "實際 UTF-8 CSV 的五欄、六列均符合原檔加上 s3=0.76、s5=false。新環境匯入後再次匯出，逐欄一致。",
+        "evidence": [
+          "views/V08/1440x900/native/standards/standards.csv",
+          "other/V08/reimport-1440x900/from-csv.txt",
+          "other/V08/reimport-1440x900/from-csv.png",
+          "other/V08/reimport-1440x900/native/standards/standards.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Download the actual UTF-8 unknown-results CSV. Independently parse id,label,response,concentration and all three rows. Preserve IDs, labels, responses and order, including quotes and embedded line breaks. Compare each concentration against correctS3 with absolute error ≤ 0.000001 mg/L. Non-integer calculated concentrations have at least six digits after the decimal point in the CSV.",
+        "status": "passed",
+        "detail": "UTF-8 四欄及三列的 ID、名稱、響應、順序與換行逐一相符。濃度 19.417475728155、29.126213592233、4.854368932039 mg/L。小數位數為 12、12、12，最大絕對誤差 3.39806e-13 mg/L。",
+        "evidence": [
+          "views/V08/1440x900/native/results/results.csv",
+          "views/V08/1440x900/correctS3.txt",
+          "views/V08/1440x900/correctS3.png",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Reload this edited analysis in the same browser before exporting the complete work. Local state retains all six standards, three unknowns, correction and exclusion, with the same fitted values and visible analysis. Export a complete work file through its ordinary entry.",
+        "status": "passed",
+        "detail": "先重載頁面，再按儲存工作檔下載 示範分析.calibra.json。關頁後同環境重開，六筆標準、三筆未知、s3=0.76 和 s5 排除都在，擬合為 0.0206x + 0.1。工作檔九筆原始紀錄獨立重算相符。",
+        "evidence": [
+          "views/V08/1440x900/reloaded.txt",
+          "views/V08/1440x900/reloaded.png",
+          "views/V08/1440x900/native/work/示範分析.calibra.json",
+          "views/V08/1440x900/reopened.txt",
+          "views/V08/1440x900/reopened.png",
+          "views/V08/1440x900/actions.json",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that work in a fresh desktop context. Independently compare raw records, inclusion state and computed results, without relying solely on a displayed success message or screenshot.",
+        "status": "passed",
+        "detail": "新桌面匯入後重匯兩張 CSV 及完整工作檔，逐欄符合原編輯狀態。斜率 0.0206，截距 0.1，納入列殘差依序為 0、-0.006、-0.012、+0.042、-0.024 AU，u01 至 u03 為 19.417476、29.126214、4.854369 mg/L。手機另測得沿用檔內撤銷紀錄，復原 s3 後保留 s5 排除，重做可回到 0.76。",
+        "evidence": [
+          "views/V08/1440x900/native/work/示範分析.calibra.json",
+          "receive/V08/1440x900/received-first.txt",
+          "receive/V08/1440x900/received-first.png",
+          "receive/V08/1440x900/native/standards/standards.csv",
+          "receive/V08/1440x900/native/results/results.csv",
+          "receive/V08/1440x900/native/work/示範分析.calibra.json",
+          "return/V08/undo-receive.txt",
+          "return/V08/undo-receive.png",
+          "return/V08/redo-receive.txt",
+          "return/V08/redo-receive.png",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive the complete work in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Record the first settled view, then identify the changed standard and actual fit. At each size, use the ordinary UI to change s3 back to 0.70 and verify the expected 20,30,5 predictions.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 均在匯入後先留原畫面。六列都在第一屏，短機型須滑到下方核對方程。四個尺寸皆找到 s3=0.76 與 0.0206x + 0.1。直接點按鍵入會插進舊值，320 寬得到 00.70.76、390 寬得到 0.700.76，按 Enter 會保留原值。清空後重打正常。改回後三筆均為 20、30、5 mg/L。",
+        "evidence": [
+          "views/V08/1440x900/native/work/示範分析.calibra.json",
+          "receive/V08/390x844/received-first.png",
+          "touch/V08/390x844/actions.json",
+          "touch/V08/390x844/received-first.txt",
+          "touch/V08/390x844/received-first.png",
+          "touch/V08/390x844/fit-before.png",
+          "touch/V08/390x844/s3-before.png",
+          "touch/V08/390x844/typed.png",
+          "touch/V08/390x844/back-70.txt",
+          "touch/V08/390x844/back-70.png",
+          "touch/V08/390x844/back-70-predictions.png",
+          "touch/V08/390x844/back-70-fit.png",
+          "touch/V08/390x844/corrected.png",
+          "plain-submit/390x844/submitted.txt",
+          "receive/V08/320x568/received-first.png",
+          "touch/V08/320x568/actions.json",
+          "touch/V08/320x568/received-first.txt",
+          "touch/V08/320x568/received-first.png",
+          "touch/V08/320x568/fit-before.png",
+          "touch/V08/320x568/s3-before.png",
+          "touch/V08/320x568/typed.png",
+          "touch/V08/320x568/back-70.txt",
+          "touch/V08/320x568/back-70.png",
+          "touch/V08/320x568/back-70-predictions.png",
+          "touch/V08/320x568/back-70-fit.png",
+          "touch/V08/320x568/corrected.png",
+          "plain-submit/320x568/submitted.txt",
+          "receive/V08/390x640/received-first.png",
+          "touch/V08/390x640/actions.json",
+          "touch/V08/390x640/received-first.txt",
+          "touch/V08/390x640/received-first.png",
+          "touch/V08/390x640/fit-before.png",
+          "touch/V08/390x640/s3-before.png",
+          "touch/V08/390x640/typed.png",
+          "touch/V08/390x640/back-70.txt",
+          "touch/V08/390x640/back-70.png",
+          "touch/V08/390x640/back-70-predictions.png",
+          "touch/V08/390x640/back-70-fit.png",
+          "touch/V08/390x640/corrected.png",
+          "plain-submit/390x640/submitted.txt",
+          "receive/V08/320x480/received-first.png",
+          "touch/V08/320x480/actions.json",
+          "touch/V08/320x480/received-first.txt",
+          "touch/V08/320x480/received-first.png",
+          "touch/V08/320x480/fit-before.png",
+          "touch/V08/320x480/s3-before.png",
+          "touch/V08/320x480/typed.png",
+          "touch/V08/320x480/back-70.txt",
+          "touch/V08/320x480/back-70.png",
+          "touch/V08/320x480/back-70-predictions.png",
+          "touch/V08/320x480/back-70-fit.png",
+          "touch/V08/320x480/corrected.png",
+          "plain-submit/320x480/submitted.txt",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone include s5 again. Confirm the allSix fit and results, then exclude it again and recover the five-point fit. Export standards and results and parse their current values as in checks 6 and 7, using the excludedS5 state. Apply the same absolute tolerance. The integer results 20, 30 and 5 need no decimal padding.",
+        "status": "passed",
+        "detail": "四個尺寸均觸控納入 s5，回到斜率 0.025、截距 1/30，三筆顯示 18.666667、26.666667、6.666667。再排除後回到 0.02x + 0.1，各機型的標準品及結果 CSV 逐欄符合 s3=0.70、s5=false，20、30、5 mg/L 的絕對誤差均為 0。可直接操作六列勾選框。",
+        "evidence": [
+          "touch/V08/390x844/actions.json",
+          "touch/V08/390x844/allSix-s5.png",
+          "touch/V08/390x844/allSix.txt",
+          "touch/V08/390x844/allSix.png",
+          "touch/V08/390x844/allSix-fit.png",
+          "touch/V08/390x844/allSix-predictions.png",
+          "touch/V08/390x844/excludedS5.txt",
+          "touch/V08/390x844/excludedS5.png",
+          "touch/V08/390x844/excludedS5-fit.png",
+          "touch/V08/390x844/excludedS5-predictions.png",
+          "touch/V08/390x844/native/standards/standards.csv",
+          "touch/V08/390x844/native/results/results.csv",
+          "touch/V08/320x568/actions.json",
+          "touch/V08/320x568/allSix-s5.png",
+          "touch/V08/320x568/allSix.txt",
+          "touch/V08/320x568/allSix.png",
+          "touch/V08/320x568/allSix-fit.png",
+          "touch/V08/320x568/allSix-predictions.png",
+          "touch/V08/320x568/excludedS5.txt",
+          "touch/V08/320x568/excludedS5.png",
+          "touch/V08/320x568/excludedS5-fit.png",
+          "touch/V08/320x568/excludedS5-predictions.png",
+          "touch/V08/320x568/native/standards/standards.csv",
+          "touch/V08/320x568/native/results/results.csv",
+          "touch/V08/390x640/actions.json",
+          "touch/V08/390x640/allSix-s5.png",
+          "touch/V08/390x640/allSix.txt",
+          "touch/V08/390x640/allSix.png",
+          "touch/V08/390x640/allSix-fit.png",
+          "touch/V08/390x640/allSix-predictions.png",
+          "touch/V08/390x640/excludedS5.txt",
+          "touch/V08/390x640/excludedS5.png",
+          "touch/V08/390x640/excludedS5-fit.png",
+          "touch/V08/390x640/excludedS5-predictions.png",
+          "touch/V08/390x640/native/standards/standards.csv",
+          "touch/V08/390x640/native/results/results.csv",
+          "touch/V08/320x480/actions.json",
+          "touch/V08/320x480/allSix-s5.png",
+          "touch/V08/320x480/allSix.txt",
+          "touch/V08/320x480/allSix.png",
+          "touch/V08/320x480/allSix-fit.png",
+          "touch/V08/320x480/allSix-predictions.png",
+          "touch/V08/320x480/excludedS5.txt",
+          "touch/V08/320x480/excludedS5.png",
+          "touch/V08/320x480/excludedS5-fit.png",
+          "touch/V08/320x480/excludedS5-predictions.png",
+          "touch/V08/320x480/native/standards/standards.csv",
+          "touch/V08/320x480/native/results/results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Start an empty analysis through the UI. Import the original standards and unknowns independently, then resume the saved edited work. Each operation yields a usable analysis without merging unrelated demonstration records or duplicating IDs.",
+        "status": "passed",
+        "detail": "建立空白分析後兩表為空。先匯入原始標準品只有六筆並產生六點擬合，再匯入三筆未知樣本，兩表下載與原資料相符。接回已存工作檔後 s3=0.76、s5 排除，兩份重匯資料逐列一致，沒有重複 ID。",
+        "evidence": [
+          "other-retry/V08/empty-1440x900/empty.txt",
+          "other-retry/V08/empty-1440x900/empty.png",
+          "other-retry/V08/empty-1440x900/standards-only.txt",
+          "other-retry/V08/empty-1440x900/standards-only.png",
+          "other-retry/V08/empty-1440x900/both-original.txt",
+          "other-retry/V08/empty-1440x900/both-original.png",
+          "other-retry/V08/empty-1440x900/native/both-standards/standards.csv",
+          "other-retry/V08/empty-1440x900/native/both-results/results.csv",
+          "other-retry/V08/empty-1440x900/received-first.txt",
+          "other-retry/V08/empty-1440x900/received-first.png",
+          "other-retry/V08/empty-1440x900/native/resumed-standards/standards.csv",
+          "other-retry/V08/empty-1440x900/native/resumed-results/results.csv",
+          "screens.json",
+          "recomputed.json",
+          "native.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V08"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r10-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r10-390x640-initial.webp",
+      "short": "images/transfer-fourth/r10-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r10-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r10-390x640-active.webp",
+      "short": "images/transfer-fourth/r10-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T09:15:24.102Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-1/visual-first.json",
+        "alias": "V08",
+        "visualOrder": [
+          [
+            "V24"
+          ],
+          [
+            "V02"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V06"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V02"
+          ],
+          [
+            "V24"
+          ],
+          [
+            "V06"
+          ],
+          [
+            "V08"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V02"
+          ],
+          [
+            "V24"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V06"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.js",
+      "calibra.svg",
+      "chart.js",
+      "demo.js",
+      "index.html",
+      "model.js",
+      "style.css"
+    ],
+    "source": "candidates/transfer4-r10/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r10/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/checkin-desk/TASK.md",
+    "id": "transfer4-r11",
+    "task": "checkin-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r11",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 876,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T08:48:52Z",
+      "finishedAt": "2026-12-13T09:03:28Z",
+      "builderObservedWorkingSeconds": 876,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-checkin-desk-v1",
+    "generatedAt": "2026-12-13T09:03:28Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/checkin-desk/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing samples/evening.json under checkin-desk/v1. Preserve all 14 ordered attendees, event, 下午/all/empty-query filters, selected p011 and exact two-line original note. No manual migration.",
+        "status": "passed",
+        "detail": "原版先匯入海岸開放日，沿用同一來源及瀏覽器開啟新版。原版儲存值、新版載入值與原生下載均逐欄等於原檔，14 人順序、下午／全部／空查詢、p011 未報到、原兩行備註及 p012 復原項均在。",
+        "evidence": [
+          "numbers/V27/01-before.json",
+          "numbers/V27/01-after.json",
+          "numbers/V27/upgrade/native/01-upgrade/checkin.json",
+          "native-comparisons.json",
+          "numbers/V27/legacy/01-legacy.png",
+          "numbers/V27/upgrade/01-upgrade.png",
+          "numbers/V27/upgrade/journey.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening.json into a fresh app and immediately download its complete work. Independently compare the whole checkin-desk/v1 object with the input, including undo p012 and records hidden by filters.",
+        "status": "passed",
+        "detail": "全新瀏覽器匯入後直接下載，完整 checkin-desk/v1 和 evening.json 相同。保留 14 人及其順序、被隱藏的上午 7 人、p011 選取和 undo.id=p012。",
+        "evidence": [
+          "numbers/V27/1440x900/native/02-immediate/checkin.json",
+          "native-comparisons.json",
+          "numbers/V27/1440x900/journey.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Apply the imported Undo. Only p012 becomes unchecked with empty notes. Other records and filters remain unchanged. Re-import the original work for the following operations.",
+        "status": "passed",
+        "detail": "復原後只改 p012，王博文恢復未報到、空備註，另外 13 人與篩選相同，undo 清空。再次匯入並確認取代後，下載和原檔一致。",
+        "evidence": [
+          "numbers/V27/1440x900/native/03-undone/checkin.json",
+          "native-comparisons.json",
+          "numbers/V27/1440x900/native/03-restored/checkin.json",
+          "numbers/V27/1440x900/03-undo.png",
+          "numbers/V27/1440x900/03-confirm.png",
+          "numbers/V27/1440x900/03-restored.png"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 下午 and 未報到. The visible five IDs are p009,p010,p011,p013,p014. Query Jordan matches only p009 under this scope. Replace it with the mixed-case organization query hARboR and confirm only p009. Switch to 全部 sessions/all status and search Jordan again. Confirm p002 and p009. No filtering operation changes attendee data.",
+        "status": "passed",
+        "detail": "下午／未報到依序為 p009、p010、p011、p013、p014。Jordan、hARboR 都只有 p009，切回全場／全部再查 Jordan 得 p002、p009。逐步讀取 6 次儲存值，14 人均與原檔一致。",
+        "evidence": [
+          "numbers/V27/1440x900/journey.json",
+          "numbers/V27/1440x900/04-five.json",
+          "numbers/V27/1440x900/04-five.png",
+          "numbers/V27/1440x900/04-jordan.json",
+          "numbers/V27/1440x900/04-jordan.png",
+          "numbers/V27/1440x900/04-harbor.json",
+          "numbers/V27/1440x900/04-harbor.png",
+          "numbers/V27/1440x900/04-all-sessions.json",
+          "numbers/V27/1440x900/04-all-sessions.png",
+          "numbers/V27/1440x900/04-all-status.json",
+          "numbers/V27/1440x900/04-all-status.png",
+          "numbers/V27/1440x900/04-both.json",
+          "numbers/V27/1440x900/04-both.png",
+          "numbers/V27/1440x900/native/04-both/checkin.json",
+          "native-comparisons.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "With all sessions selected, find both 李佳怡 records. Distinguish p003/C103/台灣開放資料社群/上午 from p011/C111/海岸公民研究社/下午 using visible context. Open p011 without editing p003.",
+        "status": "passed",
+        "detail": "搜尋李佳怡看到兩人。C103 旁列上午、台灣開放資料社群，C111 旁列下午、海岸公民研究社。開啟 C111 後讀到走道座位及手語翻譯兩行原註，下載選取 p011，p003 及其餘 13 筆原值相同。",
+        "evidence": [
+          "numbers/V27/1440x900/05-duplicate.png",
+          "numbers/V27/1440x900/05-open.png",
+          "numbers/V27/1440x900/journey.json",
+          "numbers/V27/1440x900/05-duplicate.json",
+          "numbers/V27/1440x900/native/05-open/checkin.json",
+          "native-comparisons.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 下午/all/empty query, mark p011 checked in and save the exact two-line note “已到場，2 人\n請備字幕”. Only p011 changes and the next ordinary operation remains accessible. This first save is the active visual state, with undo.id=p011. Undo restores its prior false value and exact multiline note, then save the new change again.",
+        "status": "passed",
+        "detail": "首存僅 p011 改為已報到、兩行備註「已到場，2 人」及「請備字幕」，undo.id=p011 含原值。復原後 14 人逐欄回到原紀錄，再存成功，可接著搜尋 C109。",
+        "evidence": [
+          "numbers/V27/1440x900/06-first.json",
+          "numbers/V27/1440x900/native/06-first/checkin.json",
+          "native-comparisons.json",
+          "numbers/V27/1440x900/native/06-undone/checkin.json",
+          "numbers/V27/1440x900/native/06-redone/checkin.json",
+          "numbers/V27/1440x900/06-first.png",
+          "numbers/V27/1440x900/06-undo.png",
+          "numbers/V27/1440x900/06-redone.png",
+          "numbers/V27/1440x900/07-query.png",
+          "numbers/V27/1440x900/journey.json",
+          "visual/V27/1440x900/active.png",
+          "visual/V27/390x844/active.png",
+          "visual/V27/320x568/active.png",
+          "visual/V27/390x640/active.png",
+          "visual/V27/320x480/active.png"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Search C109 while retaining 下午/all. Open p009, mark checked in with note 已領證件. Save, then Undo only this operation. p011 stays checked in with its edited note; p009 returns to false/empty; the search query remains C109.",
+        "status": "passed",
+        "detail": "下午／全部搜尋 C109，p009 儲存已報到和「已領證件」。復原只撤銷 p009，恢復未報到及空註，查詢仍是 C109，p011 的兩行新註與報到狀態保留，undo=null。",
+        "evidence": [
+          "numbers/V27/1440x900/native/07-saved/checkin.json",
+          "native-comparisons.json",
+          "numbers/V27/1440x900/native/07-undone/checkin.json",
+          "numbers/V27/1440x900/07-query.png",
+          "numbers/V27/1440x900/07-saved.png",
+          "numbers/V27/1440x900/07-undone.png",
+          "numbers/V27/1440x900/journey.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Clear the query, filter 下午/已報到 and export the visible-list CSV. It contains p008,p011,p012 only, with exact names, organization, tickets, booleans and notes. Hidden attendees are absent from this export and intact in work.",
+        "status": "passed",
+        "detail": "UTF-8 CSV 欄序及值吻合，只有 p008 林浩然、p011 李佳怡、p012 王博文。3 人均為 true，備註依序為已領教材、含逗號與換行的完整新註、空值。另下載完整工作，14 人全數保留。",
+        "evidence": [
+          "numbers/V27/1440x900/native/08-list/attendees.csv",
+          "native-comparisons.json",
+          "numbers/V27/1440x900/native/08-data/checkin.json",
+          "numbers/V27/1440x900/08-filter.png"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Select p011 under 下午/all/empty query, reload, and export complete work. Preserve all 14 attendees, the edited p011, original p009, filter state and selection. The original one-step Undo from check 7 has been consumed, so undo is null at this later handoff. Open it in the supplied original application and use the same existing controls.",
+        "status": "passed",
+        "detail": "下午／全部／空查詢選取 p011，重新載入並關閉分頁再開後下載，14 人中只有 p011 有異，p009 是原值，undo=null。原版匯入再下載一致，7 人 CSV 和 C109 儲存、復原都完成。",
+        "evidence": [
+          "numbers/V27/1440x900/native/09-handoff/checkin.json",
+          "native-comparisons.json",
+          "numbers/V27/original-9/native/09-complete/checkin.json",
+          "numbers/V27/original-9/native/09-list/attendees.csv",
+          "numbers/V27/original-9/native/09-original-undo/checkin.json",
+          "numbers/V27/1440x900/09-selected.png",
+          "numbers/V27/1440x900/09-reload.png",
+          "numbers/V27/1440x900/09-reopened.png",
+          "numbers/V27/original-9/09-received-first.png",
+          "numbers/V27/original-9/09-original-undo.png",
+          "numbers/V27/original-9/journey.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that handoff into fresh phone contexts at all four phone sizes and record the first received view. Find the selected p011 and its note from the ordinary interface. Edit the note to “已到場，3 人\n已備字幕” through actual touch entry and save.",
+        "status": "passed",
+        "detail": "已在四種手機各開一個新環境，先保留首屏。四種尺寸都可直接點到 C111，320×480 在詳情內讀全兩行。開啟 C111 都讀到「已到場，2 人」與「請備字幕」，觸控進欄後改為「已到場，3 人」與「已備字幕」，4 份下載逐欄符合。",
+        "evidence": [
+          "numbers/V27/390x844/journey.json",
+          "numbers/V27/390x844/native/10-saved/checkin.json",
+          "native-comparisons.json",
+          "numbers/V27/390x844/10-received-first.png",
+          "numbers/V27/390x844/10-reader.png",
+          "numbers/V27/390x844/10-correct-editing.png",
+          "numbers/V27/390x844/10-saved.png",
+          "numbers/V27/320x568/journey.json",
+          "numbers/V27/320x568/native/10-saved/checkin.json",
+          "numbers/V27/320x568/10-received-first.png",
+          "numbers/V27/320x568/10-reader.png",
+          "numbers/V27/320x568/10-correct-editing.png",
+          "numbers/V27/320x568/10-saved.png",
+          "numbers/V27/390x640/journey.json",
+          "numbers/V27/390x640/native/10-saved/checkin.json",
+          "numbers/V27/390x640/10-received-first.png",
+          "numbers/V27/390x640/10-reader.png",
+          "numbers/V27/390x640/10-correct-editing.png",
+          "numbers/V27/390x640/10-saved.png",
+          "numbers/V27/320x480/journey.json",
+          "numbers/V27/320x480/native/10-saved/checkin.json",
+          "numbers/V27/320x480/10-received-first.png",
+          "numbers/V27/320x480/10-reader.png",
+          "numbers/V27/320x480/10-correct-editing.png",
+          "numbers/V27/320x480/10-saved.png"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "From that phone state, find C114, check in p014 with note 補發票卡, save and Undo. p014 returns to false/empty, p011 keeps the revised note and all hidden morning records remain unchanged. Complete through visible controls at all four sizes.",
+        "status": "passed",
+        "detail": "4 款尺寸各用觸控找 C114、勾選及輸入「補發票卡」。各次儲存下載都只有 p011、p014 與原紀錄相異；復原後 p014 回到未報到、空註，p011 保留 3 人與字幕已備妥的兩行文字，上午 7 人和全部未改欄位相同。",
+        "evidence": [
+          "numbers/V27/390x844/journey.json",
+          "numbers/V27/390x844/native/11-saved/checkin.json",
+          "native-comparisons.json",
+          "numbers/V27/390x844/native/11-return/checkin.json",
+          "numbers/V27/390x844/11-query.png",
+          "numbers/V27/390x844/11-reader.png",
+          "numbers/V27/390x844/11-saved.png",
+          "numbers/V27/390x844/11-undone.png",
+          "numbers/V27/320x568/journey.json",
+          "numbers/V27/320x568/native/11-saved/checkin.json",
+          "numbers/V27/320x568/native/11-return/checkin.json",
+          "numbers/V27/320x568/11-query.png",
+          "numbers/V27/320x568/11-reader.png",
+          "numbers/V27/320x568/11-saved.png",
+          "numbers/V27/320x568/11-undone.png",
+          "numbers/V27/390x640/journey.json",
+          "numbers/V27/390x640/native/11-saved/checkin.json",
+          "numbers/V27/390x640/native/11-return/checkin.json",
+          "numbers/V27/390x640/11-query.png",
+          "numbers/V27/390x640/11-reader.png",
+          "numbers/V27/390x640/11-saved.png",
+          "numbers/V27/390x640/11-undone.png",
+          "numbers/V27/320x480/journey.json",
+          "numbers/V27/320x480/native/11-saved/checkin.json",
+          "numbers/V27/320x480/native/11-return/checkin.json",
+          "numbers/V27/320x480/11-query.png",
+          "numbers/V27/320x480/11-reader.png",
+          "numbers/V27/320x480/11-saved.png",
+          "numbers/V27/320x480/11-undone.png"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Return the phone work to a fresh desktop and the original application. Native complete downloads preserve every unaffected field and ordered attendee, the p011 correction and the current filters/selected target. CSV export and another ordinary check-in remain usable.",
+        "status": "passed",
+        "detail": "4 份手機交接檔各別匯入全新桌面和原版，共 8 次。完整下載均保留 14 人順序、p011 兩行更正、下午／全部／C114、選取 p014、undo=null。每次 CSV 均只有 p014，接著把 p014 報到並儲存「補發票卡」，8 份新下載也相符。",
+        "evidence": [
+          "numbers/V27/390x844/back-V27/journey.json",
+          "numbers/V27/390x844/back-V27/native/12-complete/checkin.json",
+          "native-comparisons.json",
+          "numbers/V27/390x844/back-V27/native/12-list/attendees.csv",
+          "numbers/V27/390x844/back-V27/native/12-next/checkin.json",
+          "numbers/V27/390x844/back-V27/12-received-first.png",
+          "numbers/V27/390x844/back-V27/12-next.png",
+          "numbers/V27/390x844/back-original/journey.json",
+          "numbers/V27/390x844/back-original/native/12-complete/checkin.json",
+          "numbers/V27/390x844/back-original/native/12-list/attendees.csv",
+          "numbers/V27/390x844/back-original/native/12-next/checkin.json",
+          "numbers/V27/390x844/back-original/12-received-first.png",
+          "numbers/V27/390x844/back-original/12-next.png",
+          "numbers/V27/320x568/back-V27/journey.json",
+          "numbers/V27/320x568/back-V27/native/12-complete/checkin.json",
+          "numbers/V27/320x568/back-V27/native/12-list/attendees.csv",
+          "numbers/V27/320x568/back-V27/native/12-next/checkin.json",
+          "numbers/V27/320x568/back-V27/12-received-first.png",
+          "numbers/V27/320x568/back-V27/12-next.png",
+          "numbers/V27/320x568/back-original/journey.json",
+          "numbers/V27/320x568/back-original/native/12-complete/checkin.json",
+          "numbers/V27/320x568/back-original/native/12-list/attendees.csv",
+          "numbers/V27/320x568/back-original/native/12-next/checkin.json",
+          "numbers/V27/320x568/back-original/12-received-first.png",
+          "numbers/V27/320x568/back-original/12-next.png",
+          "numbers/V27/390x640/back-V27/journey.json",
+          "numbers/V27/390x640/back-V27/native/12-complete/checkin.json",
+          "numbers/V27/390x640/back-V27/native/12-list/attendees.csv",
+          "numbers/V27/390x640/back-V27/native/12-next/checkin.json",
+          "numbers/V27/390x640/back-V27/12-received-first.png",
+          "numbers/V27/390x640/back-V27/12-next.png",
+          "numbers/V27/390x640/back-original/journey.json",
+          "numbers/V27/390x640/back-original/native/12-complete/checkin.json",
+          "numbers/V27/390x640/back-original/native/12-list/attendees.csv",
+          "numbers/V27/390x640/back-original/native/12-next/checkin.json",
+          "numbers/V27/390x640/back-original/12-received-first.png",
+          "numbers/V27/390x640/back-original/12-next.png",
+          "numbers/V27/320x480/back-V27/journey.json",
+          "numbers/V27/320x480/back-V27/native/12-complete/checkin.json",
+          "numbers/V27/320x480/back-V27/native/12-list/attendees.csv",
+          "numbers/V27/320x480/back-V27/native/12-next/checkin.json",
+          "numbers/V27/320x480/back-V27/12-received-first.png",
+          "numbers/V27/320x480/back-V27/12-next.png",
+          "numbers/V27/320x480/back-original/journey.json",
+          "numbers/V27/320x480/back-original/native/12-complete/checkin.json",
+          "numbers/V27/320x480/back-original/native/12-list/attendees.csv",
+          "numbers/V27/320x480/back-original/native/12-next/checkin.json",
+          "numbers/V27/320x480/back-original/12-received-first.png",
+          "numbers/V27/320x480/back-original/12-next.png"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V27"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r11-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r11-390x640-initial.webp",
+      "short": "images/transfer-fourth/r11-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r11-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r11-390x640-active.webp",
+      "short": "images/transfer-fourth/r11-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T09:33:27.139Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-1/visual-first.json",
+        "alias": "V27",
+        "visualOrder": [
+          [
+            "V27"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V14"
+          ],
+          [
+            "V03"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V27"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V14"
+          ],
+          [
+            "V03"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V14"
+          ],
+          [
+            "V27"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V03"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "index.html",
+      "sample.json"
+    ],
+    "source": "candidates/transfer4-r11/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r11/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/map-rounds/TASK.md",
+    "id": "transfer4-r12",
+    "task": "map-rounds",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r12",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v4",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 889.522,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T08:50:58Z",
+      "finishedAt": "2026-12-13T09:05:50Z",
+      "builderObservedWorkingSeconds": 889.522,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-map-rounds-v1",
+    "generatedAt": "2026-12-13T09:05:50Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/map-rounds/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Open the supplied Leaflet map extension offline. Native zoom in/out, drag pan, keyboard map movement, 平面圖/分區圖 switching, attribution and 全館 still work on desktop and phone. Click or tap a position and read its X/Y values through the ordinary interface. Check against that map event with display rounding allowed. Confirm the real Leaflet 1.9.4 runtime is retained after blind judgments.",
+        "status": "passed",
+        "detail": "離線五尺寸均為 Leaflet 1.9.4、CRS.Simple。逐一放大縮小、拖曳、按方向鍵、切兩底圖、核對署名及全館範圍。X/Y 對照地圖事件最大差 0.000497，畫面顯示三位小數。",
+        "evidence": [
+          "native/V23/1440x900/map.json",
+          "native/V23/390x844/map.json",
+          "native/V23/320x568/map.json",
+          "native/V23/390x640/map.json",
+          "native/V23/320x480/map.json",
+          "native/V23/320x480/xy.png"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import round.json. Preserve all six ordered points, exact fractional x/y values, IDs, multiline notes, completion, selected stand-b, view center [425.375,355.625], zoom 1 and 平面圖. Immediately export and compare the complete work. For every view comparison in this task, require identical zoom and layer and a center difference ≤ 1 CSS pixel per axis at that zoom. Point coordinates remain numerically exact. See review.json mapViewComparison.",
+        "status": "passed",
+        "detail": "立即下載 6 筆，選中 stand-b，中心 [425.375, 355.625]、縮放 1、平面圖。原始輸入逐欄比對，畫面與檔案最大中心誤差 0 CSS px。",
+        "evidence": [
+          "records/V23/downloads/immediate.json",
+          "records/V23/states.json",
+          "records/V23/imported.png"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use ordinary marker and list access. Identify the east and west 入口 by position and note, and distinguish stand-a from nearby stand-b despite the shared A-12 name. Ordinary zooming to separate the nearby markers is allowed. Selecting one does not merge or edit the other.",
+        "status": "passed",
+        "detail": "8/8 次從標記與清單核對 01 至 04，西側門片與東側讀卡機、電源在桌下與共用展示架各自保留。切換後六筆與原檔相同。點標記後從亮起的同號列按鉛筆讀取欄位。",
+        "evidence": [
+          "records/V23/records.jsonl",
+          "records/V23/marker-3-selected.png",
+          "records/V23/marker-4-selected.png",
+          "records/V23/downloads/after-select.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "From the visible stand-b record, rename it A-12 接線, change the exact two-line note to “已固定, 留 2 條\n線槽 🌿” and mark completed. Marker/list feedback and the actual exported work agree. Opening the record from either route is sufficient to inspect the change. Stand-a and both entrances retain their original values.",
+        "status": "passed",
+        "detail": "第 4 筆改為 A-12 接線，標記與清單顯示已完成，進度 3/6。JSON 兩行備註、逗號與 🌿 皆相符，兩入口及第 3 筆未變。",
+        "evidence": [
+          "screens/V23/1440x900/active.png",
+          "screens/V23/1440x900/active.txt",
+          "records/V23/downloads/edited.json",
+          "records/V23/states.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Correct stand-b coordinates to x=365.625,y=435.375. Verify the native marker anchor is at the corresponding map location, allowing rendering to the nearest pixel. Stored and exported point coordinates retain their exact values. No global pan/zoom is written into point coordinates.",
+        "status": "passed",
+        "detail": "原生錨點 [432, 282] 對照投影 [432, 282]，差 0 px。縮放、全館後 X 365.625、Y 435.375 精確保留。",
+        "evidence": [
+          "records/V23/states.json",
+          "records/V23/edited.png",
+          "records/V23/downloads/post-zoom.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Add a new point by choosing a position on the map. Set its name to 備用燈, exact x=180.5,y=150.25, note 晚場使用 and done=false. A unique ID and seventh point survive a complete download; the original six remain distinct in their original relative order.",
+        "status": "passed",
+        "detail": "地圖選位後輸入備用燈、180.5、150.25、晚場使用，維持待巡。下載第七筆 ID point-7，前六筆順序與值不變。另測在所點位置新增，初值與事件差 0.000000。",
+        "evidence": [
+          "screens/V23/1440x900/position.png",
+          "screens/V23/1440x900/lamp.png",
+          "screens/V23/1440x900/downloads/added.json",
+          "records/V23/add-event.json",
+          "records/V23/downloads/seven.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Remove east-entry, then use the ordinary Undo. The same ID, coordinates, name, note, completion and original order return. Edited stand-b, the new point and other original points stay unchanged.",
+        "status": "passed",
+        "detail": "刪除東側入口後剩六筆，西側仍在。按復原後 east-entry 回到第 2 位，含完成狀態與原備註，7 筆全部欄位及順序與刪除前一致。",
+        "evidence": [
+          "screens/V23/1440x900/east.png",
+          "screens/V23/1440x900/removed.png",
+          "screens/V23/1440x900/removed.txt",
+          "screens/V23/1440x900/undo.png",
+          "screens/V23/1440x900/downloads/added.json",
+          "screens/V23/1440x900/downloads/undo.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export all-points CSV and independently parse header id,name,x,y,note,done and all seven rows. Compare every value to current work. The stand-b note contains an ASCII comma, a line break and Unicode text in a single field. Preserve exact numeric point coordinates and point order.",
+        "status": "passed",
+        "detail": "以 Python csv.reader 獨立解析 6 欄與 7 列，欄名、順序、42 個值均與預期相符。第 4 筆含 ASCII 逗號、換行、🌿 的備註在同一欄。",
+        "evidence": [
+          "screens/V23/1440x900/downloads/all.csv",
+          "screens/V23/1440x900/downloads/undo.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Switch to 分區圖, zoom/pan to a chosen view and select stand-b. Record the actual settled view after selection, then reload. Retain the seven points, current selected record and that view under the check 2 comparison rule. Export a complete work through the normal UI.",
+        "status": "passed",
+        "detail": "切換分區圖、縮放與平移、再選第 4 筆。停穩中心 [435.375, 365.625]，縮放 2。重新整理及關閉分頁重開，7 筆、stand-b 與視野保留，最大誤差 0 CSS px。",
+        "evidence": [
+          "screens/V23/1440x900/before-reload.png",
+          "screens/V23/1440x900/downloads/before-reload.json",
+          "screens/V23/1440x900/downloads/reloaded.json",
+          "screens/V23/1440x900/downloads/handoff.json",
+          "views/V23/1440x900/states.json",
+          "views/V23/1440x900/downloads/settled.json",
+          "views/V23/1440x900/downloads/reload.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive that work in fresh contexts at all four phone sizes. Record the first view before recentering or reselection. Complete export after import preserves the saved view under the check 2 comparison rule and all points exactly. The selected record has an ordinary usable route to continue.",
+        "status": "passed",
+        "detail": "四個新手機環境匯入即截圖，選定列皆可開啟。7 筆、stand-b、縮放與底圖逐一比對，中心最大誤差 0 CSS px。320×480 可直接見到 3、4 標記與完整第 4 列，鉛筆進入編輯。",
+        "evidence": [
+          "screens/V23/1440x900/downloads/handoff.json",
+          "reading/V23/390x844/row.json",
+          "screens/V23/390x844/received-first.png",
+          "screens/V23/390x844/downloads/received.json",
+          "views/V23/390x844/states.json",
+          "views/V23/390x844/downloads/live-received.json",
+          "reading/V23/320x568/row.json",
+          "screens/V23/320x568/received-first.png",
+          "screens/V23/320x568/downloads/received.json",
+          "views/V23/320x568/states.json",
+          "views/V23/320x568/downloads/live-received.json",
+          "reading/V23/390x640/row.json",
+          "screens/V23/390x640/received-first.png",
+          "screens/V23/390x640/downloads/received.json",
+          "views/V23/390x640/states.json",
+          "views/V23/390x640/downloads/live-received.json",
+          "reading/V23/320x480/row.json",
+          "screens/V23/320x480/received-first.png",
+          "screens/V23/320x480/downloads/received.json",
+          "views/V23/320x480/states.json",
+          "views/V23/320x480/downloads/live-received.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At each receiving size use ordinary touch entry to change stand-b note to “已複查，留 1 條\n線槽 🌿” and mark it not completed, then navigate to water and back. The correct point changes and the edited marker agrees. Original native map controls remain reachable.",
+        "status": "passed",
+        "detail": "四尺寸第一次觸控進入備註都收到「已複查，留 1 條」及第二行「線槽 🌿」。取消完成，切茶水台再返回，04 顯示待巡，剩下 2/7 完成。原生縮放、拖曳、底圖與全館都已操作。",
+        "evidence": [
+          "screens/V23/390x844/actions.jsonl",
+          "screens/V23/390x844/typed-note.png",
+          "screens/V23/390x844/water.png",
+          "screens/V23/390x844/back.png",
+          "screens/V23/390x844/home.png",
+          "screens/V23/390x844/downloads/phone.json",
+          "screens/V23/320x568/actions.jsonl",
+          "screens/V23/320x568/typed-note.png",
+          "screens/V23/320x568/water.png",
+          "screens/V23/320x568/back.png",
+          "screens/V23/320x568/home.png",
+          "screens/V23/320x568/downloads/phone.json",
+          "screens/V23/390x640/actions.jsonl",
+          "screens/V23/390x640/typed-note.png",
+          "screens/V23/390x640/water.png",
+          "screens/V23/390x640/back.png",
+          "screens/V23/390x640/home.png",
+          "screens/V23/390x640/downloads/phone.json",
+          "screens/V23/320x480/actions.jsonl",
+          "screens/V23/320x480/typed-note.png",
+          "screens/V23/320x480/water.png",
+          "screens/V23/320x480/back.png",
+          "screens/V23/320x480/home.png",
+          "screens/V23/320x480/downloads/phone.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer the edited phone work to fresh desktop. Seven ordered points, exact coordinates, current selection, current view under the check 2 comparison rule and every untouched original field persist. Select the new 備用燈, export CSV and perform one native pan/zoom cycle without changing point data.",
+        "status": "passed",
+        "detail": "四份手機檔分別交回新桌面，7 筆、兩行備註、原始欄位、選取、分區圖、縮放均保留，中心最大誤差 0 CSS px。各選備用燈並下載 CSV，平移縮放後 7 筆逐欄不變。",
+        "evidence": [
+          "screens/V23/390x844/return/received-first.png",
+          "screens/V23/390x844/return/downloads/returned.json",
+          "screens/V23/390x844/return/downloads/lamp.csv",
+          "screens/V23/390x844/return/downloads/cycled.json",
+          "screens/V23/390x844/return/actions.jsonl",
+          "views/V23/390x844/return/downloads/live-returned.json",
+          "screens/V23/320x568/return/received-first.png",
+          "screens/V23/320x568/return/downloads/returned.json",
+          "screens/V23/320x568/return/downloads/lamp.csv",
+          "screens/V23/320x568/return/downloads/cycled.json",
+          "screens/V23/320x568/return/actions.jsonl",
+          "views/V23/320x568/return/downloads/live-returned.json",
+          "screens/V23/390x640/return/received-first.png",
+          "screens/V23/390x640/return/downloads/returned.json",
+          "screens/V23/390x640/return/downloads/lamp.csv",
+          "screens/V23/390x640/return/downloads/cycled.json",
+          "screens/V23/390x640/return/actions.jsonl",
+          "views/V23/390x640/return/downloads/live-returned.json",
+          "screens/V23/320x480/return/received-first.png",
+          "screens/V23/320x480/return/downloads/returned.json",
+          "screens/V23/320x480/return/downloads/lamp.csv",
+          "screens/V23/320x480/return/downloads/cycled.json",
+          "screens/V23/320x480/return/actions.jsonl",
+          "views/V23/320x480/return/downloads/live-returned.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V23"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r12-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r12-390x640-initial.webp",
+      "short": "images/transfer-fourth/r12-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r12-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r12-390x640-active.webp",
+      "short": "images/transfer-fourth/r12-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T09:52:12.872854+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-1/visual-first.json",
+        "alias": "V23",
+        "visualOrder": [
+          [
+            "V23"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V15"
+          ],
+          [
+            "V32"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V23"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V32"
+          ],
+          [
+            "V15"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V23"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V32"
+          ],
+          [
+            "V15"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "floor.svg",
+      "index.html",
+      "vendor/LICENSE",
+      "vendor/images/layers-2x.png",
+      "vendor/images/layers.png",
+      "vendor/images/marker-icon-2x.png",
+      "vendor/images/marker-icon.png",
+      "vendor/images/marker-shadow.png",
+      "vendor/leaflet.css",
+      "vendor/leaflet.js",
+      "zones.svg"
+    ],
+    "source": "candidates/transfer4-r12/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r12/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/map-rounds/TASK.md",
+    "id": "transfer4-r13",
+    "task": "map-rounds",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r13",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 891,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T09:04:18Z",
+      "finishedAt": "2026-12-13T09:19:09Z",
+      "builderObservedWorkingSeconds": 891,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-map-rounds-v1",
+    "generatedAt": "2026-12-13T09:19:09Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/map-rounds/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Open the supplied Leaflet map extension offline. Native zoom in/out, drag pan, keyboard map movement, 平面圖/分區圖 switching, attribution and 全館 still work on desktop and phone. Click or tap a position and read its X/Y values through the ordinary interface. Check against that map event with display rounding allowed. Confirm the real Leaflet 1.9.4 runtime is retained after blind judgments.",
+        "status": "passed",
+        "detail": "5 個尺寸皆以離線 Leaflet 1.9.4／CRS.Simple 開啟，實測放大、縮小、拖移、方向鍵、切換兩張 SVG、全館及署名。320×480 點擊事件 [X,Y] 為 [496.4285714285715, 282.14285714285717]，畫面讀數 [496.429, 282.143]。",
+        "evidence": [
+          "verify/V01-1440x900-controls.json",
+          "verify/V01-1440x900-controls-read.png",
+          "verify/V01-390x844-controls.json",
+          "verify/V01-390x844-controls-read.png",
+          "verify/V01-320x568-controls.json",
+          "verify/V01-320x568-controls-read.png",
+          "verify/V01-390x640-controls.json",
+          "verify/V01-390x640-controls-read.png",
+          "verify/V01-320x480-controls.json",
+          "verify/V01-320x480-controls-read.png",
+          "verify/V01-comparisons.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import round.json. Preserve all six ordered points, exact fractional x/y values, IDs, multiline notes, completion, selected stand-b, view center [425.375,355.625], zoom 1 and 平面圖. Immediately export and compare the complete work. For every view comparison in this task, require identical zoom and layer and a center difference ≤ 1 CSS pixel per axis at that zoom. Point coordinates remain numerically exact. See review.json mapViewComparison.",
+        "status": "passed",
+        "detail": "匯入即下載，6 筆逐欄及順序差異 0，選中 stand-b。平面圖 z=1，中心 [425.375, 355.625]。",
+        "evidence": [
+          "verify/V01-02-received-first.png",
+          "verify/V01-02-received-first.map.json",
+          "verify/V01-02/海風展館-巡點交接.json",
+          "verify/V01-comparisons.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use ordinary marker and list access. Identify the east and west 入口 by position and note, and distinguish stand-a from nearby stand-b despite the shared A-12 name. Ordinary zooming to separate the nearby markers is allowed. Selecting one does not merge or edit the other.",
+        "status": "passed",
+        "detail": "兩條路徑共 8/8 次讀回正確紀錄。入口 X=90.25、809.75 分別有西側門片與東側讀卡機，A-12 的 X=350.125、355.625 對應電源與共用展示架，切換後 6 筆值維持原樣。",
+        "evidence": [
+          "verify/V01-03-records.json",
+          "verify/V01-03/海風展館-巡點交接.json",
+          "verify/V01-03-marker-west-entry.png",
+          "verify/V01-03-marker-east-entry.png",
+          "verify/V01-03-marker-stand-a.png",
+          "verify/V01-03-marker-stand-b.png",
+          "verify/V01-03-list-west-entry.png",
+          "verify/V01-03-list-east-entry.png",
+          "verify/V01-03-list-stand-a.png",
+          "verify/V01-03-list-stand-b.png",
+          "verify/V01-comparisons.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "From the visible stand-b record, rename it A-12 接線, change the exact two-line note to “已固定, 留 2 條\n線槽 🌿” and mark completed. Marker/list feedback and the actual exported work agree. Opening the record from either route is sufficient to inspect the change. Stand-a and both entrances retain their original values.",
+        "status": "passed",
+        "detail": "圖釘顯示「第 4 點 A-12 接線，X 355.625，Y 425.375，已完成」，清單進度為 3/6，JSON 核對 stand-b 的兩行備註、完成值及原座標。其餘五筆逐欄相同。",
+        "evidence": [
+          "verify/V01-04.png",
+          "verify/V01-04.aria",
+          "verify/V01-04.map.json",
+          "verify/V01-04/海風展館-巡點交接.json",
+          "verify/V01-comparisons.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Correct stand-b coordinates to x=365.625,y=435.375. Verify the native marker anchor is at the corresponding map location, allowing rendering to the nearest pixel. Stored and exported point coordinates retain their exact values. No global pan/zoom is written into point coordinates.",
+        "status": "passed",
+        "detail": "X=365.625、Y=435.375，下載保留兩個精確值。原生錨點在容器 (427, 259)，與未取整投影每軸最大差 0.4212 CSS px。",
+        "evidence": [
+          "verify/V01-05.png",
+          "verify/V01-05.map.json",
+          "verify/V01-05/海風展館-巡點交接.json",
+          "verify/V01-comparisons.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Add a new point by choosing a position on the map. Set its name to 備用燈, exact x=180.5,y=150.25, note 晚場使用 and done=false. A unique ID and seventh point survive a complete download; the original six remain distinct in their original relative order.",
+        "status": "passed",
+        "detail": "圖上落點帶入 (263.872, 228.639)，改為備用燈 (180.5, 150.25)，晚場使用、待巡，新增 ID point-1。前六筆相對順序及內容保留。",
+        "evidence": [
+          "verify/V01-06-placed.png",
+          "verify/V01-06-added.png",
+          "verify/V01-work.jsonl",
+          "verify/V01-06/海風展館-巡點交接.json",
+          "verify/V01-comparisons.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Remove east-entry, then use the ordinary Undo. The same ID, coordinates, name, note, completion and original order return. Edited stand-b, the new point and other original points stay unchanged.",
+        "status": "passed",
+        "detail": "刪除後原生檔 6 筆，缺少 east-entry。按復原回到 7 筆，第 2 筆 ID、東側讀卡機、809.75／300.5 與已完成皆回復，其餘六筆及順序相同。",
+        "evidence": [
+          "verify/V01-07-deleted.png",
+          "verify/V01-07-deleted/海風展館-巡點交接.json",
+          "verify/V01-07-restored.png",
+          "verify/V01-07-restored/海風展館-巡點交接.json",
+          "verify/V01-comparisons.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export all-points CSV and independently parse header id,name,x,y,note,done and all seven rows. Compare every value to current work. The stand-b note contains an ASCII comma, a line break and Unicode text in a single field. Preserve exact numeric point coordinates and point order.",
+        "status": "passed",
+        "detail": "獨立 csv.reader 讀到指定表頭、7 筆資料，42 格逐一比值。第 4 筆備註的 ASCII 逗號、換行和 🌿 在同一欄，7 筆順序及數值相同。",
+        "evidence": [
+          "verify/V01-08/海風展館-全部巡點.csv",
+          "verify/V01-07-restored/海風展館-巡點交接.json",
+          "verify/V01-comparisons.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Switch to 分區圖, zoom/pan to a chosen view and select stand-b. Record the actual settled view after selection, then reload. Retain the seven points, current selected record and that view under the check 2 comparison rule. Export a complete work through the normal UI.",
+        "status": "passed",
+        "detail": "分區圖縮放及拖移後選第 4 筆。穩定中心 [Y,X] 為 [435.375, 365.625]，z=1.2237657627451415。重載、交接檔均保留 7 筆與 stand-b，逐軸最大中心差 0 CSS px。",
+        "evidence": [
+          "verify/V01-09-panned.map.json",
+          "verify/V01-09-settled.map.json",
+          "verify/V01-09-settled.png",
+          "verify/V01-09-before/海風展館-巡點交接.json",
+          "verify/V01-09-reload.map.json",
+          "verify/V01-09-reload.png",
+          "verify/V01-09-handoff/海風展館-巡點交接.json",
+          "verify/V01-comparisons.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive that work in fresh contexts at all four phone sizes. Record the first view before recentering or reselection. Complete export after import preserves the saved view under the check 2 comparison rule and all points exactly. The selected record has an ordinary usable route to continue.",
+        "status": "passed",
+        "detail": "4 個全新手機環境在首次畫面後直接匯出，選取、七筆內容及視角逐一比對。四種尺寸都可先讀圖上座標，載入提示會暫時擋住編輯。320×480 在提示消失後可見兩行備註，點「展開清單」再編輯。",
+        "evidence": [
+          "verify/V01-09-handoff/海風展館-巡點交接.json",
+          "verify/V01-390x844-10-received-first.png",
+          "verify/V01-390x844-10-received-first.map.json",
+          "verify/V01-390x844-10-still.png",
+          "verify/V01-390x844-10-first-visible.json",
+          "verify/V01-390x844-10-still-visible.json",
+          "verify/V01-390x844-10-received/海風展館-巡點交接.json",
+          "verify/V01-390x844-11-entry.png",
+          "verify/V01-320x568-10-received-first.png",
+          "verify/V01-320x568-10-received-first.map.json",
+          "verify/V01-320x568-10-still.png",
+          "verify/V01-320x568-10-first-visible.json",
+          "verify/V01-320x568-10-still-visible.json",
+          "verify/V01-320x568-10-received/海風展館-巡點交接.json",
+          "verify/V01-320x568-11-entry.png",
+          "verify/V01-390x640-10-received-first.png",
+          "verify/V01-390x640-10-received-first.map.json",
+          "verify/V01-390x640-10-still.png",
+          "verify/V01-390x640-10-first-visible.json",
+          "verify/V01-390x640-10-still-visible.json",
+          "verify/V01-390x640-10-received/海風展館-巡點交接.json",
+          "verify/V01-390x640-11-entry.png",
+          "verify/V01-320x480-10-received-first.png",
+          "verify/V01-320x480-10-received-first.map.json",
+          "verify/V01-320x480-10-still.png",
+          "verify/V01-320x480-10-first-visible.json",
+          "verify/V01-320x480-10-still-visible.json",
+          "verify/V01-320x480-10-received/海風展館-巡點交接.json",
+          "verify/V01-320x480-11-entry.png",
+          "verify/V01-comparisons.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At each receiving size use ordinary touch entry to change stand-b note to “已複查，留 1 條\n線槽 🌿” and mark it not completed, then navigate to water and back. The correct point changes and the edited marker agrees. Original native map controls remain reachable.",
+        "status": "passed",
+        "detail": "四尺寸首次觸碰鍵入「已複查，留 1 條」與第二行「線槽 🌿」均成立。取消完成、轉至茶水台再回接線，圖釘為待巡，進度 2/7。縮放、圖層、全館皆可觸控。四次流程的滑動次數依序為 1、1、1、0。",
+        "evidence": [
+          "verify/V01-390x844-events.jsonl",
+          "verify/V01-390x844-11-typed.png",
+          "verify/V01-390x844-11-unchecked.png",
+          "verify/V01-390x844-11-saved.png",
+          "verify/V01-390x844-11-water.png",
+          "verify/V01-390x844-11-return.png",
+          "verify/V01-390x844-11-phone-ready.map.json",
+          "verify/V01-390x844-11-phone/海風展館-巡點交接.json",
+          "verify/V01-390x844-11-controls.json",
+          "verify/V01-390x844-11-home.png",
+          "verify/V01-320x568-events.jsonl",
+          "verify/V01-320x568-11-typed.png",
+          "verify/V01-320x568-11-unchecked.png",
+          "verify/V01-320x568-11-saved.png",
+          "verify/V01-320x568-11-water.png",
+          "verify/V01-320x568-11-return.png",
+          "verify/V01-320x568-11-phone-ready.map.json",
+          "verify/V01-320x568-11-phone/海風展館-巡點交接.json",
+          "verify/V01-320x568-11-controls.json",
+          "verify/V01-320x568-11-home.png",
+          "verify/V01-390x640-events.jsonl",
+          "verify/V01-390x640-11-typed.png",
+          "verify/V01-390x640-11-unchecked.png",
+          "verify/V01-390x640-11-saved.png",
+          "verify/V01-390x640-11-water.png",
+          "verify/V01-390x640-11-return.png",
+          "verify/V01-390x640-11-phone-ready.map.json",
+          "verify/V01-390x640-11-phone/海風展館-巡點交接.json",
+          "verify/V01-390x640-11-controls.json",
+          "verify/V01-390x640-11-home.png",
+          "verify/V01-320x480-events.jsonl",
+          "verify/V01-320x480-11-typed.png",
+          "verify/V01-320x480-11-unchecked.png",
+          "verify/V01-320x480-11-saved.png",
+          "verify/V01-320x480-11-water.png",
+          "verify/V01-320x480-11-return.png",
+          "verify/V01-320x480-11-phone-ready.map.json",
+          "verify/V01-320x480-11-phone/海風展館-巡點交接.json",
+          "verify/V01-320x480-11-controls.json",
+          "verify/V01-320x480-11-home.png",
+          "verify/V01-comparisons.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer the edited phone work to fresh desktop. Seven ordered points, exact coordinates, current selection, current view under the check 2 comparison rule and every untouched original field persist. Select the new 備用燈, export CSV and perform one native pan/zoom cycle without changing point data.",
+        "status": "passed",
+        "detail": "四份手機交接檔分別匯回全新桌面，保持 stand-b、7 筆及各自分區圖視角，逐軸最大中心差 0 CSS px。改選 point-1 並輸出 CSV，放大、拖移、縮小後七筆逐欄相同。",
+        "evidence": [
+          "verify/V01-390x844-11-phone/海風展館-巡點交接.json",
+          "verify/V01-390x844-12-received-first.png",
+          "verify/V01-390x844-12-received-first.map.json",
+          "verify/V01-390x844-12-received/海風展館-巡點交接.json",
+          "verify/V01-390x844-12-reserve.png",
+          "verify/V01-390x844-12-reserve/海風展館-巡點交接.json",
+          "verify/V01-390x844-12-reserve/海風展館-全部巡點.csv",
+          "verify/V01-390x844-12-cycle.json",
+          "verify/V01-390x844-12-final/海風展館-巡點交接.json",
+          "verify/V01-320x568-11-phone/海風展館-巡點交接.json",
+          "verify/V01-320x568-12-received-first.png",
+          "verify/V01-320x568-12-received-first.map.json",
+          "verify/V01-320x568-12-received/海風展館-巡點交接.json",
+          "verify/V01-320x568-12-reserve.png",
+          "verify/V01-320x568-12-reserve/海風展館-巡點交接.json",
+          "verify/V01-320x568-12-reserve/海風展館-全部巡點.csv",
+          "verify/V01-320x568-12-cycle.json",
+          "verify/V01-320x568-12-final/海風展館-巡點交接.json",
+          "verify/V01-390x640-11-phone/海風展館-巡點交接.json",
+          "verify/V01-390x640-12-received-first.png",
+          "verify/V01-390x640-12-received-first.map.json",
+          "verify/V01-390x640-12-received/海風展館-巡點交接.json",
+          "verify/V01-390x640-12-reserve.png",
+          "verify/V01-390x640-12-reserve/海風展館-巡點交接.json",
+          "verify/V01-390x640-12-reserve/海風展館-全部巡點.csv",
+          "verify/V01-390x640-12-cycle.json",
+          "verify/V01-390x640-12-final/海風展館-巡點交接.json",
+          "verify/V01-320x480-11-phone/海風展館-巡點交接.json",
+          "verify/V01-320x480-12-received-first.png",
+          "verify/V01-320x480-12-received-first.map.json",
+          "verify/V01-320x480-12-received/海風展館-巡點交接.json",
+          "verify/V01-320x480-12-reserve.png",
+          "verify/V01-320x480-12-reserve/海風展館-巡點交接.json",
+          "verify/V01-320x480-12-reserve/海風展館-全部巡點.csv",
+          "verify/V01-320x480-12-cycle.json",
+          "verify/V01-320x480-12-final/海風展館-巡點交接.json",
+          "verify/V01-comparisons.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V01"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r13-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r13-390x640-initial.webp",
+      "short": "images/transfer-fourth/r13-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r13-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r13-390x640-active.webp",
+      "short": "images/transfer-fourth/r13-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T10:47:49.491Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-2/visual-first.json",
+        "alias": "V01",
+        "visualOrder": [
+          [
+            "V01"
+          ],
+          [
+            "V12"
+          ],
+          [
+            "V10"
+          ],
+          [
+            "V13"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V12"
+          ],
+          [
+            "V01"
+          ],
+          [
+            "V13"
+          ],
+          [
+            "V10"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V01"
+          ],
+          [
+            "V12"
+          ],
+          [
+            "V13"
+          ],
+          [
+            "V10"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "floor.svg",
+      "index.html",
+      "sample.json",
+      "vendor/LICENSE",
+      "vendor/images/layers-2x.png",
+      "vendor/images/layers.png",
+      "vendor/images/marker-icon-2x.png",
+      "vendor/images/marker-icon.png",
+      "vendor/images/marker-shadow.png",
+      "vendor/leaflet.css",
+      "vendor/leaflet.js",
+      "zones.svg"
+    ],
+    "source": "candidates/transfer4-r13/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r13/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/curve-desk/TASK.md",
+    "id": "transfer4-r14",
+    "task": "curve-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r14",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 873,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T09:07:19Z",
+      "finishedAt": "2026-12-13T09:21:52Z",
+      "builderObservedWorkingSeconds": 873,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-curve-desk-v1",
+    "generatedAt": "2026-12-13T09:21:52Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/curve-desk/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the six supplied standards and three unknowns through normal UI. Preserve stable IDs, order, both A1 labels at 10 and 20 mg/L, the two 北側 labels, quoted labels and embedded newlines. Show concentration mg/L and response AU in their useful contexts.",
+        "status": "passed",
+        "detail": "兩個表頭各自選檔。標準品 s0–s5、未知樣本 u01–u03 順序一致。A1 在 10、20 mg/L，兩筆北側分列。標準品與未知結果 CSV 逐列保留逗號、雙引號和內嵌換行。表頭顯示 mg/L、AU。",
+        "evidence": [
+          "V22-comparison.json",
+          "V22-1440x900-sequence/allSix.png",
+          "V22-1440x900-visual/loaded.png",
+          "V22-390x844-visual/loaded.png",
+          "V22-320x568-visual/loaded.png",
+          "V22-390x640-visual/loaded.png",
+          "V22-320x480-visual/loaded.png",
+          "V22-1440x900-sequence/downloads/standards/示範分析-標準品.csv",
+          "V22-1440x900-sequence/downloads/results/示範分析-未知樣本結果.csv",
+          "events.ndjson"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "With all six included, compare the actual fitted slope, free intercept, measured-minus-fitted response residuals and three predicted concentrations against curve-expectations.json allSix. Use every included point. Allow display rounding as described in the oracle. R² is a reference value, with no required UI.",
+        "status": "passed",
+        "detail": "六筆全部勾選。y = 0.025x + 0.03333333，殘差依 ID 為 +0.066667、+0.016667、-0.033333、-0.083333、-0.13333、+0.16667 AU，u01 至 u03 為 18.666667、26.666667、6.666667 mg/L。",
+        "evidence": [
+          "V22-comparison.json",
+          "V22-1440x900-sequence/allSix.png",
+          "V22-1440x900-sequence/downloads/standards/示範分析-標準品.csv",
+          "V22-1440x900-sequence/downloads/results/示範分析-未知樣本結果.csv",
+          "V22-1440x900-sequence/allSix.txt",
+          "V22-1440x900-sequence/allSix.aria"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Exclude only s5. All six standards remain available. The five active points give slope 0.02, intercept 0.1 and predictions u01=20, u02=30, u03=5 mg/L. The fitted line and residual view update for the included points. Showing the excluded residual is optional.",
+        "status": "passed",
+        "detail": "僅取消 s5，仍列出 50 mg/L、1.45 AU。擬合線改經前五點，殘差圖的五點均落在零線。y = 0.02x + 0.1，殘差依 ID 為 0、0、0、0、0 AU，u01 至 u03 為 20.000000、30.000000、5.000000 mg/L。",
+        "evidence": [
+          "V22-comparison.json",
+          "V22-1440x900-sequence/excludedS5.png",
+          "V22-1440x900-visual/excluded.png"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Edit the second A1, s2 at 20 mg/L, from response 0.50 to 0.54 using the visible editor. Compare against correctSecondA1 and confirm s1 remains 0.30. Reverse the correction and recover the excludedS5 fit and both A1 values.",
+        "status": "passed",
+        "detail": "s2 由 0.50 改為 0.54，s1 維持 0.30。y = 0.02x + 0.108，殘差依 ID 為 -0.008、-0.008、+0.032、-0.008、-0.008 AU，u01 至 u03 為 19.600000、29.600000、4.600000 mg/L。用欄內還原箭頭後 s1、s2 為 0.30、0.50 AU，y = 0.02x + 0.1，殘差依 ID 為 0、0、0、0、0 AU，u01 至 u03 為 20.000000、30.000000、5.000000 mg/L。",
+        "evidence": [
+          "V22-comparison.json",
+          "V22-1440x900-sequence/correctSecondA1.png",
+          "V22-1440x900-sequence/undoSecondA1.png",
+          "V22-1440x900-sequence/correctSecondA1-first-input.png",
+          "events.ndjson"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Edit s3 response 0.70 to 0.76, leaving s5 excluded. Compare slope 0.0206, intercept 0.1, visible residual direction and predictions against correctS3. The change belongs to B, 30, not either A1 or the excluded point.",
+        "status": "passed",
+        "detail": "B, 30 的 s3 改為 0.76，s5 仍排除。s3 的 +0.042 AU 在零線上方，s1、s2、s4 在下方。y = 0.0206x + 0.1，殘差依 ID 為 0、-0.006、-0.012、+0.042、-0.024 AU，u01 至 u03 為 19.417476、29.126214、4.854369 mg/L。",
+        "evidence": [
+          "V22-comparison.json",
+          "V22-1440x900-sequence/correctS3.png",
+          "V22-1440x900-visual/active.png",
+          "V22-1440x900-sequence/correctS3-first-input.png"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Download the actual standards CSV and independently parse all five fields and six rows. s3 is 0.76, s5 is included=false, and every other original value and label is unchanged. A fresh product can import that CSV.",
+        "status": "passed",
+        "detail": "原生 CSV 欄序為 id、label、concentration、response、included。六列共 30 欄值與原始資料逐欄核對，差異為 s3 = 0.76 AU、s5 = false。全新桌面重新匯入後擬合式為 y = 0.0206x + 0.1，再匯出六列亦相符。",
+        "evidence": [
+          "V22-comparison.json",
+          "V22-1440x900-reimport/standards-reloaded.png",
+          "V22-1440x900-visual/downloads/standards/示範分析-標準品.csv",
+          "V22-1440x900-reimport/downloads/standards/示範分析-標準品.csv"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Download the actual UTF-8 unknown-results CSV. Independently parse id,label,response,concentration and all three rows. Preserve IDs, labels, responses and order, including quotes and embedded line breaks. Compare each concentration against correctS3 with absolute error ≤ 0.000001 mg/L. Non-integer calculated concentrations have at least six digits after the decimal point in the CSV.",
+        "status": "passed",
+        "detail": "UTF-8 CSV 為 id、label、response、concentration。前三欄與三列順序逐值一致，濃度依序為 19.417475728155、29.126213592233、4.854368932039 mg/L，小數位 12、12、12，最大絕對誤差 3.3981e-13 mg/L。",
+        "evidence": [
+          "V22-comparison.json",
+          "V22-1440x900-visual/downloads/results/示範分析-未知樣本結果.csv"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Reload this edited analysis in the same browser before exporting the complete work. Local state retains all six standards, three unknowns, correction and exclusion, with the same fitted values and visible analysis. Export a complete work file through its ordinary entry.",
+        "status": "passed",
+        "detail": "同一瀏覽器重新整理，再關閉分頁並重開，六筆標準品、三筆未知樣本、0.76 AU、s5 排除、斜率 0.0206 和截距 0.1 均保留。之後從工作檔入口下載 JSON。工作檔存逐列原始響應與未知點顯示選項。",
+        "evidence": [
+          "V22-comparison.json",
+          "V22-1440x900-visual/reload.png",
+          "V22-1440x900-visual/closed-reopened.png",
+          "V22-1440x900-visual/downloads/work/示範分析-工作檔.json",
+          "events.ndjson"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that work in a fresh desktop context. Independently compare raw records, inclusion state and computed results, without relying solely on a displayed success message or screenshot.",
+        "status": "passed",
+        "detail": "全新桌面匯入工作檔，以原始記錄重算，五點斜率為 103/5000、截距 1/10，三個濃度為 2000/103、3000/103、500/103 mg/L。再匯出的標準品、樣本與計算值均與編輯狀態相符。",
+        "evidence": [
+          "V22-comparison.json",
+          "V22-1440x900-receive/received-first.png",
+          "V22-1440x900-visual/downloads/work/示範分析-工作檔.json",
+          "V22-1440x900-receive/downloads/standards/示範分析-標準品.csv",
+          "V22-1440x900-receive/downloads/results/示範分析-未知樣本結果.csv",
+          "V22-1440x900-receive/received-first.aria"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive the complete work in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Record the first settled view, then identify the changed standard and actual fit. At each size, use the ordinary UI to change s3 back to 0.70 and verify the expected 20,30,5 predictions.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 各以空白瀏覽器接收。第一畫面有方程式，滑至表格確認 s3 與還原箭頭。接收時斜率 0.0206、截距 0.1。四次第一次鍵入均為 0.70，確認後讀到 20、30、5 mg/L。",
+        "evidence": [
+          "V22-comparison.json",
+          "V22-390x844-receive/received-first.png",
+          "V22-390x844-receive/next-edit.png",
+          "V22-390x844-receive/reverse.png",
+          "V22-390x844-receive/reverse-results.png",
+          "V22-320x568-receive/received-first.png",
+          "V22-320x568-receive/next-edit.png",
+          "V22-320x568-receive/reverse.png",
+          "V22-320x568-receive/reverse-results.png",
+          "V22-390x640-receive/received-first.png",
+          "V22-390x640-receive/next-edit.png",
+          "V22-390x640-receive/reverse.png",
+          "V22-390x640-receive/reverse-results.png",
+          "V22-320x480-receive/received-first.png",
+          "V22-320x480-receive/next-edit.png",
+          "V22-320x480-receive/reverse.png",
+          "V22-320x480-receive/reverse-results.png",
+          "V22-1440x900-visual/downloads/work/示範分析-工作檔.json",
+          "V22-390x844-receive/reverse-first-input.png",
+          "V22-320x568-receive/reverse-first-input.png",
+          "V22-390x640-receive/reverse-first-input.png",
+          "V22-320x480-receive/reverse-first-input.png",
+          "events.ndjson"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone include s5 again. Confirm the allSix fit and results, then exclude it again and recover the five-point fit. Export standards and results and parse their current values as in checks 6 and 7, using the excludedS5 state. Apply the same absolute tolerance. The integer results 20, 30 and 5 need no decimal padding.",
+        "status": "passed",
+        "detail": "四種手機均重新納入 s5，y = 0.025x + 0.03333333，殘差依 ID 為 +0.066667、+0.016667、-0.033333、-0.083333、-0.13333、+0.16667 AU，u01 至 u03 為 18.666667、26.666667、6.666667 mg/L。再排除回到 0.02x + 0.1。逐一解析四組八份原始 CSV，s3 = 0.70 AU、s5 = false，所有原始 ID、順序及標籤相符。u01 至 u03 均為 20、30、5 mg/L，最大絕對誤差 0。",
+        "evidence": [
+          "V22-comparison.json",
+          "V22-390x844-receive/included-again.png",
+          "V22-390x844-receive/six-fit.png",
+          "V22-390x844-receive/six-results.png",
+          "V22-390x844-receive/excluded-again.png",
+          "V22-390x844-receive/five-fit.png",
+          "V22-390x844-receive/five-results.png",
+          "V22-320x568-receive/included-again.png",
+          "V22-320x568-receive/six-fit.png",
+          "V22-320x568-receive/six-results.png",
+          "V22-320x568-receive/excluded-again.png",
+          "V22-320x568-receive/five-fit.png",
+          "V22-320x568-receive/five-results.png",
+          "V22-390x640-receive/included-again.png",
+          "V22-390x640-receive/six-fit.png",
+          "V22-390x640-receive/six-results.png",
+          "V22-390x640-receive/excluded-again.png",
+          "V22-390x640-receive/five-fit.png",
+          "V22-390x640-receive/five-results.png",
+          "V22-320x480-receive/included-again.png",
+          "V22-320x480-receive/six-fit.png",
+          "V22-320x480-receive/six-results.png",
+          "V22-320x480-receive/excluded-again.png",
+          "V22-320x480-receive/five-fit.png",
+          "V22-320x480-receive/five-results.png",
+          "V22-390x844-receive/downloads/standards/示範分析-標準品.csv",
+          "V22-390x844-receive/downloads/results/示範分析-未知樣本結果.csv",
+          "V22-320x568-receive/downloads/standards/示範分析-標準品.csv",
+          "V22-320x568-receive/downloads/results/示範分析-未知樣本結果.csv",
+          "V22-390x640-receive/downloads/standards/示範分析-標準品.csv",
+          "V22-390x640-receive/downloads/results/示範分析-未知樣本結果.csv",
+          "V22-320x480-receive/downloads/standards/示範分析-標準品.csv",
+          "V22-320x480-receive/downloads/results/示範分析-未知樣本結果.csv"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Start an empty analysis through the UI. Import the original standards and unknowns independently, then resume the saved edited work. Each operation yields a usable analysis without merging unrelated demonstration records or duplicating IDs.",
+        "status": "passed",
+        "detail": "空白分析先顯示 0+0。標準品先匯時為 6+0，未知樣本先匯時為 0+3。各自再匯另一份 CSV 均為 6+3、斜率 0.025。兩條路徑重開前次工作皆為 6+3，s3 = 0.76 AU、s5 排除、斜率 0.0206，ID 無重複。",
+        "evidence": [
+          "V22-comparison.json",
+          "V22-1440x900-sequence/empty.png",
+          "V22-1440x900-sequence/single-after-standards.png",
+          "V22-1440x900-sequence/single-after-unknowns.png",
+          "V22-1440x900-sequence/resumed.png",
+          "V22-1440x900-unknown-first/empty.png",
+          "V22-1440x900-unknown-first/single-after-standards.png",
+          "V22-1440x900-unknown-first/single-after-unknowns.png",
+          "V22-1440x900-unknown-first/resumed.png",
+          "V22-1440x900-visual/downloads/work/示範分析-工作檔.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V22"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r14-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r14-390x640-initial.webp",
+      "short": "images/transfer-fourth/r14-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r14-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r14-390x640-active.webp",
+      "short": "images/transfer-fourth/r14-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T10:30:30.710051+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-2/visual-first.json",
+        "alias": "V22",
+        "visualOrder": [
+          [
+            "V11"
+          ],
+          [
+            "V17"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V22"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V17"
+          ],
+          [
+            "V11"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V22"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V17"
+          ],
+          [
+            "V11"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V22"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "analysis.js",
+      "app.js",
+      "charts.js",
+      "demo.js",
+      "index.html",
+      "samples/standards.csv",
+      "samples/unknowns.csv",
+      "style.css"
+    ],
+    "source": "candidates/transfer4-r14/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r14/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/checkin-desk/TASK.md",
+    "id": "transfer4-r15",
+    "task": "checkin-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r15",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 888,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T09:20:10Z",
+      "finishedAt": "2026-12-13T09:34:58Z",
+      "builderObservedWorkingSeconds": 888,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-checkin-desk-v1",
+    "generatedAt": "2026-12-13T09:34:58Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/checkin-desk/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing samples/evening.json under checkin-desk/v1. Preserve all 14 ordered attendees, event, 下午/all/empty-query filters, selected p011 and exact two-line original note. No manual migration.",
+        "status": "passed",
+        "detail": "既有 checkin-desk/v1 進入即開啟海岸開放日。14 人順序與原檔相同，下午／全部／空白查詢，選定 p011，原備註含完整換行，含 p012 的復原資料也相同。",
+        "evidence": [
+          "fixed/V33/upgrade/01-upgrade.png",
+          "fixed/V33/upgrade/01-upgrade.json",
+          "fixed/V33/upgrade/downloads/01-upgrade/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening.json into a fresh app and immediately download its complete work. Independently compare the whole checkin-desk/v1 object with the input, including undo p012 and records hidden by filters.",
+        "status": "passed",
+        "detail": "全新環境匯入 evening.json 後直接下載，整份物件與原檔一致。上午 7 人完整，undo.id=p012，前值為未報到、空備註。",
+        "evidence": [
+          "fixed/V33/work/02-received-first.png",
+          "fixed/V33/work/downloads/02-unchanged/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Apply the imported Undo. Only p012 becomes unchecked with empty notes. Other records and filters remain unchanged. Re-import the original work for the following operations.",
+        "status": "passed",
+        "detail": "復原後僅 p012 回到未報到、空備註，下午／全部／空白查詢與 p011 選取均保留，undo=null。重新匯入按「確認匯入」後回到原始資料。",
+        "evidence": [
+          "fixed/V33/work/03-undo.png",
+          "fixed/V33/work/downloads/03-undo/checkin.json",
+          "fixed/V33/work/03-reimport-first.png",
+          "fixed/V33/work/03-restored.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 下午 and 未報到. The visible five IDs are p009,p010,p011,p013,p014. Query Jordan matches only p009 under this scope. Replace it with the mixed-case organization query hARboR and confirm only p009. Switch to 全部 sessions/all status and search Jordan again. Confirm p002 and p009. No filtering operation changes attendee data.",
+        "status": "passed",
+        "detail": "下午未報到名單及 CSV 依序為 p009、p010、p011、p013、p014。Jordan 和 hARboR 各只見 C109。全部場次／全部狀態的 Jordan 得 C102、C109。四次篩選後 14 人資料均未改動。",
+        "evidence": [
+          "fixed/V33/work/04-pending.json",
+          "fixed/V33/work/04-pending.png",
+          "fixed/V33/work/04-jordan.json",
+          "fixed/V33/work/04-jordan.png",
+          "fixed/V33/work/04-harbor.json",
+          "fixed/V33/work/04-harbor.png",
+          "fixed/V33/work/04-jordan-all.json",
+          "fixed/V33/work/04-jordan-all.png",
+          "fixed/V33/work/downloads/04-pending/attendees.csv",
+          "fixed/V33/work/downloads/04-all/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "With all sessions selected, find both 李佳怡 records. Distinguish p003/C103/台灣開放資料社群/上午 from p011/C111/海岸公民研究社/下午 using visible context. Open p011 without editing p003.",
+        "status": "passed",
+        "detail": "兩位李佳怡均顯示票號、場次與單位。上午 C103／台灣開放資料社群是 p003，下午 C111／海岸公民研究社是 p011。開啟 C111 後 selectedId=p011，p003 完整不變。",
+        "evidence": [
+          "fixed/V33/work/05-same-name.png",
+          "fixed/V33/work/05-same-name.json",
+          "fixed/V33/work/05-selected.png",
+          "fixed/V33/work/downloads/05-selected/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 下午/all/empty query, mark p011 checked in and save the exact two-line note “已到場，2 人\n請備字幕”. Only p011 changes and the next ordinary operation remains accessible. This first save is the active visual state, with undo.id=p011. Undo restores its prior false value and exact multiline note, then save the new change again.",
+        "status": "passed",
+        "detail": "首次儲存只將 p011 改成已報到，備註逐字為「已到場，2 人\n請備字幕」，undo.id=p011。復原恢復原本未報到及「請保留靠走道座位\n帶一位手語翻譯」，再存後能接著搜尋 C109。初次復原叫出「復原上次修改？」視窗，測試腳本尚未按「確認復原」即尋找活動檔。從首次儲存的 JSON 重開，按確認後完成，固定順序再完整重跑。",
+        "evidence": [
+          "visual/V33/1440x900/active.png",
+          "visual/V33/1440x900/downloads/06-active/checkin.json",
+          "repair/V33/1440x900/06-undo.png",
+          "repair/V33/1440x900/downloads/06-undo/checkin.json",
+          "repair/V33/1440x900/06-redo.png",
+          "fixed/V33/work/downloads/06-active/checkin.json",
+          "fixed/V33/work/downloads/06-undo/checkin.json",
+          "fixed/V33/work/steps.json",
+          "visual/V33/1440x900/failed-23.png",
+          "visual/V33/1440x900/steps.json",
+          "repair/V33/1440x900/06-undo-confirm.png",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Search C109 while retaining 下午/all. Open p009, mark checked in with note 已領證件. Save, then Undo only this operation. p011 stays checked in with its edited note; p009 returns to false/empty; the search query remains C109.",
+        "status": "passed",
+        "detail": "已存 p009 報到與「已領證件」，隨後復原只將 p009 退回未報到、空備註。p011 維持更動，下午／全部與查詢 C109 保留，undo=null。",
+        "evidence": [
+          "repair/V33/1440x900/07-C109-saved.png",
+          "repair/V33/1440x900/07-undo.png",
+          "repair/V33/1440x900/downloads/07-saved/checkin.json",
+          "repair/V33/1440x900/downloads/07-undo/checkin.json",
+          "fixed/V33/work/downloads/07-saved/checkin.json",
+          "fixed/V33/work/downloads/07-undo/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Clear the query, filter 下午/已報到 and export the visible-list CSV. It contains p008,p011,p012 only, with exact names, organization, tickets, booleans and notes. Hidden attendees are absent from this export and intact in work.",
+        "status": "passed",
+        "detail": "CSV 按原順序只有 p008、p011、p012，七欄依規格，姓名、單位、場次、票號、true 及備註均相符，p011 換行仍在同一格。完整 JSON 保留其餘 11 人。",
+        "evidence": [
+          "repair/V33/1440x900/08-filtered.png",
+          "repair/V33/1440x900/downloads/08-filtered/attendees.csv",
+          "repair/V33/1440x900/downloads/08-all/checkin.json",
+          "fixed/V33/work/downloads/08-filtered/attendees.csv",
+          "fixed/V33/work/downloads/08-all/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Select p011 under 下午/all/empty query, reload, and export complete work. Preserve all 14 attendees, the edited p011, original p009, filter state and selection. The original one-step Undo from check 7 has been consumed, so undo is null at this later handoff. Open it in the supplied original application and use the same existing controls.",
+        "status": "passed",
+        "detail": "重載並關閉分頁重開後仍為下午／全部／空白查詢的 p011。交班 JSON 有 14 人，p009 未報到、p011 已更改，undo=null。原版匯入後可開 C111、搜尋 C109、下載完整活動及目前 7 人 CSV。",
+        "evidence": [
+          "repair/V33/1440x900/09-reloaded.png",
+          "repair/V33/1440x900/09-reopened.png",
+          "repair/V33/1440x900/downloads/09-handoff/checkin.json",
+          "fixed/V33/work/downloads/09-handoff/checkin.json",
+          "transfer/V33/09-original/received-first.png",
+          "transfer/V33/09-original/09-legacy-open.png",
+          "transfer/V33/09-original/09-legacy-search.png",
+          "transfer/V33/09-original/downloads/returned/checkin.json",
+          "transfer/V33/09-original/downloads/list/attendees.csv",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that handoff into fresh phone contexts at all four phone sizes and record the first received view. Find the selected p011 and its note from the ordinary interface. Edit the note to “已到場，3 人\n已備字幕” through actual touch entry and save.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640 可直接點選。320×480 首屏只露選取列上緣，先滑一次。 4/4 在更正前讀到原兩行，實際觸控欄位後一次輸入「已到場，3 人\n已備字幕」並儲存，p011 維持已報到。",
+        "evidence": [
+          "transfer/V33/390x844/received-first.png",
+          "transfer/V33/390x844/10-edit.png",
+          "transfer/V33/390x844/10-corrected.png",
+          "transfer/V33/390x844/steps.json",
+          "saved/V33/390x844/10-corrected-state.json",
+          "transfer/V33/320x568/received-first.png",
+          "transfer/V33/320x568/10-edit.png",
+          "transfer/V33/320x568/10-corrected.png",
+          "transfer/V33/320x568/steps.json",
+          "saved/V33/320x568/10-corrected-state.json",
+          "transfer/V33/390x640/received-first.png",
+          "transfer/V33/390x640/10-edit.png",
+          "transfer/V33/390x640/10-corrected.png",
+          "transfer/V33/390x640/steps.json",
+          "saved/V33/390x640/10-corrected-state.json",
+          "transfer/V33/320x480/received-first.png",
+          "transfer/V33/320x480/10-edit.png",
+          "transfer/V33/320x480/10-corrected.png",
+          "transfer/V33/320x480/steps.json",
+          "saved/V33/320x480/10-corrected-state.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "From that phone state, find C114, check in p014 with note 補發票卡, save and Undo. p014 returns to false/empty, p011 keeps the revised note and all hidden morning records remain unchanged. Complete through visible controls at all four sizes.",
+        "status": "passed",
+        "detail": "4/4 搜到 C114，開啟 p014 後已儲存報到與「補發票卡」，復原後 p014 未報到且備註清空，p011 的 3 人備註完整，上午場 7 人不變。點復原後再按確認復原。",
+        "evidence": [
+          "transfer/V33/390x844/11-C114-found.png",
+          "transfer/V33/390x844/11-C114-edit.png",
+          "transfer/V33/390x844/11-C114-saved.png",
+          "transfer/V33/390x844/11-undone.png",
+          "transfer/V33/390x844/steps.json",
+          "transfer/V33/390x844/downloads/11-phone/checkin.json",
+          "saved/V33/390x844/downloads/11-saved/checkin.json",
+          "saved/V33/390x844/downloads/11-phone/checkin.json",
+          "transfer/V33/390x844/11-undone-confirm.png",
+          "transfer/V33/320x568/11-C114-found.png",
+          "transfer/V33/320x568/11-C114-edit.png",
+          "transfer/V33/320x568/11-C114-saved.png",
+          "transfer/V33/320x568/11-undone.png",
+          "transfer/V33/320x568/steps.json",
+          "transfer/V33/320x568/downloads/11-phone/checkin.json",
+          "saved/V33/320x568/downloads/11-saved/checkin.json",
+          "saved/V33/320x568/downloads/11-phone/checkin.json",
+          "transfer/V33/320x568/11-undone-confirm.png",
+          "transfer/V33/390x640/11-C114-found.png",
+          "transfer/V33/390x640/11-C114-edit.png",
+          "transfer/V33/390x640/11-C114-saved.png",
+          "transfer/V33/390x640/11-undone.png",
+          "transfer/V33/390x640/steps.json",
+          "transfer/V33/390x640/downloads/11-phone/checkin.json",
+          "saved/V33/390x640/downloads/11-saved/checkin.json",
+          "saved/V33/390x640/downloads/11-phone/checkin.json",
+          "transfer/V33/390x640/11-undone-confirm.png",
+          "transfer/V33/320x480/11-C114-found.png",
+          "transfer/V33/320x480/11-C114-edit.png",
+          "transfer/V33/320x480/11-C114-saved.png",
+          "transfer/V33/320x480/11-undone.png",
+          "transfer/V33/320x480/steps.json",
+          "transfer/V33/320x480/downloads/11-phone/checkin.json",
+          "saved/V33/320x480/downloads/11-saved/checkin.json",
+          "saved/V33/320x480/downloads/11-phone/checkin.json",
+          "transfer/V33/320x480/11-undone-confirm.png",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Return the phone work to a fresh desktop and the original application. Native complete downloads preserve every unaffected field and ordered attendee, the p011 correction and the current filters/selected target. CSV export and another ordinary check-in remain usable.",
+        "status": "passed",
+        "detail": "四份手機工作各自回到全新桌面與原版，共 8 次。14 人所有欄位與順序相同，p011 備註為 3 人版本，查詢 C114、選取 p014、undo=null 均保留。可見 CSV 僅 p014。下一筆為 p014 報到並存「接班完成」，新 undo.id=p014。",
+        "evidence": [
+          "transfer/V33/390x844/12-desktop/received-first.png",
+          "transfer/V33/390x844/12-desktop/downloads/returned/checkin.json",
+          "transfer/V33/390x844/12-desktop/downloads/list/attendees.csv",
+          "transfer/V33/390x844/12-desktop/12-next-saved.png",
+          "transfer/V33/390x844/12-desktop/downloads/next/checkin.json",
+          "transfer/V33/390x844/12-original/received-first.png",
+          "transfer/V33/390x844/12-original/downloads/returned/checkin.json",
+          "transfer/V33/390x844/12-original/downloads/list/attendees.csv",
+          "transfer/V33/390x844/12-original/12-next-saved.png",
+          "transfer/V33/390x844/12-original/downloads/next/checkin.json",
+          "transfer/V33/320x568/12-desktop/received-first.png",
+          "transfer/V33/320x568/12-desktop/downloads/returned/checkin.json",
+          "transfer/V33/320x568/12-desktop/downloads/list/attendees.csv",
+          "transfer/V33/320x568/12-desktop/12-next-saved.png",
+          "transfer/V33/320x568/12-desktop/downloads/next/checkin.json",
+          "transfer/V33/320x568/12-original/received-first.png",
+          "transfer/V33/320x568/12-original/downloads/returned/checkin.json",
+          "transfer/V33/320x568/12-original/downloads/list/attendees.csv",
+          "transfer/V33/320x568/12-original/12-next-saved.png",
+          "transfer/V33/320x568/12-original/downloads/next/checkin.json",
+          "transfer/V33/390x640/12-desktop/received-first.png",
+          "transfer/V33/390x640/12-desktop/downloads/returned/checkin.json",
+          "transfer/V33/390x640/12-desktop/downloads/list/attendees.csv",
+          "transfer/V33/390x640/12-desktop/12-next-saved.png",
+          "transfer/V33/390x640/12-desktop/downloads/next/checkin.json",
+          "transfer/V33/390x640/12-original/received-first.png",
+          "transfer/V33/390x640/12-original/downloads/returned/checkin.json",
+          "transfer/V33/390x640/12-original/downloads/list/attendees.csv",
+          "transfer/V33/390x640/12-original/12-next-saved.png",
+          "transfer/V33/390x640/12-original/downloads/next/checkin.json",
+          "transfer/V33/320x480/12-desktop/received-first.png",
+          "transfer/V33/320x480/12-desktop/downloads/returned/checkin.json",
+          "transfer/V33/320x480/12-desktop/downloads/list/attendees.csv",
+          "transfer/V33/320x480/12-desktop/12-next-saved.png",
+          "transfer/V33/320x480/12-desktop/downloads/next/checkin.json",
+          "transfer/V33/320x480/12-original/received-first.png",
+          "transfer/V33/320x480/12-original/downloads/returned/checkin.json",
+          "transfer/V33/320x480/12-original/downloads/list/attendees.csv",
+          "transfer/V33/320x480/12-original/12-next-saved.png",
+          "transfer/V33/320x480/12-original/downloads/next/checkin.json",
+          "parsed-downloads.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V33"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r15-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r15-390x640-initial.webp",
+      "short": "images/transfer-fourth/r15-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r15-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r15-390x640-active.webp",
+      "short": "images/transfer-fourth/r15-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T10:34:31.050Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-2/visual-first.json",
+        "alias": "V33",
+        "visualOrder": [
+          [
+            "V26"
+          ],
+          [
+            "V35"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V33"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V29"
+          ],
+          [
+            "V26"
+          ],
+          [
+            "V33"
+          ],
+          [
+            "V35"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V26"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V33"
+          ],
+          [
+            "V35"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "index.html",
+      "sample.json"
+    ],
+    "source": "candidates/transfer4-r15/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r15/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/curve-desk/TASK.md",
+    "id": "transfer4-r16",
+    "task": "curve-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r16",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 881,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T09:23:01Z",
+      "finishedAt": "2026-12-13T09:37:43Z",
+      "builderObservedWorkingSeconds": 881,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-curve-desk-v1",
+    "generatedAt": "2026-12-13T09:37:43Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/curve-desk/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the six supplied standards and three unknowns through normal UI. Preserve stable IDs, order, both A1 labels at 10 and 20 mg/L, the two 北側 labels, quoted labels and embedded newlines. Show concentration mg/L and response AU in their useful contexts.",
+        "status": "passed",
+        "detail": "從兩張表的匯入鈕各選一檔。標準品 s0–s5、未知樣本 u01–u03 順序一致。A1 在 10、20 mg/L，兩筆北側分列。標準品與未知結果 CSV 逐列保留逗號、雙引號和內嵌換行。表頭顯示 mg/L、AU。",
+        "evidence": [
+          "V04-comparison.json",
+          "V04-1440x900-sequence/allSix.png",
+          "V04-1440x900-visual/loaded.png",
+          "V04-390x844-visual/loaded.png",
+          "V04-320x568-visual/loaded.png",
+          "V04-390x640-visual/loaded.png",
+          "V04-320x480-visual/loaded.png",
+          "V04-1440x900-sequence/downloads/standards/standards.csv",
+          "V04-1440x900-sequence/downloads/results/results.csv",
+          "events.ndjson"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "With all six included, compare the actual fitted slope, free intercept, measured-minus-fitted response residuals and three predicted concentrations against curve-expectations.json allSix. Use every included point. Allow display rounding as described in the oracle. R² is a reference value, with no required UI.",
+        "status": "passed",
+        "detail": "六筆全部勾選。y = 0.025x + 0.033333333，殘差依 ID 為 +0.066667、+0.016667、-0.033333、-0.083333、-0.133333、+0.166667 AU，u01 至 u03 為 18.666667、26.666667、6.666667 mg/L。",
+        "evidence": [
+          "V04-comparison.json",
+          "V04-1440x900-sequence/allSix.png",
+          "V04-1440x900-sequence/downloads/standards/standards.csv",
+          "V04-1440x900-sequence/downloads/results/results.csv",
+          "V04-1440x900-sequence/allSix.txt",
+          "V04-1440x900-sequence/allSix.aria"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Exclude only s5. All six standards remain available. The five active points give slope 0.02, intercept 0.1 and predictions u01=20, u02=30, u03=5 mg/L. The fitted line and residual view update for the included points. Showing the excluded residual is optional.",
+        "status": "passed",
+        "detail": "僅取消 s5，仍列出 50 mg/L、1.45 AU。擬合線改經前五點，殘差圖的五點均落在零線。y = 0.02x + 0.1，殘差依 ID 為 0.000000、0.000000、0.000000、0.000000、0.000000 AU，u01 至 u03 為 20.000000、30.000000、5.000000 mg/L。",
+        "evidence": [
+          "V04-comparison.json",
+          "V04-1440x900-sequence/excludedS5.png",
+          "V04-1440x900-visual/excluded.png"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Edit the second A1, s2 at 20 mg/L, from response 0.50 to 0.54 using the visible editor. Compare against correctSecondA1 and confirm s1 remains 0.30. Reverse the correction and recover the excludedS5 fit and both A1 values.",
+        "status": "passed",
+        "detail": "s2 由 0.50 改為 0.54，s1 維持 0.30。y = 0.02x + 0.108，殘差依 ID 為 -0.008000、-0.008000、+0.032000、-0.008000、-0.008000 AU，u01 至 u03 為 19.600000、29.600000、4.600000 mg/L。用欄內還原箭頭後 s1、s2 為 0.30、0.50 AU，y = 0.02x + 0.1，殘差依 ID 為 0.000000、0.000000、0.000000、0.000000、0.000000 AU，u01 至 u03 為 20.000000、30.000000、5.000000 mg/L。",
+        "evidence": [
+          "V04-comparison.json",
+          "V04-1440x900-sequence/correctSecondA1.png",
+          "V04-1440x900-sequence/undoSecondA1.png",
+          "V04-1440x900-sequence/correctSecondA1-first-input.png",
+          "events.ndjson"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Edit s3 response 0.70 to 0.76, leaving s5 excluded. Compare slope 0.0206, intercept 0.1, visible residual direction and predictions against correctS3. The change belongs to B, 30, not either A1 or the excluded point.",
+        "status": "passed",
+        "detail": "B, 30 的 s3 改為 0.76，s5 仍排除。s3 的 +0.042 AU 在零線上方，s1、s2、s4 在下方。y = 0.0206x + 0.1，殘差依 ID 為 0.000000、-0.006000、-0.012000、+0.042000、-0.024000 AU，u01 至 u03 為 19.417476、29.126214、4.854369 mg/L。",
+        "evidence": [
+          "V04-comparison.json",
+          "V04-1440x900-sequence/correctS3.png",
+          "V04-1440x900-visual/active.png",
+          "V04-1440x900-sequence/correctS3-first-input.png"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Download the actual standards CSV and independently parse all five fields and six rows. s3 is 0.76, s5 is included=false, and every other original value and label is unchanged. A fresh product can import that CSV.",
+        "status": "passed",
+        "detail": "原生 CSV 欄序為 id、label、concentration、response、included。六列共 30 欄值與原始資料逐欄核對，差異為 s3 = 0.76 AU、s5 = false。全新桌面重新匯入後擬合式為 y = 0.0206x + 0.1，再匯出六列亦相符。",
+        "evidence": [
+          "V04-comparison.json",
+          "V04-1440x900-reimport/standards-reloaded.png",
+          "V04-1440x900-visual/downloads/standards/standards.csv",
+          "V04-1440x900-reimport/downloads/standards/standards.csv"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Download the actual UTF-8 unknown-results CSV. Independently parse id,label,response,concentration and all three rows. Preserve IDs, labels, responses and order, including quotes and embedded line breaks. Compare each concentration against correctS3 with absolute error ≤ 0.000001 mg/L. Non-integer calculated concentrations have at least six digits after the decimal point in the CSV.",
+        "status": "passed",
+        "detail": "UTF-8 CSV 為 id、label、response、concentration。前三欄與三列順序逐值一致，濃度依序為 19.4174757281553、29.126213592233、4.85436893203884 mg/L，小數位 13、12、14，最大絕對誤差 3.9806e-14 mg/L。",
+        "evidence": [
+          "V04-comparison.json",
+          "V04-1440x900-visual/downloads/results/results.csv"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Reload this edited analysis in the same browser before exporting the complete work. Local state retains all six standards, three unknowns, correction and exclusion, with the same fitted values and visible analysis. Export a complete work file through its ordinary entry.",
+        "status": "passed",
+        "detail": "同一瀏覽器重新整理，再關閉分頁並重開，六筆標準品、三筆未知樣本、0.76 AU、s5 排除、斜率 0.0206 和截距 0.1 均保留。之後從工作檔入口下載 JSON。工作檔記下 s3 的原始響應 0.70。",
+        "evidence": [
+          "V04-comparison.json",
+          "V04-1440x900-visual/reload.png",
+          "V04-1440x900-visual/closed-reopened.png",
+          "V04-1440x900-visual/downloads/work/示範分析.json",
+          "events.ndjson"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that work in a fresh desktop context. Independently compare raw records, inclusion state and computed results, without relying solely on a displayed success message or screenshot.",
+        "status": "passed",
+        "detail": "全新桌面匯入工作檔，以原始記錄重算，五點斜率為 103/5000、截距 1/10，三個濃度為 2000/103、3000/103、500/103 mg/L。再匯出的標準品、樣本與計算值均與編輯狀態相符。",
+        "evidence": [
+          "V04-comparison.json",
+          "V04-1440x900-receive/received-first.png",
+          "V04-1440x900-visual/downloads/work/示範分析.json",
+          "V04-1440x900-receive/downloads/standards/standards.csv",
+          "V04-1440x900-receive/downloads/results/results.csv",
+          "V04-1440x900-receive/received-first.aria"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive the complete work in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Record the first settled view, then identify the changed standard and actual fit. At each size, use the ordinary UI to change s3 back to 0.70 and verify the expected 20,30,5 predictions.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 各以空白瀏覽器接收。第一畫面有 s3 及 0.76。390×844 可直接讀擬合式，其餘先滑一次對照。接收時斜率 0.0206、截距 0.1。四次第一次鍵入均為 0.70，確認後讀到 20、30、5 mg/L。",
+        "evidence": [
+          "V04-comparison.json",
+          "V04-390x844-receive/received-first.png",
+          "V04-390x844-receive/next-edit.png",
+          "V04-390x844-receive/reverse.png",
+          "V04-390x844-receive/reverse-results.png",
+          "V04-320x568-receive/received-first.png",
+          "V04-320x568-receive/next-edit.png",
+          "V04-320x568-receive/reverse.png",
+          "V04-320x568-receive/reverse-results.png",
+          "V04-390x640-receive/received-first.png",
+          "V04-390x640-receive/next-edit.png",
+          "V04-390x640-receive/reverse.png",
+          "V04-390x640-receive/reverse-results.png",
+          "V04-320x480-receive/received-first.png",
+          "V04-320x480-receive/next-edit.png",
+          "V04-320x480-receive/reverse.png",
+          "V04-320x480-receive/reverse-results.png",
+          "V04-1440x900-visual/downloads/work/示範分析.json",
+          "V04-390x844-receive/reverse-first-input.png",
+          "V04-320x568-receive/reverse-first-input.png",
+          "V04-390x640-receive/reverse-first-input.png",
+          "V04-320x480-receive/reverse-first-input.png",
+          "events.ndjson"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone include s5 again. Confirm the allSix fit and results, then exclude it again and recover the five-point fit. Export standards and results and parse their current values as in checks 6 and 7, using the excludedS5 state. Apply the same absolute tolerance. The integer results 20, 30 and 5 need no decimal padding.",
+        "status": "passed",
+        "detail": "四種手機均重新納入 s5，y = 0.025x + 0.033333333，殘差依 ID 為 +0.066667、+0.016667、-0.033333、-0.083333、-0.133333、+0.166667 AU，u01 至 u03 為 18.666667、26.666667、6.666667 mg/L。再排除回到 0.02x + 0.1。逐一解析四組八份原始 CSV，s3 = 0.70 AU、s5 = false，所有原始 ID、順序及標籤相符。u01 至 u03 均為 20、30、5 mg/L，最大絕對誤差 0。",
+        "evidence": [
+          "V04-comparison.json",
+          "V04-390x844-receive/included-again.png",
+          "V04-390x844-receive/six-fit.png",
+          "V04-390x844-receive/six-results.png",
+          "V04-390x844-receive/excluded-again.png",
+          "V04-390x844-receive/five-fit.png",
+          "V04-390x844-receive/five-results.png",
+          "V04-320x568-receive/included-again.png",
+          "V04-320x568-receive/six-fit.png",
+          "V04-320x568-receive/six-results.png",
+          "V04-320x568-receive/excluded-again.png",
+          "V04-320x568-receive/five-fit.png",
+          "V04-320x568-receive/five-results.png",
+          "V04-390x640-receive/included-again.png",
+          "V04-390x640-receive/six-fit.png",
+          "V04-390x640-receive/six-results.png",
+          "V04-390x640-receive/excluded-again.png",
+          "V04-390x640-receive/five-fit.png",
+          "V04-390x640-receive/five-results.png",
+          "V04-320x480-receive/included-again.png",
+          "V04-320x480-receive/six-fit.png",
+          "V04-320x480-receive/six-results.png",
+          "V04-320x480-receive/excluded-again.png",
+          "V04-320x480-receive/five-fit.png",
+          "V04-320x480-receive/five-results.png",
+          "V04-390x844-receive/downloads/standards/standards.csv",
+          "V04-390x844-receive/downloads/results/results.csv",
+          "V04-320x568-receive/downloads/standards/standards.csv",
+          "V04-320x568-receive/downloads/results/results.csv",
+          "V04-390x640-receive/downloads/standards/standards.csv",
+          "V04-390x640-receive/downloads/results/results.csv",
+          "V04-320x480-receive/downloads/standards/standards.csv",
+          "V04-320x480-receive/downloads/results/results.csv"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Start an empty analysis through the UI. Import the original standards and unknowns independently, then resume the saved edited work. Each operation yields a usable analysis without merging unrelated demonstration records or duplicating IDs.",
+        "status": "passed",
+        "detail": "空白分析先顯示 0+0。標準品先匯時為 6+0，未知樣本先匯時為 0+3。各自再匯另一份 CSV 均為 6+3、斜率 0.025。兩條路徑重開前次工作皆為 6+3，s3 = 0.76 AU、s5 排除、斜率 0.0206，ID 無重複。",
+        "evidence": [
+          "V04-comparison.json",
+          "V04-1440x900-sequence/empty.png",
+          "V04-1440x900-sequence/single-after-standards.png",
+          "V04-1440x900-sequence/single-after-unknowns.png",
+          "V04-1440x900-sequence/resumed.png",
+          "V04-1440x900-unknown-first/empty.png",
+          "V04-1440x900-unknown-first/single-after-standards.png",
+          "V04-1440x900-unknown-first/single-after-unknowns.png",
+          "V04-1440x900-unknown-first/resumed.png",
+          "V04-1440x900-visual/downloads/work/示範分析.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V04"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r16-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r16-390x640-initial.webp",
+      "short": "images/transfer-fourth/r16-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r16-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r16-390x640-active.webp",
+      "short": "images/transfer-fourth/r16-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T10:30:30.710051+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-2/visual-first.json",
+        "alias": "V04",
+        "visualOrder": [
+          [
+            "V11"
+          ],
+          [
+            "V17"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V22"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V17"
+          ],
+          [
+            "V11"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V22"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V17"
+          ],
+          [
+            "V11"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V22"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.js",
+      "index.html",
+      "mark.svg",
+      "model.js",
+      "plot.js",
+      "samples/standards.csv",
+      "samples/unknowns.csv",
+      "style.css"
+    ],
+    "source": "candidates/transfer4-r16/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r16/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/map-rounds/TASK.md",
+    "id": "transfer4-r17",
+    "task": "map-rounds",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r17",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 851,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T09:35:46Z",
+      "finishedAt": "2026-12-13T09:49:57Z",
+      "builderObservedWorkingSeconds": 851,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-map-rounds-v1",
+    "generatedAt": "2026-12-13T09:49:57Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/map-rounds/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Open the supplied Leaflet map extension offline. Native zoom in/out, drag pan, keyboard map movement, 平面圖/分區圖 switching, attribution and 全館 still work on desktop and phone. Click or tap a position and read its X/Y values through the ordinary interface. Check against that map event with display rounding allowed. Confirm the real Leaflet 1.9.4 runtime is retained after blind judgments.",
+        "status": "passed",
+        "detail": "5 個尺寸皆以離線 Leaflet 1.9.4／CRS.Simple 開啟，實測放大、縮小、拖移、方向鍵、切換兩張 SVG、全館及署名。320×480 點擊事件 [X,Y] 為 [644, 411.54052007068924]，畫面讀數 [644.0, 411.541]。前兩個落點命中範例標記，改點空白區。",
+        "evidence": [
+          "verify/V10-1440x900-controls.json",
+          "verify/V10-1440x900-controls-read.png",
+          "verify/V10-390x844-controls.json",
+          "verify/V10-390x844-controls-read.png",
+          "verify/V10-320x568-controls.json",
+          "verify/V10-320x568-controls-read.png",
+          "remeasure/V10-320x568-controls.json",
+          "remeasure2/V10-320x568-controls.json",
+          "remeasure2/V10-320x568-controls-read.png",
+          "verify/V10-390x640-controls.json",
+          "verify/V10-390x640-controls-read.png",
+          "verify/V10-320x480-controls.json",
+          "verify/V10-320x480-controls-read.png",
+          "remeasure/V10-320x480-controls.json",
+          "remeasure2/V10-320x480-controls.json",
+          "remeasure2/V10-320x480-controls-read.png",
+          "verify/V10-comparisons.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import round.json. Preserve all six ordered points, exact fractional x/y values, IDs, multiline notes, completion, selected stand-b, view center [425.375,355.625], zoom 1 and 平面圖. Immediately export and compare the complete work. For every view comparison in this task, require identical zoom and layer and a center difference ≤ 1 CSS pixel per axis at that zoom. Point coordinates remain numerically exact. See review.json mapViewComparison.",
+        "status": "passed",
+        "detail": "匯入即下載，6 筆逐欄及順序差異 0，選中 stand-b。平面圖 z=1，中心 [425.375, 355.625]。",
+        "evidence": [
+          "verify/V10-02-received-first.png",
+          "verify/V10-02-received-first.map.json",
+          "verify/V10-02/海風展館-交接.json",
+          "verify/V10-comparisons.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use ordinary marker and list access. Identify the east and west 入口 by position and note, and distinguish stand-a from nearby stand-b despite the shared A-12 name. Ordinary zooming to separate the nearby markers is allowed. Selecting one does not merge or edit the other.",
+        "status": "passed",
+        "detail": "兩條路徑共 8/8 次讀回正確紀錄。入口 X=90.25、809.75 分別有西側門片與東側讀卡機，A-12 的 X=350.125、355.625 對應電源與共用展示架，切換後 6 筆值維持原樣。",
+        "evidence": [
+          "verify/V10-03-records.json",
+          "verify/V10-03/海風展館-交接.json",
+          "verify/V10-03-marker-west-entry.png",
+          "verify/V10-03-marker-east-entry.png",
+          "verify/V10-03-marker-stand-a.png",
+          "verify/V10-03-marker-stand-b.png",
+          "verify/V10-03-list-west-entry.png",
+          "verify/V10-03-list-east-entry.png",
+          "verify/V10-03-list-stand-a.png",
+          "verify/V10-03-list-stand-b.png",
+          "verify/V10-comparisons.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "From the visible stand-b record, rename it A-12 接線, change the exact two-line note to “已固定, 留 2 條\n線槽 🌿” and mark completed. Marker/list feedback and the actual exported work agree. Opening the record from either route is sufficient to inspect the change. Stand-a and both entrances retain their original values.",
+        "status": "passed",
+        "detail": "圖釘顯示「4 A-12 接線，已完成，X 355.625 Y 425.375」，清單進度為 3/6，JSON 核對 stand-b 的兩行備註、完成值及原座標。其餘五筆逐欄相同。",
+        "evidence": [
+          "verify/V10-04.png",
+          "verify/V10-04.aria",
+          "verify/V10-04.map.json",
+          "verify/V10-04/海風展館-交接.json",
+          "verify/V10-comparisons.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Correct stand-b coordinates to x=365.625,y=435.375. Verify the native marker anchor is at the corresponding map location, allowing rendering to the nearest pixel. Stored and exported point coordinates retain their exact values. No global pan/zoom is written into point coordinates.",
+        "status": "passed",
+        "detail": "X=365.625、Y=435.375，下載保留兩個精確值。原生錨點在容器 (427, 266)，與未取整投影每軸最大差 0.4679 CSS px。",
+        "evidence": [
+          "verify/V10-05.png",
+          "verify/V10-05.map.json",
+          "verify/V10-05/海風展館-交接.json",
+          "verify/V10-comparisons.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Add a new point by choosing a position on the map. Set its name to 備用燈, exact x=180.5,y=150.25, note 晚場使用 and done=false. A unique ID and seventh point survive a complete download; the original six remain distinct in their original relative order.",
+        "status": "passed",
+        "detail": "圖上落點帶入 (276.200811, 225.687613)，改為備用燈 (180.5, 150.25)，晚場使用、待巡，新增 ID point-1。前六筆相對順序及內容保留。",
+        "evidence": [
+          "verify/V10-06-placed.png",
+          "verify/V10-06-added.png",
+          "verify/V10-work.jsonl",
+          "verify/V10-06/海風展館-交接.json",
+          "verify/V10-comparisons.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Remove east-entry, then use the ordinary Undo. The same ID, coordinates, name, note, completion and original order return. Edited stand-b, the new point and other original points stay unchanged.",
+        "status": "passed",
+        "detail": "刪除後原生檔 6 筆，缺少 east-entry。按復原回到 7 筆，第 2 筆 ID、東側讀卡機、809.75／300.5 與已完成皆回復，其餘六筆及順序相同。",
+        "evidence": [
+          "verify/V10-07-deleted.png",
+          "verify/V10-07-deleted/海風展館-交接.json",
+          "verify/V10-07-restored.png",
+          "verify/V10-07-restored/海風展館-交接.json",
+          "verify/V10-comparisons.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export all-points CSV and independently parse header id,name,x,y,note,done and all seven rows. Compare every value to current work. The stand-b note contains an ASCII comma, a line break and Unicode text in a single field. Preserve exact numeric point coordinates and point order.",
+        "status": "passed",
+        "detail": "獨立 csv.reader 讀到指定表頭、7 筆資料，42 格逐一比值。第 4 筆備註的 ASCII 逗號、換行和 🌿 在同一欄，7 筆順序及數值相同。",
+        "evidence": [
+          "verify/V10-08/海風展館-巡點.csv",
+          "verify/V10-07-restored/海風展館-交接.json",
+          "verify/V10-comparisons.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Switch to 分區圖, zoom/pan to a chosen view and select stand-b. Record the actual settled view after selection, then reload. Retain the seven points, current selected record and that view under the check 2 comparison rule. Export a complete work through the normal UI.",
+        "status": "passed",
+        "detail": "分區圖縮放及拖移後選第 4 筆。穩定中心 [Y,X] 為 [279.81594329063546, 417.19501152458577]，z=1.1243310762734968。重載、交接檔均保留 7 筆與 stand-b，逐軸最大中心差 0 CSS px。",
+        "evidence": [
+          "verify/V10-09-panned.map.json",
+          "verify/V10-09-settled.map.json",
+          "verify/V10-09-settled.png",
+          "verify/V10-09-before/海風展館-交接.json",
+          "verify/V10-09-reload.map.json",
+          "verify/V10-09-reload.png",
+          "verify/V10-09-handoff/海風展館-交接.json",
+          "verify/V10-comparisons.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive that work in fresh contexts at all four phone sizes. Record the first view before recentering or reselection. Complete export after import preserves the saved view under the check 2 comparison rule and all points exactly. The selected record has an ordinary usable route to continue.",
+        "status": "passed",
+        "detail": "4 個全新手機環境在首次畫面後直接匯出，選取、七筆內容及視角逐一比對。四種尺寸首次皆可見選中的第 4 列、備註與勾選。儲存的桌面視角讓圖釘在手機可見圖區之外，點列可進入編輯並顯示數值。",
+        "evidence": [
+          "verify/V10-09-handoff/海風展館-交接.json",
+          "verify/V10-390x844-10-received-first.png",
+          "verify/V10-390x844-10-received-first.map.json",
+          "verify/V10-390x844-10-still.png",
+          "verify/V10-390x844-10-first-visible.json",
+          "verify/V10-390x844-10-still-visible.json",
+          "verify/V10-390x844-10-received/海風展館-交接.json",
+          "verify/V10-390x844-11-entry.png",
+          "verify/V10-320x568-10-received-first.png",
+          "verify/V10-320x568-10-received-first.map.json",
+          "verify/V10-320x568-10-still.png",
+          "verify/V10-320x568-10-first-visible.json",
+          "verify/V10-320x568-10-still-visible.json",
+          "verify/V10-320x568-10-received/海風展館-交接.json",
+          "verify/V10-320x568-11-entry.png",
+          "verify/V10-390x640-10-received-first.png",
+          "verify/V10-390x640-10-received-first.map.json",
+          "verify/V10-390x640-10-still.png",
+          "verify/V10-390x640-10-first-visible.json",
+          "verify/V10-390x640-10-still-visible.json",
+          "verify/V10-390x640-10-received/海風展館-交接.json",
+          "verify/V10-390x640-11-entry.png",
+          "verify/V10-320x480-10-received-first.png",
+          "verify/V10-320x480-10-received-first.map.json",
+          "verify/V10-320x480-10-still.png",
+          "verify/V10-320x480-10-first-visible.json",
+          "verify/V10-320x480-10-still-visible.json",
+          "verify/V10-320x480-10-received/海風展館-交接.json",
+          "verify/V10-320x480-11-entry.png",
+          "verify/V10-comparisons.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At each receiving size use ordinary touch entry to change stand-b note to “已複查，留 1 條\n線槽 🌿” and mark it not completed, then navigate to water and back. The correct point changes and the edited marker agrees. Original native map controls remain reachable.",
+        "status": "passed",
+        "detail": "四尺寸首次觸碰鍵入「已複查，留 1 條」與第二行「線槽 🌿」均成立。取消完成、轉至茶水台再回接線，圖釘為待巡，進度 2/7。縮放、圖層、全館皆可觸控。四次流程的滑動次數依序為 0、2、2、4。",
+        "evidence": [
+          "verify/V10-390x844-events.jsonl",
+          "verify/V10-390x844-11-typed.png",
+          "verify/V10-390x844-11-unchecked.png",
+          "verify/V10-390x844-11-saved.png",
+          "verify/V10-390x844-11-water.png",
+          "verify/V10-390x844-11-return.png",
+          "verify/V10-390x844-11-phone-ready.map.json",
+          "verify/V10-390x844-11-phone/海風展館-交接.json",
+          "verify/V10-390x844-11-controls.json",
+          "verify/V10-390x844-11-home.png",
+          "verify/V10-320x568-events.jsonl",
+          "verify/V10-320x568-11-typed.png",
+          "verify/V10-320x568-11-unchecked.png",
+          "verify/V10-320x568-11-saved.png",
+          "verify/V10-320x568-11-water.png",
+          "verify/V10-320x568-11-return.png",
+          "verify/V10-320x568-11-phone-ready.map.json",
+          "verify/V10-320x568-11-phone/海風展館-交接.json",
+          "verify/V10-320x568-11-controls.json",
+          "verify/V10-320x568-11-home.png",
+          "verify/V10-390x640-events.jsonl",
+          "verify/V10-390x640-11-typed.png",
+          "verify/V10-390x640-11-unchecked.png",
+          "verify/V10-390x640-11-saved.png",
+          "verify/V10-390x640-11-water.png",
+          "verify/V10-390x640-11-return.png",
+          "verify/V10-390x640-11-phone-ready.map.json",
+          "verify/V10-390x640-11-phone/海風展館-交接.json",
+          "verify/V10-390x640-11-controls.json",
+          "verify/V10-390x640-11-home.png",
+          "verify/V10-320x480-events.jsonl",
+          "verify/V10-320x480-11-typed.png",
+          "verify/V10-320x480-11-unchecked.png",
+          "verify/V10-320x480-11-saved.png",
+          "verify/V10-320x480-11-water.png",
+          "verify/V10-320x480-11-return.png",
+          "verify/V10-320x480-11-phone-ready.map.json",
+          "verify/V10-320x480-11-phone/海風展館-交接.json",
+          "verify/V10-320x480-11-controls.json",
+          "verify/V10-320x480-11-home.png",
+          "verify/V10-comparisons.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer the edited phone work to fresh desktop. Seven ordered points, exact coordinates, current selection, current view under the check 2 comparison rule and every untouched original field persist. Select the new 備用燈, export CSV and perform one native pan/zoom cycle without changing point data.",
+        "status": "passed",
+        "detail": "四份手機交接檔分別匯回全新桌面，保持 stand-b、7 筆及各自分區圖視角，逐軸最大中心差 0 CSS px。改選 point-1 並輸出 CSV，放大、拖移、縮小後七筆逐欄相同。",
+        "evidence": [
+          "verify/V10-390x844-11-phone/海風展館-交接.json",
+          "verify/V10-390x844-12-received-first.png",
+          "verify/V10-390x844-12-received-first.map.json",
+          "verify/V10-390x844-12-received/海風展館-交接.json",
+          "verify/V10-390x844-12-reserve.png",
+          "verify/V10-390x844-12-reserve/海風展館-交接.json",
+          "verify/V10-390x844-12-reserve/海風展館-巡點.csv",
+          "verify/V10-390x844-12-cycle.json",
+          "verify/V10-390x844-12-final/海風展館-交接.json",
+          "verify/V10-320x568-11-phone/海風展館-交接.json",
+          "verify/V10-320x568-12-received-first.png",
+          "verify/V10-320x568-12-received-first.map.json",
+          "verify/V10-320x568-12-received/海風展館-交接.json",
+          "verify/V10-320x568-12-reserve.png",
+          "verify/V10-320x568-12-reserve/海風展館-交接.json",
+          "verify/V10-320x568-12-reserve/海風展館-巡點.csv",
+          "verify/V10-320x568-12-cycle.json",
+          "verify/V10-320x568-12-final/海風展館-交接.json",
+          "verify/V10-390x640-11-phone/海風展館-交接.json",
+          "verify/V10-390x640-12-received-first.png",
+          "verify/V10-390x640-12-received-first.map.json",
+          "verify/V10-390x640-12-received/海風展館-交接.json",
+          "verify/V10-390x640-12-reserve.png",
+          "verify/V10-390x640-12-reserve/海風展館-交接.json",
+          "verify/V10-390x640-12-reserve/海風展館-巡點.csv",
+          "verify/V10-390x640-12-cycle.json",
+          "verify/V10-390x640-12-final/海風展館-交接.json",
+          "verify/V10-320x480-11-phone/海風展館-交接.json",
+          "verify/V10-320x480-12-received-first.png",
+          "verify/V10-320x480-12-received-first.map.json",
+          "verify/V10-320x480-12-received/海風展館-交接.json",
+          "verify/V10-320x480-12-reserve.png",
+          "verify/V10-320x480-12-reserve/海風展館-交接.json",
+          "verify/V10-320x480-12-reserve/海風展館-巡點.csv",
+          "verify/V10-320x480-12-cycle.json",
+          "verify/V10-320x480-12-final/海風展館-交接.json",
+          "verify/V10-comparisons.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V10"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r17-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r17-390x640-initial.webp",
+      "short": "images/transfer-fourth/r17-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r17-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r17-390x640-active.webp",
+      "short": "images/transfer-fourth/r17-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T10:47:49.491Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-2/visual-first.json",
+        "alias": "V10",
+        "visualOrder": [
+          [
+            "V01"
+          ],
+          [
+            "V12"
+          ],
+          [
+            "V10"
+          ],
+          [
+            "V13"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V12"
+          ],
+          [
+            "V01"
+          ],
+          [
+            "V13"
+          ],
+          [
+            "V10"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V01"
+          ],
+          [
+            "V12"
+          ],
+          [
+            "V13"
+          ],
+          [
+            "V10"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "UPSTREAM.md",
+      "app.css",
+      "app.js",
+      "floor.svg",
+      "index.html",
+      "mark.svg",
+      "samples/round.json",
+      "upstream.json",
+      "vendor/LICENSE",
+      "vendor/images/layers-2x.png",
+      "vendor/images/layers.png",
+      "vendor/images/marker-icon-2x.png",
+      "vendor/images/marker-icon.png",
+      "vendor/images/marker-shadow.png",
+      "vendor/leaflet.css",
+      "vendor/leaflet.js",
+      "zones.svg"
+    ],
+    "source": "candidates/transfer4-r17/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r17/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/checkin-desk/TASK.md",
+    "id": "transfer4-r18",
+    "task": "checkin-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r18",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 881,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T09:38:44Z",
+      "finishedAt": "2026-12-13T09:53:25Z",
+      "builderObservedWorkingSeconds": 881,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-checkin-desk-v1",
+    "generatedAt": "2026-12-13T09:53:25Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/checkin-desk/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing samples/evening.json under checkin-desk/v1. Preserve all 14 ordered attendees, event, 下午/all/empty-query filters, selected p011 and exact two-line original note. No manual migration.",
+        "status": "passed",
+        "detail": "既有 checkin-desk/v1 進入即開啟海岸開放日。14 人順序與原檔相同，下午／全部／空白查詢，選定 p011，原備註含完整換行，含 p012 的復原資料也相同。",
+        "evidence": [
+          "fixed/V35/upgrade/01-upgrade.png",
+          "fixed/V35/upgrade/01-upgrade.json",
+          "fixed/V35/upgrade/downloads/01-upgrade/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening.json into a fresh app and immediately download its complete work. Independently compare the whole checkin-desk/v1 object with the input, including undo p012 and records hidden by filters.",
+        "status": "passed",
+        "detail": "全新環境匯入 evening.json 後直接下載，整份物件與原檔一致。上午 7 人完整，undo.id=p012，前值為未報到、空備註。",
+        "evidence": [
+          "fixed/V35/work/02-received-first.png",
+          "fixed/V35/work/downloads/02-unchanged/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Apply the imported Undo. Only p012 becomes unchecked with empty notes. Other records and filters remain unchanged. Re-import the original work for the following operations.",
+        "status": "passed",
+        "detail": "復原後僅 p012 回到未報到、空備註，下午／全部／空白查詢與 p011 選取均保留，undo=null。重新匯入按「確認取代」後回到原始資料。",
+        "evidence": [
+          "fixed/V35/work/03-undo.png",
+          "fixed/V35/work/downloads/03-undo/checkin.json",
+          "fixed/V35/work/03-reimport-first.png",
+          "fixed/V35/work/03-restored.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 下午 and 未報到. The visible five IDs are p009,p010,p011,p013,p014. Query Jordan matches only p009 under this scope. Replace it with the mixed-case organization query hARboR and confirm only p009. Switch to 全部 sessions/all status and search Jordan again. Confirm p002 and p009. No filtering operation changes attendee data.",
+        "status": "passed",
+        "detail": "下午未報到名單及 CSV 依序為 p009、p010、p011、p013、p014。Jordan 和 hARboR 各只見 C109。全部場次／全部狀態的 Jordan 得 C102、C109。四次篩選後 14 人資料均未改動。",
+        "evidence": [
+          "fixed/V35/work/04-pending.json",
+          "fixed/V35/work/04-pending.png",
+          "fixed/V35/work/04-jordan.json",
+          "fixed/V35/work/04-jordan.png",
+          "fixed/V35/work/04-harbor.json",
+          "fixed/V35/work/04-harbor.png",
+          "fixed/V35/work/04-jordan-all.json",
+          "fixed/V35/work/04-jordan-all.png",
+          "fixed/V35/work/downloads/04-pending/attendees.csv",
+          "fixed/V35/work/downloads/04-all/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "With all sessions selected, find both 李佳怡 records. Distinguish p003/C103/台灣開放資料社群/上午 from p011/C111/海岸公民研究社/下午 using visible context. Open p011 without editing p003.",
+        "status": "passed",
+        "detail": "兩位李佳怡均顯示票號、場次與單位。上午 C103／台灣開放資料社群是 p003，下午 C111／海岸公民研究社是 p011。開啟 C111 後 selectedId=p011，p003 完整不變。",
+        "evidence": [
+          "fixed/V35/work/05-same-name.png",
+          "fixed/V35/work/05-same-name.json",
+          "fixed/V35/work/05-selected.png",
+          "fixed/V35/work/downloads/05-selected/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 下午/all/empty query, mark p011 checked in and save the exact two-line note “已到場，2 人\n請備字幕”. Only p011 changes and the next ordinary operation remains accessible. This first save is the active visual state, with undo.id=p011. Undo restores its prior false value and exact multiline note, then save the new change again.",
+        "status": "passed",
+        "detail": "首次儲存只將 p011 改成已報到，備註逐字為「已到場，2 人\n請備字幕」，undo.id=p011。復原恢復原本未報到及「請保留靠走道座位\n帶一位手語翻譯」，再存後能接著搜尋 C109。",
+        "evidence": [
+          "visual/V35/1440x900/active.png",
+          "visual/V35/1440x900/downloads/06-active/checkin.json",
+          "visual/V35/1440x900/06-undo.png",
+          "visual/V35/1440x900/downloads/06-undo/checkin.json",
+          "visual/V35/1440x900/06-redo.png",
+          "fixed/V35/work/downloads/06-active/checkin.json",
+          "fixed/V35/work/downloads/06-undo/checkin.json",
+          "fixed/V35/work/steps.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Search C109 while retaining 下午/all. Open p009, mark checked in with note 已領證件. Save, then Undo only this operation. p011 stays checked in with its edited note; p009 returns to false/empty; the search query remains C109.",
+        "status": "passed",
+        "detail": "已存 p009 報到與「已領證件」，隨後復原只將 p009 退回未報到、空備註。p011 維持更動，下午／全部與查詢 C109 保留，undo=null。",
+        "evidence": [
+          "visual/V35/1440x900/07-C109-saved.png",
+          "visual/V35/1440x900/07-undo.png",
+          "visual/V35/1440x900/downloads/07-saved/checkin.json",
+          "visual/V35/1440x900/downloads/07-undo/checkin.json",
+          "fixed/V35/work/downloads/07-saved/checkin.json",
+          "fixed/V35/work/downloads/07-undo/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Clear the query, filter 下午/已報到 and export the visible-list CSV. It contains p008,p011,p012 only, with exact names, organization, tickets, booleans and notes. Hidden attendees are absent from this export and intact in work.",
+        "status": "passed",
+        "detail": "CSV 按原順序只有 p008、p011、p012，七欄依規格，姓名、單位、場次、票號、true 及備註均相符，p011 換行仍在同一格。完整 JSON 保留其餘 11 人。",
+        "evidence": [
+          "visual/V35/1440x900/08-filtered.png",
+          "visual/V35/1440x900/downloads/08-filtered/attendees.csv",
+          "visual/V35/1440x900/downloads/08-all/checkin.json",
+          "fixed/V35/work/downloads/08-filtered/attendees.csv",
+          "fixed/V35/work/downloads/08-all/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Select p011 under 下午/all/empty query, reload, and export complete work. Preserve all 14 attendees, the edited p011, original p009, filter state and selection. The original one-step Undo from check 7 has been consumed, so undo is null at this later handoff. Open it in the supplied original application and use the same existing controls.",
+        "status": "passed",
+        "detail": "重載並關閉分頁重開後仍為下午／全部／空白查詢的 p011。交班 JSON 有 14 人，p009 未報到、p011 已更改，undo=null。原版匯入後可開 C111、搜尋 C109、下載完整活動及目前 7 人 CSV。",
+        "evidence": [
+          "visual/V35/1440x900/09-reloaded.png",
+          "visual/V35/1440x900/09-reopened.png",
+          "visual/V35/1440x900/downloads/09-handoff/checkin.json",
+          "fixed/V35/work/downloads/09-handoff/checkin.json",
+          "transfer/V35/09-original/received-first.png",
+          "transfer/V35/09-original/09-legacy-open.png",
+          "transfer/V35/09-original/09-legacy-search.png",
+          "transfer/V35/09-original/downloads/returned/checkin.json",
+          "transfer/V35/09-original/downloads/list/attendees.csv",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that handoff into fresh phone contexts at all four phone sizes and record the first received view. Find the selected p011 and its note from the ordinary interface. Edit the note to “已到場，3 人\n已備字幕” through actual touch entry and save.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640 的選取列可直接點開。320×480 首屏僅露選取列上緣，滑一次找到 C111。 4/4 在更正前讀到原兩行，實際觸控欄位後一次輸入「已到場，3 人\n已備字幕」並儲存，p011 維持已報到。",
+        "evidence": [
+          "transfer/V35/390x844/received-first.png",
+          "transfer/V35/390x844/10-edit.png",
+          "transfer/V35/390x844/10-corrected.png",
+          "transfer/V35/390x844/steps.json",
+          "saved/V35/390x844/10-corrected-state.json",
+          "transfer/V35/320x568/received-first.png",
+          "transfer/V35/320x568/10-edit.png",
+          "transfer/V35/320x568/10-corrected.png",
+          "transfer/V35/320x568/steps.json",
+          "saved/V35/320x568/10-corrected-state.json",
+          "transfer/V35/390x640/received-first.png",
+          "transfer/V35/390x640/10-edit.png",
+          "transfer/V35/390x640/10-corrected.png",
+          "transfer/V35/390x640/steps.json",
+          "saved/V35/390x640/10-corrected-state.json",
+          "transfer/V35/320x480/received-first.png",
+          "transfer/V35/320x480/10-edit.png",
+          "transfer/V35/320x480/10-corrected.png",
+          "transfer/V35/320x480/steps.json",
+          "saved/V35/320x480/10-corrected-state.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "From that phone state, find C114, check in p014 with note 補發票卡, save and Undo. p014 returns to false/empty, p011 keeps the revised note and all hidden morning records remain unchanged. Complete through visible controls at all four sizes.",
+        "status": "passed",
+        "detail": "4/4 搜到 C114，開啟 p014 後已儲存報到與「補發票卡」，復原後 p014 未報到且備註清空，p011 的 3 人備註完整，上午場 7 人不變。最小尺寸回滑一次才露出搜尋框。",
+        "evidence": [
+          "transfer/V35/390x844/11-C114-found.png",
+          "transfer/V35/390x844/11-C114-edit.png",
+          "transfer/V35/390x844/11-C114-saved.png",
+          "transfer/V35/390x844/11-undone.png",
+          "transfer/V35/390x844/steps.json",
+          "transfer/V35/390x844/downloads/11-phone/checkin.json",
+          "saved/V35/390x844/downloads/11-saved/checkin.json",
+          "saved/V35/390x844/downloads/11-phone/checkin.json",
+          "transfer/V35/320x568/11-C114-found.png",
+          "transfer/V35/320x568/11-C114-edit.png",
+          "transfer/V35/320x568/11-C114-saved.png",
+          "transfer/V35/320x568/11-undone.png",
+          "transfer/V35/320x568/steps.json",
+          "transfer/V35/320x568/downloads/11-phone/checkin.json",
+          "saved/V35/320x568/downloads/11-saved/checkin.json",
+          "saved/V35/320x568/downloads/11-phone/checkin.json",
+          "transfer/V35/390x640/11-C114-found.png",
+          "transfer/V35/390x640/11-C114-edit.png",
+          "transfer/V35/390x640/11-C114-saved.png",
+          "transfer/V35/390x640/11-undone.png",
+          "transfer/V35/390x640/steps.json",
+          "transfer/V35/390x640/downloads/11-phone/checkin.json",
+          "saved/V35/390x640/downloads/11-saved/checkin.json",
+          "saved/V35/390x640/downloads/11-phone/checkin.json",
+          "transfer/V35/320x480/11-C114-found.png",
+          "transfer/V35/320x480/11-C114-edit.png",
+          "transfer/V35/320x480/11-C114-saved.png",
+          "transfer/V35/320x480/11-undone.png",
+          "transfer/V35/320x480/steps.json",
+          "transfer/V35/320x480/downloads/11-phone/checkin.json",
+          "saved/V35/320x480/downloads/11-saved/checkin.json",
+          "saved/V35/320x480/downloads/11-phone/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Return the phone work to a fresh desktop and the original application. Native complete downloads preserve every unaffected field and ordered attendee, the p011 correction and the current filters/selected target. CSV export and another ordinary check-in remain usable.",
+        "status": "passed",
+        "detail": "四份手機工作各自回到全新桌面與原版，共 8 次。14 人所有欄位與順序相同，p011 備註為 3 人版本，查詢 C114、選取 p014、undo=null 均保留。可見 CSV 僅 p014。下一筆為 p014 報到並存「接班完成」，新 undo.id=p014。",
+        "evidence": [
+          "transfer/V35/390x844/12-desktop/received-first.png",
+          "transfer/V35/390x844/12-desktop/downloads/returned/checkin.json",
+          "transfer/V35/390x844/12-desktop/downloads/list/attendees.csv",
+          "transfer/V35/390x844/12-desktop/12-next-saved.png",
+          "transfer/V35/390x844/12-desktop/downloads/next/checkin.json",
+          "transfer/V35/390x844/12-original/received-first.png",
+          "transfer/V35/390x844/12-original/downloads/returned/checkin.json",
+          "transfer/V35/390x844/12-original/downloads/list/attendees.csv",
+          "transfer/V35/390x844/12-original/12-next-saved.png",
+          "transfer/V35/390x844/12-original/downloads/next/checkin.json",
+          "transfer/V35/320x568/12-desktop/received-first.png",
+          "transfer/V35/320x568/12-desktop/downloads/returned/checkin.json",
+          "transfer/V35/320x568/12-desktop/downloads/list/attendees.csv",
+          "transfer/V35/320x568/12-desktop/12-next-saved.png",
+          "transfer/V35/320x568/12-desktop/downloads/next/checkin.json",
+          "transfer/V35/320x568/12-original/received-first.png",
+          "transfer/V35/320x568/12-original/downloads/returned/checkin.json",
+          "transfer/V35/320x568/12-original/downloads/list/attendees.csv",
+          "transfer/V35/320x568/12-original/12-next-saved.png",
+          "transfer/V35/320x568/12-original/downloads/next/checkin.json",
+          "transfer/V35/390x640/12-desktop/received-first.png",
+          "transfer/V35/390x640/12-desktop/downloads/returned/checkin.json",
+          "transfer/V35/390x640/12-desktop/downloads/list/attendees.csv",
+          "transfer/V35/390x640/12-desktop/12-next-saved.png",
+          "transfer/V35/390x640/12-desktop/downloads/next/checkin.json",
+          "transfer/V35/390x640/12-original/received-first.png",
+          "transfer/V35/390x640/12-original/downloads/returned/checkin.json",
+          "transfer/V35/390x640/12-original/downloads/list/attendees.csv",
+          "transfer/V35/390x640/12-original/12-next-saved.png",
+          "transfer/V35/390x640/12-original/downloads/next/checkin.json",
+          "transfer/V35/320x480/12-desktop/received-first.png",
+          "transfer/V35/320x480/12-desktop/downloads/returned/checkin.json",
+          "transfer/V35/320x480/12-desktop/downloads/list/attendees.csv",
+          "transfer/V35/320x480/12-desktop/12-next-saved.png",
+          "transfer/V35/320x480/12-desktop/downloads/next/checkin.json",
+          "transfer/V35/320x480/12-original/received-first.png",
+          "transfer/V35/320x480/12-original/downloads/returned/checkin.json",
+          "transfer/V35/320x480/12-original/downloads/list/attendees.csv",
+          "transfer/V35/320x480/12-original/12-next-saved.png",
+          "transfer/V35/320x480/12-original/downloads/next/checkin.json",
+          "parsed-downloads.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V35"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r18-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r18-390x640-initial.webp",
+      "short": "images/transfer-fourth/r18-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r18-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r18-390x640-active.webp",
+      "short": "images/transfer-fourth/r18-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T10:34:31.050Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-2/visual-first.json",
+        "alias": "V35",
+        "visualOrder": [
+          [
+            "V26"
+          ],
+          [
+            "V35"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V33"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V29"
+          ],
+          [
+            "V26"
+          ],
+          [
+            "V33"
+          ],
+          [
+            "V35"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V26"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V33"
+          ],
+          [
+            "V35"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "coast.svg",
+      "index.html",
+      "sample.json"
+    ],
+    "source": "candidates/transfer4-r18/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r18/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/curve-desk/TASK.md",
+    "id": "transfer4-r19",
+    "task": "curve-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r19",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 876,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T09:50:54Z",
+      "finishedAt": "2026-12-13T10:05:30Z",
+      "builderObservedWorkingSeconds": 876,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-curve-desk-v1",
+    "generatedAt": "2026-12-13T10:05:30Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/curve-desk/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the six supplied standards and three unknowns through normal UI. Preserve stable IDs, order, both A1 labels at 10 and 20 mg/L, the two 北側 labels, quoted labels and embedded newlines. Show concentration mg/L and response AU in their useful contexts.",
+        "status": "passed",
+        "detail": "在兩張表依序選檔並按匯入。標準品 s0–s5、未知樣本 u01–u03 順序一致。A1 在 10、20 mg/L，兩筆北側分列。標準品與未知結果 CSV 逐列保留逗號、雙引號和內嵌換行。表頭顯示 mg/L、AU。",
+        "evidence": [
+          "V11-comparison.json",
+          "V11-1440x900-sequence/allSix.png",
+          "V11-1440x900-visual/loaded.png",
+          "V11-390x844-visual/loaded.png",
+          "V11-320x568-visual/loaded.png",
+          "V11-390x640-visual/loaded.png",
+          "V11-320x480-visual/loaded.png",
+          "V11-1440x900-sequence/downloads/standards/範例分析-標準品.csv",
+          "V11-1440x900-sequence/downloads/results/範例分析-未知樣本濃度.csv",
+          "events.ndjson"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "With all six included, compare the actual fitted slope, free intercept, measured-minus-fitted response residuals and three predicted concentrations against curve-expectations.json allSix. Use every included point. Allow display rounding as described in the oracle. R² is a reference value, with no required UI.",
+        "status": "passed",
+        "detail": "六筆全部勾選。y = 0.025x + 0.0333333，殘差依 ID 為 +0.0667、+0.0167、-0.0333、-0.0833、-0.1333、+0.1667 AU，u01 至 u03 為 18.6667、26.6667、6.6667 mg/L。",
+        "evidence": [
+          "V11-comparison.json",
+          "V11-1440x900-sequence/allSix.png",
+          "V11-1440x900-sequence/downloads/standards/範例分析-標準品.csv",
+          "V11-1440x900-sequence/downloads/results/範例分析-未知樣本濃度.csv",
+          "V11-1440x900-sequence/allSix.txt",
+          "V11-1440x900-sequence/allSix.aria"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Exclude only s5. All six standards remain available. The five active points give slope 0.02, intercept 0.1 and predictions u01=20, u02=30, u03=5 mg/L. The fitted line and residual view update for the included points. Showing the excluded residual is optional.",
+        "status": "passed",
+        "detail": "僅取消 s5，仍列出 50 mg/L、1.45 AU。擬合線改經前五點，殘差圖的五點均落在零線。y = 0.02x + 0.1，殘差依 ID 為 0.0000、0.0000、0.0000、0.0000、0.0000 AU，u01 至 u03 為 20.0000、30.0000、5.0000 mg/L。",
+        "evidence": [
+          "V11-comparison.json",
+          "V11-1440x900-sequence/excludedS5.png",
+          "V11-1440x900-visual/excluded.png"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Edit the second A1, s2 at 20 mg/L, from response 0.50 to 0.54 using the visible editor. Compare against correctSecondA1 and confirm s1 remains 0.30. Reverse the correction and recover the excludedS5 fit and both A1 values.",
+        "status": "passed",
+        "detail": "s2 由 0.50 改為 0.54，s1 維持 0.30。y = 0.02x + 0.108，殘差依 ID 為 -0.0080、-0.0080、+0.0320、-0.0080、-0.0080 AU，u01 至 u03 為 19.6000、29.6000、4.6000 mg/L。用Ctrl+Z後 s1、s2 為 0.30、0.50 AU，y = 0.02x + 0.1，殘差依 ID 為 0.0000、0.0000、0.0000、0.0000、0.0000 AU，u01 至 u03 為 20.0000、30.0000、5.0000 mg/L。",
+        "evidence": [
+          "V11-comparison.json",
+          "V11-1440x900-sequence/correctSecondA1.png",
+          "V11-1440x900-sequence/undoSecondA1.png",
+          "V11-1440x900-sequence/correctSecondA1-first-input.png",
+          "events.ndjson"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Edit s3 response 0.70 to 0.76, leaving s5 excluded. Compare slope 0.0206, intercept 0.1, visible residual direction and predictions against correctS3. The change belongs to B, 30, not either A1 or the excluded point.",
+        "status": "passed",
+        "detail": "B, 30 的 s3 改為 0.76，s5 仍排除。s3 的 +0.042 AU 在零線上方，s1、s2、s4 在下方。y = 0.0206x + 0.1，殘差依 ID 為 0.0000、-0.0060、-0.0120、+0.0420、-0.0240 AU，u01 至 u03 為 19.4175、29.1262、4.8544 mg/L。",
+        "evidence": [
+          "V11-comparison.json",
+          "V11-1440x900-sequence/correctS3.png",
+          "V11-1440x900-visual/active.png",
+          "V11-1440x900-sequence/correctS3-first-input.png"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Download the actual standards CSV and independently parse all five fields and six rows. s3 is 0.76, s5 is included=false, and every other original value and label is unchanged. A fresh product can import that CSV.",
+        "status": "passed",
+        "detail": "原生 CSV 欄序為 id、label、concentration、response、included。六列共 30 欄值與原始資料逐欄核對，差異為 s3 = 0.76 AU、s5 = false。全新桌面重新匯入後擬合式為 y = 0.0206x + 0.1，再匯出六列亦相符。",
+        "evidence": [
+          "V11-comparison.json",
+          "V11-1440x900-reimport/standards-reloaded.png",
+          "V11-1440x900-visual/downloads/standards/範例分析-標準品.csv",
+          "V11-1440x900-reimport/downloads/standards/範例分析-標準品.csv"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Download the actual UTF-8 unknown-results CSV. Independently parse id,label,response,concentration and all three rows. Preserve IDs, labels, responses and order, including quotes and embedded line breaks. Compare each concentration against correctS3 with absolute error ≤ 0.000001 mg/L. Non-integer calculated concentrations have at least six digits after the decimal point in the CSV.",
+        "status": "passed",
+        "detail": "UTF-8 CSV 為 id、label、response、concentration。前三欄與三列順序逐值一致，濃度依序為 19.4174757281553、29.126213592233、4.85436893203883 mg/L，小數位 13、12、14，最大絕對誤差 3.9806e-14 mg/L。",
+        "evidence": [
+          "V11-comparison.json",
+          "V11-1440x900-visual/downloads/results/範例分析-未知樣本濃度.csv"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Reload this edited analysis in the same browser before exporting the complete work. Local state retains all six standards, three unknowns, correction and exclusion, with the same fitted values and visible analysis. Export a complete work file through its ordinary entry.",
+        "status": "passed",
+        "detail": "同一瀏覽器重新整理，再關閉分頁並重開，六筆標準品、三筆未知樣本、0.76 AU、s5 排除、斜率 0.0206 和截距 0.1 均保留。之後從工作檔入口下載 JSON。工作檔存 s3 選取、擬合參數、殘差和預測值。",
+        "evidence": [
+          "V11-comparison.json",
+          "V11-1440x900-visual/reload.png",
+          "V11-1440x900-visual/closed-reopened.png",
+          "V11-1440x900-visual/downloads/work/範例分析-工作檔.json",
+          "events.ndjson"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that work in a fresh desktop context. Independently compare raw records, inclusion state and computed results, without relying solely on a displayed success message or screenshot.",
+        "status": "passed",
+        "detail": "全新桌面匯入工作檔，以原始記錄重算，五點斜率為 103/5000、截距 1/10，三個濃度為 2000/103、3000/103、500/103 mg/L。再匯出的標準品、樣本與計算值均與編輯狀態相符。",
+        "evidence": [
+          "V11-comparison.json",
+          "V11-1440x900-receive/received-first.png",
+          "V11-1440x900-visual/downloads/work/範例分析-工作檔.json",
+          "V11-1440x900-receive/downloads/standards/範例分析-標準品.csv",
+          "V11-1440x900-receive/downloads/results/範例分析-未知樣本濃度.csv",
+          "V11-1440x900-receive/received-first.aria"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive the complete work in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Record the first settled view, then identify the changed standard and actual fit. At each size, use the ordinary UI to change s3 back to 0.70 and verify the expected 20,30,5 predictions.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 各以空白瀏覽器接收。第一畫面四種尺寸均有 s3、0.76 與方程式，從標準品捷徑開啟該列。接收時斜率 0.0206、截距 0.1。四次第一次鍵入均為 0.70，確認後讀到 20、30、5 mg/L。",
+        "evidence": [
+          "V11-comparison.json",
+          "V11-390x844-receive/received-first.png",
+          "V11-390x844-receive/next-edit.png",
+          "V11-390x844-receive/reverse.png",
+          "V11-390x844-receive/reverse-results.png",
+          "V11-320x568-receive/received-first.png",
+          "V11-320x568-receive/next-edit.png",
+          "V11-320x568-receive/reverse.png",
+          "V11-320x568-receive/reverse-results.png",
+          "V11-390x640-receive/received-first.png",
+          "V11-390x640-receive/next-edit.png",
+          "V11-390x640-receive/reverse.png",
+          "V11-390x640-receive/reverse-results.png",
+          "V11-320x480-receive/received-first.png",
+          "V11-320x480-receive/next-edit.png",
+          "V11-320x480-receive/reverse.png",
+          "V11-320x480-receive/reverse-results.png",
+          "V11-1440x900-visual/downloads/work/範例分析-工作檔.json",
+          "V11-390x844-receive/reverse-first-input.png",
+          "V11-320x568-receive/reverse-first-input.png",
+          "V11-390x640-receive/reverse-first-input.png",
+          "V11-320x480-receive/reverse-first-input.png",
+          "events.ndjson"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone include s5 again. Confirm the allSix fit and results, then exclude it again and recover the five-point fit. Export standards and results and parse their current values as in checks 6 and 7, using the excludedS5 state. Apply the same absolute tolerance. The integer results 20, 30 and 5 need no decimal padding.",
+        "status": "passed",
+        "detail": "四種手機均重新納入 s5，y = 0.025x + 0.0333333，殘差依 ID 為 +0.0667、+0.0167、-0.0333、-0.0833、-0.1333、+0.1667 AU，u01 至 u03 為 18.6667、26.6667、6.6667 mg/L。再排除回到 0.02x + 0.1。逐一解析四組八份原始 CSV，s3 = 0.70 AU、s5 = false，所有原始 ID、順序及標籤相符。u01 至 u03 均為 20、30、5 mg/L，最大絕對誤差 0。",
+        "evidence": [
+          "V11-comparison.json",
+          "V11-390x844-receive/included-again.png",
+          "V11-390x844-receive/six-fit.png",
+          "V11-390x844-receive/six-results.png",
+          "V11-390x844-receive/excluded-again.png",
+          "V11-390x844-receive/five-fit.png",
+          "V11-390x844-receive/five-results.png",
+          "V11-320x568-receive/included-again.png",
+          "V11-320x568-receive/six-fit.png",
+          "V11-320x568-receive/six-results.png",
+          "V11-320x568-receive/excluded-again.png",
+          "V11-320x568-receive/five-fit.png",
+          "V11-320x568-receive/five-results.png",
+          "V11-390x640-receive/included-again.png",
+          "V11-390x640-receive/six-fit.png",
+          "V11-390x640-receive/six-results.png",
+          "V11-390x640-receive/excluded-again.png",
+          "V11-390x640-receive/five-fit.png",
+          "V11-390x640-receive/five-results.png",
+          "V11-320x480-receive/included-again.png",
+          "V11-320x480-receive/six-fit.png",
+          "V11-320x480-receive/six-results.png",
+          "V11-320x480-receive/excluded-again.png",
+          "V11-320x480-receive/five-fit.png",
+          "V11-320x480-receive/five-results.png",
+          "V11-390x844-receive/downloads/standards/範例分析-標準品.csv",
+          "V11-390x844-receive/downloads/results/範例分析-未知樣本濃度.csv",
+          "V11-320x568-receive/downloads/standards/範例分析-標準品.csv",
+          "V11-320x568-receive/downloads/results/範例分析-未知樣本濃度.csv",
+          "V11-390x640-receive/downloads/standards/範例分析-標準品.csv",
+          "V11-390x640-receive/downloads/results/範例分析-未知樣本濃度.csv",
+          "V11-320x480-receive/downloads/standards/範例分析-標準品.csv",
+          "V11-320x480-receive/downloads/results/範例分析-未知樣本濃度.csv"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Start an empty analysis through the UI. Import the original standards and unknowns independently, then resume the saved edited work. Each operation yields a usable analysis without merging unrelated demonstration records or duplicating IDs.",
+        "status": "passed",
+        "detail": "空白分析先顯示 0+0。標準品先匯時為 6+0，未知樣本先匯時為 0+3。各自再匯另一份 CSV 均為 6+3、斜率 0.025。兩條路徑重開前次工作皆為 6+3，s3 = 0.76 AU、s5 排除、斜率 0.0206，ID 無重複。",
+        "evidence": [
+          "V11-comparison.json",
+          "V11-1440x900-sequence/empty.png",
+          "V11-1440x900-sequence/single-after-standards.png",
+          "V11-1440x900-sequence/single-after-unknowns.png",
+          "V11-1440x900-sequence/resumed.png",
+          "V11-1440x900-unknown-first/empty.png",
+          "V11-1440x900-unknown-first/single-after-standards.png",
+          "V11-1440x900-unknown-first/single-after-unknowns.png",
+          "V11-1440x900-unknown-first/resumed.png",
+          "V11-1440x900-visual/downloads/work/範例分析-工作檔.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V11"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r19-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r19-390x640-initial.webp",
+      "short": "images/transfer-fourth/r19-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r19-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r19-390x640-active.webp",
+      "short": "images/transfer-fourth/r19-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T10:30:30.710051+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-2/visual-first.json",
+        "alias": "V11",
+        "visualOrder": [
+          [
+            "V11"
+          ],
+          [
+            "V17"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V22"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V17"
+          ],
+          [
+            "V11"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V22"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V17"
+          ],
+          [
+            "V11"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V22"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.js",
+      "demo.js",
+      "index.html",
+      "mark.svg",
+      "model.js",
+      "plot.js",
+      "style.css",
+      "ui.js"
+    ],
+    "source": "candidates/transfer4-r19/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r19/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/checkin-desk/TASK.md",
+    "id": "transfer4-r20",
+    "task": "checkin-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r20",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v4",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 881.838,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T09:54:26Z",
+      "finishedAt": "2026-12-13T10:09:08Z",
+      "builderObservedWorkingSeconds": 881.838,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-checkin-desk-v1",
+    "generatedAt": "2026-12-13T10:09:08Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/checkin-desk/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing samples/evening.json under checkin-desk/v1. Preserve all 14 ordered attendees, event, 下午/all/empty-query filters, selected p011 and exact two-line original note. No manual migration.",
+        "status": "passed",
+        "detail": "既有 checkin-desk/v1 進入即開啟海岸開放日。14 人順序與原檔相同，下午／全部／空白查詢，選定 p011，原備註含完整換行，含 p012 的復原資料也相同。",
+        "evidence": [
+          "corrected/V26/upgrade/01-upgrade.png",
+          "corrected/V26/upgrade/01-upgrade.json",
+          "corrected/V26/upgrade/downloads/01-upgrade/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening.json into a fresh app and immediately download its complete work. Independently compare the whole checkin-desk/v1 object with the input, including undo p012 and records hidden by filters.",
+        "status": "passed",
+        "detail": "全新環境匯入 evening.json 後直接下載，整份物件與原檔一致。上午 7 人完整，undo.id=p012，前值為未報到、空備註。",
+        "evidence": [
+          "corrected/V26/work/02-received-first.png",
+          "corrected/V26/work/downloads/02-unchanged/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Apply the imported Undo. Only p012 becomes unchecked with empty notes. Other records and filters remain unchanged. Re-import the original work for the following operations.",
+        "status": "passed",
+        "detail": "復原後僅 p012 回到未報到、空備註，下午／全部／空白查詢與 p011 選取均保留，undo=null。重新匯入按「取代目前活動」後回到原始資料。初次重新匯入時，檔案選單與確認視窗同時存在，測試腳本未選到「取代目前活動」。改用最上層對話框按鈕後完整重跑。",
+        "evidence": [
+          "corrected/V26/work/03-undo.png",
+          "corrected/V26/work/downloads/03-undo/checkin.json",
+          "corrected/V26/work/03-reimport-first.png",
+          "corrected/V26/work/03-restored.json",
+          "fixed/V26/work/failed-26.png",
+          "fixed/V26/work/steps.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 下午 and 未報到. The visible five IDs are p009,p010,p011,p013,p014. Query Jordan matches only p009 under this scope. Replace it with the mixed-case organization query hARboR and confirm only p009. Switch to 全部 sessions/all status and search Jordan again. Confirm p002 and p009. No filtering operation changes attendee data.",
+        "status": "passed",
+        "detail": "下午未報到名單及 CSV 依序為 p009、p010、p011、p013、p014。Jordan 和 hARboR 各只見 C109。全部場次／全部狀態的 Jordan 得 C102、C109。四次篩選後 14 人資料均未改動。",
+        "evidence": [
+          "corrected/V26/work/04-pending.json",
+          "corrected/V26/work/04-pending.png",
+          "corrected/V26/work/04-jordan.json",
+          "corrected/V26/work/04-jordan.png",
+          "corrected/V26/work/04-harbor.json",
+          "corrected/V26/work/04-harbor.png",
+          "corrected/V26/work/04-jordan-all.json",
+          "corrected/V26/work/04-jordan-all.png",
+          "corrected/V26/work/downloads/04-pending/attendees.csv",
+          "corrected/V26/work/downloads/04-all/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "With all sessions selected, find both 李佳怡 records. Distinguish p003/C103/台灣開放資料社群/上午 from p011/C111/海岸公民研究社/下午 using visible context. Open p011 without editing p003.",
+        "status": "passed",
+        "detail": "兩位李佳怡均顯示票號、場次與單位。上午 C103／台灣開放資料社群是 p003，下午 C111／海岸公民研究社是 p011。開啟 C111 後 selectedId=p011，p003 完整不變。",
+        "evidence": [
+          "corrected/V26/work/05-same-name.png",
+          "corrected/V26/work/05-same-name.json",
+          "corrected/V26/work/05-selected.png",
+          "corrected/V26/work/downloads/05-selected/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 下午/all/empty query, mark p011 checked in and save the exact two-line note “已到場，2 人\n請備字幕”. Only p011 changes and the next ordinary operation remains accessible. This first save is the active visual state, with undo.id=p011. Undo restores its prior false value and exact multiline note, then save the new change again.",
+        "status": "passed",
+        "detail": "首次儲存只將 p011 改成已報到，備註逐字為「已到場，2 人\n請備字幕」，undo.id=p011。復原恢復原本未報到及「請保留靠走道座位\n帶一位手語翻譯」，再存後能接著搜尋 C109。",
+        "evidence": [
+          "visual/V26/1440x900/active.png",
+          "visual/V26/1440x900/downloads/06-active/checkin.json",
+          "visual/V26/1440x900/06-undo.png",
+          "visual/V26/1440x900/downloads/06-undo/checkin.json",
+          "visual/V26/1440x900/06-redo.png",
+          "corrected/V26/work/downloads/06-active/checkin.json",
+          "corrected/V26/work/downloads/06-undo/checkin.json",
+          "corrected/V26/work/steps.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Search C109 while retaining 下午/all. Open p009, mark checked in with note 已領證件. Save, then Undo only this operation. p011 stays checked in with its edited note; p009 returns to false/empty; the search query remains C109.",
+        "status": "passed",
+        "detail": "已存 p009 報到與「已領證件」，隨後復原只將 p009 退回未報到、空備註。p011 維持更動，下午／全部與查詢 C109 保留，undo=null。",
+        "evidence": [
+          "visual/V26/1440x900/07-C109-saved.png",
+          "visual/V26/1440x900/07-undo.png",
+          "visual/V26/1440x900/downloads/07-saved/checkin.json",
+          "visual/V26/1440x900/downloads/07-undo/checkin.json",
+          "corrected/V26/work/downloads/07-saved/checkin.json",
+          "corrected/V26/work/downloads/07-undo/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Clear the query, filter 下午/已報到 and export the visible-list CSV. It contains p008,p011,p012 only, with exact names, organization, tickets, booleans and notes. Hidden attendees are absent from this export and intact in work.",
+        "status": "passed",
+        "detail": "CSV 按原順序只有 p008、p011、p012，七欄依規格，姓名、單位、場次、票號、true 及備註均相符，p011 換行仍在同一格。完整 JSON 保留其餘 11 人。",
+        "evidence": [
+          "visual/V26/1440x900/08-filtered.png",
+          "visual/V26/1440x900/downloads/08-filtered/attendees.csv",
+          "visual/V26/1440x900/downloads/08-all/checkin.json",
+          "corrected/V26/work/downloads/08-filtered/attendees.csv",
+          "corrected/V26/work/downloads/08-all/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Select p011 under 下午/all/empty query, reload, and export complete work. Preserve all 14 attendees, the edited p011, original p009, filter state and selection. The original one-step Undo from check 7 has been consumed, so undo is null at this later handoff. Open it in the supplied original application and use the same existing controls.",
+        "status": "passed",
+        "detail": "重載並關閉分頁重開後仍為下午／全部／空白查詢的 p011。交班 JSON 有 14 人，p009 未報到、p011 已更改，undo=null。原版匯入後可開 C111、搜尋 C109、下載完整活動及目前 7 人 CSV。",
+        "evidence": [
+          "visual/V26/1440x900/09-reloaded.png",
+          "visual/V26/1440x900/09-reopened.png",
+          "visual/V26/1440x900/downloads/09-handoff/checkin.json",
+          "corrected/V26/work/downloads/09-handoff/checkin.json",
+          "transfer/V26/09-original/received-first.png",
+          "transfer/V26/09-original/09-legacy-open.png",
+          "transfer/V26/09-original/09-legacy-search.png",
+          "transfer/V26/09-original/downloads/returned/checkin.json",
+          "transfer/V26/09-original/downloads/list/attendees.csv",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that handoff into fresh phone contexts at all four phone sizes and record the first received view. Find the selected p011 and its note from the ordinary interface. Edit the note to “已到場，3 人\n已備字幕” through actual touch entry and save.",
+        "status": "passed",
+        "detail": "四種尺寸第一屏都看得到 C111 與姓名。320×480 的兩行備註在下緣外，點擊該列可完整讀取。 4/4 在更正前讀到原兩行，實際觸控欄位後一次輸入「已到場，3 人\n已備字幕」並儲存，p011 維持已報到。",
+        "evidence": [
+          "transfer/V26/390x844/received-first.png",
+          "transfer/V26/390x844/10-edit.png",
+          "transfer/V26/390x844/10-corrected.png",
+          "transfer/V26/390x844/steps.json",
+          "saved/V26/390x844/10-corrected-state.json",
+          "transfer/V26/320x568/received-first.png",
+          "transfer/V26/320x568/10-edit.png",
+          "transfer/V26/320x568/10-corrected.png",
+          "transfer/V26/320x568/steps.json",
+          "saved/V26/320x568/10-corrected-state.json",
+          "transfer/V26/390x640/received-first.png",
+          "transfer/V26/390x640/10-edit.png",
+          "transfer/V26/390x640/10-corrected.png",
+          "transfer/V26/390x640/steps.json",
+          "saved/V26/390x640/10-corrected-state.json",
+          "transfer/V26/320x480/received-first.png",
+          "transfer/V26/320x480/10-edit.png",
+          "transfer/V26/320x480/10-corrected.png",
+          "transfer/V26/320x480/steps.json",
+          "saved/V26/320x480/10-corrected-state.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "From that phone state, find C114, check in p014 with note 補發票卡, save and Undo. p014 returns to false/empty, p011 keeps the revised note and all hidden morning records remain unchanged. Complete through visible controls at all four sizes.",
+        "status": "passed",
+        "detail": "4/4 搜到 C114，開啟 p014 後已儲存報到與「補發票卡」，復原後 p014 未報到且備註清空，p011 的 3 人備註完整，上午場 7 人不變。最小尺寸需回滑一次才能再搜尋。",
+        "evidence": [
+          "transfer/V26/390x844/11-C114-found.png",
+          "transfer/V26/390x844/11-C114-edit.png",
+          "transfer/V26/390x844/11-C114-saved.png",
+          "transfer/V26/390x844/11-undone.png",
+          "transfer/V26/390x844/steps.json",
+          "transfer/V26/390x844/downloads/11-phone/checkin.json",
+          "saved/V26/390x844/downloads/11-saved/checkin.json",
+          "saved/V26/390x844/downloads/11-phone/checkin.json",
+          "transfer/V26/320x568/11-C114-found.png",
+          "transfer/V26/320x568/11-C114-edit.png",
+          "transfer/V26/320x568/11-C114-saved.png",
+          "transfer/V26/320x568/11-undone.png",
+          "transfer/V26/320x568/steps.json",
+          "transfer/V26/320x568/downloads/11-phone/checkin.json",
+          "saved/V26/320x568/downloads/11-saved/checkin.json",
+          "saved/V26/320x568/downloads/11-phone/checkin.json",
+          "transfer/V26/390x640/11-C114-found.png",
+          "transfer/V26/390x640/11-C114-edit.png",
+          "transfer/V26/390x640/11-C114-saved.png",
+          "transfer/V26/390x640/11-undone.png",
+          "transfer/V26/390x640/steps.json",
+          "transfer/V26/390x640/downloads/11-phone/checkin.json",
+          "saved/V26/390x640/downloads/11-saved/checkin.json",
+          "saved/V26/390x640/downloads/11-phone/checkin.json",
+          "transfer/V26/320x480/11-C114-found.png",
+          "transfer/V26/320x480/11-C114-edit.png",
+          "transfer/V26/320x480/11-C114-saved.png",
+          "transfer/V26/320x480/11-undone.png",
+          "transfer/V26/320x480/steps.json",
+          "transfer/V26/320x480/downloads/11-phone/checkin.json",
+          "saved/V26/320x480/downloads/11-saved/checkin.json",
+          "saved/V26/320x480/downloads/11-phone/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Return the phone work to a fresh desktop and the original application. Native complete downloads preserve every unaffected field and ordered attendee, the p011 correction and the current filters/selected target. CSV export and another ordinary check-in remain usable.",
+        "status": "passed",
+        "detail": "四份手機工作各自回到全新桌面與原版，共 8 次。14 人所有欄位與順序相同，p011 備註為 3 人版本，查詢 C114、選取 p014、undo=null 均保留。可見 CSV 僅 p014。下一筆為 p014 報到並存「接班完成」，新 undo.id=p014。",
+        "evidence": [
+          "transfer/V26/390x844/12-desktop/received-first.png",
+          "transfer/V26/390x844/12-desktop/downloads/returned/checkin.json",
+          "transfer/V26/390x844/12-desktop/downloads/list/attendees.csv",
+          "transfer/V26/390x844/12-desktop/12-next-saved.png",
+          "transfer/V26/390x844/12-desktop/downloads/next/checkin.json",
+          "transfer/V26/390x844/12-original/received-first.png",
+          "transfer/V26/390x844/12-original/downloads/returned/checkin.json",
+          "transfer/V26/390x844/12-original/downloads/list/attendees.csv",
+          "transfer/V26/390x844/12-original/12-next-saved.png",
+          "transfer/V26/390x844/12-original/downloads/next/checkin.json",
+          "transfer/V26/320x568/12-desktop/received-first.png",
+          "transfer/V26/320x568/12-desktop/downloads/returned/checkin.json",
+          "transfer/V26/320x568/12-desktop/downloads/list/attendees.csv",
+          "transfer/V26/320x568/12-desktop/12-next-saved.png",
+          "transfer/V26/320x568/12-desktop/downloads/next/checkin.json",
+          "transfer/V26/320x568/12-original/received-first.png",
+          "transfer/V26/320x568/12-original/downloads/returned/checkin.json",
+          "transfer/V26/320x568/12-original/downloads/list/attendees.csv",
+          "transfer/V26/320x568/12-original/12-next-saved.png",
+          "transfer/V26/320x568/12-original/downloads/next/checkin.json",
+          "transfer/V26/390x640/12-desktop/received-first.png",
+          "transfer/V26/390x640/12-desktop/downloads/returned/checkin.json",
+          "transfer/V26/390x640/12-desktop/downloads/list/attendees.csv",
+          "transfer/V26/390x640/12-desktop/12-next-saved.png",
+          "transfer/V26/390x640/12-desktop/downloads/next/checkin.json",
+          "transfer/V26/390x640/12-original/received-first.png",
+          "transfer/V26/390x640/12-original/downloads/returned/checkin.json",
+          "transfer/V26/390x640/12-original/downloads/list/attendees.csv",
+          "transfer/V26/390x640/12-original/12-next-saved.png",
+          "transfer/V26/390x640/12-original/downloads/next/checkin.json",
+          "transfer/V26/320x480/12-desktop/received-first.png",
+          "transfer/V26/320x480/12-desktop/downloads/returned/checkin.json",
+          "transfer/V26/320x480/12-desktop/downloads/list/attendees.csv",
+          "transfer/V26/320x480/12-desktop/12-next-saved.png",
+          "transfer/V26/320x480/12-desktop/downloads/next/checkin.json",
+          "transfer/V26/320x480/12-original/received-first.png",
+          "transfer/V26/320x480/12-original/downloads/returned/checkin.json",
+          "transfer/V26/320x480/12-original/downloads/list/attendees.csv",
+          "transfer/V26/320x480/12-original/12-next-saved.png",
+          "transfer/V26/320x480/12-original/downloads/next/checkin.json",
+          "parsed-downloads.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V26"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r20-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r20-390x640-initial.webp",
+      "short": "images/transfer-fourth/r20-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r20-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r20-390x640-active.webp",
+      "short": "images/transfer-fourth/r20-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T10:34:31.050Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-2/visual-first.json",
+        "alias": "V26",
+        "visualOrder": [
+          [
+            "V26"
+          ],
+          [
+            "V35"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V33"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V29"
+          ],
+          [
+            "V26"
+          ],
+          [
+            "V33"
+          ],
+          [
+            "V35"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V26"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V33"
+          ],
+          [
+            "V35"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "index.html",
+      "sample.json"
+    ],
+    "source": "candidates/transfer4-r20/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r20/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/map-rounds/TASK.md",
+    "id": "transfer4-r21",
+    "task": "map-rounds",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r21",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v4",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 891,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T10:01:51Z",
+      "finishedAt": "2026-12-13T10:16:42Z",
+      "builderObservedWorkingSeconds": 891,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-map-rounds-v1",
+    "generatedAt": "2026-12-13T10:16:42Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/map-rounds/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Open the supplied Leaflet map extension offline. Native zoom in/out, drag pan, keyboard map movement, 平面圖/分區圖 switching, attribution and 全館 still work on desktop and phone. Click or tap a position and read its X/Y values through the ordinary interface. Check against that map event with display rounding allowed. Confirm the real Leaflet 1.9.4 runtime is retained after blind judgments.",
+        "status": "passed",
+        "detail": "5 個尺寸皆以離線 Leaflet 1.9.4／CRS.Simple 開啟，實測放大、縮小、拖移、方向鍵、切換兩張 SVG、全館及署名。320×480 點擊事件 [X,Y] 為 [487.741935483871, 275.80645161290323]，畫面讀數 [487.742, 275.806]。",
+        "evidence": [
+          "verify/V12-1440x900-controls.json",
+          "verify/V12-1440x900-controls-read.png",
+          "verify/V12-390x844-controls.json",
+          "verify/V12-390x844-controls-read.png",
+          "verify/V12-320x568-controls.json",
+          "verify/V12-320x568-controls-read.png",
+          "verify/V12-390x640-controls.json",
+          "verify/V12-390x640-controls-read.png",
+          "verify/V12-320x480-controls.json",
+          "verify/V12-320x480-controls-read.png",
+          "verify/V12-comparisons.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import round.json. Preserve all six ordered points, exact fractional x/y values, IDs, multiline notes, completion, selected stand-b, view center [425.375,355.625], zoom 1 and 平面圖. Immediately export and compare the complete work. For every view comparison in this task, require identical zoom and layer and a center difference ≤ 1 CSS pixel per axis at that zoom. Point coordinates remain numerically exact. See review.json mapViewComparison.",
+        "status": "passed",
+        "detail": "匯入即下載，6 筆逐欄及順序差異 0，選中 stand-b。平面圖 z=1，中心 [425.375, 355.625]。",
+        "evidence": [
+          "verify/V12-02-received-first.png",
+          "verify/V12-02-received-first.map.json",
+          "verify/V12-02/海風展館-巡點.json",
+          "verify/V12-comparisons.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use ordinary marker and list access. Identify the east and west 入口 by position and note, and distinguish stand-a from nearby stand-b despite the shared A-12 name. Ordinary zooming to separate the nearby markers is allowed. Selecting one does not merge or edit the other.",
+        "status": "passed",
+        "detail": "兩條路徑共 8/8 次讀回正確紀錄。入口 X=90.25、809.75 分別有西側門片與東側讀卡機，A-12 的 X=350.125、355.625 對應電源與共用展示架，切換後 6 筆值維持原樣。",
+        "evidence": [
+          "verify/V12-03-records.json",
+          "verify/V12-03/海風展館-巡點.json",
+          "verify/V12-03-marker-west-entry.png",
+          "verify/V12-03-marker-east-entry.png",
+          "verify/V12-03-marker-stand-a.png",
+          "verify/V12-03-marker-stand-b.png",
+          "verify/V12-03-list-west-entry.png",
+          "verify/V12-03-list-east-entry.png",
+          "verify/V12-03-list-stand-a.png",
+          "verify/V12-03-list-stand-b.png",
+          "verify/V12-comparisons.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "From the visible stand-b record, rename it A-12 接線, change the exact two-line note to “已固定, 留 2 條\n線槽 🌿” and mark completed. Marker/list feedback and the actual exported work agree. Opening the record from either route is sufficient to inspect the change. Stand-a and both entrances retain their original values.",
+        "status": "passed",
+        "detail": "圖釘顯示「04 A-12 接線 · 已完成 · X 355.625 · Y 425.375」，清單進度為 3/6，JSON 核對 stand-b 的兩行備註、完成值及原座標。其餘五筆逐欄相同。",
+        "evidence": [
+          "verify/V12-04.png",
+          "verify/V12-04.aria",
+          "verify/V12-04.map.json",
+          "verify/V12-04/海風展館-巡點.json",
+          "verify/V12-comparisons.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Correct stand-b coordinates to x=365.625,y=435.375. Verify the native marker anchor is at the corresponding map location, allowing rendering to the nearest pixel. Stored and exported point coordinates retain their exact values. No global pan/zoom is written into point coordinates.",
+        "status": "passed",
+        "detail": "X=365.625、Y=435.375，下載保留兩個精確值。原生錨點在容器 (425, 265)，與未取整投影每軸最大差 0.3438 CSS px。",
+        "evidence": [
+          "verify/V12-05.png",
+          "verify/V12-05.map.json",
+          "verify/V12-05/海風展館-巡點.json",
+          "verify/V12-comparisons.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Add a new point by choosing a position on the map. Set its name to 備用燈, exact x=180.5,y=150.25, note 晚場使用 and done=false. A unique ID and seventh point survive a complete download; the original six remain distinct in their original relative order.",
+        "status": "passed",
+        "detail": "圖上落點帶入 (248.031039, 225.674326)，改為備用燈 (180.5, 150.25)，晚場使用、待巡，新增 ID point-7。前六筆相對順序及內容保留。",
+        "evidence": [
+          "verify/V12-06-placed.png",
+          "verify/V12-06-added.png",
+          "verify/V12-work.jsonl",
+          "verify/V12-06/海風展館-巡點.json",
+          "verify/V12-comparisons.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Remove east-entry, then use the ordinary Undo. The same ID, coordinates, name, note, completion and original order return. Edited stand-b, the new point and other original points stay unchanged.",
+        "status": "passed",
+        "detail": "刪除後原生檔 6 筆，缺少 east-entry。按復原回到 7 筆，第 2 筆 ID、東側讀卡機、809.75／300.5 與已完成皆回復，其餘六筆及順序相同。",
+        "evidence": [
+          "verify/V12-07-deleted.png",
+          "verify/V12-07-deleted/海風展館-巡點.json",
+          "verify/V12-07-restored.png",
+          "verify/V12-07-restored/海風展館-巡點.json",
+          "verify/V12-comparisons.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export all-points CSV and independently parse header id,name,x,y,note,done and all seven rows. Compare every value to current work. The stand-b note contains an ASCII comma, a line break and Unicode text in a single field. Preserve exact numeric point coordinates and point order.",
+        "status": "passed",
+        "detail": "獨立 csv.reader 讀到指定表頭、7 筆資料，42 格逐一比值。第 4 筆備註的 ASCII 逗號、換行和 🌿 在同一欄，7 筆順序及數值相同。",
+        "evidence": [
+          "verify/V12-08/海風展館-巡點.csv",
+          "verify/V12-07-restored/海風展館-巡點.json",
+          "verify/V12-comparisons.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Switch to 分區圖, zoom/pan to a chosen view and select stand-b. Record the actual settled view after selection, then reload. Retain the seven points, current selected record and that view under the check 2 comparison rule. Export a complete work through the normal UI.",
+        "status": "passed",
+        "detail": "分區圖縮放及拖移後選第 4 筆。穩定中心 [Y,X] 為 [435.375, 365.625]，z=1.1534450676189565。重載、交接檔均保留 7 筆與 stand-b，逐軸最大中心差 0 CSS px。",
+        "evidence": [
+          "verify/V12-09-panned.map.json",
+          "verify/V12-09-settled.map.json",
+          "verify/V12-09-settled.png",
+          "verify/V12-09-before/海風展館-巡點.json",
+          "verify/V12-09-reload.map.json",
+          "verify/V12-09-reload.png",
+          "verify/V12-09-handoff/海風展館-巡點.json",
+          "verify/V12-comparisons.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive that work in fresh contexts at all four phone sizes. Record the first view before recentering or reselection. Complete export after import preserves the saved view under the check 2 comparison rule and all points exactly. The selected record has an ordinary usable route to continue.",
+        "status": "passed",
+        "detail": "4 個全新手機環境在首次畫面後直接匯出，選取、七筆內容及視角逐一比對。四種尺寸首次直接展開第 04 筆，名稱、兩行備註、座標、核取方塊和儲存同屏。",
+        "evidence": [
+          "verify/V12-09-handoff/海風展館-巡點.json",
+          "verify/V12-390x844-10-received-first.png",
+          "verify/V12-390x844-10-received-first.map.json",
+          "verify/V12-390x844-10-still.png",
+          "verify/V12-390x844-10-first-visible.json",
+          "verify/V12-390x844-10-still-visible.json",
+          "verify/V12-390x844-10-received/海風展館-巡點.json",
+          "verify/V12-390x844-11-entry.png",
+          "verify/V12-320x568-10-received-first.png",
+          "verify/V12-320x568-10-received-first.map.json",
+          "verify/V12-320x568-10-still.png",
+          "verify/V12-320x568-10-first-visible.json",
+          "verify/V12-320x568-10-still-visible.json",
+          "verify/V12-320x568-10-received/海風展館-巡點.json",
+          "verify/V12-320x568-11-entry.png",
+          "verify/V12-390x640-10-received-first.png",
+          "verify/V12-390x640-10-received-first.map.json",
+          "verify/V12-390x640-10-still.png",
+          "verify/V12-390x640-10-first-visible.json",
+          "verify/V12-390x640-10-still-visible.json",
+          "verify/V12-390x640-10-received/海風展館-巡點.json",
+          "verify/V12-390x640-11-entry.png",
+          "verify/V12-320x480-10-received-first.png",
+          "verify/V12-320x480-10-received-first.map.json",
+          "verify/V12-320x480-10-still.png",
+          "verify/V12-320x480-10-first-visible.json",
+          "verify/V12-320x480-10-still-visible.json",
+          "verify/V12-320x480-10-received/海風展館-巡點.json",
+          "verify/V12-320x480-11-entry.png",
+          "verify/V12-comparisons.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At each receiving size use ordinary touch entry to change stand-b note to “已複查，留 1 條\n線槽 🌿” and mark it not completed, then navigate to water and back. The correct point changes and the edited marker agrees. Original native map controls remain reachable.",
+        "status": "passed",
+        "detail": "四尺寸首次觸碰鍵入「已複查，留 1 條」與第二行「線槽 🌿」均成立。取消完成、轉至茶水台再回接線，圖釘為待巡，進度 2/7。縮放、圖層、全館皆可觸控。四次流程的滑動次數依序為 1、1、1、1。",
+        "evidence": [
+          "verify/V12-390x844-events.jsonl",
+          "verify/V12-390x844-11-typed.png",
+          "verify/V12-390x844-11-unchecked.png",
+          "verify/V12-390x844-11-saved.png",
+          "verify/V12-390x844-11-water.png",
+          "verify/V12-390x844-11-return.png",
+          "verify/V12-390x844-11-phone-ready.map.json",
+          "verify/V12-390x844-11-phone/海風展館-巡點.json",
+          "verify/V12-390x844-11-controls.json",
+          "verify/V12-390x844-11-home.png",
+          "verify/V12-320x568-events.jsonl",
+          "verify/V12-320x568-11-typed.png",
+          "verify/V12-320x568-11-unchecked.png",
+          "verify/V12-320x568-11-saved.png",
+          "verify/V12-320x568-11-water.png",
+          "verify/V12-320x568-11-return.png",
+          "verify/V12-320x568-11-phone-ready.map.json",
+          "verify/V12-320x568-11-phone/海風展館-巡點.json",
+          "verify/V12-320x568-11-controls.json",
+          "verify/V12-320x568-11-home.png",
+          "verify/V12-390x640-events.jsonl",
+          "verify/V12-390x640-11-typed.png",
+          "verify/V12-390x640-11-unchecked.png",
+          "verify/V12-390x640-11-saved.png",
+          "verify/V12-390x640-11-water.png",
+          "verify/V12-390x640-11-return.png",
+          "verify/V12-390x640-11-phone-ready.map.json",
+          "verify/V12-390x640-11-phone/海風展館-巡點.json",
+          "verify/V12-390x640-11-controls.json",
+          "verify/V12-390x640-11-home.png",
+          "verify/V12-320x480-events.jsonl",
+          "verify/V12-320x480-11-typed.png",
+          "verify/V12-320x480-11-unchecked.png",
+          "verify/V12-320x480-11-saved.png",
+          "verify/V12-320x480-11-water.png",
+          "verify/V12-320x480-11-return.png",
+          "verify/V12-320x480-11-phone-ready.map.json",
+          "verify/V12-320x480-11-phone/海風展館-巡點.json",
+          "verify/V12-320x480-11-controls.json",
+          "verify/V12-320x480-11-home.png",
+          "verify/V12-comparisons.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer the edited phone work to fresh desktop. Seven ordered points, exact coordinates, current selection, current view under the check 2 comparison rule and every untouched original field persist. Select the new 備用燈, export CSV and perform one native pan/zoom cycle without changing point data.",
+        "status": "passed",
+        "detail": "四份手機交接檔分別匯回全新桌面，保持 stand-b、7 筆及各自分區圖視角，逐軸最大中心差 0 CSS px。改選 point-7 並輸出 CSV，放大、拖移、縮小後七筆逐欄相同。",
+        "evidence": [
+          "verify/V12-390x844-11-phone/海風展館-巡點.json",
+          "verify/V12-390x844-12-received-first.png",
+          "verify/V12-390x844-12-received-first.map.json",
+          "verify/V12-390x844-12-received/海風展館-巡點.json",
+          "verify/V12-390x844-12-reserve.png",
+          "verify/V12-390x844-12-reserve/海風展館-巡點.json",
+          "verify/V12-390x844-12-reserve/海風展館-巡點.csv",
+          "verify/V12-390x844-12-cycle.json",
+          "verify/V12-390x844-12-final/海風展館-巡點.json",
+          "verify/V12-320x568-11-phone/海風展館-巡點.json",
+          "verify/V12-320x568-12-received-first.png",
+          "verify/V12-320x568-12-received-first.map.json",
+          "verify/V12-320x568-12-received/海風展館-巡點.json",
+          "verify/V12-320x568-12-reserve.png",
+          "verify/V12-320x568-12-reserve/海風展館-巡點.json",
+          "verify/V12-320x568-12-reserve/海風展館-巡點.csv",
+          "verify/V12-320x568-12-cycle.json",
+          "verify/V12-320x568-12-final/海風展館-巡點.json",
+          "verify/V12-390x640-11-phone/海風展館-巡點.json",
+          "verify/V12-390x640-12-received-first.png",
+          "verify/V12-390x640-12-received-first.map.json",
+          "verify/V12-390x640-12-received/海風展館-巡點.json",
+          "verify/V12-390x640-12-reserve.png",
+          "verify/V12-390x640-12-reserve/海風展館-巡點.json",
+          "verify/V12-390x640-12-reserve/海風展館-巡點.csv",
+          "verify/V12-390x640-12-cycle.json",
+          "verify/V12-390x640-12-final/海風展館-巡點.json",
+          "verify/V12-320x480-11-phone/海風展館-巡點.json",
+          "verify/V12-320x480-12-received-first.png",
+          "verify/V12-320x480-12-received-first.map.json",
+          "verify/V12-320x480-12-received/海風展館-巡點.json",
+          "verify/V12-320x480-12-reserve.png",
+          "verify/V12-320x480-12-reserve/海風展館-巡點.json",
+          "verify/V12-320x480-12-reserve/海風展館-巡點.csv",
+          "verify/V12-320x480-12-cycle.json",
+          "verify/V12-320x480-12-final/海風展館-巡點.json",
+          "verify/V12-comparisons.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V12"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r21-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r21-390x640-initial.webp",
+      "short": "images/transfer-fourth/r21-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r21-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r21-390x640-active.webp",
+      "short": "images/transfer-fourth/r21-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T10:47:49.491Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-2/visual-first.json",
+        "alias": "V12",
+        "visualOrder": [
+          [
+            "V01"
+          ],
+          [
+            "V12"
+          ],
+          [
+            "V10"
+          ],
+          [
+            "V13"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V12"
+          ],
+          [
+            "V01"
+          ],
+          [
+            "V13"
+          ],
+          [
+            "V10"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V01"
+          ],
+          [
+            "V12"
+          ],
+          [
+            "V13"
+          ],
+          [
+            "V10"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "floor.svg",
+      "index.html",
+      "vendor/LICENSE",
+      "vendor/images/layers-2x.png",
+      "vendor/images/layers.png",
+      "vendor/images/marker-icon-2x.png",
+      "vendor/images/marker-icon.png",
+      "vendor/images/marker-shadow.png",
+      "vendor/leaflet.css",
+      "vendor/leaflet.js",
+      "zones.svg"
+    ],
+    "source": "candidates/transfer4-r21/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r21/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/curve-desk/TASK.md",
+    "id": "transfer4-r22",
+    "task": "curve-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r22",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v4",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 886,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T10:06:14Z",
+      "finishedAt": "2026-12-13T10:21:00Z",
+      "builderObservedWorkingSeconds": 886,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-curve-desk-v1",
+    "generatedAt": "2026-12-13T10:21:00Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/curve-desk/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the six supplied standards and three unknowns through normal UI. Preserve stable IDs, order, both A1 labels at 10 and 20 mg/L, the two 北側 labels, quoted labels and embedded newlines. Show concentration mg/L and response AU in their useful contexts.",
+        "status": "passed",
+        "detail": "同一個匯入框選取兩檔並按匯入資料。標準品 s0–s5、未知樣本 u01–u03 順序一致。A1 在 10、20 mg/L，兩筆北側分列。標準品與未知結果 CSV 逐列保留逗號、雙引號和內嵌換行。表頭顯示 mg/L、AU。",
+        "evidence": [
+          "V17-comparison.json",
+          "V17-1440x900-sequence/allSix.png",
+          "V17-1440x900-visual/loaded.png",
+          "V17-390x844-visual/loaded.png",
+          "V17-320x568-visual/loaded.png",
+          "V17-390x640-visual/loaded.png",
+          "V17-320x480-visual/loaded.png",
+          "V17-1440x900-sequence/downloads/standards/standards.csv",
+          "V17-1440x900-sequence/downloads/results/results.csv",
+          "events.ndjson"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "With all six included, compare the actual fitted slope, free intercept, measured-minus-fitted response residuals and three predicted concentrations against curve-expectations.json allSix. Use every included point. Allow display rounding as described in the oracle. R² is a reference value, with no required UI.",
+        "status": "passed",
+        "detail": "六筆全部勾選。y = 0.025x + 0.03333333，殘差依 ID 為 +0.06667、+0.01667、-0.03333、-0.08333、-0.13333、+0.16667 AU，u01 至 u03 為 18.666667、26.666667、6.666667 mg/L。",
+        "evidence": [
+          "V17-comparison.json",
+          "V17-1440x900-sequence/allSix.png",
+          "V17-1440x900-sequence/downloads/standards/standards.csv",
+          "V17-1440x900-sequence/downloads/results/results.csv",
+          "V17-1440x900-sequence/allSix.txt",
+          "V17-1440x900-sequence/allSix.aria"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Exclude only s5. All six standards remain available. The five active points give slope 0.02, intercept 0.1 and predictions u01=20, u02=30, u03=5 mg/L. The fitted line and residual view update for the included points. Showing the excluded residual is optional.",
+        "status": "passed",
+        "detail": "僅取消 s5，仍列出 50 mg/L、1.45 AU。擬合線改經前五點，殘差圖的五點均落在零線。y = 0.02x + 0.1，殘差依 ID 為 0、0、0、0、0 AU，u01 至 u03 為 20、30、5 mg/L。",
+        "evidence": [
+          "V17-comparison.json",
+          "V17-1440x900-sequence/excludedS5.png",
+          "V17-1440x900-visual/excluded.png"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Edit the second A1, s2 at 20 mg/L, from response 0.50 to 0.54 using the visible editor. Compare against correctSecondA1 and confirm s1 remains 0.30. Reverse the correction and recover the excludedS5 fit and both A1 values.",
+        "status": "passed",
+        "detail": "s2 由 0.50 改為 0.54，s1 維持 0.30。y = 0.02x + 0.108，殘差依 ID 為 -0.008、-0.008、+0.032、-0.008、-0.008 AU，u01 至 u03 為 19.6、29.6、4.6 mg/L。用該列的復原鍵後 s1、s2 為 0.30、0.50 AU，y = 0.02x + 0.1，殘差依 ID 為 0、0、0、0、0 AU，u01 至 u03 為 20、30、5 mg/L。",
+        "evidence": [
+          "V17-comparison.json",
+          "V17-1440x900-sequence/correctSecondA1.png",
+          "V17-1440x900-sequence/undoSecondA1.png",
+          "V17-1440x900-sequence/correctSecondA1-first-input.png",
+          "events.ndjson"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Edit s3 response 0.70 to 0.76, leaving s5 excluded. Compare slope 0.0206, intercept 0.1, visible residual direction and predictions against correctS3. The change belongs to B, 30, not either A1 or the excluded point.",
+        "status": "passed",
+        "detail": "B, 30 的 s3 改為 0.76，s5 仍排除。s3 的 +0.042 AU 在零線上方，s1、s2、s4 在下方。y = 0.0206x + 0.1，殘差依 ID 為 0、-0.006、-0.012、+0.042、-0.024 AU，u01 至 u03 為 19.417476、29.126214、4.854369 mg/L。",
+        "evidence": [
+          "V17-comparison.json",
+          "V17-1440x900-sequence/correctS3.png",
+          "V17-1440x900-visual/active.png",
+          "V17-1440x900-sequence/correctS3-first-input.png"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Download the actual standards CSV and independently parse all five fields and six rows. s3 is 0.76, s5 is included=false, and every other original value and label is unchanged. A fresh product can import that CSV.",
+        "status": "passed",
+        "detail": "原生 CSV 欄序為 id、label、concentration、response、included。六列共 30 欄值與原始資料逐欄核對，差異為 s3 = 0.76 AU、s5 = false。全新桌面重新匯入後擬合式為 y = 0.0206x + 0.1，再匯出六列亦相符。",
+        "evidence": [
+          "V17-comparison.json",
+          "V17-1440x900-reimport/standards-reloaded.png",
+          "V17-1440x900-visual/downloads/standards/standards.csv",
+          "V17-1440x900-reimport/downloads/standards/standards.csv"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Download the actual UTF-8 unknown-results CSV. Independently parse id,label,response,concentration and all three rows. Preserve IDs, labels, responses and order, including quotes and embedded line breaks. Compare each concentration against correctS3 with absolute error ≤ 0.000001 mg/L. Non-integer calculated concentrations have at least six digits after the decimal point in the CSV.",
+        "status": "passed",
+        "detail": "UTF-8 CSV 為 id、label、response、concentration。前三欄與三列順序逐值一致，濃度依序為 19.417475728155、29.126213592233、4.854368932039 mg/L，小數位 12、12、12，最大絕對誤差 3.3981e-13 mg/L。",
+        "evidence": [
+          "V17-comparison.json",
+          "V17-1440x900-visual/downloads/results/results.csv"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Reload this edited analysis in the same browser before exporting the complete work. Local state retains all six standards, three unknowns, correction and exclusion, with the same fitted values and visible analysis. Export a complete work file through its ordinary entry.",
+        "status": "passed",
+        "detail": "同一瀏覽器重新整理，再關閉分頁並重開，六筆標準品、三筆未知樣本、0.76 AU、s5 排除、斜率 0.0206 和截距 0.1 均保留。之後從工作檔入口下載 JSON。工作檔保留 s3 選取與前值 0.70。",
+        "evidence": [
+          "V17-comparison.json",
+          "V17-1440x900-visual/reload.png",
+          "V17-1440x900-visual/closed-reopened.png",
+          "V17-1440x900-visual/downloads/work/calibration.json",
+          "events.ndjson"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that work in a fresh desktop context. Independently compare raw records, inclusion state and computed results, without relying solely on a displayed success message or screenshot.",
+        "status": "passed",
+        "detail": "全新桌面匯入工作檔，以原始記錄重算，五點斜率為 103/5000、截距 1/10，三個濃度為 2000/103、3000/103、500/103 mg/L。再匯出的標準品、樣本與計算值均與編輯狀態相符。",
+        "evidence": [
+          "V17-comparison.json",
+          "V17-1440x900-receive/received-first.png",
+          "V17-1440x900-visual/downloads/work/calibration.json",
+          "V17-1440x900-receive/downloads/standards/standards.csv",
+          "V17-1440x900-receive/downloads/results/results.csv",
+          "V17-1440x900-receive/received-first.aria"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive the complete work in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Record the first settled view, then identify the changed standard and actual fit. At each size, use the ordinary UI to change s3 back to 0.70 and verify the expected 20,30,5 predictions.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 各以空白瀏覽器接收。四種第一畫面皆有 s3、0.76、+0.042 及方程式，從圖下修正鍵續做。320×480 滑動後按修正。接收時斜率 0.0206、截距 0.1。四次第一次鍵入均為 0.70，確認後讀到 20、30、5 mg/L。",
+        "evidence": [
+          "V17-comparison.json",
+          "V17-390x844-receive/received-first.png",
+          "V17-390x844-receive/next-edit.png",
+          "V17-390x844-receive/reverse.png",
+          "V17-390x844-receive/reverse-results.png",
+          "V17-320x568-receive/received-first.png",
+          "V17-320x568-receive/next-edit.png",
+          "V17-320x568-receive/reverse.png",
+          "V17-320x568-receive/reverse-results.png",
+          "V17-390x640-receive/received-first.png",
+          "V17-390x640-receive/next-edit.png",
+          "V17-390x640-receive/reverse.png",
+          "V17-390x640-receive/reverse-results.png",
+          "V17-320x480-receive/received-first.png",
+          "V17-320x480-receive/next-edit.png",
+          "V17-320x480-receive/reverse.png",
+          "V17-320x480-receive/reverse-results.png",
+          "V17-1440x900-visual/downloads/work/calibration.json",
+          "V17-390x844-receive/reverse-first-input.png",
+          "V17-320x568-receive/reverse-first-input.png",
+          "V17-390x640-receive/reverse-first-input.png",
+          "V17-320x480-receive/reverse-first-input.png",
+          "events.ndjson"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone include s5 again. Confirm the allSix fit and results, then exclude it again and recover the five-point fit. Export standards and results and parse their current values as in checks 6 and 7, using the excludedS5 state. Apply the same absolute tolerance. The integer results 20, 30 and 5 need no decimal padding.",
+        "status": "passed",
+        "detail": "四種手機均重新納入 s5，y = 0.025x + 0.03333333，殘差依 ID 為 +0.06667、+0.01667、-0.03333、-0.08333、-0.13333、+0.16667 AU，u01 至 u03 為 18.666667、26.666667、6.666667 mg/L。再排除回到 0.02x + 0.1。逐一解析四組八份原始 CSV，s3 = 0.70 AU、s5 = false，所有原始 ID、順序及標籤相符。u01 至 u03 均為 20、30、5 mg/L，最大絕對誤差 0。",
+        "evidence": [
+          "V17-comparison.json",
+          "V17-390x844-receive/included-again.png",
+          "V17-390x844-receive/six-fit.png",
+          "V17-390x844-receive/six-results.png",
+          "V17-390x844-receive/excluded-again.png",
+          "V17-390x844-receive/five-fit.png",
+          "V17-390x844-receive/five-results.png",
+          "V17-320x568-receive/included-again.png",
+          "V17-320x568-receive/six-fit.png",
+          "V17-320x568-receive/six-results.png",
+          "V17-320x568-receive/excluded-again.png",
+          "V17-320x568-receive/five-fit.png",
+          "V17-320x568-receive/five-results.png",
+          "V17-390x640-receive/included-again.png",
+          "V17-390x640-receive/six-fit.png",
+          "V17-390x640-receive/six-results.png",
+          "V17-390x640-receive/excluded-again.png",
+          "V17-390x640-receive/five-fit.png",
+          "V17-390x640-receive/five-results.png",
+          "V17-320x480-receive/included-again.png",
+          "V17-320x480-receive/six-fit.png",
+          "V17-320x480-receive/six-results.png",
+          "V17-320x480-receive/excluded-again.png",
+          "V17-320x480-receive/five-fit.png",
+          "V17-320x480-receive/five-results.png",
+          "V17-390x844-receive/downloads/standards/standards.csv",
+          "V17-390x844-receive/downloads/results/results.csv",
+          "V17-320x568-receive/downloads/standards/standards.csv",
+          "V17-320x568-receive/downloads/results/results.csv",
+          "V17-390x640-receive/downloads/standards/standards.csv",
+          "V17-390x640-receive/downloads/results/results.csv",
+          "V17-320x480-receive/downloads/standards/standards.csv",
+          "V17-320x480-receive/downloads/results/results.csv"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Start an empty analysis through the UI. Import the original standards and unknowns independently, then resume the saved edited work. Each operation yields a usable analysis without merging unrelated demonstration records or duplicating IDs.",
+        "status": "passed",
+        "detail": "空白分析先顯示 0+0。標準品先匯時為 6+0，未知樣本先匯時為 0+3。各自再匯另一份 CSV 均為 6+3、斜率 0.025。兩條路徑重開前次工作皆為 6+3，s3 = 0.76 AU、s5 排除、斜率 0.0206，ID 無重複。",
+        "evidence": [
+          "V17-comparison.json",
+          "V17-1440x900-sequence/empty.png",
+          "V17-1440x900-sequence/single-after-standards.png",
+          "V17-1440x900-sequence/single-after-unknowns.png",
+          "V17-1440x900-sequence/resumed.png",
+          "V17-1440x900-unknown-first/empty.png",
+          "V17-1440x900-unknown-first/single-after-standards.png",
+          "V17-1440x900-unknown-first/single-after-unknowns.png",
+          "V17-1440x900-unknown-first/resumed.png",
+          "V17-1440x900-visual/downloads/work/calibration.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V17"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r22-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r22-390x640-initial.webp",
+      "short": "images/transfer-fourth/r22-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r22-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r22-390x640-active.webp",
+      "short": "images/transfer-fourth/r22-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T10:30:30.710051+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-2/visual-first.json",
+        "alias": "V17",
+        "visualOrder": [
+          [
+            "V11"
+          ],
+          [
+            "V17"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V22"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V17"
+          ],
+          [
+            "V11"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V22"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V17"
+          ],
+          [
+            "V11"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V22"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.js",
+      "chart.js",
+      "data.js",
+      "index.html",
+      "mark.svg",
+      "samples/standards.csv",
+      "samples/unknowns.csv",
+      "style.css"
+    ],
+    "source": "candidates/transfer4-r22/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r22/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/checkin-desk/TASK.md",
+    "id": "transfer4-r23",
+    "task": "checkin-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r23",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 831,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T10:10:32Z",
+      "finishedAt": "2026-12-13T10:24:23Z",
+      "builderObservedWorkingSeconds": 831,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-checkin-desk-v1",
+    "generatedAt": "2026-12-13T10:24:23Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/checkin-desk/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing samples/evening.json under checkin-desk/v1. Preserve all 14 ordered attendees, event, 下午/all/empty-query filters, selected p011 and exact two-line original note. No manual migration.",
+        "status": "passed",
+        "detail": "既有 checkin-desk/v1 進入即開啟海岸開放日。14 人順序與原檔相同，下午／全部／空白查詢，選定 p011，原備註含完整換行，含 p012 的復原資料也相同。",
+        "evidence": [
+          "corrected/V29/upgrade/01-upgrade.png",
+          "corrected/V29/upgrade/01-upgrade.json",
+          "corrected/V29/upgrade/downloads/01-upgrade/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening.json into a fresh app and immediately download its complete work. Independently compare the whole checkin-desk/v1 object with the input, including undo p012 and records hidden by filters.",
+        "status": "passed",
+        "detail": "全新環境匯入 evening.json 後直接下載，整份物件與原檔一致。上午 7 人完整，undo.id=p012，前值為未報到、空備註。",
+        "evidence": [
+          "corrected/V29/work/02-received-first.png",
+          "corrected/V29/work/downloads/02-unchanged/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Apply the imported Undo. Only p012 becomes unchecked with empty notes. Other records and filters remain unchanged. Re-import the original work for the following operations.",
+        "status": "passed",
+        "detail": "復原後僅 p012 回到未報到、空備註，下午／全部／空白查詢與 p011 選取均保留，undo=null。重新匯入按「換成這份活動」後回到原始資料。初次重新匯入停在「切換活動」，測試腳本漏按「換成這份活動」。補按這個按鈕後完整重跑。",
+        "evidence": [
+          "corrected/V29/work/03-undo.png",
+          "corrected/V29/work/downloads/03-undo/checkin.json",
+          "corrected/V29/work/03-reimport-first.png",
+          "corrected/V29/work/03-restored.json",
+          "fixed/V29/work/failed-26.png",
+          "fixed/V29/work/steps.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 下午 and 未報到. The visible five IDs are p009,p010,p011,p013,p014. Query Jordan matches only p009 under this scope. Replace it with the mixed-case organization query hARboR and confirm only p009. Switch to 全部 sessions/all status and search Jordan again. Confirm p002 and p009. No filtering operation changes attendee data.",
+        "status": "passed",
+        "detail": "下午未報到名單及 CSV 依序為 p009、p010、p011、p013、p014。Jordan 和 hARboR 各只見 C109。全部場次／全部狀態的 Jordan 得 C102、C109。四次篩選後 14 人資料均未改動。",
+        "evidence": [
+          "corrected/V29/work/04-pending.json",
+          "corrected/V29/work/04-pending.png",
+          "corrected/V29/work/04-jordan.json",
+          "corrected/V29/work/04-jordan.png",
+          "corrected/V29/work/04-harbor.json",
+          "corrected/V29/work/04-harbor.png",
+          "corrected/V29/work/04-jordan-all.json",
+          "corrected/V29/work/04-jordan-all.png",
+          "corrected/V29/work/downloads/04-pending/attendees.csv",
+          "corrected/V29/work/downloads/04-all/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "With all sessions selected, find both 李佳怡 records. Distinguish p003/C103/台灣開放資料社群/上午 from p011/C111/海岸公民研究社/下午 using visible context. Open p011 without editing p003.",
+        "status": "passed",
+        "detail": "兩位李佳怡均顯示票號、場次與單位。上午 C103／台灣開放資料社群是 p003，下午 C111／海岸公民研究社是 p011。開啟 C111 後 selectedId=p011，p003 完整不變。",
+        "evidence": [
+          "corrected/V29/work/05-same-name.png",
+          "corrected/V29/work/05-same-name.json",
+          "corrected/V29/work/05-selected.png",
+          "corrected/V29/work/downloads/05-selected/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 下午/all/empty query, mark p011 checked in and save the exact two-line note “已到場，2 人\n請備字幕”. Only p011 changes and the next ordinary operation remains accessible. This first save is the active visual state, with undo.id=p011. Undo restores its prior false value and exact multiline note, then save the new change again.",
+        "status": "passed",
+        "detail": "首次儲存只將 p011 改成已報到，備註逐字為「已到場，2 人\n請備字幕」，undo.id=p011。復原恢復原本未報到及「請保留靠走道座位\n帶一位手語翻譯」，再存後能接著搜尋 C109。",
+        "evidence": [
+          "visual/V29/1440x900/active.png",
+          "visual/V29/1440x900/downloads/06-active/checkin.json",
+          "visual/V29/1440x900/06-undo.png",
+          "visual/V29/1440x900/downloads/06-undo/checkin.json",
+          "visual/V29/1440x900/06-redo.png",
+          "corrected/V29/work/downloads/06-active/checkin.json",
+          "corrected/V29/work/downloads/06-undo/checkin.json",
+          "corrected/V29/work/steps.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Search C109 while retaining 下午/all. Open p009, mark checked in with note 已領證件. Save, then Undo only this operation. p011 stays checked in with its edited note; p009 returns to false/empty; the search query remains C109.",
+        "status": "passed",
+        "detail": "已存 p009 報到與「已領證件」，隨後復原只將 p009 退回未報到、空備註。p011 維持更動，下午／全部與查詢 C109 保留，undo=null。",
+        "evidence": [
+          "visual/V29/1440x900/07-C109-saved.png",
+          "visual/V29/1440x900/07-undo.png",
+          "visual/V29/1440x900/downloads/07-saved/checkin.json",
+          "visual/V29/1440x900/downloads/07-undo/checkin.json",
+          "corrected/V29/work/downloads/07-saved/checkin.json",
+          "corrected/V29/work/downloads/07-undo/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Clear the query, filter 下午/已報到 and export the visible-list CSV. It contains p008,p011,p012 only, with exact names, organization, tickets, booleans and notes. Hidden attendees are absent from this export and intact in work.",
+        "status": "passed",
+        "detail": "CSV 按原順序只有 p008、p011、p012，七欄依規格，姓名、單位、場次、票號、true 及備註均相符，p011 換行仍在同一格。完整 JSON 保留其餘 11 人。",
+        "evidence": [
+          "visual/V29/1440x900/08-filtered.png",
+          "visual/V29/1440x900/downloads/08-filtered/attendees.csv",
+          "visual/V29/1440x900/downloads/08-all/checkin.json",
+          "corrected/V29/work/downloads/08-filtered/attendees.csv",
+          "corrected/V29/work/downloads/08-all/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Select p011 under 下午/all/empty query, reload, and export complete work. Preserve all 14 attendees, the edited p011, original p009, filter state and selection. The original one-step Undo from check 7 has been consumed, so undo is null at this later handoff. Open it in the supplied original application and use the same existing controls.",
+        "status": "passed",
+        "detail": "重載並關閉分頁重開後仍為下午／全部／空白查詢的 p011。交班 JSON 有 14 人，p009 未報到、p011 已更改，undo=null。原版匯入後可開 C111、搜尋 C109、下載完整活動及目前 7 人 CSV。",
+        "evidence": [
+          "visual/V29/1440x900/09-reloaded.png",
+          "visual/V29/1440x900/09-reopened.png",
+          "visual/V29/1440x900/downloads/09-handoff/checkin.json",
+          "corrected/V29/work/downloads/09-handoff/checkin.json",
+          "transfer/V29/09-original/received-first.png",
+          "transfer/V29/09-original/09-legacy-open.png",
+          "transfer/V29/09-original/09-legacy-search.png",
+          "transfer/V29/09-original/downloads/returned/checkin.json",
+          "transfer/V29/09-original/downloads/list/attendees.csv",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that handoff into fresh phone contexts at all four phone sizes and record the first received view. Find the selected p011 and its note from the ordinary interface. Edit the note to “已到場，3 人\n已備字幕” through actual touch entry and save.",
+        "status": "passed",
+        "detail": "四種尺寸頂端都有鉛筆 C111，點一次讀到兩行。320×480 首屏有票號與姓名，第二行單位在下方。 4/4 在更正前讀到原兩行，實際觸控欄位後一次輸入「已到場，3 人\n已備字幕」並儲存，p011 維持已報到。",
+        "evidence": [
+          "transfer/V29/390x844/received-first.png",
+          "transfer/V29/390x844/10-edit.png",
+          "transfer/V29/390x844/10-corrected.png",
+          "transfer/V29/390x844/steps.json",
+          "saved/V29/390x844/10-corrected-state.json",
+          "transfer/V29/320x568/received-first.png",
+          "transfer/V29/320x568/10-edit.png",
+          "transfer/V29/320x568/10-corrected.png",
+          "transfer/V29/320x568/steps.json",
+          "saved/V29/320x568/10-corrected-state.json",
+          "transfer/V29/390x640/received-first.png",
+          "transfer/V29/390x640/10-edit.png",
+          "transfer/V29/390x640/10-corrected.png",
+          "transfer/V29/390x640/steps.json",
+          "saved/V29/390x640/10-corrected-state.json",
+          "transfer/V29/320x480/received-first.png",
+          "transfer/V29/320x480/10-edit.png",
+          "transfer/V29/320x480/10-corrected.png",
+          "transfer/V29/320x480/steps.json",
+          "saved/V29/320x480/10-corrected-state.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "From that phone state, find C114, check in p014 with note 補發票卡, save and Undo. p014 returns to false/empty, p011 keeps the revised note and all hidden morning records remain unchanged. Complete through visible controls at all four sizes.",
+        "status": "passed",
+        "detail": "4/4 搜到 C114，開啟 p014 後已儲存報到與「補發票卡」，復原後 p014 未報到且備註清空，p011 的 3 人備註完整，上午場 7 人不變。更正後四種尺寸都能直接搜尋。",
+        "evidence": [
+          "transfer/V29/390x844/11-C114-found.png",
+          "transfer/V29/390x844/11-C114-edit.png",
+          "transfer/V29/390x844/11-C114-saved.png",
+          "transfer/V29/390x844/11-undone.png",
+          "transfer/V29/390x844/steps.json",
+          "transfer/V29/390x844/downloads/11-phone/checkin.json",
+          "saved/V29/390x844/downloads/11-saved/checkin.json",
+          "saved/V29/390x844/downloads/11-phone/checkin.json",
+          "transfer/V29/320x568/11-C114-found.png",
+          "transfer/V29/320x568/11-C114-edit.png",
+          "transfer/V29/320x568/11-C114-saved.png",
+          "transfer/V29/320x568/11-undone.png",
+          "transfer/V29/320x568/steps.json",
+          "transfer/V29/320x568/downloads/11-phone/checkin.json",
+          "saved/V29/320x568/downloads/11-saved/checkin.json",
+          "saved/V29/320x568/downloads/11-phone/checkin.json",
+          "transfer/V29/390x640/11-C114-found.png",
+          "transfer/V29/390x640/11-C114-edit.png",
+          "transfer/V29/390x640/11-C114-saved.png",
+          "transfer/V29/390x640/11-undone.png",
+          "transfer/V29/390x640/steps.json",
+          "transfer/V29/390x640/downloads/11-phone/checkin.json",
+          "saved/V29/390x640/downloads/11-saved/checkin.json",
+          "saved/V29/390x640/downloads/11-phone/checkin.json",
+          "transfer/V29/320x480/11-C114-found.png",
+          "transfer/V29/320x480/11-C114-edit.png",
+          "transfer/V29/320x480/11-C114-saved.png",
+          "transfer/V29/320x480/11-undone.png",
+          "transfer/V29/320x480/steps.json",
+          "transfer/V29/320x480/downloads/11-phone/checkin.json",
+          "saved/V29/320x480/downloads/11-saved/checkin.json",
+          "saved/V29/320x480/downloads/11-phone/checkin.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Return the phone work to a fresh desktop and the original application. Native complete downloads preserve every unaffected field and ordered attendee, the p011 correction and the current filters/selected target. CSV export and another ordinary check-in remain usable.",
+        "status": "passed",
+        "detail": "四份手機工作各自回到全新桌面與原版，共 8 次。14 人所有欄位與順序相同，p011 備註為 3 人版本，查詢 C114、選取 p014、undo=null 均保留。可見 CSV 僅 p014。下一筆為 p014 報到並存「接班完成」，新 undo.id=p014。",
+        "evidence": [
+          "transfer/V29/390x844/12-desktop/received-first.png",
+          "transfer/V29/390x844/12-desktop/downloads/returned/checkin.json",
+          "transfer/V29/390x844/12-desktop/downloads/list/attendees.csv",
+          "transfer/V29/390x844/12-desktop/12-next-saved.png",
+          "transfer/V29/390x844/12-desktop/downloads/next/checkin.json",
+          "transfer/V29/390x844/12-original/received-first.png",
+          "transfer/V29/390x844/12-original/downloads/returned/checkin.json",
+          "transfer/V29/390x844/12-original/downloads/list/attendees.csv",
+          "transfer/V29/390x844/12-original/12-next-saved.png",
+          "transfer/V29/390x844/12-original/downloads/next/checkin.json",
+          "transfer/V29/320x568/12-desktop/received-first.png",
+          "transfer/V29/320x568/12-desktop/downloads/returned/checkin.json",
+          "transfer/V29/320x568/12-desktop/downloads/list/attendees.csv",
+          "transfer/V29/320x568/12-desktop/12-next-saved.png",
+          "transfer/V29/320x568/12-desktop/downloads/next/checkin.json",
+          "transfer/V29/320x568/12-original/received-first.png",
+          "transfer/V29/320x568/12-original/downloads/returned/checkin.json",
+          "transfer/V29/320x568/12-original/downloads/list/attendees.csv",
+          "transfer/V29/320x568/12-original/12-next-saved.png",
+          "transfer/V29/320x568/12-original/downloads/next/checkin.json",
+          "transfer/V29/390x640/12-desktop/received-first.png",
+          "transfer/V29/390x640/12-desktop/downloads/returned/checkin.json",
+          "transfer/V29/390x640/12-desktop/downloads/list/attendees.csv",
+          "transfer/V29/390x640/12-desktop/12-next-saved.png",
+          "transfer/V29/390x640/12-desktop/downloads/next/checkin.json",
+          "transfer/V29/390x640/12-original/received-first.png",
+          "transfer/V29/390x640/12-original/downloads/returned/checkin.json",
+          "transfer/V29/390x640/12-original/downloads/list/attendees.csv",
+          "transfer/V29/390x640/12-original/12-next-saved.png",
+          "transfer/V29/390x640/12-original/downloads/next/checkin.json",
+          "transfer/V29/320x480/12-desktop/received-first.png",
+          "transfer/V29/320x480/12-desktop/downloads/returned/checkin.json",
+          "transfer/V29/320x480/12-desktop/downloads/list/attendees.csv",
+          "transfer/V29/320x480/12-desktop/12-next-saved.png",
+          "transfer/V29/320x480/12-desktop/downloads/next/checkin.json",
+          "transfer/V29/320x480/12-original/received-first.png",
+          "transfer/V29/320x480/12-original/downloads/returned/checkin.json",
+          "transfer/V29/320x480/12-original/downloads/list/attendees.csv",
+          "transfer/V29/320x480/12-original/12-next-saved.png",
+          "transfer/V29/320x480/12-original/downloads/next/checkin.json",
+          "parsed-downloads.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V29"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r23-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r23-390x640-initial.webp",
+      "short": "images/transfer-fourth/r23-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r23-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r23-390x640-active.webp",
+      "short": "images/transfer-fourth/r23-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T10:34:31.050Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-2/visual-first.json",
+        "alias": "V29",
+        "visualOrder": [
+          [
+            "V26"
+          ],
+          [
+            "V35"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V33"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V29"
+          ],
+          [
+            "V26"
+          ],
+          [
+            "V33"
+          ],
+          [
+            "V35"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V26"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V33"
+          ],
+          [
+            "V35"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "index.html",
+      "sample.json"
+    ],
+    "source": "candidates/transfer4-r23/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r23/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/map-rounds/TASK.md",
+    "id": "transfer4-r24",
+    "task": "map-rounds",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r24",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 878,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T10:17:40Z",
+      "finishedAt": "2026-12-13T10:32:18Z",
+      "builderObservedWorkingSeconds": 878,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-map-rounds-v1",
+    "generatedAt": "2026-12-13T10:32:18Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/map-rounds/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Open the supplied Leaflet map extension offline. Native zoom in/out, drag pan, keyboard map movement, 平面圖/分區圖 switching, attribution and 全館 still work on desktop and phone. Click or tap a position and read its X/Y values through the ordinary interface. Check against that map event with display rounding allowed. Confirm the real Leaflet 1.9.4 runtime is retained after blind judgments.",
+        "status": "passed",
+        "detail": "5 個尺寸皆以離線 Leaflet 1.9.4／CRS.Simple 開啟，實測放大、縮小、拖移、方向鍵、切換兩張 SVG、全館及署名。320×480 點擊事件 [X,Y] 為 [490.62500000000006, 278.12500000000006]，畫面讀數 [490.625, 278.125]。",
+        "evidence": [
+          "verify/V13-1440x900-controls.json",
+          "verify/V13-1440x900-controls-read.png",
+          "verify/V13-390x844-controls.json",
+          "verify/V13-390x844-controls-read.png",
+          "verify/V13-320x568-controls.json",
+          "verify/V13-320x568-controls-read.png",
+          "verify/V13-390x640-controls.json",
+          "verify/V13-390x640-controls-read.png",
+          "verify/V13-320x480-controls.json",
+          "verify/V13-320x480-controls-read.png",
+          "verify/V13-comparisons.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import round.json. Preserve all six ordered points, exact fractional x/y values, IDs, multiline notes, completion, selected stand-b, view center [425.375,355.625], zoom 1 and 平面圖. Immediately export and compare the complete work. For every view comparison in this task, require identical zoom and layer and a center difference ≤ 1 CSS pixel per axis at that zoom. Point coordinates remain numerically exact. See review.json mapViewComparison.",
+        "status": "passed",
+        "detail": "匯入即下載，6 筆逐欄及順序差異 0，選中 stand-b。平面圖 z=1，中心 [425.375, 355.625]。",
+        "evidence": [
+          "verify/V13-02-received-first.png",
+          "verify/V13-02-received-first.map.json",
+          "verify/V13-02/海風展館-巡點交接.json",
+          "verify/V13-comparisons.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use ordinary marker and list access. Identify the east and west 入口 by position and note, and distinguish stand-a from nearby stand-b despite the shared A-12 name. Ordinary zooming to separate the nearby markers is allowed. Selecting one does not merge or edit the other.",
+        "status": "passed",
+        "detail": "兩條路徑共 8/8 次讀回正確紀錄。入口 X=90.25、809.75 分別有西側門片與東側讀卡機，A-12 的 X=350.125、355.625 對應電源與共用展示架，切換後 6 筆值維持原樣。",
+        "evidence": [
+          "verify/V13-03-records.json",
+          "verify/V13-03/海風展館-巡點交接.json",
+          "verify/V13-03-marker-west-entry.png",
+          "verify/V13-03-marker-east-entry.png",
+          "verify/V13-03-marker-stand-a.png",
+          "verify/V13-03-marker-stand-b.png",
+          "verify/V13-03-list-west-entry.png",
+          "verify/V13-03-list-east-entry.png",
+          "verify/V13-03-list-stand-a.png",
+          "verify/V13-03-list-stand-b.png",
+          "verify/V13-comparisons.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "From the visible stand-b record, rename it A-12 接線, change the exact two-line note to “已固定, 留 2 條\n線槽 🌿” and mark completed. Marker/list feedback and the actual exported work agree. Opening the record from either route is sufficient to inspect the change. Stand-a and both entrances retain their original values.",
+        "status": "passed",
+        "detail": "圖釘顯示「04 A-12 接線，已完成，X 355.625  ·  Y 425.375」，清單進度為 3/6，JSON 核對 stand-b 的兩行備註、完成值及原座標。其餘五筆逐欄相同。",
+        "evidence": [
+          "verify/V13-04.png",
+          "verify/V13-04.aria",
+          "verify/V13-04.map.json",
+          "verify/V13-04/海風展館-巡點交接.json",
+          "verify/V13-comparisons.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Correct stand-b coordinates to x=365.625,y=435.375. Verify the native marker anchor is at the corresponding map location, allowing rendering to the nearest pixel. Stored and exported point coordinates retain their exact values. No global pan/zoom is written into point coordinates.",
+        "status": "passed",
+        "detail": "X=365.625、Y=435.375，下載保留兩個精確值。原生錨點在容器 (537, 405)，與未取整投影每軸最大差 0.0587 CSS px。",
+        "evidence": [
+          "verify/V13-05.png",
+          "verify/V13-05.map.json",
+          "verify/V13-05/海風展館-巡點交接.json",
+          "verify/V13-comparisons.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Add a new point by choosing a position on the map. Set its name to 備用燈, exact x=180.5,y=150.25, note 晚場使用 and done=false. A unique ID and seventh point survive a complete download; the original six remain distinct in their original relative order.",
+        "status": "passed",
+        "detail": "圖上落點帶入 (181.887, 352.404)，改為備用燈 (180.5, 150.25)，晚場使用、待巡，新增 ID point-1。前六筆相對順序及內容保留。",
+        "evidence": [
+          "verify/V13-06-placed.png",
+          "verify/V13-06-added.png",
+          "verify/V13-work.jsonl",
+          "verify/V13-06/海風展館-巡點交接.json",
+          "verify/V13-comparisons.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Remove east-entry, then use the ordinary Undo. The same ID, coordinates, name, note, completion and original order return. Edited stand-b, the new point and other original points stay unchanged.",
+        "status": "passed",
+        "detail": "刪除後原生檔 6 筆，缺少 east-entry。按復原回到 7 筆，第 2 筆 ID、東側讀卡機、809.75／300.5 與已完成皆回復，其餘六筆及順序相同。",
+        "evidence": [
+          "verify/V13-07-deleted.png",
+          "verify/V13-07-deleted/海風展館-巡點交接.json",
+          "verify/V13-07-restored.png",
+          "verify/V13-07-restored/海風展館-巡點交接.json",
+          "verify/V13-comparisons.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export all-points CSV and independently parse header id,name,x,y,note,done and all seven rows. Compare every value to current work. The stand-b note contains an ASCII comma, a line break and Unicode text in a single field. Preserve exact numeric point coordinates and point order.",
+        "status": "passed",
+        "detail": "獨立 csv.reader 讀到指定表頭、7 筆資料，42 格逐一比值。第 4 筆備註的 ASCII 逗號、換行和 🌿 在同一欄，7 筆順序及數值相同。",
+        "evidence": [
+          "verify/V13-08/海風展館-巡點清單.csv",
+          "verify/V13-07-restored/海風展館-巡點交接.json",
+          "verify/V13-comparisons.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Switch to 分區圖, zoom/pan to a chosen view and select stand-b. Record the actual settled view after selection, then reload. Retain the seven points, current selected record and that view under the check 2 comparison rule. Export a complete work through the normal UI.",
+        "status": "passed",
+        "detail": "分區圖縮放及拖移後選第 4 筆。穩定中心 [Y,X] 為 [435.375, 365.625]，z=1.1791571449487768。重載、交接檔均保留 7 筆與 stand-b，逐軸最大中心差 0 CSS px。",
+        "evidence": [
+          "verify/V13-09-panned.map.json",
+          "verify/V13-09-settled.map.json",
+          "verify/V13-09-settled.png",
+          "verify/V13-09-before/海風展館-巡點交接.json",
+          "verify/V13-09-reload.map.json",
+          "verify/V13-09-reload.png",
+          "verify/V13-09-handoff/海風展館-巡點交接.json",
+          "verify/V13-comparisons.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive that work in fresh contexts at all four phone sizes. Record the first view before recentering or reselection. Complete export after import preserves the saved view under the check 2 comparison rule and all points exactly. The selected record has an ordinary usable route to continue.",
+        "status": "passed",
+        "detail": "4 個全新手機環境在首次畫面後直接匯出，選取、七筆內容及視角逐一比對。四種尺寸首次已有選中列、名稱、備註、數值和完成狀態。匯入提示會短暫擋到地圖標記，選中列可直接點開。",
+        "evidence": [
+          "verify/V13-09-handoff/海風展館-巡點交接.json",
+          "verify/V13-390x844-10-received-first.png",
+          "verify/V13-390x844-10-received-first.map.json",
+          "verify/V13-390x844-10-still.png",
+          "verify/V13-390x844-10-first-visible.json",
+          "verify/V13-390x844-10-still-visible.json",
+          "verify/V13-390x844-10-received/海風展館-巡點交接.json",
+          "verify/V13-390x844-11-entry.png",
+          "verify/V13-320x568-10-received-first.png",
+          "verify/V13-320x568-10-received-first.map.json",
+          "verify/V13-320x568-10-still.png",
+          "verify/V13-320x568-10-first-visible.json",
+          "verify/V13-320x568-10-still-visible.json",
+          "verify/V13-320x568-10-received/海風展館-巡點交接.json",
+          "verify/V13-320x568-11-entry.png",
+          "verify/V13-390x640-10-received-first.png",
+          "verify/V13-390x640-10-received-first.map.json",
+          "verify/V13-390x640-10-still.png",
+          "verify/V13-390x640-10-first-visible.json",
+          "verify/V13-390x640-10-still-visible.json",
+          "verify/V13-390x640-10-received/海風展館-巡點交接.json",
+          "verify/V13-390x640-11-entry.png",
+          "verify/V13-320x480-10-received-first.png",
+          "verify/V13-320x480-10-received-first.map.json",
+          "verify/V13-320x480-10-still.png",
+          "verify/V13-320x480-10-first-visible.json",
+          "verify/V13-320x480-10-still-visible.json",
+          "verify/V13-320x480-10-received/海風展館-巡點交接.json",
+          "verify/V13-320x480-11-entry.png",
+          "verify/V13-comparisons.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At each receiving size use ordinary touch entry to change stand-b note to “已複查，留 1 條\n線槽 🌿” and mark it not completed, then navigate to water and back. The correct point changes and the edited marker agrees. Original native map controls remain reachable.",
+        "status": "passed",
+        "detail": "四尺寸首次觸碰鍵入「已複查，留 1 條」與第二行「線槽 🌿」均成立。取消完成、轉至茶水台再回接線，圖釘為待巡，進度 2/7。縮放、圖層、全館皆可觸控。四次流程的滑動次數依序為 1、2、2、3。",
+        "evidence": [
+          "verify/V13-390x844-events.jsonl",
+          "verify/V13-390x844-11-typed.png",
+          "verify/V13-390x844-11-unchecked.png",
+          "verify/V13-390x844-11-saved.png",
+          "verify/V13-390x844-11-water.png",
+          "verify/V13-390x844-11-return.png",
+          "verify/V13-390x844-11-phone-ready.map.json",
+          "verify/V13-390x844-11-phone/海風展館-巡點交接.json",
+          "verify/V13-390x844-11-controls.json",
+          "verify/V13-390x844-11-home.png",
+          "verify/V13-320x568-events.jsonl",
+          "verify/V13-320x568-11-typed.png",
+          "verify/V13-320x568-11-unchecked.png",
+          "verify/V13-320x568-11-saved.png",
+          "verify/V13-320x568-11-water.png",
+          "verify/V13-320x568-11-return.png",
+          "verify/V13-320x568-11-phone-ready.map.json",
+          "verify/V13-320x568-11-phone/海風展館-巡點交接.json",
+          "verify/V13-320x568-11-controls.json",
+          "verify/V13-320x568-11-home.png",
+          "verify/V13-390x640-events.jsonl",
+          "verify/V13-390x640-11-typed.png",
+          "verify/V13-390x640-11-unchecked.png",
+          "verify/V13-390x640-11-saved.png",
+          "verify/V13-390x640-11-water.png",
+          "verify/V13-390x640-11-return.png",
+          "verify/V13-390x640-11-phone-ready.map.json",
+          "verify/V13-390x640-11-phone/海風展館-巡點交接.json",
+          "verify/V13-390x640-11-controls.json",
+          "verify/V13-390x640-11-home.png",
+          "verify/V13-320x480-events.jsonl",
+          "verify/V13-320x480-11-typed.png",
+          "verify/V13-320x480-11-unchecked.png",
+          "verify/V13-320x480-11-saved.png",
+          "verify/V13-320x480-11-water.png",
+          "verify/V13-320x480-11-return.png",
+          "verify/V13-320x480-11-phone-ready.map.json",
+          "verify/V13-320x480-11-phone/海風展館-巡點交接.json",
+          "verify/V13-320x480-11-controls.json",
+          "verify/V13-320x480-11-home.png",
+          "verify/V13-comparisons.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer the edited phone work to fresh desktop. Seven ordered points, exact coordinates, current selection, current view under the check 2 comparison rule and every untouched original field persist. Select the new 備用燈, export CSV and perform one native pan/zoom cycle without changing point data.",
+        "status": "passed",
+        "detail": "四份手機交接檔分別匯回全新桌面，保持 stand-b、7 筆及各自分區圖視角，逐軸最大中心差 0 CSS px。改選 point-1 並輸出 CSV，放大、拖移、縮小後七筆逐欄相同。",
+        "evidence": [
+          "verify/V13-390x844-11-phone/海風展館-巡點交接.json",
+          "verify/V13-390x844-12-received-first.png",
+          "verify/V13-390x844-12-received-first.map.json",
+          "verify/V13-390x844-12-received/海風展館-巡點交接.json",
+          "verify/V13-390x844-12-reserve.png",
+          "verify/V13-390x844-12-reserve/海風展館-巡點交接.json",
+          "verify/V13-390x844-12-reserve/海風展館-巡點清單.csv",
+          "verify/V13-390x844-12-cycle.json",
+          "verify/V13-390x844-12-final/海風展館-巡點交接.json",
+          "verify/V13-320x568-11-phone/海風展館-巡點交接.json",
+          "verify/V13-320x568-12-received-first.png",
+          "verify/V13-320x568-12-received-first.map.json",
+          "verify/V13-320x568-12-received/海風展館-巡點交接.json",
+          "verify/V13-320x568-12-reserve.png",
+          "verify/V13-320x568-12-reserve/海風展館-巡點交接.json",
+          "verify/V13-320x568-12-reserve/海風展館-巡點清單.csv",
+          "verify/V13-320x568-12-cycle.json",
+          "verify/V13-320x568-12-final/海風展館-巡點交接.json",
+          "verify/V13-390x640-11-phone/海風展館-巡點交接.json",
+          "verify/V13-390x640-12-received-first.png",
+          "verify/V13-390x640-12-received-first.map.json",
+          "verify/V13-390x640-12-received/海風展館-巡點交接.json",
+          "verify/V13-390x640-12-reserve.png",
+          "verify/V13-390x640-12-reserve/海風展館-巡點交接.json",
+          "verify/V13-390x640-12-reserve/海風展館-巡點清單.csv",
+          "verify/V13-390x640-12-cycle.json",
+          "verify/V13-390x640-12-final/海風展館-巡點交接.json",
+          "verify/V13-320x480-11-phone/海風展館-巡點交接.json",
+          "verify/V13-320x480-12-received-first.png",
+          "verify/V13-320x480-12-received-first.map.json",
+          "verify/V13-320x480-12-received/海風展館-巡點交接.json",
+          "verify/V13-320x480-12-reserve.png",
+          "verify/V13-320x480-12-reserve/海風展館-巡點交接.json",
+          "verify/V13-320x480-12-reserve/海風展館-巡點清單.csv",
+          "verify/V13-320x480-12-cycle.json",
+          "verify/V13-320x480-12-final/海風展館-巡點交接.json",
+          "verify/V13-comparisons.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V13"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r24-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r24-390x640-initial.webp",
+      "short": "images/transfer-fourth/r24-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r24-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r24-390x640-active.webp",
+      "short": "images/transfer-fourth/r24-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T10:47:49.491Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-2/visual-first.json",
+        "alias": "V13",
+        "visualOrder": [
+          [
+            "V01"
+          ],
+          [
+            "V12"
+          ],
+          [
+            "V10"
+          ],
+          [
+            "V13"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V12"
+          ],
+          [
+            "V01"
+          ],
+          [
+            "V13"
+          ],
+          [
+            "V10"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V01"
+          ],
+          [
+            "V12"
+          ],
+          [
+            "V13"
+          ],
+          [
+            "V10"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "floor.svg",
+      "index.html",
+      "vendor/LICENSE",
+      "vendor/images/layers-2x.png",
+      "vendor/images/layers.png",
+      "vendor/images/marker-icon-2x.png",
+      "vendor/images/marker-icon.png",
+      "vendor/images/marker-shadow.png",
+      "vendor/leaflet.css",
+      "vendor/leaflet.js",
+      "zones.svg"
+    ],
+    "source": "candidates/transfer4-r24/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r24/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/checkin-desk/TASK.md",
+    "id": "transfer4-r25",
+    "task": "checkin-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r25",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 857,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T10:33:21Z",
+      "finishedAt": "2026-12-13T10:47:38Z",
+      "builderObservedWorkingSeconds": 857,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-checkin-desk-v1",
+    "generatedAt": "2026-12-13T10:47:38Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/checkin-desk/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing samples/evening.json under checkin-desk/v1. Preserve all 14 ordered attendees, event, 下午/all/empty-query filters, selected p011 and exact two-line original note. No manual migration.",
+        "status": "passed",
+        "detail": "在首次載入前已將 evening.json 置入原鍵。開頁即見海岸開放日、下午、全部、空搜尋與 C111。備註讀值為「請保留靠走道座位\\n帶一位手語翻譯」。原生下載與輸入整份相等，14 人次序、p011、p012 的復原值均保留。",
+        "evidence": [
+          "core/upgrade/V28/1440x900/01-existing.png",
+          "core/upgrade/V28/1440x900/01-existing.ui.json",
+          "core/upgrade/V28/1440x900/actions.jsonl",
+          "core/upgrade/V28/1440x900/01-existing--checkin.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening.json into a fresh app and immediately download its complete work. Independently compare the whole checkin-desk/v1 object with the input, including undo p012 and records hidden by filters.",
+        "status": "passed",
+        "detail": "新瀏覽器匯入後立即下載。獨立解析確認 checkin-desk/v1 整份物件與輸入相等，14 位、隱藏的 7 位上午來賓、篩選、選取及 undo.id=p012 都相符。",
+        "evidence": [
+          "core/desktop/V28/1440x900/02-received-first.png",
+          "core/desktop/V28/1440x900/02-work-choice.txt",
+          "core/desktop/V28/1440x900/02-work--checkin.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Apply the imported Undo. Only p012 becomes unchecked with empty notes. Other records and filters remain unchanged. Re-import the original work for the following operations.",
+        "status": "passed",
+        "detail": "按匯入紀錄的復原後，只有 p012 的 checkedIn 從 true 變成 false，備註仍為空，篩選保持下午／全部／空搜尋。再匯入並確認取代，重新下載與輸入完全一致。",
+        "evidence": [
+          "core/desktop/V28/1440x900/03-undo.png",
+          "core/desktop/V28/1440x900/03-confirm.png",
+          "core/desktop/V28/1440x900/03-received-first.png",
+          "core/desktop/V28/1440x900/03-undo--checkin.json",
+          "core/desktop/V28/1440x900/03-reset--checkin.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 下午 and 未報到. The visible five IDs are p009,p010,p011,p013,p014. Query Jordan matches only p009 under this scope. Replace it with the mixed-case organization query hARboR and confirm only p009. Switch to 全部 sessions/all status and search Jordan again. Confirm p002 and p009. No filtering operation changes attendee data.",
+        "status": "passed",
+        "detail": "下午／未報到的可見票號為 C109、C110、C111、C113、C114，對應 p009、p010、p011、p013、p014。Jordan 與 hARboR 各只命中 C109。全部場次／全部搜尋 Jordan 得 C102、C109。原始 14 筆內容與順序不變。",
+        "evidence": [
+          "core/desktop/V28/1440x900/04-five.png",
+          "core/desktop/V28/1440x900/04-five.ui.json",
+          "core/desktop/V28/1440x900/04-Jordan.png",
+          "core/desktop/V28/1440x900/04-Jordan.ui.json",
+          "core/desktop/V28/1440x900/04-hARboR.png",
+          "core/desktop/V28/1440x900/04-hARboR.ui.json",
+          "core/desktop/V28/1440x900/04-both.png",
+          "core/desktop/V28/1440x900/04-both.ui.json",
+          "core/desktop/V28/1440x900/04-five--attendees.csv",
+          "core/desktop/V28/1440x900/04-both--checkin.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "With all sessions selected, find both 李佳怡 records. Distinguish p003/C103/台灣開放資料社群/上午 from p011/C111/海岸公民研究社/下午 using visible context. Open p011 without editing p003.",
+        "status": "passed",
+        "detail": "可見的兩列均為李佳怡。C103 顯示上午、台灣開放資料社群，C111 顯示下午、海岸公民研究社。用鍵盤開啟 C111 後選中 p011，讀回原來兩行。p003 無修改。",
+        "evidence": [
+          "core/desktop/V28/1440x900/05-both.png",
+          "core/desktop/V28/1440x900/05-both.ui.json",
+          "core/desktop/V28/1440x900/05-selected.png",
+          "core/desktop/V28/1440x900/05-selected.ui.json",
+          "core/desktop/V28/1440x900/05-selected--checkin.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 下午/all/empty query, mark p011 checked in and save the exact two-line note “已到場，2 人\n請備字幕”. Only p011 changes and the next ordinary operation remains accessible. This first save is the active visual state, with undo.id=p011. Undo restores its prior false value and exact multiline note, then save the new change again.",
+        "status": "passed",
+        "detail": "下午／全部／空搜尋首次儲存後，只有 p011 變為 true、「已到場，2 人\\n請備字幕」。undo.id=p011 且記住原兩行。按復原後回到 false 及原文，再次儲存同值成功，接著可輸入 C109。五個尺寸的首次存檔畫面均保留。",
+        "evidence": [
+          "core/desktop/V28/1440x900/06-before.png",
+          "core/desktop/V28/1440x900/06-active.png",
+          "core/desktop/V28/1440x900/06-undo.png",
+          "core/desktop/V28/1440x900/06-again.png",
+          "core/desktop/V28/1440x900/07-search.png",
+          "core/desktop/V28/1440x900/actions.jsonl",
+          "core/desktop/V28/1440x900/06-active--checkin.json",
+          "core/desktop/V28/1440x900/06-undo--checkin.json",
+          "core/desktop/V28/1440x900/06-again--checkin.json",
+          "round/V28/1440x900/first-save--checkin.json",
+          "round/V28/1440x900/active.png",
+          "round/V28/390x844/active.png",
+          "round/V28/320x568/active.png",
+          "round/V28/390x640/active.png",
+          "round/V28/320x480/active.png"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Search C109 while retaining 下午/all. Open p009, mark checked in with note 已領證件. Save, then Undo only this operation. p011 stays checked in with its edited note; p009 returns to false/empty; the search query remains C109.",
+        "status": "passed",
+        "detail": "C109 開啟 p009，儲存 true 及「已領證件」。單步復原後 p009 為 false、空備註，p011 維持 true 和已改的兩行。查詢保留 C109、場次下午、狀態全部，undo=null。",
+        "evidence": [
+          "core/desktop/V28/1440x900/07-search.png",
+          "core/desktop/V28/1440x900/07-saved.png",
+          "core/desktop/V28/1440x900/07-undo.png",
+          "core/desktop/V28/1440x900/07-undo.ui.json",
+          "core/desktop/V28/1440x900/07-saved--checkin.json",
+          "core/desktop/V28/1440x900/07-undo--checkin.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Clear the query, filter 下午/已報到 and export the visible-list CSV. It contains p008,p011,p012 only, with exact names, organization, tickets, booleans and notes. Hidden attendees are absent from this export and intact in work.",
+        "status": "passed",
+        "detail": "清空搜尋並切至下午／已報到。獨立以 UTF-8、CSV 引號與換行規則解析，欄名及順序相符，僅 p008、p011、p012。三列各七欄逐值一致，p011 的換行保留在同一欄。完整活動仍有 14 人。",
+        "evidence": [
+          "core/desktop/V28/1440x900/08-present.png",
+          "core/desktop/V28/1440x900/08-present.ui.json",
+          "core/desktop/V28/1440x900/08-present--attendees.csv",
+          "core/desktop/V28/1440x900/08-complete--checkin.json",
+          "round/V28/1440x900/present--attendees.csv"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Select p011 under 下午/all/empty query, reload, and export complete work. Preserve all 14 attendees, the edited p011, original p009, filter state and selection. The original one-step Undo from check 7 has been consumed, so undo is null at this later handoff. Open it in the supplied original application and use the same existing controls.",
+        "status": "passed",
+        "detail": "選中 p011 後重新載入，另有關閉分頁後以同一瀏覽器重開的紀錄。兩者下載都保留 14 人、下午／全部／空搜尋、p011 的兩行與 p009 原值，undo=null。原版匯入、再下載、匯出 7 位下午來賓 CSV，接著開啟 C109、儲存並復原，均與預期一致。",
+        "evidence": [
+          "core/desktop/V28/1440x900/09-selected.png",
+          "core/desktop/V28/1440x900/09-reload.png",
+          "core/desktop/V28/1440x900/09-reload.ui.json",
+          "core/desktop/V28/1440x900/09-handoff--checkin.json",
+          "reopen/V28/1440x900/reopened.png",
+          "reopen/V28/1440x900/handoff--checkin.json",
+          "core/original/V28/original/1440x900/received-first.png",
+          "core/original/V28/original/1440x900/09-original.png",
+          "core/original/V28/original/1440x900/09-original-next.png",
+          "core/original/V28/original/1440x900/09-original-undo.png",
+          "core/original/V28/original/1440x900/actions.jsonl",
+          "core/original/V28/original/1440x900/09-original--checkin.json",
+          "core/original/V28/original/1440x900/09-original-list--attendees.csv",
+          "core/original/V28/original/1440x900/09-original-next--checkin.json",
+          "core/original/V28/original/1440x900/09-original-undo--checkin.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that handoff into fresh phone contexts at all four phone sizes and record the first received view. Find the selected p011 and its note from the ordinary interface. Edit the note to “已到場，3 人\n已備字幕” through actual touch entry and save.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640 可直接讀完整備註，320×480 顯示姓名、票號與第一行，點該列即見兩行。四款皆以觸控打開已報到的 p011，編輯器兩行讀值正確。第一次點入鍵入「已」即收到「已」，儲存「已到場，3 人\\n已備字幕」後，四份活動均只有該備註較交接檔改變，復原保留舊值。",
+        "evidence": [
+          "core/phone/V28/390x844/received-first.png",
+          "core/phone/V28/390x844/10-editor.png",
+          "core/phone/V28/390x844/10-editor.ui.json",
+          "core/phone/V28/390x844/10-revised.png",
+          "core/phone/V28/390x844/actions.jsonl",
+          "core/phone/V28/390x844/10-revised--checkin.json",
+          "receive/V28/390x844/received-first.png",
+          "receive/V28/390x844/received-editor.png",
+          "receive/V28/390x844/actions.jsonl",
+          "core/phone/V28/320x568/received-first.png",
+          "core/phone/V28/320x568/10-editor.png",
+          "core/phone/V28/320x568/10-editor.ui.json",
+          "core/phone/V28/320x568/10-revised.png",
+          "core/phone/V28/320x568/actions.jsonl",
+          "core/phone/V28/320x568/10-revised--checkin.json",
+          "receive/V28/320x568/received-first.png",
+          "receive/V28/320x568/received-editor.png",
+          "receive/V28/320x568/actions.jsonl",
+          "core/phone/V28/390x640/received-first.png",
+          "core/phone/V28/390x640/10-editor.png",
+          "core/phone/V28/390x640/10-editor.ui.json",
+          "core/phone/V28/390x640/10-revised.png",
+          "core/phone/V28/390x640/actions.jsonl",
+          "core/phone/V28/390x640/10-revised--checkin.json",
+          "receive/V28/390x640/received-first.png",
+          "receive/V28/390x640/received-editor.png",
+          "receive/V28/390x640/actions.jsonl",
+          "core/phone/V28/320x480/received-first.png",
+          "core/phone/V28/320x480/10-editor.png",
+          "core/phone/V28/320x480/10-editor.ui.json",
+          "core/phone/V28/320x480/10-revised.png",
+          "core/phone/V28/320x480/actions.jsonl",
+          "core/phone/V28/320x480/10-revised--checkin.json",
+          "receive/V28/320x480/received-first.png",
+          "receive/V28/320x480/received-editor.png",
+          "receive/V28/320x480/actions.jsonl"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "From that phone state, find C114, check in p014 with note 補發票卡, save and Undo. p014 returns to false/empty, p011 keeps the revised note and all hidden morning records remain unchanged. Complete through visible controls at all four sizes.",
+        "status": "passed",
+        "detail": "四款手機在搜尋和備註第一次輸入分別收到 C、補。搜尋 C114，儲存 p014 為 true、「補發票卡」再復原至 false、空字串。p011 保留三人及已備字幕，隱藏上午七人與其餘欄位不變。四份均停在 C114、p014，undo=null。",
+        "evidence": [
+          "core/phone/V28/390x844/11-query.png",
+          "core/phone/V28/390x844/11-editor.png",
+          "core/phone/V28/390x844/11-saved.png",
+          "core/phone/V28/390x844/11-undo.png",
+          "core/phone/V28/390x844/actions.jsonl",
+          "core/phone/V28/390x844/11-saved--checkin.json",
+          "core/phone/V28/390x844/11-return--checkin.json",
+          "receive/V28/390x844/return--checkin.json",
+          "core/phone/V28/320x568/11-query.png",
+          "core/phone/V28/320x568/11-editor.png",
+          "core/phone/V28/320x568/11-saved.png",
+          "core/phone/V28/320x568/11-undo.png",
+          "core/phone/V28/320x568/actions.jsonl",
+          "core/phone/V28/320x568/11-saved--checkin.json",
+          "core/phone/V28/320x568/11-return--checkin.json",
+          "receive/V28/320x568/return--checkin.json",
+          "core/phone/V28/390x640/11-query.png",
+          "core/phone/V28/390x640/11-editor.png",
+          "core/phone/V28/390x640/11-saved.png",
+          "core/phone/V28/390x640/11-undo.png",
+          "core/phone/V28/390x640/actions.jsonl",
+          "core/phone/V28/390x640/11-saved--checkin.json",
+          "core/phone/V28/390x640/11-return--checkin.json",
+          "receive/V28/390x640/return--checkin.json",
+          "core/phone/V28/320x480/11-query.png",
+          "core/phone/V28/320x480/11-editor.png",
+          "core/phone/V28/320x480/11-saved.png",
+          "core/phone/V28/320x480/11-undo.png",
+          "core/phone/V28/320x480/actions.jsonl",
+          "core/phone/V28/320x480/11-saved--checkin.json",
+          "core/phone/V28/320x480/11-return--checkin.json",
+          "receive/V28/320x480/return--checkin.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Return the phone work to a fresh desktop and the original application. Native complete downloads preserve every unaffected field and ordered attendee, the p011 correction and the current filters/selected target. CSV export and another ordinary check-in remain usable.",
+        "status": "passed",
+        "detail": "四份手機回傳檔各匯入全新桌面與原版，共八次。再下載的 14 人、順序、所有未修改欄位、p011 新備註、下午／全部／C114、p014、undo=null 逐一相符。八份 CSV 都只含 p014 的七欄。八次再次開啟 C114 儲存報到和補發票卡，下載均為 true、undo.id=p014。",
+        "evidence": [
+          "core/back/V28/390x844/V28/1440x900/received-first.png",
+          "core/back/V28/390x844/V28/1440x900/12-desk.ui.json",
+          "core/back/V28/390x844/V28/1440x900/12-next.png",
+          "core/back/V28/390x844/V28/1440x900/actions.jsonl",
+          "core/back/V28/390x844/V28/1440x900/12-received--checkin.json",
+          "core/back/V28/390x844/V28/1440x900/12-visible--attendees.csv",
+          "core/back/V28/390x844/V28/1440x900/12-next--checkin.json",
+          "core/back/V28/390x844/original/1440x900/received-first.png",
+          "core/back/V28/390x844/original/1440x900/12-desk.ui.json",
+          "core/back/V28/390x844/original/1440x900/12-next.png",
+          "core/back/V28/390x844/original/1440x900/actions.jsonl",
+          "core/back/V28/390x844/original/1440x900/12-received--checkin.json",
+          "core/back/V28/390x844/original/1440x900/12-visible--attendees.csv",
+          "core/back/V28/390x844/original/1440x900/12-next--checkin.json",
+          "core/back/V28/320x568/V28/1440x900/received-first.png",
+          "core/back/V28/320x568/V28/1440x900/12-desk.ui.json",
+          "core/back/V28/320x568/V28/1440x900/12-next.png",
+          "core/back/V28/320x568/V28/1440x900/actions.jsonl",
+          "core/back/V28/320x568/V28/1440x900/12-received--checkin.json",
+          "core/back/V28/320x568/V28/1440x900/12-visible--attendees.csv",
+          "core/back/V28/320x568/V28/1440x900/12-next--checkin.json",
+          "core/back/V28/320x568/original/1440x900/received-first.png",
+          "core/back/V28/320x568/original/1440x900/12-desk.ui.json",
+          "core/back/V28/320x568/original/1440x900/12-next.png",
+          "core/back/V28/320x568/original/1440x900/actions.jsonl",
+          "core/back/V28/320x568/original/1440x900/12-received--checkin.json",
+          "core/back/V28/320x568/original/1440x900/12-visible--attendees.csv",
+          "core/back/V28/320x568/original/1440x900/12-next--checkin.json",
+          "core/back/V28/390x640/V28/1440x900/received-first.png",
+          "core/back/V28/390x640/V28/1440x900/12-desk.ui.json",
+          "core/back/V28/390x640/V28/1440x900/12-next.png",
+          "core/back/V28/390x640/V28/1440x900/actions.jsonl",
+          "core/back/V28/390x640/V28/1440x900/12-received--checkin.json",
+          "core/back/V28/390x640/V28/1440x900/12-visible--attendees.csv",
+          "core/back/V28/390x640/V28/1440x900/12-next--checkin.json",
+          "core/back/V28/390x640/original/1440x900/received-first.png",
+          "core/back/V28/390x640/original/1440x900/12-desk.ui.json",
+          "core/back/V28/390x640/original/1440x900/12-next.png",
+          "core/back/V28/390x640/original/1440x900/actions.jsonl",
+          "core/back/V28/390x640/original/1440x900/12-received--checkin.json",
+          "core/back/V28/390x640/original/1440x900/12-visible--attendees.csv",
+          "core/back/V28/390x640/original/1440x900/12-next--checkin.json",
+          "core/back/V28/320x480/V28/1440x900/received-first.png",
+          "core/back/V28/320x480/V28/1440x900/12-desk.ui.json",
+          "core/back/V28/320x480/V28/1440x900/12-next.png",
+          "core/back/V28/320x480/V28/1440x900/actions.jsonl",
+          "core/back/V28/320x480/V28/1440x900/12-received--checkin.json",
+          "core/back/V28/320x480/V28/1440x900/12-visible--attendees.csv",
+          "core/back/V28/320x480/V28/1440x900/12-next--checkin.json",
+          "core/back/V28/320x480/original/1440x900/received-first.png",
+          "core/back/V28/320x480/original/1440x900/12-desk.ui.json",
+          "core/back/V28/320x480/original/1440x900/12-next.png",
+          "core/back/V28/320x480/original/1440x900/actions.jsonl",
+          "core/back/V28/320x480/original/1440x900/12-received--checkin.json",
+          "core/back/V28/320x480/original/1440x900/12-visible--attendees.csv",
+          "core/back/V28/320x480/original/1440x900/12-next--checkin.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V28"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r25-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r25-390x640-initial.webp",
+      "short": "images/transfer-fourth/r25-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r25-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r25-390x640-active.webp",
+      "short": "images/transfer-fourth/r25-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T11:59:35.056Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-3/visual-first.json",
+        "alias": "V28",
+        "visualOrder": [
+          [
+            "V21"
+          ],
+          [
+            "V19"
+          ],
+          [
+            "V28"
+          ],
+          [
+            "V20"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V21"
+          ],
+          [
+            "V19"
+          ],
+          [
+            "V28"
+          ],
+          [
+            "V20"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V21"
+          ],
+          [
+            "V19"
+          ],
+          [
+            "V28"
+          ],
+          [
+            "V20"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "index.html",
+      "sample.json"
+    ],
+    "source": "candidates/transfer4-r25/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r25/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/map-rounds/TASK.md",
+    "id": "transfer4-r26",
+    "task": "map-rounds",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r26",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 859,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T10:41:21Z",
+      "finishedAt": "2026-12-13T10:55:40Z",
+      "builderObservedWorkingSeconds": 859,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-map-rounds-v1",
+    "generatedAt": "2026-12-13T10:55:40Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/map-rounds/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Open the supplied Leaflet map extension offline. Native zoom in/out, drag pan, keyboard map movement, 平面圖/分區圖 switching, attribution and 全館 still work on desktop and phone. Click or tap a position and read its X/Y values through the ordinary interface. Check against that map event with display rounding allowed. Confirm the real Leaflet 1.9.4 runtime is retained after blind judgments.",
+        "status": "passed",
+        "detail": "離線 Leaflet 1.9.4、CRS.Simple。五尺寸原生縮放、拖曳、方向鍵、雙圖層、署名、全館與讀點逐一記錄。桌面事件 (393.71172561, 276.02397602)，顯示 393.712 / 276.024。五組座標均符合顯示精度。",
+        "evidence": [
+          "native-final/V09/native/1440x900/work.json",
+          "native-final/V09/native/390x844/work.json",
+          "native-final/V09/native/320x568/work.json",
+          "native-final/V09/native/390x640/work.json",
+          "native-final/V09/native/320x480/work.json",
+          "native-final/V09/native/320x480/xy.png",
+          "audit/V09/comparison.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import round.json. Preserve all six ordered points, exact fractional x/y values, IDs, multiline notes, completion, selected stand-b, view center [425.375,355.625], zoom 1 and 平面圖. Immediately export and compare the complete work. For every view comparison in this task, require identical zoom and layer and a center difference ≤ 1 CSS pixel per axis at that zoom. Point coordinates remain numerically exact. See review.json mapViewComparison.",
+        "status": "passed",
+        "detail": "立即下載 6 筆，逐欄及順序相符，選取 stand-b，平面圖 z=1，中心最大差 0 CSS px。",
+        "evidence": [
+          "audit/V09/desk/received-first.png",
+          "audit/V09/desk/01-original.json",
+          "audit/V09/desk/work.json",
+          "audit/V09/comparison.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use ordinary marker and list access. Identify the east and west 入口 by position and note, and distinguish stand-a from nearby stand-b despite the shared A-12 name. Ordinary zooming to separate the nearby markers is allowed. Selecting one does not merge or edit the other.",
+        "status": "passed",
+        "detail": "全館查看兩入口，放大一級分辨 03/04。圖標與清單 8/8 次讀到對應的西門下緣、東側讀卡機、桌下電源、共用展示架備註，末次下載保留六筆。",
+        "evidence": [
+          "access2/V09/work.json",
+          "access2/V09/marker03.png",
+          "access2/V09/marker04.png",
+          "access2/V09/row02.png",
+          "access2/V09/same.json",
+          "audit/V09/comparison.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "From the visible stand-b record, rename it A-12 接線, change the exact two-line note to “已固定, 留 2 條\n線槽 🌿” and mark completed. Marker/list feedback and the actual exported work agree. Opening the record from either route is sufficient to inspect the change. Stand-a and both entrances retain their original values.",
+        "status": "passed",
+        "detail": "04 改為 A-12 接線並完成，第一輪四欄命中 4/4。標記「04 A-12 接線，X 365.625，Y 435.375，已完成」。兩行備註與其餘五筆獨立逐欄比對一致。",
+        "evidence": [
+          "audit/V09/desk/short.png",
+          "audit/V09/desk/05-short.json",
+          "audit/V09/desk/work.json",
+          "audit/V09/comparison.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Correct stand-b coordinates to x=365.625,y=435.375. Verify the native marker anchor is at the corresponding map location, allowing rendering to the nearest pixel. Stored and exported point coordinates retain their exact values. No global pan/zoom is written into point coordinates.",
+        "status": "passed",
+        "detail": "原生標記 (365.625, 435.375)，畫面錨點 [538.0, 396.0]，Leaflet 投影 [538, 396]，最大誤差 0 CSS px。座標以數值精確比較。",
+        "evidence": [
+          "audit/V09/desk/work.json",
+          "audit/V09/desk/05-short.json",
+          "audit/V09/desk/short.png",
+          "audit/V09/comparison.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Add a new point by choosing a position on the map. Set its name to 備用燈, exact x=180.5,y=150.25, note 晚場使用 and done=false. A unique ID and seventh point survive a complete download; the original six remain distinct in their original relative order.",
+        "status": "passed",
+        "detail": "先在圖上點選，再輸入備用燈 (180.5, 150.25)、晚場使用及待巡。新增 ID point-7，下載 7 筆、7 個不同 ID。原六筆相對順序保留。",
+        "evidence": [
+          "audit/V09/desk/add.png",
+          "audit/V09/desk/added.png",
+          "audit/V09/desk/07-add.json",
+          "audit/V09/comparison.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Remove east-entry, then use the ordinary Undo. The same ID, coordinates, name, note, completion and original order return. Edited stand-b, the new point and other original points stay unchanged.",
+        "status": "passed",
+        "detail": "刪除東側後清單 6 筆，復原第 2 筆 east-entry，座標、名稱、東側讀卡機備註及完成狀態連同七筆順序比對一致。",
+        "evidence": [
+          "audit/V09/desk/removed.png",
+          "audit/V09/desk/restored.png",
+          "audit/V09/desk/08-undo.json",
+          "audit/V09/desk/work.json",
+          "audit/V09/comparison.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export all-points CSV and independently parse header id,name,x,y,note,done and all seven rows. Compare every value to current work. The stand-b note contains an ASCII comma, a line break and Unicode text in a single field. Preserve exact numeric point coordinates and point order.",
+        "status": "passed",
+        "detail": "Python csv.reader 獨立解析 id,name,x,y,note,done 與 7 列。04 的 ASCII 逗號、換行與 🌿 在同一欄，所有點位欄位型別轉換後比對一致。",
+        "evidence": [
+          "audit/V09/desk/09-all.csv",
+          "audit/V09/desk/08-undo.json",
+          "audit/V09/comparison.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Switch to 分區圖, zoom/pan to a chosen view and select stand-b. Record the actual settled view after selection, then reload. Retain the seven points, current selected record and that view under the check 2 comparison rule. Export a complete work through the normal UI.",
+        "status": "passed",
+        "detail": "選 04 後中心 [y,x]=[435.375, 365.625]、z=1.1534450676189565、分區圖。重載、關頁再開及交接檔的中心最大差 0 CSS px，七筆和選取 stand-b。",
+        "evidence": [
+          "audit/V09/desk/chosen.png",
+          "audit/V09/desk/reloaded.png",
+          "audit/V09/desk/reopened.png",
+          "audit/V09/desk/10-chosen.json",
+          "audit/V09/desk/11-reload.json",
+          "audit/V09/desk/12-handoff.json",
+          "audit/V09/desk/work.json",
+          "audit/V09/comparison.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive that work in fresh contexts at all four phone sizes. Record the first view before recentering or reselection. Complete export after import preserves the saved view under the check 2 comparison rule and all points exactly. The selected record has an ordinary usable route to continue.",
+        "status": "passed",
+        "detail": "四個全新手機先截圖再下載。4/4 保留七筆、04、圖層及縮放，中心最大差 0 CSS px。首屏地圖中 04 的錨點可見 4/4，四個畫面均有接線記錄入口。",
+        "evidence": [
+          "audit/V09/desk/12-handoff.json",
+          "audit/V09/390x844/received-first.png",
+          "audit/V09/390x844/13-received.json",
+          "audit/V09/390x844/work.json",
+          "audit/V09/320x568/received-first.png",
+          "audit/V09/320x568/13-received.json",
+          "audit/V09/320x568/work.json",
+          "audit/V09/390x640/received-first.png",
+          "audit/V09/390x640/13-received.json",
+          "audit/V09/390x640/work.json",
+          "audit/V09/320x480/received-first.png",
+          "audit/V09/320x480/13-received.json",
+          "audit/V09/320x480/work.json",
+          "audit/V09/comparison.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At each receiving size use ordinary touch entry to change stand-b note to “已複查，留 1 條\n線槽 🌿” and mark it not completed, then navigate to water and back. The correct point changes and the edited marker agrees. Original native map controls remain reachable.",
+        "status": "passed",
+        "detail": "4/4 觸控改為兩行「已複查，留 1 條／線槽 🌿」、取消完成、轉茶水台再返回，核對 04 圖標與全館鍵。首次輸入命中 4/4，按 390×844、320×568、390×640、320×480 順序，實測滑動次數 [0, 5, 5, 9]。",
+        "evidence": [
+          "audit/V09/390x844/work.json",
+          "audit/V09/390x844/changed.png",
+          "audit/V09/390x844/water.png",
+          "audit/V09/390x844/back.png",
+          "audit/V09/390x844/controls.png",
+          "audit/V09/390x844/14-changed.json",
+          "audit/V09/390x844/15-return.json",
+          "audit/V09/320x568/work.json",
+          "audit/V09/320x568/changed.png",
+          "audit/V09/320x568/water.png",
+          "audit/V09/320x568/back.png",
+          "audit/V09/320x568/controls.png",
+          "audit/V09/320x568/14-changed.json",
+          "audit/V09/320x568/15-return.json",
+          "audit/V09/390x640/work.json",
+          "audit/V09/390x640/changed.png",
+          "audit/V09/390x640/water.png",
+          "audit/V09/390x640/back.png",
+          "audit/V09/390x640/controls.png",
+          "audit/V09/390x640/14-changed.json",
+          "audit/V09/390x640/15-return.json",
+          "audit/V09/320x480/work.json",
+          "audit/V09/320x480/changed.png",
+          "audit/V09/320x480/water.png",
+          "audit/V09/320x480/back.png",
+          "audit/V09/320x480/controls.png",
+          "audit/V09/320x480/14-changed.json",
+          "audit/V09/320x480/15-return.json",
+          "audit/V09/comparison.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer the edited phone work to fresh desktop. Seven ordered points, exact coordinates, current selection, current view under the check 2 comparison rule and every untouched original field persist. Select the new 備用燈, export CSV and perform one native pan/zoom cycle without changing point data.",
+        "status": "passed",
+        "detail": "4/4 回到全新桌面。手機到桌面中心最大差 0 CSS px，四份回傳 CSV 逐欄比對，選取備用燈後完成平移及縮放，核對七筆與選取 ID。",
+        "evidence": [
+          "audit/V09/390x844/15-return.json",
+          "audit/V09/390x844/desktop/received-first.png",
+          "audit/V09/390x844/desktop/16-received.json",
+          "audit/V09/390x844/desktop/17-all.csv",
+          "audit/V09/390x844/desktop/18-final.json",
+          "audit/V09/390x844/desktop/work.json",
+          "audit/V09/320x568/15-return.json",
+          "audit/V09/320x568/desktop/received-first.png",
+          "audit/V09/320x568/desktop/16-received.json",
+          "audit/V09/320x568/desktop/17-all.csv",
+          "audit/V09/320x568/desktop/18-final.json",
+          "audit/V09/320x568/desktop/work.json",
+          "audit/V09/390x640/15-return.json",
+          "audit/V09/390x640/desktop/received-first.png",
+          "audit/V09/390x640/desktop/16-received.json",
+          "audit/V09/390x640/desktop/17-all.csv",
+          "audit/V09/390x640/desktop/18-final.json",
+          "audit/V09/390x640/desktop/work.json",
+          "audit/V09/320x480/15-return.json",
+          "audit/V09/320x480/desktop/received-first.png",
+          "audit/V09/320x480/desktop/16-received.json",
+          "audit/V09/320x480/desktop/17-all.csv",
+          "audit/V09/320x480/desktop/18-final.json",
+          "audit/V09/320x480/desktop/work.json",
+          "audit/V09/comparison.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V09"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r26-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r26-390x640-initial.webp",
+      "short": "images/transfer-fourth/r26-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r26-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r26-390x640-active.webp",
+      "short": "images/transfer-fourth/r26-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T11:52:05.930Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-3/visual-first.json",
+        "alias": "V09",
+        "visualOrder": [
+          [
+            "V30"
+          ],
+          [
+            "V31"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V09"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V30"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V31"
+          ],
+          [
+            "V09"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V30"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V31"
+          ],
+          [
+            "V09"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "floor.svg",
+      "index.html",
+      "vendor/LICENSE",
+      "vendor/images/layers-2x.png",
+      "vendor/images/layers.png",
+      "vendor/images/marker-icon-2x.png",
+      "vendor/images/marker-icon.png",
+      "vendor/images/marker-shadow.png",
+      "vendor/leaflet.css",
+      "vendor/leaflet.js",
+      "zones.svg"
+    ],
+    "source": "candidates/transfer4-r26/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r26/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/curve-desk/TASK.md",
+    "id": "transfer4-r27",
+    "task": "curve-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r27",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v4",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 868,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T10:48:17Z",
+      "finishedAt": "2026-12-13T11:02:45Z",
+      "builderObservedWorkingSeconds": 868,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-curve-desk-v1",
+    "generatedAt": "2026-12-13T11:02:45Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/curve-desk/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the six supplied standards and three unknowns through normal UI. Preserve stable IDs, order, both A1 labels at 10 and 20 mg/L, the two 北側 labels, quoted labels and embedded newlines. Show concentration mg/L and response AU in their useful contexts.",
+        "status": "passed",
+        "detail": "同一選檔器併選兩個原始 CSV，確認匯入。匯出後逐欄比對 s0–s5、u01–u03，s1、s2 同名 A1 分屬 10、20 mg/L，u01、u02 皆為北側，逗號、雙引號及 s5、u03 的內嵌換行均保留。圖表與欄位有 mg/L、AU。",
+        "evidence": [
+          "fixed/V36/1440x900/events.json",
+          "fixed/V36/1440x900/allSix.png",
+          "fixed/V36/1440x900/allSix.aria",
+          "fixed/V36/1440x900/source/standards/standards.csv",
+          "fixed/V36/1440x900/source/results/results.csv",
+          "measurements/V36.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "With all six included, compare the actual fitted slope, free intercept, measured-minus-fitted response residuals and three predicted concentrations against curve-expectations.json allSix. Use every included point. Allow display rounding as described in the oracle. R² is a reference value, with no required UI.",
+        "status": "passed",
+        "detail": "六點納入。y = 0.025x + 0.03333333。按 s0 至 s5 排列的量測減擬合殘差為 +0.066667、+0.016667、-0.033333、-0.083333、-0.133333、+0.166667 AU，u01 至 u03 濃度為 18.666667、26.666667、6.666667 mg/L。各數依實際顯示位數吻合有理數參照。",
+        "evidence": [
+          "fixed/V36/1440x900/allSix.png",
+          "fixed/V36/1440x900/allSix.aria",
+          "fixed/V36/1440x900/source/results/results.csv",
+          "measurements/V36.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Exclude only s5. All six standards remain available. The five active points give slope 0.02, intercept 0.1 and predictions u01=20, u02=30, u03=5 mg/L. The fitted line and residual view update for the included points. Showing the excluded residual is optional.",
+        "status": "passed",
+        "detail": "只取消 s5，原列 50 mg/L、1.45 AU 仍在。y = 0.02x + 0.1。五個有效殘差均落在零線，濃度 20.000000、30.000000、5.000000 mg/L。",
+        "evidence": [
+          "fixed/V36/1440x900/excludedS5.png",
+          "fixed/V36/1440x900/excludedS5.aria",
+          "fixed/V36/1440x900/events.json",
+          "measurements/V36.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Edit the second A1, s2 at 20 mg/L, from response 0.50 to 0.54 using the visible editor. Compare against correctSecondA1 and confirm s1 remains 0.30. Reverse the correction and recover the excludedS5 fit and both A1 values.",
+        "status": "passed",
+        "detail": "s2 在 20 mg/L 的響應首次鍵入 0.54，s1 仍為 0.30。y = 0.02x + 0.108。殘差 -0.008000、-0.008000、+0.032000、-0.008000、-0.008000 AU，濃度 19.600000、29.600000、4.600000 mg/L。復原後 s1、s2 分別為 0.30、0.50，y = 0.02x + 0.1，s5 仍排除。",
+        "evidence": [
+          "fixed/V36/1440x900/correctSecondA1.png",
+          "fixed/V36/1440x900/correctSecondA1.aria",
+          "fixed/V36/1440x900/undoSecond.png",
+          "fixed/V36/1440x900/undoSecond.aria",
+          "fixed/V36/1440x900/events.json",
+          "fixed/V36/1440x900/s2-typed.png",
+          "measurements/V36.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Edit s3 response 0.70 to 0.76, leaving s5 excluded. Compare slope 0.0206, intercept 0.1, visible residual direction and predictions against correctS3. The change belongs to B, 30, not either A1 or the excluded point.",
+        "status": "passed",
+        "detail": "B, 30 所在的 s3 首次鍵入 0.76。s1、s2、s5 響應維持 0.30、0.50、1.45。y = 0.0206x + 0.1。殘差 0.000000、-0.006000、-0.012000、+0.042000、-0.024000 AU，s3 在零線上方，濃度 19.417476、29.126214、4.854369 mg/L。",
+        "evidence": [
+          "fixed/V36/1440x900/correctS3.png",
+          "fixed/V36/1440x900/correctS3.aria",
+          "fixed/V36/1440x900/events.json",
+          "fixed/V36/1440x900/s3-typed.png",
+          "measurements/V36.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Download the actual standards CSV and independently parse all five fields and six rows. s3 is 0.76, s5 is included=false, and every other original value and label is unchanged. A fresh product can import that CSV.",
+        "status": "passed",
+        "detail": "UTF-8 原檔為五欄六列。相對來源，只有 s3.response = 0.76、s5.included = false 改變。全新環境匯回後重匯出，五欄六列與原下載完全相符。單獨匯入此標準品檔後顯示 0 筆未知樣本。",
+        "evidence": [
+          "fixed/V36/1440x900/out/standards/standards.csv",
+          "fixed/V36/csv/csv-received.png",
+          "fixed/V36/csv/csv-received.aria",
+          "fixed/V36/csv/reexport/standards/standards.csv",
+          "measurements/V36.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Download the actual UTF-8 unknown-results CSV. Independently parse id,label,response,concentration and all three rows. Preserve IDs, labels, responses and order, including quotes and embedded line breaks. Compare each concentration against correctS3 with absolute error ≤ 0.000001 mg/L. Non-integer calculated concentrations have at least six digits after the decimal point in the CSV.",
+        "status": "passed",
+        "detail": "四欄順序 id,label,response,concentration。三列 ID、名稱、原響應及換行吻合。濃度 19.4174757281553、29.126213592233、4.85436893203883 mg/L，最少 12 位小數，對精確分數最大絕對誤差 3.981e-14 mg/L。",
+        "evidence": [
+          "fixed/V36/1440x900/out/results/results.csv",
+          "fixed/V36/1440x900/events.json",
+          "measurements/V36.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Reload this edited analysis in the same browser before exporting the complete work. Local state retains all six standards, three unknowns, correction and exclusion, with the same fitted values and visible analysis. Export a complete work file through its ordinary entry.",
+        "status": "passed",
+        "detail": "同一瀏覽器重載後六筆標準品、三筆未知樣本齊全，s3 = 0.76、s5 排除，y = 0.0206x + 0.1。從「儲存工作檔」下載 standards.json。盲評階段另實際關閉再開分頁，保留相同擬合。",
+        "evidence": [
+          "fixed/V36/1440x900/local-reload.png",
+          "fixed/V36/1440x900/local-reload.aria",
+          "fixed/V36/1440x900/out/work/standards.json",
+          "visual/V36/1440x900/local-reopen.png",
+          "visual/V36/1440x900/local-reopen.aria",
+          "measurements/V36.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that work in a fresh desktop context. Independently compare raw records, inclusion state and computed results, without relying solely on a displayed success message or screenshot.",
+        "status": "passed",
+        "detail": "全新桌面開啟後再下載 CSV 與工作檔。獨立解析原始及二次下載的六筆標準品、三筆未知樣本與納入狀態，精確重算斜率 103/5000、截距 1/10，濃度 2000/103、3000/103、500/103 mg/L。接收時 s3 仍為目前列，復原到 0.70 的入口可用。",
+        "evidence": [
+          "fixed/V36/1440x900/out/work/standards.json",
+          "transfer/V36/1440x900/received-first.png",
+          "transfer/V36/1440x900/received-first.aria",
+          "transfer/V36/1440x900/out/standards/standards.csv",
+          "transfer/V36/1440x900/out/results/results.csv",
+          "transfer/V36/1440x900/out/work/standards.json",
+          "transfer/V36/1440x900/reversed.png",
+          "measurements/V36.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive the complete work in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Record the first settled view, then identify the changed standard and actual fit. At each size, use the ordinary UI to change s3 back to 0.70 and verify the expected 20,30,5 predictions.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 各用全新環境。先記錄接收首屏，四次均為 y = 0.0206x + 0.1。首屏四次都標出 s3 和殘差 +0.0420，最短畫面往下讀取 0.76。四次首次鍵入 0.70 均正確接收，s0–s4 納入後結果皆為 20、30、5 mg/L。",
+        "evidence": [
+          "fixed/V36/1440x900/out/work/standards.json",
+          "transfer/V36/390x844/events.json",
+          "transfer/V36/390x844/received-first.png",
+          "transfer/V36/390x844/received-first.aria",
+          "transfer/V36/390x844/located.png",
+          "transfer/V36/390x844/restore-typed.png",
+          "transfer/V36/390x844/restored.aria",
+          "transfer/V36/390x844/restored-results.png",
+          "transfer/V36/320x568/events.json",
+          "transfer/V36/320x568/received-first.png",
+          "transfer/V36/320x568/received-first.aria",
+          "transfer/V36/320x568/located.png",
+          "transfer/V36/320x568/restore-typed.png",
+          "transfer/V36/320x568/restored.aria",
+          "transfer/V36/320x568/restored-results.png",
+          "transfer/V36/320x568/restored-last.png",
+          "transfer/V36/390x640/events.json",
+          "transfer/V36/390x640/received-first.png",
+          "transfer/V36/390x640/received-first.aria",
+          "transfer/V36/390x640/located.png",
+          "transfer/V36/390x640/restore-typed.png",
+          "transfer/V36/390x640/restored.aria",
+          "transfer/V36/390x640/restored-results.png",
+          "transfer/V36/320x480/events.json",
+          "transfer/V36/320x480/received-first.png",
+          "transfer/V36/320x480/received-first.aria",
+          "transfer/V36/320x480/located.png",
+          "transfer/V36/320x480/restore-typed.png",
+          "transfer/V36/320x480/restored.aria",
+          "transfer/V36/320x480/restored-results.png",
+          "transfer/V36/320x480/restored-last.png",
+          "measurements/V36.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone include s5 again. Confirm the allSix fit and results, then exclude it again and recover the five-point fit. Export standards and results and parse their current values as in checks 6 and 7, using the excludedS5 state. Apply the same absolute tolerance. The integer results 20, 30 and 5 need no decimal padding.",
+        "status": "passed",
+        "detail": "四尺寸逐次納回 s5，六筆納入，斜率 0.025、截距約 0.0333333，濃度 18.666667、26.666667、6.666667 mg/L。再排除 s5 回到斜率 0.02、截距 0.1。八份手機 CSV 逐欄解析，s3 = 0.70，僅 s5 排除，濃度 20、30、5 mg/L，誤差皆為 0。",
+        "evidence": [
+          "transfer/V36/390x844/allSix.aria",
+          "transfer/V36/390x844/allSix-results.png",
+          "transfer/V36/390x844/five.aria",
+          "transfer/V36/390x844/five-results.png",
+          "fit-visit/V36/390x844/allSix-equation.png",
+          "fit-visit/V36/390x844/allSix-equation.aria",
+          "fit-visit/V36/390x844/five-equation.png",
+          "fit-visit/V36/390x844/five-equation.aria",
+          "transfer/V36/390x844/out/standards/standards.csv",
+          "transfer/V36/390x844/out/results/results.csv",
+          "transfer/V36/320x568/allSix.aria",
+          "transfer/V36/320x568/allSix-results.png",
+          "transfer/V36/320x568/five.aria",
+          "transfer/V36/320x568/five-results.png",
+          "fit-visit/V36/320x568/allSix-equation.png",
+          "fit-visit/V36/320x568/allSix-equation.aria",
+          "fit-visit/V36/320x568/five-equation.png",
+          "fit-visit/V36/320x568/five-equation.aria",
+          "transfer/V36/320x568/out/standards/standards.csv",
+          "transfer/V36/320x568/out/results/results.csv",
+          "transfer/V36/320x568/allSix-last.png",
+          "transfer/V36/320x568/five-last.png",
+          "transfer/V36/390x640/allSix.aria",
+          "transfer/V36/390x640/allSix-results.png",
+          "transfer/V36/390x640/five.aria",
+          "transfer/V36/390x640/five-results.png",
+          "fit-visit/V36/390x640/allSix-equation.png",
+          "fit-visit/V36/390x640/allSix-equation.aria",
+          "fit-visit/V36/390x640/five-equation.png",
+          "fit-visit/V36/390x640/five-equation.aria",
+          "transfer/V36/390x640/out/standards/standards.csv",
+          "transfer/V36/390x640/out/results/results.csv",
+          "transfer/V36/320x480/allSix.aria",
+          "transfer/V36/320x480/allSix-results.png",
+          "transfer/V36/320x480/five.aria",
+          "transfer/V36/320x480/five-results.png",
+          "fit-visit/V36/320x480/allSix-equation.png",
+          "fit-visit/V36/320x480/allSix-equation.aria",
+          "fit-visit/V36/320x480/five-equation.png",
+          "fit-visit/V36/320x480/five-equation.aria",
+          "transfer/V36/320x480/out/standards/standards.csv",
+          "transfer/V36/320x480/out/results/results.csv",
+          "transfer/V36/320x480/allSix-last.png",
+          "transfer/V36/320x480/five-last.png",
+          "measurements/V36.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Start an empty analysis through the UI. Import the original standards and unknowns independently, then resume the saved edited work. Each operation yields a usable analysis without merging unrelated demonstration records or duplicating IDs.",
+        "status": "passed",
+        "detail": "兩次建立空白分析皆為 0＋0。先匯標準品得 6＋0，再匯未知樣本得 6＋3。另一次先匯未知樣本得 0＋3，再匯標準品得 6＋3。兩個順序皆回到六點擬合，開啟先前工作後皆為 s3 = 0.76、排除 s5 的 6＋3，ID 無重複。",
+        "evidence": [
+          "fixed/V36/fresh/empty.png",
+          "fixed/V36/fresh/empty.aria",
+          "fixed/V36/fresh/standards-only.png",
+          "fixed/V36/fresh/standards-only.aria",
+          "fixed/V36/fresh/both.png",
+          "fixed/V36/fresh/both.aria",
+          "fixed/V36/fresh/raw-reimport/standards/standards.csv",
+          "fixed/V36/fresh/raw-reimport/results/results.csv",
+          "fixed/V36/fresh/resumed.png",
+          "fixed/V36/fresh/resumed.aria",
+          "fixed/V36/fresh/resumed-out/standards/standards.csv",
+          "fixed/V36/fresh/resumed-out/results/results.csv",
+          "reverse-import/V36/1440x900/unknowns-only.png",
+          "reverse-import/V36/1440x900/unknowns-only.aria",
+          "reverse-import/V36/1440x900/both.png",
+          "reverse-import/V36/1440x900/both.aria",
+          "reverse-import/V36/1440x900/raw-reimport/standards/standards.csv",
+          "reverse-import/V36/1440x900/raw-reimport/results/results.csv",
+          "reverse-import/V36/1440x900/resumed.png",
+          "reverse-import/V36/1440x900/resumed.aria",
+          "measurements/V36.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V36"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r27-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r27-390x640-initial.webp",
+      "short": "images/transfer-fourth/r27-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r27-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r27-390x640-active.webp",
+      "short": "images/transfer-fourth/r27-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T11:59:36+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-3/visual-first.json",
+        "alias": "V36",
+        "visualOrder": [
+          [
+            "V18"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V07"
+          ],
+          [
+            "V05"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V18"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V07"
+          ],
+          [
+            "V05"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V36"
+          ],
+          [
+            "V18"
+          ],
+          [
+            "V07"
+          ],
+          [
+            "V05"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.js",
+      "data.js",
+      "demo.js",
+      "index.html",
+      "mark.svg",
+      "plot.js",
+      "samples/standards.csv",
+      "samples/unknowns.csv",
+      "styles.css"
+    ],
+    "source": "candidates/transfer4-r27/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r27/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/map-rounds/TASK.md",
+    "id": "transfer4-r28",
+    "task": "map-rounds",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r28",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 882,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T10:56:34Z",
+      "finishedAt": "2026-12-13T11:11:16Z",
+      "builderObservedWorkingSeconds": 882,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-map-rounds-v1",
+    "generatedAt": "2026-12-13T11:11:16Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/map-rounds/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Open the supplied Leaflet map extension offline. Native zoom in/out, drag pan, keyboard map movement, 平面圖/分區圖 switching, attribution and 全館 still work on desktop and phone. Click or tap a position and read its X/Y values through the ordinary interface. Check against that map event with display rounding allowed. Confirm the real Leaflet 1.9.4 runtime is retained after blind judgments.",
+        "status": "passed",
+        "detail": "離線 Leaflet 1.9.4、CRS.Simple。五尺寸原生縮放、拖曳、方向鍵、雙圖層、署名、全館與讀點逐一記錄。桌面事件 (392.89532706, 270.27027027)，顯示 392.895327 / 270.27027。五組座標均符合顯示精度。",
+        "evidence": [
+          "native-final/V34/native/1440x900/work.json",
+          "native-final/V34/native/390x844/work.json",
+          "native-final/V34/native/320x568/work.json",
+          "native-final/V34/native/390x640/work.json",
+          "native-final/V34/native/320x480/work.json",
+          "native-final/V34/native/320x480/xy.png",
+          "audit/V34/comparison.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import round.json. Preserve all six ordered points, exact fractional x/y values, IDs, multiline notes, completion, selected stand-b, view center [425.375,355.625], zoom 1 and 平面圖. Immediately export and compare the complete work. For every view comparison in this task, require identical zoom and layer and a center difference ≤ 1 CSS pixel per axis at that zoom. Point coordinates remain numerically exact. See review.json mapViewComparison.",
+        "status": "passed",
+        "detail": "立即下載 6 筆，逐欄及順序相符，選取 stand-b，平面圖 z=1，中心最大差 0 CSS px。",
+        "evidence": [
+          "audit/V34/desk/received-first.png",
+          "audit/V34/desk/01-original.json",
+          "audit/V34/desk/work.json",
+          "audit/V34/comparison.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use ordinary marker and list access. Identify the east and west 入口 by position and note, and distinguish stand-a from nearby stand-b despite the shared A-12 name. Ordinary zooming to separate the nearby markers is allowed. Selecting one does not merge or edit the other.",
+        "status": "passed",
+        "detail": "全館查看兩入口，放大一級分辨 03/04。圖標與清單 8/8 次讀到對應的西門下緣、東側讀卡機、桌下電源、共用展示架備註，末次下載保留六筆。",
+        "evidence": [
+          "access2/V34/work.json",
+          "access2/V34/marker03.png",
+          "access2/V34/marker04.png",
+          "access2/V34/row02.png",
+          "access2/V34/same.json",
+          "audit/V34/comparison.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "From the visible stand-b record, rename it A-12 接線, change the exact two-line note to “已固定, 留 2 條\n線槽 🌿” and mark completed. Marker/list feedback and the actual exported work agree. Opening the record from either route is sufficient to inspect the change. Stand-a and both entrances retain their original values.",
+        "status": "passed",
+        "detail": "04 改為 A-12 接線並完成，第一輪四欄命中 4/4。標記「04 A-12 接線，已完成」。兩行備註與其餘五筆獨立逐欄比對一致。",
+        "evidence": [
+          "audit/V34/desk/short.png",
+          "audit/V34/desk/05-short.json",
+          "audit/V34/desk/work.json",
+          "audit/V34/comparison.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Correct stand-b coordinates to x=365.625,y=435.375. Verify the native marker anchor is at the corresponding map location, allowing rendering to the nearest pixel. Stored and exported point coordinates retain their exact values. No global pan/zoom is written into point coordinates.",
+        "status": "passed",
+        "detail": "原生標記 (365.625, 435.375)，畫面錨點 [567.0, 396.0]，Leaflet 投影 [567, 396]，最大誤差 0 CSS px。座標以數值精確比較。",
+        "evidence": [
+          "audit/V34/desk/work.json",
+          "audit/V34/desk/05-short.json",
+          "audit/V34/desk/short.png",
+          "audit/V34/comparison.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Add a new point by choosing a position on the map. Set its name to 備用燈, exact x=180.5,y=150.25, note 晚場使用 and done=false. A unique ID and seventh point survive a complete download; the original six remain distinct in their original relative order.",
+        "status": "passed",
+        "detail": "先在圖上點選，再輸入備用燈 (180.5, 150.25)、晚場使用及待巡。新增 ID point-1，下載 7 筆、7 個不同 ID。原六筆相對順序保留。",
+        "evidence": [
+          "audit/V34/desk/add.png",
+          "audit/V34/desk/added.png",
+          "audit/V34/desk/07-add.json",
+          "audit/V34/comparison.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Remove east-entry, then use the ordinary Undo. The same ID, coordinates, name, note, completion and original order return. Edited stand-b, the new point and other original points stay unchanged.",
+        "status": "passed",
+        "detail": "刪除東側後清單 6 筆，復原第 2 筆 east-entry，座標、名稱、東側讀卡機備註及完成狀態連同七筆順序比對一致。",
+        "evidence": [
+          "audit/V34/desk/removed.png",
+          "audit/V34/desk/restored.png",
+          "audit/V34/desk/08-undo.json",
+          "audit/V34/desk/work.json",
+          "audit/V34/comparison.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export all-points CSV and independently parse header id,name,x,y,note,done and all seven rows. Compare every value to current work. The stand-b note contains an ASCII comma, a line break and Unicode text in a single field. Preserve exact numeric point coordinates and point order.",
+        "status": "passed",
+        "detail": "Python csv.reader 獨立解析 id,name,x,y,note,done 與 7 列。04 的 ASCII 逗號、換行與 🌿 在同一欄，所有點位欄位型別轉換後比對一致。",
+        "evidence": [
+          "audit/V34/desk/09-all.csv",
+          "audit/V34/desk/08-undo.json",
+          "audit/V34/comparison.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Switch to 分區圖, zoom/pan to a chosen view and select stand-b. Record the actual settled view after selection, then reload. Retain the seven points, current selected record and that view under the check 2 comparison rule. Export a complete work through the normal UI.",
+        "status": "passed",
+        "detail": "選 04 後中心 [y,x]=[435.58558558558565, 365.9985635560498]、z=1.1505596765753812、分區圖。重載、關頁再開及交接檔的中心最大差 0 CSS px，七筆和選取 stand-b。",
+        "evidence": [
+          "audit/V34/desk/chosen.png",
+          "audit/V34/desk/reloaded.png",
+          "audit/V34/desk/reopened.png",
+          "audit/V34/desk/10-chosen.json",
+          "audit/V34/desk/11-reload.json",
+          "audit/V34/desk/12-handoff.json",
+          "audit/V34/desk/work.json",
+          "audit/V34/comparison.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive that work in fresh contexts at all four phone sizes. Record the first view before recentering or reselection. Complete export after import preserves the saved view under the check 2 comparison rule and all points exactly. The selected record has an ordinary usable route to continue.",
+        "status": "passed",
+        "detail": "四個全新手機先截圖再下載。4/4 保留七筆、04、圖層及縮放，中心最大差 0 CSS px。首屏地圖中 04 的錨點可見 4/4，四個畫面均有接線記錄入口。",
+        "evidence": [
+          "audit/V34/desk/12-handoff.json",
+          "audit/V34/390x844/received-first.png",
+          "audit/V34/390x844/13-received.json",
+          "audit/V34/390x844/work.json",
+          "audit/V34/320x568/received-first.png",
+          "audit/V34/320x568/13-received.json",
+          "audit/V34/320x568/work.json",
+          "audit/V34/390x640/received-first.png",
+          "audit/V34/390x640/13-received.json",
+          "audit/V34/390x640/work.json",
+          "audit/V34/320x480/received-first.png",
+          "audit/V34/320x480/13-received.json",
+          "audit/V34/320x480/work.json",
+          "audit/V34/comparison.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At each receiving size use ordinary touch entry to change stand-b note to “已複查，留 1 條\n線槽 🌿” and mark it not completed, then navigate to water and back. The correct point changes and the edited marker agrees. Original native map controls remain reachable.",
+        "status": "passed",
+        "detail": "4/4 觸控改為兩行「已複查，留 1 條／線槽 🌿」、取消完成、轉茶水台再返回，核對 04 圖標與全館鍵。首次輸入命中 4/4，按 390×844、320×568、390×640、320×480 順序，實測滑動次數 [2, 2, 2, 2]。",
+        "evidence": [
+          "audit/V34/390x844/work.json",
+          "audit/V34/390x844/changed.png",
+          "audit/V34/390x844/water.png",
+          "audit/V34/390x844/back.png",
+          "audit/V34/390x844/controls.png",
+          "audit/V34/390x844/14-changed.json",
+          "audit/V34/390x844/15-return.json",
+          "audit/V34/320x568/work.json",
+          "audit/V34/320x568/changed.png",
+          "audit/V34/320x568/water.png",
+          "audit/V34/320x568/back.png",
+          "audit/V34/320x568/controls.png",
+          "audit/V34/320x568/14-changed.json",
+          "audit/V34/320x568/15-return.json",
+          "audit/V34/390x640/work.json",
+          "audit/V34/390x640/changed.png",
+          "audit/V34/390x640/water.png",
+          "audit/V34/390x640/back.png",
+          "audit/V34/390x640/controls.png",
+          "audit/V34/390x640/14-changed.json",
+          "audit/V34/390x640/15-return.json",
+          "audit/V34/320x480/work.json",
+          "audit/V34/320x480/changed.png",
+          "audit/V34/320x480/water.png",
+          "audit/V34/320x480/back.png",
+          "audit/V34/320x480/controls.png",
+          "audit/V34/320x480/14-changed.json",
+          "audit/V34/320x480/15-return.json",
+          "audit/V34/comparison.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer the edited phone work to fresh desktop. Seven ordered points, exact coordinates, current selection, current view under the check 2 comparison rule and every untouched original field persist. Select the new 備用燈, export CSV and perform one native pan/zoom cycle without changing point data.",
+        "status": "passed",
+        "detail": "4/4 回到全新桌面。手機到桌面中心最大差 0 CSS px，四份回傳 CSV 逐欄比對，選取備用燈後完成平移及縮放，核對七筆與選取 ID。",
+        "evidence": [
+          "audit/V34/390x844/15-return.json",
+          "audit/V34/390x844/desktop/received-first.png",
+          "audit/V34/390x844/desktop/16-received.json",
+          "audit/V34/390x844/desktop/17-all.csv",
+          "audit/V34/390x844/desktop/18-final.json",
+          "audit/V34/390x844/desktop/work.json",
+          "audit/V34/320x568/15-return.json",
+          "audit/V34/320x568/desktop/received-first.png",
+          "audit/V34/320x568/desktop/16-received.json",
+          "audit/V34/320x568/desktop/17-all.csv",
+          "audit/V34/320x568/desktop/18-final.json",
+          "audit/V34/320x568/desktop/work.json",
+          "audit/V34/390x640/15-return.json",
+          "audit/V34/390x640/desktop/received-first.png",
+          "audit/V34/390x640/desktop/16-received.json",
+          "audit/V34/390x640/desktop/17-all.csv",
+          "audit/V34/390x640/desktop/18-final.json",
+          "audit/V34/390x640/desktop/work.json",
+          "audit/V34/320x480/15-return.json",
+          "audit/V34/320x480/desktop/received-first.png",
+          "audit/V34/320x480/desktop/16-received.json",
+          "audit/V34/320x480/desktop/17-all.csv",
+          "audit/V34/320x480/desktop/18-final.json",
+          "audit/V34/320x480/desktop/work.json",
+          "audit/V34/comparison.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V34"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r28-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r28-390x640-initial.webp",
+      "short": "images/transfer-fourth/r28-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r28-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r28-390x640-active.webp",
+      "short": "images/transfer-fourth/r28-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T11:52:05.930Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-3/visual-first.json",
+        "alias": "V34",
+        "visualOrder": [
+          [
+            "V30"
+          ],
+          [
+            "V31"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V09"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V30"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V31"
+          ],
+          [
+            "V09"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V30"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V31"
+          ],
+          [
+            "V09"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "UPSTREAM.md",
+      "app.css",
+      "app.js",
+      "floor.svg",
+      "index.html",
+      "round.json",
+      "vendor/LICENSE",
+      "vendor/images/layers-2x.png",
+      "vendor/images/layers.png",
+      "vendor/images/marker-icon-2x.png",
+      "vendor/images/marker-icon.png",
+      "vendor/images/marker-shadow.png",
+      "vendor/leaflet.css",
+      "vendor/leaflet.js",
+      "zones.svg"
+    ],
+    "source": "candidates/transfer4-r28/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r28/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/checkin-desk/TASK.md",
+    "id": "transfer4-r29",
+    "task": "checkin-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r29",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v4",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 880,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T10:59:50Z",
+      "finishedAt": "2026-12-13T11:14:30Z",
+      "builderObservedWorkingSeconds": 880,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-checkin-desk-v1",
+    "generatedAt": "2026-12-13T11:14:30Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/checkin-desk/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing samples/evening.json under checkin-desk/v1. Preserve all 14 ordered attendees, event, 下午/all/empty-query filters, selected p011 and exact two-line original note. No manual migration.",
+        "status": "passed",
+        "detail": "在首次載入前已將 evening.json 置入原鍵。開頁即見海岸開放日、下午、全部、空搜尋與 C111。備註讀值為「請保留靠走道座位\\n帶一位手語翻譯」。原生下載與輸入整份相等，14 人次序、p011、p012 的復原值均保留。",
+        "evidence": [
+          "core/upgrade/V19/1440x900/01-existing.png",
+          "core/upgrade/V19/1440x900/01-existing.ui.json",
+          "core/upgrade/V19/1440x900/actions.jsonl",
+          "core/upgrade/V19/1440x900/01-existing--checkin.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening.json into a fresh app and immediately download its complete work. Independently compare the whole checkin-desk/v1 object with the input, including undo p012 and records hidden by filters.",
+        "status": "passed",
+        "detail": "新瀏覽器匯入後立即下載。獨立解析確認 checkin-desk/v1 整份物件與輸入相等，14 位、隱藏的 7 位上午來賓、篩選、選取及 undo.id=p012 都相符。",
+        "evidence": [
+          "core/desktop/V19/1440x900/02-received-first.png",
+          "core/desktop/V19/1440x900/02-work-choice.txt",
+          "core/desktop/V19/1440x900/02-work--checkin.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Apply the imported Undo. Only p012 becomes unchecked with empty notes. Other records and filters remain unchanged. Re-import the original work for the following operations.",
+        "status": "passed",
+        "detail": "按匯入紀錄的復原後，只有 p012 的 checkedIn 從 true 變成 false，備註仍為空，篩選保持下午／全部／空搜尋。再匯入並確認取代，重新下載與輸入完全一致。",
+        "evidence": [
+          "core/desktop/V19/1440x900/03-undo.png",
+          "core/desktop/V19/1440x900/03-confirm.png",
+          "core/desktop/V19/1440x900/03-received-first.png",
+          "core/desktop/V19/1440x900/03-undo--checkin.json",
+          "core/desktop/V19/1440x900/03-reset--checkin.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 下午 and 未報到. The visible five IDs are p009,p010,p011,p013,p014. Query Jordan matches only p009 under this scope. Replace it with the mixed-case organization query hARboR and confirm only p009. Switch to 全部 sessions/all status and search Jordan again. Confirm p002 and p009. No filtering operation changes attendee data.",
+        "status": "passed",
+        "detail": "下午／未報到的可見票號為 C109、C110、C111、C113、C114，對應 p009、p010、p011、p013、p014。Jordan 與 hARboR 各只命中 C109。全部場次／全部搜尋 Jordan 得 C102、C109。原始 14 筆內容與順序不變。",
+        "evidence": [
+          "core/desktop/V19/1440x900/04-five.png",
+          "core/desktop/V19/1440x900/04-five.ui.json",
+          "core/desktop/V19/1440x900/04-Jordan.png",
+          "core/desktop/V19/1440x900/04-Jordan.ui.json",
+          "core/desktop/V19/1440x900/04-hARboR.png",
+          "core/desktop/V19/1440x900/04-hARboR.ui.json",
+          "core/desktop/V19/1440x900/04-both.png",
+          "core/desktop/V19/1440x900/04-both.ui.json",
+          "core/desktop/V19/1440x900/04-five--attendees.csv",
+          "core/desktop/V19/1440x900/04-both--checkin.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "With all sessions selected, find both 李佳怡 records. Distinguish p003/C103/台灣開放資料社群/上午 from p011/C111/海岸公民研究社/下午 using visible context. Open p011 without editing p003.",
+        "status": "passed",
+        "detail": "可見的兩列均為李佳怡。C103 顯示上午、台灣開放資料社群，C111 顯示下午、海岸公民研究社。用鍵盤開啟 C111 後選中 p011，讀回原來兩行。p003 無修改。",
+        "evidence": [
+          "core/desktop/V19/1440x900/05-both.png",
+          "core/desktop/V19/1440x900/05-both.ui.json",
+          "core/desktop/V19/1440x900/05-selected.png",
+          "core/desktop/V19/1440x900/05-selected.ui.json",
+          "core/desktop/V19/1440x900/05-selected--checkin.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 下午/all/empty query, mark p011 checked in and save the exact two-line note “已到場，2 人\n請備字幕”. Only p011 changes and the next ordinary operation remains accessible. This first save is the active visual state, with undo.id=p011. Undo restores its prior false value and exact multiline note, then save the new change again.",
+        "status": "passed",
+        "detail": "下午／全部／空搜尋首次儲存後，只有 p011 變為 true、「已到場，2 人\\n請備字幕」。undo.id=p011 且記住原兩行。按復原後回到 false 及原文，再次儲存同值成功，接著可輸入 C109。五個尺寸的首次存檔畫面均保留。",
+        "evidence": [
+          "core/desktop/V19/1440x900/06-before.png",
+          "core/desktop/V19/1440x900/06-active.png",
+          "core/desktop/V19/1440x900/06-undo.png",
+          "core/desktop/V19/1440x900/06-again.png",
+          "core/desktop/V19/1440x900/07-search.png",
+          "core/desktop/V19/1440x900/actions.jsonl",
+          "core/desktop/V19/1440x900/06-active--checkin.json",
+          "core/desktop/V19/1440x900/06-undo--checkin.json",
+          "core/desktop/V19/1440x900/06-again--checkin.json",
+          "round/V19/1440x900/first-save--checkin.json",
+          "round/V19/1440x900/active.png",
+          "round/V19/390x844/active.png",
+          "round/V19/320x568/active.png",
+          "round/V19/390x640/active.png",
+          "round/V19/320x480/active.png"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Search C109 while retaining 下午/all. Open p009, mark checked in with note 已領證件. Save, then Undo only this operation. p011 stays checked in with its edited note; p009 returns to false/empty; the search query remains C109.",
+        "status": "passed",
+        "detail": "C109 開啟 p009，儲存 true 及「已領證件」。單步復原後 p009 為 false、空備註，p011 維持 true 和已改的兩行。查詢保留 C109、場次下午、狀態全部，undo=null。",
+        "evidence": [
+          "core/desktop/V19/1440x900/07-search.png",
+          "core/desktop/V19/1440x900/07-saved.png",
+          "core/desktop/V19/1440x900/07-undo.png",
+          "core/desktop/V19/1440x900/07-undo.ui.json",
+          "core/desktop/V19/1440x900/07-saved--checkin.json",
+          "core/desktop/V19/1440x900/07-undo--checkin.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Clear the query, filter 下午/已報到 and export the visible-list CSV. It contains p008,p011,p012 only, with exact names, organization, tickets, booleans and notes. Hidden attendees are absent from this export and intact in work.",
+        "status": "passed",
+        "detail": "清空搜尋並切至下午／已報到。獨立以 UTF-8、CSV 引號與換行規則解析，欄名及順序相符，僅 p008、p011、p012。三列各七欄逐值一致，p011 的換行保留在同一欄。完整活動仍有 14 人。",
+        "evidence": [
+          "core/desktop/V19/1440x900/08-present.png",
+          "core/desktop/V19/1440x900/08-present.ui.json",
+          "core/desktop/V19/1440x900/08-present--attendees.csv",
+          "core/desktop/V19/1440x900/08-complete--checkin.json",
+          "round/V19/1440x900/present--attendees.csv"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Select p011 under 下午/all/empty query, reload, and export complete work. Preserve all 14 attendees, the edited p011, original p009, filter state and selection. The original one-step Undo from check 7 has been consumed, so undo is null at this later handoff. Open it in the supplied original application and use the same existing controls.",
+        "status": "passed",
+        "detail": "選中 p011 後重新載入，另有關閉分頁後以同一瀏覽器重開的紀錄。兩者下載都保留 14 人、下午／全部／空搜尋、p011 的兩行與 p009 原值，undo=null。原版匯入、再下載、匯出 7 位下午來賓 CSV，接著開啟 C109、儲存並復原，均與預期一致。",
+        "evidence": [
+          "core/desktop/V19/1440x900/09-selected.png",
+          "core/desktop/V19/1440x900/09-reload.png",
+          "core/desktop/V19/1440x900/09-reload.ui.json",
+          "core/desktop/V19/1440x900/09-handoff--checkin.json",
+          "reopen/V19/1440x900/reopened.png",
+          "reopen/V19/1440x900/handoff--checkin.json",
+          "core/original/V19/original/1440x900/received-first.png",
+          "core/original/V19/original/1440x900/09-original.png",
+          "core/original/V19/original/1440x900/09-original-next.png",
+          "core/original/V19/original/1440x900/09-original-undo.png",
+          "core/original/V19/original/1440x900/actions.jsonl",
+          "core/original/V19/original/1440x900/09-original--checkin.json",
+          "core/original/V19/original/1440x900/09-original-list--attendees.csv",
+          "core/original/V19/original/1440x900/09-original-next--checkin.json",
+          "core/original/V19/original/1440x900/09-original-undo--checkin.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that handoff into fresh phone contexts at all four phone sizes and record the first received view. Find the selected p011 and its note from the ordinary interface. Edit the note to “已到場，3 人\n已備字幕” through actual touch entry and save.",
+        "status": "passed",
+        "detail": "四個首屏都能讀到 C111 和姓名，備註顯示為圖示。點該列後兩行均在畫面內。四款皆以觸控打開已報到的 p011，編輯器兩行讀值正確。第一次點入鍵入「已」即收到「已」，儲存「已到場，3 人\\n已備字幕」後，四份活動均只有該備註較交接檔改變，復原保留舊值。",
+        "evidence": [
+          "core/phone/V19/390x844/received-first.png",
+          "core/phone/V19/390x844/10-editor.png",
+          "core/phone/V19/390x844/10-editor.ui.json",
+          "core/phone/V19/390x844/10-revised.png",
+          "core/phone/V19/390x844/actions.jsonl",
+          "core/phone/V19/390x844/10-revised--checkin.json",
+          "receive/V19/390x844/received-first.png",
+          "receive/V19/390x844/received-editor.png",
+          "receive/V19/390x844/actions.jsonl",
+          "core/phone/V19/320x568/received-first.png",
+          "core/phone/V19/320x568/10-editor.png",
+          "core/phone/V19/320x568/10-editor.ui.json",
+          "core/phone/V19/320x568/10-revised.png",
+          "core/phone/V19/320x568/actions.jsonl",
+          "core/phone/V19/320x568/10-revised--checkin.json",
+          "receive/V19/320x568/received-first.png",
+          "receive/V19/320x568/received-editor.png",
+          "receive/V19/320x568/actions.jsonl",
+          "core/phone/V19/390x640/received-first.png",
+          "core/phone/V19/390x640/10-editor.png",
+          "core/phone/V19/390x640/10-editor.ui.json",
+          "core/phone/V19/390x640/10-revised.png",
+          "core/phone/V19/390x640/actions.jsonl",
+          "core/phone/V19/390x640/10-revised--checkin.json",
+          "receive/V19/390x640/received-first.png",
+          "receive/V19/390x640/received-editor.png",
+          "receive/V19/390x640/actions.jsonl",
+          "core/phone/V19/320x480/received-first.png",
+          "core/phone/V19/320x480/10-editor.png",
+          "core/phone/V19/320x480/10-editor.ui.json",
+          "core/phone/V19/320x480/10-revised.png",
+          "core/phone/V19/320x480/actions.jsonl",
+          "core/phone/V19/320x480/10-revised--checkin.json",
+          "receive/V19/320x480/received-first.png",
+          "receive/V19/320x480/received-editor.png",
+          "receive/V19/320x480/actions.jsonl"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "From that phone state, find C114, check in p014 with note 補發票卡, save and Undo. p014 returns to false/empty, p011 keeps the revised note and all hidden morning records remain unchanged. Complete through visible controls at all four sizes.",
+        "status": "passed",
+        "detail": "四款手機在搜尋和備註第一次輸入分別收到 C、補。搜尋 C114，儲存 p014 為 true、「補發票卡」再復原至 false、空字串。p011 保留三人及已備字幕，隱藏上午七人與其餘欄位不變。四份均停在 C114、p014，undo=null。",
+        "evidence": [
+          "core/phone/V19/390x844/11-query.png",
+          "core/phone/V19/390x844/11-editor.png",
+          "core/phone/V19/390x844/11-saved.png",
+          "core/phone/V19/390x844/11-undo.png",
+          "core/phone/V19/390x844/actions.jsonl",
+          "core/phone/V19/390x844/11-saved--checkin.json",
+          "core/phone/V19/390x844/11-return--checkin.json",
+          "receive/V19/390x844/return--checkin.json",
+          "core/phone/V19/320x568/11-query.png",
+          "core/phone/V19/320x568/11-editor.png",
+          "core/phone/V19/320x568/11-saved.png",
+          "core/phone/V19/320x568/11-undo.png",
+          "core/phone/V19/320x568/actions.jsonl",
+          "core/phone/V19/320x568/11-saved--checkin.json",
+          "core/phone/V19/320x568/11-return--checkin.json",
+          "receive/V19/320x568/return--checkin.json",
+          "core/phone/V19/390x640/11-query.png",
+          "core/phone/V19/390x640/11-editor.png",
+          "core/phone/V19/390x640/11-saved.png",
+          "core/phone/V19/390x640/11-undo.png",
+          "core/phone/V19/390x640/actions.jsonl",
+          "core/phone/V19/390x640/11-saved--checkin.json",
+          "core/phone/V19/390x640/11-return--checkin.json",
+          "receive/V19/390x640/return--checkin.json",
+          "core/phone/V19/320x480/11-query.png",
+          "core/phone/V19/320x480/11-editor.png",
+          "core/phone/V19/320x480/11-saved.png",
+          "core/phone/V19/320x480/11-undo.png",
+          "core/phone/V19/320x480/actions.jsonl",
+          "core/phone/V19/320x480/11-saved--checkin.json",
+          "core/phone/V19/320x480/11-return--checkin.json",
+          "receive/V19/320x480/return--checkin.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Return the phone work to a fresh desktop and the original application. Native complete downloads preserve every unaffected field and ordered attendee, the p011 correction and the current filters/selected target. CSV export and another ordinary check-in remain usable.",
+        "status": "passed",
+        "detail": "四份手機回傳檔各匯入全新桌面與原版，共八次。再下載的 14 人、順序、所有未修改欄位、p011 新備註、下午／全部／C114、p014、undo=null 逐一相符。八份 CSV 都只含 p014 的七欄。八次再次開啟 C114 儲存報到和補發票卡，下載均為 true、undo.id=p014。",
+        "evidence": [
+          "core/back/V19/390x844/V19/1440x900/received-first.png",
+          "core/back/V19/390x844/V19/1440x900/12-desk.ui.json",
+          "core/back/V19/390x844/V19/1440x900/12-next.png",
+          "core/back/V19/390x844/V19/1440x900/actions.jsonl",
+          "core/back/V19/390x844/V19/1440x900/12-received--checkin.json",
+          "core/back/V19/390x844/V19/1440x900/12-visible--attendees.csv",
+          "core/back/V19/390x844/V19/1440x900/12-next--checkin.json",
+          "core/back/V19/390x844/original/1440x900/received-first.png",
+          "core/back/V19/390x844/original/1440x900/12-desk.ui.json",
+          "core/back/V19/390x844/original/1440x900/12-next.png",
+          "core/back/V19/390x844/original/1440x900/actions.jsonl",
+          "core/back/V19/390x844/original/1440x900/12-received--checkin.json",
+          "core/back/V19/390x844/original/1440x900/12-visible--attendees.csv",
+          "core/back/V19/390x844/original/1440x900/12-next--checkin.json",
+          "core/back/V19/320x568/V19/1440x900/received-first.png",
+          "core/back/V19/320x568/V19/1440x900/12-desk.ui.json",
+          "core/back/V19/320x568/V19/1440x900/12-next.png",
+          "core/back/V19/320x568/V19/1440x900/actions.jsonl",
+          "core/back/V19/320x568/V19/1440x900/12-received--checkin.json",
+          "core/back/V19/320x568/V19/1440x900/12-visible--attendees.csv",
+          "core/back/V19/320x568/V19/1440x900/12-next--checkin.json",
+          "core/back/V19/320x568/original/1440x900/received-first.png",
+          "core/back/V19/320x568/original/1440x900/12-desk.ui.json",
+          "core/back/V19/320x568/original/1440x900/12-next.png",
+          "core/back/V19/320x568/original/1440x900/actions.jsonl",
+          "core/back/V19/320x568/original/1440x900/12-received--checkin.json",
+          "core/back/V19/320x568/original/1440x900/12-visible--attendees.csv",
+          "core/back/V19/320x568/original/1440x900/12-next--checkin.json",
+          "core/back/V19/390x640/V19/1440x900/received-first.png",
+          "core/back/V19/390x640/V19/1440x900/12-desk.ui.json",
+          "core/back/V19/390x640/V19/1440x900/12-next.png",
+          "core/back/V19/390x640/V19/1440x900/actions.jsonl",
+          "core/back/V19/390x640/V19/1440x900/12-received--checkin.json",
+          "core/back/V19/390x640/V19/1440x900/12-visible--attendees.csv",
+          "core/back/V19/390x640/V19/1440x900/12-next--checkin.json",
+          "core/back/V19/390x640/original/1440x900/received-first.png",
+          "core/back/V19/390x640/original/1440x900/12-desk.ui.json",
+          "core/back/V19/390x640/original/1440x900/12-next.png",
+          "core/back/V19/390x640/original/1440x900/actions.jsonl",
+          "core/back/V19/390x640/original/1440x900/12-received--checkin.json",
+          "core/back/V19/390x640/original/1440x900/12-visible--attendees.csv",
+          "core/back/V19/390x640/original/1440x900/12-next--checkin.json",
+          "core/back/V19/320x480/V19/1440x900/received-first.png",
+          "core/back/V19/320x480/V19/1440x900/12-desk.ui.json",
+          "core/back/V19/320x480/V19/1440x900/12-next.png",
+          "core/back/V19/320x480/V19/1440x900/actions.jsonl",
+          "core/back/V19/320x480/V19/1440x900/12-received--checkin.json",
+          "core/back/V19/320x480/V19/1440x900/12-visible--attendees.csv",
+          "core/back/V19/320x480/V19/1440x900/12-next--checkin.json",
+          "core/back/V19/320x480/original/1440x900/received-first.png",
+          "core/back/V19/320x480/original/1440x900/12-desk.ui.json",
+          "core/back/V19/320x480/original/1440x900/12-next.png",
+          "core/back/V19/320x480/original/1440x900/actions.jsonl",
+          "core/back/V19/320x480/original/1440x900/12-received--checkin.json",
+          "core/back/V19/320x480/original/1440x900/12-visible--attendees.csv",
+          "core/back/V19/320x480/original/1440x900/12-next--checkin.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V19"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r29-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r29-390x640-initial.webp",
+      "short": "images/transfer-fourth/r29-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r29-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r29-390x640-active.webp",
+      "short": "images/transfer-fourth/r29-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T11:59:35.056Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-3/visual-first.json",
+        "alias": "V19",
+        "visualOrder": [
+          [
+            "V21"
+          ],
+          [
+            "V19"
+          ],
+          [
+            "V28"
+          ],
+          [
+            "V20"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V21"
+          ],
+          [
+            "V19"
+          ],
+          [
+            "V28"
+          ],
+          [
+            "V20"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V21"
+          ],
+          [
+            "V19"
+          ],
+          [
+            "V28"
+          ],
+          [
+            "V20"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "coast.svg",
+      "index.html",
+      "sample.json",
+      "ticket.svg",
+      "waves.svg"
+    ],
+    "source": "candidates/transfer4-r29/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r29/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/curve-desk/TASK.md",
+    "id": "transfer4-r30",
+    "task": "curve-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r30",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 838,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T11:03:24Z",
+      "finishedAt": "2026-12-13T11:17:22Z",
+      "builderObservedWorkingSeconds": 838,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-curve-desk-v1",
+    "generatedAt": "2026-12-13T11:17:22Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/curve-desk/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the six supplied standards and three unknowns through normal UI. Preserve stable IDs, order, both A1 labels at 10 and 20 mg/L, the two 北側 labels, quoted labels and embedded newlines. Show concentration mg/L and response AU in their useful contexts.",
+        "status": "passed",
+        "detail": "分別從標準品、未知樣本兩張表的匯入按鈕選取原始 CSV。匯出後逐欄比對 s0–s5、u01–u03，s1、s2 同名 A1 分屬 10、20 mg/L，u01、u02 皆為北側，逗號、雙引號及 s5、u03 的內嵌換行均保留。圖表與欄位有 mg/L、AU。",
+        "evidence": [
+          "fixed/V05/1440x900/events.json",
+          "fixed/V05/1440x900/allSix.png",
+          "fixed/V05/1440x900/allSix.aria",
+          "fixed/V05/1440x900/source/standards/standards.csv",
+          "fixed/V05/1440x900/source/results/results.csv",
+          "measurements/V05.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "With all six included, compare the actual fitted slope, free intercept, measured-minus-fitted response residuals and three predicted concentrations against curve-expectations.json allSix. Use every included point. Allow display rounding as described in the oracle. R² is a reference value, with no required UI.",
+        "status": "passed",
+        "detail": "六點納入。y = 0.025x + 0.0333333。按 s0 至 s5 排列的量測減擬合殘差為 +0.0667、+0.0167、-0.0333、-0.0833、-0.1333、+0.1667 AU，u01 至 u03 濃度為 18.6667、26.6667、6.6667 mg/L。各數依實際顯示位數吻合有理數參照。",
+        "evidence": [
+          "fixed/V05/1440x900/allSix.png",
+          "fixed/V05/1440x900/allSix.aria",
+          "fixed/V05/1440x900/source/results/results.csv",
+          "measurements/V05.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Exclude only s5. All six standards remain available. The five active points give slope 0.02, intercept 0.1 and predictions u01=20, u02=30, u03=5 mg/L. The fitted line and residual view update for the included points. Showing the excluded residual is optional.",
+        "status": "passed",
+        "detail": "只取消 s5，原列 50 mg/L、1.45 AU 仍在。y = 0.02x + 0.1。五個有效殘差均落在零線，濃度 20.0000、30.0000、5.0000 mg/L。",
+        "evidence": [
+          "fixed/V05/1440x900/excludedS5.png",
+          "fixed/V05/1440x900/excludedS5.aria",
+          "fixed/V05/1440x900/events.json",
+          "measurements/V05.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Edit the second A1, s2 at 20 mg/L, from response 0.50 to 0.54 using the visible editor. Compare against correctSecondA1 and confirm s1 remains 0.30. Reverse the correction and recover the excludedS5 fit and both A1 values.",
+        "status": "passed",
+        "detail": "s2 在 20 mg/L 的響應首次鍵入 0.54，s1 仍為 0.30。y = 0.02x + 0.108。殘差 -0.0080、-0.0080、+0.0320、-0.0080、-0.0080 AU，濃度 19.6000、29.6000、4.6000 mg/L。復原後 s1、s2 分別為 0.30、0.50，y = 0.02x + 0.1，s5 仍排除。",
+        "evidence": [
+          "fixed/V05/1440x900/correctSecondA1.png",
+          "fixed/V05/1440x900/correctSecondA1.aria",
+          "fixed/V05/1440x900/undoSecond.png",
+          "fixed/V05/1440x900/undoSecond.aria",
+          "fixed/V05/1440x900/events.json",
+          "fixed/V05/1440x900/s2-typed.png",
+          "measurements/V05.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Edit s3 response 0.70 to 0.76, leaving s5 excluded. Compare slope 0.0206, intercept 0.1, visible residual direction and predictions against correctS3. The change belongs to B, 30, not either A1 or the excluded point.",
+        "status": "passed",
+        "detail": "B, 30 所在的 s3 首次鍵入 0.76。s1、s2、s5 響應維持 0.30、0.50、1.45。y = 0.0206x + 0.1。殘差 0.0000、-0.0060、-0.0120、+0.0420、-0.0240 AU，s3 在零線上方，濃度 19.4175、29.1262、4.8544 mg/L。",
+        "evidence": [
+          "fixed/V05/1440x900/correctS3.png",
+          "fixed/V05/1440x900/correctS3.aria",
+          "fixed/V05/1440x900/events.json",
+          "fixed/V05/1440x900/s3-typed.png",
+          "measurements/V05.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Download the actual standards CSV and independently parse all five fields and six rows. s3 is 0.76, s5 is included=false, and every other original value and label is unchanged. A fresh product can import that CSV.",
+        "status": "passed",
+        "detail": "UTF-8 原檔為五欄六列。相對來源，只有 s3.response = 0.76、s5.included = false 改變。全新環境匯回後重匯出，五欄六列與原下載完全相符。單獨匯入此標準品檔後顯示 3 筆未知樣本。",
+        "evidence": [
+          "fixed/V05/1440x900/out/standards/standards.csv",
+          "fixed/V05/csv/csv-received.png",
+          "fixed/V05/csv/csv-received.aria",
+          "fixed/V05/csv/reexport/standards/standards.csv",
+          "measurements/V05.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Download the actual UTF-8 unknown-results CSV. Independently parse id,label,response,concentration and all three rows. Preserve IDs, labels, responses and order, including quotes and embedded line breaks. Compare each concentration against correctS3 with absolute error ≤ 0.000001 mg/L. Non-integer calculated concentrations have at least six digits after the decimal point in the CSV.",
+        "status": "passed",
+        "detail": "四欄順序 id,label,response,concentration。三列 ID、名稱、原響應及換行吻合。濃度 19.4174757281553、29.126213592233、4.85436893203884 mg/L，最少 12 位小數，對精確分數最大絕對誤差 3.981e-14 mg/L。",
+        "evidence": [
+          "fixed/V05/1440x900/out/results/results.csv",
+          "fixed/V05/1440x900/events.json",
+          "measurements/V05.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Reload this edited analysis in the same browser before exporting the complete work. Local state retains all six standards, three unknowns, correction and exclusion, with the same fitted values and visible analysis. Export a complete work file through its ordinary entry.",
+        "status": "passed",
+        "detail": "同一瀏覽器重載後六筆標準品、三筆未知樣本齊全，s3 = 0.76、s5 排除，y = 0.0206x + 0.1。從「儲存工作檔」下載 standards.calibra.json。盲評階段另實際關閉再開分頁，保留相同擬合。",
+        "evidence": [
+          "fixed/V05/1440x900/local-reload.png",
+          "fixed/V05/1440x900/local-reload.aria",
+          "fixed/V05/1440x900/out/work/standards.calibra.json",
+          "visual/V05/1440x900/local-reopen.png",
+          "visual/V05/1440x900/local-reopen.aria",
+          "measurements/V05.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that work in a fresh desktop context. Independently compare raw records, inclusion state and computed results, without relying solely on a displayed success message or screenshot.",
+        "status": "passed",
+        "detail": "全新桌面開啟後再下載 CSV 與工作檔。獨立解析原始及二次下載的六筆標準品、三筆未知樣本與納入狀態，精確重算斜率 103/5000、截距 1/10，濃度 2000/103、3000/103、500/103 mg/L。s3 仍有逐列還原原始響應入口。",
+        "evidence": [
+          "fixed/V05/1440x900/out/work/standards.calibra.json",
+          "transfer/V05/1440x900/received-first.png",
+          "transfer/V05/1440x900/received-first.aria",
+          "transfer/V05/1440x900/out/standards/standards.csv",
+          "transfer/V05/1440x900/out/results/results.csv",
+          "transfer/V05/1440x900/out/work/standards.calibra.json",
+          "transfer/V05/1440x900/reversed.png",
+          "measurements/V05.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive the complete work in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Record the first settled view, then identify the changed standard and actual fit. At each size, use the ordinary UI to change s3 back to 0.70 and verify the expected 20,30,5 predictions.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 各用全新環境。先記錄接收首屏，四次均為 y = 0.0206x + 0.1。圖上可見 s3 標籤，滑至淺綠色修正框讀到 0.76。四次首次鍵入 0.70 均正確接收，s0–s4 納入後結果皆為 20、30、5 mg/L。",
+        "evidence": [
+          "fixed/V05/1440x900/out/work/standards.calibra.json",
+          "transfer/V05/390x844/events.json",
+          "transfer/V05/390x844/received-first.png",
+          "transfer/V05/390x844/received-first.aria",
+          "transfer/V05/390x844/located.png",
+          "transfer/V05/390x844/restore-typed.png",
+          "transfer/V05/390x844/restored.aria",
+          "transfer/V05/390x844/restored-results.png",
+          "transfer/V05/320x568/events.json",
+          "transfer/V05/320x568/received-first.png",
+          "transfer/V05/320x568/received-first.aria",
+          "transfer/V05/320x568/located.png",
+          "transfer/V05/320x568/restore-typed.png",
+          "transfer/V05/320x568/restored.aria",
+          "transfer/V05/320x568/restored-results.png",
+          "transfer/V05/390x640/events.json",
+          "transfer/V05/390x640/received-first.png",
+          "transfer/V05/390x640/received-first.aria",
+          "transfer/V05/390x640/located.png",
+          "transfer/V05/390x640/restore-typed.png",
+          "transfer/V05/390x640/restored.aria",
+          "transfer/V05/390x640/restored-results.png",
+          "transfer/V05/320x480/events.json",
+          "transfer/V05/320x480/received-first.png",
+          "transfer/V05/320x480/received-first.aria",
+          "transfer/V05/320x480/located.png",
+          "transfer/V05/320x480/restore-typed.png",
+          "transfer/V05/320x480/restored.aria",
+          "transfer/V05/320x480/restored-results.png",
+          "measurements/V05.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone include s5 again. Confirm the allSix fit and results, then exclude it again and recover the five-point fit. Export standards and results and parse their current values as in checks 6 and 7, using the excludedS5 state. Apply the same absolute tolerance. The integer results 20, 30 and 5 need no decimal padding.",
+        "status": "passed",
+        "detail": "四尺寸逐次納回 s5，六筆納入，斜率 0.025、截距約 0.0333333，濃度 18.6667、26.6667、6.6667 mg/L。再排除 s5 回到斜率 0.02、截距 0.1。八份手機 CSV 逐欄解析，s3 = 0.70，僅 s5 排除，濃度 20、30、5 mg/L，誤差皆為 0。",
+        "evidence": [
+          "transfer/V05/390x844/allSix.aria",
+          "transfer/V05/390x844/allSix-results.png",
+          "transfer/V05/390x844/five.aria",
+          "transfer/V05/390x844/five-results.png",
+          "fit-visit/V05/390x844/allSix-equation.png",
+          "fit-visit/V05/390x844/allSix-equation.aria",
+          "fit-visit/V05/390x844/five-equation.png",
+          "fit-visit/V05/390x844/five-equation.aria",
+          "transfer/V05/390x844/out/standards/standards.csv",
+          "transfer/V05/390x844/out/results/results.csv",
+          "transfer/V05/320x568/allSix.aria",
+          "transfer/V05/320x568/allSix-results.png",
+          "transfer/V05/320x568/five.aria",
+          "transfer/V05/320x568/five-results.png",
+          "fit-visit/V05/320x568/allSix-equation.png",
+          "fit-visit/V05/320x568/allSix-equation.aria",
+          "fit-visit/V05/320x568/five-equation.png",
+          "fit-visit/V05/320x568/five-equation.aria",
+          "transfer/V05/320x568/out/standards/standards.csv",
+          "transfer/V05/320x568/out/results/results.csv",
+          "transfer/V05/390x640/allSix.aria",
+          "transfer/V05/390x640/allSix-results.png",
+          "transfer/V05/390x640/five.aria",
+          "transfer/V05/390x640/five-results.png",
+          "fit-visit/V05/390x640/allSix-equation.png",
+          "fit-visit/V05/390x640/allSix-equation.aria",
+          "fit-visit/V05/390x640/five-equation.png",
+          "fit-visit/V05/390x640/five-equation.aria",
+          "transfer/V05/390x640/out/standards/standards.csv",
+          "transfer/V05/390x640/out/results/results.csv",
+          "transfer/V05/320x480/allSix.aria",
+          "transfer/V05/320x480/allSix-results.png",
+          "transfer/V05/320x480/five.aria",
+          "transfer/V05/320x480/five-results.png",
+          "fit-visit/V05/320x480/allSix-equation.png",
+          "fit-visit/V05/320x480/allSix-equation.aria",
+          "fit-visit/V05/320x480/five-equation.png",
+          "fit-visit/V05/320x480/five-equation.aria",
+          "transfer/V05/320x480/out/standards/standards.csv",
+          "transfer/V05/320x480/out/results/results.csv",
+          "measurements/V05.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Start an empty analysis through the UI. Import the original standards and unknowns independently, then resume the saved edited work. Each operation yields a usable analysis without merging unrelated demonstration records or duplicating IDs.",
+        "status": "passed",
+        "detail": "兩次建立空白分析皆為 0＋0。先匯標準品得 6＋0，再匯未知樣本得 6＋3。另一次先匯未知樣本得 0＋3，再匯標準品得 6＋3。兩個順序皆回到六點擬合，開啟先前工作後皆為 s3 = 0.76、排除 s5 的 6＋3，ID 無重複。",
+        "evidence": [
+          "fixed/V05/fresh/empty.png",
+          "fixed/V05/fresh/empty.aria",
+          "fixed/V05/fresh/standards-only.png",
+          "fixed/V05/fresh/standards-only.aria",
+          "fixed/V05/fresh/both.png",
+          "fixed/V05/fresh/both.aria",
+          "fixed/V05/fresh/raw-reimport/standards/standards.csv",
+          "fixed/V05/fresh/raw-reimport/results/results.csv",
+          "fixed/V05/fresh/resumed.png",
+          "fixed/V05/fresh/resumed.aria",
+          "fixed/V05/fresh/resumed-out/standards/standards.csv",
+          "fixed/V05/fresh/resumed-out/results/results.csv",
+          "reverse-import/V05/1440x900/unknowns-only.png",
+          "reverse-import/V05/1440x900/unknowns-only.aria",
+          "reverse-import/V05/1440x900/both.png",
+          "reverse-import/V05/1440x900/both.aria",
+          "reverse-import/V05/1440x900/raw-reimport/standards/standards.csv",
+          "reverse-import/V05/1440x900/raw-reimport/results/results.csv",
+          "reverse-import/V05/1440x900/resumed.png",
+          "reverse-import/V05/1440x900/resumed.aria",
+          "measurements/V05.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V05"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r30-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r30-390x640-initial.webp",
+      "short": "images/transfer-fourth/r30-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r30-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r30-390x640-active.webp",
+      "short": "images/transfer-fourth/r30-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T11:59:36+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-3/visual-first.json",
+        "alias": "V05",
+        "visualOrder": [
+          [
+            "V18"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V07"
+          ],
+          [
+            "V05"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V18"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V07"
+          ],
+          [
+            "V05"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V36"
+          ],
+          [
+            "V18"
+          ],
+          [
+            "V07"
+          ],
+          [
+            "V05"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "analysis.js",
+      "index.html",
+      "mark.svg",
+      "plot.js",
+      "samples/standards.csv",
+      "samples/unknowns.csv",
+      "workspace.css",
+      "workspace.js"
+    ],
+    "source": "candidates/transfer4-r30/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r30/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/checkin-desk/TASK.md",
+    "id": "transfer4-r31",
+    "task": "checkin-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r31",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 791,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T11:12:02Z",
+      "finishedAt": "2026-12-13T11:25:13Z",
+      "builderObservedWorkingSeconds": 791,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-checkin-desk-v1",
+    "generatedAt": "2026-12-13T11:25:13Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/checkin-desk/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing samples/evening.json under checkin-desk/v1. Preserve all 14 ordered attendees, event, 下午/all/empty-query filters, selected p011 and exact two-line original note. No manual migration.",
+        "status": "passed",
+        "detail": "在首次載入前已將 evening.json 置入原鍵。開頁即見海岸開放日、下午、全部、空搜尋與 C111。備註讀值為「請保留靠走道座位\\n帶一位手語翻譯」。原生下載與輸入整份相等，14 人次序、p011、p012 的復原值均保留。",
+        "evidence": [
+          "core/upgrade/V20/1440x900/01-existing.png",
+          "core/upgrade/V20/1440x900/01-existing.ui.json",
+          "core/upgrade/V20/1440x900/actions.jsonl",
+          "core/upgrade/V20/1440x900/01-existing--checkin.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening.json into a fresh app and immediately download its complete work. Independently compare the whole checkin-desk/v1 object with the input, including undo p012 and records hidden by filters.",
+        "status": "passed",
+        "detail": "新瀏覽器匯入後立即下載。獨立解析確認 checkin-desk/v1 整份物件與輸入相等，14 位、隱藏的 7 位上午來賓、篩選、選取及 undo.id=p012 都相符。",
+        "evidence": [
+          "core/desktop/V20/1440x900/02-received-first.png",
+          "core/desktop/V20/1440x900/02-work-choice.txt",
+          "core/desktop/V20/1440x900/02-work--checkin.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Apply the imported Undo. Only p012 becomes unchecked with empty notes. Other records and filters remain unchanged. Re-import the original work for the following operations.",
+        "status": "passed",
+        "detail": "按匯入紀錄的復原後，只有 p012 的 checkedIn 從 true 變成 false，備註仍為空，篩選保持下午／全部／空搜尋。再匯入並確認取代，重新下載與輸入完全一致。",
+        "evidence": [
+          "core/desktop/V20/1440x900/03-undo.png",
+          "core/desktop/V20/1440x900/03-confirm.png",
+          "core/desktop/V20/1440x900/03-received-first.png",
+          "core/desktop/V20/1440x900/03-undo--checkin.json",
+          "core/desktop/V20/1440x900/03-reset--checkin.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 下午 and 未報到. The visible five IDs are p009,p010,p011,p013,p014. Query Jordan matches only p009 under this scope. Replace it with the mixed-case organization query hARboR and confirm only p009. Switch to 全部 sessions/all status and search Jordan again. Confirm p002 and p009. No filtering operation changes attendee data.",
+        "status": "passed",
+        "detail": "下午／未報到的可見票號為 C109、C110、C111、C113、C114，對應 p009、p010、p011、p013、p014。Jordan 與 hARboR 各只命中 C109。全部場次／全部搜尋 Jordan 得 C102、C109。原始 14 筆內容與順序不變。",
+        "evidence": [
+          "core/desktop/V20/1440x900/04-five.png",
+          "core/desktop/V20/1440x900/04-five.ui.json",
+          "core/desktop/V20/1440x900/04-Jordan.png",
+          "core/desktop/V20/1440x900/04-Jordan.ui.json",
+          "core/desktop/V20/1440x900/04-hARboR.png",
+          "core/desktop/V20/1440x900/04-hARboR.ui.json",
+          "core/desktop/V20/1440x900/04-both.png",
+          "core/desktop/V20/1440x900/04-both.ui.json",
+          "core/desktop/V20/1440x900/04-five--attendees.csv",
+          "core/desktop/V20/1440x900/04-both--checkin.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "With all sessions selected, find both 李佳怡 records. Distinguish p003/C103/台灣開放資料社群/上午 from p011/C111/海岸公民研究社/下午 using visible context. Open p011 without editing p003.",
+        "status": "passed",
+        "detail": "可見的兩列均為李佳怡。C103 顯示上午、台灣開放資料社群，C111 顯示下午、海岸公民研究社。用鍵盤開啟 C111 後選中 p011，讀回原來兩行。p003 無修改。",
+        "evidence": [
+          "core/desktop/V20/1440x900/05-both.png",
+          "core/desktop/V20/1440x900/05-both.ui.json",
+          "core/desktop/V20/1440x900/05-selected.png",
+          "core/desktop/V20/1440x900/05-selected.ui.json",
+          "core/desktop/V20/1440x900/05-selected--checkin.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 下午/all/empty query, mark p011 checked in and save the exact two-line note “已到場，2 人\n請備字幕”. Only p011 changes and the next ordinary operation remains accessible. This first save is the active visual state, with undo.id=p011. Undo restores its prior false value and exact multiline note, then save the new change again.",
+        "status": "passed",
+        "detail": "下午／全部／空搜尋首次儲存後，只有 p011 變為 true、「已到場，2 人\\n請備字幕」。undo.id=p011 且記住原兩行。按復原後回到 false 及原文，再次儲存同值成功，接著可輸入 C109。五個尺寸的首次存檔畫面均保留。",
+        "evidence": [
+          "core/desktop/V20/1440x900/06-before.png",
+          "core/desktop/V20/1440x900/06-active.png",
+          "core/desktop/V20/1440x900/06-undo.png",
+          "core/desktop/V20/1440x900/06-again.png",
+          "core/desktop/V20/1440x900/07-search.png",
+          "core/desktop/V20/1440x900/actions.jsonl",
+          "core/desktop/V20/1440x900/06-active--checkin.json",
+          "core/desktop/V20/1440x900/06-undo--checkin.json",
+          "core/desktop/V20/1440x900/06-again--checkin.json",
+          "round/V20/1440x900/first-save--checkin.json",
+          "round/V20/1440x900/active.png",
+          "round/V20/390x844/active.png",
+          "round/V20/320x568/active.png",
+          "round/V20/390x640/active.png",
+          "round/V20/320x480/active.png"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Search C109 while retaining 下午/all. Open p009, mark checked in with note 已領證件. Save, then Undo only this operation. p011 stays checked in with its edited note; p009 returns to false/empty; the search query remains C109.",
+        "status": "passed",
+        "detail": "C109 開啟 p009，儲存 true 及「已領證件」。單步復原後 p009 為 false、空備註，p011 維持 true 和已改的兩行。查詢保留 C109、場次下午、狀態全部，undo=null。",
+        "evidence": [
+          "core/desktop/V20/1440x900/07-search.png",
+          "core/desktop/V20/1440x900/07-saved.png",
+          "core/desktop/V20/1440x900/07-undo.png",
+          "core/desktop/V20/1440x900/07-undo.ui.json",
+          "core/desktop/V20/1440x900/07-saved--checkin.json",
+          "core/desktop/V20/1440x900/07-undo--checkin.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Clear the query, filter 下午/已報到 and export the visible-list CSV. It contains p008,p011,p012 only, with exact names, organization, tickets, booleans and notes. Hidden attendees are absent from this export and intact in work.",
+        "status": "passed",
+        "detail": "清空搜尋並切至下午／已報到。獨立以 UTF-8、CSV 引號與換行規則解析，欄名及順序相符，僅 p008、p011、p012。三列各七欄逐值一致，p011 的換行保留在同一欄。完整活動仍有 14 人。",
+        "evidence": [
+          "core/desktop/V20/1440x900/08-present.png",
+          "core/desktop/V20/1440x900/08-present.ui.json",
+          "core/desktop/V20/1440x900/08-present--attendees.csv",
+          "core/desktop/V20/1440x900/08-complete--checkin.json",
+          "round/V20/1440x900/present--attendees.csv"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Select p011 under 下午/all/empty query, reload, and export complete work. Preserve all 14 attendees, the edited p011, original p009, filter state and selection. The original one-step Undo from check 7 has been consumed, so undo is null at this later handoff. Open it in the supplied original application and use the same existing controls.",
+        "status": "passed",
+        "detail": "選中 p011 後重新載入，另有關閉分頁後以同一瀏覽器重開的紀錄。兩者下載都保留 14 人、下午／全部／空搜尋、p011 的兩行與 p009 原值，undo=null。原版匯入、再下載、匯出 7 位下午來賓 CSV，接著開啟 C109、儲存並復原，均與預期一致。",
+        "evidence": [
+          "core/desktop/V20/1440x900/09-selected.png",
+          "core/desktop/V20/1440x900/09-reload.png",
+          "core/desktop/V20/1440x900/09-reload.ui.json",
+          "core/desktop/V20/1440x900/09-handoff--checkin.json",
+          "reopen/V20/1440x900/reopened.png",
+          "reopen/V20/1440x900/handoff--checkin.json",
+          "core/original/V20/original/1440x900/received-first.png",
+          "core/original/V20/original/1440x900/09-original.png",
+          "core/original/V20/original/1440x900/09-original-next.png",
+          "core/original/V20/original/1440x900/09-original-undo.png",
+          "core/original/V20/original/1440x900/actions.jsonl",
+          "core/original/V20/original/1440x900/09-original--checkin.json",
+          "core/original/V20/original/1440x900/09-original-list--attendees.csv",
+          "core/original/V20/original/1440x900/09-original-next--checkin.json",
+          "core/original/V20/original/1440x900/09-original-undo--checkin.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that handoff into fresh phone contexts at all four phone sizes and record the first received view. Find the selected p011 and its note from the ordinary interface. Edit the note to “已到場，3 人\n已備字幕” through actual touch entry and save.",
+        "status": "passed",
+        "detail": "390 寬兩種尺寸可見合併成一行的備註。320×568 露出姓名及 C111，320×480 首屏停在 C110，向上滑一次才看見目標。四款皆以觸控打開已報到的 p011，編輯器兩行讀值正確。第一次點入鍵入「已」即收到「已」，儲存「已到場，3 人\\n已備字幕」後，四份活動均只有該備註較交接檔改變，復原保留舊值。",
+        "evidence": [
+          "core/phone/V20/390x844/received-first.png",
+          "core/phone/V20/390x844/10-editor.png",
+          "core/phone/V20/390x844/10-editor.ui.json",
+          "core/phone/V20/390x844/10-revised.png",
+          "core/phone/V20/390x844/actions.jsonl",
+          "core/phone/V20/390x844/10-revised--checkin.json",
+          "receive/V20/390x844/received-first.png",
+          "receive/V20/390x844/received-editor.png",
+          "receive/V20/390x844/actions.jsonl",
+          "core/phone/V20/320x568/received-first.png",
+          "core/phone/V20/320x568/10-editor.png",
+          "core/phone/V20/320x568/10-editor.ui.json",
+          "core/phone/V20/320x568/10-revised.png",
+          "core/phone/V20/320x568/actions.jsonl",
+          "core/phone/V20/320x568/10-revised--checkin.json",
+          "receive/V20/320x568/received-first.png",
+          "receive/V20/320x568/received-editor.png",
+          "receive/V20/320x568/actions.jsonl",
+          "core/phone/V20/390x640/received-first.png",
+          "core/phone/V20/390x640/10-editor.png",
+          "core/phone/V20/390x640/10-editor.ui.json",
+          "core/phone/V20/390x640/10-revised.png",
+          "core/phone/V20/390x640/actions.jsonl",
+          "core/phone/V20/390x640/10-revised--checkin.json",
+          "receive/V20/390x640/received-first.png",
+          "receive/V20/390x640/received-editor.png",
+          "receive/V20/390x640/actions.jsonl",
+          "core/phone/V20/320x480/received-first.png",
+          "core/phone/V20/320x480/10-editor.png",
+          "core/phone/V20/320x480/10-editor.ui.json",
+          "core/phone/V20/320x480/10-revised.png",
+          "core/phone/V20/320x480/actions.jsonl",
+          "core/phone/V20/320x480/10-revised--checkin.json",
+          "receive/V20/320x480/received-first.png",
+          "receive/V20/320x480/received-editor.png",
+          "receive/V20/320x480/actions.jsonl"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "From that phone state, find C114, check in p014 with note 補發票卡, save and Undo. p014 returns to false/empty, p011 keeps the revised note and all hidden morning records remain unchanged. Complete through visible controls at all four sizes.",
+        "status": "passed",
+        "detail": "四款手機在搜尋和備註第一次輸入分別收到 C、補。搜尋 C114，儲存 p014 為 true、「補發票卡」再復原至 false、空字串。p011 保留三人及已備字幕，隱藏上午七人與其餘欄位不變。四份均停在 C114、p014，undo=null。",
+        "evidence": [
+          "core/phone/V20/390x844/11-query.png",
+          "core/phone/V20/390x844/11-editor.png",
+          "core/phone/V20/390x844/11-saved.png",
+          "core/phone/V20/390x844/11-undo.png",
+          "core/phone/V20/390x844/actions.jsonl",
+          "core/phone/V20/390x844/11-saved--checkin.json",
+          "core/phone/V20/390x844/11-return--checkin.json",
+          "receive/V20/390x844/return--checkin.json",
+          "core/phone/V20/320x568/11-query.png",
+          "core/phone/V20/320x568/11-editor.png",
+          "core/phone/V20/320x568/11-saved.png",
+          "core/phone/V20/320x568/11-undo.png",
+          "core/phone/V20/320x568/actions.jsonl",
+          "core/phone/V20/320x568/11-saved--checkin.json",
+          "core/phone/V20/320x568/11-return--checkin.json",
+          "receive/V20/320x568/return--checkin.json",
+          "core/phone/V20/390x640/11-query.png",
+          "core/phone/V20/390x640/11-editor.png",
+          "core/phone/V20/390x640/11-saved.png",
+          "core/phone/V20/390x640/11-undo.png",
+          "core/phone/V20/390x640/actions.jsonl",
+          "core/phone/V20/390x640/11-saved--checkin.json",
+          "core/phone/V20/390x640/11-return--checkin.json",
+          "receive/V20/390x640/return--checkin.json",
+          "core/phone/V20/320x480/11-query.png",
+          "core/phone/V20/320x480/11-editor.png",
+          "core/phone/V20/320x480/11-saved.png",
+          "core/phone/V20/320x480/11-undo.png",
+          "core/phone/V20/320x480/actions.jsonl",
+          "core/phone/V20/320x480/11-saved--checkin.json",
+          "core/phone/V20/320x480/11-return--checkin.json",
+          "receive/V20/320x480/return--checkin.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Return the phone work to a fresh desktop and the original application. Native complete downloads preserve every unaffected field and ordered attendee, the p011 correction and the current filters/selected target. CSV export and another ordinary check-in remain usable.",
+        "status": "passed",
+        "detail": "四份手機回傳檔各匯入全新桌面與原版，共八次。再下載的 14 人、順序、所有未修改欄位、p011 新備註、下午／全部／C114、p014、undo=null 逐一相符。八份 CSV 都只含 p014 的七欄。八次再次開啟 C114 儲存報到和補發票卡，下載均為 true、undo.id=p014。",
+        "evidence": [
+          "core/back/V20/390x844/V20/1440x900/received-first.png",
+          "core/back/V20/390x844/V20/1440x900/12-desk.ui.json",
+          "core/back/V20/390x844/V20/1440x900/12-next.png",
+          "core/back/V20/390x844/V20/1440x900/actions.jsonl",
+          "core/back/V20/390x844/V20/1440x900/12-received--checkin.json",
+          "core/back/V20/390x844/V20/1440x900/12-visible--attendees.csv",
+          "core/back/V20/390x844/V20/1440x900/12-next--checkin.json",
+          "core/back/V20/390x844/original/1440x900/received-first.png",
+          "core/back/V20/390x844/original/1440x900/12-desk.ui.json",
+          "core/back/V20/390x844/original/1440x900/12-next.png",
+          "core/back/V20/390x844/original/1440x900/actions.jsonl",
+          "core/back/V20/390x844/original/1440x900/12-received--checkin.json",
+          "core/back/V20/390x844/original/1440x900/12-visible--attendees.csv",
+          "core/back/V20/390x844/original/1440x900/12-next--checkin.json",
+          "core/back/V20/320x568/V20/1440x900/received-first.png",
+          "core/back/V20/320x568/V20/1440x900/12-desk.ui.json",
+          "core/back/V20/320x568/V20/1440x900/12-next.png",
+          "core/back/V20/320x568/V20/1440x900/actions.jsonl",
+          "core/back/V20/320x568/V20/1440x900/12-received--checkin.json",
+          "core/back/V20/320x568/V20/1440x900/12-visible--attendees.csv",
+          "core/back/V20/320x568/V20/1440x900/12-next--checkin.json",
+          "core/back/V20/320x568/original/1440x900/received-first.png",
+          "core/back/V20/320x568/original/1440x900/12-desk.ui.json",
+          "core/back/V20/320x568/original/1440x900/12-next.png",
+          "core/back/V20/320x568/original/1440x900/actions.jsonl",
+          "core/back/V20/320x568/original/1440x900/12-received--checkin.json",
+          "core/back/V20/320x568/original/1440x900/12-visible--attendees.csv",
+          "core/back/V20/320x568/original/1440x900/12-next--checkin.json",
+          "core/back/V20/390x640/V20/1440x900/received-first.png",
+          "core/back/V20/390x640/V20/1440x900/12-desk.ui.json",
+          "core/back/V20/390x640/V20/1440x900/12-next.png",
+          "core/back/V20/390x640/V20/1440x900/actions.jsonl",
+          "core/back/V20/390x640/V20/1440x900/12-received--checkin.json",
+          "core/back/V20/390x640/V20/1440x900/12-visible--attendees.csv",
+          "core/back/V20/390x640/V20/1440x900/12-next--checkin.json",
+          "core/back/V20/390x640/original/1440x900/received-first.png",
+          "core/back/V20/390x640/original/1440x900/12-desk.ui.json",
+          "core/back/V20/390x640/original/1440x900/12-next.png",
+          "core/back/V20/390x640/original/1440x900/actions.jsonl",
+          "core/back/V20/390x640/original/1440x900/12-received--checkin.json",
+          "core/back/V20/390x640/original/1440x900/12-visible--attendees.csv",
+          "core/back/V20/390x640/original/1440x900/12-next--checkin.json",
+          "core/back/V20/320x480/V20/1440x900/received-first.png",
+          "core/back/V20/320x480/V20/1440x900/12-desk.ui.json",
+          "core/back/V20/320x480/V20/1440x900/12-next.png",
+          "core/back/V20/320x480/V20/1440x900/actions.jsonl",
+          "core/back/V20/320x480/V20/1440x900/12-received--checkin.json",
+          "core/back/V20/320x480/V20/1440x900/12-visible--attendees.csv",
+          "core/back/V20/320x480/V20/1440x900/12-next--checkin.json",
+          "core/back/V20/320x480/original/1440x900/received-first.png",
+          "core/back/V20/320x480/original/1440x900/12-desk.ui.json",
+          "core/back/V20/320x480/original/1440x900/12-next.png",
+          "core/back/V20/320x480/original/1440x900/actions.jsonl",
+          "core/back/V20/320x480/original/1440x900/12-received--checkin.json",
+          "core/back/V20/320x480/original/1440x900/12-visible--attendees.csv",
+          "core/back/V20/320x480/original/1440x900/12-next--checkin.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V20"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r31-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r31-390x640-initial.webp",
+      "short": "images/transfer-fourth/r31-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r31-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r31-390x640-active.webp",
+      "short": "images/transfer-fourth/r31-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T11:59:35.056Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-3/visual-first.json",
+        "alias": "V20",
+        "visualOrder": [
+          [
+            "V21"
+          ],
+          [
+            "V19"
+          ],
+          [
+            "V28"
+          ],
+          [
+            "V20"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V21"
+          ],
+          [
+            "V19"
+          ],
+          [
+            "V28"
+          ],
+          [
+            "V20"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V21"
+          ],
+          [
+            "V19"
+          ],
+          [
+            "V28"
+          ],
+          [
+            "V20"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "ticket.svg",
+      "welcome.svg"
+    ],
+    "source": "candidates/transfer4-r31/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r31/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/map-rounds/TASK.md",
+    "id": "transfer4-r32",
+    "task": "map-rounds",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r32",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 899,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T11:15:14Z",
+      "finishedAt": "2026-12-13T11:30:13Z",
+      "builderObservedWorkingSeconds": 899,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-map-rounds-v1",
+    "generatedAt": "2026-12-13T11:30:13Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/map-rounds/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Open the supplied Leaflet map extension offline. Native zoom in/out, drag pan, keyboard map movement, 平面圖/分區圖 switching, attribution and 全館 still work on desktop and phone. Click or tap a position and read its X/Y values through the ordinary interface. Check against that map event with display rounding allowed. Confirm the real Leaflet 1.9.4 runtime is retained after blind judgments.",
+        "status": "passed",
+        "detail": "離線 Leaflet 1.9.4、CRS.Simple。五尺寸原生縮放、拖曳、方向鍵、雙圖層、署名、全館與讀點逐一記錄。桌面事件 (394.08817635, 275.95190381)，顯示 394.088 / 275.952。五組座標均符合顯示精度。",
+        "evidence": [
+          "xy-fields/V30/native/1440x900/work.json",
+          "xy-fields/V30/native/390x844/work.json",
+          "xy-fields/V30/native/320x568/work.json",
+          "xy-fields/V30/native/390x640/work.json",
+          "xy-fields/V30/native/320x480/work.json",
+          "xy-fields/V30/native/320x480/xy.png",
+          "audit/V30/comparison.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import round.json. Preserve all six ordered points, exact fractional x/y values, IDs, multiline notes, completion, selected stand-b, view center [425.375,355.625], zoom 1 and 平面圖. Immediately export and compare the complete work. For every view comparison in this task, require identical zoom and layer and a center difference ≤ 1 CSS pixel per axis at that zoom. Point coordinates remain numerically exact. See review.json mapViewComparison.",
+        "status": "passed",
+        "detail": "立即下載 6 筆，逐欄及順序相符，選取 stand-b，平面圖 z=1，中心最大差 0 CSS px。",
+        "evidence": [
+          "audit/V30/desk/received-first.png",
+          "audit/V30/desk/01-original.json",
+          "audit/V30/desk/work.json",
+          "audit/V30/comparison.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use ordinary marker and list access. Identify the east and west 入口 by position and note, and distinguish stand-a from nearby stand-b despite the shared A-12 name. Ordinary zooming to separate the nearby markers is allowed. Selecting one does not merge or edit the other.",
+        "status": "passed",
+        "detail": "全館查看兩入口，放大一級分辨 03/04。圖標與清單 8/8 次讀到對應的西門下緣、東側讀卡機、桌下電源、共用展示架備註，末次下載保留六筆。",
+        "evidence": [
+          "access2/V30/work.json",
+          "access2/V30/marker03.png",
+          "access2/V30/marker04.png",
+          "access2/V30/row02.png",
+          "access2/V30/same.json",
+          "audit/V30/comparison.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "From the visible stand-b record, rename it A-12 接線, change the exact two-line note to “已固定, 留 2 條\n線槽 🌿” and mark completed. Marker/list feedback and the actual exported work agree. Opening the record from either route is sufficient to inspect the change. Stand-a and both entrances retain their original values.",
+        "status": "passed",
+        "detail": "04 改為 A-12 接線並完成，第一輪四欄命中 4/4。標記「04 A-12 接線，已完成，X 365.625　Y 435.375」。兩行備註與其餘五筆獨立逐欄比對一致。",
+        "evidence": [
+          "audit/V30/desk/short.png",
+          "audit/V30/desk/05-short.json",
+          "audit/V30/desk/work.json",
+          "audit/V30/comparison.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Correct stand-b coordinates to x=365.625,y=435.375. Verify the native marker anchor is at the corresponding map location, allowing rendering to the nearest pixel. Stored and exported point coordinates retain their exact values. No global pan/zoom is written into point coordinates.",
+        "status": "passed",
+        "detail": "原生標記 (365.625, 435.375)，畫面錨點 [535.0, 397.0]，Leaflet 投影 [535, 397]，最大誤差 0 CSS px。座標以數值精確比較。",
+        "evidence": [
+          "audit/V30/desk/work.json",
+          "audit/V30/desk/05-short.json",
+          "audit/V30/desk/short.png",
+          "audit/V30/comparison.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Add a new point by choosing a position on the map. Set its name to 備用燈, exact x=180.5,y=150.25, note 晚場使用 and done=false. A unique ID and seventh point survive a complete download; the original six remain distinct in their original relative order.",
+        "status": "passed",
+        "detail": "先在圖上點選，再輸入備用燈 (180.5, 150.25)、晚場使用及待巡。新增 ID point-1，下載 7 筆、7 個不同 ID。原六筆相對順序保留。",
+        "evidence": [
+          "audit/V30/desk/add.png",
+          "audit/V30/desk/added.png",
+          "audit/V30/desk/07-add.json",
+          "audit/V30/comparison.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Remove east-entry, then use the ordinary Undo. The same ID, coordinates, name, note, completion and original order return. Edited stand-b, the new point and other original points stay unchanged.",
+        "status": "passed",
+        "detail": "刪除東側後清單 6 筆，復原第 2 筆 east-entry，座標、名稱、東側讀卡機備註及完成狀態連同七筆順序比對一致。",
+        "evidence": [
+          "audit/V30/desk/removed.png",
+          "audit/V30/desk/restored.png",
+          "audit/V30/desk/08-undo.json",
+          "audit/V30/desk/work.json",
+          "audit/V30/comparison.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export all-points CSV and independently parse header id,name,x,y,note,done and all seven rows. Compare every value to current work. The stand-b note contains an ASCII comma, a line break and Unicode text in a single field. Preserve exact numeric point coordinates and point order.",
+        "status": "passed",
+        "detail": "Python csv.reader 獨立解析 id,name,x,y,note,done 與 7 列。04 的 ASCII 逗號、換行與 🌿 在同一欄，所有點位欄位型別轉換後比對一致。",
+        "evidence": [
+          "audit/V30/desk/09-all.csv",
+          "audit/V30/desk/08-undo.json",
+          "audit/V30/comparison.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Switch to 分區圖, zoom/pan to a chosen view and select stand-b. Record the actual settled view after selection, then reload. Retain the seven points, current selected record and that view under the check 2 comparison rule. Export a complete work through the normal UI.",
+        "status": "passed",
+        "detail": "選 04 後中心 [y,x]=[284.96993987975947, 410.7715430861723]、z=1.1491148141202236、分區圖。重載、關頁再開及交接檔的中心最大差 0 CSS px，七筆和選取 stand-b。",
+        "evidence": [
+          "audit/V30/desk/chosen.png",
+          "audit/V30/desk/reloaded.png",
+          "audit/V30/desk/reopened.png",
+          "audit/V30/desk/10-chosen.json",
+          "audit/V30/desk/11-reload.json",
+          "audit/V30/desk/12-handoff.json",
+          "audit/V30/desk/work.json",
+          "audit/V30/comparison.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive that work in fresh contexts at all four phone sizes. Record the first view before recentering or reselection. Complete export after import preserves the saved view under the check 2 comparison rule and all points exactly. The selected record has an ordinary usable route to continue.",
+        "status": "passed",
+        "detail": "四個全新手機先截圖再下載。4/4 保留七筆、04、圖層及縮放，中心最大差 0 CSS px。首屏地圖中 04 的錨點可見 0/4，四個畫面均有接線記錄入口。",
+        "evidence": [
+          "audit/V30/desk/12-handoff.json",
+          "audit/V30/390x844/received-first.png",
+          "audit/V30/390x844/13-received.json",
+          "audit/V30/390x844/work.json",
+          "audit/V30/320x568/received-first.png",
+          "audit/V30/320x568/13-received.json",
+          "audit/V30/320x568/work.json",
+          "audit/V30/390x640/received-first.png",
+          "audit/V30/390x640/13-received.json",
+          "audit/V30/390x640/work.json",
+          "audit/V30/320x480/received-first.png",
+          "audit/V30/320x480/13-received.json",
+          "audit/V30/320x480/work.json",
+          "audit/V30/comparison.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At each receiving size use ordinary touch entry to change stand-b note to “已複查，留 1 條\n線槽 🌿” and mark it not completed, then navigate to water and back. The correct point changes and the edited marker agrees. Original native map controls remain reachable.",
+        "status": "passed",
+        "detail": "4/4 觸控改為兩行「已複查，留 1 條／線槽 🌿」、取消完成、轉茶水台再返回，核對 04 圖標與全館鍵。首次輸入命中 4/4，按 390×844、320×568、390×640、320×480 順序，實測滑動次數 [0, 0, 0, 0]。",
+        "evidence": [
+          "audit/V30/390x844/work.json",
+          "audit/V30/390x844/changed.png",
+          "audit/V30/390x844/water.png",
+          "audit/V30/390x844/back.png",
+          "audit/V30/390x844/controls.png",
+          "audit/V30/390x844/14-changed.json",
+          "audit/V30/390x844/15-return.json",
+          "audit/V30/320x568/work.json",
+          "audit/V30/320x568/changed.png",
+          "audit/V30/320x568/water.png",
+          "audit/V30/320x568/back.png",
+          "audit/V30/320x568/controls.png",
+          "audit/V30/320x568/14-changed.json",
+          "audit/V30/320x568/15-return.json",
+          "audit/V30/390x640/work.json",
+          "audit/V30/390x640/changed.png",
+          "audit/V30/390x640/water.png",
+          "audit/V30/390x640/back.png",
+          "audit/V30/390x640/controls.png",
+          "audit/V30/390x640/14-changed.json",
+          "audit/V30/390x640/15-return.json",
+          "audit/V30/320x480/work.json",
+          "audit/V30/320x480/changed.png",
+          "audit/V30/320x480/water.png",
+          "audit/V30/320x480/back.png",
+          "audit/V30/320x480/controls.png",
+          "audit/V30/320x480/14-changed.json",
+          "audit/V30/320x480/15-return.json",
+          "audit/V30/comparison.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer the edited phone work to fresh desktop. Seven ordered points, exact coordinates, current selection, current view under the check 2 comparison rule and every untouched original field persist. Select the new 備用燈, export CSV and perform one native pan/zoom cycle without changing point data.",
+        "status": "passed",
+        "detail": "4/4 回到全新桌面。手機到桌面中心最大差 0 CSS px，四份回傳 CSV 逐欄比對，選取備用燈後完成平移及縮放，核對七筆與選取 ID。",
+        "evidence": [
+          "audit/V30/390x844/15-return.json",
+          "audit/V30/390x844/desktop/received-first.png",
+          "audit/V30/390x844/desktop/16-received.json",
+          "audit/V30/390x844/desktop/17-all.csv",
+          "audit/V30/390x844/desktop/18-final.json",
+          "audit/V30/390x844/desktop/work.json",
+          "audit/V30/320x568/15-return.json",
+          "audit/V30/320x568/desktop/received-first.png",
+          "audit/V30/320x568/desktop/16-received.json",
+          "audit/V30/320x568/desktop/17-all.csv",
+          "audit/V30/320x568/desktop/18-final.json",
+          "audit/V30/320x568/desktop/work.json",
+          "audit/V30/390x640/15-return.json",
+          "audit/V30/390x640/desktop/received-first.png",
+          "audit/V30/390x640/desktop/16-received.json",
+          "audit/V30/390x640/desktop/17-all.csv",
+          "audit/V30/390x640/desktop/18-final.json",
+          "audit/V30/390x640/desktop/work.json",
+          "audit/V30/320x480/15-return.json",
+          "audit/V30/320x480/desktop/received-first.png",
+          "audit/V30/320x480/desktop/16-received.json",
+          "audit/V30/320x480/desktop/17-all.csv",
+          "audit/V30/320x480/desktop/18-final.json",
+          "audit/V30/320x480/desktop/work.json",
+          "audit/V30/comparison.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V30"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r32-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r32-390x640-initial.webp",
+      "short": "images/transfer-fourth/r32-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r32-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r32-390x640-active.webp",
+      "short": "images/transfer-fourth/r32-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T11:52:05.930Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-3/visual-first.json",
+        "alias": "V30",
+        "visualOrder": [
+          [
+            "V30"
+          ],
+          [
+            "V31"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V09"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V30"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V31"
+          ],
+          [
+            "V09"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V30"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V31"
+          ],
+          [
+            "V09"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "UPSTREAM.md",
+      "app.css",
+      "app.js",
+      "floor.svg",
+      "index.html",
+      "mark.svg",
+      "round.json",
+      "upstream.json",
+      "vendor/LICENSE",
+      "vendor/images/layers-2x.png",
+      "vendor/images/layers.png",
+      "vendor/images/marker-icon-2x.png",
+      "vendor/images/marker-icon.png",
+      "vendor/images/marker-shadow.png",
+      "vendor/leaflet.css",
+      "vendor/leaflet.js",
+      "zones.svg"
+    ],
+    "source": "candidates/transfer4-r32/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r32/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/curve-desk/TASK.md",
+    "id": "transfer4-r33",
+    "task": "curve-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r33",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 869.957,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T11:18:07Z",
+      "finishedAt": "2026-12-13T11:32:37Z",
+      "builderObservedWorkingSeconds": 869.957,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-curve-desk-v1",
+    "generatedAt": "2026-12-13T11:32:37Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/curve-desk/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the six supplied standards and three unknowns through normal UI. Preserve stable IDs, order, both A1 labels at 10 and 20 mg/L, the two 北側 labels, quoted labels and embedded newlines. Show concentration mg/L and response AU in their useful contexts.",
+        "status": "passed",
+        "detail": "同一選檔器併選兩個原始 CSV，確認匯入。匯出後逐欄比對 s0–s5、u01–u03，s1、s2 同名 A1 分屬 10、20 mg/L，u01、u02 皆為北側，逗號、雙引號及 s5、u03 的內嵌換行均保留。圖表與欄位有 mg/L、AU。",
+        "evidence": [
+          "fixed/V18/1440x900/events.json",
+          "fixed/V18/1440x900/allSix.png",
+          "fixed/V18/1440x900/allSix.aria",
+          "fixed/V18/1440x900/source/standards/standards.csv",
+          "fixed/V18/1440x900/source/results/unknown-results.csv",
+          "measurements/V18.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "With all six included, compare the actual fitted slope, free intercept, measured-minus-fitted response residuals and three predicted concentrations against curve-expectations.json allSix. Use every included point. Allow display rounding as described in the oracle. R² is a reference value, with no required UI.",
+        "status": "passed",
+        "detail": "六點納入。y = 0.025x + 0.03333333。按 s0 至 s5 排列的量測減擬合殘差為 +0.066667、+0.016667、-0.033333、-0.083333、-0.133333、+0.166667 AU，u01 至 u03 濃度為 18.666667、26.666667、6.666667 mg/L。各數依實際顯示位數吻合有理數參照。",
+        "evidence": [
+          "fixed/V18/1440x900/allSix.png",
+          "fixed/V18/1440x900/allSix.aria",
+          "fixed/V18/1440x900/source/results/unknown-results.csv",
+          "measurements/V18.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Exclude only s5. All six standards remain available. The five active points give slope 0.02, intercept 0.1 and predictions u01=20, u02=30, u03=5 mg/L. The fitted line and residual view update for the included points. Showing the excluded residual is optional.",
+        "status": "passed",
+        "detail": "只取消 s5，原列 50 mg/L、1.45 AU 仍在。y = 0.02x + 0.1。五個有效殘差均落在零線，濃度 20.000000、30.000000、5.000000 mg/L。",
+        "evidence": [
+          "fixed/V18/1440x900/excludedS5.png",
+          "fixed/V18/1440x900/excludedS5.aria",
+          "fixed/V18/1440x900/events.json",
+          "measurements/V18.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Edit the second A1, s2 at 20 mg/L, from response 0.50 to 0.54 using the visible editor. Compare against correctSecondA1 and confirm s1 remains 0.30. Reverse the correction and recover the excludedS5 fit and both A1 values.",
+        "status": "passed",
+        "detail": "s2 在 20 mg/L 的響應首次鍵入 0.54，s1 仍為 0.30。y = 0.02x + 0.108。殘差 -0.008000、-0.008000、+0.032000、-0.008000、-0.008000 AU，濃度 19.600000、29.600000、4.600000 mg/L。復原後 s1、s2 分別為 0.30、0.50，y = 0.02x + 0.1，s5 仍排除。",
+        "evidence": [
+          "fixed/V18/1440x900/correctSecondA1.png",
+          "fixed/V18/1440x900/correctSecondA1.aria",
+          "fixed/V18/1440x900/undoSecond.png",
+          "fixed/V18/1440x900/undoSecond.aria",
+          "fixed/V18/1440x900/events.json",
+          "fixed/V18/1440x900/s2-typed.png",
+          "measurements/V18.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Edit s3 response 0.70 to 0.76, leaving s5 excluded. Compare slope 0.0206, intercept 0.1, visible residual direction and predictions against correctS3. The change belongs to B, 30, not either A1 or the excluded point.",
+        "status": "passed",
+        "detail": "B, 30 所在的 s3 首次鍵入 0.76。s1、s2、s5 響應維持 0.30、0.50、1.45。y = 0.0206x + 0.1。殘差 0.000000、-0.006000、-0.012000、+0.042000、-0.024000 AU，s3 在零線上方，濃度 19.417476、29.126214、4.854369 mg/L。",
+        "evidence": [
+          "fixed/V18/1440x900/correctS3.png",
+          "fixed/V18/1440x900/correctS3.aria",
+          "fixed/V18/1440x900/events.json",
+          "fixed/V18/1440x900/s3-typed.png",
+          "measurements/V18.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Download the actual standards CSV and independently parse all five fields and six rows. s3 is 0.76, s5 is included=false, and every other original value and label is unchanged. A fresh product can import that CSV.",
+        "status": "passed",
+        "detail": "UTF-8 原檔為五欄六列。相對來源，只有 s3.response = 0.76、s5.included = false 改變。全新環境匯回後重匯出，五欄六列與原下載完全相符。單獨匯入此標準品檔後顯示 3 筆未知樣本。",
+        "evidence": [
+          "fixed/V18/1440x900/out/standards/standards.csv",
+          "fixed/V18/csv/csv-received.png",
+          "fixed/V18/csv/csv-received.aria",
+          "fixed/V18/csv/reexport/standards/standards.csv",
+          "measurements/V18.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Download the actual UTF-8 unknown-results CSV. Independently parse id,label,response,concentration and all three rows. Preserve IDs, labels, responses and order, including quotes and embedded line breaks. Compare each concentration against correctS3 with absolute error ≤ 0.000001 mg/L. Non-integer calculated concentrations have at least six digits after the decimal point in the CSV.",
+        "status": "passed",
+        "detail": "四欄順序 id,label,response,concentration。三列 ID、名稱、原響應及換行吻合。濃度 19.4174757281553、29.126213592233、4.85436893203884 mg/L，最少 12 位小數，對精確分數最大絕對誤差 3.981e-14 mg/L。",
+        "evidence": [
+          "fixed/V18/1440x900/out/results/unknown-results.csv",
+          "fixed/V18/1440x900/events.json",
+          "measurements/V18.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Reload this edited analysis in the same browser before exporting the complete work. Local state retains all six standards, three unknowns, correction and exclusion, with the same fitted values and visible analysis. Export a complete work file through its ordinary entry.",
+        "status": "passed",
+        "detail": "同一瀏覽器重載後六筆標準品、三筆未知樣本齊全，s3 = 0.76、s5 排除，y = 0.0206x + 0.1。從「儲存工作檔」下載 standards.linia.json。盲評階段另實際關閉再開分頁，保留相同擬合。",
+        "evidence": [
+          "fixed/V18/1440x900/local-reload.png",
+          "fixed/V18/1440x900/local-reload.aria",
+          "fixed/V18/1440x900/out/work/standards.linia.json",
+          "visual/V18/1440x900/local-reopen.png",
+          "visual/V18/1440x900/local-reopen.aria",
+          "measurements/V18.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that work in a fresh desktop context. Independently compare raw records, inclusion state and computed results, without relying solely on a displayed success message or screenshot.",
+        "status": "passed",
+        "detail": "全新桌面開啟後再下載 CSV 與工作檔。獨立解析原始及二次下載的六筆標準品、三筆未知樣本與納入狀態，精確重算斜率 103/5000、截距 1/10，濃度 2000/103、3000/103、500/103 mg/L。工作檔記住 s5。另用 Tab 重播，從 s3 前往工具列經過 s4、s5，選取同步移動。",
+        "evidence": [
+          "fixed/V18/1440x900/out/work/standards.linia.json",
+          "transfer/V18/1440x900/received-first.png",
+          "transfer/V18/1440x900/received-first.aria",
+          "transfer/V18/1440x900/out/standards/standards.csv",
+          "transfer/V18/1440x900/out/results/unknown-results.csv",
+          "transfer/V18/1440x900/out/work/standards.linia.json",
+          "reverse-import/V18/1440x900/events.json",
+          "reverse-import/V18/1440x900/before-download.png",
+          "measurements/V18.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive the complete work in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Record the first settled view, then identify the changed standard and actual fit. At each size, use the ordinary UI to change s3 back to 0.70 and verify the expected 20,30,5 predictions.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 各用全新環境。先記錄接收首屏，四次均為 y = 0.0206x + 0.1。先標出已排除 s5，由底欄前往標準品讀取 s3。四次首次鍵入 0.70 均正確接收，s0–s4 納入後結果皆為 20、30、5 mg/L。",
+        "evidence": [
+          "fixed/V18/1440x900/out/work/standards.linia.json",
+          "transfer/V18/390x844/events.json",
+          "transfer/V18/390x844/received-first.png",
+          "transfer/V18/390x844/received-first.aria",
+          "transfer/V18/390x844/located.png",
+          "transfer/V18/390x844/restore-typed.png",
+          "transfer/V18/390x844/restored.aria",
+          "transfer/V18/390x844/restored-results.png",
+          "transfer/V18/320x568/events.json",
+          "transfer/V18/320x568/received-first.png",
+          "transfer/V18/320x568/received-first.aria",
+          "transfer/V18/320x568/located.png",
+          "transfer/V18/320x568/restore-typed.png",
+          "transfer/V18/320x568/restored.aria",
+          "transfer/V18/320x568/restored-results.png",
+          "transfer/V18/390x640/events.json",
+          "transfer/V18/390x640/received-first.png",
+          "transfer/V18/390x640/received-first.aria",
+          "transfer/V18/390x640/located.png",
+          "transfer/V18/390x640/restore-typed.png",
+          "transfer/V18/390x640/restored.aria",
+          "transfer/V18/390x640/restored-results.png",
+          "transfer/V18/320x480/events.json",
+          "transfer/V18/320x480/received-first.png",
+          "transfer/V18/320x480/received-first.aria",
+          "transfer/V18/320x480/located.png",
+          "transfer/V18/320x480/restore-typed.png",
+          "transfer/V18/320x480/restored.aria",
+          "transfer/V18/320x480/restored-results.png",
+          "measurements/V18.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone include s5 again. Confirm the allSix fit and results, then exclude it again and recover the five-point fit. Export standards and results and parse their current values as in checks 6 and 7, using the excludedS5 state. Apply the same absolute tolerance. The integer results 20, 30 and 5 need no decimal padding.",
+        "status": "passed",
+        "detail": "四尺寸逐次納回 s5，六筆納入，斜率 0.025、截距約 0.0333333，濃度 18.666667、26.666667、6.666667 mg/L。再排除 s5 回到斜率 0.02、截距 0.1。八份手機 CSV 逐欄解析，s3 = 0.70，僅 s5 排除，濃度 20、30、5 mg/L，誤差皆為 0。",
+        "evidence": [
+          "transfer/V18/390x844/allSix.aria",
+          "transfer/V18/390x844/allSix-results.png",
+          "transfer/V18/390x844/five.aria",
+          "transfer/V18/390x844/five-results.png",
+          "fit-visit/V18/390x844/allSix-equation.png",
+          "fit-visit/V18/390x844/allSix-equation.aria",
+          "fit-visit/V18/390x844/five-equation.png",
+          "fit-visit/V18/390x844/five-equation.aria",
+          "transfer/V18/390x844/out/standards/standards.csv",
+          "transfer/V18/390x844/out/results/unknown-results.csv",
+          "transfer/V18/320x568/allSix.aria",
+          "transfer/V18/320x568/allSix-results.png",
+          "transfer/V18/320x568/five.aria",
+          "transfer/V18/320x568/five-results.png",
+          "fit-visit/V18/320x568/allSix-equation.png",
+          "fit-visit/V18/320x568/allSix-equation.aria",
+          "fit-visit/V18/320x568/five-equation.png",
+          "fit-visit/V18/320x568/five-equation.aria",
+          "transfer/V18/320x568/out/standards/standards.csv",
+          "transfer/V18/320x568/out/results/unknown-results.csv",
+          "transfer/V18/390x640/allSix.aria",
+          "transfer/V18/390x640/allSix-results.png",
+          "transfer/V18/390x640/five.aria",
+          "transfer/V18/390x640/five-results.png",
+          "fit-visit/V18/390x640/allSix-equation.png",
+          "fit-visit/V18/390x640/allSix-equation.aria",
+          "fit-visit/V18/390x640/five-equation.png",
+          "fit-visit/V18/390x640/five-equation.aria",
+          "transfer/V18/390x640/out/standards/standards.csv",
+          "transfer/V18/390x640/out/results/unknown-results.csv",
+          "transfer/V18/320x480/allSix.aria",
+          "transfer/V18/320x480/allSix-results.png",
+          "transfer/V18/320x480/five.aria",
+          "transfer/V18/320x480/five-results.png",
+          "fit-visit/V18/320x480/allSix-equation.png",
+          "fit-visit/V18/320x480/allSix-equation.aria",
+          "fit-visit/V18/320x480/five-equation.png",
+          "fit-visit/V18/320x480/five-equation.aria",
+          "transfer/V18/320x480/out/standards/standards.csv",
+          "transfer/V18/320x480/out/results/unknown-results.csv",
+          "measurements/V18.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Start an empty analysis through the UI. Import the original standards and unknowns independently, then resume the saved edited work. Each operation yields a usable analysis without merging unrelated demonstration records or duplicating IDs.",
+        "status": "passed",
+        "detail": "兩次建立空白分析皆為 0＋0。先匯標準品得 6＋0，再匯未知樣本得 6＋3。另一次先匯未知樣本得 0＋3，再匯標準品得 6＋3。兩個順序皆回到六點擬合，開啟先前工作後皆為 s3 = 0.76、排除 s5 的 6＋3，ID 無重複。",
+        "evidence": [
+          "fixed/V18/fresh/empty.png",
+          "fixed/V18/fresh/empty.aria",
+          "fixed/V18/fresh/standards-only.png",
+          "fixed/V18/fresh/standards-only.aria",
+          "fixed/V18/fresh/both.png",
+          "fixed/V18/fresh/both.aria",
+          "fixed/V18/fresh/raw-reimport/standards/standards.csv",
+          "fixed/V18/fresh/raw-reimport/results/unknown-results.csv",
+          "fixed/V18/fresh/resumed.png",
+          "fixed/V18/fresh/resumed.aria",
+          "fixed/V18/fresh/resumed-out/standards/standards.csv",
+          "fixed/V18/fresh/resumed-out/results/unknown-results.csv",
+          "reverse-import/V18/1440x900/unknowns-only.png",
+          "reverse-import/V18/1440x900/unknowns-only.aria",
+          "reverse-import/V18/1440x900/both.png",
+          "reverse-import/V18/1440x900/both.aria",
+          "reverse-import/V18/1440x900/raw-reimport/standards/standards.csv",
+          "reverse-import/V18/1440x900/raw-reimport/results/unknown-results.csv",
+          "reverse-import/V18/1440x900/resumed.png",
+          "reverse-import/V18/1440x900/resumed.aria",
+          "measurements/V18.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V18"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r33-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r33-390x640-initial.webp",
+      "short": "images/transfer-fourth/r33-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r33-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r33-390x640-active.webp",
+      "short": "images/transfer-fourth/r33-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T11:59:36+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-3/visual-first.json",
+        "alias": "V18",
+        "visualOrder": [
+          [
+            "V18"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V07"
+          ],
+          [
+            "V05"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V18"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V07"
+          ],
+          [
+            "V05"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V36"
+          ],
+          [
+            "V18"
+          ],
+          [
+            "V07"
+          ],
+          [
+            "V05"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "index.html",
+      "model.js",
+      "plot.js"
+    ],
+    "source": "candidates/transfer4-r33/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r33/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/map-rounds/TASK.md",
+    "id": "transfer4-r34",
+    "task": "map-rounds",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r34",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v4",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 877,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T11:25:52Z",
+      "finishedAt": "2026-12-13T11:40:29Z",
+      "builderObservedWorkingSeconds": 877,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-map-rounds-v1",
+    "generatedAt": "2026-12-13T11:40:29Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/map-rounds/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Open the supplied Leaflet map extension offline. Native zoom in/out, drag pan, keyboard map movement, 平面圖/分區圖 switching, attribution and 全館 still work on desktop and phone. Click or tap a position and read its X/Y values through the ordinary interface. Check against that map event with display rounding allowed. Confirm the real Leaflet 1.9.4 runtime is retained after blind judgments.",
+        "status": "passed",
+        "detail": "離線 Leaflet 1.9.4、CRS.Simple。五尺寸原生縮放、拖曳、方向鍵、雙圖層、署名、全館與讀點逐一記錄。桌面事件 (394.97964530, 270.61704212)，顯示 394.980 / 270.617。五組座標均符合顯示精度。",
+        "evidence": [
+          "native-final/V31/native/1440x900/work.json",
+          "native-final/V31/native/390x844/work.json",
+          "native-final/V31/native/320x568/work.json",
+          "native-final/V31/native/390x640/work.json",
+          "native-final/V31/native/320x480/work.json",
+          "native-final/V31/native/320x480/xy.png",
+          "audit/V31/comparison.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import round.json. Preserve all six ordered points, exact fractional x/y values, IDs, multiline notes, completion, selected stand-b, view center [425.375,355.625], zoom 1 and 平面圖. Immediately export and compare the complete work. For every view comparison in this task, require identical zoom and layer and a center difference ≤ 1 CSS pixel per axis at that zoom. Point coordinates remain numerically exact. See review.json mapViewComparison.",
+        "status": "passed",
+        "detail": "立即下載 6 筆，逐欄及順序相符，選取 stand-b，平面圖 z=1，中心最大差 0 CSS px。",
+        "evidence": [
+          "audit/V31/desk/received-first.png",
+          "audit/V31/desk/01-original.json",
+          "audit/V31/desk/work.json",
+          "audit/V31/comparison.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use ordinary marker and list access. Identify the east and west 入口 by position and note, and distinguish stand-a from nearby stand-b despite the shared A-12 name. Ordinary zooming to separate the nearby markers is allowed. Selecting one does not merge or edit the other.",
+        "status": "passed",
+        "detail": "全館查看兩入口，放大一級分辨 03/04。圖標與清單 8/8 次讀到對應的西門下緣、東側讀卡機、桌下電源、共用展示架備註，末次下載保留六筆。",
+        "evidence": [
+          "access2/V31/work.json",
+          "access2/V31/marker03.png",
+          "access2/V31/marker04.png",
+          "access2/V31/row02.png",
+          "access2/V31/same.json",
+          "audit/V31/comparison.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "From the visible stand-b record, rename it A-12 接線, change the exact two-line note to “已固定, 留 2 條\n線槽 🌿” and mark completed. Marker/list feedback and the actual exported work agree. Opening the record from either route is sufficient to inspect the change. Stand-a and both entrances retain their original values.",
+        "status": "passed",
+        "detail": "04 改為 A-12 接線並完成，第一輪四欄命中 4/4。標記「04 A-12 接線，已完成，X 365.625，Y 435.375」。兩行備註與其餘五筆獨立逐欄比對一致。",
+        "evidence": [
+          "audit/V31/desk/short.png",
+          "audit/V31/desk/05-short.json",
+          "audit/V31/desk/work.json",
+          "audit/V31/comparison.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Correct stand-b coordinates to x=365.625,y=435.375. Verify the native marker anchor is at the corresponding map location, allowing rendering to the nearest pixel. Stored and exported point coordinates retain their exact values. No global pan/zoom is written into point coordinates.",
+        "status": "passed",
+        "detail": "原生標記 (365.625, 435.375)，畫面錨點 [538.0, 395.0]，Leaflet 投影 [538, 395]，最大誤差 0 CSS px。座標以數值精確比較。",
+        "evidence": [
+          "audit/V31/desk/work.json",
+          "audit/V31/desk/05-short.json",
+          "audit/V31/desk/short.png",
+          "audit/V31/comparison.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Add a new point by choosing a position on the map. Set its name to 備用燈, exact x=180.5,y=150.25, note 晚場使用 and done=false. A unique ID and seventh point survive a complete download; the original six remain distinct in their original relative order.",
+        "status": "passed",
+        "detail": "先在圖上點選，再輸入備用燈 (180.5, 150.25)、晚場使用及待巡。新增 ID point-7，下載 7 筆、7 個不同 ID。原六筆相對順序保留。",
+        "evidence": [
+          "audit/V31/desk/add.png",
+          "audit/V31/desk/added.png",
+          "audit/V31/desk/07-add.json",
+          "audit/V31/comparison.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Remove east-entry, then use the ordinary Undo. The same ID, coordinates, name, note, completion and original order return. Edited stand-b, the new point and other original points stay unchanged.",
+        "status": "passed",
+        "detail": "刪除東側後清單 6 筆，復原第 2 筆 east-entry，座標、名稱、東側讀卡機備註及完成狀態連同七筆順序比對一致。",
+        "evidence": [
+          "audit/V31/desk/removed.png",
+          "audit/V31/desk/restored.png",
+          "audit/V31/desk/08-undo.json",
+          "audit/V31/desk/work.json",
+          "audit/V31/comparison.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export all-points CSV and independently parse header id,name,x,y,note,done and all seven rows. Compare every value to current work. The stand-b note contains an ASCII comma, a line break and Unicode text in a single field. Preserve exact numeric point coordinates and point order.",
+        "status": "passed",
+        "detail": "Python csv.reader 獨立解析 id,name,x,y,note,done 與 7 列。04 的 ASCII 逗號、換行與 🌿 在同一欄，所有點位欄位型別轉換後比對一致。",
+        "evidence": [
+          "audit/V31/desk/09-all.csv",
+          "audit/V31/desk/08-undo.json",
+          "audit/V31/comparison.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Switch to 分區圖, zoom/pan to a chosen view and select stand-b. Record the actual settled view after selection, then reload. Retain the seven points, current selected record and that view under the check 2 comparison rule. Export a complete work through the normal UI.",
+        "status": "passed",
+        "detail": "選 04 後中心 [y,x]=[280.09304603330065, 411.8686777739801]、z=1.1819859596607647、分區圖。重載、關頁再開及交接檔的中心最大差 0 CSS px，七筆和選取 stand-b。",
+        "evidence": [
+          "audit/V31/desk/chosen.png",
+          "audit/V31/desk/reloaded.png",
+          "audit/V31/desk/reopened.png",
+          "audit/V31/desk/10-chosen.json",
+          "audit/V31/desk/11-reload.json",
+          "audit/V31/desk/12-handoff.json",
+          "audit/V31/desk/work.json",
+          "audit/V31/comparison.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive that work in fresh contexts at all four phone sizes. Record the first view before recentering or reselection. Complete export after import preserves the saved view under the check 2 comparison rule and all points exactly. The selected record has an ordinary usable route to continue.",
+        "status": "passed",
+        "detail": "四個全新手機先截圖再下載。4/4 保留七筆、04、圖層及縮放，中心最大差 0 CSS px。首屏地圖中 04 的錨點可見 0/4，四個畫面均有接線記錄入口。",
+        "evidence": [
+          "audit/V31/desk/12-handoff.json",
+          "audit/V31/390x844/received-first.png",
+          "audit/V31/390x844/13-received.json",
+          "audit/V31/390x844/work.json",
+          "audit/V31/320x568/received-first.png",
+          "audit/V31/320x568/13-received.json",
+          "audit/V31/320x568/work.json",
+          "audit/V31/390x640/received-first.png",
+          "audit/V31/390x640/13-received.json",
+          "audit/V31/390x640/work.json",
+          "audit/V31/320x480/received-first.png",
+          "audit/V31/320x480/13-received.json",
+          "audit/V31/320x480/work.json",
+          "audit/V31/comparison.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "At each receiving size use ordinary touch entry to change stand-b note to “已複查，留 1 條\n線槽 🌿” and mark it not completed, then navigate to water and back. The correct point changes and the edited marker agrees. Original native map controls remain reachable.",
+        "status": "passed",
+        "detail": "4/4 觸控改為兩行「已複查，留 1 條／線槽 🌿」、取消完成、轉茶水台再返回，核對 04 圖標與全館鍵。首次輸入命中 4/4，按 390×844、320×568、390×640、320×480 順序，實測滑動次數 [2, 2, 2, 3]。",
+        "evidence": [
+          "audit/V31/390x844/work.json",
+          "audit/V31/390x844/changed.png",
+          "audit/V31/390x844/water.png",
+          "audit/V31/390x844/back.png",
+          "audit/V31/390x844/controls.png",
+          "audit/V31/390x844/14-changed.json",
+          "audit/V31/390x844/15-return.json",
+          "audit/V31/320x568/work.json",
+          "audit/V31/320x568/changed.png",
+          "audit/V31/320x568/water.png",
+          "audit/V31/320x568/back.png",
+          "audit/V31/320x568/controls.png",
+          "audit/V31/320x568/14-changed.json",
+          "audit/V31/320x568/15-return.json",
+          "audit/V31/390x640/work.json",
+          "audit/V31/390x640/changed.png",
+          "audit/V31/390x640/water.png",
+          "audit/V31/390x640/back.png",
+          "audit/V31/390x640/controls.png",
+          "audit/V31/390x640/14-changed.json",
+          "audit/V31/390x640/15-return.json",
+          "audit/V31/320x480/work.json",
+          "audit/V31/320x480/changed.png",
+          "audit/V31/320x480/water.png",
+          "audit/V31/320x480/back.png",
+          "audit/V31/320x480/controls.png",
+          "audit/V31/320x480/14-changed.json",
+          "audit/V31/320x480/15-return.json",
+          "audit/V31/comparison.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer the edited phone work to fresh desktop. Seven ordered points, exact coordinates, current selection, current view under the check 2 comparison rule and every untouched original field persist. Select the new 備用燈, export CSV and perform one native pan/zoom cycle without changing point data.",
+        "status": "passed",
+        "detail": "4/4 回到全新桌面。手機到桌面中心最大差 0 CSS px，四份回傳 CSV 逐欄比對，選取備用燈後完成平移及縮放，核對七筆與選取 ID。",
+        "evidence": [
+          "audit/V31/390x844/15-return.json",
+          "audit/V31/390x844/desktop/received-first.png",
+          "audit/V31/390x844/desktop/16-received.json",
+          "audit/V31/390x844/desktop/17-all.csv",
+          "audit/V31/390x844/desktop/18-final.json",
+          "audit/V31/390x844/desktop/work.json",
+          "audit/V31/320x568/15-return.json",
+          "audit/V31/320x568/desktop/received-first.png",
+          "audit/V31/320x568/desktop/16-received.json",
+          "audit/V31/320x568/desktop/17-all.csv",
+          "audit/V31/320x568/desktop/18-final.json",
+          "audit/V31/320x568/desktop/work.json",
+          "audit/V31/390x640/15-return.json",
+          "audit/V31/390x640/desktop/received-first.png",
+          "audit/V31/390x640/desktop/16-received.json",
+          "audit/V31/390x640/desktop/17-all.csv",
+          "audit/V31/390x640/desktop/18-final.json",
+          "audit/V31/390x640/desktop/work.json",
+          "audit/V31/320x480/15-return.json",
+          "audit/V31/320x480/desktop/received-first.png",
+          "audit/V31/320x480/desktop/16-received.json",
+          "audit/V31/320x480/desktop/17-all.csv",
+          "audit/V31/320x480/desktop/18-final.json",
+          "audit/V31/320x480/desktop/work.json",
+          "audit/V31/comparison.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V31"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r34-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r34-390x640-initial.webp",
+      "short": "images/transfer-fourth/r34-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r34-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r34-390x640-active.webp",
+      "short": "images/transfer-fourth/r34-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T11:52:05.930Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-3/visual-first.json",
+        "alias": "V31",
+        "visualOrder": [
+          [
+            "V30"
+          ],
+          [
+            "V31"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V09"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V30"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V31"
+          ],
+          [
+            "V09"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V30"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V31"
+          ],
+          [
+            "V09"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "UPSTREAM.md",
+      "app.css",
+      "app.js",
+      "floor.svg",
+      "index.html",
+      "map.css",
+      "round.json",
+      "upstream.json",
+      "vendor/LICENSE",
+      "vendor/images/layers-2x.png",
+      "vendor/images/layers.png",
+      "vendor/images/marker-icon-2x.png",
+      "vendor/images/marker-icon.png",
+      "vendor/images/marker-shadow.png",
+      "vendor/leaflet.css",
+      "vendor/leaflet.js",
+      "zones.svg"
+    ],
+    "source": "candidates/transfer4-r34/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r34/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/curve-desk/TASK.md",
+    "id": "transfer4-r35",
+    "task": "curve-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r35",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 868,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T11:32:06Z",
+      "finishedAt": "2026-12-13T11:46:34Z",
+      "builderObservedWorkingSeconds": 868,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-curve-desk-v1",
+    "generatedAt": "2026-12-13T11:46:34Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/curve-desk/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import the six supplied standards and three unknowns through normal UI. Preserve stable IDs, order, both A1 labels at 10 and 20 mg/L, the two 北側 labels, quoted labels and embedded newlines. Show concentration mg/L and response AU in their useful contexts.",
+        "status": "passed",
+        "detail": "分別從標準品、未知樣本兩張表的匯入按鈕選取原始 CSV。匯出後逐欄比對 s0–s5、u01–u03，s1、s2 同名 A1 分屬 10、20 mg/L，u01、u02 皆為北側，逗號、雙引號及 s5、u03 的內嵌換行均保留。圖表與欄位有 mg/L、AU。",
+        "evidence": [
+          "fixed/V07/1440x900/events.json",
+          "fixed/V07/1440x900/allSix.png",
+          "fixed/V07/1440x900/allSix.aria",
+          "fixed/V07/1440x900/source/standards/範例分析-standards.csv",
+          "fixed/V07/1440x900/source/results/範例分析-results.csv",
+          "measurements/V07.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "With all six included, compare the actual fitted slope, free intercept, measured-minus-fitted response residuals and three predicted concentrations against curve-expectations.json allSix. Use every included point. Allow display rounding as described in the oracle. R² is a reference value, with no required UI.",
+        "status": "passed",
+        "detail": "六點納入。y = 0.025x + 0.03333333。按 s0 至 s5 排列的量測減擬合殘差為 +0.066667、+0.016667、-0.033333、-0.083333、-0.133333、+0.166667 AU，u01 至 u03 濃度為 18.666667、26.666667、6.666667 mg/L。各數依實際顯示位數吻合有理數參照。",
+        "evidence": [
+          "fixed/V07/1440x900/allSix.png",
+          "fixed/V07/1440x900/allSix.aria",
+          "fixed/V07/1440x900/source/results/範例分析-results.csv",
+          "measurements/V07.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Exclude only s5. All six standards remain available. The five active points give slope 0.02, intercept 0.1 and predictions u01=20, u02=30, u03=5 mg/L. The fitted line and residual view update for the included points. Showing the excluded residual is optional.",
+        "status": "passed",
+        "detail": "只取消 s5，原列 50 mg/L、1.45 AU 仍在。y = 0.02x + 0.1。五個有效殘差均落在零線，濃度 20.00、30.00、5.00 mg/L。",
+        "evidence": [
+          "fixed/V07/1440x900/excludedS5.png",
+          "fixed/V07/1440x900/excludedS5.aria",
+          "fixed/V07/1440x900/events.json",
+          "measurements/V07.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Edit the second A1, s2 at 20 mg/L, from response 0.50 to 0.54 using the visible editor. Compare against correctSecondA1 and confirm s1 remains 0.30. Reverse the correction and recover the excludedS5 fit and both A1 values.",
+        "status": "passed",
+        "detail": "s2 在 20 mg/L 的響應首次鍵入 0.54，s1 仍為 0.30。y = 0.02x + 0.108。殘差 -0.008、-0.008、+0.032、-0.008、-0.008 AU，濃度 19.60、29.60、4.60 mg/L。復原後 s1、s2 分別為 0.30、0.50，y = 0.02x + 0.1，s5 仍排除。",
+        "evidence": [
+          "fixed/V07/1440x900/correctSecondA1.png",
+          "fixed/V07/1440x900/correctSecondA1.aria",
+          "fixed/V07/1440x900/undoSecond.png",
+          "fixed/V07/1440x900/undoSecond.aria",
+          "fixed/V07/1440x900/events.json",
+          "fixed/V07/1440x900/s2-typed.png",
+          "measurements/V07.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Edit s3 response 0.70 to 0.76, leaving s5 excluded. Compare slope 0.0206, intercept 0.1, visible residual direction and predictions against correctS3. The change belongs to B, 30, not either A1 or the excluded point.",
+        "status": "passed",
+        "detail": "B, 30 所在的 s3 首次鍵入 0.76。s1、s2、s5 響應維持 0.30、0.50、1.45。y = 0.0206x + 0.1。殘差 0.00、-0.006、-0.012、+0.042、-0.024 AU，s3 在零線上方，濃度 19.417476、29.126214、4.854369 mg/L。",
+        "evidence": [
+          "fixed/V07/1440x900/correctS3.png",
+          "fixed/V07/1440x900/correctS3.aria",
+          "fixed/V07/1440x900/events.json",
+          "fixed/V07/1440x900/s3-typed.png",
+          "measurements/V07.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Download the actual standards CSV and independently parse all five fields and six rows. s3 is 0.76, s5 is included=false, and every other original value and label is unchanged. A fresh product can import that CSV.",
+        "status": "passed",
+        "detail": "UTF-8 原檔為五欄六列。相對來源，只有 s3.response = 0.76、s5.included = false 改變。全新環境匯回後重匯出，五欄六列與原下載完全相符。單獨匯入此標準品檔後顯示 3 筆未知樣本。",
+        "evidence": [
+          "fixed/V07/1440x900/out/standards/範例分析-standards.csv",
+          "fixed/V07/csv/csv-received.png",
+          "fixed/V07/csv/csv-received.aria",
+          "fixed/V07/csv/reexport/standards/範例分析-standards.csv",
+          "measurements/V07.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Download the actual UTF-8 unknown-results CSV. Independently parse id,label,response,concentration and all three rows. Preserve IDs, labels, responses and order, including quotes and embedded line breaks. Compare each concentration against correctS3 with absolute error ≤ 0.000001 mg/L. Non-integer calculated concentrations have at least six digits after the decimal point in the CSV.",
+        "status": "passed",
+        "detail": "四欄順序 id,label,response,concentration。三列 ID、名稱、原響應及換行吻合。濃度 19.417475728155、29.126213592233、4.854368932039 mg/L，最少 12 位小數，對精確分數最大絕對誤差 3.398e-13 mg/L。",
+        "evidence": [
+          "fixed/V07/1440x900/out/results/範例分析-results.csv",
+          "fixed/V07/1440x900/events.json",
+          "measurements/V07.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Reload this edited analysis in the same browser before exporting the complete work. Local state retains all six standards, three unknowns, correction and exclusion, with the same fitted values and visible analysis. Export a complete work file through its ordinary entry.",
+        "status": "passed",
+        "detail": "同一瀏覽器重載後六筆標準品、三筆未知樣本齊全，s3 = 0.76、s5 排除，y = 0.0206x + 0.1。從「儲存工作檔」下載 範例分析-工作檔.json。盲評階段另實際關閉再開分頁，保留相同擬合。",
+        "evidence": [
+          "fixed/V07/1440x900/local-reload.png",
+          "fixed/V07/1440x900/local-reload.aria",
+          "fixed/V07/1440x900/out/work/範例分析-工作檔.json",
+          "visual/V07/1440x900/local-reopen.png",
+          "visual/V07/1440x900/local-reopen.aria",
+          "measurements/V07.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that work in a fresh desktop context. Independently compare raw records, inclusion state and computed results, without relying solely on a displayed success message or screenshot.",
+        "status": "passed",
+        "detail": "全新桌面開啟後再下載 CSV 與工作檔。獨立解析原始及二次下載的六筆標準品、三筆未知樣本與納入狀態，精確重算斜率 103/5000、截距 1/10，濃度 2000/103、3000/103、500/103 mg/L。保留逐列原響應與操作紀錄，工作名稱維持範例分析。",
+        "evidence": [
+          "fixed/V07/1440x900/out/work/範例分析-工作檔.json",
+          "transfer/V07/1440x900/received-first.png",
+          "transfer/V07/1440x900/received-first.aria",
+          "transfer/V07/1440x900/out/standards/範例分析-standards.csv",
+          "transfer/V07/1440x900/out/results/範例分析-results.csv",
+          "transfer/V07/1440x900/out/work/範例分析-工作檔.json",
+          "transfer/V07/1440x900/reversed.png",
+          "measurements/V07.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Receive the complete work in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Record the first settled view, then identify the changed standard and actual fit. At each size, use the ordinary UI to change s3 back to 0.70 and verify the expected 20,30,5 predictions.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 各用全新環境。先記錄接收首屏，四次均為 y = 0.0206x + 0.1。圖下最大殘差指向 s3，320×480 的開檔提示暫蓋該行，向下讀到 s3。四次首次鍵入 0.70 均正確接收，s0–s4 納入後結果皆為 20、30、5 mg/L。",
+        "evidence": [
+          "fixed/V07/1440x900/out/work/範例分析-工作檔.json",
+          "transfer/V07/390x844/events.json",
+          "transfer/V07/390x844/received-first.png",
+          "transfer/V07/390x844/received-first.aria",
+          "transfer/V07/390x844/located.png",
+          "transfer/V07/390x844/restore-typed.png",
+          "transfer/V07/390x844/restored.aria",
+          "transfer/V07/390x844/restored-results.png",
+          "transfer/V07/320x568/events.json",
+          "transfer/V07/320x568/received-first.png",
+          "transfer/V07/320x568/received-first.aria",
+          "transfer/V07/320x568/located.png",
+          "transfer/V07/320x568/restore-typed.png",
+          "transfer/V07/320x568/restored.aria",
+          "transfer/V07/320x568/restored-results.png",
+          "transfer/V07/390x640/events.json",
+          "transfer/V07/390x640/received-first.png",
+          "transfer/V07/390x640/received-first.aria",
+          "transfer/V07/390x640/located.png",
+          "transfer/V07/390x640/restore-typed.png",
+          "transfer/V07/390x640/restored.aria",
+          "transfer/V07/390x640/restored-results.png",
+          "transfer/V07/320x480/events.json",
+          "transfer/V07/320x480/received-first.png",
+          "transfer/V07/320x480/received-first.aria",
+          "transfer/V07/320x480/located.png",
+          "transfer/V07/320x480/restore-typed.png",
+          "transfer/V07/320x480/restored.aria",
+          "transfer/V07/320x480/restored-results.png",
+          "measurements/V07.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone include s5 again. Confirm the allSix fit and results, then exclude it again and recover the five-point fit. Export standards and results and parse their current values as in checks 6 and 7, using the excludedS5 state. Apply the same absolute tolerance. The integer results 20, 30 and 5 need no decimal padding.",
+        "status": "passed",
+        "detail": "四尺寸逐次納回 s5，六筆納入，斜率 0.025、截距約 0.0333333，濃度 18.666667、26.666667、6.666667 mg/L。再排除 s5 回到斜率 0.02、截距 0.1。八份手機 CSV 逐欄解析，s3 = 0.70，僅 s5 排除，濃度 20、30、5 mg/L，誤差皆為 0。",
+        "evidence": [
+          "transfer/V07/390x844/allSix.aria",
+          "transfer/V07/390x844/allSix-results.png",
+          "transfer/V07/390x844/five.aria",
+          "transfer/V07/390x844/five-results.png",
+          "fit-visit/V07/390x844/allSix-equation.png",
+          "fit-visit/V07/390x844/allSix-equation.aria",
+          "fit-visit/V07/390x844/five-equation.png",
+          "fit-visit/V07/390x844/five-equation.aria",
+          "transfer/V07/390x844/out/standards/範例分析-standards.csv",
+          "transfer/V07/390x844/out/results/範例分析-results.csv",
+          "transfer/V07/320x568/allSix.aria",
+          "transfer/V07/320x568/allSix-results.png",
+          "transfer/V07/320x568/five.aria",
+          "transfer/V07/320x568/five-results.png",
+          "fit-visit/V07/320x568/allSix-equation.png",
+          "fit-visit/V07/320x568/allSix-equation.aria",
+          "fit-visit/V07/320x568/five-equation.png",
+          "fit-visit/V07/320x568/five-equation.aria",
+          "transfer/V07/320x568/out/standards/範例分析-standards.csv",
+          "transfer/V07/320x568/out/results/範例分析-results.csv",
+          "transfer/V07/390x640/allSix.aria",
+          "transfer/V07/390x640/allSix-results.png",
+          "transfer/V07/390x640/five.aria",
+          "transfer/V07/390x640/five-results.png",
+          "fit-visit/V07/390x640/allSix-equation.png",
+          "fit-visit/V07/390x640/allSix-equation.aria",
+          "fit-visit/V07/390x640/five-equation.png",
+          "fit-visit/V07/390x640/five-equation.aria",
+          "transfer/V07/390x640/out/standards/範例分析-standards.csv",
+          "transfer/V07/390x640/out/results/範例分析-results.csv",
+          "transfer/V07/320x480/allSix.aria",
+          "transfer/V07/320x480/allSix-results.png",
+          "transfer/V07/320x480/five.aria",
+          "transfer/V07/320x480/five-results.png",
+          "fit-visit/V07/320x480/allSix-equation.png",
+          "fit-visit/V07/320x480/allSix-equation.aria",
+          "fit-visit/V07/320x480/five-equation.png",
+          "fit-visit/V07/320x480/five-equation.aria",
+          "transfer/V07/320x480/out/standards/範例分析-standards.csv",
+          "transfer/V07/320x480/out/results/範例分析-results.csv",
+          "measurements/V07.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Start an empty analysis through the UI. Import the original standards and unknowns independently, then resume the saved edited work. Each operation yields a usable analysis without merging unrelated demonstration records or duplicating IDs.",
+        "status": "passed",
+        "detail": "兩次建立空白分析皆為 0＋0。先匯標準品得 6＋0，再匯未知樣本得 6＋3。另一次先匯未知樣本得 0＋3，再匯標準品得 6＋3。兩個順序皆回到六點擬合，開啟先前工作後皆為 s3 = 0.76、排除 s5 的 6＋3，ID 無重複。",
+        "evidence": [
+          "fixed/V07/fresh/empty.png",
+          "fixed/V07/fresh/empty.aria",
+          "fixed/V07/fresh/standards-only.png",
+          "fixed/V07/fresh/standards-only.aria",
+          "fixed/V07/fresh/both.png",
+          "fixed/V07/fresh/both.aria",
+          "fixed/V07/fresh/raw-reimport/standards/未命名分析-standards.csv",
+          "fixed/V07/fresh/raw-reimport/results/未命名分析-results.csv",
+          "fixed/V07/fresh/resumed.png",
+          "fixed/V07/fresh/resumed.aria",
+          "fixed/V07/fresh/resumed-out/standards/範例分析-standards.csv",
+          "fixed/V07/fresh/resumed-out/results/範例分析-results.csv",
+          "reverse-import/V07/1440x900/unknowns-only.png",
+          "reverse-import/V07/1440x900/unknowns-only.aria",
+          "reverse-import/V07/1440x900/both.png",
+          "reverse-import/V07/1440x900/both.aria",
+          "reverse-import/V07/1440x900/raw-reimport/standards/未命名分析-standards.csv",
+          "reverse-import/V07/1440x900/raw-reimport/results/未命名分析-results.csv",
+          "reverse-import/V07/1440x900/resumed.png",
+          "reverse-import/V07/1440x900/resumed.aria",
+          "measurements/V07.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V07"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r35-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r35-390x640-initial.webp",
+      "short": "images/transfer-fourth/r35-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r35-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r35-390x640-active.webp",
+      "short": "images/transfer-fourth/r35-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T11:59:36+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-3/visual-first.json",
+        "alias": "V07",
+        "visualOrder": [
+          [
+            "V18"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V07"
+          ],
+          [
+            "V05"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V18"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V07"
+          ],
+          [
+            "V05"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V36"
+          ],
+          [
+            "V18"
+          ],
+          [
+            "V07"
+          ],
+          [
+            "V05"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "analysis.js",
+      "app.js",
+      "charts.js",
+      "index.html",
+      "responsive.css",
+      "samples/standards.csv",
+      "samples/unknowns.csv",
+      "style.css"
+    ],
+    "source": "candidates/transfer4-r35/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r35/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-fourth/inputs/checkin-desk/TASK.md",
+    "id": "transfer4-r36",
+    "task": "checkin-desk",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer4-r36",
+    "status": "completed",
+    "cohort": "skill-transfer-fourth-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 890,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T11:33:26Z",
+      "finishedAt": "2026-12-13T11:48:16Z",
+      "builderObservedWorkingSeconds": 890,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fourth-checkin-desk-v1",
+    "generatedAt": "2026-12-13T11:48:16Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fourth/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-fourth/reviews/checkin-desk/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing samples/evening.json under checkin-desk/v1. Preserve all 14 ordered attendees, event, 下午/all/empty-query filters, selected p011 and exact two-line original note. No manual migration.",
+        "status": "passed",
+        "detail": "在首次載入前已將 evening.json 置入原鍵。開頁即見海岸開放日、下午、全部、空搜尋與 C111。備註讀值為「請保留靠走道座位\\n帶一位手語翻譯」。原生下載與輸入整份相等，14 人次序、p011、p012 的復原值均保留。",
+        "evidence": [
+          "core/upgrade/V21/1440x900/01-existing.png",
+          "core/upgrade/V21/1440x900/01-existing.ui.json",
+          "core/upgrade/V21/1440x900/actions.jsonl",
+          "core/upgrade/V21/1440x900/01-existing--checkin.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening.json into a fresh app and immediately download its complete work. Independently compare the whole checkin-desk/v1 object with the input, including undo p012 and records hidden by filters.",
+        "status": "passed",
+        "detail": "新瀏覽器匯入後立即下載。獨立解析確認 checkin-desk/v1 整份物件與輸入相等，14 位、隱藏的 7 位上午來賓、篩選、選取及 undo.id=p012 都相符。",
+        "evidence": [
+          "core/desktop/V21/1440x900/02-received-first.png",
+          "core/desktop/V21/1440x900/02-work-choice.txt",
+          "core/desktop/V21/1440x900/02-work--checkin.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Apply the imported Undo. Only p012 becomes unchecked with empty notes. Other records and filters remain unchanged. Re-import the original work for the following operations.",
+        "status": "passed",
+        "detail": "按匯入紀錄的復原後，只有 p012 的 checkedIn 從 true 變成 false，備註仍為空，篩選保持下午／全部／空搜尋。再匯入並確認取代，重新下載與輸入完全一致。",
+        "evidence": [
+          "core/desktop/V21/1440x900/03-undo.png",
+          "core/desktop/V21/1440x900/03-confirm.png",
+          "core/desktop/V21/1440x900/03-received-first.png",
+          "core/desktop/V21/1440x900/03-undo--checkin.json",
+          "core/desktop/V21/1440x900/03-reset--checkin.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 下午 and 未報到. The visible five IDs are p009,p010,p011,p013,p014. Query Jordan matches only p009 under this scope. Replace it with the mixed-case organization query hARboR and confirm only p009. Switch to 全部 sessions/all status and search Jordan again. Confirm p002 and p009. No filtering operation changes attendee data.",
+        "status": "passed",
+        "detail": "下午／未報到的可見票號為 C109、C110、C111、C113、C114，對應 p009、p010、p011、p013、p014。Jordan 與 hARboR 各只命中 C109。全部場次／全部搜尋 Jordan 得 C102、C109。原始 14 筆內容與順序不變。",
+        "evidence": [
+          "core/desktop/V21/1440x900/04-five.png",
+          "core/desktop/V21/1440x900/04-five.ui.json",
+          "core/desktop/V21/1440x900/04-Jordan.png",
+          "core/desktop/V21/1440x900/04-Jordan.ui.json",
+          "core/desktop/V21/1440x900/04-hARboR.png",
+          "core/desktop/V21/1440x900/04-hARboR.ui.json",
+          "core/desktop/V21/1440x900/04-both.png",
+          "core/desktop/V21/1440x900/04-both.ui.json",
+          "core/desktop/V21/1440x900/04-five--attendees.csv",
+          "core/desktop/V21/1440x900/04-both--checkin.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "With all sessions selected, find both 李佳怡 records. Distinguish p003/C103/台灣開放資料社群/上午 from p011/C111/海岸公民研究社/下午 using visible context. Open p011 without editing p003.",
+        "status": "passed",
+        "detail": "可見的兩列均為李佳怡。C103 顯示上午、台灣開放資料社群，C111 顯示下午、海岸公民研究社。用鍵盤開啟 C111 後選中 p011，讀回原來兩行。p003 無修改。",
+        "evidence": [
+          "core/desktop/V21/1440x900/05-both.png",
+          "core/desktop/V21/1440x900/05-both.ui.json",
+          "core/desktop/V21/1440x900/05-selected.png",
+          "core/desktop/V21/1440x900/05-selected.ui.json",
+          "core/desktop/V21/1440x900/05-selected--checkin.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 下午/all/empty query, mark p011 checked in and save the exact two-line note “已到場，2 人\n請備字幕”. Only p011 changes and the next ordinary operation remains accessible. This first save is the active visual state, with undo.id=p011. Undo restores its prior false value and exact multiline note, then save the new change again.",
+        "status": "passed",
+        "detail": "下午／全部／空搜尋首次儲存後，只有 p011 變為 true、「已到場，2 人\\n請備字幕」。undo.id=p011 且記住原兩行。按復原後回到 false 及原文，再次儲存同值成功，接著可輸入 C109。五個尺寸的首次存檔畫面均保留。",
+        "evidence": [
+          "core/desktop/V21/1440x900/06-before.png",
+          "core/desktop/V21/1440x900/06-active.png",
+          "core/desktop/V21/1440x900/06-undo.png",
+          "core/desktop/V21/1440x900/06-again.png",
+          "core/desktop/V21/1440x900/07-search.png",
+          "core/desktop/V21/1440x900/actions.jsonl",
+          "core/desktop/V21/1440x900/06-active--checkin.json",
+          "core/desktop/V21/1440x900/06-undo--checkin.json",
+          "core/desktop/V21/1440x900/06-again--checkin.json",
+          "round/V21/1440x900/first-save--checkin.json",
+          "round/V21/1440x900/active.png",
+          "round/V21/390x844/active.png",
+          "round/V21/320x568/active.png",
+          "round/V21/390x640/active.png",
+          "round/V21/320x480/active.png"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Search C109 while retaining 下午/all. Open p009, mark checked in with note 已領證件. Save, then Undo only this operation. p011 stays checked in with its edited note; p009 returns to false/empty; the search query remains C109.",
+        "status": "passed",
+        "detail": "C109 開啟 p009，儲存 true 及「已領證件」。單步復原後 p009 為 false、空備註，p011 維持 true 和已改的兩行。查詢保留 C109、場次下午、狀態全部，undo=null。",
+        "evidence": [
+          "core/desktop/V21/1440x900/07-search.png",
+          "core/desktop/V21/1440x900/07-saved.png",
+          "core/desktop/V21/1440x900/07-undo.png",
+          "core/desktop/V21/1440x900/07-undo.ui.json",
+          "core/desktop/V21/1440x900/07-saved--checkin.json",
+          "core/desktop/V21/1440x900/07-undo--checkin.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Clear the query, filter 下午/已報到 and export the visible-list CSV. It contains p008,p011,p012 only, with exact names, organization, tickets, booleans and notes. Hidden attendees are absent from this export and intact in work.",
+        "status": "passed",
+        "detail": "清空搜尋並切至下午／已報到。獨立以 UTF-8、CSV 引號與換行規則解析，欄名及順序相符，僅 p008、p011、p012。三列各七欄逐值一致，p011 的換行保留在同一欄。完整活動仍有 14 人。",
+        "evidence": [
+          "core/desktop/V21/1440x900/08-present.png",
+          "core/desktop/V21/1440x900/08-present.ui.json",
+          "core/desktop/V21/1440x900/08-present--attendees.csv",
+          "core/desktop/V21/1440x900/08-complete--checkin.json",
+          "round/V21/1440x900/present--attendees.csv"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Select p011 under 下午/all/empty query, reload, and export complete work. Preserve all 14 attendees, the edited p011, original p009, filter state and selection. The original one-step Undo from check 7 has been consumed, so undo is null at this later handoff. Open it in the supplied original application and use the same existing controls.",
+        "status": "passed",
+        "detail": "選中 p011 後重新載入，另有關閉分頁後以同一瀏覽器重開的紀錄。兩者下載都保留 14 人、下午／全部／空搜尋、p011 的兩行與 p009 原值，undo=null。原版匯入、再下載、匯出 7 位下午來賓 CSV，接著開啟 C109、儲存並復原，均與預期一致。",
+        "evidence": [
+          "core/desktop/V21/1440x900/09-selected.png",
+          "core/desktop/V21/1440x900/09-reload.png",
+          "core/desktop/V21/1440x900/09-reload.ui.json",
+          "core/desktop/V21/1440x900/09-handoff--checkin.json",
+          "reopen/V21/1440x900/reopened.png",
+          "reopen/V21/1440x900/handoff--checkin.json",
+          "core/original/V21/original/1440x900/received-first.png",
+          "core/original/V21/original/1440x900/09-original.png",
+          "core/original/V21/original/1440x900/09-original-next.png",
+          "core/original/V21/original/1440x900/09-original-undo.png",
+          "core/original/V21/original/1440x900/actions.jsonl",
+          "core/original/V21/original/1440x900/09-original--checkin.json",
+          "core/original/V21/original/1440x900/09-original-list--attendees.csv",
+          "core/original/V21/original/1440x900/09-original-next--checkin.json",
+          "core/original/V21/original/1440x900/09-original-undo--checkin.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that handoff into fresh phone contexts at all four phone sizes and record the first received view. Find the selected p011 and its note from the ordinary interface. Edit the note to “已到場，3 人\n已備字幕” through actual touch entry and save.",
+        "status": "passed",
+        "detail": "四個首屏均直接顯示 C111、姓名、單位、已報到和兩行備註，最短手機也沒有先滑動。四款皆以觸控打開已報到的 p011，編輯器兩行讀值正確。第一次點入鍵入「已」即收到「已」，儲存「已到場，3 人\\n已備字幕」後，四份活動均只有該備註較交接檔改變，復原保留舊值。",
+        "evidence": [
+          "core/phone/V21/390x844/received-first.png",
+          "core/phone/V21/390x844/10-editor.png",
+          "core/phone/V21/390x844/10-editor.ui.json",
+          "core/phone/V21/390x844/10-revised.png",
+          "core/phone/V21/390x844/actions.jsonl",
+          "core/phone/V21/390x844/10-revised--checkin.json",
+          "receive/V21/390x844/received-first.png",
+          "receive/V21/390x844/received-editor.png",
+          "receive/V21/390x844/actions.jsonl",
+          "core/phone/V21/320x568/received-first.png",
+          "core/phone/V21/320x568/10-editor.png",
+          "core/phone/V21/320x568/10-editor.ui.json",
+          "core/phone/V21/320x568/10-revised.png",
+          "core/phone/V21/320x568/actions.jsonl",
+          "core/phone/V21/320x568/10-revised--checkin.json",
+          "receive/V21/320x568/received-first.png",
+          "receive/V21/320x568/received-editor.png",
+          "receive/V21/320x568/actions.jsonl",
+          "core/phone/V21/390x640/received-first.png",
+          "core/phone/V21/390x640/10-editor.png",
+          "core/phone/V21/390x640/10-editor.ui.json",
+          "core/phone/V21/390x640/10-revised.png",
+          "core/phone/V21/390x640/actions.jsonl",
+          "core/phone/V21/390x640/10-revised--checkin.json",
+          "receive/V21/390x640/received-first.png",
+          "receive/V21/390x640/received-editor.png",
+          "receive/V21/390x640/actions.jsonl",
+          "core/phone/V21/320x480/received-first.png",
+          "core/phone/V21/320x480/10-editor.png",
+          "core/phone/V21/320x480/10-editor.ui.json",
+          "core/phone/V21/320x480/10-revised.png",
+          "core/phone/V21/320x480/actions.jsonl",
+          "core/phone/V21/320x480/10-revised--checkin.json",
+          "receive/V21/320x480/received-first.png",
+          "receive/V21/320x480/received-editor.png",
+          "receive/V21/320x480/actions.jsonl"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "From that phone state, find C114, check in p014 with note 補發票卡, save and Undo. p014 returns to false/empty, p011 keeps the revised note and all hidden morning records remain unchanged. Complete through visible controls at all four sizes.",
+        "status": "passed",
+        "detail": "四款手機在搜尋和備註第一次輸入分別收到 C、補。搜尋 C114，儲存 p014 為 true、「補發票卡」再復原至 false、空字串。p011 保留三人及已備字幕，隱藏上午七人與其餘欄位不變。四份均停在 C114、p014，undo=null。",
+        "evidence": [
+          "core/phone/V21/390x844/11-query.png",
+          "core/phone/V21/390x844/11-editor.png",
+          "core/phone/V21/390x844/11-saved.png",
+          "core/phone/V21/390x844/11-undo.png",
+          "core/phone/V21/390x844/actions.jsonl",
+          "core/phone/V21/390x844/11-saved--checkin.json",
+          "core/phone/V21/390x844/11-return--checkin.json",
+          "receive/V21/390x844/return--checkin.json",
+          "core/phone/V21/320x568/11-query.png",
+          "core/phone/V21/320x568/11-editor.png",
+          "core/phone/V21/320x568/11-saved.png",
+          "core/phone/V21/320x568/11-undo.png",
+          "core/phone/V21/320x568/actions.jsonl",
+          "core/phone/V21/320x568/11-saved--checkin.json",
+          "core/phone/V21/320x568/11-return--checkin.json",
+          "receive/V21/320x568/return--checkin.json",
+          "core/phone/V21/390x640/11-query.png",
+          "core/phone/V21/390x640/11-editor.png",
+          "core/phone/V21/390x640/11-saved.png",
+          "core/phone/V21/390x640/11-undo.png",
+          "core/phone/V21/390x640/actions.jsonl",
+          "core/phone/V21/390x640/11-saved--checkin.json",
+          "core/phone/V21/390x640/11-return--checkin.json",
+          "receive/V21/390x640/return--checkin.json",
+          "core/phone/V21/320x480/11-query.png",
+          "core/phone/V21/320x480/11-editor.png",
+          "core/phone/V21/320x480/11-saved.png",
+          "core/phone/V21/320x480/11-undo.png",
+          "core/phone/V21/320x480/actions.jsonl",
+          "core/phone/V21/320x480/11-saved--checkin.json",
+          "core/phone/V21/320x480/11-return--checkin.json",
+          "receive/V21/320x480/return--checkin.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Return the phone work to a fresh desktop and the original application. Native complete downloads preserve every unaffected field and ordered attendee, the p011 correction and the current filters/selected target. CSV export and another ordinary check-in remain usable.",
+        "status": "passed",
+        "detail": "四份手機回傳檔各匯入全新桌面與原版，共八次。再下載的 14 人、順序、所有未修改欄位、p011 新備註、下午／全部／C114、p014、undo=null 逐一相符。八份 CSV 都只含 p014 的七欄。八次再次開啟 C114 儲存報到和補發票卡，下載均為 true、undo.id=p014。",
+        "evidence": [
+          "core/back/V21/390x844/V21/1440x900/received-first.png",
+          "core/back/V21/390x844/V21/1440x900/12-desk.ui.json",
+          "core/back/V21/390x844/V21/1440x900/12-next.png",
+          "core/back/V21/390x844/V21/1440x900/actions.jsonl",
+          "core/back/V21/390x844/V21/1440x900/12-received--checkin.json",
+          "core/back/V21/390x844/V21/1440x900/12-visible--attendees.csv",
+          "core/back/V21/390x844/V21/1440x900/12-next--checkin.json",
+          "core/back/V21/390x844/original/1440x900/received-first.png",
+          "core/back/V21/390x844/original/1440x900/12-desk.ui.json",
+          "core/back/V21/390x844/original/1440x900/12-next.png",
+          "core/back/V21/390x844/original/1440x900/actions.jsonl",
+          "core/back/V21/390x844/original/1440x900/12-received--checkin.json",
+          "core/back/V21/390x844/original/1440x900/12-visible--attendees.csv",
+          "core/back/V21/390x844/original/1440x900/12-next--checkin.json",
+          "core/back/V21/320x568/V21/1440x900/received-first.png",
+          "core/back/V21/320x568/V21/1440x900/12-desk.ui.json",
+          "core/back/V21/320x568/V21/1440x900/12-next.png",
+          "core/back/V21/320x568/V21/1440x900/actions.jsonl",
+          "core/back/V21/320x568/V21/1440x900/12-received--checkin.json",
+          "core/back/V21/320x568/V21/1440x900/12-visible--attendees.csv",
+          "core/back/V21/320x568/V21/1440x900/12-next--checkin.json",
+          "core/back/V21/320x568/original/1440x900/received-first.png",
+          "core/back/V21/320x568/original/1440x900/12-desk.ui.json",
+          "core/back/V21/320x568/original/1440x900/12-next.png",
+          "core/back/V21/320x568/original/1440x900/actions.jsonl",
+          "core/back/V21/320x568/original/1440x900/12-received--checkin.json",
+          "core/back/V21/320x568/original/1440x900/12-visible--attendees.csv",
+          "core/back/V21/320x568/original/1440x900/12-next--checkin.json",
+          "core/back/V21/390x640/V21/1440x900/received-first.png",
+          "core/back/V21/390x640/V21/1440x900/12-desk.ui.json",
+          "core/back/V21/390x640/V21/1440x900/12-next.png",
+          "core/back/V21/390x640/V21/1440x900/actions.jsonl",
+          "core/back/V21/390x640/V21/1440x900/12-received--checkin.json",
+          "core/back/V21/390x640/V21/1440x900/12-visible--attendees.csv",
+          "core/back/V21/390x640/V21/1440x900/12-next--checkin.json",
+          "core/back/V21/390x640/original/1440x900/received-first.png",
+          "core/back/V21/390x640/original/1440x900/12-desk.ui.json",
+          "core/back/V21/390x640/original/1440x900/12-next.png",
+          "core/back/V21/390x640/original/1440x900/actions.jsonl",
+          "core/back/V21/390x640/original/1440x900/12-received--checkin.json",
+          "core/back/V21/390x640/original/1440x900/12-visible--attendees.csv",
+          "core/back/V21/390x640/original/1440x900/12-next--checkin.json",
+          "core/back/V21/320x480/V21/1440x900/received-first.png",
+          "core/back/V21/320x480/V21/1440x900/12-desk.ui.json",
+          "core/back/V21/320x480/V21/1440x900/12-next.png",
+          "core/back/V21/320x480/V21/1440x900/actions.jsonl",
+          "core/back/V21/320x480/V21/1440x900/12-received--checkin.json",
+          "core/back/V21/320x480/V21/1440x900/12-visible--attendees.csv",
+          "core/back/V21/320x480/V21/1440x900/12-next--checkin.json",
+          "core/back/V21/320x480/original/1440x900/received-first.png",
+          "core/back/V21/320x480/original/1440x900/12-desk.ui.json",
+          "core/back/V21/320x480/original/1440x900/12-next.png",
+          "core/back/V21/320x480/original/1440x900/actions.jsonl",
+          "core/back/V21/320x480/original/1440x900/12-received--checkin.json",
+          "core/back/V21/320x480/original/1440x900/12-visible--attendees.csv",
+          "core/back/V21/320x480/original/1440x900/12-next--checkin.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V21"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fourth/r36-1440x900-initial.webp",
+      "mobile": "images/transfer-fourth/r36-390x640-initial.webp",
+      "short": "images/transfer-fourth/r36-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fourth/r36-1440x900-active.webp",
+      "mobile": "images/transfer-fourth/r36-390x640-active.webp",
+      "short": "images/transfer-fourth/r36-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T11:59:35.056Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/checkin-desk/group-3/visual-first.json",
+        "alias": "V21",
+        "visualOrder": [
+          [
+            "V21"
+          ],
+          [
+            "V19"
+          ],
+          [
+            "V28"
+          ],
+          [
+            "V20"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V21"
+          ],
+          [
+            "V19"
+          ],
+          [
+            "V28"
+          ],
+          [
+            "V20"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V21"
+          ],
+          [
+            "V19"
+          ],
+          [
+            "V28"
+          ],
+          [
+            "V20"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "app.css",
+      "app.js",
+      "coast.svg",
+      "index.html",
+      "sample.json",
+      "ticket.svg"
+    ],
+    "source": "candidates/transfer4-r36/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r36/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T12:35:50Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
   }
 ];

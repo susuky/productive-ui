@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>準線 · 校正曲線工作台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232752da'/%3E%3Cpath d='M6 25L26 7' stroke='white' stroke-width='2.5'/%3E%3Ccircle cx='11' cy='11' r='3' fill='white'/%3E%3Ccircle cx='21' cy='21' r='3' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="demo.js"></script>
+<script defer src="analysis.js"></script>
+<script defer src="charts.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand">
+    <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+      <rect width="36" height="36" rx="10" fill="#2752da"/>
+      <path d="M7.5 27.5L28.5 8.5" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="11.5" cy="12" r="3.15" fill="#fff"/><circle cx="24.5" cy="24" r="3.15" fill="#fff"/>
+    </svg><span>準線</span>
+  </div>
+  <div class="project">
+    <input id="name" aria-label="分析名稱" title="編輯分析名稱" maxlength="72" spellcheck="false">
+    <button class="plain" data-icon="pencil" id="rename" title="重新命名" aria-label="重新命名"></button>
+  </div>
+  <span id="saved" role="status"></span>
+  <nav aria-label="工作檔與匯出">
+    <div class="history">
+      <button id="undo" data-icon="undo" title="復原 (Ctrl + Z)" aria-label="復原"></button>
+      <button id="redo" data-icon="redo" title="重做 (Ctrl + Shift + Z)" aria-label="重做"></button>
+    </div>
+    <button id="start" data-icon="add" title="新增分析" aria-label="新增分析"><span>新增分析</span></button>
+    <button id="open" data-icon="folder" title="開啟工作檔" aria-label="開啟工作檔"><span>開啟工作檔</span></button>
+    <button id="save" data-icon="save" title="儲存工作檔" aria-label="儲存工作檔"><span>儲存工作檔</span></button>
+    <div class="exportbox">
+      <button id="export" class="primary" data-icon="download" aria-controls="options" aria-expanded="false">匯出<span> CSV</span><i data-icon="down"></i></button>
+      <div id="options" hidden>
+        <button id="results" data-icon="file">未知樣本結果 CSV</button>
+        <button id="standards" data-icon="file">標準品 CSV</button>
+      </div>
+    </div>
+  </nav>
+</div></header>
+<main>
+  <section class="card plots" aria-labelledby="plot-heading">
+    <div class="cardhead">
+      <h1 id="plot-heading">校正曲線</h1>
+      <div class="legend">
+        <span><i class="fit"></i>擬合線</span>
+        <span><i class="in"></i>標準品</span>
+        <span id="out-key"><i class="out"></i>已排除</span>
+        <button id="view-samples" aria-pressed="true" title="顯示或隱藏未知樣本點"><i class="sample"></i>未知樣本<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M2 12Q12 -3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/><path class="off" d="M3 3l18 18"/></svg></button>
+      </div>
+    </div>
+    <dl class="metrics">
+      <div><dt title="含截距的普通最小平方法">擬合方程式</dt><dd id="equation">—</dd></div>
+      <div><dt title="決定係數">R²</dt><dd id="rsq">—</dd></div>
+      <div><dt title="均方根誤差">RMSE <span>AU</span></dt><dd id="rmse">—</dd></div>
+    </dl>
+    <div id="notice" role="status" hidden></div>
+    <div id="chart">
+      <div id="curve" class="graph" aria-label="響應對濃度與擬合線"></div>
+      <div class="res-title"><h2>殘差</h2><span>實測 − 擬合值</span></div>
+      <div id="residual" class="graph" aria-label="納入標準品的響應殘差"></div>
+    </div>
+  </section>
+  <div class="tables">
+    <section class="card data" aria-labelledby="s-heading" id="s-card">
+      <div class="cardhead">
+        <h2 id="s-heading">標準品</h2>
+        <span id="included" class="counter"></span>
+        <button class="import" data-icon="upload" id="is" title="匯入標準品 CSV" aria-label="匯入標準品 CSV">匯入 CSV</button>
+      </div>
+      <div class="wrap" id="s-wrap">
+        <table class="std">
+          <colgroup><col class="check"><col class="id"><col><col class="conc"><col class="resp"><col class="res"></colgroup>
+          <thead><tr><th>納入</th><th>ID</th><th>標籤</th><th>濃度 <small>mg/L</small></th><th title="點擊下方數值即可修正響應">響應 <small>AU</small><i data-icon="pencil"></i></th><th>殘差 <small>AU</small></th></tr></thead>
+          <tbody id="s"></tbody>
+        </table>
+        <div id="s-empty" class="empty" hidden>
+          <span>將標準品 CSV 拖放至此</span>
+          <code>id,label,concentration,response,included</code>
+          <a href="samples/standards.csv" download>下載格式範例</a>
+        </div>
+      </div>
+    </section>
+    <section class="card data" aria-labelledby="u-heading" id="u-card">
+      <div class="cardhead">
+        <h2 id="u-heading">未知樣本</h2>
+        <span id="unknown-count" class="counter"></span>
+        <button class="import" data-icon="upload" id="iu" title="匯入未知樣本 CSV" aria-label="匯入未知樣本 CSV">匯入 CSV</button>
+      </div>
+      <div class="wrap" id="u-wrap">
+        <table class="unknown">
+          <colgroup><col class="uid"><col><col class="uresp"><col class="result"></colgroup>
+          <thead><tr><th>ID</th><th>標籤</th><th title="點擊下方數值即可修正響應">響應 <small>AU</small><i data-icon="pencil"></i></th><th>推算濃度 <small>mg/L</small></th></tr></thead>
+          <tbody id="u"></tbody>
+        </table>
+        <div id="u-empty" class="empty" hidden>
+          <span>將未知樣本 CSV 拖放至此</span>
+          <code>id,label,response</code>
+          <a href="samples/unknowns.csv" download>下載格式範例</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog id="new-analysis" aria-labelledby="new-title">
+  <form method="dialog">
+    <div class="dialoghead"><h2 id="new-title">新增分析</h2><button value="cancel" class="plain" aria-label="取消" data-icon="close"></button></div>
+    <p>新分析將取代目前的本機紀錄。可先儲存工作檔，稍後接著做。</p>
+    <div class="actions"><button value="demo" data-icon="chart">載入示範資料</button><button value="empty" class="primary" data-icon="add">建立空白分析</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<div id="tooltip" role="tooltip" hidden></div>
+<div id="drop" hidden>放開以匯入 CSV 或工作檔</div>
+<input type="file" id="file-s" aria-label="標準品 CSV" accept=".csv,text/csv" hidden>
+<input type="file" id="file-u" aria-label="未知樣本 CSV" accept=".csv,text/csv" hidden>
+<input type="file" id="file-work" aria-label="工作檔" accept=".json,application/json" hidden>
+</body>
+</html>
