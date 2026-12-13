@@ -1,0 +1,20 @@
+const {exercise,assert}=require('./browser.cjs');
+exercise(async page=>{
+ const p=await page(1100,780);
+ const input='#standards tr:nth-child(3) .response-wrap input';
+ await p.fill(input,'0.553894567895123');await p.press(input,'Enter');
+ await p.screenshot({path:'output/precision.png'});
+ await p.setViewportSize({width:360,height:788});
+ await p.waitForTimeout(200);await p.screenshot({path:'output/precision-phone.png',fullPage:true});
+ await p.focus(input);await p.screenshot({path:'output/precision-focus.png'});
+ assert.ok(await p.locator(input).evaluate(el=>el.clientWidth>=el.scrollWidth));
+ await p.press(input,'Control+a');
+ await p.keyboard.type('1.438');await p.press(input,'Escape');
+ assert.equal(await p.inputValue(input),'0.553894567895123');
+ await p.fill(input,'0.499999999999');await p.press(input,'Enter');
+ await p.click('#undo');
+ assert.equal(await p.inputValue(input),'0.553894567895123');
+ await p.click('#standards tr:nth-child(3) .response-wrap button');
+ assert.equal(await p.inputValue(input),'0.50');
+ console.log('PASS Escape, multiple corrections and per-row original restore');
+});
