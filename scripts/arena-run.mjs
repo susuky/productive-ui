@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir, cp, readdir, access } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, cp, rename, readdir, access } from 'node:fs/promises';
 import { resolve, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -99,13 +99,18 @@ if(command==='prepare'){
  const work=join(root,'.artifacts/arena',id);await unused(work);
  const start=(fixture.matureExtension?'arena/mature-extension/inputs/':fixture.transferFourth?'arena/transfer-fourth/inputs/':fixture.transferThird?'arena/transfer-third/inputs/':fixture.transferSecond?'arena/transfer-second/inputs/':fixture.transfer?'arena/transfer-cohort/':fixture.fourth?'arena/fourth-cohort/':fixture.third?'arena/third-cohort/':fixture.confirmation?'arena/confirmation/':'arena/tasks/')+task,candidate=join(work,'candidate');
  await mkdir(work,{recursive:true});await cp(join(root,start),candidate,{recursive:true});
+ if(fixture.matureExtension){
+  await mkdir(join(candidate,'input'));
+  await rename(join(candidate,'app'),join(candidate,'input/app'));
+  await cp(join(candidate,'input/app'),join(candidate,'site'),{recursive:true});
+ }
  if(task==='handoff')await cp(join(root,handoffSource),join(candidate,'index.html'));
  const run=await readJSON(join(root,'arena/run.example.json'));
  Object.assign(run,{id,task,prompt:start+'/TASK.md',fixtureRevision:fixture.fixtureRevision,arm:arm.id,cohort,status:'prepared',skillSource:arm.source,skillRevision:null,serviceMode:arm.serviceMode==='service-assisted'?'service-assisted':'local',services:arm.dependency?[{name:arm.dependency,status:'not-checked'}]:[],candidate:relative(root,candidate)});
  if(fixture.transfer||fixture.transferSecond||fixture.transferThird||fixture.transferFourth||fixture.matureExtension){
   run.budget={seconds:(fixture.transferThird||fixture.transferFourth||fixture.matureExtension)?900:600,enforced:false,tokens:null};
   run.generation.totalTokens=null;
-  run.entry=fixture.matureExtension?'app/index.html':fixture.transferFourth&&['checkin-desk','map-rounds'].includes(task)?'app/index.html':task==='markdown-workbench'?'upstream/index.html':task==='graph-notes'?'product/index.html':'index.html';
+  run.entry=fixture.matureExtension?'site/index.html':fixture.transferFourth&&['checkin-desk','map-rounds'].includes(task)?'app/index.html':task==='markdown-workbench'?'upstream/index.html':task==='graph-notes'?'product/index.html':'index.html';
  }else if(fixture.third||fixture.fourth){
   const selected=fixture.fourth?fourth:third;
   run.budget={...selected.budget};

@@ -1,0 +1,35 @@
+{
+  "observedAt": "2026-12-13T14:41:43.703211+00:00",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "--check",
+        "scripts/arena-run.mjs"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "scripts/arena-run.mjs",
+        "prepare",
+        "--task",
+        "editor-versions",
+        "--arm",
+        "no-skill",
+        "--id",
+        "mature-path-fix-check",
+        "--cohort",
+        "public-practice"
+      ],
+      "exitCode": 0
+    },
+    {
+      "entry": "site/index.html",
+      "originalInputPresent": true,
+      "workingSitePresent": true,
+      "frozenTaskPreserved": true
+    }
+  ]
+}
