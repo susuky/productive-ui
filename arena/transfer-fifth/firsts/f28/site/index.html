@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#112f3c">
+<title>Gapline · Assembly clearance</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="data:,">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header class="mast">
+ <div class="wrap bar">
+  <div class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 40 40"><path fill="#00796e" d="M1 12 20 1l19 11-8 5-11-6-11 6z"/><path fill="#102f3c" d="M1 22 9 17v7l11 6 11-6v-7l8 5v6L20 39 1 28z"/><path fill="#15ad9b" d="m11 20 9-5 9 5-9 5z"/></svg>Gapline</div>
+  <nav aria-label="Assembly files">
+   <button id="projects" class="flat" data-icon="folder">Assemblies</button>
+   <button id="import" class="flat" data-icon="in">Import</button>
+   <button id="export" class="solid" data-icon="out">Export</button>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <div class="titleline">
+  <div class="titleblock">
+   <div class="title"><h1 id="name"></h1><button id="rename" data-icon="pencil" aria-label="Edit assembly name" title="Edit assembly name" class="flat square"></button></div>
+   <div class="meta"><span id="code"></span><span id="saved" role="status"></span></div>
+  </div>
+  <div class="tools">
+    <button id="save" data-icon="save">Save <span class="extra">version</span></button>
+    <button id="compare" data-icon="compare">Compare</button>
+  </div>
+ </div>
+ <div id="failure" role="alert" hidden></div>
+ <div class="summary">
+  <section class="result" aria-labelledby="gapTitle">
+   <div class="line">
+    <div class="flex"><h2 id="gapTitle">Gap range</h2><button id="formula" class="flat square" aria-label="How the gap is calculated" title="How the gap is calculated" data-icon="info"></button></div>
+    <div class="units" role="group" aria-label="Result unit"><button data-unit="mm">mm</button><button data-unit="µm">µm</button></div>
+   </div>
+   <div id="readings" aria-live="polite" aria-atomic="true"></div>
+   <div id="scale" aria-hidden="true"></div>
+   <div id="verdict"></div>
+  </section>
+  <section class="panel rank" aria-labelledby="driverTitle">
+   <div class="line"><h2 id="driverTitle">Range contributors</h2><span id="spanUnit"></span></div>
+   <div id="drivers"></div>
+  </section>
+ </div>
+ <section class="panel dims" aria-labelledby="stackTitle">
+  <div class="line toolbar">
+   <div class="flex"><h2 id="stackTitle">Dimensions</h2><span id="count"></span></div>
+   <div class="tools">
+    <button id="undo" data-icon="undo" class="flat square" aria-label="Undo" title="Undo"></button>
+    <button id="redo" data-icon="redo" class="flat square" aria-label="Redo" title="Redo"></button>
+    <button id="add" data-icon="plus" class="primary">Add<span class="extra"> dimension</span></button>
+   </div>
+  </div>
+  <div id="quick" hidden><button id="returnGap" title="Show gap range"></button><button id="quickUndo" class="flat square" data-icon="undo" aria-label="Undo"></button><button id="quickRedo" class="flat square" data-icon="redo" aria-label="Redo"></button></div>
+  <div id="problem" role="alert" hidden></div>
+  <div class="grid rowhead" aria-hidden="true"><span>Part</span><span>Direction</span><span>Nominal</span><span>Lower</span><span>Upper</span><span>Unit</span><span>Actual limits</span></div>
+  <div id="rows"></div>
+ </section>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div role="status" id="notice" hidden></div>
+</body>
+</html>

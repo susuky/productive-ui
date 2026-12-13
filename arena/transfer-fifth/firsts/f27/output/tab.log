@@ -1,0 +1,25 @@
+tab BODY > INPUT > inner > SELECT > select-container > select-container > inner > toggle
+tab list > new
+tab name
+message Enter a palette name.
+tab name > add > Pick color 1 > Hex color 1
+message Enter a hex color like #1789AB.
+tab Hex color 1 > cancel > save > BODY > name > add
+tab Hex color 2
+tab Hex color 2 > Move up 2 > Remove color 2 > cancel > save
+tab list > edit > new > Fill #27C38B
+keyboard applied [ '#123456', '#123456', 2 ]
+tab toggle > Fill #27C38B > tool_undo
+tab tool_undo > tool_redo
+tab tool_redo > inner > BODY > INPUT > inner > SELECT > select-container > select-container > inner > toggle
+tab list > edit > new
+message Choose a different palette name.
+tab list
+tab list > list > edit
+tab list > edit
+tab name > add > Pick color 1 > Hex color 1 > Move down 1 > Remove color 1 > Pick color 2 > Hex color 2 > Move up 2 > Remove color 2 > delete
+tab back
+tab delete
+tab back > remove
+tab list > new > No fill > import
+PASS keyboard, errors, switched palettes, cancelled edits, deleted palettes, reload
