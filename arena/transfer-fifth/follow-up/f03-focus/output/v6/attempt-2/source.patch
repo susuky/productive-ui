@@ -1,0 +1,30 @@
+--- a/packages/svgcanvas/core/utilities.js
++++ b/packages/svgcanvas/core/utilities.js
+@@ -1430,5 +1430,4 @@
+ export const $qa = sel => [...document.querySelectorAll(sel)]
+ export const $click = (element, handler) => {
+   element.addEventListener('click', handler)
+-  element.addEventListener('touchend', handler)
+ }
+--- a/packages/svgcanvas/core/undo.js
++++ b/packages/svgcanvas/core/undo.js
+@@ -161,7 +161,8 @@
+     const elem = elems[0]
+     const oldId = elem.id
+     if (oldId !== newValue) {
+-      svgCanvas.clearSelection()
++      // Only publish the reselected element. A transient empty selection collapses the property toolbar.
++      svgCanvas.clearSelection(true)
+       elem.id = newValue
+       svgCanvas.addToSelection([elem], true)
+       svgCanvas.call('elementRenamed', { elem, oldId, newId: newValue })
+--- a/src/editor/svgedit.css
++++ b/src/editor/svgedit.css
+@@ -634,6 +634,7 @@
+     grid-template-rows: 44px 15px minmax(0, 1fr) auto 44px;
+   }
+   #tools_top {
++    scroll-padding-left: 82px; /* sticky history panel */
+     flex-wrap: nowrap;
+     align-items: center;
+     overflow-x: auto;

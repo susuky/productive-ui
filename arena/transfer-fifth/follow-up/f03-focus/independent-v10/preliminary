@@ -1,0 +1,8 @@
+# 獨立初判 v10 · FAIL
+讀取範圍截至此刻為 REVIEW-v10.md、TASK.md、replay-support/editor.cjs 與固定網站的操作結果，未檢視實作與舊判定。此初判依 Chromium 實際介面產生的檔案與記錄固定。
+三個尺寸皆重現的阻擋問題
+1. confirm-listNudge / confirm-listDrag。Cove.svg 中 PIER 使用 x="13 36 55 82" y="142 144 140 143"。選取後 ArrowRight 或拖曳 (+11,+7) 移動成功但拋出 t.substr is not a function，history 停在 Change Source。按原生 Undo 直接回到 640×480 空白 untitled.svg。Redo 回來是移動後文件，原位置無法藉該動作復原。confirm-spanNudge / confirm-dyNudge 正常。
+2. measured-input、layout3-dock。改 X=32 Y=153 直接把逐字清單寫成一組純量，下載與重開都失去原字距、錯落。逐欄一次插入時兩次 Undo 可還原，逐字鍵入需四次。
+3. again-tide、again-bell。多行或相對 dy 位置修改後 SaveAs、新 context 重開。選文字工具、點第一行、End、改回選取工具，未輸入就會讓原本兩個 tspan 變成單行純文字，實際下載 no-change.svg 確認資料流失。getStartPositionOfChar 索引越界。鍵入一字後需兩次 Undo 才還原原始排版。原始緊湊版的內容編輯後第一次 Undo 可恢復。
+4. confirm-imeOpen / confirm-imeNew。工具列 Undo 可正確處理組字。游標還在文字時提交 ㄓㄡ→舟 後 Ctrl+Z，輸入框與 SVG 都回到未提交的 ㄓㄡ，Ctrl+Y 回舟，Ctrl+Z 後實際下載也留下 ㄓㄡ。
+次要觀察：取消選檔以 filechooser.setFiles([]) 表示，保留文件，但 console 報 undefined.text。快速連續按桌面 Save → 選單 → SaveAs 曾兩次沒展開，保留第一次失敗，觀察選單關閉和畫面後重做通過。重複 ID 未寫入，改 drum→bar 逐字輸入會停在 ba。刪除命名色盤需二次確認，工具列 Undo 作用在文件。快速輸入與注音取消和連續提交、滑動、焦點切換、工具列鍵盤、Open/Undo/Redo/Save/SaveAs、圖層、群組與命名色票套色交換皆有通過證據。獨立 ElementTree 和 librsvg/cairo 解析、渲染 149 個下載 SVG 與 4 個輸入 SVG，全部可解析且各自 ID 唯一。詳見各 case.json、trace.jsonl、parsed.json、pixels.json、render/、PNG 與原生下載。

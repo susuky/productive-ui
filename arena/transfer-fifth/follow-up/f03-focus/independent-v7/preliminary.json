@@ -1,0 +1,10 @@
+{
+  "decision": "FAIL",
+  "basis": "開檔復原後，畫布顯示空白，實際檔案仍為整份已復原的文件。",
+  "firstObserved": "v7 320×480 Chromium touch，未讀程式碼、作者證據或舊 reviewer 檔案。初次獨立操作前收到 root 對該路徑的口頭警示。測試資料與判定來自本次實際操作。",
+  "replay": "node scout.cjs 320 replay \"await open('jade.svg','tile');await dump('open');await a('#tool_undo');await dump('undo');await save('replay-undo.svg');await dump('undoAfter');await a('#tool_redo');await dump('redo');await save('replay-redo.svg')\"",
+  "canvasAfterUndo": {"size":[640,480],"layers":["Layer 1"],"objects":[],"evidence":["primary-undo.png","primary-undoAfter.png"]},
+  "xmlAfterUndo": {"size":[210,156],"layers":["草地","Jade 石"],"objects":["foot","tile","pearl","label"],"text":"茶 Oak","evidence":"primary-undo.svg"},
+  "rsvgUndo": {"width":210,"height":156,"nontransparentPixels":5789,"evidence":"primary-undo.svg.png"},
+  "redo": {"size":[210,156],"objects":["foot","tile","pearl","label"],"nontransparentPixels":5789,"evidence":["primary-redo.png","primary-redo.svg","primary-redo.svg.png"]}
+}

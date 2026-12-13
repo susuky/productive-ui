@@ -1,0 +1,746 @@
+{
+  "w": 1440,
+  "h": 900,
+  "name": "documents",
+  "checks": [
+    {
+      "label": "CSS viewport",
+      "ok": true,
+      "actual": [
+        1440,
+        900
+      ],
+      "expected": [
+        1440,
+        900
+      ]
+    },
+    {
+      "label": "Open A",
+      "ok": true,
+      "actual": {
+        "size": [
+          "240",
+          "180"
+        ],
+        "name": "jewel.svg",
+        "layers": [
+          "Layer 1"
+        ],
+        "active": "Layer 1",
+        "object": [
+          "blue",
+          "east",
+          "heel",
+          "lark",
+          "lines",
+          "pin",
+          "score",
+          "silk"
+        ]
+      },
+      "expected": {
+        "size": [
+          "240",
+          "180"
+        ],
+        "name": "jewel.svg",
+        "layers": [
+          "Layer 1"
+        ],
+        "active": "Layer 1",
+        "object": [
+          "blue",
+          "east",
+          "heel",
+          "lark",
+          "lines",
+          "pin",
+          "score",
+          "silk"
+        ]
+      }
+    },
+    {
+      "label": "Blank after undo",
+      "ok": true,
+      "actual": {
+        "size": [
+          "640",
+          "480"
+        ],
+        "name": "untitled.svg",
+        "layers": [
+          "Layer 1"
+        ],
+        "active": "Layer 1",
+        "object": []
+      },
+      "expected": {
+        "size": [
+          "640",
+          "480"
+        ],
+        "name": "untitled.svg",
+        "layers": [
+          "Layer 1"
+        ],
+        "active": "Layer 1",
+        "object": []
+      }
+    },
+    {
+      "label": "Parsed unique SVG blank",
+      "ok": true,
+      "actual": [
+        "{http://www.w3.org/2000/svg}svg",
+        true
+      ],
+      "expected": [
+        "{http://www.w3.org/2000/svg}svg",
+        true
+      ]
+    },
+    {
+      "label": "blank downloaded filename,size,layers,objects",
+      "ok": true,
+      "actual": [
+        "untitled.svg",
+        [
+          "640",
+          "480"
+        ],
+        [
+          "Layer 1"
+        ],
+        []
+      ],
+      "expected": [
+        "untitled.svg",
+        [
+          "640",
+          "480"
+        ],
+        [
+          "Layer 1"
+        ],
+        []
+      ]
+    },
+    {
+      "label": "A after redo",
+      "ok": true,
+      "actual": {
+        "size": [
+          "240",
+          "180"
+        ],
+        "name": "jewel.svg",
+        "layers": [
+          "Layer 1"
+        ],
+        "active": "Layer 1",
+        "object": [
+          "blue",
+          "east",
+          "heel",
+          "lark",
+          "lines",
+          "pin",
+          "score",
+          "silk"
+        ]
+      },
+      "expected": {
+        "size": [
+          "240",
+          "180"
+        ],
+        "name": "jewel.svg",
+        "layers": [
+          "Layer 1"
+        ],
+        "active": "Layer 1",
+        "object": [
+          "blue",
+          "east",
+          "heel",
+          "lark",
+          "lines",
+          "pin",
+          "score",
+          "silk"
+        ]
+      }
+    },
+    {
+      "label": "Parsed unique SVG a-redo",
+      "ok": true,
+      "actual": [
+        "{http://www.w3.org/2000/svg}svg",
+        true
+      ],
+      "expected": [
+        "{http://www.w3.org/2000/svg}svg",
+        true
+      ]
+    },
+    {
+      "label": "a-redo downloaded filename,size,layers,objects",
+      "ok": true,
+      "actual": [
+        "jewel.svg",
+        [
+          "240",
+          "180"
+        ],
+        [
+          "Layer 1"
+        ],
+        [
+          "blue",
+          "east",
+          "heel",
+          "lark",
+          "lines",
+          "pin",
+          "score",
+          "silk"
+        ]
+      ],
+      "expected": [
+        "jewel.svg",
+        [
+          "240",
+          "180"
+        ],
+        [
+          "Layer 1"
+        ],
+        [
+          "blue",
+          "east",
+          "heel",
+          "lark",
+          "lines",
+          "pin",
+          "score",
+          "silk"
+        ]
+      ]
+    },
+    {
+      "label": "Open B",
+      "ok": true,
+      "actual": {
+        "size": [
+          "210",
+          "145"
+        ],
+        "name": "port.svg",
+        "layers": [
+          "Port"
+        ],
+        "active": "Port",
+        "object": [
+          "orb"
+        ]
+      },
+      "expected": {
+        "size": [
+          "210",
+          "145"
+        ],
+        "name": "port.svg",
+        "layers": [
+          "Port"
+        ],
+        "active": "Port",
+        "object": [
+          "orb"
+        ]
+      }
+    },
+    {
+      "label": "Cancel Open",
+      "ok": true,
+      "actual": {
+        "size": [
+          "210",
+          "145"
+        ],
+        "name": "port.svg",
+        "layers": [
+          "Port"
+        ],
+        "active": "Port",
+        "object": [
+          "orb"
+        ]
+      },
+      "expected": {
+        "size": [
+          "210",
+          "145"
+        ],
+        "name": "port.svg",
+        "layers": [
+          "Port"
+        ],
+        "active": "Port",
+        "object": [
+          "orb"
+        ]
+      }
+    },
+    {
+      "label": "Cancel history",
+      "ok": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "label": "A after B undo",
+      "ok": true,
+      "actual": {
+        "size": [
+          "240",
+          "180"
+        ],
+        "name": "jewel.svg",
+        "layers": [
+          "Layer 1"
+        ],
+        "active": "Layer 1",
+        "object": [
+          "blue",
+          "east",
+          "heel",
+          "lark",
+          "lines",
+          "pin",
+          "score",
+          "silk"
+        ]
+      },
+      "expected": {
+        "size": [
+          "240",
+          "180"
+        ],
+        "name": "jewel.svg",
+        "layers": [
+          "Layer 1"
+        ],
+        "active": "Layer 1",
+        "object": [
+          "blue",
+          "east",
+          "heel",
+          "lark",
+          "lines",
+          "pin",
+          "score",
+          "silk"
+        ]
+      }
+    },
+    {
+      "label": "Parsed unique SVG a-return",
+      "ok": true,
+      "actual": [
+        "{http://www.w3.org/2000/svg}svg",
+        true
+      ],
+      "expected": [
+        "{http://www.w3.org/2000/svg}svg",
+        true
+      ]
+    },
+    {
+      "label": "a-return downloaded filename,size,layers,objects",
+      "ok": true,
+      "actual": [
+        "jewel.svg",
+        [
+          "240",
+          "180"
+        ],
+        [
+          "Layer 1"
+        ],
+        [
+          "blue",
+          "east",
+          "heel",
+          "lark",
+          "lines",
+          "pin",
+          "score",
+          "silk"
+        ]
+      ],
+      "expected": [
+        "jewel.svg",
+        [
+          "240",
+          "180"
+        ],
+        [
+          "Layer 1"
+        ],
+        [
+          "blue",
+          "east",
+          "heel",
+          "lark",
+          "lines",
+          "pin",
+          "score",
+          "silk"
+        ]
+      ]
+    },
+    {
+      "label": "B after redo",
+      "ok": true,
+      "actual": {
+        "size": [
+          "210",
+          "145"
+        ],
+        "name": "port.svg",
+        "layers": [
+          "Port"
+        ],
+        "active": "Port",
+        "object": [
+          "orb"
+        ]
+      },
+      "expected": {
+        "size": [
+          "210",
+          "145"
+        ],
+        "name": "port.svg",
+        "layers": [
+          "Port"
+        ],
+        "active": "Port",
+        "object": [
+          "orb"
+        ]
+      }
+    },
+    {
+      "label": "Parsed unique SVG b-redo",
+      "ok": true,
+      "actual": [
+        "{http://www.w3.org/2000/svg}svg",
+        true
+      ],
+      "expected": [
+        "{http://www.w3.org/2000/svg}svg",
+        true
+      ]
+    },
+    {
+      "label": "b-redo downloaded filename,size,layers,objects",
+      "ok": true,
+      "actual": [
+        "port.svg",
+        [
+          "210",
+          "145"
+        ],
+        [
+          "Port"
+        ],
+        [
+          "orb"
+        ]
+      ],
+      "expected": [
+        "port.svg",
+        [
+          "210",
+          "145"
+        ],
+        [
+          "Port"
+        ],
+        [
+          "orb"
+        ]
+      ]
+    },
+    {
+      "label": "CSS viewport",
+      "ok": true,
+      "actual": [
+        1440,
+        900
+      ],
+      "expected": [
+        1440,
+        900
+      ]
+    },
+    {
+      "label": "Continue editing reopened B",
+      "ok": true,
+      "actual": 80,
+      "expected": 80
+    },
+    {
+      "label": "Parsed unique SVG b-edit",
+      "ok": true,
+      "actual": [
+        "{http://www.w3.org/2000/svg}svg",
+        true
+      ],
+      "expected": [
+        "{http://www.w3.org/2000/svg}svg",
+        true
+      ]
+    },
+    {
+      "label": "Reopened new filename and content",
+      "ok": true,
+      "actual": [
+        "1440-documents-b-redo.svg",
+        80
+      ],
+      "expected": [
+        "1440-documents-b-redo.svg",
+        80
+      ]
+    }
+  ],
+  "errors": [],
+  "files": [
+    "1440-documents-blank.svg",
+    "1440-documents-blank.svg.png",
+    "1440-documents-blank.svg.json",
+    "1440-documents-a-redo.svg",
+    "1440-documents-a-redo.svg.png",
+    "1440-documents-a-redo.svg.json",
+    "1440-documents-a-return.svg",
+    "1440-documents-a-return.svg.png",
+    "1440-documents-a-return.svg.json",
+    "1440-documents-b-redo.svg",
+    "1440-documents-b-redo.svg.png",
+    "1440-documents-b-redo.svg.json",
+    "1440-documents-1-b.png",
+    "1440-documents-b-edit.svg",
+    "1440-documents-b-edit.svg.png",
+    "1440-documents-b-edit.svg.json"
+  ],
+  "events": [
+    {
+      "label": "Open A",
+      "data": {
+        "size": [
+          "240",
+          "180"
+        ],
+        "name": "jewel.svg",
+        "layers": [
+          "Layer 1"
+        ],
+        "active": "Layer 1",
+        "object": [
+          "blue",
+          "east",
+          "heel",
+          "lark",
+          "lines",
+          "pin",
+          "score",
+          "silk"
+        ]
+      }
+    },
+    {
+      "label": "Blank after undo",
+      "data": {
+        "size": [
+          "640",
+          "480"
+        ],
+        "name": "untitled.svg",
+        "layers": [
+          "Layer 1"
+        ],
+        "active": "Layer 1",
+        "object": []
+      }
+    },
+    {
+      "label": "blank",
+      "data": {
+        "suggested": "untitled.svg",
+        "size": [
+          "640",
+          "480"
+        ],
+        "layers": [
+          "Layer 1"
+        ]
+      }
+    },
+    {
+      "label": "A after redo",
+      "data": {
+        "size": [
+          "240",
+          "180"
+        ],
+        "name": "jewel.svg",
+        "layers": [
+          "Layer 1"
+        ],
+        "active": "Layer 1",
+        "object": [
+          "blue",
+          "east",
+          "heel",
+          "lark",
+          "lines",
+          "pin",
+          "score",
+          "silk"
+        ]
+      }
+    },
+    {
+      "label": "a-redo",
+      "data": {
+        "suggested": "jewel.svg",
+        "size": [
+          "240",
+          "180"
+        ],
+        "layers": [
+          "Layer 1"
+        ]
+      }
+    },
+    {
+      "label": "Open B",
+      "data": {
+        "size": [
+          "210",
+          "145"
+        ],
+        "name": "port.svg",
+        "layers": [
+          "Port"
+        ],
+        "active": "Port",
+        "object": [
+          "orb"
+        ]
+      }
+    },
+    {
+      "label": "Cancel Open",
+      "data": {
+        "size": [
+          "210",
+          "145"
+        ],
+        "name": "port.svg",
+        "layers": [
+          "Port"
+        ],
+        "active": "Port",
+        "object": [
+          "orb"
+        ]
+      }
+    },
+    {
+      "label": "A after B undo",
+      "data": {
+        "size": [
+          "240",
+          "180"
+        ],
+        "name": "jewel.svg",
+        "layers": [
+          "Layer 1"
+        ],
+        "active": "Layer 1",
+        "object": [
+          "blue",
+          "east",
+          "heel",
+          "lark",
+          "lines",
+          "pin",
+          "score",
+          "silk"
+        ]
+      }
+    },
+    {
+      "label": "a-return",
+      "data": {
+        "suggested": "jewel.svg",
+        "size": [
+          "240",
+          "180"
+        ],
+        "layers": [
+          "Layer 1"
+        ]
+      }
+    },
+    {
+      "label": "B after redo",
+      "data": {
+        "size": [
+          "210",
+          "145"
+        ],
+        "name": "port.svg",
+        "layers": [
+          "Port"
+        ],
+        "active": "Port",
+        "object": [
+          "orb"
+        ]
+      }
+    },
+    {
+      "label": "b-redo",
+      "data": {
+        "suggested": "port.svg",
+        "size": [
+          "210",
+          "145"
+        ],
+        "layers": [
+          "Port"
+        ]
+      }
+    },
+    {
+      "label": "b-edit",
+      "data": {
+        "suggested": "1440-documents-b-redo.svg",
+        "size": [
+          "210",
+          "145"
+        ],
+        "layers": [
+          "Port"
+        ]
+      }
+    }
+  ],
+  "ok": true
+}

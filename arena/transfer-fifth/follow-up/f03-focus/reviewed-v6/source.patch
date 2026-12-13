@@ -1,0 +1,130 @@
+--- a/src/editor/panels/TopPanel.js
++++ b/src/editor/panels/TopPanel.js
+@@ -403,13 +403,6 @@
+           $id('tool_length_adjust').value =
+             elem.getAttribute('lengthAdjust') ?? 0
+           $id('text').value = elem.textContent
+-          if (this.editor.svgCanvas.addedNew) {
+-            // Timeout needed for IE9
+-            setTimeout(() => {
+-              $id('text').focus()
+-              $id('text').select()
+-            }, 100)
+-          }
+           // text
+         } else if (
+           tagName === 'image' &&
+@@ -993,8 +986,18 @@
+         }
+       }
+     }
+-    $id('tool_undo').addEventListener('click', this.clickUndo.bind(this))
+-    $id('tool_redo').addEventListener('click', this.clickRedo.bind(this))
++    $id('tool_undo').addEventListener('click', event => {
++      this.clickUndo()
++      if (event.detail > 0) event.currentTarget.blur()
++    })
++    $id('tool_redo').addEventListener('click', event => {
++      this.clickRedo()
++      if (event.detail > 0) event.currentTarget.blur()
++    })
++    $id('workarea').addEventListener('pointerdown', () => {
++      const focused = document.activeElement
++      if (focused === $id('tool_undo') || focused === $id('tool_redo')) focused.blur()
++    })
+     $click($id('tool_clone'), this.clickClone.bind(this))
+     $click($id('tool_clone_multi'), this.clickClone.bind(this))
+     $click($id('tool_delete'), this.deleteSelected.bind(this))
+@@ -1067,6 +1070,16 @@
+       this.setImageURL(evt.currentTarget.value)
+     })
+ 
++    // A swipe may move the active field away. Reveal it when editing resumes.
++    const toolbar = $id('tools_top')
++    for (const type of ['focusin', 'keydown', 'input']) {
++      toolbar.addEventListener(type, ({ target }) => {
++        if (target.matches('se-input, se-spin-input')) {
++          target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
++        }
++      })
++    }
++
+     // all top panel attributes
+     ;[
+       'elem_id',
+--- a/src/editor/panels/TopPanel.html
++++ b/src/editor/panels/TopPanel.html
+@@ -188,7 +188,7 @@
+       values="spacing::spacingAndGlyphs"></se-select>
+   </div>
+   <!-- Not visible, but still used -->
+-  <input id="text" type="text" size="35" />
++  <input id="text" type="text" size="35" tabindex="-1" />
+   <div class="container_panel">
+     <div class="tool_sep"></div>
+     <se-input id="g_title" data-attr="title" size="8" label="properties.label"></se-input>
+--- a/packages/svgcanvas/core/event.js
++++ b/packages/svgcanvas/core/event.js
+@@ -1355,6 +1355,12 @@
+       })
+       break
+     case 'text':
++      if (mouseTarget.localName === 'text') {
++        svgCanvas.selectOnly([mouseTarget])
++        svgCanvas.textActions.select(mouseTarget, pt.x, pt.y)
++        svgCanvas.setStarted(false)
++        break
++      }
+       svgCanvas.setStarted(true)
+       /* const newText = */ svgCanvas.addSVGElementsFromJson({
+         element: 'text',
+--- a/src/editor/components/seInput.js
++++ b/src/editor/components/seInput.js
+@@ -185,7 +185,7 @@
+       this.value = e.target.value
+       this.dispatchEvent(this.$event)
+     })
+-    this.$input.addEventListener('keyup', (e) => {
++    this.$input.addEventListener('input', (e) => {
+       e.preventDefault()
+       this.value = e.target.value
+       this.dispatchEvent(this.$event)
+--- a/packages/svgcanvas/core/selected-elem.js
++++ b/packages/svgcanvas/core/selected-elem.js
+@@ -1442,5 +1442,5 @@
+     }
+   }
+   svgCanvas.selectOnly([elem], true)
+-  svgCanvas.call('selected', selectedElements)
++  svgCanvas.call('selected', svgCanvas.getSelectedElements())
+ }
+--- a/packages/svgcanvas/core/utilities.js
++++ b/packages/svgcanvas/core/utilities.js
+@@ -1430,5 +1430,4 @@
+ export const $qa = sel => [...document.querySelectorAll(sel)]
+ export const $click = (element, handler) => {
+   element.addEventListener('click', handler)
+-  element.addEventListener('touchend', handler)
+ }
+--- a/packages/svgcanvas/core/undo.js
++++ b/packages/svgcanvas/core/undo.js
+@@ -161,7 +161,8 @@
+     const elem = elems[0]
+     const oldId = elem.id
+     if (oldId !== newValue) {
+-      svgCanvas.clearSelection()
++      // Only publish the reselected element. A transient empty selection collapses the property toolbar.
++      svgCanvas.clearSelection(true)
+       elem.id = newValue
+       svgCanvas.addToSelection([elem], true)
+       svgCanvas.call('elementRenamed', { elem, oldId, newId: newValue })
+--- a/src/editor/svgedit.css
++++ b/src/editor/svgedit.css
+@@ -634,6 +634,7 @@
+     grid-template-rows: 44px 15px minmax(0, 1fr) auto 44px;
+   }
+   #tools_top {
++    scroll-padding: 0 2px 0 84px; /* 82px sticky history panel plus focus outline */
+     flex-wrap: nowrap;
+     align-items: center;
+     overflow-x: auto;

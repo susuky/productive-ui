@@ -1,0 +1,108 @@
+{
+  "revision": "selection-event-v5",
+  "status": "blocked",
+  "selectionFix": "pass",
+  "releaseReady": false,
+  "scope": "REVIEW-v5.md",
+  "initialAssessment": "preliminary.md",
+  "findings": [
+    {
+      "severity": "blocking",
+      "title": "手機頂列水平滑動意外執行指令，下一字可寫到複本",
+      "reproducedIn": [
+        "v5",
+        "v4"
+      ],
+      "evidence": "captures/{v5,v4}/{390,320}/{gesture,gesture-id,visible}/",
+      "replay": "gesture.cjs",
+      "recovery": "滑動後一次 Undo。續打一字後兩次 Undo 並重新保存。"
+    },
+    {
+      "severity": "inherited",
+      "title": "既有文字編輯未形成獨立復原操作，復原開檔後畫布與原生下載內容分離",
+      "reproducedIn": [
+        "v5",
+        "v4",
+        "upstream-desktop-double-click"
+      ],
+      "evidence": "captures/{v5,v4,upstream}/1440/double/"
+    }
+  ],
+  "views": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "cycle": "pass",
+      "realIdInput": "teakq",
+      "idClass": "pass",
+      "historyMove": [
+        146,
+        147,
+        146,
+        147
+      ],
+      "palette": "pass",
+      "textCompositionAndReopen": "pass",
+      "swipe": "not-applicable",
+      "swipeAfterId": "not-applicable"
+    },
+    {
+      "viewport": [
+        390,
+        640
+      ],
+      "cycle": "pass",
+      "realIdInput": "teakq",
+      "idClass": "pass",
+      "historyMove": [
+        146,
+        147,
+        146,
+        147
+      ],
+      "palette": "pass",
+      "textCompositionAndReopen": "pass",
+      "swipe": "clone",
+      "swipeAfterId": "clone-then-svg_1r"
+    },
+    {
+      "viewport": [
+        320,
+        480
+      ],
+      "cycle": "pass",
+      "realIdInput": "teakq",
+      "idClass": "pass",
+      "historyMove": [
+        146,
+        147,
+        146,
+        147
+      ],
+      "palette": "pass",
+      "textCompositionAndReopen": "pass",
+      "swipe": "delete",
+      "swipeAfterId": "move-rect-to-top"
+    }
+  ],
+  "singleSelectionAndBothFields": 528,
+  "runs": {
+    "upstream": 7,
+    "v4": 25,
+    "v5": 42
+  },
+  "interrupted": {
+    "upstream": 3
+  },
+  "browserErrors": {
+    "v5": 0,
+    "v4": 0,
+    "upstream": 22
+  },
+  "nativeSvg": 168,
+  "xmlParsedAndRenderedIncludingInput": 169,
+  "evidence": "xml.json",
+  "fullReview": "review.md"
+}

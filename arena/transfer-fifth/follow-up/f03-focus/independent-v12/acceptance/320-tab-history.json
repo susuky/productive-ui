@@ -1,0 +1,93 @@
+{
+  "w": 320,
+  "h": 480,
+  "name": "tab-history",
+  "checks": [
+    {
+      "label": "CSS viewport",
+      "ok": true,
+      "actual": [
+        320,
+        480
+      ],
+      "expected": [
+        320,
+        480
+      ]
+    },
+    {
+      "label": "Reach tool_undo",
+      "ok": true,
+      "actual": "tool_undo",
+      "expected": "tool_undo"
+    },
+    {
+      "label": "Enter Undo returns to canvas",
+      "ok": false,
+      "actual": [
+        "161",
+        "select",
+        "tool_undo"
+      ],
+      "expected": [
+        "161",
+        "select",
+        ""
+      ]
+    },
+    {
+      "label": "Reach tool_redo",
+      "ok": true,
+      "actual": "tool_redo",
+      "expected": "tool_redo"
+    },
+    {
+      "label": "Space Redo returns to canvas",
+      "ok": false,
+      "actual": [
+        "162",
+        "select",
+        "tool_redo"
+      ],
+      "expected": [
+        "162",
+        "select",
+        ""
+      ]
+    },
+    {
+      "label": "Arrow after keyboard toolbar",
+      "ok": true,
+      "actual": 12,
+      "expected": 12
+    }
+  ],
+  "errors": [],
+  "files": [],
+  "events": [
+    {
+      "label": "Tab sequence tool_undo",
+      "data": [
+        "",
+        "workarea",
+        "tools_left",
+        "palette-toggle",
+        "zoom",
+        "stroke_width",
+        "stroke_style",
+        "stroke_linejoin",
+        "stroke_linecap",
+        "opacity",
+        "palette",
+        "tool_undo"
+      ]
+    },
+    {
+      "label": "Tab sequence tool_redo",
+      "data": [
+        "tool_redo"
+      ]
+    }
+  ],
+  "ok": false
+}

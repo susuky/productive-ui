@@ -1,0 +1,25 @@
+const {main,file}=require('./base.cjs')
+const {save}=require('./save.cjs')
+main(async({start,w,write,mobile})=>{
+ const e=await start(),{p,open,act,key,snapshot,shot,settle}=e
+ await open('A.svg','box');await act('#svgcontent #box')
+ const snap=async k=>{
+  const s=await snapshot(k)
+  write(k,s.history,s.selected,s.tree.children.at(-1).children.map(n=>[n.attrs.id,n.attrs.class]),s.focus,await p.locator('#tools_top').evaluate(el=>el.scrollLeft))
+  await shot(k)
+ }
+ await act('#elem_id input')
+ await key('Control+a'); await p.keyboard.type('lagoon',{delay:7})
+ await snap('fastId')
+ await p.waitForTimeout(900);await p.keyboard.type('19',{delay:16})
+ await snap('slowId')
+ await key('Tab');await snap('tab')
+ await p.keyboard.type('spring',{delay:10});await snap('fastClass')
+ await p.waitForTimeout(950);await p.keyboard.type('-draft',{delay:13});await snap('slowClass')
+ await act('#svgcontent #sun');await snap('other')
+ await key('ArrowRight');await snap('moved')
+ write('saved',await save(e,file(w+'-moved.svg')))
+ await e.close()
+ const r=await start();await r.open(file(w+'-moved.svg'),'sun');await r.shot('reopened')
+ const s=await r.snapshot('reopened');write('reopened',s.tree.children.at(-1).children.map(t=>[t.attrs.id,t.attrs.class,t.attrs.cx]))
+})

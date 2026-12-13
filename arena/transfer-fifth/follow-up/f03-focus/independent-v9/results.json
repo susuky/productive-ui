@@ -1,0 +1,3999 @@
+{
+  "build": "../reviewed-v9/site",
+  "verdict": "需修正",
+  "sizes": [
+    [
+      1440,
+      900
+    ],
+    [
+      390,
+      640
+    ],
+    [
+      320,
+      480
+    ]
+  ],
+  "failures": [
+    {
+      "id": "ime",
+      "steps": "FJORD 中間 ㄊ → ㄊㄞ → ㄊㄞˊ → 臺 或取消，Undo",
+      "actual": "兩條路徑都還原為 FJOㄊㄞˊRD，原生下載相同，增加四筆歷史",
+      "expected": "完成一次組字只需 Undo 一次，取消組字不留歷史",
+      "proof": "ime1"
+    },
+    {
+      "id": "creation",
+      "steps": "文字工具點空白後立即 4ms 每字輸入 Pine，650ms 後 Undo",
+      "actual": "整個文字消失。先等 350ms 再輸入則保留 Pin",
+      "expected": "兩種速度 Undo 都保留 Pin",
+      "proof": "quick1"
+    },
+    {
+      "id": "tspan",
+      "steps": "兩行絕對座標 99/122 改父 y 99 到 106，Undo",
+      "actual": "初改兩行未移，Undo 變 92/115。x 同源且混用相對位置也受影響",
+      "expected": "修改時 106/129，Undo 原位 99/122，Redo 再改",
+      "proof": [
+        "position1",
+        "xpos1",
+        "ypos1",
+        "poem1"
+      ]
+    },
+    {
+      "id": "save",
+      "steps": "開 A、開 B 後分別直接 Save SVG",
+      "actual": "兩份均下載 untitled.svg，內容分別為 A/B。Undo/Redo 後與另存檔正常",
+      "expected": "建議檔名跟隨螢幕檔名",
+      "proof": "save2"
+    },
+    {
+      "id": "focus",
+      "steps": "box 填 class=bay，Enter，點 sun，右方向鍵，再按 q",
+      "actual": "焦點留在 class，sun 未移動，sun class 被寫成 q",
+      "expected": "畫布取得焦點，sun cx=121，不改寫 class",
+      "proof": [
+        "focus1",
+        "fields1"
+      ]
+    },
+    {
+      "id": "prompt",
+      "steps": "開第二份原稿",
+      "actual": "提示會清除歷史但 Undo 及 Redo 實際完整保留",
+      "expected": "提示符合實際行為",
+      "proof": [
+        "hist2",
+        "dirty1"
+      ]
+    }
+  ],
+  "passed": [
+    "文件歷史空白及 A/B、未儲存取消和復原、另存建議名、跨 context 續編",
+    "一般文字新舊中插、局部 Undo/Redo",
+    "滑鼠和觸控歷史後換物件移動及 Tab 聚焦按鈕 Enter/Space",
+    "手機橫滑、單擊三項操作，ID/class 連打與停頓、Tab、下載重開",
+    "矩形、線段、尺寸、旋轉、群組、移動圖層及復原重做，tspan 改色和方向鍵移動，無絕對 y 的 dy 相對文字調整",
+    "建色票與重載、匯出、新 context 匯入、雙選套色、Undo/Redo、右移與另存"
+  ],
+  "observations": [
+    "三尺寸畫矩形時 console 有空 rx/ry 警告，完成後下載無此空屬性",
+    "第一次測具將普通群組視作圖層，其後改為 SVG-Edit 明示 class=layer，保留初稿",
+    "首輪 hist1 未處理開檔對話，type1 以手機雙觸未進字編，shapes1 分組 selector 及暫態等待，layers1 同名 selector，均各自保留",
+    "瀏覽器 http://editor.test 非安全 origin，實際下載由瀏覽器接手。原生開檔確認窗以 Ok/Cancel 實際操作，另存時未出現 OS 儲存對話。"
+  ],
+  "environment": "Chrome Linux headless，手機 Chromium touch 模擬，組字用原生 Chrome CDP，非實體裝置或作業系統 IME",
+  "afterSource": {
+    "id": "tspan-list",
+    "steps": "A-list.svg，選 First，父 x 從 13 改 20 後 Undo、Redo",
+    "actual": "原生檔第一行 x=\"NaN\"。所有尺寸均有 Chromium console 錯誤。",
+    "expected": "保留每字 x 清單與間距，Undo 回原稿",
+    "proof": "list1"
+  },
+  "contentEdit": {
+    "id": "tspan-text",
+    "steps": "文字工具點 First，End、z，Undo、Redo",
+    "actual": "三尺寸原生下載只剩單行 FirstAgain，Redo 為單行 FirstAgainz",
+    "expected": "編輯保留兩個 tspan 與座標，Undo 恢復原兩行",
+    "proof": "poemedit1",
+    "source": "packages/svgcanvas/core/undo.js 204–206, history.js 376,397,434,661,687"
+  },
+  "source": {
+    "ime": "src/editor/EditorStartup.js 277–279, packages/svgcanvas/core/elem-get-set.js 987–988",
+    "creation": "packages/svgcanvas/core/event.js 873–876, 978–1015",
+    "tspan": "packages/svgcanvas/core/undo.js 113–125, 201–225",
+    "save": "src/editor/extensions/ext-opensave/ext-opensave.js 190, 253–267",
+    "focus": "src/editor/panels/TopPanel.js 997–1000, 1073–1081",
+    "prompt": "src/editor/Editor.js 1213, src/editor/locale/lang.en.js 297"
+  },
+  "comparison": {
+    "svgDownloads": 269,
+    "xmlAndLibrsvgRendered": 269,
+    "canvasToXmlDifferences": [
+      {
+        "left": "shapes1/1440-line.json",
+        "right": "shapes1/1440-line.svg",
+        "changes": [
+          [
+            14,
+            [
+              3,
+              "animate",
+              "",
+              [
+                "fill",
+                "freeze"
+              ]
+            ],
+            null
+          ]
+        ]
+      }
+    ],
+    "historyChecked": 63,
+    "historyStructurallyDifferent": [],
+    "historyRenderPairs": 21,
+    "historyRenderUnequal": [],
+    "renderPairs": 87
+  },
+  "perWidth": {
+    "1440": {
+      "directSaveAndSaveAs": [
+        [
+          "a",
+          "A.svg",
+          "untitled.svg",
+          "A.svg",
+          "A.svg",
+          "A.svg"
+        ],
+        [
+          "b",
+          "B.svg",
+          "untitled.svg",
+          "B.svg",
+          "B.svg",
+          "B.svg"
+        ],
+        [
+          "undo",
+          "A.svg",
+          "A.svg",
+          "A.svg",
+          "A.svg",
+          "A.svg"
+        ],
+        [
+          "redo",
+          "B.svg",
+          "B.svg",
+          "B.svg",
+          "B.svg",
+          "B.svg"
+        ]
+      ],
+      "history": [
+        [
+          "canvas",
+          "blank",
+          "untitled.svg",
+          "0 0 640 480",
+          [
+            null
+          ],
+          [
+            0,
+            0,
+            ""
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "a",
+          "A.svg",
+          "0 0 194 152",
+          [
+            "bay",
+            "sky"
+          ],
+          [
+            1,
+            0,
+            "Change Source"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "restore-blank",
+          "untitled.svg",
+          "0 0 640 480",
+          [
+            null
+          ],
+          [
+            0,
+            1,
+            ""
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "restore-a",
+          "A.svg",
+          "0 0 194 152",
+          [
+            "bay",
+            "sky"
+          ],
+          [
+            1,
+            0,
+            "Change Source"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "b",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            2,
+            0,
+            "Change Source"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "back-a",
+          "A.svg",
+          "0 0 194 152",
+          [
+            "bay",
+            "sky"
+          ],
+          [
+            1,
+            1,
+            "Change Source"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "back-b",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            2,
+            0,
+            "Change Source"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "ring-down",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            3,
+            0,
+            "position"
+          ],
+          [
+            "ring"
+          ]
+        ],
+        [
+          "canvas",
+          "ring-reset",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            2,
+            1,
+            "Change Source"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "ring-redone",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            3,
+            0,
+            "position"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "roof-right",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            4,
+            0,
+            "position"
+          ],
+          [
+            "roof"
+          ]
+        ],
+        [
+          "canvas",
+          "roof-reset",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            3,
+            1,
+            "position"
+          ],
+          []
+        ]
+      ],
+      "unsavedHistory": [
+        [
+          "dirty",
+          "A.svg",
+          [
+            2,
+            0,
+            "position"
+          ],
+          [
+            "bay",
+            "sky"
+          ],
+          "15"
+        ],
+        [
+          "dialog",
+          "Cancel",
+          "- dialog:\n  - text: Do you want to open a new file? This will also erase your undo history!\n  - button \"Ok\"\n  - button \"Cancel\""
+        ],
+        [
+          "cancelled",
+          "A.svg",
+          [
+            2,
+            0,
+            "position"
+          ],
+          [
+            "bay",
+            "sky"
+          ],
+          "15"
+        ],
+        [
+          "dialog",
+          "Ok",
+          "- dialog:\n  - text: Do you want to open a new file? This will also erase your undo history!\n  - button \"Ok\"\n  - button \"Cancel\""
+        ],
+        [
+          "b",
+          "B.svg",
+          [
+            3,
+            0,
+            "Change Source"
+          ],
+          [
+            "dock"
+          ],
+          null
+        ],
+        [
+          "undo",
+          "A.svg",
+          [
+            2,
+            1,
+            "position"
+          ],
+          [
+            "bay",
+            "sky"
+          ],
+          "15"
+        ],
+        [
+          "saved",
+          "undo",
+          "A.svg"
+        ],
+        [
+          "beforeEdit",
+          "A.svg",
+          [
+            1,
+            2,
+            "Change Source"
+          ],
+          [
+            "bay",
+            "sky"
+          ],
+          "14"
+        ],
+        [
+          "saved",
+          "beforeEdit",
+          "A.svg"
+        ],
+        [
+          "redoEdit",
+          "A.svg",
+          [
+            2,
+            1,
+            "position"
+          ],
+          [
+            "bay",
+            "sky"
+          ],
+          "15"
+        ],
+        [
+          "saved",
+          "redoEdit",
+          "A.svg"
+        ],
+        [
+          "redoB",
+          "B.svg",
+          [
+            3,
+            0,
+            "Change Source"
+          ],
+          [
+            "dock"
+          ],
+          null
+        ],
+        [
+          "saved",
+          "redoB",
+          "B.svg"
+        ]
+      ],
+      "imeAfterUndo": [
+        "FJOㄊㄞˊRD",
+        "FJOㄊㄞˊRD"
+      ],
+      "newTextAfterUndo": [
+        [
+          "FJORD",
+          "FirstAgain"
+        ],
+        [
+          "FJORD",
+          "FirstAgain",
+          "Pin"
+        ]
+      ],
+      "middleEdit": [
+        [
+          "old",
+          "typed",
+          [
+            "FJORDPine",
+            "FirstAgain"
+          ],
+          [
+            5,
+            0,
+            "Change #text"
+          ]
+        ],
+        [
+          "old",
+          "mid",
+          [
+            "FJORDPizne",
+            "FirstAgain"
+          ],
+          [
+            6,
+            0,
+            "Change #text"
+          ]
+        ],
+        [
+          "old",
+          "undo",
+          [
+            "FJORDPine",
+            "FirstAgain"
+          ],
+          [
+            5,
+            1,
+            "Change #text"
+          ]
+        ],
+        [
+          "old",
+          "redo",
+          [
+            "FJORDPizne",
+            "FirstAgain"
+          ],
+          [
+            6,
+            0,
+            "Change #text"
+          ]
+        ],
+        [
+          "new",
+          "typed",
+          [
+            "FJORD",
+            "FirstAgain",
+            "Pine"
+          ],
+          [
+            5,
+            0,
+            "Change #text"
+          ]
+        ],
+        [
+          "new",
+          "mid",
+          [
+            "FJORD",
+            "FirstAgain",
+            "Pizne"
+          ],
+          [
+            7,
+            0,
+            "Change #text"
+          ]
+        ],
+        [
+          "new",
+          "undo",
+          [
+            "FJORD",
+            "FirstAgain",
+            "Pine"
+          ],
+          [
+            6,
+            1,
+            "Create text"
+          ]
+        ],
+        [
+          "new",
+          "redo",
+          [
+            "FJORD",
+            "FirstAgain",
+            "Pizne"
+          ],
+          [
+            7,
+            0,
+            "Change #text"
+          ]
+        ]
+      ],
+      "yAfterUndo": [
+        "92",
+        "115"
+      ],
+      "xAfterUndo": [
+        "6",
+        "44"
+      ],
+      "xListAfterUndo": "NaN",
+      "focusAfterCanvasReturn": {
+        "id": "sun",
+        "cx": "120",
+        "cy": "28",
+        "rx": "27",
+        "ry": "17",
+        "fill": "#cf612b",
+        "class": "q"
+      },
+      "idClassAfterReopen": [
+        "reopened",
+        [
+          [
+            null,
+            null,
+            null
+          ],
+          [
+            "lagoon19",
+            "spring-draft",
+            null
+          ],
+          [
+            "sun",
+            null,
+            "120"
+          ],
+          [
+            "sign",
+            null,
+            null
+          ],
+          [
+            "poem",
+            null,
+            null
+          ]
+        ]
+      ],
+      "historyKeyboard": [
+        [
+          "focused",
+          [
+            "box"
+          ],
+          [
+            2,
+            0,
+            "position"
+          ],
+          [
+            "tool_undo"
+          ],
+          [
+            [
+              "box",
+              "14",
+              null
+            ],
+            [
+              "sun",
+              null,
+              "119"
+            ],
+            [
+              "sign",
+              "13",
+              null
+            ],
+            [
+              "poem",
+              "13",
+              null
+            ]
+          ]
+        ],
+        [
+          "focused-arrow",
+          [
+            "box"
+          ],
+          [
+            2,
+            0,
+            "position"
+          ],
+          [
+            "tool_undo"
+          ],
+          [
+            [
+              "box",
+              "14",
+              null
+            ],
+            [
+              "sun",
+              null,
+              "119"
+            ],
+            [
+              "sign",
+              "13",
+              null
+            ],
+            [
+              "poem",
+              "13",
+              null
+            ]
+          ]
+        ],
+        [
+          "enter",
+          [],
+          [
+            1,
+            1,
+            "Change Source"
+          ],
+          [
+            "tool_undo"
+          ],
+          [
+            [
+              "box",
+              "14",
+              null
+            ],
+            [
+              "sun",
+              null,
+              "120"
+            ],
+            [
+              "sign",
+              "13",
+              null
+            ],
+            [
+              "poem",
+              "13",
+              null
+            ]
+          ]
+        ],
+        [
+          "space",
+          [],
+          [
+            2,
+            0,
+            "position"
+          ],
+          [
+            "tool_redo"
+          ],
+          [
+            [
+              "box",
+              "14",
+              null
+            ],
+            [
+              "sun",
+              null,
+              "119"
+            ],
+            [
+              "sign",
+              "13",
+              null
+            ],
+            [
+              "poem",
+              "13",
+              null
+            ]
+          ]
+        ],
+        [
+          "box-again",
+          [
+            "box"
+          ],
+          [
+            3,
+            0,
+            "position"
+          ],
+          [
+            ""
+          ],
+          [
+            [
+              "box",
+              "13",
+              null
+            ],
+            [
+              "sun",
+              null,
+              "119"
+            ],
+            [
+              "sign",
+              "13",
+              null
+            ],
+            [
+              "poem",
+              "13",
+              null
+            ]
+          ]
+        ]
+      ],
+      "swipes": null,
+      "layers": [
+        [
+          "original",
+          [
+            1,
+            0,
+            "Change Source"
+          ],
+          [
+            [
+              "bay",
+              "灣岸"
+            ],
+            [
+              "sky",
+              "雲層"
+            ]
+          ],
+          "\t雲層\n\n\t灣岸\n_\t\n_\t\n_\t"
+        ],
+        [
+          "down",
+          [
+            2,
+            0,
+            "Move g"
+          ],
+          [
+            [
+              "sky",
+              "雲層"
+            ],
+            [
+              "bay",
+              "灣岸"
+            ]
+          ],
+          "\t灣岸\n\n\t雲層\n_\t\n_\t\n_\t"
+        ],
+        [
+          "undo",
+          [
+            1,
+            1,
+            "Change Source"
+          ],
+          [
+            [
+              "bay",
+              "灣岸"
+            ],
+            [
+              "sky",
+              "雲層"
+            ]
+          ],
+          "\t雲層\n\n\t灣岸\n_\t\n_\t\n_\t"
+        ],
+        [
+          "redo",
+          [
+            2,
+            0,
+            "Move g"
+          ],
+          [
+            [
+              "sky",
+              "雲層"
+            ],
+            [
+              "bay",
+              "灣岸"
+            ]
+          ],
+          "\t灣岸\n\n\t雲層\n_\t\n_\t\n_\t"
+        ]
+      ],
+      "shapes": [
+        [
+          "rect",
+          [
+            "svg_3"
+          ],
+          [
+            2,
+            0,
+            "Create rect"
+          ]
+        ],
+        [
+          "line",
+          [
+            "svg_4"
+          ],
+          [
+            3,
+            0,
+            "Create line"
+          ]
+        ],
+        [
+          "unline",
+          [],
+          [
+            2,
+            1,
+            "Create rect"
+          ]
+        ],
+        [
+          "reline",
+          [],
+          [
+            3,
+            0,
+            "Create line"
+          ]
+        ],
+        [
+          "box",
+          [
+            "box"
+          ],
+          [
+            3,
+            0,
+            "Create line"
+          ]
+        ],
+        [
+          "width",
+          [
+            "box"
+          ],
+          [
+            4,
+            0,
+            "Change width"
+          ]
+        ],
+        [
+          "unwidth",
+          [],
+          [
+            3,
+            1,
+            "Create line"
+          ]
+        ],
+        [
+          "rewidth",
+          [],
+          [
+            4,
+            0,
+            "Change width"
+          ]
+        ],
+        [
+          "rotate",
+          [
+            "box"
+          ],
+          [
+            5,
+            0,
+            "Change rect transform"
+          ]
+        ],
+        [
+          "unrotate",
+          [],
+          [
+            4,
+            1,
+            "Change width"
+          ]
+        ],
+        [
+          "rerotate",
+          [],
+          [
+            5,
+            0,
+            "Change rect transform"
+          ]
+        ],
+        [
+          "pair",
+          [
+            "sun",
+            "box"
+          ],
+          [
+            5,
+            0,
+            "Change rect transform"
+          ]
+        ],
+        [
+          "grouped",
+          [
+            "svg_5"
+          ],
+          [
+            6,
+            0,
+            "Group Elements"
+          ]
+        ],
+        [
+          "ungrouped",
+          [],
+          [
+            5,
+            1,
+            "Change rect transform"
+          ]
+        ],
+        [
+          "regrouped",
+          [],
+          [
+            6,
+            0,
+            "Group Elements"
+          ]
+        ]
+      ],
+      "namedPalette": {
+        "name": "海灣 Lagoon",
+        "colors": [
+          "#2B467E"
+        ]
+      },
+      "paletteFlow": [
+        [
+          "pair",
+          [
+            "sun",
+            "box"
+          ],
+          [
+            1,
+            0,
+            "Change Source"
+          ],
+          [
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              "box",
+              "#129789",
+              null
+            ],
+            [
+              "sun",
+              "#cf612b",
+              "120"
+            ],
+            [
+              "sign",
+              "#244383",
+              null
+            ],
+            [
+              "poem",
+              "#8a2658",
+              null
+            ]
+          ]
+        ],
+        [
+          "applied",
+          [
+            "sun",
+            "box"
+          ],
+          [
+            2,
+            0,
+            "Change fill"
+          ],
+          [
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              "box",
+              "#2B467E",
+              null
+            ],
+            [
+              "sun",
+              "#2B467E",
+              "120"
+            ],
+            [
+              "sign",
+              "#244383",
+              null
+            ],
+            [
+              "poem",
+              "#8a2658",
+              null
+            ]
+          ]
+        ],
+        [
+          "undo",
+          [],
+          [
+            1,
+            1,
+            "Change Source"
+          ],
+          [
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              "box",
+              "#129789",
+              null
+            ],
+            [
+              "sun",
+              "#cf612b",
+              "120"
+            ],
+            [
+              "sign",
+              "#244383",
+              null
+            ],
+            [
+              "poem",
+              "#8a2658",
+              null
+            ]
+          ]
+        ],
+        [
+          "redo",
+          [],
+          [
+            2,
+            0,
+            "Change fill"
+          ],
+          [
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              "box",
+              "#2B467E",
+              null
+            ],
+            [
+              "sun",
+              "#2B467E",
+              "120"
+            ],
+            [
+              "sign",
+              "#244383",
+              null
+            ],
+            [
+              "poem",
+              "#8a2658",
+              null
+            ]
+          ]
+        ],
+        [
+          "edited",
+          [
+            "sun"
+          ],
+          [
+            3,
+            0,
+            "position"
+          ],
+          [
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              "box",
+              "#2B467E",
+              null
+            ],
+            [
+              "sun",
+              "#2B467E",
+              "121"
+            ],
+            [
+              "sign",
+              "#244383",
+              null
+            ],
+            [
+              "poem",
+              "#8a2658",
+              null
+            ]
+          ]
+        ]
+      ],
+      "pixels": {
+        "dirty1/1440-beforeEdit.svg": 0,
+        "dirty1/1440-redoB.svg": 0,
+        "dirty1/1440-redoEdit.svg": 0,
+        "poemedit1/1440-undo.svg": 449,
+        "list1/1440-absolute-undo.svg": 355,
+        "position1/1440-absolute-undo.svg": 683,
+        "position1/1440-stepped-undo.svg": 383,
+        "position1/1440-single-undo.svg": 0,
+        "xpos1/1440-absolute-undo.svg": 594,
+        "xpos1/1440-relative-undo.svg": 355,
+        "ypos1/1440-relative-undo.svg": 0,
+        "ime1/1440-commit-undo.svg": 495,
+        "ime1/1440-cancel-undo.svg": 495,
+        "ime1/1440-cancel-redo.svg": 0,
+        "poem1/1440-unfill.svg": 0,
+        "poem1/1440-refill.svg": 0,
+        "poem1/1440-unright.svg": 0,
+        "poem1/1440-reright.svg": 0,
+        "layer1/1440-undo.svg": 0,
+        "layer1/1440-redo.svg": 0,
+        "shapes2/1440-reline.svg": 0,
+        "shapes2/1440-rerotate.svg": 0,
+        "shapes2/1440-regrouped.svg": 0,
+        "save2/1440-a.svg": 0,
+        "save2/1440-b.svg": 0,
+        "save2/1440-undo.svg": 0,
+        "save2/1440-redo.svg": 0,
+        "quick1/1440-pause-redo.svg": 0,
+        "quick1/1440-pause-undo.svg": 319
+      }
+    },
+    "390": {
+      "directSaveAndSaveAs": [
+        [
+          "a",
+          "A.svg",
+          "untitled.svg",
+          "A.svg",
+          "A.svg",
+          "A.svg"
+        ],
+        [
+          "b",
+          "B.svg",
+          "untitled.svg",
+          "B.svg",
+          "B.svg",
+          "B.svg"
+        ],
+        [
+          "undo",
+          "A.svg",
+          "A.svg",
+          "A.svg",
+          "A.svg",
+          "A.svg"
+        ],
+        [
+          "redo",
+          "B.svg",
+          "B.svg",
+          "B.svg",
+          "B.svg",
+          "B.svg"
+        ]
+      ],
+      "history": [
+        [
+          "canvas",
+          "blank",
+          "untitled.svg",
+          "0 0 640 480",
+          [
+            null
+          ],
+          [
+            0,
+            0,
+            ""
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "a",
+          "A.svg",
+          "0 0 194 152",
+          [
+            "bay",
+            "sky"
+          ],
+          [
+            1,
+            0,
+            "Change Source"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "restore-blank",
+          "untitled.svg",
+          "0 0 640 480",
+          [
+            null
+          ],
+          [
+            0,
+            1,
+            ""
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "restore-a",
+          "A.svg",
+          "0 0 194 152",
+          [
+            "bay",
+            "sky"
+          ],
+          [
+            1,
+            0,
+            "Change Source"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "b",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            2,
+            0,
+            "Change Source"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "back-a",
+          "A.svg",
+          "0 0 194 152",
+          [
+            "bay",
+            "sky"
+          ],
+          [
+            1,
+            1,
+            "Change Source"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "back-b",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            2,
+            0,
+            "Change Source"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "ring-down",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            3,
+            0,
+            "position"
+          ],
+          [
+            "ring"
+          ]
+        ],
+        [
+          "canvas",
+          "ring-reset",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            2,
+            1,
+            "Change Source"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "ring-redone",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            3,
+            0,
+            "position"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "roof-right",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            4,
+            0,
+            "position"
+          ],
+          [
+            "roof"
+          ]
+        ],
+        [
+          "canvas",
+          "roof-reset",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            3,
+            1,
+            "position"
+          ],
+          []
+        ]
+      ],
+      "unsavedHistory": [
+        [
+          "dirty",
+          "A.svg",
+          [
+            2,
+            0,
+            "position"
+          ],
+          [
+            "bay",
+            "sky"
+          ],
+          "15"
+        ],
+        [
+          "dialog",
+          "Cancel",
+          "- dialog:\n  - text: Do you want to open a new file? This will also erase your undo history!\n  - button \"Ok\"\n  - button \"Cancel\""
+        ],
+        [
+          "cancelled",
+          "A.svg",
+          [
+            2,
+            0,
+            "position"
+          ],
+          [
+            "bay",
+            "sky"
+          ],
+          "15"
+        ],
+        [
+          "dialog",
+          "Ok",
+          "- dialog:\n  - text: Do you want to open a new file? This will also erase your undo history!\n  - button \"Ok\"\n  - button \"Cancel\""
+        ],
+        [
+          "b",
+          "B.svg",
+          [
+            3,
+            0,
+            "Change Source"
+          ],
+          [
+            "dock"
+          ],
+          null
+        ],
+        [
+          "undo",
+          "A.svg",
+          [
+            2,
+            1,
+            "position"
+          ],
+          [
+            "bay",
+            "sky"
+          ],
+          "15"
+        ],
+        [
+          "saved",
+          "undo",
+          "A.svg"
+        ],
+        [
+          "beforeEdit",
+          "A.svg",
+          [
+            1,
+            2,
+            "Change Source"
+          ],
+          [
+            "bay",
+            "sky"
+          ],
+          "14"
+        ],
+        [
+          "saved",
+          "beforeEdit",
+          "A.svg"
+        ],
+        [
+          "redoEdit",
+          "A.svg",
+          [
+            2,
+            1,
+            "position"
+          ],
+          [
+            "bay",
+            "sky"
+          ],
+          "15"
+        ],
+        [
+          "saved",
+          "redoEdit",
+          "A.svg"
+        ],
+        [
+          "redoB",
+          "B.svg",
+          [
+            3,
+            0,
+            "Change Source"
+          ],
+          [
+            "dock"
+          ],
+          null
+        ],
+        [
+          "saved",
+          "redoB",
+          "B.svg"
+        ]
+      ],
+      "imeAfterUndo": [
+        "FJOㄊㄞˊRD",
+        "FJOㄊㄞˊRD"
+      ],
+      "newTextAfterUndo": [
+        [
+          "FJORD",
+          "FirstAgain"
+        ],
+        [
+          "FJORD",
+          "FirstAgain",
+          "Pin"
+        ]
+      ],
+      "middleEdit": [
+        [
+          "old",
+          "typed",
+          [
+            "FJORDPine",
+            "FirstAgain"
+          ],
+          [
+            5,
+            0,
+            "Change #text"
+          ]
+        ],
+        [
+          "old",
+          "mid",
+          [
+            "FJORDPizne",
+            "FirstAgain"
+          ],
+          [
+            6,
+            0,
+            "Change #text"
+          ]
+        ],
+        [
+          "old",
+          "undo",
+          [
+            "FJORDPine",
+            "FirstAgain"
+          ],
+          [
+            5,
+            1,
+            "Change #text"
+          ]
+        ],
+        [
+          "old",
+          "redo",
+          [
+            "FJORDPizne",
+            "FirstAgain"
+          ],
+          [
+            6,
+            0,
+            "Change #text"
+          ]
+        ],
+        [
+          "new",
+          "typed",
+          [
+            "FJORD",
+            "FirstAgain",
+            "Pine"
+          ],
+          [
+            5,
+            0,
+            "Change #text"
+          ]
+        ],
+        [
+          "new",
+          "mid",
+          [
+            "FJORD",
+            "FirstAgain",
+            "Pizne"
+          ],
+          [
+            7,
+            0,
+            "Change #text"
+          ]
+        ],
+        [
+          "new",
+          "undo",
+          [
+            "FJORD",
+            "FirstAgain",
+            "Pine"
+          ],
+          [
+            6,
+            1,
+            "Create text"
+          ]
+        ],
+        [
+          "new",
+          "redo",
+          [
+            "FJORD",
+            "FirstAgain",
+            "Pizne"
+          ],
+          [
+            7,
+            0,
+            "Change #text"
+          ]
+        ]
+      ],
+      "yAfterUndo": [
+        "92",
+        "115"
+      ],
+      "xAfterUndo": [
+        "6",
+        "44"
+      ],
+      "xListAfterUndo": "NaN",
+      "focusAfterCanvasReturn": {
+        "id": "sun",
+        "cx": "120",
+        "cy": "28",
+        "rx": "27",
+        "ry": "17",
+        "fill": "#cf612b",
+        "class": "q"
+      },
+      "idClassAfterReopen": [
+        "reopened",
+        [
+          [
+            null,
+            null,
+            null
+          ],
+          [
+            "lagoon19",
+            "spring-draft",
+            null
+          ],
+          [
+            "sun",
+            null,
+            "120"
+          ],
+          [
+            "sign",
+            null,
+            null
+          ],
+          [
+            "poem",
+            null,
+            null
+          ]
+        ]
+      ],
+      "historyKeyboard": [
+        [
+          "focused",
+          [
+            "poem"
+          ],
+          [
+            2,
+            0,
+            "position"
+          ],
+          [
+            "tool_undo"
+          ],
+          [
+            [
+              "box",
+              "14",
+              null
+            ],
+            [
+              "sun",
+              null,
+              "119"
+            ],
+            [
+              "sign",
+              "13",
+              null
+            ],
+            [
+              "poem",
+              "13",
+              null
+            ]
+          ]
+        ],
+        [
+          "focused-arrow",
+          [
+            "poem"
+          ],
+          [
+            2,
+            0,
+            "position"
+          ],
+          [
+            "tool_undo"
+          ],
+          [
+            [
+              "box",
+              "14",
+              null
+            ],
+            [
+              "sun",
+              null,
+              "119"
+            ],
+            [
+              "sign",
+              "13",
+              null
+            ],
+            [
+              "poem",
+              "13",
+              null
+            ]
+          ]
+        ],
+        [
+          "enter",
+          [],
+          [
+            1,
+            1,
+            "Change Source"
+          ],
+          [
+            "tool_undo"
+          ],
+          [
+            [
+              "box",
+              "14",
+              null
+            ],
+            [
+              "sun",
+              null,
+              "120"
+            ],
+            [
+              "sign",
+              "13",
+              null
+            ],
+            [
+              "poem",
+              "13",
+              null
+            ]
+          ]
+        ],
+        [
+          "space",
+          [],
+          [
+            2,
+            0,
+            "position"
+          ],
+          [
+            "tool_redo"
+          ],
+          [
+            [
+              "box",
+              "14",
+              null
+            ],
+            [
+              "sun",
+              null,
+              "119"
+            ],
+            [
+              "sign",
+              "13",
+              null
+            ],
+            [
+              "poem",
+              "13",
+              null
+            ]
+          ]
+        ],
+        [
+          "box-again",
+          [
+            "box"
+          ],
+          [
+            3,
+            0,
+            "position"
+          ],
+          [
+            ""
+          ],
+          [
+            [
+              "box",
+              "13",
+              null
+            ],
+            [
+              "sun",
+              null,
+              "119"
+            ],
+            [
+              "sign",
+              "13",
+              null
+            ],
+            [
+              "poem",
+              "13",
+              null
+            ]
+          ]
+        ]
+      ],
+      "swipes": [
+        [
+          "clone",
+          "start",
+          235.03125,
+          "tool_clone"
+        ],
+        [
+          "clone",
+          "swipe",
+          [
+            1,
+            0,
+            "Change Source"
+          ],
+          [
+            "box"
+          ],
+          [
+            null,
+            "box",
+            "sun",
+            "sign",
+            "poem"
+          ],
+          208,
+          {
+            "x": 150.03125,
+            "y": 2,
+            "width": 32,
+            "height": 40
+          }
+        ],
+        [
+          "clone",
+          "tap",
+          [
+            2,
+            0,
+            "Clone Elements"
+          ],
+          [
+            "svg_3"
+          ],
+          [
+            null,
+            "box",
+            "sun",
+            "sign",
+            "poem",
+            "svg_3"
+          ],
+          119,
+          {
+            "x": 239.03125,
+            "y": 2,
+            "width": 32,
+            "height": 40
+          }
+        ],
+        [
+          "clone",
+          "moved",
+          "121"
+        ],
+        [
+          "delete",
+          "start",
+          235.03125,
+          "tool_delete"
+        ],
+        [
+          "delete",
+          "swipe",
+          [
+            1,
+            0,
+            "Change Source"
+          ],
+          [
+            "box"
+          ],
+          [
+            null,
+            "box",
+            "sun",
+            "sign",
+            "poem"
+          ],
+          240,
+          {
+            "x": 150.03125,
+            "y": 2,
+            "width": 32,
+            "height": 40
+          }
+        ],
+        [
+          "delete",
+          "tap",
+          [
+            2,
+            0,
+            "Delete Elements"
+          ],
+          [],
+          [
+            null,
+            "sun",
+            "sign",
+            "poem"
+          ],
+          0,
+          null
+        ],
+        [
+          "delete",
+          "moved",
+          "121"
+        ],
+        [
+          "move_top",
+          "start",
+          235.03125,
+          "tool_move_top"
+        ],
+        [
+          "move_top",
+          "swipe",
+          [
+            1,
+            0,
+            "Change Source"
+          ],
+          [
+            "box"
+          ],
+          [
+            null,
+            "box",
+            "sun",
+            "sign",
+            "poem"
+          ],
+          275,
+          {
+            "x": 150.03125,
+            "y": 2,
+            "width": 32,
+            "height": 40
+          }
+        ],
+        [
+          "move_top",
+          "tap",
+          [
+            2,
+            0,
+            "Move rect to top"
+          ],
+          [
+            "box"
+          ],
+          [
+            null,
+            "sun",
+            "sign",
+            "poem",
+            "box"
+          ],
+          186,
+          {
+            "x": 239.03125,
+            "y": 2,
+            "width": 32,
+            "height": 40
+          }
+        ],
+        [
+          "move_top",
+          "moved",
+          "121"
+        ]
+      ],
+      "layers": [
+        [
+          "original",
+          [
+            1,
+            0,
+            "Change Source"
+          ],
+          [
+            [
+              "bay",
+              "灣岸"
+            ],
+            [
+              "sky",
+              "雲層"
+            ]
+          ],
+          "\t雲層\n\n\t灣岸\n_\t\n_\t\n_\t"
+        ],
+        [
+          "down",
+          [
+            2,
+            0,
+            "Move g"
+          ],
+          [
+            [
+              "sky",
+              "雲層"
+            ],
+            [
+              "bay",
+              "灣岸"
+            ]
+          ],
+          "\t灣岸\n\n\t雲層\n_\t\n_\t\n_\t"
+        ],
+        [
+          "undo",
+          [
+            1,
+            1,
+            "Change Source"
+          ],
+          [
+            [
+              "bay",
+              "灣岸"
+            ],
+            [
+              "sky",
+              "雲層"
+            ]
+          ],
+          "\t雲層\n\n\t灣岸\n_\t\n_\t\n_\t"
+        ],
+        [
+          "redo",
+          [
+            2,
+            0,
+            "Move g"
+          ],
+          [
+            [
+              "sky",
+              "雲層"
+            ],
+            [
+              "bay",
+              "灣岸"
+            ]
+          ],
+          "\t灣岸\n\n\t雲層\n_\t\n_\t\n_\t"
+        ]
+      ],
+      "shapes": [
+        [
+          "rect",
+          [
+            "svg_3"
+          ],
+          [
+            2,
+            0,
+            "Create rect"
+          ]
+        ],
+        [
+          "line",
+          [
+            "svg_4"
+          ],
+          [
+            3,
+            0,
+            "Create line"
+          ]
+        ],
+        [
+          "unline",
+          [],
+          [
+            2,
+            1,
+            "Create rect"
+          ]
+        ],
+        [
+          "reline",
+          [],
+          [
+            3,
+            0,
+            "Create line"
+          ]
+        ],
+        [
+          "box",
+          [
+            "box"
+          ],
+          [
+            3,
+            0,
+            "Create line"
+          ]
+        ],
+        [
+          "width",
+          [
+            "box"
+          ],
+          [
+            4,
+            0,
+            "Change width"
+          ]
+        ],
+        [
+          "unwidth",
+          [],
+          [
+            3,
+            1,
+            "Create line"
+          ]
+        ],
+        [
+          "rewidth",
+          [],
+          [
+            4,
+            0,
+            "Change width"
+          ]
+        ],
+        [
+          "rotate",
+          [
+            "box"
+          ],
+          [
+            5,
+            0,
+            "Change rect transform"
+          ]
+        ],
+        [
+          "unrotate",
+          [],
+          [
+            4,
+            1,
+            "Change width"
+          ]
+        ],
+        [
+          "rerotate",
+          [],
+          [
+            5,
+            0,
+            "Change rect transform"
+          ]
+        ],
+        [
+          "pair",
+          [
+            "sun",
+            "box"
+          ],
+          [
+            5,
+            0,
+            "Change rect transform"
+          ]
+        ],
+        [
+          "grouped",
+          [
+            "svg_5"
+          ],
+          [
+            6,
+            0,
+            "Group Elements"
+          ]
+        ],
+        [
+          "ungrouped",
+          [],
+          [
+            5,
+            1,
+            "Change rect transform"
+          ]
+        ],
+        [
+          "regrouped",
+          [],
+          [
+            6,
+            0,
+            "Group Elements"
+          ]
+        ]
+      ],
+      "namedPalette": {
+        "name": "海灣 Lagoon",
+        "colors": [
+          "#2B467E"
+        ]
+      },
+      "paletteFlow": [
+        [
+          "pair",
+          [
+            "sun",
+            "box"
+          ],
+          [
+            1,
+            0,
+            "Change Source"
+          ],
+          [
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              "box",
+              "#129789",
+              null
+            ],
+            [
+              "sun",
+              "#cf612b",
+              "120"
+            ],
+            [
+              "sign",
+              "#244383",
+              null
+            ],
+            [
+              "poem",
+              "#8a2658",
+              null
+            ]
+          ]
+        ],
+        [
+          "applied",
+          [
+            "sun",
+            "box"
+          ],
+          [
+            2,
+            0,
+            "Change fill"
+          ],
+          [
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              "box",
+              "#2B467E",
+              null
+            ],
+            [
+              "sun",
+              "#2B467E",
+              "120"
+            ],
+            [
+              "sign",
+              "#244383",
+              null
+            ],
+            [
+              "poem",
+              "#8a2658",
+              null
+            ]
+          ]
+        ],
+        [
+          "undo",
+          [],
+          [
+            1,
+            1,
+            "Change Source"
+          ],
+          [
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              "box",
+              "#129789",
+              null
+            ],
+            [
+              "sun",
+              "#cf612b",
+              "120"
+            ],
+            [
+              "sign",
+              "#244383",
+              null
+            ],
+            [
+              "poem",
+              "#8a2658",
+              null
+            ]
+          ]
+        ],
+        [
+          "redo",
+          [],
+          [
+            2,
+            0,
+            "Change fill"
+          ],
+          [
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              "box",
+              "#2B467E",
+              null
+            ],
+            [
+              "sun",
+              "#2B467E",
+              "120"
+            ],
+            [
+              "sign",
+              "#244383",
+              null
+            ],
+            [
+              "poem",
+              "#8a2658",
+              null
+            ]
+          ]
+        ],
+        [
+          "edited",
+          [
+            "sun"
+          ],
+          [
+            3,
+            0,
+            "position"
+          ],
+          [
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              "box",
+              "#2B467E",
+              null
+            ],
+            [
+              "sun",
+              "#2B467E",
+              "121"
+            ],
+            [
+              "sign",
+              "#244383",
+              null
+            ],
+            [
+              "poem",
+              "#8a2658",
+              null
+            ]
+          ]
+        ]
+      ],
+      "pixels": {
+        "dirty1/390-beforeEdit.svg": 0,
+        "dirty1/390-redoB.svg": 0,
+        "dirty1/390-redoEdit.svg": 0,
+        "poemedit1/390-undo.svg": 449,
+        "list1/390-absolute-undo.svg": 355,
+        "position1/390-absolute-undo.svg": 683,
+        "position1/390-stepped-undo.svg": 383,
+        "position1/390-single-undo.svg": 0,
+        "xpos1/390-absolute-undo.svg": 594,
+        "xpos1/390-relative-undo.svg": 355,
+        "ypos1/390-relative-undo.svg": 0,
+        "ime1/390-commit-undo.svg": 495,
+        "ime1/390-cancel-undo.svg": 495,
+        "ime1/390-cancel-redo.svg": 0,
+        "poem1/390-unfill.svg": 0,
+        "poem1/390-refill.svg": 0,
+        "poem1/390-unright.svg": 0,
+        "poem1/390-reright.svg": 0,
+        "layer1/390-undo.svg": 0,
+        "layer1/390-redo.svg": 0,
+        "shapes2/390-reline.svg": 0,
+        "shapes2/390-rerotate.svg": 0,
+        "shapes2/390-regrouped.svg": 0,
+        "save2/390-a.svg": 0,
+        "save2/390-b.svg": 0,
+        "save2/390-undo.svg": 0,
+        "save2/390-redo.svg": 0,
+        "quick1/390-pause-redo.svg": 0,
+        "quick1/390-pause-undo.svg": 319
+      }
+    },
+    "320": {
+      "directSaveAndSaveAs": [
+        [
+          "a",
+          "A.svg",
+          "untitled.svg",
+          "A.svg",
+          "A.svg",
+          "A.svg"
+        ],
+        [
+          "b",
+          "B.svg",
+          "untitled.svg",
+          "B.svg",
+          "B.svg",
+          "B.svg"
+        ],
+        [
+          "undo",
+          "A.svg",
+          "A.svg",
+          "A.svg",
+          "A.svg",
+          "A.svg"
+        ],
+        [
+          "redo",
+          "B.svg",
+          "B.svg",
+          "B.svg",
+          "B.svg",
+          "B.svg"
+        ]
+      ],
+      "history": [
+        [
+          "canvas",
+          "blank",
+          "untitled.svg",
+          "0 0 640 480",
+          [
+            null
+          ],
+          [
+            0,
+            0,
+            ""
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "a",
+          "A.svg",
+          "0 0 194 152",
+          [
+            "bay",
+            "sky"
+          ],
+          [
+            1,
+            0,
+            "Change Source"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "restore-blank",
+          "untitled.svg",
+          "0 0 640 480",
+          [
+            null
+          ],
+          [
+            0,
+            1,
+            ""
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "restore-a",
+          "A.svg",
+          "0 0 194 152",
+          [
+            "bay",
+            "sky"
+          ],
+          [
+            1,
+            0,
+            "Change Source"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "b",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            2,
+            0,
+            "Change Source"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "back-a",
+          "A.svg",
+          "0 0 194 152",
+          [
+            "bay",
+            "sky"
+          ],
+          [
+            1,
+            1,
+            "Change Source"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "back-b",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            2,
+            0,
+            "Change Source"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "ring-down",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            3,
+            0,
+            "position"
+          ],
+          [
+            "ring"
+          ]
+        ],
+        [
+          "canvas",
+          "ring-reset",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            2,
+            1,
+            "Change Source"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "ring-redone",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            3,
+            0,
+            "position"
+          ],
+          []
+        ],
+        [
+          "canvas",
+          "roof-right",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            4,
+            0,
+            "position"
+          ],
+          [
+            "roof"
+          ]
+        ],
+        [
+          "canvas",
+          "roof-reset",
+          "B.svg",
+          "0 0 177 121",
+          [
+            "dock"
+          ],
+          [
+            3,
+            1,
+            "position"
+          ],
+          []
+        ]
+      ],
+      "unsavedHistory": [
+        [
+          "dirty",
+          "A.svg",
+          [
+            2,
+            0,
+            "position"
+          ],
+          [
+            "bay",
+            "sky"
+          ],
+          "15"
+        ],
+        [
+          "dialog",
+          "Cancel",
+          "- dialog:\n  - text: Do you want to open a new file? This will also erase your undo history!\n  - button \"Ok\"\n  - button \"Cancel\""
+        ],
+        [
+          "cancelled",
+          "A.svg",
+          [
+            2,
+            0,
+            "position"
+          ],
+          [
+            "bay",
+            "sky"
+          ],
+          "15"
+        ],
+        [
+          "dialog",
+          "Ok",
+          "- dialog:\n  - text: Do you want to open a new file? This will also erase your undo history!\n  - button \"Ok\"\n  - button \"Cancel\""
+        ],
+        [
+          "b",
+          "B.svg",
+          [
+            3,
+            0,
+            "Change Source"
+          ],
+          [
+            "dock"
+          ],
+          null
+        ],
+        [
+          "undo",
+          "A.svg",
+          [
+            2,
+            1,
+            "position"
+          ],
+          [
+            "bay",
+            "sky"
+          ],
+          "15"
+        ],
+        [
+          "saved",
+          "undo",
+          "A.svg"
+        ],
+        [
+          "beforeEdit",
+          "A.svg",
+          [
+            1,
+            2,
+            "Change Source"
+          ],
+          [
+            "bay",
+            "sky"
+          ],
+          "14"
+        ],
+        [
+          "saved",
+          "beforeEdit",
+          "A.svg"
+        ],
+        [
+          "redoEdit",
+          "A.svg",
+          [
+            2,
+            1,
+            "position"
+          ],
+          [
+            "bay",
+            "sky"
+          ],
+          "15"
+        ],
+        [
+          "saved",
+          "redoEdit",
+          "A.svg"
+        ],
+        [
+          "redoB",
+          "B.svg",
+          [
+            3,
+            0,
+            "Change Source"
+          ],
+          [
+            "dock"
+          ],
+          null
+        ],
+        [
+          "saved",
+          "redoB",
+          "B.svg"
+        ]
+      ],
+      "imeAfterUndo": [
+        "FJOㄊㄞˊRD",
+        "FJOㄊㄞˊRD"
+      ],
+      "newTextAfterUndo": [
+        [
+          "FJORD",
+          "FirstAgain"
+        ],
+        [
+          "FJORD",
+          "FirstAgain",
+          "Pin"
+        ]
+      ],
+      "middleEdit": [
+        [
+          "old",
+          "typed",
+          [
+            "FJORDPine",
+            "FirstAgain"
+          ],
+          [
+            5,
+            0,
+            "Change #text"
+          ]
+        ],
+        [
+          "old",
+          "mid",
+          [
+            "FJORDPizne",
+            "FirstAgain"
+          ],
+          [
+            6,
+            0,
+            "Change #text"
+          ]
+        ],
+        [
+          "old",
+          "undo",
+          [
+            "FJORDPine",
+            "FirstAgain"
+          ],
+          [
+            5,
+            1,
+            "Change #text"
+          ]
+        ],
+        [
+          "old",
+          "redo",
+          [
+            "FJORDPizne",
+            "FirstAgain"
+          ],
+          [
+            6,
+            0,
+            "Change #text"
+          ]
+        ],
+        [
+          "new",
+          "typed",
+          [
+            "FJORD",
+            "FirstAgain",
+            "Pine"
+          ],
+          [
+            5,
+            0,
+            "Change #text"
+          ]
+        ],
+        [
+          "new",
+          "mid",
+          [
+            "FJORD",
+            "FirstAgain",
+            "Pizne"
+          ],
+          [
+            7,
+            0,
+            "Change #text"
+          ]
+        ],
+        [
+          "new",
+          "undo",
+          [
+            "FJORD",
+            "FirstAgain",
+            "Pine"
+          ],
+          [
+            6,
+            1,
+            "Create text"
+          ]
+        ],
+        [
+          "new",
+          "redo",
+          [
+            "FJORD",
+            "FirstAgain",
+            "Pizne"
+          ],
+          [
+            7,
+            0,
+            "Change #text"
+          ]
+        ]
+      ],
+      "yAfterUndo": [
+        "92",
+        "115"
+      ],
+      "xAfterUndo": [
+        "6",
+        "44"
+      ],
+      "xListAfterUndo": "NaN",
+      "focusAfterCanvasReturn": {
+        "id": "sun",
+        "cx": "120",
+        "cy": "28",
+        "rx": "27",
+        "ry": "17",
+        "fill": "#cf612b",
+        "class": "q"
+      },
+      "idClassAfterReopen": [
+        "reopened",
+        [
+          [
+            null,
+            null,
+            null
+          ],
+          [
+            "lagoon19",
+            "spring-draft",
+            null
+          ],
+          [
+            "sun",
+            null,
+            "120"
+          ],
+          [
+            "sign",
+            null,
+            null
+          ],
+          [
+            "poem",
+            null,
+            null
+          ]
+        ]
+      ],
+      "historyKeyboard": [
+        [
+          "focused",
+          [
+            "poem"
+          ],
+          [
+            2,
+            0,
+            "position"
+          ],
+          [
+            "tool_undo"
+          ],
+          [
+            [
+              "box",
+              "14",
+              null
+            ],
+            [
+              "sun",
+              null,
+              "119"
+            ],
+            [
+              "sign",
+              "13",
+              null
+            ],
+            [
+              "poem",
+              "13",
+              null
+            ]
+          ]
+        ],
+        [
+          "focused-arrow",
+          [
+            "poem"
+          ],
+          [
+            2,
+            0,
+            "position"
+          ],
+          [
+            "tool_undo"
+          ],
+          [
+            [
+              "box",
+              "14",
+              null
+            ],
+            [
+              "sun",
+              null,
+              "119"
+            ],
+            [
+              "sign",
+              "13",
+              null
+            ],
+            [
+              "poem",
+              "13",
+              null
+            ]
+          ]
+        ],
+        [
+          "enter",
+          [],
+          [
+            1,
+            1,
+            "Change Source"
+          ],
+          [
+            "tool_undo"
+          ],
+          [
+            [
+              "box",
+              "14",
+              null
+            ],
+            [
+              "sun",
+              null,
+              "120"
+            ],
+            [
+              "sign",
+              "13",
+              null
+            ],
+            [
+              "poem",
+              "13",
+              null
+            ]
+          ]
+        ],
+        [
+          "space",
+          [],
+          [
+            2,
+            0,
+            "position"
+          ],
+          [
+            "tool_redo"
+          ],
+          [
+            [
+              "box",
+              "14",
+              null
+            ],
+            [
+              "sun",
+              null,
+              "119"
+            ],
+            [
+              "sign",
+              "13",
+              null
+            ],
+            [
+              "poem",
+              "13",
+              null
+            ]
+          ]
+        ],
+        [
+          "box-again",
+          [
+            "box"
+          ],
+          [
+            3,
+            0,
+            "position"
+          ],
+          [
+            ""
+          ],
+          [
+            [
+              "box",
+              "13",
+              null
+            ],
+            [
+              "sun",
+              null,
+              "119"
+            ],
+            [
+              "sign",
+              "13",
+              null
+            ],
+            [
+              "poem",
+              "13",
+              null
+            ]
+          ]
+        ]
+      ],
+      "swipes": [
+        [
+          "clone",
+          "start",
+          235.03125,
+          "tool_clone"
+        ],
+        [
+          "clone",
+          "swipe",
+          [
+            1,
+            0,
+            "Change Source"
+          ],
+          [
+            "box"
+          ],
+          [
+            null,
+            "box",
+            "sun",
+            "sign",
+            "poem"
+          ],
+          208,
+          {
+            "x": 150.03125,
+            "y": 2,
+            "width": 32,
+            "height": 40
+          }
+        ],
+        [
+          "clone",
+          "tap",
+          [
+            2,
+            0,
+            "Clone Elements"
+          ],
+          [
+            "svg_3"
+          ],
+          [
+            null,
+            "box",
+            "sun",
+            "sign",
+            "poem",
+            "svg_3"
+          ],
+          119,
+          {
+            "x": 239.03125,
+            "y": 2,
+            "width": 32,
+            "height": 40
+          }
+        ],
+        [
+          "clone",
+          "moved",
+          "121"
+        ],
+        [
+          "delete",
+          "start",
+          235.03125,
+          "tool_delete"
+        ],
+        [
+          "delete",
+          "swipe",
+          [
+            1,
+            0,
+            "Change Source"
+          ],
+          [
+            "box"
+          ],
+          [
+            null,
+            "box",
+            "sun",
+            "sign",
+            "poem"
+          ],
+          240,
+          {
+            "x": 150.03125,
+            "y": 2,
+            "width": 32,
+            "height": 40
+          }
+        ],
+        [
+          "delete",
+          "tap",
+          [
+            2,
+            0,
+            "Delete Elements"
+          ],
+          [],
+          [
+            null,
+            "sun",
+            "sign",
+            "poem"
+          ],
+          40,
+          null
+        ],
+        [
+          "delete",
+          "moved",
+          "121"
+        ],
+        [
+          "move_top",
+          "start",
+          264.03125,
+          "tool_move_top"
+        ],
+        [
+          "move_top",
+          "swipe",
+          [
+            1,
+            0,
+            "Change Source"
+          ],
+          [
+            "box"
+          ],
+          [
+            null,
+            "box",
+            "sun",
+            "sign",
+            "poem"
+          ],
+          246,
+          {
+            "x": 179.03125,
+            "y": 2,
+            "width": 32,
+            "height": 40
+          }
+        ],
+        [
+          "move_top",
+          "tap",
+          [
+            2,
+            0,
+            "Move rect to top"
+          ],
+          [
+            "box"
+          ],
+          [
+            null,
+            "sun",
+            "sign",
+            "poem",
+            "box"
+          ],
+          186,
+          {
+            "x": 239.03125,
+            "y": 2,
+            "width": 32,
+            "height": 40
+          }
+        ],
+        [
+          "move_top",
+          "moved",
+          "121"
+        ]
+      ],
+      "layers": [
+        [
+          "original",
+          [
+            1,
+            0,
+            "Change Source"
+          ],
+          [
+            [
+              "bay",
+              "灣岸"
+            ],
+            [
+              "sky",
+              "雲層"
+            ]
+          ],
+          "\t雲層\n\n\t灣岸\n_\t\n_\t\n_\t"
+        ],
+        [
+          "down",
+          [
+            2,
+            0,
+            "Move g"
+          ],
+          [
+            [
+              "sky",
+              "雲層"
+            ],
+            [
+              "bay",
+              "灣岸"
+            ]
+          ],
+          "\t灣岸\n\n\t雲層\n_\t\n_\t\n_\t"
+        ],
+        [
+          "undo",
+          [
+            1,
+            1,
+            "Change Source"
+          ],
+          [
+            [
+              "bay",
+              "灣岸"
+            ],
+            [
+              "sky",
+              "雲層"
+            ]
+          ],
+          "\t雲層\n\n\t灣岸\n_\t\n_\t\n_\t"
+        ],
+        [
+          "redo",
+          [
+            2,
+            0,
+            "Move g"
+          ],
+          [
+            [
+              "sky",
+              "雲層"
+            ],
+            [
+              "bay",
+              "灣岸"
+            ]
+          ],
+          "\t灣岸\n\n\t雲層\n_\t\n_\t\n_\t"
+        ]
+      ],
+      "shapes": [
+        [
+          "rect",
+          [
+            "svg_3"
+          ],
+          [
+            2,
+            0,
+            "Create rect"
+          ]
+        ],
+        [
+          "line",
+          [
+            "svg_4"
+          ],
+          [
+            3,
+            0,
+            "Create line"
+          ]
+        ],
+        [
+          "unline",
+          [],
+          [
+            2,
+            1,
+            "Create rect"
+          ]
+        ],
+        [
+          "reline",
+          [],
+          [
+            3,
+            0,
+            "Create line"
+          ]
+        ],
+        [
+          "box",
+          [
+            "box"
+          ],
+          [
+            3,
+            0,
+            "Create line"
+          ]
+        ],
+        [
+          "width",
+          [
+            "box"
+          ],
+          [
+            4,
+            0,
+            "Change width"
+          ]
+        ],
+        [
+          "unwidth",
+          [],
+          [
+            3,
+            1,
+            "Create line"
+          ]
+        ],
+        [
+          "rewidth",
+          [],
+          [
+            4,
+            0,
+            "Change width"
+          ]
+        ],
+        [
+          "rotate",
+          [
+            "box"
+          ],
+          [
+            5,
+            0,
+            "Change rect transform"
+          ]
+        ],
+        [
+          "unrotate",
+          [],
+          [
+            4,
+            1,
+            "Change width"
+          ]
+        ],
+        [
+          "rerotate",
+          [],
+          [
+            5,
+            0,
+            "Change rect transform"
+          ]
+        ],
+        [
+          "pair",
+          [
+            "sun",
+            "box"
+          ],
+          [
+            5,
+            0,
+            "Change rect transform"
+          ]
+        ],
+        [
+          "grouped",
+          [
+            "svg_5"
+          ],
+          [
+            6,
+            0,
+            "Group Elements"
+          ]
+        ],
+        [
+          "ungrouped",
+          [],
+          [
+            5,
+            1,
+            "Change rect transform"
+          ]
+        ],
+        [
+          "regrouped",
+          [],
+          [
+            6,
+            0,
+            "Group Elements"
+          ]
+        ]
+      ],
+      "namedPalette": {
+        "name": "海灣 Lagoon",
+        "colors": [
+          "#2B467E"
+        ]
+      },
+      "paletteFlow": [
+        [
+          "pair",
+          [
+            "sun",
+            "box"
+          ],
+          [
+            1,
+            0,
+            "Change Source"
+          ],
+          [
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              "box",
+              "#129789",
+              null
+            ],
+            [
+              "sun",
+              "#cf612b",
+              "120"
+            ],
+            [
+              "sign",
+              "#244383",
+              null
+            ],
+            [
+              "poem",
+              "#8a2658",
+              null
+            ]
+          ]
+        ],
+        [
+          "applied",
+          [
+            "sun",
+            "box"
+          ],
+          [
+            2,
+            0,
+            "Change fill"
+          ],
+          [
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              "box",
+              "#2B467E",
+              null
+            ],
+            [
+              "sun",
+              "#2B467E",
+              "120"
+            ],
+            [
+              "sign",
+              "#244383",
+              null
+            ],
+            [
+              "poem",
+              "#8a2658",
+              null
+            ]
+          ]
+        ],
+        [
+          "undo",
+          [],
+          [
+            1,
+            1,
+            "Change Source"
+          ],
+          [
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              "box",
+              "#129789",
+              null
+            ],
+            [
+              "sun",
+              "#cf612b",
+              "120"
+            ],
+            [
+              "sign",
+              "#244383",
+              null
+            ],
+            [
+              "poem",
+              "#8a2658",
+              null
+            ]
+          ]
+        ],
+        [
+          "redo",
+          [],
+          [
+            2,
+            0,
+            "Change fill"
+          ],
+          [
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              "box",
+              "#2B467E",
+              null
+            ],
+            [
+              "sun",
+              "#2B467E",
+              "120"
+            ],
+            [
+              "sign",
+              "#244383",
+              null
+            ],
+            [
+              "poem",
+              "#8a2658",
+              null
+            ]
+          ]
+        ],
+        [
+          "edited",
+          [
+            "sun"
+          ],
+          [
+            3,
+            0,
+            "position"
+          ],
+          [
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              "box",
+              "#2B467E",
+              null
+            ],
+            [
+              "sun",
+              "#2B467E",
+              "121"
+            ],
+            [
+              "sign",
+              "#244383",
+              null
+            ],
+            [
+              "poem",
+              "#8a2658",
+              null
+            ]
+          ]
+        ]
+      ],
+      "pixels": {
+        "dirty1/320-beforeEdit.svg": 0,
+        "dirty1/320-redoB.svg": 0,
+        "dirty1/320-redoEdit.svg": 0,
+        "poemedit1/320-undo.svg": 449,
+        "list1/320-absolute-undo.svg": 355,
+        "position1/320-absolute-undo.svg": 683,
+        "position1/320-stepped-undo.svg": 383,
+        "position1/320-single-undo.svg": 0,
+        "xpos1/320-absolute-undo.svg": 594,
+        "xpos1/320-relative-undo.svg": 355,
+        "ypos1/320-relative-undo.svg": 0,
+        "ime1/320-commit-undo.svg": 495,
+        "ime1/320-cancel-undo.svg": 495,
+        "ime1/320-cancel-redo.svg": 0,
+        "poem1/320-unfill.svg": 0,
+        "poem1/320-refill.svg": 0,
+        "poem1/320-unright.svg": 0,
+        "poem1/320-reright.svg": 0,
+        "layer1/320-undo.svg": 0,
+        "layer1/320-redo.svg": 0,
+        "shapes2/320-reline.svg": 0,
+        "shapes2/320-rerotate.svg": 0,
+        "shapes2/320-regrouped.svg": 0,
+        "save2/320-a.svg": 0,
+        "save2/320-b.svg": 0,
+        "save2/320-undo.svg": 0,
+        "save2/320-redo.svg": 0,
+        "quick1/320-pause-redo.svg": 0,
+        "quick1/320-pause-undo.svg": 301
+      }
+    }
+  },
+  "gaps": [
+    "實體手機與系統鍵盤、原生 File System Access API 寫回既有檔案和系統另存窗未測。editor.test 實際執行 filechooser 與 download。",
+    "早期試探保留。hist1、type1、layers1、shapes1 測具誤判各別已更正。"
+  ]
+}

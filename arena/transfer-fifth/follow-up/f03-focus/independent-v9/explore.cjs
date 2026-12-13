@@ -1,0 +1,13 @@
+const {main,file,dump}=require('./base.cjs')
+main(async({start,w,write})=>{
+ const {p,act,open,shot,snapshot,settle,controls}=await start()
+ await shot('blank');await snapshot('blank'); dump(w+'-blank-controls',await controls())
+ await open('A.svg','box'); await snapshot('a');await shot('a')
+ await act('#svgcontent #box');await shot('box');await snapshot('box');dump(w+'-controls',await controls())
+ await act('#main_button');await shot('menu');dump(w+'-menu-controls',await controls())
+ const dl=p.waitForEvent('download',{timeout:1600}).catch(()=>null)
+ await act('#tool_save_as')
+ await p.waitForTimeout(260); await shot('save');dump(w+'-save-controls',await controls())
+ const hit=await dl;write('download',hit?.suggestedFilename())
+ if(hit)await hit.saveAs(file(w+'-orig.svg'))
+})

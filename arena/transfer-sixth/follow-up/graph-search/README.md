@@ -37,3 +37,9 @@ node .artifacts/graph-search-public-replay/independent/cross.cjs
 準備程式將固定原稿、修正版及原始審查程式放入全新目錄，只調整重播副本的相對來源路徑。新輸出不覆寫原始證據。Chromium 路徑沿用此次執行環境；其他主機可在副本的 `local.cjs` 指定已安裝的瀏覽器。服務與瀏覽器在每支腳本結束時關閉。
 
 公開準備器已在新目錄實際重播，修正版 165／165 項通過，原版三尺寸慢速搜尋再次失敗。新輸出、命令與讀回見 [重播證據](replay-check/readback.json)。
+
+## 公開路徑與共用執行檔
+
+修正版入口準備於 `docs/arena/candidates/sixth-g12-corrected/index.html`。完整原始版本保留；公開預覽把相同的 Ace 與 Graphviz 執行檔指向同源共用目錄，動態模組仍從 Ace 原始載入規則取得。
+
+以此公開目錄結構完成三尺寸搜尋、慢速鍵入、設定、Undo／Redo、六種圖形呈現與交接測試，165／165 項通過，90 份原生下載保留並獨立解析。首次交接測具因輸出檔名前綴不同而停止，原腳本與日誌保留；修正副本改用本次 UI 實際產生的檔案後通過。見 [公開目錄操作與讀回](publication-check/readback-all-formats.json)。實際網站發布後另核對部署入口。

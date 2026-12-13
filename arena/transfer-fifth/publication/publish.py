@@ -6,6 +6,8 @@ from html import escape as e
 from pathlib import Path
 import json
 import shutil
+import subprocess
+import sys
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
@@ -244,3 +246,8 @@ page += [
     '<section><h2>Earlier studies</h2><p><a href="mature-extension-study.html">Named versions in the complete Markdown Editor</a>, <a href="transfer-fourth-study.html">calibration, check-in and map rounds</a>, <a href="transfer-third-study.html">continue across devices</a>, <a href="transfer-second-study.html">revision and handoff</a>, <a href="transfer-study.html">the first four-condition study</a> and <a href="fourth-study.html">the earlier Anthropic comparison</a> retain their first results.</p></section></main></body></html>']
 (DOCS / "transfer-fifth-study.html").write_text("\n".join(page) + "\n")
 print(json.dumps(dict(records=len(records), matchedPreviews=len(previews), decision=decision["decision"])))
+
+# A reviewed correction is published separately; first submissions and scores are retained.
+correction_state = STUDY / "follow-up/f03-focus/correction.json"
+if correction_state.is_file() and load(correction_state).get("status") == "passed-independent-review":
+    subprocess.run([sys.executable, str(HERE / "publish-correction.py")], check=True)

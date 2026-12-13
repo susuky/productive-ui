@@ -1,0 +1,26 @@
+const {main,file}=require('./base.cjs')
+const {save}=require('./save.cjs')
+main(async({start,w,write})=>{
+ const e=await start(),{p,open,act,key,snapshot,shot,settle}=e
+ await open('A.svg','poem')
+ const snap=async(name,dl=false)=>{
+  const s=await snapshot(name),poem=s.tree.children.at(-1).children.find(t=>t.attrs.id==='poem')
+  write(name,poem?.attrs,poem?.children.map(a=>[a.text,a.attrs.x,a.attrs.y,a.screen]),s.selected,s.history)
+  await shot(name)
+  if(dl)write('save',name,await save(e,file(w+'-'+name+'.svg')))
+ }
+ const select=()=>act('#svgcontent #poem tspan:first-child')
+ await select();await snap('select')
+ await act('#palette-toggle')
+ await act('#palette-swatches button:nth-child(2)');await act('#palette-toggle')
+ await snap('fill',true)
+ await act('#tool_undo');await snap('unfill',true)
+ await act('#tool_redo');await snap('refill',true)
+ await select();await key('ArrowRight');await snap('right',true)
+ await act('#tool_undo');await snap('unright',true)
+ await act('#tool_redo');await snap('reright',true)
+ await select();await act('#selected_y input');await key('Control+a')
+ await p.keyboard.type('106');await key('Enter');await snap('down',true)
+ await act('#tool_undo');await snap('undown',true)
+ await act('#tool_redo');await snap('redown',true)
+})

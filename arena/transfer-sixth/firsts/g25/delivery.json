@@ -1,0 +1,130 @@
+{
+  "startedAt": "2026-12-13T22:56:17.310Z",
+  "endedAt": "2026-12-13T23:10:52.093Z",
+  "observedWorkingSeconds": 874.783,
+  "observedQueueSeconds": 0,
+  "queueNote": "No independently measured queue interval deducted. All elapsed time, including tools and tests, counted as work.",
+  "actualTokens": null,
+  "costUSD": null,
+  "cost": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "kind": "Self-check in installed Chromium over local HTTP, external requests blocked",
+      "outcome": "passed",
+      "evidence": "output/final/report.json",
+      "browser": "159.0.8154.6",
+      "runs": [
+        {
+          "width": 1440,
+          "height": 900,
+          "passed": [
+            "Default populated board and CSS viewport",
+            "Exact 20 initial placements across events; two unseeded, two Ava Chen identities",
+            "Native edit, invalid seconds rejected; uncommitted draft survives reload; save preserves other Ava and board",
+            "Cross-heat occupied swap, Undo, Redo",
+            "Scratch retains lane and identity, reload, vacant move, displaced scratch restored to open lane, two undos",
+            "Event independence, exact tie breaks by ID, blank times, explicit reseed excludes scratches, undo",
+            "Search leaves lanes intact, actual JSON and CSV downloads with assignments, scratched entry, original time, blanks and quoted commas",
+            "Print control; print CSS shows 2 events, 4 heats, 24 lanes and scratch",
+            "Fresh browser context import by file chooser, next correction persists, undo after reload, invalid import keeps data",
+            "Keyboard-only event switch, two scratches, reseed to a full heat, restore in new heat, edit, swap, undo, JSON, reload"
+          ],
+          "metrics": {
+            "cssWidth": 1440,
+            "cssHeight": 900,
+            "scrollWidth": 1440,
+            "locale": "en-US",
+            "dpr": 1,
+            "touch": 0,
+            "overflow": []
+          }
+        },
+        {
+          "width": 390,
+          "height": 640,
+          "passed": [
+            "Default populated board and CSS viewport",
+            "Exact 20 initial placements across events; two unseeded, two Ava Chen identities",
+            "Native edit, invalid seconds rejected; uncommitted draft survives reload; save preserves other Ava and board",
+            "Cross-heat occupied swap, Undo, Redo",
+            "Scratch retains lane and identity, reload, vacant move, displaced scratch restored to open lane, two undos",
+            "Event independence, exact tie breaks by ID, blank times, explicit reseed excludes scratches, undo",
+            "Search leaves lanes intact, actual JSON and CSV downloads with assignments, scratched entry, original time, blanks and quoted commas",
+            "Print control; print CSS shows 2 events, 4 heats, 24 lanes and scratch",
+            "Fresh browser context import by file chooser, next correction persists, undo after reload, invalid import keeps data"
+          ],
+          "metrics": {
+            "cssWidth": 390,
+            "cssHeight": 640,
+            "scrollWidth": 390,
+            "locale": "en-US",
+            "dpr": 1,
+            "touch": 1,
+            "overflow": []
+          }
+        },
+        {
+          "width": 320,
+          "height": 480,
+          "passed": [
+            "Default populated board and CSS viewport",
+            "Exact 20 initial placements across events; two unseeded, two Ava Chen identities",
+            "Native edit, invalid seconds rejected; uncommitted draft survives reload; save preserves other Ava and board",
+            "Cross-heat occupied swap, Undo, Redo",
+            "Scratch retains lane and identity, reload, vacant move, displaced scratch restored to open lane, two undos",
+            "Event independence, exact tie breaks by ID, blank times, explicit reseed excludes scratches, undo",
+            "Search leaves lanes intact, actual JSON and CSV downloads with assignments, scratched entry, original time, blanks and quoted commas",
+            "Print control; print CSS shows 2 events, 4 heats, 24 lanes and scratch",
+            "Fresh browser context import by file chooser, next correction persists, undo after reload, invalid import keeps data"
+          ],
+          "metrics": {
+            "cssWidth": 320,
+            "cssHeight": 480,
+            "scrollWidth": 320,
+            "locale": "en-US",
+            "dpr": 1,
+            "touch": 1,
+            "overflow": []
+          }
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "kind": "Exported files parsed against input CSV and meet metadata",
+      "outcome": "passed",
+      "detail": "All 20 originals preserved and all current fields, times, heat and lane values matched between JSON and CSV at each viewport."
+    },
+    {
+      "kind": "Round trip across clean desktop and phone browser contexts",
+      "outcome": "passed",
+      "evidence": "output/transfer/report.json",
+      "details": [
+        "Desktop file to 320x480 touch. Restored previously scratched Mason Wu into vacant Heat 2 lane 6; all 19 other current entries and all 20 original entries identical.",
+        "Phone file to a clean 1440x900 desktop. Both the desktop correction and phone restoration are present after reload."
+      ]
+    },
+    {
+      "kind": "Printed sheets",
+      "outcome": "passed",
+      "detail": "Chromium produced two A4 pages, one per event. Inspected rendered first page and text of both pages, including scratch, vacant lanes, ID, team and corrected seed time.",
+      "evidence": "output/final/1440-heat-sheets.pdf"
+    }
+  ],
+  "initialFailures": [
+    {
+      "evidence": "output/run1/report.json",
+      "detail": "A floating notification blocked the desktop Restore button. Moved status into the header. On phones the test read a stale heading before the file finished loading. The test now waits for the visible error heading."
+    },
+    {
+      "evidence": "output/run2/report.json",
+      "detail": "Print-to-PDF conflicted with a running print operation. Changed the test to create the PDF before activating Print. Phone test matched both Close and Cancel. Targeted the Close button specifically."
+    }
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": []
+}

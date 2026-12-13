@@ -1,0 +1,239 @@
+--- a/packages/svgcanvas/core/event.js
++++ b/packages/svgcanvas/core/event.js
+@@ -992,27 +992,21 @@
+       aniDur = 0
+     }
+ 
+-    // Ideally this would be done on the endEvent of the animation,
+-    // but that doesn't seem to be supported in Webkit
+-    setTimeout(() => {
+-      if (cAni) { cAni.remove() }
+-      element.setAttribute('opacity', curShape.opacity)
+-      element.setAttribute('style', 'pointer-events:inherit')
+-      cleanupElement(element)
+-      if (svgCanvas.getCurrentMode() === 'path') {
+-        svgCanvas.pathActions.toEditMode(element)
+-      } else if (svgCanvas.getCurConfig().selectNew) {
+-        const modes = ['circle', 'ellipse', 'square', 'rect', 'fhpath', 'line', 'fhellipse', 'fhrect', 'star', 'polygon', 'shapelib']
+-        if (modes.indexOf(svgCanvas.getCurrentMode()) !== -1 && !evt.altKey) {
+-          svgCanvas.setMode('select')
+-        }
+-        svgCanvas.selectOnly([element], true)
+-      }
+-      // we create the insert command that is stored on the stack
+-      // undo means to call cmd.unapply(), redo means to call cmd.apply()
+-      svgCanvas.addCommandToHistory(new InsertElementCommand(element))
+-      svgCanvas.call('changed', [element])
+-    }, aniDur * 1000)
++    element.setAttribute('opacity', curShape.opacity)
++    element.setAttribute('style', 'pointer-events:inherit')
++    cleanupElement(element)
++    if (svgCanvas.getCurrentMode() === 'path') {
++      svgCanvas.pathActions.toEditMode(element)
++    } else if (svgCanvas.getCurConfig().selectNew) {
++      const modes = ['circle', 'ellipse', 'square', 'rect', 'fhpath', 'line', 'fhellipse', 'fhrect', 'star', 'polygon', 'shapelib']
++      if (modes.indexOf(svgCanvas.getCurrentMode()) !== -1 && !evt.altKey) {
++        svgCanvas.setMode('select')
++      }
++      svgCanvas.selectOnly([element], true)
++    }
++    svgCanvas.addCommandToHistory(new InsertElementCommand(element))
++    svgCanvas.call('changed', [element])
++    if (cAni) setTimeout(() => cAni.remove(), aniDur * 1000)
+   }
+   svgCanvas.setStartTransform(null)
+ }
+--- a/packages/svgcanvas/core/history.js
++++ b/packages/svgcanvas/core/history.js
+@@ -395,7 +395,11 @@
+       Object.entries(this.newValues).forEach(([attr, value]) => {
+         const isNullishOrEmpty = value === null || value === undefined || value === ''
+         if (attr === '#text') {
+-          this.elem.textContent = value === null || value === undefined ? '' : String(value)
++          if (this.textNodes) {
++            this.elem.replaceChildren(...this.textNodes.after)
++          } else {
++            this.elem.textContent = value === null || value === undefined ? '' : String(value)
++          }
+         } else if (attr === '#href') {
+           if (isNullishOrEmpty) {
+             this.elem.removeAttribute('href')
+@@ -432,7 +436,11 @@
+       Object.entries(this.oldValues).forEach(([attr, value]) => {
+         const isNullishOrEmpty = value === null || value === undefined || value === ''
+         if (attr === '#text') {
+-          this.elem.textContent = value === null || value === undefined ? '' : String(value)
++          if (this.textNodes) {
++            this.elem.replaceChildren(...this.textNodes.before)
++          } else {
++            this.elem.textContent = value === null || value === undefined ? '' : String(value)
++          }
+         } else if (attr === '#href') {
+           if (isNullishOrEmpty) {
+             this.elem.removeAttribute('href')
+@@ -663,7 +671,8 @@
+     this.undoableChangeStack[p] = {
+       attrName,
+       oldValues,
+-      elements
++      elements,
++      textNodes: attrName === '#text' ? elements.map(elem => elem ? [...elem.childNodes] : []) : null
+     }
+   }
+ 
+@@ -686,7 +695,11 @@
+       changes[attrName] = changeset.oldValues[i]
+       const value = attrName === '#text' ? elem.textContent : elem.getAttribute(attrName)
+       if (changes[attrName] !== value) {
+-        batchCmd.addSubCommand(new ChangeElementCommand(elem, changes, attrName))
++        const command = new ChangeElementCommand(elem, changes, attrName)
++        if (changeset.textNodes) {
++          command.textNodes = { before: changeset.textNodes[i], after: [...elem.childNodes] }
++        }
++        batchCmd.addSubCommand(command)
+       }
+     }
+     this.undoableChangeStack[p] = null
+--- a/packages/svgcanvas/core/undo.js
++++ b/packages/svgcanvas/core/undo.js
+@@ -109,19 +109,6 @@
+           // If stdDeviation was changed, update the blur.
+           if (values.stdDeviation) {
+             svgCanvas.setBlurOffsets(cmd.elem.parentNode, values.stdDeviation)
+-          }
+-          if (cmd.elem.tagName === 'text') {
+-            const dx = 'x' in cmd.newValues ? cmd.newValues.x - cmd.oldValues.x : 0
+-            const dy = 'y' in cmd.newValues ? cmd.newValues.y - cmd.oldValues.y : 0
+-            const direction = isApply ? 1 : -1
+-            for (const tspan of cmd.elem.children) {
+-              if (dx && tspan.hasAttribute('x')) {
+-                tspan.setAttribute('x', Number(tspan.getAttribute('x')) + direction * dx)
+-              }
+-              if (dy && tspan.hasAttribute('y')) {
+-                tspan.setAttribute('y', Number(tspan.getAttribute('y')) + direction * dy)
+-              }
+-            }
+           }
+         }
+       }
+@@ -198,6 +185,8 @@
+       continue
+     }
+ 
++    const textPosition = elem.tagName === 'text' && (attr === 'x' || attr === 'y')
++    const oldPosition = textPosition && elem[attr].baseVal.numberOfItems ? elem[attr].baseVal.getItem(0).value : 0
+     let oldval = attr === '#text' ? elem.textContent : elem.getAttribute(attr)
+     if (!oldval) { oldval = '' }
+     if (oldval !== String(newValue)) {
+@@ -222,6 +211,18 @@
+         elem.setAttribute(attr, newValue)
+       } else {
+         elem.removeAttribute(attr)
++      }
++
++      if (textPosition) {
++        const positions = elem[attr].baseVal
++        const delta = (positions.numberOfItems ? positions.getItem(0).value : 0) - oldPosition
++        for (const span of elem.querySelectorAll('tspan')) {
++          if (!span.hasAttribute(attr)) continue
++          const values = span[attr].baseVal
++          for (let n = 0; n < values.numberOfItems; n++) {
++            values.getItem(n).value += delta
++          }
++        }
+       }
+ 
+       // Go into "select" mode for text changes
+@@ -308,7 +309,15 @@
+ export const changeSelectedAttributeMethod = (attr, val, elems) => {
+   const selectedElements = svgCanvas.getSelectedElements()
+   elems = elems || selectedElements
+-  svgCanvas.undoMgr.beginUndoableChange(attr, elems)
++  const affected = [...elems]
++  if (attr === 'x' || attr === 'y') {
++    for (const elem of elems) {
++      if (elem?.tagName === 'text') {
++        affected.push(...elem.querySelectorAll('tspan[' + attr + ']'))
++      }
++    }
++  }
++  svgCanvas.undoMgr.beginUndoableChange(attr, affected)
+ 
+   changeSelectedAttributeNoUndoMethod(attr, val, elems)
+ 
+--- a/src/editor/EditorStartup.js
++++ b/src/editor/EditorStartup.js
+@@ -274,8 +274,31 @@
+       eventNames.split(' ').forEach((eventName) => element.addEventListener(eventName, listener, false))
+     }
+ 
+-    addListenerMulti($id('text'), 'keyup input', (evt) => {
+-      this.svgCanvas.setTextContent(evt.currentTarget.value)
++    const textInput = $id('text')
++    let composition = null
++    const previewComposition = () => {
++      this.svgCanvas.changeSelectedAttributeNoUndo('#text', textInput.value, [composition.elem])
++      this.svgCanvas.textActions.init()
++      this.svgCanvas.textActions.setCursor()
++    }
++    textInput.addEventListener('compositionstart', () => {
++      const elem = this.svgCanvas.getSelectedElements()[0]
++      composition = { elem, value: elem.textContent, nodes: [...elem.childNodes] }
++      this.svgCanvas.undoMgr.beginUndoableChange('#text', [elem])
++    })
++    textInput.addEventListener('compositionend', () => {
++      if (!composition) return
++      previewComposition()
++      if (textInput.value === composition.value) {
++        composition.elem.replaceChildren(...composition.nodes)
++      }
++      const command = this.svgCanvas.undoMgr.finishUndoableChange()
++      if (!command.isEmpty()) this.svgCanvas.addCommandToHistory(command)
++      composition = null
++    })
++    addListenerMulti(textInput, 'keyup input', (evt) => {
++      if (composition) previewComposition()
++      else this.svgCanvas.setTextContent(evt.currentTarget.value)
+     })
+ 
+     $id('link_url').addEventListener('change', (evt) => {
+--- a/src/editor/extensions/ext-opensave/ext-opensave.js
++++ b/src/editor/extensions/ext-opensave/ext-opensave.js
+@@ -176,9 +176,7 @@
+      * @returns {void}
+      */
+     const clickOpen = async function () {
+-      // ask user before clearing an unsaved SVG
+-      const response = await svgEditor.openPrep()
+-      if (response === 'Cancel') { return }
++      // Opening is a reversible document change; cancelling the picker keeps this document.
+       try {
+         const blob = await fileOpen({
+           mimeTypes: ['image/*']
+@@ -250,7 +248,7 @@
+         const b64Data = svgCanvas.encode64(svg)
+         const blob = b64toBlob(b64Data, 'image/svg+xml')
+         try {
+-          if (type === 'save' && handle !== null) {
++          if (type === 'save' && handle) {
+             const throwIfExistingHandleNotGood = false
+             handle = await fileSave(blob, {
+               fileName: 'untitled.svg',
+--- a/src/editor/panels/TopPanel.js
++++ b/src/editor/panels/TopPanel.js
+@@ -995,9 +995,12 @@
+       if (event.detail > 0) event.currentTarget.blur()
+     })
+     $id('workarea').addEventListener('pointerdown', () => {
+-      const focused = document.activeElement
+-      if (focused === $id('tool_undo') || focused === $id('tool_redo')) focused.blur()
+-    })
++      const host = document.activeElement
++      if (host === $id('text') || $id('workarea').contains(host)) return
++      let focused = host
++      while (focused.shadowRoot?.activeElement) focused = focused.shadowRoot.activeElement
++      focused.blur()
++    }, true)
+     $click($id('tool_clone'), this.clickClone.bind(this))
+     $click($id('tool_clone_multi'), this.clickClone.bind(this))
+     $click($id('tool_delete'), this.deleteSelected.bind(this))

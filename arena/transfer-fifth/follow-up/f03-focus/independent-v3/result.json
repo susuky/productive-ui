@@ -1,0 +1,39 @@
+{
+  "status": "FAIL",
+  "verdict": "須修正",
+  "revision": "text-timing-v3",
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      390,
+      640
+    ],
+    [
+      320,
+      480
+    ]
+  ],
+  "blockingIssue": "手機 Undo、Redo 後選取 seal 再按 Tab 會將未選取矩形的 ID 由 tag 改為 seal，原生 Save 帶出兩個 seal。重開後圓形取得 svg_1。",
+  "reproduction": "node single-tab.cjs reproduce candidate 390,320 opened",
+  "evidence": [
+    "single/390-opened/07-after-one-tab.svg",
+    "single/320-opened/07-after-one-tab.svg"
+  ],
+  "recovery": [
+    "single/390-opened/10-recovery.svg",
+    "single/320-opened/10-recovery.svg"
+  ],
+  "versions": {
+    "candidate": "390、320 重複 ID，桌面完整歷史路徑通過",
+    "reviewedV2": "390 完整歷史路徑重複 ID",
+    "firsts": "390 完整歷史路徑焦點仍在 Redo，下鍵未移動圓形，未改 ID"
+  },
+  "text": "三尺寸快速英中與游標續編保存重開通過，桌面雙擊另增加 cursor: text 樣式",
+  "palette": "三尺寸共六組原生填色及 Undo/Redo、透明度、下載與重開通過",
+  "nativeDownloadsIncludingControls": 105,
+  "report": "review.md",
+  "preliminary": "preliminary.md"
+}

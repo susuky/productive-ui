@@ -1,0 +1,502 @@
+{
+  "time": "2026-12-13T22:52:00.915Z",
+  "version": "document-history-v12",
+  "passed": 0,
+  "total": 3,
+  "checks": 15,
+  "failed": [
+    [
+      1440,
+      "units",
+      [
+        "rect_width 42px Enter",
+        "Downloaded 42px width",
+        "rect_height 0.25in Tab"
+      ],
+      "#svgcontent #lark",
+      [
+        {
+          "width": 1440,
+          "kind": "console",
+          "message": "TypeError: Cannot read properties of null (reading 'name')\n    at hj.clickSave (http://editor.test/extensions/ext-opensave/ext-opensave.js:213:44)"
+        }
+      ]
+    ],
+    [
+      390,
+      "units",
+      [
+        "rect_width 42px Enter",
+        "Downloaded 42px width",
+        "rect_height 0.25in Tab"
+      ],
+      "#svgcontent #lark",
+      [
+        {
+          "width": 390,
+          "kind": "console",
+          "message": "TypeError: Cannot read properties of null (reading 'name')\n    at hj.clickSave (http://editor.test/extensions/ext-opensave/ext-opensave.js:213:44)"
+        },
+        {
+          "width": 390,
+          "kind": "console",
+          "message": "TypeError: Cannot read properties of null (reading 'name')\n    at hj.clickSave (http://editor.test/extensions/ext-opensave/ext-opensave.js:213:44)"
+        }
+      ]
+    ],
+    [
+      320,
+      "units",
+      [
+        "rect_width 42px Enter",
+        "Downloaded 42px width",
+        "rect_height 0.25in Tab"
+      ],
+      "#svgcontent #lark",
+      [
+        {
+          "width": 320,
+          "kind": "console",
+          "message": "TypeError: Cannot read properties of null (reading 'name')\n    at hj.clickSave (http://editor.test/extensions/ext-opensave/ext-opensave.js:213:44)"
+        },
+        {
+          "width": 320,
+          "kind": "console",
+          "message": "TypeError: Cannot read properties of null (reading 'name')\n    at hj.clickSave (http://editor.test/extensions/ext-opensave/ext-opensave.js:213:44)"
+        }
+      ]
+    ]
+  ],
+  "results": [
+    {
+      "w": 1440,
+      "h": 900,
+      "name": "units",
+      "checks": [
+        {
+          "label": "CSS viewport",
+          "ok": true,
+          "actual": [
+            1440,
+            900
+          ],
+          "expected": [
+            1440,
+            900
+          ]
+        },
+        {
+          "label": "rect_width 42px Enter",
+          "ok": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "label": "Parsed unique SVG after-px",
+          "ok": true,
+          "actual": [
+            "{http://www.w3.org/2000/svg}svg",
+            true
+          ],
+          "expected": [
+            "{http://www.w3.org/2000/svg}svg",
+            true
+          ]
+        },
+        {
+          "label": "Downloaded 42px width",
+          "ok": false,
+          "actual": 4,
+          "expected": 42
+        },
+        {
+          "label": "rect_height 0.25in Tab",
+          "ok": false,
+          "actual": false,
+          "expected": true
+        }
+      ],
+      "errors": [
+        {
+          "width": 1440,
+          "kind": "console",
+          "message": "TypeError: Cannot read properties of null (reading 'name')\n    at hj.clickSave (http://editor.test/extensions/ext-opensave/ext-opensave.js:213:44)"
+        }
+      ],
+      "files": [
+        "1440-units-1-typed.png",
+        "1440-units-2-committed.png",
+        "1440-units-after-px.svg",
+        "1440-units-after-px.svg.png",
+        "1440-units-after-px.svg.json",
+        "1440-units-3-exception.png"
+      ],
+      "events": [
+        {
+          "label": "42px",
+          "data": {
+            "host": "rect_width",
+            "action": "Enter",
+            "typed": "42px",
+            "before": "44",
+            "visible": "4",
+            "after": "4",
+            "render": 4,
+            "expected": 42,
+            "historyDelta": 1
+          }
+        },
+        {
+          "label": "after-px",
+          "data": {
+            "suggested": "jewel.svg",
+            "size": [
+              "240",
+              "180"
+            ],
+            "layers": [
+              "Layer 1"
+            ]
+          }
+        },
+        {
+          "label": "0.25in",
+          "data": {
+            "host": "rect_height",
+            "action": "Tab",
+            "typed": "0.25in",
+            "before": "28",
+            "visible": "0",
+            "after": "0",
+            "render": 0,
+            "expected": 24,
+            "historyDelta": 1
+          }
+        },
+        {
+          "label": "at exception",
+          "data": {
+            "size": [
+              "240",
+              "180"
+            ],
+            "name": "jewel.svg",
+            "layer": "Layer 1",
+            "layers": [
+              "Layer 1"
+            ],
+            "selected": [
+              "lark"
+            ],
+            "focus": "rect_rx",
+            "mode": "select",
+            "caret": [
+              0,
+              0
+            ],
+            "entry": "",
+            "undo": 3,
+            "redo": 0,
+            "next": "Change height",
+            "top": 0
+          }
+        }
+      ],
+      "exception": {
+        "step": "#svgcontent #lark",
+        "error": "locator.click: Timeout 5500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#svgcontent #lark')\u001b[22m\n\u001b[2m    - locator resolved to <rect y=\"10\" x=\"161\" id=\"lark\" width=\"4\" height=\"0\" fill=\"#d63053\"></rect>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    11 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/replay-support/editor.cjs:43:30)\n    at click (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/run.cjs:48:47)\n    at select (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/run.cjs:61:45)\n    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/run.cjs:467:8\n    at async flow (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/run.cjs:107:2)\n    at async units (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/run.cjs:457:2)\n    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/run.cjs:540:26"
+      },
+      "ok": false
+    },
+    {
+      "w": 390,
+      "h": 640,
+      "name": "units",
+      "checks": [
+        {
+          "label": "CSS viewport",
+          "ok": true,
+          "actual": [
+            390,
+            640
+          ],
+          "expected": [
+            390,
+            640
+          ]
+        },
+        {
+          "label": "rect_width 42px Enter",
+          "ok": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "label": "Parsed unique SVG after-px",
+          "ok": true,
+          "actual": [
+            "{http://www.w3.org/2000/svg}svg",
+            true
+          ],
+          "expected": [
+            "{http://www.w3.org/2000/svg}svg",
+            true
+          ]
+        },
+        {
+          "label": "Downloaded 42px width",
+          "ok": false,
+          "actual": 4,
+          "expected": 42
+        },
+        {
+          "label": "rect_height 0.25in Tab",
+          "ok": false,
+          "actual": false,
+          "expected": true
+        }
+      ],
+      "errors": [
+        {
+          "width": 390,
+          "kind": "console",
+          "message": "TypeError: Cannot read properties of null (reading 'name')\n    at hj.clickSave (http://editor.test/extensions/ext-opensave/ext-opensave.js:213:44)"
+        },
+        {
+          "width": 390,
+          "kind": "console",
+          "message": "TypeError: Cannot read properties of null (reading 'name')\n    at hj.clickSave (http://editor.test/extensions/ext-opensave/ext-opensave.js:213:44)"
+        }
+      ],
+      "files": [
+        "390-units-1-typed.png",
+        "390-units-2-committed.png",
+        "390-units-after-px.svg",
+        "390-units-after-px.svg.png",
+        "390-units-after-px.svg.json",
+        "390-units-3-exception.png"
+      ],
+      "events": [
+        {
+          "label": "42px",
+          "data": {
+            "host": "rect_width",
+            "action": "Enter",
+            "typed": "42px",
+            "before": "44",
+            "visible": "4",
+            "after": "4",
+            "render": 4,
+            "expected": 42,
+            "historyDelta": 1
+          }
+        },
+        {
+          "label": "after-px",
+          "data": {
+            "suggested": "jewel.svg",
+            "size": [
+              "240",
+              "180"
+            ],
+            "layers": [
+              "Layer 1"
+            ]
+          }
+        },
+        {
+          "label": "0.25in",
+          "data": {
+            "host": "rect_height",
+            "action": "Tab",
+            "typed": "0.25in",
+            "before": "28",
+            "visible": "0",
+            "after": "0",
+            "render": 0,
+            "expected": 24,
+            "historyDelta": 1
+          }
+        },
+        {
+          "label": "at exception",
+          "data": {
+            "size": [
+              "240",
+              "180"
+            ],
+            "name": "jewel.svg",
+            "layer": "Layer 1",
+            "layers": [
+              "Layer 1"
+            ],
+            "selected": [
+              "lark"
+            ],
+            "focus": "rect_rx",
+            "mode": "select",
+            "caret": [
+              0,
+              0
+            ],
+            "entry": "",
+            "undo": 3,
+            "redo": 0,
+            "next": "Change height",
+            "top": 0
+          }
+        }
+      ],
+      "exception": {
+        "step": "#svgcontent #lark",
+        "error": "locator.tap: Timeout 5500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#svgcontent #lark')\u001b[22m\n\u001b[2m    - locator resolved to <rect y=\"10\" x=\"161\" id=\"lark\" width=\"4\" height=\"0\" fill=\"#d63053\"></rect>\u001b[22m\n\u001b[2m  - attempting tap action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    10 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying tap action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\n    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/replay-support/editor.cjs:42:30)\n    at click (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/run.cjs:48:47)\n    at select (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/run.cjs:61:45)\n    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/run.cjs:467:8\n    at async flow (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/run.cjs:107:2)\n    at async units (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/run.cjs:457:2)\n    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/run.cjs:540:26"
+      },
+      "ok": false
+    },
+    {
+      "w": 320,
+      "h": 480,
+      "name": "units",
+      "checks": [
+        {
+          "label": "CSS viewport",
+          "ok": true,
+          "actual": [
+            320,
+            480
+          ],
+          "expected": [
+            320,
+            480
+          ]
+        },
+        {
+          "label": "rect_width 42px Enter",
+          "ok": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "label": "Parsed unique SVG after-px",
+          "ok": true,
+          "actual": [
+            "{http://www.w3.org/2000/svg}svg",
+            true
+          ],
+          "expected": [
+            "{http://www.w3.org/2000/svg}svg",
+            true
+          ]
+        },
+        {
+          "label": "Downloaded 42px width",
+          "ok": false,
+          "actual": 4,
+          "expected": 42
+        },
+        {
+          "label": "rect_height 0.25in Tab",
+          "ok": false,
+          "actual": false,
+          "expected": true
+        }
+      ],
+      "errors": [
+        {
+          "width": 320,
+          "kind": "console",
+          "message": "TypeError: Cannot read properties of null (reading 'name')\n    at hj.clickSave (http://editor.test/extensions/ext-opensave/ext-opensave.js:213:44)"
+        },
+        {
+          "width": 320,
+          "kind": "console",
+          "message": "TypeError: Cannot read properties of null (reading 'name')\n    at hj.clickSave (http://editor.test/extensions/ext-opensave/ext-opensave.js:213:44)"
+        }
+      ],
+      "files": [
+        "320-units-1-typed.png",
+        "320-units-2-committed.png",
+        "320-units-after-px.svg",
+        "320-units-after-px.svg.png",
+        "320-units-after-px.svg.json",
+        "320-units-3-exception.png"
+      ],
+      "events": [
+        {
+          "label": "42px",
+          "data": {
+            "host": "rect_width",
+            "action": "Enter",
+            "typed": "42px",
+            "before": "44",
+            "visible": "4",
+            "after": "4",
+            "render": 4,
+            "expected": 42,
+            "historyDelta": 1
+          }
+        },
+        {
+          "label": "after-px",
+          "data": {
+            "suggested": "jewel.svg",
+            "size": [
+              "240",
+              "180"
+            ],
+            "layers": [
+              "Layer 1"
+            ]
+          }
+        },
+        {
+          "label": "0.25in",
+          "data": {
+            "host": "rect_height",
+            "action": "Tab",
+            "typed": "0.25in",
+            "before": "28",
+            "visible": "0",
+            "after": "0",
+            "render": 0,
+            "expected": 24,
+            "historyDelta": 1
+          }
+        },
+        {
+          "label": "at exception",
+          "data": {
+            "size": [
+              "240",
+              "180"
+            ],
+            "name": "jewel.svg",
+            "layer": "Layer 1",
+            "layers": [
+              "Layer 1"
+            ],
+            "selected": [
+              "lark"
+            ],
+            "focus": "rect_rx",
+            "mode": "select",
+            "caret": [
+              0,
+              0
+            ],
+            "entry": "",
+            "undo": 3,
+            "redo": 0,
+            "next": "Change height",
+            "top": 0
+          }
+        }
+      ],
+      "exception": {
+        "step": "#svgcontent #lark",
+        "error": "locator.tap: Timeout 5500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#svgcontent #lark')\u001b[22m\n\u001b[2m    - locator resolved to <rect y=\"10\" x=\"161\" id=\"lark\" width=\"4\" height=\"0\" fill=\"#d63053\"></rect>\u001b[22m\n\u001b[2m  - attempting tap action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    11 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying tap action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/replay-support/editor.cjs:42:30)\n    at click (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/run.cjs:48:47)\n    at select (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/run.cjs:61:45)\n    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/run.cjs:467:8\n    at async flow (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/run.cjs:107:2)\n    at async units (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/run.cjs:457:2)\n    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/run.cjs:540:26"
+      },
+      "ok": false
+    }
+  ]
+}

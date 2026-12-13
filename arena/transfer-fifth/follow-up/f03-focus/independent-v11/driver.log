@@ -1,0 +1,7 @@
+第一次工具呼叫 cwd 使用絕對路徑，WebCodex 拒絕，改用專案相對路徑。環境無 python3 playwright，採 Node 已安裝 Playwright。
+初次 scan 兩個視窗將無 class=layer 的群組 garden 當圖層選了 brick，實際整組被選，保存 Group.svg 與 inspect.log。新增 class=layer 於 Quill.svg 與 Air.svg。
+探索畫面使用 scan-aux.cjs 記錄兩次獨立 click/tap，兩者均保留選取。explore.cjs 的桌面 dblclick 與手機文字工具都進入編輯，直接兩次 tap 未進入。第一次側欄 selector 同名命中主體與 shadow DOM，保留 checks/explore.log。explore2.cjs 改定位 se-text#sidepanel_handle，見 checks/explore2.log。
+r1-layout 使用文字區域內的 getStartPositionOfChar 座標而漏掉 transform，產生位移量全 0 的假失敗。原始紀錄含實際矩陣，保留 checks/r1-layout.log 和所有原始下載。r2 用根 SVG 座標系套用實際 CTM。首次逐鍵位置測試發現多個歷史項，另以 focus.cjs 的 numeric 測試確認具體行為。r2 對照一次文字插入，沒有改寫 input。
+r1-documents 及某些重開後直接座標點擊會早於主選單遮罩退場。r2-relative-1440.json 的重開命中全部為 se-menu#main_button，保留 r1-blank-1440 timeout 和 r1-documents.log 下載逾時。r3 唯一等待條件是中央遮罩退出，未對打字增加延遲。r3 三尺寸文件與 r3-relative-1440 全過。原生取消以 trusted cancel 為準，setFiles([]) 另外產生未受信任的空 input/change，獨立記錄。
+初次觸控與滑鼠群組重選未移除，r1-toggle 和 r1-groupColor 以相同子物件中心獨立重現。r1-simple 排除既有多選，分別驗證新建及拆開雙物件群組。
+首次獨立讀回 Python 變數 next 覆蓋內建方法，保留 readback-first.py 和 checks/readback-first.log；改名後重讀全部原生檔案，見 checks/readback.log 及 readback.json。

@@ -1,0 +1,4435 @@
+{
+  "revision": "document-history-v11",
+  "site": "../reviewed-v11/site",
+  "status": "FAIL",
+  "verdict": "退回修正",
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      390,
+      640
+    ],
+    [
+      320,
+      480
+    ]
+  ],
+  "requiredFixes": [
+    "文字撤銷退到畫布後，Ctrl+Shift+Z 再次撤銷，Meta+Shift+Z 與 Meta+Y 沒有重做",
+    "色票多選重點群組內的子物件無法移除群組，套色波及群組所有子物件"
+  ],
+  "observations": [
+    "重複 ID 嘗試保存到上一個合法前綴",
+    "多位數座標逐鍵輸入產生多筆歷史",
+    "多行實際編輯會攤平 tspan，Undo 可恢復",
+    "手機雙點仍選取，文字工具可編輯"
+  ],
+  "readback": {
+    "svg": 223,
+    "json": 3,
+    "errors": [],
+    "duplicates": []
+  },
+  "independentAssertions": {
+    "total": 147,
+    "pass": 135,
+    "failures": [
+      {
+        "case": "1440 shift 回畫布重做",
+        "ok": false,
+        "details": [
+          [
+            640,
+            480
+          ],
+          [
+            "Layer 1"
+          ],
+          null
+        ]
+      },
+      {
+        "case": "1440 mac 回畫布重做",
+        "ok": false,
+        "details": [
+          [
+            240,
+            160
+          ],
+          [
+            "Garden"
+          ],
+          "Lark"
+        ]
+      },
+      {
+        "case": "1440 macY 回畫布重做",
+        "ok": false,
+        "details": [
+          [
+            240,
+            160
+          ],
+          [
+            "Garden"
+          ],
+          "Lark"
+        ]
+      },
+      {
+        "case": "1440 取消群組應保留原色",
+        "ok": false,
+        "details": {
+          "brick": "#000000",
+          "button": "#90AABB",
+          "flag": "#000000",
+          "dart": "#000000",
+          "kite": "rgba 0,0,0,0"
+        }
+      },
+      {
+        "case": "390 shift 回畫布重做",
+        "ok": false,
+        "details": [
+          [
+            640,
+            480
+          ],
+          [
+            "Layer 1"
+          ],
+          null
+        ]
+      },
+      {
+        "case": "390 mac 回畫布重做",
+        "ok": false,
+        "details": [
+          [
+            240,
+            160
+          ],
+          [
+            "Garden"
+          ],
+          "Lark"
+        ]
+      },
+      {
+        "case": "390 macY 回畫布重做",
+        "ok": false,
+        "details": [
+          [
+            240,
+            160
+          ],
+          [
+            "Garden"
+          ],
+          "Lark"
+        ]
+      },
+      {
+        "case": "390 取消群組應保留原色",
+        "ok": false,
+        "details": {
+          "brick": "#000000",
+          "button": "#90AABB",
+          "flag": "#000000",
+          "dart": "#000000",
+          "kite": "rgba 0,0,0,0"
+        }
+      },
+      {
+        "case": "320 shift 回畫布重做",
+        "ok": false,
+        "details": [
+          [
+            640,
+            480
+          ],
+          [
+            "Layer 1"
+          ],
+          null
+        ]
+      },
+      {
+        "case": "320 mac 回畫布重做",
+        "ok": false,
+        "details": [
+          [
+            240,
+            160
+          ],
+          [
+            "Garden"
+          ],
+          "Lark"
+        ]
+      },
+      {
+        "case": "320 macY 回畫布重做",
+        "ok": false,
+        "details": [
+          [
+            240,
+            160
+          ],
+          [
+            "Garden"
+          ],
+          "Lark"
+        ]
+      },
+      {
+        "case": "320 取消群組應保留原色",
+        "ok": false,
+        "details": {
+          "brick": "#000000",
+          "button": "#90AABB",
+          "flag": "#000000",
+          "dart": "#000000",
+          "kite": "rgba 0,0,0,0"
+        }
+      }
+    ]
+  },
+  "recordCount": 134,
+  "rawBrowserErrors": [],
+  "signals": [
+    {
+      "width": 1440,
+      "keyboard": {
+        "shift": [
+          {
+            "stage": "提交坡",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          },
+          {
+            "stage": "Control+z",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "Control+Shift+Z",
+            "focus": [
+              "body"
+            ],
+            "title": "untitled.svg",
+            "size": [
+              "640",
+              "480"
+            ],
+            "undo": 0,
+            "redo": 2,
+            "text": null
+          }
+        ],
+        "mac": [
+          {
+            "stage": "提交坡",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          },
+          {
+            "stage": "Meta+z",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "Meta+Shift+Z",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          }
+        ],
+        "macY": [
+          {
+            "stage": "提交坡",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          },
+          {
+            "stage": "Meta+z",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "Meta+y",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          }
+        ],
+        "ctrlY": [
+          {
+            "stage": "雪",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark雪"
+          },
+          {
+            "stage": "撤銷",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "重做",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark雪"
+          }
+        ],
+        "again": [
+          {
+            "stage": "提交坡",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          },
+          {
+            "stage": "Control+z",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "再點文字",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "Control+Shift+Z",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          }
+        ],
+        "againM": [
+          {
+            "stage": "提交坡",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          },
+          {
+            "stage": "Meta+z",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "再點文字",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "Meta+y",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          }
+        ],
+        "insideCtrlY": [
+          {
+            "stage": "雪",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark雪"
+          },
+          {
+            "stage": "撤銷",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "重做",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark雪"
+          }
+        ],
+        "insideMetaShift": [
+          {
+            "stage": "雪",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark雪"
+          },
+          {
+            "stage": "撤銷",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "重做",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark雪"
+          }
+        ],
+        "board": [
+          {
+            "stage": "提交坡",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          },
+          {
+            "stage": "tool",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "tool",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          }
+        ]
+      },
+      "group": {
+        "hit": [
+          788,
+          377.5,
+          "flag",
+          "twins"
+        ],
+        "labels": [
+          "Fill · 2 selected"
+        ],
+        "selection": [
+          [
+            "brick",
+            "twins"
+          ],
+          [
+            "brick",
+            "twins"
+          ],
+          [
+            "brick",
+            "twins"
+          ],
+          [],
+          []
+        ],
+        "rendered": {
+          "brick": "#000000",
+          "button": "#90AABB",
+          "flag": "#000000",
+          "dart": "#000000",
+          "kite": "rgba 0,0,0,0"
+        }
+      },
+      "cancel": [
+        "FILEOBS cancel true 0",
+        "CDP selectSingle",
+        "FILEOBS input true 1",
+        "FILEOBS change true 1"
+      ],
+      "fileSwitch": [
+        [
+          "empty",
+          "untitled.svg"
+        ],
+        [
+          "A",
+          "Quill.svg"
+        ],
+        [
+          "backA",
+          "Quill.svg"
+        ],
+        [
+          "forthB",
+          "Air.svg"
+        ],
+        [
+          "backAas",
+          "Quill.svg"
+        ],
+        [
+          "forthBsave",
+          "Air.svg"
+        ],
+        [
+          "editB",
+          "r3-cycle-1440-forthBsave.svg"
+        ]
+      ]
+    },
+    {
+      "width": 390,
+      "keyboard": {
+        "shift": [
+          {
+            "stage": "提交坡",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          },
+          {
+            "stage": "Control+z",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "Control+Shift+Z",
+            "focus": [
+              "body"
+            ],
+            "title": "untitled.svg",
+            "size": [
+              "640",
+              "480"
+            ],
+            "undo": 0,
+            "redo": 2,
+            "text": null
+          }
+        ],
+        "mac": [
+          {
+            "stage": "提交坡",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          },
+          {
+            "stage": "Meta+z",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "Meta+Shift+Z",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          }
+        ],
+        "macY": [
+          {
+            "stage": "提交坡",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          },
+          {
+            "stage": "Meta+z",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "Meta+y",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          }
+        ],
+        "ctrlY": [
+          {
+            "stage": "雪",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark雪"
+          },
+          {
+            "stage": "撤銷",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "重做",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark雪"
+          }
+        ],
+        "again": [
+          {
+            "stage": "提交坡",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          },
+          {
+            "stage": "Control+z",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "再點文字",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "Control+Shift+Z",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          }
+        ],
+        "againM": [
+          {
+            "stage": "提交坡",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          },
+          {
+            "stage": "Meta+z",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "再點文字",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "Meta+y",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          }
+        ],
+        "insideCtrlY": [
+          {
+            "stage": "雪",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark雪"
+          },
+          {
+            "stage": "撤銷",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "重做",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark雪"
+          }
+        ],
+        "insideMetaShift": [
+          {
+            "stage": "雪",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark雪"
+          },
+          {
+            "stage": "撤銷",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "重做",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark雪"
+          }
+        ],
+        "board": [
+          {
+            "stage": "提交坡",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          },
+          {
+            "stage": "tool",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "tool",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          }
+        ]
+      },
+      "group": {
+        "hit": [
+          263,
+          201.5,
+          "flag",
+          "twins"
+        ],
+        "labels": [
+          "Fill · 2 selected"
+        ],
+        "selection": [
+          [
+            "brick",
+            "twins"
+          ],
+          [
+            "brick",
+            "twins"
+          ],
+          [
+            "brick",
+            "twins"
+          ],
+          [],
+          []
+        ],
+        "rendered": {
+          "brick": "#000000",
+          "button": "#90AABB",
+          "flag": "#000000",
+          "dart": "#000000",
+          "kite": "rgba 0,0,0,0"
+        }
+      },
+      "cancel": [
+        "FILEOBS cancel true 0",
+        "CDP selectSingle",
+        "FILEOBS input true 1",
+        "FILEOBS change true 1"
+      ],
+      "fileSwitch": [
+        [
+          "empty",
+          "untitled.svg"
+        ],
+        [
+          "A",
+          "Quill.svg"
+        ],
+        [
+          "backA",
+          "Quill.svg"
+        ],
+        [
+          "forthB",
+          "Air.svg"
+        ],
+        [
+          "backAas",
+          "Quill.svg"
+        ],
+        [
+          "forthBsave",
+          "Air.svg"
+        ],
+        [
+          "editB",
+          "r3-cycle-390-forthBsave.svg"
+        ]
+      ]
+    },
+    {
+      "width": 320,
+      "keyboard": {
+        "shift": [
+          {
+            "stage": "提交坡",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          },
+          {
+            "stage": "Control+z",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "Control+Shift+Z",
+            "focus": [
+              "body"
+            ],
+            "title": "untitled.svg",
+            "size": [
+              "640",
+              "480"
+            ],
+            "undo": 0,
+            "redo": 2,
+            "text": null
+          }
+        ],
+        "mac": [
+          {
+            "stage": "提交坡",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          },
+          {
+            "stage": "Meta+z",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "Meta+Shift+Z",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          }
+        ],
+        "macY": [
+          {
+            "stage": "提交坡",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          },
+          {
+            "stage": "Meta+z",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "Meta+y",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          }
+        ],
+        "ctrlY": [
+          {
+            "stage": "雪",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark雪"
+          },
+          {
+            "stage": "撤銷",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "重做",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark雪"
+          }
+        ],
+        "again": [
+          {
+            "stage": "提交坡",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          },
+          {
+            "stage": "Control+z",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "再點文字",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "Control+Shift+Z",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          }
+        ],
+        "againM": [
+          {
+            "stage": "提交坡",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          },
+          {
+            "stage": "Meta+z",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "再點文字",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "Meta+y",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          }
+        ],
+        "insideCtrlY": [
+          {
+            "stage": "雪",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark雪"
+          },
+          {
+            "stage": "撤銷",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "重做",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark雪"
+          }
+        ],
+        "insideMetaShift": [
+          {
+            "stage": "雪",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark雪"
+          },
+          {
+            "stage": "撤銷",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "重做",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark雪"
+          }
+        ],
+        "board": [
+          {
+            "stage": "提交坡",
+            "focus": [
+              "text"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          },
+          {
+            "stage": "tool",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 1,
+            "redo": 1,
+            "text": "Lark"
+          },
+          {
+            "stage": "tool",
+            "focus": [
+              "body"
+            ],
+            "title": "Quill.svg",
+            "size": [
+              "240",
+              "160"
+            ],
+            "undo": 2,
+            "redo": 0,
+            "text": "Lark坡"
+          }
+        ]
+      },
+      "group": {
+        "hit": [
+          228,
+          121,
+          "flag",
+          "twins"
+        ],
+        "labels": [
+          "Fill · 2 selected"
+        ],
+        "selection": [
+          [
+            "brick",
+            "twins"
+          ],
+          [
+            "brick",
+            "twins"
+          ],
+          [
+            "brick",
+            "twins"
+          ],
+          [],
+          []
+        ],
+        "rendered": {
+          "brick": "#000000",
+          "button": "#90AABB",
+          "flag": "#000000",
+          "dart": "#000000",
+          "kite": "rgba 0,0,0,0"
+        }
+      },
+      "cancel": [
+        "FILEOBS cancel true 0",
+        "CDP selectSingle",
+        "FILEOBS input true 1",
+        "FILEOBS change true 1"
+      ],
+      "fileSwitch": [
+        [
+          "empty",
+          "untitled.svg"
+        ],
+        [
+          "A",
+          "Quill.svg"
+        ],
+        [
+          "backA",
+          "Quill.svg"
+        ],
+        [
+          "forthB",
+          "Air.svg"
+        ],
+        [
+          "backAas",
+          "Quill.svg"
+        ],
+        [
+          "forthBsave",
+          "Air.svg"
+        ],
+        [
+          "editB",
+          "r3-cycle-320-forthBsave.svg"
+        ]
+      ]
+    }
+  ],
+  "method": "Node Playwright Chromium + CDP 觸控與 IME，編輯器原生下載，ElementTree 及 Rsvg/Cairo 讀回",
+  "firstAttempts": "driver.log、checks/ 與 native/ 保存原始結果。r1 的局部座標與遮罩誤點以 r2、r3 補測，詳見 review.md。",
+  "cases": {
+    "r1-again-1440": {
+      "record": "checks/r1-again-1440.json",
+      "checks": 3,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-again-1440-result.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "result"
+        }
+      ]
+    },
+    "r1-again-320": {
+      "record": "checks/r1-again-320.json",
+      "checks": 3,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-again-320-result.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "result"
+        }
+      ]
+    },
+    "r1-again-390": {
+      "record": "checks/r1-again-390.json",
+      "checks": 3,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-again-390-result.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "result"
+        }
+      ]
+    },
+    "r1-againM-1440": {
+      "record": "checks/r1-againM-1440.json",
+      "checks": 3,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-againM-1440-result.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "result"
+        }
+      ]
+    },
+    "r1-againM-320": {
+      "record": "checks/r1-againM-320.json",
+      "checks": 3,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-againM-320-result.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "result"
+        }
+      ]
+    },
+    "r1-againM-390": {
+      "record": "checks/r1-againM-390.json",
+      "checks": 3,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-againM-390-result.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "result"
+        }
+      ]
+    },
+    "r1-bell-1440": {
+      "record": "checks/r1-bell-1440.json",
+      "checks": 12,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-bell-1440-restored.svg",
+          "filename": "translated.svg",
+          "action": "#tool_save_as",
+          "label": "restored"
+        },
+        {
+          "file": "native/r1-bell-1440-modified.svg",
+          "filename": "translated.svg",
+          "action": "#tool_save_as",
+          "label": "modified"
+        }
+      ]
+    },
+    "r1-bell-320": {
+      "record": "checks/r1-bell-320.json",
+      "checks": 12,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-bell-320-restored.svg",
+          "filename": "translated.svg",
+          "action": "#tool_save_as",
+          "label": "restored"
+        },
+        {
+          "file": "native/r1-bell-320-modified.svg",
+          "filename": "translated.svg",
+          "action": "#tool_save_as",
+          "label": "modified"
+        }
+      ]
+    },
+    "r1-bell-390": {
+      "record": "checks/r1-bell-390.json",
+      "checks": 12,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-bell-390-restored.svg",
+          "filename": "translated.svg",
+          "action": "#tool_save_as",
+          "label": "restored"
+        },
+        {
+          "file": "native/r1-bell-390-modified.svg",
+          "filename": "translated.svg",
+          "action": "#tool_save_as",
+          "label": "modified"
+        }
+      ]
+    },
+    "r1-blank-1440": {
+      "record": "checks/r1-blank-1440.json",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "driverError": "locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#tool_clear')\u001b[22m\n\u001b[2m    - locator resolved to <se-menu-item shortcut=\"N\" tabindex=\"0\" src=\"new.svg\" id=\"tool_clear\" role=\"menuitem\" label=\"opensave.new_doc\"></se-menu-item>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    6 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\n    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/replay-support/editor.cjs:43:30)\n    at blank (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v11/documents.cjs:35:31)\n    at async start (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v11/lab2.cjs:73:5)\n    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v11/lab2.cjs:80:115\n    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v11/lab2.cjs:79:5)",
+      "downloads": []
+    },
+    "r1-blank-320": {
+      "record": "checks/r1-blank-320.json",
+      "checks": 4,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-blank-320-new.svg",
+          "filename": "untitled.svg",
+          "action": "#tool_save_as",
+          "label": "new"
+        },
+        {
+          "file": "native/r1-blank-320-afterNew.svg",
+          "filename": "Air.svg",
+          "action": "#tool_save",
+          "label": "afterNew"
+        }
+      ]
+    },
+    "r1-blank-390": {
+      "record": "checks/r1-blank-390.json",
+      "checks": 4,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-blank-390-new.svg",
+          "filename": "untitled.svg",
+          "action": "#tool_save_as",
+          "label": "new"
+        },
+        {
+          "file": "native/r1-blank-390-afterNew.svg",
+          "filename": "Air.svg",
+          "action": "#tool_save",
+          "label": "afterNew"
+        }
+      ]
+    },
+    "r1-board-1440": {
+      "record": "checks/r1-board-1440.json",
+      "checks": 3,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-board-1440-result.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "result"
+        }
+      ]
+    },
+    "r1-board-320": {
+      "record": "checks/r1-board-320.json",
+      "checks": 3,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-board-320-result.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "result"
+        }
+      ]
+    },
+    "r1-board-390": {
+      "record": "checks/r1-board-390.json",
+      "checks": 3,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-board-390-result.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "result"
+        }
+      ]
+    },
+    "r1-cancel-320": {
+      "record": "checks/r1-cancel-320.json",
+      "checks": 3,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-cancel-320-afterCancel.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "afterCancel"
+        }
+      ]
+    },
+    "r1-cancel-390": {
+      "record": "checks/r1-cancel-390.json",
+      "checks": 3,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-cancel-390-afterCancel.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "afterCancel"
+        }
+      ]
+    },
+    "r1-ctrl-1440": {
+      "record": "checks/r1-ctrl-1440.json",
+      "checks": 8,
+      "failed": [
+        "Control+Shift+Z",
+        "工具列撤銷風",
+        "工具列復原風"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-ctrl-1440-IME.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "IME"
+        }
+      ]
+    },
+    "r1-ctrl-320": {
+      "record": "checks/r1-ctrl-320.json",
+      "checks": 8,
+      "failed": [
+        "Control+Shift+Z",
+        "工具列撤銷風",
+        "工具列復原風"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-ctrl-320-IME.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "IME"
+        }
+      ]
+    },
+    "r1-ctrl-390": {
+      "record": "checks/r1-ctrl-390.json",
+      "checks": 8,
+      "failed": [
+        "Control+Shift+Z",
+        "工具列撤銷風",
+        "工具列復原風"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-ctrl-390-IME.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "IME"
+        }
+      ]
+    },
+    "r1-ctrlY-1440": {
+      "record": "checks/r1-ctrlY-1440.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-ctrlY-1440-redo.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "redo"
+        }
+      ]
+    },
+    "r1-ctrlY-320": {
+      "record": "checks/r1-ctrlY-320.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-ctrlY-320-redo.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "redo"
+        }
+      ]
+    },
+    "r1-ctrlY-390": {
+      "record": "checks/r1-ctrlY-390.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-ctrlY-390-redo.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "redo"
+        }
+      ]
+    },
+    "r1-cycle-1440": {
+      "record": "checks/r1-cycle-1440.json",
+      "checks": 18,
+      "failed": [
+        "A 有改動",
+        "B 重開可編"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-cycle-1440-empty.svg",
+          "filename": "untitled.svg",
+          "action": "#tool_save",
+          "label": "empty"
+        },
+        {
+          "file": "native/r1-cycle-1440-A.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "A"
+        },
+        {
+          "file": "native/r1-cycle-1440-backA.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "backA"
+        },
+        {
+          "file": "native/r1-cycle-1440-forthB.svg",
+          "filename": "Air.svg",
+          "action": "#tool_save_as",
+          "label": "forthB"
+        },
+        {
+          "file": "native/r1-cycle-1440-backAas.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "backAas"
+        },
+        {
+          "file": "native/r1-cycle-1440-forthBsave.svg",
+          "filename": "Air.svg",
+          "action": "#tool_save",
+          "label": "forthBsave"
+        },
+        {
+          "file": "native/r1-cycle-1440-editB.svg",
+          "filename": "r1-cycle-1440-forthBsave.svg",
+          "action": "#tool_save_as",
+          "label": "editB"
+        }
+      ]
+    },
+    "r1-cycle-320": {
+      "record": "checks/r1-cycle-320.json",
+      "checks": 18,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-cycle-320-empty.svg",
+          "filename": "untitled.svg",
+          "action": "#tool_save",
+          "label": "empty"
+        },
+        {
+          "file": "native/r1-cycle-320-A.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "A"
+        },
+        {
+          "file": "native/r1-cycle-320-backA.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "backA"
+        },
+        {
+          "file": "native/r1-cycle-320-forthB.svg",
+          "filename": "Air.svg",
+          "action": "#tool_save_as",
+          "label": "forthB"
+        },
+        {
+          "file": "native/r1-cycle-320-backAas.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "backAas"
+        },
+        {
+          "file": "native/r1-cycle-320-forthBsave.svg",
+          "filename": "Air.svg",
+          "action": "#tool_save",
+          "label": "forthBsave"
+        },
+        {
+          "file": "native/r1-cycle-320-editB.svg",
+          "filename": "r1-cycle-320-forthBsave.svg",
+          "action": "#tool_save_as",
+          "label": "editB"
+        }
+      ]
+    },
+    "r1-cycle-390": {
+      "record": "checks/r1-cycle-390.json",
+      "checks": 18,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-cycle-390-empty.svg",
+          "filename": "untitled.svg",
+          "action": "#tool_save",
+          "label": "empty"
+        },
+        {
+          "file": "native/r1-cycle-390-A.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "A"
+        },
+        {
+          "file": "native/r1-cycle-390-backA.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "backA"
+        },
+        {
+          "file": "native/r1-cycle-390-forthB.svg",
+          "filename": "Air.svg",
+          "action": "#tool_save_as",
+          "label": "forthB"
+        },
+        {
+          "file": "native/r1-cycle-390-backAas.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "backAas"
+        },
+        {
+          "file": "native/r1-cycle-390-forthBsave.svg",
+          "filename": "Air.svg",
+          "action": "#tool_save",
+          "label": "forthBsave"
+        },
+        {
+          "file": "native/r1-cycle-390-editB.svg",
+          "filename": "r1-cycle-390-forthBsave.svg",
+          "action": "#tool_save_as",
+          "label": "editB"
+        }
+      ]
+    },
+    "r1-drawing-1440": {
+      "record": "checks/r1-drawing-1440.json",
+      "checks": 8,
+      "failed": [
+        "準備成群"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-drawing-1440-group.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "group"
+        },
+        {
+          "file": "native/r1-drawing-1440-shapes.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "shapes"
+        }
+      ]
+    },
+    "r1-drawing-320": {
+      "record": "checks/r1-drawing-320.json",
+      "checks": 8,
+      "failed": [
+        "準備成群"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-drawing-320-group.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "group"
+        },
+        {
+          "file": "native/r1-drawing-320-shapes.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "shapes"
+        }
+      ]
+    },
+    "r1-drawing-390": {
+      "record": "checks/r1-drawing-390.json",
+      "checks": 8,
+      "failed": [
+        "準備成群"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-drawing-390-group.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "group"
+        },
+        {
+          "file": "native/r1-drawing-390-shapes.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "shapes"
+        }
+      ]
+    },
+    "r1-emptyChoice-320": {
+      "record": "checks/r1-emptyChoice-320.json",
+      "checks": 3,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-emptyChoice-320-afterCancel.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "afterCancel"
+        }
+      ]
+    },
+    "r1-emptyChoice-390": {
+      "record": "checks/r1-emptyChoice-390.json",
+      "checks": 3,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-emptyChoice-390-afterCancel.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "afterCancel"
+        }
+      ]
+    },
+    "r1-explicit-1440": {
+      "record": "checks/r1-explicit-1440.json",
+      "checks": 17,
+      "failed": [
+        "右 全字位移",
+        "下 全字位移",
+        "拖曳 全字位移",
+        "X 全字位移",
+        "X Undo",
+        "Y 全字位移",
+        "Y Undo",
+        "續移"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-explicit-1440-translated.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "translated"
+        },
+        {
+          "file": "native/r1-explicit-1440-further.svg",
+          "filename": "r1-explicit-1440-translated.svg",
+          "action": "#tool_save",
+          "label": "further"
+        }
+      ]
+    },
+    "r1-explicit-320": {
+      "record": "checks/r1-explicit-320.json",
+      "checks": 17,
+      "failed": [
+        "右 全字位移",
+        "下 全字位移",
+        "拖曳 全字位移",
+        "X 全字位移",
+        "X Undo",
+        "Y 全字位移",
+        "Y Undo",
+        "續移"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-explicit-320-translated.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "translated"
+        },
+        {
+          "file": "native/r1-explicit-320-further.svg",
+          "filename": "r1-explicit-320-translated.svg",
+          "action": "#tool_save",
+          "label": "further"
+        }
+      ]
+    },
+    "r1-explicit-390": {
+      "record": "checks/r1-explicit-390.json",
+      "checks": 17,
+      "failed": [
+        "右 全字位移",
+        "下 全字位移",
+        "拖曳 全字位移",
+        "X 全字位移",
+        "X Undo",
+        "Y 全字位移",
+        "Y Undo",
+        "續移"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-explicit-390-translated.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "translated"
+        },
+        {
+          "file": "native/r1-explicit-390-further.svg",
+          "filename": "r1-explicit-390-translated.svg",
+          "action": "#tool_save",
+          "label": "further"
+        }
+      ]
+    },
+    "r1-focus-1440": {
+      "record": "checks/r1-focus-1440.json",
+      "checks": 20,
+      "failed": [
+        "重號後保留原 ID"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-focus-1440-attributes.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "attributes"
+        },
+        {
+          "file": "native/r1-focus-1440-dupe.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "dupe"
+        },
+        {
+          "file": "native/r1-focus-1440-focusEdit.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "focusEdit"
+        }
+      ]
+    },
+    "r1-focus-320": {
+      "record": "checks/r1-focus-320.json",
+      "checks": 20,
+      "failed": [
+        "重號後保留原 ID"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-focus-320-attributes.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "attributes"
+        },
+        {
+          "file": "native/r1-focus-320-dupe.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "dupe"
+        },
+        {
+          "file": "native/r1-focus-320-focusEdit.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "focusEdit"
+        }
+      ]
+    },
+    "r1-focus-390": {
+      "record": "checks/r1-focus-390.json",
+      "checks": 20,
+      "failed": [
+        "重號後保留原 ID"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-focus-390-attributes.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "attributes"
+        },
+        {
+          "file": "native/r1-focus-390-dupe.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "dupe"
+        },
+        {
+          "file": "native/r1-focus-390-focusEdit.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "focusEdit"
+        }
+      ]
+    },
+    "r1-groupColor-1440": {
+      "record": "checks/r1-groupColor-1440.json",
+      "checks": 5,
+      "failed": [
+        "取消群組",
+        "應只變矩形"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-groupColor-1440-unexpected.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "unexpected"
+        }
+      ]
+    },
+    "r1-groupColor-320": {
+      "record": "checks/r1-groupColor-320.json",
+      "checks": 5,
+      "failed": [
+        "取消群組",
+        "應只變矩形"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-groupColor-320-unexpected.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "unexpected"
+        }
+      ]
+    },
+    "r1-groupColor-390": {
+      "record": "checks/r1-groupColor-390.json",
+      "checks": 5,
+      "failed": [
+        "取消群組",
+        "應只變矩形"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-groupColor-390-unexpected.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "unexpected"
+        }
+      ]
+    },
+    "r1-insideCtrlY-1440": {
+      "record": "checks/r1-insideCtrlY-1440.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-insideCtrlY-1440-redo.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "redo"
+        }
+      ]
+    },
+    "r1-insideCtrlY-320": {
+      "record": "checks/r1-insideCtrlY-320.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-insideCtrlY-320-redo.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "redo"
+        }
+      ]
+    },
+    "r1-insideCtrlY-390": {
+      "record": "checks/r1-insideCtrlY-390.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-insideCtrlY-390-redo.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "redo"
+        }
+      ]
+    },
+    "r1-insideMetaShift-1440": {
+      "record": "checks/r1-insideMetaShift-1440.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-insideMetaShift-1440-redo.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "redo"
+        }
+      ]
+    },
+    "r1-insideMetaShift-320": {
+      "record": "checks/r1-insideMetaShift-320.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-insideMetaShift-320-redo.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "redo"
+        }
+      ]
+    },
+    "r1-insideMetaShift-390": {
+      "record": "checks/r1-insideMetaShift-390.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-insideMetaShift-390-redo.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "redo"
+        }
+      ]
+    },
+    "r1-keytools-1440": {
+      "record": "checks/r1-keytools-1440.json",
+      "checks": 4,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-keytools-1440-keyboard.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "keyboard"
+        }
+      ]
+    },
+    "r1-keytools-320": {
+      "record": "checks/r1-keytools-320.json",
+      "checks": 6,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-keytools-320-keyboard.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "keyboard"
+        }
+      ]
+    },
+    "r1-keytools-390": {
+      "record": "checks/r1-keytools-390.json",
+      "checks": 6,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-keytools-390-keyboard.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "keyboard"
+        }
+      ]
+    },
+    "r1-layers-1440": {
+      "record": "checks/r1-layers-1440.json",
+      "checks": 4,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-layers-1440-layers.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "layers"
+        }
+      ]
+    },
+    "r1-layers-320": {
+      "record": "checks/r1-layers-320.json",
+      "checks": 4,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-layers-320-layers.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "layers"
+        }
+      ]
+    },
+    "r1-layers-390": {
+      "record": "checks/r1-layers-390.json",
+      "checks": 4,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-layers-390-layers.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "layers"
+        }
+      ]
+    },
+    "r1-mac-1440": {
+      "record": "checks/r1-mac-1440.json",
+      "checks": 3,
+      "failed": [
+        "單次重做"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-mac-1440-result.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "result"
+        }
+      ]
+    },
+    "r1-mac-320": {
+      "record": "checks/r1-mac-320.json",
+      "checks": 3,
+      "failed": [
+        "單次重做"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-mac-320-result.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "result"
+        }
+      ]
+    },
+    "r1-mac-390": {
+      "record": "checks/r1-mac-390.json",
+      "checks": 3,
+      "failed": [
+        "單次重做"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-mac-390-result.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "result"
+        }
+      ]
+    },
+    "r1-macY-1440": {
+      "record": "checks/r1-macY-1440.json",
+      "checks": 3,
+      "failed": [
+        "單次重做"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-macY-1440-result.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "result"
+        }
+      ]
+    },
+    "r1-macY-320": {
+      "record": "checks/r1-macY-320.json",
+      "checks": 3,
+      "failed": [
+        "單次重做"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-macY-320-result.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "result"
+        }
+      ]
+    },
+    "r1-macY-390": {
+      "record": "checks/r1-macY-390.json",
+      "checks": 3,
+      "failed": [
+        "單次重做"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-macY-390-result.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "result"
+        }
+      ]
+    },
+    "r1-meta-1440": {
+      "record": "checks/r1-meta-1440.json",
+      "checks": 8,
+      "failed": [
+        "Meta+Y",
+        "Meta+Shift+Z",
+        "工具列撤銷風",
+        "工具列復原風"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-meta-1440-IME.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "IME"
+        }
+      ]
+    },
+    "r1-meta-320": {
+      "record": "checks/r1-meta-320.json",
+      "checks": 8,
+      "failed": [
+        "Meta+Y",
+        "Meta+Shift+Z",
+        "工具列撤銷風",
+        "工具列復原風"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-meta-320-IME.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "IME"
+        }
+      ]
+    },
+    "r1-meta-390": {
+      "record": "checks/r1-meta-390.json",
+      "checks": 8,
+      "failed": [
+        "Meta+Y",
+        "Meta+Shift+Z",
+        "工具列撤銷風",
+        "工具列復原風"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-meta-390-IME.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "IME"
+        }
+      ]
+    },
+    "r1-newRelative-1440": {
+      "record": "checks/r1-newRelative-1440.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-newRelative-1440-plain.svg",
+          "filename": "r2-relative-1440-translated.svg",
+          "action": "#tool_save",
+          "label": "plain"
+        }
+      ]
+    },
+    "r1-newRelative-320": {
+      "record": "checks/r1-newRelative-320.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-newRelative-320-plain.svg",
+          "filename": "r2-relative-320-translated.svg",
+          "action": "#tool_save",
+          "label": "plain"
+        }
+      ]
+    },
+    "r1-newRelative-390": {
+      "record": "checks/r1-newRelative-390.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-newRelative-390-plain.svg",
+          "filename": "r2-relative-390-translated.svg",
+          "action": "#tool_save",
+          "label": "plain"
+        }
+      ]
+    },
+    "r1-newVerse-1440": {
+      "record": "checks/r1-newVerse-1440.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-newVerse-1440-plain.svg",
+          "filename": "r2-verse-1440-translated.svg",
+          "action": "#tool_save",
+          "label": "plain"
+        }
+      ]
+    },
+    "r1-newVerse-320": {
+      "record": "checks/r1-newVerse-320.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-newVerse-320-plain.svg",
+          "filename": "r2-verse-320-translated.svg",
+          "action": "#tool_save",
+          "label": "plain"
+        }
+      ]
+    },
+    "r1-newVerse-390": {
+      "record": "checks/r1-newVerse-390.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-newVerse-390-plain.svg",
+          "filename": "r2-verse-390-translated.svg",
+          "action": "#tool_save",
+          "label": "plain"
+        }
+      ]
+    },
+    "r1-numeric-1440": {
+      "record": "checks/r1-numeric-1440.json",
+      "checks": 4,
+      "failed": [
+        "一次回復 X"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-numeric-1440-undo1.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "undo1"
+        },
+        {
+          "file": "native/r1-numeric-1440-redo.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "redo"
+        }
+      ]
+    },
+    "r1-numeric-320": {
+      "record": "checks/r1-numeric-320.json",
+      "checks": 4,
+      "failed": [
+        "一次回復 X"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-numeric-320-undo1.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "undo1"
+        },
+        {
+          "file": "native/r1-numeric-320-redo.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "redo"
+        }
+      ]
+    },
+    "r1-numeric-390": {
+      "record": "checks/r1-numeric-390.json",
+      "checks": 4,
+      "failed": [
+        "一次回復 X"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-numeric-390-undo1.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "undo1"
+        },
+        {
+          "file": "native/r1-numeric-390-redo.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "redo"
+        }
+      ]
+    },
+    "r1-oldBell-1440": {
+      "record": "checks/r1-oldBell-1440.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-oldBell-1440-plain.svg",
+          "filename": "translated.svg",
+          "action": "#tool_save",
+          "label": "plain"
+        }
+      ]
+    },
+    "r1-oldBell-320": {
+      "record": "checks/r1-oldBell-320.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-oldBell-320-plain.svg",
+          "filename": "translated.svg",
+          "action": "#tool_save",
+          "label": "plain"
+        }
+      ]
+    },
+    "r1-oldBell-390": {
+      "record": "checks/r1-oldBell-390.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-oldBell-390-plain.svg",
+          "filename": "translated.svg",
+          "action": "#tool_save",
+          "label": "plain"
+        }
+      ]
+    },
+    "r1-oldTide-1440": {
+      "record": "checks/r1-oldTide-1440.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-oldTide-1440-plain.svg",
+          "filename": "translated.svg",
+          "action": "#tool_save",
+          "label": "plain"
+        }
+      ]
+    },
+    "r1-oldTide-320": {
+      "record": "checks/r1-oldTide-320.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-oldTide-320-plain.svg",
+          "filename": "translated.svg",
+          "action": "#tool_save",
+          "label": "plain"
+        }
+      ]
+    },
+    "r1-oldTide-390": {
+      "record": "checks/r1-oldTide-390.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-oldTide-390-plain.svg",
+          "filename": "translated.svg",
+          "action": "#tool_save",
+          "label": "plain"
+        }
+      ]
+    },
+    "r1-palette-1440": {
+      "record": "checks/r1-palette-1440.json",
+      "checks": 15,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-palette-1440-swatches.json",
+          "filename": "Garnet Pier.json",
+          "action": "#palette-export",
+          "label": "swatches"
+        },
+        {
+          "file": "native/r1-palette-1440-fill.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "fill"
+        },
+        {
+          "file": "native/r1-palette-1440-imported.svg",
+          "filename": "r1-palette-1440-fill.svg",
+          "action": "#tool_save_as",
+          "label": "imported"
+        }
+      ]
+    },
+    "r1-palette-320": {
+      "record": "checks/r1-palette-320.json",
+      "checks": 15,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-palette-320-swatches.json",
+          "filename": "Garnet Pier.json",
+          "action": "#palette-export",
+          "label": "swatches"
+        },
+        {
+          "file": "native/r1-palette-320-fill.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "fill"
+        },
+        {
+          "file": "native/r1-palette-320-imported.svg",
+          "filename": "r1-palette-320-fill.svg",
+          "action": "#tool_save_as",
+          "label": "imported"
+        }
+      ]
+    },
+    "r1-palette-390": {
+      "record": "checks/r1-palette-390.json",
+      "checks": 15,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-palette-390-swatches.json",
+          "filename": "Garnet Pier.json",
+          "action": "#palette-export",
+          "label": "swatches"
+        },
+        {
+          "file": "native/r1-palette-390-fill.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "fill"
+        },
+        {
+          "file": "native/r1-palette-390-imported.svg",
+          "filename": "r1-palette-390-fill.svg",
+          "action": "#tool_save_as",
+          "label": "imported"
+        }
+      ]
+    },
+    "r1-plainList-1440": {
+      "record": "checks/r1-plainList-1440.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-plainList-1440-plain.svg",
+          "filename": "r2-explicit-1440-translated.svg",
+          "action": "#tool_save",
+          "label": "plain"
+        }
+      ]
+    },
+    "r1-plainList-320": {
+      "record": "checks/r1-plainList-320.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-plainList-320-plain.svg",
+          "filename": "r2-explicit-320-translated.svg",
+          "action": "#tool_save",
+          "label": "plain"
+        }
+      ]
+    },
+    "r1-plainList-390": {
+      "record": "checks/r1-plainList-390.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-plainList-390-plain.svg",
+          "filename": "r2-explicit-390-translated.svg",
+          "action": "#tool_save",
+          "label": "plain"
+        }
+      ]
+    },
+    "r1-probe-1440": {
+      "record": "checks/r1-probe-1440.json",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": []
+    },
+    "r1-probe-320": {
+      "record": "checks/r1-probe-320.json",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": []
+    },
+    "r1-probe-390": {
+      "record": "checks/r1-probe-390.json",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": []
+    },
+    "r1-relative-1440": {
+      "record": "checks/r1-relative-1440.json",
+      "checks": 17,
+      "failed": [
+        "右 全字位移",
+        "下 全字位移",
+        "拖曳 全字位移",
+        "X 全字位移",
+        "X Undo",
+        "Y 全字位移",
+        "Y Undo",
+        "續移"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-relative-1440-translated.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "translated"
+        },
+        {
+          "file": "native/r1-relative-1440-further.svg",
+          "filename": "r1-relative-1440-translated.svg",
+          "action": "#tool_save",
+          "label": "further"
+        }
+      ]
+    },
+    "r1-relative-320": {
+      "record": "checks/r1-relative-320.json",
+      "checks": 17,
+      "failed": [
+        "右 全字位移",
+        "下 全字位移",
+        "拖曳 全字位移",
+        "X 全字位移",
+        "X Undo",
+        "Y 全字位移",
+        "Y Undo",
+        "續移"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-relative-320-translated.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "translated"
+        },
+        {
+          "file": "native/r1-relative-320-further.svg",
+          "filename": "r1-relative-320-translated.svg",
+          "action": "#tool_save",
+          "label": "further"
+        }
+      ]
+    },
+    "r1-relative-390": {
+      "record": "checks/r1-relative-390.json",
+      "checks": 17,
+      "failed": [
+        "右 全字位移",
+        "下 全字位移",
+        "拖曳 全字位移",
+        "X 全字位移",
+        "X Undo",
+        "Y 全字位移",
+        "Y Undo",
+        "續移"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-relative-390-translated.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "translated"
+        },
+        {
+          "file": "native/r1-relative-390-further.svg",
+          "filename": "r1-relative-390-translated.svg",
+          "action": "#tool_save",
+          "label": "further"
+        }
+      ]
+    },
+    "r1-relativeNav-1440": {
+      "record": "checks/r1-relativeNav-1440.json",
+      "checks": 12,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-relativeNav-1440-restored.svg",
+          "filename": "r1-relative-1440-translated.svg",
+          "action": "#tool_save_as",
+          "label": "restored"
+        },
+        {
+          "file": "native/r1-relativeNav-1440-modified.svg",
+          "filename": "r1-relative-1440-translated.svg",
+          "action": "#tool_save_as",
+          "label": "modified"
+        }
+      ]
+    },
+    "r1-relativeNav-320": {
+      "record": "checks/r1-relativeNav-320.json",
+      "checks": 12,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-relativeNav-320-restored.svg",
+          "filename": "r1-relative-320-translated.svg",
+          "action": "#tool_save_as",
+          "label": "restored"
+        },
+        {
+          "file": "native/r1-relativeNav-320-modified.svg",
+          "filename": "r1-relative-320-translated.svg",
+          "action": "#tool_save_as",
+          "label": "modified"
+        }
+      ]
+    },
+    "r1-relativeNav-390": {
+      "record": "checks/r1-relativeNav-390.json",
+      "checks": 12,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-relativeNav-390-restored.svg",
+          "filename": "r1-relative-390-translated.svg",
+          "action": "#tool_save_as",
+          "label": "restored"
+        },
+        {
+          "file": "native/r1-relativeNav-390-modified.svg",
+          "filename": "r1-relative-390-translated.svg",
+          "action": "#tool_save_as",
+          "label": "modified"
+        }
+      ]
+    },
+    "r1-shift-1440": {
+      "record": "checks/r1-shift-1440.json",
+      "checks": 3,
+      "failed": [
+        "單次重做"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-shift-1440-result.svg",
+          "filename": "untitled.svg",
+          "action": "#tool_save_as",
+          "label": "result"
+        }
+      ]
+    },
+    "r1-shift-320": {
+      "record": "checks/r1-shift-320.json",
+      "checks": 3,
+      "failed": [
+        "單次重做"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-shift-320-result.svg",
+          "filename": "untitled.svg",
+          "action": "#tool_save_as",
+          "label": "result"
+        }
+      ]
+    },
+    "r1-shift-390": {
+      "record": "checks/r1-shift-390.json",
+      "checks": 3,
+      "failed": [
+        "單次重做"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-shift-390-result.svg",
+          "filename": "untitled.svg",
+          "action": "#tool_save_as",
+          "label": "result"
+        }
+      ]
+    },
+    "r1-simple-1440": {
+      "record": "checks/r1-simple-1440.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-simple-1440-pair.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "pair"
+        },
+        {
+          "file": "native/r1-simple-1440-separate.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "separate"
+        }
+      ]
+    },
+    "r1-simple-320": {
+      "record": "checks/r1-simple-320.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-simple-320-pair.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "pair"
+        },
+        {
+          "file": "native/r1-simple-320-separate.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "separate"
+        }
+      ]
+    },
+    "r1-simple-390": {
+      "record": "checks/r1-simple-390.json",
+      "checks": 2,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-simple-390-pair.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "pair"
+        },
+        {
+          "file": "native/r1-simple-390-separate.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "separate"
+        }
+      ]
+    },
+    "r1-tide-1440": {
+      "record": "checks/r1-tide-1440.json",
+      "checks": 12,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-tide-1440-restored.svg",
+          "filename": "translated.svg",
+          "action": "#tool_save_as",
+          "label": "restored"
+        },
+        {
+          "file": "native/r1-tide-1440-modified.svg",
+          "filename": "translated.svg",
+          "action": "#tool_save_as",
+          "label": "modified"
+        }
+      ]
+    },
+    "r1-tide-320": {
+      "record": "checks/r1-tide-320.json",
+      "checks": 12,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-tide-320-restored.svg",
+          "filename": "translated.svg",
+          "action": "#tool_save_as",
+          "label": "restored"
+        },
+        {
+          "file": "native/r1-tide-320-modified.svg",
+          "filename": "translated.svg",
+          "action": "#tool_save_as",
+          "label": "modified"
+        }
+      ]
+    },
+    "r1-tide-390": {
+      "record": "checks/r1-tide-390.json",
+      "checks": 12,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-tide-390-restored.svg",
+          "filename": "translated.svg",
+          "action": "#tool_save_as",
+          "label": "restored"
+        },
+        {
+          "file": "native/r1-tide-390-modified.svg",
+          "filename": "translated.svg",
+          "action": "#tool_save_as",
+          "label": "modified"
+        }
+      ]
+    },
+    "r1-toggle-1440": {
+      "record": "checks/r1-toggle-1440.json",
+      "checks": 8,
+      "failed": [
+        "選取 flag",
+        "選取 button",
+        "雙物件群組"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-toggle-1440-pair.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "pair"
+        }
+      ]
+    },
+    "r1-toggle-320": {
+      "record": "checks/r1-toggle-320.json",
+      "checks": 9,
+      "failed": [
+        "選取 flag",
+        "選取 button",
+        "雙物件群組"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-toggle-320-pair.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "pair"
+        }
+      ]
+    },
+    "r1-toggle-390": {
+      "record": "checks/r1-toggle-390.json",
+      "checks": 9,
+      "failed": [
+        "選取 flag",
+        "選取 button",
+        "雙物件群組"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-toggle-390-pair.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "pair"
+        }
+      ]
+    },
+    "r1-typing-1440": {
+      "record": "checks/r1-typing-1440.json",
+      "checks": 8,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-typing-1440-typed.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "typed"
+        },
+        {
+          "file": "native/r1-typing-1440-continued.svg",
+          "filename": "r1-typing-1440-typed.svg",
+          "action": "#tool_save_as",
+          "label": "continued"
+        }
+      ]
+    },
+    "r1-typing-320": {
+      "record": "checks/r1-typing-320.json",
+      "checks": 8,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-typing-320-typed.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "typed"
+        },
+        {
+          "file": "native/r1-typing-320-continued.svg",
+          "filename": "r1-typing-320-typed.svg",
+          "action": "#tool_save_as",
+          "label": "continued"
+        }
+      ]
+    },
+    "r1-typing-390": {
+      "record": "checks/r1-typing-390.json",
+      "checks": 8,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-typing-390-typed.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "typed"
+        },
+        {
+          "file": "native/r1-typing-390-continued.svg",
+          "filename": "r1-typing-390-typed.svg",
+          "action": "#tool_save_as",
+          "label": "continued"
+        }
+      ]
+    },
+    "r1-verse-1440": {
+      "record": "checks/r1-verse-1440.json",
+      "checks": 17,
+      "failed": [
+        "右 全字位移",
+        "下 全字位移",
+        "拖曳 全字位移",
+        "X 全字位移",
+        "X Undo",
+        "Y 全字位移",
+        "Y Undo",
+        "續移"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-verse-1440-translated.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "translated"
+        },
+        {
+          "file": "native/r1-verse-1440-further.svg",
+          "filename": "r1-verse-1440-translated.svg",
+          "action": "#tool_save",
+          "label": "further"
+        }
+      ]
+    },
+    "r1-verse-320": {
+      "record": "checks/r1-verse-320.json",
+      "checks": 17,
+      "failed": [
+        "右 全字位移",
+        "下 全字位移",
+        "拖曳 全字位移",
+        "X 全字位移",
+        "X Undo",
+        "Y 全字位移",
+        "Y Undo",
+        "續移"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-verse-320-translated.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "translated"
+        },
+        {
+          "file": "native/r1-verse-320-further.svg",
+          "filename": "r1-verse-320-translated.svg",
+          "action": "#tool_save",
+          "label": "further"
+        }
+      ]
+    },
+    "r1-verse-390": {
+      "record": "checks/r1-verse-390.json",
+      "checks": 17,
+      "failed": [
+        "右 全字位移",
+        "下 全字位移",
+        "拖曳 全字位移",
+        "X 全字位移",
+        "X Undo",
+        "Y 全字位移",
+        "Y Undo",
+        "續移"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-verse-390-translated.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "translated"
+        },
+        {
+          "file": "native/r1-verse-390-further.svg",
+          "filename": "r1-verse-390-translated.svg",
+          "action": "#tool_save",
+          "label": "further"
+        }
+      ]
+    },
+    "r1-verseNav-1440": {
+      "record": "checks/r1-verseNav-1440.json",
+      "checks": 12,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-verseNav-1440-restored.svg",
+          "filename": "r1-verse-1440-translated.svg",
+          "action": "#tool_save_as",
+          "label": "restored"
+        },
+        {
+          "file": "native/r1-verseNav-1440-modified.svg",
+          "filename": "r1-verse-1440-translated.svg",
+          "action": "#tool_save_as",
+          "label": "modified"
+        }
+      ]
+    },
+    "r1-verseNav-320": {
+      "record": "checks/r1-verseNav-320.json",
+      "checks": 12,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-verseNav-320-restored.svg",
+          "filename": "r1-verse-320-translated.svg",
+          "action": "#tool_save_as",
+          "label": "restored"
+        },
+        {
+          "file": "native/r1-verseNav-320-modified.svg",
+          "filename": "r1-verse-320-translated.svg",
+          "action": "#tool_save_as",
+          "label": "modified"
+        }
+      ]
+    },
+    "r1-verseNav-390": {
+      "record": "checks/r1-verseNav-390.json",
+      "checks": 12,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r1-verseNav-390-restored.svg",
+          "filename": "r1-verse-390-translated.svg",
+          "action": "#tool_save_as",
+          "label": "restored"
+        },
+        {
+          "file": "native/r1-verseNav-390-modified.svg",
+          "filename": "r1-verse-390-translated.svg",
+          "action": "#tool_save_as",
+          "label": "modified"
+        }
+      ]
+    },
+    "r2-explicit-1440": {
+      "record": "checks/r2-explicit-1440.json",
+      "checks": 18,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r2-explicit-1440-translated.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "translated"
+        },
+        {
+          "file": "native/r2-explicit-1440-further.svg",
+          "filename": "r2-explicit-1440-translated.svg",
+          "action": "#tool_save",
+          "label": "further"
+        }
+      ]
+    },
+    "r2-explicit-320": {
+      "record": "checks/r2-explicit-320.json",
+      "checks": 18,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r2-explicit-320-translated.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "translated"
+        },
+        {
+          "file": "native/r2-explicit-320-further.svg",
+          "filename": "r2-explicit-320-translated.svg",
+          "action": "#tool_save",
+          "label": "further"
+        }
+      ]
+    },
+    "r2-explicit-390": {
+      "record": "checks/r2-explicit-390.json",
+      "checks": 18,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r2-explicit-390-translated.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "translated"
+        },
+        {
+          "file": "native/r2-explicit-390-further.svg",
+          "filename": "r2-explicit-390-translated.svg",
+          "action": "#tool_save",
+          "label": "further"
+        }
+      ]
+    },
+    "r2-relative-1440": {
+      "record": "checks/r2-relative-1440.json",
+      "checks": 18,
+      "failed": [
+        "重開選字",
+        "續移"
+      ],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r2-relative-1440-translated.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "translated"
+        },
+        {
+          "file": "native/r2-relative-1440-further.svg",
+          "filename": "r2-relative-1440-translated.svg",
+          "action": "#tool_save",
+          "label": "further"
+        }
+      ]
+    },
+    "r2-relative-320": {
+      "record": "checks/r2-relative-320.json",
+      "checks": 18,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r2-relative-320-translated.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "translated"
+        },
+        {
+          "file": "native/r2-relative-320-further.svg",
+          "filename": "r2-relative-320-translated.svg",
+          "action": "#tool_save",
+          "label": "further"
+        }
+      ]
+    },
+    "r2-relative-390": {
+      "record": "checks/r2-relative-390.json",
+      "checks": 18,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r2-relative-390-translated.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "translated"
+        },
+        {
+          "file": "native/r2-relative-390-further.svg",
+          "filename": "r2-relative-390-translated.svg",
+          "action": "#tool_save",
+          "label": "further"
+        }
+      ]
+    },
+    "r2-verse-1440": {
+      "record": "checks/r2-verse-1440.json",
+      "checks": 18,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r2-verse-1440-translated.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "translated"
+        },
+        {
+          "file": "native/r2-verse-1440-further.svg",
+          "filename": "r2-verse-1440-translated.svg",
+          "action": "#tool_save",
+          "label": "further"
+        }
+      ]
+    },
+    "r2-verse-320": {
+      "record": "checks/r2-verse-320.json",
+      "checks": 18,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r2-verse-320-translated.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "translated"
+        },
+        {
+          "file": "native/r2-verse-320-further.svg",
+          "filename": "r2-verse-320-translated.svg",
+          "action": "#tool_save",
+          "label": "further"
+        }
+      ]
+    },
+    "r2-verse-390": {
+      "record": "checks/r2-verse-390.json",
+      "checks": 18,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r2-verse-390-translated.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "translated"
+        },
+        {
+          "file": "native/r2-verse-390-further.svg",
+          "filename": "r2-verse-390-translated.svg",
+          "action": "#tool_save",
+          "label": "further"
+        }
+      ]
+    },
+    "r3-blank-1440": {
+      "record": "checks/r3-blank-1440.json",
+      "checks": 4,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r3-blank-1440-new.svg",
+          "filename": "untitled.svg",
+          "action": "#tool_save_as",
+          "label": "new"
+        },
+        {
+          "file": "native/r3-blank-1440-afterNew.svg",
+          "filename": "Air.svg",
+          "action": "#tool_save",
+          "label": "afterNew"
+        }
+      ]
+    },
+    "r3-blank-320": {
+      "record": "checks/r3-blank-320.json",
+      "checks": 4,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r3-blank-320-new.svg",
+          "filename": "untitled.svg",
+          "action": "#tool_save_as",
+          "label": "new"
+        },
+        {
+          "file": "native/r3-blank-320-afterNew.svg",
+          "filename": "Air.svg",
+          "action": "#tool_save",
+          "label": "afterNew"
+        }
+      ]
+    },
+    "r3-blank-390": {
+      "record": "checks/r3-blank-390.json",
+      "checks": 4,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r3-blank-390-new.svg",
+          "filename": "untitled.svg",
+          "action": "#tool_save_as",
+          "label": "new"
+        },
+        {
+          "file": "native/r3-blank-390-afterNew.svg",
+          "filename": "Air.svg",
+          "action": "#tool_save",
+          "label": "afterNew"
+        }
+      ]
+    },
+    "r3-cancel-1440": {
+      "record": "checks/r3-cancel-1440.json",
+      "checks": 3,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r3-cancel-1440-afterCancel.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "afterCancel"
+        }
+      ]
+    },
+    "r3-cancel-320": {
+      "record": "checks/r3-cancel-320.json",
+      "checks": 3,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r3-cancel-320-afterCancel.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "afterCancel"
+        }
+      ]
+    },
+    "r3-cancel-390": {
+      "record": "checks/r3-cancel-390.json",
+      "checks": 3,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r3-cancel-390-afterCancel.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "afterCancel"
+        }
+      ]
+    },
+    "r3-cycle-1440": {
+      "record": "checks/r3-cycle-1440.json",
+      "checks": 18,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r3-cycle-1440-empty.svg",
+          "filename": "untitled.svg",
+          "action": "#tool_save",
+          "label": "empty"
+        },
+        {
+          "file": "native/r3-cycle-1440-A.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "A"
+        },
+        {
+          "file": "native/r3-cycle-1440-backA.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "backA"
+        },
+        {
+          "file": "native/r3-cycle-1440-forthB.svg",
+          "filename": "Air.svg",
+          "action": "#tool_save_as",
+          "label": "forthB"
+        },
+        {
+          "file": "native/r3-cycle-1440-backAas.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "backAas"
+        },
+        {
+          "file": "native/r3-cycle-1440-forthBsave.svg",
+          "filename": "Air.svg",
+          "action": "#tool_save",
+          "label": "forthBsave"
+        },
+        {
+          "file": "native/r3-cycle-1440-editB.svg",
+          "filename": "r3-cycle-1440-forthBsave.svg",
+          "action": "#tool_save_as",
+          "label": "editB"
+        }
+      ]
+    },
+    "r3-cycle-320": {
+      "record": "checks/r3-cycle-320.json",
+      "checks": 18,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r3-cycle-320-empty.svg",
+          "filename": "untitled.svg",
+          "action": "#tool_save",
+          "label": "empty"
+        },
+        {
+          "file": "native/r3-cycle-320-A.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "A"
+        },
+        {
+          "file": "native/r3-cycle-320-backA.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "backA"
+        },
+        {
+          "file": "native/r3-cycle-320-forthB.svg",
+          "filename": "Air.svg",
+          "action": "#tool_save_as",
+          "label": "forthB"
+        },
+        {
+          "file": "native/r3-cycle-320-backAas.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "backAas"
+        },
+        {
+          "file": "native/r3-cycle-320-forthBsave.svg",
+          "filename": "Air.svg",
+          "action": "#tool_save",
+          "label": "forthBsave"
+        },
+        {
+          "file": "native/r3-cycle-320-editB.svg",
+          "filename": "r3-cycle-320-forthBsave.svg",
+          "action": "#tool_save_as",
+          "label": "editB"
+        }
+      ]
+    },
+    "r3-cycle-390": {
+      "record": "checks/r3-cycle-390.json",
+      "checks": 18,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r3-cycle-390-empty.svg",
+          "filename": "untitled.svg",
+          "action": "#tool_save",
+          "label": "empty"
+        },
+        {
+          "file": "native/r3-cycle-390-A.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "A"
+        },
+        {
+          "file": "native/r3-cycle-390-backA.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "backA"
+        },
+        {
+          "file": "native/r3-cycle-390-forthB.svg",
+          "filename": "Air.svg",
+          "action": "#tool_save_as",
+          "label": "forthB"
+        },
+        {
+          "file": "native/r3-cycle-390-backAas.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "backAas"
+        },
+        {
+          "file": "native/r3-cycle-390-forthBsave.svg",
+          "filename": "Air.svg",
+          "action": "#tool_save",
+          "label": "forthBsave"
+        },
+        {
+          "file": "native/r3-cycle-390-editB.svg",
+          "filename": "r3-cycle-390-forthBsave.svg",
+          "action": "#tool_save_as",
+          "label": "editB"
+        }
+      ]
+    },
+    "r3-emptyChoice-1440": {
+      "record": "checks/r3-emptyChoice-1440.json",
+      "checks": 3,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r3-emptyChoice-1440-afterCancel.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "afterCancel"
+        }
+      ]
+    },
+    "r3-emptyChoice-320": {
+      "record": "checks/r3-emptyChoice-320.json",
+      "checks": 3,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r3-emptyChoice-320-afterCancel.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "afterCancel"
+        }
+      ]
+    },
+    "r3-emptyChoice-390": {
+      "record": "checks/r3-emptyChoice-390.json",
+      "checks": 3,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r3-emptyChoice-390-afterCancel.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save",
+          "label": "afterCancel"
+        }
+      ]
+    },
+    "r3-relative-1440": {
+      "record": "checks/r3-relative-1440.json",
+      "checks": 18,
+      "failed": [],
+      "errors": [],
+      "driverError": null,
+      "downloads": [
+        {
+          "file": "native/r3-relative-1440-translated.svg",
+          "filename": "Quill.svg",
+          "action": "#tool_save_as",
+          "label": "translated"
+        },
+        {
+          "file": "native/r3-relative-1440-further.svg",
+          "filename": "r3-relative-1440-translated.svg",
+          "action": "#tool_save",
+          "label": "further"
+        }
+      ]
+    }
+  }
+}

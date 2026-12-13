@@ -1,0 +1,244 @@
+{
+  "verdict": "FAIL",
+  "version": "reviewed-v7/site",
+  "tested": "Chromium 320×480 touch",
+  "reproduced": 2,
+  "runs": 2,
+  "first": "preliminary.json",
+  "primaryDownloads": [
+    {
+      "file": "primary-undo.svg",
+      "xml": {
+        "size": [
+          210,
+          156
+        ],
+        "layers": [
+          "草地",
+          "Jade 石"
+        ],
+        "objects": [
+          "foot",
+          "tile",
+          "pearl",
+          "label"
+        ],
+        "text": [
+          "茶 Oak"
+        ]
+      },
+      "librsvg": {
+        "size": [
+          210,
+          156
+        ],
+        "nontransparentPixels": 5789,
+        "file": "primary-undo.svg.png"
+      }
+    },
+    {
+      "file": "primary-redo.svg",
+      "xml": {
+        "size": [
+          210,
+          156
+        ],
+        "layers": [
+          "草地",
+          "Jade 石"
+        ],
+        "objects": [
+          "foot",
+          "tile",
+          "pearl",
+          "label"
+        ],
+        "text": [
+          "茶 Oak"
+        ]
+      },
+      "librsvg": {
+        "size": [
+          210,
+          156
+        ],
+        "nontransparentPixels": 5789,
+        "file": "primary-redo.svg.png"
+      }
+    }
+  ],
+  "replay": {
+    "records": [
+      {
+        "step": "blank",
+        "canvas": {
+          "size": [
+            640,
+            480
+          ],
+          "layers": [
+            "Layer 1"
+          ],
+          "objects": [],
+          "text": []
+        }
+      },
+      {
+        "step": "open",
+        "canvas": {
+          "size": [
+            210,
+            156
+          ],
+          "layers": [
+            "草地",
+            "Jade 石"
+          ],
+          "objects": [
+            "foot",
+            "tile",
+            "pearl",
+            "label"
+          ],
+          "text": [
+            "茶 Oak"
+          ]
+        }
+      },
+      {
+        "step": "undo",
+        "canvas": {
+          "size": [
+            640,
+            480
+          ],
+          "layers": [
+            "Layer 1"
+          ],
+          "objects": [],
+          "text": []
+        },
+        "file": "undo.svg",
+        "suggestedName": "jade.svg",
+        "xml": {
+          "size": [
+            210,
+            156
+          ],
+          "layers": [
+            "草地",
+            "Jade 石"
+          ],
+          "objects": [
+            "foot",
+            "tile",
+            "pearl",
+            "label"
+          ],
+          "text": [
+            "茶 Oak"
+          ]
+        },
+        "librsvg": {
+          "size": [
+            210,
+            156
+          ],
+          "nontransparentPixels": 5789,
+          "file": "undo.svg.png"
+        },
+        "mismatch": [
+          "size",
+          "layers",
+          "objects",
+          "text"
+        ],
+        "verdict": "FAIL"
+      },
+      {
+        "step": "undoAfter",
+        "canvas": {
+          "size": [
+            640,
+            480
+          ],
+          "layers": [
+            "Layer 1"
+          ],
+          "objects": [],
+          "text": []
+        }
+      },
+      {
+        "step": "redo",
+        "canvas": {
+          "size": [
+            210,
+            156
+          ],
+          "layers": [
+            "草地",
+            "Jade 石"
+          ],
+          "objects": [
+            "foot",
+            "tile",
+            "pearl",
+            "label"
+          ],
+          "text": [
+            "茶 Oak"
+          ]
+        },
+        "file": "redo.svg",
+        "suggestedName": "jade.svg",
+        "xml": {
+          "size": [
+            210,
+            156
+          ],
+          "layers": [
+            "草地",
+            "Jade 石"
+          ],
+          "objects": [
+            "foot",
+            "tile",
+            "pearl",
+            "label"
+          ],
+          "text": [
+            "茶 Oak"
+          ]
+        },
+        "librsvg": {
+          "size": [
+            210,
+            156
+          ],
+          "nontransparentPixels": 5789,
+          "file": "redo.svg.png"
+        },
+        "mismatch": [],
+        "verdict": "PASS"
+      }
+    ],
+    "errors": [],
+    "verdict": "FAIL"
+  },
+  "evidence": "second/",
+  "checks": {
+    "01-open-undo-320-jade": "FAIL",
+    "01-open-redo-320-jade": "PASS",
+    "01-other-sizes-or-input": "未審",
+    "02-two-files-reopen": "未審",
+    "03-text-ime": "未審",
+    "04-focus-arrows": "未審",
+    "05-swipe-actions": "未審",
+    "06-id-class": "未審",
+    "07-edit-palette": "未審",
+    "v6-comparison": "未審"
+  },
+  "testIssue": "txt.log 內 #label 選擇器匹配多個元件，排除於產品判定。",
+  "scope": "首次必要條件重現失敗後，依主代理指示停止。"
+}

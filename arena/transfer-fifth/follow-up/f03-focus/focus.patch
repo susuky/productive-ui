@@ -1,0 +1,19 @@
+--- first-f03/src/editor/panels/TopPanel.js
++++ corrected/src/editor/panels/TopPanel.js
+@@ -993,8 +993,14 @@
+         }
+       }
+     }
+-    $id('tool_undo').addEventListener('click', this.clickUndo.bind(this))
+-    $id('tool_redo').addEventListener('click', this.clickRedo.bind(this))
++    $id('tool_undo').addEventListener('click', event => {
++      this.clickUndo()
++      if (event.detail > 0) event.currentTarget.blur()
++    })
++    $id('tool_redo').addEventListener('click', event => {
++      this.clickRedo()
++      if (event.detail > 0) event.currentTarget.blur()
++    })
+     $click($id('tool_clone'), this.clickClone.bind(this))
+     $click($id('tool_clone_multi'), this.clickClone.bind(this))
+     $click($id('tool_delete'), this.deleteSelected.bind(this))
