@@ -1,0 +1,130 @@
+- banner:
+  - img "Linia"
+  - button "standards"
+  - status: 已存於本機
+  - button "復原「匯入 CSV」"
+  - button "重做" [disabled]
+  - button "新分析"
+  - button "開啟工作檔"
+  - button "儲存工作檔"
+  - button "匯入 CSV"
+- main:
+  - region "校正曲線":
+    - heading "校正曲線" [level=1]
+    - text: 標準品 線性擬合
+    - strong:
+      - emphasis: "y"
+      - text: = 0.025
+      - emphasis: x
+      - text: + 0.03333333
+    - text: R² 0.949367
+    - img "標準品濃度與反應值的線性擬合圖，以及共用濃度軸的殘差圖。點選標準品或下方資料列以查看量測值。": 0 10 20 30 40 50 濃度 (mg/L) 反應值 (AU) 0 0.25 0.5 0.75 1 1.25 1.5 殘差 (AU) -0.2 0 0.2 s5
+    - text: s5 重測 50 mg/L 50 mg/L · 1.45 AU 最大絕對殘差 +0.166667 AU
+    - button "排除此點"
+  - region "未知樣本":
+    - heading "未知樣本" [level=2]
+    - text: 3 筆
+    - button "匯出結果 CSV（未知樣本）": 匯出結果
+    - table "未知樣本":
+      - rowgroup:
+        - row "ID ・ 名稱 反應值 AU 濃度 mg/L":
+          - columnheader "ID ・ 名稱"
+          - columnheader "反應值 AU"
+          - columnheader "濃度 mg/L"
+      - rowgroup:
+        - row "u01 北側 0.50 18.666667":
+          - rowheader "u01 北側":
+            - button "u01 北側"
+          - cell "0.50":
+            - textbox "未知樣本 u01 北側 反應值 AU": "0.50"
+          - cell "18.666667"
+        - row "u02 北側 0.70 26.666667":
+          - rowheader "u02 北側":
+            - button "u02 北側"
+          - cell "0.70":
+            - textbox "未知樣本 u02 北側 反應值 AU": "0.70"
+          - cell "26.666667"
+        - row "u03 QC, \"低值\" 第二次 0.20 6.666667":
+          - rowheader "u03 QC, \"低值\" 第二次":
+            - button "u03 QC, \"低值\" 第二次"
+          - cell "0.20":
+            - textbox "未知樣本 u03 QC, \"低值\" 第二次 反應值 AU": "0.20"
+          - cell "6.666667"
+  - region "標準品":
+    - heading "標準品" [level=2]
+    - text: 納入 6 / 6
+    - button "匯出標準品 CSV": 匯出標準品
+    - table "標準品":
+      - rowgroup:
+        - row "納入 ID ・ 名稱 濃度 mg/L 反應值 AU 殘差 AU":
+          - columnheader "納入"
+          - columnheader "ID ・ 名稱"
+          - columnheader "濃度 mg/L"
+          - columnheader "反應值 AU"
+          - columnheader "殘差 AU"
+      - rowgroup:
+        - row "納入標準品 s0 Blank s0 Blank 0 0.10 +0.066667":
+          - cell "納入標準品 s0 Blank":
+            - checkbox "納入標準品 s0 Blank" [checked]
+          - rowheader "s0 Blank":
+            - button "s0 Blank"
+          - cell "0"
+          - cell "0.10":
+            - textbox "標準品 s0 Blank 反應值 AU": "0.10"
+          - cell "+0.066667"
+        - row "納入標準品 s1 A1 s1 A1 10 0.30 +0.016667":
+          - cell "納入標準品 s1 A1":
+            - checkbox "納入標準品 s1 A1" [checked]
+          - rowheader "s1 A1":
+            - button "s1 A1"
+          - cell "10"
+          - cell "0.30":
+            - textbox "標準品 s1 A1 反應值 AU": "0.30"
+          - cell "+0.016667"
+        - row "納入標準品 s2 A1 s2 A1 20 0.50 −0.033333":
+          - cell "納入標準品 s2 A1":
+            - checkbox "納入標準品 s2 A1" [checked]
+          - rowheader "s2 A1":
+            - button "s2 A1"
+          - cell "20"
+          - cell "0.50":
+            - textbox "標準品 s2 A1 反應值 AU": "0.50"
+          - cell "−0.033333"
+        - row "納入標準品 s3 B, 30 s3 B, 30 30 0.70 −0.083333":
+          - cell "納入標準品 s3 B, 30":
+            - checkbox "納入標準品 s3 B, 30" [checked]
+          - rowheader "s3 B, 30":
+            - button "s3 B, 30"
+          - cell "30"
+          - cell "0.70":
+            - textbox "標準品 s3 B, 30 反應值 AU": "0.70"
+          - cell "−0.083333"
+        - row "納入標準品 s4 C \"40\" s4 C \"40\" 40 0.90 −0.133333":
+          - cell "納入標準品 s4 C \"40\"":
+            - checkbox "納入標準品 s4 C \"40\"" [checked]
+          - rowheader "s4 C \"40\"":
+            - button "s4 C \"40\""
+          - cell "40"
+          - cell "0.90":
+            - textbox "標準品 s4 C \"40\" 反應值 AU": "0.90"
+          - cell "−0.133333"
+        - row "納入標準品 s5 重測 50 mg/L s5 重測 50 mg/L 50 1.45 +0.166667":
+          - cell "納入標準品 s5 重測 50 mg/L":
+            - checkbox "納入標準品 s5 重測 50 mg/L" [checked]
+          - rowheader "s5 重測 50 mg/L":
+            - button "s5 重測 50 mg/L" [pressed]
+          - cell "50"
+          - cell "1.45":
+            - textbox "標準品 s5 重測 50 mg/L 反應值 AU": "1.45"
+          - cell "+0.166667"
+- dialog "開啟工作檔":
+  - heading "開啟工作檔" [level=2]
+  - button "關閉"
+  - paragraph: 選擇 .json 工作檔，接續其中的分析。
+  - text: 選擇工作檔 或拖曳到這裡
+  - button "開啟工作檔"
+  - text: standards 標準品 6 筆，未知樣本 3 筆
+  - contentinfo:
+    - button "取消"
+    - button "開啟分析"
+- status

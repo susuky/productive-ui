@@ -1,0 +1,151 @@
+- banner:
+  - text: Calibra
+  - button "重新命名分析": standards
+  - status "自動儲存於此瀏覽器": 已儲存於本機
+  - navigation "分析工具":
+    - button "復原"
+    - button "重做" [disabled]
+    - button "新增分析"
+    - button "開啟工作檔"
+    - button "儲存工作檔"
+- main:
+  - region "校正曲線":
+    - heading "校正曲線" [level=1]
+    - button "線性擬合"
+    - text: 實測值 擬合線 × 已排除 擬合方程式
+    - emphasis: "y"
+    - text: = 0.0206
+    - emphasis: x
+    - text: + 0.1 決定係數 R² 0.99410 RMSE (AU) 0.0224 響應 (AU) 點選資料點可排除或納回
+    - group "實測響應與擬合線":
+      - text: 0 0.25 0.5 0.75 1 1.25 1.5 0 10 20 30 40 50
+      - button "s0 Blank，0 mg/L，0.10 AU，殘差 0.0000 AU。點選排除" [pressed]: s0
+      - button "s1 A1，10 mg/L，0.30 AU，殘差 −0.0060 AU。點選排除" [pressed]: s1
+      - button "s2 A1，20 mg/L，0.50 AU，殘差 −0.0120 AU。點選排除" [pressed]: s2
+      - button "s3 B, 30，30 mg/L，0.76 AU，殘差 +0.0420 AU。點選排除" [pressed]: s3
+      - button "s4 C \"40\"，40 mg/L，0.90 AU，殘差 −0.0240 AU。點選排除" [pressed]: s4
+      - button "s5 重測 50 mg/L，50 mg/L，1.45 AU。點選納回": s5
+    - heading "殘差圖 AU" [level=2]
+    - text: 實測響應 − 擬合響應
+    - group "響應殘差圖":
+      - text: "-0.05 0 +0.05 0 10 20 30 40 50"
+      - button "s0 Blank，0 mg/L，0.10 AU，殘差 0.0000 AU。點選排除" [pressed]
+      - button "s1 A1，10 mg/L，0.30 AU，殘差 −0.0060 AU。點選排除" [pressed]
+      - button "s2 A1，20 mg/L，0.50 AU，殘差 −0.0120 AU。點選排除" [pressed]
+      - button "s3 B, 30，30 mg/L，0.76 AU，殘差 +0.0420 AU。點選排除" [pressed]
+      - button "s4 C \"40\"，40 mg/L，0.90 AU，殘差 −0.0240 AU。點選排除" [pressed]
+    - text: 濃度 (mg/L)
+  - region "標準品":
+    - heading "標準品" [level=2]
+    - text: 5 / 6 納入
+    - button "新增標準品"
+    - button "匯入 CSV"
+    - button "匯出 CSV"
+    - table "標準品":
+      - rowgroup:
+        - row "納入 ID 名稱 濃度 mg/L 響應 AU 殘差 AU":
+          - columnheader "納入"
+          - columnheader "ID"
+          - columnheader "名稱"
+          - columnheader "濃度 mg/L"
+          - columnheader "響應 AU"
+          - columnheader "殘差 AU"
+      - rowgroup:
+        - row "納入 s0 編輯 s0 Blank 0 0.10 0.0000":
+          - cell "納入 s0":
+            - checkbox "納入 s0" [checked]
+          - cell "編輯 s0":
+            - button "編輯 s0": s0
+          - cell "Blank"
+          - cell "0"
+          - cell "0.10":
+            - textbox "標準品 s0 響應 AU": "0.10"
+          - cell "0.0000"
+        - row "納入 s1 編輯 s1 A1 10 0.30 −0.0060":
+          - cell "納入 s1":
+            - checkbox "納入 s1" [checked]
+          - cell "編輯 s1":
+            - button "編輯 s1": s1
+          - cell "A1"
+          - cell "10"
+          - cell "0.30":
+            - textbox "標準品 s1 響應 AU": "0.30"
+          - cell "−0.0060"
+        - row "納入 s2 編輯 s2 A1 20 0.50 −0.0120":
+          - cell "納入 s2":
+            - checkbox "納入 s2" [checked]
+          - cell "編輯 s2":
+            - button "編輯 s2": s2
+          - cell "A1"
+          - cell "20"
+          - cell "0.50":
+            - textbox "標準品 s2 響應 AU": "0.50"
+          - cell "−0.0120"
+        - row "納入 s3 編輯 s3 B, 30 30 0.76 +0.0420":
+          - cell "納入 s3":
+            - checkbox "納入 s3" [checked]
+          - cell "編輯 s3":
+            - button "編輯 s3": s3
+          - cell "B, 30"
+          - cell "30"
+          - cell "0.76":
+            - textbox "標準品 s3 響應 AU": "0.76"
+          - cell "+0.0420"
+        - row "納入 s4 編輯 s4 C \"40\" 40 0.90 −0.0240":
+          - cell "納入 s4":
+            - checkbox "納入 s4" [checked]
+          - cell "編輯 s4":
+            - button "編輯 s4": s4
+          - cell "C \"40\""
+          - cell "40"
+          - cell "0.90":
+            - textbox "標準品 s4 響應 AU": "0.90"
+          - cell "−0.0240"
+        - row "納入 s5 編輯 s5 重測 50 mg/L 50 1.45 已排除":
+          - cell "納入 s5":
+            - checkbox "納入 s5"
+          - cell "編輯 s5":
+            - button "編輯 s5": s5
+          - cell "重測 50 mg/L"
+          - cell "50"
+          - cell "1.45":
+            - textbox "標準品 s5 響應 AU": "1.45"
+          - cell "已排除"
+  - region "未知樣本":
+    - heading "未知樣本" [level=2]
+    - text: 3 筆
+    - button "新增未知樣本"
+    - button "匯入 CSV"
+    - button "匯出結果"
+    - table "未知樣本":
+      - rowgroup:
+        - row "ID 名稱 響應 AU 推算濃度 mg/L":
+          - columnheader "ID"
+          - columnheader "名稱"
+          - columnheader "響應 AU"
+          - columnheader "推算濃度 mg/L"
+      - rowgroup:
+        - row "編輯 u01 北側 0.50 19.4175":
+          - cell "編輯 u01":
+            - button "編輯 u01": u01
+          - cell "北側"
+          - cell "0.50":
+            - textbox "未知樣本 u01 響應 AU": "0.50"
+          - cell "19.4175"
+        - row "編輯 u02 北側 0.70 29.1262":
+          - cell "編輯 u02":
+            - button "編輯 u02": u02
+          - cell "北側"
+          - cell "0.70":
+            - textbox "未知樣本 u02 響應 AU": "0.70"
+          - cell "29.1262"
+        - row "編輯 u03 QC, \"低值\" 第二次 0.20 4.8544":
+          - cell "編輯 u03":
+            - button "編輯 u03": u03
+          - cell "QC, \"低值\" 第二次"
+          - cell "0.20":
+            - textbox "未知樣本 u03 響應 AU": "0.20"
+          - cell "4.8544"
+- status:
+  - text: 已匯入 6 筆標準品
+  - button "復原"

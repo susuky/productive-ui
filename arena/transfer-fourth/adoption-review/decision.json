@@ -1,0 +1,125 @@
+{
+  "reviewedAt": "2026-12-13T12:31:39.093930+00:00",
+  "study": "transfer-fourth",
+  "decision": "adopt",
+  "adopt": true,
+  "scope": "Fourth frozen study only. Independent adoption recommendation. No product or Skill was changed.",
+  "allRequired": true,
+  "gates": {
+    "visual": {
+      "pair": [
+        "candidate",
+        "oil-ui"
+      ],
+      "minimumWins": 6,
+      "plannedPairs": 9,
+      "win": 8,
+      "tie": 0,
+      "loss": 1,
+      "denominator": 9,
+      "winsByTask": {
+        "checkin-desk": 2,
+        "curve-desk": 3,
+        "map-rounds": 3
+      },
+      "passed": true,
+      "evidence": "independent-counts.json"
+    },
+    "overall": {
+      "pair": [
+        "candidate",
+        "release"
+      ],
+      "minimumWins": 6,
+      "plannedPairs": 9,
+      "minimumWinsPerTask": 1,
+      "win": 6,
+      "tie": 0,
+      "loss": 3,
+      "denominator": 9,
+      "winsByTask": {
+        "checkin-desk": 2,
+        "curve-desk": 3,
+        "map-rounds": 1
+      },
+      "passed": true,
+      "evidence": "independent-counts.json"
+    },
+    "coreFunction": {
+      "compared": 36,
+      "required": "candidate passes >= release passes per task and check",
+      "regressions": [],
+      "passed": true,
+      "evidence": "independent-counts.json"
+    },
+    "taskFunctionTotals": {
+      "totals": {
+        "checkin-desk": {
+          "candidate": 36,
+          "release": 36,
+          "oil-ui": 36,
+          "no-skill": 36
+        },
+        "curve-desk": {
+          "candidate": 36,
+          "release": 36,
+          "oil-ui": 36,
+          "no-skill": 36
+        },
+        "map-rounds": {
+          "candidate": 36,
+          "release": 36,
+          "oil-ui": 36,
+          "no-skill": 36
+        }
+      },
+      "required": "candidate passes >= release passes in each task",
+      "passed": true,
+      "evidence": "comparison.json"
+    },
+    "majorDataLoss": {
+      "required": "No new major data loss or corruption",
+      "passed": true,
+      "newMajorLossOrCorruptionObserved": false,
+      "recordsParsed": 1849,
+      "svgOpened": 1,
+      "additionalNativeDownloads": {
+        "anonymousCompleteWorkflows": 24,
+        "portableReplay": 24,
+        "V07": 4,
+        "V23": 8
+      },
+      "review": "One exploratory V07 (no-skill) extra tap explicitly toggled s3. V23 (candidate) rapid taps during native zoom missed selections, and saved the actual selectedId. All six point records remained identical in all eight independent downloads.",
+      "evidence": [
+        "anonymous-observations.md",
+        "native-downloads.json",
+        "rapid-selection.json",
+        "recheck/V07/events.jsonl",
+        "published-sources.json",
+        "svg-evidence.json"
+      ]
+    }
+  },
+  "efficiency": {
+    "targetReduction": 0.2,
+    "actualTokens": null,
+    "actualTotalTokens": null,
+    "costUSD": null,
+    "status": "unmet",
+    "passed": false,
+    "separateFromAdoption": true
+  },
+  "actualTokens": null,
+  "costUSD": null,
+  "efficiencyGate": "unmet",
+  "evidenceComparison": "comparison.json",
+  "limitations": {
+    "matureExternalProductCoverage": "partial: Leaflet 1.9.4 in a benchmark-authored application wrapper. A separate full upstream application extension is outstanding.",
+    "visualAgainstRelease": {
+      "win": 2,
+      "tie": 0,
+      "loss": 7
+    },
+    "rapidSelection": "r12, V23, first group map. Six point records unchanged. Rapid input can select a different last target when zoom moves a marker."
+  }
+}
