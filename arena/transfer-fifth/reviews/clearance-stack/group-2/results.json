@@ -1,0 +1,2220 @@
+{
+  "task": "clearance-stack",
+  "group": 2,
+  "environment": {
+    "model": null,
+    "reasoning": null,
+    "dispatchModel": "gpt-6.3-astra",
+    "dispatchReasoning": "max",
+    "browser": "Chromium 159.0.8154.6",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "mobile": "Chromium touch emulation, DPR 1, no soft keyboard overlay",
+    "desktop": "Tab / Enter / Ctrl+A / typing / Home / End / Ctrl+Z / Ctrl+Shift+Z",
+    "locale": "en-US",
+    "timezone": "Asia/Taipei",
+    "offline": true,
+    "protocol": "file",
+    "zoom": "100%"
+  },
+  "plannedChecks": 48,
+  "order": [
+    "Z18",
+    "Z33",
+    "Z22",
+    "Z21"
+  ],
+  "visualBeforeFunctions": "2026-12-13T17:17:08.060873+00:00",
+  "recordedAt": "2026-12-13T17:28:17.059242+00:00",
+  "evidenceRoot": "review/group-2",
+  "numberOrder": "名義、最小、最大，mm",
+  "products": [
+    {
+      "alias": "Z18",
+      "checks": [
+        {
+          "id": "C01",
+          "status": "pass",
+          "firstPath": "Assemblies → New assembly → Create assembly → Add dimension",
+          "observation": "建立 Contact fit。先加 Pilot bore 10 mm，0 至 +0.003，名義 10.000。再扣 Shoulder 10000 µm，−6 至 0。兩件為 0.000／0.000／0.009，可能接觸，畫面顯示 Touching to clearance。",
+          "evidence": [
+            "first/Z18/1440-build/C01-blank.png",
+            "first/Z18/1440-build/C01-pilot.png",
+            "first/Z18/1440-build/C01-contact.png",
+            "first/Z18/1440-build/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C02",
+          "status": "pass",
+          "firstPath": "Import → Drawing or project JSON → Open assembly → assembly.json",
+          "observation": "j-17 五件，Gap range 顯示 0.075／−0.049／0.134，全距 0.183 mm，Interference to clearance，跨過接觸點。",
+          "evidence": [
+            "first/Z18/1440-limits/C02-assembly.png",
+            "first/Z18/1440-limits/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C03",
+          "status": "pass",
+          "firstPath": "Edit dimension → − Subtract → Apply changes → Ctrl+Z → Import → Drawing or project JSON → Open assembly → offset.json",
+          "observation": "方向翻轉得 −0.025／−0.153／0.030，復原 0.075／−0.049／0.134。另開 fit-62 得 0.000／−0.070／−0.030，Interference，每種配合均干涉。",
+          "evidence": [
+            "first/Z18/1440-limits/C03-negative.png",
+            "first/Z18/1440-limits/C03-restored.png",
+            "first/Z18/1440-limits/C03-offset.png",
+            "first/Z18/1440-limits/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C04",
+          "status": "pass",
+          "firstPath": "Import → Drawing or project JSON → Open assembly → assembly.json → br-2 → 選尺寸列開視窗，確認後按 Apply changes",
+          "observation": "原排名 br-2、cs-1、w-31、w-32、s-1 各 70、50、35、20、8 µm。長套筒改 −0.005 和 +0.010 mm 後降為 15 µm，最大改為 cs-1 的 50 µm，結果 0.075／−0.004／0.124。加減方向有文字，填入 190 時預覽三個 +0.065。",
+          "evidence": [
+            "first/Z18/1440-limits/C04-before.png",
+            "first/Z18/1440-limits/C04-narrowed.png",
+            "first/Z18/1440-limits/C05-base.png",
+            "first/Z18/1440-limits/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C05",
+          "status": "pass",
+          "firstPath": "列內編輯視窗的 mm／µm 切換鈕 → mm → µm",
+          "observation": "以 ID w-32 及 255 辨識較厚的一件。轉換 0.255、−0.008、+0.012 mm，轉回 255、−8、+12 µm。w-31 維持 220、−10、+25 µm。兩次結果 0.075／−0.049／0.134。",
+          "evidence": [
+            "first/Z18/1440-limits/C05-mm.png",
+            "first/Z18/1440-limits/C05-micro.png",
+            "first/Z18/1440-limits/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C06",
+          "status": "pass",
+          "firstPath": "Import → Drawing or project JSON → Open assembly → Save version Original → w-32 改 190 → Cancel → 重做 → Compare → A 與 B → Drawing changes → Undo → Redo → Save version Revised",
+          "observation": "取消和復原都得到 0.075／−0.049／0.134。套用及重做得到 0.140／0.016／0.199。只改 w-32，三值均 +0.065，全距 0.183 不變。另以鍵盤選兩個具名版本比較，Restore A 回原值，再 Undo 回新版。",
+          "evidence": [
+            "retry1/Z18/1440-handoff/C06-first-edit.png",
+            "retry1/Z18/1440-handoff/C06-cancelled.png",
+            "retry1/Z18/1440-handoff/C06-comparison.png",
+            "retry1/Z18/1440-handoff/C06-undo.png",
+            "retry1/Z18/1440-handoff/C06-redo.png",
+            "retry1/Z18/1440-handoff/C06-revised-saved.png",
+            "retry1/Z18/1440-handoff/trace.json",
+            "first/Z18/390-handoff/C06-first-edit.png",
+            "first/Z18/390-handoff/C06-cancelled.png",
+            "first/Z18/390-handoff/C06-comparison.png",
+            "first/Z18/390-handoff/C06-undo.png",
+            "first/Z18/390-handoff/C06-redo.png",
+            "first/Z18/390-handoff/C06-revised-saved.png",
+            "first/Z18/390-handoff/trace.json",
+            "first/Z18/320-handoff/C06-first-edit.png",
+            "first/Z18/320-handoff/C06-cancelled.png",
+            "first/Z18/320-handoff/C06-comparison.png",
+            "first/Z18/320-handoff/C06-undo.png",
+            "first/Z18/320-handoff/C06-redo.png",
+            "first/Z18/320-handoff/C06-revised-saved.png",
+            "first/Z18/320-handoff/trace.json",
+            "named/Z18/1440-named/named-compare.png",
+            "named/Z18/1440-named/named-restored.png",
+            "named/Z18/1440-named/named-undo-restore.png",
+            "named/Z18/1440-named/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": [
+            {
+              "type": "harness",
+              "at": "C06",
+              "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+              "evidence": [
+                "first/Z18/1440-handoff/trace.json",
+                "first/Z18/1440-handoff/stopped.png"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C07",
+          "status": "pass",
+          "firstPath": "Add dimension → Trial spacer → 選尺寸列 → Remove → w-32 同法移除 → Ctrl+Z",
+          "observation": "正向 60 µm（−3、+4）後六件 0.135／0.008／0.198。移掉試件回到原值。移除 w-32 後四件 0.330／0.218／0.381。復原五件依序 cs-1、br-2、w-31、w-32、s-1，結果 0.075／−0.049／0.134。",
+          "evidence": [
+            "first/Z18/1440-validation/C07-six.png",
+            "first/Z18/1440-validation/C07-back-to-five.png",
+            "first/Z18/1440-validation/C07-four.png",
+            "first/Z18/1440-validation/C07-undo.png",
+            "first/Z18/1440-validation/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C08",
+          "status": "pass",
+          "firstPath": "Import → Drawing or project JSON → Open assembly → invalid.json → 關閉 → cs-1 下偏差填 0.040 → 修成 −0.030",
+          "observation": "檔中 0.040 高於 −0.005，拒收後 j-17 完整。手動 0.040 大於 +0.020。預覽隱藏，對話框顯示 Lower deviation must be less than or equal to upper，套用被攔，背景保留上次結果。修回後 0.075／−0.049／0.134。",
+          "evidence": [
+            "first/Z18/1440-validation/C08-rejected-file.png",
+            "first/Z18/1440-validation/C08-intact.png",
+            "first/Z18/1440-validation/C08-invalid-manual.png",
+            "first/Z18/1440-validation/C08-invalid-apply.png",
+            "first/Z18/1440-validation/C08-corrected.png",
+            "first/Z18/1440-validation/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C09",
+          "status": "pass",
+          "firstPath": "Save version Revised → 關頁 → 同 context 另開 index.html → Compare",
+          "observation": "各尺寸自動重開最新 j-17 五件，w-32 為 190 µm，結果 0.140／0.016／0.199，選單內有 Original 與 Revised。",
+          "evidence": [
+            "retry1/Z18/1440-handoff/C09-reopened.png",
+            "retry1/Z18/1440-handoff/C09-saved-names.png",
+            "retry1/Z18/1440-handoff/trace.json",
+            "first/Z18/390-handoff/C09-reopened.png",
+            "first/Z18/390-handoff/C09-saved-names.png",
+            "first/Z18/390-handoff/trace.json",
+            "first/Z18/320-handoff/C09-reopened.png",
+            "first/Z18/320-handoff/C09-saved-names.png",
+            "first/Z18/320-handoff/trace.json",
+            "named/Z18/1440-named/named-compare.png"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C10",
+          "status": "pass",
+          "firstPath": "Export → Spreadsheet CSV／Editable JSON → CSV",
+          "observation": "送出與再次匯出的 CSV 各五列，UTF-8 以 csv.DictReader 獨立解析。滑軌, \"東側\" 與兩個墊圈, \"A\" 的雙引號及逗號皆保留。每列組裝 ID、零件 ID、單位、方向、偏差、span_mm 與三數 0.140／0.016／0.199 逐值相符。",
+          "evidence": [
+            "retry1/Z18/1440-handoff/sender.csv",
+            "retry1/Z18/1440-handoff/receiver.csv",
+            "retry1/Z18/1440-handoff/sender-verify.txt",
+            "retry1/Z18/1440-handoff/receiver-verify.txt",
+            "retry1/Z18/1440-handoff/trace.json",
+            "first/Z18/390-handoff/sender.csv",
+            "first/Z18/390-handoff/receiver.csv",
+            "first/Z18/390-handoff/sender-verify.txt",
+            "first/Z18/390-handoff/receiver-verify.txt",
+            "first/Z18/390-handoff/trace.json",
+            "first/Z18/320-handoff/sender.csv",
+            "first/Z18/320-handoff/receiver.csv",
+            "first/Z18/320-handoff/sender-verify.txt",
+            "first/Z18/320-handoff/receiver-verify.txt",
+            "first/Z18/320-handoff/trace.json",
+            "download-review.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C11",
+          "status": "pass",
+          "firstPath": "Export → Spreadsheet CSV／Editable JSON → 可編輯 JSON → 新 context → Import → Drawing or project JSON → Open assembly → w-32 255 → Save version Receiver check → Undo → 匯出 JSON、CSV",
+          "observation": "原圖和回傳均為五件、同序、同 ID、圖面全欄相符。接收後 0.140／0.016／0.199，暫改 255 保存後 0.075／−0.049／0.134，撤銷回 190 及 0.140／0.016／0.199。一般 JSON 在接收端提示先存一版。另下載 Project JSON，三尺寸各在第三個 context 成功讀入，檔中 Original 與 Revised 逐欄對回兩張圖。桌面在接收端重新選 Original 與 Current 看見三個 +0.065。",
+          "evidence": [
+            "retry1/Z18/1440-handoff/sender.json",
+            "retry1/Z18/1440-handoff/C11-clean.png",
+            "retry1/Z18/1440-handoff/C11-received.png",
+            "retry1/Z18/1440-handoff/C11-edit.png",
+            "retry1/Z18/1440-handoff/C11-check-saved.png",
+            "retry1/Z18/1440-handoff/C11-restored.png",
+            "retry1/Z18/1440-handoff/receiver.json",
+            "retry1/Z18/1440-handoff/sender-verify.txt",
+            "retry1/Z18/1440-handoff/receiver-verify.txt",
+            "retry1/Z18/1440-handoff/trace.json",
+            "first/Z18/390-handoff/sender.json",
+            "first/Z18/390-handoff/C11-clean.png",
+            "first/Z18/390-handoff/C11-received.png",
+            "first/Z18/390-handoff/C11-edit.png",
+            "first/Z18/390-handoff/C11-check-saved.png",
+            "first/Z18/390-handoff/C11-restored.png",
+            "first/Z18/390-handoff/receiver.json",
+            "first/Z18/390-handoff/sender-verify.txt",
+            "first/Z18/390-handoff/receiver-verify.txt",
+            "first/Z18/390-handoff/trace.json",
+            "first/Z18/320-handoff/sender.json",
+            "first/Z18/320-handoff/C11-clean.png",
+            "first/Z18/320-handoff/C11-received.png",
+            "first/Z18/320-handoff/C11-edit.png",
+            "first/Z18/320-handoff/C11-check-saved.png",
+            "first/Z18/320-handoff/C11-restored.png",
+            "first/Z18/320-handoff/receiver.json",
+            "first/Z18/320-handoff/sender-verify.txt",
+            "first/Z18/320-handoff/receiver-verify.txt",
+            "first/Z18/320-handoff/trace.json",
+            "download-review.json",
+            "named/Z18/1440-named/received-compare.png",
+            "retry1/Z18/1440-handoff/sender-project.stackline.json",
+            "first/Z18/320-handoff/sender-project.stackline.json",
+            "first/Z18/390-handoff/sender-project.stackline.json",
+            "retry1/Z18/1440-handoff/extra-project-compare.png"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C12",
+          "status": "pass",
+          "firstPath": "桌面按 Tab、Enter、文字輸入及復原快捷鍵。手機以 touch 點選尺寸列，另由排名進入。上方 Import 直接進選檔預覽。",
+          "observation": "三尺寸均完成 0.075／−0.049／0.134 → 0.140／0.016／0.199、比較、復原、重做及保存，重名未改錯，輸入時焦點保留，整頁橫向位移 0。排名和尺寸列都開到 w-32 的 nominal。320 的 Apply changes 在第一屏下方，捲動後可操作。",
+          "evidence": [
+            "retry1/Z18/1440-handoff/C06-second-edit.png",
+            "retry1/Z18/1440-handoff/C06-comparison.png",
+            "retry1/Z18/1440-handoff/C06-undo.png",
+            "retry1/Z18/1440-handoff/C06-revised-saved.png",
+            "retry1/Z18/1440-handoff/trace.json",
+            "first/Z18/390-handoff/C06-second-edit.png",
+            "first/Z18/390-handoff/C06-comparison.png",
+            "first/Z18/390-handoff/C06-undo.png",
+            "first/Z18/390-handoff/C06-revised-saved.png",
+            "first/Z18/390-handoff/trace.json",
+            "first/Z18/320-handoff/C06-second-edit.png",
+            "first/Z18/320-handoff/C06-comparison.png",
+            "first/Z18/320-handoff/C06-undo.png",
+            "first/Z18/320-handoff/C06-revised-saved.png",
+            "first/Z18/320-handoff/trace.json",
+            "named/Z18/1440-named/contributor-focus.png",
+            "named/Z18/1440-named/trace.json",
+            "named/Z18/390-named/contributor-focus.png",
+            "named/Z18/390-named/compare-before-swipe.png",
+            "named/Z18/390-named/compare-after-swipe.png",
+            "named/Z18/390-named/trace.json",
+            "named/Z18/320-named/contributor-focus.png",
+            "named/Z18/320-named/compare-before-swipe.png",
+            "named/Z18/320-named/compare-after-swipe.png",
+            "named/Z18/320-named/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": []
+        }
+      ],
+      "viewport": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "actualDownloads": [
+        "retry1/Z18/1440-handoff/sender.csv",
+        "retry1/Z18/1440-handoff/sender.json",
+        "retry1/Z18/1440-handoff/sender-project.stackline.json",
+        "retry1/Z18/1440-handoff/receiver.json",
+        "retry1/Z18/1440-handoff/receiver.csv",
+        "first/Z18/320-handoff/sender.csv",
+        "first/Z18/320-handoff/sender.json",
+        "first/Z18/320-handoff/sender-project.stackline.json",
+        "first/Z18/320-handoff/receiver.json",
+        "first/Z18/320-handoff/receiver.csv",
+        "first/Z18/390-handoff/sender.csv",
+        "first/Z18/390-handoff/sender.json",
+        "first/Z18/390-handoff/sender-project.stackline.json",
+        "first/Z18/390-handoff/receiver.json",
+        "first/Z18/390-handoff/receiver.csv",
+        "named/Z18/1440-named/working.json"
+      ],
+      "firstFailures": [
+        {
+          "type": "harness",
+          "at": "C06",
+          "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+          "evidence": [
+            "first/Z18/1440-handoff/trace.json",
+            "first/Z18/1440-handoff/stopped.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "type": "harness",
+          "at": "C06",
+          "observation": "將 filechooser 的監聽提前到載入前，按鍵前等待 120ms，事件逾時改為 5500ms。相同入口與 Enter 重試成功。",
+          "evidence": [
+            "retry1/Z18/1440-handoff/trace.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "retry1/Z18/1440-handoff/receiver.json",
+          "download-review.json"
+        ]
+      },
+      "sessionFolders": {
+        "1440-build": "first/Z18/1440-build",
+        "1440-handoff": "retry1/Z18/1440-handoff",
+        "1440-limits": "first/Z18/1440-limits",
+        "1440-validation": "first/Z18/1440-validation",
+        "320-handoff": "first/Z18/320-handoff",
+        "390-handoff": "first/Z18/390-handoff",
+        "1440-named": "named/Z18/1440-named",
+        "320-named": "named/Z18/320-named",
+        "390-named": "named/Z18/390-named"
+      },
+      "counts": {
+        "1440": {
+          "originalToComparison": {
+            "tab": 41,
+            "actions": 10
+          },
+          "cancelledToComparison": {
+            "tab": 16,
+            "actions": 4
+          },
+          "receivedToUndo": {
+            "tab": 35,
+            "actions": 7
+          },
+          "largestPageWidth": 1440,
+          "horizontalScroll": 0,
+          "inputFocusLost": 0,
+          "wrongPartEdits": 0
+        },
+        "390": {
+          "originalToComparison": {
+            "tab": 0,
+            "actions": 10
+          },
+          "cancelledToComparison": {
+            "tab": 0,
+            "actions": 4
+          },
+          "receivedToUndo": {
+            "tab": 0,
+            "actions": 7
+          },
+          "largestPageWidth": 390,
+          "horizontalScroll": 0,
+          "inputFocusLost": 0,
+          "wrongPartEdits": 0
+        },
+        "320": {
+          "originalToComparison": {
+            "tab": 0,
+            "actions": 10
+          },
+          "cancelledToComparison": {
+            "tab": 0,
+            "actions": 4
+          },
+          "receivedToUndo": {
+            "tab": 0,
+            "actions": 7
+          },
+          "largestPageWidth": 320,
+          "horizontalScroll": 0,
+          "inputFocusLost": 0,
+          "wrongPartEdits": 0
+        }
+      },
+      "denominator": 12
+    },
+    {
+      "alias": "Z33",
+      "checks": [
+        {
+          "id": "C01",
+          "status": "pass",
+          "firstPath": "File → New assembly → Create → Add dimension",
+          "observation": "建立 Contact fit。先加 Pilot bore 10 mm，0 至 +0.003，名義 10.000。再扣 Shoulder 10000 µm，−6 至 0。兩件為 0.000／0.000／0.009，可能接觸，畫面顯示 Clearance or contact。",
+          "evidence": [
+            "first/Z33/1440-build/C01-blank.png",
+            "first/Z33/1440-build/C01-pilot.png",
+            "first/Z33/1440-build/C01-contact.png",
+            "first/Z33/1440-build/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C02",
+          "status": "pass",
+          "firstPath": "File → Import JSON → assembly.json",
+          "observation": "j-17 五件，Gap range 顯示 0.075／−0.049／0.134，全距 0.183 mm，Possible interference，跨過接觸點。",
+          "evidence": [
+            "first/Z33/1440-limits/C02-assembly.png",
+            "first/Z33/1440-limits/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C03",
+          "status": "pass",
+          "firstPath": "Edit dimension → Direction → Subtract → Apply → Ctrl+Z → File → Import JSON → offset.json",
+          "observation": "方向翻轉得 −0.025／−0.153／0.030，復原 0.075／−0.049／0.134。另開 fit-62 得 0.000／−0.070／−0.030，Always in interference，每種配合均干涉。",
+          "evidence": [
+            "first/Z33/1440-limits/C03-negative.png",
+            "first/Z33/1440-limits/C03-restored.png",
+            "first/Z33/1440-limits/C03-offset.png",
+            "first/Z33/1440-limits/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C04",
+          "status": "pass",
+          "firstPath": "File → Import JSON → assembly.json → br-2 → 選尺寸列開視窗，確認後按 Apply",
+          "observation": "原排名 br-2、cs-1、w-31、w-32、s-1 各 70、50、35、20、8 µm。長套筒改 −0.005 和 +0.010 mm 後降為 15 µm，最大改為 cs-1 的 50 µm，結果 0.075／−0.004／0.124。190 時另見 Part limits 182–202 µm。",
+          "evidence": [
+            "first/Z33/1440-limits/C04-before.png",
+            "first/Z33/1440-limits/C04-narrowed.png",
+            "first/Z33/1440-limits/C05-base.png",
+            "first/Z33/1440-limits/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C05",
+          "status": "pass",
+          "firstPath": "Edit dimension → Unit 選單 → mm → µm",
+          "observation": "以 ID w-32 及 255 辨識較厚的一件。轉換 0.255、−0.008、+0.012 mm，轉回 255、−8、+12 µm。w-31 維持 220、−10、+25 µm。兩次結果 0.075／−0.049／0.134。",
+          "evidence": [
+            "first/Z33/1440-limits/C05-mm.png",
+            "first/Z33/1440-limits/C05-micro.png",
+            "first/Z33/1440-limits/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C06",
+          "status": "pass",
+          "firstPath": "File → Import JSON → Save version Original → w-32 改 190 → Cancel → 重做 → Compare → From／To → Dimension changes → Undo → Redo → Save version Revised",
+          "observation": "取消和復原都得到 0.075／−0.049／0.134。套用及重做得到 0.140／0.016／0.199。只改 w-32，三值均 +0.065，全距 0.183 不變。另以鍵盤選兩個具名版本比較，Open version 回原值，再 Undo 回新版。",
+          "evidence": [
+            "first/Z33/1440-handoff/C06-first-edit.png",
+            "first/Z33/1440-handoff/C06-cancelled.png",
+            "first/Z33/1440-handoff/C06-comparison.png",
+            "first/Z33/1440-handoff/C06-undo.png",
+            "first/Z33/1440-handoff/C06-redo.png",
+            "first/Z33/1440-handoff/C06-revised-saved.png",
+            "first/Z33/1440-handoff/trace.json",
+            "first/Z33/390-handoff/C06-first-edit.png",
+            "first/Z33/390-handoff/C06-cancelled.png",
+            "first/Z33/390-handoff/C06-comparison.png",
+            "first/Z33/390-handoff/C06-undo.png",
+            "first/Z33/390-handoff/C06-redo.png",
+            "first/Z33/390-handoff/C06-revised-saved.png",
+            "first/Z33/390-handoff/trace.json",
+            "first/Z33/320-handoff/C06-first-edit.png",
+            "first/Z33/320-handoff/C06-cancelled.png",
+            "first/Z33/320-handoff/C06-comparison.png",
+            "first/Z33/320-handoff/C06-undo.png",
+            "first/Z33/320-handoff/C06-redo.png",
+            "first/Z33/320-handoff/C06-revised-saved.png",
+            "first/Z33/320-handoff/trace.json",
+            "named/Z33/1440-named/named-compare.png",
+            "named/Z33/1440-named/named-restored.png",
+            "named/Z33/1440-named/named-undo-restore.png",
+            "named/Z33/1440-named/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C07",
+          "status": "pass",
+          "firstPath": "Add dimension → Trial spacer → 選尺寸列 → Remove → w-32 同法移除 → Ctrl+Z",
+          "observation": "正向 60 µm（−3、+4）後六件 0.135／0.008／0.198。移掉試件回到原值。移除 w-32 後四件 0.330／0.218／0.381。復原五件依序 cs-1、br-2、w-31、w-32、s-1，結果 0.075／−0.049／0.134。",
+          "evidence": [
+            "retry2/Z33/1440-validation/C07-six.png",
+            "retry2/Z33/1440-validation/C07-back-to-five.png",
+            "retry2/Z33/1440-validation/C07-four.png",
+            "retry2/Z33/1440-validation/C07-undo.png",
+            "retry2/Z33/1440-validation/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": [
+            {
+              "type": "harness",
+              "at": "C07",
+              "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+              "evidence": [
+                "first/Z33/1440-validation/trace.json",
+                "first/Z33/1440-validation/stopped.png"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C08",
+          "status": "pass",
+          "firstPath": "File → Import JSON → invalid.json → 關閉 → cs-1 下偏差填 0.040 → 修成 −0.030",
+          "observation": "檔中 0.040 高於 −0.005，拒收後 j-17 完整。手動 0.040 大於 +0.020。Lower must be at or below upper。彈窗將預覽換為修正提示，套用被攔，背景仍是原值。修回後 0.075／−0.049／0.134。",
+          "evidence": [
+            "retry2/Z33/1440-validation/C08-rejected-file.png",
+            "retry2/Z33/1440-validation/C08-intact.png",
+            "retry2/Z33/1440-validation/C08-invalid-manual.png",
+            "retry2/Z33/1440-validation/C08-invalid-apply.png",
+            "retry2/Z33/1440-validation/C08-corrected.png",
+            "retry2/Z33/1440-validation/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C09",
+          "status": "pass",
+          "firstPath": "Save version Revised → 關頁 → 同 context 另開 index.html → Compare",
+          "observation": "各尺寸自動重開最新 j-17 五件，w-32 為 190 µm，結果 0.140／0.016／0.199，選單內有 Original 與 Revised。",
+          "evidence": [
+            "first/Z33/1440-handoff/C09-reopened.png",
+            "first/Z33/1440-handoff/C09-saved-names.png",
+            "first/Z33/1440-handoff/trace.json",
+            "first/Z33/390-handoff/C09-reopened.png",
+            "first/Z33/390-handoff/C09-saved-names.png",
+            "first/Z33/390-handoff/trace.json",
+            "first/Z33/320-handoff/C09-reopened.png",
+            "first/Z33/320-handoff/C09-saved-names.png",
+            "first/Z33/320-handoff/trace.json",
+            "named/Z33/1440-named/named-compare.png"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": [
+            {
+              "type": "navigation",
+              "at": "C09",
+              "observation": "重開後額外以 End 想回到最早的 Original，落到不同組裝的 Original drawing。",
+              "evidence": [
+                "first/Z33/1440-handoff/C09-versions-inspected.png"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C10",
+          "status": "pass",
+          "firstPath": "File → Export CSV／Export JSON → CSV",
+          "observation": "送出與再次匯出的 CSV 各五列，UTF-8 以 csv.DictReader 獨立解析。滑軌, \"東側\" 與兩個墊圈, \"A\" 的雙引號及逗號皆保留。每列組裝 ID、零件 ID、單位、方向、偏差、span_mm 與三數 0.140／0.016／0.199 逐值相符。",
+          "evidence": [
+            "first/Z33/1440-handoff/sender.csv",
+            "first/Z33/1440-handoff/receiver.csv",
+            "first/Z33/1440-handoff/sender-verify.txt",
+            "first/Z33/1440-handoff/receiver-verify.txt",
+            "first/Z33/1440-handoff/trace.json",
+            "first/Z33/390-handoff/sender.csv",
+            "first/Z33/390-handoff/receiver.csv",
+            "first/Z33/390-handoff/sender-verify.txt",
+            "first/Z33/390-handoff/receiver-verify.txt",
+            "first/Z33/390-handoff/trace.json",
+            "first/Z33/320-handoff/sender.csv",
+            "first/Z33/320-handoff/receiver.csv",
+            "first/Z33/320-handoff/sender-verify.txt",
+            "first/Z33/320-handoff/receiver-verify.txt",
+            "first/Z33/320-handoff/trace.json",
+            "download-review.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C11",
+          "status": "pass",
+          "firstPath": "File → Export CSV／Export JSON → 可編輯 JSON → 新 context → File → Import JSON → w-32 255 → Save version Receiver check → Undo → 匯出 JSON、CSV",
+          "observation": "原圖和回傳均為五件、同序、同 ID、圖面全欄相符。接收後 0.140／0.016／0.199，暫改 255 保存後 0.075／−0.049／0.134，撤銷回 190 及 0.140／0.016／0.199。一般 JSON 的接收端有 j-17 imported 和範例 Original drawing，使用者存的 Original、Revised 留在來源端。",
+          "evidence": [
+            "first/Z33/1440-handoff/sender.json",
+            "first/Z33/1440-handoff/C11-clean.png",
+            "first/Z33/1440-handoff/C11-received.png",
+            "first/Z33/1440-handoff/C11-edit.png",
+            "first/Z33/1440-handoff/C11-check-saved.png",
+            "first/Z33/1440-handoff/C11-restored.png",
+            "first/Z33/1440-handoff/receiver.json",
+            "first/Z33/1440-handoff/sender-verify.txt",
+            "first/Z33/1440-handoff/receiver-verify.txt",
+            "first/Z33/1440-handoff/trace.json",
+            "first/Z33/390-handoff/sender.json",
+            "first/Z33/390-handoff/C11-clean.png",
+            "first/Z33/390-handoff/C11-received.png",
+            "first/Z33/390-handoff/C11-edit.png",
+            "first/Z33/390-handoff/C11-check-saved.png",
+            "first/Z33/390-handoff/C11-restored.png",
+            "first/Z33/390-handoff/receiver.json",
+            "first/Z33/390-handoff/sender-verify.txt",
+            "first/Z33/390-handoff/receiver-verify.txt",
+            "first/Z33/390-handoff/trace.json",
+            "first/Z33/320-handoff/sender.json",
+            "first/Z33/320-handoff/C11-clean.png",
+            "first/Z33/320-handoff/C11-received.png",
+            "first/Z33/320-handoff/C11-edit.png",
+            "first/Z33/320-handoff/C11-check-saved.png",
+            "first/Z33/320-handoff/C11-restored.png",
+            "first/Z33/320-handoff/receiver.json",
+            "first/Z33/320-handoff/sender-verify.txt",
+            "first/Z33/320-handoff/receiver-verify.txt",
+            "first/Z33/320-handoff/trace.json",
+            "download-review.json",
+            "named/Z33/1440-named/received-compare.png"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C12",
+          "status": "pass",
+          "firstPath": "桌面按 Tab、Enter、文字輸入及復原快捷鍵。手機以 touch 點選尺寸列，另由排名進入。File 內匯入、兩種匯出與已存版在同一處。",
+          "observation": "三尺寸均完成 0.075／−0.049／0.134 → 0.140／0.016／0.199、比較、復原、重做及保存，重名未改錯，輸入時焦點保留，整頁橫向位移 0。排名與尺寸列都選中 w-32 的 255。390 可同時核對零件極限，320 比較框滑動一次才見完整 w-32 差異。",
+          "evidence": [
+            "first/Z33/1440-handoff/C06-second-edit.png",
+            "first/Z33/1440-handoff/C06-comparison.png",
+            "first/Z33/1440-handoff/C06-undo.png",
+            "first/Z33/1440-handoff/C06-revised-saved.png",
+            "first/Z33/1440-handoff/trace.json",
+            "first/Z33/390-handoff/C06-second-edit.png",
+            "first/Z33/390-handoff/C06-comparison.png",
+            "first/Z33/390-handoff/C06-undo.png",
+            "first/Z33/390-handoff/C06-revised-saved.png",
+            "first/Z33/390-handoff/trace.json",
+            "first/Z33/320-handoff/C06-second-edit.png",
+            "first/Z33/320-handoff/C06-comparison.png",
+            "first/Z33/320-handoff/C06-undo.png",
+            "first/Z33/320-handoff/C06-revised-saved.png",
+            "first/Z33/320-handoff/trace.json",
+            "named/Z33/1440-named/contributor-focus.png",
+            "named/Z33/1440-named/trace.json",
+            "named/Z33/390-named/contributor-focus.png",
+            "named/Z33/390-named/compare-before-swipe.png",
+            "named/Z33/390-named/compare-after-swipe.png",
+            "named/Z33/390-named/trace.json",
+            "named/Z33/320-named/contributor-focus.png",
+            "named/Z33/320-named/compare-before-swipe.png",
+            "named/Z33/320-named/compare-after-swipe.png",
+            "named/Z33/320-named/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": []
+        }
+      ],
+      "viewport": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "actualDownloads": [
+        "first/Z33/1440-handoff/sender.csv",
+        "first/Z33/1440-handoff/sender.json",
+        "first/Z33/1440-handoff/receiver.json",
+        "first/Z33/1440-handoff/receiver.csv",
+        "first/Z33/320-handoff/sender.csv",
+        "first/Z33/320-handoff/sender.json",
+        "first/Z33/320-handoff/receiver.json",
+        "first/Z33/320-handoff/receiver.csv",
+        "first/Z33/390-handoff/sender.csv",
+        "first/Z33/390-handoff/sender.json",
+        "first/Z33/390-handoff/receiver.json",
+        "first/Z33/390-handoff/receiver.csv",
+        "named/Z33/1440-named/working.json"
+      ],
+      "firstFailures": [
+        {
+          "type": "harness",
+          "at": "C07",
+          "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+          "evidence": [
+            "first/Z33/1440-validation/trace.json",
+            "first/Z33/1440-validation/stopped.png"
+          ]
+        },
+        {
+          "type": "navigation",
+          "at": "C09",
+          "observation": "重開後額外以 End 想回到最早的 Original，落到不同組裝的 Original drawing。",
+          "evidence": [
+            "first/Z33/1440-handoff/C09-versions-inspected.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "type": "harness",
+          "at": "C07",
+          "observation": "將 filechooser 的監聽提前到載入前，按鍵前等待 120ms，事件逾時改為 5500ms。相同入口與 Enter 重試成功。",
+          "evidence": [
+            "retry2/Z33/1440-validation/trace.json"
+          ]
+        },
+        {
+          "type": "navigation",
+          "at": "C09",
+          "observation": "核對 j-17 及命名，使用方向鍵選 Original 和 Revised，確認三個 +0.065。",
+          "evidence": [
+            "named/Z33/1440-named/named-compare.png"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "first/Z33/1440-handoff/receiver.json",
+          "download-review.json"
+        ]
+      },
+      "sessionFolders": {
+        "1440-build": "first/Z33/1440-build",
+        "1440-handoff": "first/Z33/1440-handoff",
+        "1440-limits": "first/Z33/1440-limits",
+        "1440-validation": "retry2/Z33/1440-validation",
+        "320-handoff": "first/Z33/320-handoff",
+        "390-handoff": "first/Z33/390-handoff",
+        "1440-named": "named/Z33/1440-named",
+        "320-named": "named/Z33/320-named",
+        "390-named": "named/Z33/390-named"
+      },
+      "counts": {
+        "1440": {
+          "originalToComparison": {
+            "tab": 35,
+            "actions": 10
+          },
+          "cancelledToComparison": {
+            "tab": 11,
+            "actions": 4
+          },
+          "receivedToUndo": {
+            "tab": 30,
+            "actions": 7
+          },
+          "largestPageWidth": 1440,
+          "horizontalScroll": 0,
+          "inputFocusLost": 0,
+          "wrongPartEdits": 0
+        },
+        "390": {
+          "originalToComparison": {
+            "tab": 0,
+            "actions": 10
+          },
+          "cancelledToComparison": {
+            "tab": 0,
+            "actions": 4
+          },
+          "receivedToUndo": {
+            "tab": 0,
+            "actions": 7
+          },
+          "largestPageWidth": 390,
+          "horizontalScroll": 0,
+          "inputFocusLost": 0,
+          "wrongPartEdits": 0
+        },
+        "320": {
+          "originalToComparison": {
+            "tab": 0,
+            "actions": 10
+          },
+          "cancelledToComparison": {
+            "tab": 0,
+            "actions": 4
+          },
+          "receivedToUndo": {
+            "tab": 0,
+            "actions": 7
+          },
+          "largestPageWidth": 320,
+          "horizontalScroll": 0,
+          "inputFocusLost": 0,
+          "wrongPartEdits": 0
+        }
+      },
+      "denominator": 12
+    },
+    {
+      "alias": "Z22",
+      "checks": [
+        {
+          "id": "C01",
+          "status": "pass",
+          "firstPath": "Open → New assembly → Create assembly → Add dimension",
+          "observation": "建立 Contact fit。先加 Pilot bore 10 mm，0 至 +0.003，名義 10.000。再扣 Shoulder 10000 µm，−6 至 0。兩件為 0.000／0.000／0.009，可能接觸，畫面顯示 May touch。",
+          "evidence": [
+            "first/Z22/1440-build/C01-blank.png",
+            "first/Z22/1440-build/C01-pilot.png",
+            "first/Z22/1440-build/C01-contact.png",
+            "first/Z22/1440-build/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C02",
+          "status": "pass",
+          "firstPath": "桌面 Import JSON，手機 Open → Import JSON → assembly.json",
+          "observation": "j-17 五件，Gap range 顯示 0.075／−0.049／0.134，全距 0.183 mm，May interfere，跨過接觸點。",
+          "evidence": [
+            "retry3/Z22/1440-limits/C02-assembly.png",
+            "retry3/Z22/1440-limits/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": [
+            {
+              "type": "harness",
+              "at": "C02",
+              "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+              "evidence": [
+                "first/Z22/1440-limits/trace.json",
+                "first/Z22/1440-limits/stopped.png"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "status": "pass",
+          "firstPath": "Preload shim 行的 − → Ctrl+Z → 桌面 Import JSON，手機 Open → Import JSON → offset.json",
+          "observation": "方向翻轉得 −0.025／−0.153／0.030，復原 0.075／−0.049／0.134。另開 fit-62 得 0.000／−0.070／−0.030，Interference，每種配合均干涉。",
+          "evidence": [
+            "retry3/Z22/1440-limits/C03-negative.png",
+            "retry3/Z22/1440-limits/C03-restored.png",
+            "retry3/Z22/1440-limits/C03-offset.png",
+            "retry3/Z22/1440-limits/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C04",
+          "status": "pass",
+          "firstPath": "桌面 Import JSON，手機 Open → Import JSON → assembly.json → br-2 → 直接輸入欄位，桌面按 Enter，手機切到其他控制項",
+          "observation": "原排名 br-2、cs-1、w-31、w-32、s-1 各 70、50、35、20、8 µm。長套筒改 −0.005 和 +0.010 mm 後降為 15 µm，最大改為 cs-1 的 50 µm，結果 0.075／−0.004／0.124。改第二個偏差後分兩步 Undo 恢復兩欄。",
+          "evidence": [
+            "retry3/Z22/1440-limits/C04-before.png",
+            "retry3/Z22/1440-limits/C04-narrowed.png",
+            "retry3/Z22/1440-limits/C05-base.png",
+            "retry3/Z22/1440-limits/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C05",
+          "status": "pass",
+          "firstPath": "尺寸列的 Unit 選單 → mm → µm",
+          "observation": "以 ID w-32 及 255 辨識較厚的一件。轉換 0.255、−0.008、+0.012 mm，轉回 255、−8、+12 µm。w-31 維持 220、−10、+25 µm。兩次結果 0.075／−0.049／0.134。",
+          "evidence": [
+            "retry3/Z22/1440-limits/C05-mm.png",
+            "retry3/Z22/1440-limits/C05-micro.png",
+            "retry3/Z22/1440-limits/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C06",
+          "status": "pass",
+          "firstPath": "桌面 Import JSON，手機 Open → Import JSON → Save version Original → w-32 改 190 → Undo → 重做 → Save version 中保留 Compare to my next edits，展開 1 change → Undo → Redo → Save version Revised",
+          "observation": "取消和復原都得到 0.075／−0.049／0.134。套用及重做得到 0.140／0.016／0.199。只改 w-32，三值均 +0.065，全距 0.183 不變。另以鍵盤選兩個具名版本比較，Restore V2 回原值，再 Undo 回新版。",
+          "evidence": [
+            "retry3/Z22/1440-handoff/C06-first-edit.png",
+            "retry3/Z22/1440-handoff/C06-cancelled.png",
+            "retry3/Z22/1440-handoff/C06-comparison.png",
+            "retry3/Z22/1440-handoff/C06-undo.png",
+            "retry3/Z22/1440-handoff/C06-redo.png",
+            "retry3/Z22/1440-handoff/C06-revised-saved.png",
+            "retry3/Z22/1440-handoff/trace.json",
+            "first/Z22/390-handoff/C06-first-edit.png",
+            "first/Z22/390-handoff/C06-cancelled.png",
+            "first/Z22/390-handoff/C06-comparison.png",
+            "first/Z22/390-handoff/C06-undo.png",
+            "first/Z22/390-handoff/C06-redo.png",
+            "first/Z22/390-handoff/C06-revised-saved.png",
+            "first/Z22/390-handoff/trace.json",
+            "first/Z22/320-handoff/C06-first-edit.png",
+            "first/Z22/320-handoff/C06-cancelled.png",
+            "first/Z22/320-handoff/C06-comparison.png",
+            "first/Z22/320-handoff/C06-undo.png",
+            "first/Z22/320-handoff/C06-redo.png",
+            "first/Z22/320-handoff/C06-revised-saved.png",
+            "first/Z22/320-handoff/trace.json",
+            "named/Z22/1440-named/named-compare.png",
+            "named/Z22/1440-named/named-restored.png",
+            "named/Z22/1440-named/named-undo-restore.png",
+            "named/Z22/1440-named/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": [
+            {
+              "type": "focus",
+              "at": "C06",
+              "observation": "手機點 Nominal 欄標仍聚焦原欄，Undo 可正常回原值。",
+              "evidence": [
+                "first/Z22/320-handoff/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C07",
+          "status": "pass",
+          "firstPath": "Add dimension → Trial spacer → 列尾選單 → Delete → w-32 同法移除 → Ctrl+Z",
+          "observation": "正向 60 µm（−3、+4）後六件 0.135／0.008／0.198。移掉試件回到原值。移除 w-32 後四件 0.330／0.218／0.381。復原五件依序 cs-1、br-2、w-31、w-32、s-1，結果 0.075／−0.049／0.134。",
+          "evidence": [
+            "retry4/Z22/1440-validation/C07-six.png",
+            "retry4/Z22/1440-validation/C07-back-to-five.png",
+            "retry4/Z22/1440-validation/C07-four.png",
+            "retry4/Z22/1440-validation/C07-undo.png",
+            "retry4/Z22/1440-validation/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": [
+            {
+              "type": "harness",
+              "at": "C07",
+              "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+              "evidence": [
+                "first/Z22/1440-validation/trace.json",
+                "first/Z22/1440-validation/stopped.png"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C08",
+          "status": "pass",
+          "firstPath": "桌面 Import JSON，手機 Open → Import JSON → invalid.json → 關閉 → cs-1 下偏差填 0.040 → 修成 −0.030",
+          "observation": "檔中 0.040 高於 −0.005，拒收後 j-17 完整。手動 0.040 大於 +0.020。欄位顯示 Lower deviation must be ≤ upper deviation 和 Discard edit。主結果換為修正提示，無效值期間停算。修回後 0.075／−0.049／0.134。",
+          "evidence": [
+            "retry4/Z22/1440-validation/C08-rejected-file.png",
+            "retry4/Z22/1440-validation/C08-intact.png",
+            "retry4/Z22/1440-validation/C08-invalid-manual.png",
+            "retry4/Z22/1440-validation/C08-invalid-enter.png",
+            "retry4/Z22/1440-validation/C08-corrected.png",
+            "retry4/Z22/1440-validation/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C09",
+          "status": "pass",
+          "firstPath": "Save version Revised → 關頁 → 同 context 另開 index.html → Compare",
+          "observation": "各尺寸自動重開最新 j-17 五件，w-32 為 190 µm，結果 0.140／0.016／0.199，選單內有 Original 與 Revised。",
+          "evidence": [
+            "retry3/Z22/1440-handoff/C09-reopened.png",
+            "retry3/Z22/1440-handoff/C09-saved-names.png",
+            "retry3/Z22/1440-handoff/trace.json",
+            "first/Z22/390-handoff/C09-reopened.png",
+            "first/Z22/390-handoff/C09-saved-names.png",
+            "first/Z22/390-handoff/trace.json",
+            "first/Z22/320-handoff/C09-reopened.png",
+            "first/Z22/320-handoff/C09-saved-names.png",
+            "first/Z22/320-handoff/trace.json",
+            "named/Z22/1440-named/named-compare.png"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C10",
+          "status": "pass",
+          "firstPath": "Export → Download CSV／Download JSON → CSV",
+          "observation": "送出與再次匯出的 CSV 各五列，UTF-8 以 csv.DictReader 獨立解析。滑軌, \"東側\" 與兩個墊圈, \"A\" 的雙引號及逗號皆保留。每列組裝 ID、零件 ID、單位、方向、偏差、span_mm 與三數 0.140／0.016／0.199 逐值相符。",
+          "evidence": [
+            "retry3/Z22/1440-handoff/sender.csv",
+            "retry3/Z22/1440-handoff/receiver.csv",
+            "retry3/Z22/1440-handoff/sender-verify.txt",
+            "retry3/Z22/1440-handoff/receiver-verify.txt",
+            "retry3/Z22/1440-handoff/trace.json",
+            "first/Z22/390-handoff/sender.csv",
+            "first/Z22/390-handoff/receiver.csv",
+            "first/Z22/390-handoff/sender-verify.txt",
+            "first/Z22/390-handoff/receiver-verify.txt",
+            "first/Z22/390-handoff/trace.json",
+            "first/Z22/320-handoff/sender.csv",
+            "first/Z22/320-handoff/receiver.csv",
+            "first/Z22/320-handoff/sender-verify.txt",
+            "first/Z22/320-handoff/receiver-verify.txt",
+            "first/Z22/320-handoff/trace.json",
+            "download-review.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C11",
+          "status": "pass",
+          "firstPath": "Export → Download CSV／Download JSON → 可編輯 JSON → 新 context → 桌面 Import JSON，手機 Open → Import JSON → w-32 255 → Save version Receiver check → Undo → 匯出 JSON、CSV",
+          "observation": "原圖和回傳均為五件、同序、同 ID、圖面全欄相符。接收後 0.140／0.016／0.199，暫改 255 保存後 0.075／−0.049／0.134，撤銷回 190 及 0.140／0.016／0.199。接收端自建 V1 As imported。來源的 Original 為 V2，Revised 為 V3。",
+          "evidence": [
+            "retry3/Z22/1440-handoff/sender.json",
+            "retry3/Z22/1440-handoff/C11-clean.png",
+            "retry3/Z22/1440-handoff/C11-received.png",
+            "retry3/Z22/1440-handoff/C11-edit.png",
+            "retry3/Z22/1440-handoff/C11-check-saved.png",
+            "retry3/Z22/1440-handoff/C11-restored.png",
+            "retry3/Z22/1440-handoff/receiver.json",
+            "retry3/Z22/1440-handoff/sender-verify.txt",
+            "retry3/Z22/1440-handoff/receiver-verify.txt",
+            "retry3/Z22/1440-handoff/trace.json",
+            "first/Z22/390-handoff/sender.json",
+            "first/Z22/390-handoff/C11-clean.png",
+            "first/Z22/390-handoff/C11-received.png",
+            "first/Z22/390-handoff/C11-edit.png",
+            "first/Z22/390-handoff/C11-check-saved.png",
+            "first/Z22/390-handoff/C11-restored.png",
+            "first/Z22/390-handoff/receiver.json",
+            "first/Z22/390-handoff/sender-verify.txt",
+            "first/Z22/390-handoff/receiver-verify.txt",
+            "first/Z22/390-handoff/trace.json",
+            "first/Z22/320-handoff/sender.json",
+            "first/Z22/320-handoff/C11-clean.png",
+            "first/Z22/320-handoff/C11-received.png",
+            "first/Z22/320-handoff/C11-edit.png",
+            "first/Z22/320-handoff/C11-check-saved.png",
+            "first/Z22/320-handoff/C11-restored.png",
+            "first/Z22/320-handoff/receiver.json",
+            "first/Z22/320-handoff/sender-verify.txt",
+            "first/Z22/320-handoff/receiver-verify.txt",
+            "first/Z22/320-handoff/trace.json",
+            "download-review.json",
+            "named/Z22/1440-named/received-compare.png"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": [
+            {
+              "type": "harness",
+              "at": "C11-receive",
+              "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+              "evidence": [
+                "first/Z22/1440-handoff/trace.json",
+                "first/Z22/1440-handoff/stopped.png"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C12",
+          "status": "pass",
+          "firstPath": "桌面按 Tab、Enter、文字輸入及復原快捷鍵。手機以 touch 點選尺寸列，另由排名進入。手機額外點 Open。Quick Undo 可留在當前編輯位置。",
+          "observation": "三尺寸均完成 0.075／−0.049／0.134 → 0.140／0.016／0.199、比較、復原、重做及保存，重名未改錯，輸入時焦點保留，整頁橫向位移 0。排名進到 w-32 的 Nominal 並選取 255，Saved Original 短暫遮住下偏差。第一次點欄標仍聚焦，改點頂部數值後離開欄位。",
+          "evidence": [
+            "retry3/Z22/1440-handoff/C06-second-edit.png",
+            "retry3/Z22/1440-handoff/C06-comparison.png",
+            "retry3/Z22/1440-handoff/C06-undo.png",
+            "retry3/Z22/1440-handoff/C06-revised-saved.png",
+            "retry3/Z22/1440-handoff/trace.json",
+            "first/Z22/390-handoff/C06-second-edit.png",
+            "first/Z22/390-handoff/C06-comparison.png",
+            "first/Z22/390-handoff/C06-undo.png",
+            "first/Z22/390-handoff/C06-revised-saved.png",
+            "first/Z22/390-handoff/trace.json",
+            "first/Z22/320-handoff/C06-second-edit.png",
+            "first/Z22/320-handoff/C06-comparison.png",
+            "first/Z22/320-handoff/C06-undo.png",
+            "first/Z22/320-handoff/C06-revised-saved.png",
+            "first/Z22/320-handoff/trace.json",
+            "named/Z22/1440-named/contributor-focus.png",
+            "named/Z22/1440-named/trace.json",
+            "named/Z22/390-named/contributor-focus.png",
+            "named/Z22/390-named/compare-before-swipe.png",
+            "named/Z22/390-named/compare-after-swipe.png",
+            "named/Z22/390-named/trace.json",
+            "named/Z22/320-named/contributor-focus.png",
+            "named/Z22/320-named/compare-before-swipe.png",
+            "named/Z22/320-named/compare-after-swipe.png",
+            "named/Z22/320-named/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": []
+        }
+      ],
+      "viewport": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "actualDownloads": [
+        "first/Z22/1440-handoff/sender.csv",
+        "first/Z22/1440-handoff/sender.json",
+        "retry3/Z22/1440-handoff/sender.csv",
+        "retry3/Z22/1440-handoff/sender.json",
+        "retry3/Z22/1440-handoff/receiver.json",
+        "retry3/Z22/1440-handoff/receiver.csv",
+        "first/Z22/320-handoff/sender.csv",
+        "first/Z22/320-handoff/sender.json",
+        "first/Z22/320-handoff/receiver.json",
+        "first/Z22/320-handoff/receiver.csv",
+        "first/Z22/390-handoff/sender.csv",
+        "first/Z22/390-handoff/sender.json",
+        "first/Z22/390-handoff/receiver.json",
+        "first/Z22/390-handoff/receiver.csv",
+        "named/Z22/1440-named/working.json"
+      ],
+      "firstFailures": [
+        {
+          "type": "harness",
+          "at": "C11-receive",
+          "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+          "evidence": [
+            "first/Z22/1440-handoff/trace.json",
+            "first/Z22/1440-handoff/stopped.png"
+          ]
+        },
+        {
+          "type": "harness",
+          "at": "C02",
+          "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+          "evidence": [
+            "first/Z22/1440-limits/trace.json",
+            "first/Z22/1440-limits/stopped.png"
+          ]
+        },
+        {
+          "type": "harness",
+          "at": "C07",
+          "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+          "evidence": [
+            "first/Z22/1440-validation/trace.json",
+            "first/Z22/1440-validation/stopped.png"
+          ]
+        },
+        {
+          "type": "focus",
+          "at": "C06",
+          "observation": "手機點 Nominal 欄標仍聚焦原欄，Undo 可正常回原值。",
+          "evidence": [
+            "first/Z22/320-handoff/trace.json"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "type": "harness",
+          "at": "C11-receive",
+          "observation": "將 filechooser 的監聽提前到載入前，按鍵前等待 120ms，事件逾時改為 5500ms。相同入口與 Enter 重試成功。",
+          "evidence": [
+            "retry3/Z22/1440-handoff/trace.json"
+          ]
+        },
+        {
+          "type": "harness",
+          "at": "C02",
+          "observation": "將 filechooser 的監聽提前到載入前，按鍵前等待 120ms，事件逾時改為 5500ms。相同入口與 Enter 重試成功。",
+          "evidence": [
+            "retry3/Z22/1440-limits/trace.json"
+          ]
+        },
+        {
+          "type": "harness",
+          "at": "C07",
+          "observation": "將 filechooser 的監聽提前到載入前，按鍵前等待 120ms，事件逾時改為 5500ms。相同入口與 Enter 重試成功。",
+          "evidence": [
+            "retry4/Z22/1440-validation/trace.json"
+          ]
+        },
+        {
+          "type": "focus",
+          "at": "C06",
+          "observation": "再從排名操作時，點置頂數字離開欄位，展開明細後復原及重做。",
+          "evidence": [
+            "named/Z22/320-named/trace.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "retry3/Z22/1440-handoff/receiver.json",
+          "download-review.json"
+        ]
+      },
+      "sessionFolders": {
+        "1440-build": "first/Z22/1440-build",
+        "1440-handoff": "retry3/Z22/1440-handoff",
+        "1440-limits": "retry3/Z22/1440-limits",
+        "1440-validation": "retry4/Z22/1440-validation",
+        "320-handoff": "first/Z22/320-handoff",
+        "390-handoff": "first/Z22/390-handoff",
+        "1440-named": "named/Z22/1440-named",
+        "320-named": "named/Z22/320-named",
+        "390-named": "named/Z22/390-named"
+      },
+      "counts": {
+        "1440": {
+          "originalToComparison": {
+            "tab": 108,
+            "actions": 9
+          },
+          "cancelledToComparison": {
+            "tab": 61,
+            "actions": 3
+          },
+          "receivedToUndo": {
+            "tab": 64,
+            "actions": 6
+          },
+          "largestPageWidth": 1440,
+          "horizontalScroll": 0,
+          "inputFocusLost": 0,
+          "wrongPartEdits": 0
+        },
+        "390": {
+          "originalToComparison": {
+            "tab": 0,
+            "actions": 9
+          },
+          "cancelledToComparison": {
+            "tab": 0,
+            "actions": 3
+          },
+          "receivedToUndo": {
+            "tab": 0,
+            "actions": 6
+          },
+          "largestPageWidth": 390,
+          "horizontalScroll": 0,
+          "inputFocusLost": 0,
+          "wrongPartEdits": 0
+        },
+        "320": {
+          "originalToComparison": {
+            "tab": 0,
+            "actions": 9
+          },
+          "cancelledToComparison": {
+            "tab": 0,
+            "actions": 3
+          },
+          "receivedToUndo": {
+            "tab": 0,
+            "actions": 6
+          },
+          "largestPageWidth": 320,
+          "horizontalScroll": 0,
+          "inputFocusLost": 0,
+          "wrongPartEdits": 0
+        }
+      },
+      "denominator": 12
+    },
+    {
+      "alias": "Z21",
+      "checks": [
+        {
+          "id": "C01",
+          "status": "pass",
+          "firstPath": "New → Create，使用預設首行，再 Add dimension",
+          "observation": "建立 Contact fit。先加 Pilot bore 10 mm，0 至 +0.003，名義 10.000。再扣 Shoulder 10000 µm，−6 至 0。兩件為 0.000／0.000／0.009，可能接觸，畫面顯示 May touch。",
+          "evidence": [
+            "first/Z21/1440-build/C01-blank.png",
+            "first/Z21/1440-build/C01-pilot.png",
+            "first/Z21/1440-build/C01-contact.png",
+            "first/Z21/1440-build/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C02",
+          "status": "pass",
+          "firstPath": "桌面 Import JSON，手機 Files → Import JSON → assembly.json",
+          "observation": "j-17 五件，Nominal gap 顯示 0.075／−0.049／0.134，全距 0.183 mm，Possible interference，跨過接觸點。",
+          "evidence": [
+            "first/Z21/1440-limits/C02-assembly.png",
+            "first/Z21/1440-limits/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C03",
+          "status": "pass",
+          "firstPath": "Preload shim 的 Sign 選單選 − → Ctrl+Z → 桌面 Import JSON，手機 Files → Import JSON → offset.json",
+          "observation": "方向翻轉得 −0.025／−0.153／0.030，復原 0.075／−0.049／0.134。另開 fit-62 得 0.000／−0.070／−0.030，Interference，每種配合均干涉。",
+          "evidence": [
+            "first/Z21/1440-limits/C03-negative.png",
+            "first/Z21/1440-limits/C03-restored.png",
+            "first/Z21/1440-limits/C03-offset.png",
+            "first/Z21/1440-limits/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C04",
+          "status": "pass",
+          "firstPath": "桌面 Import JSON，手機 Files → Import JSON → assembly.json → br-2 → 直接輸入欄位，桌面按 Enter，手機點頂端數值",
+          "observation": "原排名 br-2、cs-1、w-31、w-32、s-1 各 70、50、35、20、8 µm。長套筒改 −0.005 和 +0.010 mm 後降為 15 µm，最大改為 cs-1 的 50 µm，結果 0.075／−0.004／0.124。改兩個偏差後分兩步 Undo。",
+          "evidence": [
+            "first/Z21/1440-limits/C04-before.png",
+            "first/Z21/1440-limits/C04-narrowed.png",
+            "first/Z21/1440-limits/C05-base.png",
+            "first/Z21/1440-limits/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C05",
+          "status": "pass",
+          "firstPath": "尺寸列的 Unit 選單 → mm → µm",
+          "observation": "以 ID w-32 及 255 辨識較厚的一件。轉換 0.255、−0.008、+0.012 mm，轉回 255、−8、+12 µm。w-31 維持 220、−10、+25 µm。兩次結果 0.075／−0.049／0.134。",
+          "evidence": [
+            "first/Z21/1440-limits/C05-mm.png",
+            "first/Z21/1440-limits/C05-micro.png",
+            "first/Z21/1440-limits/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C06",
+          "status": "pass",
+          "firstPath": "桌面 Import JSON，手機 Files → Import JSON → Save version Original → w-32 改 190 → Undo → 重做 → Compare → Baseline／Comparison → Dimension changes → Undo → Redo → Save version Revised",
+          "observation": "取消和復原都得到 0.075／−0.049／0.134。套用及重做得到 0.140／0.016／0.199。只改 w-32，三值均 +0.065，全距 0.183 不變。另以鍵盤選兩個具名版本比較，關閉比較 → Open → Original 的 Open 回原值，再 Undo 回新版。",
+          "evidence": [
+            "retry5/Z21/1440-handoff/C06-first-edit.png",
+            "retry5/Z21/1440-handoff/C06-cancelled.png",
+            "retry5/Z21/1440-handoff/C06-comparison.png",
+            "retry5/Z21/1440-handoff/C06-undo.png",
+            "retry5/Z21/1440-handoff/C06-redo.png",
+            "retry5/Z21/1440-handoff/C06-revised-saved.png",
+            "retry5/Z21/1440-handoff/trace.json",
+            "first/Z21/390-handoff/C06-first-edit.png",
+            "first/Z21/390-handoff/C06-cancelled.png",
+            "first/Z21/390-handoff/C06-comparison.png",
+            "first/Z21/390-handoff/C06-undo.png",
+            "first/Z21/390-handoff/C06-redo.png",
+            "first/Z21/390-handoff/C06-revised-saved.png",
+            "first/Z21/390-handoff/trace.json",
+            "first/Z21/320-handoff/C06-first-edit.png",
+            "first/Z21/320-handoff/C06-cancelled.png",
+            "first/Z21/320-handoff/C06-comparison.png",
+            "first/Z21/320-handoff/C06-undo.png",
+            "first/Z21/320-handoff/C06-redo.png",
+            "first/Z21/320-handoff/C06-revised-saved.png",
+            "first/Z21/320-handoff/trace.json",
+            "named/Z21/1440-named/named-compare.png",
+            "named/Z21/1440-named/named-restored.png",
+            "named/Z21/1440-named/named-undo-restore.png",
+            "named/Z21/1440-named/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": [
+            {
+              "type": "harness",
+              "at": "C06",
+              "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+              "evidence": [
+                "first/Z21/1440-handoff/trace.json",
+                "first/Z21/1440-handoff/stopped.png"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C07",
+          "status": "pass",
+          "firstPath": "Add dimension → Trial spacer → 列尾選單 → Remove dimension → w-32 同法移除 → Ctrl+Z",
+          "observation": "正向 60 µm（−3、+4）後六件 0.135／0.008／0.198。移掉試件回到原值。移除 w-32 後四件 0.330／0.218／0.381。復原五件依序 cs-1、br-2、w-31、w-32、s-1，結果 0.075／−0.049／0.134。",
+          "evidence": [
+            "retry5/Z21/1440-validation/C07-six.png",
+            "retry5/Z21/1440-validation/C07-back-to-five.png",
+            "retry5/Z21/1440-validation/C07-four.png",
+            "retry5/Z21/1440-validation/C07-undo.png",
+            "retry5/Z21/1440-validation/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C08",
+          "status": "pass",
+          "firstPath": "桌面 Import JSON，手機 Files → Import JSON → invalid.json → 關閉 → cs-1 下偏差填 0.040 → 修成 −0.030",
+          "observation": "檔中 0.040 高於 −0.005，拒收後 j-17 完整。手動 0.040 大於 +0.020。主結果換成 Check the highlighted dimension。列旁指出 Lower deviation must be ≤ upper deviation 並提供 Discard edits。修回後 0.075／−0.049／0.134。",
+          "evidence": [
+            "retry5/Z21/1440-validation/C08-rejected-file.png",
+            "retry5/Z21/1440-validation/C08-intact.png",
+            "retry5/Z21/1440-validation/C08-invalid-manual.png",
+            "retry5/Z21/1440-validation/C08-invalid-enter.png",
+            "retry5/Z21/1440-validation/C08-corrected.png",
+            "retry5/Z21/1440-validation/trace.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ]
+          ],
+          "firstFailures": [
+            {
+              "type": "harness",
+              "at": "C08",
+              "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+              "evidence": [
+                "first/Z21/1440-validation/trace.json",
+                "first/Z21/1440-validation/stopped.png"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C09",
+          "status": "pass",
+          "firstPath": "Save version Revised → 關頁 → 同 context 另開 index.html → Compare",
+          "observation": "各尺寸自動重開最新 j-17 五件，w-32 為 190 µm，結果 0.140／0.016／0.199，選單內有 Original 與 Revised。",
+          "evidence": [
+            "retry5/Z21/1440-handoff/C09-reopened.png",
+            "retry5/Z21/1440-handoff/C09-saved-names.png",
+            "retry5/Z21/1440-handoff/trace.json",
+            "first/Z21/390-handoff/C09-reopened.png",
+            "first/Z21/390-handoff/C09-saved-names.png",
+            "first/Z21/390-handoff/trace.json",
+            "first/Z21/320-handoff/C09-reopened.png",
+            "first/Z21/320-handoff/C09-saved-names.png",
+            "first/Z21/320-handoff/trace.json",
+            "named/Z21/1440-named/named-compare.png"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C10",
+          "status": "pass",
+          "firstPath": "Export → Export CSV／Export JSON → CSV",
+          "observation": "送出與再次匯出的 CSV 各五列，UTF-8 以 csv.DictReader 獨立解析。滑軌, \"東側\" 與兩個墊圈, \"A\" 的雙引號及逗號皆保留。每列組裝 ID、零件 ID、單位、方向、偏差、span_mm 與三數 0.140／0.016／0.199 逐值相符。",
+          "evidence": [
+            "retry5/Z21/1440-handoff/sender.csv",
+            "retry5/Z21/1440-handoff/receiver.csv",
+            "retry5/Z21/1440-handoff/sender-verify.txt",
+            "retry5/Z21/1440-handoff/receiver-verify.txt",
+            "retry5/Z21/1440-handoff/trace.json",
+            "first/Z21/390-handoff/sender.csv",
+            "first/Z21/390-handoff/receiver.csv",
+            "first/Z21/390-handoff/sender-verify.txt",
+            "first/Z21/390-handoff/receiver-verify.txt",
+            "first/Z21/390-handoff/trace.json",
+            "first/Z21/320-handoff/sender.csv",
+            "first/Z21/320-handoff/receiver.csv",
+            "first/Z21/320-handoff/sender-verify.txt",
+            "first/Z21/320-handoff/receiver-verify.txt",
+            "first/Z21/320-handoff/trace.json",
+            "download-review.json"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C11",
+          "status": "pass",
+          "firstPath": "Export → Export CSV／Export JSON → 可編輯 JSON → 新 context → 桌面 Import JSON，手機 Files → Import JSON → w-32 255 → Save version Receiver check → Undo → 匯出 JSON、CSV",
+          "observation": "原圖和回傳均為五件、同序、同 ID、圖面全欄相符。接收後 0.140／0.016／0.199，暫改 255 保存後 0.075／−0.049／0.134，撤銷回 190 及 0.140／0.016／0.199。一般 JSON 在接收端提示 Save baseline。",
+          "evidence": [
+            "retry5/Z21/1440-handoff/sender.json",
+            "retry5/Z21/1440-handoff/C11-clean.png",
+            "retry5/Z21/1440-handoff/C11-received.png",
+            "retry5/Z21/1440-handoff/C11-edit.png",
+            "retry5/Z21/1440-handoff/C11-check-saved.png",
+            "retry5/Z21/1440-handoff/C11-restored.png",
+            "retry5/Z21/1440-handoff/receiver.json",
+            "retry5/Z21/1440-handoff/sender-verify.txt",
+            "retry5/Z21/1440-handoff/receiver-verify.txt",
+            "retry5/Z21/1440-handoff/trace.json",
+            "first/Z21/390-handoff/sender.json",
+            "first/Z21/390-handoff/C11-clean.png",
+            "first/Z21/390-handoff/C11-received.png",
+            "first/Z21/390-handoff/C11-edit.png",
+            "first/Z21/390-handoff/C11-check-saved.png",
+            "first/Z21/390-handoff/C11-restored.png",
+            "first/Z21/390-handoff/receiver.json",
+            "first/Z21/390-handoff/sender-verify.txt",
+            "first/Z21/390-handoff/receiver-verify.txt",
+            "first/Z21/390-handoff/trace.json",
+            "first/Z21/320-handoff/sender.json",
+            "first/Z21/320-handoff/C11-clean.png",
+            "first/Z21/320-handoff/C11-received.png",
+            "first/Z21/320-handoff/C11-edit.png",
+            "first/Z21/320-handoff/C11-check-saved.png",
+            "first/Z21/320-handoff/C11-restored.png",
+            "first/Z21/320-handoff/receiver.json",
+            "first/Z21/320-handoff/sender-verify.txt",
+            "first/Z21/320-handoff/receiver-verify.txt",
+            "first/Z21/320-handoff/trace.json",
+            "download-review.json",
+            "named/Z21/1440-named/received-compare.png"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": []
+        },
+        {
+          "id": "C12",
+          "status": "pass",
+          "firstPath": "桌面按 Tab、Enter、文字輸入及復原快捷鍵。手機以 touch 點選尺寸列，另由排名進入。手機 Files 內匯入，按上傳圖示匯出。",
+          "observation": "三尺寸均完成 0.075／−0.049／0.134 → 0.140／0.016／0.199、比較、復原、重做及保存，重名未改錯，輸入時焦點保留，整頁橫向位移 0。長套筒名稱在單行欄位截短，點列尾選單可閱讀全名及 br-2。從排名點 w-32 會預選 Lower 的 −8，桌面 Shift+Tab 或手機另點 Nominal 才是 255。",
+          "evidence": [
+            "retry5/Z21/1440-handoff/C06-second-edit.png",
+            "retry5/Z21/1440-handoff/C06-comparison.png",
+            "retry5/Z21/1440-handoff/C06-undo.png",
+            "retry5/Z21/1440-handoff/C06-revised-saved.png",
+            "retry5/Z21/1440-handoff/trace.json",
+            "first/Z21/390-handoff/C06-second-edit.png",
+            "first/Z21/390-handoff/C06-comparison.png",
+            "first/Z21/390-handoff/C06-undo.png",
+            "first/Z21/390-handoff/C06-revised-saved.png",
+            "first/Z21/390-handoff/trace.json",
+            "first/Z21/320-handoff/C06-second-edit.png",
+            "first/Z21/320-handoff/C06-comparison.png",
+            "first/Z21/320-handoff/C06-undo.png",
+            "first/Z21/320-handoff/C06-revised-saved.png",
+            "first/Z21/320-handoff/trace.json",
+            "named/Z21/1440-named/contributor-focus.png",
+            "named/Z21/1440-named/trace.json",
+            "named/Z21/390-named/contributor-focus.png",
+            "named/Z21/390-named/compare-before-swipe.png",
+            "named/Z21/390-named/compare-after-swipe.png",
+            "named/Z21/390-named/trace.json",
+            "named/Z21/320-named/contributor-focus.png",
+            "named/Z21/320-named/compare-before-swipe.png",
+            "named/Z21/320-named/compare-after-swipe.png",
+            "named/Z21/320-named/trace.json",
+            "first/Z21/320-handoff/C12-long-name.png"
+          ],
+          "viewport": [
+            [
+              1440,
+              900
+            ],
+            [
+              390,
+              640
+            ],
+            [
+              320,
+              480
+            ]
+          ],
+          "firstFailures": [
+            {
+              "type": "reading",
+              "at": "C12",
+              "observation": "第二列長名被單行欄位截去後段。",
+              "evidence": [
+                "../../visual/Z21/320x480/03-pending.png"
+              ]
+            },
+            {
+              "type": "focus",
+              "at": "C12",
+              "observation": "從貢獻排名試改時焦點先落在 Lower，尚未輸入。",
+              "evidence": [
+                "named/Z21/320-named/contributor-focus.png"
+              ]
+            }
+          ]
+        }
+      ],
+      "viewport": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "actualDownloads": [
+        "retry5/Z21/1440-handoff/sender.csv",
+        "retry5/Z21/1440-handoff/sender.json",
+        "retry5/Z21/1440-handoff/receiver.json",
+        "retry5/Z21/1440-handoff/receiver.csv",
+        "first/Z21/320-handoff/sender.csv",
+        "first/Z21/320-handoff/sender.json",
+        "first/Z21/320-handoff/receiver.json",
+        "first/Z21/320-handoff/receiver.csv",
+        "first/Z21/390-handoff/sender.csv",
+        "first/Z21/390-handoff/sender.json",
+        "first/Z21/390-handoff/receiver.json",
+        "first/Z21/390-handoff/receiver.csv",
+        "named/Z21/1440-named/working.json"
+      ],
+      "firstFailures": [
+        {
+          "type": "harness",
+          "at": "C06",
+          "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+          "evidence": [
+            "first/Z21/1440-handoff/trace.json",
+            "first/Z21/1440-handoff/stopped.png"
+          ]
+        },
+        {
+          "type": "harness",
+          "at": "C08",
+          "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+          "evidence": [
+            "first/Z21/1440-validation/trace.json",
+            "first/Z21/1440-validation/stopped.png"
+          ]
+        },
+        {
+          "type": "reading",
+          "at": "C12",
+          "observation": "第二列長名被單行欄位截去後段。",
+          "evidence": [
+            "../../visual/Z21/320x480/03-pending.png"
+          ]
+        },
+        {
+          "type": "focus",
+          "at": "C12",
+          "observation": "從貢獻排名試改時焦點先落在 Lower，尚未輸入。",
+          "evidence": [
+            "named/Z21/320-named/contributor-focus.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "type": "harness",
+          "at": "C06",
+          "observation": "將 filechooser 的監聽提前到載入前，按鍵前等待 120ms，事件逾時改為 5500ms。相同入口與 Enter 重試成功。",
+          "evidence": [
+            "retry5/Z21/1440-handoff/trace.json"
+          ]
+        },
+        {
+          "type": "harness",
+          "at": "C08",
+          "observation": "將 filechooser 的監聽提前到載入前，按鍵前等待 120ms，事件逾時改為 5500ms。相同入口與 Enter 重試成功。",
+          "evidence": [
+            "retry5/Z21/1440-validation/trace.json"
+          ]
+        },
+        {
+          "type": "navigation",
+          "at": "C12",
+          "observation": "開列尾選單讀全名，再由名義欄辨識 w-32。排名入口進入後另點 Nominal 或按 Shift+Tab。",
+          "evidence": [
+            "first/Z21/320-handoff/C12-long-name.png",
+            "named/Z21/320-named/trace.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "retry5/Z21/1440-handoff/receiver.json",
+          "download-review.json"
+        ]
+      },
+      "sessionFolders": {
+        "1440-build": "first/Z21/1440-build",
+        "1440-handoff": "retry5/Z21/1440-handoff",
+        "1440-limits": "first/Z21/1440-limits",
+        "1440-validation": "retry5/Z21/1440-validation",
+        "320-handoff": "first/Z21/320-handoff",
+        "390-handoff": "first/Z21/390-handoff",
+        "1440-named": "named/Z21/1440-named",
+        "320-named": "named/Z21/320-named",
+        "390-named": "named/Z21/390-named"
+      },
+      "counts": {
+        "1440": {
+          "originalToComparison": {
+            "tab": 81,
+            "actions": 11
+          },
+          "cancelledToComparison": {
+            "tab": 49,
+            "actions": 3
+          },
+          "receivedToUndo": {
+            "tab": 55,
+            "actions": 6
+          },
+          "largestPageWidth": 1440,
+          "horizontalScroll": 0,
+          "inputFocusLost": 0,
+          "wrongPartEdits": 0
+        },
+        "390": {
+          "originalToComparison": {
+            "tab": 0,
+            "actions": 11
+          },
+          "cancelledToComparison": {
+            "tab": 0,
+            "actions": 3
+          },
+          "receivedToUndo": {
+            "tab": 0,
+            "actions": 6
+          },
+          "largestPageWidth": 390,
+          "horizontalScroll": 0,
+          "inputFocusLost": 0,
+          "wrongPartEdits": 0
+        },
+        "320": {
+          "originalToComparison": {
+            "tab": 0,
+            "actions": 11
+          },
+          "cancelledToComparison": {
+            "tab": 0,
+            "actions": 3
+          },
+          "receivedToUndo": {
+            "tab": 0,
+            "actions": 6
+          },
+          "largestPageWidth": 320,
+          "horizontalScroll": 0,
+          "inputFocusLost": 0,
+          "wrongPartEdits": 0
+        }
+      },
+      "denominator": 12
+    }
+  ],
+  "observationCounts": {
+    "pass": 48
+  },
+  "actionCountDefinition": "每次啟動控制項、完整一次文字輸入、或一個快捷鍵各算一個動作。Tab 另計，觸控版包含輸入前點擊於文字動作內。從放棄後重改到看到比較、從接收後到下一筆復原分列。"
+}

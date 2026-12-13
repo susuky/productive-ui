@@ -1,0 +1,340 @@
+[
+  {
+    "phase": "reopened",
+    "step": "C10",
+    "label": "send",
+    "kind": "csv",
+    "file": "trial1/Z31/1440/C06/send-csv-j-17.csv",
+    "suggested": "j-17.csv",
+    "matches": true,
+    "errors": [],
+    "rows": [
+      {
+        "assemblyId": "j-17",
+        "assemblyName": "滑軌, \"東側\"",
+        "id": "cs-1",
+        "name": "Frame depth",
+        "direction": "1",
+        "nominal": "15.2",
+        "lower": "-0.03",
+        "upper": "0.02",
+        "unit": "mm",
+        "span_mm": "0.050",
+        "gap_nominal_mm": "0.140",
+        "gap_min_mm": "0.016",
+        "gap_max_mm": "0.199"
+      },
+      {
+        "assemblyId": "j-17",
+        "assemblyName": "滑軌, \"東側\"",
+        "id": "br-2",
+        "name": "Drive-side sleeve behind the retaining ring at the outer end of the bearing carrier",
+        "direction": "-1",
+        "nominal": "14.7",
+        "lower": "-0.015",
+        "upper": "0.055",
+        "unit": "mm",
+        "span_mm": "0.070",
+        "gap_nominal_mm": "0.140",
+        "gap_min_mm": "0.016",
+        "gap_max_mm": "0.199"
+      },
+      {
+        "assemblyId": "j-17",
+        "assemblyName": "滑軌, \"東側\"",
+        "id": "w-31",
+        "name": "墊圈, \"A\"",
+        "direction": "-1",
+        "nominal": "220",
+        "lower": "-10",
+        "upper": "25",
+        "unit": "µm",
+        "span_mm": "0.035",
+        "gap_nominal_mm": "0.140",
+        "gap_min_mm": "0.016",
+        "gap_max_mm": "0.199"
+      },
+      {
+        "assemblyId": "j-17",
+        "assemblyName": "滑軌, \"東側\"",
+        "id": "w-32",
+        "name": "墊圈, \"A\"",
+        "direction": "-1",
+        "nominal": "190",
+        "lower": "-8",
+        "upper": "12",
+        "unit": "µm",
+        "span_mm": "0.020",
+        "gap_nominal_mm": "0.140",
+        "gap_min_mm": "0.016",
+        "gap_max_mm": "0.199"
+      },
+      {
+        "assemblyId": "j-17",
+        "assemblyName": "滑軌, \"東側\"",
+        "id": "s-1",
+        "name": "Preload shim",
+        "direction": "1",
+        "nominal": "50",
+        "lower": "-2",
+        "upper": "6",
+        "unit": "µm",
+        "span_mm": "0.008",
+        "gap_nominal_mm": "0.140",
+        "gap_min_mm": "0.016",
+        "gap_max_mm": "0.199"
+      }
+    ],
+    "verify": "C11 JSON | SKIP\nC10 CSV | PASS | send-csv-j-17.csv | 5 rows\n"
+  },
+  {
+    "phase": "reopened",
+    "step": "C11-json",
+    "label": "send",
+    "kind": "json",
+    "file": "trial1/Z31/1440/C06/send-json-j-17.json",
+    "suggested": "j-17.json",
+    "matches": true,
+    "observed": {
+      "name": "滑軌, \"東側\"",
+      "id": "j-17",
+      "dimensions": [
+        {
+          "id": "cs-1",
+          "name": "Frame depth",
+          "direction": 1,
+          "nominal": "15.2",
+          "lower": "-0.03",
+          "upper": "0.02",
+          "unit": "mm"
+        },
+        {
+          "id": "br-2",
+          "name": "Drive-side sleeve behind the retaining ring at the outer end of the bearing carrier",
+          "direction": -1,
+          "nominal": "14.7",
+          "lower": "-0.015",
+          "upper": "0.055",
+          "unit": "mm"
+        },
+        {
+          "id": "w-31",
+          "name": "墊圈, \"A\"",
+          "direction": -1,
+          "nominal": 220,
+          "lower": -10,
+          "upper": 25,
+          "unit": "µm"
+        },
+        {
+          "id": "w-32",
+          "name": "墊圈, \"A\"",
+          "direction": -1,
+          "nominal": 190,
+          "lower": -8,
+          "upper": 12,
+          "unit": "µm"
+        },
+        {
+          "id": "s-1",
+          "name": "Preload shim",
+          "direction": 1,
+          "nominal": 50,
+          "lower": -2,
+          "upper": 6,
+          "unit": "µm"
+        }
+      ]
+    },
+    "calculated": [
+      {
+        "gap_nominal_mm": "0.140",
+        "gap_min_mm": "0.016",
+        "gap_max_mm": "0.199"
+      },
+      {
+        "cs-1": "0.05",
+        "br-2": "0.070",
+        "w-31": "0.035",
+        "w-32": "0.020",
+        "s-1": "0.008"
+      }
+    ],
+    "topLevel": [
+      "id",
+      "name",
+      "dimensions"
+    ],
+    "versions": [],
+    "verify": "C11 JSON | PASS | send-json-j-17.json | 5 dimensions\nC10 CSV | SKIP\n"
+  },
+  {
+    "phase": "receive-reopen",
+    "step": "C11-receive",
+    "label": "receive",
+    "kind": "json",
+    "file": "trial1/Z31/1440/C06/receive-json-j-17.json",
+    "suggested": "j-17.json",
+    "matches": true,
+    "observed": {
+      "name": "滑軌, \"東側\"",
+      "id": "j-17",
+      "dimensions": [
+        {
+          "id": "cs-1",
+          "name": "Frame depth",
+          "direction": 1,
+          "nominal": "15.2",
+          "lower": "-0.03",
+          "upper": "0.02",
+          "unit": "mm"
+        },
+        {
+          "id": "br-2",
+          "name": "Drive-side sleeve behind the retaining ring at the outer end of the bearing carrier",
+          "direction": -1,
+          "nominal": "14.7",
+          "lower": "-0.015",
+          "upper": "0.055",
+          "unit": "mm"
+        },
+        {
+          "id": "w-31",
+          "name": "墊圈, \"A\"",
+          "direction": -1,
+          "nominal": 220,
+          "lower": -10,
+          "upper": 25,
+          "unit": "µm"
+        },
+        {
+          "id": "w-32",
+          "name": "墊圈, \"A\"",
+          "direction": -1,
+          "nominal": 190,
+          "lower": -8,
+          "upper": 12,
+          "unit": "µm"
+        },
+        {
+          "id": "s-1",
+          "name": "Preload shim",
+          "direction": 1,
+          "nominal": 50,
+          "lower": -2,
+          "upper": 6,
+          "unit": "µm"
+        }
+      ]
+    },
+    "calculated": [
+      {
+        "gap_nominal_mm": "0.140",
+        "gap_min_mm": "0.016",
+        "gap_max_mm": "0.199"
+      },
+      {
+        "cs-1": "0.05",
+        "br-2": "0.070",
+        "w-31": "0.035",
+        "w-32": "0.020",
+        "s-1": "0.008"
+      }
+    ],
+    "topLevel": [
+      "id",
+      "name",
+      "dimensions"
+    ],
+    "versions": [],
+    "verify": "C11 JSON | PASS | receive-json-j-17.json | 5 dimensions\nC10 CSV | SKIP\n"
+  },
+  {
+    "phase": "receive-reopen",
+    "step": "C11-receive",
+    "label": "receive",
+    "kind": "csv",
+    "file": "trial1/Z31/1440/C06/receive-csv-j-17.csv",
+    "suggested": "j-17.csv",
+    "matches": true,
+    "errors": [],
+    "rows": [
+      {
+        "assemblyId": "j-17",
+        "assemblyName": "滑軌, \"東側\"",
+        "id": "cs-1",
+        "name": "Frame depth",
+        "direction": "1",
+        "nominal": "15.2",
+        "lower": "-0.03",
+        "upper": "0.02",
+        "unit": "mm",
+        "span_mm": "0.050",
+        "gap_nominal_mm": "0.140",
+        "gap_min_mm": "0.016",
+        "gap_max_mm": "0.199"
+      },
+      {
+        "assemblyId": "j-17",
+        "assemblyName": "滑軌, \"東側\"",
+        "id": "br-2",
+        "name": "Drive-side sleeve behind the retaining ring at the outer end of the bearing carrier",
+        "direction": "-1",
+        "nominal": "14.7",
+        "lower": "-0.015",
+        "upper": "0.055",
+        "unit": "mm",
+        "span_mm": "0.070",
+        "gap_nominal_mm": "0.140",
+        "gap_min_mm": "0.016",
+        "gap_max_mm": "0.199"
+      },
+      {
+        "assemblyId": "j-17",
+        "assemblyName": "滑軌, \"東側\"",
+        "id": "w-31",
+        "name": "墊圈, \"A\"",
+        "direction": "-1",
+        "nominal": "220",
+        "lower": "-10",
+        "upper": "25",
+        "unit": "µm",
+        "span_mm": "0.035",
+        "gap_nominal_mm": "0.140",
+        "gap_min_mm": "0.016",
+        "gap_max_mm": "0.199"
+      },
+      {
+        "assemblyId": "j-17",
+        "assemblyName": "滑軌, \"東側\"",
+        "id": "w-32",
+        "name": "墊圈, \"A\"",
+        "direction": "-1",
+        "nominal": "190",
+        "lower": "-8",
+        "upper": "12",
+        "unit": "µm",
+        "span_mm": "0.020",
+        "gap_nominal_mm": "0.140",
+        "gap_min_mm": "0.016",
+        "gap_max_mm": "0.199"
+      },
+      {
+        "assemblyId": "j-17",
+        "assemblyName": "滑軌, \"東側\"",
+        "id": "s-1",
+        "name": "Preload shim",
+        "direction": "1",
+        "nominal": "50",
+        "lower": "-2",
+        "upper": "6",
+        "unit": "µm",
+        "span_mm": "0.008",
+        "gap_nominal_mm": "0.140",
+        "gap_min_mm": "0.016",
+        "gap_max_mm": "0.199"
+      }
+    ],
+    "verify": "C11 JSON | SKIP\nC10 CSV | PASS | receive-csv-j-17.csv | 5 rows\n"
+  }
+]

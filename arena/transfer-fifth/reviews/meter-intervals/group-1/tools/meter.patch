@@ -1,0 +1,20 @@
+--- tools/supplied.py	2026-12-14 00:02:20.971984849 +0800
++++ tools/meter.py	2026-12-14 00:02:21.017716277 +0800
+@@ -11,7 +11,7 @@
+ 
+ HERE = Path(__file__).resolve().parent
+ GAP = HERE / "clearance"
+-METER = HERE / "meter"
++METER = HERE.parents[2] / "judging" / "meter"
+ EVIDENCE = HERE / "evidence"
+ 
+ 
+@@ -67,8 +67,6 @@
+             for meter,row_id,prev,minutes,wh in rows}
+ 
+ 
+-stack = read(GAP/"assembly.json")
+-revision = change(stack,"dimensions","w-32",nominal=190)
+ garden = read(METER/"garden.json")
+ corrected = change(garden,"readings","n5",kWh=D("435.485"),note='照片, "北門"\n已核')
+ 

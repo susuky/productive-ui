@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1247cb">
+  <title>Heat Sheet · Riverside Club Meet</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <div class="brand"><img src="mark.svg" alt="">Heat Sheet</div>
+      <span id="saved"></span>
+      <div class="history">
+        <button data-action="undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><i data-icon="undo"></i><span class="labels">Undo</span></button>
+        <button data-action="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled><i data-icon="redo"></i></button>
+      </div>
+      <div class="transfer">
+        <button data-action="import" title="Import meet" aria-label="Import meet"><i data-icon="import"></i><span class="labels">Import</span></button>
+        <button data-action="export" title="Export meet" aria-label="Export meet"><i data-icon="export"></i><span class="labels">Export</span></button>
+        <button class="primary" data-action="print" title="Print heat sheets" aria-label="Print heat sheets"><i data-icon="print"></i><span class="labels">Print sheets</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="meet">
+      <div id="meet-label"><h1>Riverside Club Meet</h1></div>
+      <img class="pool" src="pool.svg" alt="">
+    </section>
+    <div id="controls"></div>
+    <section id="board" aria-label="Lanes" aria-busy="true"></section>
+  </main>
+  <dialog aria-labelledby="dialog-title" id="details"></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <div id="printout"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
